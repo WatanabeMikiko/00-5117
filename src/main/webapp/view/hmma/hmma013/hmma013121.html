@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート登録完了（メール送信へ）</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma013/hmma013.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<!--<form id="hmma01621Form" onSubmit="return doubleSubmitChk()">-->
+<form id="hmma01395Form">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+    <h3>メール配信の確認</h3>
+		<div align="center" class="tableBackBottom pb10 pl15 centerAlign clearfix">
+			<p class="mb5 f16">アンケートが登録されました。<br />お客様にアンケートのメール配信を行いますか？</p>
+        	<div class="centerAuto" style="width:318px;">
+                <a onclick="linkSubmit('doHmma013110');" class="btn btn_large1 mr10 bold fleft">はい</a>
+                <input type="submit" id="doHmma013110" style="display:none;"/>
+                <a onclick="linkSubmit('doHmma013122');" class="btn btn_large1 fleft">いいえ</a>
+                <input type="submit" id="doHmma013122" style="display:none;"/>
+            </div>
+		</div>
+
+    <h3>アンケート内容</h3>
+    <div class="tableBackBottom pl15 pr15 pb10 clearfix">
+        <!-- &nbsp;公開期間：<span id="enqOpenDate" te:omittag="true"/>（<span id="enqOpenTimeDisp" te:omittag="true"/>）から -->
+
+        <table class="normalTable">
+        	<tr>
+        		<th class="nowrap" style="width:30px;"><p>アンケート名</p></th>
+        		<td><p><span id="enqName" te:omittag="true"/></p></td>
+        	</tr>
+        	<tr>
+        		<th class="nowrap" style="width:30px;"><p>公開期間</p></th>
+        		<td><p><span id="isenqNoTermLimit" te:omittag="true">
+			        	無期限
+			        </span>
+			        <span id="isNotenqNoTermLimit" te:omittag="true">
+			        <!-- <span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）-->
+			        	<span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）まで
+
+			        </span>
+				</p></td>
+        	</tr>
+        </table>
+    </div>
+
+
+  <div class="tableBack pt10 pb10 centerAlign clearfix">
+    	<div class="centerAuto" style="width:460px;">
+		<a href="dummy" id="pcEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/pc.gif" class="mr2" alt="" />PC版アンケート参照</a>
+		<a href="dummy" id="mbEnqForm" target="_blank" class="btn btn_14c fleft"><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />携帯版アンケート参照</a>
+		</div>
+	</div>
+
+
+
+<!-- 09/09/05 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqOpenDate-30"/>
+<input type="hidden" id="enqOpenTime-30"/>
+<input type="hidden" id="enqOpenTimeHour-30"/>
+<input type="hidden" id="enqOpenTimeMin-30"/>
+<input type="hidden" id="enqCloseDate-30"/>
+<input type="hidden" id="enqCloseTime-30"/>
+<input type="hidden" id="enqCloseTimeHour-30"/>
+<input type="hidden" id="enqCloseTimeMin-30"/>
+<input type="hidden" id="enqNoTermLimit-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="htmlCode-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="pageRetClass-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="senqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="senqTargetKbnIndividualFlg-30"/>
+<input type="hidden" id="senqTargetKbnName-30"/>
+<input type="hidden" id="senqTargetTaddItemsSave-30"/>
+<input type="hidden" id="senqTargetKokbnItemsSave-30"/>
+<input type="hidden" id="senqTargetSexItemsSave-30"/>
+<input type="hidden" id="senqTargetAreaItemsSave-30"/>
+<input type="hidden" id="senqTargetJobItemsSave-30"/>
+<input type="hidden" id="senqTargetGeneItemsSave-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrpItemsSave-30"/>
+
+<!-- 10/02/08 ikemoto  save data -->
+<input type="hidden" id="backSenqFromMadd-30"/>
+<input type="hidden" id="backSenqFromName-30"/>
+<input type="hidden" id="backSenqSubject-30"/>
+<input type="hidden" id="backSenqSendDate-30"/>
+<input type="hidden" id="backSenqSendTime-30"/>
+<input type="hidden" id="backSenqText-30"/>
+<input type="hidden" id="backSenqFooter-30"/>
+<input type="hidden" id="backSenqSendKbn-30"/>
+<input type="hidden" id="backSenqTargetKokbn-30"/>
+<input type="hidden" id="backSenqTargetTadd-30"/>
+<input type="hidden" id="backSenqTargetSex-30"/>
+<input type="hidden" id="backSenqTargetArea-30"/>
+<input type="hidden" id="backSenqTargetJob-30"/>
+<input type="hidden" id="backSenqTargetGene-30"/>
+<input type="hidden" id="backSenqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="backSchAndor-30"/>
+<input type="hidden" id="backSchKyaKeyWord-30"/>
+<input type="hidden" id="backEnqName-30"/>
+<input type="hidden" id="backSenqTargetKbnName-30"/>
+<input type="hidden" id="backSenqTextFormat-30"/>
+<input type="hidden" id="backSenqTextText-30"/>
+<input type="hidden" id="backSenqFooterText-30"/>
+<input type="hidden" id="backSenqTextHtml-30"/>
+<input type="hidden" id="backSenqFooterHtml-30"/>
+<input type="hidden" id="backSenqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="backSenqTargetKbnIndividualFlg-30"/>
+
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqTargetTadd-30"/>
+<input type="hidden" id="senqTargetKokbn-30"/>
+<input type="hidden" id="senqTargetSex-30"/>
+<input type="hidden" id="senqTargetArea-30"/>
+<input type="hidden" id="senqTargetJob-30"/>
+<input type="hidden" id="senqTargetGene-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<input type="hidden" id="senqSendTime-30"/>
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="linktext-30"/>
+
+
+</form>
+</body>
+</html>

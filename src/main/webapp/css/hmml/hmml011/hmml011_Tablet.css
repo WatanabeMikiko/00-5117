@@ -1,0 +1,133 @@
+@charset "utf-8";
+
+
+
+
+/* common
+___________________________________________________________________________________________________ */
+
+.kaintitle											{ font-size: 30px; font-weight:lighter; text-align:center; padding:40px 0 30px 0;}
+.kaintitle span										{ font-size: 12px;}
+.kainlead											{ font-size: 20px; text-align:center;}
+.kainlead span										{ font-size: 14px; vertical-align: middle;}
+
+.kainfooter											{ background:rgba(255, 255, 255, 0.8); height:80px;}
+.kainfooter table 									{ width:100%; font-size:20px; vertical-align:mi;}
+.kainfooter table tr td								{ height:80px; vertical-align:middle;width:33%; }
+.kainfooter table tr td:nth-of-type(1) a img		{ width:21px; height:16px; margin:0 5px 7px 0;}
+.kainfooter table tr td:nth-of-type(2)				{ text-align:center; font-size:10px; color:#c9c9c9;}
+.kainfooter table tr td:nth-of-type(2) span			{ margin:0 5px; }
+.kainfooter table tr td:nth-of-type(2) span.here	{ color:#2d2d2d;}
+.kainfooter table tr td:nth-last-of-type(1)			{ text-align:right;}
+.kainfooter table tr td:nth-last-of-type(1) a img	{ width:21px; height:16px; margin:0 0 7px 5px;}
+.kainfooter a										{ padding:25px;}
+
+
+/* hmml01100.html
+___________________________________________________________________________________________________ */
+
+.kainLMtoha					{ width:600px; margin: 35px auto 0 auto;}
+
+.memberregistration							{ margin:0 auto; width: 605px;}
+.memberregistration li						{ float:left; margin-right:20px;}
+.memberregistration li:nth-last-of-type(1)	{ margin-right:0px; position:relative;}
+.memberregistration li img.LMlogo			{ width:125px; height:20px; margin-bottom: 18px;}
+.memberregistration li img.osusume			{ width: 72px; height:65px; position:absolute; top:-20px; right:-22px; z-index:10;}
+
+
+
+/* hmml01101.html
+___________________________________________________________________________________________________ */
+
+.privacy					{ width: 77%; height:300px; overflow:auto; background:#fff; border:1px solid #d1d1d1; margin:0 auto; padding:40px; font-size:12px;}
+.privacy .LMlogo			{ width:200px; height:30px; display: block; margin:0 auto 30px auto;}
+.privacy h5					{ font-size:14px; margin:40px 0 20px;}
+.privacy ol li				{ margin-bottom:20px;}
+
+
+
+/* hmml01102.html
+___________________________________________________________________________________________________ */
+
+.btn_Sex 												{ width: 630px; display:block; margin:0 auto;}
+.btn_Sex li												{ position: relative; display: inline-block;}
+.btn_Sex input 											{ display: block; position: absolute; top: 0; opacity: 0; width: 310px; height: 310px;}
+
+.btn_Sex input[type="radio"] + label 					{ display: block; width:310px; height:310px; background-size:930px 310px; background-repeat: no-repeat; text-indent: -9999px;}
+.btn_Sex input[type="radio"] + label.btn_MAN 			{ background-image: url("../../../img/hmml/hmml011/enduser/btn_man.png"); margin-right:5px;}
+.btn_Sex input[type="radio"] + label.btn_WOMAN 			{ background-image: url("../../../img/hmml/hmml011/enduser/btn_woman.png"); margin-left:5px;}
+
+.btn_WOMAN.active_Sex,
+.btn_MAN.active_Sex										{ background-position: -310px 0;}
+
+.btn_Sex input[type="radio"]:checked + label			{ background-position: -620px 0;}
+.btn_Sex input[type="radio"]:checked + label.btn_MAN	{ background-image: url("../../../img/hmml/hmml011/enduser/btn_man.png");}
+.btn_Sex input[type="radio"]:checked + label.btn_WOMAN	{ background-image: url("../../../img/hmml/hmml011/enduser/btn_woman.png");}
+
+
+
+
+
+
+/* hmml01105.html
+___________________________________________________________________________________________________ */
+
+.tel_w120			{ width:120px;}
+.phone_w200			{ width:200px;}
+
+
+/* hmml01106.html
+___________________________________________________________________________________________________ */
+
+.address01106 tr td					{ padding-left:10px;}
+.address01106 .addPost				{ width: 85px;}
+.address01106 .alert_post			{ width: 180px; display:block;}
+.address01106 .addPrefectures		{ width: 120px;}
+.address01106 .addMunicipality		{ width: 230px;}
+.address01106 .addHousenumber		{ width: 150px;}
+.address01106 .addApartment			{ width: 180px;}
+
+
+
+
+
+/* hmml01107.html
+___________________________________________________________________________________________________ */
+
+td.wmail							{ width:250px;}
+td.wmailselect						{ width:160px;}
+
+
+
+
+
+
+/* hmml01109.html
+___________________________________________________________________________________________________ */
+
+.FinalConfirmation							{ width:900px; height:650px; margin:0 auto;  background: url("../../../img/hmml/hmml011/enduser/bg_finalconfirmation.png") no-repeat; background-size:900px 650px;}
+.FinalConfirmation .F_box					{ padding: 120px 160px;}
+.FinalConfirmation table					{ width:100%; font-size:16px; }
+.FinalConfirmation table tr					{ border-bottom: 1px dashed #d1d1d1; display:block; margin-bottom:15px; padding-bottom:15px;}
+.FinalConfirmation table tr td				{ }
+.FinalConfirmation table tr td:first-child	{ width:140px; font-size:14px;}
+.FinalConfirmation table tr td hr			{ border-top: 1px dashed #d1d1d1; width: 100%;}
+
+.FinalConfirmation .F_furigana				{ font-size:10px; display:block; margin-bottom: -4px;}
+.FinalConfirmation .F_name					{ font-size:22px; display:inline-block; }
+.FinalConfirmation .F_sex					{ font-size:16px; display:inline-block; margin-left:15px;}
+
+
+
+
+
+
+/* hmml01110.html
+___________________________________________________________________________________________________ */
+.LM_finish									{ margin: 200px 0 0 200px;}
+.LM_finish h5								{ font-size:30px; font-weight:normal;}
+.LM_finish p:nth-of-type(1)					{ font-size:20px; margin:20px 0 10px;}
+
+
+
+

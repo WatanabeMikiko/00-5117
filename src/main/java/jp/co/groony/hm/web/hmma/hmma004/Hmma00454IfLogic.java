@@ -1,0 +1,266 @@
+/**
+ *
+ */
+package jp.co.groony.hm.web.hmma.hmma004;
+
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.KokyakuSKey;
+import jp.co.groony.hm.dao.MemberRankDao;
+import jp.co.groony.hm.dao.MgTmpIndividualDao;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.MemberRankDto;
+import jp.co.groony.hm.dto.MgTmpIndividualDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
+
+import org.seasar.framework.exception.SRuntimeException;
+
+/**
+ * メルマガ管理－メルマガ個別指定顧客設定ウインドウ（インライン） ロジック
+ * @author T.Anzawa
+ *
+ */
+public class Hmma00454IfLogic extends Hmma004Logic {
+
+	/**
+	 * テンポラリ配信リストのDAO
+	 */
+	public MgTmpIndividualDao mgTmpIndividualDao;
+
+	/**
+	 * 会員ランクマスタDao
+	 */
+	public MemberRankDao memberRankDao;
+
+	/**
+	 * 顧客検索
+	 * @return
+	 */
+	public List<KokyakuDto> selKokyakuPage(final Integer companyCd, final Hmma00454IfPage page, int dispCntFrom, int dispCnt ) throws IOException {
+
+		KokyakuSKey skey = this.setSKeyParam(companyCd, page);
+
+		return this.kokyakuDao.selectByMgTmpIndividual(skey, page.request.getRequestedSessionId(), dispCntFrom, dispCnt );
+
+	}
+
+	/**
+	 * 顧客検索件数
+	 * @return
+	 */
+	public int selCountKokyakuPage(final Integer companyCd, final Hmma00454IfPage page) throws IOException {
+
+		KokyakuSKey skey = this.setSKeyParam(companyCd, page);
+
+		return this.kokyakuDao.selectCountByMgTmpIndividual(skey, page.request.getRequestedSessionId());
+
+	}
+
+	/**
+	 * 検索条件のセット
+	 *
+	 * @param companyCd
+	 * @param page
+	 * @return
+	 */
+	private KokyakuSKey setSKeyParam(final Integer companyCd, final Hmma00454IfPage page) {
+
+		//検索キーの設定
+		KokyakuSKey skey = new KokyakuSKey();
+		skey.setSchCompanyCd(companyCd);
+		skey.setMaddNullExceptFlg(true);
+
+		//顧客区分
+		List<String> list = new ArrayList<String>();
+		if (page.smgPersonal) {
+			list.add(HmConst.KYA_KBN_KOJIN);
+		}
+		if (page.smgCompany) {
+			list.add(HmConst.KYA_KBN_KIGYO);
+		}
+		if (list.size() > 0) {
+			skey.setSchKyaKbnMultiple((String[])list.toArray(new String[0]));
+		}
+		//性別
+		list = new ArrayList<String>();
+		if (page.smgMan) {
+			list.add(HmConst.SEX_MAN);
+		}
+		if (page.smgWoman) {
+			list.add(HmConst.SEX_WOMAN);
+		}
+		if (list.size() > 0) {
+			skey.setSchKyaSexMultiple((String[])list.toArray(new String[0]));
+		}
+		//都道府県
+		if (page.mgTargetArea != null && page.mgTargetArea.length > 0 && !"0".equals(page.mgTargetArea[0])) {
+			skey.setSchKyaAddCdMultiple( page.mgTargetArea );
+		}
+		//職業
+		if (page.mgTargetJob != null && page.mgTargetJob.length > 0 && !"0".equals(page.mgTargetJob[0])) {
+			skey.setSchKyaSyokugyoCdMultiple( page.mgTargetJob );
+		}
+		//年代
+		if (page.mgTargetGene != null && page.mgTargetGene.length > 0 && !"0".equals(page.mgTargetGene[0])) {
+			skey.setSchKyaNendaiMultiple( page.mgTargetGene );
+		}
+		//メール種別
+		list = new ArrayList<String>();
+		if (page.smgPc) {
+			list.add(HmConst.MAK_KBN_PC);
+		}
+		if (page.smgMobile) {
+			list.add(HmConst.MAK_KBN_MB);
+		}
+		if (list.size() > 0) {
+			skey.setSchMakKbnMultiple((String[])list.toArray(new String[0]));
+		}
+		//顧客グループ
+		if (page.kyaKanriGrpCd != null && page.kyaKanriGrpCd.length > 0 && page.kyaKanriGrpCd[0] != 0) {
+			skey.setSchKyaGrpCdMultiple(page.kyaKanriGrpCd);
+		}
+
+		skey.setSchMgFlg(null);
+
+		//顧客名
+		String kyaName = page.schKyaName;
+		if (kyaName != null) {
+    		kyaName = kyaName.toLowerCase();
+    		kyaName = kyaName.replace("　", "");
+    		kyaName = kyaName.replace(" ", "");
+    		kyaName = GrStr.AlphabetZenkakuToHankaku(kyaName);
+		}
+		skey.setSchKyaName(kyaName);
+
+		// 限定検索設定
+		skey.setLimitedDisplayKokyaku1(page.isLimitedDisplayKokyaku1);
+
+		// ログインユーザーＩＤ
+		skey.setHansokuUserId(page.getHansokuUserDto().getHaUserId());
+
+		//メールアドレス
+		if (page.schKyaMailAddress != null) {
+			skey.setSchKyaMailAddress(page.schKyaMailAddress);
+		}
+
+		//郵便番号
+		if (page.schKyaPostNo1 != null) {
+			skey.setSchKyaPostNo1(page.schKyaPostNo1);
+		}
+
+		//住所
+		if (page.schKyaAddress != null) {
+			skey.setSchKyaAddress(page.schKyaAddress);
+		}
+
+		//備考
+		if (page.schKyaBikou != null) {
+			skey.setSchKyaBikou(page.schKyaBikou);
+		}
+
+		//会員ランク
+		if (page.customizeMemberRankFlg) {
+			skey.setMemberRankEnableFlg(true);
+
+			//会員ランク名
+			if (page.schMemberRankCd != null) {
+				//会員ランク未設定
+				if (HmConst.MEMBER_RANK_UNSET_CODE.equals(page.schMemberRankCd.toString())) {
+
+					skey.setMemberRankCd(null);
+					skey.setMemberRankUnsetFlg(true);
+				} else {
+					skey.setMemberRankCd(page.schMemberRankCd);
+					skey.setMemberRankUnsetFlg(false);
+				}
+			}
+
+			//会員ランク 期限切れ間近
+			if (page.schMemberRankLimitFlg) {
+
+				//会員ランクごとに設定した日付で絞込み
+				if ("1".equals(page.schMemberRankLimitNoticeKbn)) {
+
+					skey.setMemberRankNoticeFlg(true);
+					skey.setMemberRankLimitOverDay(null);
+
+				//日後に期限切れ
+				} else if ("2".equals(page.schMemberRankLimitNoticeKbn)) {
+
+					if (page.schMemberRankLimitOverDay == null) {
+						throw new SRuntimeException("Eapp117v");
+					}
+
+					skey.setMemberRankNoticeFlg(false);
+					skey.setMemberRankLimitOverDay(page.schMemberRankLimitOverDay);
+				}
+			}
+
+		} else {
+			skey.setMemberRankEnableFlg(false);
+		}
+
+		return skey;
+	}
+
+	/**
+	 * 顧客一覧を全て配信リストに追加
+	 * @return
+	 */
+	public void addAllTmpIndividual(final Integer companyCd, final Hmma00454IfPage page) throws IOException {
+
+		KokyakuSKey skey = this.setSKeyParam(companyCd, page);
+
+		this.kokyakuDao.insertTmpMgIndividualByKokyaku(skey, page.request.getRequestedSessionId(), page.getHansokuUserDto().getHaUserId() );
+
+	}
+	/**
+	 * テンポラリ配信リストにいるかチェック
+	 * @return true : いる
+	 */
+	public boolean isExistTmpIndividualKokyaku(final String sessionId, final Integer kokyakuCd){
+
+		if (null != this.mgTmpIndividualDao.selectBySessionIdKokyakuNo(sessionId, kokyakuCd)) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * テンポラリ配信リストに登録
+	 * @return true : いる
+	 */
+	public void regTmpIndividualKokyaku(final String sessionId, final Integer kokyakuCd, final String userId){
+
+		MgTmpIndividualDto dto = new MgTmpIndividualDto();
+		dto.setSessionId(sessionId);
+		dto.setKokyakuCd(kokyakuCd);
+		dto.setSysInfo(userId, GrDate.getSysTimestamp(), userId, GrDate.getSysTimestamp());
+		this.mgTmpIndividualDao.insert(dto);
+	}
+
+	/**
+	 * 会員ランクリスト
+	 *
+	 * @param companyCd
+	 * @return
+	 */
+	public List<FormListDto> getMemberRankDtoList(final Integer companyCd) {
+
+		List<MemberRankDto> memberRankDtoList = this.memberRankDao.selectByCompanyCd(companyCd);
+		List<FormListDto> formListDtoList = new ArrayList<FormListDto>();
+
+		for (MemberRankDto memberRankDto : memberRankDtoList) {
+			formListDtoList.add(new FormListDto(memberRankDto.getMemberRankName(), memberRankDto.getMemberRankCd().toString()));
+		}
+
+		return formListDtoList;
+	}
+}

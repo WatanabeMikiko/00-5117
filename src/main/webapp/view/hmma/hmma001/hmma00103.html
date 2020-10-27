@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザ編集</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma00103.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00103Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->	<!-- 標準メッセージ -->
+
+	<h2>ユーザの登録</h2>
+
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="">
+				<div class="pl15 pr15 pt15">
+					<table width="100%" class="normalTable mb10">
+						<tr>
+							<th>
+								ユーザグループ
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<select id="haUserGrpCd" disabled="haAdminUserFlg">
+            				<option value="0"></option>
+            			</select><br/>
+            			<span id="haUserGrpCdMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								役割<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<select id="roleKbn" disabled="dummy">
+            				<option value="0"></option>
+            			</select><br/>
+            			<span id="roleKbnMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								所属店舗
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<select id="tenpoGroupNo" disabled="dummy"><option value="0"/></select>
+            			<p>※店舗グループに所属させる対象者は、POS端末の操作は行わず管理ページのみを利用される方（本部スタッフ等）になります。</p>
+							</td>
+						</tr>
+						<span id="isCustomizeRinx" te:omittag="true">
+						<tr>
+							<th>
+								RINXフィード投稿閲覧範囲
+							</th>
+							<td colspan="3" style="width:auto;">
+							<select id="rinxFeedTenpoGroupNo"/>
+							<p>※未設定の場合、所属店舗が投稿閲覧範囲になります。</p>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								幹部フラグ
+							</th>
+							<td colspan="3" style="width:auto;">
+							<input type="checkbox" id="executiveFlg"/>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								Gentle表示フラグ
+							</th>
+							<td colspan="3" style="width:auto;">
+							<input type="checkbox" id="gentleDispFlg"/>
+							</td>
+						</tr>
+						</span>
+						<tr class="alt">
+							<th>
+								名前<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="text" class="inputText ipt" id="haUserName" title="名前" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+            			<span id="haUserNameMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								フリガナ
+							</th>
+							<td colspan="3" style="width:auto;">
+								<input type="text" class="inputText ipt" id="haUserFurigana" title="フリガナ" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="haUserFuriganaMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								<p>略称名</p>
+		    				<p>(5文字以内で入力してください。)</p>
+							</th>
+							<td colspan="3" style="width:auto;">
+								<input type="text" class="inputText ipt" id="haUserNameShort" title="略称名" size="10" onkeypress="enterCancel(event||window.event);"/><br/>
+								<p>※予約管理画面では略称名が表示されます。(何も記入されない場合は、名前の先頭5文字が表示されます。)</p>
+								<span id="haUserNameShortMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								ログインID
+							</th>
+							<td colspan="3" style="width:auto;">
+						<span id="haUserIdReg" />
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								パスワード<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="password" class="inputText ipt_e" id="haPassReg" te:redisplay="true" title="パスワード" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+            			<span id="haPassRegMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								性別
+							</th>
+							<td colspan="3" style="width:auto;">
+									<select id="haUserSex"><option value="0"/></select>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								メールアドレス
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="text" class="inputText ipt_e" id="haUserMail" title="メールアドレス" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+            			<p>※Live Membersからの予約(又は予約キャンセル)があった場合にメールにてお知らせします。</p>
+            			<span id="haUserMailMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								画像
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="file" id="uploadedFile" class="inputText ipt" size="80" onkeypress="enterCancel(event||window.event);"/>
+            			<span id="ishaUserImgFlg" te:omittag="true">
+            				<input type="checkbox" id="haUserImgDel-1"/>削除する&nbsp;&nbsp;
+            				<a id="haUserImgUrlLink" href="dummy" target="_blank">現在登録されている画像を確認する</a>
+            			</span>
+            			<br/>
+            			<span id="uploadedFileMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								備考
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<textarea id="haUserBikou" title="備考" rows="5" cols="80" class="inputText line15" /><br/>
+            			<span id="haUserBikouMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								<p>プロフィール</p>
+							</th>
+							<td style="width:auto;">
+            					<textarea  id="haUserProfile" title="プロフィール" rows="3" cols="80" maxlength="45" class="inputText line15" /><br/>
+								<p>最大文字数：45文字<br />
+								Live Membersの予約システムで使用されます。
+								</p>
+								<span id="haUserProfileMessage" class="valimes"></span>
+							</td>
+						</tr>
+					</table>
+
+					<p class="mb10">※<span class="fRed">（※）</span>は必須入力です。</p>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto">更新する</a>
+				<input type="submit" id="doUpdate" style="display:none;" onclick="return doUpdateConfirm();"/>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doHmma00104');" class="backSamePage">戻る</a>
+				<input type="submit" id="doHmma00104" style="display:none;"/>
+			</td>
+		</tr>
+
+	</table>
+
+
+<input type="hidden" id="haUserIdOld"/>
+<input type="hidden" id="haUserTempImage"/>
+<input type="hidden" id="haUserTempImageFlg"/>
+<input type="hidden" id="haUserTempImageUrl"/>
+<input type="hidden" id="regDateStr"/>
+<input type="hidden" id="timestampStr"/>
+<input type="hidden" id="haUserDataDir"/>
+<input type="hidden" id="haUserImage"/>
+<input type="hidden" id="initServiceCd"/>
+<input type="hidden" id="initPartId"/>
+<input type="hidden" id="initMailApp"/>
+<input type="hidden" id="initMailFolder"/>
+<input type="hidden" id="initKokyakuYoutoKbn"/>
+<input type="hidden" id="regUser"/>
+<input type="hidden" id="regDate"/>
+<input type="hidden" id="oldPassword"/>
+<input type="hidden" id="haAdminUserFlg"/>
+<input type="hidden" id="haUserGrpCdItemsSave"/>
+<input type="hidden" id="roleKbnItemsSave"/>
+<input type="hidden" id="haUserImgUrl"/>
+<input type="hidden" id="haUserSexItemsSave"/>
+<input type="hidden" id="haPassUpdDate-2"/>
+<input type="hidden" id="haLoginInfoCookieStr"/>
+<input type="hidden" id="haTodoTakeOverKbn"/>
+<input type="hidden" id="haTodoAlertTime"/>
+<input type="hidden" id="haTodoTakeoverConfirmDate"/>
+<input type="hidden" id="haJmlistDispKbn"/>
+
+<input type="hidden" id="tenpoGroupNoItemsSave"/>
+<input type="hidden" id="haUserIdReg-30"/>
+
+<input type="hidden" id="tenpoGroupNoOld"/>
+<input type="hidden" id="haUserHolidayTimeExistsFlag"/>
+
+</form>
+</body>
+</html>

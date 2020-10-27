@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090.css" />
+<title>マスタメンテTOP</title>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09000Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="tableBack pt10 pl15 pr15">
+		<div class="commentBox">
+			<h5>アイコン説明</h5>
+			<p>
+				<img src="../../../img/hmma/icon/clock.png" />予約に関わる設定項目&nbsp;&nbsp;
+				<img src="../../../img/hmma/icon/config.png" />その他設定項目&nbsp;&nbsp;
+			</p>
+		</div>
+	</div>
+
+	<span id="isdoHmma090StaffAuthFlg"  te:omittag="true">
+		<h3>スタッフ管理</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<a onclick="linkSubmit('doHmma09081');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/clock.png" />スタッフ管理</a>
+			<input type="submit" id="doHmma09081" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma09098');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/clock.png" />職種設定</a>
+			<input type="submit" id="doHmma09098" style="display:none;"/>
+		</div>
+	</span>
+
+	<span id="isdoHmma090EigyoAuthFlg"  te:omittag="true">
+		<h3>営業設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+				<a onclick="linkSubmit('doHmma09033');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/clock.png" />営業設定</a>
+				<input type="submit" id="doHmma09033" style="display:none;"/>
+			<span id="iszasekiBtnFlg"  te:omittag="true">
+				<a onclick="linkSubmit('doHmma09032');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/clock.png" />座席数設定</a>
+				<input type="submit" id="doHmma09032" style="display:none;"/>
+			</span>
+			<span id="isHmma09031able" te:omittag="true">
+				<a onclick="linkSubmit('doHmma09031');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />RF値設定</a>
+				<input type="submit" id="doHmma09031" style="display:none;"/>
+			</span>
+				<a onclick="linkSubmit('doHmma09035');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />天候設定</a>
+				<input type="submit" id="doHmma09035" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma09051');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />年度設定</a>
+				<input type="submit" id="doHmma09051" style="display:none;"/>
+				<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<a onclick="linkSubmit('doHmma09037');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />単価係数設定</a>
+					<input type="submit" id="doHmma09037" style="display:none;"/>
+				</span>
+				<span id="isCustomizeNotKeizAndJyusei-1" te:omittag="true">
+					<a onclick="linkSubmit('doHmma090L2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />店舗来店集計表設定</a>
+					<input type="submit" id="doHmma090L2" style="display:none;"/>
+				</span>
+		</div>
+	</span>
+
+	<span id="isdoHmma090ReserveAuthFlg"  te:omittag="true">
+		<h3>予約管理設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+
+			<a onclick="linkSubmit('doHmma09001');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />施術担当者の指名設定</a>
+			<input type="submit" id="doHmma09001" style="display:none;"/>
+
+			<a onclick="linkSubmit('doHmma090E2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />予約管理アラート設定</a>
+			<input type="submit" id="doHmma090E2" style="display:none;"/>
+
+			<a onclick="linkSubmit('doHmma090B8');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />予約チャート画面設定</a>
+			<input type="submit" id="doHmma090B8" style="display:none;"/>
+
+		</div>
+	</span>
+
+	<span id="isdoHmma090PosRegAuthFlg"  te:omittag="true">
+		<h3>POSレジ用 設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<span id="isHmma09044able" te:omittag="true">
+				<a onclick="linkSubmit('doHmma09044');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />ポイント設定</a>
+				<input type="submit" id="doHmma09044" style="display:none;"/>
+			</span>
+				<a onclick="linkSubmit('doHmma09041');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />来店動機</a>
+				<input type="submit" id="doHmma09041" style="display:none;"/>
+				<!--特定クーポン-->
+<!--				<a onclick="linkSubmit('doHmma09094');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />特定クーポン</a> -->
+<!--				<input type="submit" id="doHmma09094" style="display:none;"/> -->
+				<!--特定クーポン(割引マスタ)-->
+				<a onclick="linkSubmit('doHmma09102');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />特定クーポン</a>
+				<input type="submit" id="doHmma09102" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma09095');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />社販設定</a>
+				<input type="submit" id="doHmma09095" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma09096');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />チケットID入力設定</a>
+				<input type="submit" id="doHmma09096" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma09097');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />電子ﾏﾈｰ・ｸﾚｼﾞｯﾄｶｰﾄﾞ種類</a>
+				<input type="submit" id="doHmma09097" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma09100');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />商品券種類</a>
+				<input type="submit" id="doHmma09100" style="display:none;"/>
+<!-- 				<a onclick="linkSubmit('doHmma090A3');" class="btn btn_12c mr2 fleft mb4">商品工程設定</a> -->
+<!-- 				<input type="submit" id="doHmma090A3" style="display:none;"/> -->
+				<a onclick="linkSubmit('doHmma090B1');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />レシート発行</a>
+				<input type="submit" id="doHmma090B1" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma09101');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />バーコード設定</a>
+				<input type="submit" id="doHmma09101" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma090A7');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />割引設定</a>
+				<input type="submit" id="doHmma090A7" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma090A9');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />キャンセル数設定</a>
+                <input type="submit" id="doHmma090A9" style="display:none;"/>
+			<span id="isCustomizeNotKeizAndJyusei-2" te:omittag="true">
+				<a onclick="linkSubmit('doHmma090L0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />診療詳細設定</a>
+                <input type="submit" id="doHmma090L0" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma090L1');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />月間領収書設定</a>
+                <input type="submit" id="doHmma090L1" style="display:none;"/>
+				<a onclick="linkSubmit('doHmma090L3');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />保険対象商品割引設定</a>
+                <input type="submit" id="doHmma090L3" style="display:none;"/>
+			</span>
+
+			<span id="isCustomizeNotKeizAndJyusei-3" te:omittag="true">
+    			<a onclick="linkSubmit('doHmma090B13');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />領収書</a>
+        	<input type="submit" id="doHmma090B13" style="display:none;"/>
+      </span>
+		</div>
+	</span>
+
+	<span id="isdoHmma090PosRegInitAuthFlg"  te:omittag="true">
+		<h3>POSレジ用 初期設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<a onclick="linkSubmit('doHmma09045');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />レシート設定</a>
+			<input type="submit" id="doHmma09045" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma09048');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />レジ担当切替待ち時間設定</a>
+			<input type="submit" id="doHmma09048" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma09060');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />端末設定</a>
+			<input type="submit" id="doHmma09060" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090A0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />カード消込設定</a>
+			<input type="submit" id="doHmma090A0" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090C1');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />所属店舗顧客検索設定</a>
+			<input type="submit" id="doHmma090C1" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090C9');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />割引計算順序設定</a>
+			<input type="submit" id="doHmma090C9" style="display:none;"/>
+		</div>
+	</span>
+
+	<span id="isdoHmma090TabletInitAuthFlg"  te:omittag="true">
+		<h3>電子カルテ用 初期設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+<!-- 			<a onclick="linkSubmit('doHmma090F0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />端末設定</a> -->
+<!-- 			<input type="submit" id="doHmma090F0" style="display:none;"/> -->
+			<a onclick="linkSubmit('doHmma090F2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />電子カルテダウンロード</a>
+			<input type="submit" id="doHmma090F2" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090G0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />Beauty診断情報設定</a>
+			<input type="submit" id="doHmma090G0" style="display:none;"/>
+<!-- 			<a onclick="linkSubmit('doHmma090G2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />画像情報設定</a> -->
+<!-- 			<input type="submit" id="doHmma090G2" style="display:none;"/> -->
+<!-- 			<a onclick="linkSubmit('doHmma090G5');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />契約書情報設定</a> -->
+<!-- 			<input type="submit" id="doHmma090G5" style="display:none;"/> -->
+			<a onclick="linkSubmit('doHmma090F3');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />デフォルト画像設定</a>
+			<input type="submit" id="doHmma090F3" style="display:none;"/>
+		</div>
+	</span>
+
+	<span id="isdoHmma090CustomAuthFlg"  te:omittag="true">
+		<h3>顧客用設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<a onclick="linkSubmit('doHmma090A1');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />会員番号設定</a>
+			<input type="submit" id="doHmma090A1" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090C0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />新規客簡易登録設定</a>
+			<input type="submit" id="doHmma090C0" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090B2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />メディア容量管理</a>
+			<input type="submit" id="doHmma090B2" style="display:none;"/>
+			<!-- <a onclick="linkSubmit('doHmma090C2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />年代設定</a>
+			<input type="submit" id="doHmma090C2" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090C3');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />年代種別設定</a>
+			<input type="submit" id="doHmma090C3" style="display:none;"/> -->
+			<a onclick="linkSubmit('doHmma017B1');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />マイレージ管理</a>
+            <input type="submit" id="doHmma017B1" style="display:none;"/>
+            <span id="isCustomDispON">
+	            <a onclick="linkSubmit('doHmma090H1');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />カスタマイズ受付票設定</a>
+	            <input type="submit" id="doHmma090H1" style="display:none;"/>
+            </span>
+			<a onclick="linkSubmit('doHmma090K0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />セルフ属性登録設定</a>
+			<input type="submit" id="doHmma090K0" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma09002');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />会計データ移行</a>
+			<input type="submit" id="doHmma09002" style="display:none;"/>
+		</div>
+	</span>
+	<span id="isdoHmma090GoodsAuthFlg"  te:omittag="true">
+		<h3>商品用設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<a onclick="linkSubmit('doHmma090A8');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />消費税</a>
+			<input type="submit" id="doHmma090A8" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma09090');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />仕入先一覧</a>
+			<input type="submit" id="doHmma09090" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090A2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />商品コード設定</a>
+			<input type="submit" id="doHmma090A2" style="display:none;"/>
+			<a onclick="linkSubmit('doHmma090B7');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />部門設定</a>
+			<input type="submit" id="doHmma090B7" style="display:none;"/>
+		</div>
+	</span>
+
+	<span id="isHmma09012Customize" te:omittag="true">
+		<h3>売上管理設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<a onclick="linkSubmit('doHmma09012');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />売上レポートメール設定</a>
+			<input type="submit" id="doHmma09012" style="display:none;"/>
+		</div>
+	</span>
+
+	<span id="isEcPotal" te:omittag="true">
+	<h3>ECサイト 設定</h3>
+	<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+		<a onclick="linkSubmit('doHmma09071');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />支払方法別手数料設定</a>
+		<input type="submit" id="doHmma09071" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma09074');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />送料設定</a>
+		<input type="submit" id="doHmma09074" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma09062');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />購入時のメール通知先</a>
+		<input type="submit" id="doHmma09062" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma09063');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />購入時の自動返信メール</a>
+		<input type="submit" id="doHmma09063" style="display:none;"/>
+	</div>
+	</span>
+
+	<span id="isdoHmma090ServiceAuthFlg"  te:omittag="true">
+	<h3>特定継続的役務提供用 設定</h3>
+	<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+		<a onclick="linkSubmit('doHmma090J2');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />利用設定</a>
+		<input type="submit" id="doHmma090J2" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma090J0');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />書面設定</a>
+		<input type="submit" id="doHmma090J0" style="display:none;"/>
+	</div>
+	</span>
+
+	<span id="isCustomizeRinx"  te:omittag="true">
+	<h3>イベント 設定</h3>
+	<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+		<a onclick="linkSubmit('doHmma090D3');" class="btn btn_12c mr2 fleft mb4" style="text-align:left;"><img src="../../../img/hmma/icon/config.png" />イベント設定</a>
+		<input type="submit" id="doHmma090D3" style="display:none;"/>
+	</div>
+	</span>
+
+	<h3 class="ico icoPOS">POSマニュアル</h3>
+	<div class="tableBackBottom pl15 pr15 pb10">
+	<ul class="normalList">
+		<li><a href="../../../../hm_data/manual/manual_pos_lite.pdf" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" />POS操作マニュアル(SG Lite)</a></li>
+		<li><a href="../../../../hm_data/manual/manual_web.pdf" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" />WEB管理ページマニュアル</a></li>
+		<li><a href="../../../../hm_data/manual/manual_web_sv.pdf" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" />WEB管理ページマニュアル別冊</a></li>
+		<li><a href="../../../../hm_data/manual/manual_LiveMembers.pdf" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" />Live Membersマニュアル</a></li>
+		<li><a href="../../../../hm_data/manual/manual_web_setup.pdf" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" />初期設定マニュアル</a></li>
+	</ul>
+	</div>
+
+</span>
+
+
+<input type="hidden" id="appFunctionCdsSave-30"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+
+
+</form>
+</body></html>

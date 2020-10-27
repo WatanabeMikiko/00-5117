@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<title>商品管理－よく使う商品－商品一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript">
+<!--
+function submitGroup(goodsGroup) {
+	document.hmma02463Form.goodsGroup.value = goodsGroup;
+	document.getElementById('doGoodsSelect').click();
+}
+
+function selectGoods(obj, name, goodsId, salesKbn) {
+	obj.className = "itemGoodsSelected";
+	window.parent.frequentryFrame.addGoods(name, goodsId, salesKbn);
+}
+
+function initCheckSelectGoods() {
+
+	try {
+		if("function" != typeof window.parent.frequentryFrame.existGoods) {
+			return;
+		}
+	} catch ( err ) {
+		return;
+	}
+
+	var maxRowLength = $('table#stripe-table tr').length + 1;
+
+	for(var i = 1;i < maxRowLength;i++) {
+		var gId = $('table#stripe-table tr:nth-child('+i+') input').val();
+		var result = window.parent.frequentryFrame.existGoods(gId);
+		if(result) {
+			$('table#stripe-table tr:nth-child('+i+')').removeClass("even-row");
+			$('table#stripe-table tr:nth-child('+i+')').addClass("itemGoodsSelected");
+		}
+	}
+
+}
+
+function resetCheckSelectGodos() {
+	var maxRowLength = $('table#stripe-table tr').removeClass("itemGoodsSelected");
+	// 偶数行にのみクラスを指定
+	$('table#stripe-table tr:even').addClass('even-row');
+
+	initCheckSelectGoods();
+}
+
+$(document).ready(function(){
+	// 偶数行にのみクラスを指定
+	$('table#stripe-table tr:even').addClass('even-row');
+
+	initCheckSelectGoods();
+
+});
+//-->
+</script>
+</head>
+<body style="background:#ffffff url(../../../img/hmma/bg/td_dammy.png);">
+<form id="hmma02463Form">
+<input type="hidden" id="goodsGroup"/>
+<input type="submit" id="doGoodsSelect" style="display:none;"/>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<span id="isSearchResult-1" te:omittag="true">
+		<!--  商品一覧 -->
+		<table id="stripe-table" class="reserveSelectItem">
+			<tbody id="goodsItems">
+				<tr id="doGoodsSelectLink" onclick="dummy">
+					<td class="nowrap"><input type="hidden" id="gdsGoodsId" value=""/>
+					<p id="icoSalesKbn" class="dummy"><span id="gdsGoodsName" te:omittag="true"/></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</span>
+
+	<input type="hidden" id="gdsSalesKbn02463"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,133 @@
+.rfmGraph
+{
+	width:750px;
+}
+
+.rfmGraph tr td
+{
+	vertical-align:top;
+	width:250px;
+	height:150px;
+}
+
+.rfmF
+{
+	color:#333;
+	font-weight:bold;
+	float:left;
+	height:20px;
+	line-height:20px;
+	font-size:12px;
+	margin-bottom:2px;
+}
+.rfmF2
+{
+	color:#333;
+	font-weight:bold;
+	float:left;
+	height:20px;
+	line-height:20px;
+	font-size:12px;
+	margin-bottom:2px;
+	
+	position:absolute;
+	text-align:center;
+	width:40px;
+}
+.rfmR
+{
+	padding-right:4px;
+	text-align:right;
+	color:#333;
+	font-weight:bold;
+	height:150px;
+	line-height:20px;
+	font-size:12px;
+}
+.rfmR2
+{
+	padding-right:4px;
+	text-align:right;
+	color:#333;
+	font-weight:bold;
+	line-height:20px;
+	font-size:12px;
+}
+
+.rfm_title_bg
+{
+	width:251px;
+	height:151px;
+	background:url(../../../img/hmma025/rfm_title_bg.gif) no-repeat;
+	padding-top:1px;
+	padding-left:1px;
+}
+
+.rfmDotMan
+{
+	width:14px;
+	height:14px;
+	background:url(../../../img/hmma025/dot_m.png) no-repeat;
+}
+
+.rfmDotWoman
+{
+	width:14px;
+	height:14px;
+	background:url(../../../img/hmma025/dot_w.png) no-repeat;
+}
+
+.rfmDotNone
+{
+	width:14px;
+	height:14px;
+	background:url(../../../img/hmma025/dot_n.png) no-repeat;
+}
+
+.rfmChartFNumberArea{
+	position:relative;
+	top:0px;
+	left:0px;
+}
+
+.rfmChartDrawingArea{
+	position:relative;
+	top:-7px;
+	left:-7px;
+}
+
+.rfmRfSpaceLink{
+	position:relative;
+	top:0px;
+	left:0px;
+	width:250px;
+	height:150px;
+	background-image:url('../../../img/hmma025/rfchartclear.gif');
+}
+
+.rfmDoubleRfSpaceLink{
+	position:relative;
+	top:0px;
+	left:0px;
+	width:500px;
+	height:150px;
+	background-image:url('../../../img/hmma025/rfchartclear.gif');
+}
+
+.rfmRfSpaceLink6{
+	position:relative;
+	top:0px;
+	left:0px;
+	width:250px;
+	height:184px;
+	background-image:url('../../../img/hmma025/rfchartclear.gif');
+}
+
+.rfmDoubleRfSpaceLink7{
+	position:relative;
+	top:0px;
+	left:0px;
+	width:500px;
+	height:184px;
+	background-image:url('../../../img/hmma025/rfchartclear.gif');
+}

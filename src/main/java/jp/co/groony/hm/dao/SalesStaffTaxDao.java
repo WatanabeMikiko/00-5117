@@ -1,0 +1,121 @@
+/**
+ *
+ */
+package jp.co.groony.hm.dao;
+
+import java.util.List;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.SalesStaffTaxDto;
+
+import org.seasar.dao.annotation.tiger.Arguments;
+import org.seasar.dao.annotation.tiger.S2Dao;
+import org.seasar.dao.annotation.tiger.Sql;
+
+/**
+ * スタッフ売上消費税DAO
+ * @author t.obara
+ *
+ */
+@S2Dao(bean=SalesStaffTaxDto.class)
+public interface SalesStaffTaxDao {
+
+	/**
+	 * 全件検索
+	 * @return
+	 */
+	public List<SalesStaffTaxDto> selectAll();
+
+	/**
+	 * 単一検索
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesStaffNo
+	 * @param registKbn
+	 * @return
+	 */
+	@Arguments({ "company_cd", "office_cd", "term_id", "sales_staff_no", "regist_kbn" })
+	public SalesStaffTaxDto selectById(Integer companyCd, Integer officeCd,
+			String termId, Integer salesStaffNo, String registKbn);
+
+	/**
+	 * @param dto
+	 * @return
+	 */
+	public int insert(SalesStaffTaxDto dto);
+
+	/**
+	 * @param dto
+	 * @return
+	 */
+	public int update(SalesStaffTaxDto dto);
+
+	/**
+	 * @param dto
+	 * @return
+	 */
+	public int delete(SalesStaffTaxDto dto);
+
+	/**
+	 * レシート番号に紐づくレコードを削除する
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @return
+	 */
+	@Sql("DELETE FROM sales_staff_tax " +
+			"WHERE" +
+			"  company_cd = /*company_cd*/ " +
+			"  and office_cd = /*office_cd*/ " +
+			"  and term_id = /*term_id*/ " +
+			"  and sales_staff_no = /*sales_staff_no*/ " +
+			"  and regist_kbn = /*regist_kbn*/ "
+	)
+	@Arguments( { "company_cd", "office_cd", "term_id", "sales_staff_no", "regist_kbn" })
+	public int deleteBySalesStaffNo(Integer companyCd
+			, Integer officeCd
+			, String termId
+			, Integer sales_staff_no
+			, String regist_kbn);
+
+	/**
+	 * スタッフ売上がないスタッフ売上消費税を削除する
+	 * @return
+	 */
+	@Sql(" DELETE " +
+			" FROM " +
+			"  sales_staff_tax sst " +
+			" WHERE  " +
+			"  NOT EXISTS ( " +
+			"   SELECT 'X' FROM sales_staff ss " +
+			"   WHERE  " +
+			"     sst.company_cd = ss.company_cd " +
+			" 	AND sst.office_cd = ss.office_cd " +
+			" 	AND sst.term_id = ss.term_id " +
+			" 	AND sst.sales_staff_no = ss.sales_staff_no " +
+			" 	AND sst.regist_kbn = ss.regist_kbn " +
+			" )")
+	public int deleteNotExistSalesStaff();
+
+	/**
+	 * POS側データ削除（アーカイブ）自動化対象データ同期区分更新
+	 *
+	 * @return
+	 */
+	@Sql(
+		"UPDATE sales_staff_tax tb1 " +
+		"SET sync_kbn = '9', " +
+			"upd_user = '" + HmConst.BATCH_SYSTEM_USERID + "', " +
+			"upd_date = CURRENT_TIMESTAMP " +
+		"FROM data_archive_sales_staff tb2 " +
+		"WHERE tb1.company_cd = tb2.company_cd " +
+			"AND tb1.office_cd = tb2.office_cd " +
+			"AND tb1.term_id = tb2.term_id " +
+			"AND tb1.sales_staff_no = tb2.sales_staff_no " +
+			"AND tb1.sync_key_date != '1900-01-01 00:00:00' AND tb1.sync_kbn != '9' " // 同期外や対処済みを除く
+	)
+	@Arguments({})
+	public void updateDataArchiveSyncKbn();
+}

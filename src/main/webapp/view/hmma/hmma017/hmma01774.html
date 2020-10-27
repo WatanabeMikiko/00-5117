@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>未連携顧客をレセコンへ出力</title>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm017/hm017.css" />
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+
+<script>
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+</script>
+</head>
+<body>
+
+<form id="hmma01771Form" onSubmit="return doubleSubmitChk()">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+    			<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+    			<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+    			<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+    			<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+    	</span>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01771');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/export_book.png" />未連携顧客をレセコンへ出力 詳細</h2>
+	<input type="submit" id="doHmma01771" style="display:none;"/>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />出力方法</p>
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop"><br/>ステータス</th>
+					<td>
+						<br/>
+						以下の処理経過が表示されます。<br/>
+						・出力準備中 ：準備が完了するまでお待ちください。（準備が完了するとステータスが「処理中」に変わります)<br/>
+						・処理中<br/>
+						・終了 ：出力が完了しました。レセコンで連携を実行すると「レセコンの患者」と「パワーナレッジの顧客」の紐付けが完了します。<br/>
+						<br/>
+						<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>再描画ボタン</th>
+					<td>
+						<br/>
+						クリックすると最新表示されます。
+						<br/>
+						<br/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+
+	<table width="100%">
+
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<div class="icoShop"/>
+				<p class="fleft f16 bold">
+					<span id="param_officeName" te:omittag="true"/>
+					<a id="doReviewLink" class="btn btn_4c" onclick="linkSubmit('doReview');">再描画</a>
+					<input type="submit" id="doReview" style="display:none;"/>
+				</p>
+			</td>
+		</tr>
+
+		<tr>
+
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+
+				<div class="tableBackBottom">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+
+					<tr class="maillist_title">
+						<td align = "center" class="nowrap" style="width:300px;">ステータス</td>
+						<td align = "center" class="nowrap" style="width:300px;">データ件数</td>
+						<td align = "center" class="nowrap" style="width:300px;">処理済件数</td>
+					</tr>
+
+					<tr id="officeExpRow" class="table_alt">
+						<td align = "center">
+							<span id="status" te:omittag="true"/>
+						</td>
+						<td align = "center">
+							<span id="allCnt" te:omittag="true"/>
+						</td>
+						<td align = "center">
+							<span id="commitCnt" te:omittag="true"/>
+						</td>
+					</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+
+	</table>
+
+	</div>
+
+<input type="hidden" id="param_companyCd" />
+<input type="hidden" id="param_companyName" />
+<input type="hidden" id="param_officeCd" />
+<input type="hidden" id="param_officeName" />
+<input type="hidden" id="param_dtaskId" />
+
+</form>
+</body>
+
+</html>

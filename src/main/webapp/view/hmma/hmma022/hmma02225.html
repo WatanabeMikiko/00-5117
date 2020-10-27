@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－曜日別一時間あたりの必要人数の算出（設定）</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma.css"/>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02225Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="cpjPerJobItemsSave"/>
+<input type="hidden" id="windowRetPageSave"/>
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+
+<input type="hidden" id="analyzeSta" />
+<input type="hidden" id="analyzeEnd" />
+
+
+	<h2>曜日別一時間あたりの必要人数の算出（職種設定）</h2>
+	
+	<table width="100%">
+		<tr>
+			<td class="tableBackTop">
+				<h3>店舗：<span id="selectTenpoGroupName" te:omittag="true"/></h3>
+				<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+						<tr>
+							<th style="width:170px;">
+								表示順序
+							</th>
+							<td>
+								<input type="text" class="inputText" id="cpjDispOrderIns" title="表示順序" style="width:318px;ime-mode: disabled;"/>
+								<br/>
+								<span id="cpjDispOrderInsMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th style="width:170px;">
+								必要職種名
+							</th>
+							<td>
+								<input type="text" class="inputText" id="cpjJobNameIns" title="必要職種名" style="width:318px;"/>
+								<br/>
+								<span id="cpjJobNameInsMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th style="width:170px;">
+								一時間あたりの対応客数限度
+							</th>
+							<td>
+								<input type="text" class="inputText" id="cpjLimitIns" style="width:318px;ime-mode: disabled;" title="一時間あたりの対応客数限度"/>
+								<br/>
+								<span id="cpjLimitInsMessage" class="valimes"/>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doInsertLink" onclick="linkSubmit('doInsert');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/plus2.gif" alt="" />挿入する</a>
+				<input type="submit" id="doInsert" value="挿入" class="btn" style="display:none;" />
+			</td>
+		</tr>
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pr15 vTop">
+				<table width="100%">
+					<tr>
+						<td class="subeteSentaku vTop">
+							<table style="margin-right:20px;">
+								<tr>
+									<td valign="top">
+										<!-- 
+										<input type="checkbox" id="allchk" onclick="allcheckId(this,'enqDelflg','hmma02225Form','enqItems')" onkeypress="enterCancel(event||window.event);"/>
+										 -->
+									</td>
+									<td valign="top">
+										<!-- 
+										<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+										 -->
+									</td>
+								</tr>
+							</table>
+						</td>
+						<td class="hackDelete vTop" width="100">
+						<!-- 
+							<input type="image" src="../../../img/hmma/form/recycle.png" id="doUpdEnqDelflg" class="inputDelete" value="削除"  onclick="return deleteConfirm();"/>
+						 -->
+						</td>
+						<td align="right">
+						</td>
+						<td align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="prevPageLinksTop" class="ml30"
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage022('02225','doMoveSelfPage',0,true,false,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;| 
+                    	<a id="nextPageLinksTop" 
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage022('02225','doMoveSelfPage',0,false,true,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>		
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="maillist_check">
+						<!-- 
+						<input type="checkbox" />
+						-->
+					</td>
+					<td id="doOrderSortLink" onclick="linkSubmit('doOrderSort');" style="cursor:pointer;width:130px;" title="順序" class="sort">
+						<div class="maillist_title_cell">
+							<a>順序</a>
+							<input type="submit" id="doOrderSort" style="display:none;"/>
+							<div id="doOrderSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="doOrderSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td id="doJobNameSortLink" onclick="linkSubmit('doJobNameSort');" style="cursor:pointer;width:340px;" title="必要職種名" class="sort">
+						<div class="maillist_title_cell">
+							<a>必要職種名</a>
+							<input type="submit" id="doJobNameSort" style="display:none;"/>
+							<div id="doJobNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="doJobNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+
+					<td id="doLimitSortLink" onclick="linkSubmit('doLimitSort');" style="cursor:pointer;width:130px;" title="対応客数限度" class="sort">
+						<div class="maillist_title_cell">
+							<a>対応客数限度</a>
+							<input type="submit" id="doLimitSort" style="display:none;"/>
+							<div id="doLimitSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="doLimitSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+
+					<td style="width:140px;">
+						<p>更新</p>
+					</td>
+					<td style="width:140px;">
+						<p>削除</p>
+					</td>
+				</tr>
+				
+				<!-- 繰り返し -->
+				<tbody id="cpjPerJobItems">
+					<input type="hidden" id="cpjPerJobIndex"/><!-- ボタン押したときにIndexが設定される -->
+					<tr id="cpjPerJobrow" class="dummy" align="center">
+						<td class="maillist_check">
+							<!-- 
+							<input type="checkbox" />
+							-->
+						</td>
+						<td style="width:130px;">
+							<p><input type="text" class="inputText" id="cpjDispOrder" title="表示順序" style="ime-mode: disabled;"/></p>
+							<input type="hidden" id="cpjJobNo"/>
+							<span id="cpjDispOrderMessage" class="valimes"/>
+						</td>
+						<td style="width:340px;">
+							<p><input type="text" class="inputText" id="cpjJobName" title="職種名" style="width:318px;"  /></p>
+							<span id="cpjJobNameMessage" class="valimes"/>
+						</td>
+						<td style="width:130px;">
+							<p><input type="text" class="inputText" id="cpjLimit" title="対応客数限度" style="ime-mode: disabled;"/></p>
+							<span id="cpjLimitMessage" class="valimes"/>
+						</td>
+						<td style="width:140px;">
+							<p><a id="doUpdateLink" onclick="dummy" class="btn btn_6c bold mr2"><img src="../../../img/hmma/icon/write.gif" />更新する</a></p>
+							<input type="submit" id="doUpdate" value="更新" class="btn" style="display:none;" />
+						</td>
+						<td style="width:140px;">
+							<p><a id="doDeleteLink" onclick="dummy" class="btn btn_6c bold mr2"><img src="../../../img/hmma/icon/window_close.gif" />削除する</a></p>
+							<input type="submit" id="doDelete" style="display:none;" />
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		
+		<div class="tableBackTop pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="260">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev">
+	            	<a id="prevPageLinksBottom" 
+	            	   href="javascript:void(0);"
+	            	   onclick="movePage022('02225','doMoveSelfPage',0,true,false,false,0);return false;" 
+	            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+	            	   
+	            	<span id="isNotnowPageFlg">
+	            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+	            			<span id="page" te:omittag="true"/>
+	            		</a>
+	            	</span>
+	            	<span id="isnowPageFlg" class="stay">
+	            		<span id="page" te:omittag="true"/>
+	            	</span>
+	            </span>
+						
+						<span id="isdspNextFlg-21" class="next">
+	            	<a id="nextPageLinksBottom" 
+	            	   href="javascript:void(0);"
+	            	   onclick="movePage022('02225','doMoveSelfPage',0,false,true,false,0);return false;" 
+	            	   style="cursor:pointer;text-decoration: none;">
+	            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+						</span>
+						
+					</td>
+					<td class="pagerBottom2" width="260" align="right">
+					
+						表示件数:
+						<div id="pageLimit02225Items">
+							<input type="hidden" id="pageLimit02225Index"/>
+							<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+							</span>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		</td>
+		</tr>
+		</table>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doReturnLink" onclick="linkSubmit('doReturn');" class="backSamePage">戻る</a>
+	<input type="submit" id="doReturn" value="戻る" class="btn" style="display:none;" />
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum02225"/>
+<input type="hidden" id="sortType02225"/>
+<input type="hidden" id="pageLimit02225" />
+<input type="hidden" id="pageLimit02225ItemsSave" />
+<input type="hidden" id="page02225"/>
+<input type="hidden" id="clkPrevFlg02225"/>
+<input type="hidden" id="clkNextFlg02225"/>
+<input type="hidden" id="clkLastFlg02225"/>
+<input type="hidden" id="lastPageNum02225"/>
+
+</form>
+</body>
+
+</html>

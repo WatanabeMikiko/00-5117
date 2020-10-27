@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html  xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<!-- jquery-ui -->
+
+<!-- CSS -->
+
+<!-- JS -->
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doPrevious');
+	}
+
+//並び替え
+function sortFunc(sortConst) {
+	$('#sortType').val(sortConst);
+	linkSubmit('doHmml03081Page');
+}
+
+//-->
+</script>
+
+</head>
+
+<body>
+	<form id="hmml03081Form" onsubmit="return doubleSubmitChk()">
+
+
+	<div class="slidebackground">
+	</div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onclick="clickBackButton();">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>チャージ残高</h2>
+			</div>
+			<div>
+				<!--
+				<div>
+					<a href="">
+						<img src="./img/hmml/app_common/svg/lmapp_icon_key.svg" />
+					</a>
+				</div>
+				-->
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+					<div class="clfx">
+						<a>
+							<p><b><span id="appCommonKyaNameSei-1" te:omittag="true"/></b>さん</p>
+							<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+						</a>
+					</div>
+				</span>
+			</div>
+		</div>
+	</div>
+
+
+	<div canvas="container">
+		<div class="chargeprepaid mgt45">
+
+			<div class="title_sort scroll clfx">
+				<p>件数<span class="colon">:</span><span id="allDataCnt" te:omittag="true"/>件</p>
+				<div class="sortarea">
+					<div class="">
+						<span class="sortname slidebar_right">
+							<span id="isLimitDateSort" te:omittag="true">
+								有効期限順
+							</span>
+							<span id="isUseable" te:omittag="true">
+								残高が少ない順
+							</span>
+							<span id="isUseableMany" te:omittag="true">
+								残高が多い順
+							</span>
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="chargeprepaidlist">
+				<ul>
+					<span id="isExistSalesChargeTickets" te:omittag="true">
+						<span id="salesChargeTicketsDtoItems" te:omittag="true">
+							<li>
+								<div>
+									<p class="menu_name"><span id="goodsName" te:omittag="true"/></p>
+									<div class="clfx">
+										<div class="flt-l">
+											<span id="isLimitDateFlg" te:omittag="true">
+												<p>有効期限<span id="limitDate" te:omittag="true"/></p>
+											</span>
+										</div>
+									<div class="flt-r">
+										<p>残高<span class="chargebalance"><span id="useablePrice" te:omittag="true"/></span>円</p>
+									</div>
+									</div>
+								</div>
+							</li>
+						</span>
+					</span>
+				</ul>
+			<span id="isNotExistSalesChargeTickets" te:omittag="true">
+				<div class="master_noreserve">
+					<div>
+						<p>チャージ・プリペイド<br />金券はありません</p>
+					</div>
+				</div>
+			</span>
+			</div>
+
+<!--ページャー
+			<div class="master_pager F1bg pd15">
+				<table>
+					<tr>
+						<td class="prev">
+							<a href="" class="disable"><img src="./img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前へ</span></a>
+						</td>
+						<td>
+						</td>
+						<td class="next">
+							<a href="" class=""><span>次へ</span><img src="./img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<hr />
+-->
+
+		</div>
+	</div>
+
+
+
+
+
+
+
+
+
+
+	<div off-canvas="slidebar_right right overlay">
+		<div  class="slidecontainer">
+			<div class="closearea">
+			</div>
+			<div class="itemarea">
+				<div class="header_slide">
+					<div class="displaytable">
+						<div class="slidesorttitle">
+							<div>
+								<h4>並び順</h4>
+							</div>
+						</div>
+						<div class="w70">
+							<div class="slidesortdone">
+								<p class="closearea">キャンセル</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="sortlist">
+					<ul>
+						<li>
+							<label onclick="sortFunc('LIMITDATE_DESC')">
+								<div class="displaytable">
+									<div>
+										<p>有効期限順</p>
+									</div>
+									<div>
+										<span id="isLimitDateSort-1" te:omittag="true">
+											<input type="radio" name="sort1" value="" checked="checked"/>
+											<span class="lmradio"></span>
+										</span>
+									</div>
+								</div>
+							</label>
+						</li>
+						<li>
+							<label onclick="sortFunc('USED_UN_AVAILABLE_PRICE_ASC')">
+								<div class="displaytable">
+									<div>
+										<p>残高が少ない順</p>
+									</div>
+									<div>
+										<span id="isUseable-1" te:omittag="true">
+											<input type="radio" name="sort1" value="" checked="checked"/>
+											<span class="lmradio"></span>
+										</span>
+									</div>
+								</div>
+							</label>
+						</li>
+						<li>
+							<label onclick="sortFunc('USED_UN_AVAILABLE_PRICE_DESC')">
+								<div class="displaytable">
+									<div>
+										<p>残高が多い順</p>
+									</div>
+									<div>
+										<span id="isUseableMany-1" te:omittag="true">
+											<input type="radio" name="sort1" value="" checked="checked"/>
+											<span class="lmradio"></span>
+										</span>
+									</div>
+								</div>
+							</label>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+<input type="button" id="doPrevious" style="display:none;"/>
+<input type="submit" id="doHmml03081Page" style="display:none;"/>
+
+<input type= "hidden" id="sortType"/>
+
+
+<script>
+( function ( $ ) {
+	var controller = new slidebars();
+	controller.init();
+
+	$( '.slidebar_right' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.open( 'slidebar_right' );
+		$('.slidebackground').fadeIn('slow');
+	} );
+	$( '.closearea' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.close( 'slidebar_right' );
+		$('.slidebackground').fadeOut('slow');
+	} );
+
+	$( controller.events ).on( 'opened', function () {
+		$( '[canvas="container"]' ).addClass( 'js-close-any-slidebar' );
+	} );
+	$( controller.events ).on( 'closed', function () {
+		$( '[canvas="container"]' ).removeClass( 'js-close-any-slidebar' );
+	} );
+	$( 'body' ).on( 'click', '.js-close-any-slidebar', function ( event ) {
+		event.stopPropagation();
+		controller.close();
+	} );
+
+} ) ( jQuery );
+
+
+</script>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width" />
+
+	<span id="truckingHeadTag" te:omittag="true" te:escape="false"/>
+
+	<link rel="stylesheet" href="../../../css/hmml/white/reset.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmml/white/image.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmml/white/base.css" type="text/css" />
+	<script type="text/javascript">
+	<!--
+	(function(){
+		if ((navigator.userAgent.indexOf('Android') > 0 && navigator.userAgent.indexOf('Mobile') > 0) || navigator.userAgent.indexOf('iPod') > 0 || (navigator.userAgent.indexOf('iPhone') > 0 && navigator.userAgent.indexOf('iPad') == -1)) {
+			//スマホ（iPhone,iPod touch,Android）の場合
+			document.write('<meta name="viewport" content="width=320">');
+			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
+		}else if(navigator.userAgent.indexOf('Android') > 0){
+			//タブレット（Androidタブレット）の場合
+			document.write('<meta name="viewport" content="width=480">');
+			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
+		}else if(navigator.userAgent.indexOf('iPad') > 0){
+			//タブレット（iPad）の場合
+			document.write('<meta name="viewport" content="width=device-width">');
+		}else{
+			//それ以外
+			document.write('<meta name="viewport" content="width=device-width">');
+		}
+	})();
+	-->
+	</script>
+	<script type="text/javascript" src="/hm/js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="/hm/js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ご予約</title>
+	<script type="text/javascript">
+	<!--
+	var submitcount = 1;
+	function doubleSubmitChk() {
+		if (submitcount > 0) {
+			return false;
+		} else {
+			submitcount++;
+			return true;
+		}
+	}
+	window.onunload=function(){
+	  submitcount = 0;
+	}
+	function linkSubmit( btnId ) {
+		document.getElementById( btnId ).click();
+	}
+	window.onload = function(){
+		if(typeof(loadInitFunc) == 'function') {
+			loadInitFunc();
+		}
+		submitcount = 0;
+	}
+	//-->
+	</script>
+</head>
+<body>
+<div class="white reserve">
+<form id="hmml01003Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+	<div id="baseContainer">
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+		<!-- Header -->
+		<div id="headerContainer" class="clearfix">
+			<div class="shopname">
+				<span id="isDisplayOfficeUrl-2" te:omittag="true">
+					<h1><a id="goShopHome" href="dummy"><p><span id="ofName-1" te:omittag="true"/> Official Pageへ</p></a></h1>
+				</span>
+				<span id="isNotDisplayOfficeUrl-2" te:omittag="true">
+					<h1><p><span id="ofName-1" te:omittag="true"/></p></h1>
+				</span>
+			</div>
+			<div id="logo">
+				<span id="isDisplayLogoImage-1" te:omittag="true">
+					<span id="isDisplayOfficeUrl-1" te:omittag="true"><a id="goShopHome" href="dummy"><img id="companyLogoImage" src="dummy" /></a></span>
+					<span id="isNotDisplayOfficeUrl-1" te:omittag="true"><img id="companyLogoImage" src="dummy" /></span>
+				</span>
+			</div>
+			<div id="loginMenuContainer">
+				<span id="isNotDisplayOfficeSelect" te:omittag="true">
+					<span id="ofName" te:omittag="true"/>
+				</span>
+				<span id="isDisplayOfficeSelect" te:omittag="true">
+					<a class="changeShop" id="goChangeShop" href="dummy">店舗選択</a>
+				</span>
+				<span id="isLogoutStatus-1" te:omittag="true">
+					<a class="login" id="goLogin" href="dummy">ログイン</a>
+					<a id="goTopPage" href="dummy" class="top">TOP</a>
+				</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+					<a class="logined" id="goLogout" href="dummy">ログアウト</a>
+					<a id="goTopPage" href="dummy" class="top">TOP</a>
+					<br clear="all" />
+					<div class="myname">
+						<span class="unit">No.</span><span id="kyaPublicKaiinNo-1" te:omittag="true" /> : <span id="kyaName-1" te:omittag="true" />さん
+						<div class="pt"><span id="kyaPoint-1" te:omittag="true" /><span class="unit"> pt</span></div>
+						<p class="profile"><a id="goMyProfile" href="dummy">Myプロフィール</a></p>
+						<br clear="all" />
+						<p class="rireki">前回ご来店から<span id="elapsedDays" te:omittag="true"/>日経ちました</p>
+					</div>
+				</span>
+			</div>
+		</div>
+		<!-- headerContainer -->
+
+		<!--
+		<ul id="navigation">
+			<li class="navReserve"><a id="goNewReserv" href="dummy">新規ご予約</a></li>
+			<li class="navReserveList"><a id="goCheckReserv" href="dummy">ご予約確認</a></li>
+			<li class="navProfile"><a id="goMyProfile" href="dummy">Myプロフィール</a></li>
+		</ul>
+		-->
+
+
+
+		<h2 class="step">ご予約</h2>
+
+		<div id="baseContentsContainer">
+			<div id = "isNotCustomizeOMGFlg" te:omittag="true">
+				<div id="isNotHmml01001SkipFlg" te:omittag="true">
+					<ul id="stepContainer">
+						<li>1</li>
+						<li>2</li>
+						<li>3</li>
+						<li>4</li>
+						<li class="on mr0">5</li>
+					</ul>
+				</div>
+				<div id="isHmml01001SkipFlg" te:omittag="true">
+					<ul id="stepContainer" class="step4">
+						<li>1</li>
+						<li>2</li>
+						<li>3</li>
+						<li class="on mr0">4</li>
+					</ul>
+				</div>
+			</div>
+			<div id="contentsContainer">
+				<div class="clearfix">
+
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+	</div>
+	<!-- baseContainer -->
+
+	<div id="bottomContainerOK" style="height:800px; top:240px;">
+		<a class="tab2">予約内容</a>
+		<div class="bottomContentsContainer" style="height:800px;">
+			<div class="bottomContents">
+
+				<span id="isNotNullreservationConfirmationPageText" te:omittag="true">
+            <!-- テキストSTART -->
+            <span style="margin: 5px 0 20px; display: block;">
+            <span id="reservationConfirmationPageText" te:omittag="true" te:escape="false"/>
+            </span>
+            <!-- テキストEND -->
+				</span>
+
+				<div class="clearfix mb28">
+					<div class="result dayBlock endBlock">
+						<div class="title">
+							<h4>来店日時<span class="txt-en">[Date of visit]</span></h4>
+						</div>
+						<div class="left">
+							<p class="day">
+								<span id="rsvMm" te:omittag="true"/><span class="unit">月</span><span id="rsvDd" te:omittag="true"/><span class="unit">日</span><span class="yobi">&nbsp;<span id="rsvWeek" te:omittag="true"/></span>
+							</p>
+						</div>
+						<div>
+							<p>予約時間&nbsp;<span class="f16 fb"><span id="rsvStartTime" te:omittag="true"/></span></p>
+							<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+								<p>終了時間&nbsp;<span class="f12 fb"><span id="rsvEndTime" te:omittag="true"/></span></p>
+								※終了時間は目安となります
+							</span>
+						</div>
+					</div>
+
+					<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+						<div class="result MoneyBlock endBlock">
+							<div class="title">
+								<h4>合計金額<span class="txt-en">[Total amount]</span></h4>
+							</div>
+							<div class="right">
+								<p class="en">
+									<span id="serviceTotalPrice" te:omittag="true"/><span class="unit">円</span>
+								</p>
+							<span id="ispriceInputFlg" te:omittag="true">
+								<div>※別途追加料金が発生します</div>
+							</span>
+							</div>
+						</div>
+					</span>
+
+					<div class="result stylistBlock endBlock">
+						<div class="title">
+<span id="isNotCustomizeCompany-2" te:omittag="true">
+							<h4>指名<span class="txt-en">[Name]</span></h4>
+</span>
+<span id="isCustomizeCompany-2" te:omittag="true">
+							<h4>選択マシン<span class="txt-en">[Name]</span></h4>
+</span>
+						</div>
+						<span id="isDisplayStaffPicNo" te:omittag="true">
+						 					<img src="../../../img/hmml/white/pic_no_g.png" />
+						</span>
+						<span id="isNotdisplayStaffPicNo" te:omittag="true">
+							<span id="isDisplayStaffPicUnknown" te:omittag="true">
+							 					<img src="../../../img/hmml/white/pic_unknown_g.png" />
+							</span>
+							<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+												<img id="rsvStaffImage" src="dummy" />
+							</span>
+						</span>
+						<p>
+							<span id="rsvStaffName" te:omittag="true"/>
+							<span id="isNoName" te:omittag="true"><br/><span class="txt-en f12">[No name]</span></span>
+						</p>
+					</div>
+					<div class="result serviceBlock endBlock">
+						<div class="title">
+							<h4>予約サービス<span class="txt-en">[Reservation service]</span></h4>
+						</div>
+						<p><span id="rsvServiceList-2" te:omittag="true"/></p>
+					</div>
+				</div>
+
+				<span id="isNotrsvBikouDisabledFlg" te:omittag="true">
+					<div align="center">
+						<h4>他にご要望がありましたらご入力ください。（最大400文字）</h4>
+						<textarea id="rsvBikou"  class="inputText line15" title="ご要望" maxlength="400"/>
+					</div>
+				</span>
+
+				<div class="btnContainerS2">
+					<!-- 通常版（会員ランク以外） -->
+					<span id="isNotcustomizeMemberRankFlg" te:omittag="true">
+						<input type="submit" id="doHmml01004"  style="display:none;"/><a class="btnWL btnReserveOK"  onclick="linkSubmit('doHmml01004');" title="予約する">予約する</a>
+					</span>
+
+					<!-- 会員ランク -->
+					<span id="iscustomizeMemberRankFlg" te:omittag="true">
+						<span id="ismemberRankReservationFlg" te:omittag="true">
+							<input type="submit" id="doHmml01004"  style="display:none;"/><a class="btnWL btnReserveOK"  onclick="linkSubmit('doHmml01004');" title="予約する">予約する</a>
+						</span>
+					</span>
+
+					<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01002');" title="戻る">戻る</a>
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+
+	<input type="hidden" id="customizeHotyogaFlg"/>
+	<input type="hidden" id="customizeOMGFlg"/>
+	<input type="hidden" id="displayServiceTimeFlg-999"/>
+	<input type="hidden" id="displayServicePriceFlg-999"/>
+
+	<input type="hidden" id="customizeMemberRankFlg" />
+	<input type="hidden" id="memberRankReservationFlg" />
+
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>来客・未来客ウィンドウ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02263.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body id="blankWindow">
+<form id="hmma02263Form" onSubmit="return doubleSubmitChk();">
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table summary="">
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td><span id="messages" class="stames"></span></td>
+</tr>
+</table>
+<hr/>
+</div>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div id="skroll" class="skrollTenpoModal" style="overflow:auto;">
+		<div class="pb10 pl15 pt10 pr15">
+			<table width="100%" class="normalTable mb15">
+				<tr>
+					<th class="nowrap" style="width:150px;">
+						<p>店舗名</p>
+					</th>
+					<td>
+						<p><span id="officeName" te:omittag="true"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:150px;">
+						<p>初来客日</p>
+					</th>
+					<td>
+						<p><span id="firstVisitDate" te:omittag="true"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:150px;">
+						<p>継続来店日</p>
+					</th>
+					<td>
+						<p><span id="continueVisitDate" te:omittag="true"/></p>
+					</td>
+				</tr>
+	
+				<tr>
+					<td colspan="2">
+	    				<table width="100%">
+	    					<tr>
+	    						<th class="nowrap" style="width:150px; padding-right:0;">
+	    							<p><span class="bold">来店客<br/>顧客名</span></p>
+	    						</th>
+	    						<th class="nowrap" style="width:150px; padding-right:0;">
+	    							<p><span class="bold">未来店客<br/>顧客名</span></p>
+	    						</th>
+	    					</tr>
+							<span id="hmma02263CustomersItems" te:omittag="true">
+	    					<tr>
+	    						<td>
+    								<p><span id="visitingCustomersDisp" te:omittag="true" te:escape="false"/></p>
+	    						</td>
+	    						<td>
+    								<p><span id="nonVisitingCustomersDisp" te:omittag="true" te:escape="false"/></p>
+	    						</td>
+	    					</tr>
+	    					</span>
+	    			 	</table>
+	    			 </td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</form>
+</body>
+</html>

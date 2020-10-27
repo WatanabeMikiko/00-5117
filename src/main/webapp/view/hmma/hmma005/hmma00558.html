@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>店舗一覧</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma005/hmma005.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00558Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+					<td class="stay">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+			<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+			<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+			<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+			<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+
+<div class="pt10 pb10 pl15 pr15">
+	<p>
+		<span id="isStepMailBirthday" te:omittag="true">
+			誕生月メールは各店舗1通まで作成可能です。各メール配信を削除する場合は<a class="f12 linkColor" href="../hmma005/hmma00557.html">ステップメール管理</a>画面に戻り、[作成したステップメール一覧]の削除したいメールにチェックを入れ削除ボタンをクリックしてください。
+		</span>
+		<span id="isStepMailGoods" te:omittag="true">
+			特定商品購入後メールは各店舗10通まで作成可能です。各メール配信を削除する場合は<a class="f12 linkColor" href="../hmma005/hmma00557.html">ステップメール管理</a>画面に戻り、[作成したステップメール一覧]の削除したいメールにチェックを入れ削除ボタンをクリックしてください。
+		</span>
+		<span id="isStepMailFirstSales" te:omittag="true">
+			新規来店後メールは各店舗1通まで作成可能です。各メール配信を削除する場合は<a class="f12 linkColor" href="../hmma005/hmma00557.html">ステップメール管理</a>画面に戻り、[作成したステップメール一覧]の削除したいメールにチェックを入れ削除ボタンをクリックしてください。
+		</span>
+		<span id="isStepMailSecondSales" te:omittag="true">
+			2回目来店後メールは各店舗1通まで作成可能です。各メール配信を削除する場合は<a class="f12 linkColor" href="../hmma005/hmma00557.html">ステップメール管理</a>画面に戻り、[作成したステップメール一覧]の削除したいメールにチェックを入れ削除ボタンをクリックしてください。
+		</span>
+		<span id="isStepMailThirdSales" te:omittag="true">
+			3回目来店後メールは各店舗1通まで作成可能です。各メール配信を削除する場合は<a class="f12 linkColor" href="../hmma005/hmma00557.html">ステップメール管理</a>画面に戻り、[作成したステップメール一覧]の削除したいメールにチェックを入れ削除ボタンをクリックしてください。
+		</span>
+		<span id="isStepMailFourthSales" te:omittag="true">
+			4回目以降来店後メールは各店舗1通まで作成可能です。各メール配信を削除する場合は<a class="f12 linkColor" href="../hmma005/hmma00557.html">ステップメール管理</a>画面に戻り、[作成したステップメール一覧]の削除したいメールにチェックを入れ削除ボタンをクリックしてください。
+		</span>
+	</p>
+</div>
+
+	<table width="100%">
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage005('00558','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage005('00558','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<input type="hidden" id="officeItemsSave" />
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap">
+						<a>店舗名</a>
+					</td>
+					<td class="nowrap" width="20%">
+					</td>
+				</tr>
+			<!-- 繰り返し-->
+					<tbody id="officeItems">
+						<tr id="posUserGrprow" class="dummy">
+							<td class="nowrap">
+								<p><span id="ofName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+
+							<span id="isNotNullStmgStepItemCd" te:omittag="true">
+								<span id="isNotMaxLimitStepMailCnt" te:omittag="true">
+								<table>
+									<tr>
+										<td width="40%">
+											<p>残り&nbsp;<span id="limitStepMailCnt" te:omittag="true"/>&nbsp;通&nbsp;&nbsp;&nbsp;</p>
+										</td>
+										<td width="60%">
+        							<a class="btn btn_6c mr10" id="doNextPageLink" onclick="dummy">選択</a>
+        							<input type="submit" id="doNextPage" style="display:none;"/>
+        							<input type="hidden" id="officeIndex-x"/>
+										</td>
+									</tr>
+								</table>
+								</span>
+
+								<span id="isMaxLimitStepMailCnt" te:omittag="true">
+								<table>
+									<tr>
+										<td width="40%">
+											<span style="color: #888888">
+											<p>残り&nbsp;<span id="limitStepMailCnt" te:omittag="true"/>&nbsp;通&nbsp;&nbsp;&nbsp;</p>
+											</span>
+										</td>
+										<td width="60%">
+        							<a class="btn btn_6c_disabled mr10" id="doNextPageLink">登録済み</a>
+        							<input type="hidden" id="officeIndex-x"/>
+										</td>
+									</tr>
+								</table>
+								</span>
+							</span>
+
+							<span id="isNullStmgStepItemCd" te:omittag="true">
+								<table>
+									<tr>
+										<td width="5%">
+											&nbsp;
+										</td>
+										<td width="95%">
+
+											<span id="isRegisteredGoodsRank" te:omittag="true">
+            							<a class="btn btn_12c mr10" id="doNextPageLink" onclick="dummy">選択</a>
+            							<input type="submit" id="doNextPage" style="display:none;"/>
+            							<input type="hidden" id="officeIndex-x"/>
+            					</span>
+											<span id="isNotRegisteredGoodsRank" te:omittag="true">
+            							<a class="btn btn_12c_disabled mr10" id="doNextPageLink">特定商品購入後メール未登録</a>
+											</span>
+
+										</td>
+									</tr>
+								</table>
+							</span>
+
+							</td>
+						</tr>
+					</tbody>
+				</table>
+		</div>
+
+		<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">
+					<span id="isdspPrevFlg-21" class="prev">
+						<a onclick="movePage005('00558','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ
+						</a>
+					</span>
+					<span id="pageItems-21">
+						<span id="isNotnowPageFlg" te:omittag="true">
+							<span><a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+								<span id="page" te:omittag="true"/>
+							</a></span>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+							<span id="page" te:omittag="true"/>
+						</span>
+					</span>
+					<span id="isdspNextFlg-21" class="next">
+						<a onclick="movePage005('00558','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+						</a>
+					</span>
+				</td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:<div id="pageLimit00558Items"><input type="hidden" id="pageLimit00558Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		</td>
+		</tr>
+		</table>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doFinishHmma00557');" class="backSamePage">ステップメール管理へ戻る</a>
+ </div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<!-- save data 00558 -->
+<input type="hidden" id="pageNum00558"/>
+<input type="hidden" id="sortType00558"/>
+<input type="hidden" id="pageLimit00558ItemsSave" />
+<input type="hidden" id="page00558"/>
+<input type="hidden" id="clkPrevFlg00558"/>
+<input type="hidden" id="clkNextFlg00558"/>
+<input type="hidden" id="clkLastFlg00558"/>
+<input type="hidden" id="lastPageNum00558"/>
+
+<input type="hidden" id="stmgStepItemCd"/>
+
+</form>
+</body>
+
+</html>

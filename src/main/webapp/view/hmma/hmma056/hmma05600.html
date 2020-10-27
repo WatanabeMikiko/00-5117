@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>掲示板TOP</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma056/hmma056.js"></script>
+
+</head>
+	<body>
+		<form id="hmma05600Form" onSubmit="return doubleSubmitChk()">
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="dummy">
+			<table>
+				<tr>
+					<td class="c_message"><label id="message"/></td>
+					<td><span id="messages" class="stames"></span></td>
+				</tr>
+			</table>
+			<hr/>
+			</div>
+
+			<span id="messageId" class="stames"></span>
+
+
+			<table width="100%">
+				<tr>
+					<!-- left -->
+					<td width="30%">
+						<h2>カテゴリ一覧</h2>
+						<!-- 繰り返し カテゴリ -->
+						<div class="scrollBox" style="height:647px;" id="categoryListScroll">
+							<table width="100%">
+								<tbody id="categoryItems" valign="top">
+									<tr id="categoryrow" class="dummy">
+										<td>
+											<a id="bbsCategoryNameLink" onclick="dummy">
+												<font size="3">
+													<span id="bbsCategoryName-1" te:omittag="true" />
+												</font>
+											</a>
+											<input type="submit" id="doSelectCategory" style="display:none;"/>
+											<input type="hidden" id="categoryIndex-x"/>
+											<input type="hidden" id="bbsCategoryName" />
+											<input type="text" id="bbsCategoryCd" style="display:none;" />
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<!-- カテゴリ ここまで -->
+
+						<table width="100%">
+							<tr>
+								<td>
+									<input type="button" id="doHmma05602Link" onclick="linkSubmit('doHmma05602');" class="btn btn_7c" value="カテゴリ管理" disabled="dummy"/>
+									<input type="submit" id="doHmma05602" value="管理" style="display:none;" />
+								</td>
+							</tr>
+						</table>
+					</td>
+
+					<!-- right -->
+					<td width="70%">
+						<table width="100%">
+							<tr>
+								<td colspan="2">
+									<h2>新規スレッド</h2>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									カテゴリ名：
+								</td>
+								<td>
+									<span id="selectCategoryName-1"/>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<br/>
+									<span id="userName" te:omittag="true"></span>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									スレッド名：
+								</td>
+								<td>
+									<input type="text" id="threadTitle" style="width:350px;" class="inputText" />
+									<p><span id="threadTitleMessage"></span></p>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<input type="button" id="doMakeThreadLink" onclick="linkSubmit('doMakeThread')" class="btn btn_7c" value="スレッド作成" disabled="true" />
+									<input type="submit" id="doMakeThread" style="display:none;"/>
+									<br/>
+								</td>
+							</tr>
+							<span id="isSelectThreadDisp" te:omittag="true">
+								<tr>
+									<td colspan="2">
+										<!-- 繰り返し スレッド選択カテゴリー -->
+										<h2><span id="selectCategoryName-2" te:omittag="true"/>のスレッド一覧</h2>
+										<div class="scrollBox">
+											<table width="100%">
+												<tbody id="selectPostThreadItems">
+													<tr id="selectPostThreadrow" class="dummy">
+														<td>
+															<a id="doSelectThreadLink" onclick="dummy">
+																<font size="3">
+																	<span id="selectBbsThreadNameDisplay" te:omittag="true"/>
+																</font>
+															</a>
+															<input type="submit" id="doHmma05601s" style="display:none;" />
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<!-- スレッド選択カテゴリー ここまで  -->
+									</td>
+								</tr>
+							</span>
+							<tr>
+								<td colspan="2">
+									<h2>お気に入り</h2>
+									<!-- 繰り返し お気に入り -->
+									<div class="scrollBox">
+										<table width="100%">
+											<tbody id="favoriteItems">
+												<tr id="favoriterow" class="dummy">
+													<td >
+														<a id="dofavoriteNameLink" onclick="dummy">
+															<font size="3">
+																<span id="favoriteNameDisplay" te:omittag="true"></span>
+															</font>
+														</a>
+														<input type="submit" id="doHmma05601f" value="スレッド" style="display:none;" />
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<!-- お気に入り ここまで -->
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<!-- 繰り返し スレッド新着順 -->
+									<h2>新着順</h2>
+									<div class="scrollBox">
+										<table width="100%">
+											<tbody id="newPostThreadItems">
+												<tr id="newPostThreadrow" class="dummy">
+													<td>
+														<a id="doLastedThreadLink" onclick="dummy">
+															<font size="3">
+																<span id="lastedBbsThreadNameDisplay" te:omittag="true"></span>
+															</font>
+														</a>
+														<input type="submit" id="doHmma05601l" value="スレッド" style="display:none;" />
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<!-- スレッド新着順 ここまで  -->
+								</td>
+							</tr>
+<!--
+							<span id="isSelectThreadDisp" te:omittag="true">
+								<tr>
+									<td colspan="2">
+										<h2><span id="selectCategoryName" te:omittag="true"/>のスレッド一覧</h2>
+										<div class="scrollBox">
+											<table width="100%">
+												<tbody id="selectPostThreadItems"></tbody>
+											</table>
+										</div>
+									</td>
+								</tr>
+							</span>
+-->
+						</table>
+					</td>
+				</tr>
+			</table>
+			<input type="hidden" id="selectedThreadCd" />
+			<input type="hidden" id="selectedCategoryName" />
+			<input type="hidden" id="selectedCateogryCd" />
+			<input type="hidden" id="lastedBbsThreadName" />
+			<input type="hidden" id="categoryItemsSave" />
+			<input type="hidden" id="favoriteItemsSave" />
+			<input type="hidden" id="newPostThreadItemsSave" />
+			<input type="hidden" id="selectPostThreadItemsSave" />
+		</form>
+	</body>
+</html>

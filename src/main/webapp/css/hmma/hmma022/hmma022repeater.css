@@ -1,0 +1,45 @@
+@charset "utf-8";
+
+dl.keep
+{
+	width:410px;
+	height:49px;
+	background:url(../../../img/hmma022/repeater/bar_keep_off.png) no-repeat;
+}
+
+dl.toolBox table
+{
+	text-align:left;
+	width:100%;
+}
+
+
+dl.toolBox table td
+{
+	text-align:left;
+	height:49px;
+	vertical-align:middle;
+}
+
+dl.keep dd
+{
+	padding:10px 12px 12px 10px;
+	display:block;
+	background:url(../../../img/hmma022/repeater/keep_bg_comment.png) repeat-y;
+}
+
+.hmma022RepeaterCooponPer
+{
+	color:#ffffff;
+	line-height:18px;
+	text-indent:105px;
+	font-family:Arial;
+	font-size:14px;
+	font-weight:bold;
+	width:143px;
+	height:18px;
+	background:url(../../../img/hmma022/repeater/label_coopon.png) no-repeat;
+}
+
+.pl12  {padding-left:12px;}
+.pr12  {padding-right:12px;}

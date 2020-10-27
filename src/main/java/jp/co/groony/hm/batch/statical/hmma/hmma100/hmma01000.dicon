@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+	<include path="s2jdbc.dicon"/>
+
+	<!-- 端末用初期データ作成バッチ  -->
+	<component name="hmma01000" class="jp.co.groony.hm.batch.statical.hmma.hmma100.Hmma01000STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="txMakeIndex">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 会社テーブルDAO -->
+	<component name="companyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗テーブルDAO -->
+	<component name="officeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客テーブルDAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 除外項目テーブルDAO -->
+	<component name="PosNotSyncColumnDao" class="jp.co.groony.hm.dao.PosNotSyncColumnDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

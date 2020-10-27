@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+	<title>Live Members | ご意見ご要望</title>
+</head>
+<body>
+	<form id="hmml00600Form"  onsubmit="return doubleSubmitChk()">
+	<input type="hidden" id="sCompanyCd" />
+	<input type="hidden" id="sOfficeCd" />
+
+
+
+		<h2>ご意見ご要望</h2>
+
+		<div id="baseContentsContainer">
+			<h3>お店へのご意見・ご要望などをお気軽にお送りください。</h3>
+			<div id="allMessagesDisp" class="error" style="dummy">
+				<span id="allMessages" te:omittag="true"/>
+			</div>
+			<div id="contentsContainer">
+				<table class="formTable" width="100%">
+
+						<tr>
+<!-- 							<th><p>ご意見・ご要望</p></th> -->
+							<td>
+								<p><span id="kyaMyTenpoDisp"  te:omittag="true"/></p>
+							</td>
+						</tr>
+						<tr>
+						<td>
+							<span id="isdispFlag" te:omittag="true">
+								<textarea id="smgText" rows="5" cols="60" title="本文"></textarea><br/>
+								<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+								<input type="submit" id="doHmml00601" style="display:none;"/><a class="btnWSL btnCheckBK fleft" onclick="linkSubmit('doHmml00601');">送信確認画面へ</a>
+							</span>
+						</td>
+						</tr>
+
+				</table>
+			</div>
+		</div>
+		<input type="hidden" id="sessionCompanyCd"/>
+		<input type="hidden" id="sessionKokyakuCd"/>
+	</form>
+</body>
+</html>

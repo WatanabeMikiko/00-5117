@@ -1,0 +1,19 @@
+.clear{
+	clear:both;
+}
+.reserve_Date span.prev,
+.reserve_Date p {
+	float:left;
+}
+
+.reserve_Date p {
+	margin-top:5px;;
+}
+
+.week_color_sta {
+	color: #4d6282;
+}
+
+.week_color_sun {
+	color: #82564d;
+}

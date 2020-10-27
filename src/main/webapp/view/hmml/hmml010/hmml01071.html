@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | 会員情報</title>
+</head>
+<body>
+<form id="hmml01071Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+<input type="hidden" id="outsideRezeptLinkFlg" />
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+		<h2>会員情報</h2>
+
+		<div id="baseContentsContainer">
+			<h3>会員情報の「変更」ボタンを押すまでは編集が反映されません。</h3>
+
+			<div id="contentsContainer">
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>マイ店舗</p></th>
+							<td>
+								<select id="kyaMyTenpo" size="1"  title="xxx" /><span class="needM">(※)</span>
+								<div id="kyaMyTenpoError" class="errorS" style="dummy"><span id="kyaMyTenpoMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>メールアドレス</p></th>
+							<td>
+								<input id="kyaMailAddress" class="inputText inputTextM wcolumn2" type="text"  title="メールアドレス" /><span class="needM">(※半角英数)</span>
+								<div id="kyaMailAddressError" class="errorS" style="dummy"><span id="kyaMailAddressMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>パスワード</p></th>
+							<td>
+								<input id="kyaPass" class="inputText inputTextM wcolumn2" type="password"  title="パスワード"  te:redisplay="true" /><span class="needM">(※半角英数6文字以上推奨)</span>
+								<div id="kyaPassError" class="errorS" style="dummy"><span id="kyaPassMessage"/></div><br />
+							</td>
+						</tr>
+						<tr>
+							<th><p>姓</p></th>
+							<td>
+								<input id="kyaNameSei" class="inputText inputTextM wcolumn2" type="text"  title="姓" /><span class="needM">(※)</span>
+								<div id="kyaNameSeiError" class="errorS" style="dummy"><span id="kyaNameSeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>名</p></th>
+							<td>
+								<input id="kyaNameMei" class="inputText inputTextM wcolumn2" type="text"  title="名" /><span class="needM">(※)</span>
+								<div id="kyaNameMeiError" class="errorS" style="dummy"><span id="kyaNameMeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>フリガナ</p></th>
+							<td>
+								<input id="kyaFurigana" class="inputText inputTextM wcolumn2" type="text"  title="フリガナ" /><span class="needM">(※全角カタカナ)</span>
+								<div id="kyaFuriganaError" class="errorS" style="dummy"><span id="kyaFuriganaMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p></th>
+							<td>
+								<select id="kyaSex" title="性別" />
+								<span class="needM">(※)</span>
+								<div id="kyaSexError" class="errorS" style="dummy"><span id="kyaSexMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>年代</p></th>
+							<td>
+								<select id="kyaNendai" size="1"  title="年代" />
+								<div id="kyaNendaiError" class="errorS" style="dummy"><span id="kyaNendaiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>生年月日</p></th>
+							<td>
+								<select id="kyaBirthdayYear" size="1"  title="生年月日(年)" />年
+								<select id="kyaBirthdayMonth" size="1"  title="生年月日(月)" />月
+								<select id="kyaBirthdayDay" size="1"  title="生年月日(日)" />日
+								<div id="kyaBirthdayYearError" class="errorS" style="dummy"><span id="kyaBirthdayYearMessage"/></div>
+								<div id="kyaBirthdayMonthError" class="errorS" style="dummy"><span id="kyaBirthdayMonthMessage"/></div>
+								<div id="kyaBirthdayDayError" class="errorS" style="dummy"><span id="kyaBirthdayDayMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th class="bordernon"><p>電話番号</p></th>
+							<td class="bordernon">
+								<input id="kyaTel1" class="inputText inputTextM wcolumn2" type="text"  title="電話番号" /><span class="needM">(半角英数)</span>
+								<div id="kyaTel1Error" class="errorS" style="dummy"><span id="kyaTel1Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th class="bordernon"><p>携帯番号</p></th>
+							<td class="bordernon">
+								<input id="kyaMTel1" class="inputText inputTextM wcolumn2" type="text"  title="携帯番号" /><span class="needM">(半角英数)</span>
+								<div id="kyaMTel1Error" class="errorS" style="dummy"><span id="kyaMTel1Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th>&nbsp;</th>
+							<td>
+
+                <div class="contentsBottomMessage">
+                <p>
+                <ul>
+                <li><p>※電話番号か携帯番号のどちらかを必ず入力してください。</p></li>
+                </ul>
+                </p>
+                </div>
+
+							</td>
+						</tr>
+						<tr>
+							<th><p>郵便番号</p></th>
+							<td>
+								<input id="kyaPostNo1" class="inputText inputTextM wcolumn1" type="text"  title="郵便番号" /><span class="needM">(※半角英数)</span>
+    						<div class="button"><a onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a></div>
+    						<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+								<div id="kyaPostNo1Error" class="errorS" style="dummy"><span id="kyaPostNo1Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>都道府県</p></th>
+							<td>
+								<select id="kyaAddCd" size="1"  title="都道府県" />
+								<div id="kyaAddCdError" class="errorS" style="dummy"><span id="kyaAddCdMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>市町村区</p></th>
+							<td>
+								<input id="kyaAddress1" class="inputText inputTextM wcolumn2" type="text"  title="市町村区" />
+								<div id="kyaAddress1Error" class="errorS" style="dummy"><span id="kyaAddress1Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>番地</p></th>
+							<td>
+								<input id="kyaAddress2" class="inputText inputTextM wcolumn2" type="text"  title="番地" />
+								<div id="kyaAddress2Error" class="errorS" style="dummy"><span id="kyaAddress2Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>マンション・ビル名</p></th>
+							<td>
+								<input id="kyaAddress3" class="inputText inputTextM wcolumn2" type="text"  title="マンション・ビル名" />
+								<div id="kyaAddress3Error" class="errorS" style="dummy"><span id="kyaAddress3Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>メルマガ受信</p></th>
+							<td>
+								<input type="checkbox" id="mgFlg"  title="メルマガ受信" />
+								<div id="mgFlgError" class="errorS" style="dummy"><span id="mgFlgMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>アンケート受信</p></th>
+							<td>
+								<input type="checkbox" id="enqFlg"  title="アンケート受信" />
+								<div id="enqFlgError" class="errorS" style="dummy"><span id="enqFlgMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>予約お知らせメール</p></th>
+							<td>
+								<select id="kyaReservationMailDays" size="1"  title="予約お知らせメール" />
+								<div id="kyaReservationMailDaysError" class="errorS" style="dummy"><span id="kyaReservationMailDaysMessage"/></div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+<!-- 				<div class="contentsBottomMessage mb28"> -->
+<!-- 					<p> -->
+<!-- 						<ul> -->
+<!-- 							<li><p>※「指名なし」のお客様で「年代」をご入力していただくと、お客様に合ったスタイリストのご提案が可能となります。</p></li> -->
+<!-- 						</ul> -->
+<!-- 					</p> -->
+<!-- 				</div> -->
+				<div class="btnContainerS2 clearfix">
+<input type="submit" id="doPrevious" style="display:none;"/><a class="btnWSL btnBack btnfleft" onclick="linkSubmit('doPrevious');">戻る</a>
+<input type="submit" id="doUpdate" style="display:none;"/><a class="btnWSL btnEdited fleft" onclick="linkSubmit('doUpdate');">変更</a>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+</form>
+</body>
+</html>

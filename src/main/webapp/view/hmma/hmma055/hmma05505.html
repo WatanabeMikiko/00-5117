@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メーリングリスト＞ログ一覧＞メール詳細＞メール作成</title>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+-->
+
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<!-- ページスクリプト -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma055/hmma055.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma055/hmma05505.js"></script>
+
+
+</head>
+
+<body>
+<form id="hmma05505Form" enctype="multipart/form-data">
+<h3>メーリングリスト＞ログ一覧＞メール詳細＞メール作成</h3>
+
+<input type="hidden" id="previousViewId"/>
+<!-- 画面遷移用 -->
+<input type="hidden" id="newWinPara"/>
+<input type="hidden" id="goToAddress"/>
+<input type="hidden" id="postingDate"/>
+<input type="hidden" id="subjectDisp"/>
+<input type="hidden" id="body"/>
+
+
+<input type="hidden" id="mailSenderAddPara"/>
+<input type="hidden" id="inReplyTo"/>
+<input type="hidden" id="mailListName"/>
+<input type="hidden" id="year"/>
+<input type="hidden" id="month"/>
+
+<input type="hidden" id="bodyTypePara"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td height="30" valign="top">
+			<span id="messages" class="stames"/>
+		</td>
+	</tr>
+</table>
+</div>
+<hr/>
+<input type="submit" id="doSendingMail" value="送信内容確認"/>
+<input type="button" id="cancel" onclick="cancelEvent();" value="キャンセル"/>
+	<li class="upload">
+	<label class="fileinput" for="realupload">Upload Image: </label>
+	<input type="file" id="attachFile" class="realupload" onchange="selectedAttachFile('doAddAttachFile'); " onkeypress="enterCancel(event||window.event);"/>
+	</li>
+<input type="submit" id="doAddAttachFile" style="display:none;"/>
+<div id="attachFileNameItems">
+	<input type="hidden" id="attachFileNameIndex-x"/>
+	<input type="submit" id="doAttachProc" style="display:none;"/>
+	<div class="attach">
+		<a id="attachProcLinks" onclick="dummy" class="mr3"><img src="../../../img/hmma/icon/clipfile.gif" class="mr2" /><span id="attachFileName" te:omittag="true"/></a>
+		<a id="doDelAttachLinks" onclick="dummy"><img src="../../../img/hmma/buttons/btn_delete_off.png" width="32" height="19" /></a><input type="submit" id="doDelAttach" value="削除する" style="display:none;"/>
+	</div>
+</div>
+
+<table border="1">
+	<tr>
+		<td>To:</td><td><span id="mailSenderAdd"></span></td>
+	</tr>
+	<tr>
+		<td>Cc:</td><td><input type="text" id="carbonCopyAdd"/><a id="addBcc" class="plusSection" onclick="changeDisplayStatus('bccInputRow,addBcc');">BCCを追加</a></td>
+	</tr>
+	<tr id="bccRow" style="dummy">
+		<td>Bcc:</td><td><input type="text" id="brankCarbonCopyAdd"/></td>
+	</tr>
+	<tr>
+		<td>件名</td>
+		<td><input type="text" id="sendSubject"/><br/><span id="subjectMessage"></span></td>
+	</tr>
+	<tr>
+		<td valign="top">内容</td>
+		<td>
+			<a id="bodyTxt" onclick="changeInputBox(1);" >テキスト形式</a>
+			<a id="bodyHtml" onclick="changeInputBox(2);" >HTML形式</a>
+			<br/>
+			<br/>
+			<div id="smdBodyTextDisp">
+				<textarea id="smdBodyText" rows="50" cols="150"></textarea>
+			</div>
+			<div id="smdBodyHtmlDisp">
+				<div class="ml15 pt10">
+	    		<textarea id="smdBodyHtml" class="inputText sendBodyForm"/><br/>
+	    	</div>
+				<div id="attachFileHtmlImgDisp-1" >
+					<div  class="tableBack pb15">
+						<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+						<div class="pl15">
+						<table>
+							<tr>
+								<td>
+									画像選択：
+								</td>
+								<td>
+									<input type="file" id="attachFileHtmlImg" onchange="selectedHtmlImgFileUpload();"/>
+									<input type="submit" id="doAddAttachFileHtmlImg" onclick="setRichText();" style="display:none;"/>
+								</td>
+							</tr>
+						</table>
+						<p>画像を本文、署名へドラックするとカーソル位置に画像が挿入されます。</p>
+						<span id="isattachFileHtmlImgFlg" te:omittag="true">
+							<a name="htmlImg"/><img id="attachFileHtmlImgUrl" src="dummy"/>
+						</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</td>
+	</tr>
+
+</table>
+
+
+<input type="submit" id="doSendingMail-x" value="送信内容確認"/>
+<input type="submit" id="cancel" onclick="cancelEvent();" value="キャンセル"/>
+
+<!-- 画面保持項目 -->
+<input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+
+<br/>
+<br/>
+<script language="javascript" type="text/javascript">
+	initTextArea();
+	if (document.getElementById("attachFileHtmlImgFlgOffsetTop").value == "true") {
+   	//location.href = "#htmlImg";
+	}
+
+</script>
+</form>
+
+</body>
+</html>

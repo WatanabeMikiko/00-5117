@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 来店動機グループのメンテナンス</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090E1.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090E1Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+
+<div id="subMenu">
+    <!-- サブ機能メニュー -->
+        <div id="subMenuCenter" class="pl15">
+            <table><tr>
+                <td colspan="1" class="off" rowspan="1">
+                    <a onclick="linkSubmit('doHmma09041');" shape="rect">来店動機一覧</a>
+                    <input type="submit" id="doHmma09041" style="display:none;"/>
+                </td>
+                <td colspan="1" class="stay" rowspan="1">
+                    <a onclick="linkSubmit('doHmma090E1');" shape="rect">来店動機グループ</a>
+                    <input type="submit" id="doHmma090E1" style="display:none;"/>
+                </td>
+            </tr></table>
+        </div>
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		来店動機グループを設定します。
+	</p>
+</div>
+
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />来店動機グループの新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>順序</p>
+					</th>
+					<td>
+						<input type="text" class="T_currency inputText" id="dspOrderForIns" title="順序" style="width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dspOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>来店動機グループ名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="raitenDokiGroupNmForIns" title="来店動機グループ名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="raitenDokiGroupNmForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_14c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく来店動機グループを追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/users.png" />来店動機グループ一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap" width="22">
+							<p>順序</p>
+						</td>
+						<td class="nowrap">
+							<p>来店動機グループ名</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>	削除</p>
+						</td>
+					</tr>
+
+					<span id="raitenItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap" width="22">
+				  			<input type="hidden" id="raitenIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="T_currency inputText" id="dspOrder" title="順序" onkeypress="enterCancel(event||window.event);" style="width:30px;"/><br/>
+					  		<span id="dspOrderMessage" class="valimes"/>
+					  	</td>
+					  	<td>
+					  		<input type="text" class="inputText" id="raitenDokiGroupNm" title="来店動機グループ名" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="raitenDokiGroupNmMessage" class="valimes"/>
+					  	</td>
+					  	<td width="60">
+					  		<a id="raitenDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+							</td>
+						</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">更新</a>
+	<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+</form>
+</body></html>

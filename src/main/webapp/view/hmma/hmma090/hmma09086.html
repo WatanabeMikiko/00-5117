@@ -1,0 +1,578 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > スタッフ休日設定</title>
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09086lightbox.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" src="../../../js/jquery/tablednd/jquery.tablednd.0.7.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09086.js"></script>
+
+<style type="text/css">
+<!--
+.sclTbl { /* スクロール対象のテーブル */
+    background-color: #fff; /* テーブルの背景色 borderの色になる */
+    border-collapse:separate; /* 枠線の表示の仕方 */
+    table-layout: fixed;
+}
+
+#outTbl { /* 全体の枠。ここにヘッダを格納 */
+    overflow: auto; /* スクロールバー*/
+    position: relative; /* 相対位置 */
+    background:#ffffff;
+    position: relative;
+    white-space: nowrap;
+    table-layout: fixed;
+}
+
+#inTbl {/* tbodyが入っている。ここがスクロール対象*/
+    overflow: auto; /* スクロールバー*/
+    height: auto; /* tbodyを表示する高さ */
+    table-layout: fixed;
+}
+
+.sclTbl thead tr {/* ヘッダ 見出し行,位置を #out_Div の左上端に移動 */
+    color:#333;
+    padding-left:0px;
+    padding-right:0px;
+    font-weight:bold;
+    border-bottom:1px solid #babbb3;
+    border-right:1px solid #babbb3;
+    background: #dfe0d8;
+}
+
+.sclTbl thead tr th{/* thead 'th'のスタイル */
+    font-size: 14px;
+    width: 170px;
+    height: 35px;
+    color:#333;
+    padding-left:0px;
+    padding-right:0px;
+    font-weight:bold;
+    border-bottom:1px solid #babbb3;
+    border-right:1px solid #ffffff;
+    background: #dfe0d8;
+    text-align: center;
+    vertical-align: middle;
+    table-layout: fixed;
+}
+
+.sclTbl thead tr td{/* thead 'td'のスタイル */
+    font-size: 12px;
+    width: 155px;
+    height: 35px;
+    color:#333;
+    padding-left:0px;
+    padding-right:0px;
+    font-weight:bold;
+    border-bottom:1px solid #babbb3;
+    border-right:1px solid #ffffff;
+    background: #dfe0d8;
+    text-align: center;
+    vertical-align: middle;
+    table-layout: fixed;
+}
+.sclTbl tbody tr {
+    left: 0px; /* 左からの位置 */
+    padding-left:0px;
+    padding-right:0px;
+    text-align: center;
+    vertical-align: middle;
+    border-right:1px solid #ffffff;
+    border-bottom:1px solid #ffffff;
+    table-layout: fixed;
+}
+.sclTbl tbody tr th{/* tbody 'th'のスタイル */
+    font-size: 14px;
+    width: 224px;
+    height: 90px;
+    padding-left:0px;
+    padding-right:0px;
+    text-align: center;
+    vertical-align: middle;
+    border-right:1px solid #ffffff;
+    border-bottom:1px solid #ffffff;
+    background: #dfe0d8;
+}
+.sclTbl tbody tr td{/* tbody 'td'のスタイル */
+    font-size: 12px;
+    width: 210px;
+    height: 90px;
+    text-align: center;
+    vertical-align: middle;
+    padding-left:0px;
+    padding-right:0px;
+    border-right:1px solid #dfe0d8;
+    border-bottom:1px solid #dfe0d8;
+}
+.sclTbl.yasumi tbody tr td{
+    font-size: 12px;
+    width: 148px;
+    height: 77px;
+    text-align: center;
+    vertical-align: middle;
+    background: #ff9292;
+    border-right:1px solid #e55353;
+    border-bottom:1px solid #e55353;
+    padding-left:0px;
+    padding-right:0px;
+}
+.sclTbl.kinmu tbody tr td{
+    font-size: 12px;
+    width: 148px;
+    height: 77px;
+    text-align: center;
+    vertical-align: middle;
+    padding-left:0px;
+    padding-right:0px;
+    background: #a6cffb;
+    border-right:1px solid #4c95e8;
+    border-bottom:1px solid #4c95e8;
+}
+
+/* 時間タイトル */
+.time_subject {
+    float: left;
+    margin-left:5px;
+}
+/* 時間期間 */
+.time_period {
+    text-align: right;
+}
+
+/* 時間期間 */
+.time_period p {
+    margin-right:5px;
+}
+
+-->
+</style>
+
+<script>
+<!--
+$(function() {
+
+	/*
+	 * 以下はTable上左のヘッダ部分を固定する為の処理。
+	 * 一般のjQueryライブラリの導入を検討し試してみたが、期待される動きを行うにはいろいろと制約があり困難が予想される結果となった。
+	 * ゆえに、自前で製作することとした。
+	 */
+
+	// 同じテーブルを複数複製して配置することで擬似的なヘッダ固定を実現する。
+	// その為の元テーブルのクローンをここで作成する。(ID重複は好ましくないのでここで除外。イベントも不要なので除外。)
+	var tblCloneBase = $("#sclTbl").clone().removeAttr("id");
+	tblCloneBase.find("[id]").removeAttr("id");
+	tblCloneBase.find("[onclick]").removeAttr("onclick").unbind("click");
+	tblCloneBase.find("[onmouseover]").removeAttr("onmouseover").unbind("mouseover");
+	tblCloneBase.find("[onmouseout]").removeAttr("onmouseout").unbind("mouseout");
+
+	// 左上のセルのサイズを保持。
+    var firstThSize = {
+		width : $("#sclTbl th:first").width(),
+		height : $("#sclTbl th:first").height()
+    }
+
+	// 元テーブルの位置を保持
+    var tableOffset = $("#sclTbl").offset();
+
+	// 元テーブルの原本サイズを保持
+    var inWidth = $("#inTbl").width();
+    var inHeight = $("#inTbl").height();
+
+	// 表示領域を計算
+	var width = $(window).width();
+	var height = $("#scrlDiv").height();
+
+	// 画面に縦スクロールが発生している場合は、はみ出した高さ分を表示領域から差し引く。
+    var bottomPx = $("#footer").offset().top + $("#footer").height();
+    var windowHeight = $(window).height();
+    if (bottomPx > windowHeight) {
+    	height -= (bottomPx - windowHeight);
+    }
+
+    // 元テーブル補正
+    $("#scrlDiv").css({
+    	"margin-top" : firstThSize.height + "px",
+    	"margin-left" : firstThSize.width + "px",
+    	width : width - firstThSize.width + "px",
+    	height : height - firstThSize.height + "px"
+    });
+    $("#scrlDiv").children().css({
+    	"margin-top" : "-" + firstThSize.height + "px",
+    	"margin-left" : "-" + firstThSize.width + "px",
+    });
+    $("#scrlDiv").scroll(function() {
+
+    	var topDiv = $("#topDiv");
+    	topDiv.css("margin-left", topDiv.attr("offset") - $(this).scrollLeft());
+
+    	var leftDiv = $("#leftDiv");
+    	leftDiv.css("margin-top", leftDiv.attr("offset") - $(this).scrollTop());
+    });
+
+    // 左上固定部分追加
+    var jq = $("<div><div></div></div>");
+    jq.css({
+    	width : firstThSize.width + "px",
+    	height : firstThSize.height + "px",
+    	overflow : "hidden",
+    	position : "absolute",
+    	top : tableOffset.top + "px",
+    	left : tableOffset.left + "px",
+    });
+    jq.children().css({
+    	width : inWidth + "px",
+    	height : inHeight + "px",
+    	"white-space" : "nowrap",
+    });
+    jq.children().append(tblCloneBase.clone());
+
+    $("body").append(jq);
+
+    // 左側固定部分追加
+    jq = $("<div><div></div></div>");
+    jq.css({
+    	width : firstThSize.width + "px",
+    	height : height - firstThSize.height + "px",
+    	overflow : "hidden",
+    	position : "absolute",
+    	top : tableOffset.top + firstThSize.height + "px",
+    	left : tableOffset.left + "px"
+    });
+    jq.children().attr({
+    	id : "leftDiv",
+    	offset : "-" + firstThSize.height,
+    }).css({
+    	width : inWidth + "px",
+    	height : inHeight + "px",
+    	"margin-top" : "-" + firstThSize.height + "px",
+    	"white-space" : "nowrap",
+    });
+    jq.children().append(tblCloneBase.clone());
+
+    $("body").append(jq);
+
+    // 上側固定部分追加
+    jq = $("<div><div></div></div>");
+    jq.css({
+    	width : width - firstThSize.width + "px",
+    	height : firstThSize.height + "px",
+    	overflow : "hidden",
+    	position : "absolute",
+    	top : tableOffset.top + "px",
+    	left : tableOffset.left + firstThSize.width + "px",
+    });
+    jq.children().attr({
+    	id : "topDiv",
+    	offset : "-" + firstThSize.width,
+    }).css({
+    	width : inWidth + "px",
+    	height : inHeight + "px",
+    	"margin-left" : "-" + firstThSize.width + "px",
+    	"white-space" : "nowrap",
+    });
+    jq.children().append(tblCloneBase.clone());
+
+    $("body").append(jq);
+
+});
+-->
+</script>
+</head>
+<body>
+<form id="hmma09086Form" onSubmit="return doubleSubmitChk()">
+    <div id="subMenu">
+        <div id="subMenuRight" class="subMenuLinks">
+            <a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+            <input type="submit" id="doHmma09000" style="display:none;"/>
+        </div><!-- subMenuRight -->
+    </div><!-- subMenu -->
+    <span id="isTenpo">
+    <h2>
+        <div class="h2border">&nbsp;</div>
+        <a onclick="linkSubmit('doHmma09083');" class="back">&nbsp;</a>
+
+        <img src="../../../img/hmma/icon/rowChange.png" class="mb2" />
+        <span id="ofName" te:omittag="true"/>のスタッフ休日設定
+        <input type="submit" id="doHmma09083" style="display:none;"/>
+
+
+    </h2>
+
+    <!-- 標準メッセージ -->
+    <div id="messageDisp" style="dummy">
+        <div class="warning">
+            <p><span id="messages" class="stames"/></p>
+        </div>
+    </div>
+    <div class="tableBack pt10 pb10 pl15 pr15">
+            <table>
+            <tr>
+            <td style="vertical-align:top"><span class="mr2 fleft mb4 ">カレンダーをクリックして休日、設定時間を設定して下さい。</span></td>
+            <td style="vertical-align:top"><a style="text-align:left;" onclick="linkSubmit('doHmma090B4');" class="btn btn_12c mr2 fleft mb10" ><img src="../../../img/hmma/icon/clock.png" />シフトパターン設定</a>
+            <input type="submit" id="doHmma090B4" style="display:none;"/></td>
+            <td>
+■シフトパターンのインポートに関する注意事項<br/>
+・日付指定で登録されている休日や出退勤時間はシフトパターンのインポートによる上書が可能です。<br/>
+　但し空欄にしたい場合はインポートでの上書きができませんので削除してください。<br/>
+・特定曜日で登録されている休日や出退勤時間はシフトパターンのインポートによる上書ができません。<br/>
+　いったん削除してからインポート処理を行ってください。</td>
+            </tr></table>
+    </div>
+    <div class="tableBack">
+        <h3 class="mb0">
+        <img src="../../../img/hmma/icon/holiday.png" class="mb3" />　シフト表
+            <span class="fright f12 light mr15">
+                <img src="../../../img/hmma/icon/print.gif" />
+                <a onclick="linkSubmit('doPdfPrint');">PDF出力</a>
+                <input type="submit" id="doPdfPrint" style="display:none;"/>
+            </span>
+            <span class="fright f12 light mr15">
+                <img src="../../../img/hmma/icon/export_book.png" />
+                <a onclick="linkSubmit('doHmma090C8'); submitcount=0;">シフト表のエクスポート</a>
+                <input type="submit" id="doHmma090C8" style="display:none;"/>
+            </span>
+
+            <span class="fright f12 light mr15">
+                <img src="../../../img/hmma/icon/import_book.png" />
+                <a onclick="linkSubmit('doHmma090C4'); submitcount=0;">シフトパターンのインポート</a>
+                <input type="submit" id="doHmma090C4" style="display:none;"/>
+            </span>
+        </h3>
+				<p style="padding:5px;" class="fright">※PDF出力で表示されるPDFファイルにはシフトパターンで登録されたシフトのみ反映します。</p>
+    </div>
+
+    <a name="top"/>
+    <!-- 年月コンボボックス -->
+        <div class="tableBackBottom pl15 pr15 pt10 pb10">
+            <table>
+                <tr>
+                    <td>
+                        <select id="year" onChange="changeYearMonth();"></select>
+                    </td>
+                    <td>年　</td>
+                    <td>
+                        <select id="month" onChange="changeYearMonth();"></select>
+                    </td>
+                    <td>月　</td>
+                    <div id="isPrevMonth">
+                        <td style="padding-left:10px">
+                            <a name="top" onClick="prevMonth();">
+                                <img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; margin-top:4px; _margin-bottom:4px;" />前へ
+                            </a>
+                        </td>
+                    </div>
+                    <div id="isNextMonth">
+                        <td style="padding-left:10px">
+                            <a name="top" onclick="nextMonth();">
+                                    次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; margin-top:4px; _margin-bottom:4px;" />
+                            </a>&nbsp;
+                        </td>
+                    </div>
+
+                    <input type="submit" id="doChangeYearMonth" style="display:none;"></input>
+                    <input type="hidden" id="beforeYear" ></input>
+                    <input type="hidden" id="beforeMonth" ></input>
+                </tr>
+            </table>
+        </div>
+        <!-- スクロールテーブル -->
+        <div id="scrlDiv" style="width:800px; overflow: auto;">
+        <div id="outTbl"  style="dummy">
+            <div id="inTbl" style="dummy">
+                <table id="sclTbl" class="sclTbl" style="dummy">
+                    <thead>
+                        <tr>
+                            <div id="shiftTableHeadItems">
+                                <th>
+                                    <span id="headMonthName"></span>
+                                </th>
+                                <div id="headDayNameItems">
+                                    <td><span id="headDayName"></span>
+                                    </td>
+                                </div>
+                            </div>
+                        </tr>
+                    </thead>
+                    <tbody id="shiftTableRowItems">
+                        <tr id="shiftTableRow" class="dummy">
+                            <div id="daySetItems">
+                                <th>
+                                    <span id="staffName">
+                                    </span>
+                                </th>
+                                <div id ="staffCellItems">
+                                    <span id="isNonDataEnable" te:omittag="true">
+                                    <td id="nonData" style="font:12px;background: #ffffff;" onmouseover="this.style.backgroundColor='#8bc2fd'" onmouseout="this.style.backgroundColor='#ffffff'" onClick="dummy">
+                                        <input type="hidden" id="day"></input>
+                                        <span id="staffId" style="display:none;"></span>
+                                    </td>
+                                    </span>
+                                    <span id="isNonDataDisable" te:omittag="true">
+                                    <td style="font:12px;background: #ffffff;">
+                                    </td>
+                                    </span>
+                                    <span id="isHolidayEnable" te:omittag="true">
+                                    <td id="holiday" style="font:12px;background: #ff9292;" onmouseover="this.style.backgroundColor='#ff8080'" onmouseout="this.style.backgroundColor='#ff9292'" onClick="dummy">
+                                    休み<input type="hidden" id="day"></input><span id="staffId" style="display:none;"></span>
+                                    </td>
+                                    </span>
+                                    <span id="isHolidayDisable" te:omittag="true">
+                                    <td style="font:12px;background: #ff9292;">
+                                    休み
+                                    </td>
+                                    </span>
+                                    <span id="isWorkEnable" te:omittag="true">
+                                    <td id="work" style="font:12px;background: #a6cffb; padding:10px;" onmouseover="dummy" onmouseout="dummy" onClick="dummy">
+                                        <span id="shiftPatternNm" style="padding-bottom:5px; font-weight:bold;" te:omittag="true"></span><br/>
+                                        <span class="time_subject">
+                                            <p>出勤時間</p>
+                                        </span>
+                                        <span class="time_period">
+                                            <p><span id="workStartTime1"></span>～<span id="workEndTime1"></span></p>
+                                            <input type="hidden" id="day"></input>
+                                            <span id="staffId" style="display:none;"></span>
+                                        </span>
+                                        <!-- 勤怠管理有効時 -->
+                                        <span id="isHaUserAttendanceEnable" te:omittag="true">
+                                            <!-- 休憩時間 -->
+                                            <div id="isRestEnable">
+                                                <span class="time_subject">
+                                                    <p>休憩時間</p>
+                                                </span>
+                                                <span class="time_period">
+                                                    <p><span id="restStartTime"></span>～<span id="restEndTime"></span></p>
+                                                </span>
+                                            </div>
+                                            <!-- 折衝・その他時間 -->
+                                            <div id="isOtherEnable">
+                                                <span class="time_subject">
+                                                    <p>折衝・その他</p>
+                                                </span>
+                                                <span class="time_period">
+                                                    <p><span id="otherStartTime"></span>～<span id="otherEndTime"></span></p>
+                                                </span>
+                                            </div>
+                                        </span>
+                                        <!-- 予約不可1 -->
+                                        <div id="isReservation11">
+                                            <span class="time_subject">
+                                                <p>予約不可</p>
+                                            </span>
+                                            <span class="time_period">
+                                                <p><span id="reserveImpossibleStartTime11"></span>～<span id="reserveImpossibleEndTime11"></span></p>
+                                            </span>
+                                        </div>
+
+                                        <!-- 予約不可2 -->
+                                        <div id="isReservation12">
+                                            <span class="time_subject">
+                                                <p>予約不可</p>
+                                            </span>
+                                            <span class="time_period">
+                                                <p><span id="reserveImpossibleStartTime12"></span>～<span id="reserveImpossibleEndTime12"></span></p>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    </span>
+
+                                    <!-- 過去営業日 -->
+                                    <span id="isWorkDisable" te:omittag="true">
+                                    <td id="pastWork" style="padding:10px; font:12px;background: #a6cffb;">
+                                        <span id="shiftPatternNm" style="padding-bottom:5px; font-weight:bold;" te:omittag="true"></span>
+                                        <!-- 出勤時間 -->
+                                        <span class="time_subject">
+                                            <p>出勤時間</p>
+                                        </span>
+                                        <span class="time_period">
+                                            <p><span id="workStartTime2"></span>～<span id="workEndTime2"></span></p>
+                                        </span>
+
+                                        <!-- 勤怠管理有効時 -->
+                                        <span id="isHaUserAttendanceEnable" te:omittag="true">
+                                            <!-- 休憩時間 -->
+                                            <div id="isRestEnable">
+                                                <span class="time_subject">
+                                                    <p>休憩時間</p>
+                                                </span>
+                                                <span class="time_period">
+                                                    <p><span id="restStartTimePest"></span>～<span id="restEndTimePest"></span></p>
+                                                </span>
+                                            </div>
+                                            <!-- 折衝・その他時間 -->
+                                            <div id="isOtherEnable">
+                                                <span class="time_subject">
+                                                    <p>折衝・その他</p>
+                                                </span>
+                                                <span class="time_period">
+                                                    <p><span id="otherStartTimePest"></span>～<span id="otherEndTimePest"></span></p>
+                                                </span>
+                                            </div>
+                                        </span>
+
+                                        <!-- 予約不可1 -->
+                                        <div id="isReservation21">
+                                            <span class="time_subject">
+                                                <p>予約不可</p>
+                                            </span>
+                                            <span class="time_period">
+                                                <p><span id="reserveImpossibleStartTime21"></span>～<span id="reserveImpossibleEndTime21"></span></p>
+                                            </span>
+                                        </div>
+                                        <!-- 予約不可2 -->
+                                        <div id="isReservation22">
+                                            <span class="time_subject">
+                                                <p>予約不可</p>
+                                            </span>
+                                            <span class="time_period">
+                                                <p><span id="reserveImpossibleStartTime22"></span>～<span id="reserveImpossibleEndTime22"></span></p>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    </span>
+                                    <td id="isTeikyubi" style="font:12px;background: #ffd0d0;border-right:0px;"><span id="teikyuTenkyuLbl"></span></td>
+                                    <td id="isTenkyubi" style="font:12px;background: #ffd0d0;border-right:0px;"><span id="teikyuTenkyuLbl"></span></td>
+                                </div>
+                            </div>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div>
+        <input type="hidden" id="targetRowIdx"/>
+        <input type="hidden" id="targetColIdx"/>
+        <input type="hidden" id="targetDay"/>
+        <input type="hidden" id="targetStaffId"/>
+        <div class="tableBack pt10 pl15 pr15 pb10">
+            <a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+        </div>
+        <input type="submit" id="doSetClickCell" style="display:none;"/>
+</span>
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+</form>
+<script type="text/javascript">
+<!--
+    window.onload = function() {
+        printEnqPDF();
+    }
+-->
+</script>
+<te:include id="shiftTableAddModal" te:src="/layout/hmma/modal/shiftTableAddModal.html" />
+<te:include id="shiftTableDelModal" te:src="/layout/hmma/modal/shiftTableDelModal.html" />
+
+</body></html>

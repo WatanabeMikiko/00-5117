@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－商品別売上－会計別</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body id="blankWindow">
+<form id="hmma02152Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る共通対応項目 -->
+	<!-- 基準日(start) -->
+	<input type="hidden" id="kijyunDateStart" />
+	<!-- 基準日(end) -->
+	<input type="hidden" id="kijyunDateEnd" />
+	<!-- 時間帯 -->
+	<input type="hidden" id="timely" />
+	<!-- 選択中商品名 -->
+	<input type="hidden" id="selectGoodsName" />
+	<!-- 選択中商品ＩＤ -->
+	<input type="hidden" id="selectGoodsId" />
+	<!-- 販売数(小計) -->
+	<input type="hidden" id="sumSadAmount" />
+	<!-- 購入金額(小計) -->
+	<input type="hidden" id="sumSalTotal" />
+	<!-- 戻り先３ -->
+	<input type="hidden" id="windowRetPage3Save" />
+	<!-- 一覧絞込みキー（商品グループ） -->
+	<input type="hidden" id="schGoodsGroup" />
+	<!-- 曜日表示順 -->
+	<input type="hidden" id="week" />
+	<!-- 曜日コード（曜日帯） -->
+	<input type="hidden" id="weekCd" />
+	<!-- 曜日テキスト（曜日帯） -->
+	<input type="hidden" id="weekText" />
+<!-- /戻る共通対応項目 -->
+<!-- 戻る対応戻り先２ -->
+<input type="hidden" id="windowRetPage2Save" />
+<!-- 戻る対応戻り先 -->
+<input type="hidden" id="windowRetPageSave" />
+<!-- 戻る対応選択日 -->
+<input type="hidden" id="upSalesDate" />
+<!-- 戻る対応ページ遷移 -->
+<input type="hidden" id="pageNum02152"/>
+<input type="hidden" id="pageLimit02152"/>
+<input type="hidden" id="pageLimit02152ItemsSave"/>
+<!-- /戻る対応ページ遷移 -->
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 税抜フラグ引継ぎ用 -->
+<input type="hidden" id="dispZeinuki"/>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<!-- 一覧表示条件 -->
+<div class="blankWindowSubTitle">
+【<span id="selectGoodsName-1" te:omittag="true"/>】<span id="groupName" te:omittag="true"/>
+<span id="isNotDispZeinuki-1" te:omittag="true">税込で表示</span>
+<span id="isDispZeinuki-2" te:omittag="true">税抜で表示</span>
+
+<!--<a href="#" id="doHmma02144"  onclick="callHmma02144()">グラフを見る</a>-->
+</div>
+
+<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+	<div class="fleft">
+		<span id="openDate-1" te:omittag="true"/>（<span id="selectWeekText" te:omittag="true"/>）
+		<select id="timely-1" onchange="changeCondition('hmma02152Form');"><option value="0"></option></select>の会計別一覧
+	</div>
+</h3>
+
+<div class="tableBack clear">
+
+	<table width="100%" class="maillist">
+
+		<tr class="maillist_title">
+			<td class="nowrap" width="60">
+				<p>会計時間</p>
+			</td>
+
+			<td>
+				<p>会員番号</p>
+			</td>
+
+			<td>
+				<p>顧客名</p>
+			</td>
+
+			<td>
+				<p>販売数</p>
+			</td>
+
+			<td>
+				<p>担当</p>
+			</td>
+
+			<td>
+				<p>内訳</p>
+			</td>
+
+			<td>
+				<p>売上高</p>
+			</td>
+		</tr>
+
+		<!-- 繰り返し-->
+		<tbody>
+			<span id="saleTimeItems">
+				<tr id="saleTimerow" class="dummy">
+					<th width="20%" style="text-align: center;"><span id="salSalesDate" te:omittag="true"></span></th><!-- 会計時間 -->
+					<td width="10%" style="text-align: center;"><a href="#" id="salKaiinNoLink" onclick="dummy"><span id="publicKaiinNo" te:omittag="true"/></a></td><!-- 会員番号 -->
+				  	<td width="20%" style="text-align: center;"><!-- 顧客名 -->
+				  		<span id="isSalKaiinFlg"><span id="kyaNameTp" title="dummy"><span id="selCutKyaNameDsp" te:omittag="true"/></span></span>
+				  		<span id="isNotSalKaiinFlg"><span id="salConsumerKbnDsp" te:omittag="true"/></span>
+				  	</td>
+					<td width="10%" style="text-align: right;"><span id="sadAmountSum" te:omittag="true"/></td><!-- 販売数 -->
+					<td width="20%" style="text-align: center;"><span id="huNameTp" title="dummy"><span id="selCutHaUserNameDsp" te:omittag="true"/></span></td><!-- 担当 -->
+			  		<td width="10%" style="text-align: center;"><a href="#" id="doHmma02141" onclick="dummy"><img src="../../../img/hmma/icon/blankWindow.png" />詳細を見る</a></td><!-- 内訳 -->
+			  		<td width="10%" style="text-align: right;"><p><span id="salTotalSum" te:omittag="true"/>円</p></td><!-- 売上高 -->
+				</tr>
+			</span>
+		</tbody>
+	</table>
+
+</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+
+</form>
+</body></html>

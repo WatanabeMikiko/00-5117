@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 契約書条項設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090G1.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090G6.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090G6Form" onSubmit="return doubleSubmitChk()">
+
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：全店</span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+	<!-- サブ機能メニュー -->
+	<div id="subMenuCenter" class="pl15">
+		<ul class="groupTabContainer">
+			<li class="stay">
+				<a onclick="linkSubmit('doHmma090G6');">契約書条項設定</a>
+				<input type="submit" id="doHmma090G6" style="display:none;"/>
+			</li>
+		</ul>
+	</div><!-- subMenuCenter -->
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		電子カルテで使用する契約書条項を設定します。
+	</p>
+</div>
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>
+			契約書条項を、「出力する」・「出力しない」を設定します。
+		</p>
+		<p>
+			※「出力しない」に設定した場合は、契約書に設定した条項は出力しません。
+		</p>
+	</div>
+
+
+<table width="100%">
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />項目の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="20%">
+						<p>店舗<span class="hissu"></span></p>
+					</th>
+					<td class="nowrap" width="80%">
+						<p><span id="ofNameForDsp" te:omittag="true"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="20%">
+						<p>契約書タイトル<span class="hissu"></span></p>
+					</th>
+					<td class="nowrap" width="80%">
+						<p><span id="titleNameForDsp" te:omittag="true"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="20%">
+						<p>条項順序<span class="hissu">(※)</span></p>
+					</th>
+					<td class="nowrap" width="80%">
+						<input type="text" class="inputText" id="dispOrderForIns" title="条項順序" style="ime-mode: disabled; width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dispOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="20%">
+						<p>条項項番<span class="hissu">(※)</span></p>
+					</th>
+					<td class="nowrap" width="80%">
+						<input type="text" class="inputText" id="detailsCategoryDspNoForIns" title="条項項番" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="detailsCategoryDspNoForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="20%">
+						<p>条項内容<span class="hissu">(※)</span></p>
+					</th>
+					<td class="nowrap" width="80%">
+						<textarea id="detailsNameForIns" class="inputText" title="条項内容"  style="ime-mode:active;font-family:ＭＳ ゴシック;" rows="5" cols="170"/><br/>
+						<p><span id="detailsNameForInsMessage" class="valimes"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="20%">
+						<p>条項出力<span class="hissu">(※)</span></p>
+					</th>
+					<td class="nowrap" width="80%">
+							&nbsp;&nbsp;<input type="radio" name="kobetuDetailsDspKbnForIns" value="true" checked="checked" />出力する&nbsp;／
+							&nbsp;&nbsp;<input type="radio" name="kobetuDetailsDspKbnForIns" value="false" />出力しない
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_15c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく項目を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+
+
+	<tr>
+		<td>
+
+		<div class="tableBackBottom">
+			<h3 class="mb0">条項変更</h3>
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+				<!--
+					<td class="nowrap" colspan="2" >
+						<p>店舗名</p>
+					</td>
+					<td class="nowrap">
+						<p>契約書タイトル名</p>
+					</td>
+				 -->
+					<td class="nowrap">
+						<p>条項順序</p>
+					</td>
+					<td class="nowrap">
+						<p>条項項番</p>
+					</td>
+					<td class="nowrap">
+						<p>条項内容</p>
+					</td>
+					<td class="nowrap">
+						<p>条項出力</p>
+					</td>
+					<td class="nowrap">
+						<p>条項削除</p>
+					</td>
+				</tr>
+				<span id="beautyContractDetailsDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap" width="5%">
+				  			<input type="hidden" id="beautyContractdetailsDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="detailsDspOrder" title="条項順序" onkeypress="enterCancel(event||window.event);" style="width:30px; ime-mode: disabled;"/><br/>
+					  		<span id="detailsDspOrderMessage" class="valimes"/>
+					  	</td>
+					  	<td class="nowrap" width="10%">
+					  		<input type="text" class="inputText" id="detailsCategoryDspNo" title="条項項番" onkeypress="enterCancel(event||window.event);" /><br/>
+					  		<span id="detailsCategoryDspNoMessage" class="valimes"/>
+					  	</td>
+					  	<td class="nowrap" width="65%">
+							<textarea id="detailsCategoryName" class="inputText"  title="条項内容"  style="ime-mode:active;font-family:ＭＳ ゴシック;" rows="5" cols="170"/><br/>
+							<p><span id="detailsCategoryNameMessage" class="valimes"/></p>
+						</td>
+						<td class="nowrap" style="padding-left:0;" width="10%" >
+							<span id="detailsNameUseKbn">
+								&nbsp;&nbsp;<input type="radio" name="detailsNameUseKbn" value="true"/>&nbsp;出力する&nbsp;／
+								&nbsp;&nbsp;<input type="radio" name="detailsNameUseKbn" value="false"/>&nbsp;出力しない
+							</span>
+						</td>
+					  	<td class="nowrap" width="10%">
+					  		<a id="detailsTypeDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+						</td>
+					</tr>
+				</span>
+			</table>
+		</div>
+		</td>
+	</tr>
+</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="centerAuto btn btn_5c"  onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma090G5');">契約タイトル設定戻る</a>
+		 <input type="submit" id="doHmma090G5" style="display:none;"/>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+</form>
+</body></html>

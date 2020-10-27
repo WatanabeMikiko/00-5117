@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<title>LiveMembers－カテゴリ作成</title>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M11.css?var=201703" type="text/css" />
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+
+<script type="text/javascript">
+$(function() {
+    $( '#jquery-ui-sortable' ) . sortable({
+        opacity: 0.8,
+        placeholder: 'ui-state-highlight',
+        axis: "y"
+    });
+});
+</script>
+
+<script type="text/javascript">
+<!--
+function sortLinkSubmit(btn){
+
+	$('#sortindex').val($('#jquery-ui-sortable').sortable('toArray', { attribute: 'sortindex' }));
+	linkSubmit(btn);
+}
+-->
+</script>
+
+
+
+</head>
+<body>
+
+<form id="hmma090M11Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+				</li>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istextBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doBack');" shape="rect">&nbsp;</a><img src="../../../img/hmma/icon/rowChange.png"/>カテゴリ作成</h2>
+
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="allMessages" class="stames"/>
+	</div>
+</div>
+
+<h3><img src="../../../img/hmma/icon/plus2.gif"/>カテゴリ新規追加</h3>
+
+
+<div class="pl15 pr15 pt10 pb15 tableBackBottom">
+
+	<table class="normalTable">
+		<tr>
+			<th style="width:100px;">カテゴリ名</th>
+			<td><input type="text" id="addRocCategoryName" class="inputText" style="width:200px;" title="カテゴリ名"/></td>
+		</tr>
+	</table>
+	<div class="pt10">
+		<a class="btn btn_10c centerAuto" onclick="sortLinkSubmit('doAdd');"><img src="../../../img/hmma/icon/plus2.gif"/>カテゴリ追加</a>
+	 	<input type="submit" id="doAdd" style="display:none;"/>
+	</div>
+</div>
+
+<h3 style="margin-bottom:0px;">カテゴリ一覧</h3>
+<table width="100%" class="maillist">
+	<tr class="maillist_title">
+		<td style="width:31px;">順序</td>
+		<td>カテゴリ名</td>
+	</tr>
+</table>
+<div class="sortablebox tableBack">
+	<ul id="jquery-ui-sortable">
+
+		<span id="categoryMstItems">
+
+
+			<span id="isNotNullRocCategoryKbn" te:omittag="true">
+    		<li id="sortableli" sortindex="dummy" class="clfx"><span class="sorticon"></span><p class="categoryname"><span id="rocCategoryName-1" te:omittag="true"/></p></li>
+				<input type="hidden" id="rocCategoryName" />
+			</span>
+
+			<span id="isNullRocCategoryKbn" te:omittag="true">
+    		<li id="sortableli" sortindex="dummy" class="clfx"><span class="sorticon"></span><input type="text" id="rocCategoryName" class="inputText categoryname"/>
+    			<a id="doDelLink" class="delete" onclick="dummy"></a>
+					<input type="submit" id="doDel" style="display:none;"/>
+    		</li>
+			</span>
+
+			<input type="hidden" id="companyCd" />
+			<input type="hidden" id="reservationOshiraseCategoryCd" />
+			<input type="hidden" id="rocOrder" />
+			<input type="hidden" id="rocCategoryKbn" />
+
+		</span>
+
+	</ul>
+</div>
+
+<div class="tableBack pt15 pb15">
+	<a class="btn btn_10c centerAuto" onclick="sortLinkSubmit('doSave');">保存</a>
+	 <input type="submit" id="doSave" style="display:none;" onclick="return saveConfirm();"/>
+</div>
+
+
+<input type="hidden" id="sortindex" />
+
+
+<div align="left" class="tableBack pl15 pt10 pb10">
+	<a class="backSamePage" shape="rect" onclick="linkSubmit('doBack');">戻る</a>
+	 <input type="submit" id="doBack" style="display:none;"/>
+</div>
+
+
+<input type="hidden" id="roTitle-30"/>
+<input type="hidden" id="roText-30"/>
+<input type="hidden" id="roKoukaiKbn-30"/>
+<input type="hidden" id="releaseday-30"/>
+<input type="hidden" id="releaseday_h-30"/>
+<input type="hidden" id="releaseday_m-30"/>
+<input type="hidden" id="koukaiOfficeCdSave-30"/>
+<input type="hidden" id="roToukouOfficeCd-30"/>
+<input type="hidden" id="roToukouUserId-30"/>
+<input type="hidden" id="categoryCdSave-30"/>
+<input type="hidden" id="roEyeCatchingImgUrl-30"/>
+<input type="hidden" id="htmlImageFileItemsSave-30"/>
+<input type="hidden" id="TinyMCE-30"/>
+<input type="hidden" id="tempDir-30"/>
+
+<input type="hidden" id="koukaiOfficeNameItemsSave-30"/>
+<input type="hidden" id="kokyakuCnt-30"/>
+<input type="hidden" id="roToukouOfficeName-30"/>
+<input type="hidden" id="roToukouUserName-30"/>
+<input type="hidden" id="roToukouUserSex-30"/>
+<input type="hidden" id="categoryNameItemsSave-30"/>
+
+<input type="hidden" id="categorySourcePage-30"/>
+
+<input type="hidden" id="reservationOshiraseId-30"/>
+<input type="hidden" id="opeKbn-30"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+</form>
+</body>
+</html>

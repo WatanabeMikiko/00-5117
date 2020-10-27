@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma01102title">POPレイアウト作成</title>
+<link rel="stylesheet" type="text/css" href="main.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/pop.css" />
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma011/hmma011.js"></script>
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/event/event-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop-min.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<link rel="stylesheet" type="text/css" href="../../../js/yui/slider/assets/skins/sam/slider.css" />
+<link rel="stylesheet" type="text/css" href="../../../js/yui/slider/assets/skins/sam/slider-skin.css" />
+<script type="text/javascript" src="../../../js/yui/slider/slider-min.js"></script>
+
+
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo.js" ></script>
+<!--<script type="text/javascript" src="../../../js/yui/event/event.js" ></script>-->
+<script type="text/javascript" src="../../../js/yui/dom/dom.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop-debug.js"></script>
+<script type="text/javascript" src="../../../js/hmma/hmma011/DDResize.js" ></script>
+
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<!-- jquery js -->
+
+<script LANGUAGE="javascript">
+<!--
+	window.onload = function() {
+    	initTextArea();
+			initPosition();
+    	printPOPPDF();
+    	initView();
+    	addImages();
+    	if (document.getElementById('editFlg').value == "true") {
+    		if (document.getElementById('pdfPrintFlg').value == "false") {
+    			if (document.getElementById('imgUpFlg').value == "false") {
+						//location.href = "#txtArea";
+					}
+				}
+			}
+	};
+
+ -->
+</script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma01102Form" enctype="multipart/form-data">
+	<script type="text/javascript"><!--
+		$(document).ready(function(){
+			initPosition();
+			initView();
+			setImagesPos();
+		});
+	// -->
+	</script>
+
+
+
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+   					<a id="doHmma01100-999Link" onclick="linkSubmit('doHmma01100-999');" style="cursor:pointer;">POP作成</a>
+						<input type="submit" id="doHmma01100-999" value="POP作成" class="submenu_sel" style="display:none;" />
+					</td>
+					<td class="off">
+    				<a id="doHmma01200-999Link" onclick="linkSubmit('doHmma01200-999');" style="cursor:pointer;">業者検索</a>
+						<input type="submit" id="doHmma01200-999" value="業者検索" class="submenu_nonsel" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<!-- ■■■■■■■■■■■ここからDTPメーカー■■■■■■■■■■ -->
+	<div class="tableBackBottom pt5 pb5 pl10 pr10">
+		<table width="100%">
+			<tr>
+				<td align="left">
+					<a id="doSaveLink" class="btn btn_3c fleft mr2" onClick="return popSaveConfirm('doSave');"><img src="../../../img/hmma/icon/save.gif" />保存</a>
+					<input type="submit" id="doSave" value="保存" class="btn" onclick="setImagePos(false);setTxtComment();" style="display:none;" />
+
+					<span id="isNotAddNewFlg-2" te:omittag="true">
+						<a id="doDeleteLink" class="btn btn_3c fleft mr2" onClick="linkSubmit('doDelete');"><img src="../../../img/hmma/form/recycle.png" /></a>
+						<input type="submit" id="doDelete" value="削除" class="btn" onclick="setImagePos(false);setTxtComment();return popDeleteConfirm();" style="display:none;" />
+					</span>
+
+					<a id="doPdfPrintLink" class="btn btn_7c fleft ie6hackFloat" onClick="setPrintValue();"><img src="../../../img/hmma/icon/pdf.gif" />PDFの出力</a>
+					<input type="submit" id="doPdfPrint" value="PDFの出力" class="btn" style="display:none;" />
+				</td>
+				<td align="right">
+					<a class="mr10" onClick="linkSubmit('doHmma01101-999')">デザインを選び直す</a>
+					<a class="mr10" onClick="linkSubmit('doHmma01100-999')">メニューへ</a>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack pt5 pb5 pl10 pr10 clearfix" style="height:180px;">
+		<div class="centerAuto" style="width:980px;">
+			<div style="position:relative;">
+				<div style="position:absolute; top:5px; left:220px;">
+					フォント：<select id="putFont" style="font-size:12px; width:160px; height:20px; line-height:20px; padding:0;" />
+				</div>
+			<table class="mb5">
+				<tr>
+					<td align="left" class="pr10">
+						<a name="txtArea" />
+						<textarea name="popUserComment" id="popUserComment" class="inputText" style="height:84px;"></textarea>
+					</td>
+				</tr>
+			</table>
+			</div>
+
+			<div style="width:950px;">
+				<a id="doCreateTxtImgHLink" class="btn btn_13c fright mr2" onClick="actAddHZ()">
+					<img src="../../../img/hmma/icon/text-h.gif" alt="" /><span id="btnAddImgTextH"></span>
+				</a>
+
+				<a id="doCreateTxtImgVLink" class="btn btn_13c fright mr2 ie6hackFloat" onClick="actAddVL()">
+					<img src="../../../img/hmma/icon/text-v.gif" alt="" /><span id="btnAddImgTextV"></span>
+				</a>
+				<input type="submit" id="doCreateTxtImgH" value="横書きテキスト新規追加" class="btn" onclick="setImagePos(false);setTxtComment();initTextArea();" style="display:none;" />
+				<input type="submit" id="doEditTxtImgH" value="横書きテキスト更新" class="btn" disabled="dummy" onclick="setTrash();setImagePos(false);setTxtComment();initTextArea();" style="display:none;" />
+				<input type="submit" id="doCreateTxtImgV" value="縦書きテキスト新規追加" class="btn" onclick="setImagePos(false);setTxtComment();initTextArea();" style="display:none;" />
+				<input type="submit" id="doEditTxtImgV" value="縦書きテキスト更新" class="btn" disabled="dummy" onclick="setTrash();setImagePos(false);setTxtComment();initTextArea();" style="display:none;" />
+			</div>
+		</div>
+	</div>
+
+
+
+	<div class="tableBack pt5 pb5 pl10 pr10 clearfix">
+		<div class="centerAuto" style="width:980px;">
+			<table style="width:950px;">
+				<tr>
+					<td>
+						<table>
+						<tr>
+							<td>
+								<img src="../../../img/hmma/icon/pic.gif" class="vmiddle mr2" alt="" />画像を配置:
+							</td>
+							<td class="pt3 pb3 pl4 pr3" style="background:#d2d3ca;">
+								<input type="file" id="uploadedFile" class="inputText" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event);"/>
+								 伸縮率:<input id="expandRate" title="伸縮率" type="text" class="inputText" style="width:30px;" />%
+							</td>
+							<td class="pt3 pb3 pl4 pr3 vmiddle" style="background:#c6c7c0;">
+								<a id="doImageUpLoadLink" onClick="linkSubmit('doImageUpLoad');"><img src="../../../img/hmma/buttons/btn_addimg.gif" alt="" /></a>
+
+								<input type="submit" id="doImageUpLoad" value="画像を追加" class="btn" onclick="setImagePos(false);setTxtComment();" style="display:none;" />
+								<input type="submit" id="doEditImage" value="画像を編集" style="display:none" />
+								<input type="submit" id="doRemakeImage" value="画像のサイズ変更" style="display:none" onclick="setTrashDiv();setImagePos(false);setTxtComment();" />
+							</td>
+						</tr>
+						</table>
+					</td>
+					<td align="right">
+						<table>
+							<tr>
+								<td>
+									<img src="../../../img/hmma/border/vBorder.gif" style="height:26px; width:2px;" class="mr10" />
+								</td>
+								<td>
+									<img src="../../../img/hmma/icon/movefront.gif" /><a id="moveForeLink" class="noDecoration" onClick="linkSubmit('moveFore');">最前面に移動</a>　
+									<img src="../../../img/hmma/icon/moveback.gif" /><a id="moveBackLink" class="noDecoration" onClick="linkSubmit('moveBack')">最背面に移動</a>
+									<input type="button" id="moveFore" value="最前面に移動" class="btn" onclick="setMoveFore();" style="display:none;"/>
+		    					<input type="button" id="moveBack" value="最背面に移動" class="btn" onclick="setMoveBack();" style="display:none;"/>
+								</td>
+								<td class="pl10">
+									<img src="../../../img/hmma/border/vBorder.gif" style="height:26px; width:2px;" />
+								</td>
+								<td class="pl10">
+									<img src="../../../img/hmma/icon/search.gif" class="vmiddle" />プレビュー倍率:
+								  <select id="viewRatio" onchange="chViewRatio('hmma01102Form','true');">
+		            	</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="tableBack" style="background:#c0c0c0; width:100%;">
+		<div class="centerAuto">
+			<div style="position:relative;">
+				<div style="position:absolute; top:10px; right:15px; z-index:9999;">
+					<div id="trashArea" class="trash"><span>ごみ箱</span></div>
+				</div>
+
+				<div class="centerAlign pt15 pb15">
+					<img id="imageUrl" src="dummy" class="ground" style="z-index:1"/>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="result">
+	</div>
+	<div id="panelDiv">
+	</div>
+
+
+
+	<div class="tableBack pl15 pt10 pb10 pr15">
+	<p class=" fzGray f10">
+	・商標権などの権利を取得するロゴに対しては使用をご遠慮ください。<br />
+	・このフォントの使用によるトラブル、不利益には一切の責任を負いません。
+	</p>
+	</div>
+
+	<div class="tableBack pl15 pt10 pb10 pr15">
+		<a class="backSamePage" onClick="linkSubmit('doHmma01101-999')">デザインを選び直す</a>
+		<a class="backSamePage" onClick="linkSubmit('doHmma01100-999');">メニューへ</a>
+	</div>
+<input type="submit" id="doHmma01101-999" value="デザインを選びなおす" class="submenu_sel" style="display:none;" />
+
+<input type="hidden" id="pcNo" />
+<input type="hidden" id="pdNo" />
+<input type="hidden" id="pdSizeY" />
+<input type="hidden" id="pdSizeX" />
+<input type="hidden" id="pdDispRate" />
+<input type="hidden" id="pdName" />
+<input type="hidden" id="pdImage" />
+<input type="hidden" id="imageUrl" />
+<input type="hidden" id="imageTmpFolder" />
+<input type="hidden" id="arreyimageUrl" />
+<input type="hidden" id="arreyimageData" />
+<input type="hidden" id="removeimage" />
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="currImg" />
+<input type="hidden" id="currImgRatio" />
+<input type="hidden" id="currImgZoom" />
+<input type="hidden" id="chViewRatioVal" />
+<input type="hidden" id="viewDispCnt" />
+<input type="hidden" id="saveAsFlag" />
+<input type="hidden" id="pdtName" />
+
+<input type="hidden" id="submitFlg"/>
+<input type="hidden" id="firstFlg"/>
+<input type="hidden" id="viewRatioChangeFlg"/>
+
+<input type="hidden" id="editImageInfo" />
+<input type="hidden" id="editFlg" />
+<input type="hidden" id="remakeFlg" />
+<input type="hidden" id="imgUpFlg" />
+<input type="hidden" id="divPos" />
+<input type="hidden" id="beforeRatio" />
+
+
+</form>
+</body></html>

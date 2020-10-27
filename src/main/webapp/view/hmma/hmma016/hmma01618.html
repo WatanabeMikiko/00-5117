@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メールアドレス一覧</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<!-- 016 js css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/jm_lefticon.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma016.js"></script>
+</head>
+<body>
+<form id="hmma01618Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenuCenterJM">
+	<div class="allMpaClass" style="display:none;">
+		<div id="remakeMpaUi">
+			<table class="ml10">
+				<tr>
+					<td>
+						<div id="mainMpa"></div>
+					</td>
+					<td>
+						<ul class="mailTabDropdown" style="z-index:100000;">
+							<li>
+							<div id="etcMpaList" class="jmAllButton">
+								<div class="textBox">
+									<p id="allMpaTitle">すべてのメールアプリ</p>
+								</div>
+							</div>
+							<ul class="allMailBox"></ul>
+							</li>
+						</ul>
+						<div id="allMailBoxIe6" style="display:none;"><select id="allMailBoxIe6Select" class="allMailBoxIe6SelectClass" onchange="selectOtherMpa();" ></select></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<input type="submit" id="doSelMpa" style="display:none;"/>
+<input type="hidden" id="selListMpaNoIndex"/>
+<div id="subMenu" style="display:none;">
+<div id="selListMpaNoItems">
+	<div>
+		<span id="mpaName" class="mpaNameClass"/>
+		<span id="mpaMailAddress" class="mpaMailAddressClass"/>
+		<span id="mpaNo" class="mpaNoClass"/>
+		<span id="mpaDispOrder" class="mpaDispOrderClass"/>
+	</div>
+</div>
+</div>
+
+<div id="mainContents">
+	<table width="100%"><tr>
+	<!-- Left Column -->
+	<td id="leftJointMail" class="tableBack">
+		<div class="leftTitleTop">メールフォルダ</div>
+		<div>
+			<ol class="leftMenuJM">
+				<div id="mpfRowItems">
+					<div id="mpfColItems">
+						<input type="submit" id="doSelMpf" style="display:none;"/>
+						<li id="mpfIcon" class="mbox">
+							<a id="mpfLinks" class="mr10" onclick="dummy">
+								<span id="mpfName" class="dummy"/><div id="noReadCntDisp" style="dummy"><span class="f10 ml2" style="font-size:10px;">(<span style="font-size:10px;" id="notReadedCnt"/>)</span></div>
+							</a>
+						</li>
+					</div>
+				</div>
+			</ol>
+		</div>
+		<input type="submit" id="doHmma01625" style="display:none;"/>
+	</td>
+	<!-- Right Column -->
+	<td valign="top" class="mailRight tableBack">
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+		<h2><img src="../../../img/hmma/icon/addressbook.png" /><span id="selMailGrpName" te:omittag="true"/>のメールアドレス一覧</h2>
+		<h3><img src="../../../img/hmma/icon/search.gif" />検索</h3>
+		<div class="tableBackBottom pl15 pb10">
+			<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						<p>名前</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="kyaNameCond01618" style="width:318px;ime-mode: active;" onkeypress="enterCancel(event||window.event,'doSearch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>メールアドレス</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="kyaMailAddressCond01618" title="MAILADDRESS" style="width:318px;ime-mode: active;" onkeypress="enterCancel(event||window.event,'doSearch');"/>
+					</td>
+				</tr>
+			</table>
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doSearch');"><img src="../../../img/hmma/icon/search.gif" alt="" />検索する</a>
+			<input type="submit" id="doSearch" style="display:none;"/>
+		</div>
+		<h3 class="mb0">一覧</h3>
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom pl15 pb10 pr15 pt10">
+					<table width="100%"><tr>
+						<td align="left">
+						</td>
+						<td align="right">
+							<div class="pager fright">
+							<span id="isdspPrevFlg-22" te:omittag="true"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" /><a id="prevPageLinksTop" onclick="movePage016('01618','doMoveSelfPage',0,true,false,false,0)">前</a></span>
+							<span id="isdspNextFlg-22" te:omittag="true">	| <a id="nextPageLinksTop" onclick="movePage016('01618','doMoveSelfPage',0,false,true,false,0)">次<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" /></a></span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr></table>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack">
+					<div class="tableBackBottom">
+					<!-- メールアドレスリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="sort">
+								<div class="maillist_title_cell " title="並べ替え">
+									<a id="doMpsSortLink" onclick="linkSubmit('doKyaNameSort');" style="cursor:pointer;" title="名前で並べ替え"><p>名前</p></a>
+									<input type="submit" id="doKyaNameSort" style="display:none;"/>
+									<div id="kyaNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="kyaNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td>
+								<p>メールアドレス</p>
+							</td>
+							<td  width="120">
+								<p>電話番号</p>
+							</td>
+							<td width="120">
+								<p>携帯番号</p>
+							</td>
+							<td class="sort">
+								<div class="maillist_title_cell " title="並べ替え">
+									<a id="doMpsSortLink" onclick="linkSubmit('doKyaAddressSort');" style="cursor:pointer;" title="住所で並べ替え"><p>住所</p></a>
+									<input type="submit" id="doKyaAddressSort" style="display:none;"/>
+									<div id="kyaAddressSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="kyaAddressSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td width="90" class="nowrap">
+								<p>会員番号</p>
+							</td>
+							<td width="98" class="end">
+							</td>
+						</tr>
+						<tbody id="kokyakuItems">
+						<tr id="kokyakurow" class="dummy">
+							<td class="nowrap">
+								<p><span id="kyaName" te:omittag="true"/></p>
+							</td>
+							<td>
+								<p><a id="kyaMaddLink" onclick="dummy"><span id="kyaMailAddress" te:omittag="true"/></a></p>
+							</td>
+							<td>
+								<p class="f10"><span id="kyaTelDsp" te:omittag="true"/></p>
+							</td>
+							<td>
+								<p><span id="kyaMTelDsp" te:omittag="true"/></p>
+							</td>
+							<td>
+								<p><span id="kyaCutAddressDsp" te:omittag="true"/></p>
+							</td>
+							<td>
+								<p><span id="kyaPublicKaiinNo" te:omittag="true"/></p>
+							</td>
+							<td>
+								<a id="selectBtn" class="btn btn_6c mr10" onclick="dummy"><img src="../../../img/hmma/icon/write.gif" />メール作成</a>
+								<input type="hidden" id="kokyakuIndex-x"/>
+								<input type="submit" id="doHmma01606" style="display:none;"/>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+					</div><!-- tableBackBottom -->
+				
+					<div class="tableBack pt15 pb15">
+					<table width="100%">
+						<tr>
+							<td width="160">
+								
+							</td>
+							<td class="pagerBottom" align="center">&nbsp;
+							
+								<!-- ページ遷移（下部） -->
+								<span id="isdspPrevFlg-21" te:omittag="true"><span class="prev"><a id="prevPageLinksTop" onclick="movePage016('01618','doMoveSelfPage',1,false,false,false,0)"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span></span>
+								<span id="pageItems-21">
+									<span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksTop" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span>
+									<span id="isnowPageFlg" te:omittag="true"><span class="stay"><span id="page" te:omittag="true"/></span></span>
+								</span>
+								<span id="isdspNextFlg-21" te:omittag="true"><span class="next"><a id="nextPageLinksTop" onclick="movePage016('01618','doMoveSelfPage',0,false,true,false,0)">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a></span></span>
+								<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+							</td>
+							<td class="pagerBottom2" width="160" align="right">
+								表示件数:<div id="pageLimit01618Items"><input type="hidden" id="pageLimit01618Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+							</td>
+						</tr>
+					</table>
+					</div><!-- tableBack pt15 pb15 -->
+					<div class="tableBackTop pt10 pl15 pr15 pb10">
+						<a class="backSamePage" onclick="linkSubmit('doPrevPage');">戻る</a>
+						<input type="submit" id="doPrevPage" style="display:none;"/>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</td>
+	</tr>
+	</table>
+</div>
+
+<!-- save data 01618 -->
+<input type="hidden" id="kokyakuItemsSave"/>
+<input type="hidden" id="page01618"/>
+<input type="hidden" id="clkPrevFlg01618"/>
+<input type="hidden" id="clkNextFlg01618"/>
+<input type="hidden" id="clkLastFlg01618"/>
+<input type="hidden" id="lastPageNum01618"/>
+<input type="hidden" id="pageNum01618"/>
+<input type="hidden" id="sortType01618"/>
+<input type="hidden" id="pageLimit01618ItemsSave"/>
+<!-- save data 01615 -->
+<input type="hidden" id="pageNum01615"/>
+<input type="hidden" id="sortType01615"/>
+<!--<input type="hidden" id="prevMailGrpPageId"/>-->
+<!-- save data 01600 -->
+<input type="hidden" id="prevNoSideMenuFlg"/>
+<input type="hidden" id="mpsNo"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="mpfRowItemsSave"/>
+<input type="hidden" id="selListMpaNoItemsSave"/>
+<input type="hidden" id="selListMpaNo"/>
+<input type="hidden" id="selMpfRowIdx"/>
+<input type="hidden" id="selMpfColIdx"/>
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="selMpfName"/>
+<input type="hidden" id="pageNum01600"/>
+<input type="hidden" id="pageLimit01600"/>
+<input type="hidden" id="sortType01600"/>
+<input type="hidden" id="searchOpendFlg"/>
+<input type="hidden" id="searchFromInfo"/>
+<input type="hidden" id="searchToInfo"/>
+<input type="hidden" id="searchSubject"/>
+<input type="hidden" id="searchComment"/>
+<input type="hidden" id="searchBody"/>
+<input type="hidden" id="searchTermSta"/>
+<input type="hidden" id="searchTermEnd"/>
+<input type="hidden" id="searchAppend"/>
+<input type="hidden" id="searchAppendItemsSave"/>
+<input type="hidden" id="searchHanyouCond"/>
+<input type="hidden" id="searchHanyouText"/>
+
+</form>
+</body>
+</html>

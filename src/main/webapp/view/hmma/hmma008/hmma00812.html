@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00812title">カンタン宛名（表面用）</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<!-- <script LANGUAGE="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script> -->
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+
+</head>
+<body>
+<form id="hmma00812Form" enctype="multipart/form-data">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<!-- 宛名面印刷権限有り -->
+				<span id="isgoHmma00800999AuthFlg-1">
+					<td class="stay">
+						<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true" onclick="return warningDialog(false)" >宛名面印刷（表面用）</a>
+					</td>
+				</span>
+				<!-- 差出人面印刷権限有り -->
+				<span id="isgoHmma00803999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true" onclick="return warningDialog(false)" >差出人面印刷（裏面用）</a>
+					</td>
+				</span>
+				<!-- 差出人登録権限有り -->
+				<span id="isgoHmma00900999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(false)" >差出人の登録</a>
+					</td>
+				</span>
+
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+</div><!-- subMenu -->
+
+<h2>用紙設定</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackTop pl15 pr15 pt10">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					用紙サイズ
+				</th>
+				<td width="80%">
+					縦<input type="text" class="inputText" id="inputPutFormY" title="用紙サイズ（縦）" size="10" onkeypress="enterCancel(event||window.event);"/>mm
+					<span id="inputPutFormYMessage" class="valimes"></span>
+					&nbsp;
+					横<input type="text" class="inputText" id="inputPutFormX" title="用紙サイズ（横）" size="10" onkeypress="enterCancel(event||window.event);"/>mm
+					<span id="inputPutFormXMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					テキストの向き
+				</th>
+				<td width="80%">
+				<span id="inputPutTextDest">
+					<input type="radio" name="inputPutTextDest" value="true" />縦
+					<input type="radio" name="inputPutTextDest" value="false" />横
+				</span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%">
+					<p>ポストカード上部記載文字</p>
+				</th>
+				<td>
+					<span id="inputPutPostCardStr">
+						<input type="radio" name="inputPutPostCardStr" value="0" />「郵便はがき」
+						<input type="radio" name="inputPutPostCardStr" value="1" />「POST CARD」
+						<input type="radio" name="inputPutPostCardStr" value="2" />なし
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					郵便番号枠
+				</th>
+				<td width="80%">
+					<span id="inputPutAddWaku">
+						<input type="radio" name="inputPutAddWaku" value="0" />有り
+						<input type="radio" name="inputPutAddWaku" value="1" />〒有り
+						<input type="radio" name="inputPutAddWaku" value="2" />無し
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					切手スペース
+				</th>
+				<td width="80%">
+					<span id="inputPutPostSp">
+						<input type="radio" name="inputPutPostSp" value="true" />無し
+						<input type="radio" name="inputPutPostSp" value="false" />後納マーク
+					</span>
+				</td>
+			</tr>
+		</table>
+
+		<br/>
+		<table width="100%">
+			<tr>
+				<td width="260" align="left" class="tableBack padding1015">
+					<a id="doHmma00808Link" onclick="linkSubmit('doHmma00802');" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" class="vmiddle" alt="" />戻る</a>
+					<input type="submit" id="doHmma00802" style="display:none;" />
+				</td>
+				<td align="center" class="tableBack padding1015">
+					<a id="doConfirmLink" class="btn btn_large2 centerAuto" onclick="linkSubmit('doConfirm');">変更を反映</a>
+					<input type="button" id="doConfirm" onclick="setPosValue();" value="設定" class="btn" style="display:none;" />
+				</td>
+				<td width="260" align="right" class="tableBack padding1015">&nbsp;
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<script LANGUAGE="javascript">
+<!--
+		setPrePutForm();
+ -->
+</script>
+</form>
+</body></html>

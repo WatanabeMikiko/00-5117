@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－通知メール配信（編集）</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/common/html_mail_tag.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma01313.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01313Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<!-- アンケート作成権限有り -->
+         	<span id="isdoHmma01301999AuthFlg-1">
+					<td class="off">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					</span>
+					<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<!-- アンケート作成権限有り -->
+     	<span id="isdoHmma01301999AuthFlg-2">
+    			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+    			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+    			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+    			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+    			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+    			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+	<h2>アンケート内容の編集</h2>
+
+		<div class="tableBack pt10 pr15 pl15 pb10">
+			<a id="doHmma01394Link" onclick="linkSubmit('doHmma01394');" class="btn btn_14c">テンプレートを使用して再作成</a>
+			<input type="button" id="doHmma01394" value="テンプレート挿入" style="display:none;" class="btn"/>
+		</div>
+
+		<div class="tableBack pt10 pr15 pl15 pb10">
+		<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						送信元メールアドレス
+					</th>
+					<td>
+						<p><span id="senqFromMadd" te:omittag="true"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						送信者名<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" id="senqFromName" title="送信者名" class="inputText fleft mb5 mr2" style="width:300px;" onkeypress="enterCancel(event||window.event);"/>
+						<a onclick="openMailAddressHistoryRef();" class="btn_s btn_6c_s fleft">履歴から選択</a>
+						<span id="senqFromNameMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						配信区分<span class="hissu">(※)</span>
+					</th>
+					<td>
+        			<span id="senqSendKbn"><!-- ラジオボタン用 -->
+        				<input type="radio" id="senqSendKbn1" name="senqSendKbn" value="1" onclick="senqSendDateTimeDisable()" onkeypress="enterCancel(event||window.event);"/>　<label for="senqSendKbn1">今すぐ配信</label><br/>
+        				<input type="radio" id="senqSendKbn2" name="senqSendKbn" value="2" onclick="senqSendDateTimeDisable()" onkeypress="enterCancel(event||window.event);"/>　<label for="senqSendKbn2">日時指定配信 ：</label>
+								<br/>
+				　　　　配信日（yyyy/MM/dd）
+										<input type ="text" class="inputText" id="senqSendDate" title="配信日" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSearch');"/>
+	        					<span id="senqSendDateMessage" class="valimes"/>
+								<br/>
+
+				　　　　配信時間
+								<select id="senqSendTimeHour"/>時
+								<select id="senqSendTimeMin"/>分
+        			</span>
+					</td>
+				</tr>
+
+				<tr>
+					<th>
+						<div id="attachFileHtmlHeader" class="c_title">埋め込み画像</div>
+					</th>
+					<td>
+						<div id="attachFileHtmlImgDisp" style="display:none;">
+							<a name="htmlImg"/>
+							<br/>
+							<span id="isattachFileHtmlImgFlg" te:omittag="true">
+								  <img id="attachFileHtmlImgUrl" src="dummy"/>
+							    <br/>
+							    画像を本文、フッターへドラックするとカーソル位置に画像が挿入されます。
+							</span>
+							<br/>
+							<input type="file" size="70" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+							<input type="submit" id="doAddAttachFileHtmlImg" value="画像をアップロード" class="btn1" onclick="setRichText();"/><br/>
+						</div>
+					</td>
+				</tr>
+		</table>
+		<input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+
+		<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+		<p>（送信可能な最大メールサイズは、本文と添付ファイルをあわせて約1メガバイトです。約1メガバイトを超えるメールは送信されません。）</p>
+		</div>
+
+		<div class="tableBack pt5 pl6 pb5">
+		<table width="100%">
+			<tr>
+				<td width="130" class="pl6">
+					<p class="f16 bold mr3">タイトル:</p>
+				</td>
+				<td>
+					<input type="text" id="senqSubject" title="アンケートタイトル" class="kenmei inputText" style="width:98%;" onkeypress="enterCancel(event||window.event);"/>
+    			<span id="senqSubjectMessage" class="valimes"/>
+				</td>
+				<td width="202" class="pl10 pr10">
+					<input type="hidden" id="senqTextFormat"/>
+					<a id="senqTextFormat1" class="btn_open btn_open6 fleft" onclick="changeTextFormat('1')">テキスト形式</a>
+					<a id="senqTextFormat2" class="btn_open btn_open6Stay fleft" onclick="changeTextFormat('2')">HTML形式</a>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<div class="tableBack pr15 pl15 pt10 pb10">
+
+				<div>
+        <a class="btn_6c_s btn_s centerAuto fleft" onclick="setKokyakuNameTag();">顧客名挿入</a>
+        &nbsp;※顧客名を本文に埋め込む場合は顧客名挿入ボタンを押して下さい。顧客名は一行目に表示されます。
+        </div>
+        <br/>
+
+    		<div id="senqTextTextDisp" style="display:none;">
+        		<textarea id="senqTextText" title="メルマガ本文" class="inputText sendBodyForm line15" /><br/>
+        	</div>
+    		<div id="senqTextHtmlDisp" style="display:none;">
+        		<textarea id="senqTextHtml" title="メルマガ本文" class="inputText sendBodyForm line15" /><br/>
+        	</div>
+				<input type="hidden" id="senqText"/>
+				<span id="senqTextMessage" class="valimes"></span>
+				<div class="padding10">
+         		<div id="imgUpload-1" style="dumy">
+    			※携帯の機種により受信したメールの文字修飾が無効になることがあります。 <br />
+    			</div>
+    			※本文に顧客名を埋込みたい場合は、<strong>{name}</strong>で埋め込むことができます。
+    		</div>
+		</div>
+
+
+		<div class="tableBack pl15 pt15 pb15 pr25">
+			<table width="100%" class="mb5">
+				<tr>
+					<td width="36">
+						<p class="bold">署名：</p>
+					</td>
+					<td align="left">
+							<select id="senqSignatureCd" onchange="linkSubmit('doChangeSignature');" style="width:200px;" class="inputText" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+							<input type="submit" id="doChangeSignature" style="display:none;"/>
+					</td>
+					<td align="right">
+						<a onclick="openSigRef();" class="blankLink w4">署名一覧</a>
+					</td>
+				</tr>
+			</table>
+			<div id="senqFooterTextDisp" style="display:none;">
+	        <textarea id="senqFooterText" title="署名" class="inputText sendNameForm line15"/><br/>
+	    </div>
+			<div id="senqFooterHtmlDisp" style="display:none;">
+	        <textarea id="senqFooterHtml" title="署名" class="inputText sendNameForm line15"/><br/>
+	   	</div>
+			  <input type="hidden" id="senqFooter"/>
+	 		<span id="senqFooterMessage" class="valimes"></span>
+		</div>
+
+
+
+		<div class="tableBackTop pb15">
+			<h5>配信対象設定</h5>
+			<div class="pl15">
+				<p class="mb5">配信顧客数は<span class="fRed"><span id="senqIndividualKokyakuCnt"/></span>人です。</p>
+				<a id="doIndividualWindowLink" onclick="linkSubmit('doIndividualWindow');" style="cursor:pointer;" class="btn btn_9c">配信顧客を変更する</a>
+				<input type="submit" id="doIndividualWindow" value="配信顧客を変更する" style="display:none;"/>
+			</div>
+		</div>
+
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom centerAlign pl15 pr15 pb10">
+					<a id="doHmma01314Link" onclick="return setRichTextSubmit('doHmma01314');" style="cursor:pointer;" class="btn btn_4c bold centerAuto">次へ</a>
+					<input type="submit" id="doHmma01314" value="編集確定画面に進む" src="../../../img/common/btn_next.gif" style="display:none;" />
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack pt10 pl15 pr15 pb10">
+					<a id="doHmma01312Link" onclick="setRichText();linkSubmit('doHmma01312');" style="cursor:pointer;" class="backSamePage">アンケート内容へ戻る</a>
+					<input type="submit" id="doHmma01312" value="戻る" src="../../../img/hmma/btn_back.gif" style="display:none;" />
+				</td>
+			</tr>
+		</table>
+
+
+
+
+<input type="submit" id="submit" style="display:none;"/>
+
+<input type="hidden" id="openSelTempWindowFlg"/>
+
+<input type="submit" id="doEmptySubmit" style="display:none;"/>
+
+<!--
+<input type="submit" id="doCancel" value="配信取消" class="btn" onclick="return cancelConfirm();setRichText();"/>&nbsp;
+-->
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+	changeTextFormat(document.getElementById("senqTextFormat").value);
+
+	if (document.getElementById("messages") == null) {
+    	if (document.getElementById("attachFileHtmlImgFlgOffsetTop").value == "true") {
+       	//location.href = "#htmlImg";
+    	}
+  }
+
+</script>
+
+<!-- 09/09/05 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="htmlCode-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="pageRetClass-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="senqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="senqTargetKbnIndividualFlg-30"/>
+<input type="hidden" id="senqTargetKbnName-30"/>
+<input type="hidden" id="senqTargetTaddItemsSave-30"/>
+<input type="hidden" id="senqTargetKokbnItemsSave-30"/>
+<input type="hidden" id="senqTargetSexItemsSave-30"/>
+<input type="hidden" id="senqTargetAreaItemsSave-30"/>
+<input type="hidden" id="senqTargetJobItemsSave-30"/>
+<input type="hidden" id="senqTargetGeneItemsSave-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrpItemsSave-30"/>
+
+<input type="hidden" id="senqNoPd-30"/>
+
+<!-- 10/02/08 ikemoto  save data -->
+<input type="hidden" id="backSenqFromMadd-30"/>
+<input type="hidden" id="backSenqFromName-30"/>
+<input type="hidden" id="backSenqSubject-30"/>
+<input type="hidden" id="backSenqSendDate-30"/>
+<input type="hidden" id="backSenqSendTime-30"/>
+<input type="hidden" id="backSenqText-30"/>
+<input type="hidden" id="backSenqFooter-30"/>
+<input type="hidden" id="backSenqSendKbn-30"/>
+<input type="hidden" id="backSenqTargetKokbn-30"/>
+<input type="hidden" id="backSenqTargetTadd-30"/>
+<input type="hidden" id="backSenqTargetSex-30"/>
+<input type="hidden" id="backSenqTargetArea-30"/>
+<input type="hidden" id="backSenqTargetJob-30"/>
+<input type="hidden" id="backSenqTargetGene-30"/>
+<input type="hidden" id="backSenqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="backSchAndor-30"/>
+<input type="hidden" id="backSchKyaKeyWord-30"/>
+<input type="hidden" id="backEnqName-30"/>
+<input type="hidden" id="backSenqTargetKbnName-30"/>
+<input type="hidden" id="backSenqTextFormat-30"/>
+<input type="hidden" id="backSenqTextText-30"/>
+<input type="hidden" id="backSenqFooterText-30"/>
+<input type="hidden" id="backSenqTextHtml-30"/>
+<input type="hidden" id="backSenqFooterHtml-30"/>
+<input type="hidden" id="backSenqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="backSenqTargetKbnIndividualFlg-30"/>
+
+<input type="text" id="senqTextHtmlBuf-30" style="display:none;"/>
+<input type="text" id="senqFooterHtmlBuf-30" style="display:none;"/>
+
+</form>
+
+<te:include id="mailSenderModal" te:src="/layout/hmma/modal/mailSenderModal.html" />
+<te:include id="sigRefModal" te:src="/layout/hmma/modal/sigRefModal.html" />
+
+</body></html>

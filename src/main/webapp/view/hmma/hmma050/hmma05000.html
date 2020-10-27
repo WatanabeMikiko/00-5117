@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>マイポータル</title> 
+<!-- jquery sortable interface -->
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<script type="text/javascript" src="../../../js/hmma/hmma050/interface.js"></script>
+<!-- jquery関数を別名で使用する -->
+<script type="text/javascript">
+<!--
+jQuery.noConflict();
+var j$ = jQuery;
+-->
+</script>
+<!-- hmma05000 css js -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma050/hmma05000.css" media="all"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma050/hmma05000.js"></script>
+</head>
+
+<body>
+<form id="hmma05000Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<table width="100%">
+	<tr>
+		<td>
+			<!-- ヘッダ -->
+			社内ポータル&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			<span id="clock"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<div id="sort1" class="groupWrapper"> 
+				<div id="pdg1Items">
+					<span id="gadgetTags" te:escape="false"/>
+				</div>
+				<p>&nbsp;</p> 
+			</div> 
+			<div id="sort2" class="groupWrapper"> 
+				<div id="pdg2Items">
+					<span id="gadgetTags" te:escape="false"/>
+				</div>
+				<p>&nbsp;</p> 
+			</div> 
+			<div id="sort3" class="groupWrapper"> 
+				<div id="pdg3Items">
+					<span id="gadgetTags" te:escape="false"/>
+				</div>
+				<p>&nbsp;</p> 
+			</div> 
+		</td>
+	</tr>
+	<tr>
+		<td align="right">
+			<input type="submit" id="doHmma05001" value="ポータルにアプリを追加" class="btn"/>
+		</td>
+	</tr>
+</table>
+
+<!-- save data 05000 -->
+<input type="hidden" id="pdg1ItemsSave"/>
+<input type="hidden" id="pdg2ItemsSave"/>
+<input type="hidden" id="pdg3ItemsSave"/>
+
+</form>
+</body>
+
+</html>

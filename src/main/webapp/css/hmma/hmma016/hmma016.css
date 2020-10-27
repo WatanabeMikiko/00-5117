@@ -1,0 +1,483 @@
+td.subject a
+{
+}
+
+/* 一覧の中で見ている色 */
+tr.nowPreview td
+{
+	background:#ffdf72;
+}
+tr.nowPreview td.subject p{color:#333333;}
+tr.nowPreview td.tanto p{color:#333333;}
+tr.nowPreview a{color:#333333;}
+table.maillist tr.nowPreview td.mailAddress p{color:#333333;}
+table.maillist tr.nowPreview td.date p{color:#333333;}
+
+a.splitBar
+{
+	cursor:default;
+	margin:0;
+	display:block;
+	padding:0;
+	height:9px;
+	line-height:1px;
+	font-size:1px;
+	width:100%;
+	background:url( ../../../img/hmma/buttons/bar_resize_off.gif ) center no-repeat;
+	border-bottom:1px solid #9e9e9d;
+	
+}
+
+/* フォルダメニュー */
+.folderMenu{
+	height:100%;
+	vertical-align:top;
+	text-align:left;
+	white-space:nowrap;
+	width:170px;
+	background:#EBEEE3;
+}
+.folderMenu img{
+	vertical-align:middle;
+	margin:0 0 3px 0;
+}
+.lnkBtn {
+	color: #000;
+	/*background:url(../../../img/hmma016/folder_close.gif) no-repeat;*/
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+}
+.lnkBtnSel {
+	color: #333333;
+	/*background:url(../../../img/hmma016/folder_open.gif) no-repeat;*/
+	font-weight:bold;
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+	font-size:14px;
+}
+.lnkBtnNoReaded {
+	color: #000;
+	/*background:url(../../../img/hmma016/folder_close.gif) no-repeat;*/
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+	font-size:14px;
+	font-weight:bold;
+}
+.lnkBtnSelNoReaded {
+	color: #333333;
+	/*background:url(../../../img/hmma016/folder_open.gif) no-repeat;*/
+	font-weight:bold;
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+	font-size:14px;
+}
+
+/* ジョイントメール一覧の表示項目『状況』の表示カラー*/
+
+.statBlack { 
+	color: #000;
+}
+.statRed {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#cb1818;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+.statBlue {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#255699;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+.statGreen {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#588b00;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+.statOrange {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#d96100;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+.statYellow {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#ec9b00;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+.statGray {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#9C9C9C;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+.statBrouwn {
+	border-radius: 2px;        /* CSS3草案 */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome用 */  
+	-moz-border-radius: 2px;   /* Firefox用 */ 
+	color: #fff;
+	background:#8f421d;
+	padding:1px 3px 1px 3px;
+	display: inline-block;
+	/padding:0px 3px 0px 3px;
+}
+
+
+.bar1{
+	width:100%;
+	background:#BDC6CC;
+}
+
+/* JMコメント欄 */
+table.maillist tr td table tr .greenBoxLT
+{
+	width:9px;
+	height:16px;
+	padding:0;
+	text-align:right;
+	vertical-align:top;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxCT
+{
+	height:16px;
+	background:url(../../../img/hmma/other/greenBoxCT.gif);
+	padding:0;
+	text-align:left;
+	vertical-align:top;
+	font-size:1px;
+	line-height:1px;
+}
+table.maillist tr td table tr .greenBoxRT
+{
+	width:9px;
+	height:16px;
+	padding:0;
+	text-align:right;
+	vertical-align:top;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxLM
+{
+	width:9px;
+	background:url(../../../img/hmma/other/greenBoxLM.gif) repeat-y;
+	padding:0;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxCM
+{
+	color:#4e653d;
+	font-size:10px;
+	line-height:15px;
+	background:#dceecf;
+	padding:0;
+	text-align:left;
+	vertical-align:top;
+}
+
+table.maillist tr td table tr .greenBoxCM p
+{
+	color:#4e653d;
+	font-size:10px;
+	line-height:15px;
+}
+
+table.maillist tr td table tr .greenBoxRM
+{
+	width:9px;
+	background:url(../../../img/hmma/other/greenBoxRM.gif) repeat-y;
+	padding:0;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxLB
+{
+	width:9px;
+	height:9px;
+	padding:0;
+	text-align:left;
+	vertical-align:bottom;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxCB
+{
+	height:9px;
+	background:url(../../../img/hmma/other/greenBoxCB.gif) repeat-x;
+	padding:0;
+	text-align:left;
+	vertical-align:bottom;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxRB
+{
+	width:9px;
+	height:9px;
+	padding:0;
+	text-align:right;
+	vertical-align:bottom;
+	font-size:1px;
+	line-height:1px;
+}
+
+/* メールタブ */
+
+
+#subMenuCenterJM
+{
+	clear:both;
+	width:100%;
+	padding-top:2px;
+	height:29px;
+	_height:31px;
+	background:url(../../../img/hmma/tab/bg.gif) repeat-x 0 -5px;
+}
+
+.jmtab
+{
+	float:left;
+	text-align:center;
+	width:162px;
+	height:29px;
+}
+
+.jmtab a p
+{
+	color:#fff;
+	font-size:12px;
+	line-height:29px;
+}
+
+.jmtab a
+{
+	color:#fff;
+}
+
+.jmtab_off
+{
+	background:url(../../../img/hmma/tab/jm_tab_off.png) no-repeat;
+}
+
+.jmtab_off:hover
+{
+	background:url(../../../img/hmma/tab/jm_tab_on.png) no-repeat;
+}
+
+.jmtab_off a:hover
+{
+	text-decoration:none;
+}
+
+
+.jmtab_stay
+{
+	color:#333;
+	background:url(../../../img/hmma/tab/jm_tab_stay.png) no-repeat;
+}
+
+.jmtab_stay a p
+{
+	font-weight:bold;
+	color:#333;
+}
+
+/* すべてのメール */
+ul.allMailBox
+{
+	display:block;
+	z-index:10000;
+	right:0px;
+	/top:29px;
+	_top:29px;
+	position:absolute;
+	visibility:hidden;
+	padding:2px;
+	background:#363638;
+	border:1px solid #070707;
+	width:486px;
+}
+
+li.jmMailButton
+{
+	display:block;
+	float:left;
+}
+
+.jmMailButtonBG
+{
+	padding-top:8px;
+	text-align:center;
+	width:162px;
+	height:43px;
+	_height:51px;
+	background:url(../../../img/hmma/tab/jm_all_button_off.png) no-repeat;
+}
+
+
+.jmMailButton a p
+{
+	line-height:16px;
+	color:#fff;
+}
+
+.jmMailButton .jmMailButtonBG a{ color:#fff; }
+.jmMailButton .jmMailButtonBG a:hover{ text-decoration:none; }
+.jmMailButton .jmMailButtonBG a p span.mname{ font-size:12px; }
+
+.jmMailButton a p span.madd
+{
+	font-size:10px;
+	font-family:Verdana;
+}
+
+.jmMailButtonBG:hover
+{
+	background:url(../../../img/hmma/tab/jm_all_button_on.png) no-repeat;
+}
+
+/* すべてのメールアプリ　ボタン */
+.jmAllButton
+{
+	cursor:pointer;
+	color:#fff;
+	line-height:29px;
+	width:162px;
+	height:29px;
+	background:url(../../../img/hmma/tab/jm_all_off.png) no-repeat;
+}
+
+.jmAllButton:hover
+{
+	background:url(../../../img/hmma/tab/jm_all_on.png) no-repeat;
+}
+
+.jmAllButton_stay
+{
+	cursor:pointer;
+	color:#333333;
+	font-weight:bold;
+	line-height:29px;
+	width:162px;
+	height:29px;
+	background:url(../../../img/hmma/tab/jm_all_stay.png) no-repeat;
+}
+
+
+.jmAllButton_stay a p
+{
+	color:#333333;
+}
+
+.jmAllButton .textBox
+{
+	text-align:center;
+	overflow:hidden;
+	width:140px;
+}
+
+/* CC BCCとかを表示させるインプットテキスト */
+.jmSecretInputText
+{
+	width:100%;
+	background:#dfe0d8;
+	padding:0;
+	height:14px;
+	border:0;
+	margin-top:2px;
+}
+.folderAddressName
+{
+	padding:0;
+	height:14px;
+	border:0;
+	background:#dfe0d8;
+	margin-top:-1px;
+	width:85%;
+	font-family:Verdana;
+	font-size:10px;
+	/text-indent:10px;
+}
+
+.attachGet
+{
+	white-space: nowrap;
+	padding-bottom:3px;
+	padding-right:5px;
+	padding-left:10px;
+	float:left;
+	
+}
+
+.calendar_s img
+{
+	height:20px;
+}
+
+/* MailTab Over */
+/* 
+	LEVEL ONE
+*/
+ul.mailTabDropdown                         { margin:0; padding:0; position: relative; vertical-align:top;}
+ul.mailTabDropdown li                      { margin:0; padding:0; zoom: 1; vertical-align:top; }
+ul.mailTabDropdown li a                    { margin:0; padding:0; display: block;  vertical-align:top; }
+ul.mailTabDropdown li:last-child a         { margin:0; padding:0; border-right: none;  vertical-align:top; } /* Doesn't work in IE */
+ul.mailTabDropdown li.hover,
+ul.mailTabDropdown li:hover                { margin:0; padding:0; position: relative;  vertical-align:top; }
+
+/* 
+	LEVEL TWO
+*/
+ul.mailTabDropdown ul 						{ list-style: none; margin:0; padding:0; visibility: hidden; position: absolute; top: 100%; left: 0; }
+/*ul.mailTabDropdown ul 						{ visibility: hidden; position: absolute; }*/
+ul.mailTabDropdown ul li 					{ list-style: none; margin:0; padding:0; font-weight: normal;  background:#5a595b; }
+                                    /* IE 6 & 7 Needs Inline Block */
+ul.mailTabDropdown ul li a					{ list-style: none; margin:0; padding:0; border-right: none; display: inline-block; } 
+
+/* 
+	LEVEL THREE
+*/
+ul.mailTabDropdown li:hover > ul 			{ list-style: none; margin:0px; padding:0; visibility: visible; }

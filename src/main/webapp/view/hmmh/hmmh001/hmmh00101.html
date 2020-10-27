@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>担当者選択</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmmh/hmmh001/hmmh001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmmh/hmmh001/hmmh00101.js"></script>
+</head>
+<body >
+<form id="hmmh00101Form" >
+<!-- 標準メッセージ -->
+<span id="allMessages" class="stames"></span>
+<hr/>
+<div style="top:120px;left:30px;position:absolute;">■担当者を選んでください</div>
+<div style="top:145px; left:10px; position:absolute;">
+<table>
+<tbody id="tantouRowItems">
+	<tr id="tantouColItems">
+		<td>
+			<div id="tantou" style="width:120px;height:160px;border:1px solid gray;" onclick="dummy" > 
+			<img id="tantouImg" /><br/>
+			<span id="haUserName" />
+			</div>
+		</td>
+	</tr>
+</tbody>
+</table>
+</div>
+<div style="top:145px; left:390px; position:absolute;">
+	<span id="isDspPrevFlg" te:omittag="true">
+	<input id="doScrollUp" type="button" onclick="movePage001('00101','doMoveSelfPage',true,false)" style="width:60px;height:245px;visibility:visible" value="▲" /><br/>
+	</span>
+	<span id="isNotDspPrevFlg" te:omittag="true">
+	<input id="doScrollUp" type="button" disabled="true" style="width:60px;height:245px;visibility:visible" value="▲" /><br/>
+	</span>
+	<span id="isDspNextFlg" te:omittag="true">
+	<input id="doScrollDown" type="button" onclick="movePage001('00101','doMoveSelfPage',false,true)" style="width:60px;height:245px;visibility:visible" value="▼" />
+	</span>
+	<span id="isNotDspNextFlg" te:omittag="true">
+	<input id="doScrollDown" type="button" disabled="true" style="width:60px;height:245px;visibility:visible" value="▼" />
+	</span>
+</div>
+<input id="doMoveSelfPage" type="submit" style="visibility:hidden;" />
+<input id="tantouId" type="text" style="visibility:hidden;" />
+<input id="tantouName" type="text" style="visibility:hidden;" />
+<input id="doHmmh00102" type="submit" style="visibility:hidden;" />
+<!-- save data 00101 -->
+<input type="hidden" id="pageNum00101"/>
+<input type="hidden" id="page00101"/>
+<input type="hidden" id="clkPrevFlg00101"/>
+<input type="hidden" id="clkNextFlg00101"/>
+</form>
+</body>
+
+</html>

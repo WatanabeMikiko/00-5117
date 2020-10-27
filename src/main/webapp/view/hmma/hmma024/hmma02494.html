@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－商品エクスポート</title>
+
+<!-- CSS -->
+
+<!-- JS -->
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02494.js"></script>
+</head>
+<body>
+<form id="hmma02494Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+				</li>
+
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none"/>
+				</li>
+
+				<span id ="isHmma02440AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isposKbn" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none"/>
+					</li>
+
+					<li>
+						<a onclick="linkSubmit('doHmma02422');">原材料</a>
+						<input type="submit" id="doHmma02422" style="display:none"/>
+					</li>
+				</span>
+
+    		<li>
+    				<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+    				<input type="submit" id="doHmma02474" style="display:none;"/>
+    		</li>
+				<li>
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" alt="" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			<a onclick="linkSubmit('doHmma02405');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_export.png" alt="" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+<table width="100%"><tr>
+<td valign="top" class="mailRight">
+
+
+<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+
+
+				<!-- 標準メッセージ -->
+				<div id="messageDisp" style="dummy">
+					<div class="warning tableBack fRed">
+						<span id="messages" class="stames"></span>
+					</div>
+				</div>
+
+				<h2><img src="../../../img/hmma/icon/item2_export.png" alt="" />商品のエクスポート</h2>
+
+				<div class="tableBack pr15 pl15 pt10">
+					<table width="100%" class="normalTable mb10">
+						<tr>
+							<th style="width:140px;">
+								出力項目
+							</th>
+							<td colspan="3" style="width:400px;">
+								<input class="mr2" type="checkbox" checked="true" disabled="true"/>店舗コード<span class="hissu">(必須)</span><br/>
+								<label><input class="mr2" type="checkbox" id="ofNameChk"/>店舗名<span class="f10 fGray">(任意)</span></label><br/>
+								<label><input class="mr2" type="checkbox" id="gdsSalesKbnChk"/>商品区分<span class="f10 fGray">(任意)</span></label><br/>
+								<input class="mr2" type="checkbox" checked="true" disabled="true"/>商品コード<span class="hissu">(必須)</span><br/>
+								<label><input class="mr2" type="checkbox" id="goodsGroupChk"/>商品グループID<span class="f10 fGray">(任意)</span></label><br/>
+								<label><input class="mr2" type="checkbox" id="goodsGroupNameChk"/>商品グループ名称<span class="f10 fGray">(任意)</span></label><br/>
+								<input class="mr2" type="checkbox" checked="true" disabled="true"/>商品名<span class="hissu">(必須)</span><br/>
+								<label><input class="mr2" type="checkbox" id="goodsNameKanaChk"/>商品名フリガナ<span class="f10 fGray">(任意)</span></label><br/>
+								<label><input class="mr2" type="checkbox" id="goodsPriceChk"/>商品金額<span class="f10 fGray">(任意)</span></label><br/>						
+								<label><input class="mr2" type="checkbox" id="liveMembersDispChk"/>LiveMembersへの表示<span class="f10 fGray">(任意)</span></label><br/>
+								<label><input class="mr2" type="checkbox" id="goodsTaxCdChk"/>課税種別<span class="f10 fGray">(任意)</span></label><br/>
+								<span id="isNotAuthBrowseCost">
+									<label><input class="mr2" type="checkbox" disabled="true" id="goodsCostChk"/>商品原価<span class="f10 fGray">(任意)</span></label><br/>
+								</span>
+								<span id="isAuthBrowseCost">
+									<label><input class="mr2" type="checkbox" id="goodsCostChk"/>商品原価<span class="f10 fGray">(任意)</span></label>
+								</span>								
+							</td>
+						</tr>
+						<tr>
+							<th style="width:120px;">
+
+							</th>
+							<td colspan="3" style="width:1060px;">
+								<a name="htmlImg"/>
+								<a name="expResult"/>
+								<a id="doExportLink" class="dummy" onclick="linkSubmit('doExport');">エクスポート</a>
+								<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();" disabled="dummy"/>
+								<input type="hidden" id="OffsetTop"/>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+			</td>
+		</tr>
+
+		<tr>
+			<td class="tableBack">
+				<div class="pl15 pr15 pb10 mt10">
+				<table width="100%" class="normalTable">
+				<tr>
+					<th colspan="4" style="width:120px;">
+						<div class="c_title">エクスポート結果</div>
+					</th>
+				</tr>
+				<tr>
+					<th style="width:150px;">
+						最終エクスポートファイル
+					</th>
+					<td colspan="3" style="width:auto;">
+						<div class="fleft mr15"><a id="doDownloadLink" class="dummy" onclick="linkSubmit('doDownload');">ダウンロード</a></div>
+						<input type="submit" id="doDownload" value="ダウンロード[Alt-d]" class="btn" style="display:none;" disabled="dummy"/>
+					</td>
+				</tr>
+
+				<tr>
+					<th>
+						<p>最終エクスポート日時</p>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportDatetime" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+					</td>
+				</tr>
+				<tr>
+
+					<th>
+						<p>ステータス／進捗</p>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportStatusName" class="tsb" readonly="true" style="background:#EEEEEE;"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+						<span id="isexpProgressDspFlg" te:omittag="true">
+							<div id="progressBar"></div>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>処理結果</p>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pl15 pr15 pb10" style="/margin-bottom:18px;">
+		<a id="doHmma02400Link" onclick="linkSubmit('doHmma02400');" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma02400" value="商品一覧へ戻る[Alt-c]" class="btn" style="display:none;" />
+	</div>
+
+</form>
+</body></html>

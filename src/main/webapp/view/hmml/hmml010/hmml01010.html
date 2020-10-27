@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="text/css" http-equiv="Content-Style-Type" />
+<meta content="text/javascript" http-equiv="Content-Script-Type" />
+
+<span id="truckingHeadTag" te:omittag="true" te:escape="false"/>
+
+<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/master.css?var=3" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/sp.css" type="text/css" />
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous" />
+<script src="../../../js/jquery/jquery-2.1.4.min.js"></script>
+
+<link rel="stylesheet" href="../../../js/jquery/animsition/animsition.min.css" type="text/css" />
+<script src="../../../js/jquery/animsition/animsition.min.js"></script>
+<script src="../../../js/jquery/animsition/animsition.edit.js"></script>
+
+<script type="text/javascript">
+<!--
+var submitcount = 1;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(){
+  submitcount = 0;
+}
+function linkSubmit( btnId ) {
+	document.getElementById( btnId ).click();
+}
+window.onload = function(){
+	if(typeof(loadInitFunc) == 'function') {
+		loadInitFunc();
+	}
+	submitcount = 0;
+}
+//-->
+</script>
+
+
+
+</head>
+<body class="animsition">
+
+<form id="hmml01010Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 予期せぬエラー -->
+<div id="allMessagesDisp">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+<span id="iserrFlg" te:omittag="true">
+	<div class="error">
+		<div class="contents">
+			<span id="header_err_msg" te:omittag="true"/>
+		</div>
+	</div>
+</span>
+
+<div id="container">
+
+<div id="header">
+	<span id="isNotNullFormTitleImage" te:omittag="true">
+		<div class="logo"><img id="formTitleImage" src="dummy"/></div>
+	</span>
+</div><!--/header-->
+<div id="main">
+
+	<!-- 対象店舗がひつだけ -->
+	<span id="isOneOffice" te:omittag="true">
+		<div class="contents">
+			<div class="notes">
+				<span id="isNotNullAgreementTitle" te:omittag="true">
+					<p style="font-size:18px; text-align:center;"><span id="agreementTitle"  te:omittag="true"/></p><br />
+				</span>
+				<span id="isNotNullAgreementText" te:omittag="true">
+					<p style="font-size:14px;">
+						<span id="agreementText"  te:omittag="true" te:escape="false"/>
+					</p>
+				</span>
+				<span id="isNotNullAgreementUrl" te:omittag="true">
+					<p><a id="agreementUrl" href="" class="txtlink" target="_blank"><i class="fas fa-angle-right"></i>同意書はこちら</a></p>
+				</span>
+			</div>
+		</div>
+	</span>
+
+	<span id="isNotNullFormTitle" te:omittag="true">
+		<h2><span id="formTitle"  te:omittag="true" te:escape="false"/></h2>
+	</span>
+
+	<div class="contents">
+		<h3><i class="fas fa-building"></i>ご希望のクリニック</h3>
+		<h4><span id="ofName"  te:omittag="true"/></h4>
+		<span id="isNotNullOfAddress" te:omittag="true">
+			<p>
+				<span id="ofAddress"  te:omittag="true"/>&nbsp;
+				<span id="isNotNullSyoukaiMapUrl" te:omittag="true">
+					<a id="syoukaiMap" href="dummy" target="_blank"><img src="../../../img/ico/googlemap.png" style="width:30px;" /></a>
+				</span>
+			</p>
+		</span>
+		<span id="isNotNullOfTel1" te:omittag="true">
+			<p><a id="ofTel1Link" href="dummy"><i class="fas fa-phone"></i><span id="ofTel1" te:omittag="true"/></a></p>
+		</span>
+
+		<!-- 複数店舗 -->
+		<span id="isNotOneOffice" te:omittag="true">
+			<div><a id="goHmml01009" href="hmml01009.html?sCompanyCd=dummy&sFormNo=dummy" class="txtlink" onclick="$('#waiting_cursor').css('display','block');"><i class="fas fa-angle-left"></i>クリニックを変更する</a></div>
+		</span>
+	</div>
+
+	<hr />
+
+	<div class="calendar">
+		<h3><i class="fas fa-clock"></i>ご希望日時</h3>
+
+		<ul class="month">
+			<li>
+				<div class="button"><a onclick="$('#waiting_cursor').css('display','block');linkSubmit('doHmml01002p')"><i class="fas fa-angle-double-left"></i>前週</a></div>
+				<input type="submit" id="doHmml01002p" style="display:none;"/>
+			</li>
+			<li>
+				<span id="monthTitleItems" te:omittag="true">
+					<strong>
+						<span id="monthStr" te:omittag="true"/>月
+						<span id="isNotMonthTitleItemsLast" te:omittag="true">
+							・
+						</span>
+					</strong>
+				</span>
+			</li>
+			<li>
+				<div class="button"><a onclick="$('#waiting_cursor').css('display','block');linkSubmit('doHmml01002n')">翌週<i class="fas fa-angle-double-right"></i></a></div>
+				<input type="submit" id="doHmml01002n" style="display:none;"/>
+			</li>
+		</ul>
+
+		<ul class="day">
+			<span id="dateTitleItems" te:omittag="true">
+				<li id="dayOfWeek" class="dummy"><em><span id="dateStr"  te:omittag="true"/></em><p><span id="weekStr"  te:omittag="true"/></p></li>
+			</span>
+		</ul>
+
+		<ul class="time">
+
+			<!-- 1週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime01ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime01ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime01ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime01ItemsOverDay" te:omittag="true">
+				<li id="weekTime1" class="dummy">
+				<span id="resvTime01Items" te:omittag="true">
+					<div id="sts01ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-1" te:omittag="true">
+							<a id="doHmml01003c01Link" onclick="dummy"><em><span id="resvTime01ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c01" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-1" te:omittag="true">
+							<span><em><span id="resvTime01ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+			<!-- 2週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime02ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime02ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime02ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime02ItemsOverDay" te:omittag="true">
+				<li id="weekTime2" class="dummy">
+				<span id="resvTime02Items" te:omittag="true">
+					<div id="sts02ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-2" te:omittag="true">
+							<a id="doHmml01003c02Link" onclick="dummy"><em><span id="resvTime02ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c02" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-2" te:omittag="true">
+							<span><em><span id="resvTime02ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+			<!-- 3週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime03ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime03ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime03ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime03ItemsOverDay" te:omittag="true">
+				<li id="weekTime3" class="dummy">
+				<span id="resvTime03Items" te:omittag="true">
+					<div id="sts03ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-3" te:omittag="true">
+							<a id="doHmml01003c03Link" onclick="dummy"><em><span id="resvTime03ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c03" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-3" te:omittag="true">
+							<span><em><span id="resvTime03ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+			<!-- 4週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime04ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime04ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime04ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime04ItemsOverDay" te:omittag="true">
+				<li id="weekTime4" class="dummy">
+				<span id="resvTime04Items" te:omittag="true">
+					<div id="sts04ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-4" te:omittag="true">
+							<a id="doHmml01003c04Link" onclick="dummy"><em><span id="resvTime04ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c04" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-4" te:omittag="true">
+							<span><em><span id="resvTime04ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+			<!-- 5週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime05ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime05ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime05ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime05ItemsOverDay" te:omittag="true">
+				<li id="weekTime5" class="dummy">
+				<span id="resvTime05Items" te:omittag="true">
+					<div id="sts05ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-5" te:omittag="true">
+							<a id="doHmml01003c05Link" onclick="dummy"><em><span id="resvTime05ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c05" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-5" te:omittag="true">
+							<span><em><span id="resvTime05ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+			<!-- 6週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime06ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime06ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime06ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime06ItemsOverDay" te:omittag="true">
+				<li id="weekTime6" class="dummy">
+				<span id="resvTime06Items" te:omittag="true">
+					<div id="sts06ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-6" te:omittag="true">
+							<a id="doHmml01003c06Link" onclick="dummy"><em><span id="resvTime06ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c06" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-6" te:omittag="true">
+							<span><em><span id="resvTime06ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+			<!-- 7週目 -->
+			<!-- 休業日 -->
+			<span id="isresvTime07ItemsHoliday" te:omittag="true">
+				<li class="reserveHoliday">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 予約不可能日 -->
+			<span id="isresvTime07ItemsOverDay" te:omittag="true">
+				<li class="reserveOverDay">
+					<div><span><em></em><p></p></span></div>
+				</li>
+			</span>
+			<!-- 営業日 -->
+			<span id="isNotresvTime07ItemsHoliday" te:omittag="true">
+			<span id="isNotresvTime07ItemsOverDay" te:omittag="true">
+				<li id="weekTime7" class="dummy">
+				<span id="resvTime07Items" te:omittag="true">
+					<div id="sts07ClassValue" class="dummy">
+						<!-- 予約可 -->
+						<span id="isReservation-7" te:omittag="true">
+							<a id="doHmml01003c07Link" onclick="dummy"><em><span id="resvTime07ItemsTimeStr" te:omittag="true"/></em><p></p></a>
+							<input type="submit" id="doHmml01003c07" style="display:none;"/>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotReservation-7" te:omittag="true">
+							<span><em><span id="resvTime07ItemsTimeStr" te:omittag="true"/></em><p><span id="statusDsp"  te:omittag="true"/></p></span>
+						</span>
+					</div>
+				</span>
+				</li>
+			</span>
+			</span>
+
+		</ul>
+
+	</div>
+	<br />
+
+
+
+</div><!--/main-->
+<div id="footer">
+<!--
+	<p>&copy; All Rights Reserved.</p>
+-->
+</div><!--/footer-->
+
+</div><!--/container-->
+
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sFormNo" />
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="officeCnt"/>
+
+<input type="hidden" id="resvTime01ItemsSave"/>
+<input type="hidden" id="resvTime02ItemsSave"/>
+<input type="hidden" id="resvTime03ItemsSave"/>
+<input type="hidden" id="resvTime04ItemsSave"/>
+<input type="hidden" id="resvTime05ItemsSave"/>
+<input type="hidden" id="resvTime06ItemsSave"/>
+<input type="hidden" id="resvTime07ItemsSave"/>
+<input type="hidden" id="dspPageNo"/>
+
+<input type="hidden" id="rsvMinVal"/>
+
+</form>
+
+<div id="waiting_cursor" style="display:none;">
+	<div class="loading">
+	<div class="lds-css ng-scope"><div style="width:100%; height:100%" class="lds-ellipsis"><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div></div></div>
+	</div>
+</div>
+
+</body>
+</html>

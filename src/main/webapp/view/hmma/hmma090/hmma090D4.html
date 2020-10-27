@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>イベント作成</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090D4.css?v=20171212" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript">
+$(function(){
+	$(".shopstab").click(function(){
+		$(".groupstab").removeClass("clicked");
+		$(".shopstab").addClass("clicked");
+		$(".groups ").addClass("tab_nonselect");
+		$(".shops").removeClass("tab_nonselect");
+		$("#teamTab").val("2");
+	});
+	$(".groupstab").click(function(){
+		$(".shopstab").removeClass("clicked");
+		$(".groupstab").addClass("clicked");
+		$(".shops ").addClass("tab_nonselect");
+		$(".groups").removeClass("tab_nonselect");
+		$("#teamTab").val("1");
+	});
+});
+$(function(){
+	$('.accpoint').click(function() {
+		$(this).next().find('.slide_shops').slideToggle();
+	})
+});
+</script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery.ui.ympicker.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090D4.js?var=201712"></script>
+
+
+</head>
+<body>
+<h2><div class="h2border"></div><a class="back" onclick="linkSubmit('doHmma090D3');" shape="rect"></a>イベント管理</h2>
+<h3>イベント作成</h3>
+
+<form id="hmma090D4Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="allMessages" class="stames"/>
+	</div>
+</div>
+
+<div class="pd15">
+	<table class="eventtable column3">
+		<tbody>
+			<tr>
+				<td class="procedure_eventmonth">
+					<h4><span class="procedure">1</span>イベント開催月と対象者</h4>
+					<div class="box">
+						<table class="eventmonth_table">
+							<tr>
+								<th>開催月</th>
+								<td><input type="text" class="inputText inputTextTime" id="eventYYYYMM" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" disabled="dummy" /></td>
+							</tr>
+							<tr>
+								<th>対象項目</th>
+								<td>
+									<select id="targetDataKbn" disabled="dummy" />
+								</td>
+							</tr>
+							<tr>
+								<th>対象職種</th>
+								<td>
+									<span id="userRoleDtoItems" te:omittag="true">
+										<input type="hidden" id="userRoleDtoIndex"/>
+										<label><input type="checkbox" id="selectedFlg" disabled="dummy" /><span id="userRoleName" te:omittag="true"/></label>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2" class="f10">※職種を選択しない場合は全員対象です</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+				<td class="procedure_eventcontent">
+					<h4><span class="procedure">2</span>イベント内容</h4>
+					<div class="box">
+						<input id="eventTitle" class="inputText" type="text" placeholder="タイトル" title="タイトル" disabled="dummy" />
+						<textarea id="eventOverview" class="inputText" placeholder="概要" disabled="dummy" title="概要"></textarea>
+					</div>
+				</td>
+				<td class="procedure_backgroundimage">
+					<h4><span class="procedure">3</span>一覧画像</h4>
+					<div class="box">
+						<div class="bg">
+							<span id="isNotattachFileListBannerImgFlg" te:omittag="true">
+								<div class="bgis"><!-- 背景画像設定無しの場合 -->
+									<div>
+										<span>一覧用バナー選択</span>
+									</div>
+								</div>
+							</span>
+							<span id="isattachFileListBannerImgFlg" te:omittag="true">
+								<div class="bgi"><!-- 一覧用バナー設定した場合 -->
+									<img id="listBannerUploadImage" src="dummy"/>
+								</div>
+							</span>
+						</div>
+						<span id="isShow-6" te:omittag="true">
+						<div class="btnbgis pl20" style="float:left;">
+							<label>
+								<div class="btn_s btn_6c_s"><img src="../../../img/hmma090/hmma090D4/pic.gif" />画像挿入</div>
+								<input type="file" id="listBannerImgFile" onchange="linkSubmit('doListBannerImageUpLoad');"/>
+							</label>
+							<p>推奨サイズ：横 750px 縦 300px</p>
+							<span id="isattachFileListBannerImgFlg-2" te:omittag="true">
+								<label>
+									<a href="javascript:void(0);" onclick="linkSubmit('doListBannerImageDelete');" class="btn_s btn_6c_s"><img src="../../../img/hmma090/hmma090D4/delete.png" />削除</a>
+									<input type="submit" id="doListBannerImageDelete" style="display:none;"/>
+								</label>
+							</span>
+						</div>
+						</span>
+						<!--
+						<textarea id="listComment" class="inputText" placeholder="コメント枠" disabled="dummy" style="height:100%;" title="コメント枠"></textarea>
+						-->
+					</div>
+				</td>
+				<td class="procedure_backgroundimage">
+					<h4><span class="procedure">4</span>背景画像</h4>
+					<div class="box">
+						<div class="bg">
+							<span id="isNotattachFileEyecatchImgFlg" te:omittag="true">
+								<div class="bgis"><!-- 背景画像設定無しの場合 -->
+									<div>
+										<span>背景画像選択</span>
+									</div>
+								</div>
+							</span>
+							<span id="isattachFileEyecatchImgFlg" te:omittag="true">
+								<div class="bgi"><!-- 背景画像設定した場合 -->
+									<img id="eyecatchUploadImage" src="dummy"/>
+								</div>
+							</span>
+						</div>
+						<span id="isShow-1" te:omittag="true">
+						<div class="btnbgis">
+							<label>
+								<div class="btn_s btn_6c_s"><img src="../../../img/hmma090/hmma090D4/pic.gif" />画像挿入</div>
+								<input type="file" id="roEyeCatchingImgFile" onchange="linkSubmit('doEyecatchImageUpLoad');"/>
+							</label>
+							<p>推奨サイズ：横 750px 縦 580px</p>
+							<span id="isattachFileEyecatchImgFlg-1" te:omittag="true">
+								<label>
+									<a href="javascript:void(0);" onclick="linkSubmit('doEyecatchImageDelete');" class="btn_s btn_6c_s"><img src="../../../img/hmma090/hmma090D4/delete.png" />削除</a>
+									<input type="submit" id="doEyecatchImageDelete" style="display:none;"/>
+								</label>
+							</span>
+						</div>
+						</span>
+					</div>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="pt10 pb10">
+		<h4><span class="procedure">5</span>チーム作成</h4>
+		<table class="eventtable column2">
+			<tbody>
+				<tr>
+					<span id="isShow-2" te:omittag="true">
+					<td class="team_leftcolumn">
+						<div class="title clfx">
+							<p>対象店舗</p>
+							<a onclick="addEventTeam('doAddEventTeam');" class="disabled btn_s btn_12c_s add_event_team">選択したチームを反映<img src="../../../img/hmma090/hmma090D4/arrow_yellow_right.png" /></a>
+						</div>
+						<div class="teamname clfx">
+							<p>チーム名</p>
+							<input id="eventTeamName" class="inputText" type="text" placeholder="複数選択時は必須" />
+						</div>
+						<div>
+							<div class="tab_select">
+								<table>
+									<tr>
+										<td></td>
+										<td class="groupstab clicked"><span>グループ</span></td>
+										<td></td>
+										<td class="shopstab"><span>店舗</span></td>
+										<td></td>
+									</tr>
+								</table>
+							</div>
+							<div class="tab_container">
+
+								<div class="groups">
+									<ul>
+										<span id="rinxEventGroupDtoItems" te:omittag="true">
+										<input type="hidden" id="rinxEventGroupDtoIndex"/>
+										<li>
+											<div class="group_container">
+												<div class="position_arrow accpoint">
+													<span class="arrow arrow_bottom"></span>
+												</div>
+												<label>
+													<input type="checkbox" id="selectedFlg" class="group_checkbox" name="grpSelectedFlg"/>
+													<div class="group_area">
+														<div class="displaytable">
+															<div>
+																<img src="../../../img/hmma/icon/group.png" />
+															</div>
+															<div class="pr20">
+																<p><span id="rinxEventGroupName" te:omittag="true"/></p>
+															</div>
+														</div>
+
+														<div class="slide_shops">
+															<ul>
+																<span id="officeDtoItems" te:omittag="true">
+																<input type="hidden" id="officeDtoIndex"/>
+																<li>
+																	<div class="displaytable">
+																		<div>
+																			<img src="../../../img/hmma/icon/shop.png" />
+																		</div>
+																		<div>
+																			<p><span id="ofName" te:omittag="true"/></p>
+																		</div>
+																	</div>
+																</li>
+																</span>
+															</ul>
+														</div>
+
+													</div>
+												</label>
+											</div>
+										</li>
+										</span>
+									</ul>
+								</div>
+
+								<div class="shops tab_nonselect">
+									<ul>
+										<span id="officeDtoItems" te:omittag="true">
+										<input type="hidden" id="officeDtoIndex"/>
+										<li>
+											<label class="labelshop">
+												<input type="checkbox" id="selectedFlg" class="group_checkbox"/>
+												<div class="shop_area">
+													<div class="displaytable">
+														<div>
+															<img src="../../../img/hmma/icon/shop.png" />
+														</div>
+														<div>
+															<p><span id="ofName" te:omittag="true"/></p>
+														</div>
+													</div>
+												</div>
+											</label>
+										</li>
+										</span>
+									</ul>
+								</div>
+							</div>
+						</div>
+						<div class="flectionbtn">
+							<a onclick="addEventTeam('doAddEventTeam');" class="disabled btn_s btn_13c_s add_event_team">選択したチームを反映<img src="../../../img/hmma090/hmma090D4/arrow_yellow_right.png" /></a>
+						</div>
+					</td>
+					</span>
+					<td class="team_rightcolumn">
+						<div class="box">
+							<span id="isShow-3" te:omittag="true">
+							<div class="non_team"><!-- チームが1つも作成されてない場合 1番最初 -->
+								<p><img src="../../../img/hmma090/hmma090D4/SVG_icon_arrow_left.svg" />チームを作成してください</p>
+							</div>
+							</span>
+							<div class="pointsystem">
+								<p class="title">付与ポイント</p>
+								<ul class="clfx">
+									<span id="pointItems" te:omittag="true">
+									<input type="hidden" id="pointIndex"/>
+									<li>
+										<p><span><span id="rank" te:omittag="true"/></span><span>位</span><input id="point" class="inputText" type="text" disabled="dummy" /><span>GP</span></p>
+									</li>
+									</span>
+								</ul>
+							</div>
+							<div class="teams_container">
+								<p class="title">チーム</p>
+								<ul>
+									<span id="rinxEventTeamDtoItems" te:omittag="true">
+									<input type="hidden" id="rinxEventTeamDtoIndex"/>
+									<li>
+										<div>
+											<div class="teamhead">
+												<p><span id="eventTeamName" te:omittag="true"/></p>
+											</div>
+											<div class="teambody">
+												<ul>
+													<span id="rinxEventTeamGroupDtoItems" te:omittag="true">
+													<input type="hidden" id="rinxEventTeamGroupDtoIndex"/>
+													<li>
+														<div class="group_container">
+															<div class="position_arrow accpoint">
+																<span class="arrow arrow_bottom"></span>
+															</div>
+															<label>
+																<!--<input type="checkbox" name="" value="" />-->
+																<div class="group_area">
+																	<div class="displaytable">
+																		<div>
+																			<img src="../../../img/hmma/icon/group.png" />
+																		</div>
+																		<div class="pr20">
+																			<p><span id="rinxEventGroupName" te:omittag="true"/></p>
+																		</div>
+																	</div>
+																	<div class="slide_shops">
+																		<ul>
+																			<span id="officeDtoItems" te:omittag="true">
+																			<input type="hidden" id="officeDtoIndex"/>
+																			<li>
+																				<div class="displaytable">
+																					<div>
+																						<img src="../../../img/hmma/icon/shop.png" />
+																					</div>
+																					<div>
+																						<p><span id="ofName" te:omittag="true"/></p>
+																					</div>
+																				</div>
+																			</li>
+																			</span>
+																		</ul>
+																	</div>
+																</div>
+															</label>
+														</div>
+													</li>
+													</span>
+													<span id="rinxEventTeamOfficeDtoItems" te:omittag="true">
+													<input type="hidden" id="rinxEventTeamOfficeDtoIndex"/>
+													<li>
+														<label class="labelshop">
+															<!--<input type="checkbox" name="" value="" />-->
+															<div class="shop_area">
+																<div class="displaytable">
+																	<div>
+																		<img src="../../../img/hmma/icon/shop.png" />
+																	</div>
+																	<div>
+																		<p><span id="ofName" te:omittag="true"/></p>
+																	</div>
+																</div>
+															</div>
+														</label>
+													</li>
+													</span>
+												</ul>
+											</div>
+											<span id="isShow-4" te:omittag="true">
+											<div class="teambottom">
+												<a id="doDelEventTeamLink" onclick="dummy"><img src="../../../img/hmma090/hmma090D4/delete.png" />削除</a>
+												<input type="submit" id="doDelEventTeam" style="display:none;"/>
+											</div>
+											</span>
+										</div>
+									</li>
+									</span>
+								</ul>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+<div class="tableBackBottom centerAlign pb15 pt5">
+<span id="isShow-5" te:omittag="true">
+	<span id="isAddMode" te:omittag="true">
+	<a href="javascript:void(0);" onclick="linkSubmit('doSave');" class="btn btn_10c centerAuto" >登録</a>
+	<input type="submit" id="doSave" style="display:none;" onclick="return insertConfirm();"/>
+	</span>
+	<span id="isNotAddMode" te:omittag="true">
+	<a href="javascript:void(0);" onclick="linkSubmit('doSave');" class="btn btn_10c centerAuto" >更新</a>
+	<input type="submit" id="doSave" style="display:none;" onclick="return insertConfirm();"/>
+	</span>
+</span>
+</div>
+<div class="tableBack pl15 pt10 pb10">
+	<a onclick="linkSubmit('doHmma090D3')" class="backSamePage">戻る</a>
+</div>
+
+
+<input type="submit" id="doHmma090D3" style="display:none;"/>
+<input type="submit" id="doEyecatchImageUpLoad" style="display:none;"/>
+<input type="submit" id="doListBannerImageUpLoad" style="display:none;"/>
+<input type="submit" id="doAddEventTeam" style="display:none;"/>
+
+
+<input type="hidden" id="rinxEventGroupDtoItemsSave-30"/>
+<input type="hidden" id="officeDtoItemsSave-30"/>
+<input type="hidden" id="rinxEventTeamDtoItemsSave-30"/>
+<input type="hidden" id="userRoleDtoItemsSave-30"/>
+<input type="hidden" id="targetDataKbnItemsSave-30"/>
+
+
+<input type="hidden" id="tempDir-30"/>
+<input type="hidden" id="roEyeCatchingImgUrl-30"/>
+
+<input type="hidden" id="eventId-30"/>
+
+<input type="hidden" id="teamTab"/>
+
+</form>
+</body>
+</html>

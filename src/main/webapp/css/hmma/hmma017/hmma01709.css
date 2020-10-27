@@ -1,0 +1,68 @@
+
+.clfx:after					{content:""; clear:both; display:block;}
+
+.flt-l						{float:left;}
+.f20						{font-size:20px;}
+.pd10						{padding:10px;}
+
+.hmma01709_memo				{ width:100%; height:228px; background:#f5f6f1; border:1px solid #c4c5bf; border-radius:3px;-webkit-border-radius: 3px; -moz-border-radius: 3px; margin-bottom:10px; overflow:auto;}
+.hmma01709_memo	p			{ margin:30px 25px; line-height: 24px; background:url(../../../img/hmma017/memo_bg.png);}
+
+
+
+.hm01709_appoint							{ background: #e9eae3; margin-bottom: 6px;}
+.a_shopdate									{ font-size:12px; font-weight:bold; padding:10px;}
+.a_shop										{ font-size:14px;}
+
+.hm01709_appoint .a_apit										{ border:1px solid #babbb3;}
+.hm01709_appoint .a_apit .a_yearshop							{ border-bottom:1px solid #babbb3;}
+.hm01709_appoint .a_apit .a_yearshop .a_year_select				{ float:left; margin-right:10px;}
+.hm01709_appoint .a_apit .a_yearshop .a_shop_select				{ float:left; max-width: 100%;}
+.hm01709_appoint .a_apit .a_yearshop .a_shop_select select		{ max-width: 218px;}
+
+.hm01709_appoint .a_apit .a_pager_top								{ border-bottom:1px solid #babbb3;}
+.hm01709_appoint .a_apit .a_pager_top .p_kensu						{ float:left;}
+.hm01709_appoint .a_apit .a_pager_top .p_maetugi					{ float:right;}
+.hm01709_appoint .a_apit .a_pager_bottom							{ text-align:center;border-top: 1px solid #babbb3;}
+
+.hm01709_appoint .a_apit a.apit_list_box_wihte,
+.hm01709_appoint .a_apit a.apit_list_box_gray,
+.hm01709_appoint .a_apit a.apit_list_box_stay													{ display:block; color:#333333; text-decoration:none; padding:20px;}
+.hm01709_appoint .a_apit a.apit_list_box_wihte:hover,
+.hm01709_appoint .a_apit a.apit_list_box_gray:hover,
+.hm01709_appoint .a_apit a.apit_list_box_stay:hover												{ color:#fff; background:#499ae4;}
+.hm01709_appoint .a_apit a:hover .apit_list .al_menu .al_set 									{ border-bottom:1px solid #fff;}
+.hm01709_appoint .a_apit a:hover .apit_list .al_menu .al_set:nth-last-of-type(1)  				{ border-bottom:none;}
+.hm01709_appoint .a_apit .reserve_list a																		{ border-bottom:1px solid #babbb3;}
+.hm01709_appoint .a_apit a.apit_list_box_wihte													{ background:#fff;}
+.hm01709_appoint .a_apit a.apit_list_box_gray													{ background:#f6f6f3;}
+.hm01709_appoint .a_apit a.apit_list_box_stay													{ background:#dce7f1;}
+
+
+.hm01709_appoint .a_apit .apit_list												{ }
+.hm01709_appoint .a_apit .apit_list .al_date									{ font-weight:bold; margin-right:10px; float:left;}
+.hm01709_appoint .a_apit .apit_list .al_icon									{ float:left;}
+.hm01709_appoint .a_apit .apit_list .al_shop									{ text-align: right;}
+.hm01709_appoint .a_apit .apit_list .al_shop p									{ width:138px; margin-left:auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
+.hm01709_appoint .a_apit .apit_list .al_menu									{ padding:0;}
+.hm01709_appoint .a_apit .apit_list .al_menu .al_set  							{ border-bottom:1px solid #babbb3; padding:10px 0 5px;}
+.hm01709_appoint .a_apit .apit_list .al_menu .al_set:nth-last-of-type(1)  		{ border-bottom:none;}
+.hm01709_appoint .a_apit .apit_list .al_menu .al_set .al_goods					{ float:left; width: 170px;}
+.hm01709_appoint .a_apit .apit_list .al_menu .al_set .al_price					{ float:right; text-align: right; width: 73px;}
+.hm01709_appoint .a_apit .apit_list .al_menu .al_set .al_price .al_en			{ font-size:10px; margin-left:5px;}
+
+
+.hm01709tkc tr th																{ width:140px;}
+
+
+.hmma01709_karte																{ width:100%; table-layout: fixed;}
+.hmma01709_karte tr td 															{ padding:5px; width:50%;}
+.hmma01709_karte tr td .imglist													{ position:relative;}
+.hmma01709_karte tr td img.karteimg												{ max-width: 100%; border:1px solid #babbb3; border-radius: 5px; -webkit-border-radius:5px; -moz-border-radius:5px; background:#fff;}
+.hmma01709_karte tr td .imglist  img.karteshare 								{ position:absolute; bottom:15px; left:15px; }
+
+
+
+.hm01709_righttabletd															{background: #e9eae3;  margin-bottom: 6px;  border-radius: 3px;  -webkit-border-radius: 3px;  -moz-border-radius: 3px;  padding:15px 10px;  box-shadow: 0 0 0 1px #FFF, 0 0 0 2px #babbb3;}
+
+

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="text/css" http-equiv="Content-Style-Type" />
+<meta content="text/javascript" http-equiv="Content-Script-Type" />
+
+<span id="truckingHeadTag" te:omittag="true" te:escape="false"/>
+
+<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/master.css?var=3" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/sp.css" type="text/css" />
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous" />
+<script src="../../../js/jquery/jquery-2.1.4.min.js"></script>
+
+<link rel="stylesheet" href="../../../js/jquery/animsition/animsition.min.css" type="text/css" />
+<script src="../../../js/jquery/animsition/animsition.min.js"></script>
+<script src="../../../js/jquery/animsition/animsition.edit.js"></script>
+
+<script type="text/javascript">
+<!--
+var submitcount = 1;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(){
+  submitcount = 0;
+}
+function linkSubmit( btnId ) {
+	document.getElementById( btnId ).click();
+}
+window.onload = function(){
+	if(typeof(loadInitFunc) == 'function') {
+		loadInitFunc();
+	}
+	submitcount = 0;
+}
+//-->
+</script>
+
+</head>
+<body class="animsition">
+
+<form id="hmml01014Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 予期せぬエラー -->
+<div id="allMessagesDisp">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+<span id="iserrFlg" te:omittag="true">
+	<div class="error">
+		<div class="contents">
+			<span id="header_err_msg" te:omittag="true"/>
+		</div>
+	</div>
+</span>
+
+<div id="container">
+
+<div id="header">
+	<span id="isNotNullFormTitleImage" te:omittag="true">
+		<div class="logo"><img id="formTitleImage" src="dummy"/></div>
+	</span>
+</div><!--/header-->
+<div id="main">
+<!--
+	<span id="isNotNullFormTitle" te:omittag="true">
+		<h2><span id="formTitle"  te:omittag="true" te:escape="false"/></h2>
+	</span>
+-->
+	<h2>プライバシーポリシー</h2>
+
+	<div class="contents">
+		<p>
+		本サービスはネット予約などの便利な機能を無料でご利用になれるサービスです。<br />
+		24時間いつでもネット予約ができます。<br />
+		ご予約可能時間がその場でわかるので、電話でのスケジュール調整は必要ありません。<br />
+		</p>
+	</div>
+
+	<hr />
+
+	<div class="contents">
+		<h5>1. 個人情報の開示</h5>
+		<p>当サービスは、ユーザーの皆様から提供して頂いた個人情報を、正当な理由のある場合を除き、その同意なくして第三者に開示若しくは提供することはありません。</p><br />
+
+		<h5>2. 個人情報を開示する場合</h5>
+		<p>行政機関または司法機関から、法令・命令その他に基づいてユーザーの個人情報を開示する要求があった場合、適法に開示が要求されている部分に限り、該当する個人情報を提供させていただきます。</p><br />
+
+		<h5>3. 個人情報の保護</h5>
+		<p>当サービスは、ユーザーの皆様から提供して頂いた個人情報を、適切な方法で管理し、不正侵入及び漏洩などの危険が生じないよう、個人情報の適切な管理及び保護に努めます。</p><br />
+
+		<h5>4. 個人情報の照会</h5>
+		<p>当サービスは、ユーザーの皆様が提供された個人情報の照会、修正または削除等を希望される場合には、合理的な範囲で確実に対応させていただきます。</p><br />
+
+		<h5>5. 統計データの利用</h5>
+		<p>当サービスは、提供を受けた個人情報をもとに、個人を特定できない形式による統計データを作成し、利用することができるものとします。</p><br />
+	</div>
+
+
+
+
+</div><!--/main-->
+<div id="footer">
+<!--
+	<p>&copy; All Rights Reserved.</p>
+-->
+</div><!--/footer-->
+
+</div><!--/container-->
+
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sFormNo" />
+<input type="hidden" id="sOfficeCd"/>
+
+</form>
+</body>
+</html>

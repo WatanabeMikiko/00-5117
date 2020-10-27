@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレター－署名選択</title>
+
+
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma026/hmma02617.js"></script>
+
+<base target="_self"/>
+</head>
+<body>
+<form id="hmma02617Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma02620Link" onclick="linkSubmit('doFinishHmma02620');" class="subMenuLink"><img src="../../../img/hmma/icon/template.png" alt="" />ニュースレターテンプレート管理</a>
+ 			<input type="submit" id="doFinishHmma02620" style="display:none;"/>
+			<a id="doFinishHmma02617Link" onclick="linkSubmit('doFinishHmma02617');" class="subMenuLink"><img src="../../../img/hmma/icon/sine.png" alt="" />署名一覧</a>
+ 			<input type="submit" id="doFinishHmma02617" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><img src="../../../img/hmma/icon/write.gif" alt="" />署名一覧</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<table width="100%">
+		<tr>
+			<td class="tableBack pt6 pl15 pb5">
+				<a onclick="linkSubmit('doUpdate');" class="btn btn_11c fleft mr10 bold">変更を反映する</a>
+				<input type="submit" id="doUpdate" value="updbtnLabel" class="btn" style="display:none;" onclick="return updateConfirm();"/>
+                
+				<a onclick="linkSubmit('doAddLine');" class="btn btn_6c fleft ie6hackFloat"><img src="../../../img/hmma/icon/plus2.gif" alt="" />新規追加</a>
+				<input type="submit" id="doAddLine" class="btn" value="新規追加" style="display:none;" />
+
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+            <h3 class="mb0">一覧</h3>
+            
+            <div class=" pl15 pb5 pt5 pr15">
+            	<table width="100%"><tr>
+						<td class="vTop" width="102">
+							<table style="margin-right:20px;"><tr>
+								<td valign="top">
+								<input type="checkbox" id="allchk" onclick="allcheckId(this,'','hmma02617Form','nlsItems')" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								<td valign="top">
+								<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+								</td>
+							</tr></table>
+						</td>
+						<td class="hackDelete vTop" width="100">
+							<input type="image" id="doDeleteLink" src="../../../img/hmma/form/recycle.png" onclick="return nlDeleteConfirm('doDelete');" class="inputDelete" value="削除" />
+							<input type="submit" id="doDelete" style="display:none;" />
+						</td>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="goHmma02617-13" class="ml30"
+                    	   href="javascript:void(0);"
+				            	   onclick="movePage026('02617','doMoveSelfPage',0,true,false,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前</a></span><span id="isdspNextFlg-11">&nbsp;|
+                    	<a id="goHmma02617-15" 
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage026('02617','doMoveSelfPage',0,false,true,false,0);return false;"
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>							
+							
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span>
+							</p>
+						</td>
+					</tr>
+				</table>
+       </div>
+            
+				
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+				<div class="tableBackBottom">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="maillist_check">
+							</td>
+							<td width="30%">
+								<p>署名名称</p>
+							</td>
+							<td  width="70%" class="end">
+								<p>署名内容</p>
+							</td>
+						</tr>
+						<tbody id="nlsItems">
+							<tr id="expkorow" class="dummy">
+								<td class="maillist_check">
+									<input type="checkbox" id="chkFlgInput" disabled="dummy" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								<td>
+			  					<input type="text" class="inputText" id="nlsName" title="署名名称" size="30" style="ime-mode: active; width:260px;" onkeypress="enterCancel(event||window.event);"/>
+			  					<br/>
+				  				<span id="mmsNameMessage" class="valimes"/>
+								</td>
+								<td>
+						  		<textarea id="nlsTextView" title="署名内容" class="inputText line15" style="ime-mode: active; width:600px; height:250px;"/>
+			  					<br/>			  					<span id="mmsTextMessage" class="valimes"/>
+								</td>
+							</tr>
+						</tbody>	
+					</table>
+				</div>
+				<div class="tableBackTop pt15 pb15">
+					<table width="100%">
+						<tr>
+							<td width="260">&nbsp;
+							</td>
+							<td class="pagerBottom" align="center">&nbsp;
+								<span id="isdspPrevFlg-21" class="prev">
+            			<a id="goHmma02617-23" 
+            	   		href="javascript:void(0);"
+            	   		onclick="movePage026('02617','doMoveSelfPage',0,true,false,false,0);return false;" 
+            	   		style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span>
+            		<span id="pageItems-21">
+            			<span id="isNotnowPageFlg">
+		            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+    		        			<span id="page" te:omittag="true"/>
+        		    		</a>
+            			</span>
+            			<span id="isnowPageFlg" class="stay">
+            				<span id="page" te:omittag="true"/>
+ 			           	</span>
+      		      </span>
+								<span id="isdspNextFlg-21" class="next">
+  		          	<a id="goHmma02617-25" 
+      		      	   href="javascript:void(0);"
+          		  	   onclick="movePage026('02617','doMoveSelfPage',0,false,true,false,0);return false;" 
+            			   style="cursor:pointer;text-decoration: none;">
+		            		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+        		    	</a>&nbsp;
+								</span>
+							</td>
+							<td class="pagerBottom2" width="260" align="right">
+								表示件数:
+								<div id="pageLimit02617Items">
+									<input type="hidden" id="pageLimit02617Index"/>
+									<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+									</span>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02640');" class="backSamePage">ニュースレター配信期間設定に戻る</a>
+	<input type="submit" id="doHmma02640" style="display:none;"/>
+</div>
+
+
+<!-- mainContainer -->
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="signatureItemsSave" />
+
+<input type="hidden" id="pageNum02617"/>
+<input type="hidden" id="sortType02617"/>
+<input type="hidden" id="pageLimit02617ItemsSave" />
+<input type="hidden" id="page02617"/>
+<input type="hidden" id="clkPrevFlg02617"/>
+<input type="hidden" id="clkNextFlg02617"/>
+<input type="hidden" id="clkLastFlg02617"/>
+<input type="hidden" id="lastPageNum02617"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit02617"/>
+
+<input type="hidden" id="nlTextFormat-30"/>
+<input type="hidden" id="nlTempDir-30"/>
+<input type="hidden" id="nlsItemsSave"/>
+
+</form>
+</body>
+</html>

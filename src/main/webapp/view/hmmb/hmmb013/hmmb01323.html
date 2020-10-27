@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="windows-31j"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-31j" />
+<title>アンケート－回答フォーム(モバイルリンク用)</title>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body id="hmmb01323Body" bgcolor="white">
+<form id="hmmb01323Form">
+<font id="textfont" color="black">
+
+<div id="ansKeyDisp1" style="display:inline;">
+
+<b>
+<span id="enqName" te:omittag="true"/><br/>
+<span id="isNotEnqNoTerm-1" te:omittag="true">
+【公開期限】<!--<span id="enqOpenDatetime" te:omittag="true"/>　～-->　
+	<span id="enqCloseDatetime" te:omittag="true"/>
+</span>
+</b>
+
+<hr/>
+
+</div>
+
+<div id="messageDisp" style="dummy">
+<font color="red"><span id="allMessages"/></font>&nbsp;
+</div>
+
+<span id="isalreadyReplyFlg-1">ご回答頂きありがとうございました。<br/><br/></span>
+
+<span id="isnotalreadyReplyFlg-1">
+	<span id="isinvalidEnqflg-1"><!-- アンケート無効の場合の表示制御 -->
+		<font color="red">アンケート公開期間外です。</font>
+	</span>
+
+	<span id="isNotinvalidEnqflg-1"><!-- アンケート有効の場合の表示制御 -->
+		<div id="ansKeyDisp2" style="display:inline;">
+			<!--回答キーを入力し適用ボタンを押下して下さい。<br/>
+			※回答キーを入力しなくてもアンケートに回答することは可能です。<br/>-->
+			回答キー<input type="text" class="ipt" id="secRepKey" title="回答キー" size="15" readonly="true"/><input type="submit" class="btn" id="doRepKey" value="適用" disabled="dummy"/><br/>
+			※回答キーを適用することにより、基本項目の入力を自動で行う事が出来ます。<br/>
+			&nbsp;&nbsp;必要が無ければ、回答キーを適用しなくてもアンケートに回答する事が可能です。
+			<span id="secRepKeyMessage" class="valimes"/>
+		</div>
+
+		<hr/>
+
+		<b>■回答項目</b><br/><br/>
+		<div id="enqqItems">
+			<span id="enqqText" te:omittag="true" te:escape="false"/><span id="isEnqqRequiredFlg" te:omittag="true">（必須入力）</span>
+			<span id="isMultiAnsq-1" te:omittag="true">（複数選択可）</span>
+			<br/>
+			<!-- 択一回答設問の場合　→ラジオボタン繰り返し -->
+			<span id="isOneAnsq" te:omittag="true">
+				<span id="enqOneAnsResult" te:layout="pageDirection">
+		　　		<input type="radio" name="enqOneAnsResult" value="dummy"/>
+				</span>
+			</span>
+			<!-- フリー回答設問の場合　→テキストエリア -->
+			<span id="isFreeq" te:omittag="true">
+				<textarea id="freeqAns" title="フリー回答欄" rows="3" cols="20"></textarea><br/>
+				&nbsp;(2000文字以内)<br/>
+			</span>
+			<!-- 複数選択回答設問の場合　→チェックボックス繰り返し -->
+			<span id="isMultiAnsq-2" te:omittag="true">
+				<div id="enqOneAnsItems">
+					<input type="checkbox" id="selFlg" onkeypress="enterCancel(event||window.event);"/>
+					<input type="hidden" id="chkDumHide"/>
+					<span id="aitemText" te:escape="false"/><br/>
+				</div>
+				<br/>
+			</span>
+			<br/>
+		</div>
+		<br/>
+		<span id="isBaseItemflg-1">
+			<b>■基本項目</b>
+			<br/>
+			<br/>
+		</span>
+		<span id="isnameflg">
+			お名前<br/>
+			<input type="text" class="ipt" size="15" id="repName" title="お名前"/>
+			<span id="repNameMessage" class="valimes"/>
+			<br/>
+    	&nbsp;(全角文字 50文字以内)
+    	<br/>
+    	<br/>
+		</span>
+		<span id="isnickflg">
+			ニックネーム<br/>
+			<input type="text" class="ipt" size="15" id="repNick" title="ニックネーム"/>
+			<span id="repNickMessage" class="valimes"/>
+			<br/>
+    	&nbsp;(全角文字 50文字以内)
+    	<br/>
+    	<br/>
+		</span>
+		<span id="istelflg">
+			電話番号<br/>
+			<input type="text" class="ipt" size="15" id="repTel1" title="電話番号"/>
+			<span id="repTel1Message" class="valimes"/>
+			<br/>
+    	&nbsp;(半角数字 各10文字以内)
+    	<br/>
+    	<br/>
+		</span>
+		<span id="isgeneflg">
+			年代<br/>
+			<select id="kyaNendai"/>
+			<span id="kyaNendaiMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="issexflg">
+			性別<br/>
+			<select id="kyaSex"/>
+			<span id="kyaSexMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isjobflg">
+			ご職業<br/>
+			<select id="kyaSyokugyoCd" onkeypress="enterCancel(event||window.event);"/>
+			<span id="kyaSyokugyoCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="ismaddflg">
+			メールアドレス<br/>
+			<input type="text" class="ipt" size="15" id="repMail" title="メールアドレス"/>
+			<span id="repMailMessage" class="valimes"/>
+			<br/>
+			&nbsp;(半角英数字 100文字以内)
+			<br/>
+			<br/>
+		</span>
+		<span id="isaddcdflg">
+			現在お住まいの都道府県<br/>
+			<select id="kyaAddCd"/>
+			<span id="kyaAddCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isaddflg">
+			ご住所<br/>
+			<input type="text" class="ipt" size="15" id="repAddress" title="ご住所"/>
+			<span id="repAddressMessage" class="valimes"/>
+			<br/>
+			&nbsp;(全角文字 100文字以内)
+			<br/>
+			<br/>
+		</span>
+		<span id="isincomeflg">
+			年収<br/>
+			<select id="incomeCd"/>
+			<span id="incomeCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isfamilyflg">
+			同居のご家族<br/>
+			<select id="familyCd"/>
+			<span id="familyCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isBaseItemflg-2">
+			<br/>
+		</span>
+
+	</span><!-- アンケート有効の場合の表示制御 -->
+
+</span>
+
+<span id="isnotalreadyReplyFlg-2">
+	<span id="isnotinvalidEnqflg-2">
+		<input type="submit" class="btn" id="doReplyRegist" value="dummy"/>
+	</span>
+	<span id="isinvalidEnqflg-2">
+		<input type="submit" class="btn" id="doReplyRegist" value="dummy" style="display:none;"/>
+	</span>
+</span>
+
+<span id="isalreadyReplyFlg-3" te:omittag="true">
+<input type="submit" class="btn" id="doReplyRegist" value="dummy" style="display:none;"/>
+<br/>
+<br/>
+ブラウザを閉じて終了してください。
+</span>
+
+</font>
+
+<input type="hidden" id="companyCd"/>
+<input type="hidden" id="enqNo"/>
+
+<input type="hidden" id="baseItemflg-1"/>
+<input type="hidden" id="nameflg-1"/>
+<input type="hidden" id="nickflg-1"/>
+<input type="hidden" id="telflg-1"/>
+<input type="hidden" id="geneflg-1"/>
+<input type="hidden" id="sexflg-1"/>
+<input type="hidden" id="jobflg-1"/>
+<input type="hidden" id="maddflg-1"/>
+<input type="hidden" id="addcdflg-1"/>
+<input type="hidden" id="addflg-1"/>
+<input type="hidden" id="incomeflg-1"/>
+<input type="hidden" id="familyflg-1"/>
+<input type="hidden" id="invalidEnqflg-1"/>
+<input type="hidden" id="couponFlg-1"/>
+
+<input type="hidden" id="bgColor-1"/>
+<input type="hidden" id="fontColor-1"/>
+<input type="hidden" id="bdColor-1"/>
+<input type="hidden" id="bdColor-1"/>
+<input type="hidden" id="mblinkflg-1"/>
+<input type="hidden" id="refKbn-1"/>
+<input type="hidden" id="alreadyReplyFlg"/>
+
+</form>
+</body></html>

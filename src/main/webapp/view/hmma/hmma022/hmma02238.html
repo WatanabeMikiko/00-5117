@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アフターフォローメール－送信内容の確認</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma022/hmma02238.js"></script>
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma02238Form" onSubmit="return doubleSubmitChk()">
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02500Link" onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+			<span id="isnotposKbn" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+					<input type="submit" id="doHmma02206" style="display:none;"/>
+				</td>
+			</span>
+
+				<td class="stay">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a id="doHmma02241Link" onclick="linkSubmit('doHmma02241');" class="subMenuLink"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+		<input type="submit" id="doHmma02241" style="display:none;"/>
+		<a id="doHmma02245Link" onclick="linkSubmit('doHmma02245');" class="subMenuLink"><img src="../../../img/hmma/icon/sine.png" alt="" />署名一覧</a>
+		<input type="submit" id="doHmma02245" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+	<h2><img src="../../../img/hmma/icon/write.png" />アフターフォローメール作成</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pt10 pb10 tableBackBottom">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7"><tr>
+				<td class="stepEnd">
+					ステップ1
+					<a id="doHmma02231Link" onclick="linkSubmit('doHmma02231');" style="cursor:pointer;" title="送信対象の確認"><p>送信対象の確認</p></a>
+					<input type="submit" id="doHmma02231" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+				</td>
+				<td class="stepEnd">
+					ステップ2
+					<a onclick="linkSubmit('doHmma02232');" style="cursor:pointer;" title="送信元情報の入力"><p>送信元情報の入力</p></a>
+					<input type="submit" id="doHmma02232" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+				</td>
+				<td class="stepEnd">
+					ステップ3
+					<a id="doHmma02233Link" onclick="linkSubmit('doHmma02233');" style="cursor:pointer;" title="本文の作成"><p>本文の作成</p></a>
+					<input type="submit" id="doHmma02233" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+				</td>
+				<td class="stepOn">
+					ステップ4
+					<a id="doHmma02238Link" onclick="linkSubmit('doHmma02238');" style="cursor:pointer;" title="送信内容の確認"><p>送信内容の確認</p></a>
+					<input type="submit" id="doHmma02238" style="display:none;"/>
+				</td>
+			</tr></table>
+		</td>
+		</tr>
+		</table>
+	</div>	
+
+	<table width="100%">
+		<tr>
+			<td colspan="3" class="tableBackTop">
+				<h3>送信内容を確認</h3>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" class="padding015 tableBackBottom">
+				<table class="normalTable mb15">
+				<tr class="alt">
+					<th>
+						<p>送信元メールアドレス</p>
+					</th>
+					<td>
+						<span id="afmFromMadd" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>送信者名</p>
+					</th>
+					<td>
+						<span id="afmFromName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						<p>添付</p>
+					</th>
+					<td>
+  					<div id="attachFileNameItems" class="attach">
+    					<a id="openAttach" href="dummy">
+    						<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+    						<span id="attachFileName" te:omittag="true"/>
+    					</a><br/>
+    				</div>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>本文</p>
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+						<span id="ispreFlg" te:omittag="true">
+<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+<pre>
+<span id="afmText" te:omittag="true"/><br/>
+<span id="afmSign" te:omittag="true"/>
+</pre>
+						</span>
+						<span id="isNotpreFlg" te:omittag="true">
+							<iframe src="./hmma02238If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+						</span>
+					</td>
+				</tr>
+				</table>
+
+				<h4>テスト送信</h4>
+
+				<table class="normalTable">
+			<tr>
+			<th>
+				送信先アドレス
+			</th>
+			<td width="100">
+				<input type="text" style="width:318px;" class="inputText ipt" id="sendTestMadd" label="テスト送信先メールアドレス" onkeypress="enterCancel(event||window.event);"/>
+			</td>
+			<td align="left">
+				<a class="btn_6c_s btn_s fleft mr2" onclick="openTenpoRef();">履歴から選択</a>
+				<a id="doSendTestLink" onclick="return afmTestSendConfirm('doSendTest');" style="cursor:pointer;" class="btn_s btn_6c_s fleft">テスト送信</a>
+				<input type="submit" id="doSendTest" style="display:none;"/>
+				<span id="sendTestMaddMessage" class="valimes"/>
+			</td>
+			</tr>
+			</table>
+
+			</td>
+		</tr>
+	</table>
+	<div class="tableBack padding1015">
+	<table width="100%">
+		<tr>
+			<td width="280" align="left">
+				<a id="doHmma02237Link" onclick="linkSubmit('doHmma02237');" class="btn btn_large1" style="cursor:pointer;"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" /><strong>前のステップへ</strong></a>
+				<input type="submit" id="doHmma02237" value="一つ前に戻る" class="btn" style="display:none;" />
+			</td>
+			<td align="center">
+				<a id="doInsertLink" onclick="linkSubmit('doInsert');" class="btn btn_large3 mb5" style="cursor:pointer;"><strong>この内容で送信する</strong></a>
+				<input type="submit" id="doInsert" value="この内容で送信する" style="display:none;" />
+				<a id="doHmma02239Link" onclick="linkSubmit('doHmma02239');" class="btn btn_13c"><img src="../../../img/hmma/other/space.gif" alt="" /><img src="../../../img/hmma/icon/template.png" />テンプレートとして保存</a>
+				<input type="submit" id="doHmma02239" style="display:none;"/>
+			</td>
+			<td width="280">　</td>
+		</tr>
+	</table>
+	</div>
+
+<input type="hidden" id="hmma02231Flg"/>
+<input type="hidden" id="hmma02232Flg"/>
+<input type="hidden" id="hmma02233Flg"/>
+<input type="hidden" id="hmma02234Flg"/>
+
+<input type="hidden" id="schTenpoGroup-999"/>
+<input type="hidden" id="afmFromMadd-999"/>
+<input type="hidden" id="afmFromName-999"/>
+<input type="hidden" id="afmTextFormat-999"/>
+<input type="hidden" id="afmTitle-999"/>
+<input type="hidden" id="afmText-999"/>
+<input type="hidden" id="afmSign-999"/>
+<input type="text"   id="afmTextHtml-999" style="display:none;"/>
+<input type="hidden" id="afmTextText-999"/>
+<input type="text"   id="afmSignHtml-999" style="display:none;"/>
+<input type="hidden" id="afmSignText-999"/>
+<input type="hidden" id="afmTempDir-999"/>
+
+<input type="hidden" id="analyzeSta-999"/>
+<input type="hidden" id="analyzeEnd-999"/>
+
+</form>
+
+<te:include id="afterFollowMailTestRecieverModal" te:src="/layout/hmma/modal/afterFollowMailTestRecieverModal.html" />
+
+</body></html>

@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > シフトパターン管理－日付指定登録</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/timepicker.customize.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090B11.js"></script>
+
+<style type="text/css">
+<!--
+.text-disabled {
+     background-color : transparent;
+}
+.label-disabled {
+     color : silver;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090B11Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+
+$(document).ready( function() {
+
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+
+	$(".inputText.time").timepickerCustomize(1,true);
+});
+//-->
+</script>
+
+	<div id="subMenu">
+        <div id="subMenuRight" class="subMenuLinks">
+            <a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+            <input type="submit" id="doHmma09000" style="display:none;"/>
+        </div><!-- subMenuRight -->
+    </div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09086');" class="back">&nbsp;</a>シフト表
+	</h2>
+
+	<h3 style="margin-bottom: 0px;"><img src="../../../img/hmma/icon/plus2.png" />日付指定追加</h3>
+
+	<table width="100%">
+		<tr>
+			<td align="left">
+				<span id="isNotEdit-1" te:omittag="true">
+				<table>
+					<tr>
+					<td class="pl20 pt10">
+						<span id ="isNullItems-1" te:omittag="true">
+						</span>
+						<span id ="isNotNullItems-1" te:omittag="true">
+							<p>設定した時間を下部一覧に一括で反映が出来ます。また個別設定で個々に設定も可能です。一括反映後は保存ボタンを押してください。</p>
+						</span>
+						</td>
+					</tr>
+				</table>
+				<div class="pl15 pr15 pt15 mb0">
+					<table class="normalTable" width="100%">
+
+					<tr>
+						<th class="nowrap" width="10">
+							<p>出勤時間</p>
+						</th>
+						<td>
+							<input type="text" id="ref_work_start_time" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
+							&nbsp;～&nbsp;
+							<input type="text" id="ref_work_end_time" class="inputText time" maxlength="5" title="出勤時間（終了）"/>
+							<br/>
+							<span id="ref_work_start_timeMessage" class="valimes"/>
+							<span id="ref_work_end_timeMessage" class="valimes"/>
+						</td>
+					</tr>
+					<span id="isHaUserAttendanceEnable" te:omittag="true" >
+					<tr>
+                        <th class="nowrap" width="10">
+                            <p>休憩時間</p>
+                        </th>
+                        <td>
+							<input type="text" id="ref_rest_start_time" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
+                            &nbsp;～&nbsp;
+							<input type="text" id="ref_rest_end_time" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
+							<br/>
+							<span id="ref_rest_start_timeMessage" class="valimes"/>
+							<span id="ref_rest_end_timeMessage" class="valimes"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="nowrap" width="10">
+                            <p>折衝・その他</p>
+                        </th>
+                        <td>
+							<input type="text" id="ref_other_start_time" class="inputText time" maxlength="5" title="折衝・その他（開始）"/>
+                            &nbsp;～&nbsp;
+							<input type="text" id="ref_other_end_time" class="inputText time" maxlength="5" title="折衝・その他（終了）"/>
+							<br/>
+							<span id="ref_other_start_timeMessage" class="valimes"/>
+							<span id="ref_other_end_timeMessage" class="valimes"/>
+                        </td>
+                    </tr>
+					</span>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>予約不可時間</p>
+						</th>
+						<td>
+							<input type="text" id="ref_impossible_first_start_time" class="inputText time" maxlength="5" title="予約不可時間1（開始）"/>
+							&nbsp;～&nbsp;
+							<input type="text" id="ref_impossible_first_end_time" class="inputText time" maxlength="5" title="予約不可時間1（終了）"/>
+							<br/>
+							<span id="ref_impossible_first_start_timeMessage" class="valimes"/>
+							<span id="ref_impossible_first_end_timeMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>予約不可時間</p>
+						</th>
+						<td>
+							<input type="text" id="ref_impossible_second_start_time" class="inputText time" maxlength="5" title="予約不可時間2（開始）"/>
+							&nbsp;～&nbsp;
+							<input type="text" id="ref_impossible_second_end_time" class="inputText time" maxlength="5" title="予約不可時間2（終了）"/>
+							<br/>
+							<span id="ref_impossible_second_start_timeMessage" class="valimes"/>
+							<span id="ref_impossible_second_end_timeMessage" class="valimes"/>
+						</td>
+					</tr>
+
+					</table>
+					<div>
+						<span id ="isNullItems-2" te:omittag="true">
+						</span>
+						<span id ="isNotNullItems-2" te:omittag="true">
+							<table width="100%">
+								<tr>
+									<td colspan="1" align="left" class="tableBackBottom pb10 pt10" rowspan="1">
+										<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto">一括反映</a>
+										<input type="submit" class="btn" id="doUpdate" value="一括反映" style="display:none;" />
+									</td>
+								</tr>
+							</table>
+						</span>
+					</div>
+				</div>
+
+				<tr>
+					<td align="left" class="tableBackTop">
+						<span id ="isNullItems-3" te:omittag="true">
+						</span>
+						<span id ="isNotNullItems-3" te:omittag="true">
+							<h3 style="margin-bottom: 0px;"><img src="../../../img/hmma/icon/plus2.png" />日付指定追加</h3>
+						</span>
+					</td>
+				</tr>
+			</span>
+			<tr>
+			<td class="tableBack">
+				<span id ="isNullItems-4" te:omittag="true">
+				</span>
+				<span id ="isNotNullItems-4" te:omittag="true">
+					<div class="tableBackBottom">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+
+							<td id="doDateSortLink" onclick="linkSubmit('doDateSort');" style="cursor:pointer; width:100px;" title="日付で並べ替え" class="sort">
+   								<div  class="maillist_title_cell">
+   									<a><nobr>日付</nobr></a>
+   									<input type="submit" id="doDateSort" style="display:none;"/>
+   									<div id="dateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+   									<div id="dateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+   								</div>
+   							</td>
+							<td id="doStaffSortLink" onclick="linkSubmit('doStaffSort');" style="cursor:pointer;" title="スタッフ名で並べ替え" class="sort">
+								<div  class="maillist_title_cell">
+									<a><nobr>スタッフ名</nobr></a>
+									<input type="submit" id="doStaffSort" style="display:none;"/>
+									<div id="staffSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="staffSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td style="width: 150px;">
+								<div class="maillist_title_cell">
+									<a><nobr>出勤時間</nobr></a>
+								</div>
+							</td>
+							<td style="width:200px;" >
+								<p><nobr>休憩</nobr><span class="pr3 pl3">/</span>折衝・その他</p>
+							</td>
+							<td class="nowrap" style="width:80px;min-width:150px;">
+								<p><nobr>予約不可時間</nobr></p>
+							</td>
+
+							<span id="isNotEdit-2" te:omittag="true">
+							<td width="8%" class="nowrap" style="min-width:80px;" >
+								<p>削除</p>
+							</td>
+							</span>
+
+						</tr>
+					<!-- 繰り返し-->
+					<!-- <div class="scrollBox"> -->
+							<tbody id="siftAddItems">
+								<tr id="siftAddrow" class="dummy">
+
+									<td style="vertical-align: top; padding-top: 25px;" width="50">
+										<p><span id="huhDay" te:omittag="true"></span></p>
+									</td>
+									<td style="vertical-align: top; padding-top: 25px;" width="50">
+											<span id="isStaff-1">
+												<p><nobr><img src="../../../img/hmma/icon/personal.png" class="mr2" /><span id="staffName" te:omittag="true" /></nobr></p>
+											</span>
+									</td>
+									<span id="isStaff-2">
+										<td class="nowrap" style="vertical-align: top; padding-top: 8px;" width="100">
+												<p class="f10">出勤時間</p>
+
+												<input type="text" id="huhWorkStartTime" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
+												&nbsp;～&nbsp;
+												<input type="text" id="huhWorkEndTime" class="inputText time" maxlength="5" title="出勤時間（終了）"/>
+												<br/>
+												<span id="huhWorkStartTimeMessage" class="valimes"/>
+												<span id="huhWorkEndTimeMessage" class="valimes"/>
+										</td>
+									</span>
+									<span id="isStaff-3">
+										<td class="pb5 nowrap">
+											<span id="isHaUserAttendanceEnable" te:omittag="true" >
+												<p class="f10 pt5">休憩時間</p>
+												<input type="text" id="huhRestStartTime" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
+						                        &nbsp;～&nbsp;
+												<input type="text" id="huhRestEndTime" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
+												<br/>
+												<span id="huhRestStartTimeMessage" class="valimes"/>
+												<span id="huhRestEndTimeMessage" class="valimes"/>
+
+						                        <p class="f10 pt5">折衝・その他</p>
+												<input type="text" id="huhOtherStartTime" class="inputText time" maxlength="5" title="折衝・その他（開始）"/>
+						                        &nbsp;～&nbsp;
+												<input type="text" id="huhOtherEndTime" class="inputText time" maxlength="5" title="折衝・その他（終了）"/>
+												<br/>
+												<span id="huhOtherStartTimeMessage" class="valimes"/>
+												<span id="huhOtherEndTimeMessage" class="valimes"/>
+
+				                            </span>
+										</td>
+									</span>
+									<span id="isStaff-4">
+										<td class="nowrap">
+											<p class="f10 pt5">予約不可</p>
+											<input type="text" id="huhReservationImpossibleFirstStartTime" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
+											&nbsp;～&nbsp;
+											<input type="text" id="huhReservationImpossibleFirstEndTime" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
+											<br/>
+											<span id="huhReservationImpossibleFirstStartTimeMessage" class="valimes"/>
+											<span id="huhReservationImpossibleFirstEndTimeMessage" class="valimes"/>
+
+											<p class="f10 pt5">予約不可</p>
+											<input type="text" id="huhReservationImpossibleSecondStartTime" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
+											&nbsp;～&nbsp;
+											<input type="text" id="huhReservationImpossibleSecondEndTime" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
+											<br/>
+											<span id="huhReservationImpossibleSecondStartTimeMessage" class="valimes"/>
+											<span id="huhReservationImpossibleSecondEndTimeMessage" class="valimes"/>
+
+										</td>
+									</span>
+									<span id="isStaff-5">
+										<span id="isNotEdit-3" te:omittag="true">
+										<td style="text-align: center; vertical-align: top; padding-top: 20px;">
+											<a class="btn btn_5c" id="deleteLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+											<input type="submit" class="btn" id="doDelete" value="削除" style="display:none;"/>
+										</td>
+										</span>
+									</span>
+
+								</tr>
+							</tbody>
+						</table>
+				</div>
+
+				<!-- <div class="tableBackTop pt15 pb15">
+				<table width="100%">
+					<tr>
+						<td width="260">&nbsp;
+						</td>
+						<td class="pagerBottom" align="center">&nbsp;
+							<span id="isdspPrevFlg-21" class="prev"><a id="goHmma01700-23" href="javascript:void(0);" onclick="movePage017('01700','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg"><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a id="goHmma01700-25" href="javascript:void(0);" onclick="movePage017('01700','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a>&nbsp;</span>
+						</td>
+						<td class="pagerBottom2" width="260" align="right">
+							表示件数:<div id="pageLimit01700Items"><input type="hidden" id="pageLimit01700Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+					</tr>
+				</table>
+				</div> -->
+			</span>
+		</td>
+		</tr>
+
+			</td>
+		</tr>
+
+
+		<tr>
+			<td colspan="1" align="left" class="tableBackBottom pb10 pt10" rowspan="1">
+				<a class="btn btn_5c centerAuto" onclick="linkSubmit('doInsertCheck');" shape="rect">保存</a>
+				<input type="submit" id="doInsertCheck" onclick="return saveConfirm();" style="display:none" />
+				<input type="submit" id="doInsert" style="display:none" />
+			</td>
+		</tr>
+	</table>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09086');" class="backSamePage">シフト表に戻る</a>
+		<input type="submit" id="doHmma09086" style="display:none"/>
+	</div>
+
+<input type="hidden" id="salesImportAuth" />
+
+<input type="hidden" id="overwriteCheckFlg" />
+</form>
+
+<te:include id="authRequestModal" te:src="/layout/hmma/modal/delModal.html" />
+
+</body>
+
+</html>

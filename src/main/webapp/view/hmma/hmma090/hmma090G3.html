@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > サムネイル画像表示設定</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script language="JavaScript">
+<!--
+function changeImage(inputElement) {
+    var elements = document.getElementById('tablelist');
+    var collection = elements.rows;
+
+    var elId = inputElement.id;
+
+    var endval = elId.lastIndexOf( ":" );
+    var elemImage = elId.substring( 0 , endval)
+    elemImage = elemImage + ':doPsmReceiptImageUpLoad';
+
+	document.getElementById(linkSubmit(elemImage));
+
+}
+//-->
+</script>
+
+
+</head>
+<body>
+<form id="hmma090G3Form" enctype="multipart/form-data"  onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/> &rsaquo; <span id="ofName" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+	<h3>サムネイル画像編集</h3>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />サムネイル画像の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+					<tr>
+						<th style="width:10%;">
+							<p>サムネイル画像</p>
+						</th>
+						<td>
+							<span id="ispsmReceiptImageDispForIns" te:omittag="true">
+							<div class="mb10">
+								<h4>現在の画像</h4>
+								<img id="psmReceiptImageForIns" src="dummy"/>
+							</div>
+							</span>
+							<div>
+								<h4>画像を選択する</h4>
+								<div>
+									<input type="file" id="psmReceiptImageFileForIns" class="inputText" style="ime-mode: inactive;" onchange="linkSubmit('doPsmReceiptImageForInsUpLoad');" onkeypress="enterCancel(event||window.event);"/>
+									<!-- 伸縮率：<input type="text" class="inputText" style="width:30px;" id="psmReceiptImageRateForIns"/>%<br/> -->
+									<span id="isAndroidRecommendationDisp" te:omittag="true">
+									※推奨384x168ピクセル
+									</span>
+						  			<input type="hidden" id="psmReceiptImageFileForIns"/>
+
+								</div>
+								<p><span id="psmReceiptImageRateForInsMessage" class="valimes"/></p>
+								<input type="submit" id="doPsmReceiptImageForInsUpLoad" style="display:none;"/>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:10%;">
+							<p>サムネイル画像カテゴリ</p>
+							<p>※設定可能なカテゴリは１～４までとする。</p>
+						</th>
+						<td>
+							<span>&nbsp;カテゴリ１：&nbsp;</span><span id="catalog1ForInsTitle" />
+							<select id="catalog1ForIns" title="カテゴリ１"/>
+								<span id="catalog1ForInsMessage" class="valimes"/>
+							<span>&nbsp;カテゴリ２：&nbsp;</span><span id="catalog2ForInsTitle" />
+							<select id="catalog2ForIns" title="カテゴリ２"/>
+								<span id="catalog2ForInsMessage" class="valimes"/>
+							<span>&nbsp;カテゴリ３：&nbsp;</span><span id="catalog3ForInsTitle" />
+							<select id="catalog3ForIns" title="カテゴリ３"/>
+								<span id="catalog3ForInsMessage" class="valimes"/>
+							<span>&nbsp;カテゴリ４：&nbsp;</span><span id="catalog4ForInsTitle" />
+							<select id="catalog4ForIns" title="カテゴリ４"/>
+								<span id="catalog4ForInsMessage" class="valimes"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく画像を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">サムネイル画像一覧</h3>
+		</td>
+	</tr>
+
+<div class="tableBackBottom pl15 pr15 pb10">
+	<table width="100%" class="maillist" id="tablelist">
+		<span id="catalogDtoItems" te:omittag="true">
+			<tr id="sgrow" >
+				<th  style="width:10%;">
+					<p>サムネイル画像</p>
+				</th>
+				<td id="tdhange" >
+					<span id="ispsmReceiptImageDisp" te:omittag="true">
+					<div class="mb10">
+						<h4>現在の画像</h4>
+						<img id="psmReceiptImage" src="dummy"/>
+					</div>
+					</span>
+					<div>
+						<h4>画像を選択する</h4>
+						<div>
+				  			<input type="hidden" id="catalogDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+							<input type="file" id="psmReceiptImageFile" class="inputText" style="ime-mode: inactive;" onchange="changeImage(this)" onkeypress="enterCancel(event||window.event);"/>
+							<!-- 　伸縮率：<input type="text" class="inputText" style="width:30px;" id="psmReceiptImageRate"/>%<br/> -->
+							<span id="isAndroidRecommendationDisp" te:omittag="true">
+							※推奨384x168ピクセル
+							</span>
+							<input type="hidden" id="psmReceiptImageFile"/>
+
+						</div>
+						<p><span id="psmReceiptImageRateMessage" class="valimes"/></p>
+						<input type="submit" id="doPsmReceiptImageUpLoad" style="display:none;"/>
+					</div>
+				</td>
+			</tr>
+			<tr class="bottomBorder" >
+				<th style="width:10%;">
+					<p>サムネイル画像カテゴリ</p>
+					<p>※設定可能なカテゴリは１～４までとする。</p>
+				</th>
+				<td>
+					<input type="hidden" id="catalogDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+					<span>&nbsp;カテゴリ１：&nbsp;</span><span id="catalog1Title" />
+					<select id="catalog1" title="カテゴリ１"/>
+					<span>&nbsp;カテゴリ２：&nbsp;</span><span id="catalog2Title" />
+					<select id="catalog2" title="カテゴリ２"/>
+					<span>&nbsp;カテゴリ３：&nbsp;</span><span id="catalog3Title" />
+					<select id="catalog3" title="カテゴリ３"/>
+					<span>&nbsp;カテゴリ４：&nbsp;</span><span id="catalog4Title" />
+					<select id="catalog4" title="カテゴリ４"/>
+				</td>
+			</tr>
+		</span>
+
+	</table>
+</div>
+</table>
+<div class="tableBackBottom pt10 pl15 pr15 pb10">
+	<div class="clearfix centerAuto" style="width:320px;">
+		<a class="btn btn_8c fleft mr2" onclick="linkSubmit('doSetting');">保存</a>
+		<input type="submit" id="doSetting" style="display:dummy;" />
+	</div>
+</div>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a class="backSamePage" onclick="linkSubmit('doHmma090G2');">店舗一覧に戻る</a>
+ <input type="submit" id="doHmma090G2" style="display:none;"/>
+ <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none;"/>
+ </div>
+
+<input type="hidden" id="ofName-30"/>
+<input type="hidden" id="officeCd-30"/>
+
+<input type="hidden" id="uplImageFileFlg"/>
+<input type="hidden" id="psmReceiptImageFileName-2"/>
+<input type="hidden" id="psmReceiptImageFileNameForIns-2"/>
+<input type="hidden" id="orgImageFileName"/>
+<input type="hidden" id="orgImageFileNameForIns"/>
+
+<input type="hidden" id="catalog1ForInsItemsSave"/>
+<input type="hidden" id="catalog2ForInsItemsSave"/>
+<input type="hidden" id="catalog3ForInsItemsSave"/>
+<input type="hidden" id="catalog4ForInsItemsSave"/>
+<input type="hidden" id="catalog1ItemsSave"/>
+<input type="hidden" id="catalog2ItemsSave"/>
+<input type="hidden" id="catalog3ItemsSave"/>
+<input type="hidden" id="catalog4ItemsSave"/>
+
+<input type="hidden" id="catalogDtoIndex"/>
+
+
+<input type="hidden" id="catalog1ForInsTitleCd-2"/>
+<input type="hidden" id="catalog2ForInsTitleCd-2"/>
+<input type="hidden" id="catalog3ForInsTitleCd-2"/>
+<input type="hidden" id="catalog4ForInsTitleCd-2"/>
+<input type="hidden" id="catalog1TitleCd-2"/>
+<input type="hidden" id="catalog2TitleCd-2"/>
+<input type="hidden" id="catalog3TitleCd-2"/>
+<input type="hidden" id="catalog4TitleCd-2"/>
+
+<input type="hidden" id="catalog1-2"/>
+<input type="hidden" id="catalog2-2"/>
+<input type="hidden" id="catalog3-2"/>
+<input type="hidden" id="catalog4-2"/>
+
+<input type="hidden" id="thumbnailCatalogDto"/>
+<input type="hidden" id="titleCategoryCd"/>
+
+<input type="hidden" id="psmItemsSave"/>
+
+</form>
+</body></html>

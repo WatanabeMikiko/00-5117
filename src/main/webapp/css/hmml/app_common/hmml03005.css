@@ -1,0 +1,18 @@
+@charset "utf-8";
+
+
+/*hmml03005.html
+------------------------------------------------*/
+.nottimelineday																	{padding:15px;}
+.nottimelineday p																{font-size:20px; font-weight:bold; color:#d4d4d4; text-align:center;}
+.reserve_datetime .weekandstaff table tr td										{width:50%;}
+.reserve_datetime .weekandstaff table tr td:nth-of-type(2)						{width:50%;}
+.calendar .calendar_header table tr:first-child th:first-child					{width:auto; border-top:none;}
+.calendar .calendar_header table tr:nth-of-type(2) th							{padding:1px; background:#fff;}
+.calendar .calendar_header table tr:nth-of-type(2) th > div						{padding:5px 0 11px; background:#fff;}
+.calendar .calendar_header table tr:nth-of-type(2) th.day_stay					{background:#76cab7;}
+.calendar .calendar_header table tr:nth-of-type(2) th.day_stay.day_disable > div,
+.calendar .calendar_header table tr:nth-of-type(2) th.day_disable > div			{background:#e1e1e1;}
+.calendar .calendar_header table tr:nth-of-type(2) th.day_stay.day_disable > div span,
+.calendar .calendar_header table tr:nth-of-type(2) th.day_disable > div span	{opacity:0.3;}
+.reservationscontent_enroute													{border-bottom:1px solid #e1e1e1;}

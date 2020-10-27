@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=202002"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+<script>
+$(function () {
+  var $body = $(".calendar"),
+      $navTypeA = $(".calendar_header"),
+      navTypeAOffsetTop = $navTypeA.offset().top;
+
+  $(window).on("scroll", function () {
+    if($(this).scrollTop() > navTypeAOffsetTop - 97) {
+      $body.addClass("fixed");
+    } else {
+      $body.removeClass("fixed");
+    }
+  });
+});
+function clickBackButton() {
+	linkSubmit('doHmml01001');
+}
+</script>
+</head>
+<body>
+
+<form id="hmml03002Form" onSubmit="return doubleSubmitChk()">
+<div>
+
+	<div class="header reserve">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doHmml01001');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+				<input type="submit" id="doHmml01001"  style="display:none;"/>
+			</div>
+			<div>
+				<h2>来店日時</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+    				<div>
+    					<a onclick="linkSubmit('doHmml03090');">
+    						<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+    					</a>
+    					<input type="submit" id="doHmml03090" style="display:none;"/>
+    				</div>
+    		</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+    				<div class="clfx">
+    					<a>
+    						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+    						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+    					</a>
+    				</div>
+    		</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="reserveprocess">
+		<div class="dottedline">
+			<hr class="dashed"/>
+		</div>
+		<div class="processbox">
+			<div class="displaytable">
+				<div>
+					<span>1</span>
+					<p>メニュー</p>
+				</div>
+				<div>
+					<span>2</span>
+					<p>スタッフ</p>
+				</div>
+				<div>
+					<span class="here">3</span>
+					<p>来店日時</p>
+				</div>
+				<div>
+					<span>4</span>
+					<p>予約内容</p>
+				</div>
+				<div>
+					<span>5</span>
+					<p>完了</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="reserve_datetime mgt98">
+
+		<div id="allMessagesDisp" class="master_error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+
+		<div class="pdt15 pdl15 pdr15">
+			<p><span id="reservationCalenderPageText" te:omittag="true" te:escape="false"/></p>
+		</div>
+		<div class="weekandstaff">
+			<table>
+				<tr>
+					<td>
+						<span id="isdspPrevFlg" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01002p')"><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前の週</span></a>
+						</span>
+						<span id="isNotdspPrevFlg" te:omittag="true">
+							<a class="disable" ><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前の週</span></a>
+						</span>
+					</td>
+					<td>
+					<span id="isnothmml01001SkipFlg" te:omittag="true">
+						<a onclick="linkSubmit('doHmml01001');">スタッフの変更</a>
+					</span>
+					</td>
+					<td>
+						<span id="isdspNextFlg" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01002n')"><span>次の週</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</span>
+						<span id="isNotdspNextFlg" te:omittag="true">
+							<a class="disable" ><span>次の週</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="calendar">
+			<div class="calendar_header">
+				<table>
+					<tr>
+						<th rowspan="2" width="55px"></th>
+        		<span id="monthTitleItems" te:omittag="true">
+        			<th id="colsValue" colspan="dummy">
+        				<span id="yearStr" te:omittag="true"/>年<span id="monthStr" te:omittag="true"/>月
+        			</th>
+        		</span>
+					</tr>
+
+					<tr>
+            <span id="dateTitleItems" te:omittag="true">
+            	<span id ="isSaturDay" te:omittag="true">
+					<th class="saturday"><span><span id="dateStr"  te:omittag="true"/></span><span id="weekStr"  te:omittag="true"/></th>
+				</span>
+				<span id ="isSunDay" te:omittag="true">
+					<th class="sunday"><span><span id="dateStr"  te:omittag="true"/></span><span id="weekStr"  te:omittag="true"/></th>
+				</span>
+				<span id ="isnotSaturDay" te:omittag="true">
+					<span id ="isnotSunDay" te:omittag="true">
+						<th><span><span id="dateStr"  te:omittag="true"/></span><span id="weekStr"  te:omittag="true"/></th>
+					</span>
+				</span>
+            </span>
+					</tr>
+
+				</table>
+			</div>
+			<div class="calendar_body">
+				<table>
+					<tr>
+						<td class="time">
+							<table>
+
+            		<span id="timeTitleItems-1" te:omittag="true">
+    						<tr id="timeClassValue"  class="dummy">
+    							<td>
+    								<span id="timeStr-1"  te:omittag="true"/>
+    							</td>
+    						</tr>
+            		</span>
+
+							</table>
+						</td>
+
+
+
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime01Items" te:omittag="true">
+            			<tr id="sts01ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-1" te:omittag="true">
+            						<input type="submit" id="doHmml01003c01" style="display:none;"/>
+            						<a id="doHmml01003c01Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-1" te:omittag="true">
+                				<span id="isHoliday-1" te:omittag="true">
+                					<p id="row01HeightValue" style="dummy"><span/></p>
+                				</span>
+                				<span id="isNotHoliday-1" te:omittag="true">
+                					<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime02Items" te:omittag="true">
+            			<tr id="sts02ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-2" te:omittag="true">
+            						<input type="submit" id="doHmml01003c02" style="display:none;"/>
+            						<a id="doHmml01003c02Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-2" te:omittag="true">
+            						<span id="isHoliday-2" te:omittag="true">
+            							<p id="row02HeightValue" style="dummy"><span/></p>
+            						</span>
+            						<span id="isNotHoliday-2" te:omittag="true">
+            							<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime03Items" te:omittag="true">
+            			<tr id="sts03ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-3" te:omittag="true">
+            						<input type="submit" id="doHmml01003c03" style="display:none;"/>
+            						<a id="doHmml01003c03Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-3" te:omittag="true">
+            						<span id="isHoliday-3" te:omittag="true">
+            							<p id="row03HeightValue" style="dummy"><span/></p>
+            						</span>
+            						<span id="isNotHoliday-3" te:omittag="true">
+            							<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime04Items" te:omittag="true">
+            			<tr id="sts04ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-4" te:omittag="true">
+            						<input type="submit" id="doHmml01003c04" style="display:none;"/>
+            						<a id="doHmml01003c04Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-4" te:omittag="true">
+            						<span id="isHoliday-4" te:omittag="true">
+            							<p id="row04HeightValue" style="dummy"><span/></p>
+            						</span>
+            						<span id="isNotHoliday-4" te:omittag="true">
+            							<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime05Items" te:omittag="true">
+            			<tr id="sts05ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-5" te:omittag="true">
+            						<input type="submit" id="doHmml01003c05" style="display:none;"/>
+            						<a id="doHmml01003c05Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-5" te:omittag="true">
+            						<span id="isHoliday-5" te:omittag="true">
+            							<p id="row05HeightValue" style="dummy"><span/></p>
+            						</span>
+            						<span id="isNotHoliday-5" te:omittag="true">
+            							<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime06Items" te:omittag="true">
+            			<tr id="sts06ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-6" te:omittag="true">
+            						<input type="submit" id="doHmml01003c06" style="display:none;"/>
+            						<a id="doHmml01003c06Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-6" te:omittag="true">
+            						<span id="isHoliday-6" te:omittag="true">
+            							<p id="row06HeightValue" style="dummy"><span/></p>
+            						</span>
+            						<span id="isNotHoliday-6" te:omittag="true">
+            							<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+
+						<td class="reserveTable">
+							<table>
+
+            		<span id="resvTime07Items" te:omittag="true">
+            			<tr id="sts07ClassValue"  class="dummy">
+            				<td>
+            					<span id="isReservation-7" te:omittag="true">
+            						<input type="submit" id="doHmml01003c07" style="display:none;"/>
+            						<a id="doHmml01003c07Link" onclick="dummy"><span class="okcircle"/></a>
+            					</span>
+            					<span id="isNotReservation-7" te:omittag="true">
+            						<span id="isHoliday-7" te:omittag="true">
+            							<p id="row07HeightValue" style="dummy"><span/></p>
+            						</span>
+            						<span id="isNotHoliday-7" te:omittag="true">
+            							<p><span id="statusDsp"  te:omittag="true"/></p>
+            						</span>
+            					</span>
+            				</td>
+            			</tr>
+            		</span>
+
+							</table>
+						</td>
+
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="weekandstaff">
+			<table>
+				<tr>
+					<td>
+						<span id="isdspPrevFlg-1" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01002p')"><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前の週</span></a>
+						</span>
+						<span id="isNotdspPrevFlg-1" te:omittag="true">
+							<a class="disable" ><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前の週</span></a>
+						</span>
+					</td>
+					<td>
+						<span id="isnothmml01001SkipFlg-1" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01001');">スタッフの変更</a>
+						</span>
+					</td>
+					<td>
+						<span id="isdspNextFlg-1" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01002n')"><span>次の週</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</span>
+						<span id="isNotdspNextFlg-1" te:omittag="true">
+							<a class="disable" ><span>次の週</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="icondescription">
+			<table>
+				<tr>
+					<td>
+						<div class="possible"><span ></span></div><span>… ご予約可能</span>
+					</td>
+					<div id="isNotSuppressAskByTel03002" te:omittag="true">
+					<td>
+						<p class="tel"><span >TEL</span></p><span>… お問合せください</span>
+					</td>
+					</div>
+				</tr>
+			</table>
+		</div>
+
+    <span id="isNotNullOfTel" te:omittag="true">
+		<div class="shoptel">
+			<div class="title_normal">
+				<p>お問合せ</p>
+			</div>
+			<a id="ofTelLink" href="dummy" class="telbox">
+				<div class="displaytable">
+					<div>
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+					</div>
+					<div>
+						<p><span id="telNumberStr-2"  te:omittag="true"/></p>
+						<p>※タップでお店に電話します。</p>
+					</div>
+				</div>
+			</a>
+		</div>
+		</span>
+
+		<div class="reservationscontent_enroute">
+			<div class="title_normal">
+				<p>現在の予約内容</p>
+			</div>
+			<div class="box">
+				<ul>
+					<li class="staff">
+						<div class="title_normal">スタッフ</div>
+						<div>
+							<table>
+								<tr>
+
+									<td>
+										<div class="thumbnail">
+											<div class="centered">
+
+												<span id="isDisplayStaffPicUnknown" te:omittag="true">
+													<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+												</span>
+												<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+													<img id="rsvStaffImage" src="dummy" />
+												</span>
+
+											</div>
+										</div>
+									</td>
+
+									<span id="isDisplayReservationStaff" te:omittag="true">
+    									<td>
+    										<span id="isNotNoName" te:omittag="true">
+        										<p class="staffname_kana"><span id="rsvStaffNameFurigana" te:omittag="true"/></p>
+        								</span>
+        								<p class="staffname"><span id="rsvStaffName" te:omittag="true"/></p>
+    									</td>
+									</span>
+									<span id="isNotDisplayReservationStaff" te:omittag="true">
+										<td></td>
+									</span>
+
+								</tr>
+							</table>
+						</div>
+					</li>
+					<li class="menu">
+						<div class="title_normal">メニュー</div>
+						<div>
+							<ul>
+								<span id="isdisplayServicePriceFlg-4" te:omittag="true">
+    								<li class="total">
+    									<p><span>合計</span><span><span id="serviceTotalPrice" te:omittag="true"/></span><span>円</span></p>
+
+            					<span id="ispriceInputFlg" te:omittag="true">
+            						<p class="f10">※別途追加料金が発生します</p>
+            					</span>
+    								</li>
+    						</span>
+
+								<span id="goodsNameItems" te:omittag="true">
+    								<li class="menulist">
+    									<div>
+    										<table>
+    											<tr>
+    												<td><span id="goodsName" te:omittag="true"/></td>
+    	 											<td><!--100,000<span class="f12 mgl3">円</span>--></td>
+    											</tr>
+    										</table>
+    									</div>
+    								</li>
+    						</span>
+
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+
+	</div>
+
+</div>
+
+<input type="submit" id="doHmml01002n" style="display:none;"/>
+<input type="submit" id="doHmml01002p" style="display:none;"/>
+
+
+	<input type="hidden" id="displayServiceTimeFlg-999"/>
+	<input type="hidden" id="displayServicePriceFlg-999"/>
+
+  <input type="hidden" id="sCompanyCd"/>
+  <input type="hidden" id="sOfficeCd"/>
+  <input type="hidden" id="sKokyakuCd"/>
+
+
+<input type="hidden" id="resvTime01ItemsSave"/>
+<input type="hidden" id="resvTime02ItemsSave"/>
+<input type="hidden" id="resvTime03ItemsSave"/>
+<input type="hidden" id="resvTime04ItemsSave"/>
+<input type="hidden" id="resvTime05ItemsSave"/>
+<input type="hidden" id="resvTime06ItemsSave"/>
+<input type="hidden" id="resvTime07ItemsSave"/>
+<input type="hidden" id="dspPageNo"/>
+
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ジョイントメール - アドレス帳</title>
+</head>
+<body>
+<form id="hmmb01605Form">
+
+<h3>アドレス帳</h3>
+
+<!-- 画面パラメータ -->
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="insAdd"/>
+<!-- 画面保持項目 -->
+<input type="hidden" id="mailNo"/>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+顧客名：<input type="text" id="kyaNameCond"/><br/>
+顧客アドレス：<input type="text" id="kyaMailAddressCond"/><br/>
+<br/>
+<input type="submit" id="doSearch" value="検索開始"/><br/>
+
+<hr/>
+<div id="addressItems">
+	<input type="hidden" id="addressIndex"/>
+	<a href="dummy" id="goHmmb01605Select"><span id="kyaName" te:omittag="true"/></a><br/>
+</div>
+
+<br/>
+<span id="isdspPrevFlg" te:omittag="true"><a href="dummy" id="prevHmma01605" accesskey="*">前</a></span>
+
+<span id="pageItems">
+	<span id="isNotnowPageFlg" te:omittag="true">
+		<span>
+			<a id="pageNumLinks" href="dummy" style="cursor:pointer;">
+				<span id="page" te:omittag="true"/>
+			</a>
+		</span>
+	</span>
+	<span id="isnowPageFlg" te:omittag="true">
+		<span class="stay">
+			<span id="page" te:omittag="true"/>
+		</span>
+	</span>
+</span>
+
+<span id="isdspNextFlg" te:omittag="true"><a href="dummy" id="nextHmma01605" accesskey="#">次</a></span>
+
+
+<hr/>
+<a href="dummy" id="goHmmb01601" accesskey="">フォルダ一覧へ</a><br/>
+<!--<a href="dummy" id="goHmmb00001">メニューに戻る</a>-->
+
+</form>
+</body>
+</html>

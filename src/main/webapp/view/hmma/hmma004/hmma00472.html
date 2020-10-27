@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>読者登録フォーム管理－読者登録フォーム作成</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma00472.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01301Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="stay">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+    	<span id="isdoHmma00500999AuthFlg-3">
+				<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+				<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+    	</span>
+    	<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+    	<span id="isdoHmma00500999AuthFlg-4">
+				<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+				<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2 class="mb7">読者登録フォームの作成</h2>
+	<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+		<p class="mb5">読者登録フォーム名：<strong><span id="mgName" te:omittag="true"/></strong></p>
+		<a href="dummy" id="pcMgForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/pc.gif" class="mr2" alt="" />PC版登録フォームの参照</a>
+		<a href="dummy" id="mbMgForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />携帯版登録フォームの参照</a>
+		<div id="iscouponDspFlg" class="fleft"><a href="dummy" id="mgCoupon" target="_blank" class="btn btn_14c ie6hackFloat "><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />サンキュークーポン</a></div>
+	</div>
+
+	<h3 class="mb0">HTMLコード</h3>
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+
+		<p class="mb10">以下のHTMLコードをコピーしてあなたのWebサイトのコードに貼り付けてください。<br/>バーコードは右クリックで「名前を付けて画像を保存」で保存して使用してください。</p>
+
+		<table>
+			<tr>
+				<td colspan="4">
+					<h7><img src="../../../img/hmma/icon/pc.gif" class="mr2 mb2" alt="" />WEBフォーム埋め込み（iframe用）</h7>
+				</td>
+			</tr>
+		    <tr>
+		        <td>
+		          <textarea id="htmlCodeTxt1" title="HTMLコード" class="inputText inputText00472 mr10 mb0 line15" style="margin-bottom:5px;"></textarea>
+		        </td>
+		        <td class="pr10 mb0">&nbsp;</td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt1');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	-->
+
+			<tr>
+				<td colspan="4">
+					<h7><img src="../../../img/hmma/icon/pc.gif" class="mr2 mb2" alt="" />テキストリンク（PCページ用）</h7>
+				</td>
+			</tr>
+			<tr>
+	   			<td>
+					<textarea id="htmlCodeTxt2" title="HTMLコード"  class="inputText inputText00472 mr10" style="margin-bottom:5px;"></textarea>
+	   			</td>
+		        <td class="vTop mt4 pr10">
+		       	<!--
+		        <img id="pcMgQrUrl" src="dummy"/>
+		       	-->
+		      </td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt2');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	-->
+
+
+			<tr>
+				<td colspan="4">
+					<h7><img src="../../../img/hmma/icon/mobile.gif" class="mr2 mb2" alt="" />テキストリンク（携帯ページ用）</h7>
+				</td>
+			</tr>
+		    <tr>
+	   			<td>
+					<textarea id="htmlCodeTxt3" title="HTMLコード" class="inputText inputText00472 mr10" style="margin-bottom:5px;"></textarea>
+	   			</td>
+		        <td class="vTop mt4 pr10"><img id="moMgQrUrl" src="dummy"/></td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt3');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	-->
+
+			<tr>
+				<td colspan="4">
+					<h7>空メール登録</h7>
+				</td>
+			</tr>
+		    <tr>
+	   			<td>
+	          		<textarea id="htmlCodeTxt4" title="HTMLコード" class="inputText inputText00472 mr10" style="margin-bottom:5px;"></textarea>
+	   			</td>
+		      <td class="vTop mt4 pr10">
+		      	<table>
+		      		<tr>
+		      			<td>DoCoMo用</td>
+		      			<td>&nbsp;</td>
+		      			<td>au/SoftBank用</td>
+		      		</tr>
+		      		<tr>
+		      			<td><img id="emptMgQrUrlDocomo" src="dummy"/></td>
+		      			<td>&nbsp;</td>
+		      			<td><img id="emptMgQrUrlAuSoft" src="dummy"/></td>
+		      		</tr>
+		      	</table>
+		      </td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt4');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	-->
+
+			<tr>
+				<td colspan="4">
+					<h7>空メール解約</h7>
+				</td>
+			</tr>
+		    <tr>
+	   			<td>
+	          		<textarea id="htmlCodeTxt5" title="HTMLコード" class="inputText inputText00472 mr10" style="margin-bottom:5px;"></textarea>
+	   			</td>
+		        <td class="pr10">&nbsp;</td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+		    		<a onclick="return copyClipHtmlCd('htmlCodeTxt5');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		    -->
+		</table>
+
+		<a id="doFinishHmma00400-1Link" onclick="linkSubmit('doFinishHmma00400-1');" class="btn btn_3c centerAuto bold">完了</a>
+	</div>
+
+
+<input type="submit" id="doFinishHmma00400-1" style="display:none;"/>
+
+<input type="hidden" id="mgNo"/>
+<input type="hidden" id="formMgUrl"/>
+<input type="hidden" id="pcMgUrl"/>
+<input type="hidden" id="moMgUrl"/>
+<input type="hidden" id="emptMgUrl"/>
+<input type="hidden" id="emptDelMgUrl"/>
+<input type="hidden" id="linktextstr"/>
+<input type="hidden" id="empMailReglinktextstr"/>
+<input type="hidden" id="empMailQuitlinktextstr"/>
+
+
+<script LANGUAGE="javascript">
+<!--
+	chgHtmlcode();
+ -->
+</script>
+
+</form>
+</body></html>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >送料設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+</head>
+<body>
+<form id="hmma09075Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2 class="mb10">都道府県別送料設定</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<table width="100%" class="tableTypeB">
+		<tr>
+			<td class="pt6 pl15 pb10">
+    			<div class="fleft pt5 pr5">
+        			<select id="localAreaSetting"/>の地域に
+        			<input type = "text" title="送料" id="localAreaSettingPostage" style="width:80px;" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>を
+				</div>
+				<a class="btn btn_6c fleft mr15" onclick="linkSubmit('doLocalAreaSetting');">一括入力</a>
+				<input type="submit" id="doLocalAreaSetting" style="display:none;"/>
+				<span id="localAreaSettingPostageMessage" class="valimes"/>
+			</td>
+		</tr>
+	</table>
+	<br/>
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<table width="100%" class="normalTable mb5">
+			<tr>
+				<th>地域</th>
+				<th>都道府県</th>
+				<th>送料</th>
+			</tr>
+			<tbody id="postageAreaHmma09076Items">
+				<tr>
+				  <td id="isCspaLocalArea" rowspan="2">
+                <span id="cspaLocalAreaName">dummy</span>
+          </td>
+					<td>
+						<p><span id="cspaAddName" te:omittag="true"/></p>
+					</td>
+				  <td>
+						<input type = "text" title="送料" id="cspaPostage" style="width:80px;" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+						<br/><span id="cspaPostageMessage" class="valimes"/>
+				  </td>
+				</tr>
+			</tbody>
+		</table>
+
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">設定</a>
+		<input type="submit" id="doUpdate" style="display:none;"/>
+
+		<a class="backSamePage" onclick="linkSubmit('doHmma09075');">戻る</a>
+		<input type="submit" id="doHmma09075" style="display:none;"/>
+
+	</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a class="backSamePage" onclick="linkSubmit('doHmma09074');">送料一覧画面</a>
+	<input type="submit" id="doHmma09074" style="display:none;"/>
+	<a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+
+<input type="hidden" id="cspDeliveryCompanyName"/>
+<input type="hidden" id="cspPostageKbn"/>
+<input type="hidden" id="cspUniformlyPostage"/>
+<input type="hidden" id="creditSettlePostageRangeItemsSave"/>
+<input type="hidden" id="creditSettlePostageRangeIndex"/>
+<input type="hidden" id="csprToMoneyFirst"/>
+<input type="hidden" id="csprPostageFirst"/>
+<input type="hidden" id="postageRangeOverMoney"/>
+<input type="hidden" id="cspExceptionFlg"/>
+<input type="hidden" id="cspExceptionText"/>
+
+<input type="hidden" id="csprPostageKbnFirst"/>
+<input type="hidden" id="csprPostageKbnOverMoney"/>
+<input type="hidden" id="callHmma09076PageKbn"/>
+
+<input type="hidden" id="creditSettlePostageAreaItemsSave"/>
+<input type="hidden" id="creditSettlePostageAreaDtoListFirstSave"/>
+<input type="hidden" id="creditSettlePostageAreaDtoListOverMoneySave"/>
+
+
+</form>
+</body></html>

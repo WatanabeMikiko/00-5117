@@ -1,0 +1,54 @@
+#colorpicker {
+	BORDER-RIGHT: #c0c0c0 2px outset; BORDER-TOP: #c0c0c0 2px outset; Z-INDEX: 1000; BACKGROUND: #f9f9f9; OVERFLOW: hidden; BORDER-LEFT: #c0c0c0 2px outset; WIDTH: 145px; BORDER-BOTTOM: #c0c0c0 2px outset; POSITION: absolute; HEIGHT: 135px
+}
+#colorpicker-hue-container {
+	LEFT: 120px; WIDTH: 18px; POSITION: absolute; TOP: 4px; HEIGHT: 110px
+}
+#colorpicker-hue-bg-img {
+	WIDTH: 100%; HEIGHT: 100%
+}
+#colorpicker-hue-slider {
+	LEFT: 0px; WIDTH: 100%; POSITION: absolute; TOP: 0px; HEIGHT: 100%
+}
+#colorpicker-hue-thumb {
+	Z-INDEX: 1009; LEFT: 0px; WIDTH: 18px; CURSOR: default; POSITION: absolute; TOP: 0px; HEIGHT: 18px
+}
+#colorpicker-bar {
+	PADDING-RIGHT: 10px; TEXT-ALIGN: right
+}
+#colorpicker-close {
+	FONT-WEIGHT: bold; FONT-SIZE: 10px; CURSOR: pointer; COLOR: blue; FONT-FAMILY: Tahoma, Helvetica, Sans-Serif
+}
+#colorpicker-div {
+	BORDER-RIGHT: #666 1px solid; BORDER-TOP: #666 1px solid; LEFT: 8px; BORDER-LEFT: #666 1px solid; WIDTH: 100px; BORDER-BOTTOM: #666 1px solid; POSITION: absolute; TOP: 8px; HEIGHT: 100px
+}
+#colorpicker-bg {
+	Z-INDEX: 1001; LEFT: 0px; OVERFLOW: hidden; WIDTH: 100%; POSITION: absolute; TOP: 0px; HEIGHT: 100%
+}
+#colorpicker-bg-overlay {
+	Z-INDEX: 1001; LEFT: 0px; OVERFLOW: hidden; WIDTH: 100%; POSITION: absolute; TOP: 0px; HEIGHT: 100%
+}
+#colorpicker-selector {
+	MARGIN-TOP: -6px; Z-INDEX: 1009; LEFT: 0px; MARGIN-LEFT: -6px; WIDTH: 11px; CURSOR: default; POSITION: absolute; TOP: 0px; HEIGHT: 11px
+}
+#colorpicker-selector IMG {
+	LEFT: 0px; POSITION: absolute; TOP: 0px
+}
+#colorpicker-footer {
+	LEFT: 10px; WIDTH: 127px; POSITION: absolute; TOP: 114px
+}
+#colorpicker-value {
+	FLOAT: left
+}
+#colorpicker-value {
+	FONT-SIZE: 9px! important; FONT-FAMILY: Helvetica, Verdana, Sans-Serif; HEIGHT: 10px
+}
+#colorpicker-value-input {
+	FONT-SIZE: 9px! important; FONT-FAMILY: Helvetica, Verdana, Sans-Serif; HEIGHT: 10px
+}
+#colorpicker-value-input {
+	WIDTH: 40px
+}
+#colorpicker-okbutton {
+	BORDER-RIGHT: #666666 1px solid; PADDING-RIGHT: 10px; BORDER-TOP: #666666 1px solid; PADDING-LEFT: 10px; FONT-SIZE: 10px; BACKGROUND: #3366ff; FLOAT: right; PADDING-BOTTOM: 0px; BORDER-LEFT: #666666 1px solid; COLOR: #ffffff; PADDING-TOP: 0px; BORDER-BOTTOM: #666666 1px solid; FONT-FAMILY: Tahoma, Helvetica, Sans-Serif
+}

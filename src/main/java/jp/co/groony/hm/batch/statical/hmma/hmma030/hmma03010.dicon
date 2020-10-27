@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 顧客インデックスファイル一括作成バッチ  -->
+	<component name="hmma03010" class="jp.co.groony.hm.batch.statical.hmma.hmma030.Hmma03010STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="dummyProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 店舗グループDAO -->
+	<component name="TenpoGroupDao" class="jp.co.groony.hm.dao.TenpoGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- POSポータルコメントロジック -->
+	<component name="PosPortalCommentLogic" class="jp.co.groony.hm.batch.statical.hmma.hmma030.PosPortalCommentLogic">
+	</component>
+
+	<!-- POSポータルコメントロジック内 -->
+	<!-- POSポータルコメントDAO -->
+	<component name="PosPortalCommentDao" class="jp.co.groony.hm.dao.PosPortalCommentDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- POSポータル表示コメントDAO -->
+	<component name="PosPortalCommentDisplayDao" class="jp.co.groony.hm.dao.PosPortalCommentDisplayDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上DAO -->
+	<component name="SalesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- POS端末DAO -->
+	<component name="PosTermDao" class="jp.co.groony.hm.dao.PosTermDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 会計期間DAO -->
+	<component name="AccountingPeriodDao" class="jp.co.groony.hm.dao.AccountingPeriodDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 商品DAO -->
+	<component name="GoodsDao" class="jp.co.groony.hm.dao.GoodsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販促ユーザDAO -->
+	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 営業時間DAO -->
+	<component name="ChangeDateTimeDao" class="jp.co.groony.hm.dao.ChangeDateTimeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- オフィスDAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上目標（月単位）DAO -->
+	<component name="SalesObjectivesMonthlyDao" class="jp.co.groony.hm.dao.SalesObjectivesMonthlyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 予約DAO -->
+	<component name="ReservationDao" class="jp.co.groony.hm.dao.ReservationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 顧客マスタDAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 休日DAO -->
+	<component name="HolidayDao" class="jp.co.groony.hm.dao.HolidayDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- POSポータルコメントイベントDAO -->
+	<component name="PosPortalCommentEventDao" class="jp.co.groony.hm.dao.PosPortalCommentEventDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 購入サービスDAO -->
+	<component name="KounyuServiceDao" class="jp.co.groony.hm.dao.KounyuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗グループロジック -->
+	<component name="HmTenpoGroupLogic" class="jp.co.groony.hm.logic.HmTenpoGroupLogic">
+	</component>
+	<!-- 年代種別テーブルDAO -->
+	<component name="consumerKbnDao" class="jp.co.groony.hm.dao.ConsumerKbnDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗グループロジック内 -->
+	<!-- 店舗グループマッピングDAO -->
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

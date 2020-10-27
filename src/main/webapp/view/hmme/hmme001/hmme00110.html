@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+
+<!-- パワナレ共通js -->
+<script language="javascript" src="../../../js/hm.js"></script>
+<script language="javascript" src="../../../js/hmConst.js"></script>
+
+<title id="title"/>
+
+<!-- 2重サブミット防止制御 -->
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+<form id="hmme00110Form" onSubmit="return doubleSubmitChk()">
+
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+
+<div id="cart">
+
+	<div class="header">
+
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<a id="gohmme00101" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a>
+		</span>
+
+	</div><!--/header-->
+
+	<ul class="cartflow">
+		<li>買い物カゴ</li>
+		<li class="arrow"></li>
+		<li>お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li class="current">注文完了</li>
+	</ul>
+	<br clear="all" /><br />
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<span id="isNotcreditErrorFlg">
+    	<span id="isNotinvalidOrderFlg">
+        	<div class="fc">
+        		<h2>ご注文ありがとうございます。</h2>
+        		<span id="issendUserMailFlg">
+        		<p>
+        			折り返し、受付メールをお送りしております。<br />
+        			メールが届かない場合、送信が完了していないことがございます。<br />
+        			お手数ではございますが<a id="aboutGoodsMailTo" href="dummy">こちらのメールアドレス</a>宛にご連絡ください。
+        		</p>
+        		</span>
+        	</div>
+      </span>
+  </span>
+
+	<span id="iscreditErrorFlg">
+    	<span id="isNotinvalidOrderFlg">
+				<h2>クレジットカードの決済処理に失敗しました。</h2>
+			</span>
+	</span>
+
+	<br />
+	<div class="fc">
+		<input type="submit" id="doHmme00101" value="ショップへ戻る" class="btn" />
+	</div>
+
+<br clear="all" />
+</div>
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+<ul class="cartflow">
+	<li>買い物カゴ</li>
+	<li class="arrow"></li>
+	<li>お客様情報の入力</li>
+	<li class="arrow"></li>
+	<li>確認</li>
+	<li class="arrow"></li>
+	<li class="current">注文完了</li>
+	<div class="clear"></div>
+</ul>
+
+<div id="allMessagesDisp" class="error">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+<span id="isNotcreditErrorFlg">
+	<span id="isNotinvalidOrderFlg">
+    	<div class="thanks">
+    		<strong>ご注文ありがとうございます。</strong>
+    		<span id="issendUserMailFlg">
+    		<p>
+    			折り返し、受付メールをお送りしております。<br />
+    			メールが届かない場合、送信が完了していないことがございます。<br />
+    			お手数ではございますが<a id="aboutGoodsMailTo" href="dummy">こちらのメールアドレス</a>宛にご連絡ください。
+    		</p>
+    		</span>
+    	</div>
+  </span>
+</span>
+
+<span id="iscreditErrorFlg">
+	<span id="isNotinvalidOrderFlg">
+			<h2>クレジットカードの決済処理に失敗しました。</h2>
+		</span>
+</span>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+<ul class="cartflow">
+	<li>買い物カゴ</li>
+	<li class="arrow"></li>
+	<li>お客様情報の入力</li>
+	<li class="arrow"></li>
+	<li>確認</li>
+	<li class="arrow"></li>
+	<li class="current">注文完了</li>
+	<div class="clear"></div>
+</ul>
+
+<div id="allMessagesDisp" class="error">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+<span id="isNotcreditErrorFlg">
+	<span id="isNotinvalidOrderFlg">
+    	<div class="thanks">
+    		<strong>ご注文ありがとうございます。</strong>
+    		<span id="issendUserMailFlg">
+    		<p>
+    			折り返し、受付メールをお送りしております。<br />
+    			メールが届かない場合、送信が完了していないことがございます。<br />
+    			お手数ではございますが<a id="aboutGoodsMailTo" href="dummy">こちらのメールアドレス</a>宛にご連絡ください。
+    		</p>
+    		</span>
+    	</div>
+  </span>
+</span>
+
+<span id="iscreditErrorFlg">
+	<span id="isNotinvalidOrderFlg">
+			<h2>クレジットカードの決済処理に失敗しました。</h2>
+		</span>
+</span>
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kokyakuLoginDtoSave" />
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="buyGoodsDtoItemsSave" />
+<input type="hidden" id="subtotal-30" />
+
+<input type="hidden" id="trans_code" />
+<input type="hidden" id="user_id" />
+<input type="hidden" id="result" />
+<input type="hidden" id="order_number" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LiveMembers お知らせ作成</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<script language="Javascript">
+function deleteKokyakuConfirm(){
+  return window.confirm("削除します。よろしいですか？");
+}
+</script>
+
+</head>
+<body>
+<form id="hmma090M10Form">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+				</li>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istextBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M8');" shape="rect">&nbsp;</a>LiveMembers お知らせ作成
+<span id="isEdit" te:omittag="true">&nbsp;編集</span>
+<span id="isCopy" te:omittag="true">&nbsp;コピーして新規作成</span>
+</h2>
+
+
+	<span id="allMessages" class="stames"></span>
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+		<!-- =======================一覧======================= -->
+        <h3>顧客リスト</h3>
+
+	<table width="100%" style="width:100%;">
+		<tr>
+
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+					<table width="100%"><tr>
+						<td class="vTop" width="102">
+							<table style="margin-right:20px;"><tr>
+								<td valign="top"><input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma090M10Form','mgKokyakuItems')" onkeypress="enterCancel(event||window.event);"/></td>
+								<td valign="top"><label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label></td>
+							</tr></table>
+						</td>
+						<td class="hackDelete vTop" width="60">
+							<input id="doDelete" value="削除" type="submit" src="../../../img/hmma/form/recycle.png" class="inputDelete" onclick="return deleteKokyakuConfirm();" onkeypress="enterCancel(event||window.event);"/>
+						</td>
+						<td class="vTop" align="left">
+							<div class="f10 ml5 nowrap"><p>チェックボックスにチェックを入れ削除アイコンをクリックすると顧客の削除が行えます。</p></div>
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+		        					<span id="isdspPrevFlg-11">
+			                    	<a id="goHmma090M10-13" class="ml30"
+			                    	   href="javascript:void(0);"
+							            	   onclick="movePage090('090M10','doMoveSelfPage',0,true,false,false,0);return false;"
+			                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+			                    	<a id="goHmma090M10-15"
+			                    	   href="javascript:void(0);"
+							            	   onclick="movePage090('090M10','doMoveSelfPage',0,false,true,false,0);return false;"
+			                    	   style="cursor:pointer;text-decoration: none;">
+			                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+			                    	</a>&nbsp;
+		        					</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中(<span id="dispCntFrom"/>－<span id="dispCntTo"/>)</span></p>
+						</td>
+					</tr>
+				</table>
+			</td>
+
+		</tr>
+		<tr>
+			<td colspan="4" class="tableBack">
+
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="maillist_check">
+					</td>
+					<td width="200px">
+						<p>顧客名</p>
+					</td>
+					<td width="100px">
+						<p>電話番号</p>
+					</td>
+					<td width="100px">
+						<p>携帯番号</p>
+					</td>
+					<td width="200px">
+						<p>メールアドレス</p>
+					</td>
+					<td>
+						<p>住所</p>
+					</td>
+				</tr>
+
+	        <!-- 繰り返し -->
+	        <tbody id="mgKokyakuItems">
+	        <tr id="expkorow" class="dummy">
+						<td class="maillist_check">
+							<input type="checkbox" id="delflg" name="delchk" style="display:inline;"/>
+						</td>
+	        	<td>
+	        		<img id ="kyaIcon" style="margin:-1px 4px 0 0;" src="dummy"/><span id="kyaName" te:omittag="true"/>
+	        	</td>
+	         	<td>
+	        		<span id="kyaTel1" te:omittag="true"/>
+	         	</td>
+	         	<td>
+	        		<span id="kyaMTel1" te:omittag="true"/>
+	         	</td>
+	         	<td>
+	        		<span id="kyaMailAddress" te:omittag="true"/>
+	         	</td>
+	         	<td class="end">
+	        		<span id="kyaCutAddressDsp" te:omittag="true"/>
+	         	</td>
+	        </tr>
+	        </tbody>
+
+
+		</table>
+
+
+    	<div class="tableBack pt15 pb15">
+    		<table width="100%">
+    			<tr>
+    				<td width="260">&nbsp;
+
+    				</td>
+    				<td class="pagerBottom" align="center">&nbsp;
+
+    					<span id="isdspPrevFlg-21" class="prev">
+                	<a id="goHmma090M10-23"
+                	   href="javascript:void(0);"
+                	   onclick="movePage090('090M10','doMoveSelfPage',0,true,false,false,0);return false;"
+                	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+                	<span id="isNotnowPageFlg">
+                		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+                			<span id="page" te:omittag="true"/>
+                		</a>
+                	</span>
+                	<span id="isnowPageFlg" class="stay">
+                		<span id="page" te:omittag="true"/>
+                	</span>
+                </span>
+
+    					<span id="isdspNextFlg-21" class="next">
+                	<a id="goHmma090M10-25"
+                	   href="javascript:void(0);"
+                	   onclick="movePage090('090M10','doMoveSelfPage',0,false,true,false,0);return false;"
+                	   style="cursor:pointer;text-decoration: none;">
+                		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+    					</span>
+
+    				</td>
+    				<td class="pagerBottom2" width="260" align="right">
+
+    					表示件数:
+    					<div id="pageLimit090M10Items">
+    						<input type="hidden" id="pageLimit090M10Index"/>
+    						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+    						</span>
+    					</div>
+    				</td>
+    			</tr>
+    		</table>
+    	</div>
+
+    	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+		</td>
+	</tr>
+	<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a id="doBackPage-2Link" onclick="linkSubmit('doHmma090M8');" class="backSamePage">戻る</a>
+				<input type="submit" id="doHmma090M8" style="display:none;"/>
+			</td>
+	</tr>
+	</table>
+
+
+<input type="hidden" id="pageNum090M10"/>
+<input type="hidden" id="pageLimit090M10ItemsSave" />
+<input type="hidden" id="page090M10"/>
+<input type="hidden" id="clkPrevFlg090M10"/>
+<input type="hidden" id="clkNextFlg090M10"/>
+<input type="hidden" id="clkLastFlg090M10"/>
+<input type="hidden" id="lastPageNum090M10"/>
+<input type="hidden" id="pageLimit090M10"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+</form>
+</body>
+</html>

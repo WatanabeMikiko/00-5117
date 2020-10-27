@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- メールデータluceneインデックス更新タスク -->
+    <component name="hmma01683" class="jp.co.groony.hm.batch.statical.hmma.hmma016.Hmma01683STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txUpdMailBoxUsedSize">j2ee.requiredTx</aspect>
+    </component>
+    
+    <!-- lucene util -->
+    <component name="HmMailLuceneUtil" class="jp.co.groony.hm.HmMailLuceneUtil"/>
+
+	<!-- メールアプリTBL DAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 受信メールデータTBL DAO -->
+	<component name="ReceiptMailDataDao" class="jp.co.groony.hm.dao.ReceiptMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 送信メールデータTBL DAO -->
+	<component name="SendMailDataDao" class="jp.co.groony.hm.dao.SendMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 受信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="RmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.RmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 送信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="SmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.SmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- ジョイントメールLuceneデータ処理コントローラ情報TBL DAO -->
+	<component name="MailLuceneDataCtrlInfoDao" class="jp.co.groony.hm.dao.MailLuceneDataCtrlInfoDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+</components>

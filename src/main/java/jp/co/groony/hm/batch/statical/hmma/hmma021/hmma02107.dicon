@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 日別登録数（LiveMembers登録数、メール登録数）作成バッチ -->
+	<component name="hmma02107" class="jp.co.groony.hm.batch.statical.hmma.hmma021.Hmma02107STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="createDailyRegistCount">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 日別登録数（LiveMembers登録数、メール登録数）DAO -->
+	<component name="DailyRegistCountDao" class="jp.co.groony.hm.dao.DailyRegistCountDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

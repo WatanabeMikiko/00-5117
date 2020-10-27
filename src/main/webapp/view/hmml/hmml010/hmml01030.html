@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ご予約</title>
+<script language="JavaScript">
+<!--
+function checkRadio(text)
+{
+	$("#checkRadioText").html(text);
+	if ( text == "PC" )
+	{
+		$("#newText").html("メールアドレス送信後、確認メールが届きますので、メール内にあるURLをクリックして、引き続き会員登録を行ってください。");
+		$("#checkRadioText-en").html("[PC mail address]");
+		$("#newText-en").html("[After receiving your mail address,&nbsp;a confirmation mail with a URL will be sent.<br/>Please click the URL for further registration procedures.]");
+	}
+	else
+	{
+		$("#newText").html("<span class='red'>携帯メールアドレスでご登録された場合、現在PCでご入力されたご予約内容は破棄されますのでご注意ください。</span>");
+		$("#checkRadioText-en").html("[mobile mail address]");
+		$("#newText-en").html("<span class='red'>[Please be cautioned If you have registered through your mobile mail address,reservation contents entered through PC at this moment will be cancelled.]</span>");
+	}
+}
+-->
+</script>
+</head>
+<body>
+
+<form id="hmml01030Form"  onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2 class="step">ご予約</h2>
+
+		<div id="baseContentsContainer">
+			<div id = "isNotCustomizeOMGFlg" te:omittag="true">
+				<div id="isNotHmml01001SkipFlg" te:omittag="true">
+					<ul id="stepContainer">
+						<li>1</li>
+						<li>2</li>
+						<li>3</li>
+						<li class="on">4</li>
+						<li class="mr0">5</li>
+					</ul>
+				</div>
+				<div id="isHmml01001SkipFlg" te:omittag="true">
+					<ul id="stepContainer">
+						<li>1</li>
+						<li>2</li>
+						<li class="on">3</li>
+						<li class="mr0">4</li>
+					</ul>
+				</div>
+			</div>
+			<h3>ご予約にはログインが必要です。はじめてのお客様は、会員登録してください。<br/><span class="txt-en">[Log in is required for reservation.&nbsp;If you are New then please make a registration.]</span></h3>
+
+			<div id="contentsContainer">
+				<div class="clearfix" style="margin-bottom:15px;">
+				<div class="textBlock2 fleft mr24" style="width:369px;" >
+					<div class="pop">既</div>
+					<h4>すでに会員(Live Members)の方<br/><span class="txt-en" style="padding:0 0 0 20px;">[Members log in]</span></h4>
+						<table class="simpleFormTable" width="100%" style="margin-bottom:5px;">
+							<tr>
+								<td style="padding-right:10px;">
+									<p class="tright">ご登録のメールアドレス<br/><span class="txt-en">[mail address]</span></p>
+								</td>
+								<td>
+									<input class="inputText inputTextM" style="width:210px;" type="text"  id="kyaMailAddress" title="メールアドレス" />
+									<div id="kyaMailAddressError" class="errorS" style="dummy"><span id="kyaMailAddressMessage"/></div>
+								</td>
+							</tr>
+							<tr>
+								<td style="padding-right:10px;">
+									<p class="tright">パスワード<br/><span class="txt-en">[password]</span></p>
+								</td>
+								<td>
+									<input class="inputText inputTextM" style="width:210px;" type="password" id="kyaPassword" title="パスワード"/>
+									<div id="kyaPasswordError" class="errorS" style="dummy"><span id="kyaPasswordMessage"/></div>
+								</td>
+							</tr>
+						</table>
+						<div class="clearfix">
+<input type="submit" id="doLogin" style="display:none;"/><a class="btnWL btnLoginW" onclick="linkSubmit('doLogin');">ログイン</a>
+						</div>
+						<div class="borderTop section">
+							<a class="linkCursor" id="goPasswd" href="dummy">パスワードをお忘れの方・ご不明の方はこちら<br/><span class="txt-en" style="padding:0 0 0 10px;">[Forgot your password?&nbsp;Click here.]</span></a>
+						</div>
+						<font size="2" color="#404040">
+							メルマガの配信停止は、ログイン後会員情報／プロフィール編集で行えます。<br />
+						</font>
+				</div>
+
+
+				<div class="textBlock2 fleft" style="width:369px;" >
+					<div class="pop" style="background-position:0 -50px;">new</div>
+					<h4>はじめてご来店のお客様はこちら<br/><span class="txt-en" style="padding:0 0 0 20px;">[For new guests, Here.]</span></h4>
+					<h5 class="members">Live Membersへのご登録</h5>
+					<div class="goodBlock">
+						<p>Live Membersとは当店のネット会員のことを言います。<br/>ネット予約などの便利な機能を24時間いつでも無料でご利用になれます。</p><br/>
+						<span class="txt-en">[Live members are the members of this store through the Web. Members can use convenient service like Web reservation 24hrs freely.]</span>
+					</div>
+					<p id="newText" class="mb7">
+					メールアドレス送信後、確認メールが届きますので、メール内にあるURLをクリックして、引き続き会員登録を行ってください。
+					</p>
+					<span id="newText-en" class="txt-en">[After receiving your mail address,&nbsp;a confirmation mail with a URL will be sent. Please click the URL for further registration procedures.]</span><br/><br/>
+						<table class="simpleFormTable2" width="100%" style="margin-bottom:9px;">
+							<!--
+							<tr>
+								<td style="padding-right:10px;" width="110">
+									<p class="tright">ご利用端末<br/><span class="txt-en">[Device]</span></p>
+								</td>
+								<td>
+									<label onclick="checkRadio('PC');"><input type="radio" name="deviceRadio" value="pc" checked="checked" />PC・スマホ<span class="txt-en">[PC/Smartphone]</span></label><br/>
+									<label onclick="checkRadio('携帯');"><input type="radio" name="deviceRadio" value="mobile" />携帯<span class="txt-en">[mobile]</span></label>
+								</td>
+							</tr>
+							-->
+							<tr>
+								<td style="padding-right:10px;">
+									<p class="tright">
+										<span id="checkRadioText">PC</span>メールアドレス
+										<span id="checkRadioText-en" class="txt-en">[PC mail address]</span>
+									</p>
+								</td>
+								<td>
+									<input class="inputText inputTextM" style="width:200px;" type="text"  id="kyaNewMailAddress" title="メールアドレス"/>
+									<div id="kyaNewMailAddressError" class="errorS" style="dummy"><span id="kyaNewMailAddressMessage"/></div>
+
+								</td>
+							</tr>
+						</table>
+						<div class="clearfix">
+<input type="submit" id="doRegist" style="display:none;"/><a class="btnWL btnSignupW"  onclick="linkSubmit('doRegist');">新規会員登録</a>
+
+						<p class="f10" style="letter-spacing: -0.1px; line-height: 14px;">
+							※フィーチャーフォン（ガラケー）ではお申込みいただけません。<br/> パソコンまたはスマートフォンよりお申込みいただきますようお願いいたします。
+							<br/>
+							※迷惑メール対策等でドメイン指定受信を設定されている方は、<br/>予め「power-k.jp」からのメールが受信できるよう設定ください。
+						</p>
+
+						</div>
+						<div class="clear"></div>
+				</div>
+				</div>
+				<!--
+				<div class="contentsBottomMessage mb28">
+					<p>
+						<ul>
+							<li>
+								<p>※携帯メールアドレスでご登録された場合、現在PCでご入力されたご予約内容は破棄されますのであらためて携帯からご予約ください。</p>
+								<span class="txt-en">[If you have registered by your mobile phone mail address,reservation contents entered through PC will be cancelled.Please make reservation through your mobile.]</span>
+							</li>
+							<li>
+								<p>※PC版と携帯版では機能が若干異なる場合がございます。</p>
+								<span class="txt-en">[In the PC version and the portable version, functions may differ a little.]</span>
+							</li>
+						</ul>
+					</p>
+				</div>
+				-->
+				<div class="clearfix">
+<input type="submit" id="doHmml01002" style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01002');">戻る</a>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+	<input type="hidden" id="customizeHotyogaFlg"/>
+	<input type="hidden" id="customizeOMGFlg"/>
+
+	<input type="hidden" id="deviceRadio"/>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>解約契約時送信メール編集画面</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+</head>
+<body>
+<form id="hmmn00116Form" enctype="multipart/form-data">
+<!-- モーダルウインドウ制御用 -->
+<input type="hidden" id="windowCtrl"/>
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">タイトル[<font color="red">必須</font>]</td>
+		<td width="85%" class="tsel">
+			<input type="text" class="ipt" id="subject" title="タイトル" size="100"/><br/>
+			<span id="subjectMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">本文</td>
+		<td width="85%" class="tsel">
+				<textarea id="body" title="本文" rows="30" cols="100"/><br/>
+			<span id="bodyMessage" class="valimes"></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td align="left"><input type="submit" class="btn" id="doUpdate" value="更新する" onclick="return updateConfirm();"/></td>
+	<td align="right">
+		<input type="submit" class="btn" id="doHmmn00115" value="戻る"/>
+	</td>
+</tr>
+</table>
+</form>
+</body></html>

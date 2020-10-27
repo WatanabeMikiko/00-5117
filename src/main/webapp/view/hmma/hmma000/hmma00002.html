@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>パワーナレッジ ログイン画面│Power Knowledge</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<!--
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/> -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma000/hmma000.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma000/hmma00000.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body onLoad="document.getElementById('haUserMail').focus()">
+<div id="login">
+
+	<form id="hmma00002Form">
+	<input type="hidden" id="errorFlg" />
+
+	<div class="loginLogo">
+		<img src="../../../img/hmma/index/login_logo.gif" alt="パワーナレッジ" />
+	</div>
+
+	<div class="loginContainer">
+		<!-- ログイン -->
+		<table style="margin:0 auto;">
+			<tr>
+				<td>
+					<img src="../../../img/hmma/index/login_pic.gif" style="margin-right:12px;" />
+				</td>
+				<td>
+					<div class="loginBox clearfix">
+						<table>
+							<tr>
+								<td>
+									<ul id="allMessages"><li><span style="width:220px;" class="fRed f12 bold">
+    									安全のためログインパスワードを連続で数回間違えて送信されますとロックがかかりログインできなくなります。
+    									<br/>
+    									ロックの解除、ログインパスワードをお忘れの場合は、登録メールアドレスを入力して「送信」ボタンをクリックしてください。
+    									<br/>
+    									メールアドレスでの認証後、ロックを解除しログインパスワードをメール送信します。
+    									<br/>
+    									<br/>
+									</span></li></ul>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<p>登録メールアドレス</p>
+									<input type="text" class="inputText" style="width:220px; margin-bottom:3px;ime-mode:disabled;" id="haUserMail"/>
+
+									<span id="allMessages" class="fRed f12 bold" style="width:220px;"></span>
+								</td>
+							</tr>
+							<tr>
+								<td class="centerAlign pt10">
+									<input type="submit" id="doSend" style="display:none;"/><a onclick="linkSubmit('doSend');" class="btn btn_5c fleft ie6hackFloat">送信</a>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+	<span id="stackTrace2" te:escape="false"></span>
+
+	<input type="hidden" id="companyCd" />
+
+	</form>
+
+	<div class="tableBackPerfect pt10 pb10 pl15 pr15">
+		<p class="fGray f10"><img src="../../../img/hmma/icon/help_w.gif" class="mr2" /><span class="bold">推奨ブラウザ:</span> Internet Explorer 8～、Firefoxなどのモダンブラウザを推奨します。 ( Internet Explorer 6以下をご利用の場合、いくつかの機能が限定されます。)
+		</p>
+	</div>
+
+	<div class="tableBackTop pt10 pb10 centerAlign">
+		<p class="fGray f10">Copyright &copy; Groony Co.,Ltd. All Rights Reserved.</p>
+	</div>
+
+</div>
+<script>
+
+</script>
+</body>
+</html>

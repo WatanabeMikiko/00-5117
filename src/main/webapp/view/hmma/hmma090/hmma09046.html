@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > レシート表示設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09046.js"></script>
+
+</head>
+<body>
+<form id="hmma09046Form" enctype="multipart/form-data"  onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/> &rsaquo; <span id="ofName" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+	<h3>レシート編集</h3>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="tableBackBottom pl15 pr15 pb10">
+	<table width="100%" class="normalTable mb5">
+		<tr>
+			<th style="width:10%;">
+				<p>ショップロゴ</p>
+			</th>
+			<td>
+				<span id="ispsmReceiptImageDisp" te:omittag="true">
+				<div class="mb10">
+					<h4>現在の画像</h4>
+					<img id="psmReceiptImage" src="dummy"/>
+				</div>
+				</span>
+				<div>
+					<h4>画像を選択する</h4>
+					<div>
+						<input type="file" id="psmReceiptImageFile" class="inputText" style="ime-mode: inactive;" onchange="linkSubmit('doPsmReceiptImageUpLoad');" onkeypress="enterCancel(event||window.event);"/>　伸縮率：<input type="text" class="inputText" style="width:30px;" id="psmReceiptImageRate"/>%<br/>
+						<span id="isWindowsRecommendationDisp" te:omittag="true">
+						※横幅216～864ピクセル（推奨432ピクセル）
+						</span>
+						<span id="isAndroidRecommendationDisp" te:omittag="true">
+						※推奨384x168ピクセル
+						</span>
+						
+					</div>
+					<p><span id="psmReceiptImageRateMessage" class="valimes"/></p>
+					<input type="submit" id="doPsmReceiptImageUpLoad" style="display:none;"/>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>店名</p>
+			</th>
+			<td>
+				<textarea id="psmReceiptTenNm" class="inputText" style="ime-mode:active;font-family:ＭＳ ゴシック;" rows="3" cols="31"/><br/>
+				<p><span id="psmReceiptTenNmMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>電話番号</p>
+			</th>
+			<td>
+				<input type="text" id="psmReceiptTenTel" class="inputText" style="ime-mode:inactive;font-family:ＭＳ ゴシック;" size="31" onkeypress="enterCancel(event||window.event);"/>
+				<p><span id="psmReceiptTenTelMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>住所</p>
+			</th>
+			<td>
+				<textarea id="psmReceiptTenAdd" class="inputText" style="ime-mode:active;font-family:ＭＳ ゴシック;" rows="3" cols="31"/><br/>
+				<p><span id="psmReceiptTenAddMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>ヘッダコメント</p>
+			</th>
+			<td>
+				<textarea id="psmReceiptHeader" class="inputText" style="ime-mode:active;font-family:ＭＳ ゴシック;" rows="5" cols="31"/><br/>
+				<p><span id="psmReceiptHeaderMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>フッタコメント</p>
+			</th>
+			<td>
+				<textarea id="psmReceiptTenFooter" class="inputText" style="ime-mode:active;font-family:ＭＳ ゴシック;" rows="5" cols="31"/><br/>
+				<p><span id="psmReceiptTenFooterMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>税込印刷</p>
+			</th>
+			<td>
+				<label><input type="radio" name="taxInclusion" id="taxIncluded" value="true"/>あり</label>
+				<label><input type="radio" name="taxInclusion" id="taxExcluded" value="false"/>なし</label>
+				<input type="hidden" id="isTaxIncluded"/>
+
+			</td>
+		</tr>
+		<tr id="isCustomizeNotKeizAndJyusei-1">
+			<th>
+				<p>施術担当名</p>
+			</th>
+			<td>
+				<span id="psmReceiptTanto">
+					<p>
+						<input type="radio" id="psmReceiptTanto0" name="psmReceiptTanto" value="dummy" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="psmReceiptTanto0">印刷する</label>　／
+						<input type="radio" id="psmReceiptTanto1" name="psmReceiptTanto" value="dummy" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="psmReceiptTanto1">印刷しない</label>
+					</p>
+				</span>
+			</td>
+		</tr>
+		<tr id="isCustomizeNotKeizAndJyusei-2">
+			<th>
+				<p>レジ担当名</p>
+			</th>
+			<td>
+				<span id="psmReceiptRegTanto">
+					<p>
+						<input type="radio" id="psmReceiptRegTanto0" name="psmReceiptRegTanto" value="dummy" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="psmReceiptRegTanto0">印刷する</label>　／
+						<input type="radio" id="psmReceiptRegTanto1" name="psmReceiptRegTanto" value="dummy" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="psmReceiptRegTanto1">印刷しない</label>
+					</p>
+				</span>
+			</td>
+		</tr>
+	</table>
+
+
+</div>
+<div class="tableBackBottom pt10 pl15 pr15 pb10">
+	<div class="clearfix centerAuto" style="width:320px;">
+		<a class="btn btn_8c fleft mr2" onclick="linkSubmit('doSetting');">変更を反映する</a>
+		<input type="submit" id="doSetting" style="display:none;"/>
+		<a class="btn btn_8c fleft" onclick="linkSubmit('doPdf');">PDFで確認する</a>
+		<input type="submit" id="doPdf" style="display:none;"/>
+	</div>
+</div>
+
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a class="backSamePage" onclick="linkSubmit('doHmma09045');">店舗一覧に戻る</a>
+ <input type="submit" id="doHmma09045" style="display:none;"/>
+ <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none;"/>
+ </div>
+
+<input type="hidden" id="ofName-30"/>
+<input type="hidden" id="officeCd-30"/>
+
+<input type="hidden" id="uplImageFileFlg"/>
+<input type="hidden" id="psmReceiptImageFileName-2"/>
+<input type="hidden" id="orgImageFileName"/>
+<input type="hidden" id="pdfViewFlg"/>
+
+<input type="hidden" id="psmItemsSave"/>
+
+<input type="hidden" id="windowsRecommendationDisp"/>
+<input type="hidden" id="androidRecommendationDisp"/>
+
+</form>
+</body></html>

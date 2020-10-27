@@ -1,0 +1,143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品一覧</title>
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript">
+<!--
+function submitGroup(goodsGroup) {
+	document.hmma02820Form.goodsGroup.value = goodsGroup;
+	document.getElementById('doGoodsSelect').click();
+}
+
+function selectGoods(obj, name, goodsId, groupId, workingHours, adjustmentTime) {
+	var ret = window.parent.selectFrame.addGoods(name, goodsId, groupId); //hmma02812.html
+	if(ret) {
+		obj.className = "itemGoodsSelected";
+
+		var hhmm = workingHours.split(":");
+		var wp = window.parent;
+
+		var eh = parseInt($("#startHour", wp.form).val());
+		var em = parseInt($("#startMinutes", wp.form).val());
+
+		var total = wp.selectFrame.getWorkingHoursTotal() + ((parseInt(hhmm[0]) * 60) + parseInt(hhmm[1])) + parseInt(adjustmentTime);
+
+		if(total == 0){
+			total += parseInt($("#defaultMinute").val());
+		}
+
+		em += total;
+		if(em >= 60 ) {
+			eh += Math.floor(em / 60);
+			em = em % 60;
+		}
+		if(eh >= 24 ) {
+			eh -= 24;
+		}
+		if(eh.toString(10).length == 1) {
+			eh = "0" + eh.toString(10);
+		}
+		if(em.toString(10).length == 1) {
+			em = "0" + em.toString(10);
+		}
+		$("#endHour", wp.form).val(eh);
+		$("#handle_endHour", wp.form).attr("style", $("#endHour", wp.form).next().find("span:contains(" + eh + ")").parent().attr("style"));
+		$("#handle_endHour", wp.form).find("span[class='ttContent']").html(eh);
+
+		$("#endMinutes", wp.form).val(em);
+		$("#handle_endMinutes", wp.form).attr("style", $("#endMinutes", wp.form).next().find("span:contains(" + em + ")").parent().attr("style"));
+		$("#handle_endMinutes", wp.form).find("span[class='ttContent']").html(em);
+
+		wp.getReservEnd();
+
+		//商品担当者ボタンを有効
+    window.parent.disableDoSelectGoodsTantou(false);
+		//商品工程取得のため選択商品のiframeをサブミットする
+		window.parent.selectFrame.setRegistData();
+		window.parent.selectFrame.doAddGoodsSelectGoodsProcessSubmit(); //hmma02812.html
+	}
+}
+
+function initCheckSelectGoods() {
+
+	try {
+		if("function" != typeof window.parent.selectFrame.existGoods) {
+			return;
+		}
+	} catch ( err ) {
+		return;
+	}
+
+	var maxRowLength = $('table#stripe-table tr').length + 1;
+
+	for(var i = 1;i < maxRowLength;i++) {
+		var gId = $('table#stripe-table tr:nth-child('+i+') input').val();
+		var result = window.parent.selectFrame.existGoods(gId);
+		if(result) {
+			$('table#stripe-table tr:nth-child('+i+')').removeClass("even-row");
+			$('table#stripe-table tr:nth-child('+i+')').addClass("itemGoodsSelected");
+		}
+	}
+
+}
+
+function resetCheckSelectGodos() {
+	var maxRowLength = $('table#stripe-table tr').removeClass("itemGoodsSelected");
+	// 偶数行にのみクラスを指定
+	$('table#stripe-table tr:even').addClass('even-row');
+
+	initCheckSelectGoods();
+}
+
+$(document).ready(function(){
+	// 偶数行にのみクラスを指定
+	$('table#stripe-table tr:even').addClass('even-row');
+
+	//選択済みの商品に色付け（選択済み商品フレームの表示待ち）
+	sleep(500, function (){ initCheckSelectGoods(); } );
+
+});
+
+function sleep(time, callback){
+  setTimeout(callback, time);
+}
+
+//-->
+</script>
+</head>
+<body style="background:#ffffff;">
+<form id="hmma02820Form">
+<input type="hidden" id="goodsGroup"/>
+<input type="submit" id="doGoodsSelect" style="display:none;"/>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<span id="isSearchResult-1" te:omittag="true">
+
+	<!--  商品一覧 -->
+	<div style="height:290px; overflow-y: scroll; xposition: relative;">
+		<table id="stripe-table" class="reserveSelectItem">
+			<tbody id="goodsItems">
+				<tr id="doGoodsSelectLink" onclick="dummy">
+					<td class="nowrap"><input type="hidden" id="gdsGoodsId" value=""/>
+						<p><span id="gdsGoodsName" te:omittag="true"/></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+</span>
+
+</form>
+</body>
+</html>

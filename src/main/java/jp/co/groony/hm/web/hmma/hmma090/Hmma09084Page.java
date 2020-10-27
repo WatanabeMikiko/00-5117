@@ -1,0 +1,206 @@
+/**
+ * マスタメンテ
+ */
+package jp.co.groony.hm.web.hmma.hmma090;
+
+import java.util.List;
+
+import javax.faces.internal.FacesMessageUtil;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HaUserDspOrderDto;
+import jp.co.groony.util.GrStr;
+
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+/**
+ * 担当者表示順設定 画面
+ * @author abe
+ *
+ */
+public class Hmma09084Page extends Hmma090Page {
+
+	/*----------------------------------------------*/
+	/* 定数											*/
+	/*----------------------------------------------*/
+	/**
+	 * 画面ID
+	 */
+	private static final String PAGE_ID = "hmma_hmma090_hmma09084";
+
+	/**
+	 * スタッフ 性別 Icon 男性
+	 */
+	private static final String ICO_SEX_EP_MAN = "../../../img/hmma/icon/bis_man.png";
+	/**
+	 * スタッフ 性別 Icon 女性
+	 */
+	private static final String ICO_SEX_EP_WOMAN = "../../../img/hmma/icon/bis_women.png";
+	/**
+	 * スタッフ 性別 Icon その他
+	 */
+	private static final String ICO_SEX_EP_OTHER = "../../../img/hmma/icon/bis_other.png";
+
+	/*----------------------------------------------*/
+	/* メンバ変数									*/
+	/*----------------------------------------------*/
+	/**
+	 * 画面ロジック
+	 */
+	public transient Hmma09084Logic hmma09084Logic;
+
+	/**
+	 * オフィスコード
+	 */
+	@SubapplicationScope
+	public Integer officeCd;
+
+	/**
+	 * 店舗名
+	 */
+	@SubapplicationScope
+	public String ofName;
+
+	/**
+	 * 担当スタッフ表示順一覧
+	 */
+	@PageScope
+	public List<HaUserDspOrderDto> haUserDspOrderItems;
+
+	/**
+	 * 担当スタッフ表示順 Index
+	 */
+	@PageScope
+	public int haUserDspOrderIndex;
+
+	/**
+	 * 担当者名
+	 */
+	@PageScope
+	public String haUserName;
+
+	/**
+	 * 予約対応可能人数
+	 */
+	@PageScope
+	public Integer reservationCapacity;
+
+	/**
+	 * 性別
+	 */
+	@PageScope
+	public String haUserSex;
+
+	/**
+	 * 職種
+	 */
+	@PageScope
+	public String haUserRoleName;
+
+	/**
+	 * ユーザID
+	 */
+	@PageScope
+	public String haUserId;
+
+	/**
+	 * 表示順序
+	 */
+	@PageScope
+	public Integer dspOrder;
+
+	/*----------------------------------------------*/
+	/* メソッド										*/
+	/*----------------------------------------------*/
+	/**
+	 * 初期化
+	 * @return Class
+	 */
+	public Class<?> initialize() throws Exception {
+		// たまに取れないときがあるのでセッションオブジェクトの再設定
+		this.setSessionObjects();
+
+		// 画面権限のチェック
+		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
+			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
+		}
+
+		// 店舗登録なしの時対応
+		if(!this.isTenpo()){
+			throw new SRuntimeException("Wapp0015");
+		}
+
+		// 所属店舗グループ設定
+		this.syozokuTenpoGroupName = this.hmma09084Logic.getTenpoGroupName(this.getHansokuUserDto().getTenpoGroupNo());
+
+		return null;
+	}
+
+	/**
+	 * 描画前
+	 * @return Class
+	 */
+	public Class<?> prerender() {
+		// たまに取れないときがあるのでセッションオブジェクトの再設定
+		this.setSessionObjects();
+
+		// レイアウト情報設定
+		this.setInfoForLayout();
+
+		if(this.isTenpo()){
+			// 担当スタッフ検索
+			haUserDspOrderItems = this.hmma09084Logic.getHaUserDspOrderList(this.getHansokuUserDto().getCompanyCd(), this.officeCd);
+		}
+
+		return null;
+	}
+
+	/**
+	 * 更新
+	 * @return Class
+	 */
+	public Class<?> doUpdate() {
+
+		// 担当スタッフ表示順登録
+		this.hmma09084Logic.registHaUserDspOrder(this.getHansokuUserDto().getCompanyCd(), this.officeCd,
+													this.haUserDspOrderItems, this.getHansokuUserDto().getHaUserId());
+
+		//システム更新OKのときメッセージの表示
+		FacesMessageUtil.addInfoMessage("Iapp000e");
+
+		return null;
+	}
+
+	/*----------------------------------------------*/
+	/* ダイナミックプロパティ						*/
+	/*----------------------------------------------*/
+	/**
+	 * 性別 ICON 指定
+	 * @return 画像ファイルパス
+	 */
+	public String getKyaSexImgSrc() {
+
+		if(GrStr.isBlank(this.haUserSex)) {
+			return ICO_SEX_EP_OTHER;
+		} else if( HmConst.SEX_MAN.equals(this.haUserSex) ) {
+			return ICO_SEX_EP_MAN;
+		} else if( HmConst.SEX_WOMAN.equals(this.haUserSex) ) {
+			return ICO_SEX_EP_WOMAN;
+		} else {
+			return ICO_SEX_EP_OTHER;
+		}
+	}
+
+	/*----------------------------------------------*/
+	/* レイアウト									*/
+	/*----------------------------------------------*/
+	/**
+	 * HMMA用のレイアウトHTML指定
+	 * @return HMMAレイアウトHTML 文字列
+	 */
+	public String getLayout(){
+		return HmConst.HMMA_LAYOUT_HTML;
+	}
+}

@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－天候別入客数・売上高・商品販売数</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02204.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma02204Form" onSubmit="return doubleSubmitChk()">
+<!-- save List -->
+	<input type="hidden" id="salGoodsItemsSave" />
+	<input type="hidden" id="schGoodsGroupItemsSave" />
+	<input type="hidden" id="schWeatherItemsSave" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="schTenpoGroup" />
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName-1" />
+	<input type="hidden" id="selectTenpoGroupKbn"/>
+<!-- グラフパラメータ -->
+	<input type="hidden" id="schGoodsGroup" />
+	<input type="hidden" id="schWeather" />
+	<input type="hidden" id="analyzeStaPara" />
+	<input type="hidden" id="analyzeEndPara" />
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 天候リスト選択(アクション呼出し用) -->
+<input type="hidden" id="weatherSelected"/>
+
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<span id="isposKbn" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02201s');">FLコストの算出</a>
+						<input type="submit" id="doHmma02201" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02205');">原材料分析</a>
+						<input type="submit" id="doHmma02205" style="display:none;"/>
+					</td>
+				</span>
+				<td class="off">
+					<a id="doHmma02202Link" onclick="linkSubmit('doHmma02202');">スタッフ必要人数の算出</a>
+					<input type="submit" id="doHmma02202" style="display:none;"/>
+				</td>
+
+
+<!-- 売上高別高低比較、売上高別高低比較2 削除 2012/09/12
+				<td class="off">
+					<a id="doHmma02300Link" onclick="linkSubmit('doHmma02300');">売上高別高低比較</a>
+					<input type="submit" id="doHmma02300" style="display:none;"/>
+				</td>
+				<td class="off">
+					<a id="doHmma02310Link" onclick="linkSubmit('doHmma02310');">売上高別高低比較2</a>
+					<input type="submit" id="doHmma02310" style="display:none;"/>
+				</td>
+-->
+
+				<td class="stay">
+					<a id="doHmma02204Link" onclick="linkSubmit('doHmma02204');">天候別販売分析</a>
+					<input type="submit" id="doHmma02204" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+
+	<div class="tableBackBottom pl15 pt10 pb10 pr15">
+		<p>指定店舗の天候別入客数・売上高・商品販売数、時間別分析結果を表示します。</p>
+	</div>
+
+
+	<h3 class="mb0">絞込分析</h3>
+	<div class="tableBackBottom pb10 pl15 pr15">
+		<table class="tableTypeB">
+			<tr>
+				<th>
+					<p>店舗選択</p>
+				</th>
+				<td>
+					<table class="resetTable">
+						<tr>
+							<td class="nowrap">
+								<p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+							</td>
+							<span id="istenpoGroup" te:omittag="true">
+								<td class="pb5">
+									<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog02204(false);"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗切替</a>
+									<input type="button" id="doSelectTenpoGroup" style="display:none;"/>
+								</td>
+							</span>
+						</tr>
+					</table>
+				</td>
+			</tr>
+
+
+
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p class="bold">分析期間</p>
+				</th>
+				<td>
+					<input type="text" id="analyzeSta" title="分析開始日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+					～
+					<input type="text" id="analyzeEnd" title="分析終了日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+					<p><span id="analyzeStaMessage" class="valimes"/>
+					<span id="analyzeEndMessage" class="valimes"/></p>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p class="bold">商品グループ</p>
+				</th>
+				<td>
+					<select id="schGoodsGroup-1" ><option value="0"/></select>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p class="bold">天候</p>
+				</th>
+				<td>
+					<select id="schWeather-1" ><option value="0"/></select>
+				</td>
+			</tr>
+		</table>
+		<a id="doCreateLink" onclick="linkSubmit('doCreate');" class="btn btn_4c">絞込</a>
+		<input type="submit" id="doCreate" value="絞込" style="display:none;" />
+	</div>
+
+	<h3 class="mb0 bottomBorder">
+		<span class="h3TextRightBorder">時間別分析結果</span><span id="analyzeStaPara-1" te:omittag="true"/>～<span id="analyzeEndPara-1" te:omittag="true"/>
+	</h3>
+	<div class="tableBackBottom">
+	<!-- メールリスト -->
+
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" width="10">
+					<p>項目</p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph0" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely0" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph1" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely1" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph2" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely2" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph3" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely3" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph4" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely4" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph5" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely5" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph6" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely6" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph7" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely7" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph8" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely8" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph9" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely9" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph10" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely10" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph11" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely11" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph12" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely12" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph13" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely13" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph14" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely14" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph15" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely15" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph16" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely16" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph17" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely17" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph18" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely18" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph19" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely19" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph20" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely20" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph21" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely21" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph22" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely22" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon">
+					<p><a id="graph23" class="tableTitleLink" href="#" onclick="dummy" title="グラフへ"><span id="timely23" te:omittag="true"/>時台<img src="../../../img/hmma/icon/btn_graph.png" /></a></p>
+				</td>
+				<td class="nowrap lineHeightIcon" style="width:100px !important;">
+					<a href="#" onclick="callHmma02204Graph( null )" title="グラフへ">合計</a>
+				</td>
+			</tr>
+		<!-- 繰り返し-->
+			<tbody id="salGoodsItems" align="right">
+				<tr id="salGoodsrow" class="dummy">
+					<th class="nowrap" width="10">
+						<p><span id="kbnNameTp" title="dummy" ><span id="kbnCutName" te:omittag="true"/></span></p>
+					</th>
+					<td id="zero" style="dummy" class="dummy"><p><span id="zeroData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-0" te:omittag="true"/></span></p></td>
+					<td id="one" style="dummy" class="dummy"><p><span id="oneData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-1" te:omittag="true"/></span></p></td>
+					<td id="two" style="dummy" class="dummy"><p><span id="twoData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-2" te:omittag="true"/></span></p></td>
+					<td id="thr" style="dummy" class="dummy"><p><span id="thrData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-3" te:omittag="true"/></span></p></td>
+					<td id="fou" style="dummy" class="dummy"><p><span id="fouData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-4" te:omittag="true"/></span></p></td>
+					<td id="fiv" style="dummy" class="dummy"><p><span id="fivData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-5" te:omittag="true"/></span></p></td>
+					<td id="six" style="dummy" class="dummy"><p><span id="sixData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-6" te:omittag="true"/></span></p></td>
+					<td id="svn" style="dummy" class="dummy"><p><span id="svnData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-7" te:omittag="true"/></span></p></td>
+					<td id="eit" style="dummy" class="dummy"><p><span id="eitData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-8" te:omittag="true"/></span></p></td>
+					<td id="nin" style="dummy" class="dummy"><p><span id="ninData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-9" te:omittag="true"/></span></p></td>
+					<td id="ten" style="dummy" class="dummy"><p><span id="tenData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-10" te:omittag="true"/></span></p></td>
+					<td id="elv" style="dummy" class="dummy"><p><span id="elvData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-11" te:omittag="true"/></span></p></td>
+					<td id="twl" style="dummy" class="dummy"><p><span id="twlData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-12" te:omittag="true"/></span></p></td>
+					<td id="trt" style="dummy" class="dummy"><p><span id="trtData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-13" te:omittag="true"/></span></p></td>
+					<td id="fot" style="dummy" class="dummy"><p><span id="fotData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-14" te:omittag="true"/></span></p></td>
+					<td id="fit" style="dummy" class="dummy"><p><span id="fitData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-15" te:omittag="true"/></span></p></td>
+					<td id="sit" style="dummy" class="dummy"><p><span id="sitData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-16" te:omittag="true"/></span></p></td>
+					<td id="svt" style="dummy" class="dummy"><p><span id="svtData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-17" te:omittag="true"/></span></p></td>
+					<td id="etn" style="dummy" class="dummy"><p><span id="etnData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-18" te:omittag="true"/></span></p></td>
+					<td id="nit" style="dummy" class="dummy"><p><span id="nitData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-19" te:omittag="true"/></span></p></td>
+					<td id="twt" style="dummy" class="dummy"><p><span id="twtData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-20" te:omittag="true"/></span></p></td>
+					<td id="tto" style="dummy" class="dummy"><p><span id="ttoData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-21" te:omittag="true"/></span></p></td>
+					<td id="ttt" style="dummy" class="dummy"><p><span id="tttData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-22" te:omittag="true"/></span></p></td>
+					<td id="tts" style="dummy" class="dummy"><p><span id="ttsData" te:omittag="true"/><span class="mTani"><span id="dataTaniName-23" te:omittag="true"/></span></p></td>
+					<td id="total" style="dummy" class="cellTotal nowrap"><p><span id="kbnTotal" te:omittag="true"/><span class="mTani"><span id="kbnTotalTaniName" te:omittag="true"/></span></p></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pr15 pt5 pb10 pl15">
+		<p><span class="maxText">■</span>項目内で一番高い値<span class="oldItemText">&nbsp;&nbsp;■</span>過去の商品</p>
+	</div>
+
+	<h3 class="mb0 bottomBorder">天候別分析結果</h3>
+	<div class="tableBackBottom">
+	<!-- メールリスト -->
+
+
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap">
+				</td>
+				<div id="weatherNameItems" >
+					<td class="nowrap">
+						<p><span id="weatherName" te:omittag="true"/></p>
+					</td>
+				</div>
+			</tr>
+		<!-- 繰り返し-->
+
+			<tbody align="center">
+				<tr class="cellRight">
+					<th class="nowrap">
+						<p>客数</p>
+					</th>
+					<div id="headCntItems" >
+						<td class="nowrap">
+							<p class="bold">
+								<span id="headCnt" te:omittag="true"/><span class="mTani">人</span>
+							</p>
+						</td>
+					</div>
+				</tr>
+				<tr class="cellRight table_alt">
+					<th class="nowrap" width="10">
+						<p>売上高</p>
+					</th>
+					<div id="salTotalItems" >
+						<td class="nowrap">
+							<p class="bold">
+								<span id="salTotal" te:omittag="true"/><span class="mTani">円</span>
+							</p>
+						</td>
+					</div>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+</span>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+	<input type="submit" id="doHmma02200" style="display:none;" />
+</div>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+
+</html>

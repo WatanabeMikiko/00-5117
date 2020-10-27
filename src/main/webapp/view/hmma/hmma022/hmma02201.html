@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－FLコストの算出</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma.css"/>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02201.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02201Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+<input type="hidden" id="itemNameItemsSave"/>
+<input type="hidden" id="selOffiseItemsSave"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<table align="center" width="100%" border="3">
+	<tr>
+	<th><h1>FLコストの算出</h1></th>
+	</tr>
+</table>
+
+<table border="0">
+<tr>
+	<td valign="top">
+		分析期間&nbsp;&nbsp;
+		<span class="T_popupCalendar ipt_e" id="analyzeSta" title="分析開始日" onkeypress="enterCancel(event||window.event);" onchange="changeAnalyzeDate();"/>
+		～
+		<span class="T_popupCalendar ipt_e" id="analyzeEnd" title="分析終了日" onkeypress="enterCancel(event||window.event);" onchange="changeAnalyzeDate();"/><br/>
+		<span id="analyzeStaMessage" class="valimes"/><br/>
+		<span id="analyzeEndMessage" class="valimes"/>
+	</td>
+	<td valign="top">
+		&nbsp;&nbsp;<span id="tenpoGroup" style="display:none" >店舗：<select id="schTenpoGroup-1" onchange="changeTenpoGroup();"><option value="0"></option></select></span>
+	</td>
+</tr>
+</table>
+
+<table border="3">
+	<tr align="center">
+		<th>この期間の売上高</th>
+		<td>
+			<span id="sumSales"/>
+		</td>
+	</tr>
+	<tr align="center">
+		<th>この期間の原材料費</th>
+		<td>
+			<input type="text" class="T_currency" id="materialsCost" style="ime-mode: inactive;" title="原材料費"/><br/>
+			<span id="materialsCostMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr align="center">
+		<th>この期間の人件費</th>
+		<td>
+			<input type="text" class="T_currency" id="personnelExpenses" style="ime-mode: inactive;" title="人件費"/><br/>
+			<span id="personnelExpensesMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr align="center">
+		<th>業種</th>
+		<td>
+			<select id="itemName" onchange="changeCategory('hmma02201From')">
+				<option value="0"/>
+			</select>
+			<input type="hidden" id="selectCategory" />
+		</td>
+	</tr>
+</table>
+<input type="submit" value="分析する" id="doCalculate" class="btn"/>
+<table border="3" align="center" width="100%">
+<tr></tr>
+	<tr>
+		<th>売上高対原価率＝<span id="sumSalesMaterialsCost"/> ％
+		</th>
+		<th>売上高対人件費率＝<span id="sumSalesPersonnelExpenses"/> ％
+		</th>
+		<th>FLコスト＝<span id="flCost"/> ％
+		</th>
+	</tr>
+</table>
+<hr/>
+<hr/>
+<table>
+	<tr>
+		<td>
+			<span id="isflCostGraphDispFlg">
+				<img id="flCostGraphImg" src="dummy" usemap="dummy" border="0"/>
+				<span id="flCostGraphChartMap" te:omittag="true" te:escape="false"/>
+			</span>
+		</td>
+		<td>
+			<span id="isbaseFlCostGraphDispFlg">
+				<img id="baseFlCostGraphImg" src="dummy" usemap="dummy" border="0"/>
+				<span id="baseFlCostGraphChartMap" te:omittag="true" te:escape="false"/>
+			</span>
+		</td>
+	</tr>
+</table>
+<font size="5">
+<table width="100%" align="center">
+	<tr>
+		<th>アドバイス</th>
+	</tr>
+	<tr>
+		<td align="center">
+ 		<font size="5"><span id="isflCostOKAuthFlg">「売上げも十分確保できており、原材料費、人件費、ともに優れた管理ができていて運営上は申し分ないと思われます。但し、FLコストが低すぎるとサービスの低下、質の低下に繋がりますので適性値をしっかりと把握しましょう。 」</span></font>
+		<font size="5"><span id="isflCostAuthFlg">「おおむねFLコストが適正かと思われます。但し、業種によっては高すぎる可能性もありますので<a href="hmma02201Graph.html" target="_blank">こちらを参照</a>して適性値を確認してください。」</span></font>
+		<font size="5"><span id="isflCostOUTAuthFlg">「FLコストが高すぎる可能性があります。メニュー構成、原材料のロス率、価格交渉、シフトの見直しなど、業務改善の必要があります。」</span></font>
+		</td>
+	</tr>
+	<tr><th colspan="3"><a href="hmma02201Graph.html" target="_blank">業種別FLコストを見る</a></th></tr>
+</table>
+</font>
+<table width="100%" summary="">
+<tr align="center">
+	<td>
+	</td>
+	<td align="right">
+		<input type="submit" id="doHmma02200" value="営業分析トップへ戻る" class="btn"/>
+	</td>
+</tr>
+</table>
+</form>
+</body>
+
+</html>

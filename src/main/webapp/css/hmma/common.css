@@ -1,0 +1,56 @@
+.c_title{}
+.c_title2{
+	color:#000;
+	font-weight:bold;
+}
+.c_message{
+	border:1px solid #B8B8B8;
+	background:#fff;
+	padding:4px;
+}
+.c_mes{
+	font-weight:bold;
+}
+
+.hissu{
+	color:#ff0000;
+	font-size:11px;
+	padding:2px;
+}
+
+.li01{
+	background:transparent url(../../img/common/li01.gif) left center no-repeat;
+	padding:2px 0 2px 20px;
+	line-height:20px;
+}
+.btn01{
+	width:192px;
+	height:77px;
+	line-height:77px;
+	background:transparent url(../../img/common/btn01_off.gif) no-repeat;
+	text-align:center;
+	display:block;
+}
+.btn01 a{
+	width:192px;
+	height:77px;
+	display:block;
+}
+.btn01 a:hover{
+	width:192px;
+	height:77px;
+	color:#fff;
+	text-decoration:none;
+	background:transparent url(../../img/common/btn01_on.gif) no-repeat;
+}
+
+.onTeedaError {
+/*Teedaで決められたクラス名です*/
+	background:#FFD6E0;
+	border-top:1px solid #666;
+	border-left:1px solid #666;
+	border-right:1px solid #ccc;
+	border-bottom:1px solid #ccc;
+}
+
+

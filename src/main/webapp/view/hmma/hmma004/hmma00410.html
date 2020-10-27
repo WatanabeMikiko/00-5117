@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガ管理－登録フォームの作成</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma00402.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00402Form">
+
+<!-- mainContainer -->
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="stay">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+    	<span id="isdoHmma00500999AuthFlg-3">
+				<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+				<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+    	</span>
+    	<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+    	<span id="isdoHmma00500999AuthFlg-4">
+				<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+				<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+
+	<h2>読者登録フォームの作成</h2>
+		<div class="centerAlign pt15">
+			<p class="f16">
+				お客様が読者登録する際に利用する入力フォームを設定します。
+			</p>
+			<p class="f12">
+				（後で設定する場合は、[読者登録フォーム一覧]の[読者登録フォーム：作成する]リンクからフォームを作成してください。）
+			</p>
+		</div>
+
+	<table width="100%">
+		<tr>
+			<td align="center" class="tableBackBottom centerAlign padding1015">
+            	<div class="centerAuto centerAlign" style="width:318px;">
+                    <a onclick="linkSubmit('doHmma00460');" class="btn btn_large1 mr10 fleft">設定を行う</a>
+                    <input type="submit" id="doHmma00460" value="設定を行う" style="display:none;"/>
+                    <a onclick="linkSubmit('doHmma00411');" class="btn btn_large1 fleft">後で設定</a>
+                    <input type="submit" id="doHmma00411" value="後で設定" style="display:none;"/>
+                </div>
+			</td>
+		</tr>
+	</table>
+
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="formNotExistFlg-30"/>
+
+
+</form>
+</body>
+</html>

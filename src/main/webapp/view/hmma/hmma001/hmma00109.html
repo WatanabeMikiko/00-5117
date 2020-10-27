@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザデータインポート</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<!--<script type="text/javascript" src="../../../js/prototype/prototype.js"></script>
+<script type="text/javascript" src="../../../js/bramus/jsProgressBarHandler.js"></script>-->
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma00109.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00109Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	
+	<h2>ユーザデータのインポート</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepEnd">
+			    	ステップ1<br/>&nbsp;&nbsp;&nbsp;&nbsp;ユーザ項目の選択
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepEnd">
+			    	ステップ2<br/>&nbsp;&nbsp;&nbsp;&nbsp;CSVファイルの<br/>&nbsp;&nbsp;&nbsp;&nbsp;アップロード
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepEnd">
+						ステップ3
+						<p>ユーザ項目と<br/>&nbsp;&nbsp;&nbsp;&nbsp;CSVデータの関連付け</p>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOn">
+						ステップ4
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<div id="inportMsg" style="display:none;">
+				<span class="bold">≫ </span>インポート中です。しばらくお待ちください。
+			</div>
+
+		</td>
+		<td align="right" class="pr15">
+
+		</td>
+		</tr></table>
+	</div>
+	
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+						<tr>
+							<th>
+								最終インポートファイル
+							</th>
+							<td>
+								<input type="text" id="importFile" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								ステータス／進捗
+							</th>
+							<td>
+								<input type="text" id="importStatusName" class="tsb mb3" readonly="true" style="background:#EEEEEE;" size="25"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+								<span id="isimpProgressDspFlg" te:omittag="true">
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--<span class="progressBar" id="importProgressBar">0%</span>--><div id="progressBar"></div>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								処理結果
+							</th>
+							<td>
+								<textarea id="importResult" title="処理結果" rows="20" cols="150" class="inputText line15" readonly="true" style="background:#EEEEEE;" /><br/>				
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+    <tr>
+    		<td colspan="2" align="center" class="tableBack padding1015">
+    			<a id="finishButton" onclick="linkSubmit('doHmma00100');" class="btn btn_large1">完了</a>
+					<input type="submit" id="doHmma00100" style="display:none;"/>
+    		</td>
+    </tr>
+    <!--
+		<tr>
+			<td>
+				<a onclick="linkSubmit('doHmma01700');" class="btn btn_7c centerAuto">顧客一覧に戻る</a>
+				<input type="submit" id="doHmma01700" value="顧客一覧に戻る" style="display:none;" class="btn"/>
+			</td>
+		</tr>
+		-->
+	</table>
+
+<input type="hidden" id="impProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+
+
+<!-- 09/09/16 ootsubo  save data -->
+<input type="hidden" id="impCharsetItemsSave"/>
+<input type="hidden" id="impTypeItemsSave"/>
+
+</form>
+</body>
+
+</html>

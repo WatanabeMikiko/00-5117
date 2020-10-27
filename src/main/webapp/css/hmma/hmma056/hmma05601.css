@@ -1,0 +1,13 @@
+tr.table_selected td
+{
+	background:#ff8c00;
+}
+
+
+.scrollBoxBbs
+{
+	overflow:scroll;
+	overflow-x:hidden;
+	height:570px;
+	border-bottom:1px solid #b3b3a9;
+}

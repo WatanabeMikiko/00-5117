@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>RF分析顧客一覧</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm025/hm025.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma025/hmma025.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma025/hmma02501.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+</head>
+<body>
+<form id="hmma02501Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+				<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+				<a onclick="linkSubmit('doHmma02500');">RF分析</a>
+				<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+				<input type="submit" id="doHmma02206" style="display:none;"/>
+				</td>
+
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+				<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>RF分析顧客一覧</h2>
+
+<div class="tableBackBottom pt5 pl15 pr15">
+	<table width="100%">
+		<tr>
+			<span id="istenpoGroup" te:omittag="true">
+				<td width="126" class="pb5">
+					<span id="isNotTenpoGroupSupportFlag-1" te:omittag="true"><a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗切替</a></span>
+					<span id="isTenpoGroupSupportFlag-2" te:omittag="true"><a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(true);"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗・店舗グループ切替</a></span>
+				</td>
+			</span>
+			<td class="pr15">
+				<div id="tenpoGroupIcon" class="dummy"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName" te:omittag="true"/></p>
+			</td>
+			<td align="right">
+				<table>
+					<tr>
+						<td class="pr5">
+							<p><img src="../../../img/hmma/icon/clock.png" clasS="mr2" />この店舗グループのRF値:<span class="bold f16"><span id="rfMonthlyDisp" te:omittag="true"/></span></p>
+						</td>
+						<td>
+<span id="isAuthAnalyzeEdit" te:omittag="true">
+							<a class="btn_s btn_5c_s mt2" onclick="openRfValuesDialog();">詳細・変更</a>
+</span>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<h3 class="mb0">行動</h3>
+<div class="tableBack pl15 pr15 pb10 pt10" style="background:#f1f2e8;">
+	<table class="mb10" align="center">
+		<tr>
+			<td class="rfm_title_bg">
+				<img id="rfg" src="dummy"/>
+			</td>
+			<td style="padding-left:15px; ">
+				<p class="f16 bold "><span id="selectTenpoGroupName-1"/>の<span id="rfgKokyakuName" te:omittag="true"/>に対して、以下の行動が可能です。</p>
+				<div style="background:#f5d590;padding:10px 10px 7px 10px;">
+					<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma00554If');"><img id="mlMaga" src="dummy" class="mr5" /></a>
+					<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma00800');"><img id="dmAtena" src="dummy" class="mr5" /></a>
+					<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma013100');"><img id="questions" src="dummy" class="mr5" /></a>
+					<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma02601');"><img src="../../../img/hmma025/btn_rfm_how04_off.png"/></a>
+				</div>
+<!--
+						<span id="isdoHmma00554999AuthFlg" te:omittag="true">
+							<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma00554If');"><img src="../../../img/hmma025/btn_rfm_how01_off.png" /></a>
+						</span>
+						<span id="isdoHmma00800999AuthFlg" te:omittag="true">
+							<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma00800');"><img src="../../../img/hmma025/btn_rfm_how02_off.png" /></a>
+						</span>
+						<span id="isdoHmma013100999AuthFlg" te:omittag="true">
+							<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma013100');"><img src="../../../img/hmma025/btn_rfm_how03_off.png" /></a>
+						</span>
+							<a onclick="linkSubmitNewWindow('hmma02501Form','doHmma02601');"><img src="../../../img/hmma025/btn_rfm_how04_off.png" /></a>
+-->
+			</td>
+		</tr>
+	</table>
+	<p>
+		<span id="isdoHmma00554999AuthFlg-1" te:omittag="true">
+			※1) メルマガ読者がONの顧客が対象になります。<br />
+			<input type="submit" id="doHmma00554If" style="display:none;"/>
+		</span>
+		<span id="isdoHmma00851999AuthFlg-1" te:omittag="true">
+			<input type="submit" id="doHmma00800" style="display:none;"/>
+		</span>
+		<span id="isdoHmma013100999AuthFlg-1" te:omittag="true">
+			※2) アンケート通知がONの顧客が対象になります。
+			<input type="submit" id="doHmma013100" style="display:none;"/>
+		</span>
+		<span id="isdoHmma02601999AuthFlg-1" te:omittag="true">
+			<input type="submit" id="doHmma02601" style="display:none;"/>
+		</span>
+	</p>
+	<p class="f10"><span class="bold">アンケート作成方法：</span>アンケート作成画面へ遷移後、アンケートを作成し登録してください。<br />
+	その後、「お客様にアンケートのメール配信を行いますか？」で「はい」を押してメール配信に進んでください。<br />
+	メール配信の顧客選択で対象顧客が選択されている状態になります。</p>
+</div>
+
+<h3 class="mb0">顧客の絞込</h3>
+<div class="tableBackBottom pb10 pl15 pr15 pt5 clearfix">
+	<div class="fleft mr15">
+		<table>
+			<tr>
+				<th width="10" class="nowrap" style="padding-right:0;">
+					<p style="margin-right:5px;">エリア</p>
+				</th>
+				<td>
+					<select id="analyzeTargetArea"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="fleft mr15">
+		<table>
+			<tr>
+				<th width="10" class="nowrap" style="padding-right:0;">
+					<p style="margin-right:5px;">性別</p>
+				</th>
+				<td>
+					<select id="analyzeTargetSex"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="fleft mr15">
+		<table>
+			<tr>
+				<th width="10" class="nowrap" style="padding-right:0;">
+					<p style="margin-right:5px;">施術担当</p>
+				</th>
+				<td>
+					<select id="analyzeTargetTantou"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="fleft mr15">
+		<table>
+			<tr>
+				<th width="10" class="nowrap" style="padding-right:0;">
+					<p style="margin-right:5px;">職業</p>
+				</th>
+				<td>
+					<select id="analyzeTargetJob"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="fleft mr15 mb5">
+		<table>
+			<tr>
+				<th width="10" class="nowrap" style="padding-right:0;">
+					<p style="margin-right:5px;">年代</p>
+				</th>
+				<td>
+					<select id="analyzeTargetGene"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="clear:both;"></div>
+	<a class="btn btn_3c centerAuto" onclick="linkSubmit('doSerch');">絞込</a>
+	<input type="submit" id="doSerch" style="display:none;"/>
+</div>
+
+<h3 class="mb0">分析表</h3>
+<div class="pb10 pl15 pr15 pt5">
+	<span class="mr15"><span class="bold">エリア：</span><span id="selAnalyzeTargetAreaName" te:omittag="true"/></span>
+	<span class="mr15"><span class="bold">性別：</span><span id="selAnalyzeTargetSexName" te:omittag="true"/></span>
+	<span class="mr15"><span class="bold">担当者：</span><span id="selAnalyzeTargetTantouName" te:omittag="true"/></span>
+	<span class="mr15"><span class="bold">RF値：</span><span id="rfMonthlyDisp-1" te:omittag="true"/></span>
+	<span class="mr15"><span class="bold">職業：</span><span id="selAnalyzeTargetJobName" te:omittag="true"/></span>
+	<span class="mr15"><span class="bold">年代：</span><span id="selAnalyzeTargetGeneName" te:omittag="true"/></span>
+	<span class="mr15"><span class="bold">店舗グループ：</span><span id="selectTenpoGroupName-2" te:omittag="true"/></span>
+</div>
+
+<span id="isdispFlg-2" te:omittag="true">
+
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<span>
+										<a onclick="movePage025('02501','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration:none;">
+											<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+											前へ
+										</a>
+									</span>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">
+									<span>
+										|&nbsp;
+										<a onclick="movePage025('02501','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+											次へ
+											<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+										</a>
+										&nbsp;
+									</span>
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+
+		<tr>
+			<td align="left">
+				<div class="tableBackBottom">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap">
+								<p>顧客名</p>
+							</td>
+							<td class="nowrap">
+								<p>メルマガ読者</p>
+							</td>
+							<td class="nowrap">
+								<p>アンケート通知</p>
+							</td>
+							<td class="nowrap">
+								<p>DM配信</p>
+							</td>
+							<td class="nowrap">
+								<p>メールアドレス</p>
+							</td>
+							<td class="nowrap sort" onclick="linkSubmit('doKyaexrfmaLastSalOpenDateSort');">
+								<div class="maillist_title_cell" title="最新購入日で並べ替え">
+									<a>最新購入日</a>
+									<input type="submit" id="doKyaexrfmaLastSalOpenDateSort" style="display:none;"/>
+									<div id="kyaexrfmaLastSalOpenDateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="kyaexrfmaLastSalOpenDateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td class="nowrap sort" onclick="linkSubmit('doKyaexrfmaPurchaseFrequencyTotalSort');">
+								<div class="maillist_title_cell" title="購入回数（累計）で並べ替え">
+									<a>購入回数（累計）</a>
+									<input type="submit" id="doKyaexrfmaPurchaseFrequencyTotalSort" style="display:none;"/>
+									<div id="kyaexrfmaPurchaseFrequencyTotalSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="kyaexrfmaPurchaseFrequencyTotalSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td class="nowrap sort" onclick="linkSubmit('doKyaexrfmaPurchasingPriceTotalSort');">
+								<div class="maillist_title_cell" title="購入金額（累計）で並べ替え">
+									<a>購入金額（累計）</a>
+									<input type="submit" id="doKyaexrfmaPurchasingPriceTotalSort" style="display:none;"/>
+									<div id="kyaexrfmaPurchasingPriceTotalSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="kyaexrfmaPurchasingPriceTotalSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+						</tr>
+						<!-- 繰り返し -->
+						<span id="kokyakuExpRfmAnaItems" te:omittag="true">
+							<tr id="kokyakuExpRfmAnaRow" class="dummy">
+								<td><p><img id="kyaKbnImg" src="dummy" class="mr2" /><span id="kyaName" te:omittag="true"/></p></td>
+								<td class="nowrap" width="100"><p><span id="isMgFlg" class="onFlag">ON</span><span id="isNotMgFlg" class="offFlag">OFF</span></p></td>
+								<td class="nowrap" width="100"><p><span id="isEnqFlg" class="onFlag">ON</span><span id="isNotEnqFlg" class="offFlag">OFF</span></p></td>
+								<td class="nowrap" width="100"><p><span id="isKyaDmFlg" class="onFlag">ON</span><span id="isNotKyaDmFlg" class="offFlag">OFF</span></p></td>
+								<td><p><span id="kyaMailAddress" te:omittag="true"/></p></td>
+								<td class="nowrap" width="120"><p><span id="kyaexrfmaLastSalOpenDate" te:omittag="true"/></p></td>
+								<td class="nowrap tright" width="150"><p><span id="kyaexrfmaPurchaseFrequencyTotal" te:omittag="true"/><span class="mTani">回</span></p></td>
+								<td class="nowrap tright" width="150"><p><span id="kyaexrfmaPurchasingPriceTotal" te:omittag="true"/><span class="mTani">円</span></p></td>
+							</tr>
+						</span>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="280">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">
+					<span id="isdspPrevFlg-21" class="prev">
+						<a onclick="movePage025('02501','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+							前へ
+						</a>
+					</span>
+					<span id="pageItems-21">
+						<span id="isNotnowPageFlg" te:omittag="true">
+							<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+								<span><span id="page" te:omittag="true"/></span>
+							</a>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+							<span id="page" te:omittag="true"/>
+						</span>
+					</span>
+					<span id="isdspNextFlg-21" class="next">
+						<a onclick="movePage025('02501','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+						</a>&nbsp;
+					</span>&nbsp;
+				</td>
+				<td class="pagerBottom2" width="280" align="right">
+					表示件数:<div id="pageLimit02501Items"><input type="hidden" id="pageLimit02501Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02500');" class="backSamePage">RF分析に戻る</a>
+	<input type="submit" id="doHmma02500" style="display:none;"/>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+<input type="hidden" id="selectTenpoGroupKbn"/>
+<input type="hidden" id="tenpoGroupChangeFlg"/>
+<!-- 分析期間 -->
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+<input type="hidden" id="rfgCd"/>
+<input type="hidden" id="rfMonthly"/>
+<input type="hidden" id="rfgTitle"/>
+<input type="hidden" id="pageNum02501"/>
+<input type="hidden" id="sortType02501"/>
+<input type="hidden" id="page02501"/>
+<input type="hidden" id="clkPrevFlg02501"/>
+<input type="hidden" id="clkNextFlg02501"/>
+<input type="hidden" id="clkLastFlg02501"/>
+<input type="hidden" id="lastPageNum02501"/>
+<input type="hidden" id="rfgActionItemsSave" />
+<input type="hidden" id="analyzeTargetAreaItemsSave"/>
+<input type="hidden" id="analyzeTargetSexItemsSave"/>
+<input type="hidden" id="analyzeTargetTantouItemsSave"/>
+<input type="hidden" id="analyzeTargetJobItemsSave"/>
+<input type="hidden" id="analyzeTargetGeneItemsSave"/>
+<input type="hidden" id="pageLimit02501ItemsSave"/>
+<input type="hidden" id="kokyakuExpRfmAnaItemsSave"/>
+<input type="hidden" id="allKokyakuExpRfmAnaItemsSave"/>
+
+<input type="hidden" id="rfvFDays"/>
+<input type="submit" id="doHmma02200" style="display:none;"/>
+
+<input type="hidden" id="tenpoGroupSupportFlag"/>
+
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+<te:include id="rfValuesModal" te:src="/layout/hmma/modal/rfValuesModal.html" />
+
+</body></html>

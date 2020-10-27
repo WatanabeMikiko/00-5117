@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml008/hmml008.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+	<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml008/hmml008.css"/>
+
+	<title>Live Members | ご来店履歴</title>
+</head>
+
+<body>
+	<form id="hmml00800Form" onSubmit="return doubleSubmitChk()">
+	<input type="hidden" id="sCompanyCd" />
+	<input type="hidden" id="sOfficeCd" />
+
+<span id="iscustomizeMemberRankFlg" te:omittag="true">
+<span id="ismemberRankLimitNoticeFlg" te:omittag="true">
+	<div class="textBlock1">
+	会員ランクの有効期間切れまであと<span class="bold"><span id="memberRankLimitDay" te:omittag="true"/></span>日です。 &nbsp;
+	[現在の会員ランク：<span class="bold"><span id="memberRankName" te:omittag="true"/></span>&nbsp;&nbsp;
+	期間終了日： <span class="bold"><span id="rankLimitEndDate" te:omittag="true"/></span>]
+	</div>
+</span>
+</span>
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+
+<h2>ご来店履歴</h2>
+<div id="baseContentsContainer">
+	<h3>	過去にご購入されたｻｰﾋﾞｽ･商品の明細をご覧になれます。<br />
+					※反映にはお時間がかかる場合がございます。<br />
+					※来店履歴は過去1年間までを表示しています。</h3>
+	<table class="formTable" width="100%">
+		<tr>
+			<td class="vTop" align="right">
+				<div class="pager fright">
+					<span id="isdspPrevFlg-11" te:omittag="true">
+						<a onclick="movePage008('00800','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+						</a>
+					</span>
+					<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+						<a onclick="movePage008('00800','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+						</a>&nbsp;
+					</span>
+
+				</div>
+				<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+			</td>
+		</tr>
+	</table>
+	<table width="100%">
+	<tr>
+		<td>
+			<span id="salesItems" te:omittag="true">
+				<table width="100%">
+					<tr>
+					<td width="20%">
+						<input type="hidden" id="salesIndex"/><!-- ボタン押したときにIndexが設定される -->
+						<img src="../../../img/hmma/icon/mastermente.gif" border="0" />
+						<span id="salSalesDate" title="来店日" te:omittag="true"/>
+					</td>
+					<td width="30%" style="padding-left: 0px;">
+						<span id="isNotCustomizeCompany-1" te:omittag="true">
+						担当者：<span id="salHaUserName" title="担当" te:omittag="true"/>
+						</span>
+						<span id="isCustomizeCompany-1" te:omittag="true">
+						選択マシン：<span id="salHaUserName" title="選択マシン" te:omittag="true"/>
+						</span>
+					</td>
+					<td width="25%" style="padding-left: 0px;">
+					<span id="isPointActiveFlg-1">発生ポイント</span>
+					</td>
+					<td width="30%" rowspan="2">
+					→	<a id="doHmml00801Link" onclick="dummy">
+						<b>
+						<font color="#07bb8f">
+							明細へ
+						</font>
+						</b>
+						</a>
+						<input type="submit" id="doHmml00801" style="display:none;"/>
+						<span id="isKarteImageFlag" te:omittag="true"><img src="../../../img/hmma/icon/picture.png" /></span>
+					</td>
+					</tr>
+				</table>
+				<table class="formTable" width="100%">
+					<tr>
+					<td width="20%">
+					</td>
+					<td width="30%" style="padding-left: 1px;">
+						合計金額：<span id="salSaleProceeds" title="合計金額" te:omittag="true"/>
+					</td>
+					<td style="padding-left: 1px;">
+						<span id="isPointActiveFlg"><span id="salAccrualPoint" title="発生P" te:omittag="true"/>&nbsp;Point </span>
+					</td>
+					</tr>
+				</table>
+			</span>
+		</td>
+	</tr>
+
+	<tr>
+		<td class="tableBack">
+			<div class="tableBackTop pt15 pb15">
+				<table width="100%">
+					<tr>
+						<td width="20%">
+							&nbsp;
+						</td>
+						<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev"><a id="goHmml00800-23" href="javascript:void(0);" onclick="movePage008('00800','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg"><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a id="goHmma00800-25" href="javascript:void(0);" onclick="movePage008('00800','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a>&nbsp;</span>
+
+						</td>
+						<td class="pagerBottom2" width="260" align="right">
+							表示件数:
+							<div id="pageLimit00800Items"><input type="hidden" id="pageLimit00800Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+	</table>
+
+
+<!-- 	</table> -->
+
+	<br />
+	<br />
+</div>
+
+<!-- save data 00800 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="salesDetailItemsSave" />
+<input type="hidden" id="salSalesDate"/>
+<input type="hidden" id="salTotal"/>
+
+
+<input type="hidden" id="pageNum00800"/>
+<input type="hidden" id="pageLimit00800" />
+<input type="hidden" id="pageLimit00800ItemsSave" />
+<input type="hidden" id="page00800"/>
+<input type="hidden" id="clkPrevFlg00800"/>
+<input type="hidden" id="clkNextFlg00800"/>
+<input type="hidden" id="clkPrevBlockFlg00800"/>
+<input type="hidden" id="clkNextBlockFlg00800"/>
+<input type="hidden" id="clkLastFlg00800"/>
+<input type="hidden" id="lastPageNum00800"/>
+<input type="hidden" id="salesItemsSave"/>
+
+<input type="hidden" id="pointActiveFlg"/>
+
+<input type="hidden" id="sessionCompanyCd"/>
+
+<input type="hidden" id="customizeMemberRankFlg"/>
+<input type="hidden" id="memberRankLimitNoticeFlg"/>
+<input type="hidden" id="memberRankName-30"/>
+<input type="hidden" id="memberRankLimitDay-30"/>
+<input type="hidden" id="rankLimitEndDate-30"/>
+
+
+
+<!-- <input type="hidden" id="sessionKokyakuCd"/> -->
+
+</form>
+</body>
+
+</html>

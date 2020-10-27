@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >Beauty診断情報のメンテナンス</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090G0.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090G0Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：全店</span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+	<!-- サブ機能メニュー -->
+	<div id="subMenuCenter" class="pl15">
+		<ul class="groupTabContainer">
+			<li class="stay">
+				<a onclick="linkSubmit('doHmma090G0');">Beauty診断タイトル設定</a>
+				<input type="submit" id="doHmma090G0" style="display:none;"/>
+			</li>
+		</ul>
+	</div><!-- subMenuCenter -->
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		電子カルテのお客様用カルテ画面で表示するBeauty診断タイトルを設定します。
+	</p>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />Beauty診断タイトルの新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>店舗<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+							<select id="tenpoGroup" style="display:inline;"></select>&nbsp;&nbsp;
+							<span id="tenpoGroupMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>タイトル順序<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="dispOrderForIns" title="タイトル順序" style="ime-mode: disabled; width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dispOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>タイトル名<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="titleNameForIns" title="タイトル名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="titleNameForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>タイトルの表示有無<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+							&nbsp;&nbsp;<label><input type="radio" name="kobetuTitleDspKbnForIns" value="true" />表示する</label>&nbsp;／
+							&nbsp;&nbsp;<label><input type="radio" name="kobetuTitleDspKbnForIns" value="false" checked="checked" />表示しない</label>
+					</td>
+				</tr>
+				<tr style="display: none;">
+					<th class="nowrap" width="10%">
+						<p>カタログの使用有無<span class="hissu"></span></p>
+					</th>
+					<td>
+							&nbsp;&nbsp;<label><input type="radio" name="kobetuTitleCatalogKbnForIns" value="true" />使用する</label>&nbsp;／
+							&nbsp;&nbsp;<label><input type="radio" name="kobetuTitleCatalogKbnForIns" value="false" checked="checked"/>使用しない</label>
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しくタイトルを追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">Beauty診断タイトル一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist" id="tablelist">
+					<tr class="maillist_title">
+						<td class="nowrap" colspan="2" >
+							<p>店舗名</p>
+						</td>
+						<td class="nowrap" width="5%">
+							<p>タイトル順序</p>
+						</td>
+						<td class="nowrap">
+							<p>タイトル名</p>
+						</td>
+						<td class="nowrap">
+							<p>タイトルの表示</p>
+						</td>
+						<td class="nowrap" style="display: none;">
+							<p>カタログの使用</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>Beauty診断項目設定</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>Beauty診断タイトル削除</p>
+						</td>
+					</tr>
+
+					<span id="beautyDiagnosisTitleDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap" width="10%">
+							<p><span id="ofName" te:omittag="true"/></p>
+								<input type="hidden" id="officeCd" />
+						</td>
+						<td class="nowrap" width="2%">
+							<p>&nbsp;&nbsp;&nbsp;</p>
+						</td>
+						<td class="nowrap" width="5%">
+				  			<input type="hidden" id="beautyDiagnosisTitleDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="titleDspOrder" title="タイトル順序" onkeypress="enterCancel(event||window.event);" style="width:30px; ime-mode: disabled;"/><br/>
+					  		<span id="titleDspOrderMessage" class="valimes"/>
+				  			<input type="hidden" id="beautyDiagnosisTitleDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+					  	</td>
+					  	<td>
+					  		<input type="text" class="inputText" id="titleCategoryName" title="タイトル名" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="titleCategoryNameMessage" class="valimes"/>
+							<input type="hidden" id="titleCategoryCd" />
+					  	</td>
+						<td class="nowrap" style="padding-left:0;" width="15%" >
+							<span id="dspUseKbn">
+								&nbsp;&nbsp;<label><input type="radio" name="dspUseKbn" value="true"/>&nbsp;表示する</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="dspUseKbn" value="false"/>&nbsp;表示しない</label>
+							</span>
+							<input type="hidden" id="dspUseKbn" />
+						</td>
+						<td class="nowrap" style="padding-left:0;display: none;" width="15%">
+							<span id="catalogNameUseKbn">
+								&nbsp;&nbsp;<label><input type="radio" name="catalogNameUseKbn" value="true"/>&nbsp;使用する</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="catalogNameUseKbn" value="false"/>&nbsp;使用しない</label>
+							</span>
+							<input type="hidden" id="catalogNameUseKbn" />
+						</td>
+						<td class="nowrap" width="22%">
+							<a class="btn btn_6c mr10" id="doHmma090G1Link" onclick="dummy"><img src="../../../img/hmma/icon/edit.gif" />編集する</a>
+							<input type="submit" id="doHmma090G1" style="display:none;"/>
+							<input type="hidden" id="beautyDiagnosisTitleDtoIndex-x"/>
+						</td>
+					  	<td width="60">
+					  		<a id="titleTypeDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+						</td>
+					</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a>
+	<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+<input type="hidden" id="beautyDiagnosisTitleDtoIndex"/>
+<input type="hidden" id="beautyDiagnosisTitleDtoItems"/>
+
+</form>
+</body></html>

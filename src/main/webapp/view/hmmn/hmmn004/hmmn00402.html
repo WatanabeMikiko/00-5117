@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>パラメータマスタ（会社単位）一覧</title>
+</head>
+<body>
+<form id="hmmn00402Form">
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+ 
+<table width="100%" style="font-size:12px;">
+	<tr>
+		<td colspan="2">
+			抽出条件
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			会社コード
+		</td>
+		<td>
+			<input type="text" class="ipt" size="5" id="extractCompanyCd" style="ime-mode:disabled; width:300px;" maxlength="5" onkeypress="enterCancel(event||window.event);" />
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2">
+			<input type="submit" class="btn" id="doExtract" value="抽出"/>
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<!-- 一覧表示 -->
+<table width="100%" style="font-size:12px;">
+	<tr>
+		<td style="width:120px">
+			会社コード
+		</td>
+		<td colspan="2">
+			<input type="text" class="ipt" size="5" id="companyCdIns" style="ime-mode:disabled; width:300px;" maxlength="5" onkeypress="enterCancel(event||window.event);" title="会社コード" />
+			<br/><span id="companyCdInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			パラメータコード
+		</td>
+		<td colspan="2">
+			<input type="text" class="ipt" size="50" id="paramCdIns" style="ime-mode:disabled; width:300px;" maxlength="50" onkeypress="enterCancel(event||window.event);" title="パラメータコード" />
+			<br/><span id="paramCdInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			パラメータ値
+		</td>
+		<td colspan="2">
+			<input type="text" class="ipt" size="3000" id="paramValueIns" style="ime-mode:disabled; width:300px;" maxlength="3000" onkeypress="enterCancel(event||window.event);" title="パラメータ値" />
+			<br/><span id="paramValueInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			備考
+		</td>
+		<td>
+			<input type="text" class="ipt" size="400" id="noteIns" maxlength="400"  style="width:300px" onkeypress="enterCancel(event||window.event);" title="備考" />
+			<br/><span id="noteInsMessage" class="valimes"/>
+		</td>
+		<td style="font-size: 12px;">
+			※パラメータコード・パラメータ値・備考は登録・更新時に前後の半角空白・全角空白・タブが取除かれます。
+		</td>
+	</tr>
+	<tr>
+		<td align="left">
+			<input type="submit" class="btn" id="doInsert" value="登録" onclick="return insertConfirm();"/>
+			<input type="submit" class="btn" id="doDelete" value="削除" onclick="return deleteConfirm();"/>
+		</td>
+		<td colspan="2" align="right">
+			<span id="allDataCnt" />件
+		</td>
+	</tr>
+</table>
+
+<table>
+	<thead class="theader">
+		<th>削除</th>
+		<th>会社コード</th>
+		<th>パラメータコード</th>
+		<th>パラメータ値</th>
+		<th>備考</th>
+		<th>変更</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="cpmItems">
+	<tr id="cpmRow" class="dummy">
+		<td>
+			<input type="checkbox" id="delflg"/>
+			<input type="hidden" id="cpmIndex" />
+		</td>
+		<td>
+			<span id="companyCd" />
+		</td>
+		<td>
+			<span id="paramCd" />
+		</td>
+	  	<td>
+			<input type="text" class="ipt" size="3000" id="paramValue" style="ime-mode:disabled; width:200px" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="paramValueMessage"/>
+	  	</td>
+	  	<td>
+			<input type="text" class="ipt" size="400" id="note" style="width:300px" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="noteMessage"/>
+	  	</td>
+		<td>
+			<input type="submit" class="btn" id="doUpdate" value="更新" onclick="return updateConfirm();"/>
+		</td>
+	</tr>
+	</tbody>
+</table>
+
+<input type="hidden" id="cpmItemsSave" /><!-- 削除フラグ取得用 -->
+
+</form>
+</body></html>

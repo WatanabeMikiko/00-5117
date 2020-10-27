@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- メール削除バッチ処理タスク -->
+    <component name="hmma01695" class="jp.co.groony.hm.batch.statical.hmma.hmma016.Hmma01695STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txDeleteMailData">j2ee.requiredTx</aspect>
+    </component>
+	
+	<!-- システム共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+
+	<!-- 01695・01696クラス定義 -->
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- ジョイントメールアプリテーブルDAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 受信メールテーブルDAO -->
+	<component name="ReceiptMailDataDao" class="jp.co.groony.hm.dao.ReceiptMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 送信メールテーブルDAO -->
+	<component name="SendMailDataDao" class="jp.co.groony.hm.dao.SendMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- メールテンプレートテーブルDAO -->
+	<component name="MailProTemplateDao" class="jp.co.groony.hm.dao.MailProTemplateDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 未送信メールテーブルDAO -->
+	<component name="SaveSendMailDao" class="jp.co.groony.hm.dao.SaveSendMailDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 受信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="RmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.RmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 送信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="SmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.SmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+</components>

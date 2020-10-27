@@ -1,0 +1,71 @@
+#sortable1, #sortable2, #sortable3 
+{ 
+	list-style-type: none; 
+	margin: 0 10px 0 0; 
+	padding: 5px; 
+	width: 30%; 
+	float : left;
+}
+
+#sortable1 li, #sortable2 li, #sortable3 li 
+{
+	color:#333;
+	margin: 0 5px 5px 5px;
+	cursor:pointer;
+	background:url(../../../img/hmma/buttons/btn_app_select.png) no-repeat;
+	width:196px;
+	height:34px;
+	line-height:34px;
+	text-indent:25px;
+}
+
+#sortableMpa1, #sortableMpa2, #sortableMpa3 
+{ 
+	list-style-type: none; 
+	margin: 0 10px 0 0; 
+	padding: 5px; 
+	width: 30%; 
+	float : left;
+}
+
+#sortableMpa1 li, #sortableMpa2 li, #sortableMpa3 li 
+{
+	color:#333;
+	margin: 0 5px 5px 5px;
+	cursor:pointer;
+	background:url(../../../img/hmma/buttons/btn_app_select.png) no-repeat;
+	width:196px;
+	height:34px;
+	line-height:34px;
+	text-indent:25px;
+}
+
+.ui-state-highlight 
+{ 
+	height: 1.5em; 
+	border-style : dashed;
+}
+
+.dragSelectTitle01
+{
+	background:#2f6ea9; height:35px; line-height:35px; color:#fff; font-weight:bold; text-align:center;
+}
+
+
+.dragSelectCell01
+{
+	background:#9abbdb; overflow:auto; border:1px solid #2f6ea9;
+}
+
+
+
+.dragSelectTitle02
+{
+	background:#7da4c8; height:35px; line-height:35px; color:#fff; font-weight:bold; text-align:center;
+}
+
+
+.dragSelectCell02
+{
+	background:#cdd9e4; overflow:auto; border:1px solid #7da4c8;
+}

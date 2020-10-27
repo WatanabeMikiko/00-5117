@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>手動クーポンTOP > 手動設定用クーポン</title>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma02614.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+</head>
+<body>
+<form id="hmma02614Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<table width="100%">
+			<tr>
+				<td width="212">
+					<span class="btn btn_13c_disabled ml10"><img src="../../../img/hmma/icon/group.png" class="mr2" />店舗・店舗グループ切替</span>
+				</td>
+				<td>
+					<div id="subMenuCenter" class="pl10">
+						<table>
+							<tr>
+								<td class="stay">
+									<a><span id="selectTenpoGroupName" te:omittag="true"/></a>
+								</td>
+							</tr>
+						</table>
+					</div><!-- subMenuCenter -->
+				</td>
+				<td>
+					<div id="subMenuRight" class="subMenuLinks fright">
+						<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+						<input type="submit" id="doHmma02200" style="display:none;"/>
+					</div><!-- subMenuRight -->
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenu -->
+
+	<h2>手動クーポン</h2>
+
+	<div class="tableBack pb5 pl15 pr15 pt5">
+		<a onclick="linkSubmit('doHmma02630');" class="btn btn_13c"><img src="../../../img/hmma/icon/plus2.gif" />手動クーポン設定の追加</a>
+		<input type="submit" id="doHmma02630" style="display:none;"/>
+	</div>
+
+	<h3 class="mb0">手動クーポン一覧<!--&nbsp;<span id="psmAutoMarketingDisp" te:omittag="true"/>--></h3>
+
+<!-- 自動マーケティング期間 -->
+<!--<span id="psmAutoMarketingDisp" te:omittag="true"/>-->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="tableBack clear">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap" width="10">
+				<p>有効／無効</p>
+			</td>
+			<td class="nowrap" width="60">
+				<p>クーポン名</p>
+			</td>
+
+			<td>
+				<p>削除</p>
+			</td>
+		</tr>
+		<!-- 繰り返し -->
+	<tbody>
+		<span id="mcItems">
+			<tr id="mcrow" class="dummy">
+				<td class="nowrap">
+					<span id="ismcActive" te:omittag="true"><p class="onFlag">有効</p></span>
+					<span id="isnotmcActive" te:omittag="true"><p class="offFlag">無効</p></span>
+				</td>
+		  	<td width="90%">
+				<input type="hidden" id="mcIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+		  		<a id="mcLink" onclick="dummy"><span id="mcTitle" te:escape="false" te:omittag="true"/></a>
+		  		<input type="submit" id="doHmma02631" style="display:none;"/>
+		  	</td>
+		  	<td width="10%">
+		  		<a id="mcDelLink" class="btn btn_5c mr10" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+		 		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none;"/>
+		  	</td>
+			</tr>
+		</span>
+	</tbody>
+	</table>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02600')" class="backSamePage">自動クーポンTopに戻る</a>
+	<input type="submit" id="doHmma02600" value="戻る" class="btn" style="display:none;"/>
+</div>
+
+<!--<input type="hidden" id="psmAutoMarketingDisp-30" />-->
+<input type="hidden" id="gdsGoodsId-30" />
+<input type="hidden" id="gdsGoodsGroupName-30" />
+<input type="hidden" id="gdsGoodsName-30" />
+<input type="hidden" id="gdsGoodsPrice-30" />
+<input type="hidden" id="mcDtoListSave" />
+<input type="hidden" id="mcItemsSave" />
+
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="excludeGoodsId-30" />
+<input type="hidden" id="selectTenpoGroupName-30" />
+<input type="hidden" id="psmAutoMarketingPFrom-30" />
+<input type="hidden" id="psmAutoMarketingPTo-30" />
+
+</form>
+</body></html>

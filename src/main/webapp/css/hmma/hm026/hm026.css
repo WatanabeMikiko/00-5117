@@ -1,0 +1,31 @@
+.checkboxColor
+{
+	margin-right:5px;
+	margin-bottom:2px;
+	padding:2px 3px 2px 5px;
+	background:#c5cfd5;
+	border-radius: 4px;        /* CSS3ëêàƒ */  
+	-webkit-border-radius: 4px;    /* Safari,Google Chromeóp */  
+	-moz-border-radius: 4px;   /* Firefoxóp */  
+}
+
+.checkMan
+{
+	background:#c1cfde;
+}
+
+.checkWoman
+{
+	background:#e4c1c8;
+}
+
+.checkOld
+{
+	background:#e4c5bb;
+}
+
+
+.checkKids
+{
+	background:#e4d7bb;
+}

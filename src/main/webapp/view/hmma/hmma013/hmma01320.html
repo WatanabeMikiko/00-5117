@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－回答フォーム作成</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/colorpicker.css"/>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01320.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/yui/colorpicker/assets/skins/sam/colorpicker.css" />
+<script type="text/javascript" src="../../../js/yui/utilities/utilities.js"></script>
+<script type="text/javascript" src="../../../js/yui/slider/slider-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/colorpicker/colorpicker-min.js"></script>
+
+<style type="text/css">
+.cpick {
+  position: relative;
+  padding: 6px;
+  background-color: #eeeeee;
+  width: 208px;
+  height:200px;
+}
+ #mainContainer
+ {
+	margin-bottom:-18px;
+	/margin-bottom:-36px;
+ }
+</style>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01320Form" onSubmit="return doubleSubmitChk()">
+<!-- hidden -->
+<input type="hidden" id="hmmaSvurl"/>
+<input type="hidden" id="hmmbSvurl"/>
+<input type="hidden" id="itemCnt"/>
+<input type="hidden" id="enqSendedFlg"/>
+<input type="hidden" id="enqOpenEndFlg"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2><span id="enqName" te:omittag="true"/>のアンケートフォーム</h2>
+
+	<div class="tableBack pl15 pt10 pb10 pr15">
+
+	<table width="100%">
+		<tr>
+			<td class="vTop" width="230">
+				<div class="mb10"><a onclick="dispDetail();"><img src="../../../img/hmma/icon/help_w.png"/>[初めての方]<br/>アンケートフォームの作成方法</a></div>
+				<div id="helpMessage" style="dummy" class="c_title">
+			    公開タイプを選択しライブプレビューで内容を確認して下さい。<br/>
+			    <br/>
+    			ここで作成したアンケートフォームをホームページへ貼り付けるには、
+			    登録後に表示されるHTMLコードをコピーしてホームページに貼り付けて下さい。<br/>
+			    <br/>
+					<span id="isregMesFlg">
+		        [登録する]ボタンを押すと、作成したアンケートフォームが登録されます。
+    		    <br/>
+					</span>
+				</div>
+
+				<div class="toolBox">
+					<p class="toolBoxTitle">公開タイプの選択</p>
+					<div class="pt10 pl10 pr10 pb10">
+    	    		<input type="radio" value="1" name="linktype" id="webifmflg" checked="true" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="webifmflg">WEBフォーム埋め込み（iframe用）</label><br/>
+    	    		<input type="radio" value="2" name="linktype" id="weblinkflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="weblinkflg">テキストリンク（PCページ用）</label><br/>
+    	    		<input type="radio" value="3" name="linktype" id="mblinkflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="mblinkflg">テキストリンク（携帯ページ用）</label><br/>
+    	    		<input type="radio" value="4" name="linktype" id="empMailflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="empMailflg">メールでアンケートフォームのURLを送信（アンケートフォームの登録後にメールの配信設定を行ってください。）</label>
+							<input type="hidden" id="enqOpenType"/>
+					</div>
+				</div>
+
+        <span id="isDispSendClient" style="display:none;" te:omittag="true">
+    					<div class="toolBox">
+    						<p class="toolBoxTitle">送信対象クライアントの選択</p>
+    						<div class="pt10 pl10 pr10 pb10">
+
+        				<select id="enqSendClient" disabled="dummy" onchange="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();">
+        					<option value="0"></option>
+        				</select><br/><br/>
+								</div>
+							</div>
+        </span>
+
+        			<div id="linktextView" style="display:none;">
+        				<font class="c_title2">アンケート回答画面へのリンクに<br/>表示する文字を入力してください。</font><br/>
+        				<input id="linktext" size="40" onkeyup="chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><br/><br/>
+        			</div>
+
+        			<span id="isDispSendClient" style="display:none;" te:omittag="true">
+        				<font class="c_title2">＜送信対象クライアントの選択＞</font><br/>
+        				<select id="enqSendClient" disabled="dummy" onchange="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();">
+        					<option value="0"></option>
+        				</select><br/><br/>
+        			</span>
+
+        			<div id="linktextView" style="display:none;">
+        				<font class="c_title2">アンケート回答画面へのリンクに<br/>表示する文字を入力してください。</font><br/>
+        				<input id="linktext" size="40" onkeyup="chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><br/><br/>
+        			</div>
+
+        			<span id="isViewKbn" style="display:none;" te:omittag="true">
+        				<input type="radio" name="viewflg" id="pcViewflg" checked="true" onclick="prevRefresh();chgHtmlcode();" onkeypress="enterCancel(event||window.event);"/><label for="pcViewflg">PC</label>
+        				<input type="radio" name="viewflg" id="mobileViewflg" onclick="prevRefresh();chgHtmlcode();" onkeypress="enterCancel(event||window.event);"/><label for="mobileViewflg">モバイル</label>
+        			</span>
+
+
+			</td>
+			<td style="width:15px;">&nbsp;</td>
+			<td class="vTop" style="background:#d4d5cd;">
+
+			<!-- アンケートフォーム開始（PC用） -->
+    	<div id="enqPcDisp" style="display:none;">
+            <font id="textfont" color="black">
+            <table id="tablestyle" bgcolor="white" border="0" style="border:solid 1px;" cellspacing="0" cellpadding="0" bordercolor="black" rules="none" width="700" >
+            <tr>
+            	<td colspan="2">
+            		<b>
+            		<!-- デバッグ↓1行 -->
+            		<font size="3">
+            		<span id="enqName" te:omittag="true"/><br/>
+            		</font>
+            		<span id="isNotEnqNoTerm" te:omittag="true">
+            		【公開期限】<!--<span id="enqOpenDate" te:omittag="true"/>　<span id="enqOpenTime" te:omittag="true"/>～-->　
+            			<span id="enqCloseDate" te:omittag="true"/> <!--<span id="enqCloseTime" te:omittag="true"/>-->
+            		</span>
+            		</b>
+            		<hr/>
+            	</td>
+            </tr>
+            <tr id="ansKeyDisp2" style="display:inline;">
+            	<td colspan="2">
+            	<font size="3">
+            		<!--回答キーを入力し適用ボタンを押下して下さい。<br/>
+            		※回答キーを入力しなくてもアンケートに回答することは可能です。<br/>-->
+            		回答キー&nbsp;<input type="text" class="ipt" size="30"/><button onclick="return false;">適用</button><br/>
+            		※回答キーを適用することにより、基本項目の入力を自動で行う事が出来ます。<br/>
+            		&nbsp;&nbsp;必要が無ければ、回答キーを適用しなくてもアンケートに回答する事が可能です。
+            		<hr/>
+            	</font>
+            	</td>
+            </tr>
+
+            <tr>
+            	<td colspan="2"><b><font size="3">&nbsp;&nbsp;&nbsp;■回答項目</font></b></td>
+            </tr>
+            <tr>
+            <td colspan="2">
+            <table width="100%">
+            	<input type="hidden" id="enqQuestionItemsSave" />
+            	<!-- 繰り返し -->
+            	<tbody id="enqQuestionItems">
+            	<tr id="enqqrow" class="dummy">
+            		<td width="100%">
+            		<font size="3">
+            			&nbsp;&nbsp;&nbsp;<span id="enqqText" te:omittag="true"/>
+            			<span id="isEnqqRequiredFlg" te:omittag="true">（必須入力）</span>
+            			<span id="isMultiAnsq-1" te:omittag="true">（複数選択可）</span>
+            			<br/>
+            			<!-- 択一回答設問の場合　→ラジオボタン繰り返し -->
+            			<span id="isOneAnsq" te:omittag="true">
+                				<div id="enqOneAnsItems-1">
+                					&nbsp;&nbsp;&nbsp;<input type="radio" id="selFlg-1" onkeypress="enterCancel(event||window.event);"/>
+                					<input type="hidden" id="chkDumHide-1"/>
+                					<span id="aitemText-1"/><br/>
+                				</div>
+            			</span>
+            			<!-- フリー回答設問の場合　→テキストエリア -->
+            			<span id="isFreeq" te:omittag="true">
+            				　　&nbsp;&nbsp;&nbsp;<textarea id="freeqAns" title="フリー回答欄" rows="3" cols="75"></textarea>
+            						<br/>&nbsp;(2000文字以内)<br/>
+            			</span>
+            			<!-- 複数選択回答設問の場合　→チェックボックス繰り返し -->
+            			<span id="isMultiAnsq-2" te:omittag="true">
+            				<div id="enqOneAnsItems">
+            					&nbsp;&nbsp;&nbsp;<input type="checkbox" id="selFlg" onkeypress="enterCancel(event||window.event);"/>
+            					<input type="hidden" id="chkDumHide"/>
+            					<span id="aitemText"/><br/>
+            				</div>
+            				<br/>
+            			</span>
+            			<br/>
+            		</font>
+            		</td>
+            	</tr>
+            	</tbody>
+            </table>
+            </td>
+            </tr>
+
+
+            <tr id="isBaseItemflg-1">
+            	<td colspan="2"><b><font size="3">&nbsp;&nbsp;&nbsp;■基本項目</font></b></td>
+            </tr>
+            <tr id="isnameflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="nameLabel" te:omittag="true"/></font></td>
+            	<td><font size="3"><input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(全角文字　50文字以内)</font></td>
+            </tr>
+            <tr id="isnameflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isnickflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="nickLabel" te:omittag="true"/></font></td>
+            	<td><font size="3"><input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(全角文字　50文字以内)</font></td>
+            </tr>
+            <tr id="isnickflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="istelflg">
+            	<td><font size="3">&nbsp;&nbsp;&nbsp;<span id="telLabel"/></font></td>
+            	<td>
+            	<font size="3">
+            			<input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(半角数字　30文字以内)
+            	</font>
+            	</td>
+            </tr>
+            <tr id="istelflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isageflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="geneLabel"/></font></td>
+            	<td><font size="3"><select id="kyaNendai"/></font></td>
+            </tr>
+            <tr id="isageflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="issexflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="sexLabel"/></font></td>
+            	<td><font size="3"><select id="kyaSex"/></font></td>
+            </tr>
+            <tr id="issexflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isjobflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="jobLabel"/></font></td>
+            	<td><font size="3"><select id="kyaSyokugyoCd" onkeypress="enterCancel(event||window.event);"/></font></td>
+            </tr>
+            <tr id="isjobflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="ismaddflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="maddLabel"/></font></td>
+            	<td>
+            		<font size="3"><input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(半角英数字　100文字以内)</font>
+            	</td>
+            </tr>
+            <tr id="ismaddflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isaddcdflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="addcdLabel"/></font></td>
+            	<td><font size="3"><select id="kyaAddCd"/></font></td>
+            </tr>
+            <tr id="isaddcdflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isaddflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="addLabel"/></font></td>
+            	<td><font size="3"><input type="text" class="ipt" size="70" onkeypress="enterCancel(event||window.event);"/></font></td>
+            </tr>
+            <tr id="isaddflg-1">
+            	<td width="190"><font size="3">&nbsp;</font></td>
+            	<td><font size="3">&nbsp;(全角文字　100文字以内)</font></td>
+            </tr>
+            <tr id="isaddflg-2">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isincomeflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="incomeLabel"/></font></td>
+            	<td><font size="3"><select id="incomeCd"/></font></td>
+            </tr>
+            <tr id="isincomeflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isfamilyflg">
+            	<td width="190"><font size="3">&nbsp;&nbsp;&nbsp;<span id="familyLabel"/></font></td>
+            	<td><font size="3"><select id="familyCd"/></font></td>
+            </tr>
+            <tr id="isfamilyflg-1">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr id="isBaseItemflg-2">
+            	<td colspan="2"><font size="3">&nbsp;</font></td>
+            </tr>
+            <tr>
+            	<td colspan="2" align="center"><button onclick="return false;">回答する</button><br/><br/></td>
+            </tr>
+            </table>
+            </font>
+			</div>
+			<!-- アンケートフォーム終了（PC用） -->
+
+			<!-- アンケートフォーム開始（携帯用） -->
+
+    	<div id="enqMobDisp" style="border:1px solid #000000;width:200px" >
+            <font id="textfontMob" color="black">
+
+            		<!-- デバッグ↓1行 -->
+            		<font size="3">
+            		<b><span id="enqName-2" te:omittag="true"/></b><br/>
+            		</font>
+            			<span id="isNotEnqNoTerm-1" te:omittag="true">
+	            		【公開期限】<!--<span id="enqOpenDate-1" te:omittag="true"/>　<span id="enqOpenTime-1" te:omittag="true"/>～-->　
+	            			<span id="enqCloseDate-1" te:omittag="true"/>
+            			</span>
+            		<hr/>
+
+            		<div id="ansKeyDisp2-2" style="display:inline;">
+            		<font size="3">
+            			<!--回答キーを入力し適用ボタンを押下して下さい。<br/>
+            			※回答キーを入力しなくてもアンケートに回答することは可能です。<br/>-->
+            			回答キー<input type="text" class="ipt" id="secRepKey" title="回答キー" size="15" readonly="true"/><button onclick="return false;">適用</button><br/>
+            			※回答キーを適用することにより、基本項目の入力を自動で行う事が出来ます。<br/>
+            			&nbsp;&nbsp;必要が無ければ、回答キーを適用しなくてもアンケートに回答する事が可能です。
+            			<span id="secRepKeyMessage" class="valimes"/>
+            		</font>
+            		<hr/>
+            		</div>
+
+            		<b><font size="3">&nbsp;&nbsp;&nbsp;■回答項目</font></b><br/><br/>
+            		<div id="enqQuestionItems-2">
+            		<font size="3">
+            			&nbsp;&nbsp;&nbsp;<span id="enqqText-2" te:omittag="true"/><span id="isEnqqRequiredFlg-2" te:omittag="true">（必須入力）</span>
+            			<span id="isMultiAnsq-21" te:omittag="true">（複数選択可）</span>
+            			<br/>
+            			<!-- 択一回答設問の場合　→ラジオボタン繰り返し -->
+            			<span id="isOneAnsq-2" te:omittag="true">
+                				<div id="enqOneAnsItems-21">
+                					&nbsp;&nbsp;&nbsp;<input type="radio" id="selFlg-21" onkeypress="enterCancel(event||window.event);"/>
+                					<input type="hidden" id="chkDumHide-21"/>
+                					<span id="aitemText-21"/><br/>
+                				</div>
+            			</span>
+            			<!-- フリー回答設問の場合　→テキストエリア -->
+            			<span id="isFreeq-2" te:omittag="true">
+            				&nbsp;&nbsp;&nbsp;<textarea id="freeqAns-2" title="フリー回答欄" rows="3" cols="20"></textarea><br/>
+            				&nbsp;(2000文字以内)<br/>
+            			</span>
+            			<!-- 複数選択回答設問の場合　→チェックボックス繰り返し -->
+            			<span id="isMultiAnsq-22" te:omittag="true">
+            				<div id="enqOneAnsItems-2">
+            					&nbsp;&nbsp;&nbsp;<input type="checkbox" id="selFlg-2" onkeypress="enterCancel(event||window.event);"/>
+            					<input type="hidden" id="chkDumHide-2"/>
+            					<span id="aitemText-2"/><br/>
+            				</div>
+            				<br/>
+            			</span>
+	            	</font>
+            		</div>
+
+            		<br/>
+
+            		<span id="isBaseItemflg-21">
+            			<b><font size="3">&nbsp;&nbsp;&nbsp;■基本項目</font></b>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isnameflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;お名前</font><br/>
+            			<font size="3"><input type="text" class="ipt" size="15" id="repName-2" title="氏名"/></font>
+            			<span id="repNameMessage-2" class="valimes"/>
+            			<br/>
+                	<font size="3">&nbsp;(全角文字 50文字以内)</font>
+                	<br/>
+                	<br/>
+            		</span>
+            		<span id="isnickflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;ニックネーム</font><br/>
+            			<font size="3"><input type="text" class="ipt" size="15" id="repNick-2" title="ニックネーム"/></font>
+            			<span id="repNickMessage-2" class="valimes"/>
+            			<br/>
+                	<font size="3">&nbsp;(全角文字 50文字以内)</font>
+                	<br/>
+                	<br/>
+            		</span>
+            		<span id="istelflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;電話番号</font><br/>
+            			<font size="3">
+            			<input type="text" class="ipt" size="15" title="電話番号" id="repTel1-2"/>
+            			</font>
+            			<span id="repTel1Message-2" class="valimes"/>
+            			<br/>
+                	<font size="3">&nbsp;(半角数字 各10文字以内)</font>
+                	<br/>
+                	<br/>
+            		</span>
+            		<span id="isageflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;年代</font><br/>
+            			<select id="kyaNendai-2"/>
+            			<span id="kyaNendaiMessage-2" class="valimes"/>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="issexflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;性別</font><br/>
+            			<select id="kyaSex-2"/>
+            			<span id="kyaSexMessage-2" class="valimes"/>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isjobflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;ご職業</font><br/>
+            			<select id="kyaSyokugyoCd-2" onkeypress="enterCancel(event||window.event);"/>
+            			<span id="kyaSyokugyoCdMessage-2" class="valimes"/>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="ismaddflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;メールアドレス</font><br/>
+            			<input type="text" class="ipt" size="15" id="repMail-2" title="メールアドレス"/>
+            			<span id="repMailMessage-2" class="valimes"/>
+            			<br/>
+            			<font size="3">&nbsp;(半角英数字 100文字以内)</font>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isaddcdflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;現在お住まいの都道府県</font><br/>
+            			<select id="kyaAddCd-2"/>
+            			<span id="kyaAddCdMessage-2" class="valimes"/>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isaddflg-3">
+            			<font size="3">&nbsp;&nbsp;&nbsp;ご住所</font><br/>
+            			<input type="text" class="ipt" size="15" id="repAddress-2" title="住所"/>
+            			<span id="repAddressMessage-2" class="valimes"/>
+            			<br/>
+            			<font size="3">&nbsp;(全角文字 100文字以内)</font>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isincomeflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;年収</font><br/>
+            			<select id="incomeCd-2"/>
+            			<span id="incomeCdMessage-2" class="valimes"/>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isfamilyflg-2">
+            			<font size="3">&nbsp;&nbsp;&nbsp;同居のご家族</font><br/>
+            			<select id="familyCd-2"/>
+            			<span id="familyCdMessage-2" class="valimes"/>
+            			<br/>
+            			<br/>
+            		</span>
+            		<span id="isBaseItemflg-22">
+            			<br/>
+            		</span>
+            		<br/>
+
+            		<button onclick="return false;">回答する</button>
+
+            		<br/>
+            		<br/>
+            		<br/>
+            		<br/>
+            </font>
+			</div>
+			<!-- アンケートフォーム終了（携帯用） -->
+
+			</td>
+			<div id="customDisable" style="">
+				<td style="width:15px;">&nbsp;</td>
+				<td class="vTop" width="231">
+					<div class="toolBox">
+						<p class="toolBoxTitle">背景色</p>
+						<div id="bg_colorpicker" class="cpick"></div>
+       			<input type="hidden" id="bgcolfield"/>
+					</div>
+					<div class="toolBox">
+						<p class="toolBoxTitle">文字色</p>
+						<div id="font_colorpicker" class="cpick"></div>
+						<input type="hidden" id="fontcolfield"/>
+					</div>
+					<div class="toolBox">
+						<p class="toolBoxTitle">ボーダー色</p>
+						<div id="bd_colorpicker" class="cpick"></div>
+						<input type="hidden" id="bdcolfield"/>
+					</div>
+				</td>
+			</div>
+		</tr>
+	</table>
+	</div>
+
+	<!--
+	<div class="tableBack centerAlign pl15 pt10 pr15 pb10">
+		<a onclick="return htmlCodeToTxt();" class="btn btn_11c bold centerAuto"><img src="../../../img/hmma/icon/html.gif"/>HTMLコード生成</a>
+	</div>
+	-->
+	<!--
+	<div class="tableBack centerAlign pl15 pt10 pr15 pb10">
+		<a onclick="return copyClipHtmlCd();" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/copy.gif"/>クリップボードにコピー</a><br />
+		↓以下のHTMLコードをコピーしてあなたのWebサイトのコードに貼り付けてください。<br />
+		<textarea id="htmlCodeTxt" class="inputText mb2" style="width:100%; height:60px;"></textarea>
+	</div>
+	-->
+	<div class="tableBack centerAlign pl15 pt10 pr15 pb10">
+		<a id="doUpdateEnqFormLink" onclick="linkSubmit('doUpdateEnqForm');" class="btn btn_large1 bold centerAuto">更新する</a>
+		<input type="submit" id="doUpdateEnqForm" style="display:none;" onclick="return updateConfirm();"/>
+	</div>
+
+
+    <div style="display:none;">
+    <span id="isDisphtmlCode" style="display:none;" te:omittag="true">
+
+
+    	<font class="c_title2">＜HTMLコード＞</font>　以下のHTMLコードをコピーしてあなたのWebサイトのコードに貼り付けてください。<br/>
+      <textarea id="htmlCodeTxt" title="HTMLコード" rows="10" cols="160"></textarea><br />
+
+    </span>
+    </div>
+
+    <input type="hidden" id="htmlCode"/>
+
+    <table width="100%">
+    <tr>
+    	<td width="150">
+        <br/>
+    		<div id="isIframe">
+    			<span id="isNotExistSenq" style="display:none;" te:omittag="true">
+    				<input type="submit" id="doHmma013110" value="通知メール作成" class="btn" disabled="dummy"/>
+    			</span>
+    			<span id="isExistSenq" style="display:none;" te:omittag="true">
+    				<input type="submit" id="doHmma01312" value="通知メール参照" class="btn" disabled="dummy"/>
+    			</span>
+    		</div>
+
+    	</td>
+    	<td align="right">
+    	</td>
+    </tr>
+    </table>
+
+<!-- 10/02/08 ikemoto  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="pageLimit01330"/>
+<input type="hidden" id="pageLimit01330ItemsSave"/>
+<input type="hidden" id="backSenqFromMadd-30"/>
+<input type="hidden" id="backSenqFromName-30"/>
+<input type="hidden" id="backSenqSubject-30"/>
+<input type="hidden" id="backSenqSendDate-30"/>
+<input type="hidden" id="backSenqSendTime-30"/>
+<input type="hidden" id="backSenqText-30"/>
+<input type="hidden" id="backSenqFooter-30"/>
+<input type="hidden" id="backSenqSendKbn-30"/>
+<input type="hidden" id="backSenqTargetKokbn-30"/>
+<input type="hidden" id="backSenqTargetTadd-30"/>
+<input type="hidden" id="backSenqTargetSex-30"/>
+<input type="hidden" id="backSenqTargetArea-30"/>
+<input type="hidden" id="backSenqTargetJob-30"/>
+<input type="hidden" id="backSenqTargetGene-30"/>
+<input type="hidden" id="backSenqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="backSchAndor-30"/>
+<input type="hidden" id="backSchKyaKeyWord-30"/>
+<input type="hidden" id="backEnqName-30"/>
+<input type="hidden" id="backSenqTargetKbnName-30"/>
+<input type="hidden" id="backSenqTextFormat-30"/>
+<input type="hidden" id="backSenqTextText-30"/>
+<input type="hidden" id="backSenqFooterText-30"/>
+<input type="hidden" id="backSenqTextHtml-30"/>
+<input type="hidden" id="backSenqFooterHtml-30"/>
+<input type="hidden" id="backSenqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="backSenqTargetKbnIndividualFlg-30"/>
+
+<input type="hidden" id="helpMessageOpen-30"/>
+
+
+</form>
+</body></html>

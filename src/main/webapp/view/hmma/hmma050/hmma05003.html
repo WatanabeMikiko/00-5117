@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>RSS表示ガジェット設定</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma050/hmma05003.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma050/hmma05003.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<!-- doubleSubmitChk -->
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body>
+<form id="hmma05003Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="closeFlg"/>
+<script language="javascript" type="text/javascript">
+	if( document.getElementById("closeFlg").value == 'true' ) {
+		document.getElementById("closeFlg").value = false;
+		self.window.close();
+	}
+</script>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<input type="button" id="doAddRssList" value="追加" class="btn"/><br/><br/>
+
+<table id="rssListTbl" width="100%">
+	<tbody id="rgdItems">
+		<tr>
+			<td>
+				RSS名称：<input type="text" class="ipt" id="rgdName" title="名称" size="30" onkeypress="enterCancel(event||window.event,'doSettings');"/><br/>
+				<span id="rgdNameMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				URL：<input type="text" class="ipt" id="rgdUrl" title="URL" size="100" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event,'doSettings');"/><br/>
+				<span id="rgdUrlMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<input type="button" id="doDelList" value="削除" class="btn"/><br/><br/>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<br/><br/>
+<input type="button" id="doSettings" value="設定" class="btn"/>&nbsp;<input type="button" id="cancel" value="キャンセル" onclick="self.window.close();" class="btn"/><br/><br/>
+
+<!-- save data 05003 -->
+<input type="hidden" id="rgdItemsSave"/>
+
+</form>
+</body>
+
+</html>

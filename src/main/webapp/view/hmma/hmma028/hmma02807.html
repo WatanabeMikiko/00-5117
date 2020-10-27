@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>予約管理ダイアログ</title>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma000/hmma000.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+
+<style>
+.overlay{position:absolute; left:0px; top:0px; width:100%; height:100%; background:#000 none repeat scroll 0% 0%; opacity:0.3; z-index:1010;}
+
+.modalwindow{position:fixed; background:#DFE0D8; color:#333333; text-align:left; z-index:1020;}
+.modalwindow .header{background:url('/hm-hmma/img/hmma/header/navi_bg.gif') 0 -15px; height:37px;}
+.modalwindow .header img{float:left;}
+.modalwindow .header .close{float:right; display:block; width:52px; height:37px; background:url('/hm-hmma/img/hmma/buttons/btn_blankclose_off.png') no-repeat;}
+.modalwindow .header .close:hover{background:url('/hm-hmma/img/hmma/buttons/btn_blankclose_on.png') no-repeat;}
+.modalwindow .header span{display:none;}
+.modalwindow .header:after	{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
+.modalwindow h6{font-size:14px; font-weight:normal; padding:5px 0; text-indent:10px; background:#ccc; border-bottom:1px solid #babbb3; margin:0;}
+.modalwindow .box{border-top:1px solid #fff; padding:10px;}
+.modalwindow .btnarea{padding:10px 10px 20px 10px; text-align:center; margin:0 auto;}
+.modalwindow .btnarea a{display:inline-block;}
+.modalwindow hr{display:block; height:1px; border:0; margin:7px 0; padding:0; border-top:1px solid #BABBB3; box-shadow:0px 1px 0px rgba(255,255,255,0.9); -webkit-box-shadow:0px 1px 0px rgba(255,255,255,0.9); -moz-box-shadow:0px 1px 0px rgba(255,255,255,0.9);}
+</style>
+
+<script>
+<!--
+//電子カルテ for iOS
+function doElectronicChartForIOSClick(){
+	window.open($("#electronicChartURI").val());
+}
+//-->
+</script>
+</head>
+<body>
+<div class="overlay"></div>
+<form id="hmma02807Form" onsubmit="return doubleSubmitChk();">
+
+	<div class="modalwindow" style="left:50%; top:30%; width:400px; margin-left:-200px;">
+		<div class="header">
+			<img src="/hm-hmma/img/hmma/header/blank_logo.png" alt="PowerKnowledge" />
+			<a onclick="closeTodoModal();" shape="rect" class="close"><span>閉じる</span></a>
+		</div>
+		<h6>電子カルテ</h6>
+		<div class="box">
+			<p>電子カルテアプリへ移動します。よろしいですか？</p>
+		</div>
+		<hr />
+		<div class="btnarea">
+			<a class="btn btn_12c" onclick="doElectronicChartForIOSClick();parent.parent.$('#doCreate').click();" shape="rect">電子カルテを開く</a>
+			<a class="btn btn_4c" onclick="parent.parent.$('#doCreate').click();" shape="rect">閉じる</a>
+		</div>
+	</div>
+
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="termId"/>
+<input type="hidden" id="reservationCd"/>
+<input type="hidden" id="electronicChartURI" />
+
+</form>
+</body>
+</html>

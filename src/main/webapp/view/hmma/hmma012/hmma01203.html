@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>業者詳細</title>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma012/hmma012.js"></script>
+
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  	margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmmn00502Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+         	<span id="isgoHmma00800999AuthFlg-1">
+    					<td class="off">
+    					<a id="doHmma00800-999" href="../hmma008/hmma00800.html">宛名面印刷</a>
+    					</td>
+    			</span>
+					<!-- 差出人面印刷権限有り -->
+         	<span id="isgoHmma00803999AuthFlg-1">
+    					<td class="off">
+    					<a id="doHmma00803-999" href="../hmma008/hmma00803.html">差出人面印刷</a>
+    					</td>
+    			</span>
+					<!-- 差出人登録権限有り -->
+         	<span id="isgoHmma00900999AuthFlg-1">
+    					<td class="off">
+    					<a id="doHmma00900-999" href="../hmma009/hmma00900.html">差出人の登録</a>
+    					</td>
+    			</span>
+					<td class="stay">
+					<a id="doHmma01202-999" href="../hmma012/hmma01202.html">業者検索</a>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>	
+
+	<h2 class="mb5">業者詳細</h2>
+
+	<div class="tableBackBottom pl15 pr15 pt5 pb10">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th>
+					登録日付
+				</th>
+				<td>
+					<span id="regDate" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					業者名
+				</th>
+				<td>
+					<span id="gySyaMei" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					フリガナ
+				</th>
+				<td>
+					<span id="gyFurigana" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					住所
+				</th>
+				<td>
+					〒<span id="gyPostNo" te:omittag="true"></span><br/><span id="gyAddress" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					業種
+				</th>
+				<td>
+					<span id="gyGyousyuName" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					電話番号
+				</th>
+				<td>
+					<span id="gyTel" te:omittag="true"></span>
+				</td>
+			</tr>
+
+			<tr>
+				<th>
+					メールアドレス
+				</th>
+				<td>
+					<span id="gyMailAddress" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					ＨＰアドレス
+				</th>
+				<td>
+					<span id="isGoGyHpUrlFlg"><a id="goGyHpUrl" href="dummy.html" onclick="window.open(this.href);return false;" ><span id="gyHpUrl" te:omittag="true"/></a></span>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<a onclick="linkSubmit('doHmma01202');" class="backSamePage">業者一覧に戻る</a>
+		<input type="submit" id="doHmma01202" value="業者一覧に戻る" class="btn" style="display:none;" />
+	</div>
+
+</form>
+</body></html>

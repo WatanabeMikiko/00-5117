@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="windows-31ｊ"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-31j"/>
+<title id="hmmb01300title">アンケート回答クーポン券</title>
+<link rel="stylesheet" type="text/css" href="main.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/pop.css" />
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body>
+<form id="hmmb01300Form">
+
+<span id="isEffectiveCoupon" te:omittag="true">
+このクーポン券はご利用になれません。
+</span>
+
+<!-- パラメータエラー -->
+<span id="isCouponErr" te:omittag="true">
+このクーポン券はご利用になれません。
+</span>
+
+<!-- 既に一度表示済み -->
+<span id="isSerialNoExist" te:omittag="true">
+このクーポン券は既に取得されています。
+</span>
+
+<span id="isCouponOk-2" te:omittag="true">
+<br/>
+【注意】クーポン券は一度しか表示されませんので、印刷するか画像メモで保存したものを店頭までお持ちください。
+<br/>
+</span>
+
+<!-- クーポンの表示 -->
+<span id="isCouponOk" te:omittag="true">
+    <span name="enqCouponHtml" id="enqCouponHtml" te:escape="false"/>
+
+    <span id="isNotenqCouponNoLimit" te:omittag="true">
+    	<br/>
+    	このクーポン券は<span id="enqCouponLimitDateFrom"/>～<span id="enqCouponLimitDateTo"/>までの期間でご利用いただけます。
+    </span>
+</span>
+
+
+</form>
+</body></html>

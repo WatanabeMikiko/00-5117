@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターテンプレート管理－テンプレート詳細</title>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02629Form" onSubmit="return doubleSubmitChk()">
+
+
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<table width="100%">
+		<tr>
+			<td colspan="3" class="tableBackTop">
+				<h3>ニュースレターテンプレート</h3>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" class="padding015 tableBackBottom">
+				<table class="normalTable mb15">
+				<tr>
+					<th>
+						登録日付
+					</th>
+					<td>
+						<span id="regDate" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						テンプレート名
+					</th>
+					<td>
+						<span id="nltName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						ニュースレタータイトル（Subject）
+					</th>
+					<td>
+						<span id="nltTitle" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						添付
+					</th>
+					<td>
+						<div id="attachFileNameItems">
+							<a id="openAttach" href="dummy">
+								<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+								<span id="attachFileName" te:omittag="true"/>
+							</a>
+							<br/>
+						</div>					
+					
+					</td>
+				</tr>
+				<tr>
+					<th>
+						ニュースレター本文
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+<span id="ispreFlg" te:omittag="true">
+<pre>
+<span name="nltText" id="nltText" te:omittag="true"/><br/>
+</pre>
+</span>
+<span id="isNotpreFlg" te:omittag="true">
+    <span name="nltText" id="nltText" te:escape="false" te:omittag="true"/>
+</span>
+					</td>
+				</tr>
+				</table>
+				
+			</td>
+		</tr>
+		<tr>
+			<td width="200" align="left" class="tableBack padding1015">
+        <a id="doHmma02625Link" onclick="linkSubmit('doHmma02625');" class="btn btn_large1" style="cursor:pointer;"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前の操作へ</a>
+				<input type="submit" id="doHmma02625" value="一覧画面に戻る" style="display:none;" />
+
+			</td>
+			<td align="center" class="tableBack padding1015">
+        <a id="doNextLink" onclick="linkSubmit('doNext');" class="btn btn_large1" style="cursor:pointer;">決定</a>
+        <input type="submit" id="doNext" style="display:none;"/>
+			</td>
+			<td width="200" class="tableBack">
+			</td>
+		</tr>
+	</table>
+
+
+<input type="hidden" id="nltNo"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+
+
+</form>
+</body>
+</html>

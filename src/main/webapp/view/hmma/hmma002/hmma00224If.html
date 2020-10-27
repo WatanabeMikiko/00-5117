@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>店舗・営業所の編集</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma002/hmma002.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/tab/sample.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma002/ec_site.js"></script>
+
+</head>
+<body>
+<form id="hmma00224IfForm" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="coLogoImageFileName"/>
+<input type="hidden" id="orgImageFileName"/>
+<input type="hidden" id="uplImageFileFlg"/>
+
+<input type="hidden" id="officeItemsSave"/>
+<input type="hidden" id="officeDtoSave"/>
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100-999');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100-999" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200-999');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200-999" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300-999');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300-999" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+						<td class="stay">
+							<a onclick="linkSubmit('doFinishHmma00221-999');">自社情報の編集</a>
+							<input type="submit" id="doFinishHmma00221-999" style="display:none;"/>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+<h2>店舗・営業所の編集</h2>
+
+
+	<div id="tabs" style="border-top:none; border-left:none; border-right:none;padding:0;">
+
+		<ul class="mb10">
+			<li id="li_tab1"><a href="#tab1">基本情報<span class="hissu">(※)</span></a></li>
+			<li id="li_tab2"><a href="#tab2">画像登録</a></li>
+			<li id="li_tab3"><a href="#tab3">特定商取引法</a></li>
+			<li id="li_tab4"><a href="#tab4">プライバシーポリシー</a></li>
+			<li id="li_tab5"><a href="#tab5">ECサイトデザイン</a></li>
+			<li id="li_tab6"><a href="#tab6">フリースペース編集登録</a></li>
+		</ul>
+
+	<!-- 標準メッセージ -->
+	<span id="allMessages" class="stames"></span>
+
+	<div class="pl15 pr15 pt10 pb10">
+
+		<!-- 基本情報 -->
+		<div id="tab1" style="padding:0;">
+
+			<table width="100%" class="normalTable" summary="">
+
+				<tr>
+					<th style="width:10%;">
+						<p>店舗ロゴ</p>
+					</th>
+					<td width="80%" class="tsel" colspan="3">
+						<span id="isOfficeLogoImageDisp" te:omittag="true">
+						<div class="mb10">
+							<h4>現在の画像</h4>
+							<img id="officeLogoImage" src="dummy"/>
+						</div>
+						</span>
+						<div>
+							<p>画像を選択してください</p>
+							<div class="commentBox">
+								<input type="file" id="officeLogoImageFile" onchange="linkSubmit('doOfficeLogoImageUpLoad');"/>　伸縮率：<input type="text" class="inputText" style="width:30px;" id="officeLogoImageRate"/>%<br/>
+							</div>
+							<p><span id="officeLogoImageRateMessage" class="valimes"/></p>
+							<input type="submit" id="doOfficeLogoImageUpLoad" style="display:none;"/>
+						</div>
+					</td>
+				</tr>
+				<span id="isCustomizeRinx" te:omittag="true">
+				<tr>
+					<th style="width:10%;">
+						<p>店舗バナー</p>
+					</th>
+					<td width="80%" class="tsel" colspan="3">
+						<span id="isOfficeBannerDisp" te:omittag="true">
+						<div class="mb10">
+							<h4>現在の画像</h4>
+							<img id="officeBanner" src="dummy" style="width:375px;"/>
+						</div>
+						</span>
+						<div>
+							<p>画像を選択してください</p>
+							<div class="commentBox">
+								<input type="file" id="officeBannerFile" onchange="linkSubmit('doOfficeBannerUpLoad');"/>
+								<input type="submit" id="doOfficeBannerUpLoad" style="display:none;"/>
+							</div>
+						</div>
+					</td>
+				</tr>
+				</span>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>業種</p></th>
+					<td>
+						<select id = "ofBusType">
+						<option value="0"></option>
+						</select>
+					</td>
+					<th class="nowrap" style="width:120px;"><p>表示順</p></th>
+					<td>
+						<input type="text" id="ofSortNo" class="T_currency inputText" style="width:100px;" title="表示順" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="ofSortNoMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>店舗･営業所名<span class="hissu">(※)</span></p></th>
+					<td>
+						<input type="text" class="inputText" id="ofName" title="店舗･営業所名" onkeypress="enterCancel(event||window.event);" style="width:249px;"/>
+						<br/>
+						<span id="ofNameMessage" class="valimes"></span>
+					</td>
+					<th class="nowrap" style="width:120px;"><p>メールアドレス<span class="hissu">(※)</span></p></th>
+					<td>
+						<input type="text" class="inputText" style="width:240px;" id="ofMail" title="メールアドレス" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="ofMailMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>フリガナ<span class="hissu">(※)</span></p></th>
+					<td>
+						<input type="text" class="inputText" id="ofKname" title="フリガナ" style="width:249px;" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="ofKnameMessage" class="valimes"></span>
+					</td>
+					<th class="nowrap" style="width:120px;"><p>店舗サイトURL</p></th>
+					<td>
+						<input type="text" id="ofSiteUrl" class="inputText" style="width:249px;" title="店舗サイトURL" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="ofSiteUrlMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>店舗名略称</p></th>
+					<td>
+						<input type="text" class="inputText" style="width:249px;" id="ofNameShort" />
+					</td>
+					<!--LMメニューの店舗情報設定にもURL出てるので、この画面のURLは非表示
+					<span id="isReservationFlag-2" te:omittag="true">
+					<th class="nowrap" style="width:120px;"><p id="liveMembersURLTh">Live Members URL</p></th>
+					<td>
+						<span id="liveMembersURLSpan"><img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" /><a id="goLiveMemberTop" href="" onclick="this.target='_blank';return true;"><span id="liveMemberUrl-1" te:omittag="true"/></a></span>
+					</td>
+					</span>
+					-->
+				</tr>
+				<!-- span id="isCustomizeOMG" te:omittag="true"> -->
+				<!--
+					<tr>
+						<th>LiveMembers<br/>商品価格表示区分</th>
+						<td width="80%" class="tsel" colspan="3">
+							<span id="lmGoodsDispTaxKbn">
+								<label><input type="radio" id="lmGoodsDispTaxKbn1" name="lmGoodsDispTaxKbn" value="0"/>税込で表示</label>　／
+								<label><input type="radio" id="lmGoodsDispTaxKbn2" name="lmGoodsDispTaxKbn" value="1"/>税抜で表示</label>
+							</span>
+						</td>
+					</tr>
+					-->
+				<!--/span> -->
+			<span id="isecSiteAble" te:omittag="true">
+			<tr>
+				<th>店舗区分</th>
+				<td width="80%" class="tsel" colspan="3">
+					<span id="ecSiteTenpoFlg">
+						<label><input type="radio" id="ecSiteTenpoFlg1" name="ecSiteTenpoFlg" value="false" onclick="enableEcSetting()"/>実店舗</label>　／
+						<label><input type="radio" id="ecSiteTenpoFlg2" name="ecSiteTenpoFlg" value="true" onclick="enableEcSetting()"/>EC店舗</label>
+					</span>
+
+					<div id="ecSitePropertyDiv">
+						<table width="100%" class="mt5">
+						<tr>
+							<th class="nowrap" style="width:50px;">新規登録</th>
+							<td><label><input type="checkbox" id="ecpUserRegAbleFlg" name="ecpUserRegAbleFlg" />&nbsp;ECサイトからのユーザー新規登録を許可する</label></td>
+						</tr>
+						<tr>
+							<th class="nowrap">ECサイトURL</th>
+							<td><img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" /><a id="goEcSiteTop" href="" onclick="this.target='_blank';return true;"><span id="ecSiteUrl" te:omittag="true"/></a></td>
+						</tr>
+						<tr>
+							<th class="nowrap">一般公開設定</th>
+							<td><label><input type="checkbox" id="ecpNotRegularCustomer" name="ecpNotRegularCustomer" />&nbsp;ECサイトを一般公開する</label><br />※チェックしない場合は、ログインしないと閲覧できない会員専用ECサイトになります。</td>
+						</tr>
+					<tr>
+						<th class="nowrap" style="width:50px;">商品ページでの在庫数表示</th>
+						<td>
+							在庫が残り<input type="text" id="ecpStockDisplayLimit" class="T_currency inputText" style="width:65px;" title="在庫残り数量" onkeypress="enterCancel(event||window.event);"/>
+						個以下になったら在庫数を表示する。&nbsp;（値を設定しない場合は在庫が無くなるまで在庫数が表示されます。）<br/>
+						<span id="ecpStockDisplayLimitMessage" class="valimes"></span>
+						</td>
+					</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			</span>
+
+			<!-- Add start n.shinki 日本ビューティ対応  -->
+			<span id="isJapanBeauty" te:omittag="true">
+			<tr>
+				<th>出力用店舗コード</th>
+				<td width="80%" class="tsel" colspan="3">
+					<input type="text" class="T_currency inputText" id="outputOfficeCd"  style="ime-mode: disabled;width:249px;" maxlength="9" onkeypress="enterCancel(event||window.event);"/>&nbsp;<span class="pl15 pr15">※数字９桁まで入力できます。</span><br/>
+				</td>
+			</tr>
+			</span>
+			<!-- Add end n.shinki 日本ビューティ対応  -->
+
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>住所</p></th>
+					<td colspan="3">
+						<div class="fleft mr3">
+							<p class="f10">郵便番号：</p><input type="text" class="inputText" id="ofPostNo1" title="郵便番号" size="10" style="ime-mode: disabled;width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);" />
+						<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+						<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+						&nbsp;
+						</div>
+						<div class="fleft mr3"><p class="f10">都道府県</p><select id="ofAddCd"><option value="0"></option></select></div>
+						<div class="clear"></div>
+						<div class="fleft mr3"><p class="f10">市・区：</p><input type="text" class="inputText" id="ofAddress1" title="住所1" size="34" style="ime-mode: active;width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">番地：</p><input type="text" class="inputText" id="ofAddress2" title="住所2" size="34" style="ime-mode: active;width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">アパート・マンション：</p><input type="text" class="inputText" id="ofAddress3" title="住所3" size="34" style="ime-mode: active;width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<span id="ofPostNo1Message" class="valimes"></span>
+						<span id="ofAddress1Message" class="valimes"></span>
+						<span id="ofAddress2Message" class="valimes"></span>
+						<span id="ofAddress3Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>電話番号</p></th>
+					<td>
+						<input type="text" class="inputText" id="ofTel1" title="電話番号" size="30" style="ime-mode: disabled;width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="ofTel1Message" class="valimes"></span>
+					</td>
+					<th class="nowrap" style="width:120px;"><p>FAX</p></th>
+					<td>
+						<input type="text" class="inputText" id="ofFax1" title="FAX" size="30" style="ime-mode: disabled;width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="ofFax1Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>備考</p></th>
+					<td colspan="3">
+						<textarea id="ofBikou" title="備考" class="inputText line15" style="width:600px; height:120px;"></textarea><br/>
+						<span id="ofBikouMessage" class="valimes"></span>
+					</td>
+				</tr>
+			</table>
+
+				<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+		</div>
+		<!-- ここまで基本情報 -->
+
+		<!-- ECサイト画像 -->
+		<div id="tab2" style="padding:0;">
+
+			<table width="100%" class="normalTable" summary="">
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>店舗ロゴ<span class="hissu">(必須)</span></p></th>
+					<td>
+
+						<span id="isUpedEcpLogoFile" te:omittag="true">
+							<div class="mb10">
+								<h4>現在の画像</h4>
+								<img id="ecpLogoFileImage" src="dummy"/>
+							</div>
+
+							<a id="doEcpLogoFileDelLink" onclick="linkSubmit('doEcpLogoFileDel');" class="btn_s btn_5c_s">削除</a>
+							<input type="submit" id="doEcpLogoFileDel" class="btn" style="display:none;" />
+						</span>
+
+						<div>
+							<p>画像を選択してください</p>
+							<div class="commentBox">
+								<input type="file" id="ecpLogoFile" onchange="linkSubmit('doEcpLogoFileUpLoad');" class="inputText" style="width:200px;" />&nbsp;横500px以内、縦50px以内&nbsp;(100KB以内)
+							</div>
+							<input type="submit" id="doEcpLogoFileUpLoad" style="display:none;"/>
+						</div>
+
+					</td>
+				</tr>
+
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>TOPメイン画像</p></th>
+					<td>
+
+							<span id="isUpedEcpMainimgFile" te:omittag="true">
+							<div class="mb10">
+								<h4>現在の画像</h4>
+								<img id="ecpMainimgFileImage" src="dummy"/>
+							</div>
+
+							<a id="doEcpMainimgFileDelLink" onclick="linkSubmit('doEcpMainimgFileDel');" class="btn_s btn_5c_s">削除</a>
+							<input type="submit" id="doEcpMainimgFileDel" value="insbtnLabel" class="btn" style="display:none;" />
+							</span>
+
+						<div>
+							<p>画像を選択してください</p>
+							<div class="commentBox">
+								<input type="file" id="ecpMainimgFile" onchange="linkSubmit('doEcpMainimgFileUpLoad');" class="inputText" style="width:200px;"/>&nbsp;横750px&nbsp;(500KB以内)
+							</div>
+							<input type="submit" id="doEcpMainimgFileUpLoad" style="display:none;"/>
+						</div>
+
+					</td>
+				</tr>
+
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>No image</p>(商品画像が登録されていない時に出る画像です)</th>
+					<td>
+
+							<span id="isUpedEcpNoimageFile" te:omittag="true">
+							<div class="mb10">
+								<h4>現在の画像</h4>
+								<img id="ecpNoimageFileImage" src="dummy"/>
+							</div>
+
+							<a id="doEcpNoimageFileDelLink" onclick="linkSubmit('doEcpNoimageFileDel');" class="btn_s btn_5c_s">削除</a>
+							<input type="submit" id="doEcpNoimageFileDel" value="insbtnLabel" class="btn" style="display:none;" />
+							</span>
+
+						<div>
+							<p>画像を選択してください</p>
+							<div class="commentBox">
+								<input type="file" id="ecpNoimageFile" onchange="linkSubmit('doEcpNoimageFileUpLoad');" class="inputText" style="width:200px;"/>&nbsp;横330px、縦430px&nbsp;(100KB以内)
+							</div>
+							<input type="submit" id="doEcpNoimageFileUpLoad" style="display:none;"/>
+						</div>
+
+					</td>
+				</tr>
+
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>List No image</p></th>
+					<td>
+
+							<span id="isUpedEcpNoimageSFile" te:omittag="true">
+							<div class="mb10">
+								<h4>現在の画像</h4>
+								<img id="ecpNoimageSFileImage" src="dummy"/>
+							</div>
+
+							<a id="doEcpNoimageSFileDelLink" onclick="linkSubmit('doEcpNoimageSFileDel');" class="btn_s btn_5c_s">削除</a>
+							<input type="submit" id="doEcpNoimageSFileDel" value="insbtnLabel" class="btn" style="display:none;" />
+							</span>
+
+						<div>
+							<p>画像を選択してください</p>
+							<div class="commentBox">
+								<input type="file" id="ecpNoimageSFile" onchange="linkSubmit('doEcpNoimageSFileUpLoad');" class="inputText" style="width:200px;"/>&nbsp;横170px、縦220px&nbsp;(100KB以内)
+							</div>
+							<input type="submit" id="doEcpNoimageSFileUpLoad" style="display:none;"/>
+						</div>
+
+					</td>
+				</tr>
+			</table>
+
+		</div>
+
+		<!-- ECサイト特定商取引法 -->
+		<div id="tab3" style="padding:0;">
+
+			<table width="100%" class="normalTable" summary="">
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>販売業者</p></th>
+					<td>
+						<textarea id="ecpBusinessPerson" title="販売業者（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpBusinessPersonMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>販売責任者</p></th>
+					<td>
+						<textarea id="ecpPersonInCharge" title="販売責任者（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpPersonInChargeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>お問い合わせ</p></th>
+					<td>
+						<textarea id="ecpContactInformation" title="お問い合わせ（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpContactInformationMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>料金説明</p></th>
+					<td>
+						<textarea id="ecpPrice" title="料金説明（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpPriceMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>引渡し時期</p></th>
+					<td>
+						<textarea id="ecpDeliveryTime" title="引渡し時期（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpDeliveryTimeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>お支払方法</p></th>
+					<td>
+						<textarea id="ecpPaymentMethod" title="お支払方法（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpPaymentMethodMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>お支払時期</p></th>
+					<td>
+						<textarea id="ecpPaymentTime" title="お支払時期（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpPaymentTimeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>申込有効期限</p></th>
+					<td>
+						<textarea id="ecpValidityTime" title="申込有効期限（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpValidityTimeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>返品・キャンセル</p></th>
+					<td>
+						<textarea id="ecpReturnedGoods" title="返品・キャンセル（特定商取引法）" class="inputText line15" style="width:850px; height:120px;"></textarea><br/>
+						<span id="ecpReturnedGoodsMessage" class="valimes"></span>
+					</td>
+				</tr>
+			</table>
+
+		</div>
+
+		<!-- ECサイトプライバシーポリシー -->
+		<div id="tab4" style="padding:0;">
+
+			<table width="100%" class="normalTable" summary="">
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>プライバシーポリシー</p></th>
+					<td>
+						<textarea id="ecpPrivacyPolicy" title="プライバシーポリシー" class="inputText line15" style="width:850px; height:520px;"></textarea><br/>
+						<span id="ecpPrivacyPolicyMessage" class="valimes"></span>
+					</td>
+				</tr>
+			</table>
+
+		</div>
+
+		<!-- ECサイトデザイン -->
+
+		<div id="tab5" style="padding:0;">
+
+			<div class="commentBox">
+				<div class="article">
+					<p>ここではECショップページのレイアウト変更と、CSSファイルを使ってデザインを編集することができます。<br />使用したいテンプレートを選択して、更新ボタンを押すとショップページのレイアウトが変更されます。</p>
+				</div>
+				<div class="article noBorder">
+					<h5><img src="../../../img/hmma/icon/warning.png" />ご注意</h5>
+					<p>誤ってCSSファイルを更新すると元に戻せない場合がございますので、アップロードや初期化は十分注意して行なってください。</p>
+				</div>
+			</div>
+
+			<ul class="ectemplate" id="ecSiteLayoutDtoItems">
+				<li>
+					<strong><span id="layoutTitle" te:omittag="true"/></strong>
+					<img id="layoutThumbnailFilePath" src="dummy"/>
+					<a id="goPreviewSite" href="#" onclick="dummy" class="btn btn_10c centerAuto">プレビュー</a><br />
+					<label><input type="checkbox" id="layoutSelectFlg" value="true" onclick="dummy"/>&nbsp;<span>このテンプレートを使う</span></label>
+					<table>
+						<thead>
+							<tr><th colspan="2">CSSファイル編集</th></tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th>ダウンロード</th>
+								<td><a id="doCssDownLoadLink" href="dummy"><span id="cssFileName" te:omittag="true"/></a></td>
+							</tr>
+							<tr>
+								<th>アップロード</th>
+								<td>
+									<input type="file" id="ecSiteLayoutCssFile" onchange="linkSubmit('doCssFileUpLoad');" class="inputText" style="width:200px;"/>
+									<input type="submit" id="doCssFileUpLoad" style="display:none;"/>
+								</td>
+							</tr>
+							<tr>
+								<th>初期化</th>
+								<td>
+									<a id="doInitCssFileLink" onclick="dummy" class="btn btn_10c centerAuto">CSS初期化</a>
+									<input type="submit" id="doInitCssFile" style="display:none;"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</li>
+			</ul>
+
+		</div>
+
+		<!-- フリースペース編集登録 -->
+		<div id="tab6" style="padding:0;">
+
+			<table width="100%" class="normalTable" summary="">
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>共通ヘッダフリースペース</p></th>
+					<td>
+						<textarea id="ecpCommonHeaderFreeSpace" title="共通ヘッダフリースペース" class="inputText sendBodyForm"></textarea><br/>
+						<span id="ecpCommonHeaderFreeSpaceMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>共通フッタフリースペース</p></th>
+					<td>
+						<textarea id="ecpCommonFooterFreeSpace" title="共通フッタフリースペース" class="inputText sendBodyForm"></textarea><br/>
+						<span id="ecpCommonFooterFreeSpaceMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>共通サイドフリースペース</p></th>
+					<td>
+						<textarea id="ecpCommonSidebarFreeSpace" title="共通サイドフリースペース" class="inputText sendBodyForm"></textarea><br/>
+						<span id="ecpCommonSidebarFreeSpaceMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>トップフリースペース1</p></th>
+					<td>
+						<textarea id="ecpTopHeaderFreeSpace" title="トップフリースペース１" class="inputText sendBodyForm"></textarea><br/>
+						<span id="ecpTopHeaderFreeSpaceMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:120px;"><p>トップフリースペース2</p></th>
+					<td>
+						<textarea id="ecpTopFooterFreeSpace" title="トップフリースペース２" class="inputText sendBodyForm"></textarea><br/>
+						<span id="ecpTopFooterFreeSpaceMessage" class="valimes"></span>
+					</td>
+				</tr>
+			</table>
+
+		</div>
+
+
+		<div class="centerAlign pb10 mt10">
+			<a onclick="linkSubmit('doUpdate');" class="btn btn_10c centerAuto">更新</a>
+			<input type="submit" id="doUpdate" style="display:none;" onclick="return updateConfirm();"/>
+		</div>
+
+	</div>
+	</div>
+
+<div align="left" class="tableBack pl15 pt10 pb10">
+	<a onclick="linkSubmit('doBackPage');" class="backSamePage">戻る</a>
+	<input type="submit" id="doBackPage" style="display:none;"/>
+</div>
+
+<input type="hidden" id="ecSiteAble"/>
+<input type="hidden" id="tempFolder"/>
+<input type="hidden" id="ecImgTabDisp"/>
+<input type="hidden" id="selectedTabIndex" />
+<input type="hidden" id="officeLogoImageFileName"/>
+<input type="hidden" id="officeLogoImageRate"/>
+<input type="hidden" id="orgOfficeImageFileName"/>
+<input type="hidden" id="uplOfficeImageFileFlg"/>
+
+<input type="hidden" id="ecDesignTabDisp"/>
+<input type="hidden" id="ecpLayoutNo"/>
+
+<input type="hidden" id="ecCssFileMapSave"/>
+<input type="hidden" id="ecSiteLayoutDtoItemsSave"/>
+
+<input type="hidden" id="lmGoodsDispTaxKbn"/>
+
+
+</form>
+
+</body>
+</html>

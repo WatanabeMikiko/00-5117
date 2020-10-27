@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アフターフォローメール</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02230.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma02230Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+
+<input type="hidden" id="haUserIdItemsSave" />
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02500Link" onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+				<span id="isnotposKbn" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+						<input type="submit" id="doHmma02206" style="display:none;"/>
+					</td>
+				</span>
+
+				<td class="stay">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+				
+				<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
+						<input type="submit" id="doHmma022J1" style="display:none;"/>
+					</td>
+				</span>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+				
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a id="doHmma02241Link" onclick="linkSubmit('doHmma02241');" class="subMenuLink"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+		<input type="submit" id="doHmma02241" style="display:none;"/>
+		<a id="doHmma02245Link" onclick="linkSubmit('doHmma02245');" class="subMenuLink"><img src="../../../img/hmma/icon/sine.png" alt="" />署名一覧</a>
+		<input type="submit" id="doHmma02245" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+	<div class="tableBackBottom pt5 pl15 pr15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(true);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3 class="mb0">初めてのお客様の検索</h3>
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+		<table width="100%" class="tableTypeB">
+			<tr>
+				<th>
+					<p>来店時期</p>
+				</th>
+				<td>
+					<input type="text" class="inputText inputTextTime" id="comingStoreStart" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="来店開始時期"/>
+					～
+					<input type="text" class="inputText inputTextTime" id="comingStoreEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="来店終了時期"/>
+					<p><span id="comingStoreStartMessage" class="valimes"/></p>
+					<p><span id="comingStoreEndMessage" class="valimes"/></p>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p>担当者</p>
+				</th>
+				<td>
+					<select id="haUserId-1"/>
+				</td>
+			</tr>
+		</table>
+		<a id="doCalculateLink" onclick="linkSubmit('doSerch02230');" class="btn btn_6c centerAuto">検索する</a>
+		<input type="submit" id="doSerch02230" value="検索する" class="btn" style="display:none;" />
+	</div>
+
+	<h3>期間中に来店した初めてのお客様一覧</h3>
+	<div class="tableBackBottom pt5 pl15 pb10 pr15 clearfix">
+		<a id="doSendMailLink" onclick="checkAfterFollowMailSendTemp('doHmma02231');" class="btn btn_15c fleft" style="letter-spacing:-1px;"><img src="../../../img/hmma/icon/send.png" />チェックしたお客様へメールを送る</a>
+		<input type="submit" id="doHmma02231" value="チェックしたお客様へメールを送る" class="btn" style="display:none;" />
+		<p class="fleft ml10">チェックしたお客様へ、<br />次回来店を促す来店促進メールを作成し、送信します。</p>
+		<div class="fright pt10"><a id="doHmma02250Link" onclick="linkSubmit('doHmma02250');"><img src="../../../img/hmma/icon/send.png" />過去に送信したメール一覧</a></div>
+		<input type="submit" id="doHmma02250" value="過去に送信したメール一覧" class="btn" style="display:none;" />
+	</div>
+	<div>
+		<table width="100%">
+			<tr>
+				<td class="tableBack pt10 pl15 pb10 pr15">
+					<table width="100%">
+						<tr>
+							<td width="102">
+								<table style="margin-right:20px;"><tr>
+									<td><input type="checkbox" id="allchk" onclick="linkSubmit('doAllSelect');" /></td>
+									<td><label for="allchk">すべて選択</label></td>
+								</tr></table>
+								<input type="submit" id="doAllSelect" style="display:none;" />
+							</td>
+							<td class="vTop" align="right">
+								<div class="pager fright">
+								<span id="isdspPrevFlg-11">
+							<a id="goHmma01700-13" class="ml30"
+							   href="javascript:void(0);"
+							   onclick="movePage022('02230','doMoveSelfPage',0,true,false,false,0);return false;"
+							   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+							   前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+							<a id="goHmma01700-15"
+							   href="javascript:void(0);"
+							   onclick="movePage022('02230','doMoveSelfPage',0,false,true,false,0);return false;"
+							   style="cursor:pointer;text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+							</a>&nbsp;
+								</span>
+								</div>
+								<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中(<span id="dispCntFrom"/>－<span id="dispCntTo"/>)</span></p>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack">
+				<div class="tableBackBottom">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="maillist_check">
+						</td>
+						<td width="90">
+							<p>来店日時</p>
+						</td>
+						<td>
+							<p>会員番号</p>
+						</td>
+						<td>
+							<p>名前</p>
+						</td>
+						<td width="100">
+							<p>電話番号</p>
+						</td>
+						<td width="100">
+							<p>携帯電話番号</p>
+						</td>
+						<td width="120">
+							<p>メール</p>
+						</td>
+						<td width="140" class="end">
+							<p>担当者</p>
+						</td>
+					</tr>
+					<tbody id="kokyakuAfterFollowItems">
+					<tr id="kokyakuAfterFollowRow" class="dummy">
+						<td class="maillist_check">
+							<input id="kyaCheck" type="checkbox" onclick="dummy"/>
+							<input type="hidden" id="kokyakuAfterFollowIndex"/>
+						</td>
+						<td width="90">
+							<p><span id="firstDate" te:omittag="true" te:escape="false"/></p>
+						</td>
+						<td width="90">
+							<p><span id="kyaPublicKaiinNo" te:omittag="true" te:escape="false"/></p>
+						</td>
+						<td>
+							<p><img id="kyaSexImg" src="dummy" /><span id="kyaName" te:omittag="true" te:escape="false"/><span id="isNotNullKyaAge">&nbsp;<span class="f10">(<span id="kyaAge" te:omittag="true" te:escape="false"/>)</span></span></p>
+						</td>
+						<td width="100">
+							<p><span id="kyaTel1" te:omittag="true" te:escape="false"/></p>
+						</td>
+						<td width="100">
+							<p><span id="kyaMTel1" te:omittag="true" te:escape="false"/></p>
+						</td>
+						<td width="140" class="mailAddress">
+							<p><span id="kyaMailAddress" te:omittag="true" te:escape="false"/></p>
+						</td>
+						<td width="140" class="end">
+							<p><span id="haUserName" te:omittag="true" te:escape="false"/></p>
+						</td>
+					</tr>
+					</tbody>
+					</table>
+				</div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+						<a id="goHmma02230-23"
+						   href="javascript:void(0);"
+						   onclick="movePage022('02230','doMoveSelfPage',0,true,false,false,0);return false;"
+						   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+						<span id="isNotnowPageFlg">
+							<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+								<span id="page" te:omittag="true"/>
+							</a>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+							<span id="page" te:omittag="true"/>
+						</span>
+					</span>
+					<span id="isdspNextFlg-21" class="next">
+					<a id="goHmma02230-25"
+					   href="javascript:void(0);"
+					   onclick="movePage022('02230','doMoveSelfPage',0,false,true,false,0);return false;"
+					   style="cursor:pointer;text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</a>&nbsp;
+					</span>
+				</td>
+
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:<div id="pageLimit02230Items"><input type="hidden" id="pageLimit02230Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doHmma02200Link" onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+	<input type="submit" id="doHmma02200" value="営業分析に戻る [Alt-c]" class="btn" style="display:none;" />
+</div>
+
+<!-- save data 02230 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="pageNum02230"/>
+<input type="hidden" id="sortType02230"/>
+<input type="hidden" id="pageLimit02230ItemsSave" />
+<input type="hidden" id="page02230"/>
+<input type="hidden" id="clkPrevFlg02230"/>
+<input type="hidden" id="clkNextFlg02230"/>
+<input type="hidden" id="clkLastFlg02230"/>
+<input type="hidden" id="lastPageNum02230"/>
+<input type="hidden" id="pageLimit02230"/>
+
+<input type="hidden" id="schTenpoGroupBackUp"/>
+<input type="hidden" id="comingStoreStartBackup"/>
+<input type="hidden" id="comingStoreEndBackup"/>
+<input type="hidden" id="haUserIdBackup"/>
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+<input type="hidden" id="afterFollowMailSendCount"/>
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+</html>

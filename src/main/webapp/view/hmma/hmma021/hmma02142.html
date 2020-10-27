@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－会計別売上－会計別</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+
+<!-- 売上管理スタイルシート -->
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body>
+<form id="hmma02142Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save data 02142 -->
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- サブ機能メニュー -->
+
+<!-- 税抜フラグ引継ぎ用 -->
+<input type="hidden" id="dispZeinuki"/>
+
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+
+<!-- 一覧表示条件 -->
+<div class="blankWindowSubTitle">
+	【<span id="selectTenpoGroupName" te:omittag="true"/>】
+	<span id="openDate-1" te:omittag="true"/>（<span id="selectWeekText" te:omittag="true"/>）
+	<span id="isNotDispZeinuki-1" te:omittag="true">税込で表示</span>
+	<span id="isDispZeinuki-2" te:omittag="true">税抜で表示</span>
+</div>
+
+
+<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+	<div class="fleft">
+		<span id="selectNameDsp" style="display:none" >【<span id="selectName-1" te:omittag="true"/>】</span>
+		<select id="timely-1" onchange="changeCondition('hmma02142Form');"><option value="0"></option></select>会計別一覧
+	</div>
+</h3>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<!-- 一覧表示 -->
+
+<div class="tableBack clear">
+	<table width="100%" class="maillist">
+
+		<tr class="maillist_title">
+			<td class="nowrap" width="60">
+				<p>会計時間</p>
+			</td>
+
+			<td>
+				<p>会員番号</p>
+			</td>
+
+			<td>
+				<p>顧客名</p>
+			</td>
+
+			<td>
+				<p>客数</p>
+			</td>
+
+			<td>
+				<p>新規／リピート</p>
+			</td>
+
+			<td>
+				<p>客単価</p>
+			</td>
+
+			<td>
+				<p>指名</p>
+			</td>
+
+			<td>
+				<p>施術</p>
+			</td>
+
+			<td>
+				<p>レジ</p>
+			</td>
+
+			<td>
+				<p>内訳</p>
+			</td>
+
+			<td>
+				<p>売上高</p>
+			</td>
+		</tr>
+
+		<!-- 繰り返し-->
+		<tbody>
+			<span id="saleTimeItems">
+				<tr id="saleTimerow" class="dummy">
+					<th style="text-align: center;"><p><span id="salSalesDate" te:omittag="true"></span></p></th><!-- 会計時間 -->
+					<td style="text-align: center;"><a href="#" id="salKaiinNoLink" onclick="dummy"><span id="publicKaiinNo" te:omittag="true"/></a></td><!-- 会員番号 -->
+				  	<td style="text-align: center;"><!-- 顧客名 -->
+				  		<p><span id="isSalKaiinFlg"><span id="kyaNameTp" title="dummy"><span id="selCutKyaNameDsp" te:omittag="true"/></span></span></p>
+				  		<p><span id="isNotSalKaiinFlg"><span id="salConsumerKbnDsp" te:omittag="true"/></span></p>
+				  	</td>
+						<td><p><span id="salHeadCount" te:omittag="true"/>人</p></td><!-- 人数 -->
+						<td style="text-align: center;"><p><span id="isfirstVisitFlg" te:omittag="true">新規</span><span id="isnotfirstVisitFlg" te:omittag="true">リピート</span></p></td><!-- 新規／リピート -->
+						<td><p><span id="sumSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/>円</p></td><!-- 客単価 -->
+						<td style="text-align: center;"><p><span id="issalNominateFlg" te:omittag="true">有</span><span id="isnotsalNominateFlg" te:omittag="true">無</span></p></td><!-- 指名 -->
+						<td style="text-align: center;"><span id="huNameTp" title="dummy"><p><span id="selCutHaUserNameDsp" te:omittag="true"/></p></span></td><!-- 施術 -->
+						<td style="text-align: center;"><span id="regNameTp" title="dummy"><p><span id="selCutRegUserNameDsp" te:omittag="true"/></p></span></td><!-- レジ -->
+				  	<td style="text-align: center;"><a href="#" id="doHmma02141" onclick="dummy"><img src="../../../img/hmma/icon/blankWindow.png" />詳細を見る</a></td><!-- 内訳 -->
+				  	<td><p><span id="salTotalSum" te:omittag="true"/>円</p></td><!-- 売上高 -->
+				</tr>
+			</span>
+		</tbody>
+	</table>
+</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+
+	<div class="tableBackBottom pb10 pl15 pr15">
+    	<p>※本帳票では社販利用スタッフ数が新規客に含まれます。</p>
+	</div>
+
+
+</form>
+</body></html>

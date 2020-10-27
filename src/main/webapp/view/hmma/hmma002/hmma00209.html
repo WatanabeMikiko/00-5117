@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00209title">DMユーザ定義用紙</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma00209Form" enctype="multipart/form-data">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+
+<h3>ユーザ定義用紙(はがき・封筒)新規作成</h3>
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<table width="100%" class="normalTable mb10">
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					用紙名
+				</th>
+				<td width="80%">
+					<input type="text" class="inputText" id="putName" title="用紙名" style="width:270px;" />
+					<span id="putNameMessage" class="valimes"></span>
+				</td>
+			</tr>
+
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					用紙サイズ
+				</th>
+				<td width="80%">
+					縦<input type="text" class="inputText" style="ime-mode: disabled;" id="putFormY" title="用紙サイズ（縦）" size="10" onkeypress="enterCancel(event||window.event);"/>mm
+					<span id="putFormYMessage" class="valimes"></span>
+					&nbsp;
+					横<input type="text" class="inputText" style="ime-mode: disabled;" id="putFormX" title="用紙サイズ（横）" size="10" onkeypress="enterCancel(event||window.event);"/>mm
+					<span id="putFormXMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					テキストの向き
+				</th>
+				<td width="80%">
+	        <span id="putTextDest">
+	        	<input type="radio" name="putTextDest" value="true" />縦
+	        	<input type="radio" name="putTextDest" value="false" />横
+	        </span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%">
+					<p>ポストカード上部記載文字</p>
+				</th>
+				<td>
+	        <span id="putPostCardStr">
+	        	<input type="radio" name="putPostCardStr" value="0" />「郵便はがき」
+	        	<input type="radio" name="putPostCardStr" value="1" />「POST CARD」
+	        	<input type="radio" name="putPostCardStr" value="2" />なし
+	        </span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					郵便番号枠
+				</th>
+				<td width="80%">
+	        <span id="putAddWaku">
+	        	<input type="radio" name="putAddWaku" value="0" />有り
+	        	<input type="radio" name="putAddWaku" value="1" />〒有り
+	        	<input type="radio" name="putAddWaku" value="2" />無し
+	        </span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					切手スペース
+				</th>
+				<td width="80%">
+	        <span id="putPostSp">
+	        	<input type="radio" name="putPostSp" value="true" />無し
+	        	<input type="radio" name="putPostSp" value="false" />後納マーク
+	        </span>
+				</td>
+			</tr>
+<!--			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<p style="border-left:3px solid #1b78e0; padding-left:3px;">宛先</p>
+				</th>
+				<td width="80%">
+	        <span id="putAtesaki">
+	        	<input type="radio" name="putAtesaki" value="true" />有り
+	        	<input type="radio" name="putAtesaki" value="false" />無し
+	        </span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<p style="border-left:3px solid #006600; padding-left:3px;">差出人</p>
+				</th>
+				<td width="80%">
+	        <span id="putSashi">
+	        	<input type="radio" name="putSashi" value="true" />有り
+	        	<input type="radio" name="putSashi" value="false" />無し
+	        </span>
+				</td>
+			</tr>
+-->
+		</table>
+
+		<a class="btn btn_5c centerAuto" onclick="linkSubmit('doNext');">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" /></a>
+		<input type="submit" id="doNext" value="nextbtnLabel" class="btn" style="display:none;" />
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma00208');" class="backSamePage">一覧へ戻る</a>
+					<input type="submit" id="doHmma00208" value="DMユーザ定義用紙一覧" class="btn" style="display:none;" />
+	</div>
+</form>
+</body></html>

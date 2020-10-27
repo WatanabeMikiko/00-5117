@@ -1,0 +1,1358 @@
+.btn
+{
+	font-size:12px;
+	text-decoration:none;
+	color:#333333;
+	border:none;
+	outline:none;
+	text-align:center;
+	color:#333333;
+	text-decoration:none;
+	padding-top:8px;
+	/padding-top:8px;
+	_padding-top:9px;
+	padding-left:12px;
+	padding-right:12px;
+	display:block;
+	height:27px;
+	/height:27px;
+	_height:35px;
+}
+
+.btn img
+{
+	margin-bottom:3px;
+	/margin-bottom:0px;
+	margin-right:3px;
+	vertical-align:middle;
+	_vertical-align:top;
+	_margin-bottom:0;
+}
+
+
+.btn_s
+{
+	text-decoration:none;
+	color:#333333;
+	border:none;
+	outline:none;
+	text-align:center;
+	color:#333333;
+	text-decoration:none;
+	padding-top:2px;
+	padding-left:7px;
+	padding-right:7px;
+	display:block;
+	_padding-top:5px;
+	height:23px;
+	_height:22px;
+}
+
+.btn img
+{
+	margin-right:2px;
+}
+
+/* Button Custom Length
+___________________________________________________________________________________________________ */
+.btn_custom_jmail_left
+{
+	text-decoration:none;
+	color:#333333;
+	padding-left:10px;
+	padding-right:12px;
+	width:137px;
+	_width:159px;
+	height:27px;
+	_height:35px;
+	background:url(../../../img/hmma/buttons/btn_custom_jmail_left_off.gif) no-repeat;
+}
+.btn_custom_jmail_left:link 	{ background:url(../../../img/hmma/buttons/btn_custom_jmail_left_off.gif) no-repeat; }
+.btn_custom_jmail_left:visited { background:url(../../../img/hmma/buttons/btn_custom_jmail_left_off.gif) no-repeat; }
+.btn_custom_jmail_left:hover 	{ background:url(../../../img/hmma/buttons/btn_custom_jmail_left_on.gif) no-repeat; text-decoration:none; }
+.btn_custom_jmail_left:active 	{ background:url(../../../img/hmma/buttons/btn_custom_jmail_left_down.gif) no-repeat; }
+
+.btn_settingmenu
+{
+	font-weight:bold;
+	font-size:12px;
+	text-decoration:none;
+	color:#333333;
+	padding-top:22px;
+	padding-left:10px;
+	padding-right:12px;
+	width:243px;
+	_width:265px;
+	height:42px;
+	_height:65px;
+	background:url(../../../img/hmma/buttons/btn_settingmenu_off.gif) no-repeat;
+}
+.btn_settingmenu:hover 	{ background:url(../../../img/hmma/buttons/btn_settingmenu_on.gif) no-repeat; text-decoration:none; }
+
+
+
+/* Button Characters Length
+___________________________________________________________________________________________________ */
+.btn_1c
+{
+	padding-left:0px;
+	padding-right:0px;
+	text-align:center;
+	font-size:16px;
+	font-weight:bold;
+	color:#333333;
+	width:42px;
+	_width:42px;
+	background:url(../../../img/hmma/buttons/btn_1c_off.gif) no-repeat;
+}
+.btn_1c:link 	{ background:url(../../../img/hmma/buttons/btn_1c_off.png) no-repeat; color:#333333; }
+.btn_1c:visited { background:url(../../../img/hmma/buttons/btn_1c_off.png) no-repeat; color:#333333;}
+.btn_1c:hover 	{ background:url(../../../img/hmma/buttons/btn_1c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_1c:active 	{ background:url(../../../img/hmma/buttons/btn_1c_down.gif) no-repeat; color:#333333; }
+
+
+
+
+.btn_3c
+{
+	color:#333333;
+	width:42px;
+	_width:70px;
+	background:url(../../../img/hmma/buttons/btn_3c_off.png) no-repeat;
+}
+.btn_3c:link 	{ background:url(../../../img/hmma/buttons/btn_3c_off.png) no-repeat; color:#333333; }
+.btn_3c:visited { background:url(../../../img/hmma/buttons/btn_3c_off.png) no-repeat; color:#333333;}
+.btn_3c:hover 	{ background:url(../../../img/hmma/buttons/btn_3c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_3c:active 	{ background:url(../../../img/hmma/buttons/btn_3c_down.gif) no-repeat; color:#333333; }
+
+
+.btn_4c
+{
+	color:#333333;
+	width:53px;
+	_width:80px;
+	background:url(../../../img/hmma/buttons/btn_4c_off.png) no-repeat;
+}
+.btn_4c:link 	{ background:url(../../../img/hmma/buttons/btn_4c_off.png) no-repeat; color:#333333;}
+.btn_4c:visited { background:url(../../../img/hmma/buttons/btn_4c_off.png) no-repeat; color:#333333;}
+.btn_4c:hover 	{ background:url(../../../img/hmma/buttons/btn_4c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_4c:active 	{ background:url(../../../img/hmma/buttons/btn_4c_down.gif) no-repeat; color:#333333;}
+
+
+.btn_5c
+{
+	color:#333333;
+	width:64px;
+	_width:91px;
+	background:url(../../../img/hmma/buttons/btn_5c_off.png) no-repeat;
+}
+.btn_5c:link 	{ background:url(../../../img/hmma/buttons/btn_5c_off.png) no-repeat; color:#333333;}
+.btn_5c:visited { background:url(../../../img/hmma/buttons/btn_5c_off.png) no-repeat; color:#333333;}
+.btn_5c:hover 	{ background:url(../../../img/hmma/buttons/btn_5c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_5c:active 	{ background:url(../../../img/hmma/buttons/btn_5c_down.gif) no-repeat; color:#333333;}
+
+
+.btn_6c
+{
+	color:#333333;
+	width:75px;
+	_width:103px;
+	background:url(../../../img/hmma/buttons/btn_6c_off.png) no-repeat;
+}
+.btn_6c:link 	{ background:url(../../../img/hmma/buttons/btn_6c_off.png) no-repeat; color:#333333; }
+.btn_6c:visited { background:url(../../../img/hmma/buttons/btn_6c_off.png) no-repeat; color:#333333; }
+.btn_6c:hover 	{ background:url(../../../img/hmma/buttons/btn_6c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_6c:active 	{ background:url(../../../img/hmma/buttons/btn_6c_down.gif) no-repeat; color:#333333; }
+
+.btn_7c
+{
+	color:#333333;
+	width:86px;
+	_width:114px;
+	background:url(../../../img/hmma/buttons/btn_7c_off.png) no-repeat;
+}
+.btn_7c:link 	{ background:url(../../../img/hmma/buttons/btn_7c_off.png) no-repeat; color:#333333; }
+.btn_7c:visited { background:url(../../../img/hmma/buttons/btn_7c_off.png) no-repeat; color:#333333; }
+.btn_7c:hover 	{ background:url(../../../img/hmma/buttons/btn_7c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_7c:active 	{ background:url(../../../img/hmma/buttons/btn_7c_down.gif) no-repeat; color:#333333; }
+
+.btn_8c
+{
+	color:#333333;
+	width:97px;
+	_width:121px;
+	background:url(../../../img/hmma/buttons/btn_8c_off.png) no-repeat;
+}
+.btn_8c:link 	{ background:url(../../../img/hmma/buttons/btn_8c_off.png) no-repeat; color:#333333; }
+.btn_8c:visited { background:url(../../../img/hmma/buttons/btn_8c_off.png) no-repeat; color:#333333; }
+.btn_8c:hover 	{ background:url(../../../img/hmma/buttons/btn_8c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_8c:active 	{ background:url(../../../img/hmma/buttons/btn_8c_down.gif) no-repeat; color:#333333; }
+
+.btn_9c
+{
+	color:#333333;
+	width:108px;
+	_width:132px;
+	background:url(../../../img/hmma/buttons/btn_9c_off.png) no-repeat;
+}
+.btn_9c:link 	{ background:url(../../../img/hmma/buttons/btn_9c_off.png) no-repeat; color:#333333; }
+.btn_9c:visited { background:url(../../../img/hmma/buttons/btn_9c_off.png) no-repeat; color:#333333; }
+.btn_9c:hover 	{ background:url(../../../img/hmma/buttons/btn_9c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_9c:active 	{ background:url(../../../img/hmma/buttons/btn_9c_down.gif) no-repeat; color:#333333; }
+
+.btn_10c
+{
+	color:#333333;
+	width:119px;
+	_width:143px;
+	background:url(../../../img/hmma/buttons/btn_10c_off.png) no-repeat;
+}
+.btn_10c:link 	{ background:url(../../../img/hmma/buttons/btn_10c_off.png) no-repeat; color:#333333; }
+.btn_10c:visited { background:url(../../../img/hmma/buttons/btn_10c_off.png) no-repeat; color:#333333; }
+.btn_10c:hover 	{ background:url(../../../img/hmma/buttons/btn_10c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_10c:active 	{ background:url(../../../img/hmma/buttons/btn_10c_down.gif) no-repeat; color:#333333; }
+
+.btn_11c
+{
+	color:#333333;
+	width:130px;
+	_width:154px;
+	background:url(../../../img/hmma/buttons/btn_11c_off.png) no-repeat;
+}
+.btn_11c:link 	{ background:url(../../../img/hmma/buttons/btn_11c_off.png) no-repeat; color:#333333; }
+.btn_11c:visited { background:url(../../../img/hmma/buttons/btn_11c_off.png) no-repeat; color:#333333; }
+.btn_11c:hover 	{ background:url(../../../img/hmma/buttons/btn_11c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_11c:active 	{ background:url(../../../img/hmma/buttons/btn_11c_down.gif) no-repeat; color:#333333; }
+
+
+.btn_11c_disabled
+{
+	color:#777;
+	width:130px;
+	_width:154px;
+	background:url(../../../img/hmma/buttons/btn_11c_disabled.png) no-repeat;
+}
+
+.btn_12c
+{
+	color:#333333;
+	width:141px;
+	_width:165px;
+	background:url(../../../img/hmma/buttons/btn_12c_off.png) no-repeat;
+}
+.btn_12c:link 	{ background:url(../../../img/hmma/buttons/btn_12c_off.png) no-repeat; color:#333333; }
+.btn_12c:visited { background:url(../../../img/hmma/buttons/btn_12c_off.png) no-repeat; color:#333333; }
+.btn_12c:hover 	{ background:url(../../../img/hmma/buttons/btn_12c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_12c:active 	{ background:url(../../../img/hmma/buttons/btn_12c_down.gif) no-repeat; color:#333333; }
+
+.btn_13c
+{
+	color:#333333;
+	width:152px;
+	_width:176px;
+	background:url(../../../img/hmma/buttons/btn_13c_off.png) no-repeat;
+}
+.btn_13c:link 	{ background:url(../../../img/hmma/buttons/btn_13c_off.png) no-repeat; color:#333333; }
+.btn_13c:visited { background:url(../../../img/hmma/buttons/btn_13c_off.png) no-repeat; color:#333333; }
+.btn_13c:hover 	{ background:url(../../../img/hmma/buttons/btn_13c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_13c:active 	{ background:url(../../../img/hmma/buttons/btn_13c_down.gif) no-repeat; color:#333333; }
+
+.btn_14c
+{
+	color:#333333;
+	width:167px;
+	_width:191px;
+	background:url(../../../img/hmma/buttons/btn_14c_off.png) no-repeat;
+}
+.btn_14c:link 	{ background:url(../../../img/hmma/buttons/btn_14c_off.png) no-repeat; color:#333333; }
+.btn_14c:visited { background:url(../../../img/hmma/buttons/btn_14c_off.png) no-repeat; color:#333333; }
+.btn_14c:hover 	{ background:url(../../../img/hmma/buttons/btn_14c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_14c:active 	{ background:url(../../../img/hmma/buttons/btn_14c_down.gif) no-repeat; color:#333333; }
+
+.btn_15c
+{
+	color:#333333;
+	width:195px;
+	_width:209px;
+	background:url(../../../img/hmma/buttons/btn_15c_off.png) no-repeat;
+}
+.btn_15c:link 	{ background:url(../../../img/hmma/buttons/btn_15c_off.png) no-repeat; color:#333333; }
+.btn_15c:visited { background:url(../../../img/hmma/buttons/btn_15c_off.png) no-repeat; color:#333333; }
+.btn_15c:hover 	{ background:url(../../../img/hmma/buttons/btn_15c_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_15c:active 	{ background:url(../../../img/hmma/buttons/btn_15c_down.gif) no-repeat; color:#333333; }
+
+
+
+/* Small Button
+-------------------------------------------------------------------------------------------------- */
+.btn_2c_s
+{
+	color:#333333;
+	width:31px;
+	_width:45px;
+	background:url(../../../img/hmma/buttons/btn_2c_s_off.gif) no-repeat;
+}
+.btn_2c_s:link 	{ background:url(../../../img/hmma/buttons/btn_2c_s_off.png) no-repeat; color:#333333; }
+.btn_2c_s:visited { background:url(../../../img/hmma/buttons/btn_2c_s_off.png) no-repeat; color:#333333; }
+.btn_2c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_2c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_2c_s:active 	{ background:url(../../../img/hmma/buttons/btn_2c_s_down.gif) no-repeat; color:#333333; }
+
+
+.btn_3c_s
+{
+	color:#333333;
+	width:41px;
+	_width:55px;
+	background:url(../../../img/hmma/buttons/btn_3c_s_off.png) no-repeat;
+}
+.btn_3c_s:link 	{ background:url(../../../img/hmma/buttons/btn_3c_s_off.png) no-repeat; color:#333333; }
+.btn_3c_s:visited { background:url(../../../img/hmma/buttons/btn_3c_s_off.png) no-repeat; color:#333333; }
+.btn_3c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_3c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_3c_s:active 	{ background:url(../../../img/hmma/buttons/btn_3c_s_down.gif) no-repeat; color:#333333; }
+
+
+.btn_4c_s
+{
+	color:#333333;
+	width:52px;
+	_width:66px;
+	background:url(../../../img/hmma/buttons/btn_4c_s_off.png) no-repeat;
+}
+.btn_4c_s:link 	{ background:url(../../../img/hmma/buttons/btn_4c_s_off.png) no-repeat; color:#333333; }
+.btn_4c_s:visited { background:url(../../../img/hmma/buttons/btn_4c_s_off.png) no-repeat; color:#333333; }
+.btn_4c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_4c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_4c_s:active 	{ background:url(../../../img/hmma/buttons/btn_4c_s_down.gif) no-repeat; color:#333333; }
+
+
+.btn_5c_s
+{
+	color:#333333;
+	width:63px;
+	_width:77px;
+	background:url(../../../img/hmma/buttons/btn_5c_s_off.png) no-repeat;
+}
+.btn_5c_s:link 	{ background:url(../../../img/hmma/buttons/btn_5c_s_off.png) no-repeat; color:#333333; }
+.btn_5c_s:visited { background:url(../../../img/hmma/buttons/btn_5c_s_off.png) no-repeat; color:#333333; }
+.btn_5c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_5c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_5c_s:active 	{ background:url(../../../img/hmma/buttons/btn_5c_s_down.gif) no-repeat; color:#333333; }
+
+
+.btn_6c_s
+{
+	color:#333333;
+	width:74px;
+	background:url(../../../img/hmma/buttons/btn_6c_s_off.png) no-repeat;
+	_width:88px;
+}
+.btn_6c_s:link 	{ background:url(../../../img/hmma/buttons/btn_6c_s_off.png) no-repeat; color:#333333; }
+.btn_6c_s:visited { background:url(../../../img/hmma/buttons/btn_6c_s_off.png) no-repeat; color:#333333; }
+.btn_6c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_6c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_6c_s:active 	{ background:url(../../../img/hmma/buttons/btn_6c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_7c_s
+{
+	color:#333333;
+	width:85px;
+	_width:99px;
+	background:url(../../../img/hmma/buttons/btn_7c_s_off.png) no-repeat;
+}
+.btn_7c_s:link 	{ background:url(../../../img/hmma/buttons/btn_7c_s_off.png) no-repeat; color:#333333; }
+.btn_7c_s:visited { background:url(../../../img/hmma/buttons/btn_7c_s_off.png) no-repeat; color:#333333; }
+.btn_7c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_7c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_7c_s:active 	{ background:url(../../../img/hmma/buttons/btn_7c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_8c_s
+{
+	color:#333333;
+	width:96px;
+	_width:110px;
+	background:url(../../../img/hmma/buttons/btn_8c_s_off.png) no-repeat;
+}
+.btn_8c_s:link 	{ background:url(../../../img/hmma/buttons/btn_8c_s_off.png) no-repeat; color:#333333; }
+.btn_8c_s:visited { background:url(../../../img/hmma/buttons/btn_8c_s_off.png) no-repeat; color:#333333; }
+.btn_8c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_8c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_8c_s:active 	{ background:url(../../../img/hmma/buttons/btn_8c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_9c_s
+{
+	color:#333333;
+	width:107px;
+	_width:121px;
+	background:url(../../../img/hmma/buttons/btn_9c_s_off.png) no-repeat;
+}
+.btn_9c_s:link 	{ background:url(../../../img/hmma/buttons/btn_9c_s_off.png) no-repeat; color:#333333; }
+.btn_9c_s:visited { background:url(../../../img/hmma/buttons/btn_9c_s_off.png) no-repeat; color:#333333; }
+.btn_9c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_9c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_9c_s:active 	{ background:url(../../../img/hmma/buttons/btn_9c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_10c_s
+{
+	color:#333333;
+	width:118px;
+	_width:132px;
+	background:url(../../../img/hmma/buttons/btn_10c_s_off.png) no-repeat;
+}
+.btn_10c_s:link 	{ background:url(../../../img/hmma/buttons/btn_10c_s_off.png) no-repeat; color:#333333; }
+.btn_10c_s:visited { background:url(../../../img/hmma/buttons/btn_10c_s_off.png) no-repeat; color:#333333; }
+.btn_10c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_10c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_10c_s:active 	{ background:url(../../../img/hmma/buttons/btn_10c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_11c_s
+{
+	color:#333333;
+	width:129px;
+	_width:143px;
+	background:url(../../../img/hmma/buttons/btn_11c_s_off.png) no-repeat;
+}
+.btn_11c_s:link 	{ background:url(../../../img/hmma/buttons/btn_11c_s_off.png) no-repeat; color:#333333; }
+.btn_11c_s:visited { background:url(../../../img/hmma/buttons/btn_11c_s_off.png) no-repeat; color:#333333; }
+.btn_11c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_11c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_11c_s:active 	{ background:url(../../../img/hmma/buttons/btn_11c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_12c_s
+{
+	color:#333333;
+	width:140px;
+	_width:154px;
+	background:url(../../../img/hmma/buttons/btn_12c_s_off.png) no-repeat;
+}
+.btn_12c_s:link 	{ background:url(../../../img/hmma/buttons/btn_12c_s_off.png) no-repeat; color:#333333; }
+.btn_12c_s:visited { background:url(../../../img/hmma/buttons/btn_12c_s_off.png) no-repeat; color:#333333; }
+.btn_12c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_12c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_12c_s:active 	{ background:url(../../../img/hmma/buttons/btn_12c_s_down.gif) no-repeat; color:#333333; }
+
+.btn_13c_s
+{
+	color:#333333;
+	width:151px;
+	_width:168px;
+	background:url(../../../img/hmma/buttons/btn_13c_s_off.png) no-repeat;
+}
+.btn_13c_s:link 	{ background:url(../../../img/hmma/buttons/btn_13c_s_off.png) no-repeat; color:#333333; }
+.btn_13c_s:visited { background:url(../../../img/hmma/buttons/btn_13c_s_off.png) no-repeat; color:#333333; }
+.btn_13c_s:hover 	{ background:url(../../../img/hmma/buttons/btn_13c_s_on.png) no-repeat; text-decoration:none; color:#333333;}
+.btn_13c_s:active 	{ background:url(../../../img/hmma/buttons/btn_13c_s_down.gif) no-repeat; color:#333333; }
+
+
+
+
+
+/* Large
+--------------------------------------------------------------------- */
+.btn_large1
+{
+	text-decoration:none;
+	line-height:45px;
+	padding-top:0px;
+	font-size:16px;
+	color:#333333;
+	width:129px;
+	height:45px;
+	background:url(../../../img/hmma/buttons/btn_large1_off.gif) no-repeat;
+	_padding-top:14px;
+	_width:153px;
+	_margin-right:15px;
+	_height:45px;
+}
+.btn_large1:link 	{ background:url(../../../img/hmma/buttons/btn_large1_off.gif) no-repeat; color:#333333; }
+.btn_large1:visited { background:url(../../../img/hmma/buttons/btn_large1_off.gif) no-repeat; color:#333333; }
+.btn_large1:hover 	{ background:url(../../../img/hmma/buttons/btn_large1_on.gif) no-repeat; text-decoration:none; color:#333333;}
+.btn_large1:active 	{ background:url(../../../img/hmma/buttons/btn_large1_down.gif) no-repeat; color:#333333; }
+
+
+.btn_large2
+{
+	text-decoration:none;
+	line-height:45px;
+	padding-top:0px;
+	font-size:16px;
+	color:#333333;
+	width:142px;
+	height:45px;
+	background:url(../../../img/hmma/buttons/btn_large1_off.gif) no-repeat;
+	_width:222px;
+	_padding-top:14px;
+}
+.btn_large2:link 	{ background:url(../../../img/hmma/buttons/btn_large1_off.gif) no-repeat; color:#333333; }
+.btn_large2:visited { background:url(../../../img/hmma/buttons/btn_large1_off.gif) no-repeat; color:#333333; }
+.btn_large2:hover 	{ background:url(../../../img/hmma/buttons/btn_large1_on.gif) no-repeat; text-decoration:none; color:#333333;}
+.btn_large2:active 	{ background:url(../../../img/hmma/buttons/btn_large1_down.gif) no-repeat; color:#333333; }
+
+
+.btn_large3
+{
+	text-decoration:none;
+	text-align:center;
+	line-height:45px;
+	padding-top:0px;
+	font-size:16px;
+	color:#333333;
+	width:191px;
+	height:45px;
+	background:url(../../../img/hmma/buttons/btn_large3_off.gif) no-repeat;
+	_padding-top:-1px;
+	_width:215px;
+	_padding-top:14px;
+}
+.btn_large3:link 	{ background:url(../../../img/hmma/buttons/btn_large3_off.gif) no-repeat; color:#333333; }
+.btn_large3:visited { background:url(../../../img/hmma/buttons/btn_large3_off.gif) no-repeat; color:#333333; }
+.btn_large3:hover 	{ background:url(../../../img/hmma/buttons/btn_large3_on.gif) no-repeat; text-decoration:none; color:#333333;}
+.btn_large3:active 	{ background:url(../../../img/hmma/buttons/btn_large3_down.gif) no-repeat; color:#333333; }
+
+
+.btn_large4
+{
+	text-decoration:none;
+	padding:0;
+	text-align:center;
+	line-height:43px;
+	font-size:16px;
+	color:#333333;
+	width:245px;
+	height:43px;
+	background:url(../../../img/hmma/buttons/btn_large4_off.gif) no-repeat;
+	_padding-top:14px;
+}
+.btn_large4:link 	{ background:url(../../../img/hmma/buttons/btn_large4_off.gif) no-repeat; color:#333333; }
+.btn_large4:visited { background:url(../../../img/hmma/buttons/btn_large4_off.gif) no-repeat; color:#333333; }
+.btn_large4:hover 	{ background:url(../../../img/hmma/buttons/btn_large4_on.gif) no-repeat; text-decoration:none; color:#333333;}
+.btn_large4:active 	{ background:url(../../../img/hmma/buttons/btn_large4_down.gif) no-repeat; color:#333333; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Button Special
+___________________________________________________________________________________________________ */
+
+
+/* Open Button
+------------------------------------------------------------------ */
+.btn_open
+{
+	font-weight:lighter;
+	line-height:26px;
+	height:26px;
+	text-align:right;
+	display:block;
+	padding-right:15px;
+	text-decoration:none;
+	margin-right:6px;
+}
+
+.btn_open8
+{
+	color:#333333;
+	width:97px;
+	_width:112px;
+	background:url(../../../img/hmma/buttons/btn_open8_off.gif) no-repeat;
+}
+.btn_open8Stay
+{
+	color:#333333;
+	width:97px;
+	_width:112px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open8_on.gif) no-repeat;
+}
+.btn_open8:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open8_off.gif) no-repeat;
+}
+.btn_open8:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open8_off.gif) no-repeat;
+}
+.btn_open8:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open8_on.gif) no-repeat;
+}
+
+
+
+.btn_open7
+{
+	color:#333333;
+	width:85px;
+	_width:110px;
+	background:url(../../../img/hmma/buttons/btn_open7_off.gif) no-repeat;
+}
+.btn_open7Stay
+{
+	width:85px;
+	_width:100px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open7_on.gif) no-repeat;
+}
+.btn_open7:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open7_off.gif) no-repeat;
+}
+.btn_open7:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open7_off.gif) no-repeat;
+}
+.btn_open7:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open7_on.gif) no-repeat;
+}
+
+
+
+.btn_open6
+{
+	color:#333333;
+	width:76px;
+	_width:91px;
+	background:url(../../../img/hmma/buttons/btn_open6_off.gif) no-repeat;
+}
+.btn_open6Stay
+{
+	width:76px;
+	_width:91px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open6_on.gif) no-repeat;
+}
+.btn_open6:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open6_off.gif) no-repeat;
+}
+.btn_open6:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open6_off.gif) no-repeat;
+}
+.btn_open6:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open6_on.gif) no-repeat;
+}
+
+
+
+.btn_open5
+{
+	color:#333333;
+	width:64px;
+	_width:79px;
+	background:url(../../../img/hmma/buttons/btn_open5_off.gif) no-repeat;
+}
+.btn_open5Stay
+{
+	width:64px;
+	_width:79px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open5_on.gif) no-repeat;
+}
+.btn_open5:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open5_off.gif) no-repeat;
+}
+.btn_open5:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open5_off.gif) no-repeat;
+}
+.btn_open5:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open5_on.gif) no-repeat;
+}
+
+
+
+.btn_open4
+{
+	color:#333333;
+	width:52px;
+	_width:67px;
+	background:url(../../../img/hmma/buttons/btn_open4_off.gif) no-repeat;
+}
+.btn_open4Stay
+{
+	width:52px;
+	_width:67px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open4_on.gif) no-repeat;
+}
+.btn_open4:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open4_off.gif) no-repeat;
+}
+.btn_open4:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open4_off.gif) no-repeat;
+}
+.btn_open4:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open4_on.gif) no-repeat;
+}
+
+
+
+.btn_open3
+{
+	color:#333333;
+	width:42px;
+	_width:57px;
+	background:url(../../../img/hmma/buttons/btn_open3_off.gif) no-repeat;
+}
+.btn_open3Stay
+{
+	width:42px;
+	_width:57px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open3_off.gif) no-repeat;
+}
+.btn_open3:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open3_off.gif) no-repeat;
+}
+.btn_open3:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open3_off.gif) no-repeat;
+}
+.btn_open3:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open3_on.gif) no-repeat;
+}
+
+
+
+.btn_open2
+{
+	color:#333333;
+	width:30px;
+	_width:45px;
+	background:url(../../../img/hmma/buttons/btn_open2_off.gif) no-repeat;
+}
+.btn_open2Stay
+{
+	width:30px;
+	_width:45px;
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open2_on.gif) no-repeat;
+}
+.btn_open2:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open2_off.gif) no-repeat;
+}
+.btn_open2:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open2_off.gif) no-repeat;
+}
+.btn_open2:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_open2_on.gif) no-repeat;
+}
+
+
+/* Button Close
+--------------------------------------------------------------------------------------- */
+
+.btn_open8_pulldown
+{
+	color:#333333;
+	width:97px;
+	_width:112px;
+	background:url(../../../img/hmma/buttons/btn_close8_off.gif) no-repeat;
+}
+.btn_open8_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close8_off.gif) no-repeat;
+}
+.btn_open8_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close8_off.gif) no-repeat;
+}
+.btn_open8_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close8_on.gif) no-repeat;
+}
+
+
+.btn_open7_pulldown
+{
+	color:#333333;
+	width:85px;
+	_width:100px;
+	background:url(../../../img/hmma/buttons/btn_close7_off.gif) no-repeat;
+}
+.btn_open7_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close7_off.gif) no-repeat;
+}
+.btn_open7_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close7_off.gif) no-repeat;
+}
+.btn_open7_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close7_on.gif) no-repeat;
+}
+
+
+
+.btn_open6_pulldown
+{
+	color:#333333;
+	width:76px;
+	_width:91px;
+	background:url(../../../img/hmma/buttons/btn_close6_off.gif) no-repeat;
+}
+.btn_open6_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close6_off.gif) no-repeat;
+}
+.btn_open6_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close6_off.gif) no-repeat;
+}
+.btn_open6_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close6_on.gif) no-repeat;
+}
+
+
+
+.btn_open5_pulldown
+{
+	color:#333333;
+	width:64px;
+	_width:79px;
+	background:url(../../../img/hmma/buttons/btn_close5_off.gif) no-repeat;
+}
+.btn_open5_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close5_off.gif) no-repeat;
+}
+.btn_open5_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close5_off.gif) no-repeat;
+}
+.btn_open5_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close5_on.gif) no-repeat;
+}
+
+
+
+.btn_open4_pulldown
+{
+	color:#333333;
+	width:52px;
+	_width:67px;
+	background:url(../../../img/hmma/buttons/btn_close4_off.gif) no-repeat;
+}
+.btn_open4_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close4_off.gif) no-repeat;
+}
+.btn_open4_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close4_off.gif) no-repeat;
+}
+.btn_open4_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close4_on.gif) no-repeat;
+}
+
+
+
+.btn_open3_pulldown
+{
+	color:#333333;
+	width:42px;
+	_width:57px;
+	background:url(../../../img/hmma/buttons/btn_close3_off.gif) no-repeat;
+}
+.btn_open3_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close3_off.gif) no-repeat;
+}
+.btn_open3_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close3_off.gif) no-repeat;
+}
+.btn_open3_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close3_on.gif) no-repeat;
+}
+
+
+
+.btn_open2_pulldown
+{
+	color:#333333;
+	width:30px;
+	_width:45px;
+	background:url(../../../img/hmma/buttons/btn_close2_off.gif) no-repeat;
+}
+.btn_open2_pulldown:link
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close2_off.gif) no-repeat;
+}
+.btn_open2_pulldown:visited
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close2_off.gif) no-repeat;
+}
+.btn_open2_pulldown:hover
+{
+	color:#333333;
+	background:url(../../../img/hmma/buttons/btn_close2_on.gif) no-repeat;
+}
+
+
+
+
+
+.btnSearch
+{
+	background:#ff0000;
+}
+
+.updateButtonJM
+{
+	cursor:pointer;
+	margin-bottom:10px;
+	border:none;
+	height:43px;
+	width:115px;
+	background:url(../../../img/hmma/buttons/btn_comment2_off.gif) no-repeat;
+}
+
+.updateButtonJM2
+{
+	cursor:pointer;
+	cursor:pointer;
+	margin-bottom:10px;
+	border:none;
+	height:63px;
+	width:115px;
+	background:url(../../../img/hmma/buttons/btn_comment3_off.gif) no-repeat;
+}
+
+.ie6hackFloat
+{
+	_margin-right: -3px;
+}
+
+
+
+
+
+.plusSection
+{
+	text-indent:16px;
+	display:block;
+	background:url(../../../img/hmma/buttons/btn_plus01_off.gif) no-repeat;
+}
+.plusSection:hover
+{
+	text-indent:16px;
+	display:block;
+	background:url(../../../img/hmma/buttons/btn_plus01_on.gif) no-repeat;
+}
+
+.blankLink
+{
+	text-indent:16px;
+	display:block;
+	background:url(../../../img/hmma/icon/blank.gif) no-repeat;
+}
+.blankLink:hover
+{
+	text-indent:16px;
+	display:block;
+	background:url(../../../img/hmma/icon/blank.gif) no-repeat;
+}
+
+.backSamePage
+{
+	vertical-align:middle;
+	text-indent:16px;
+	display:block;
+	background:url(../../../img/hmma/buttons/btn_left02_off.gif) 0px 2px no-repeat;
+}
+.backSamePage:hover
+{
+	vertical-align:middle;
+	text-indent:16px;
+	display:block;
+	background:url(../../../img/hmma/buttons/btn_left02_on.gif) 0px 2px no-repeat;
+}
+
+
+
+
+
+
+/* Disabled
+------------------------------------------------------------------------------------------------- */
+.btn_1c_disabled
+{
+	padding-left:0px;
+	padding-right:0px;
+	text-align:center;
+	font-size:16px;
+	font-weight:bold;
+	color:#909090;
+	width:42px;
+	_width:42px;
+	background:url(../../../img/hmma/buttons/btn_1c_disabled.gif) no-repeat;
+}
+
+.btn_3c_disabled
+{
+	color:#909090;
+	width:42px;
+	_width:70px;
+	background:url(../../../img/hmma/buttons/btn_3c_disabled.gif) no-repeat;
+}
+
+.btn_4c_disabled
+{
+	color:#909090;
+	width:53px;
+	_width:80px;
+	background:url(../../../img/hmma/buttons/btn_4c_disabled.gif) no-repeat;
+}
+
+.btn_5c_disabled
+{
+	color:#909090;
+	width:64px;
+	_width:91px;
+	background:url(../../../img/hmma/buttons/btn_5c_disabled.gif) no-repeat;
+}
+
+.btn_6c_disabled
+{
+	color:#909090;
+	width:75px;
+	_width:103px;
+	background:url(../../../img/hmma/buttons/btn_6c_disabled.gif) no-repeat;
+}
+
+.btn_7c_disabled
+{
+	color:#909090;
+	width:86px;
+	_width:110px;
+	background:url(../../../img/hmma/buttons/btn_7c_disabled.gif) no-repeat;
+}
+
+.btn_8c_disabled
+{
+	color:#909090;
+	width:97px;
+	_width:121px;
+	background:url(../../../img/hmma/buttons/btn_8c_disabled.gif) no-repeat;
+}
+
+.btn_9c_disabled
+{
+	color:#909090;
+	width:108px;
+	_width:132px;
+	background:url(../../../img/hmma/buttons/btn_9c_disabled.gif) no-repeat;
+}
+
+.btn_10c_disabled
+{
+	color:#909090;
+	width:119px;
+	_width:143px;
+	background:url(../../../img/hmma/buttons/btn_10c_disabled.gif) no-repeat;
+}
+
+.btn_11c_disabled
+{
+	color:#909090;
+	width:130px;
+	_width:154px;
+	background:url(../../../img/hmma/buttons/btn_11c_disabled.gif) no-repeat;
+}
+
+.btn_12c_disabled
+{
+	color:#909090;
+	width:141px;
+	_width:165px;
+	background:url(../../../img/hmma/buttons/btn_12c_disabled.gif) no-repeat;
+}
+
+.btn_13c_disabled
+{
+	color:#909090;
+	width:152px;
+	_width:176px;
+	background:url(../../../img/hmma/buttons/btn_13c_disabled.gif) no-repeat;
+}
+
+.btn_14c_disabled
+{
+	color:#909090;
+	width:167px;
+	_width:191px;
+	background:url(../../../img/hmma/buttons/btn_14c_disabled.gif) no-repeat;
+}
+
+.btn_15c_disabled
+{
+	color:#909090;
+	width:195px;
+	_width:209px;
+	background:url(../../../img/hmma/buttons/btn_15c_disabled.gif) no-repeat;
+}
+
+/* Small Button
+-------------------------------------------------------------------------------------------------- */
+.btn_2c_s_disabled
+{
+	color:#909090;
+	width:31px;
+	_width:45px;
+	background:url(../../../img/hmma/buttons/btn_2c_s_disabled.gif) no-repeat;
+}
+
+.btn_3c_s_disabled
+{
+	color:#909090;
+	width:41px;
+	_width:55px;
+	background:url(../../../img/hmma/buttons/btn_3c_s_disabled.gif) no-repeat;
+}
+
+.btn_4c_s_disabled
+{
+	color:#909090;
+	width:52px;
+	_width:66px;
+	background:url(../../../img/hmma/buttons/btn_4c_s_disabled.gif) no-repeat;
+}
+
+.btn_5c_s_disabled
+{
+	color:#909090;
+	width:63px;
+	_width:77px;
+	background:url(../../../img/hmma/buttons/btn_5c_s_disabled.gif) no-repeat;
+}
+
+.btn_6c_s_disabled
+{
+	color:#909090;
+	width:74px;
+	background:url(../../../img/hmma/buttons/btn_6c_s_disabled.gif) no-repeat;
+	_width:88px;
+}
+
+.btn_7c_s_disabled
+{
+	color:#909090;
+	width:85px;
+	_width:99px;
+	background:url(../../../img/hmma/buttons/btn_7c_s_disabled.gif) no-repeat;
+}
+
+.btn_8c_s_disabled
+{
+	color:#909090;
+	width:96px;
+	_width:110px;
+	background:url(../../../img/hmma/buttons/btn_8c_s_disabled.gif) no-repeat;
+}
+
+.btn_9c_s_disabled
+{
+	color:#909090;
+	width:107px;
+	_width:121px;
+	background:url(../../../img/hmma/buttons/btn_9c_s_disabled.gif) no-repeat;
+}
+
+.btn_10c_s_disabled
+{
+	color:#909090;
+	width:118px;
+	_width:132px;
+	background:url(../../../img/hmma/buttons/btn_10c_s_disabled.gif) no-repeat;
+}
+
+.btn_11c_s_disabled
+{
+	color:#909090;
+	width:129px;
+	_width:143px;
+	background:url(../../../img/hmma/buttons/btn_11c_s_disabled.gif) no-repeat;
+}
+
+.btn_12c_s_disabled
+{
+	color:#909090;
+	width:140px;
+	_width:154px;
+	background:url(../../../img/hmma/buttons/btn_12c_s_disabled.gif) no-repeat;
+}
+
+.btn_13c_s_disabled
+{
+	color:#909090;
+	width:151px;
+	_width:168px;
+	background:url(../../../img/hmma/buttons/btn_13c_s_disabled.gif) no-repeat;
+}
+
+/* Large
+--------------------------------------------------------------------- */
+.btn_large1_disabled
+{
+	line-height:45px;
+	padding-top:0px;
+	font-size:16px;
+	color:#909090;
+	width:129px;
+	height:45px;
+	background:url(../../../img/hmma/buttons/btn_large1_disabled.gif) no-repeat;
+	_width:153px;
+	_margin-right:15px;
+	_height:45px;
+}
+
+.btn_large2_disabled
+{
+	line-height:45px;
+	padding-top:0px;
+	font-size:16px;
+	color:#909090;
+	width:142px;
+	height:45px;
+	background:url(../../../img/hmma/buttons/btn_large1_disabled.gif) no-repeat;
+	_width:222px;
+}
+
+.btn_large3_disabled
+{
+	text-align:center;
+	line-height:45px;
+	padding-top:0px;
+	font-size:16px;
+	color:#909090;
+	width:191px;
+	height:45px;
+	background:url(../../../img/hmma/buttons/btn_large3_disabled.gif) no-repeat;
+	_padding-top:-1px;
+	_width:215px;
+}
+
+.btn_large4_disabled
+{
+	padding:0;
+	text-align:center;
+	line-height:43px;
+	font-size:16px;
+	color:#909090;
+	width:245px;
+	height:43px;
+	background:url(../../../img/hmma/buttons/btn_large4_disabled.gif) no-repeat;
+}
+
+
+
+
+/* POS Folder
+-------------------------------------------------------- */
+.btnFolder
+{
+	font-weight:bold;
+	color:#333333;
+	display:block;
+	background:url(../../../img/hmma/buttons/btn_store_list.gif) no-repeat;
+	padding:9px 0 0 35px;
+	width:130px;
+	_width:165px;
+}
+
+
+.btn_store
+{
+	margin-bottom:2px;
+	color:#333333;
+	border:none;
+	outline:none;
+	text-align:left;
+	color:#333333;
+	text-decoration:none;
+	padding-top:8px;
+	/padding-top:8px;
+	_padding-top:9px;
+	padding-left:35px;
+	padding-right:12px;
+	display:block;
+	height:27px;
+	/height:27px;
+	_height:35px;
+	color:#333333;
+	width:118px;
+	_width:165px;
+	background:url(../../../img/hmma/buttons/btn_store.gif) no-repeat;
+}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,78 @@
+/* ログイン画面 ---------------------------- */
+#login{
+}
+#login .logo{
+}
+
+.pagestring{
+	font-family:verdana, arial;
+	margin:20px auto;
+	text-align:left;
+}
+.pagestring span{
+	padding:5px;
+}
+.pagestring a{
+}
+
+
+.loginLogo
+{
+	width:100%;
+	height:52px;
+	background:url(../../../img/hmma/header/navi_bg.gif) repeat-x;
+	text-align:left;
+}
+
+
+.loginContainer
+{
+	padding-left:30px;
+	padding-top:21px;
+	padding-bottom:21px;
+	_text-align:center;
+	background:url(../../../img/hmma/index/login_pic.png) right bottom;
+	
+}
+
+.loginBox
+{
+	width:240px;
+	_width:300px;
+	padding:18px 30px 18px 30px;
+	background:#c3e0e4;
+	border:1px solid #333;
+}
+
+
+.infoBox
+{
+	margin-right:26px;
+	width:230px;
+	_width:290px;
+	padding:18px 30px 18px 30px;
+	background:#a6d6dc;
+	border:1px solid #66b8c3;
+}
+
+.loginInfoTitle
+{
+	font-size:12px;
+	font-weight:bold;
+	line-height:24px;
+	height:24px;
+	margin-bottom:6px;
+}
+
+.infoDate
+{
+	margin-top:5px;
+	font-size:12px;
+	margin-bottom:5px;
+	color:#e61b00;
+	line-height:20px;
+	font-weight:bold;
+}
+
+a.btnLogin					{ margin:0 auto; text-indent:-9999px; margin-bottom:5px; display:block; width:113px; height:35px; background:url( ../../../img/hmma/buttons/btn_login_off.png ) no-repeat; }
+a.btnLogin:hover			{ background-image:url( ../../../img/hmma/buttons/btn_login_on.png ); }

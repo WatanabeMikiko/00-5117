@@ -1,0 +1,36 @@
+@charset "UTF-8";
+
+
+.sortablebox											{background:#f7f8f4; padding: 8px 5px 5px 5px;}
+
+#jquery-ui-sortable li									{margin-bottom:5px; cursor:move; border:1px solid #c1c2ba; background-color:#fff;  box-shadow:0px 1px 3px 0px rgba(0,0,0,0.5); -moz-box-shadow:0px 1px 3px 0px rgba(0,0,0,0.5); -webkit-box-shadow:0px 1px 3px 0px rgba(0,0,0,0.1); border-radius:4px; -moz-border-radius:4px; -webkit-border-radius:4px;}
+#jquery-ui-sortable li:hover							{background:#dce7f1;}
+#jquery-ui-sortable li:active							{color:#fff; background:#499ae4;}
+#jquery-ui-sortable li:active span.sorticon				{background:url("../../../img/hmma090/btn_sort_on.png") no-repeat 12px 12px; border-right:1px solid rgba(26, 72, 114, 0.5);}
+#jquery-ui-sortable li:active a.delete					{opacity:0.3;}
+#jquery-ui-sortable li span.sorticon					{width:11px; height:15px; padding:12px; display:inline-block; background:url("../../../img/hmma090//btn_sort_off.png") no-repeat 12px 12px; border-right:1px solid #c1c2ba; float:left;}
+#jquery-ui-sortable li .categoryname					{display:inline-block; float:left; font-weight:bold;}
+#jquery-ui-sortable li p.categoryname					{font-size:14px; margin-top:9px; margin-left:12px;}
+#jquery-ui-sortable li input.categoryname				{width:200px; font-size:13px; margin-top:7px; margin-left:10px;}
+#jquery-ui-sortable li a.delete							{width:15px; height:16px; padding:11px; background:url("../../../img/hmma090//btn_sort_delete_off.png") no-repeat 13px 14px; display:inline-block; float:right;}
+#jquery-ui-sortable li a.delete:hover					{background:url(".../../../img/hmma090//delete_sort.png") no-repeat 13px 14px;}
+#jquery-ui-sortable li a.delete:active					{opacity:1;}
+.ui-state-highlight										{height: 42px; border: dashed 1px #499ae4 !important; background:#dce7f1 !important;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

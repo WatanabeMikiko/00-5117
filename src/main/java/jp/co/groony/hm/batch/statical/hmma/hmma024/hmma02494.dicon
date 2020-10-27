@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+	
+	<!-- チャージチケット加減算バッチ -->
+	<component name="hmma02494" class="jp.co.groony.hm.batch.statical.hmma.hmma024.Hmma02494STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="salesChargeTicketsProc">j2ee.requiredTx</aspect>
+	</component>
+	
+	<!-- チャージチケットDAO -->
+	<component name="ChargeTicketsDao" class="jp.co.groony.hm.dao.ChargeTicketsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 売上テーブルDAO -->
+	<component name="SalesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上明細テーブルDAO -->
+	<component name="SalesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済チャージチケットDAO -->
+	<component name="SalesChargeTicketsDao" class="jp.co.groony.hm.dao.SalesChargeTicketsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 販売済チャージチケット履歴DAO -->
+	<component name="SalesChargeTicketsHistoryDao" class="jp.co.groony.hm.dao.SalesChargeTicketsHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 販売済チャージチケット利用済み履歴DAO -->
+	<component name="SalesChargeTicketsUsedHistoryDao" class="jp.co.groony.hm.dao.SalesChargeTicketsUsedHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+</components>

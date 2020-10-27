@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品金額適用年月日登録</title>
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmmn/hmmn008/hmmn00800.js"></script>
+</head>
+
+<body>
+<form id="hmmn00800Form">
+
+<!-- 標準メッセージ -->
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- システム利用者名検索 -->
+<table>
+	<tr>
+		<td>検索</td>
+	</tr>
+	<tr>
+		<td>社名：</td>
+		<td><input type="text" class="ipt" id="coSyaMeiCond" title="社名" size="50" onkeypress="enterCancel(event||window.event);"/></td>
+		<td><input type="submit" class="btn" id="doSearch" value="serchbtnLabel"/></td>
+	</tr>
+	<tr>
+	</tr>
+</table>
+
+<!-- 一覧表示 -->
+<table width="100%">
+	<thead class="theader">
+		<tr>
+			<th width="100">会社コード
+				<input type="submit" class="btn" id="doCompanyCdSortAsc" value="ascbtnLabel" disabled="dummy"/>
+				<input type="submit" class="btn" id="doCompanyCdSortDesc" value="descbtnLabel" disabled="dummy"/>
+			</th>
+			<th width="300">社名
+				<input type="submit" class="btn" id="doCoSyaMeiSortAsc" value="ascbtnLabel" disabled="dummy"/>
+				<input type="submit" class="btn" id="doCoSyaMeiSortDesc" value="descbtnLabel" disabled="dummy"/>
+			</th>
+			<th width="80">適用年月日</th>
+			<th width="80">適用済フラグ</th>
+		</tr>
+	</thead>
+	<!-- 繰り返し-->
+	<tbody id="companyItems">
+		<tr id="companyrow" class="dummy">
+			<td><!-- 会社コード -->
+				<span id="companyCd" te:omittag="true"/>
+			</td>
+		  	<td><!-- 社名 -->
+		  		<span id="coSyaMei" te:omittag="true"/>
+		  	</td>
+			<td><!-- 適用年月日 -->
+				<input type="text" class="ipt_e" id="applyNewPriceDate" title="適用年月日" onchange="dummy" />
+				<span id="applyNewPriceDateMessage" class="valimes"/>
+				<input type="hidden" id="applyNewPriceDateSetFlag" />
+			</td>
+		  	<td><!-- 適用済フラグ -->
+				<span id="applyNewPriceFlagDisp" te:omittag="true"/>
+		  	</td>
+		</tr>
+	</tbody>
+</table>
+
+<hr/>
+<input type="submit" class="btn" id="doSave" value="保存" onclick="return saveConfirm();"/>
+
+<input type="hidden" id="companyItemsSave" />
+</form>
+</body></html>

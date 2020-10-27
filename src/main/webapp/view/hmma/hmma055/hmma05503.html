@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メーリングリスト＞ログ一覧</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+
+<!-- ページスクリプト -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma055/hmma05503.js"></script>
+</head>
+
+<body>
+<form id="hmma05503Form" onSubmit="return doubleSubmitChk()">
+<h3>メーリングリスト＞ログ一覧</h3>
+<!-- 画面遷移用 -->
+<input type="hidden" id="mailListName"/>
+<input type="hidden" id="pageNamePara"/>
+<input type="hidden" id="nextPageNamePara"/>
+<input type="hidden" id="prevPageNamePara"/>
+<input type="hidden" id="nextSubjectPara"/>
+<input type="hidden" id="prevSubjectPara"/>
+<input type="hidden" id="yearPara"/>
+<input type="hidden" id="monthPara"/>
+<input type="hidden" id="mailParaItemsSave"/>
+<input type="hidden" id="subjectListSave"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td height="30" valign="top">
+			<span id="messages" class="stames"/>
+		</td>
+	</tr>
+</table>
+</div>
+<hr/>
+<p>ML名：<span id="mlName" te:omittag="true"></span></p>
+検索条件<br/>
+<select id="year"><option value="0"/></select>年
+<select id="month"><option value="0"/></select>月<br/>
+<table>
+	<tr>
+		<td>差出人：</td>
+		<td><input type="text" id="searchContributor"/></td>
+	</tr>
+	<tr>
+		<td>件名：</td>
+		<td><input type="text" id="searchSubject"/></td>
+		<td>&nbsp;&nbsp;<input type="submit" id="doShowMail" value="検索"/></td>
+	</tr>
+</table>
+
+<span id="isMailLogDisp" te:omittag="true">
+	<table border="3">
+		<tr>
+<!--			<th>日付</th>-->
+			<th>件名</th>
+			<th>投稿者</th>
+		</tr>
+		<tbody id="mailItems">
+			<tr id="mailrow" class="dummy">
+
+				<td><a id="testlink" onclick="dummy"><span id="subject" te:omittag="true" te:escape="false"></span></a><input type="submit" id="doHmma05504" style="display:none"/></td>
+				<td><span id="contributor" te:omittag="true"></span><input type="hidden" id="pageName"/></td>
+			</tr>
+		</tbody>
+	</table>
+</span>
+<span id="isNotMailLogDisp" te:omittag="true"><br/><p>投稿されたメールがありません。<br/>他の月・メーリングリストを参照してください。<br/></p></span>
+
+<input type="submit" id="doHmma05500" value="Topに戻る"/>
+
+<br/>
+<br/>
+</form>
+</body>
+</html>

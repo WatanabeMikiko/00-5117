@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>棚卸分析</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma.css"/>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02205Form" onSubmit="return doubleSubmitChk()">
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+<!-- 画面保持-->
+<input id="materialItemsSave" type="hidden"/>
+<input id="goodsMaterialItemsSave" type="hidden"/>
+<input id="monthMaterialAmountItemsSave" type="hidden"/>
+<input id="materialGraphImgSave" type="hidden"/>
+<input id="materialGraphChartMapSave" type="hidden" />
+<input type="hidden" id="monthlyItemsSave" />
+<input type="hidden" id="dispMaterialCd" />
+<input type="hidden" id="dispTenpoGroup" />
+<input type="hidden" id="tenpoGroupName-30" />
+<input type="hidden" id="materialName-30" />
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<h3>棚卸分析</h3>
+<br/>
+<hr/>
+	分析期間&nbsp;&nbsp;
+	<span class="T_popupCalendar ipt_e" id="analyzeSta" title="分析開始日" onkeypress="enterCancel(event||window.event);"/>
+	～
+	<span class="T_popupCalendar ipt_e" id="analyzeEnd" title="分析終了日" onkeypress="enterCancel(event||window.event);"/>
+
+	原材料：<select id="material" onchange="changeMaterial('hmma02205Form');"><option value="0"/></select>
+
+	<span id="tenpoGroup" style="display:none" >
+		店舗：<select id="schTenpoGroup-1"><option value="0"></option></select>
+	</span>
+
+	<input type="hidden" id="materialCd" value="1"/>
+	<input type="submit" id="doAnalyze" value="分析する" class="btn"/>
+
+	<br/>
+	<span id="analyzeStaMessage" class="valimes"/><br/>
+	<span id="analyzeEndMessage" class="valimes"/>
+
+	<br/>
+	<table>
+		<tr>
+			<td id="imgDisp" style="display:none">
+				<img id="materialGraphImg" src="dummy" usemap="dummy" border="0"/>
+				<span id="materialGraphChartMap" te:omittag="true" te:escape="false"/>
+			</td>
+			<td id="goodsDisp" style="display:none">
+
+			店舗：<span id="tenpoGroupName" te:omittag="true"/><br/>
+			原材料：<span id="materialName" te:omittag="true"/>
+
+			<table border="3" width="100%">
+				<tr align="center">
+					<th>商品名</th>
+					<th>使用量</th>
+				</tr>
+				<tbody id="goodsMaterialItems">
+					<tr align="center" id="goodsMaterialrow" class="dummy">
+						<td><span id="goodsName" te:omittag="true"/><input type="hidden" id="goodsId"/> </td>
+						<td>
+							<input type="text" id="materialAmount" style="ime-mode: disabled" class="ipt" title="原材料使用量"/><br/>
+							<span id="materialAmountMessage" class="valimes"/>
+						</td>
+					</tr>
+				</tbody>
+				<tr align="center">
+					<td colspan="2"><input type="submit" id="doMaterialUpDate" value="更新する" class="btn"/></td>
+				</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<br/>
+
+<span id = "isDispFlgUnit" te:omittag="true">
+	<table width="50%" border="3">
+	<caption ><h1>月別消費量</h1></caption>
+		<tr align="center">
+			<th>使用月</th>
+			<th>使用量</th>
+		</tr>
+		<span id="monthMaterialAmountItems" te:omittag="true">
+		<tr align="center" id="monthMaterialAmountrow" class="dummy">
+			<td><span id="month" te:omittag="true"/></td>
+			<td><span id="sumMaterialAmount" te:omittag="true"/></td>
+		</tr>
+		</span>
+	</table>
+	<br/>
+
+	<table border="3">
+		<caption ><font size="+2"><span id="materialName-1" te:omittag="true"/>&nbsp;&nbsp;<span id="analyzeEndPara-2" te:omittag="true"/>の棚卸計算</font></caption>
+		<tr>
+			<th rowspan="2"><span id="analyzeStaPara-1" te:omittag="true"/>時点の<br/>初期在庫量</th>
+			<th id="monthlyTh" colspan="dummy">仕入量</th>
+			<th rowspan="2"><span id="analyzeEndPara-1" te:omittag="true"/>時点の<br/>在庫量</th>
+		</tr>
+		<tr>
+			<span id="monthReceivedItems-1" te:omittag="true">
+				<th><span id="monthly" te:omittag="true"/></th>
+			</span>
+			<th>合計</th>
+		</tr>
+		<tr>
+			<td><input type="text" id="goodsStockFastIns" class="txt" style="ime-mode: disabled"/></td>
+			<span id="monthReceivedItems" te:omittag="true">
+				<td><input type="text" id="monthReceived" class="txt" style="ime-mode: disabled"/></td>
+			</span>
+			<td><span id="sumMonthReceived" te:omittag="true"/></td>
+			<td><input type="text" id="goodsStockIns" class="txt" style="ime-mode: disabled"/></td>
+		</tr>
+	</table>
+<input type="submit" id="doCulculate" value="計算する" class="btn"/>
+
+</span>
+<br/>
+<span id="ismsgCheckOk" te:omittag="true">
+	<font size="4">
+		適正値圏内です。<br/>
+		最終時点の在庫量：<span id="goodsStockInsDisp" te:omittag="true"/><br/>
+		計算上の在庫量：<span id="culculateStock" te:omittag="true"/><br/>
+		在庫量差分：<span id="stockDifference" te:omittag="true"/><br/>
+	</font>
+</span>
+<span id="ismsgCheckNg" te:omittag="true">
+	<font size="4">
+		<font color="red">仕入れ量と在庫量を確認してください。</font><br/>
+		最終時点の在庫量：<span id="goodsStockInsDisp" te:omittag="true"/><br/>
+		計算上の在庫量：<span id="culculateStock" te:omittag="true"/><br/>
+		在庫量差分：<span id="stockDifference" te:omittag="true"/><br/>
+	</font>
+</span>
+<span id="ismsgGoodsStockFastInsNull" te:omittag="true">
+	<font size="4">
+		初期在庫量が未入力です。<br/>
+		計算上の初期在庫量：<span id="culculateStock" te:omittag="true"/><br/>
+		確認してください。<br/>
+	</font>
+</span>
+<span id="ismsgGoodsStockInsNull" te:omittag="true">
+	<font size="4">
+		最終時点の在庫量が未入力です。<br/>
+		計算上の最終時点の在庫量：<span id="culculateStock" te:omittag="true"/><br/>
+		確認してください。<br/>
+	</font>
+</span>
+<span id="ismsgMonthReceivedNull" te:omittag="true">
+	<font size="4">
+		仕入量の未入力があります。<br/>
+		計算上の未入力の仕入れ量の合計：<span id="culculateStock" te:omittag="true"/><br/>
+		確認してください。<br/>
+		※仕入無しの月は0を入力してください。<br/>
+	</font>
+</span>
+<span id="ismsgNullCheckNg" te:omittag="true">
+	<font size="4" color="red">
+		初期在庫量、最終在庫量、仕入量を入力してください。<br/>
+	</font>
+</span>
+
+<input type="submit" id="doHmma02200" value="営業分析トップへ戻る" class="btn"/>
+</form>
+</body>
+
+</html>

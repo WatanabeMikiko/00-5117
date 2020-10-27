@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="text/css" http-equiv="Content-Style-Type" />
+<meta content="text/javascript" http-equiv="Content-Script-Type" />
+
+<span id="truckingHeadTag" te:omittag="true" te:escape="false"/>
+
+<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/master.css?var=3" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/sp.css" type="text/css" />
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous" />
+<script src="../../../js/jquery/jquery-2.1.4.min.js"></script>
+
+<link rel="stylesheet" href="../../../js/jquery/animsition/animsition.min.css" type="text/css" />
+<script src="../../../js/jquery/animsition/animsition.min.js"></script>
+<script src="../../../js/jquery/animsition/animsition.edit.js"></script>
+
+<script type="text/javascript">
+<!--
+var submitcount = 1;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(){
+  submitcount = 0;
+}
+function linkSubmit( btnId ) {
+	document.getElementById( btnId ).click();
+}
+window.onload = function(){
+	if(typeof(loadInitFunc) == 'function') {
+		loadInitFunc();
+	}
+	submitcount = 0;
+}
+
+//-->
+</script>
+
+</head>
+<body class="animsition">
+
+<form id="hmml01011Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 予期せぬエラー -->
+<!-- 入力項目のエラーでメッセージ表示を使うのでallMessagesは使わない -->
+<!--
+<div id="allMessagesDisp">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+ -->
+
+<span id="iserrFlg" te:omittag="true">
+	<div class="error">
+		<div class="contents">
+			<span id="header_err_msg" te:omittag="true"/>
+		</div>
+	</div>
+</span>
+
+<div id="container">
+
+<div id="header">
+	<span id="isNotNullFormTitleImage" te:omittag="true">
+		<div class="logo"><img id="formTitleImage" src="dummy"/></div>
+	</span>
+</div><!--/header-->
+<div id="main">
+
+	<span id="isNotNullFormTitle" te:omittag="true">
+		<h2><span id="formTitle"  te:omittag="true" te:escape="false"/></h2>
+	</span>
+
+	<!-- 入力項目のvalidateエラーメッセージ -->
+	<!-- form_messageでempty指定してるのでdivの中身は改行しない -->
+	<div class="form_message"><span id="kyaNameSeiMessage"/><span id="kyaNameMeiMessage"/><span id="kyaFuriganaMessage"/><span id="kyaSexMessage"/><span id="kyaBirthdayYearMessage"/><span id="kyaTel1Message"/><span id="kyaMTel1Message"/><span id="kyaMailAddressMessage"/><span id="kyaPassMessage"/><span id="reservBikouMessage"/></div>
+
+	<div class="contents">
+		<h3><i class="fas fa-building"></i>ご希望のクリニック</h3>
+		<h4><span id="ofName"  te:omittag="true"/></h4>
+		<span id="isNotNullOfAddress" te:omittag="true">
+			<p>
+				<span id="ofAddress"  te:omittag="true"/>&nbsp;
+				<span id="isNotNullSyoukaiMapUrl" te:omittag="true">
+					<a id="syoukaiMap" href="dummy" target="_blank"><img src="../../../img/ico/googlemap.png" style="width:30px;" /></a>
+				</span>
+			</p>
+		</span>
+		<span id="isNotNullOfTel1" te:omittag="true">
+			<p><a id="ofTel1Link" href="dummy"><i class="fas fa-phone"></i><span id="ofTel1" te:omittag="true"/></a></p>
+		</span>
+		<span id="isNotOneOffice" te:omittag="true">
+			<div><a id="goHmml01009" href="hmml01009.html?sCompanyCd=dummy&sFormNo=dummy" class="txtlink" onclick="$('#waiting_cursor').css('display','block');"><i class="fas fa-angle-left"></i>クリニックを変更する</a></div>
+		</span>
+	</div>
+
+	<hr />
+
+	<div class="contents">
+		<h3><i class="fas fa-clock"></i>ご予約日時</h3>
+		<div class="reserveday"><p>
+			<b><span id="reservationYear"  te:omittag="true"/></b>年
+			<b><span id="reservationMonth"  te:omittag="true"/></b>月
+			<b><span id="reservationDay"  te:omittag="true"/></b>日&nbsp;<span id="reservationWeek"  te:omittag="true"/>
+			<b><span id="reservationTime"  te:omittag="true"/></b>から
+		</p></div>
+		<div>
+			<a id="goHmml01010" href="hmml01010.html?sCompanyCd=dummy&sFormNo=dummy&sOfficeCd=dummy" class="txtlink" onclick="$('#waiting_cursor').css('display','block');">
+				<i class="fas fa-angle-left"></i>予約日時を変更する
+			</a>
+		</div>
+	</div>
+
+	<hr />
+
+		<div class="contents">
+		<div class="form">
+
+			<table>
+				<tr>
+					<th>お名前<span class="req">※必須</span></th>
+					<td>
+						<ul>
+							<li><p>姓:</p><input type="text" id="kyaNameSei" title="姓"/></li>
+							<li><p>名:</p><input type="text" id="kyaNameMei" title="名"/></li>
+						</ul>
+						<span id="kyaNameSeiMessage-1" te:omittag="true" class="form_message_var" />
+						<span id="kyaNameMeiMessage-1" te:omittag="true" class="form_message_var" />
+					</td>
+				</tr>
+				<tr>
+					<th>フリガナ<span class="req">※必須</span></th>
+					<td>
+						<input type="text" id="kyaFurigana" title="フリガナ"/>
+						<span id="kyaFuriganaMessage-1" te:omittag="true" class="form_message_var" />
+					</td>
+				</tr>
+				<tr>
+					<th>
+						性別<span id="isOutsideRezeptLinkFlg" te:omittag="true"><span class="req">※必須</span></span>
+					</th>
+					<td>
+						<ul>
+							<li><select id="kyaSex"/></li>
+						</ul>
+						<span id="kyaSexMessage-1" class="form_message_var" />
+					</td>
+				</tr>
+				<tr>
+					<th>生年月日</th>
+					<td>
+						<ul>
+							<li><select id="kyaBirthdayYear"/></li>
+							<li><select id="kyaBirthdayMonth"/></li>
+							<li><select id="kyaBirthdayDay"/></li>
+						</ul>
+						<span id="kyaBirthdayYearMessage-1" class="form_message_var" />
+					</td>
+				</tr>
+				<th>ご連絡先<span class="req">※電話番号か携帯番号のどちらかを必ず入力してください。</span></th>
+				<td>
+					<ul>
+						<li><p>電話番号:</p><input type="text" id="kyaTel1" title="電話番号"/></li>
+						<li><p>携帯番号:</p><input type="text" id="kyaMTel1" title="携帯番号"/></li>
+					</ul>
+					<span id="kyaTel1Message-1" te:omittag="true" class="form_message_var" />
+					<span id="kyaMTel1Message-1" te:omittag="true" class="form_message_var" />
+				</td>
+				<tr>
+					<th>メールアドレス<span class="req">※必須</span></th>
+					<td>
+						<input type="text" id="kyaMailAddress" title="メールアドレス"/>
+						<span id="kyaMailAddressMessage-1" te:omittag="true" class="form_message_var" />
+					</td>
+				</tr>
+				<tr>
+					<th>ご希望ログインパスワード<span class="req">※必須</span></th>
+					<td>
+						<input type="password" id="kyaPass" title="ご希望ログインパスワード"/>
+						<span id="kyaPassMessage-1" te:omittag="true" class="form_message_var" />
+					</td>
+				</tr>
+				<tr>
+					<th>その他ご要望など</th>
+					<td>
+						<textarea id="reservBikou" style="height: 60px;" title="その他ご要望など"></textarea>
+						<span id="reservBikouMessage-1" te:omittag="true" class="form_message_var" />
+					</td>
+				</tr>
+			</table>
+
+			<div style="text-align: center;"><a id="goHmml01014" href="hmml01014.html?sCompanyCd=dummy&sFormNo=dummy&sOfficeCd=dummy" class="txtlink" target="_blank">プライバシーポリシー</a></div>
+
+			<div class="button"><input type="button" value="次へ（入力内容を確認）" onclick="$('#waiting_cursor').css('display','block');linkSubmit('doHmml01012');" /></div>
+			<input type="submit" id="doHmml01012"  style="display:none;"/>
+		</div>
+	</div>
+
+
+</div><!--/main-->
+<div id="footer">
+<!--
+	<p>&copy; All Rights Reserved.</p>
+-->
+</div><!--/footer-->
+
+</div><!--/container-->
+
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sFormNo" />
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="officeCnt"/>
+
+<input type="hidden" id="reservationDate"/>
+<input type="hidden" id="reservationStartTime"/>
+
+<input type="hidden" id="kyaBirthdayYearItemsSave"/>
+<input type="hidden" id="kyaBirthdayMonthItemsSave"/>
+<input type="hidden" id="kyaBirthdayDayItemsSave"/>
+<input type="hidden" id="kyaSexItemsSave"/>
+
+<input type="hidden" id="outsideRezeptLinkFlg"/>
+<input type="hidden" id="rsvMinVal"/>
+
+
+</form>
+
+<div id="waiting_cursor" style="display:none;">
+	<div class="loading">
+	<div class="lds-css ng-scope"><div style="width:100%; height:100%" class="lds-ellipsis"><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div></div></div>
+	</div>
+</div>
+
+</body>
+</html>

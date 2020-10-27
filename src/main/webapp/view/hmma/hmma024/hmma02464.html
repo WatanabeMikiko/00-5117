@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<title>商品管理－よく使う商品－よく使う商品一覧</title>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/tablednd/jquery.tablednd.0.7.min.js"></script>
+<script type="text/javascript">
+<!--
+// 初期化
+$(document).ready(function() {
+	// goodsTable に tbody タグが存在しなければ作成する
+	if(0 == $("#goodsTable").find("#goodsBody").length) {
+		$("#goodsTable").append('<tbody id="goodsBody" />');
+	}
+	// 元のテーブルから goodsTable へ データコピー
+	var orgTblBody = $("#orgGoodsTable").find("#goodsFrequentlyItems");
+	if(0 < orgTblBody.length) {
+		var max = orgTblBody[0].rows.length;
+		for(var i=0; i < max ; i++) {
+			var rowData = orgTblBody[0].rows[i];
+			var gId = rowData.cells[0].children[0].value;
+			var gName = rowData.cells[1].children[0].value;
+			var salesKbn = rowData.cells[2].children[0].value;
+			$('#goodsTable').find('#goodsBody').append(getAddData(gName, gId, salesKbn));
+		}
+	}else{
+		$('#goodsTableContainer').addClass('reserveItemNothing');
+	}
+
+	// Drag スタイルは customDragClass
+	$("#goodsTable").tableDnD({onDragClass:"customDragClass"});
+
+	// 商品一覧フレームの選択状態をリセット
+	try {
+		if("function" != typeof window.parent.goodsFrame.resetCheckSelectGodos) {
+			return;
+		}
+	} catch( err ) {
+		return;
+	}
+	window.parent.goodsFrame.resetCheckSelectGodos();
+});
+
+// 追加データ作成
+function getAddData(name, gId, salesKbn) {
+
+	if ( $('.reserveItemNothing').size() > 0 ) { //element is true
+		$('#goodsTableContainer').removeClass('reserveItemNothing');
+	}
+
+	var data = '<tr id="' + gId + '"><td></td><td id="gName" class="mainCell"><img src="../../../img/hmma/icon/';
+	if("1" == salesKbn) {
+		data += 'item_teq.png"';	// 技術
+	} else {
+		data += 'item_goods.png"';	// 店販
+	}
+	data += ' class="mb2 mr1" />' + name + '</td>';
+	data += '<td class="end" id="gDel"><a class="btnDelete" onClick="deleteGoods(this)"></a></td></tr>';
+
+	return data;
+}
+
+// 最後にデータ追加
+function addGoods(name, gId, salesKbn) {
+	var tbody = $("#goodsTable").find("#goodsBody");
+	if(0 == tbody.length) {
+		// tbody 追加
+		$('#goodsTable').append('<tbody id="goodsBody" />');
+		tbody = $("#goodsTable").find("#goodsBody");
+	}
+
+	var search = "#"+ gId;
+	var result = tbody.find(search);
+	if(0 < result.length) {
+		//alert("既に指定されています。");
+		return;
+	}
+	$('#goodsBody').append(getAddData(name, gId, salesKbn));
+
+	$("#goodsTable").tableDnDUpdate();
+}
+
+// データ削除
+function deleteGoods(obj) {
+	var tr = obj.parentNode.parentNode;
+	var tbody = tr.parentNode;
+	tbody.removeChild(tr);
+
+	window.parent.goodsFrame.resetCheckSelectGodos();
+
+	var tblBody = $("#goodsTable").find("#goodsBody");
+	var rowCnt = tblBody[0].rows.length;
+	if(0 >= rowCnt) {
+		$('#goodsTableContainer').addClass('reserveItemNothing');
+	}
+
+	$("#goodsTable").tableDnDUpdate();
+
+}
+
+// 登録済み確認
+function existGoods(gId) {
+	var ul = $("#goodsTable").find("#goodsBody");
+	if(0 == ul.length) {
+		return false;
+	}
+
+	var search = "#"+ gId;
+	var result = ul.find(search);
+	if(0 < result.length) {
+		return true;	// 登録済み
+	}
+	return false;
+}
+// -->
+</script>
+</head>
+<body class="sortItemPage" style="min-width:400px;">
+<form id="hmma02464Form">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div id="goodsFrequentlyItemsData" style="display:none;">
+	<!--  商品一覧 画面上非表示 -->
+	<table id="orgGoodsTable" >
+		<tbody id="goodsFrequentlyItems">
+			<tr>
+				<td>
+					<input type="hidden" id="goodsId" />
+				</td>
+				<td>
+					<input type="hidden" id="goodsName" />
+				</td>
+				<td>
+					<input type="hidden" id="salesKbn" />
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div id="goodsTableContainer" class="sortItemTable">
+	<table id="goodsTable" width="100%">
+		<tbody id="goodsBody" class="sortTable">
+		</tbody>
+	</table>
+</div>
+
+</form>
+</body>
+</html>

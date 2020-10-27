@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 職業のメンテナンス</title>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma09010Form" onSubmit="return doubleSubmitChk()">
+<!-- ヘルプメニュー -->
+<table class="c_subkinou"><tr>
+<td align="right">
+	<a id="goHmma09010Help" name="kl_focus_aH" href="./hmma09010help.txt" target="_blank"><img src="../../../img/common/btn_help.gif" alt="ヘルプ[Alt-h]" /></a>
+</td>
+</tr></table>
+<hr/>
+<!-- 標準メッセージ -->
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td height="30" valign="top">
+		<span id="messages" class="stames"/>
+	</td>
+</tr></table>
+<hr/>
+
+順序<input type="text" class="ipt" id="dspOrderForIns" title="順序" onkeypress="enterCancel(event||window.event);"/>　
+職業名<input type="text" class="ipt" id="itemNameForIns" title="職業名" onkeypress="enterCancel(event||window.event);"/>
+<input type="submit" class="btn" id="doInsert" value="追加" onclick="return insertConfirm();"/><br/>
+<span id="dspOrderForInsMessage" class="valimes"/><br/>
+<span id="itemNameForInsMessage" class="valimes"/>
+<hr/>
+<!-- 一覧 -->
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+<table width="100%">
+	<thead class="theader">
+		<th>職業ID</th>
+		<th>順序</th>
+		<th>職業名</th>
+		<th>更新</th>
+		<th>削除</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="syokugyoItems">
+  <input type="hidden" id="syokugyoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+	<tr id="syokygyorow" class="dummy">
+		<td align="center">
+			<span id="itemCd" te:omittag="true"/>
+		</td>
+  	<td align="center">
+  		<input type="text" class="ipt" id="dspOrder" title="順序" onkeypress="enterCancel(event||window.event);"/><br/>
+  		<span id="dspOrderMessage" class="valimes"/>
+  	</td>
+  	<td align="center">
+  		<input type="text" class="ipt" id="itemName" title="職業名" onkeypress="enterCancel(event||window.event);"/><br/>
+  		<span id="itemNameMessage" class="valimes"/>
+  	</td>
+  	<td align="center">
+  		<input type="submit" class="btn" id="doUpdate" value="updbtnLabel" onclick="return updateConfirm();"/>
+  	</td>
+  	<td align="center">
+  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();"/>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+<hr/>
+<table width="100%" summary="">
+<tr>
+	<td align="right"><input type="submit" id="doHmma09000" value="マスタメンテに戻る" class="btn"/></td>
+</tr>
+</table>
+
+</form>
+</body></html>

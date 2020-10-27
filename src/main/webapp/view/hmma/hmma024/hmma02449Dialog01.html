@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title><span id="authTitle-1" te:omittag="true"/>承認依頼ウィンドウ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma029/hmma02903.js?t=201602241253"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body>
+<div id="mainContainer">
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal(false);" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div>
+		<div class="tableBackBottom">
+			<table width="400">
+				<tr height="46" bgcolor="#cccccc">
+					<td colspan="3" class="pl15">承認依頼</td>
+				</tr>
+			</table>
+		</div>
+		<div class="tableBackBottom">
+			<table width="400">
+				<tr>
+					<td>
+						<div class="pl15 pr15 pt15">
+							<span id="authTitle-2" te:omittag="true"/>の承認依頼を行います
+							<table width="362" class="normalTable mb10">
+								<tr>
+									<th><span id="moveGoodsShopOtherTitle " te:omittag="true"/></th>
+									<td><select id="authUserList" onchange="changeAuthUserList()" style="width: 100%"></select><input type="hidden" id="authUserListSelected" title="仕入先名"/>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<input type="hidden" id="movingDirection" />
+		<input type="hidden" id="selfTenpoGroupNo" />
+		<input type="hidden" id="moveGoodsCode" />
+		<input type="hidden" id="moveGoodsKbn" />
+		<input type="hidden" id="movePlaceFlg" />
+		<input type="hidden" id="moveFromPlace" />
+		<input type="hidden" id="moveToPlace" />
+		<input type="submit" id="doMoveOutGoods" style="display:none;"/>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="closeModal(true);" class="btn btn_4c centerAuto mb15">承認依頼</a>
+		</div>
+	</div>
+</div>
+</body>
+</html>

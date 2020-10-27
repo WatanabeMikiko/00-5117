@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－商品別売上－時間帯別－グラフ</title>
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script src="../../../js/hmma/common/over.js" type="text/javascript"></script>
+<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body id="blankWindow">
+<form id="hmma02112Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る共通対応項目 -->
+<!-- 基準日(start) -->
+<input type="hidden" id="kijyunDateStart" />
+<!-- 基準日(end) -->
+<input type="hidden" id="kijyunDateEnd" />
+<!-- 時間帯 -->
+<input type="hidden" id="timely" />
+<!-- 選択中商品名 -->
+<input type="hidden" id="selectGoodsName" />
+<!-- 選択中商品ＩＤ -->
+<input type="hidden" id="selectGoodsId" />
+<!-- 戻り先３ -->
+<input type="hidden" id="windowRetPage3Save" />
+<!-- 一覧絞込みキー（商品グループ） -->
+<input type="hidden" id="schGoodsGroup" />
+<!-- /戻る共通対応項目 -->
+
+
+<table class="blankWindowTitle">
+	<tr>
+		<td width="180">
+			<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+		</td>
+		<td>
+			<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+		</td>
+	</tr>
+</table>
+	
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<div class="blankWindowSubTitle">
+	■商品別売上【<span id="selectTenpoGroupName" te:omittag="true"/>】
+	<span id="kijyunDateStart-1" te:omittag="true"/>（<span id="weekTextStart" te:omittag="true"/>）
+	<span id="kara" te:omittag="true"/>
+	<span id="kijyunDateEnd-1" te:omittag="true"/>（<span id="weekTextEnd" te:omittag="true"/>）
+	【<span id="selectGoodsName-1" te:omittag="true"/>】会計時間帯別１日平均
+</div>
+
+<div class="tableBackBottom pb10 pl15 pt10 pr15">
+	<table width="100%">
+		<tr>
+			<td align="center">
+			  <img src="dummy" id="salChartImg" usemap="dummy" border="0"/>
+			  <span id="salChartMap" te:omittag="true" te:escape="false"/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class="tableBackTop centerAlign pt10">
+	<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+</div>
+
+</form>
+</body></html>

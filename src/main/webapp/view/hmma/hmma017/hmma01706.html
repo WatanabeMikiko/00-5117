@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客企業編集</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01706.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<!--
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+-->
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script type="text/javascript">
+<!--
+var hmma01706UpdateConfirm = function(){
+	if($("#lmappRegistrationFlag").val() == "true"){
+		if($("#kyaPass").val() == ""){
+			return window.confirm("ログインパスワードを消去しLiveMembers非会員とする場合、アプリ版LiveMembersの利用状況が全て利用制限中となります。\n更新します。よろしいですか？");
+		}else{
+			return updateConfirm();
+		}
+	}else{
+		return updateConfirm();
+	}
+}
+//-->
+</script>
+</head>
+<body>
+<form id="hmma01706Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+
+	// 会員有効期間（開始）Datepickerの設定
+	$('#rankLimitStartDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+
+	// 会員有効期間（終了）Datepickerの設定
+	$('#rankLimitEndDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+});
+//-->
+</script>
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01700');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/company.png" />顧客（企業）の編集</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+<table width="100%">
+	<tr>
+		<td class="tableBackBottom">
+			<div class="pl15 pr15 pt15">
+				<h4>顧客区分：企業&nbsp;&nbsp;&nbsp;登録日付：<span id="regDate" te:omittag="true"/></h4>
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:120px;">
+						会員番号
+					</th>
+					<td style="width:auto;">
+						<span id="isPublicKaiinNoOfficeFlg" te:omittag="true">
+							<p class="f10">店舗選択</p>
+							<select id="kaiinNoOfficeCd"><option value="0"/></select>
+						</span>
+						<a class="btn_s btn_9c_s" style="display:inline-block;" shape="rect" onclick="publicKaiinNoClick()">会員番号自動発行</a>
+						<input type="submit" id="doPublicKaiinNo" style="display:none;"/>
+						<p class="f10">会員番号</p>
+						<input type="text" class="inputText" id="kyaPublicKaiinNo" title="会員番号" size="10" style="ime-mode: inactive; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaPublicKaiinNoMessage" class="valimes"/>
+						<img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" /><a class="arial" target="_blank" href="../hmma090/hmma090A1.html?newwindow=true">会員番号の設定ページはこちら</a>
+					</td>
+				</tr>
+
+				<span id="iscustomizeMemberRankFlg" te:omittag="true">
+				<tr>
+					<th style="width:120px;">
+						会員ランク
+					</th>
+					<td style="width:auto;">
+						<span>
+							<select id="memberRankCd" onchange="linkSubmit('doChangeMemberRank');"/>
+						</span>
+						<input type="submit" id="doChangeMemberRank" style="display:none;"/>
+
+						<span id="isselectMemberRankLimitFlg" te:omittag="true">
+						<span>
+							&nbsp;有効期間：
+							<input type="text" class="inputText inputTextTime" id="rankLimitStartDate" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="会員有効期間（開始）"/>
+							～
+							<input type="text" class="inputText inputTextTime" id="rankLimitEndDate" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="会員有効期間（終了）"/>
+							（未入力の場合は無期限になります）
+							<p><span id="rankLimitStartDateMessage" class="valimes"/></p>
+							<p><span id="rankLimitEndDateMessage" class="valimes"/></p>
+						</span>
+						</span>
+						<span id="isNotselectMemberRankLimitFlg" te:omittag="true">
+						<span>
+							&nbsp;<span class="disabled">有効期間：</span>
+							<input type="text" class="inputText inputTextTime disabled" disabled="disabled"/>
+							<span class="disabled">～</span>
+							<input type="text" class="inputText inputTextTime disabled" disabled="disabled"/>
+							<span class="disabled">（未入力の場合は無期限になります）</span>
+						</span>
+						</span>
+
+					</td>
+				</tr>
+				</span>
+
+
+				<tr>
+					<th style="width:120px;">
+						担当
+					</th>
+					<td style="width:auto;">
+						<select id="kyaTantouCd"><option value="0"></option></select>&nbsp;&nbsp;&nbsp;
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<td class="tableBack pr15 pl15 pt10">
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:120px;">
+						社名<span class="hissu">(※1)</span>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" class="inputText" id="kyaName" title="社名" size="90" style="ime-mode: active; width:249px;" onblur="chkKyaName01706()" onkeypress="enterCancel(event||window.event);"/>
+						<span id="isDummyflagDisp-1" te:omittag="true">
+							<input type="checkbox" class="ml3" id="kyaDummyFlag"/>ダミー顧客として扱う
+						</span>
+						<br/>
+						<input type="hidden" id="kyaNameOld"/><!-- JavaScriptでの比較用 -->
+						<span id="kyaNameMessage" class="valimes"></span>
+						<font id="chkKyaNameMessage" class="valimes"></font>
+					</td>
+					<!--
+					<th style="width:154px;">
+						敬称（社名に追加する宛名）
+					</th>
+					<td style="width:286px;">
+						<input type="text" class="inputText" id="kyaKeisyo" title="敬称" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaKeisyoMessage" class="valimes"></span>
+					</td>
+					-->
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						フリガナ<span class="hissu">(※)</span>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" class="inputText" id="kyaFurigana" title="フリガナ" size="90" style="ime-mode: active; width:249px;" onblur="chkKyaFurigana01706()" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="kyaFuriganaMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr id="rowAddr" style="dummy">
+					<th style="width:120px;">
+						住所
+					</th>
+					<td colspan="3" style="width:auto;">
+						<div class="fleft mr3">
+							<p class="f10">郵便番号：</p><input type="text" class="inputText" id="kyaPostNo1" readonly="true" title="郵便番号1" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+    					<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+    					<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+    					&nbsp;
+						</div>
+						<div class="fleft mr3"><p class="f10">都道府県</p>
+							<span id="isdoHmma017AddrModAuthFlg-1">
+								<select id="kyaAddCd"><option value="0"></option></select>
+							</span>
+							<span id="isNotdoHmma017AddrModAuthFlg-1">
+								<input id="kyaAddNm" type="text" class="inputText" style="width:120px;" readonly="true" />
+								<input id="kyaAddCd" type="hidden" />
+							</span>
+						</div>
+						<div class="clear"></div>
+						<div class="fleft mr3"><p class="f10">市・区：</p><input type="text" class="inputText" readonly="true" id="kyaAddress1" title="住所1" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">番地：</p><input type="text" class="inputText" readonly="true" id="kyaAddress2" title="住所2" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">アパート・マンション：</p><input type="text" class="inputText" readonly="true" id="kyaAddress3" title="住所3" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<br/>
+						<span id="kyaPostNo1Message" class="valimes"></span>
+						<span id="kyaAddress1Message" class="valimes"></span>
+						<span id="kyaAddress2Message" class="valimes"></span>
+						<span id="kyaAddress3Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						電話番号
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaTel1" title="電話番号1" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="kyaTel1Message" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						FAX番号
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaFax1" title="FAX番号1" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<span id="kyaFax1Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr id="rowMail" style="dummy">
+					<th style="width:120px;">
+						メールアドレス・<br />アドレス区分<span class="hissu">(※1)</span>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" class="inputText" id="kyaMailAddress" readonly="true"  title="メールアドレス" size="50" style="ime-mode: inactive; width:249px;" onblur="chkKyaMailAddress01706(true)" onkeypress="enterCancel(event||window.event);"/>
+						<span id="isdoHmma017MailModAuthFlg-1">
+							<select id="makKbn" disabled="false">
+								<option value="0"></option>
+							</select>
+						</span>
+						<span id="isNotdoHmma017MailModAuthFlg-1">
+							<input id="makKbnNm" type="text" class="inputText" readonly="true" style="width:249px;" />
+							<input id="makKbn" type="hidden" />
+						</span>
+						<br/>
+						<span id="kyaMailAddressMessage" class="valimes"></span>
+						<font id="chkKyaMailAddressMessage" class="valimes"></font>
+						<input type="hidden" id="ngKyaMailAddress" /><!-- JavaScriptでの比較用 -->
+						<input type="hidden" id="kyaMailAddressOld"/><!-- JavaScriptでの比較用 -->
+						<input type="hidden" id="mailNullFlg" /><!-- JavaScriptでの比較用 -->
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						ＨＰアドレス
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" class="inputText fleft mr2" id="kyaHpUrl" title="ＨＰアドレス" size="50" style="ime-mode: inactive; width:508px;" onkeypress="enterCancel(event||window.event);"/>
+						<a onclick="linkSubmit('hpTest');" class="btn_6c_s bold btn_s fleft ml2"><img src="../../../img/hmma/icon/blankWindow.png" class="mb4 " />HPテスト</a>
+						<input id="hpTest" type="button" value="test" style="display:none;" onClick="openTestUrl(kyaHpUrl.value)"/>
+						<br/>
+						<span id="kyaHpUrlMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+					<tr>
+						<th class="nowrap">
+							<p>診察券番号</p>
+						</th>
+
+						<td>
+							<div class="inlineBox">
+								<input type="text" class="inputText" id="patientRegistrationCardNumber" title="診察券番号" size="30" style="width:200px;" onkeypress="enterCancel(event||window.event);"/>
+								<span id="patientRegistrationCardNumberMessage" class="valimes"></span>
+							</div>
+						</td>
+					</tr>
+				</span>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td class="tableBack pr15 pl15 pt10 pb10">
+			<table width="100%" class="normalTable">
+				<span id="isKokyakuOfficeSearchFlag" te:omittag="true">
+				<tr>
+					<th style="width:120px;">
+						所属店舗
+					</th>
+					<td colspan="3">
+						<ul id="kokyakuOfficeItems">
+							<li class="shopBox">
+
+								<!-- ログインユーザ所属店舗以外 変更不可 -->
+								<span id="iskomDisableFlg" te:omittag="true">
+    								<span id="ofNameDispCut" title="dummy"/>
+										<input type="hidden" id="komFlg" />
+								</span>
+
+								<span id="isNotkomDisableFlg" te:omittag="true">
+    								<label>
+    								<input type="checkbox" id="komFlg" name="komFlg"/>
+    								<span id="ofNameDispCut" title="dummy"/>
+    								</label>
+    						</span>
+								<input type="hidden" id="kokyakuOfficeIndex"/>
+							</li>
+						</ul>
+					</td>
+				</tr>
+				</span>
+				<tr>
+					<span id="isKyaPointDspFlg">
+					<th style="width:120px;">
+						ポイント残高
+					</th>
+					<td colspan="3">
+    						<input type="text" class="T_currency inputText" id="kyaPoint" title="ポイント残高" readonly="true" size="3" style="width:120px;" onkeypress="enterCancel(event||window.event);" /> pt<br/>
+						<span id="kyaVisitCountMessage" class="valimes"></span>
+						<span id="kyaPointMessage" class="valimes"></span>
+						<input type="hidden" id="kyaPointOrg"/>
+					</td>
+					</span>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						最新購入・来店日
+					</th>
+					<td colspan="3">
+						<div class="fleft mr3"><p class="f10">日付：</p><input type="text" class="inputText" id="kyaLastPurchaseDay" title="日付" style="ime-mode: inactive; width:120px;" onkeypress="enterCancel(event||window.event);"/> <span class="f10 arial">(yyyy/MM/dd)</span></div>
+						<div class="fleft mr3"><p class="f10">時間：</p><input type="text" class="inputText" id="kyaLastPurchaseTime" title="時間" size="10" style="ime-mode: disabled; width:120px;" onkeypress="enterCancel(event||window.event);" /> <span class="f10 arial">（HH[0-23]:mm）</span></div>
+						<span id="kyaLastPurchaseDayMessage" class="valimes"></span>
+						<span id="kyaLastPurchaseTimeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						顧客グループ
+					</th>
+					<td colspan="3">
+						<ul id="kokyakuKanriGroupItems">
+							<li class="groupBox">
+								<label>
+								<input type="checkbox" id="checkFlag" name="checkFlag"/>
+								<span id="kokyakuGroupNameCut" title="dummy"/>
+								</label>
+								<input type="hidden" id="kokyakuKanriGroupIndex"/>
+							</li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						メルマガ登録
+					</th>
+					<td style="width:400px;">
+						<input type="checkbox" id="mgFlg" disabled="false"/>メルマガ配信の対象者とする
+					</td>
+					<th style="width:120px;">
+						アンケート通知
+					</th>
+					<td style="width:400px;">
+						<input type="checkbox" id="enqFlg" disabled="false"/>アンケート通知の対象者とする
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td class="tableBack pr15 pl15 pt10 pb10">
+			<table width="100%" class="normalTable">
+				<tr>
+					<th style="width:120px;">
+						設立
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaBirthday" title="設立" style="ime-mode: inactive; width:120px;" onkeypress="enterCancel(event||window.event);"/> <span class="f10 arial">(yyyy/MM/dd)</span>
+						<span id="kyaBirthdayMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						業種
+					</th>
+					<td style="width:400px;">
+						<select id="kyaGyosyuCd">
+							<option value="0"></option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						担当者
+					</th>
+					<td style="width:400px;">
+						<span id="kyaTanName" te:omittag="true"></span>
+						<a onclick="linkSubmit('doHmma01751');" class="btn btn_5c">編集</a>
+						<input type="submit" id="doHmma01751" value="editbtnLabel" style="display:none;" class="btn"/>
+					</td>
+					<th style="width:120px;">
+						決裁者
+					</th>
+					<td style="width:400px;">
+						<span id="kyaKetName" te:omittag="true"></span>
+						<a onclick="linkSubmit('doHmma01754');" class="btn btn_5c">編集</a>
+						<input type="submit" id="doHmma01754" value="editbtnLabel" style="display:none;" class="btn"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						代表者
+					</th>
+					<td style="width:400px;">
+						<span id="kyaDaiName" te:omittag="true"></span>
+						<a onclick="linkSubmit('doHmma01757');" class="btn btn_5c">編集</a>
+						<input type="submit" id="doHmma01757" value="editbtnLabel" style="display:none;" class="btn"/>
+					</td>
+					<th style="width:120px;">
+						資本金
+					</th>
+					<td style="width:400px;">
+						<input type="text" id="kyaShohon" title="資本金" size="50" class="T_currency inputText" style="ime-mode: inactive; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaShohonMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						従業員数
+					</th>
+					<td style="width:400px;">
+						<input type="text" id="kyaEmp" title="従業員数" size="50" class="T_currency inputText" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaEmpMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						年商
+					</th>
+					<td style="width:400px;">
+						<input type="text" id="kyaNensyou" title="年商" size="50" class="T_currency inputText" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaNensyouMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						備考
+					</th>
+					<td colspan="3" style="width:400px;">
+						<textarea id="kyaBikou" class="inputText line15" title="備考" style="width:780px; height:80px; ime-mode: active;"></textarea><br/>
+						<span id="kyaBikouMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr id="rowLoginPw" style="dummy">
+					<th style="width:120px;">
+						ログインパスワード
+					</th>
+					<td colspan="3" style="width:400px;">
+						<input type="text" id="kyaPass" class="inputText" title="ログインパスワード"/><br/>
+						<span id="kyaPassMessage" class="valimes"></span>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td class="tableBackTop">
+			<h3 style="margin-bottom:0;">グループ企業一覧</h3>
+			<div class="tableBackBottom pt10 pr15 pb10 pl15">
+				<a onclick="linkSubmit('doKyaRef');" class="btn btn_5c">編集</a>
+				<input id="doKyaRef" type="submit" style="display:none;" value="editbtnLabel"/>
+			</div>
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td id="doRegDateSortLink" onclick="linkSubmit('doRegDateSort');" style="cursor:pointer;" title="登録日付で並べ替え" class="sort" width="120">
+							<div class="maillist_title_cell">
+                    <a>登録日付</a>
+                    <input type="submit" id="doRegDateSort" style="display:none;"/>
+                    <div id="regDateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+                    <div id="regDateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+							</div>
+						</td>
+						<td id="doKyaNameSortLink" onclick="linkSubmit('doKyaNameSort');" style="cursor:pointer;" title="社名で並べ替え" class="sort" width="200">
+							<div class="maillist_title_cell">
+                    <a>社名</a>
+                    <input type="submit" id="doKyaNameSort" style="display:none;"/>
+                    <div id="kyaNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+                    <div id="kyaNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+							</div>
+						</td>
+						<span id="isdoHmma017AddrRefAuthFlg-1">
+						<td>
+							<p>住所</p>
+						</td>
+						</span>
+						<td width="120">
+							<p>電話番号</p>
+						</td>
+						<td width="120" class="end">
+							<p>担当</p>
+						</td>
+					</tr>
+				</table>
+
+				<div class="scrollBox mb10" style="height:120px; background-color:#ffffff;">
+				<table width="100%" class="maillist">
+					<tbody id="kokyakuGroupItems" >
+					<tr id="kokyakuGrouprow" class="dummy">
+						<td width="120">
+							<span id="regDate" te:omittag="true"/>
+						</td>
+						<td width="200">
+							<p><a href="#" id="kyaNameLink" onclick="dummy"><span id="kyaName" te:omittag="true"/></a></p>
+						</td>
+						<span id="isdoHmma017AddrRefAuthFlg-2">
+						<td>
+							<span id="kyaAddressDsp" te:omittag="true"/>&nbsp;
+						</td>
+						</span>
+						<td width="120">
+							<span id="kyaTelDsp" te:omittag="true"/>&nbsp;
+							<span id="isNotKyaTelDspFlg">&nbsp;</span>
+						</td>
+						<td width="103">
+							<span id="haUserName" te:omittag="true"/>&nbsp;
+						</td>
+					</tr>
+					</tbody>
+				</table>
+				</div><!-- scrollBox -->
+
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<p class="ml20">
+					※<span class="fRed">（※）</span>は必須入力です。<br />
+					※<span class="fRed">（※1）</span>は、「名前」または「メールアドレス」どちらかを入力してください。<br />
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doUpdateLink" onclick="linkSubmit('doUpdate');" class="btn btn_4c centerAuto" disabled="false">更新</a>
+				<input type="submit" id="doUpdate" value="updbtnLabel" class="btn btn_4c centerAuto"  disabled="false" style="display:none;" onclick="return hmma01706UpdateConfirm();"/>
+			</td>
+		</tr>
+
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				※DM用宛名用・ジョイントメール用顧客として使用する場合の必須項目は「社名」になります。<br/>
+				※メルマガ用・アンケート用・ジョイントメール用顧客として使用する場合の必須項目は「メールアドレス」になります。
+			</td>
+		</tr>
+
+
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doHmma01700');" class="backSamePage">顧客一覧</a>
+			</td>
+		</tr>
+	</table>
+
+
+
+	<script language="Javascript">
+	<!--
+	{
+	chkKyaMailAddress01706(false);
+	}
+	 -->
+	</script>
+
+
+	<input type="hidden" id="kyaDtoForSave" />
+	<input type="hidden" id="kkglDtoForUpdSave" />
+	<input type="hidden" id="companyCd-30" />
+	<input type="hidden" id="kokyakuCd-30" />
+	<input type="hidden" id="salesImportAuth" />
+
+	<input type="hidden" id="kkglDtoForUpdSave" />
+
+	<input type="hidden" id="kyaKaiinNo" />
+	<input type="hidden" id="officeFixedValueNotSetList" />
+	<input type="hidden" id="publicKaiinNoOfficeFlg" />
+
+	<input type="hidden" id="kokyakuOfficeSearchFlag" />
+	<input type="hidden" id="kokyakuOfficeItemsSave" />
+
+	<input type="hidden" id="customizeMemberRankFlg" />
+	<input type="hidden" id="selectMemberRankLimitFlg" />
+
+	<input type="hidden" id="lmappRegistrationFlag" />
+
+	<input type="hidden" id="dummyflagDisp" />
+
+<!-- /mainContainer -->
+</form>
+</body></html>

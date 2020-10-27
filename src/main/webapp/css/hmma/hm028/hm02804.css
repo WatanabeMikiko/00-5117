@@ -1,0 +1,108 @@
+html{height:100%;}
+body
+{
+	margin:0;
+	padding:0;
+	height:100%;
+	color:#333333;
+	font-size:12px;
+	/* font-family:Arial, Arial, 'ＭＳ　Ｐゴシック'; */
+	font-family:'メイリオ',Meiryo,'ＭＳ Ｐゴシック','MS PGothic','ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro',osaka,Arial,sans-serif;
+	font-weight:normal;
+	line-height:1.5;
+}
+
+.reserveSelectGroup							{ border:0; border-spacing:0; width:100%;}
+.reserveSelectGroup td						{ border:0; margin:0; padding:7px 10px 5px 10px; background:#ffffff; cursor:pointer;}
+.reserveSelectGroup td p						{ font-size:12px; margin:0; }
+.reserveSelectGroup td:hover				{ background:#499ae4; }
+
+.reserveSelectItem							{ border:0; border-spacing:0; width:100%;}
+
+.reserveSelectItem tr.even-row				{background:#F6F6F3;}
+
+.reserveSelectItem td						{ border:0; margin:0; padding:7px 32px 5px 10px; cursor:pointer; }
+//.reserveSelectItem tr:nth-child(2n) td		{ background-color:#f6f6f3; }
+.reserveSelectItem > tbody > tr:last-child > td	{ border-bottom:1px solid #f6f6f3; }
+.reserveSelectItem td p						{ font-size:12px; margin:0; }
+.reserveSelectItem td:hover					{ background:#499ae4 url(../../../img/hmma028/bg_plus.png) no-repeat right 9px !important; }
+.reserveSelectItem td:hover p,
+.reserveSelectGroup td:hover p				{ color:#ffffff; }
+.itemGroupSelected td						{ background:#dce7f1; }
+.itemGoodsSelected td						{ background:#dce7f1 url(../../../img/hmma028/bg_plus_stay.png) no-repeat right 9px !important; }
+
+/* Select CourseTicket */
+.reserveSelectItemCourse					{ border:0; border-spacing:0; width:100%;}
+.reserveSelectItemCourse td						{ border:0; margin:0; padding:7px 32px 5px 10px; cursor:pointer; }
+.reserveSelectItemCourse > tbody > tr:last-child > td	{ border-bottom:1px solid #f6f6f3; }
+.reserveSelectItemCourse td p						{ font-size:12px; margin:0; }
+.reserveSelectItemCourse td:hover					{ background:#499ae4; }
+.reserveSelectItemCourse td:hover p,
+.reserveSelectGroup td:hover p				{ color:#ffffff; }
+.reserveSelectItemCourse .itemGroupSelected td						{ color:#ffffff; background:#499ae4 !important; }
+.reserveSelectItemCourse .itemGoodsSelected td						{ color:#ffffff; background:#499ae4 !important; }
+
+/* Slider */
+.hm028TimeCell								{ position:relative; height:32px; }
+.hm028TimeCell .background					{ top:0px; left:17px; z-index:46; position:absolute; width:184px; height:16px; background:url(../../../img/hmma028/bg_slider_all.png) no-repeat; font-size:1px; line-height:1px; }
+.hm028TimeCell p.startTxt					{ left:2px; font-size:10px; font-family:Arial; top:0px; position:absolute; }
+.hm028TimeCell p.endTxt						{ left:204px; font-size:10px; font-family:Arial; top:0px; position:absolute;  }
+
+.sliderInTD									{ width:148px; position:absolute; top:2px; left:35px; z-index:50; }
+.timeSlider 									{ background:#ff0000; border:0; }
+.timeSlider .hm028Slider						{ width:28px; height:23px; background:url(../../../img/hmma/form/btn_slider.png) no-repeat !important; border:0; margin-left:-14px; cursor:pointer; }
+.hm02804InputTime							{ font-size:24px; line-height:24px; font-family:Arial; width:160px; height:24px; text-align:center; background-image:url(../../../img/hmma/form/input_bg_l.png) repeat-x !important; }
+.hm028H3									{ background:#c6c7be; padding:2px 10px 2px 4px; }
+
+.hm028TimeCell .reserveTimeColor			{ display:block; position:absolute; top:17px; left:35px; width:148px; height:6px; overflow:hidden; }
+.hm028TimeCell .reserveTimeColor li			{ display:block; height:6px; float:left; margin-right:1px; }
+.hm028TimeCell .reserveTimeColor li p			{ text-indent:-9999px; font-size:2px; line-height:2px; }
+.hm028TimeCell .reserveTimeM li				{ width:36px; border-radius: 2px; -webkit-border-radius: 2px; -moz-border-radius: 2px; }
+.hm028TimeCell .reserveTimeColor li			{border-radius: 2px; -webkit-border-radius: 2px; -moz-border-radius: 2px; }
+
+.reserveItemNothing							{ height:100px; background:url(../../../img/hmma028/bg_reserve_item_nothing.png) no-repeat 6px 23px; }
+
+.sliderInTD									{ }
+.sliderInTD .ttContent						{ }
+.sliderInTD .ui-slider-tooltip					{ display:none !important; background:#ffffff; left:7px; border-top:1px solid #dfe0d8; border-bottom:1px solid #cbccc5; border-left:1px solid #dcddd5; border-right:1px solid #dcddd5; }
+.sliderInTD .ui-slider-handle					{ outline:0px none black !important; outline:none !important; cursor:pointer; border:none; width:28px !important; height:23px !important; margin-left:-14px; top:-3px; line-height:18px; background:transparent url(../../../img/hmma/form/btn_slider.png) 0 0 no-repeat;}
+.sliderInTD .ui-slider-handle:hover			{ background-image:url(../../../img/hmma/form/btn_slider_on.png); }
+.sliderInTD .ui-slider-handle:active			{ background-image:url(../../../img/hmma/form/btn_slider_down.png); }
+.sliderInTD .ui-slider-horizontal				{ background:transparent; border:0; }
+.sliderInTD .ui-slider-handle .tooltipbottom			{ display:block; width:7px; height:4px; position:absolute; top:25px; left:16px; border:none; background:url(../../../img/hmma/form/slider-tooltip-bottom.png) no-repeat; }
+.sliderInTD .ui-slider-handle:hover .ui-slider-tooltip	{ display:block !important;  }
+.sliderInTD .ui-slider-handle:active .ui-slider-tooltip	{ display:block !important; }
+
+.style_1												{ background:#89a9b6 !important; color:#89a9b6; }
+.style_2												{ background:#8eb689 !important; color:#8eb689; }
+.style_3												{ background:#cc9897 !important; color:#cc9897; }
+.style_4												{ background:#a3a0c3 !important; color:#a3a0c3; }
+
+#hm02804Title .icoManUS					{ display:inline-block; text-indent:8px; background-position:0 1px; }
+#hm02804Title .icoWomanUS					{ display:inline-block; text-indent:8px; background-position:0 1px; }
+#hm02804Title .icoOthersexUS				{ display:inline-block; text-indent:8px; background-position:0 1px; }
+#hm02804Title .icoManEP					{ display:inline-block; text-indent:8px; background-position:0 -1px; }
+#hm02804Title .icoWomanEP					{ display:inline-block; text-indent:8px; background-position:0 -1px; }
+#hm02804Title .icoOthersexEP				{ display:inline-block; text-indent:8px; background-position:0 -1px; }
+
+/* Karute */
+#viewKarute									{ border-top:2px solid #333333 !important; }
+.karuteBox									{ height:40px; overflow-y:scroll; text-align:justify; text-justify:inter-ideograph; padding:8px 12px 10px 15px; word-break: break-all;}
+
+/* Button */
+a.btnKarute				{ display:block; margin-top:2px; float:right; width:137px; height:24px; background:url( ../../../img/hmma028/btn_karute.png ) no-repeat; text-indent:-9999px;}
+a.btnKarute:hover		{ background-position: 0 -24px; }
+a.btnBackrs				{ display:block; margin-top:2px; float:right; width:87px; height:24px; background:url( ../../../img/hmma028/btn_backrs.png ) no-repeat; text-indent:-9999px;}
+a.btnBackrs:hover		{ background-position: 0 -24px; }
+
+/* history */
+div.history					{ height:414px; overflow-y:scroll; }
+div.historyBox				{ background:#f6f6f3; padding:10px; }
+div.historyBoxWhite			{ background:#ffffff; }
+
+/* Karute Textarea */
+.inputKarute				{ width:572px; height:415px; font-size:16px; padding:10px 16px 10px 16px; margin:0; line-height:24px;}
+#karteHistoryArea		{ width:306px; }
+.inputMemo					{ width:892px; height:415px; font-size:16px; padding:10px 16px 10px 16px; margin:0; line-height:24px;}
+
+.timeLock				{ position:absolute; right:46px; top:126px; z-index:60; }

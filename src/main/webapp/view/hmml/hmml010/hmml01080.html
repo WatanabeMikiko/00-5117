@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<meta http-equiv="imagetoolbar" content="no" />
+<title>Live Members | 未使用コースチケット・回数券</title>
+
+<!-- jquery-ui -->
+
+<!-- CSS -->
+
+<!-- JS -->
+
+</head>
+
+<body>
+
+	<form id="hmml01080Form" onsubmit="return doubleSubmitChk()">
+
+		<div id="allMessagesDisp" class="error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+		
+		<h2>未使用コースチケット・回数券</h2>
+		
+		<span id="isExistSalesCourseTickets" te:omittag="true">
+			<div id="baseContentsContainer">
+			
+				<h3>未使用コースチケット・回数券の情報です。</h3>
+				
+				<div id="contentsContainer">
+				
+					<table width="100%">
+						<span id="salesCourseTicketsDtoItems" te:omittag="true">
+							<tr>
+								<td style="border-bottom: 1px solid #ececec;">
+									<p>
+										<span id="goodsName" te:omittag="true"/>
+										<span id="isLimit" te:omittag="true">
+											（&nbsp;<span id="limitDate" te:omittag="true"/>&nbsp;まで&nbsp;）
+										</span>
+									</p>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<table class="formTable" width="100%">
+										<span id="salesCourseTicketsDetailsDtoItems" te:omittag="true">
+											<tr>
+												<td width="5%">
+												</td>
+												<td width="65%">
+													<p><span id="ctdName" te:omittag="true"/></p>
+												</td>
+												<td width="30%">
+													<span id="isUsed" te:omittag="true">
+														<p>使用済み</p>
+													</span>
+													<span id="isNotUsed" te:omittag="true">
+														<p>未使用</p>
+													</span>
+												</td>
+											</tr>
+										</span>
+									</table>
+								</td>
+							</tr>
+						</span>
+					</table>
+				
+				</div>
+				
+			</div>
+		</span>
+		
+		<span id="isNotExistSalesCourseTickets" te:omittag="true">
+			<h3>未使用コースチケット・回数券は存在しておりません。</h3>
+			<div id="contentsContainer">
+				<div class="thankyou clearfix">
+					<p class="f18 bold">未使用コースチケット・回数券は存在しておりません。</p>
+					<p class="tCenter clearfix"><a class="linkCursor2" id="goReservTop" href="dummy">トップ</a></p>
+				</div>
+			</div>
+		</span>
+
+		<!-- save object -->
+		<input type="hidden" id="sCompanyCd" />
+		<input type="hidden" id="sOfficeCd" />
+
+	</form>
+
+</body>
+
+</html>

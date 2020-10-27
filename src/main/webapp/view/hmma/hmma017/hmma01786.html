@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>前回インポート結果</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" /> 
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" /> 
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body id="blankWindow">
+<form id="hmma01786Form" onSubmit="return doubleSubmitChk();">
+
+<input type="hidden" id="selectedFlg"/>
+<script language="javascript" type="text/javascript">
+	if( document.getElementById("selectedFlg").value == 'true' ) {
+		document.getElementById("selectedFlg").value = false;
+		//self.window.close();
+		parent.close();
+	}
+</script>
+
+	<table class="blankWindowTitle"> 
+		<tr> 
+			<td width="180"> 
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" /> 
+			</td> 
+			<td> 
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a> 
+			</td> 
+		</tr> 
+	</table> 
+	
+	<div class="blankWindowSubTitle"> 
+		前回インポート結果
+	</div> 
+ 
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+						<tr>
+							<th class="nowrap">
+								<p>最終インポートファイル</p>
+							</th>
+							<td>
+								<input type="text" id="importFile" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>ステータス／進捗</p>
+							</th>
+							<td>
+								<input type="text" id="importStatusName" class="tsb mb3" readonly="true" style="background:#EEEEEE;" size="25"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>処理結果</p>
+							</th>
+							<td>
+								<textarea id="importResult" title="処理結果" rows="20" class="textInput" readonly="true" style="width:600px;background:#EEEEEE;" /><br/>				
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+</form>
+</body>
+</html>

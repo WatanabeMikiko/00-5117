@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00822title">カンタン宛名ユーザ定義用紙</title>
+<script type="text/javascript" src="../../../js/hmma/hmma008/jquery-1.10.2.min.js"></script>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script type="text/javascript"><!--
+	$(document).ready(function(){
+		if($("input[name$=paperSizeRadio]").length == 2){
+			var paperSizeChange = function(){
+				if($("input[name$=paperSizeRadio]:checked").val() == "officialPostcard"){
+					$("#putFormY").prop("disabled", true);
+					$("#putFormY").addClass("disabled");
+					$("#putFormX").prop("disabled", true);
+					$("#putFormX").addClass("disabled");
+				}else{
+					$("#putFormY").prop("disabled", false);
+					$("#putFormY").removeClass("disabled");
+					$("#putFormX").prop("disabled", false);
+					$("#putFormX").removeClass("disabled");
+				}
+			}
+			$("input[name$=paperSizeRadio]").change(paperSizeChange);
+			paperSizeChange();
+		}
+	});
+// -->
+</script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+
+</head>
+<body>
+<form id="hmma00822Form">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<!-- 宛名面印刷権限有り -->
+				<span id="isgoHmma00800999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true">宛名面印刷（表面用）</a>
+					</td>
+				</span>
+				<!-- 差出人面印刷権限有り -->
+				<span id="isgoHmma00803999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true">差出人面印刷（裏面用）</a>
+					</td>
+				</span>
+				<!-- 差出人登録権限有り -->
+				<span id="isgoHmma00900999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00900-999" href="../hmma009/hmma00900.html">差出人の登録</a>
+					</td>
+				</span>
+				<!-- ユーザ定義用紙権限有り -->
+				<span id="isgoHmma00820999AuthFlg-1">
+					<td class="stay">
+						<a id="doHmma00820-999" href="../hmma008/hmma00820.html">ユーザ定義用紙</a>
+					</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h3>ユーザ定義用紙新規作成</h3>
+
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<table width="100%" class="normalTable mb10">
+			<tr>
+				<th>
+					<p>用紙名</p>
+				</th>
+				<td>
+					<span style="display:table-cell;">
+						<input type="text" class="inputText" id="putName" title="用紙名" style="padding:11px; margin-right:5px; width:146px;" onkeypress="enterCancel(event||window.event);" placeholder="ファイル名"/>
+					</span>
+					<span id="putNameMessage" class="valimes"></span>
+				</td>
+			</tr>
+
+			<tr>
+				<th>
+					<p>用紙サイズ</p>
+				</th>
+				<td>
+					<span id="paperSizeRadio">
+						<label><input type="radio" name="paperSizeRadio" value="officialPostcard" />官製はがき</label>
+						<label><input type="radio" name="paperSizeRadio" value="freeSize" />自由サイズ</label>
+						縦<input type="text" class="inputText" style="ime-mode: disabled;" id="putFormY" title="用紙サイズ（縦）" size="10" onkeypress="enterCancel(event||window.event);"/>mm
+						<span id="putFormYMessage" class="valimes"></span>
+						&nbsp;
+						横<input type="text" class="inputText" style="ime-mode: disabled;" id="putFormX" title="用紙サイズ（横）" size="10" onkeypress="enterCancel(event||window.event);"/>mm
+						<span id="putFormXMessage" class="valimes"></span>
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p>テキストの向き</p>
+				</th>
+				<td>
+					<span id="putTextDest">
+						<label><input type="radio" name="putTextDest" value="true" />縦</label>
+						<label><input type="radio" name="putTextDest" value="false" />横</label>
+					</span>
+				</td>
+			</tr>
+			<span id="isNotUraFlag-1" te:omittag="true">
+				<tr>
+					<th>
+						<p>ポストカード上部記載文字</p>
+					</th>
+					<td>
+						<span id="putPostCardStr">
+							<label><input type="radio" name="putPostCardStr" value="0" />「郵便はがき」</label>
+							<label><input type="radio" name="putPostCardStr" value="1" />「Post Card」</label>
+							<label><input type="radio" name="putPostCardStr" value="2" />なし</label>
+						</span>
+					</td>
+				</tr>
+			</span>
+			<tr>
+				<th>
+					<p>郵便番号枠</p>
+				</th>
+				<td>
+					<span id="putAddWaku">
+						<label><input type="radio" name="putAddWaku" value="0" />枠あり</label>
+						<label><input type="radio" name="putAddWaku" value="1" />〒表記</label>
+						<label><input type="radio" name="putAddWaku" value="3" />郵便番号のみ</label>
+						<label><input type="radio" name="putAddWaku" value="2" />全てなし</label>
+					</span>
+				</td>
+			</tr>
+			<span id="isNotUraFlag-2" te:omittag="true">
+				<tr>
+					<th>
+						<p>切手スペース</p>
+					</th>
+					<td>
+						<span id="putPostSp">
+							<label><input type="radio" name="putPostSp" value="true" />無し</label>
+							<label><input type="radio" name="putPostSp" value="false" />後納マーク</label>
+						</span>
+					</td>
+				</tr>
+			</span>
+		</table>
+
+		<a class="btn btn_10c centerAuto" onclick="linkSubmit('doHmma00823');">保存してデザイン編集</a>
+		<input type="submit" id="doHmma00823" value="nextbtnLabel" class="btn" style="display:none;" />
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma00820');" class="backSamePage">ユーザ定義用紙一覧へ戻る</a>
+		<input type="submit" id="doHmma00820" style="display:none;" />
+	</div>
+
+</form>
+</body></html>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート通知メールテンプレート詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma013/hmma013.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<!--<form id="hmma01621Form" onSubmit="return doubleSubmitChk()">-->
+<form id="hmma01395Form">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td id="createEnqTab" class="dummy">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	<table width="100%">
+		<tr>
+			<td colspan="3" class="tableBackTop">
+				<h3>メルマガテンプレート</h3>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" class="padding015 tableBackBottom">
+				<table class="normalTable mb15">
+				<tr>
+					<th>
+						登録日付
+					</th>
+					<td>
+						<span id="regDate" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						テンプレート名
+					</th>
+					<td>
+						<span id="enqtName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						タイトル
+					</th>
+					<td>
+						<span id="enqtTitle" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						メルマガ本文
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+						<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+						<span id="isTextMail" te:omittag="true">
+						<pre>
+						<span name="enqtText" id="enqtText" te:omittag="true"/><br/>
+						<!-- 
+						<span name="mgtFooter" id="mgtFooter" te:omittag="true"/>
+						-->
+						</pre>
+						</span>
+						<span id="isHtmlMail" te:omittag="true">
+							<!-- iframeに変更 2011/03/02 shimajiri -->
+							<iframe src="./hmma01392If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+														
+						  <!--  <span name="enqtText" id="enqtText" te:escape="false" te:omittag="true"/>
+						    <br/>
+						    <span name="mgtFooter" id="mgtFooter" te:escape="false" te:omittag="true"/>
+						    -->
+						</span>
+					</td>
+				</tr>
+				</table>
+				
+			</td>
+		</tr>
+		<tr>
+			<td width="200" align="left" class="tableBack padding1015">
+        <a id="doHmma013119-2Link" onclick="linkSubmit('doHmma013119-2');" class="btn btn_large1" style="cursor:pointer;"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前の操作へ</a>
+        <input type="submit" id="doHmma013119-2" style="display:none;"/>
+			</td>
+			<td align="center" class="tableBack padding1015">
+        <a id="doHmma013115-2Link" onclick="linkSubmit('doHmma013115-2');" class="btn btn_large3" style="cursor:pointer;">このテンプレートを使う</a>
+        <input type="submit" id="doHmma013115-2" style="display:none;"/>
+			</td>
+			<td width="200" class="tableBack">
+			</td>
+		</tr>
+	</table>
+	
+	
+    <div class="tableBack pl15 pr15 pb10 pt5 clearfix">
+    	<div class="mb5">
+        <!-- &nbsp;公開期間：<span id="enqOpenDate" te:omittag="true"/>（<span id="enqOpenTimeDisp" te:omittag="true"/>）から -->
+        <span class="bold">公開期間：</span>
+        <span id="isenqNoTermLimit" te:omittag="true">
+        	無期限
+        </span>
+        <span id="isNotenqNoTermLimit" te:omittag="true">
+        <!-- <span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）-->
+        	<span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）まで
+                
+        </span>
+        </div>
+        <a href="dummy" id="pcEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/pc.gif" class="mr2" alt="" />PC版アンケート参照</a>
+        <a href="dummy" id="mbEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />携帯版アンケート参照</a>
+    	
+    </div>	
+
+<!-- 09/09/05 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqOpenDate-30"/>
+<input type="hidden" id="enqOpenTime-30"/>
+<input type="hidden" id="enqOpenTimeHour-30"/>
+<input type="hidden" id="enqOpenTimeMin-30"/>
+<input type="hidden" id="enqCloseDate-30"/>
+<input type="hidden" id="enqCloseTime-30"/>
+<input type="hidden" id="enqCloseTimeHour-30"/>
+<input type="hidden" id="enqCloseTimeMin-30"/>
+<input type="hidden" id="enqNoTermLimit-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="htmlCode-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="pageRetClass-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="senqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="senqTargetKbnIndividualFlg-30"/>
+<input type="hidden" id="senqTargetKbnName-30"/>
+<input type="hidden" id="senqTargetTaddItemsSave-30"/>
+<input type="hidden" id="senqTargetKokbnItemsSave-30"/>
+<input type="hidden" id="senqTargetSexItemsSave-30"/>
+<input type="hidden" id="senqTargetAreaItemsSave-30"/>
+<input type="hidden" id="senqTargetJobItemsSave-30"/>
+<input type="hidden" id="senqTargetGeneItemsSave-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrpItemsSave-30"/>
+
+<!-- 10/02/08 ikemoto  save data -->
+<input type="hidden" id="backSenqFromMadd-30"/>
+<input type="hidden" id="backSenqFromName-30"/>
+<input type="hidden" id="backSenqSubject-30"/>
+<input type="hidden" id="backSenqSendDate-30"/>
+<input type="hidden" id="backSenqSendTime-30"/>
+<input type="hidden" id="backSenqText-30"/>
+<input type="hidden" id="backSenqFooter-30"/>
+<input type="hidden" id="backSenqSendKbn-30"/>
+<input type="hidden" id="backSenqTargetKokbn-30"/>
+<input type="hidden" id="backSenqTargetTadd-30"/>
+<input type="hidden" id="backSenqTargetSex-30"/>
+<input type="hidden" id="backSenqTargetArea-30"/>
+<input type="hidden" id="backSenqTargetJob-30"/>
+<input type="hidden" id="backSenqTargetGene-30"/>
+<input type="hidden" id="backSenqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="backSchAndor-30"/>
+<input type="hidden" id="backSchKyaKeyWord-30"/>
+<input type="hidden" id="backEnqName-30"/>
+<input type="hidden" id="backSenqTargetKbnName-30"/>
+<input type="hidden" id="backSenqTextFormat-30"/>
+<input type="hidden" id="backSenqTextText-30"/>	
+<input type="hidden" id="backSenqFooterText-30"/>
+<input type="hidden" id="backSenqTextHtml-30"/>
+<input type="hidden" id="backSenqFooterHtml-30"/>
+<input type="hidden" id="backSenqTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="backSenqTargetKbnIndividualFlg-30"/>
+
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqTargetTadd-30"/>
+<input type="hidden" id="senqTargetKokbn-30"/>
+<input type="hidden" id="senqTargetSex-30"/>
+<input type="hidden" id="senqTargetArea-30"/>
+<input type="hidden" id="senqTargetJob-30"/>
+<input type="hidden" id="senqTargetGene-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<input type="hidden" id="senqSendTime-30"/>
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="saveAlreadyInputBody-30"/>
+<input type="hidden" id="enqtNo-30"/>
+
+<input type="hidden" id="mgTextMethod-30"/>
+<input type="hidden" id="linktext-30"/>
+<input type="hidden" id="fromListFlg-30"/>
+
+</form>
+</body>
+</html>

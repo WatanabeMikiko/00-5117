@@ -1,0 +1,204 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > 担当者表示順設定</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+</head>
+<body>
+<form id="hmma09083Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09081');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/rowChange.png" class="mb2" />スタッフの並び替え・休日設定
+		<input type="submit" id="doHmma09081" style="display:none;"/>
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+	<div class="tableBack pt10 pb10 pl15 pr15" style="height:36px">
+		<div style="display:inline-block; vertical-align:top;" >
+		<p>ここで登録されたスタッフの表示順は、POSレジや携帯サイト、PCサイトの「<img src="../../../img/hmma/icon/calendar.png" />予約」など、スタッフを表示する箇所に反映されます。</p>
+	</div>
+
+		<span id="isCustomizeShiftFlg-1" te:omittag="true">
+		<div style="display:inline-block;float:right;">
+			<a style="text-align:left;" onclick="linkSubmit('doHmma090B4');" class="btn btn_10c mr2 fleft mb10" ><img src="../../../img/hmma/icon/clock.png" />シフトパターン設定</a>
+			<input type="submit" id="doHmma090B4" style="display:none;"/>
+		</div>
+		</span>
+	</div>
+
+	<h3 class="mb0">スタッフを並び替える店舗を選ぶ</h3>
+	<table width="100%">
+		<!-- ページ移動  -->
+		<tr>
+			<td class="tableBackBottom pl15 pb10 pt10 pr15">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('09083','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('09083','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<!-- 一覧表示  -->
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<input type="hidden" id="officeItemsSave" />
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap sort" onclick="linkSubmit('doOfficeNameSort');">
+						<div class="maillist_title_cell" title="店舗名で並べ替え">
+							<a>店舗名</a>
+							<input type="submit" id="doOfficeNameSort" style="display:none;"/>
+							<div id="officeNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="officeNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td class="nowrap pr10" width="60" >
+						<a>スタッフ数</a>
+					</td>
+					<td class="nowrap pr10"  width="70">
+						<a>スタッフの並び替え</a>
+					</td>
+					<td class="nowrap pr10"  width="90">
+						<a>スタッフの休日設定</a>
+					</td>
+					<span id="isCustomizeShiftFlg-2" te:omittag="true">
+					<td class="nowrap pr10"  width="90">
+						<a>シフトパターンのインポート</a>
+					</td>
+					<td class="nowrap pr10"  width="90">
+						<a>シフト表のエクスポート</a>
+					</td>
+					</span>
+				</tr>
+			<!-- 繰り返し-->
+				<tbody id="officeItems" te:omittag="true">
+					<tr id="officeRowColor" class="dummy">
+						<td class="nowrap">
+							<p class="icoShop2"><span id="ofNameDisp" te:omittag="true"/></p>
+						</td>
+						<td width="60" class="nowrap tright pr10">
+							<p><span class="numberM"><span id="ptCnt" te:omittag="true"/></span><span class="mTani">人</span></p>
+						</td>
+						<td class="nowrap">
+							<a class="btn btn_5c mr10" id="doHmma09084Link" onclick="dummy"><img src="../../../img/hmma/icon/rowChange.png" />並び替え</a>
+							<input type="submit" id="doHmma09084" style="display:none;"/>
+							<input type="hidden" id="officeIndex-1"/>
+						</td>
+						<td class="nowrap">
+							<a class="btn btn_5c mr10" id="doHmma09086Link" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+							<input type="submit" id="doHmma09086" style="display:none;"/>
+						</td>
+						<span id="isCustomizeShiftFlg-3" te:omittag="true">
+						<td class="nowrap">
+							<a class="btn btn_6c mr10" id="doHmma090C4Link" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />インポート</a>
+							<input type="submit" id="doHmma090C4" style="display:none;"/>
+						</td>
+						<td class="nowrap">
+							<a class="btn btn_7c mr10" id="doHmma090C8Link" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />エクスポート</a>
+							<input type="submit" id="doHmma090C8" style="display:none;"/>
+						</td>
+						</span>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+		<!-- ページ移動  -->
+			<div class="tableBackTop pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">
+						<span id="isdspPrevFlg-21" class="prev">
+							<a onclick="movePage090('09083','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ
+							</a>
+						</span>
+						<span id="pageItems-21">
+							<span id="isNotnowPageFlg" te:omittag="true">
+								<span>
+									<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;"><span id="page" te:omittag="true"/></a>
+								</span>
+							</span>
+							<span id="isnowPageFlg" class="stay">
+								<a><span id="page" te:omittag="true"/></a>
+							</span>
+						</span>
+						<span id="isdspNextFlg-21" class="next">
+							<a onclick="movePage090('09083','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+							</a>
+						</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit09083Items"><input type="hidden" id="pageLimit09083Index"/>
+						<span id="pageLimitList" class="dummy">
+							<a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a>
+							<input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+						</div>
+					</td>
+				</tr>
+			</table>
+			</div>
+
+			</td>
+		</tr>
+
+	</table>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+</span>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<!-- save data 09083 -->
+<input type="hidden" id="pageNum09083"/>
+<input type="hidden" id="sortType09083"/>
+<input type="hidden" id="pageLimit09083ItemsSave" />
+<input type="hidden" id="page09083"/>
+<input type="hidden" id="clkPrevFlg09083"/>
+<input type="hidden" id="clkNextFlg09083"/>
+<input type="hidden" id="clkLastFlg09083"/>
+<input type="hidden" id="lastPageNum09083"/>
+
+
+</form>
+</body></html>

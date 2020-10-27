@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－アンケート作成</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013109.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01301Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<h3 class="mb0"><span id="enqName" te:omittag="true"/></h3>
+    <div class="tableBackBottom pl15 pr15 pb10 pt5 clearfix">
+    	<div class="mb5">
+	        <!-- &nbsp;公開期間：<span id="enqOpenDate" te:omittag="true"/>（<span id="enqOpenTimeDisp" te:omittag="true"/>）から -->
+	        <span class="bold">公開期間：</span>
+	        <span id="isenqNoTermLimit" te:omittag="true">
+	        	無期限
+	        </span>
+	        <span id="isNotenqNoTermLimit" te:omittag="true">
+	        <!-- <span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）-->
+	        	<span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）まで
+	        </span>
+		</div>
+        <a href="dummy" id="pcEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/pc.gif" class="mr2" alt="" />PC版アンケート参照</a>
+        <a href="dummy" id="mbEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />携帯版アンケート参照</a>
+        
+    </div>				
+	
+	<h3 class="mb0">HTMLコード</h3>
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+			
+		<p class="mb10">以下のHTMLコードをコピーしてあなたのWebサイトのコードに貼り付けてください。<br/>バーコードは右クリックで「名前を付けて画像を保存」で保存して使用してください。</p>
+		
+		<table>
+			<tr>
+				<td colspan="4">
+					<h7><img src="../../../img/hmma/icon/pc.gif" class="mr2 mb2" alt="" />WEBフォーム埋め込み（iframe用）</h7>
+				</td>
+			</tr>
+		    <tr>
+		        <td>
+		          <textarea id="htmlCodeTxt1" title="HTMLコード" class="inputText inputText00472 mr10 mb0 line15" style="margin-bottom:5px;"></textarea>
+		        </td>
+		        <td class="pr10 mb0">&nbsp;</td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt1');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	--> 
+		    
+			<tr>
+				<td colspan="4">
+					<h7><img src="../../../img/hmma/icon/pc.gif" class="mr2 mb2" alt="" />テキストリンク（PCページ用）</h7>
+				</td>
+			</tr>
+			<tr>
+	   			<td>
+					<textarea id="htmlCodeTxt2" title="HTMLコード"  class="inputText inputText00472 mr10" style="margin-bottom:5px;"></textarea>
+	   			</td>
+		      <td class="vTop mt4 pr10">
+		      	<!--
+		      	<img id="pcEnqQrUrl" src="dummy"/>
+		      	-->
+		      </td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt2');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	--> 
+		    
+		    
+			<tr>
+				<td colspan="4">
+					<h7><img src="../../../img/hmma/icon/mobile.gif" class="mr2 mb2" alt="" />テキストリンク（携帯ページ用）</h7>
+				</td>
+			</tr>
+		    <tr>
+	   			<td>
+					<textarea id="htmlCodeTxt3" title="HTMLコード" class="inputText inputText00472 mr10" style="margin-bottom:5px;"></textarea>
+	   			</td>
+		        <td class="vTop mt4 pr10"><img id="moEnqQrUrl" src="dummy"/></td>
+		    </tr>
+		    <!--
+		    <tr>
+		    	<td colspan="3">
+					<a onclick="return copyClipHtmlCd('htmlCodeTxt3');" class="btn btn_14c centerAuto mb10">URLをクリップボードにコピー</a>
+		    	</td>
+		    </tr>
+		   	--> 
+		    
+		</table>
+		
+		<a id="doHmma01300-2Link" onclick="linkSubmit('doHmma01300-2');" class="btn btn_3c centerAuto bold">完了</a>
+	</div>
+
+
+<input type="submit" id="doHmma01300-2" style="display:none;"/>
+
+<input type="hidden" id="formEnqUrl-30"/>
+<input type="hidden" id="pcEnqUrl-30"/>
+<input type="hidden" id="moEnqUrl-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="linktext-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+
+<script LANGUAGE="javascript">
+<!-- 
+	chgHtmlcode();	
+ -->
+</script>
+
+</form>
+</body></html>

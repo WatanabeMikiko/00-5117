@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > スタッフ管理 > 施術時間調整</title>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090D2Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09081');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/calendar.png" /><span id="staffName-2" te:omittag="true"/>の施術時間調整
+	</h2>
+
+<div class="tableBack pt5 pb5 pl15 pr15">
+	<table width="100%" class="normalTable">
+	<tr>
+		<th class="nowrap" width="10">
+			<p>所属店舗・店舗グループ</p>
+		</th>
+		<td>
+			<p><span id="tenpoGroupName" te:omittag="true"/></p>
+		</td>
+	</tr>
+	<tr>
+		<th class="nowrap" width="10">
+			<p>スタッフ名</p>
+		</th>
+		<td>
+			<p><span id="staffName-1" te:omittag="true"/></p>
+		</td>
+	</tr>
+	</table>
+</div>
+
+	<!-- =======================一覧======================= -->
+	<h3 class="mb0 bottomBorder"><p class="icoItemGroup icoPositionH3" style="background-position:14px 9px;">商品グループ別施術時間調整一覧</p></h3>
+
+		<table width="100%">
+		<tr>
+			<td class="tableBack">
+				<div>
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap" width="10">
+								<p>ID</p>
+							</td>
+							<td class="nowrap" width="200">
+								<p>商品グループ名</p>
+							</td>
+							
+							<td class="nowrap">
+								<p>施術時間調整(分)</p>
+							</td>
+						</tr>
+						<tbody id="workStanbyHourItems">
+							<tr id="sgrow" class="dummy">
+								<td class="nowrap" width="35" align="right">
+									<input type="hidden" id="workStanbyHourIndex"/><!-- ボタン押したときにIndexが設定される -->
+									<p>
+										<span id="goodsGroup" te:omittag="true"/>
+									</p>
+								</td>
+								<td class="nowrap" width="450">
+									<p>
+										<span id="goodsGroupName" te:omittag="true"/>
+									</p>
+								</td>
+								<td class="nowrap">
+							  		<input type="text" class="inputText inputTextNumber" id="adjustmentTime" style="width:100px;" maxlength="3" title="施術時間調整" onkeypress="enterCancel(event||window.event);"/><br/>
+							  		<span id="adjustmentTimeMessage" class="valimes"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09081');" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma09081" style="display:none"/>
+	</div>
+
+<div>
+<!-- 一覧 -->
+<input type="hidden" id="workStanbyHourItemsSave" />
+<input type="hidden" id="targetHansokuUserDtoSave" />
+</div>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

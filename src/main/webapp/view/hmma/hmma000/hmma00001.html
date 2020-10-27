@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>パワーナレッジ 販売促進マスター ログイン画面│Power Knowledge</title>
+
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body>
+
+<center>
+<div id="login">
+
+<form id="hmma00001Form">
+<input type="hidden" id="errorFlg" />
+
+<div class="logo" style="margin-top:122px; margin-bottom:36px;">
+	<img src="../../../img/hmma/logo.gif" alt="販売促進マスター" />
+</div>
+
+<!-- ログイン -->
+<table>
+	<tr>
+		<td width="30%" class="theader"><p style="margin-bottom:3px;">ログインID</p></td>
+		<td width="70%" class="tsel">
+			<input type="text" class="inputText" style="width:180px; margin-bottom:3px;ime-mode:disabled;" id="loginId" onkeypress="enterCancel(event||window.event,'doLogin');"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="30%" class="theader">パスワード</td>
+		<td width="70%" class="tsel">
+			<input type="password" class="inputText" style="width:180px;ime-mode:disabled;" id="password" onkeypress="enterCancel(event||window.event,'doLogin');"/>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2">
+			<input type="submit" id="doLogin" style="display:none;"/><a onclick="linkSubmit('doLogin');" class=""><img src="../../../img/hmma/index/btn_off.gif"/></a><br/><br/>
+		</td>
+	</tr>
+</table>
+
+<input type="checkbox" id="saveLoginStatFlg" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="saveLoginStatFlg">ログイン状態を保持する</label><br/>
+（最終操作から2時間ログイン状態を保持します。）
+
+<table>
+	<tr>
+		<td>
+			<span id="allMessages" class="hissu"></span><br/>
+		</td>
+	</tr>
+</table>
+
+<span id="stackTrace2" te:escape="false"></span><br/>
+<input type="hidden" id="companyCd" />
+</form>
+
+
+</div>
+</center>
+<script>
+
+</script>
+</body>
+</html>

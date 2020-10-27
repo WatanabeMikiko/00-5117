@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma027/hmma027.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma027/hmma02704.js"></script>
+
+<title id="title">dummy</title>
+
+</head>
+
+<body>
+<form id="hmma02704Form" onSubmit="return doubleSubmitChk()">
+<h2>店舗：<span id="selectTenpoGroupName-1" te:omittag="true" /></h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<div class="tableBackBottom pt5 pl6 pr5 pb5 clearfix">
+		<table width="100%">
+			<tr>
+				<td class="nowrap" width="10">
+					<p><a onclick="linkSubmitSaveAlert2('doHmma02706');" ><img src="../../../img/hmma027/btn_back.png" alt="月別売上目標に戻る" title="月別売上目標に戻る" /></a>
+					<input type="hidden" id="year"/>
+					<input type="hidden" id="month"/>
+					</p>
+				</td>
+				<td align="right">
+					<span id="isScreenModeInput-1" te:omittag="true">
+						<a onclick="linkSubmitSaveAlert2('doHmma02702');" ><img src="../../../img/hmma027/btn_item_new.png" alt="商品グループ別売上目標を入力" title="商品グループ別売上目標を入力" /></a>
+					</span>
+					<span id="isScreenModeView-1" te:omittag="true">
+						<a onclick="linkSubmit('doHmma02702');" ><img src="../../../img/hmma027/btn_item_view.png" alt="商品グループ別売上目標を確認" title="商品グループ別売上目標を確認" /></a>
+					</span>
+					<span id="isScreenModeEdit-1" te:omittag="true">
+						<a onclick="linkSubmitSaveAlert2('doHmma02702');" ><img src="../../../img/hmma027/btn_item_edit.png" alt="商品グループ別売上目標を編集" title="商品グループ別売上目標を編集" /></a>
+					</span>
+					<input type="submit" id="doHmma02702" style="display:none"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<span id="isScreenModeInput-4" te:omittag="true"><h3 class="mb0"><span id="year-1" te:omittag="true" />年<span id="month-1" te:omittag="true" />月：日別目標入力</h3></span>
+	<span id="isScreenModeView-4" te:omittag="true"><h3 class="mb0"><span id="year-1" te:omittag="true" />年<span id="month-1" te:omittag="true" />月：日別目標確認</h3></span>
+	<span id="isScreenModeEdit-4" te:omittag="true"><h3 class="mb0"><span id="year-1" te:omittag="true" />年<span id="month-1" te:omittag="true" />月：日別目標編集</h3></span>
+
+<span id="isScreenModeInput-2" te:omittag="true">
+	<div class="tableBackBottom pt5 pl15 pr15 pb5 clearfix">
+		<table width="100%">
+			<tr>
+				<td>
+					<a class="btn btn_11c" onclick="copyCheck();" >前月分目標をコピーする</a>
+					<input type="submit" id="doPrevMonthCopy" style="display:none"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+</span>
+<span id="isScreenModeEdit-2" te:omittag="true">
+	<div class="tableBackBottom pt5 pl15 pr15 pb5 clearfix">
+		<table width="100%">
+			<tr>
+				<td>
+					<a class="btn btn_11c fleft mr15" onclick="copyCheck();" >前月分目標をコピーする</a>
+					<input type="submit" id="doPrevMonthCopy" style="display:none"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+</span>
+
+
+	<div class="tableBackBottom">
+	<!-- メールリスト -->
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap" width="10">
+				<p>日にち</p>
+			</td>
+			<td>
+				<p>売上目標</p>
+			</td>
+			<td>
+				<p>コースチケット目標</p>
+			</td>
+			<td></td>
+		</tr>
+
+		<tbody id="objItems">
+		<tr id="srRow" class="dummy">
+			<th class="nowrap pr15" width="10">
+				<p><span id="openDateDisp" te:omittag="true"/></p>
+				<input type="hidden" id="objIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+				<input type="hidden" id="updateFlg"/>
+				<input type="hidden" id="holidayFlg"/>
+			</th>
+
+			<td align="right" class="nowrap pr15" width="200">
+				<p>
+					<input type="text" id="objectivesTotal" onchange="dummy" class="T_currency inputText inputTextNumber w95 f16" maxlength="8" style="dummy" onkeypress="enterCancel(event||window.event);" />
+					<span id="isNotScreenModeView-1" te:omittag="true"><span class="mTani">円</span></span>
+					<span id="isScreenModeView-1" te:omittag="true"><span id="isNotNullObjectivesTotal-1" te:omittag="true"><span id="objectivesTotal" /><span class="mTani">円</span></span></span>
+				</p>
+			</td>
+			<td align="right" class="nowrap pr15" width="200">
+				<p>
+					<input type="text" id="courseTicketsObjectivesTotal" onchange="dummy" class="T_currency inputText inputTextNumber w95 f16" maxlength="8" style="dummy" onkeypress="enterCancel(event||window.event);" />
+					<span id="isNotScreenModeView-2" te:omittag="true"><span class="mTani">円</span></span>
+					<span id="isScreenModeView-2" te:omittag="true"><span id="isNotNullCourseTicketsObjectivesTotal-1" te:omittag="true"><span id="courseTicketsObjectivesTotal" /><span class="mTani">円</span></span></span>
+				</p>
+			</td>
+			<td>
+			<span id="isholidayFlg" te:omittag="true">
+				<p><span id="holidayColumnName" te:omittag="true"/></p>
+			</span>
+			</td>
+		</tr>
+		</tbody>
+		<tr id="total" class="cellRight cellTotal fNumber">
+			<th class="nowrap" width="10"><p>当月目標合計</p></th>
+			<td class="pr15">
+				<p><span class="f20"><span id="totalObjectivesTotal"/></span><span class="mTani">円</span></p>
+				<input type="hidden" id="totalObjectivesTotal-1"/>
+				<input type="hidden" id="totalObjectivesTotalBackup"/>
+			</td>
+			<td class="pr15">
+				<p><span class="f20"><span id="totalCourseTicketsTotal"/></span><span class="mTani">円</span></p>
+				<input type="hidden" id="totalCourseTicketsTotal-1"/>
+			</td>
+			<td></td>
+		</tr>
+	</table>
+	</div>
+
+
+		<span id="isScreenModeInput-3" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+				<div class="clearfix centerAuto" style="width:320px;">
+					<a class="fleft btn btn_9c mr15" onclick="linkSubmit('doSaveObj');" >保存する</a>
+					<input type="submit" id="doSaveObj" onclick="return saveConfirm2('日別目標');" style="display:none"/>
+					<a class="fleft btn btn_10c" onclick="linkSubmit('doNextMonth');" >保存して翌月を入力する</a>
+					<input type="submit" id="doNextMonth" onclick="return saveConfirm2('日別目標');" style="display:none"/>
+				</div>
+			</div>
+			<div class="tableBack pt10 pl15 pr15 pb10">
+				<a  class="backSamePage" onclick="linkSubmitSaveAlert2('doHmma02706');" >月別売上目標に戻る</a>
+			</div>
+		</span>
+
+		<span id="isScreenModeView-3" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+				<div class="clearfix centerAuto" style="width:300px;">
+					<a class="fleft btn btn_9c mr15" onclick="linkSubmit('doObjEdit');" >編集する</a>
+					<input type="submit" id="doObjEdit" style="display:none"/>
+					<a class="fleft btn btn_9c" onclick="linkSubmit('doNextMonth');" >翌月へ</a>
+					<input type="submit" id="doNextMonth" style="display:none"/>
+				</div>
+			</div>
+			<div class="tableBack pt10 pl15 pr15 pb10">
+				<a  class="backSamePage" onclick="linkSubmit('doHmma02706');" >月別売上目標に戻る</a>
+			</div>
+		</span>
+		<input type="submit" id="doHmma02706" style="display:none"/>
+
+		<span id="isScreenModeEdit-3" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+				<div class="clearfix centerAuto" style="width:300px;">
+					<a class="fleft btn btn_9c mr15" onclick="linkSubmit('doObjView');" >確認へ</a>
+					<a class="fleft btn btn_9c" onclick="linkSubmitSaveAlert2('doObjView');" >保存して確認へ</a>
+					<input type="submit" id="doObjView" style="display:none"/>
+				</div>
+			</div>
+		</span>
+
+<input type="hidden" id="yearItemsSave" />
+<input type="hidden" id="monthItemsSave" />
+
+<input type="hidden" id="objItemsSave" />
+
+<input type="hidden" id="moveAlertFlg" />
+<input type="hidden" id="objSaveFlag" />
+<input type="hidden" id="updateSomFlag" />
+
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30" />
+<input type="hidden" id="schTenpoGroupItemsSave-30" />
+<input type="hidden" id="kengenTenpoGroupKbn-30"/>
+
+</form>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－アンケート詳細</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma001302Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<div class="tableBackBottom">
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom">
+			
+				<h2><span id="enqName-1" te:omittag="true"/>のアンケート内容</h2>
+				<div class="pl15 pr15 pt10">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th class="nowrap" style="width:10px;">
+						<p>アンケート名</p>
+					</th>
+					<td>
+						<span id="enqName-2" te:omittag="true"/> 
+					</td>
+				</tr>
+				<tr class="alt">
+					<th class="nowrap" style="width:10px;">
+						<p>アンケート公開期間</p>
+					</th>
+					<td>
+        			<!--<img id="enqOpenStsImg" src="dummy" align="absmiddle"/>-->
+        			<!-- <span id="enqOpenStsName" te:omittag="true"/>　-->
+        			<!--<span id="enqOpenDatetime" te:omittag="true"/>　～　-->
+        			<span id="isNotEnqNoTerm" te:omittag="true">
+        			<!-- <span id="enqCloseDatetime" te:omittag="true"/>-->
+        				<span id="enqCloseDatetime" te:omittag="true"/>まで
+        			</span>
+        			<span id="isEnqNoTerm" te:omittag="true">
+        				<p>無期限</p>
+        			</span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>回答の集計</p>
+					</th>
+					<td>
+        			<!--<img id="enqTotalingStatusImg" src="dummy" align="absmiddle"/>-->
+        			<span id="enqTotalingStatusName" te:omittag="true"/>　
+        			<span id="enqTotalingDatetime" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						配信ステータス
+					</th>
+					<td>
+        			<!--<img id="senqSendStsImg" src="dummy" align="absmiddle"/>-->
+        			<span id="senqSendStatusName" te:omittag="true"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="pb10">
+				<h3>設問</h3>
+				
+				<div class="pl15 pr15">
+					<h4 class="mb0">基本設問</h4>
+					<div class="pl10 mb10">
+		    			<span id="isnameflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="nameLabel"/>]　</span>
+		    			<span id="isnickflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="nickLabel"/>]　</span>
+		    			<span id="istelflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="telLabel"/>]　</span>
+		    			<span id="isageflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="geneLabel"/>]　</span>
+		    			<span id="issexflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="sexLabel"/>]　</span>
+		    			<span id="isjobflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="jobLabel"/>]　</span>
+		    			<span id="ismaddflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="maddLabel"/>]　</span>
+		    			<span id="isaddcdflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="addcdLabel"/>]　</span>
+		    			<span id="isaddflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="addLabel"/>]　</span>
+		    			<span id="isincomeflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="incomeLabel"/>]　</span>
+		    			<span id="isfamilyflg" te:omittag="true">[<img src="../../../img/hmma/icon/comment.gif" class="mr1" /><span id="familyLabel"/>]</span>
+	        		</div>
+	        		
+	        		<div class="td">
+		            <table width="100%" class="maillist">
+		            	<thead class="theader">
+		            		<tr class="maillist_title">
+			            		<td width="2%" class="nowrap"><p>順序</p></td>
+			            		<td width="3%">設問区分</td>
+			            		<td width="70%">設問内容</td>
+			            		<td width="25%">回答項目</td>
+			            	</tr>
+		            	</thead>
+		            	<!-- 繰り返し -->
+		            	<tbody id="enqqItems">
+		            	<tr id="enqqrow" class="dummy">
+		            		<td align="right">
+		            			<span id="enqqDispOrder" te:omittag="true"/>
+		            		</td>
+		            		<td class="nowrap">
+								<p class="bold"><span id="enqqKbnName" te:omittag="true"/></p>
+		            		</td>
+		            		<td>
+		            			<img src="../../../img/hmma/icon/answers/q.gif" class="vmiddle" />
+		            			<span id="enqqText" te:omittag="true"/>
+		            			<span id="isEnqqRequiredFlg" te:omittag="true">（必須入力）</span>
+		            		</td>
+		            		<td>
+		            			<!-- 繰り返し -->
+		            			<div id="enqOneAnsItems">
+		            				<span id="aitemDispOrder" te:omittag="true"/>.&nbsp;<span id="aitemText" /><br/>
+		            			</div>
+		            		</td>
+		            	</tr>
+		            	</tbody>
+		            </table>
+        			</div>
+        		</div>
+			</td>
+		</tr>
+		</table>
+		</div>
+		
+		<div class="tableBack centerAlign pb10 pt10 centerAuto clearfix">
+			<div class="centerAuto" style="width:390px;">
+				<a id="doHmma01303updateLink" onclick="linkSubmit('doHmma01303update');" class="btn btn_15c centerAuto bold fleft">アンケート内容を編集する</a>
+				<input type="submit" id="doHmma01303update" style="display:none;"/>
+				<a id="doHmma01303copyLink" onclick="linkSubmit('doHmma01303copy');" class="btn btn_12c centerAuto fleft">内容を複製して新規作成</a>
+				<input type="submit" id="doHmma01303copy" style="display:none;"/>
+			</div>
+		</div>
+		
+		
+		<div class="tableBack pl15 pt10 pb10">
+				<a id="doHmma01300-1Link" onclick="linkSubmit('doHmma01300-1');" style="cursor:pointer;" class="backSamePage">アンケート一覧へ戻る</a>
+				<input type="submit" id="doHmma01300-1" style="display:none;"/>
+		</div>
+
+								
+<!-- 09/09/02 ootsubo  save data -->
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqNote-30"/>
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="schEnqName-30"/>
+<input type="hidden" id="schEnqOpenDtFrom-30"/>
+<input type="hidden" id="schEnqOpenDtTo-30"/>
+<input type="hidden" id="schEnqCloseDtFrom-30"/>
+<input type="hidden" id="schEnqCloseDtTo-30"/>
+<input type="hidden" id="nameflg-30"/>
+<input type="hidden" id="nickflg-30"/>
+<input type="hidden" id="telflg-30"/>
+<input type="hidden" id="ageflg-30"/>
+<input type="hidden" id="sexflg-30"/>
+<input type="hidden" id="jobflg-30"/>
+<input type="hidden" id="maddflg-30"/>
+<input type="hidden" id="addcdflg-30"/>
+<input type="hidden" id="addflg-30"/>
+<input type="hidden" id="incomeflg-30"/>
+<input type="hidden" id="familyflg-30"/>
+<input type="hidden" id="enqQuestionItemsSave-30" />
+<input type="hidden" id="enqqItemsSave-30" />
+
+</form>
+</body></html>

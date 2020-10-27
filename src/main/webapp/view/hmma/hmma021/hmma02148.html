@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>予約変更履歴</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma02148.js?var=201717"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm021/hm02148.css?var=201717" />
+
+</head>
+<body>
+<form id="hmma02148Form" onSubmit="return doubleSubmitChk()">
+
+
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<!--<input type="hidden" id="officeName-1"/>-->
+
+<!--<input type="hidden" id="office-1"/>-->
+<!-- 画面パラメータ -->
+<input type="hidden" id="selectOffice-1"/>
+<!-- 戻る対応 -->
+<!--<input type="hidden" id="officeItemsSave"/>-->
+
+<!-- ヘルプメニュー -->
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021C1');">店舗営業報告</a>
+					<input type="submit" id="doHmma021C1" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021D1');">担当別営業報告</a>
+					<input type="submit" id="doHmma021D1" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02191');">売上分配</a>
+					<input type="submit" id="doHmma02191" style="display:none;"/>
+					</td>
+
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma02148');">予約変更履歴</a>
+					<input type="submit" id="doHmma02148" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="tableBackBottom pl15 pt5">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02148Form');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3><img src="../../../img/hmma/icon/search.png" />検索</h3>
+
+	<div class="pl15 pr15 pt10">
+		<table width="100%">
+		<tr>
+			<th style="width:auto;">
+				<div class="inlineBox">予約日 <input type="text" id="scOpenDateIns" class="inputText" onchange="changeTantouList();" title="予約日" onkeypress="enterCancel(event||window.event);" style="ime-mode: disabled;width:80px;"/></div>
+				<div class="inlineBox">施術担当者 <select id="scTantouItems" class="mb5"/></div>
+			</th>
+		</tr>
+		</table>
+	</div>
+
+	<a onclick="linkSubmit('doSearch');" class="btn btn_3c centerAuto"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+	<input type="submit" class="btn" id="doSearch" value="検索" style="display:none;" />
+
+
+	<div class="pt10 pb10">
+		<h3>予約変更履歴 &nbsp;<span id="labelreservationDate" te:omittag="true"/></h3>
+	</div>
+
+	<span id="isNotExistresult-1" te:omittag="true">
+		<div class="reservation-change-history pr15 pl15 pb15">
+			<p>変更履歴はありません。</p>
+		</div>
+	</span>
+
+	<span id="isExistresult-1" te:omittag="true">
+		<div class="pl15 pr15">
+			<table width="100%">
+				<tr>
+					<td class="vTop">
+						<a id="doSortDateDescLink" class="dummy" onclick="linkSubmit('doSortDateDesc');">変更日の新しい順</a>
+						<span class="binline">｜</span>
+						<a id="doSortDateAscLink" class="dummy" onclick="linkSubmit('doSortDateAsc');">古い順</a>
+					</td>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+						<span id="isdspPrevFlg-11">
+					<a id="prevPageLinksTop" class="ml30"
+					   href="javascript:void(0);"
+					   onclick="movePage021('02148','doMoveSelfPage',0,true,false,false,0);return false;"
+					   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+					<a id="nextPageLinksTop"
+					   href="javascript:void(0);"
+					   onclick="movePage021('02148','doMoveSelfPage',0,false,true,false,0);return false;"
+					   style="cursor:pointer;text-decoration: none;">
+						次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+					</a>&nbsp;
+						</span>
+						</div>
+						<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</span>
+
+
+	<span id="updHistoryDtoItems" te:omittag="true">
+	<div class="pd15">
+		<div class="reservation-change-history">
+			<ul>
+				<li>
+					<table>
+						<thead>
+							<tr>
+								<th colspan="7">
+									<span id="isNew" te:omittag="true"><span class="category">新規登録</span></span>
+									<span id="isUpdate" te:omittag="true"><span class="category change">変更</span></span>
+									<span id="isDelete" te:omittag="true"><span class="category delete">削除</span></span>
+									<p>変更日時<span class="colon">:</span><span class="fbold"><span id="updDate" te:omittag="true"/></span></p>
+									<p class="ml20">変更者<span class="colon">:</span><span class="fbold"><img id="updUserGenIcon" src="dummy" /><span id="updUserName" te:omittag="true"/></span></p>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th>予約番号</th>
+								<th>業務端末</th>
+								<th>予約日時</th>
+								<th>顧客名</th>
+								<th>施術担当者</th>
+								<th>予約サービス</th>
+								<th>予約コースチケット</th>
+							</tr>
+							<tr>
+								<td>
+									<p><span id="reservationCd" te:omittag="true"/></p>
+								</td>
+								<td>
+									<p><span id="operationTermId" te:omittag="true"/></p>
+								</td>
+								<td>
+									<p><span id="reservationDate" te:omittag="true"/><br /><span id="reservationStartTime" te:omittag="true"/>～<span id="reservationEndTime" te:omittag="true"/></p>
+								</td>
+								<td>
+									<p><span id="kyaName" te:omittag="true"/></p>
+								</td>
+								<td>
+									<p><span id="tantouName" te:omittag="true"/></p>
+								</td>
+								<td>
+									<table class="menu">
+										<span id="serviceMapItems" te:omittag="true">
+										<tr>
+											<td><span id="serviceMapGoods" te:omittag="true"/></td>
+											<td><span id="serviceMapPrice" te:omittag="true"/><span id="isNumericServiceMapPrice" te:omittag="true"><span class="unit">円</span></span></td>
+											<td><span id="serviceMapAmount" te:omittag="true"/><span class="unit">個</span></td>
+										</tr>
+										</span>
+									</table>
+
+								</td>
+								<td>
+									<table class="menu">
+										<span id="courceMapItems" te:omittag="true">
+										<tr>
+											<td><span id="courceMapGoods" te:omittag="true"/></td>
+											<td><span id="courceMapOpe" te:omittag="true"/></td>
+										</tr>
+										</span>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+
+						<span id="isUpdate-1" te:omittag="true">
+						<tfoot>
+							<tr>
+								<th colspan="7">
+									<span><img src="../../../img/hmma021/arrow_bottom_yellow.png" />以下の変更が行われました</span>
+								</th>
+							</tr>
+							<tr>
+								<td></td><!-- 予約番号 -->
+								<td></td><!-- 業務端末 -->
+								<td><!-- 予約日時 -->
+									<span id="isChangeDateTime" te:omittag="true">
+										<p class="type">[変更]</p>
+										<p><span id="reservationDatePre" te:omittag="true"/><br /><span id="reservationStartTimePre" te:omittag="true"/>～<span id="reservationEndTimePre" te:omittag="true"/></p>
+										<p>↓</p>
+										<p><span id="reservationDate-1" te:omittag="true"/><br /><span id="reservationStartTime-1" te:omittag="true"/>～<span id="reservationEndTime-1" te:omittag="true"/></p>
+									</span>
+								</td>
+								<td></td><!-- 顧客名 -->
+								<td><!-- 施術担当者 -->
+									<span id="isChangeTantou" te:omitting="true">
+										<p class="type">[変更]</p>
+										<p><span id="tantouNamePre" te:omittag="true"/></p>
+										<p>↓</p>
+										<p><span id="tantouName" te:omittag="true"/></p>
+
+									</span>
+								</td>
+								<td><!-- 予約サービス -->
+
+									<span id="isDelSrv" te:omittag="true">
+										<p class="type">[削除]</p>
+										<span id="delServiceMapItems" te:omittag="true">
+										<table class="menu">
+											<tr>
+												<td><span id="delServiceMapGoods" te:omittag="true"/></td>
+												<td><span id="delServiceMapPrice" te:omittag="true"/><span id="isNumericDelServiceMapPrice" te:omittag="true"><span class="unit">円</span></span></td>
+												<td><span id="delServiceMapAmount" te:omittag="true"/><span class="unit">個</span></td>
+											</tr>
+										</table>
+										</span>
+									</span>
+
+									<span id="isAddSrv" te:omittag="true">
+										<p class="type">[追加]</p>
+										<span id="addServiceMapItems" te:omittag="true">
+										<table class="menu">
+											<tr>
+												<td><span id="addServiceMapGoods" te:omittag="true"/></td>
+												<td><span id="addServiceMapPrice" te:omittag="true"/><span id="isNumericAddServiceMapPrice-2" te:omittag="true"><span class="unit">円</span></span></td>
+												<td><span id="addServiceMapAmount" te:omittag="true"/><span class="unit">個</span></td>
+											</tr>
+										</table>
+										</span>
+									</span>
+
+									<span id="isUpdSrv" te:omittag="true">
+										<p class="type">[変更]</p>
+										<span id="updServiceMapItems" te:omittag="true">
+										<table class="menu">
+											<tr>
+												<td><span id="updPreServiceMapGoods" te:omittag="true"/></td>
+												<td><span id="updPreServiceMapPrice" te:omittag="true"/><span id="isNumericUpdPreServiceMapPrice" te:omittag="true"><span class="unit">円</span></span></td>
+												<td><span id="updPreServiceMapAmount" te:omittag="true"/><span class="unit">個</span></td>
+											</tr>
+										</table>
+										<p>↓</p>
+										<table class="menu">
+											<tr>
+												<td><span id="updServiceMapGoods" te:omittag="true"/></td>
+												<td><span id="updServiceMapPrice" te:omittag="true"/><span id="isNumericUpdServiceMapPrice" te:omittag="true"><span class="unit">円</span></span></td>
+												<td><span id="updServiceMapAmount" te:omittag="true"/><span class="unit">個</span></td>
+											</tr>
+										</table>
+										</span>
+									</span>
+
+								</td>
+								<td>
+									<span id="isDelCource" te:omittag="true">
+										<p class="type">[削除]</p>
+										<span id="delCourceMapItems" te:omittag="true">
+										<table class="menu">
+											<tr>
+												<td><span id="delCourceMapGoods" te:omittag="true"/></td>
+												<td><span id="delCourceMapOpe" te:omittag="true"/></td>
+											</tr>
+										</table>
+										</span>
+									</span>
+
+									<span id="isAddCource" te:omittag="true">
+										<p class="type">[追加]</p>
+										<span id="addCourceMapItems" te:omittag="true">
+										<table class="menu">
+											<tr>
+												<td><span id="addCourceMapGoods" te:omittag="true"/></td>
+												<td><span id="addCourceMapOpe" te:omittag="true"/></td>
+											</tr>
+										</table>
+										</span>
+									</span>
+								</td>
+							</tr>
+						</tfoot>
+						</span>
+
+					</table>
+				</li>
+			</ul>
+		</div>
+
+	</div>
+	</span>
+
+
+	<span id="isExistresult-2" te:omittag="true">
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+		            	<a id="prevPageLinksBottom"
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage021('02148','doMoveSelfPage',0,true,false,false,0);return false;"
+		            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+
+		            	<span id="isNotnowPageFlg">
+		            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		            			<span id="page" te:omittag="true"/>
+		            		</a>
+		            	</span>
+		            	<span id="isnowPageFlg" class="stay">
+		            		<span id="page" te:omittag="true"/>
+		            	</span>
+		            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+		            	<a id="nextPageLinksBottom"
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage021('02148','doMoveSelfPage',0,false,true,false,0);return false;"
+		            	   style="cursor:pointer;text-decoration: none;">
+		            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</span>
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:
+					<div id="pageLimit02148Items"><input type="hidden" id="pageLimit01300Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+	</span>
+
+
+</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+
+<input type="submit" id="doChangeOffice" style="display:none;"/>
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="submit" id="doSortDateDesc" style="display:none;"/>
+<input type="submit" id="doSortDateAsc" style="display:none;"/>
+
+<input type="hidden" id="ajaxCompanyCd"/>
+<input type="hidden" id="ajaxOfficeCd"/>
+
+<input type="hidden" id="pageLimit02148ItemsSave" />
+<input type="hidden" id="page02148"/>
+<input type="hidden" id="clkPrevFlg02148"/>
+<input type="hidden" id="clkNextFlg02148"/>
+<input type="hidden" id="clkLastFlg02148"/>
+<input type="hidden" id="lastPageNum02148"/>
+<input type="hidden" id="sortType02148"/>
+<input type="hidden" id="labelreservationDate-30"/>
+
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

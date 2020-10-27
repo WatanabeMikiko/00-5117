@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>共有カレンダー</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+</head>
+<body>
+<form id="hmma05206Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る対策 -->
+
+<!-- 前のページパラメータ -->
+<input type="hidden" id="eventStartDate"/>
+<input type="hidden" id="daysCnt"/>
+<!-- 選択中の日付 -->
+<input type="hidden" id="selDate" />
+<!-- 表示中の月日（カレンダー初期表示月） -->
+<input type="hidden" id="selMonth" />
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 基準日検索キー(カレンダーから変更) -->
+<input type="hidden" id="kijyunDate" />
+<input type="hidden" id="today"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<h3>共有カテゴリー</h3>
+<span id="isotherDispFlg">
+	<table border="3">
+		<tr id="categoryrow">
+			<td>カテゴリー名</td>
+			<td>販促ユーザ名</td>
+			<td>表示</td>
+		</tr>
+		<div id="categoryItems">
+			<tr id="categoryrow">
+				<td><span id="schCategoryName"/><input type="hidden" id="schCategoryCd"/><input type="hidden" id="haUserId"/></td>
+				<td><span id="haUserName"/></td>
+				<td><input type="checkbox" id="insertFlg"/><input type="hidden" id="originFlg"/></td>
+			</tr>
+		</div>
+	</table>
+	<input type="submit" id="doUpdate" class="btn" value="更新"/>
+</span>
+<span id="isNototherDispFlg"><br/><h5>他人が公開を許可しているカテゴリーがありません。</h5><br/></span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a class="backSamePage" onclick="linkSubmit('doHmma05200');">カレンダーに戻る</a>
+</div>
+
+<input type="submit" id="doHmma05200" style="display:none;" value="スケジュールに戻る"/>
+
+</form>
+</body>
+</html>

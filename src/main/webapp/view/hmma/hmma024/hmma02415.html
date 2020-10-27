@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－作業時間</title>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!-- パワナレ共通css -->
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" src="../../../js/hmma/common/over.js"></script>
+
+<script type="text/javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" src="../../../js/hmma/blankWindow.js"></script>
+</head>
+<body id="blankWindow">
+<form id="hmma02415Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<div><span id="messages"></span></div>
+
+	<h2 style="margin-bottom:0;"><img src="../../../img/hmma/icon/item3.png" /><span id="goodsName" te:omittag="true"/></h2>
+	<div class="tableBack pt10 pb10 pl15">
+		<p>
+		商品の作業時間を設定しない場合は商品グループ作業時間が適応されます。<br />
+		<table>
+			<tr>
+				<td>この商品の商品グループ</td>
+				<td>: <img src="../../../img/hmma/icon/item2.png" /><span id="groupName" te:omittag="true"/></td>
+			</tr>
+			<tr>
+				<td>商品グループ作業時間</td>
+				<td>: <img src="../../../img/hmma/icon/clock.png" /><span class="bold"><span id="groupWorkingHours" te:omittag="true"/></span></td>
+			</tr>
+		</table>
+		</p>
+	</div>
+	<div class="tableBack">
+	<table id="goodsTbl" width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap">
+				<p>店舗名</p>
+			</td>
+			<td class="end nowrap">
+				<p>作業時間</p>
+			</td>
+			<td class="end nowrap">
+                <p>最終予約可能時間</p>
+            </td>
+		</tr>
+		<tbody id="goodsDetailsItems">
+
+		<tr id="goodsDetailsrow" class="dummy" style="dummy">
+			<td>
+				<img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp"/>
+			</td>
+			<td class="pr10">
+				<p><span id="workingHours" te:omittag="true"/></p>
+			</td>
+			<td class="pr10">
+                <p><span id="gddLastReservationTime" te:omittag="true"/></p>
+            </td>
+		</tr>
+
+		</tbody>
+	</table>
+	</div>
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+	</div>
+
+</form>
+</body></html>

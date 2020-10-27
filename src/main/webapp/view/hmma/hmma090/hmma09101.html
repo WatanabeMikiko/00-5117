@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja"
+	lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > バーコード設定</title>
+<style type="text/css">
+<!--
+#mainContainer {
+	margin-bottom: 0px;
+}
+-->
+</style>
+<script type="text/javascript" language="javascript">
+$(function() {
+	// 一括ボタンクリックイベント
+	$("#ikkatuButton").click(function() {
+		var allCheckChk = $("#allCheckChk:checked").length;
+		if (allCheckChk > 0) {
+			$("input[type='checkbox'][id$=psmBarCodeReserve]").attr('checked',true);
+			$("input[type='checkbox'][id$=psmBarCodeAccount]").attr('checked',true);
+			$("input[type='checkbox'][id$=psmBarCodeStock]").attr('checked',true);
+		} else {
+			var reserveCheckChk = $("#reserveCheckChk:checked").length;
+			var accountCheckChk = $("#accountCheckChk:checked").length;
+			var stockTackCheckChk = $("#stockTackCheckChk:checked").length;
+			if (reserveCheckChk > 0) {
+				$("input[type='checkbox'][id$=psmBarCodeReserve]").attr('checked',true);
+			} else {
+				$("input[type='checkbox'][id$=psmBarCodeReserve]").attr('checked',false);
+			}
+			if (accountCheckChk > 0) {
+				$("input[type='checkbox'][id$=psmBarCodeAccount]").attr('checked',true);
+			} else {
+				$("input[type='checkbox'][id$=psmBarCodeAccount]").attr('checked',false);
+			}
+			if (stockTackCheckChk > 0) {
+				$("input[type='checkbox'][id$=psmBarCodeStock]").attr('checked',true);
+			} else {
+				$("input[type='checkbox'][id$=psmBarCodeStock]").attr('checked',false);
+			}
+		}
+	});
+});
+
+-->
+</script>
+
+</head>
+<body>
+	<form id="hmma090B1Form" onsubmit="return doubleSubmitChk()" action="">
+		<div id="subMenu">
+			<div id="subMenuRight" class="subMenuLinks">
+				<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			</div><!-- subMenuRight -->
+		</div><!-- subMenu -->
+
+		<h2>
+			<img src="../../../img/hmma/icon/group.png" alt="" /><span
+				class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1"
+				te:omittag="true" /> <input type="hidden"
+				id="syozokuTenpoGroupName" />
+		</h2>
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames" />
+			</div>
+		</div>
+
+		<div class="tableBack pt10 pb10 pl15 pr15">
+			<p>各店舗で使用するバーコードの設定について、「使用する」・「使用しない」を設定します。</p>
+			<p>・予約にチェックを付けた場合はPOSの予約管理画面で会員バーコードを使用した予約が可能です。</p>
+			<p>・会計にチェックを付けた場合はPOSの会計画面で商品のバーコードを使用した入力が可能です。</p>
+			<p>・在庫にチェックを付けた場合はPOSの在庫管理画面で商品のバーコードを使用した入力が可能です。</p>
+		</div>
+
+		<h3>バーコード設定：一括変更</h3>
+		<div class="tableBackBottom pt10 pb10 pl15 pr15">
+			&nbsp;&nbsp;<input type="checkbox" id="allCheckChk" /><label
+				for="allCheckChk">全て</label>&nbsp;&nbsp;／ &nbsp;&nbsp;<input
+				type="checkbox" id="reserveCheckChk" /><label for="reserveCheckChk">予約</label>
+			&nbsp;&nbsp;<input type="checkbox" id="accountCheckChk" /><label
+				for="accountCheckChk">会計</label> &nbsp;&nbsp;<input type="checkbox"
+				id="stockTackCheckChk" /><label for="stockTackCheckChk">在庫</label>
+			<a class="btn btn_6c centerAuto" id="ikkatuButton">一括変更する</a>
+		</div>
+
+		<h3 class="mb0">個別変更</h3>
+		<div class="tableBackBottom">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap" colspan="2">
+						<p>店舗名</p></td>
+					<td class="nowrap" colspan="4">
+						<p>バーコード設定</p></td>
+				</tr>
+				<tbody id="posSystemManageItems">
+					<tr id="posSystemManageRow" class="dummy">
+						<td class="nowrap" width="10">
+							<p>
+								<span id="ofName" te:omittag="true" />
+							</p> <input type="hidden" id="officeCd" /></td>
+						<td class="nowrap">
+							<p>&nbsp;&nbsp;&nbsp;</p></td>
+						<td><label><input name="barCodeKbn" type="checkbox"
+								id="psmBarCodeReserve" />予約</label> &nbsp;&nbsp;<label><input
+								name="barCodeKbn" type="checkbox" id="psmBarCodeAccount" />会計</label>
+							&nbsp;&nbsp;<label><input name="barCodeKbn"
+								type="checkbox" id="psmBarCodeStock" />在庫</label></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="tableBack pt10 pb10">
+			<a onclick="linkSubmit('doSetPsmReceiptChangeKbn');"
+				class="btn btn_4c centerAuto">設定する</a> <input type="submit"
+				id="doSetPsmReceiptChangeKbn" style="display: none;"
+				onclick="return settingConfirm();" />
+		</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a> <input
+				type="submit" id="doHmma09000" style="display: none;" />
+		</div>
+	</form>
+</body>
+
+</html>

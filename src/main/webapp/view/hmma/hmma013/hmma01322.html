@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－回答フォーム(PCリンク用)</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma013/hm013.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body id="hmma01322Body" bgcolor="white">
+<form id="hmma01322Form" onSubmit="return doubleSubmitChk()">
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+
+
+<font id="textfont" color="black">
+<table id="tablestyle" width="100%" bgcolor="white" border="1" cellspacing="0" bordercolor="black" rules="none">
+<tr id="ansKeyDisp1" style="display:inline;">
+	<td colspan="2">
+		<b>
+		<span id="enqName" te:omittag="true"/><br/>
+		<span id="isNotEnqNoTerm-1" te:omittag="true">
+		【公開期限】<!--<span id="enqOpenDatetime" te:omittag="true"/>　～-->　
+			<span id="enqCloseDatetime" te:omittag="true"/>
+		</span>
+		</b>
+		<hr/>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="2" align="center">
+		<div id="messageDisp" style="dummy">
+    		<br/>
+    		<span id="allMessages" class="stames"></span>
+    		<br/>
+		</div>
+	</td>
+</tr>
+
+<!-- 入力項目。完了後は非表示 -->
+<span id="isNotalreadyReplyFlg-1" te:omittag="true">
+<tr id="isNotinvalidEnqflg"><!-- アンケート無効の場合の表示制御 -->
+	<td colspan="2">
+	<table width="100%">
+	<tr id="ansKeyDisp2" style="display:inline;">
+		<td colspan="2">
+			<!--回答キーを入力し適用ボタンを押下して下さい。<br/>
+			※回答キーを入力しなくてもアンケートに回答することは可能です。<br/>-->
+			回答キー<input type="text" class="ipt" id="secRepKey" title="回答キー" size="15" readonly="true" onkeypress="enterCancel(event||window.event);"/><input type="submit" id="doRepKey" value="適用" class="btn" disabled="dummy"/><br/>
+			※回答キーを適用することにより、基本項目の入力を自動で行う事が出来ます。<br/>
+			&nbsp;&nbsp;必要が無ければ、回答キーを適用しなくてもアンケートに回答する事が可能です。
+			<span id="secRepKeyMessage" class="valimes"/>
+			<hr/>
+		</td>
+	</tr>
+
+	<tr>
+		<td colspan="2"><b>■回答項目</b></td>
+	</tr>
+	<tr>
+	<td colspan="2">
+	<table width="100%">
+		<input type="hidden" id="enqqItemsSave" />
+		<!-- 繰り返し -->
+		<tbody id="enqqItems">
+		<tr id="enqqrow" class="dummy">
+			<td width="100%">
+				<span id="enqqText" te:omittag="true" te:escape="false"/>
+				<span id="isEnqqRequiredFlg" te:omittag="true">（必須入力）</span>
+				<span id="isMultiAnsq-1" te:omittag="true">（複数選択可）</span>
+				<br/>
+				<!-- 択一回答設問の場合　→ラジオボタン繰り返し -->
+				<span id="isOneAnsq" te:omittag="true">
+					<span id="enqOneAnsResult" te:layout="pageDirection">
+		　　		<input type="radio" name="enqOneAnsResult" value="dummy"/>
+					</span>
+				</span>
+				<!-- フリー回答設問の場合　→テキストエリア -->
+				<span id="isFreeq" te:omittag="true">
+					<textarea id="freeqAns" title="フリー回答欄" rows="3" cols="75"></textarea><br/>
+					&nbsp;(2000文字以内)<br/>
+				</span>
+				<!-- 複数選択回答設問の場合　→チェックボックス繰り返し -->
+				<span id="isMultiAnsq-2" te:omittag="true">
+					<div id="enqOneAnsItems">
+						<input type="checkbox" id="selFlg" onkeypress="enterCancel(event||window.event);"/>
+						<input type="hidden" id="chkDumHide"/>
+						<span id="aitemText" te:escape="false"/><br/>
+					</div>
+					<br/>
+				</span>
+				<br/>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	</td>
+	</tr>
+	<tr id="isBaseItemflg-1">
+		<td colspan="2"><b>■基本項目</b></td>
+	</tr>
+	<tr id="isnameflg">
+		<td width="180"><span id="nameLabel"/></td>
+		<td>
+			<input type="text" class="ipt" id="repName" title="お名前" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(全角文字　50文字以内)
+			<span id="repNameMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isnameflg-2">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isnickflg">
+		<td width="180"><span id="nickLabel"/></td>
+		<td>
+			<input type="text" class="ipt" id="repNick" title="ニックネーム" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(全角文字　50文字以内)
+			<span id="repNickMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isnickflg-2">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="istelflg">
+		<td width="180"><span id="telLabel"/></td>
+		<td>
+			<input type="text" class="ipt" id="repTel1" title="電話番号" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(半角数字　各30文字以内)
+			<span id="repTel1Message" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="istelflg-2">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isgeneflg">
+		<td width="180"><span id="geneLabel"/></td>
+		<td>
+			<select id="kyaNendai"/>
+			<span id="kyaNendaiMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isgeneflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="issexflg">
+		<td width="180"><span id="sexLabel"/></td>
+		<td>
+			<select id="kyaSex"/>
+			<span id="kyaSexMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="issexflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isjobflg">
+		<td width="180"><span id="jobLabel"/></td>
+		<td>
+			<select id="kyaSyokugyoCd" onkeypress="enterCancel(event||window.event);"/>
+			<span id="kyaSyokugyoCdMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isjobflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="ismaddflg">
+		<td width="180"><span id="maddLabel"/></td>
+		<td>
+			<input type="text" class="ipt" id="repMail" title="メールアドレス" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(半角英数字　100文字以内)
+			<span id="repMailMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="ismaddflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isaddcdflg">
+		<td width="180"><span id="addcdLabel"/></td>
+		<td>
+			<select id="kyaAddCd"/>
+			<span id="kyaAddCdMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isaddcdflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isaddflg">
+		<td width="180"><span id="addLabel"/></td>
+		<td>
+			<input type="text" class="ipt" id="repAddress" title="ご住所" size="70" onkeypress="enterCancel(event||window.event);"/>
+			<span id="repAddressMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isaddflg-1">
+  	<td colspan="2">&nbsp;(全角文字　100文字以内)</td>
+  </tr>
+  <tr id="isaddflg-2">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isincomeflg">
+		<td width="180"><span id="incomeLabel"/></td>
+		<td>
+			<select id="incomeCd"/>
+			<span id="incomeCdMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isincomeflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isfamilyflg">
+		<td width="180"><span id="familyLabel"/></td>
+		<td>
+			<select id="familyCd"/>
+			<span id="familyCdMessage" class="valimes"/>
+		</td>
+	</tr>
+  <tr id="isfamilyflg-1">
+  	<td colspan="2">&nbsp;</td>
+  </tr>
+	<tr id="isBaseItemflg-2">
+		<td colspan="2">&nbsp;</td>
+	</tr>
+	<tr>
+		<td colspan="2" align="center">
+			<input type="submit" id="doReplyRegist" value="dummy" class="btn" disabled="dummy" onclick="return replyConfirm();"/>
+		</td>
+	</tr>
+	</table>
+	</td>
+</tr>
+
+</span><!-- アンケート無効の場合の表示制御 -->
+</table>
+
+<span id="isalreadyReplyFlg-1" te:omittag="true">
+<center>
+<br/>
+<br/>
+<br/>
+<br/>
+ブラウザを閉じて終了してください。
+</center>
+</span>
+
+</font>
+
+<input type="hidden" id="companyCd"/>
+<input type="hidden" id="enqNo"/>
+
+<input type="hidden" id="baseItemflg-1"/>
+<input type="hidden" id="nameflg-1"/>
+<input type="hidden" id="nickflg-1"/>
+<input type="hidden" id="telflg-1"/>
+<input type="hidden" id="geneflg-1"/>
+<input type="hidden" id="sexflg-1"/>
+<input type="hidden" id="jobflg-1"/>
+<input type="hidden" id="maddflg-1"/>
+<input type="hidden" id="addcdflg-1"/>
+<input type="hidden" id="addflg-1"/>
+<input type="hidden" id="incomeflg-1"/>
+<input type="hidden" id="familyflg-1"/>
+<input type="hidden" id="invalidEnqflg-1"/>
+<input type="hidden" id="couponFlg-1"/>
+
+<input type="hidden" id="bgColor-1"/>
+<input type="hidden" id="fontColor-1"/>
+<input type="hidden" id="bdColor-1"/>
+<input type="hidden" id="bdColor-1"/>
+<input type="hidden" id="mblinkflg-1"/>
+<input type="hidden" id="refKbn-1"/>
+<input type="hidden" id="alreadyReplyFlg"/>
+
+
+</form>
+</body></html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+	<include path="s2jdbc.dicon"/>
+
+	<!-- 顧客年代設定バッチ  -->
+	<component name="hmma01795" class="jp.co.groony.hm.batch.statical.hmma.hmma017.Hmma01795STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="txMakeIndex">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客テーブルDAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客共通ロジック -->
+	<component name="KokyakuLogic" class="jp.co.groony.hm.logic.KokyakuLogic"/>
+
+	<!-- これ以下顧客共通ロジック内のDAO -->
+
+	<!-- 販促ユーザDAO -->
+	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗グループマッピングDAO -->
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 年代マスタDAO -->
+	<component name="GenerationDao" class="jp.co.groony.hm.dao.GenerationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

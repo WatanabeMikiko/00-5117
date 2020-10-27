@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>パワーナレッジ ログイン画面│Power Knowledge</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma000/hmma000.css?t=1234"/>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma000/hmma00000.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+<!-- 2重サブミット防止制御 -->
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		<!--alert("処理中です。しばらくお待ちください。");-->
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body onLoad="document.getElementById('loginId').focus()" onSubmit="return doubleSubmitChk()">
+<!--
+<div style="border:3px solid #D73232;"><div style="color:#fff;background:#D73232;padding:5px;"><b>システムメンテナンスのお知らせ</b></div><div style="padding:20px;">2013年8月13日にシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。お客様にはご不便をお掛けしますが、予めご了承ください。<br /><br />メンテナンス日時：<b>2013年8月13日（火）03:00～07:00</b><br />※本サービスのご利用停止については、上記時間帯の中で最大10分間となります。</div></div>
+-->
+<div id="login">
+
+	<form id="hmma00000Form">
+		<input type="hidden" id="errorFlg" />
+
+		<div class="loginLogo">
+			<img src="../../../img/hmma000/header_logo.png" alt="パワーナレッジ" />
+		</div>
+
+		<div class="hm000BgBlack">
+			<div class="hm000BgBlackContents clearfix">
+
+				<div class="hm000LeftBox">
+					<img src="../../../img/hmma000/logo_l.png" style="margin-bottom:40px; "/>
+
+					<!-- News Start -->
+					<div class="hm000News" style="display:none;">
+						<ul>
+							<li>
+								<h4>よく使う商品</h4>
+								<p>よく使う商品を登録でき、並び替えもドラッグ＆ドロップで可能です。</p>
+							</li>
+							<li>
+								<h4>商品グループを無制限に</h4>
+								<p>表示される商品グループを5個から無制限に変更しました。</p>
+							</li>
+							<li>
+								<h4>予約編集を使いやすく</h4>
+								<p>商品単位での予約を可能にし、インターフェースも改善しました。</p>
+							</li>
+						</ul>
+						<a id="newsList" href="hmma00020.html" onclick="dummy" class="hm000BtnNewsList"><p>すべての新機能</p></a>
+					</div>
+					<!-- News End -->
+
+					<!-- Maintenance Start -->
+					<div class="hm000Maintenance" style="background: rgba(0,0,0,0.8);padding: 20px;border-radius: 8px;border: 1px solid #575757; display:none;">
+						<h3>サポートデスク時短営業に関するお知らせ</h3>
+						<p class="f10 mb6">
+						お客様各位<br/>
+						日頃は弊社パワーナレッジをご利用いただき、誠にありがとうございます。<br/>
+						誠に勝手ではございますが、社内研修に伴いサポートデスクの営業時間を短縮させて頂きます。<br/>
+						お客様にはご不便をおかけいたしますが、何卒ご理解いただきますようお願い申し上げます。<br/>
+						</p>
+						<div class="hm000WarningContainer mb6">
+							<table width="100%">
+								<tbody>
+									<tr>
+										<th class="nowrap">
+											<p><img src="../../../img/hmma/icon/clock.png" />サポートデスク営業時間</p>
+										</th>
+										<td>
+											<p>2020年7月31日 金曜日 AM10:00～PM4:00</p>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<!-- Maintenance End -->
+
+				</div>
+
+				<div class="hm000RightBox">
+					<img src="../../../img/hmma000/txt_login.png" style="margin-bottom:23px; "/>
+					<span id="allMessages" class="warning mb10" style="width:218px; margin-left:0;"></span>
+					<!-- ログイン -->
+					<table>
+						<tr>
+							<td colspan="2">
+								<p class="line-height:20px;">ログインID</p>
+								<input type="text" class="inputText inputTextBlack f14 arial" style="width:212px; margin:2px 4px 10px 0; line-height:14px; padding-top:6px; padding-bottom:7px; ime-mode:disabled;" id="loginId" onkeypress="enterCancel(event||window.event,'doLogin');" title="ログインID"/>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<p class="line-height:20px;">パスワード</p>
+								<input type="password" class="inputText inputTextBlack f14 arial" style="width:212px; margin:2px 4px 2px 0; line-height:14px; padding-top:6px; padding-bottom:7px; ime-mode:disabled;" id="password" onkeypress="enterCancel(event||window.event,'doLogin');" title="パスワード"/>
+							</td>
+						</tr>
+
+						<tr>
+							<td>
+								<label><input type="checkbox" id="saveLoginStatFlg" onkeypress="enterCancel(event||window.event);"/>&nbsp;<span class="f10">ログイン状態を保持</span></label>
+							</td>
+							<td class="centerAlign pt10" width="110">
+								<input type="submit" id="doLogin" style="display:none;"/><a class="btnLogin" onclick="linkSubmit('doLogin');">ログイン</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+
+
+		<span id="stackTrace2" te:escape="false"></span>
+
+		<input type="hidden" id="companyCd" />
+		<input type="hidden" id="loginMissCnt"/>
+		<input type="hidden" id="companyKey" />
+	</form>
+
+
+	<div class="borderBottomShadowLight pt10 pb10 pl15 pr15">
+		<table>
+			<tbody>
+				<tr>
+					<th class="f10 vTop">
+						<span class="bold">推奨ブラウザ:</span>
+					</th>
+					<td class="f10">
+						<p>
+						 Google Chrome, Internet Explorer 8～, Firefoxなどのモダンブラウザを推奨します。<br /> ( Internet Explorer 7以下をご利用の場合、正しく表示されない可能性がございます。)
+						</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBackTop pt10 pb10 tright ">
+		<div class="supportdesk">
+			<div class="supportdesk_l">
+				<p>パワーナレッジ サポートデスク</p>
+				<strong>0120-892-808</strong>
+			</div>
+			<div class="supportdesk_r">
+			<small>受付時間 10:00～19:00</small>
+			<em><a href="http://support.power-k.jp/power/" target="_blank">http://support.power-k.jp/power/</a></em>
+			</div>
+		</div>
+		<div class="version"><p><em>Version: <span id="bVersion" te:omittag="true"/></em> - Produce by <a href="http://www.groony.co.jp" target="_blank">Groony Co.,Ltd.</a></p></div>
+	</div>
+
+<!--  Message
+	<div class="MessageContainer">
+		<div class="MessageBox">
+			<p><a href="https://www.power-k.jp/lp/installment_support/" target="_blank">【重要】エステ・美容クリニック様の割賦制度導入に関する特別なご案内</a></p>
+		</div>
+	</div>
+ -->
+</div>
+</body>
+</html>

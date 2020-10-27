@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガ読者登録完了（PC画面）</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/user.css"/>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body>
+<p style="width:100%; text-align:center; font-weight:bold; font-size:16px; margin-bottom:20px; margin-top:50px;">メルマガ登録が完了いたしました。</p>
+
+<table class="normalTable" align="center">
+	<span id="isExistMsg" te:omittag="true">
+	<tr>
+		<td colspan="2">
+			<span id="messages"/>
+		</td>
+	</tr>
+	</span>
+	<span id="isNotExistMsg" te:omittag="true">
+	<tr>
+		<th>
+			登録メールアドレス：
+		</th>
+		<td>
+			<span id="kyaMailAddress" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<th>
+			メールマガジン名：
+		</th>
+		<td>
+			<span id="mgName" te:omittag="true"/>
+		</td>
+	</tr>
+	<!--
+	<tr>
+		<th>
+			メルマガサイトURL(PC)：
+		</th>
+		<td>
+		<span id="mgPcwebUrl" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<th>
+			メルマガサイトURL(モバイル)：
+		</th>
+		<td>
+		<span id="mgMbwebUrl" te:omittag="true"/>
+		</td>
+	</tr>
+	-->
+	</span>
+</table>
+
+<input type="hidden" id="companyCd" />
+<input type="hidden" id="mkkRandomKey" />
+
+
+</body>
+</html>

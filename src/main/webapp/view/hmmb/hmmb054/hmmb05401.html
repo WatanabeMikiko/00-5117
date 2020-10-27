@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>日報内容</title>
+</head>
+<body>
+<form id="hmmb05401Form">
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 画面遷移用パラメータ -->
+<input type="hidden" id="datePara"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="reportCd"/>
+
+<a href="dummy" id="goNewDiary">日報タスク新規作成</a><br/><br/>
+出勤時間：<span id="drAttendanceTime"/><br/>
+退勤時間：<span id="drGoHomeTime"/><br/>
+
+<span id="isdispMess"><br/>日報タスク一覧<br/><br/></span>
+<div id="drtItems">
+	<input type="hidden" id="drtIndex"/>
+	<input type="hidden" id="reportTaskCd"/>
+	時間：<span id="drtTaskTimeStrHour"/>時間<span id="drtTaskTimeStrMinute"/>分<br/>
+	行動区分：<span id="drtActionName"/><br/>
+	会った人：<span id="drtMeetingKokyakuStr"/><br/>
+	内容：<a href="dummy" id="drtLink"><span id="drtTextLimitcut"/></a><br/>
+	<input type="submit" id="doDelDrt" value="消去"/><br/><br/>
+</div>
+
+報告内容<br/>
+<textarea id="drText"></textarea><br/><br/>
+
+<span id="isResponseTextFlg">
+	返信内容<br/>
+	<textarea id="drResponse" disabled="true"></textarea><br/><br/>
+</span>
+
+<input type="submit" id="doUpdate" value="更新"/><br/><br/>
+<a href="dummy" id="goHmmb05400">日報Topに戻る</a><br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

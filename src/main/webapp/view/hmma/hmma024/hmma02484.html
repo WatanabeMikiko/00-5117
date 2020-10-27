@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－新商品金額登録</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02484.js"></script>
+</head>
+<body>
+<form id="hmma02484Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu" style="height: 3px;"/>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pt10 pl15 pr15">
+		<div class="pl10 mt5 mb10">
+		適用日時はあらかじめ当社(POWER KNOWLEDGE)と調整された日時で適用致します。
+		</div>
+		<h4>通常検索</h4>
+		<div class="pl10 mb5">
+			<table>
+				<tr>
+					<th style="width:auto; padding-top:4px;">
+						<div class="inlineBox">商品名 <input type="text" class="inputText" id="schGoodsName02484" title="商品名" style="ime-mode: active; width:160px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<div class="inlineBox">商品グループ <select id="schGoodsGroup02484"/></div>
+						<div class="inlineBox">店舗名 <select id="schOfficeCd02484"/></div>
+					</th>
+					<td>
+						<a onclick="if(saveAlert())linkSubmit('doSerch');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+						<input type="submit" id="doSerch" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<!-- =======================一覧======================= -->
+	<div class="tableBack">
+		<div class="subNavigation">
+			<ul>
+				<li>
+					<a id="salesKbnTabAll" class="dummy" onclick="if(saveAlert())selectSalesKbnTabFunction('salesKbnTabAll');" style="width:105px;"><p class="icoItem">すべて</p></a>
+				</li>
+				<li>
+					<a id="salesKbnTabTech" class="dummy" onclick="if(saveAlert())selectSalesKbnTabFunction('salesKbnTabTech');" style="width:105px;"><p class="icoItemTeq">技術</p></a>
+				</li>
+				<li>
+					<a id="salesKbnTabSell" class="dummy" onclick="if(saveAlert())selectSalesKbnTabFunction('salesKbnTabSell');" style="width:105px;"><p class="icoItemGoods">店販</p></a>
+				</li>
+				<li>
+					<a id="salesKbnCourseTickets" class="dummy" onclick="if(saveAlert())selectSalesKbnTabFunction('salesKbnCourseTickets');" style="width:105px;"><p class="icoItemTeq">コースチケット</p></a>
+				</li>
+			</ul>
+		</div>
+
+		<input type="hidden" id="selectSalesKbnTab02484" />
+
+		<!-- Table -->
+		<div class="tableBackBottom pl15 pr15 pt10 pb5">
+			<table width="100%">
+				<tr>
+					<td class="vTop" width="102">
+						<img src="../../../img/hmma/icon/print.gif" /><a onclick="if(saveAlert())linkSubmit('doPdfPrint');">PDF印刷</a>
+						<input type="submit" id="doPdfPrint" style="display:none;"/>
+					</td>
+					<td class="hackDelete vTop" width="100">
+					</td>
+					<td align="right">
+					</td>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="if(saveAlert())movePage024('02484','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="if(saveAlert())movePage024('02484','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBack">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="sort" onclick="if(saveAlert())linkSubmit('doSalesKbnNameSort');" width="50">
+						<div class="maillist_title_cell">
+							<a id="doSalesKbnNameSortLink" title="商品区分">
+								<p>商品区分</p>
+							</a>
+							<input type="submit" id="doSalesKbnNameSort" style="display:none;"/>
+							<div id="salesKbnNameSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="salesKbnNameSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap" width="250">
+						<p>商品名</p>
+					</td>
+					<td class="nowrap" width="100">
+						<p>商品グループ</p>
+					</td>
+					<td class="nowrap" width="100">
+						<p>店舗名</p>
+					</td>
+					<td class="nowrap" width="50">
+						<p>旧商品金額</p>
+					</td>
+					<td class="nowrap" width="50">
+						<p>新商品金額</p>
+					</td>
+					<td class="nowrap" width="50">
+						<p>旧課税種別</p>
+					</td>
+					<td class="nowrap" width="50">
+						<p>新課税種別</p>
+					</td>
+					<td class="nowrap" width="50">
+						<p>旧商品原価</p>
+					</td>
+					<td class="nowrap" width="50">
+						<p>新商品原価</p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="goodsGoodsPriceNewItems">
+					<tr id="goodsGoodsPriceNewRow" class="dummy">
+						<td height="36">
+							<p><span id="salesKbnName" te:omittag="true"/></p>
+						</td>
+						<td>
+							<p id="goodsSalesKbnIcon" class="dummy"><span id="goodsName" te:omittag="true"/></p>
+						</td>
+						<td>
+							<p class="icoItemGroup"><span id="goodsGroupName" te:omittag="true"/></p>
+						</td>
+						<td>
+							<p class="icoShopGroup2"><span id="officeName" te:omittag="true"/></p>
+						</td>
+						<span id="isGoodsDetailsTableFlag-1" te:omittag="true">
+							<td class="cellRight">
+								<p><span id="goodsPriceOld" te:omittag="true"/><span class="mTani">円</span></p>
+							</td>
+							<td class="cellRight">
+								<span id="isNotGoodsCourseTickets" te:omittag="true">
+									<p><input type="text" id="goodsPriceNew" class="inputText inputTextNumber" title="新商品金額" onchange="setMoveAlertFlg();" style="width: 90px;"/><span class="mTani">円</span></p>
+								</span>
+								<span id="isGoodsCourseTickets" te:omittag="true">
+									<p><span id="goodsPriceNew"/><span class="mTani">円</span></p>
+								</span>
+								<span id="goodsPriceNewMessage" class="valimes"/>
+							</td>
+						</span>
+						<span id="isNotGoodsDetailsTableFlag-2" te:omittag="true">
+							<td>
+							</td>
+							<td>
+							</td>
+						</span>
+						<span id="isGoodsTableFlag-1" te:omittag="true">
+							<td>
+								<p><span id="goodsTaxCdOldDispName" te:omittag="true"/></p>
+							</td>
+							<td>
+								<select id="goodsTaxCdNew" onchange="setMoveAlertFlg();"/>
+							</td>
+						</span>
+						<span id="isNotGoodsTableFlag-2" te:omittag="true">
+							<td>
+							</td>
+							<td>
+							</td>
+						</span>
+						<span id="isGoodsDetailsTableFlag-3" te:omittag="true">
+							<td class="cellRight">
+								<p><span id="goodsCostOld" te:omittag="true"/><span class="mTani">円</span></p>
+							</td>
+							<td class="cellRight">
+								<p><input type="text" id="goodsCostNew" class="inputText inputTextNumber" title="新商品原価" onchange="setMoveAlertFlg();" style="width: 90px;"/><span class="mTani">円</span></p>
+								<span id="goodsCostNewMessage" class="valimes"/>
+							</td>
+						</span>
+						<span id="isNotGoodsDetailsTableFlag-4" te:omittag="true">
+							<td>
+							</td>
+							<td>
+							</td>
+						</span>
+					</tr>
+					<div id="processDetailsMoneyDivisionNewItems" >
+					<tr id="processDetailsMoneyDivisionNewRow" class="dummy">
+						<td height="36">
+						</td>
+						<td>
+							<p style="margin-left:40px!important"><span id="pdDispOrder" te:omittag="true"/>.<span id="processName" te:omittag="true"/></p>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+						<td class="cellRight">
+							<span id="isNullMoneyDivisionOld" te:omittag="true">
+								<span id="moneyDivisionOld"/>
+							</span>
+							<span id="isNotNullMoneyDivisionOld" te:omittag="true">
+								<span id="isMoneyDivisionKbnPrice-1" te:omittag="true">
+									<p><span id="moneyDivisionOld"/><span class="mTani">円</span></p>
+								</span>
+								<span id="isNotMoneyDivisionKbnPrice-1" te:omittag="true">
+									<p><span id="moneyDivisionOld"/><span class="mTani">％</span></p>
+								</span>
+							</span>
+						</td>
+						<td class="cellRight">
+							<span id="isMoneyDivisionKbnPrice-2" te:omittag="true">
+								<p><input type="text" id="moneyDivisionNew" class="inputText inputTextNumber" title="新金額分配率" onchange="dummy" style="width: 90px;"/><span class="mTani">円</span></p>
+								<span id="moneyDivisionNewMessage" class="valimes"/>
+							</span>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+					</tr>
+					</div>
+					<div id="courseTicketsAvailablePriceNewItems" >
+					<tr id="courseTicketsAvailablePriceNewRow" class="dummy">
+						<td height="36">
+						</td>
+						<td>
+							<p style="margin-left:40px!important"><span id="roundNo" te:omittag="true"/>.<span id="ctdName" te:omittag="true"/></p>
+						</td>
+						<td>
+						</td>
+						<td>
+							<p class="numberM tright"><span id="workingMinsDsp" te:omittag="true"/><span class="mTani">分</span></p>
+						</td>
+						<td class="cellRight">
+							<p><span id="availablePriceOld"/><span class="mTani">円</span></p>
+						</td>
+						<td class="cellRight">
+							<p><input type="text" id="availablePriceNew" class="inputText inputTextNumber" onchange="dummy" title="新利用額" style="width: 90px;"/><span class="mTani">円</span></p>
+							<span id="availablePriceNewMessage" class="valimes"/>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+						<td>
+						</td>
+					</tr>
+					</div>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="tableBack pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev"><a onclick="if(saveAlert())movePage024('02484','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="if(saveAlert())movePage024('02484','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit02484Items"><input type="hidden" id="pageLimit02484Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBackTop pt10 pb10 pl15 pr15">
+			<span id="isNotApplyNewPriceFlag" te:omittag="true">
+				<a class="btn btn_4c centerAuto" onclick="linkSubmit('doSave');">保存</a>
+				<input type="submit" id="doSave" onclick="return saveConfirm();" style="display:none;"/>
+			</span>
+		</div>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<!-- save data 02484 -->
+<input type="hidden" id="schGoodsGroupItemsSave" />
+<input type="hidden" id="schTenpoGroupSave"/>
+<input type="hidden" id="goodsGoodsPriceNewItemsSave" />
+
+<input type="hidden" id="moveAlertFlg" />
+
+<input type="hidden" id="pageNum02484"/>
+<input type="hidden" id="pageLimit02484ItemsSave" />
+<input type="hidden" id="page02484"/>
+<input type="hidden" id="clkPrevFlg02484"/>
+<input type="hidden" id="clkNextFlg02484"/>
+<input type="hidden" id="clkLastFlg02484"/>
+<input type="hidden" id="lastPageNum02484"/>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+</form>
+
+<script type="text/javascript">
+<!--
+	window.onload = function() {
+		printEnqPDF();
+	}
+-->
+</script>
+
+</body></html>

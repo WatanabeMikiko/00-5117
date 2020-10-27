@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ECサイトポータル－購入商品詳細</title>
+
+<!-- パワナレ共通css -->
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<!-- パワナレ共通js -->
+<script src="../../../js/hmma/common/over.js" type="text/javascript"></script>
+<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+
+<body id="blankWindow">
+<form id="hmma02410Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<table class="normalTable">
+    	<tr>
+    		<th>
+    			<p>メールアドレス</p>
+    		</th>
+    		<td>
+    			<p><span id="ecstKyaMailAddress" te:omittag="true"/></p>
+     		</td>
+    	</tr>
+    	<tr>
+    		<th>
+    			<p>氏名</p>
+    		</th>
+    		<td>
+    			<p><span id="ecstKyaNameSei" te:omittag="true"/>&nbsp;<span id="ecstKyaNameMei" te:omittag="true"/></p>
+     		</td>
+    	</tr>
+    	<tr>
+    		<th>
+    			<p>フリガナ</p>
+    		</th>
+    		<td>
+    			<p><span id="ecstKyaFurigana" te:omittag="true"/></p>
+     		</td>
+    	</tr>
+			<span id="isExistsEcstKyaTel1" te:omittag="true">
+    	<tr>
+    		<th>
+    			<p>電話番号</p>
+    		</th>
+    		<td>
+    			<p><span id="ecstKyaTel1" te:omittag="true"/></p>
+     		</td>
+    	</tr>
+    	</span>
+			<span id="isExistsEcstKyaMTel1" te:omittag="true">
+    	<tr>
+    		<th>
+    			<p>携帯番号</p>
+    		</th>
+    		<td>
+    			<p><span id="ecstKyaMTel1" te:omittag="true"/></p>
+     		</td>
+    	</tr>
+    	</span>
+    	<tr>
+    		<th>
+    			<p>住所</p>
+    		</th>
+    		<td>
+    			<p>
+    				〒<span id="ecstKyaPostNo1" te:omittag="true"/><br/>
+    				<span id="ecstKyaAddName" te:omittag="true"/>&nbsp;
+    				<span id="ecstKyaAddress1" te:omittag="true"/>&nbsp;<span id="ecstKyaAddress2" te:omittag="true"/>&nbsp;<span id="ecstKyaAddress3" te:omittag="true"/>
+    			</p>
+     		</td>
+    	</tr>
+
+	</table>
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+	</div>
+
+</form>
+</body></html>

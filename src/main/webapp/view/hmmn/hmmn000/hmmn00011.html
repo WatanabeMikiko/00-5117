@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アプリ購入会社詳細</title>
+</head>
+<body>
+<form id="hmmn00011Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+登録日付：<span id="mRegDate" te:omittag="true"/>&nbsp;&nbsp;
+担当：<span id="coTaName" te:omittag="true"></span>&nbsp;&nbsp;
+契約区分：<span id="coKeiyakuKbnName" te:omittag="true"></span>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">会社コード</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="companyCd" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">社名</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coSyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">フリガナ</td>
+		<td width="35%" class="tsel">
+			<span id="coFurigana" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">頭文字</td>
+		<td width="35%" class="tsel">
+			<span id="coKashira" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<span id="coPostNo" te:omittag="true"></span><br/><span id="coAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">業種</td>
+		<td width="35%" class="tsel">
+			<span id="coGyousyuName" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<span id="mCoTel" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coMailAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当者</td>
+		<td width="35%" class="tsel">
+			<span id="haUserName" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">決裁者</td>
+		<td width="35%" class="tsel">
+			<span id="coKetName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当者連絡先①</td>
+		<td width="35%" class="tsel">
+			<span id="coTanTel" te:omittag="true"/>
+		</td>
+		<td width="15%" class="theader">担当者連絡先②</td>
+		<td width="35%" class="tsel">
+			<span id="coTanMTel" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">備考</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coBikou" te:omittag="true"/>
+		</td>
+	</tr>
+	<!-- 10/11/05 ootsubo グループ企業という概念自体存在しないので削除 -->
+	<!--<tr>
+		<td width="15%" class="theader">グループ企業一覧</td>
+		<td width="85%" colspan="3" class="tsel">
+			<table id="companyGroupGridY" height="200px">
+				<colgroup>
+					<col span="1" width="120px" />
+					<col span="1" width="2px" />
+					<col span="1" width="180px" />
+					<col span="1" width="2px" />
+					<col span="1" width="250px" />
+					<col span="1" width="2px" />
+					<col span="1" width="100px" />
+					<col span="1" width="2px" />
+					<col span="1" width="100px" />
+				</colgroup>	
+				<thead class="theader">
+					<tr height="50px">
+						<th class="theader">登録日</th><th></th>
+						<th class="theader">社名</th><th></th>
+						<th class="theader">住所</th><th></th>
+						<th class="theader">電話番号</th><th></th>
+						<th class="theader">担当者</th>
+					</tr>
+				</thead>
+				<tbody id="companyGroupItems" >
+					<tr>
+						<td id="companyGrouprow_1" class="dummy" width="120px" align="center"><span id="regDate" te:omittag="true"/></td><td width="2px"></td>
+						<td id="companyGrouprow_2" class="dummy" width="180px" align="center"><span id="coSyaMeiTp" title="dummy"><span id="coCutSyaMeiDsp" te:omittag="true"/></span></td><td width="2px"></td>
+						<td id="companyGrouprow_3" class="dummy" width="250px" align="left"><span id="coAddTp" title="dummy"><span id="coCutAddDsp" te:omittag="true"/></span></td><td width="2px"></td>
+						<td id="companyGrouprow_4" class="dummy" width="100px" align="center"><span id="coTel" te:omittag="true"/></td><td width="2px"></td>
+						<td id="companyGrouprow_5" class="dummy" width="100px" align="left">&nbsp;<span id="coTaNameTp" title="dummy"><span id="coCutTaNameDsp" te:omittag="true"/></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>-->
+</table>
+</form>
+</body></html>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>電子カルテ契約一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+</head>
+<body>
+	<form id="hmmn01000Form" onsubmit="return doubleSubmitChk()">
+
+		<br />
+
+		<!-- 標準メッセージ  -->
+		<hr />
+		<table>
+			<tr>
+				<td bgcolor="#DFDFDF"><label id="message" /></td>
+				<td height="50" valign="top"><span id="allMessages" class="stames"/></td>
+			</tr>
+		</table>
+		<hr />
+
+		<div>
+			<!-- 一覧表示 -->
+			<table>
+				<tr>
+					<td>会社コード</td>
+					<td><input type="text" size="5" id="companyCdIns" maxlength="5" onkeypress="enterCancel(event||window.event);" /></td>
+					<td><input type="button" id="doSearch" class="btn" value="serchbtnLabel" /> <span id="isResult"
+						te:omittag="true"><input type="button" id="doSave" class="btn" value="更新" onclick="return updateConfirm();" /></span></td>
+				</tr>
+			</table>
+		</div>
+
+		<h3>電子カルテ契約詳細</h3>
+
+		<table>
+			<thead class="theader">
+				<tr>
+					<th width="5%">変更</th>
+					<th width="10%">会社コード</th>
+					<th width="10%">店舗コード</th>
+					<th width="30%">店舗名</th>
+					<th width="10%">アカウント上限</th>
+					<th width="10%">利用開始日</th>
+					<th width="10%">利用停止日</th>
+					<th width="15%">POS連携</th>
+				</tr>
+			</thead>
+			<tbody id="companyItems" te:omittag="true">
+				<tr style="display: none;">
+					<td><input type="hidden" id="companyIndex" /></td>
+				</tr>
+				<tr id="companyItemsRows" class="dummy">
+					<td align="center"><input type="checkbox" id="change" /></td>
+					<td><span id="serviceCompanyCd" /></td>
+					<td><span id="officeCd" /></td>
+					<td><label> <input type="checkbox" id="usedFlag" value="dummy" /> <span id="serviceOfficeName"
+							te:omittag="true">dummy</span>
+					</label> <input type="hidden" id="serviceOfficeName-2" value="dummy" /></td>
+					<td><input type="text" class="inputText" id="serviceAccount" title="アカウント数"
+						onkeypress="enterCancel(event||window.event);" /></td>
+					<td><input type="text" class="inputText" id="startDate" title="利用開始日"
+						onkeypress="enterCancel(event||window.event);" /></td>
+					<td><input type="text" class="inputText" id="endDate" title="利用停止日"
+						onkeypress="enterCancel(event||window.event);" /></td>
+					<td>
+						<div id="simpleFlag">
+							<label> <input type="radio" name="simpleFlag" value="true" /> <span class="f12 light">有</span>
+							</label> <label> <input type="radio" name="simpleFlag" value="false" /> <span class="f12 light">無</span>
+							</label>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<input type="hidden" id="companyItemsSave" />
+	</form>
+</body>
+</html>

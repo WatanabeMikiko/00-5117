@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターTOP > ニュースレター編集（確認）</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02610Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom">
+
+				<h2><span id="nlTitle-1" te:omittag="true"/>のニュースレター内容</h2>
+				<div class="pl15 pr15 pt10">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th>
+						有効／無効
+					</th>
+					<td>
+						<span id="nlActiveRadio" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						送信元メールアドレス
+					</th>
+					<td>
+						<span id="nlFromMadd" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						送信者名
+					</th>
+					<td>
+						<span id="nlFromName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						ニュースレタータイトル
+					</th>
+					<td>
+						<span id="nlTitle" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						配信区分（配信日時）
+					</th>
+					<td>
+						<span id="nlSendKbnDsp" te:omittag="true"/>／<span id="nlSendDay" te:omittag="true"/>日&nbsp;&nbsp;
+						<span id="nlSendHour" te:omittag="true"/>時<span id="nlSendMin" te:omittag="true"/>分<br/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						添付ファイル
+					</th>
+					<td>
+    				<div id="attachFileNameItems" class="attach">
+    					<a id="openAttach" href="dummy" class="mr3">
+    						<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+    						<span id="attachFileName" te:omittag="true"/>
+    					</a>
+    					<br/>
+    				</div>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						ニュースレター本文
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+
+						<span id="ispreFlg" te:omittag="true">
+<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+<pre>
+<span name="nlText" id="nlText" te:omittag="true"/><br/>
+<span name="nlSign" id="nlSign" te:omittag="true"/>
+</pre>
+						</span>
+						<span id="isNotpreFlg" te:omittag="true">
+	              <iframe src="./hmma02608If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+<!--						    <span name="nlText" id="nlText" te:escape="false" te:omittag="true"/>
+						    <br/>
+						    <span name="nlSign" id="nlSign" te:escape="false" te:omittag="true"/>-->
+						</span>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="pb10">
+				<h5>テスト送信</h5>
+
+				<div class="pl15 pr15">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th>
+						送信先アドレス
+					</th>
+					<td>
+						<input type="text" id="sendTestMadd" label="送信先アドレス" class="inputText fleft mb5 mr2" style="width:300px;" onkeypress="enterCancel(event||window.event);"/>
+        		<a class="btn_6c_s btn_s centerAuto fleft" onclick="openTenpoRef();">履歴から選択</a>
+						<a id="doSendTestLink" onclick="return nlTestSendConfirm('doSendTest');" style="cursor:pointer;" class="btn_s btn_6c_s fleft">テスト送信</a>
+			 			<input type="submit" id="doSendTest" style="display:none;"/>
+        		<span id="sendTestMaddMessage" class="valimes"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doUpdateLink" onclick="return nlUpdateConfirm('doUpdate');" style="cursor:pointer;" class="btn btn_6c centerAuto">更新する</a>
+				<input type="submit" id="doUpdate" style="display:none;"/>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a id="doHmma02609Link" onclick="linkSubmit('doHmma02609');" style="cursor:pointer;" class="backSamePage">戻る</a>
+				<input type="submit" id="doHmma02609" style="display:none;"/>
+			</td>
+		</tr>
+
+		</table>
+
+
+<input type="hidden" id="nlDtoListSave-30" />
+<input type="hidden" id="rfgCd-30"/>
+<input type="hidden" id="nlNo-30"/>
+<input type="hidden" id="nlActive-30"/>
+<input type="hidden" id="nlActiveRadio-30"/>
+<input type="hidden" id="nlTitle-30"/>
+<input type="hidden" id="nlText-30"/>
+<input type="hidden" id="nlSign-30"/>
+<input type="hidden" id="nlSendKbn-30"/>
+<input type="hidden" id="nlSendDay-30"/>
+<input type="hidden" id="nlSendHour-30"/>
+<input type="hidden" id="nlSendMin-30"/>
+<input type="hidden" id="nlFromMadd-30"/>
+<input type="hidden" id="nlFromName-30"/>
+<input type="hidden" id="nlTextFormat-30"/>
+<input type="hidden" id="nlTextText-30"/>
+<input type="hidden" id="nlTextHtml-30"/>
+<input type="hidden" id="nlSignText-30"/>
+<input type="hidden" id="nlSignHtml-30"/>
+<input type="hidden" id="nlTempDir-30"/>
+<input type="hidden" id="attachFileHtmlImgNameItemsSave-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="attachFileHtmlImgFlgOffsetTop-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30"/>
+
+<input type="hidden" id="preFlg-30"/>
+
+</form>
+
+<te:include id="newsLetterTestRecieverModal" te:src="/layout/hmma/modal/newsLetterTestRecieverModal.html" />
+
+</body></html>

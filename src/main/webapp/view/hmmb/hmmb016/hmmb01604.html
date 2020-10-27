@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ジョイントメール - メール送信画面</title>
+</head>
+<body>
+<form id="hmmb01604Form">
+
+<table height="16" bgcolor="#97bcde" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+<span id="mpaName-1" te:omittag="true"/>-メール送信画面
+</td></tr></table>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<hr color="#ffffff" />
+<font size="1">from:<span id="mpaName-2" te:omittag="true"/></font><br />
+<hr color="#ffffff" />
+<input type="submit" id="doSelectTo" value="To "/><input id="mtToAddress" type="text" size="16" /><br />
+<span id="mtToAddressMessage" te:omittag="true"/>
+<input type="submit" id="doSelectCc" value="Cc "/><input id="mtCcAddress" type="text" size="16" /><br />
+<span id="mtCcAddressMessage" te:omittag="true"/>
+<font size="1"><input type="checkbox" id="selfSendFlg"/>CCで自分にもﾒｰﾙを送信する</font><br />
+<input type="submit" id="doSelectBcc" value="Bcc"/><input id="mtBccAddress" type="text" size="16" /><br />
+<span id="mtBccAddressMessage" te:omittag="true"/>
+
+<br/>
+件名：<br/>
+<input type="text" id="subject"/>
+<span id="subjectMessage" te:omittag="true"/>
+<input type="hidden" id="smdTxtFormat"/><br/>
+<textarea id="smdBodyText" style="width:200px;" rows="5" /><br/>
+<span id="smdTextMessage" te:omittag="true"/><br/>
+<br/>
+署名：<br/>
+<select id="selSignature"><option/></select><input type="submit" id="doSelectSignature" value="署名ｾｯﾄ" /><br/>
+<textarea id="signatureText"/><br/>
+<span id="signatureMessage" te:omittag="true"/>
+
+<br/>
+<hr color="#c6c7be" />
+<input type="submit" id="doHmmb01604Send" value="送信内容確認"/>
+<br/>
+<input type="submit" id="doSaveMail" value="未送信として保存"/><br/><br/>
+<span id="isSaveSendMailFlg" te:omittag="true">
+	<hr color="#c6c7be" />
+</span>
+
+<span id="isReMailFlg" te:omittag="true">
+		<hr color="#c6c7be" />
+		<a href="dummy" id="goHmmb01603">内容表示に戻る</a><br/>
+</span>
+		<br />
+<span id="isSaveSendMailFlg-1" te:omittag="true">
+		<span id="ico09" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01602" accesskey="9">ﾒｰﾙ一覧に戻る</a><br />
+</span>
+		<span id="ico07" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01601" accesskey="7">ﾌｫﾙﾀﾞ一覧へ</a><br />
+		<span id="ico00" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01600" accesskey="0">ｱｶｳﾝﾄ一覧へ</a><br />
+
+<!-- save data 01604 -->
+<input type="hidden" id="sessionCompanyCd" />
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="mailAddress"/>
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="dispMailIndex"/>
+<input type="hidden" id="hmmb01602AllDataCnt"/>
+<input type="hidden" id="pageNumHmmb01602"/>
+<input type="hidden" id="pageLimHmmb01602"/>
+
+</form>
+</body>
+</html>

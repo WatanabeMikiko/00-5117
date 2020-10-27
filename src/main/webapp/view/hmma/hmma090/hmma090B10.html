@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > シフトパターン管理－休日追加</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090B10.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery.ui.ympicker.js"></script>
+
+<style type="text/css">
+<!--
+.text-disabled {
+     background-color : transparent;
+}
+.label-disabled {
+     color : silver;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090B10Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+
+$(document).ready( function() {
+
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+});
+//-->
+</script>
+
+	<div id="subMenu">
+        <div id="subMenuRight" class="subMenuLinks">
+            <a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+            <input type="submit" id="doHmma09000" style="display:none;"/>
+        </div><!-- subMenuRight -->
+    </div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<input type="submit" id="doSetTargetCell" value="処理対象セル設定" style="display:none;"/>
+	<input type="hidden" id="targetRowIdx"/>
+	<input type="hidden" id="targetColIdx"/>
+	<input type="hidden" id="targetDay"/>
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09086');" class="back">&nbsp;</a>シフト表
+	</h2>
+
+	<h3><img src="../../../img/hmma/icon/plus2.png" />休日追加</h3>
+
+	<table width="100%">
+
+		<tr>
+			<td align="left">
+
+				<div class="pl15 pr15 pb10">
+					<table class="normalTable" width="100%">
+						<tr>
+							<th class="nowrap" width="10">
+								<p>設定方法</p>
+							</th>
+							<td>
+			                   <div id="daySetting">
+			                        <label><input type="radio" name="daySetting" value="true" />　日付指定</label>　
+			                        <label><input type="radio" name="daySetting" value="false" />　特定曜日設定</label>
+			                   </div>
+			                </td>
+			            </tr>
+			        <tr>
+							<th class="nowrap" width="10">
+								<p>設定期間</p>
+							</th>
+							<td>
+								<div><!--  class="inlineBox mt5 mb10" id="schGoodsKbn">
+										<div>
+											<label><input type="radio" name="schGoodsKbn" value="1"/><span name="schGoodsGroupLabel" class="ml2 mr5">商品グループ</span></label>
+										 	<select id="schGoodsGroup"><option value="0"></option></select>
+										</div>
+										<div class="mt5">
+											<label class="fleft" style="margin-top:8px; margin-right:32px;"><input type="radio" name="schGoodsKbn" value="2"  checked="checked" /><span name="gdsGoodsLinkLabel" class="ml2">商品選択</span></label>
+											<a id="gdsGoodsLink" onclick="openGoods01700();" class="fleft btn btn_9c_disabled mr5"><img id="gdsGoodsLinkImg" src="../../../img/hmma/icon/item.png" class="mr2 disabled" />商品を選択する</a>
+											<input type="hidden" id="schGoodsId" />
+											<input type="submit" id="doSelectGoods" style="display:none;"/>
+										</div>
+									</div> -->
+									 <input type="text" class="inputText inputTextTime disabled" id="startDate" title="開始日" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+											<span id="label-startEndDateSpan" class="disabled">～</span>
+											<input type="text" class="inputText inputTextTime disabled" id="endDate" title="終了日" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+
+        						<span id="startDateMessage" class="valimes"/>
+        						<span id="endDateMessage" class="valimes"/>
+		                       </div>
+	                        </td>
+						</tr>
+						<tr>
+							<th class="nowrap" width="10">
+								<p>週</p>
+							</th>
+							<td>
+								<div id="tokuteiArea">
+				                    <div id="maisyu">
+				                        <label><input type="radio" name="maisyu" value="true" class="mr2 disabled" onclick="clearWeekNum()"/><span id="label-maisyu" class="disabled">&nbsp;毎週</span></label>　
+				                    </div>
+				                    <label><input type="checkbox" id="dai1" value="true" class="mr2 disabled" onclick="clearMaisyu()"/><span id="label-dai1" class="disabled">&nbsp;第1</span></label>　
+				                    <label><input type="checkbox" id="dai2" value="true" class="mr2 disabled" onclick="clearMaisyu()"/><span id="label-dai2" class="disabled">&nbsp;第2</span></label>　
+				                    <label><input type="checkbox" id="dai3" value="true" class="mr2 disabled" onclick="clearMaisyu()"/><span id="label-dai3" class="disabled">&nbsp;第3</span></label>　
+				                    <label><input type="checkbox" id="dai4" value="true" class="mr2 disabled" onclick="clearMaisyu()"/><span id="label-dai4" class="disabled">&nbsp;第4</span></label>　
+				                    <label><input type="checkbox" id="dai5" value="true" class="mr2 disabled" onclick="clearMaisyu()"/><span id="label-dai5" class="disabled">&nbsp;第5</span></label>　
+				                    <!-- label><input type="checkbox" id="dai6" value="true" class="mr2 disabled" onclick="clearMaisyu()"/><span id="label-dai6" class="disabled">&nbsp;第6</span></label> -->
+ 								</div>
+	                		</td>
+						</tr>
+						<tr>
+							<th class="nowrap" width="10">
+								<p>曜日</p>
+							</th>
+							<td>
+								<div id="youbiArea">
+				                    <label><input type="checkbox" id="nichiyou" value="true" class="mr2 disabled"/><span id="label-nichiyou" class="disabled">&nbsp;日曜</span></label>　
+				                    <label><input type="checkbox" id="getsuyou" value="true" class="mr2 disabled"/><span id="label-getsuyou" class="disabled">&nbsp;月曜</span></label>　
+				                    <label><input type="checkbox" id="kayou" value="true" class="mr2 disabled"/><span id="label-kayou" class="disabled">&nbsp;火曜</span></label>　
+				                    <label><input type="checkbox" id="suiyou" value="true" class="mr2 disabled"/><span id="label-suiyou" class="disabled">&nbsp;水曜</span></label>　
+				                    <label><input type="checkbox" id="mokuyou" value="true" class="mr2 disabled"/><span id="label-mokuyou" class="disabled">&nbsp;木曜</span></label>　
+				                    <label><input type="checkbox" id="kinyou" value="true" class="mr2 disabled"/><span id="label-kinyou" class="disabled">&nbsp;金曜</span></label>　
+				                    <label><input type="checkbox" id="doyou" value="true" class="mr2 disabled"/><span id="label-doyou" class="disabled">&nbsp;土曜</span></label>　
+			                    </div>
+	               			 </td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+    <tr>
+    	<td align="left" class="tableBackTop">
+    		<h3 class="mb0 bottomBorder">休日スタッフ一覧</h3>
+    	</td>
+    </tr>
+		<tr>
+		<td class="tableBack">
+
+					<div class="tableBackBottom">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+
+    					<!-- 日付指定用 -->
+    					<span id ="isDaySetting-2" te:omittag="true">
+    							<td id="doDateSortLink" onclick="linkSubmit('doDateSort');" style="cursor:pointer; width:100px;" title="日付で並べ替え" class="sort">
+    								<div  class="maillist_title_cell">
+    									<a><nobr>日付</nobr></a>
+    									<input type="submit" id="doDateSort" style="display:none;"/>
+    									<div id="dateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+    									<div id="dateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+    								</div>
+    							</td>
+							</span>
+
+    					<!-- 特定曜日設定用 -->
+    					<span id ="isNotDaySetting-2" te:omittag="true">
+    							<td style="width:100px;">
+    								<div  class="maillist_title_cell">
+    									<a><nobr>日付</nobr></a>
+    								</div>
+    							</td>
+							</span>
+
+							<td id="doStaffSortLink" onclick="linkSubmit('doStaffSort');" style="cursor:pointer;" title="スタッフ名で並べ替え" class="sort">
+								<div  class="maillist_title_cell">
+									<a><nobr>スタッフ名</nobr></a>
+									<input type="submit" id="doStaffSort" style="display:none;"/>
+									<div id="staffSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="staffSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td width="8%" class="nowrap" style="width:120px;" >
+								<p>削除</p>
+							</td>
+
+						</tr>
+					<!-- 繰り返し-->
+
+						<!-- 日付指定用 -->
+						<span id ="isDaySetting-1" te:omittag="true">
+							<tbody id="siftAddItems">
+								<tr id="siftAddrow" class="dummy">
+
+									<td style="vertical-align: top; padding-top: 14px;">
+										<p><span id="huhDay" te:omittag="true"/>&nbsp;(<span id="huhDayWeek" te:omittag="true"/>)</p>
+									</td>
+									<td style="vertical-align: top; padding-top: 14px;">
+											<span id="isStaff-1">
+												<p><nobr><img src="../../../img/hmma/icon/personal.png" class="mr2" /><span id="staffName" te:omittag="true" /></nobr></p>
+											</span>
+									</td>
+									<span id="isStaff-5">
+										<td style="text-align: center; vertical-align: top; padding-top: 5px;">
+											<a class="btn btn_5c" id="doDeleteLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+											<input type="submit" class="btn" id="doDelete" value="削除" style="display:none;"/>
+										</td>
+									</span>
+
+								</tr>
+							</tbody>
+
+							<input type="hidden" id="siftAddSpecificItemsSave" />
+						</span>
+
+						<!-- 特定曜日設定用 -->
+						<span id ="isNotDaySetting-1" te:omittag="true">
+							<tbody id="siftAddSpecificItems">
+								<tr id="siftSpecificAddrow" class="dummy">
+
+									<td style="vertical-align: top; padding-top: 14px;">
+										<p>-</p>
+									</td>
+									<td style="vertical-align: top; padding-top: 14px;">
+											<span id="isStaff-1">
+												<p><nobr><img src="../../../img/hmma/icon/personal.png" class="mr2" /><span id="staffName" te:omittag="true" /></nobr></p>
+											</span>
+									</td>
+									<span id="isStaff-5">
+										<td style="text-align: center; vertical-align: top; padding-top: 5px;">
+											<a class="btn btn_5c" id="doDeleteSpecificLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+											<input type="submit" class="btn" id="doDeleteSpecific" value="削除" style="display:none;"/>
+										</td>
+									</span>
+
+								</tr>
+							</tbody>
+
+							<input type="hidden" id="siftAddItemsSave" />
+						</span>
+
+						</table>
+				</div>
+		</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pt10 pb10" rowspan="1">
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doInsertCheck');" shape="rect">保存</a>
+			<input type="submit" id="doInsertCheck" onclick="return saveConfirm();" style="display:none" />
+			<input type="submit" id="doInsert" style="display:none" />
+		</td></tr>
+	</table>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09086');" class="backSamePage">シフト表に戻る</a>
+		<input type="submit" id="doHmma09086" style="display:none"/>
+	</div>
+
+<input type="hidden" id="salesImportAuth" />
+<input type="submit" id="doSetTargetCell" value="処理対象セル設定" style="display:none;"/>
+
+<input type="submit" id="doChangeHuhDayWeekFlg" style="display:none;"/>
+
+
+<input type="hidden" id="overwriteCheckFlg" />
+
+
+</form>
+
+<te:include id="delModal" te:src="/layout/hmma/modal/delModal.html" />
+
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>シフトパターンのインポート</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090.css" />
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+
+<!-- JS -->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+</head>
+<body>
+<form id="hmma090C4Form" enctype="multipart/form-data">
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<h2>
+		<a class="back" onclick="linkSubmit('doHmma09086');" shape="rect">&nbsp;</a>
+		<img src="../../../img/hmma/icon/item2_import.png" />シフトパターンのインポート
+	</h2>
+	<input type="submit" id="doHmma09086" style="display:none;" />
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepOn">
+			    	<a id="doHmma090C4-1Link" onclick="linkSubmit('doHmma090C4-1');" style="cursor:pointer;" title="1. シフト項目の選択">ステップ1<p>CSVファイルの<br/>アップロード</p></a>
+    				<input type="submit" id="doHmma090C4-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_on_off.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ2
+						<p>シフト項目と<br/>CSVデータの関連付け</p>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ3
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>CSVファイルを指定して［次のステップへ］ボタンをクリックしてください。
+		</td>
+		<td align="right" class="pr15">
+			<a onclick="linkSubmit('doHmma090C6');" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doHmma090C6" value="次へ" style="display:none;" src="../../../img/common/btn_next.gif" />
+		</td>
+		</tr></table>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15">
+		<a href="expcolumn.xls" target="_blank"><img src="../../../img/hmma/icon/save.gif" />ＣＳＶファイル作成用フォーマットのダウンロード</a>
+		<br/>
+		【注意】フォーマットを使用してデータを作成する場合は以下の手順でcsvファイルを作成してください。
+	</div>
+	<h3>インポートするCSVファイルについて</h3>
+	<div class="pt10 pb10" style="padding-left:40px">
+	   <ol type="1">
+	   <li>CSVファイル作成用フォーマットをダウンロードします。</li>
+	   <li>スタッフ名欄と日付が記載されているので、スタッフ名欄下にはスタッフ名称（登録されているユーザー名）、日付欄下にはシフトパターン名を入力してください。</li>
+	   <li>インポートする月に応じて、日付欄の末日を削除します。（例:インポートする月が11月の場合、30日までしかないので31日欄は削除します。）</li>
+	   <li>データの入力後、『名前を付けて保存』から 「 ファイルの種類 」でＣＳＶを選択してファイルを保存します。</li>
+	   </ol>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<h3>CSVファイルの指定</h3>
+				<div class="pl15 pr15">
+				<table width="100%" class="tableTypeB">
+					<tr>
+						<th>
+							店舗
+						</th>
+						<td>
+							<span id="ofName" te:omittag="true"/>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							年月
+						</th>
+	                    <td>
+	                        <select id="year"></select>年　
+	                        <select id="month"></select>月　
+	                    </td>
+					</tr>
+					<tr>
+						<th>
+							<p>CSVファイル</p>
+						</th>
+						<td>
+							<input type="file" id="uploadedFile" class="inputText" title="CSVファイル" style="width:380px;" onkeypress="enterCancel(event||window.event);"/><br/>
+							<span id="uploadedFileMessage" class="valimes"></span>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<p>文字コード</p>
+						</th>
+						<td>
+							<select id="encode">
+								<option value="0"></option>
+							</select>&nbsp;
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<p>インポートタイプ</p>
+						</th>
+						<td>
+							<select id="importType">
+								<option value="0"></option>
+							</select>&nbsp;
+						</td>
+					</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="right" class="tableBack padding1015">
+				<a onclick="linkSubmit('doHmma090C6');" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pb10 centerAlign clearfix">
+		<a href="./hmma090C5.html" id="importResulte" target="_blank" class="btn btn_14c centerAuto">前回インポート結果を見る</a>
+	</div>
+
+<input type="hidden" id="impProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+
+<input type="hidden" id="goodsColumnItemsSave-30"/>
+<input type="hidden" id="prevHmma09083Flg"/>
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+</html>

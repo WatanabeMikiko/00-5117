@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>特定コースチケット売上分析設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02478.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<style type="text/css">
+<!--
+.labelWidth		{ display:inline-block; }
+
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma024E2Form" onSubmit="return doubleSubmitChk()">
+	<!-- 標準メッセージ -->
+
+	<span id="isTenpo">
+
+	<div class="pr10 clearfix">
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+	</div>
+<span id="isNotAllSetSW"  te:omittag="true">
+</span>
+<span id="isNotCustomizeESALON" te:omittag="true">
+<h2 style="margin-top:0px"><div class="h2border">&nbsp;</div><a id="doHmma024E1Link2" onclick="linkSubmit('doHmma024E1');" class="back">&nbsp;</a>特定コースチケット売上分析設定</h2>
+
+<h3 class="mb0"><p>コースチケット選択</p></h3>
+	<span id="isCustomizeExpand-3" te:omittag="true">
+		<table width="100%" style="	background-color:#cecfc7;white-space: nowrap;padding:6px 9px 6px 9px;border:1px solid #babbb3; margin-top: 10px;margin-left: 10px;">
+			<tr>
+				<th class="nowrap" style="width:100px;">
+					<p style="padding:6px 6px 6px 9px;">チケット名<!--  <span class="fRed">（※）</span>--></p>
+				</th>
+				<td style="background-color:#e9eae3; padding:6px 9px 0px 9px; border:1px solid #babbb3;">
+			    	<span id="isExistsGoodsId" te:omittag="true"><p><span id="goodsName-1" te:omittag="true"/></p></span>
+					<span id="isNotExistsGoodsId" te:omittag="true"><p>チケットが選択されていません。</p></span>
+					<input type="hidden" id="ticketGoodsId"/>
+					<a id="selectTicketLnk" onclick="openCourseTicketsGoodsList('1');" class="btn btn_10c mb10">チケットを選択する</a>
+		    			<input type="submit" id="doSelectGoods" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</span>
+	<!-- <p class="ml20 mt10">※<span class="fRed">（※）</span>は必須入力です。</p> -->
+
+	<span id="isTenpo-x">
+		<div class="ml20 mt10 pb10" id="insertWork">
+			<a id="doInsertLink" onclick="linkSubmit('doInsert');" class="btn btn_4c centerAuto">登録</a>
+			<input type="submit" id="doInsert" value="insbtnLabel" class="btn" onclick="return insertConfirm();" style="display:none;" />
+		</div>
+	</span>
+
+
+<div class="tableBackBottom pt10 pl15 pr15 pb10">
+	<a id="doHmma024E1Link" onclick="linkSubmit('doHmma024E1');" class="backSamePage">戻る</a>
+	<input type="submit" id="doHmma024E1" value="戻る[Alt-c]" class="btn" style="display:none;" />
+</div>
+</span>
+
+</span>
+<!-- 一覧 -->
+
+<input type="hidden" id="allSetSW" />
+<input type="hidden" id="psmDtoSave" />
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<!-- save data 024E2 -->
+<input type="hidden" id="posSystemManageItemsSave" />
+</form>
+
+<te:include id="ticketsGoodsListModal" te:src="/layout/hmma/modal/ticketsGoodsListModal.html" />
+
+</body></html>

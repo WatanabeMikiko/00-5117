@@ -1,0 +1,58 @@
+.ui-multiselect { padding:2px 0 2px 4px; text-align:left }
+.ui-multiselect span.ui-icon { float:right }
+.ui-multiselect-single .ui-multiselect-checkboxes input { left:-9999px; position:absolute !important; top: auto !important; }
+.ui-multiselect-single .ui-multiselect-checkboxes label { padding:5px !important }
+
+.ui-multiselect-header { margin-bottom:3px; padding:3px 0 3px 4px; }
+.ui-multiselect-header ul { font-size:0.9em }
+.ui-multiselect-header ul li { float:left; padding:0 10px 0 0; }
+.ui-multiselect-header a { text-decoration:none; }
+.ui-multiselect-header a:hover { text-decoration:underline; }
+.ui-multiselect-header span.ui-icon { float:left; }
+.ui-multiselect-header .ui-multiselect-close { float:right; padding-right:0; text-align:right; }
+
+.ui-multiselect-menu { display:none; padding:3px; position:absolute; text-align: left; }
+.ui-multiselect-checkboxes { overflow-y:auto; position:relative; }
+.ui-multiselect-checkboxes label { border:1px solid transparent; cursor:default; display:block; padding:3px 1px; }
+.ui-multiselect-checkboxes label input { position:relative; top:1px }
+.ui-multiselect-checkboxes label img { height: 30px; vertical-align: middle; padding-right: 3px;}
+.ui-multiselect-checkboxes li { clear:both; font-size:0.9em; list-style: none; padding-right:3px; }
+.ui-multiselect-checkboxes .ui-multiselect-optgroup { padding: 3px; }
+.ui-multiselect-columns { display: inline-block; vertical-align: top; }
+.ui-multiselect-checkboxes .ui-multiselect-optgroup a { border-bottom:1px solid; cursor: pointer; display:block; font-weight:bold; margin:1px 0; padding:3px; text-align:center; text-decoration:none; }
+
+@media print{
+    .ui-multiselect-menu {display: none;}
+}
+
+
+
+
+/*  カスタム  */
+
+.MultiSelect .ui-widget										{font-family: 'メイリオ','ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic','メイリオ',Meiryo,osaka,Arial,sans-serif;}
+.MultiSelect .ui-state-default								{background:#fff; cursor: pointer; font-weight:normal; -moz-border-radius: 0px; -webkit-border-radius: 0px; border-radius: 0px; box-shadow:1px 1px 0px 0px #d0d0d0 inset; -moz-box-shadow:5px 5px 5px -6px #d0d0d0 inset; -webkit-box-shadow:1px 1px 0px 0px #d0d0d0 inset; border-top:1px solid #72726f; border-left:1px solid #72726f; border-right:1px solid #72726f; border-bottom:1px solid #b5b5b3;}
+
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default 						{color:#333;}
+
+.ui-widget-content .ui-state-hover							{background: #499ae4;}
+.ui-state-hover 											{background: #fff url(images/ui-bg_highlight-soft_100_f7f7f5_1x100.png) 50% 50% repeat-x;}
+
+.ui-state-active .ui-icon									{background-image: url(images/ui-icons_5d5e55_256x240.png);}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active							{background:#fff;}
+.ui-multiselect-header span.ui-icon							{margin-top:-1px; margin-bottom:1px;}
+.ui-multiselect-checkboxes li								{background:#fff; padding-right:0;}
+.ui-multiselect-checkboxes li:nth-child(even)				{background:#f6f6f3;}
+
+.ui-multiselect-checkboxes label							{padding:6px; cursor:pointer;}
+.ui-multiselect-checkboxes label input						{ position:relative; top:0px; margin-right:4px;}
+
+
+
+
+

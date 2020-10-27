@@ -1,0 +1,82 @@
+.switchMenu_hm017_off
+{
+	display:none;
+}
+
+.switchMenu_hm017_on
+{
+	display:block;
+	margin-top:5px;
+	margin-bottom:10px;
+	padding:10px 0px 0 10px;
+	background-color:#cfd0c9;
+}
+
+.addButtonMG
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_add_off.jpg) no-repeat;
+}
+.addButtonMG:hover
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_add_on.jpg) no-repeat;
+}
+.addButtonMG_off
+{
+	line-height:1px;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_add_down.jpg) no-repeat;
+}
+
+.exclusionButtonMG
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_exclusion_off.jpg) no-repeat;
+}
+.exclusionButtonMG:hover
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_exclusion_on.jpg) no-repeat;
+}
+.exclusionButtonMG_off
+{
+	line-height:1px;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_exclusion_down.jpg) no-repeat;
+}
+
+.inputSalesMemo { width:572px; height:415px; font-size:16px; padding:10px 16px 10px 16px; margin:0; line-height:24px;}
+#salesMemoHistoryArea	{ width:306px; }

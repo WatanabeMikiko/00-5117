@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="s2jdbc.dicon"/>
+  <include path="aop.dicon"/>
+  <include path="jp/co/groony/hm/batch/dynamic/dTaskDao.dicon"/>
+
+	<!-- マルチスレッドアプリなので、instance="prototype"にする -->
+
+ 	<!-- ※コンポーネント名は必ずdynamic_tascテーブルの機能IDと同一にすること！ -->
+
+    <!--契約アプリ情報一括更新タスク(契約削除時) -->
+    <component name="hmmn00215" class="jp.co.groony.hm.batch.dynamic.hmmn.hmmn002.Hmmn00215DTask" instance="prototype">
+    	<arg>"hmmn00215D"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txDelKeiyaku">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--メルマガ購読顧客セットアップタスク -->
+    <component name="hmma00491" class="jp.co.groony.hm.batch.dynamic.hmma.hmma004.Hmma00491DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    </component>
+
+ 	<!--メルマガ配信タスク -->
+    <component name="hmma00590" class="jp.co.groony.hm.batch.dynamic.hmma.hmma005.Hmma00590DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    </component>
+
+ 	<!--ステップメール再送タスク -->
+    <component name="hmma00592" class="jp.co.groony.hm.batch.dynamic.hmma.hmma005.Hmma00592DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    </component>
+
+ 	<!--アンケート通知メール配信タスク -->
+    <component name="hmma01390" class="jp.co.groony.hm.batch.dynamic.hmma.hmma013.Hmma01390DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,registSendMailControl,updSenqSendCntSendErrCnt,updSecSendStatus,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--アンケート集計タスク -->
+    <component name="hmma01391" class="jp.co.groony.hm.batch.dynamic.hmma.hmma013.Hmma01391DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,totalingEnquete,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+    <!--メールデータ(CSV)インポートタスク -->
+    <component name="hmma01694" class="jp.co.groony.hm.batch.dynamic.hmma.hmma016.Hmma01694DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+     <!--メールデータ(EML)インポートタスク -->
+    <component name="hmma01698" class="jp.co.groony.hm.batch.dynamic.hmma.hmma016.Hmma01698DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+    <!--メールデータエクスポートタスク -->
+    <component name="hmma01695" class="jp.co.groony.hm.batch.dynamic.hmma.hmma016.Hmma01695DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--他社レセコン連携 未連携顧客をレセコンから取込タスク -->
+    <component name="hmma01700" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01700DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc,regRezeptImportKokyakuCsv,updRezeptImportKokyakuCsv,insRezeptLinkCsvErr,insBatchRezeptLinkCsvErr,csvLine2db,createRezeptLinkKeyCSVFile">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--他社レセコン連携 未連携顧客をレセコンへ出力タスク -->
+    <component name="hmma01701" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01701DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--顧客データエクスポートタスク -->
+    <component name="hmma01790" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01790DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+    <!--顧客データインポートタスク -->
+    <component name="hmma01791" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01791DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+ 	<!--商品情報インポートタスク -->
+    <component name="hmma02490" class="jp.co.groony.hm.batch.dynamic.hmma.hmma024.Hmma02490DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,impotrGoodsRecode,updImportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+ 	<!--商品情報エクスポートタスク -->
+    <component name="hmma02491" class="jp.co.groony.hm.batch.dynamic.hmma.hmma024.Hmma02491DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,updExportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+    <!--購入者一覧情報エクスポートタスク -->
+    <component name="hmma04004" class="jp.co.groony.hm.batch.dynamic.hmma.hmma040.Hmma04004DTask" instance="prototype">
+        <arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+        <!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,updExportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+    <!--販促ユーザデータインポートタスク -->
+    <component name="hmma00190" class="jp.co.groony.hm.batch.dynamic.hmma.hmma001.Hmma00190DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,impotrHaUserRecode,updImportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+    <!--販促ユーザデータエクスポートタスク -->
+    <component name="hmma00191" class="jp.co.groony.hm.batch.dynamic.hmma.hmma001.Hmma00191DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,updExportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--メールテンプレートデータインポートタスク -->
+    <component name="hmma01696" class="jp.co.groony.hm.batch.dynamic.hmma.hmma016.Hmma01696DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+    <!--メールデータテンプレートエクスポートタスク -->
+    <component name="hmma01697" class="jp.co.groony.hm.batch.dynamic.hmma.hmma016.Hmma01697DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー）-->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+    <!--ニュースレター配信タスク -->
+    <component name="hmma02690" class="jp.co.groony.hm.batch.dynamic.hmma.hmma026.Hmma02690DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー）-->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+    <!--自動マーケティング期間終了通知メール配信タスク -->
+    <component name="hmma02691" class="jp.co.groony.hm.batch.dynamic.hmma.hmma026.Hmma02691DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー）-->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+    <!--POS売上データインポートタスク -->
+    <component name="hmma01793" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01793DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+	<!--POS売上データインポートタスク -->
+	<component name="hmma02252" class="jp.co.groony.hm.batch.dynamic.hmma.hmma022.Hmma02252DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--POS同期（下り）一時テーブル作成タスク -->
+	<component name="hmms08090" class="jp.co.groony.hm.batch.dynamic.hmms.hmms080.Hmms08090DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--POS sqliteファイル作成タスク -->
+	<!--
+	<component name="hmms08200" class="jp.co.groony.hm.batch.dynamic.hmms.hmms082.Hmms08200DTask" instance="prototype">
+		<arg>"dummyName"</arg>
+		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
+	</component>
+	-->
+
+	<!--売掛金データインポートタスク -->
+	<component name="hmma017C4" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma017C4DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,endProc,insertHirePurchaseImport">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--コースチケットデータインポートタスク -->
+	<component name="hmma024C4" class="jp.co.groony.hm.batch.dynamic.hmma.hmma024.Hmma024C4DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--チャージチケットデータインポートタスク -->
+	<component name="hmma024C9" class="jp.co.groony.hm.batch.dynamic.hmma.hmma024.Hmma024C9DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+	</component>
+
+ 	<!--シフトパターンインポートタスク -->
+    <component name="hmma090C7" class="jp.co.groony.hm.batch.dynamic.hmma.hmma090.Hmma090C7DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,updExportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+ 	<!--シフトパターンエクスポートタスク -->
+    <component name="hmma090C8" class="jp.co.groony.hm.batch.dynamic.hmma.hmma090.Hmma090C8DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,updExportProgress,endProc">j2ee.requiredTx</aspect>
+    </component>
+
+	<!--売上集計(パーティショニング)タスク -->
+	<component name="hmma021CA" class="jp.co.groony.hm.batch.dynamic.hmma.hmma021.Hmma021CADTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--会計データ移行タスク -->
+	<component name="hmma09003" class="jp.co.groony.hm.batch.dynamic.hmma.hmma090.Hmma09003DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--push通知 お知らせタスク -->
+	<component name="hmma090M6" class="jp.co.groony.hm.batch.dynamic.hmma.hmma090.Hmma090M6DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,updatePushResults">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--push通知 バナータスク -->
+	<component name="hmma090M7" class="jp.co.groony.hm.batch.dynamic.hmma.hmma090.Hmma090M7DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,updatePushResults">j2ee.requiredTx</aspect>
+	</component>
+
+	<!--売上レポートメール送信タスク -->
+	<component name="hmma02122" class="jp.co.groony.hm.batch.dynamic.hmma.hmma021.Hmma02122DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,bodyProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- システム共通ロジック -->
+	<component name="hmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic" instance="prototype"/>
+
+	<!-- 顧客共通ロジック -->
+	<component name="kokyakuLogic" class="jp.co.groony.hm.logic.KokyakuLogic" instance="prototype"/>
+
+	<!-- メルマガ共通ロジック -->
+	<component name="mailMagazineLogic" class="jp.co.groony.hm.logic.MailMagazineLogic" instance="prototype"/>
+
+	<!-- アンケート共通ロジック -->
+	<component name="enqueteLogic" class="jp.co.groony.hm.logic.EnqueteLogic" instance="prototype"/>
+
+	<!-- 商品共通ロジック -->
+	<component name="goodsLogic" class="jp.co.groony.hm.logic.GoodsLogic" instance="prototype"/>
+
+	<!-- メール送信クラス -->
+	<component name="hmMailSender" class="jp.co.groony.hm.HmMailSender" instance="prototype"/>
+
+	<!-- 販促ユーザ共通ロジッククラス -->
+	<component name="hmHansokuUserLogic" class="jp.co.groony.hm.logic.HmHansokuUserLogic" instance="prototype"/>
+
+	<!-- メールデータIO共通ロジッククラス -->
+	<component name="hmMailDataIOLogic" class="jp.co.groony.hm.logic.HmMailDataIOLogic" instance="prototype"/>
+
+	<!-- メールテンプレートデータIO共通ロジッククラス -->
+	<component name="hmMailTemplateDataIOLogic" class="jp.co.groony.hm.logic.HmMailTemplateDataIOLogic" instance="prototype"/>
+
+	<!-- Lucene処理共通ロジッククラス -->
+	<component name="hmMailLuceneUtil" class="jp.co.groony.hm.HmMailLuceneUtil" instance="prototype"/>
+
+	<!-- システム共通プロパティファイルのインスタンス -->
+	<component name="hmProp" class="jp.co.groony.hm.util.HmProp" instance="prototype"/>
+
+	<!-- 顧客移行処理共通ロジックのインスタンス(アンケートメール配信で使用) -->
+	<component name="hmKokyakuDataIOLogic" class="jp.co.groony.hm.logic.HmKokyakuDataIOLogic" instance="prototype"/>
+
+	<!-- 送信メールデータに関する共通ロジック -->
+	<component name="HmSendMailDataLogic" class="jp.co.groony.hm.logic.HmSendMailDataLogic"/>
+
+	<!-- 同期処理（下り）ロジック -->
+	<component name="PosSyncDownLogic" class="jp.co.groony.hm.logic.PosSyncDownLogic" instance="prototype"/>
+
+    <!-- 購入者一覧出力共通ロジック -->
+    <component name="ecSalesTemporaryLogic" class="jp.co.groony.hm.logic.EcSalesTemporaryLogic" instance="prototype"/>
+
+    <!-- 売掛金インポート情報共通ロジック -->
+    <component name="hmHirePurchaseImportDataLogic" class="jp.co.groony.hm.logic.HmHirePurchaseImportDataLogic" instance="prototype"/>
+
+	<!-- シフトパターン共通ロジック -->
+	<component name="ShiftPatternLogic" class="jp.co.groony.hm.logic.ShiftPatternLogic" instance="prototype"/>
+
+	<!-- 売上集計(パーティショニング)作成ロジック  -->
+	<component name="SalesDailySummaryLogic" class="jp.co.groony.hm.logic.SalesDailySummaryLogic" instance="prototype"/>
+
+	<!-- 月別売上集計(パーティショニング)作成ロジック  -->
+	<component name="SalesMonthlySummaryLogic" class="jp.co.groony.hm.logic.SalesMonthlySummaryLogic" instance="prototype"/>
+
+	<!-- CSV出力共通ロジック  -->
+	<component name="CsvLogic" class="jp.co.groony.hm.logic.CsvLogic" instance="prototype"/>
+
+	<!-- 他社レセコン csv顧客連携ロジック  -->
+	<component name="OutsideKokyakuRezeptLinkLogic" class="jp.co.groony.hm.logic.OutsideKokyakuRezeptLinkLogic" instance="prototype"/>
+</components>

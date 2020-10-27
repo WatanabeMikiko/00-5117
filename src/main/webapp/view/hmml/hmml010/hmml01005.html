@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ご予約</title>
+</head>
+<body>
+
+<form id="hmml01005Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2 class="step">ご予約</h2>
+
+		<div id="baseContentsContainer">
+			<div id = "isNotCustomizeOMG" te:omittag="true">
+				<ul id="stepContainer">
+					<li>1</li>
+					<li>2</li>
+					<li class="on">3</li>
+					<li>4</li>
+					<li class="mr0">5</li>
+				</ul>
+			</div>
+			<h3>来店日と時間を選択してください。</h3>
+
+			<div id="contentsContainer">
+
+				<table class="chooseDay">
+					<thead>
+						<tr class="month">
+							<span id="monthTitleItems" te:omittag="true">
+							<td id="colsValue" class="monthText" colspan="dummy">
+								<p><span id="yearStr" te:omittag="true"/><span class="unit">年</span><span id="monthStr" te:omittag="true"/><span class="unit">月</span></p>
+							</td>
+							</span>
+						</tr>
+						<tr class="day">
+							<td class="prev">
+								<input type="submit" id="doHmml01002p" style="display:none;"/><a onclick="linkSubmit('doHmml01002p')"><p>前の週へ</p></a>
+							</td>
+							<span id="dateTitleItems" te:omittag="true">
+							<td>
+								<a id="dateStrLink" onClick="dummy" style="text-decoration:none;"><p id="daySel" style=""><span class="clDay"><span id="dateStr"  te:omittag="true"/></span><br /><span id="weekStr"  te:omittag="true"/></p></a>
+								<input type="submit" id="doHmml01002d" style="display:none;" disabled="dummy"/>
+							</td>
+							</span>
+							<td class="next">
+								<input type="submit" id="doHmml01002n" style="display:none;"/><a onclick="linkSubmit('doHmml01002n')"><p>次の週へ</p></a>
+							</td>
+						</tr>
+					</thead>
+				</table>
+
+				<div class="textBlock1 clearfix">
+					<p class="tCenter"><!--本日│--><b><span id="reservationDate"/></b></p>
+				</div>
+
+				<span id="isResvTimeAvailable-2" te:omittag="true">
+				<div id="svcLst">
+					<table class="chooseService">
+						<tbody>
+							<tr>
+								<td colspan="2">
+									<h5>時間帯選択</h5>
+									<ul >
+										<span id="resvTimeItems" te:omittag="true">
+											<input type="hidden" id="resvTimeIndex"/>
+											<li>
+												<a id="anchorId" onClick="dummy">
+													<p><span id="startTime" te:omittag="true"/>～<span id="endTime" te:omittag="true"/></p>
+													<p><span id="workingHours" te:omittag="true"/></p>
+		 										</a>
+												<input type="submit" id="doHmml01003"  style="display:none;"/>
+											</li>
+										</span>
+									</ul>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				</span>
+
+				<span id="isNotResvTimeAvailable" te:omittag="true">
+				<div style="text-align:center; margin-bottom:15px;">
+					<p>予約可能時間帯がある日付はグリーンで表示されておりますので該当日をクリックしてください。</p>
+				</div>
+				</span>
+
+				<div class="clearfix">
+					<input type="submit" id="doHmml01001"  style="display:none;"/><a class="btnWSL btnBack" onclick="linkSubmit('doHmml01001');">戻る</a>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+		</div>
+		<!-- baseContentsContainer -->
+
+
+
+<br/>
+
+<input type="hidden" id="resvTimeItemsSave"/>
+<input type="hidden" id="dspPageNo"/>
+</form>
+
+</body>
+</html>

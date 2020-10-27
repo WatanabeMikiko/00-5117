@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－特定機材編集</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02496.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+<form id="hmma02496Form" onSubmit="return doubleSubmitChk()">
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+					<input type="submit" id="doHmma02400" style="display:none;"/>
+				</li>
+				<span id ="isHmma02420AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none;"/>
+				</li>
+				</span>
+				<span id ="isHmma02440AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				</span>
+				<span id="isPosKbn" te:omittag="true">
+					<span id ="isHmma02420AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none;"/>
+					</li>
+					</span>
+
+					<span id ="isHmma02420AuthFlg">
+					<li>
+							<a onclick="linkSubmit('doHmma02422');">原材料名</a>
+							<input type="submit" id="doHmma02422" style="display:none;"/>
+					</li>
+					</span>
+				</span>
+				<li>
+					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+					<input type="submit" id="doHmma02474" style="display:none;"/>
+				</li>
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id ="isHmma02404AuthFlg">
+			<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			</span>
+			<span id ="isHmma02405AuthFlg">
+			<a onclick="linkSubmit('doHmma02405');" class="subMenuLink" ><img src="../../../img/hmma/icon/item2_export.png" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="submit" id="doBack" style="display:none;"/>
+	<h2>
+		<div class="h2border">&nbsp;</div><a href="#" onclick="linkSubmit('doBack');" class="back">&nbsp;</a><span id="titleSeEquipmentName" te:omittag="true"/>　特定機材　編集
+	</h2>
+	<br/>
+	<span id="isTenpo">
+		<div class="tableBackBottom pt5 pr15 pl15 pb15">
+
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="dummy">
+				<div class="warning tableBack fRed">
+					<span id="messages" class="stames"/>
+				</div>
+			</div>
+
+			<table width="100%" class="normalTable mb5">
+				<tr>
+    			<th class="nowrap" style="width:150px;">
+    				<p>特定機材名<span class="hissu">(※)</span></p>
+    			</th>
+					<td>
+						<input type="text" id="seEquipmentName" title="特定機材名" class="inputText ime-mode: active;" style="width:600px;" onkeypress="enterCancel(event||window.event);"/>
+	   				<span id="seEquipmentNameMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+    			<th class="nowrap" style="width:150px;">
+    				<p>特定機材名フリガナ<span class="hissu">(※)</span></p>
+    			</th>
+					<td>
+						<input type="text" id="seEquipmentNameFurigana" title="特定機材名フリガナ" class="inputText ime-mode: active;" style="width:600px;" onkeypress="enterCancel(event||window.event);"/>
+	   				<span id="seEquipmentNameFuriganaMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+    			<th class="nowrap" style="width:150px;">
+    				<p>略称名</p>
+    				<p>(5文字以内で入力してください。)</p>
+    			</th>
+					<td>
+						<input type="text" id="seEquipmentNameShort" title="略称名" class="inputText ime-mode: active;" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>
+						<p>※予約管理画面では略称名が表示されます。(何も記入されない場合は、機材名の先頭5文字が表示されます。)</p>
+	   				<span id="seEquipmentNameShortMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+    			<th class="nowrap" style="width:150px;">
+    				<p>最大数<span class="hissu">(※)</span></p>
+    			</th>
+					<td>
+        		<a id="doHmma024A2Link" onclick="linkSubmit('doHmma024A2');" class="btn btn_10c fleft mr10"><img src="../../../img/hmma/icon/shop.png" alt="特定機材並び替え" />店舗ごとに設定</a>
+        		<input type="submit" id="doHmma024A2" style="display:none;"/>
+					</td>
+				</tr>
+
+			</table>
+			<p>※<span class="fRed">（※）</span>は必須入力です。</p>
+		</div>
+
+		<div class="tableBack pt10 pb15">
+			<a id="doInsertLink" onclick="linkSubmit('doUpdateHmma024A1');" class="btn btn_4c centerAuto">保存</a>
+			<input type="submit" id="doUpdateHmma024A1" style="display:none;" onclick="return updateConfirm();"/>
+		</div>
+	</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a href="#" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+	</div>
+
+	<input type="hidden" id="equipmentId4Param-30" />
+	<input type="hidden" id="initFlg-30" />
+	<input type="hidden" id="specificEquipmentQuantityItemsSave-30" />
+
+	<input type="hidden" id="titleSeEquipmentName-30" />
+
+</form>
+
+</body></html>

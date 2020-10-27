@@ -1,0 +1,359 @@
+.timeInputText {
+	text-align: center;
+}
+
+.bgEdited {
+	background: #FDCFDC;
+}
+
+.inputTextDisable {
+	font-size: 12px;
+	line-height: 12px;
+	padding: 5px 6px 5px 6px;
+	color: #333333;
+	background: #F0F0F0 url(../../../img/hmma/form/input_bg.png) repeat-x;
+	border-top: 1px solid #949592;
+	border-right: 1px solid #9e9f9c;
+	border-bottom: 1px solid #abaca8;
+	border-left: 1px solid #9e9f9c;
+	border-radius: 3px;
+	-moz-border-radius: 3px;
+	/* -webkit-border-radius: 3px; */
+	-moz-box-shadow: 0px 1px 0px rgba(255,255,255,1),
+	 inset 0px -1px 0px rgba(247,247,244,1);
+	-webkit-box-shadow: 0px 1px 0px rgba(255,255,255,1),
+	 inset 0px -1px 0px rgba(247,247,244,1);
+}
+
+.items
+{
+	margin-right:10px;
+	margin-bottom:5px;
+	float:left;
+	white-space: nowrap;
+	width:130px;
+}
+
+
+.icoChildren
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoChildren
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoMale
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoFemale
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoOldPeople
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+/*-------商品一覧START-------*/
+#kbnLis ul.example {
+margin: 0;
+padding: 0;
+list-style-type: none;
+overflow:auto;
+height:130px;
+}
+
+#kbnLis ul.example li {
+float: left;
+width: 8em;
+margin:0 5px 2px 0;
+padding: 2px;
+border: 1px #ffb366 solid;
+background-color: #fffdee;
+text-align: center;
+}
+
+#kbnLis .clearLeft {
+clear: left;
+}
+/*-------商品一覧END-------*/
+
+/*詳細画面遷移ボタン*/
+.nextPage{
+    border:1px solid #085ad5;
+    /*background:#fff;*/
+    cursor:pointer;
+    color:#085ad5;
+}
+
+/*グラフボタン*/
+.graph_btn{
+    border:1px solid #085ad5;
+    background:#fff;
+    cursor:pointer;
+    color:#085ad5;
+}
+
+/*サブ機能ボタン*/
+.subfunction_btn{
+		margin-right: 2px;
+		margin-left: 2px;
+		padding: 2px 5px;
+    border:1px solid #5BA4C2;
+    cursor:pointer;
+    color:#5BA4C2;
+    width: 9em;
+}
+
+/*売上メインボタン*/
+ul.mainfunction{
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	width: 20em;
+}
+
+ul.mainfunction li{
+	float: left;
+	width: 9em;
+	height:25px;
+	margin-right: 5px;
+	/*padding: 2px;*/
+	/*border: 1px #ffb366 solid;*/
+	/*background-color: #fffdee;*/
+	text-align: center;
+}
+
+/*---------比較表-------*/
+/*比較表ヘッダー*/
+.hikakut_theader {
+	background:#E5E5E5;
+	font-weight: normal;
+	padding:5px 10px;
+	white-space:nowrap;
+	text-align: center;
+}
+/*比較表セルのスタイル*/
+#hikaku .tsel {
+	background: #EEEEEE;
+	padding:5px;
+	text-align: right;
+}
+/*一覧フッター*/
+#total td{
+	background:#E5E5E5;
+	font-weight: normal;
+	/*padding:5px 10px;*/
+	white-space:nowrap;
+}
+
+/*標準右寄せ td*/
+#salesAddItems td, #hikakuItems td, #timelyItems td, #weeklyItems td, #saleDayItems td, #saleTimeItems td, #saleMonthItems td, #total td{
+	text-align: right;
+}
+
+/*--------一覧表--------*/
+table.list{
+	border-collapse:collapse;
+	width:100%;
+}
+table.list th{
+	font-weight:normal;
+	color:#fff;
+	background:#333333;
+	border:1px solid #6F7980;
+	padding:5px;
+	white-space:nowrap;
+	text-align:center;
+}
+table.list td{
+	padding:7px;
+	white-space:nowrap;
+}
+
+/*休業日文字*/
+.holiday {
+	color: #808080;
+	background-color: #C0C0C0;
+}
+/*土曜日文字*/
+.saturday {
+	color: #085ad5;
+}
+/*日曜日文字*/
+.sunday {
+	color: #FF0000;
+}
+/*平日文字*/
+.weekday {
+	color: #000000;
+}
+
+/*全店舗休日色*/
+.allHoliday {
+	background:#FF6666;
+}
+
+/*一部店舗休日色*/
+.someHoliday {
+	background:#FFCCCC;
+}
+
+.calendarCell
+{
+	width:220px;
+}
+
+
+.subNavigationRight
+{
+	overflow:auto;
+	width:100%;
+	border-bottom:1px solid #9e9e9d;
+	list-style:none;
+}
+
+.subNavigationRight ul
+{
+	padding-top:4px;
+	padding-left:10px;
+}
+.subNavigationRight li
+{
+	width:80px;
+	text-decoration:none;
+	margin-right:2px;
+	display:block;
+	float:right;
+	border-top:1px solid #333;
+	border-left:1px solid #333;
+	border-right:1px solid #333;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+}
+.subNavigationRight li a
+{
+	text-decoration:none;
+	white-space: nowrap;
+	display:block;
+	text-align:center;
+	padding:5px 10px 6px 10px;
+	width:58px;
+	background:url(../../../img/hmma/tab/tabSecond_off.png) repeat-x;
+	border-top:1px solid #dedfda;
+	border-left:1px solid #dedfda;
+	border-right:1px solid #9fa098;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+	color:#333;
+}
+.subNavigationRight li a.stay
+{
+	text-decoration:none;
+	color:#fff;
+	font-weight:bold;
+
+	background:url(../../../img/hmma/tab/tabSecond_stay.png) repeat-x;
+	border-top:1px solid #e66b5b;
+	border-left:1px solid #e66b5b;
+	border-right:1px solid #b5301f;
+	border-top:1px solid #f9faf2;
+	border-left:1px solid #f9faf2;
+	border-right:1px solid #c8c9c3;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+	color:#333;
+}
+.subNavigationRight li a:hover
+{
+	text-decoration:none;
+	color:#fff;
+	background:#2f6ea9;
+	border-top:1px solid #4f84b6;
+	border-left:1px solid #4f84b6;
+	border-right:1px solid #296093;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+}
+.subNavigationRight li a.stay:hover
+{
+	cursor:default;
+	text-decoration:none;
+	color:#fff;
+	font-weight:bold;
+	background:url(../../../img/hmma/tab/tabSecond_stay.png) repeat-x;
+	border-top:1px solid #e66b5b;
+	border-left:1px solid #e66b5b;
+	border-right:1px solid #b5301f;
+	border-top:1px solid #f9faf2;
+	border-left:1px solid #f9faf2;
+	border-right:1px solid #c8c9c3;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+	color:#333;
+}
+
+.hmma060TDWidth th,.hmma060TDWidth td		{ width:25%; }
+.hmma060TDWidth th.hmma060TDWidth50,
+.hmma060TDWidth td.hmma060TDWidth50		{ width:50%; }
+.hmma060TDWidth td.hmma060TDMinWidth500px		{ min-width:500px; }
+
+.always_cr{
+	background:#607bc8;
+}

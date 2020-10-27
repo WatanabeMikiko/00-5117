@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<title>Live Members</title>
+
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+<script type="text/javascript">
+<!--
+$(document).ready(function() {
+	var $fdlUrl = $("#fdlUrl");
+	if($fdlUrl.length === 1){
+		var url = $fdlUrl.val();
+		if(url !== ""){
+			window.location.href = url;
+		}
+	}
+});
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml02013Form">
+
+<span id="allMessages" te:omittag="true"/>
+
+<span id="isFdlLink-1" te:omittag="true">
+
+<a id="fdlLink" href="dummy">移動しない場合はここを押してください。</a>
+
+<input type="hidden" id="companyCd-30"/>
+<input type="hidden" id="officeCd-30"/>
+<input type="hidden" id="kokyakuCd-30"/>
+
+<input type="hidden" id="fdlUrl"/>
+
+</span>
+
+</form>
+
+</body>
+</html>

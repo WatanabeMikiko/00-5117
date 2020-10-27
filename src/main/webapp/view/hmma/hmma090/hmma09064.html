@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >自動送信メール内容</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09064.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma09070Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<h4>
+			<span id="isCreditCard">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[クレジットカード]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isConveni">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[コンビニ決済]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isBank">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[銀行振込]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isAct">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[代引き]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isDelivery">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[配送完了]&nbsp;時の自動送信メール
+			</span>
+		</h4>
+
+		<div class="subNavigation borderNone">
+			<ul>
+				<li>
+					<a class="stay" href="#">編集</a>
+				</li>
+				<li>
+					<a onclick="linkSubmit('doHmma09065');">本文プレビュー</a>
+					<input type="submit" id="doHmma09065" value="本文プレビュー" class="btn" style="display:none;" />
+				</li>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+
+		<table width="100%" class="normalTable mb10">
+			<tr>
+				<th width="120" class="nowrap">
+					<p>自動送信設定する</p>
+				</th>
+				<td>
+					<input type="checkbox" id="ecmSendFlg" name="ecmSendFlg" />
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap">
+					<p>件名<span class="hissu">(※)</span></p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="ecmTitle" title="件名" onkeypress="enterCancel(event||window.event);" style="width:340px;"/>
+					<br/>
+					<span id="ecmTitleMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap">
+					<p>本文<span class="hissu">(※)</span></p>
+				</th>
+				<td>
+					<textarea id="ecmBodyText" title="本文" class="inputText line15" style="width:800px;height:600px;"></textarea><br/>
+					<span id="ecmBodyTextMessage" class="valimes"></span>
+
+					<div class="padding10">
+					※本文に連絡先メールアドレスを埋込みたい場合は、<strong>{contact}</strong>で埋め込むことができます。<br/>
+				 	（連絡先メールアドレスは<a class="f10 linkColor" href="../hmma002/hmma00221.html">「自社情報の編集」</a>画面の「店舗・営業所の編集」で登録されているメールアドレスが表示されます。）
+					<br/>
+					※本文に店舗名を埋込みたい場合は、<strong>{shop}</strong>で埋め込むことができます。
+				 	（店舗名は<a class="f10 linkColor" href="../hmma002/hmma00221.html">「自社情報の編集」</a>画面の「店舗・営業所の編集」で登録されている店舗･営業所名が表示されます。）
+					<br/>
+					※本文にお客様の氏名を埋込みたい場合は、<strong>{name}</strong>で埋め込むことができます。
+					<br/>
+					※本文にお客様の住所を埋込みたい場合は、<strong>{address}</strong>で埋め込むことができます。
+					<br/>
+					※本文にお客様の電話番号を埋込みたい場合は、<strong>{tel}</strong>で埋め込むことができます。
+					<br/>
+					※本文に注文内容を埋込みたい場合は、<img src="../../../img/hmma/icon/help_w.png" /><a onclick="open09066();"><strong>{order}</strong></a>で埋め込むことができます。
+					</div>
+
+				</td>
+			</tr>
+		</table>
+
+		<p class="mb10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+		<a class="btn btn_4c centerAuto mb15" onclick="linkSubmit('doUpdate');">設定</a>
+		<input type="submit" id="doUpdate" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doHmma09063');">戻る</a>
+	 <input type="submit" id="doHmma09063" style="display:none;"/>
+	</div>
+
+<input type="hidden" id="ecmMethodCd"/>
+<input type="hidden" id="ecCustomerMailBodyDtoSave"/>
+
+</form>
+</body>
+</html>

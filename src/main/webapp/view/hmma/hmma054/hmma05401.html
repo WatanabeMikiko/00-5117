@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>報告内容</title>
+<!-- jquery datepicker -->
+<script  src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<!-- jquery関数を別名で使用する -->
+<script type="text/javascript">
+<!--
+jQuery.noConflict();
+var j$ = jQuery;
+-->
+</script>
+<!-- page js css -->
+<link rel="stylesheet" type="text/css" href="../../../css/hmma/hmma054/hmma05401.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma054/hmma05401.js"></script>
+</head>
+
+<body>
+<form id="hmma05401Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<span id="targetHaUserName" te:omittag="true"/>&nbsp;日報&nbsp;報告内容/返信一覧<br/><br/>
+
+<!-- 検索項目 -->
+<p>検索期間</p>
+<input type="text" id="drDateStartCond" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>&nbsp;―&nbsp;<input type="text" id="drDateEndCond" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+<span id="drDateStartCondMessage" class="valimes"/>&nbsp;&nbsp;<span id="drDateEndCondMessage" class="valimes"/>
+<input type="button" id="doSearch" value="検索"/>&nbsp;&nbsp;<input type="button" id="doHmma05400" value="日報画面へ"/>
+
+<!-- 個人 報告一覧 -->
+<div id="oneReportListDom" style="dummy">
+<table width="100%">
+	<thead class="theader">
+		<th>日付</th>
+		<th>報告</th>
+		<th>フィードバック</th>
+	</thead>
+	<tbody id="drItems">
+	<tr id="drrow" class="dummy" height="200px">
+		<td width="10%"><a id="doHmma05400Link" onclick="dummy" class="linkSubmit"><span id="drDateStr" te:omittag="true"/></a></td>
+		<td width="45%"><pre><span id="drText" te:omittag="true"/></pre></td>
+		<td width="45%"><pre><span id="drResponse" te:omittag="true"/></pre></td>
+	</tr>
+	</tbody>
+</table>
+</div>
+
+<!-- 複数人 報告一覧 -->
+<div id="manyReportListDom" style="dummy">
+<table id="manyReportTbl" width="dummy">
+	<tr>
+		<td>&nbsp;</td>
+		<div id="haUserItems">
+		<td>
+			<table>
+				<thead class="theader">
+					<th colspan="2" width="500px">
+						<span id="haUserName"/>
+					</th>
+				</thead>
+				<thead class="theader">
+					<th>報告</th>
+					<th >返信</th>
+				</thead>
+			</table>
+		</td>
+		</div>
+	</tr>
+	<div id="drItems">
+	<tr  id="drrow" class="dummy" height="200px">
+		<td width="85px">
+			<input type="hidden" id="drIndex-x"/>
+			<a id="doHmma05400Link" onclick="dummy" class="linkSubmit"><span id="drDateStr" te:omittag="true"/></a>
+		</td>
+		<div id="drDtoChildItems">
+		<td width="500px">
+			<input type="hidden" id="drDtoChildIndex-x"/>
+			<table width="100%" height="100%" >
+				<tr id="manyReportTblTr" title="dummy">
+					<td width="50%" style="border:1px solid #ffffff;">
+						<pre><span id="drText" te:omittag="true"/></pre>
+					</td>
+					<td width="50%" style="border:1px solid #ffffff;">
+						<pre><span id="drResponse" te:omittag="true"/></pre>
+					</td>
+				</tr>
+			</table>
+		</td>
+		</div>
+	</tr>
+	</div>
+</table>
+</div>
+
+<!-- save data 05401 -->
+<input type="hidden" id="selectedDate"/>
+<input type="hidden" id="targetHaUserId"/>
+<input type="hidden" id="clickDate"/>
+
+</form>
+</body>
+
+</html>

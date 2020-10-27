@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客個人編集</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma017/hmma01705.css" type="text/css" />
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01705.js?a=1"></script>
+
+<!--
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+-->
+
+<!--
+<script language="JavaScript" src="../../../js/prototype.js"></script>
+-->
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:-18px;
+ }
+-->
+</style>
+
+<script type="text/javascript">
+<!--
+var hmma01705UpdateConfirm = function(){
+	if($("#lmappRegistrationFlag").val() == "true"){
+		if($("#kyaPass").val() == ""){
+			return window.confirm("ログインパスワードを消去しLiveMembers非会員とする場合、アプリ版LiveMembersの利用状況が全て利用制限中となります。\n更新します。よろしいですか？");
+		}else{
+			return updateConfirm();
+		}
+	}else{
+		return updateConfirm();
+	}
+}
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmma01705Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+
+	// 会員有効期間（開始）Datepickerの設定
+	$('#rankLimitStartDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+
+	// 会員有効期間（終了）Datepickerの設定
+	$('#rankLimitEndDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+
+	// 他社レセコン連携 施術開始日Datepickerの設定
+	$('#medicalDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+	// 他社レセコン連携 資格取得日Datepickerの設定
+	$('#licenseDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+	// 他社レセコン連携 期限Datepickerの設定
+	$('#licenseLimitDate').datepicker({
+		  showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin : ['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+
+	//他社レセコン連携 入力チェックのワーニング表示
+	if ($('#outsideRezeptLinkFlg-30').val() == 'true') {
+		//ワーニング有なら表示
+		if ($('#warningCode').val() != "" && $('#warningMsg').val() != "") {
+			var state = window.confirm($('#warningMsg').val());
+			if (state) {
+				linkSubmit('doWarningOK');
+			}
+		}
+	}
+
+	//他社レセコン連携 保険者情報の入力可否
+	enable_insurance();
+});
+//-->
+</script>
+<!-- mainContainer -->
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+<input type="hidden" id="companyCd-30" />
+<input type="hidden" id="kokyakuCd-30" />
+<input type="hidden" id="salesImportAuth" />
+
+<input type="hidden" id="kyaKaiinNo" />
+<input type="hidden" id="officeFixedValueNotSetList" />
+<input type="hidden" id="publicKaiinNoOfficeFlg" />
+
+<input type="hidden" id="kokyakuOfficeSearchFlag" />
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01700');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/personal.png" />顧客（個人）の編集</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom">
+				<div class="pl15 pr15 pt15">
+	<h4>顧客区分：個人&nbsp;&nbsp;&nbsp;登録日付：<span id="regDate" te:omittag="true"/></h4>
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:120px;">
+						会員番号
+					</th>
+					<td style="width:auto;">
+						<span id="isPublicKaiinNoOfficeFlg" te:omittag="true">
+							<p class="f10">店舗選択</p>
+							<select id="kaiinNoOfficeCd"><option value="0"/></select>
+						</span>
+						<a class="btn_s btn_9c_s" style="display:inline-block;" shape="rect" onclick="publicKaiinNoClick()">会員番号自動発行</a>
+						<input type="submit" id="doPublicKaiinNo" style="display:none;"/>
+						<p class="f10">会員番号</p>
+						<input type="text" class="inputText" id="kyaPublicKaiinNo" title="会員番号" size="10" style="ime-mode: inactive; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaPublicKaiinNoMessage" class="valimes"/>
+						<img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" /><a class="arial" target="_blank" href="../hmma090/hmma090A1.html?newwindow=true">会員番号の設定ページはこちら</a>
+					</td>
+
+					<th id="barCodeFrame1" style="width:120px;" rowspan="dummy">
+						有効会員バーコード<br/>
+						※上から最新の順で表示しています<br/><br/>
+						削除したいバーコードのチェックを外して下さい。<br/>
+						※注意：一度削除したバーコードは元に戻せません。
+					</th>
+					<td id="barCodeFrame2" style="width:300px;" rowspan="dummy">
+						<ul id="barCodeRelationItems">
+							<li style="height:20px">
+								<label><input id="barCodeValidFlg" type="checkbox" checked="checked" /><span id="manufacturerPartNumber" /></label>
+							</li>
+						</ul>
+					</td>
+				</tr>
+
+				<span id="iscustomizeMemberRankFlg" te:omittag="true">
+				<tr>
+					<th style="width:120px;">
+						会員ランク
+					</th>
+					<td style="width:auto;">
+						<span>
+							<select id="memberRankCd" onchange="linkSubmit('doChangeMemberRank');"/>
+						</span>
+						<input type="submit" id="doChangeMemberRank" style="display:none;"/>
+
+						<span id="isselectMemberRankLimitFlg" te:omittag="true">
+						<span>
+							&nbsp;有効期間：
+							<input type="text" class="inputText inputTextTime" id="rankLimitStartDate" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="会員有効期間（開始）"/>
+							～
+							<input type="text" class="inputText inputTextTime" id="rankLimitEndDate" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="会員有効期間（終了）"/>
+							（未入力の場合は無期限になります）
+							<p><span id="rankLimitStartDateMessage" class="valimes"/></p>
+							<p><span id="rankLimitEndDateMessage" class="valimes"/></p>
+						</span>
+						</span>
+						<span id="isNotselectMemberRankLimitFlg" te:omittag="true">
+						<span>
+							&nbsp;<span class="disabled">有効期間：</span>
+							<input type="text" class="inputText inputTextTime disabled" disabled="disabled"/>
+							<span class="disabled">～</span>
+							<input type="text" class="inputText inputTextTime disabled" disabled="disabled"/>
+							<span class="disabled">（未入力の場合は無期限になります）</span>
+						</span>
+						</span>
+
+					</td>
+				</tr>
+				</span>
+
+				<tr>
+					<th style="width:120px;">
+						担当者
+					</th>
+					<td style="width:auto;">
+						<select id="kyaTantouCd"><option value="0"></option></select>&nbsp;&nbsp;&nbsp;
+					</td>
+				</tr>
+				</table>
+
+				</div>
+			</td>
+			</tr>
+			<tr>
+			<td class="tableBack pr15 pl15 pt10">
+
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:120px;">
+						名前<span class="hissu">(※1)</span>
+					</th>
+					<td style="width:auto;">
+						<div class="fleft mr3"><p class="f10">姓：</p><input type="text" class="inputText" id="kyaNameSei" title="姓" size="15" style="ime-mode: active; width:120px;" onblur="chkKyaName01705()" onkeypress="enterCancel(event||window.event);"/></div>
+						<div class="fleft mr3"><p class="f10">名：</p><input type="text" class="inputText" id="kyaNameMei" title="名" size="15" style="ime-mode: active; width:120px;" onblur="chkKyaName01705()" onkeypress="enterCancel(event||window.event);"/>
+							<span id="isDummyflagDisp-1" te:omittag="true">
+								<input type="checkbox" class="ml3" id="kyaDummyFlag"/>ダミー顧客として扱う
+							</span>
+						</div>
+						<input type="hidden" id="kyaNameOld"/><!-- JavaScriptでの比較用 -->
+						<span id="kyaNameSeiMessage" class="valimes"></span>
+						<span id="kyaNameMeiMessage" class="valimes"></span>
+						<font id="chkKyaNameMessage" class="valimes"></font>
+					</td>
+					<th style="width:120px;">
+						性別・血液型
+					</th>
+					<td style="width:auto;">
+						<select id="kyaSex">
+							<option value="0"></option>
+						</select>
+						<select id="kyaBType">
+							<option value="0"></option>
+						</select>
+					</td>
+					<!--
+					<th style="width:120px;">
+						敬称
+					</th>
+					<td style="width:296px;">
+						<input type="text" class="inputText" id="kyaKeisyo" title="敬称" size="10" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaKeisyoMessage" class="valimes"></span>
+					</td>
+					-->
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						フリガナ<span class="hissu">(※)</span>
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaFurigana" title="フリガナ" size="30" style="ime-mode: active; width:249px;" onblur="chkKyaFurigana01705()" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="kyaFuriganaMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						生年月日・年代
+					</th>
+					<td style="width:auto;">
+						<input type="text" class="inputText" id="kyaBirthday" title="生年月日"  style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event);"/> <span class="f10 arial">(yyyy/MM/dd)</span>
+						<select id="kyaNendai">
+							<option value="0"></option>
+						</select><br/>
+						<span id="kyaBirthdayMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr id="rowAddr" style="dummy">
+					<th style="width:120px;">
+						住所
+					</th>
+					<td colspan="3" style="width:auto;">
+						<div class="fleft mr3">
+							<p class="f10">郵便番号：</p>
+							<input type="text" class="inputText" id="kyaPostNo1" title="郵便番号1" size="10" readonly="true"  style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+    					<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+    					<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+						</div>
+						<div class="fleft mr3"><p class="f10">都道府県：</p>
+							<span id="isdoHmma017AddrModAuthFlg-1">
+								<select id="kyaAddCd" style="width:120px;"><option value="0"></option></select>
+							</span>
+							<span id="isNotdoHmma017AddrModAuthFlg-1">
+								<input id="kyaAddNm" type="text" class="inputText" style="width:120px;" readonly="true" />
+								<input id="kyaAddCd" type="hidden" />
+							</span>
+						</div>
+						<div class="clear"></div>
+						<div class="fleft mr3"><p class="f10">市・区：</p>
+							<input type="text" class="inputText" id="kyaAddress1" title="住所1" size="34" style="ime-mode: active; width:249px;" readonly="true" onkeypress="enterCancel(event||window.event);" />
+						</div>
+						<div class="fleft mr3"><p class="f10">番地：</p><input type="text" class="inputText" id="kyaAddress2" readonly="true" title="住所2" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">アパート・マンション：</p><input type="text" class="inputText" id="kyaAddress3"  readonly="true" title="住所3" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<br/>
+						<span id="kyaPostNo1Message" class="valimes"></span>
+						<span id="kyaAddress1Message" class="valimes"></span>
+						<span id="kyaAddress2Message" class="valimes"></span>
+						<span id="kyaAddress3Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						電話番号
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaTel1" title="電話番号1" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="kyaTel1Message" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						携帯番号
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaMTel1" title="携帯番号1" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="kyaMTel1Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						FAX番号
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaFax1" title="FAX番号1" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="kyaFax1Message" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						<span id="isdoHmma017MailRefAuthFlg">メールアドレス・<br />アドレス区分<span class="hissu">(※1)</span></span>
+					</th>
+					<td style="width:400px;">
+						<span id="cellMail" style="dummy">
+							<input type="text" class="inputText" id="kyaMailAddress"  readonly="true" title="メールアドレス" style="ime-mode: inactive; width:175px;" size="50" onblur="chkKyaMailAddress01705(true)" onkeypress="enterCancel(event||window.event);"/>
+							<span id="isdoHmma017MailModAuthFlg-1">
+								<select id="makKbn" disabled="false">
+									<option value="0"></option>
+								</select>
+							</span>
+							<span id="isNotdoHmma017MailModAuthFlg-1">
+								<input id="makKbnNm" type="text" class="inputText" readonly="true" />
+								<input id="makKbn" type="hidden" />
+							</span>
+							<span id="kyaMailAddressMessage" class="valimes"></span>
+							<font id="chkKyaMailAddressMessage" class="valimes"></font>
+							<input type="hidden" id="ngKyaMailAddress" /><!-- JavaScriptでの比較用 -->
+							<input type="hidden" id="kyaMailAddressOld"/><!-- JavaScriptでの比較用 -->
+							<input type="hidden" id="mailNullFlg" /><!-- JavaScriptでの比較用 -->
+						</span>
+					</td>
+				</tr>
+
+
+				<tr>
+					<th style="width:120px;">
+						ＨＰアドレス
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" class="inputText fleft" id="kyaHpUrl" title="ＨＰアドレス" style="ime-mode: inactive; width:508px;" onkeypress="enterCancel(event||window.event);"/>
+						<a onclick="linkSubmit('hpTest');" class="btn_6c_s bold btn_s fleft ml2"><img src="../../../img/hmma/icon/blankWindow.png" class="mb4 " />HPテスト</a>
+						<input id="hpTest" type="button" value="test" style="display:none;" onClick="openTestUrl(kyaHpUrl.value)"/>
+						<br/>
+						<span id="kyaHpUrlMessage" class="valimes"></span>
+
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						連名1
+					</th>
+					<td style="width:400px;">
+						<div class="fleft mr3"><p class="f10">姓：</p><input type="text" class="inputText" id="kyaRenmei1Sei" title="姓" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<div class="fleft mr3"><p class="f10">名：</p><input type="text" class="inputText" id="kyaRenmei1Mei" title="名" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<span id="kyaRenmei1SeiMessage" class="valimes"></span>
+						<span id="kyaRenmei1MeiMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						連名2
+					</th>
+					<td style="width:400px;">
+						<div class="fleft mr3"><p class="f10">姓：</p><input type="text" class="inputText" id="kyaRenmei2Sei" title="姓" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<div class="fleft mr3"><p class="f10">名：</p><input type="text" class="inputText" id="kyaRenmei2Mei" title="名" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<span id="kyaRenmei2SeiMessage" class="valimes"></span>
+						<span id="kyaRenmei2MeiMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						連名3
+					</th>
+					<td style="width:400px;">
+						<div class="fleft mr3"><p class="f10">姓：</p><input type="text" class="inputText" id="kyaRenmei3Sei" title="姓" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<div class="fleft mr3"><p class="f10">名：</p><input type="text" class="inputText" id="kyaRenmei3Mei" title="名" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<span id="kyaRenmei3SeiMessage" class="valimes"></span>
+						<span id="kyaRenmei3MeiMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						連名4
+					</th>
+					<td style="width:400px;">
+						<div class="fleft mr3"><p class="f10">姓：</p><input type="text" class="inputText" id="kyaRenmei4Sei" title="姓" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<div class="fleft mr3"><p class="f10">名：</p><input type="text" class="inputText" id="kyaRenmei4Mei" title="名" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/></div>
+						<span id="kyaRenmei4SeiMessage" class="valimes"></span>
+						<span id="kyaRenmei4MeiMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+					<tr>
+						<th class="nowrap">
+							<p>診察券番号</p>
+						</th>
+
+						<td>
+							<div class="inlineBox">
+								<input type="text" class="inputText" id="patientRegistrationCardNumber" title="診察券番号" size="30" style="width:200px;" onkeypress="enterCancel(event||window.event);"/>
+								<span id="patientRegistrationCardNumberMessage" class="valimes"></span>
+							</div>
+						</td>
+					</tr>
+				</span>
+				</table>
+			</td>
+			</tr>
+
+
+
+
+			<tr>
+			<td class="tableBack pr15 pl15 pt10 pb10">
+
+				<table width="100%" class="normalTable">
+				<span id="isKokyakuOfficeSearchFlag" te:omittag="true">
+				<tr>
+					<th style="width:120px;">
+						所属店舗
+					</th>
+					<td colspan="3">
+						<ul id="kokyakuOfficeItems">
+							<li class="shopBox">
+
+								<!-- ログインユーザ所属店舗以外 変更不可 -->
+								<span id="iskomDisableFlg" te:omittag="true">
+    								<span id="ofNameDispCut" title="dummy"/>
+										<input type="hidden" id="komFlg" />
+								</span>
+
+								<span id="isNotkomDisableFlg" te:omittag="true">
+    								<label>
+    								<input type="checkbox" id="komFlg" name="komFlg"/>
+    								<span id="ofNameDispCut" title="dummy"/>
+    								</label>
+    						</span>
+								<input type="hidden" id="kokyakuOfficeIndex"/>
+							</li>
+						</ul>
+					</td>
+				</tr>
+				</span>
+				<tr>
+					<span id="isKyaPointDspFlg">
+					<th style="width:120px;">
+						ポイント残高
+					</th>
+					<td colspan="3">
+    						<input type="text" class="T_currency inputText" id="kyaPoint" title="ポイント残高" readonly="true" size="3" style="width:120px;" onkeypress="enterCancel(event||window.event);" /> pt<br/>
+						<span id="kyaPointMessage" class="valimes"></span>
+						<input type="hidden" id="kyaPointOrg"/>
+					</td>
+					</span>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						最新購入・<br />来店日
+					</th>
+					<td colspan="3" style="width:auto;">
+						<div class="fleft mr3"><p class="f10">日付：</p>
+						<input type="text" class="inputText" id="kyaLastPurchaseDay" title="日付" style="ime-mode: inactive; width:120px;" onkeypress="enterCancel(event||window.event);"/><span class="f10 arial"> (yyyy/MM/dd)</span></div>
+
+						<div class="fleft mr3"><p class="f10">時間：</p>
+						<input type="text" class="inputText" id="kyaLastPurchaseTime" title="時間" size="10" maxlength="5" style="ime-mode: disabled; width:40px;" onkeypress="enterCancel(event||window.event);" /><span class="f10 arial"> （HH[0-23]:mm）</span></div>
+						<span id="kyaLastPurchaseDayMessage" class="valimes"></span>
+						<span id="kyaLastPurchaseTimeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						顧客グループ
+					</th>
+					<td colspan="3">
+						<ul id="kokyakuGroupItems">
+							<li class="groupBox">
+								<label>
+								<input type="checkbox" id="checkFlag" name="checkFlag"/>
+								<span id="kokyakuGroupNameCut" title="dummy"/>
+								</label>
+								<input type="hidden" id="kokyakuGroupIndex"/>
+							</li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						DM配信
+					</th>
+					<td colspan="3">
+						<input type="checkbox" id="kyaDmFlg" disabled="false"/>DM配信の対象者とする<br/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">DM宛先住所</th>
+					<td style="width:400px;">
+						<span id="dmAddressKbn-hoge">個人<input type="radio" name="dmAddressKbn" value="1"/>&nbsp;／&nbsp;勤務先<input type="radio" name="dmAddressKbn" value="2"/></span>
+					</td>
+					<th style="width:120px;">DM宛先表示項目</th>
+					<td style="width:400px;">
+						<input type="checkbox" id="kyaKinmuSakiDmFlg"/>勤務先名&nbsp;
+						<input type="checkbox" id="kyaBsyoDmFlg"/>部署&nbsp;
+						<!--
+						<input type="checkbox" id="kyaYakusyokuDmFlg"/>役職
+						-->
+						<input type="hidden" id="kyaYakusyokuDmFlg"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						メルマガ登録
+					</th>
+					<td style="width:400px;">
+						<input type="checkbox" id="mgFlg" disabled="false"/>メルマガ配信の対象者とする<br/>
+					</td>
+					<th style="width:120px;">
+						アンケート通知
+					</th>
+					<td style="width:400px;">
+						<input type="checkbox" id="enqFlg" disabled="false"/>アンケート通知の対象者とする
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">初回来店動機</th>
+					<td>
+						<select id="kyaDoukiCd">
+							<option value="0"></option>
+						</select>
+					</td>
+					<th style="width:120px;">初回来店動機登録日</th>
+					<td style="width:400px;">
+						<div class="fleft mr3"><p class="f10">日付：</p>
+						<input type="text" class="inputText" id="kyaDoukiDateDay" title="日付" style="ime-mode: inactive; width:120px;" onkeypress="enterCancel(event||window.event);"/><span class="f10 arial"> (yyyy/MM/dd)</span></div>
+						<div class="fleft mr3"><p class="f10">時間：</p>
+						<input type="text" class="inputText" id="kyaDoukiDateTime" title="時間" size="10" maxlength="5" style="ime-mode: disabled; width:40px;" onkeypress="enterCancel(event||window.event);" /><span class="f10 arial"> （HH[0-23]:mm）</span></div>
+						<span id="kyaDoukiDateDayMessage" class="valimes"></span>
+						<span id="kyaDoukiDateTimeMessage" class="valimes"></span>
+					</td>
+				</tr>
+				</table>
+			</td>
+			</tr>
+
+
+			<!-- 他社レセコン連携 -->
+			<span id="isOutsideRezeptLinkFlg" te:omittag="true">
+			<tr>
+				<td class="tableBack pr15 pl15 pt10 pb10">
+					<div class="insuranceinfo">
+						<table class="normalTable mb10">
+							<tr>
+								<th>施術開始日</th>
+								<td>
+									<input type="text" class="inputText inputTextTime" id="medicalDate" title="施術開始日" onkeypress="enterCancel(event||window.event);" /><br/>
+								</td>
+							</tr>
+						</table>
+						<div class="column2">
+							<div>
+								<table class="normalTable mb10">
+									<tr>
+										<th>保険者情報の有無</th>
+										<td>
+											<label><input type="checkbox" id="insuranceFlg" onchange="enable_insurance();"/>保険者情報あり</label>
+										</td>
+									</tr>
+								</table>
+								<table name="insurance_frame" class="normalTable mb10">
+									<tr>
+										<th>保険証の切替</th>
+										<td>
+											<label><input type="checkbox" id="insuranceSwitchFlg" onchange="enable_insurance();"/>保険者、負担割合の変更がある場合はチェックしてください</label>
+											<span id="isNotNullInsuranceSwitchLastTime" te:omittag="true">
+											<p>（前回 <span id="insuranceSwitchLastTime" te:omittag="false"/>に保険証の切替が指示されました。）</p>
+											</span>
+										</td>
+									</tr>
+								</table>
+								<table name="insurance_frame" class="normalTable table_insurance mb10">
+									<tr>
+										<th rowspan="6">保険者情報</th>
+									</tr>
+									<tr>
+										<th>保険者番号</th>
+										<td>
+											<input type="text" class="inputText" id="insuranceNumber" title="保険者番号" onblur="getInsuranceName();" size="50" style="ime-mode: active; width:100px;" onkeypress="enterCancel(event||window.event);" />
+											<br/>
+											<div class="mt5">
+												<span id="insuranceType" te:omittag="false"/>
+												&nbsp;
+												<span id="insuranceName" te:omittag="false"/>
+												<br/>
+												<input type="hidden" id="insuranceName-30" />
+												<input type="hidden" id="insuranceType-30" />
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<th>記号・番号</th>
+										<td>
+											<input type="text" class="inputText" id="insSymbol" title="記号" size="50" style="ime-mode: active; width:100px;" onkeypress="enterCancel(event||window.event);" />
+											・
+											<input type="text" class="inputText" id="insNumber" title="記号" size="50" style="ime-mode: active; width:100px;" onkeypress="enterCancel(event||window.event);" />
+										</td>
+									</tr>
+									<tr>
+										<th>資格取得日</th>
+										<td>
+											<div class="fleft mr3">
+												<p class="f10">取得日：</p>
+												<input type="text" class="inputText inputTextTime" id="licenseDate" title="資格取得日" onkeypress="enterCancel(event||window.event);" />
+											</div>
+											<div class="fleft mr3">
+												<p class="f10" style="text-indent:25px;">期限日：</p>
+												&nbsp;～&nbsp;
+												<input type="text" class="inputText inputTextTime" id="licenseLimitDate" title="期限" onkeypress="enterCancel(event||window.event);" />
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<th>事業所名</th>
+										<td>
+											<input type="text" class="inputText" id="insOfficeName" title="事業所名" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" />
+											<span id="insOfficeNameMessage" class="valimes"/>
+										</td>
+									</tr>
+									<tr>
+										<th>事業所住所</th>
+										<td>
+											<input type="text" class="inputText" id="insOfficeAddress" title="事業所住所" size="50" style="ime-mode: active; width:400px;" onkeypress="enterCancel(event||window.event);" />
+											<span id="insOfficeAddressMessage" class="valimes"/>
+										</td>
+									</tr>
+								</table>
+								<table name="insurance_frame" class="normalTable mb10">
+									<tr>
+										<th>続柄</th>
+										<td>
+											<select id="relationshipKbn">
+												<option value="0"></option>
+											</select>
+										</td>
+									</tr>
+									<tr>
+										<th>負担割合</th>
+										<td>
+											<select id="burdenRatioKbn">
+												<option value="0"></option>
+											</select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div>
+
+								<div name="insurance_frame">
+									<a class="btn_s btn_13c_s bold mb3" style="font-size:11px; line-height:20px;" shape="rect" onclick="linkSubmit('doSetpatient');">患者情報を被保険者欄に展開</a>
+									<input type="submit" id="doSetpatient" style="display:none;"/>
+								</div>
+
+								<table name="insurance_frame" class="normalTable table_insured mb10">
+									<tr>
+										<th rowspan="6">被保険者・世帯主</th>
+									</tr>
+									<tr>
+										<th>名前</th>
+										<td>
+											<div class="fleft mr3">
+												<p class="f10">姓：</p>
+												<input type="text" class="inputText" id="insuredNameSei" title="姓" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/>
+												<span id="insuredNameSeiMessage" class="valimes"/>
+											</div>
+											<div class="fleft mr3">
+												<p class="f10">名：</p>
+												<input type="text" class="inputText" id="insuredNameMei" title="名" size="15" style="ime-mode: active; width:120px;" onkeypress="enterCancel(event||window.event);"/>
+												<span id="insuredNameMeiMessage" class="valimes"/>
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<th>フリガナ</th>
+										<td>
+											<input type="text" class="inputText" id="insuredNameKana" title="フリガナ" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" />
+											<span id="insuredNameKanaMessage" class="valimes"/>
+										</td>
+									</tr>
+									<tr>
+										<th>性別</th>
+										<td>
+											<select id="insuredGenderKbn">
+												<option value="0"></option>
+											</select>
+										</td>
+									</tr>
+									<tr>
+										<th>住所</th>
+										<td>
+											<div class="fleft mr3">
+												<p class="f10">郵便番号：</p><input type="text" class="inputText" id="insuredPostNo" title="郵便番号" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+											<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetInsuredAddressByZipCode');">住所に変換</a>
+											<input type="submit" id="doSetInsuredAddressByZipCode" style="display:none;"/>
+											&nbsp;
+											</div>
+
+											<div class="fleft mr3"><p class="f10">都道府県：</p><select id="insuredAddCd"><option value="0"></option></select></div>
+											<div class="clear"></div>
+											<div class="fleft mr3"><p class="f10">市・区：</p><input type="text" class="inputText" id="insuredAddress1" title="市・区" size="34" style="ime-mode: active; width:180px;" onkeypress="enterCancel(event||window.event);" /></div>
+											<div class="fleft mr3"><p class="f10">番地：</p><input type="text" class="inputText" id="insuredAddress2" title="番地" size="34" style="ime-mode: active; width:180px;" onkeypress="enterCancel(event||window.event);" /></div>
+											<div class="fleft mr3"><p class="f10">アパート・マンション：</p><input type="text" class="inputText" id="insuredAddress3" title="アパート・マンション" size="34" style="ime-mode: active; width:180px;" onkeypress="enterCancel(event||window.event);" /></div>
+											<span id="insuredPostNoMessage" class="valimes"/>
+											<span id="insuredAddress1Message" class="valimes"/>
+											<span id="insuredAddress2Message" class="valimes"/>
+											<span id="insuredAddress3Message" class="valimes"/>
+										</td>
+									</tr>
+									<tr>
+										<th>電話番号</th>
+										<td>
+											<input type="text" class="inputText" id="insuredTel" title="電話番号" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" />
+											<span id="insuredTelMessage" class="valimes"/>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<table name="insurance_frame" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">医療助成の有無</th>
+								<td colspan="5">
+									<p>医療助成がある場合はチェックを付けてください。(医療助成の詳細情報はレセコンから登録してください。)</p>
+									<label>医療助成あり<input type="checkbox" id="assistFlg"/></label>
+								</td>
+							</tr>
+							<span id="isassistFlg-1" te:omittag="true">
+							<tr>
+								<th style="width:120px;">助成種別</th>
+								<td style="width:300px;">
+									<span id="assistType" te:omittag="true"/>
+								</td>
+								<th style="width:120px;">患者負担</th>
+								<td colspan="3">
+									<span id="assistBurdenRatio" te:omittag="true"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">公費番号</th>
+								<td style="width:300px;">
+									<span id="assistPublicNumber" te:omittag="true"/>
+								</td>
+								<th style="width:120px;">市区町村</th>
+								<td style="width:300px;">
+									<span id="assistPublicName" te:omittag="true"/>
+								</td>
+								<th style="width:120px;">受給者番号</th>
+								<td>
+									<span id="assistRecipientNumber" te:omittag="true"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">開始日</th>
+								<td style="width:300px;">
+									<span id="assistLicenseDate" te:omittag="true"/>
+								</td>
+								<th style="width:120px;">期限</th>
+								<td colspan="3">
+									<span id="assistLimitDate" te:omittag="true"/>
+								</td>
+							</tr>
+							</span>
+						</table>
+					</div>
+				</td>
+			</tr>
+			</span>
+			<!-- 他社レセコン連携 -->
+
+
+			<tr>
+			<td class="tableBackTop pr15 pl15 pt10 pb10">
+				<table width="100%" class="normalTable">
+				<tr>
+					<th style="width:120px;">
+						職業
+					</th>
+					<td colspan="3">
+						<select id="kyaSyokugyoCd">
+							<option value="0"></option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						勤務先名
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaKinmuSakiMei" title="勤務先名" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaKinmuSakiMeiMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						部署名
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaBsyo" title="部署名" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaKinmuSakiMeiMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						役職名
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaYakusyoku" title="役職名" size="50" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+						<span id="kyaYakusyokuMessage" class="valimes"></span>
+					</td>
+					<th style="width:120px;">
+						勤務先電話
+					</th>
+					<td style="width:400px;">
+						<input type="text" class="inputText" id="kyaKinmuSakiTel1" title="勤務先電話1" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+						<span id="kyaKinmuSakiTel1Message" class="valimes"></span>
+					</td>
+				</tr>
+				<tr id="rowKinmuAddr" style="dummy">
+					<th style="width:120px;">
+						住所
+					</th>
+					<td colspan="3" style="width:auto;">
+						<div class="fleft mr3">
+							<p class="f10">郵便番号：</p><input type="text" class="inputText" id="kyaKinmuSakiPost1" readonly="true" title="勤務先郵便1" size="10" style="ime-mode: disabled; width:100px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+    					<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetKinmuSakiAddressByZipCode');">住所に変換</a>
+    					<input type="submit" id="doSetKinmuSakiAddressByZipCode" style="display:none;"/>
+    					&nbsp;
+						</div>
+						<div class="fleft mr3"><p class="f10">都道府県：</p>
+							<span id="isdoHmma017AddrModAuthFlg-2">
+								<select id="kyaKinmuSakiAddCd"><option value="0"></option></select>
+							</span>
+							<span id="isNotdoHmma017AddrModAuthFlg-2">
+								<input id="kyaKinmuSakiAddNm" type="text" class="inputText" style="width:100px;" readonly="true" />
+								<input id="kyaKinmuSakiAddCd" type="hidden" />
+							</span>
+						</div>
+						<div class="clear"></div>
+						<div class="fleft mr3"><p class="f10">市・区：</p><input type="text" class="inputText" readonly="true" id="kyaKinmuSakiAdd1" title="勤務先住所1" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">番地：</p><input type="text" class="inputText" readonly="true" id="kyaKinmuSakiAdd2" title="勤務先住所2" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">アパート・マンション：</p><input type="text" class="inputText" readonly="true" id="kyaKinmuSakiAdd3" title="勤務先住所3" size="34" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<br/>
+						<span id="kyaKinmuSakiPost1Message" class="valimes"></span>
+						<span id="kyaKinmuSakiAdd1Message" class="valimes"></span>
+						<span id="kyaKinmuSakiAdd2Message" class="valimes"></span>
+						<span id="kyaKinmuSakiAdd3Message" class="valimes"></span>
+
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						備考
+					</th>
+					<td colspan="3">
+						<textarea id="kyaBikou" title="備考" class="inputText line15" rows="2" cols="100" style="width:780px; height:80px; ime-mode: active;"></textarea><br/>
+						<span id="kyaBikouMessage" class="valimes"></span>
+					</td>
+				</tr>
+
+				<tr id="rowLoginPw" style="dummy">
+						<th style="width:120px;">ログインパスワード</th>
+						<td colspan="3" style="width:auto;">
+							<input type="text" id="kyaPass" title="ログインパスワード" class="inputText"/><br/>
+							<span id="kyaPassMessage" class="valimes"></span>
+						</td>
+				</tr>
+
+				</table>
+
+				<tr>
+					<td>
+						<p class="ml20">
+							※<span class="fRed">（※）</span>は必須入力です。<br />
+							※<span class="fRed">（※1）</span>は、「名前」または「メールアドレス」どちらかを入力してください。<br />
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td align="left" class="tableBackBottom centerAlign pb10">
+
+						<a id="doUpdateLink" onclick="linkSubmit('doUpdate');" class="btn btn_4c centerAuto" disabled="false">更新</a>
+						<input type="submit" id="doUpdate" value="updbtnLabel" class="btn btn_5c centerAuto" disabled="false" style="display:none;" onclick="return hmma01705UpdateConfirm();"/>
+					</td>
+				</tr>
+
+				<tr>
+					<td align="left" class="tableBack pt10 pl15 pb10">
+					※DM用宛名用・ジョイントメール用顧客として使用する場合の必須項目は「名前」・「敬称」・「フリガナ」・「住所」になります。<br/>
+					※メルマガ用・アンケート用・ジョイントメール用顧客として使用する場合の必須項目は「メールアドレス」になります。<br/>
+					</td>
+				</tr>
+
+				<tr>
+					<td align="left" class="tableBack pl15 pt10 pb10">
+						<a onclick="linkSubmit('doHmma01700');" class="backSamePage">顧客一覧</a>
+					</td>
+				</tr>
+
+				</td>
+				</tr>
+				</table>
+				<br/>
+	<script language="Javascript">
+	<!--
+	{
+	chkKyaMailAddress01705(false);
+	}
+	 -->
+	</script>
+
+	<input type="submit" id="doWarningOK" style="display:none;"/>
+
+	<input type="hidden" id="customizeMemberRankFlg" />
+	<input type="hidden" id="selectMemberRankLimitFlg" />
+
+	<input type="hidden" id="outsideRezeptLinkFlg-30" />
+	<input type="hidden" id="outsideRezeptCd" />
+
+	<input type="hidden" id="warningOKMapSave" />
+	<input type="hidden" id="warningCode" />
+	<input type="hidden" id="warningMsg" />
+
+	<input type="hidden" id="preInsuranceNumber" />
+	<input type="hidden" id="preRelationshipKbn" />
+	<input type="hidden" id="preBurdenRatioKbn" />
+	<input type="hidden" id="preMedicalDate" />
+	<input type="hidden" id="preKyaBirthday" />
+
+	<input type="hidden" id="lmappRegistrationFlag" />
+
+	<input type="hidden" id="dummyflagDisp" />
+
+<!-- /mainContainer -->
+</form>
+</body></html>

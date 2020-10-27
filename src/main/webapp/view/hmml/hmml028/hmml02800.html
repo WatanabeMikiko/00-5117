@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml008/hmml008.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+<script type="text/javascript">
+<!--
+
+//並び替え
+function sortSalesDate(ascSortFlg) {
+	$('#pageNum00800').val(0);
+	$('#sort_sales_date_asc_flg').val(ascSortFlg);
+	linkSubmit('doMoveSelfPage');
+}
+
+function clickBackButton() {
+	linkSubmit('doBackPage');
+}
+
+//-->
+</script>
+
+
+</head>
+<body>
+
+<form id="hmml02800Form" onSubmit="return doubleSubmitChk()">
+
+	<div class="slidebackground">
+	</div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doBackPage');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>来店履歴一覧</h2>
+			</div>
+			<div>
+				<div class="clfx">
+					<a>
+						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div canvas="container">
+
+		<div class="visithistorylist mgt45">
+
+			<div class="title_sort scroll clfx">
+				<p>件数<span class="colon">:</span><span id="allDataCnt" te:omittag="true"/>件</p>
+				<div class="sortarea">
+					<div class="">
+						<span class="sortname slidebar_right">
+
+							<span id="issort_sales_date_asc_flg" te:omittag="true">
+								日付の古い順
+							</span>
+							<span id="isNotsort_sales_date_asc_flg" te:omittag="true">
+								日付の新しい順
+							</span>
+
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<span id="isExistsHistory" te:omittag="true">
+			<div>
+				<ul class="master_list">
+
+					<span id="salesItems" te:omittag="true">
+					<li>
+						<a id="doHmml02801Link" onclick="dummy">
+							<input type="submit" id="doHmml02801" style="display:none;"/>
+							<p class="listtitle"><span id="ofName" te:omittag="true"/></p>
+							<div class="displaytable">
+								<div class="imagebox">
+
+									<span id="isExistssyoukaiEyeCatchingImg" te:omittag="true">
+    									<div class="thumbnail">
+    										<div class="centered">
+    											<img id="syoukaiEyeCatchingImg" src="dummy" />
+    										</div>
+    									</div>
+									</span>
+
+									<span id="isNotExistssyoukaiEyeCatchingImg" te:omittag="true">
+    									<div class="thumbnail noimage">
+    										<div class="centered">
+    											<img src="../../../img/hmml/app_common/svg/lmapp_noimage_symbol_LM_W.svg" />
+    										</div>
+    									</div>
+									</span>
+
+								</div>
+								<div class="shopinfo">
+									<div class="displaytable">
+										<div>
+											<input type="hidden" id="salesIndex"/><!-- ボタン押したときにIndexが設定される -->
+											<div class="th">来店日時</div>
+											<div class="td"><p><span id="salSalesDateJP" te:omittag="true"/></p></div>
+										</div>
+										<div>
+											<div class="th">スタッフ</div>
+											<div class="td"><p><span id="salHaUserName" te:omittag="true"/></p></div>
+										</div>
+										<div>
+											<div class="th">合計金額</div>
+											<div class="td">
+												<p><span id="salSaleProceeds" te:omittag="true"/>円<span id="isPointActiveFlg-2"><span class="slash">/</span><span id="salAccrualPoint" te:omittag="true"/>pt</span></p>
+											</div>
+										</div>
+										<div>
+											<div class="th">メニュー</div>
+											<div class="td"><p><span id="salesDetails" te:omittag="true" te:escape="false"/></p></div>
+										</div>
+									</div>
+								</div>
+								<div class="linkarrow">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+								</div>
+							</div>
+						</a>
+					</li>
+					</span>
+				</ul>
+			</div>
+			<span id="isDspPrevNextFlg" te:omittag="true">
+				<div class="master_pager F1bg pd15">
+					<table>
+						<tr>
+							<td class="prev">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage008('00800','doMoveSelfPage',0,true,false,false,0);"><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前へ</span></a>
+								</span>
+								<span id="isNotdspPrevFlg-11" te:omittag="true">
+									<a class="disable" ><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前へ</span></a>
+								</span>
+							</td>
+							<td>
+							</td>
+							<td class="next">
+								<span id="isdspNextFlg-11" te:omittag="true">
+									<a onclick="movePage008('00800','doMoveSelfPage',0,false,true,false,0);"><span>次へ</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+								</span>
+								<span id="isNotdspNextFlg-11" te:omittag="true">
+									<a class="disable"><span>次へ</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+								</span>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</span>
+			</span>
+
+			<span id="isNotExistsHistory" te:omittag="true">
+			<div class="master_noreserve">
+				<div>
+					<p>来店履歴はありません</p>
+				</div>
+			</div>
+			</span>
+
+			<hr />
+
+			<div class="pd15 ">
+				<p>過去にご購入されたｻｰﾋﾞｽ･商品の明細をご覧になれます。<br />※反映にはお時間がかかる場合がございます。<br/>※来店履歴は過去1年間までを表示しています。</p>
+			</div>
+
+
+		</div>
+	</div>
+
+
+
+
+
+		<div off-canvas="slidebar_right right overlay">
+			<div  class="slidecontainer">
+				<div class="closearea">
+				</div>
+				<div class="itemarea">
+					<div class="header_slide">
+						<div class="displaytable">
+							<div class="slidesorttitle">
+								<div>
+									<h4>並び順</h4>
+								</div>
+							</div>
+							<div class="w70">
+								<div class="slidesortdone">
+									<p class="closearea">キャンセル</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="sortlist">
+						<ul>
+							<li>
+								<label onclick="sortSalesDate('false');">
+										<div class="displaytable" >
+											<div>
+												<p>日付の新しい順</p>
+											</div>
+											<div>
+												<span id="isNotsort_sales_date_asc_flg-1" te:omittag="true">
+													<input type="radio" name="sort1" value="" checked="checked" />
+													<span class="lmradio"></span>
+												</span>
+											</div>
+										</div>
+								</label>
+							</li>
+							<li>
+								<label onclick="sortSalesDate('true');">
+									<div class="displaytable" >
+										<div>
+											<p>日付の古い順</p>
+										</div>
+											<div>
+												<span id="issort_sales_date_asc_flg-1" te:omittag="true">
+													<input type="radio" name="sort1" value="" checked="checked" />
+													<span class="lmradio"></span>
+												</span>
+											</div>
+										</div>
+									</label>
+								</li>
+							</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+<!-- save data 00800 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+<input type="submit" id="doBackPage" style="display:none;" />
+
+<input type="hidden" id="salesDetailItemsSave" />
+<input type="hidden" id="salSalesDate"/>
+<input type="hidden" id="salTotal"/>
+
+
+<input type="hidden" id="pageNum00800"/>
+<input type="hidden" id="pageLimit00800" />
+<input type="hidden" id="pageLimit00800ItemsSave" />
+<input type="hidden" id="page00800"/>
+<input type="hidden" id="clkPrevFlg00800"/>
+<input type="hidden" id="clkNextFlg00800"/>
+<input type="hidden" id="clkPrevBlockFlg00800"/>
+<input type="hidden" id="clkNextBlockFlg00800"/>
+<input type="hidden" id="clkLastFlg00800"/>
+<input type="hidden" id="lastPageNum00800"/>
+<input type="hidden" id="salesItemsSave"/>
+
+<input type="hidden" id="pointActiveFlg"/>
+
+<input type="hidden" id="sessionCompanyCd"/>
+
+<input type="hidden" id="sort_sales_date_asc_flg"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+</form>
+
+<script>
+( function ( $ ) {
+	var controller = new slidebars();
+	controller.init();
+
+	$( '.slidebar_right' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.open( 'slidebar_right' );
+		$('.slidebackground').fadeIn('slow');
+	} );
+	$( '.closearea' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.close( 'slidebar_right' );
+		$('.slidebackground').fadeOut('slow');
+	} );
+
+	$( controller.events ).on( 'opened', function () {
+		$( '[canvas="container"]' ).addClass( 'js-close-any-slidebar' );
+	} );
+	$( controller.events ).on( 'closed', function () {
+		$( '[canvas="container"]' ).removeClass( 'js-close-any-slidebar' );
+	} );
+	$( 'body' ).on( 'click', '.js-close-any-slidebar', function ( event ) {
+		event.stopPropagation();
+		controller.close();
+	} );
+
+} ) ( jQuery );
+
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターTOP > ニュースレター配信期間設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma026/hmma02640.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma02600Form" onSubmit="return doubleSubmitChk()">
+<span id="isTenpo-2">
+	<div id="subMenu">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="212">
+						<a class="btn btn_13c ml10" onclick="openTenpoGroupDialog(true,'doTenpoGroupChange');"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗・店舗グループ切替</a>
+						<input type="submit" id="doTenpoGroupChange" style="display:none;"/>
+					</td>
+				</span>
+				<td>
+					<div id="subMenuCenter" class="pl10">
+						<table>
+							<tr>
+								<td class="stay">
+									<a><span id="selectTenpoGroupName-1" te:omittag="true"/></a>
+								</td>
+							</tr>
+						</table>
+					</div><!-- subMenuCenter -->
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenu -->
+</span>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+	<div class="tableBackBottom pl15 pr15 pt10 pb5">
+		店舗グループを選び、ニュースレター配信期間を設定してください。
+	</div>
+	<h3 class="mb0"><img src="../../../img/hmma/icon/autoMarketing.png" style="/margin-top:4px;" />ニュースレター配信期間の設定</h3>
+	<div class="tableBackBottom pb10 pl15 pr15 pt10">
+		<div>
+			<table class="normalTable mb10">
+				<tr>
+					<th>
+						<p>期間</p>
+					</th>
+					<td>
+						<span class="mr2">開始日</span>
+						<input type="text" class="inputText" id="psmNewsLetterStart" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/> ～
+						<span class="mr2">終了日</span>
+						<input type="text" class="inputText" id="psmNewsLetterEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+						<p><span id="psmAutoMarketingPFromMessage" class="valimes"/></p>
+						<p><span id="psmAutoMarketingPToMessage" class="valimes"/></p>
+					</td>
+				</tr>
+			</table>
+			<a class="btn btn_4c centerAuto" onclick="linkSubmit('doSetting');">設定する</a>
+			<input type="submit" id="doSetting" onclick="return settingConfirm();" style="display:none;"/>
+		</div>
+	</div>
+	<h3 class="mb0">ニュースレター設定</h3>
+	<div class="tableBackBottom pb10 pl15 pr15 pt5">
+		RF分析から自動でニュースレターを送ることができます。ニュースレターを送りたい顧客ランクを選んでください。
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb15 centerAlign">
+		<table width="676">
+			<tr>
+				<td colspan="2">
+					<img src="../../../img/hmma026/letter01.gif" />
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<img src="../../../img/hmma026/letter02.gif" />
+				</td>
+				<td>
+					<a onclick="linkSubmitHmma02601(1);"><img src="../../../img/hmma026/btn_letter01_off.gif" /></a><a onclick="linkSubmitHmma02601(2);"><img src="../../../img/hmma026/btn_letter02_off.gif" /></a><a onclick="linkSubmitHmma02601(3);"><img src="../../../img/hmma026/btn_letter03_off.gif" /></a><br/><a onclick="linkSubmitHmma02601(4);"><img src="../../../img/hmma026/btn_letter04_off.gif" /></a><a onclick="linkSubmitHmma02601(5);"><img src="../../../img/hmma026/btn_letter05_off.gif" /></a><br/><a onclick="linkSubmitHmma02601(6);"><img src="../../../img/hmma026/btn_letter06_off.gif" /></a><a onclick="linkSubmitHmma02601(7);"><img src="../../../img/hmma026/btn_letter07_off.gif" /></a>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<input type="submit" id="doHmma02601" style="display:none;"/>
+	<h3 class="mb0">ニュースレターのテンプレート管理</h3>
+	<div class="tableBackBottom pt10 pl15 pr15 pb15">
+		<img src="../../../img/hmma/icon/template.png" /><a onclick="linkSubmit('doHmma02620');">テンプレートの管理・作成</a>
+		<input type="submit" id="doHmma02620" style="display:none;"/>
+	</div>
+
+	<div style="display:none;">
+		<!-- save (店舗グループ) -->
+		<input type="hidden" id="schTenpoGroup" />
+		<input type="hidden" id="selectTenpoGroupName" />
+		<input type="hidden" id="schTenpoGroupItemsSave" />
+		<input type="hidden" id="kengenTenpoGroupKbn"/>
+		<input type="hidden" id="selectTenpoGroupName"/>
+
+		<!-- 検索リスト選択(アクション呼出し用) -->
+		<input type="hidden" id="listSelected"/>
+		<input type="hidden" id="rfgCd"/>
+		<input type="hidden" id="amDtoListSave" />
+	</div>
+</span>
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+	<title>Live Members | ご予約内容</title>
+</head>
+<body>
+<form id="hmml00500Form"  onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+
+		<h2 class="step">ご予約内容</h2>
+
+<span id="isExistReservation" te:omittag="true">
+		<div id="baseContentsContainer">
+			<h3>ご予約内容です。「この予約を取り消す」が押せない場合は、店舗へお電話ください。</h3>
+
+			<div id="contentsContainer100">
+			<div id="contentsContainer100in">
+
+				<!-- List -->
+<span id="reservationDataItems" te:omittag="true">
+<input type="hidden" id="reservationDataIndex"/>
+				<div id="reserveListContainer">
+					<div class="bottomContentsContainer">
+						<div class="bottomContents">
+							<div class="result dayBlock">
+								<h4>来店日時</h4>
+								<div class="fleft left">
+									<p class="day">
+										<span id="rsvMm" te:omittag="true"/><span class="unit">月</span><span id="rsvDd" te:omittag="true"/><span class="unit">日</span><span class="yobi">&nbsp;<span id="rsvWeekDay" te:omittag="true"/></span>
+									</p>
+								</div>
+								<div class="fleft">
+									<p class="time">予約時間&nbsp;<span class="f18 fb"><span id="rsvStart" te:omittag="true"/></span></p>
+									<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+									<p class="time">終了時間&nbsp;<span class="f15 fb"><span id="rsvEnd" te:omittag="true"/></span></p>
+									※終了時間は目安となります
+									</span>
+								</div>
+							</div>
+
+							<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+								<div class="result MoneyBlock endBlock">
+									<h4>合計金額</h4>
+									<div class="right">
+										<p class="en" align="left">
+											<span id="serviceTotalPrice" te:omittag="true"/><span class="unit">円</span>
+										</p>
+										<span id="ispriceInputFlg" te:omittag="true">
+								 			<div class="mgtb10">※別途追加料金が発生します</div>
+										</span>
+									</div>
+								</div>
+							</span>
+
+							<div class="result stylistBlock">
+								<h4>指名</h4>
+								<div>
+									<span id="ofName" te:omittag="true"/><!-- 店舗名 -->
+								</div>
+								<span id="isDisplayStaffPicNo" te:omittag="true">
+								 	<img src="../../../img/hmml/white/pic_no.png" />
+								</span>
+								<span id="isNotdisplayStaffPicNo" te:omittag="true">
+								<span id="isDisplayStaffPicUnknown" te:omittag="true">
+								 	<img src="../../../img/hmml/white/pic_unknown.png" />
+								</span>
+								<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+									<img id="rsvStaffImage" src="dummy" alt="" />
+								</span>
+								</span>
+								<p><span class="fb"><span id="rsvStaffName" te:omittag="true"/></span></p>
+							</div>
+							<div class="result serviceBlock">
+								<h4>予約サービス</h4>
+								<p style="height:85px; overflow: auto;"><span id="rsvServiceName" te:omittag="true"/></p>
+							</div>
+							<div class="result btnBlock">
+
+									<!-- 予約取り消し可能 -->
+									<span id="isNotCancelLimitOver" te:omittag="true">
+    									<input type="submit" id="doHmml00501" style="display:none;"/>
+    									<a class="btnWS btnReserveCancel" id="doHmml00501Link" onclick="dummy">この予約を取り消す</a>
+    								</span>
+
+									<!-- 予約取り消し不可（締切期限切れ） -->
+									<span id="isCancelLimitOver" te:omittag="true">
+										<div class="btnWS btnReserveCancelNone">この予約を取り消す</div>
+									</span>
+
+									<!-- キャンセル締切期限 -->
+									<span id="isCancelLimit" te:omittag="true">
+										<div class="mgt10">
+										<p>予約取消の締切は予約時間の<b><span id="cancelLimitTimeHour" te:omittag="true"/></b>時間前までです。</p>
+										<p><b><span id="cancelLimitRsvYy" te:omittag="true"/>/<span id="cancelLimitRsvMm" te:omittag="true"/>/<span id="cancelLimitRsvDd" te:omittag="true"/><span id="cancelLimitRsvWeekDay" te:omittag="true"/> <span id="cancelLimitRsvTime" te:omittag="true"/></b>以降にキャンセル希望の場合は店舗へお電話ください。</p>
+										</div>
+									</span>
+
+							</div>
+						</div>
+					</div>
+				</div>
+</span>
+
+			</div>
+			</div>
+			<div style="margin-bottom:600px;" />
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+</span>
+<span id="isNotExistReservation" te:omittag="true">
+		<div id="baseContentsContainer">
+			<h3>現在、ご予約はいただいておりません。</h3>
+
+			<div id="contentsContainer">
+				<div class="thankyou clearfix">
+					<p class="f18 bold">現在、ご予約はいただいておりません。</p>
+
+					<!-- 通常版（会員ランク以外） -->
+					<span id="isNotcustomizeMemberRankFlg" te:omittag="true">
+						<p class="tCenter clearfix">
+							<a class="linkCursor2" id="goReservTop" href="dummy">新規ご予約</a>
+						</p>
+					</span>
+
+					<!-- 会員ランク -->
+					<span id="iscustomizeMemberRankFlg" te:omittag="true">
+						<!-- 予約可 -->
+						<span id="ismemberRankReservationFlg" te:omittag="true">
+							<p class="tCenter clearfix">
+								<a class="linkCursor2" id="goReservTop" href="dummy">新規ご予約</a>
+							</p>
+						</span>
+					</span>
+
+				</div>
+			</div>
+			<!-- contentsContainer -->
+		</div>
+		<!-- baseContentsContainer -->
+</span>
+
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+<input type="hidden" id="displayServiceTimeFlg-999"/>
+<input type="hidden" id="displayServicePriceFlg-999"/>
+
+<input type="hidden" id="customizeMemberRankFlg"/>
+<input type="hidden" id="memberRankReservationFlg" />
+
+</form>
+</body>
+</html>

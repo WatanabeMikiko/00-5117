@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>予約管理TOP</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm028/hm028.css?var=20181105"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm028/hm02800.css?var=20160205"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma028.js?var=20170801"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02800.js?var=20190709"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style>
+.reserveContainer .reserveBox	{ }
+
+#OP_discount						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_discount_on.png") no-repeat; text-indent:-9999px;}
+.normal:hover #OP_discount,
+.newcustomer:hover #OP_discount		{ background:url("../../../img/hmma028/op_discount_on_hover.png") no-repeat; }
+
+#OP_discount.discountdisable						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_discount_disable.png") no-repeat; text-indent:-9999px;}
+.cuted:hover #OP_discount.discountdisable			{ background:url("../../../img/hmma028/op_discount_disable_hover.png") no-repeat; }
+
+#OP_discountnone					{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_discountnone_on.png") no-repeat; text-indent:-9999px;}
+.normal:hover #OP_discountnone,
+.newcustomer:hover #OP_discountnone	{ background:url("../../../img/hmma028/op_discountnone_on_hover.png") no-repeat; }
+
+#OP_discountnone.discountdisable						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_discountnone_disable.png") no-repeat; text-indent:-9999px;}
+.cuted:hover #OP_discountnone.discountdisable			{ background:url("../../../img/hmma028/op_discountnone_disable_hover.png") no-repeat; }
+
+
+#SHIFT								{ border-collapse: separate; border: 1px solid #babbb3; }
+#SHIFT .holiday						{ width:28px; height:16px; background:url(../../../img/hmma/icon/ico_fukidashi.png); no-repeat; text-align: center; text-indent: 5px;}
+
+
+.Holiday_icon			{ background:#babbb3;
+						    opacity: 0.3;
+						    width: 100%;
+						    height: 100%;
+						    box-sizing: border-box;
+						}
+.Shift_icon				{ position: absolute;
+							z-index:0;
+							background-color: rgba(74, 84, 0, 0.1);
+							display: block;
+							overflow: hidden;
+							border-right: 1px solid #dadcd2;
+							box-shadow: 1px 1px 0px 0px #dadcd2 inset;
+							box-sizing: border-box;
+						}
+.Shift_Start_icon		{ position: absolute;
+							z-index:0;
+							background-color: rgba(74, 84, 0, 0.1);
+							border-top: 1px solid #dadcd2;
+							display: block;
+							overflow: hidden;
+							box-shadow: -1px 0px 0px 0px #dadcd2 inset;
+							box-sizing: border-box;
+						}
+.Shift_End_icon			{ position: absolute;
+							z-index:0;
+							background-color: rgba(74, 84, 0, 0.1);
+							border-top: 1px solid #dadcd2;
+							display: block;
+							overflow: hidden;
+							box-shadow: 1px 0px 0px 0px #dadcd2 inset;
+							box-sizing: border-box;
+						}
+</style>
+
+</head>
+<body>
+<form id="hmma02800Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="allMessages" class="stames"/>
+		</div>
+	</div>
+<span id="isTenpo">
+	<table width="100%">
+		<tr>
+			<td width="267" class="rightBorderStrong vTop">
+				<div class="calendarNowday clearfix">
+					<table width="100%">
+						<tr>
+							<td class="leftDay">
+								<p class="fWhite arial"><span id="openDateMonth" te:omittag="true"/><span class="unit">月</span><span id="openDateDay" te:omittag="true"/><span class="unit">日</span><span class="yobi">(<span id="openDateWeek-1" te:omittag="true"/>)</span></p>
+							</td>
+							<td class="rightDay">
+								<span id="isnotSelectToday" te:omittag="true"><p class="fGray arial"><span id="today" te:omittag="true"/></p></span>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div id="openDateDatepicker" />
+				<div style="padding:10px;">
+					<textarea id="reservationMemoText" rows="10" cols="20" style="width:100%;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box;padding:5px;margin-bottom:10px;resize:none;"/>
+					<a onclick="reservationMemoSave();" class="btn btn_5c centerAuto">メモ保存</a>
+					<div id="reservationMemoMessage" class="commentBox" style="display:none"/>
+					<input type="hidden" id="reservationMemoCompanyCd"/>
+					<input type="hidden" id="reservationMemoOfficeCd"/>
+					<input type="hidden" id="reservationMemoReservationDate"/>
+					<input type="hidden" id="reservationMemoHaUserId"/>
+				</div>
+				<input type="submit" id="doCreate" style="display:none"/>
+				<input type="submit" id="doDragStop" style="display:none"/>
+				<input type="submit" id="doChangeTenpo" style="display:none"/>
+			</td>
+			<td class="vBorder" width="2"></td>
+			<td style="vertical-align:top;">
+
+				<div class="pl15 pt15 pb15">
+					<table width="100%">
+						<tr>
+							<span id="istenpoGroup" te:omittag="true">
+								<td width="130px !important">
+									<a class="btn btn_6c mr10" onclick="openTenpoGroupDialog(false,'doCreate');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+								</td>
+							</span>
+							<td>
+								<div class="icoShop"/><p class="fleft f16 bold mr20"><span id="selectTenpoGroupName" te:omittag="true"/></p>
+
+								<!-- スタッフ別VIEW -->
+								<span id="isMasterStaffView-2" te:omittag="true">
+									<span id="isNotZeroChoiceHaUserIdItems-1" te:omittag="true">
+										<!-- スタッフ選択 -->
+        						<img src="../../../img/hmma/border/border01.gif" class="mr10" height="24" width="1" />
+       							<img src="../../../img/hmma/icon/employGroup.png" class="vmiddle" />&nbsp;<select id="choiceHaUserId" onchange="linkSubmit('doChoiceHaUserId');"/>
+    								<input type="submit" id="doChoiceHaUserId" style="display:none"/>
+    							</span>
+									<span id="isZeroChoiceHaUserIdItems-1" te:omittag="true">
+										<input type="hidden" id="choiceHaUserId" value="dummy"/>
+    							</span>
+    							<!-- （商品部門コード ダミー） -->
+									<input type="hidden" id="choiceGoodsSectionCd-1" value="dummy"/>
+									<span id="choiceGoodsSectionCdMessage" class="valimes"></span>
+    						</span>
+
+								<!-- 商品部門別VIEW -->
+								<span id="isMasterGoodsSectionView-1" te:omittag="true">
+									<span id="isNotZeroChoiceGoodsSectionCdItems-1" te:omittag="true">
+										<!-- スタッフ選択 -->
+        						<img src="../../../img/hmma/border/border01.gif" class="mr10" height="24" width="1" />
+       							部門&nbsp;<select id="choiceGoodsSectionCd" onchange="linkSubmit('doChoiceGoodsSectionCd');"/>
+    								<input type="submit" id="doChoiceGoodsSectionCd" style="display:none"/>
+    							</span>
+									<span id="isZeroChoiceGoodsSectionCdItems-1" te:omittag="true">
+										<input type="hidden" id="choiceGoodsSectionCd" value="dummy"/>
+    							</span>
+    							<!-- （スタッフID ダミー） -->
+									<input type="hidden" id="choiceHaUserId-1" value="dummy"/>
+									<span id="choiceHaUserIdMessage" class="valimes"></span>
+    						</span>
+
+							</td>
+							<td align="right">
+								<div class="fright mr15">
+								<span id="isContractEnableFlg" te:omittag="true">
+									<span id="isHmma02830AuthFlg" te:omittag="true">
+										<a class="btn btn_8c mr10" onclick="linkSubmit('doHmma02830');">概要書面・契約書</a>
+										<input type="submit" id="doHmma02830" style="display:none"/>
+									</span>
+								</span>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+		<span id="isAutoOpenReservation" te:omittag="true">
+			<div class="tableBackBottom pl15">
+				<table width="100%">
+					<tr>
+						<td>
+							<div class="submessageBox_Yellow">
+								<p style="font-weight: bold;" align="center"><div id="ctiMessage" te:omittag="true"></div></p>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</span>
+
+				<!-- スタッフ別VIEW -->
+				<span id="isStaffView-3" te:omittag="true">
+						<!-- 日付移動 -->
+            <h3 class="mb0 clearfix pb10" style="border-bottom:1px solid #9e9e9d;">
+            	<div class="fleft f16 bold mr20 reserve_Date">
+               				<span class="prev">
+               						<a id="prevDate-1" title="前へ" onclick="linkSubmit('doStaffViewPrevDate');">前へ</a>
+               				</span>
+               				<p><span id="staffViewReservationDateFrom" te:omittag="true"/> ～ <span id="staffViewReservationDateTo" te:omittag="true"/></p>
+               				<span class="next">
+               						<a id="nextDate-1" title="次へ" onclick="linkSubmit('doStaffViewNextDate');">次へ</a>
+               				</span>
+               				<div class="clear"></div>
+            			<input type="submit" id="doStaffViewPrevDate" style="display:none;"/>
+            			<input type="submit" id="doStaffViewNextDate" style="display:none;"/>
+            	</div>
+            </h3>
+        </span>
+
+				<table id="reservationTable" style="visibility:hidden;" width="100%" class="vTop">
+					<tr>
+						<td style="vertical-align:top;" width="105" class="borderShadowRight">
+							<!-- Scroll Left Cell ただの余白-->
+							<table width="100%">
+								<tr>
+									<td class="thSlider fontZero">&nbsp;
+									</td>
+								</tr>
+							</table>
+							<!-- 左の名前が入るところ-->
+							<table id="SHIFT" width="100%">
+								<tr>
+									<td class="thTimeline fontZero">&nbsp;
+									</td>
+								</tr>
+								<span id="isScNotNominateCapacityFlg-1" te:omittag="true">
+								<tr id="misetteiReservationTantouColumn" class="reserveCell misettei" style="height:199px;">
+									<th id="misetteiReservationTantouColumn"  style="height:198px;">
+										<div id="misetteiStaffHoli" class="dummy">
+											<div  style="padding-left: 10px; padding-top: 5px;">
+												<div id="icoSex" class="dummy">
+													<div style="margin-left: 13px;">
+														<div class="holiday f10">
+															<span id="scNotNominateCapacity" te:omittag="true"></span></div></div>
+															<span id="haUserSex" style="display:none;"></span></div>
+													<p id="stuff00" style="padding-top: 0px; padding-left: 0px;">未設定</p>
+											</div>
+										</div>
+									</th>
+								</tr>
+								<tr>
+									<td height="1" bgcolor="#9e9e9d">
+
+									</td>
+								</tr>
+								</span>
+								<span id="tantouReservationItems-1" te:omittag="true">
+									<!-- スタッフ別VIEW以外なら表示、スタッフ別VIEWでスタッフの対応可能人数が1以上なら表示 -->
+									<span id="isExceptStaffViewOrStaffViewCapacitEnable-1" te:omittag="true">
+    									<tr id="tantouReservationTantouColumn" class="reserveCell normalReserve" style="height:198px;">
+    										<th id="tantouReservationTantouColumn" style="height:198px;">
+												<!-- 標準VIEW、商品部門別VIEW -->
+												<span id="isNotStaffView-1" te:omittag="true">
+													<div  id="staffHoli" class="dummy">
+														<div  style="padding-left: 10px; padding-top: 5px;">
+			    											<div id="icoSex" class="dummy">
+			    												<div style="margin-left: 13px;">
+			    													<div class="holiday f10"><span id="reservationCapacity" te:omittag="true"></span></div></div>
+			    												<span id="haUserSex" style="display:none;"></span></div>
+																<span id="staffName"   style="margin-left: 10px;" te:omittag="true"/>
+														</div>
+	  												</div>
+	  											</span>
+
+	            								<!-- スタッフ別VIEW -->
+	            								<span id="isStaffView-1" te:omittag="true">
+													<div id="staffHoli" class="dummy">
+														<div  style="padding-left: 10px; padding-top: 5px;">
+	    													<!-- 予約日付 -->
+	    													<span id="staffViewReservationDate"/>
+	    													(<span id="staffViewReservationDateWeek" class="dummy"/>)
+	    												</div>
+	    											</div>
+	    										</span>
+    										</th>
+    									</tr>
+    									<tr>
+    										<td height="1" bgcolor="#9e9e9d">
+
+    										</td>
+    									</tr>
+    								</span>
+								</span>
+							</table>
+						</td>
+						<td class="reserveData">
+							<!-- Scroll Bar -->
+							<table width="100%">
+								<tr>
+									<td height="1" bgcolor="#ffffff">
+
+									</td>
+								</tr>
+								<tr><!-- Scroll -->
+									<td class="" style="height:36px;">
+										<div id="scrollbarContainer">
+											<div id="scrollbarWrap" class="scroll-bar-wrap">
+												<div id="scrollbar"/>
+											</div>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td height="1" bgcolor="#9e9e9d">
+
+									</td>
+								</tr>
+							</table>
+							<!-- 予約をいれるところ-->
+							<div id="reserveContainer" class="reserveContainer" style="dummy">
+							<div id="notDragArea" style="height:26px;"/>
+							<!-- ドラッグエリア -->
+							<div id="dragArea" style="dummy">
+								<!--下にいったときの時間 -->
+								<div id="timeBarMod" class="timeBarNone">
+									<table id="timeBarModTable" width="10000" style="left:0px;">
+										<tr>
+											<td class="borderLightTop borderShadowBottom borderShadowRight timeBar">
+												<span id="timelyItems-1" te:omittag="true"><img id="timelyImg1"  src="dummy" width="104" height="24"  /></span>
+											</td>
+										</tr>
+									</table>
+								</div>
+								<!--ここまで下にいったときの時間 -->
+								<div id="reserveNote" class="reserveNote" style="left:0px;"><!-- ここを調整することで中枠だけが移動する -->
+									<table width="100%" style="" id="reserveNoteTable" class="dummy">
+										<tr>
+											<td class="borderLightTop borderShadowBottom borderShadowRight timeBar" style="position:relative; white-space: nowrap;">
+												<span id="nowTime" style="display:none">
+													<div id="nowTimeCursor" style="z-index: 999;"></div>
+													<div id="nowTimeBorder" style="z-index: 999;"></div>
+												</span>
+												<span id="timelyItems-2" te:omittag="true"><img id="timelyImg2" src="dummy" width="104" height="24"  /></span>
+											</td>
+										</tr>
+										<span id="isScNotNominateCapacityFlg-2" te:omittag="true">
+										<tr id="misetteiReservationReservationColumn" class="dummy">
+											<td class="reserveCell borderShadowRight">
+												<div class="reserveCellContainer">
+													<span id="notSetReservationItems" te:omittag="true">
+														<a id="notSetReservation"  class="reserveBox newcustomer time30" style="dummy" name="dummy">
+															<div id="notSetReservationBox" class="dummy">
+																<div id="noSetWrapper" class="wrapper" style="dummy">
+																	<div id="noSetWrapabsolute" class="wrapabsolute" style="dummy">
+																		<span id="isNoSetGaibuFlg" te:omittag="true"><div id="gaibuImg"></div></span>
+																		<span id="isNoSetLiveMembers" te:omittag="true"><div id="liveMembersImg"></div></span>
+																		<span id="isNominateFlg-1" te:omittag="true"><div id="nominateImg"></div></span>
+																	</div>
+																</div>
+																<h4><span id="kyaName" te:omittag="true"/></h4>
+																<h5><span id="abbreviateName" te:omittag="true"/></h5>
+																<input type="button" id="notSetReservationButton" onclick="dummy" style="display:none;"/>
+																	<span id="isSettingDiscountFlg-1" te:omittag="true">
+																		<span id="isCompletedFlag-1" te:omittag="true">
+																			<span id="isDiscountFlg-1" te:omittag="true"><div id="OP_discount" class="discountdisable">割引あり</div></span>
+																			<span id="isNonDiscountFlg-1" te:omittag="true"><div id="OP_discountnone" class="discountdisable">割引なし</div></span>
+																		</span>
+																		<span id="isNonCompletedFlag-1" te:omittag="true">
+																			<span id="isDiscountFlg-2" te:omittag="true"><div id="OP_discount">割引あり</div></span>
+																			<span id="isNonDiscountFlg-2" te:omittag="true"><div id="OP_discountnone">割引なし</div></span>
+																		</span>
+																	</span>
+															</div>
+														</a>
+													</span>
+												</div>
+												<span id="timelyItems" te:omittag="true">
+													<div id="misetteiTimelyJustSelect" class="timelyDiv" style="height:198px;" onclick="dummy"/>
+													<div id="misetteiTimelyHalfSelect" class="timelyDiv" style="height:198px;" onclick="dummy"/>
+												</span>
+											</td>
+										</tr>
+										<tr>
+											<td height="1" bgcolor="#9e9e9d">
+
+											</td>
+										</tr>
+										</span>
+										<span id="tantouReservationItems" te:omittag="true">
+
+    										<!-- スタッフ別VIEW以外なら表示、スタッフ別VIEWでスタッフの対応可能人数が1以上なら表示 -->
+    										<span id="isExceptStaffViewOrStaffViewCapacitEnable-2" te:omittag="true">
+
+    											<tr id="tantouReservationReservationColumn" class="dummy">
+    												<td class="reserveCell borderShadowRight">
+    													<div class="reserveCellContainer">
+    														<span id="reservationItems" te:omittag="true">
+    															<a id="reservation" class="reserveBox normal" style="dummy" name="dummy">
+    																<div id="reservationBox" class="dummy">
+    																	<div id="wrapper" class="wrapper" style="dummy">
+    																		<div id="wrapabsolute" class="wrapabsolute" style="dummy">
+    																			<span id="isGaibuFlg" te:omittag="true"><div id="gaibuImg"></div></span>
+    																			<span id="isLiveMembers" te:omittag="true"><div id="liveMembersImg"></div></span>
+    																			<span id="isNominateFlg-2" te:omittag="true"><div id="nominateImg"></div></span>
+    																		</div>
+    																	</div>
+    																	<div>
+    																		<h4><span id="kyaName" te:omittag="true"/></h4>
+    																		<h5><span id="abbreviateName" te:omittag="true"/></h5>
+    																	</div>
+    																	<input type="button" id="reservationButton" onclick="dummy" style="display:none;"/>
+    																	<span id="isSettingDiscountFlg-2" te:omittag="true">
+    																		<span id="isCompletedFlag-2" te:omittag="true">
+    																			<span id="isDiscountFlg-3" te:omittag="true"><div id="OP_discount" class="discountdisable">割引あり</div></span>
+    																			<span id="isNonDiscountFlg-3" te:omittag="true"><div id="OP_discountnone" class="discountdisable">割引なし</div></span>
+    																		</span>
+    																		<span id="isNonCompletedFlag-2" te:omittag="true">
+    																			<span id="isDiscountFlg-4" te:omittag="true"><div id="OP_discount">割引あり</div></span>
+    																			<span id="isNonDiscountFlg-4" te:omittag="true"><div id="OP_discountnone">割引なし</div></span>
+    																		</span>
+    																	</span>
+    																</div>
+    															</a>
+    														</span>
+    													</div>
+
+														<!-- 担当者シフト勤務開始時間 -->
+    													<div id="staffShiftStart" class="dummy" style="dummy">
+														</div>
+														<!-- 担当者休憩時間 -->
+														<span id="isRestTimeCheck" te:omittag="true">
+															<div id="staffRestTime" class="dummy" style="dummy">
+															</div>
+														</span>
+														<!-- 担当者予約不可時間1 -->
+														<span id="isImpossibleTime1Check" te:omittag="true">
+															<div id="staffImpossibleTime1" class="dummy" style="dummy">
+															</div>
+														</span>
+														<!-- 担当者予約不可時間2 -->
+														<span id="isImpossibleTime2Check" te:omittag="true">
+															<div id="staffImpossibleTime2" class="dummy" style="dummy">
+															</div>
+														</span>
+														<!-- 担当者シフト勤務終了時間 -->
+														<span id="isShiftEndTimeCheck" te:omittag="true">
+															<div id="staffShiftEnd" class="dummy" style="dummy">
+															</div>
+														</span>
+														<!-- 担当者折衝・その他時間 -->
+														<span id="isOtherTimeCheck" te:omittag="true">
+															<div id="staffOtherTime" class="dummy" style="dummy">
+															</div>
+														</span>
+	    													<!-- WEB予約枠 -->
+	    													<span id="isAbleWebReservation" te:omittag="true">
+	        													<span id="timelyItems-1" te:omittag="true">
+	        														<div id="timelyJustWebSelect" class="dummy" style="height:198px;" onclick="dummy"/>
+	        														<div id="timelyHalfWebSelect" class="dummy" style="height:198px;" onclick="dummy"/>
+	        													</span>
+	    													</span>
+	    													<!-- WEB予約以外枠(POS、予約管理で登録した予約) -->
+	    													<span id="timelyItems-2" te:omittag="true">
+	    														<div id="timelyJustSelect" class="dummy" style="height:198px;" onclick="dummy"/>
+	    														<div id="timelyHalfSelect" class="dummy" style="height:198px;" onclick="dummy"/>
+	    													</span>
+
+
+
+
+
+    												</td>
+    											</tr>
+    											<tr>
+    												<td height="1" bgcolor="#9e9e9d">
+
+    												</td>
+    											</tr>
+
+    										</span>
+
+										</span>
+									</table>
+								</div>
+							</div>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+
+		<span id="isExistsWaitingCancelReservation" te:omittag="true" >
+			<tr>
+				<td colspan="3"><span class="ml10 mt10">キャンセル待ち　▼</span></td>
+			</tr>
+			<tr>
+				<td colspan="3">
+					<table id="waitingCancelReservationTable" style="dummy">
+						<tr id="waitingCancelReservationItems" te:omittag="true">
+							<td>
+								<div id="waitingCancelReservationInfo" style="dummy">
+									<table class="ml10 mr10">
+										<tr class="mt20 mb20">
+											<td>
+												<!-- キャンセル待ち予約Box（ダミー：移動せず透過表示させる） -->
+												<a id="waitingCancelReservationClone" class="waitingCancelReserveBox normal" style="dummy">
+													<h4><span id="waitingKyaName-1" te:omittag="true"/></h4>
+													<h5><span id="requestAbbreviateName-1" te:omittag="true"/></h5>
+												</a>
+												<!-- キャンセル待ち予約Box（本物） -->
+												<a id="waitingCancelReservation" class="waitingCancelReserveBox draggableClass092ejf2 normal" style="dummy" name="dummy" title="dummy">
+													<h4><span id="waitingKyaName-2" te:omittag="true"/></h4>
+													<h5><span id="requestAbbreviateName-2" te:omittag="true"/></h5>
+												</a>
+												<!-- キャンセル待ち予約の削除ボタン -->
+												<a id="waitingCancelDelete" class="waitingCancelReserveBoxDeleteButton" style="dummy" name="dummy"/>
+											</td>
+										</tr>
+
+										<tr style="height: 51px;"><td>&nbsp;</td></tr><!-- 予約Box用スペース -->
+										<tr><td><span id="waitingSeqNoDisp" te:omittag="true"/>、<a target="_blank" id="waitingKokyakuLink" href="dummy"><span id="waitingKyaName-3" te:omittag="true"/></a></td></tr>
+										<tr><td><span id="requestAbbreviateName-3" te:omittag="true"/>(<span id="requestWorkingHoursDisp" te:omittag="true"/>)</td></tr>
+										<tr><td>曜日：<span id="requestWeekDayDisp" te:omittag="true"/></td></tr>
+										<tr class="mb10"><td>時間帯：<span id="requestTimeKbnDisp" te:omittag="true"/></td></tr>
+									</table>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr><td colspan="3"><input type="submit" id="doDeleteWaitingCancelReservation" style="display:none;"/></td></tr>
+		</span>
+
+	</table>
+</span>
+
+<input type="hidden" id="scrollWindowTop"/>
+<input type="hidden" id="scrollReserveNoteValue"/>
+<input type="hidden" id="scrollResetFlg"/>
+
+<input type="hidden" id="openDate"/>
+
+<input type="hidden" id="startTime"/>
+<input type="hidden" id="endTime"/>
+
+<input type="hidden" id="tantouReservationItemsSave"/>
+<input type="hidden" id="notSetReservationItemsSave"/>
+<input type="hidden" id="timelyItemsSave"/>
+
+<input type="hidden" id="notSetReservationLines"/>
+<input type="hidden" id="scNotNominateCapacity"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="selectTenpoGroupName" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<input type="hidden" id="contractEnableFlg"/>
+
+<!-- <input type="hidden" id="onDragFlg"/> -->
+<input type="hidden" id="onDragTantouReservationIndex"/>
+<input type="hidden" id="onDragReservationIndex"/>
+<input type="hidden" id="onDragNotSetReservationIndex"/>
+<input type="hidden" id="onDragWaitingCancelReservationIndex"/>
+<input type="hidden" id="onDragPositionTop"/>
+<input type="hidden" id="onDragPositionLeft"/>
+<input type="hidden" id="msgPost00808UpdateDorg3"/>
+
+<input type="hidden" id="alertMessageFlg"/>
+
+<input type="hidden" id="reserveMessage" />
+<input type="hidden" id="impossibleReserveConfirmedFlg" />
+
+<input type="hidden" id="noFreeStaffConfirmMessage" />
+<input type="hidden" id="noFreeStaffConfirmedFlg" />
+<input type="hidden" id="ngOverLimitAllConfirmMessage" />
+<input type="hidden" id="ngOverLimitAllConfirmedFlg" />
+<input type="hidden" id="ngOverSeatConfirmMessage" />
+<input type="hidden" id="ngOverSeatConfirmedFlg" />
+<input type="hidden" id="ngServiceGoodsConfirmMessage" />
+<input type="hidden" id="ngServiceGoodsConfirmedFlg" />
+<input type="hidden" id="equipmentConfirmMessage" />
+<input type="hidden" id="equipmentConfirmedFlg" />
+<input type="hidden" id="offHourConfirmMessage" />
+<input type="hidden" id="offHourConfirmedFlg" />
+<input type="hidden" id="medicalIntervalConfirmMessage" />
+<input type="hidden" id="medicalIntervalConfirmedFlg" />
+
+
+<input type="hidden" id="reserveHelpConfirmMessage" />
+<input type="hidden" id="confirmedHelpMessageFlg" />
+<input type="hidden" id="reserveHelpOutTimeConfirmMessage" />
+<input type="hidden" id="confirmedHelpOutTimeMessageFlg" />
+<input type="hidden" id="displayConfirmFlg" />
+
+<input type="hidden" id="alertMessage" />
+<input type="hidden" id="alertGoodsTantouMessage" />
+<input type="hidden" id="alertMessageFlg" />
+<input type="hidden" id="displayConfirmFlg" />
+
+<input type="hidden" id="preTopPx" />
+<input type="hidden" id="preLeftPx" />
+<input type="hidden" id="dragAreaTop" />
+<input type="hidden" id="dragAreaLeft" />
+<input type="hidden" id="dragAreaWidth" />
+<input type="hidden" id="waitingCancelReservationDeleteIndex" />
+
+<input type="hidden" id="dragReservationName" />
+<input type="hidden" id="dropTimeFrameId" />
+
+<input type="hidden" id="invalidDragFlg" />
+
+<input type="hidden" id="ctiTelNo" />
+<input type="hidden" id="ctiKokyakuCd" />
+
+<input type="hidden" id="masterViewKbn" />
+<input type="hidden" id="viewKbn" />
+
+<input type="hidden" id="isCustomizeESALON" />
+<input type="hidden" id="endTimeBlock" />
+
+<!-- 予約詳細で更新された予約開始時間(hh:mm) -->
+<input type="hidden" id="update_reservationStartTime"/>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+<te:include id="reservationModal" te:src="/layout/hmma/modal/reservationModal.html" />
+
+</body></html>

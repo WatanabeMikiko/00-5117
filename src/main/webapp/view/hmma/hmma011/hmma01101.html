@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="aaa">POP作成</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/pop.css" />
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma011/hmma011.js"></script>
+</head>
+<body>
+
+<form id="hmma01101Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+   					<a id="doHmma01100-999Link" onclick="linkSubmit('doHmma01100-999');" style="cursor:pointer;">POP作成</a>
+   					<input type="submit" id="doHmma01100-999" value="POP作成" class="submenu_sel" style="display:none;" />
+					</td>
+					<td class="off">
+    				<a id="doHmma01200-999Link" onclick="linkSubmit('doHmma01200-999');" style="cursor:pointer;">業者検索</a>
+    				<input type="submit" id="doHmma01200-999" value="業者検索" class="submenu_nonsel" style="display:none;" />	
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>		
+	
+	<!-- ここから -->
+	
+	<h3 class="mb0"><span id="pcName" te:omittag="true"></span>　デザイン選択</h3>
+	<div class="subNavigation">
+		<ul>
+			<li>
+				<a id="doHmma01101-999Link" class="stay" onClick="linkSubmit('doHmma01101-999');">テンプレートデザイン</a>
+				<input type="submit" id="doHmma01101-999" value="テンプレートデザイン" class="submenu_sel" style="display:none;" />
+			</li>
+			<li>
+				<a id="goHmma01104" href="hmma01104.html?pcNo=dummy&pcName=dummy&pdNo=dummy&pcDataCol=dummy&pcDesignCol=dummy">保存したデザイン</a>
+			</li>
+		</ul>
+		<div class="fright pr15 pt10">
+			<p><a id="doHmma01100-999Link" onClick="linkSubmit('doHmma01100-999');">メニューへ</a></p>
+			<input type="submit" id="doHmma01100-999" value="メニューへ" class="submenu_sel" style="display:none;" />
+		</div>
+	</div>
+
+	
+	<div class="tableBackBottom pl15 pr15 pt10 clearfix">
+		<table width="100%">
+	    <tbody id="popDesignRowItems">
+	    	<tr id="popDesignColItems" height="150">
+	      	<td width="150">
+						<a id="goHmma01102" href="hmma01102.html?pcNo=dummy&pcName=dummy&pdNo=dummy&pcDesignCol=dummy">
+							<img id="imageUrl" src="dummy" class="thumb" />
+						  <br/>
+					  	<span id="pdName" te:omittag="true"></span>
+					  	<br/>
+					  </a>
+	        </td>
+	      </tr>
+	    </tbody>
+		</table>
+	</div>
+	
+	
+	<div class="tableBack pt15 pb15">
+	<table width="100%">
+		<tr>
+			<td width="260">&nbsp;
+			</td>
+			<td class="pagerBottom" align="center">
+				&nbsp;
+				<span id="isdspPrevFlg-21" class="prev">
+        	<a id="goHmma01101-23" 
+        	   href="javascript:void(0);"
+        	   onclick="movePage011('01101','doMoveSelfPage',0,true,false);return false;" 
+        	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span>
+        <span id="pageItems-21">
+        	<span id="isNotnowPageFlg">
+        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+        			<span id="page" te:omittag="true"/>
+        		</a>
+        	</span>
+        	<span id="isnowPageFlg" class="stay">
+        		<span id="page" te:omittag="true"/>
+        	</span>
+        </span>
+				<span id="isdspNextFlg-21" class="next">
+        	<a id="goHmma01101-25" 
+        	   href="javascript:void(0);"
+        	   onclick="movePage011('01101','doMoveSelfPage',0,false,true);return false;" 
+        	   style="cursor:pointer;text-decoration: none;">
+        		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+        	</a>&nbsp;
+				</span>
+			</td>
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:<div id="pageLimit01101Items"><input type="hidden" id="pageLimit01101Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>	
+	</div>
+	
+	<div class="tableBack pl15 pt10 pb10 pr15">
+		<a class="backSamePage" onClick="linkSubmit('doHmma01100-999');">メニューへ</a>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="pageNum01101"/>
+<input type="hidden" id="sortType01101"/>
+<input type="hidden" id="pageLimit01101ItemsSave" />
+<input type="hidden" id="page01101"/>
+<input type="hidden" id="clkPrevFlg01101"/>
+<input type="hidden" id="clkNextFlg01101"/>
+<input type="hidden" id="clkLastFlg01101"/>
+<input type="hidden" id="lastPageNum01101"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit01101"/>
+
+</form>
+
+</body>
+
+</html>

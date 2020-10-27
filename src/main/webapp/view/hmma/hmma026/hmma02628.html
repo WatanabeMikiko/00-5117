@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレター配信－ニュースレター作成</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma005/hmma005.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma005/hmma00501.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma007/hmma007.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma007/hmma00701.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma02628Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a id="doFinishHmma02601Link" onclick="linkSubmit('doFinishHmma02601');" style="cursor:pointer;">ニュースレター作成</a>
+						<input type="submit" id="doFinishHmma02601" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->	
+	</div>
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<div id="mainContents" class="pt10 pb10 tableBackBottom">
+		<table width="100%">
+			<tr>
+				<td class="pl15">
+					<table class="mb7">
+						<tr>
+							<td class="stepEnd">
+								ステップ1
+			        	<a id="doHmma02602-1Link" onclick="linkSubmit('doHmma02602-1');" style="cursor:pointer;" title="配信日時の入力"><p>配信日時の入力</p></a>
+			        	<input type="submit" id="doHmma02602-1" style="display:none;"/>
+							</td>
+							<td width="20">
+								<img id="step1to2Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+							</td>
+							<td id="step2Pan" class="stepEnd">
+								ステップ2
+				        <a id="doHmma02603-1Link" onclick="linkSubmit('doHmma02603-1');" style="cursor:pointer;" title="送信元情報の入力"><p>送信元情報の入力</p></a>
+				        <input type="submit" id="doHmma02603-1" style="display:none;"/>
+							</td>
+							<td width="20">
+								<img id="step2to3Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+							</td>
+							<td id="step3Pan" class="stepEnd">
+								ステップ3
+			        	<span id="isNothmma02604Flg">
+			        		<p>本文の作成</p>
+			        	</span>
+			        	<span id="ishmma02604Flg">
+			            <a id="doHmma02604-1Link" onclick="linkSubmit('doHmma02604-1');" style="cursor:pointer;" title="本文の作成"><p>本文の作成</p></a>
+			            <input type="submit" id="doHmma02604-1" style="display:none;"/>
+			        	</span>
+							</td>
+							<td width="20">
+								<img id="step3to4Img" src="../../../img/hmma/step/step_end_on.gif" alt="" />
+							</td>
+							<td id="step4Pan" class="stepOn">
+								ステップ4
+			        	<span id="isNothmma02608Flg">
+			        		<p>登録内容の確認</p>
+			        	</span>
+			        	<span id="ishmma02608Flg">
+			            <a id="doHmma02608-1Link" onclick="linkSubmit('doHmma02608-1');" style="cursor:pointer;" title="登録内容の確認"><p>登録内容の確認</p></a>
+			            <input type="submit" id="doHmma02608-1" style="display:none;"/>
+			        	</span>
+							</td>
+						</tr>
+					</table>
+					<span class="bold">≫ </span>テンプレート名を入力して、[登録]ボタンを押して下さい。
+				</td>
+			</tr>
+		</table>
+	</div>	
+
+	
+	<table width="100%">
+		<tr>
+			<td colspan="3" class="tableBack">
+				<h3>テンプレートとして保存</h3>
+				
+				<div class="pl15 pr15">
+				<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						テンプレート名<span class="hissu">(※)</span>
+					</th>
+					<td>
+        			<input type="text" class="inputText ipt" style="width:318px;" id="nltName" title="テンプレート名" onkeypress="enterCancel(event||window.event);"/><br/>
+        			<span id="nltNameMessage" class="valimes"/>
+					</td>
+				</tr>
+				</table>
+				<p class="mb10">※<span class="fRed">（※）</span>は必須入力です。</p>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td width="260" align="left" class="tableBack padding1015">
+		        <a id="doTemplateCancel-2Link" onclick="linkSubmit('doHmma02608-1');" style="cursor:pointer;" class="btn btn_large1" title="戻る"><p>戻る</p></a>
+		        <input type="submit" id="doTemplateCancel-2" style="display:none;"/>
+			</td>
+			<td align="center" class="tableBack padding1015">
+		        <a id="doTemplateReg-2Link" onclick="linkSubmit('doTemplateReg-2');" style="cursor:pointer;" class="btn btn_large1 bold" title="登録する"><p>登録する</p></a>
+		        <input type="submit" id="doTemplateReg-2" style="display:none;"/>
+			</td>
+			<td width="260">
+				&nbsp;
+			</td>
+		</tr>
+	</table>
+
+</form>
+</body>
+</html>

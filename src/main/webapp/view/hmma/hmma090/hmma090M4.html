@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M4.css" />
+<title>LiveMembers設定</title>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090M4Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+<div class="tableBack pl15 pr15 pt10 pb10">
+	<p>会員機能LiveMembers（ライブメンバーズ）に関わる設定が行えます。</p>
+</div>
+
+<div class="tableBack pl15 pr15 pt10">
+	<table class="LMcontainer">
+		<tr>
+			<td class="LM_left">
+				<table>
+					<tr>
+						<th>
+							<div class="box_head"><img src="../../../img/hmma090/icon_lm_white.png"/>基本情報設定</div>
+						</th>
+					</tr>
+					<tr>
+						<td>
+							<div class="box_body">
+								<table>
+									<tr>
+										<td>
+	    								<span id="iskihonBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c bold" onclick="linkSubmit('doHmma090M5');">基本設定</a>
+	                    		<input type="submit" id="doHmma090M5" style="display:none;"/>
+    									</span>
+	    								<span id="isNotkihonBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c_disabled bold">基本設定</a>
+    									</span>
+											<p class="description">予約の受付、金額や施術時間の表示、キャンセル日数など基本的な設定ができます。</p>
+										</td>
+										<td>
+	    								<span id="istenpoBtnFlg" te:omittag="true">
+												<a class="btn btn_12c bold" onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+	                    	<input type="submit" id="doHmma090M20" style="display:none;"/>
+											</span>
+	    								<span id="isNottenpoBtnFlg" te:omittag="true">
+												<a class="btn btn_12c_disabled bold">店舗情報設定</a>
+	    								</span>
+											<p class="description">LiveMembersアプリ版で表示する店舗画像や店舗までの詳しいアクセスなど設定できます。</p>
+										</td>
+										<td>
+	    								<span id="iskaiinBtnFlg" te:omittag="true">
+												<a class="btn btn_12c bold" onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+                    		<input type="submit" id="doHmma09049" style="display:none;"/>
+											</span>
+	    								<span id="isNotkaiinBtnFlg" te:omittag="true">
+												<a class="btn btn_12c_disabled bold">会員募集設定</a>
+											</span>
+											<p class="description">レシートに会員募集のQRコードを出力や新規会員登録された方にクーポンを発 行する設定ができます。</p>
+										</td>
+									</tr>
+									<tr>
+
+										<td>
+	    								<span id="isjizenMailBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c bold" style="font-size:11px; line-height:20px;" onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+													<input type="submit" id="doHmma090M1" style="display:none;"/>
+    									</span>
+	    								<span id="isNotjizenMailBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c_disabled bold" style="font-size:11px; line-height:20px;">予約メール事前通知日数初期値</a>
+    									</span>
+    									<p class="description">予約日前に事前にメールで通知する日を設定ができます。</p>
+										</td>
+
+	    								<span id="isCustomizeMemberRank" te:omittag="true">
+										<td>
+	    								<span id="ismemberRankBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c bold" style="font-size:11px; line-height:20px;" onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+													<input type="submit" id="doHmma09004" style="display:none;"/>
+    									</span>
+	    								<span id="isNotmemberRankBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c_disabled bold" style="font-size:11px; line-height:20px;">会員ランクマスタ</a>
+    									</span>
+    									<p class="description">
+    										ゴールド会員やプラチナ会員など、各顧客にランクを設定できる機能です。
+											この画面では、ランクの作成を行います。
+    									</p>
+										</td>
+										</span>
+
+										<span id="isNewReservationFormFlg" te:omittag="true">
+										<td>
+											<span id="isnewReservationFormBtnFlg" te:omittag="true">
+												<a class="btn btn_12c bold" onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+												<input type="submit" id="doHmma09005" style="display:none;"/>
+											</span>
+											<span id="isNotnewReservationFormBtnFlg" te:omittag="true">
+    											<a class="btn btn_12c_disabled bold" style="font-size:11px; line-height:20px;">新規予約フォーム</a>
+											</span>
+											<p class="description">
+												商品と予約受付時間が固定された予約フォームを作成する機能です。
+											</p>
+										</td>
+										</span>
+
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+				<table>
+					<tr>
+						<th>
+							<div class="box_head"><img src="../../../img/hmma090/icon_lm_white.png"/>作成・掲載に関わる設定</div>
+						</th>
+					</tr>
+					<tr>
+						<td>
+							<div class="box_body">
+								<table>
+									<tr>
+
+										<td>
+	    								<span id="isoshiraseBtnFlg" te:omittag="true">
+    										<a class="btn btn_12c bold" onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+	                   		<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+											</span>
+	    								<span id="isNotoshiraseBtnFlg" te:omittag="true">
+												<a class="btn btn_12c_disabled bold">お知らせ管理</a>
+											</span>
+											<p class="description">LiveMembersアプリ版で投稿するお知らせを管理、作成します。</p>
+										</td>
+										<td>
+	    								<span id="isbanerBtnFlg" te:omittag="true">
+												<a class="btn btn_12c bold" onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+												<input type="submit" id="doHmma090M22" style="display:none;"/>
+											</span>
+	    								<span id="isNotbanerBtnFlg" te:omittag="true">
+												<a class="btn btn_12c_disabled bold">バナー設定</a>
+											</span>
+											<p class="description">店舗のトップページにオリジナルのバナーを掲載できます。</p>
+										</td>
+										<td>
+	    								<span id="istextBtnFlg" te:omittag="true">
+												<a class="btn btn_12c bold" onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+												<input type="submit" id="doHmma090I0" style="display:none;"/>
+											</span>
+	    								<span id="isNottextBtnFlg" te:omittag="true">
+												<a class="btn btn_12c_disabled bold">テキスト設定</a>
+											</span>
+											<p class="description">予約画面や予約完了メールのテキストを設定します。</p>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<span id="istrackingBtnFlg" te:omittag="true">
+												<a class="btn btn_12c bold" onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+												<input type="submit" id="doHmma090I3" style="display:none;"/>
+											</span>
+											<span id="isNottrackingBtnFlg" te:omittag="true">
+												<a class="btn btn_12c_disabled bold">トラッキングタグ</a>
+											</span>
+											<p class="description">コンバージョン トラッキング <br/>タグを設定します。<br/>※PC版のみ対応</p>
+										</td>
+										<td>
+											<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+												<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+													<a class="btn btn_12c bold" onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+													<input type="submit" id="doHmma090M14" style="display:none;"/>
+												</span>
+												<span id="isNotpatientRegistrationCardBtnFlg" te:omittag="true">
+													<a class="btn btn_12c_disabled bold">デジタル診察券</a>
+												</span>
+												<p class="description">LiveMembersアプリ版に表示する診察券を設定します。</p>
+											</span>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td class="LM_right">
+
+				<span id="isOtherAuthFlg-1" te:omittag="true">
+				<table>
+					<tr>
+						<th>
+							<div class="box_head">その他LiveMembersに関わる設定</div>
+						</th>
+					</tr>
+					<tr>
+						<td>
+							<div class="box_body">
+
+	    					<span id="isHaAdminUserFlgMenu-1" te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doFinishHmma00221');"><img src="../../../img/hmma090/icon_lm_black.png"/>自社情報の編集</a>
+											<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+    									<p>会社名、店舗名、店舗ロゴ、住所などの自社情報の設定ができます。</p>
+    								</div>
+    						</span>
+
+	    					<span id="isHaAdminUserFlgMenu-2" te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doFinishHmma00100');"><img src="../../../img/hmma090/icon_lm_black.png"/>ユーザーの登録・編集</a>
+											<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+    									<p>スタッフ名、画像、プロフィールの登録、編集の設定ができます。</p>
+    								</div>
+    						</span>
+
+								<span id="isdoHmma090StaffAuthFlg-1"  te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doHmma09081');"><img src="../../../img/hmma090/icon_lm_black.png"/>スタッフ管理</a>
+											<input type="submit" id="doHmma09081" style="display:none;"/>
+    									<p>職種、対応可能人数、予約可能人数の設定ができます。</p>
+    								</div>
+    						</span>
+
+								<span id="isdoHmma090StaffAuthFlg-2"  te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doHmma09098');"><img src="../../../img/hmma090/icon_lm_black.png"/>職種設定</a>
+											<input type="submit" id="doHmma09098" style="display:none;"/>
+    									<p>職種によってLiveMembersの予約で選択する担当者の表示・非表示を設定します。</p>
+    								</div>
+    						</span>
+
+    						<span id="iszasekiBtnFlg"  te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doHmma09032');"><img src="../../../img/hmma090/icon_lm_black.png"/>座席数設定</a>
+											<input type="submit" id="doHmma09032" style="display:none;"/>
+    									<p>座席数設定はLiveMembersの予約可能判定処理や売上動向分析で使用します。</p>
+    								</div>
+    						</span>
+
+								<span id="isdoHmma090EigyoAuthFlg"  te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doHmma09033');"><img src="../../../img/hmma090/icon_lm_black.png"/>営業設定</a>
+											<input type="submit" id="doHmma09033" style="display:none;"/>
+    									<p>休日の設定や予約の時間単位を5分、15分、30分、60分で設定ができます。</p>
+    								</div>
+    						</span>
+
+								<span id="isdoHmma090GoodsAuthFlg"  te:omittag="true">
+    								<div class="involved">
+    									<a onclick="linkSubmit('doHmma02400');"><img src="../../../img/hmma090/icon_lm_black.png"/>商品管理</a>
+											<input type="submit" id="doHmma02400" style="display:none"/>
+    									<p>LiveMembersに表示したくない商品は非表示に設定する事ができます。</p>
+    								</div>
+    								<div class="involved">
+    									<a onclick="linkSubmit('doHmma02420');"><img src="../../../img/hmma090/icon_lm_black.png"/>商品グループ</a>
+											<input type="submit" id="doHmma02420" style="display:none"/>
+    									<p>LiveMembersで表示する商品グループの文字色、背景色を変更できます。</p>
+    								</div>
+    						</span>
+
+							</div>
+						</td>
+					</tr>
+				</table>
+				</span>
+
+			</td>
+		</tr>
+	</table>
+</div>
+
+</span>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="newReservationFormFlg"/>
+
+</form>
+</body></html>

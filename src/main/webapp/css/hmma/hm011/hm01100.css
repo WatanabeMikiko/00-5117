@@ -1,0 +1,118 @@
+body
+{
+}
+
+a.dtpMenu
+{
+	display:block;
+	cursor:pointer;
+	float:left;
+	color:#7f7f7f;
+	text-decoration:none;
+	width:316px;
+	height:151px;
+}
+
+a.dtpMenu p.temp
+{
+	color:#333;
+	text-align:center;
+	margin-top:115px;
+}
+
+a.dtpMenu01{background:url(../../../img/hmma011/menu01_off.png) no-repeat;}
+a.dtpMenu01:hover{background:url(../../../img/hmma011/menu01_on.png) no-repeat;}
+
+a.dtpMenu02{background:url(../../../img/hmma011/menu02_off.png) no-repeat;}
+a.dtpMenu02:hover{background:url(../../../img/hmma011/menu02_on.png) no-repeat;}
+
+a.dtpMenu03{background:url(../../../img/hmma011/menu03_off.png) no-repeat;}
+a.dtpMenu03:hover{background:url(../../../img/hmma011/menu03_on.png) no-repeat;}
+
+a.dtpMenu04{background:url(../../../img/hmma011/menu04_off.png) no-repeat;}
+a.dtpMenu04:hover{background:url(../../../img/hmma011/menu04_on.png) no-repeat;}
+
+a.dtpMenu05{background:url(../../../img/hmma011/menu05_off.png) no-repeat;}
+a.dtpMenu05:hover{background:url(../../../img/hmma011/menu05_on.png) no-repeat;}
+
+a.dtpMenu06{background:url(../../../img/hmma011/menu06_off.png) no-repeat;}
+a.dtpMenu06:hover{background:url(../../../img/hmma011/menu06_on.png) no-repeat;}
+
+a.dtpMenu07{background:url(../../../img/hmma011/menu07_off.png) no-repeat;}
+a.dtpMenu07:hover{background:url(../../../img/hmma011/menu07_on.png) no-repeat;}
+
+a.dtpMenu08{background:url(../../../img/hmma011/menu08_off.png) no-repeat;}
+a.dtpMenu08:hover{background:url(../../../img/hmma011/menu08_on.png) no-repeat;}
+
+a.dtpMenu09{background:url(../../../img/hmma011/menu09_off.png) no-repeat;}
+a.dtpMenu09:hover{background:url(../../../img/hmma011/menu09_on.png) no-repeat;}
+
+/* �f�U�C���I����� */
+.dtpDesignBox2
+{
+	float:left;
+	width:280px;
+	text-align:center;
+	border-bottom:1px solid #cacaca;
+	margin-bottom:10px;
+}
+
+.dtpDesignBox2 p
+{
+	margin-bottom:10px;
+}
+
+	
+.dtpDesignBox
+{
+	vertical-align:middle;
+	display:block;
+	float:left;
+	width:280px;
+	height:200px;
+	margin-bottom:10px;
+	text-align:center;
+	line-height:200px;
+	border-bottom:1px solid #cacaca;
+}
+
+.dtpDesignBox2 .dtpDesignBox
+{
+	border-bottom:none;
+	margin-bottom:0px;
+
+}
+
+
+.dtpDesignBox table
+{
+	margin:0 auto;
+	width:220px;
+	height:100%;
+}
+
+.dtpDesignBox a img
+{
+	border:1px solid #000;
+	vertical-align:middle;
+	max-width:220px;
+	max-height:180px;
+}
+
+
+body.editAtena
+{
+	min-width:534px;
+}
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 商品金額変更バッチ -->
+	<component name="hmma02485" class="jp.co.groony.hm.batch.statical.hmma.hmma024.Hmma02485STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="goodsPriceChangeProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 販促アプリの購入会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS管理（会社単位）DAO -->
+	<component name="PosSystemManageCompanyDao" class="jp.co.groony.hm.dao.PosSystemManageCompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 商品DAO -->
+	<component name="GoodsDao" class="jp.co.groony.hm.dao.GoodsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 商品明細DAO -->
+	<component name="GoodsDetailsDao" class="jp.co.groony.hm.dao.GoodsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 工程詳細DAO -->
+	<component name="ProcessDetailsDao" class="jp.co.groony.hm.dao.ProcessDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- コースチケット明細DAO -->
+	<component name="CourseTicketsDetailsDao" class="jp.co.groony.hm.dao.CourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

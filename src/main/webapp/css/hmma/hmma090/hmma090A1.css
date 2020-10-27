@@ -1,0 +1,96 @@
+#sortable1, #sortable2 
+{ 
+	list-style-type: none; 
+	width: 100%;
+	min-height: 44px;
+	float : left;
+}
+
+#sortable1 li, #sortable2 li 
+{
+	margin: 5px 5px 5px 5px;
+	cursor:pointer;
+	height:34px;
+	float: left;
+	
+}
+
+#sortable1 li span.btn_front_left, #sortable2 li span.btn_front_left
+{
+	width:28px;
+	height:34px;
+	background:url(../../../img/hmma090/btn_app_select_front_left.png) no-repeat;
+	float:left;
+}
+
+#sortable1 li span.btn_front_center, #sortable2 li span.btn_front_center
+{
+	height:34px;
+	background:url(../../../img/hmma090/btn_app_select_front_center.png) repeat-x;
+	line-height:34px;
+	float:left;
+}
+
+#sortable1 li span.btn_front_right, #sortable2 li span.btn_front_right
+{
+	width:10px;
+	height:34px;
+	background:url(../../../img/hmma090/btn_app_select_front_right.png) no-repeat;
+	float:left;
+}
+
+#sortable1 li span.btn_bg_left, #sortable2 li span.btn_bg_left
+{
+	width:28px;
+	height:34px;
+	background:url(../../../img/hmma090/btn_app_select_bg_left.png) no-repeat;
+	float:left;
+}
+
+#sortable1 li span.btn_bg_center, #sortable2 li span.btn_bg_center
+{
+	height:34px;
+	background:url(../../../img/hmma090/btn_app_select_bg_center.png) repeat-x;
+	line-height:34px;
+	float:left;
+}
+
+#sortable1 li span.btn_bg_right, #sortable2 li span.btn_bg_right
+{
+	width:10px;
+	height:34px;
+	background:url(../../../img/hmma090/btn_app_select_bg_right.png) no-repeat;
+	float:left;
+}
+
+#sortable1 li span.btn_dummy, #sortable2 li span.btn_dummy
+{
+	width:1px;
+	height:34px;
+	float:left;
+}
+
+.dragSelectTitle01
+{
+	background:#7da4c8; height:35px; line-height:35px; color:#fff; font-weight:bold; padding-left:10px;
+}
+
+.dragSelectCell01
+{
+	background:#cdd9e4; overflow:auto; border:1px solid #7da4c8; padding:5px; min-height: 44px;
+}
+
+.dragSelectTitle02
+{
+	background:#2f6ea9; height:35px; line-height:35px; color:#fff; font-weight:bold; padding-left:10px;
+}
+
+.dragSelectCell02
+{
+	background:#9abbdb; overflow:auto; border:1px solid #2f6ea9; padding:5px; min-height: 44px;
+}
+
+.pCell02
+{
+	overflow:auto; border-top:none; border-left:1px solid #2f6ea9; border-right:1px solid #2f6ea9; border-bottom:1px solid #2f6ea9; padding:5px;
+}

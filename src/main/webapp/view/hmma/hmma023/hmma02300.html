@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上高別高低比較メニュー</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma023/hmma023.css"/>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma023/hmma023.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma023/datepicker.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02300Form" onSubmit="return doubleSubmitChk()">
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+<!-- 戻るボタン対策-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<span id="isposKbn" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02201s');">FLコストの算出</a>
+						<input type="submit" id="doHmma02201" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02205');">原材料分析</a>
+						<input type="submit" id="doHmma02205" style="display:none;"/>
+					</td>
+				</span>
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02202');">スタッフ必要人数の算出</a>
+					<input type="submit" id="doHmma02202" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+					<a onclick="linkSubmit('doHmma02300');">売上高別高低比較</a>
+					<input type="submit" id="doHmma02300" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02310');">売上高別高低比較２</a>
+					<input type="submit" id="doHmma02310" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02204');">天候別販売分析</a>
+					<input type="submit" id="doHmma02204" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="営業分析トップ" />営業分析トップ</a>
+		<input type="submit" id="doHmma02200" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+
+	<div class="tableBackBottom pt5 pl15 pr15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+				<td class="tright">
+					<table align="right">
+						<tr>
+							<th>
+								<p><img src="../../../img/hmma/icon/clock.png" />期間</p>
+							</th>
+							<td>
+								<input type="text" class="inputText inputTextTime" id="analyzeSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								～
+								<input type="text" class="inputText inputTextTime" id="analyzeEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								<p><span id="analyzeStaMessage" class="valimes"/></p>
+								<p><span id="analyzeEndMessage" class="valimes"/></p>
+							</td>
+							<td>
+								<a onclick="linkSubmit('doCalculate')"><img src="../../../img/hmma/buttons/btn_sanshutu.png" class="ml5" alt="算出する" title="算出する" /></a>
+								<input type="submit" id="doCalculate" style="display:none"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<p>売上高別高低比較とは、一日の売上高の高いほうから並べて算出したものです。</p>
+	</div>
+
+	<h3 class="mb0 borderBottom"><span class="h3TextRightBorder">算出結果</span><span id="analyzeStaPara-1" te:omittag="true"/>～<span id="analyzeEndPara-1" te:omittag="true"/></h3>
+	<div class="tableBack">
+		<table width="100%">
+			<tr>
+				<td>
+					<table class="maillist" width="100%">
+						<tr class="maillist_title">
+							<td width="10" class="nowrap">
+								<p>項目</p>
+							</td>
+							<td>
+								<p>上位20％</p>
+							</td>
+							<td>
+								<p class="mr10">下位20％</p>
+							</td>
+						</tr>
+						<tr class="cellRight fNumber">
+							<th width="10" class="nowrap">
+								<p><img src="../../../img/hmma/icon/note.gif" class="mr2 mb2" /><a onclick="linkSubmit('doHmma02301')">売上高平均</a></p>
+							</th>
+							<td class="nowrap" onmouseover="onHmma02301up()" onmouseout="outHmma02301()">
+								<p>
+									<span id="salesUp" te:escape="false"/><span class="mTani">円</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;"/>
+								</p>
+							</td>
+							<td class="nowrap" onmouseover="onHmma02301dwn()" onmouseout="outHmma02301()">
+								<p>
+									<span id="salesDwn" te:escape="false"/><span class="mTani">円</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;"/>
+								</p>
+							</td>
+						</tr>
+						<tr class="table_alt cellRight fNumber">
+							<th width="10" class="nowrap">
+								<p><img src="../../../img/hmma/icon/note.gif" class="mr2 mb2" /><a onclick="linkSubmit('doHmma02302')">入客数平均</a></p>
+							</th>
+							<td class="nowrap" onmouseover="onHmma02302up()" onmouseout="outHmma02301()">
+								<p>
+									<span id="headUp" te:escape="false"/><span class="mTani">人</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+							<td class="nowrap" onmouseover="onHmma02302dwn()" onmouseout="outHmma02301()">
+								<p>
+									<span id="headDwn" te:escape="false"/><span class="mTani">人</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+						</tr>
+						<tr class="cellRight fNumber">
+							<th width="10" class="nowrap">
+								<p><img src="../../../img/hmma/icon/note.gif" class="mr2 mb2" /><a onclick="linkSubmit('doHmma02303')">客席回転平均</a></p>
+							</th>
+							<td class="nowrap" onmouseover="onHmma02303up()" onmouseout="outHmma02301()">
+								<p>
+									<span id="headParSeatUp" te:escape="false"/><span class="mTani">回転</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+							<td class="nowrap" onmouseover="onHmma02303dwn()" onmouseout="outHmma02301()">
+								<p>
+									<span id="headParSeatDwn" te:escape="false"/><span class="mTani">回転</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+						</tr>
+						<tr class="table_alt cellRight fNumber">
+							<th width="10" class="nowrap">
+								<p><img src="../../../img/hmma/icon/note.gif" class="mr2 mb2" /><a onclick="linkSubmit('doHmma02304')">一人当たり単価平均</a></p>
+							</th>
+							<td class="nowrap" onmouseover="onHmma02304up()" onmouseout="outHmma02301()">
+								<p>
+									<span id="salesParHeadUp" te:escape="false"/><span class="mTani">円</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+							<td class="nowrap" onmouseover="onHmma02304dwn()" onmouseout="outHmma02301()">
+								<p>
+									<span id="salesParHeadDwn" te:escape="false"/><span class="mTani">円</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+						</tr>
+						<tr class="cellRight fNumber">
+							<th width="10" class="nowrap">
+								<p><img src="../../../img/hmma/icon/note.gif" class="mr2 mb2" /><a onclick="linkSubmit('doHmma02305')">一人当たり注文数平均</a></p>
+							</th>
+							<td class="nowrap" onmouseover="onHmma02305up()" onmouseout="outHmma02301()">
+								<p>
+									<span id="amountParHeadUp" te:escape="false"/><span class="mTani">個</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+							<td class="nowrap" onmouseover="onHmma02305dwn()" onmouseout="outHmma02301()">
+								<p>
+									<span id="amountParHeadDwn" te:escape="false"/><span class="mTani">個</span>
+									<img src="../../../img/hmma/icon/help_w.png" style="cursor:help;" />
+								</p>
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td width="400">
+					<div id="graphIns" class="graphComment">
+						<p class="graphCommentBox"><span id="description"/></p>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+</span>
+
+
+
+<input type="submit" style="display:none;" id="doHmma02301"/>
+<input type="submit" style="display:none;" id="doHmma02302"/>
+<input type="submit" style="display:none;" id="doHmma02303"/>
+<input type="submit" style="display:none;" id="doHmma02304"/>
+<input type="submit" style="display:none;" id="doHmma02305"/>
+
+
+<span id="istermAnaBtnDisabled" te:omittag="true">
+	<span class="explain">営業時間が登録されていない為、期間分析を行う事は出来ません。</span>
+</span>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200')" class="backSamePage">営業分析トップへ戻る</a>
+</div>
+
+</form>
+</body>
+
+</html>

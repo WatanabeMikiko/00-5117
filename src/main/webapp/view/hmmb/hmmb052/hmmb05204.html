@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>顧客選択</title>
+</head>
+<body>
+<form id="hmmb05204Form">
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="haUserIdPara"/>
+<input type="hidden" id="startYearPara"/>
+<input type="hidden" id="startMonthPara"/>
+<input type="hidden" id="startDayPara"/>
+<input type="hidden" id="endYearPara"/>
+<input type="hidden" id="endMonthPara"/>
+<input type="hidden" id="endDayPara"/>
+
+<input type="hidden" id="scheduleCd"/>
+
+<input type="hidden" id="viewId"/>
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+顧客検索
+<input type="hidden" id="schMeetingKokyakuCd"/><br/>
+
+<span id="schAndorCond">
+	<input type="radio" id="schAndorCond1" name="schAndorCond" value="AND"/>　<label for="schAndor1"><B>すべて</B>のキーワードを含む</label><br/>
+	<input type="radio" id="schAndorCond2" name="schAndorCond" value="OR" />　<label for="schAndor2"><B>いずれか</B>のキーワードを含む</label><br/>
+</span><br/>
+検索キーワード<br/>
+<input type="text" class="ipt" id="schKyaKeyWordCond" title="キーワード" size="120" /><br/>
+顧客グループ<br/>
+<select id="kokyakuGrp"><option value="0"/></select><br/><br/>
+<input type="submit" id="doSearch" value="検索する"/><br/>
+
+<hr/>
+顧客一覧<br/>
+<div id="kokyakuItems">
+	<input type="submit" id="doSelect" value="選択"/>
+	<span id="kyaName"/>
+	<span id="kyaMailAddress"/><input type="hidden" id="kokyakuCd"/><br/>
+</div>
+<br/>
+<input type="submit" id="doCansel" value="キャンセル" />
+
+
+<!-- 編集項目保持データ -->
+<input type="hidden" id="startYear"/>
+<input type="hidden" id="startMonth"/>
+<input type="hidden" id="startDay"/>
+
+<input type="hidden" id="endYear"/>
+<input type="hidden" id="endMonth"/>
+<input type="hidden" id="endDay"/>
+<input type="hidden" id="allDayFlg"/>
+
+<input type="hidden" id="staHour"/>
+<input type="hidden" id="staMinute"/>
+
+<input type="hidden" id="endHour"/>
+<input type="hidden" id="endMinute"/>
+
+<input type="hidden" id="schText"/>
+<input type="hidden" id="schActionKbn"/>
+<input type="hidden" id="loop"/>
+<input type="hidden" id="schCategoryCd"/>
+<input type="hidden" id="schAlertKbn"/><br/>
+<input type="hidden" id="todoInsFlg"/><br/>
+
+</form>
+</body>
+</html>

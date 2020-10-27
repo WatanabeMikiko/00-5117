@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－会計詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body id="blankWindow">
+<form id="hmma02141Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="pl15 pr15 pt10">
+	<table width="100%" class="normalTable">
+		<tr>
+			<th>購入日付</th>
+			<td width="85%" class="tsel">
+				<span id="salSalesDate" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th>顧客名</th>
+			<td width="85%" class="tsel">
+				<span id="salKyaName" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th>担当者</th>
+			<td width="85%" class="tsel">
+				<span id="salKyaTantouName" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th>施術</th>
+			<td width="85%" class="tsel">
+				<span id="salHaUserName" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th>レジ</th>
+			<td width="85%" class="tsel">
+				<span id="salRegUserName" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th>購入詳細</th>
+			<td width="85%">
+
+			<div class="tableBack clear">
+					<table id="maillist" width="700px" height="200px">
+
+							<tr class="maillist_title">
+								<td class="nowrap" width="60">
+									<p>商品名</p>
+								</td>
+								<td>
+									<p>単価</p>
+								</td>
+								<td>
+									<p>購入数</p>
+								</td>
+								<td>
+									<p>小計</p>
+								</td>
+								<td>
+									<p>割引</p>
+								</td>
+								<td>
+									<p>商品合計</p>
+								</td>
+							</tr>
+
+						<tbody>
+							<span id="salesDetailsItems">
+								<tr id="salesDetailsrow" class="dummy">
+									<td><span id="sadGoodsNameTp" title="dummy"><span id="sadCutGoodsNameDsp" te:omittag="true"/></span></td>
+									<td><span id="salDataPrice" te:omittag="true"/>円&nbsp;</td>
+									<td><span id="sadAmount" te:omittag="true"/>&nbsp;</td>
+									<td><span id="salDataSubtotal" te:omittag="true"/>円&nbsp;</td>
+									<td><span id="sadDiscount" te:omittag="true"/>円&nbsp;</td>
+									<td><span id="sadGoodsTotal" te:omittag="true"/>円&nbsp;</td>
+
+								</tr>
+							</span>
+						</tbody>
+
+					</table>
+
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th>小計金額</th>
+			<td width="85%" class="tsel">
+				<span id="salGoodsDiscountSubtotal" te:omittag="true"/>円
+			</td>
+		</tr>
+		<span id="isEcSiteAble" te:omittag="true">
+		<tr>
+			<th>送料</th>
+			<td width="85%" class="tsel">
+				<span id="salPostage" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>手数料</th>
+			<td width="85%" class="tsel">
+				<span id="salSettlementFee" te:omittag="true"/>円
+			</td>
+		</tr>
+		</span>
+		<tr>
+			<th>利用ポイント</th>
+			<td width="85%" class="tsel">
+				<span id="salUsePoint" te:omittag="true"/>
+			</td>
+		</tr>
+
+		<tr>
+			<th>利用チャージ</th>
+			<td width="85%" class="tsel">
+				<span id="salUseCharge" te:omittag="true"/>
+			</td>
+		</tr>
+
+		<tr>
+			<th>割引価格</th>
+			<td width="85%" class="tsel">
+				<span id="salDiscount" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>税対象額</th>
+			<td width="85%" class="tsel">
+				<span id="salSaleProceeds" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>税額</th>
+			<td width="85%" class="tsel">
+				<span id="salConsumptionTax" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>売上時消費税率</th>
+			<td width="85%" class="tsel">
+				<span id="salConsumptionTaxRate" te:omittag="true"/>％
+			</td>
+		</tr>
+		<tr>
+			<th>内税対象額</th>
+			<td width="85%" class="tsel">
+				<span id="salInConsumptionPrice" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>内税額</th>
+			<td width="85%" class="tsel">
+				<span id="salInConsumptionTax" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>外税対象額</th>
+			<td width="85%" class="tsel">
+				<span id="salExConsumptionPrice" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>外税額</th>
+			<td width="85%" class="tsel">
+				<span id="salExConsumptionTax" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>合計金額</th>
+			<td width="85%" class="tsel">
+				<span id="salTotal" te:omittag="true"/>円
+			</td>
+		</tr>
+		<tr>
+			<th>発生ポイント</th>
+			<td width="85%" class="tsel">
+				<span id="salAccrualPoint" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th>累計ポイント</th>
+			<td width="85%" class="tsel">
+				<span id="salTotalPoint" te:omittag="true"/>
+			</td>
+		</tr>
+	</table>
+
+</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+
+<!--<table width="100%">
+<tr>
+	<td align="right"><input type="submit" id="doBackPage" value="backbtnLabel" class="btn"/></td>
+</tr>
+</table>-->
+</form>
+</body></html>

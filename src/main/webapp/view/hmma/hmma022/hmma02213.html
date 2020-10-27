@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－クーポン測定－クーポン別利用率</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma022/hmma02213.js"></script>
+
+</head>
+<body>
+<form id="hmma02213Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+<input type="hidden" id="selectTenpoGroupKbn"/>
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="stay">
+					<a onclick="linkSubmit('doHmma02213-999');">クーポン別利用率</a>
+					<input type="submit" id="doHmma02213-999" value="クーポン別利用率" class="submenu_sel" style="display:none;" />
+				</td>
+
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02214-999');">クーポン別客単価</a>
+					<input type="submit" id="doHmma02214-999" value="クーポン別客単価" class="submenu_nonsel" style="display:none;" />
+				</td>
+
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02215-999');">クーポン別利用時間帯</a>
+					<input type="submit" id="doHmma02215-999" value="クーポン別利用時間帯" class="submenu_nonsel" style="display:none;" />
+				</td>
+
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02216-999');">クーポン別返信期間</a>
+					<input type="submit" id="doHmma02216-999" value="クーポン別返信期間" class="submenu_nonsel" style="display:none;" />
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a href="#" class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+		<input type="submit" id="doHmma02200" style="display:none"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<!-- 店舗グループ -->
+	<div class="tableBackBottom pt5 pl15 pr15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(true);"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗・店舗グループ切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+				<td class="tright">
+					<table align="right">
+						<tr>
+							<th>
+								<p><img src="../../../img/hmma/icon/clock.png" />分析期間</p>
+							</th>
+							<td>
+								<input id="analyzeSta" type="text" class="inputText inputTextTime" />
+								～
+								<input id="analyzeEnd" type="text" class="inputText inputTextTime" />
+								<p><span id="analyzeStaMessage" class="valimes"/></p>
+								<p><span id="analyzeEndMessage" class="valimes"/></p>
+							</td>
+							<td>
+								<a onclick="linkSubmit('doCreate');"><img src="../../../img/hmma/buttons/btn_bunseki.png" class="ml5" alt="分析する"/></a>
+								<input type="submit" id="doCreate" style="display:none;"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">分析結果&nbsp;&nbsp;<span id="analyzeStaPara-1" te:omittag="true"/>～<span id="analyzeEndPara-1" te:omittag="true"/></div>
+	</h3>
+
+	<div class="tableBack clear" id="couponListContainer" style="width:0px;height:0px;overflow:hidden;">
+	<!-- メールリスト -->
+		<table width="100%" class="maillist" id="couponListTable">
+			<tr class="maillist_title">
+				<td colspan="2" class="nowrap" width="10">
+					<p>クーポンタイトル</p>
+				</td>
+				<span id="clItems" te:omittag="true">
+					<td class="centerAlign" colspan="3">
+						<input type="hidden" id="clIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+						<p><img src="../../../img/hmma/icon/search.png" /><a href="#" id="couponLink" onclick="dummy" class="tableTitleLink"><span id="pctTitleDisp-1" te:omittag="true"/></a></p>
+						<input type="hidden" id="pctTitleDisp"/>
+						<input type="hidden" id="pctCouponKbn"/>
+						<input type="hidden" id="pctTitle"/>
+						<input type="hidden" id="pctLimitFlg"/>
+						<input type="hidden" id="pctLimitDate"/>
+						<input type="hidden" id="pctWariSyu"/>
+						<input type="hidden" id="gdsGoodsName"/>
+						<input type="hidden" id="pctDiscountKbn"/>
+						<input type="hidden" id="pctDiscountPrice"/>
+						<input type="hidden" id="pctDiscountPercent"/>
+						<input type="hidden" id="pctNote"/>
+						<input type="hidden" id="tenpoGroupNo"/>
+					</td>
+				</span>
+
+
+				<td class="centerAlign" rowspan="3" colspan="3">
+					<p>合計</p>
+				</td>
+			</tr>
+			<tr class="maillist_title">
+				<td colspan="2" class="nowrap" width="10">
+					<p>割引種別</p>
+				</td>
+				<span id="clItems-1" te:omittag="true">
+					<td class="centerAlign" colspan="3">
+						<p><span id="pctWariSyuGoodsDisp" te:omittag="true"/></p>
+					</td>
+				</span>
+
+			</tr>
+			<tr class="maillist_title">
+				<td colspan="2" class="nowrap" width="10">
+					<p>割引内容</p>
+				</td>
+				<span id="clItems-2" te:omittag="true">
+					<td class="centerAlign" colspan="3"><p><span class="fRed">▲</span><span id="pctDiscountDisp" te:omittag="true"/></p></td>
+				</span>
+
+			</tr>
+			<tr class="maillist_title">
+				<td colspan="2" class="nowrap" width="10">
+					<p>グラフ</p>
+				</td>
+				<span id="clItems-3" te:omittag="true">
+					<td class="centerAlign" colspan="3">
+						<input type="hidden" id="clIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+						<p>
+							<div id="isclDataFlg">
+								<a id="goHmma02213GraphCoupon" style="color:#085ad5; text-decoration:underline;" href="#" onclick="dummy" ><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a>
+							</div>
+						</p>
+					</td>
+				</span>
+				<td class="centerAlign" colspan="3"><nobr><div id="isdataFlg"><a style="color:#085ad5; text-decoration:underline;" id="goHmma02213GraphCouponSum" href="#" onclick="dummy" ><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></div></nobr></td>
+
+			</tr>
+			<tr class="maillist_title">
+				<td class="nowrap" width="10">
+					<p>消費者種別</p>
+				</td>
+				<td width="10" style="padding-left:5px; padding-right:5px;">
+					<img src="../../../img/hmma/other/txt_graph.png" alt="グラフ" title="グラフ" />
+				</td>
+
+				<span id="clItems-4" te:omittag="true">
+					<td class="nowrap"><p>発行済数</p></td>
+					<td class="nowrap"><p>利用数</p></td>
+					<td class="nowrap"><p>利用率</p></td>
+				</span>
+				<td class="nowrap">
+					<p>発行済数</p>
+				</td>
+				<td class="nowrap">
+					<p>利用数</p>
+				</td>
+				<td class="nowrap">
+					<p>利用率</p>
+				</td>
+			</tr>
+
+
+			<!-- 繰り返し -->
+			<span id="wtItems" te:omittag="true">
+
+				<tr id="wtrow" class="dummy">
+					<th class="nowrap" width="10">
+						<input type="hidden" id="wtIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+						<p>
+							<span id="wtTitle" te:omittag="true"/>
+						</p>
+					</th>
+					<th style="padding-left:5px; padding-right:5px;">
+							<div id="iswtDataFlg">
+								<a id="goHmma02213GraphConsumer" style="dummy" href="#" onclick="dummy" ><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a>
+							</div>
+					</th>
+					<span id="wtDataItems">
+						<td id="wtDataCol" align="right" class="dummy">
+							<nobr>
+								<span id="wtData" te:escape="false" te:omittag="true" />
+							</nobr>
+						</td>
+					</span>
+				</tr>
+			</span>
+		</table>
+	</div>
+	<span id="istenpoGroup-11" te:omittag="true">
+		<span id="isNotSelectAllTenpoGroup" te:omittag="true">
+			<span id="isNotSelectOneTenpoGroup" te:omittag="true">※発行済数には選択中の店舗グループ以外で発行されたクーポンも含まれます。</span>
+			<span id="isSelectOneTenpoGroup" te:omittag="true">※発行済数には選択中の店舗以外で発行されたクーポンも含まれます。</span>
+		</span>
+	</span>
+	<span id="isnottenpoGroup-12" te:omittag="true">※発行済数には他店舗で発行されたクーポンも含まれます。</span>
+</span>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02212');" class="backSamePage">クーポン測定メニューに戻る</a>
+</div>
+<input type="submit" id="doHmma02212" style="display:none"/>
+<span id="isinfinityFlg">発行数が0で利用数が有る場合の利用率は、赤の<font color="red">-</font>で表示しています。</span>
+
+<input type="hidden" id="wtDataItemsSave" />
+<input type="hidden" id="clItemsSave" />
+<input type="hidden" id="wtItemsSave" />
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+
+</html>

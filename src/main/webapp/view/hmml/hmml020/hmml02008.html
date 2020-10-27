@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=yes" />
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doHmml02004');
+}
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml02008Form" onSubmit="return doubleSubmitChk()">
+
+<div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onClick="linkSubmit('doHmml02004');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>スタッフ</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+					<div>
+						<a onclick="linkSubmit('doHmml03090');">
+							<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+						</a>
+						<input type="submit" id="doHmml03090" style="display:none;"/>
+					</div>
+				</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+					<div class="clfx">
+						<a>
+							<p><b><span id="appCommonKyaNameSei-1" te:omittag="true"/></b>さん</p>
+							<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+						</a>
+					</div>
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="reserve_staff mgt45">
+		<div>
+		<span id="colItems-1" te:omittag="true">
+			<span id="isSelectStaff" te:omittag="true">
+				<div class="title_normal">
+					<p>前回担当したスタッフ</p>
+				</div>
+				<ul class="stafflist">
+					<li>
+						<div class="displaytable">
+							<div>
+								<div class="thumbnail">
+									<div class="centered">
+										<span id="isNullHaUserImage" te:omittag="true">
+											<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+										</span>
+										<span id="isNotNullHaUserImage" te:omittag="true">
+										<img id="haUserImage" src="dummy" />
+										</span>
+									</div>
+								</div>
+							</div>
+							<div>
+								<div>
+									<p class="staffname_kana"><span id="haUserFurigana-10" te:omittag="true"/></p>
+									<p class="staffname"><span id="haUserName-10" te:omittag="true"/></p>
+									<p class="staffcomment"><span id="haUserProfile" te:omittag="true"/></p>
+								</div>
+							</div>
+						</div>
+					</li>
+				</ul>
+			</span>
+			</span>
+			<div class="title_normal">
+				<p>スタッフ一覧</p>
+			</div>
+
+			<span id="isExistStaffList-1" te:omittag="true">
+				<ul class="stafflist">
+					<span id="colItems" te:omittag="true">
+					<span id="isNotSelectStaff-1" te:omittag="true">
+						<li>
+							<div class="displaytable">
+								<div>
+									<div class="thumbnail">
+										<div class="centered">
+
+											<span id="isNullHaUserImage" te:omittag="true">
+												<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+											</span>
+											<span id="isNotNullHaUserImage" te:omittag="true">
+												<img id="haUserImage" src="dummy" />
+											</span>
+										</div>
+									</div>
+								</div>
+								<div>
+									<div>
+										<p class="staffname_kana"><span id="haUserFurigana-10" te:omittag="true"/></p>
+										<p class="staffname"><span id="haUserName-10" te:omittag="true"/></p>
+										<p class="staffcomment"><span id="haUserProfile" te:omittag="true"/></p>
+									</div>
+								</div>
+							</div>
+						</li>
+						</span>
+					</span>
+				</ul>
+			</span>
+
+			<span id="isNotExistStaffList-2" te:omittag="true">
+				<div class="master_noreserve">
+					<div>
+						<p>スタッフ表示なし</p>
+					</div>
+				</div>
+			</span>
+
+		</div>
+	</div>
+
+</div>
+
+<input type="submit" id="doHmml02004" style="display:none;"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+</form>
+</body>
+</html>

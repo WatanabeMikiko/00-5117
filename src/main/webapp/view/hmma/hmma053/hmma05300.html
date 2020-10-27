@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>勤怠管理</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma053/hmma053.css"/>
+
+<script  src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+
+<!-- jqueryを別名指定 -->
+<script type="text/javascript">
+<!--
+	jQuery.noConflict();
+	var j$ = jQuery;
+-->
+</script>
+<!-- ページスクリプト -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma053/hmma05300.js"></script>
+</head>
+<body>
+<form id="hmma05300Form" onSubmit="return doubleSubmitChk()">
+<!-- 画面パラメータ -->
+<input type="hidden" id="monthHeadDay"/>
+<!-- 別ウィンドウで同セッション操作後、文字消える対策 -->
+<input type="hidden" id="haUserNameSave"/>
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<h3>勤怠管理</h3>
+<hr/>
+<table><tr><td><span id="clock"/></td></tr></table><br/>
+<table><tr><td>ステータス:<span id="asStatus"/>時間&nbsp;<span id="drTime"/></td><td>&nbsp;&nbsp;&nbsp;区分：<span id="asWorkingStatus"/></td></tr></table>
+<table>
+	<tr>
+		<td valign="top">
+			<table>
+				<tr>
+					<td align="center"><input type="submit" value="dummy" id="doAttendance" class="btn"/></td>
+					<td align="center"><input type="submit" value="dummy" id="doBreakTime" class="btn"/></td>
+					<td align="center"><input type="submit" value="シフト" id="doHmma05301" class="btn"/></td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td valign="top">
+			<table>
+				<caption><pre><span id="haUserName"/>さんのシフト表</pre></caption>
+				<tr>
+					<td>
+						<input type="submit" value="前月" id="doPriv-1"/>
+						<input type="submit" value="当月" id="doNow-1"/>
+						<input type="submit" value="次月" id="doNext-1"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table border="1" style="display:inline;">
+							<thead class="theader"><tr><th>日付</th><th>シフト</th></tr></thead>
+							<tbody id="shiftItems">
+								<tr id="shiftrow" class="dummy">
+									<td>
+										<span id="shiftDate"/>(<span id="shiftWeek"/>)
+									</td>
+									<td id="shiKbnrow" align="center" onmouseover="popup(this, 'comment')" onmouseout="popdown('comment')">
+										<span id="shiftKbn"/>
+										<input type="hidden" id="siNote"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="submit" value="前月" id="doPriv"/>
+						<input type="submit" value="当月" id="doNow"/>
+						<input type="submit" value="次月" id="doNext"/>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+<!-- ツールチップ（ポップアップ） -->
+<div id="comment" style="display: none; height: 150px;">
+<div id="msgNote" style="position: absolute; top: 200px; left: 30px;background-color: #eeeecc; width: 150px; height: 70px;">dummy</div>
+</div>
+
+</form>
+</body>
+</html>
+
+

@@ -1,0 +1,128 @@
+/* ログイン画面 ---------------------------- */
+#login{
+}
+#login .logo{
+}
+
+.hm000BgBlack							{ padding-bottom:5px; background:url(../../../img/hmma000/bg_black.png) repeat-x bottom; width:100%; color:#ffffff; }
+.hm000BgBlackContents					{ width:891px; margin:0 auto 0 auto; padding:37px 0 40px 0; background:url(../../../img/hmma000/bg_black_vborder.png) repeat-y 527px bottom; }
+.hm000LeftBox							{ width:520px; height:300px; float:left; margin-right:86px; background:url(../../../img/hmma000/bg_chara.png) no-repeat 200px 10px; }
+.hm000News								{ padding-top:3px; }
+.hm000News ul							{ display:block; margin:0 0 15px 14px; list-style-type: none; list-style-position:inside; }
+.hm000News ul li							{ margin-bottom:19px; width:180px; background:url(../../../img/hmma/icon/new.png) no-repeat 0 3px; padding-left:38px; }
+.hm000BgBlackContents h4				{ background:transparent; padding:0; margin:0 0 2px 0; text-indent:0; line-height:20px; height:auto; border-radius:0;}
+a.hm000BtnNewsList						{ color:#ffffff; display:block; width:226px; background:#ff0000; }
+a.hm000BtnNewsList p					{ float:right; background:url(../../../img/hmma/icon/blankWindow.png) no-repeat 0 2px; text-indent:14px; }
+a.hm000BtnNewsList:hover p				{ text-decoration:underline; }
+.hm000RightBox							{ padding-top:5px; float:left;}
+.loginContainer							{  }
+
+.hm000Maintenance 						{ margin-left:18px; }
+.hm000Maintenance h3					{ background:url(../../../img/hmma000/ico_warning.png) no-repeat; padding:0; margin:0 0 16px -5px; text-indent:24px; line-height:26px; height:auto; border-radius:0; font-size:16px; font-weight:lighter;}
+.hm000Maintenance .fDark				{ color:#75757c; }
+.hm000WarningContainer					{ padding:13px 20px 0px 20px; margin-bottom:12px; background:#262627; border-bottom:1px solid #000000; border-radius: 3px; -moz-border-radius: 3px; -webkit-border-radius: 3px; }
+.hm000WarningContainer th				{ padding-bottom:13px; padding-top:13px; padding-right:10px; vertical-align:top; border-top:1px solid #363638; }
+.hm000WarningContainer td				{ padding-bottom:13px; padding-top:13px; vertical-align:top; border-top:1px solid #363638; }
+.hm000WarningContainer tr:first-child th	{ padding-bottom:13px; padding-top:0px; border-top:none; }
+.hm000WarningContainer tr:first-child td	{ padding-bottom:13px; padding-top:0px; border-top:none; }
+.hm000WarningContainer td p:first-child	{ margin-bottom:2px; }
+
+a.btnLogin								{ margin:0 auto; text-indent:-9999px; margin-bottom:5px; display:block; width:110px; height:41px; background:url( ../../../img/hmma000/btn_login_off.png ) no-repeat; }
+a.btnLogin:hover						{ background-image:url( ../../../img/hmma000/btn_login_on.png ); }
+a.btnLogin:active						{ background-image:url( ../../../img/hmma000/btn_login_down.png ); }
+
+.backBlack								{ background:#363638; color:#ffffff; }
+ul.newsContainer						{ display:block; }
+ul.newsContainer > li						{ display:block; clear:both; width:788px; }
+ul.newsContainer > li > p					{ width:163px; padding-right:15px; font-size:14px; padding-top:17px; display:block; float:left; text-align:right; font-family:Arial; background:url(../../../img/hmma/icon/new.png) no-repeat 66px 21px; }
+ul.newsContainer > li > ul				{ width:564px; border-left:1px solid #232324; padding-left:15px; padding-bottom:15px; padding-top:15px; float:left; display:block; }
+ul.newsContainer > li > ul > li	h4			{ text-indent:22px; background:url(../../../img/hmma/icon/accept_black.png) no-repeat 0px 3px; font-size:12px; padding:0; margin:0; height:24px; line-height:24px; margin-bottom:4px; }
+ul.newsContainer > li > ul > li				{ display:block; margin-bottom:36px; }
+ul.newsContainer > li > ul > li > p			{ margin-left:23px; margin-bottom:11px; font-size:12px; }
+ul.newsContainer > li > ul > li > p+p		{ float:right; color:#ffffff; line-height:16px; height:18px; font-size:12px; margin-bottom:0px; padding-right:10px; border-radius: 3px; -moz-border-radius: 3px; -webkit-border-radius: 3px; }
+ul.newsContainer > li > ul > li > p+p > span { color:#8f908a; }
+ul.newsContainer > li > ul > li > .hm000WarningContainer	{ margin-left:23px; padding:6px 10px 6px 10px; margin-bottom:0px; border-bottom:none; }
+.icoAccept								{ background:url(../../../img/hmma/icon/new.png) no-repeat 0px 5px; text-indent:32px; }
+.icoPC									{ background:url(../../../img/hmma/icon/pc.png) no-repeat 0px -1px; text-indent:22px; }
+.icoPOS									{ background:url(../../../img/hmma/icon/pos.png) no-repeat 0px -1px; text-indent:22px; }
+
+/* old */
+.pagestring{
+	font-family:verdana, arial;
+	margin:20px auto;
+	text-align:left;
+}
+.pagestring span{
+	padding:5px;
+}
+.pagestring a{
+}
+
+
+.loginLogo
+{
+	width:100%;
+	height:52px;
+	background:url(../../../img/hmma000/header_bg.png) repeat-x;
+	text-align:left;
+}
+
+
+
+.loginBox
+{
+	width:240px;
+	_width:300px;
+	padding:18px 30px 18px 30px;
+	background:#c3e0e4;
+	border:1px solid #333;
+}
+
+
+.infoBox
+{
+	margin-right:26px;
+	width:230px;
+	_width:290px;
+	padding:18px 30px 18px 30px;
+	background:#a6d6dc;
+	border:1px solid #66b8c3;
+}
+
+.loginInfoTitle
+{
+	font-size:12px;
+	font-weight:bold;
+	line-height:24px;
+	height:24px;
+	margin-bottom:6px;
+}
+
+.infoDate
+{
+	margin-top:5px;
+	font-size:12px;
+	margin-bottom:5px;
+	color:#e61b00;
+	line-height:20px;
+	font-weight:bold;
+}
+
+.MessageContainer{
+	position:absolute;
+	left:0;
+	top:0;
+	width:100%;
+	text-align: center;
+}
+.MessageBox{
+	display: inline-block;
+	text-align: left;
+	padding: 10px 20px;
+	background: #FFFAC8;
+	border-radius:0 0 8px 8px; -webkit-border-radius:0 0 8px 8px; -moz-border-radius:0 0 8px 8px;
+	-moz-box-shadow:0px 5px 5px rgba(0, 0, 0, 0.3); -webkit-box-shadow:0px 5px 5px rgba(0, 0, 0, 0.3); box-shadow:0px 5px 5px rgba(0, 0, 0, 0.3);
+}
+.MessageBox a{
+	text-decoration: underline;
+}

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 仕入先一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09090.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma090/hmma090.css" />
+</head>
+<body>
+<form id="hmma09090Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+<div class="tableBackBottom pt15 pl15 pr15 pb5">
+	<div class="commentBox">
+		<div class="article">
+			<h5>仕入先一覧とは</h5>
+			<p>
+				仕入先として登録されている業者の一覧になります。<br/>
+				新規で登録する場合は「仕入先の追加」をクリックしてください。<br/>
+				削除する場合はチェックボックスにチェックを入れ、「削除」をクリックしてください。<br/>
+				<br/>
+				※商品又は業務商品が登録されている仕入先を削除した場合、商品又は業務商品の仕入先は未設定状態になります。
+			</p>
+		</div>
+	</div>
+</div>
+<div class="tableBack pl15 pb5 pt5 clearfix">
+	<a onclick="linkSubmit('doHmma09091');" class="btn btn_10c fleft mr10"><img src="../../../img/hmma/icon/plus2.gif" alt="仕入先追加" />仕入先の追加</a>
+	<input type="submit" id="doHmma09091" style="display:none;"/>
+</div>
+<div class="tableBack">
+	<input type="hidden" id="dummyChkItemsSave" /><!-- チェックボックスダミー -->
+	<input type="hidden" id="delflgItemsSave" /><!-- 削除フラグ取得用 -->
+
+	<!-- Table -->
+	<div class="tableBackBottom pl15 pr15 pt10 pb5">
+		<table width="100%">
+			<tr>
+				<td class="vTop" width="102">
+					<table style="margin-right:20px;">
+						<tr>
+							<td valign="top">
+								<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma09090Form','supplierItems')" />
+							</td>
+							<td valign="top">
+								<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td class="hackDelete vTop" width="100">
+					<a onclick="deleteConfirm09090()"><img src="../../../img/hmma/form/recycle.png"/></a>
+					<input type="submit" id="doDelete" style="display:none;"/>
+				</td>
+				<td align="right">
+				</td>
+				<td class="vTop" align="right">
+					<div class="pager fright">
+						<span id="isdspPrevFlg-11" te:omittag="true">
+							<a onclick="movePage090('09090','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+							</a>
+						</span>
+						<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+							<a onclick="movePage090('09090','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+							</a>&nbsp;
+						</span>
+					</div>
+					<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="maillist_check">
+				</td>
+				<td class="end nowrap">
+					<p>仕入先名</p>
+				</td>
+			</tr>
+			<!-- 繰り返し-->
+			<tbody id="supplierItems">
+				<tr id="supplierrow" class="dummy">
+					<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+					<td class="maillist_check">
+						<input type="checkbox" id="delflg" name="delchk" onkeypress="enterCancel(event||window.event);" style="display:inline;"/>
+						<span id="isGoodsUseFlg" te:omittag="true"><input type="hidden" id="supplierName"/></span>
+					</td>
+					<td class="nowrap">
+						<p><a id="goHmma09092" href="hmma09092.html?supplierCd=dummy"><span id="supplierName-1" te:omittag="true"/></a></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="320">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage090('09090','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage090('09090','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+				</td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:
+					<div id="pageLimit09090Items"><input type="hidden" id="pageLimit09090Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" class="btn" style="display:none;"/>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum09090"/>
+<input type="hidden" id="pageLimit09090ItemsSave" />
+<input type="hidden" id="page09090"/>
+<input type="hidden" id="clkPrevFlg09090"/>
+<input type="hidden" id="clkNextFlg09090"/>
+<input type="hidden" id="clkPrevBlockFlg09090"/>
+<input type="hidden" id="clkNextBlockFlg09090"/>
+<input type="hidden" id="clkLastFlg09090"/>
+<input type="hidden" id="lastPageNum09090"/>
+
+</form>
+</body>
+</html>

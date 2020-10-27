@@ -1,0 +1,21 @@
+
+.goodsGroup { border:0; border-spacing:0; width:100%;}
+.goodsGroup td { border:0; margin:0; padding:7px 10px 5px 10px; background:#ffffff; cursor:pointer;}
+.goodsGroup td p { font-size:12px; margin:0; }
+.goodsGroup td:hover { background:#499ae4; }
+.goodsGroup td:hover p { color:#ffffff; }
+
+.goodsGroupSelected td { background:#dce7f1; }
+
+
+.goods { border:0; border-spacing:0; width:100%;}
+.goods td { border:0; margin:0; padding:7px 32px 5px 10px; cursor:pointer; }
+.goods > tbody > tr:last-child > td	{ border-bottom:1px solid #f6f6f3; }
+.goods td p { font-size:12px; margin:0; }
+.goods td:hover { background:#499ae4 url(../../../img/hmma028/bg_plus.png) no-repeat right 9px !important; }
+.goods td:hover p { color:#ffffff; }
+
+.goodsSelected td { background:#dce7f1 url(../../../img/hmma028/bg_plus_stay.png) no-repeat right 9px !important; }
+
+
+.selectedGoodsBackgroundColor { background-color:#f7f8f4; }

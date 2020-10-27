@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>検索詳細条件</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01740IfForm" onSubmit="return doubleSubmitChk()">
+<!-- タイトル -->
+<div class="pagetitle"><img src="../../../img/hmma/t_kokyakukanri.gif" alt="顧客管理" /></div>
+<div class="help">
+<!-- 
+	<a id="goHmma01740Help" href="../../help/page_017_customerManagement/hmma01740help.html" target="_blank"><img src="../../../img/common/btn_help.gif" alt="ヘルプ[Alt-h]" /></a>
+
+			追加画面の為一時操作マニュアルにリンク09-07-12 matuda -->		
+			<a id="goHmma01740Help" href="../../help/page_0_serviceManual/index.html" target="_blank"><img src="../../../img/common/btn_help.gif" alt="ヘルプ[Alt-h]" /></a></div>
+<hr/>
+
+<div id="messageDisp" style="dummy">
+	<!-- 標準メッセージ -->
+	<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames" te:omittag="true"></span></td>
+	</tr>
+	</table>
+	<hr/>
+</div>
+
+<div class="c_title">＜検索詳細条件＞</div>
+<!-- 詳細検索項目 -->
+<table class="tblMain">
+<tr>
+	<th>会員番号：</th>
+	<td>
+		<input type="text" class="ipt" id="schKyaKaiinNo" title="会員番号：" size="20"  style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event,'doInsert');"/>
+	</td>
+</tr>
+<tr>
+	<th>生年月日/設立日(yyyy/MM/dd)：</th>
+	<td>
+		<input type="text" class="ipt" id="schKyaBirthday" title="生年月日/設立日" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event,'doInsert');"/><br/>
+		<div><span id="schKyaBirthdayMessage" class="valimes"/></div>
+	</td>
+</tr>
+<tr>
+	<th>電話番号：</th>
+	<td>
+		<input type="text" class="ipt" id="schKyaTel1" title="電話番号1" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doInsert');"/>
+	</td>
+</tr>
+<tr>
+	<th>FAX番号：</th>
+	<td>
+		<input type="text" class="ipt" id="schKyaFax1" title="FAX番号1" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doInsert');"/>
+	</td>
+</tr>
+<tr>
+	<th>最新来店日(yyyy/MM/dd)：</th>
+	<td>
+		<input type="text" class="ipt" id="schKyaLastPurchaseDateFrom" title="最新来店日From" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event,'doInsert');"/>～<input type="text" class="ipt" id="schKyaLastPurchaseDateTo" title="最新来店日To" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event,'doInsert');"/><br/>
+		<div><span id="schKyaLastPurchaseDateFromMessage" class="valimes"/><span id="schKyaLastPurchaseDateToMessage" class="valimes"/></div>
+	</td>
+</tr>
+<tr>
+	<th>職業（個人専用）：</th>
+	<td>
+		<select id="schKyaSyokugyoCd"><option value="0"></option></select>
+	</td>
+</tr>
+<tr>
+	<th>業種（企業専用）：</th>
+	<td>
+		<select id="schKyaGyosyuCd"><option value="0"></option></select>
+	</td>
+</tr>
+<tr>
+	<th>郵便番号：</th>
+	<td>
+		<input type="text" class="ipt" id="schKyaPostNo1" title="郵便番号1" size="10" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doInsert');"/>
+	</td>
+</tr>
+<tr>
+	<th>血液型（個人専用）：</th>
+	<td>
+		<select id="schKyaBType"><option value="0"></option></select>
+	</td>
+</tr>
+<tr>
+	<td class="non"></td>
+	<td class="non">
+		<input type="submit" id="doInsert" value="検索条件登録" class="btn"/>&nbsp;
+		<input type="submit" id="doClear" value="検索条件クリア" class="btn"/>
+	</td>
+</tr>
+</table>
+<hr/>
+
+<input type="submit" id="doHmma01700" value="顧客一覧" class="btn"/>
+<input type="hidden" id="hmma01740updFlg" />
+
+
+</form>
+</body>
+</html>

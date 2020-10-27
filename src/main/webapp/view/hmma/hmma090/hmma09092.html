@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 仕入先一覧 > 仕入先詳細</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma090/hmma090.css" />
+</head>
+<body>
+<form id="hmma09092Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" class="btn" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09090')" class="back">&nbsp;</a><img src="../../../img/hmma/icon/company.png" class="mb2" />仕入先編集 - <span id="supplierName-1" te:omittag="true"/></h2>
+
+<div class="tableBack pt10 pl15 pb10 pr15">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<table width="100%" class="normalTable mb15">
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>仕入先名</p>
+			</th>
+			<td>
+				<span id="supplierName" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>フリガナ</p>
+			</th>
+			<td>
+				<span id="supplierNameKana" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>電話番号</p>
+			</th>
+			<td>
+				<span id="supplierTel" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>FAX番号</p>
+			</th>
+			<td>
+				<span id="supplierFax" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>メールアドレス</p>
+			</th>
+			<td>
+				<span id="supplierMailAddress" te:omittag="true"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>住所</p>
+			</th>
+			<td>
+				<span id="supplierAddress" te:omittag="true"/>
+			</td>
+		</tr>
+	</table>
+
+	<div class="pb10">
+		<a onclick="linkSubmit('doHmma09093');" class="btn btn_4c centerAuto">編集</a>
+		<input type="submit" id="doHmma09093" value="insbtnLabel" style="display:none;" />
+	</div>
+</div>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09090')" class="backSamePage">仕入先一覧に戻る</a>
+	<input type="submit" id="doHmma09090" value="仕入先一覧に戻る" style="display:none;"/>
+</div>
+
+<input type="hidden" id="supplierDtoSave"/>
+<input type="hidden" id="supplierCd-30"/>
+<input type="hidden" id="supplierName-30"/>
+<input type="hidden" id="supplierTel-30"/>
+<input type="hidden" id="supplierFax-30"/>
+<input type="hidden" id="supplierMailAddress-30"/>
+<input type="hidden" id="supplierAddress-30"/>
+
+</form>
+</body>
+</html>

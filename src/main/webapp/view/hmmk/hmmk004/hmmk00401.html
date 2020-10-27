@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="shift-jis"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=shift-jis"/>
+<title id="hmmk00401title">会員メニュー</title>
+</head>
+<body>
+<form id="hmmk00401Form">
+
+
+<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+	<font size="-1" color="#ffffff">
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" />会員情報編集<br />
+	</font>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+</td></tr></table>
+
+
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+<td width="8">
+</td>
+<td>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+	<font size="1" color="#404040">
+
+		<font color="#ff0000" size="1"><span id="messages"/></font>
+		<span id="isNotAddressInput" te:omittag="true"><font color="#ff0000">現在住所のご入力がされていません。ご入力をお願いします</font><br /></span>
+	</font>
+
+		<font color="#faadbf">■</font>会員番号：<span id="kyaPublicKaiinNo" te:omittag="true"/><br />
+		<font color="#faadbf">■</font>性別：<br clear="none" />
+			<select id="kyaSex" size="1"/>
+		<font color="#ff0000" size="1"><span id="kyaSexMessage"/></font><br />
+		<font color="#faadbf">■</font>年代：<br />
+		<select id="kyaNendai" size="1"/><br />
+		<font color="#ff0000" size="1"><span id="kyaNendaiMessage"/></font>
+		<font color="#faadbf">■</font>生年月日：<br />
+		<select id="kyaBirthdayYear" size="1"/>/<select id="kyaBirthdayMonth" size="1"/>/<select id="kyaBirthdayDay" size="1"/><br />
+		<font color="#ff0000" size="1"><span id="kyaBirthdayYearMessage"/></font><br />
+		<font color="#faadbf">■</font>姓：<br />
+		<input type="text" id="kyaNameSei" name="hmmk00400Form:kyaNameSei" maxlength="30" title="姓" /><br />
+		<font color="#ff0000" size="1"><span id="kyaNameSeiMessage"/></font><br />
+		<font color="#faadbf">■</font>名：<br />
+		<input type="text" maxlength="30" id="kyaNameMei" title="名" /><br />
+		<font color="#ff0000" size="1"><span id="kyaNameMeiMessage"/></font><br />
+		<font color="#faadbf">■</font>ﾌﾘｶﾞﾅ：<br />
+		<input type="text" id="kyaFurigana" maxlength="30" name="hmmk00400Form:kyaFurigana" title="フリガナ" /><br />
+		<font color="#ff0000" size="1"><span id="kyaFuriganaMessage"/></font><br />
+		<font color="#faadbf">■</font>ﾒｰﾙｱﾄﾞﾚｽ：<br />
+		<input type="text" id="kyaMailAddress" name="hmmk00400Form:kyaMailAddress" title="メールアドレス" istyle="3" mode="alphabet" /><br />
+		<font color="#ff0000" size="1"><span id="kyaMailAddressMessage"/></font><br />
+		<font color="#faadbf">■</font>電話番号：<br />
+		<input type="text" id="kyaTel1" name="hmmk00400Form:kyaTel1" maxlength="30" title="電話番号" istyle="4" mode="numeric" /><br />
+		<font color="#ff0000" size="1"><span id="kyaTel1Message"/></font><br />
+		<font color="#faadbf">■</font>携帯番号：<br clear="none" />
+		<input type="text" id="kyaMTel1" name="hmmk00400Form:kyaMTel1" maxlength="30" title="携帯番号" istyle="4" mode="numeric" /><br clear="none" />
+		<font color="#ff0000" size="1"><span id="kyaMTel1Message"/></font><br clear="none" />
+
+		<font size="1" color="#404040">※電話番号か携帯番号のどちらかを必ず入力してください。</font>
+		<br/>
+		<br/>
+
+		<font color="#faadbf">■</font>郵便番号：<br />
+		<input type="text" id="kyaPostNo1" name="hmmk00400Form:kyaPostNo1" maxlength="30" title="郵便番号" istyle="2" mode="numeric" /><br />
+		<input type="submit" id="doSetAddressByZipCode" value="住所に変換" />
+		<br/>
+		<font color="#ff0000" size="1"><span id="kyaPostNo1Message"/></font><br />
+
+		<font color="#faadbf">■</font>都道府県：<br />
+		<select id="kyaAddCd" name="hmmk00400Form:kyaAddCd" size="1"/><br />
+
+		<font color="#faadbf">■</font>市町村区：<br />
+		<input type="text" id="kyaAddress1" name="hmmk00400Form:kyaAddress1" title="市町村区" /><br />
+		<font color="#ff0000" size="1"><span id="kyaAddress1Message"/></font><br />
+		<font color="#faadbf">■</font>番地：<br />
+		<input type="text" id="kyaAddress2" name="hmmk00400Form:kyaAddress2" title="番地" /><br />
+		<font color="#ff0000" size="1"><span id="kyaAddress2Message"/></font><br />
+		<font color="#faadbf">■</font>ﾏﾝｼｮﾝ・ﾋﾞﾙ名：<br />
+		<input type="text" id="kyaAddress3" name="hmmk00400Form:kyaAddress3" title="マンション・ビル名" /><br />
+		<font color="#ff0000" size="1"><span id="kyaAddress3Message"/></font><br />
+		<font color="#faadbf">■</font>ﾊﾟｽﾜｰﾄﾞ設定：<br />
+		<input type="text" id="kyaPass" maxlength="30" name="hmmk00400Form:kyaPass" title="パスワード" istyle="4" mode="numeric" /><br />
+		<font color="#ff0000" size="1"><span id="kyaPassMessage"/></font><br />
+
+		<font color="#faadbf">■</font>ﾏｲ店舗：<br clear="none" />
+		<select id="kyaMyTenpo" size="1"/><br clear="none" /><br clear="none" />
+
+		<font color="#faadbf">■</font>ﾒﾙﾏｶﾞ受信：<br clear="none" />
+		<input type="checkbox" id="mgFlg" name="hmmk00400Form:mgFlg"/><br clear="none" /><br clear="none" />
+
+		<font color="#faadbf">■</font>ｱﾝｹｰﾄ受信：<br clear="none" />
+		<input type="checkbox" id="enqFlg" name="hmmk00400Form:enqFlg"/><br clear="none" /><br clear="none" />
+
+		<font color="#faadbf">■</font>予約メール通知：<br clear="none" />
+		<select id="kyaReservationMailDays" size="1"/><br clear="none" />
+		※午前11時に通知ﾒｰﾙが届きます。<br />
+		<br />
+
+		<input type="submit" id="doUpdate" name="doUpdate" size="3" value="変更する" />
+
+		<br />
+		<br />
+</td>
+<td width="8">
+</td>
+</tr></table>
+
+
+ <input type="hidden" id="sessionCompanyCd"/>
+ <input type="hidden" id="sessionKokyakuCd"/>
+
+<input type="hidden" id="kyaAddCdItemsSave"/>
+<input type="hidden" id="kyaSexItemsSave"/>
+
+<input type="hidden" id="outsideRezeptLinkFlg" />
+
+</form>
+</body>
+</html>

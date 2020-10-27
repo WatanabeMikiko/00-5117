@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規契約報告編集</title>
+<script LANGUAGE="javascript" src="../../../js/hmmn/hmmn002/hmmn002.js"></script>
+</head>
+
+<body>
+
+<form id="hmmn00204Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+	<tr>
+		<td bgcolor="#DFDFDF"><label id="message"/></td>
+		<td height="50" valign="top">
+			<span id="messages" class="stames"></span>
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<table>
+	<tr>
+		<td>
+			システム利用者名
+		</td>
+		<td>
+			<span id="coSyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<table>
+	<tr>
+		<td>
+			入力担当[<font color="red">必須</font>]
+			<select id="coTaEigyoCd">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			登録日：<span id="regDate" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			契約種別[<font color="red">必須</font>]
+			<select id="khKeiyakuSyubetu">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+	</tr>
+</table>
+
+<hr/>
+<table>
+	<tr>
+		<td>
+			他社レセコン連携 機種
+			<select id="outsideRezeptCd">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			OCR有無
+			<select id="outsideOcr">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<br/>
+
+<table>
+	<tr>
+		<td>基本契約<br/></td>
+		<td>
+			<table>
+				<tr>
+					<td>
+						<span id="service" te:col="4" onclick="selectAddService('hmmn00204Form','service');" onkeypress="enterCancel(event||window.event);">
+							<input id="serviceChk" type="checkbox" name="service" value="0" checked="checked" disabled="dummy"/>dummy
+						</span>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+
+<hr/>
+
+<table id="pos_detail" style="display:none;">
+	<tr>
+		<td>POS詳細</td>
+		<td>
+			<table>
+				<tr>
+					<td>
+    				<span id="excludeService" te:col="6">
+    					<input id="serviceChk" type="checkbox" name="excludeService" value="0" checked="checked" />dummy
+    				</span>
+					</td>
+				</tr>
+				<tr>
+					<td>
+    				<span id="appFunctionCtrl" te:col="3">
+    					<input id="appFunctionCtrlChk" type="checkbox" name="appFunctionCtrl" value="0" checked="checked" />dummy
+    				</span>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+
+<hr/>
+
+<table>
+	<tr>
+		<td>
+			アプリケーション関連データ
+		</td>
+		<td>
+			編集後
+		</td>
+		<td>
+			編集前
+		</td>
+	</tr>
+	<tr>
+		<td>アプリケーション利用アカウント数[<font color="red">必須</font>]</td>
+		<td>
+			<select id="coAppAccunt">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coAppAccuntBef" title="アプリケーション利用アカウント数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+	</tr>
+	<tr>
+		<td align="right">10人以降</td>
+		<td>
+			<input type="text" class="ipt" id="coAppAccuntOver" title="10人以降" size="10" onkeypress="enterCancel(event||window.event);"/><br/>
+		</td>
+		<td>
+			<span id="coAppAccuntOverMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td>メールBOXサイズ</td>
+		<td>
+			<select id="coMailBoxSize" disabled="dummy">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coMailBoxSizeBef" title="メールBOXサイズ" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/><br/>
+		</td>
+	</tr>
+	<tr>
+		<td>メールアプリケーション数</td>
+		<td>
+			<select id="coMailAppCnt" disabled="dummy">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coMailAppCntBef" title="メールアプリケーション数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/><br/>
+		</td>
+	</tr>
+	<!---
+	<tr>
+		<td>メールフォルダ数</td>
+		<td>
+			<select id="coMailFolderCnt" disabled="dummy">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coMailFolderCntBef" title="メールフォルダ数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/><br/>
+		</td>
+	</tr>
+	-->
+	<!--
+	<tr>
+		<td>グループ企業用統合アプリケーション</td>
+		<td>
+			<input type="checkbox" id="coAppGroup" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coAppGroupBef" title="グループ企業用統合アプリケーション" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/><br/>
+		</td>
+	</tr>
+	-->
+	<!-- 2009/09/25 ikemoto 追加購入をやめ2000通/月に変更
+	<tr>
+		<td>メルマガ配信数追加購入数</td>
+		<td>
+			<input type="text" class="ipt" id="coMgKounyuCnt" title="メルマガ配信数追加購入数" size="10" disabled="dummy" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coMgKounyuCntBef" title="メルマガ配信数追加購入数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+			&nbsp;&nbsp;&nbsp;<font size="2">※1購入あたりの追加配信数：<span id="mgAddPurchaseCnt"/></font><br/>
+			<span id="coMgKounyuCntMessage" class="valimes"></span>
+		</td>
+	</tr>
+	-->
+	<tr>
+		<td>メルマガ追加配信数</td>
+		<td>
+			<select id="coMgAddMonthlyCnt" disabled="dummy"/>
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coMgAddMonthlyCntBef" title="メルマガ追加配信数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+			&nbsp;&nbsp;&nbsp;&nbsp;※1契約当たり毎月<span id="mgAddMonthlyPurchaseCnt"/>通
+		</td>
+	</tr>
+	<tr>
+		<td>顧客管理レコード数</td>
+		<td>
+			<select id="coKokyakuRecordCnt" disabled="dummy">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coKokyakuRecordCntBef" title="顧客管理レコード数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+	</tr>
+	<tr>
+		<td>POS区分</td>
+		<td>
+			<select id="kosPosKbn">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>
+			<input type="text" class="ipt" id="kosPosKbnNameBef" title="POS区分" size="20" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+	</tr>
+	<tr>
+		<td>店舗数</td>
+		<td>
+			<input type="text" class="ipt" id="coTenpoCnt" title="店舗数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coTenpoCntBef" title="店舗数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+	</tr>
+	<tr>
+		<td>POS端末数</td>
+		<td>
+			<input type="text" class="ipt" id="coPosTermCnt" title="POS端末数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+		<td>
+			<input type="text" class="ipt" id="coPosTermCntBef" title="POS端末数" size="10" disabled="true" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+	</tr>
+</table>
+
+<br/>
+
+<table>
+	<tr>
+		<td>
+			契約日[<font color="red">必須</font>]
+		</td>
+		<td>
+			<!--<span id="khKeiyakuDate" title="契約日" class="T_popupCalendar" onkeypress="enterCancel(event||window.event);"/><br/>-->
+			<input type="text" class="ipt_e" id="khKeiyakuDate" title="契約日" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khKeiyakuDateMessage" class="valimes"></span>
+		</td>
+		<td>
+			利用開始日[<font color="red">必須</font>]
+		</td>
+		<td>
+			<!--<span id="khRiyouDate" title="利用開始日" class="T_popupCalendar" onkeypress="enterCancel(event||window.event);"/><br/>-->
+			<input type="text" class="ipt_e" id="khRiyouDate" title="利用開始日" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khRiyouDateMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="4">
+			契約通知メールをクライアントに送信する<input type="checkbox" id="khMailSendFlg" />
+		</td>
+	</tr>
+	<tr>
+		<td>
+			支払日
+		</td>
+		<td>
+			<!--<span id="khShihaDate" title="支払日" class="T_popupCalendar" onkeypress="enterCancel(event||window.event);"/><br/>-->
+			<input type="text" class="ipt_e" id="khShihaDate" title="支払日" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khShihaDateMessage" class="valimes"></span>
+		</td>
+		<td>
+			支払形態
+		</td>
+		<td>
+			<span id="khShiharaiKbn" onkeypress="enterCancel(event||window.event);">
+					<input type="radio" name="khShiharaiKbn" value="0"/>
+			</span>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			請求書の宛名
+		</td>
+		<td>
+			<input type="text" class="ipt" id="khSeikyuMei" title="請求書の宛名" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khSeikyuMeiMessage" class="valimes"></span>
+		</td>
+		<td>
+			請求先住所
+		</td>
+		<td>
+			<input type="text" class="ipt" id="khSeikyuAddress" title="請求先住所" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khSeikyuAddressMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			日割金額
+		</td>
+		<td>
+			<input type="text" id="khHiwariKin" title="日割金額" size="30" class="T_currency ipt" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khHiwariKinMessage" class="valimes"></span>
+		</td>
+		<td>
+			合計金額
+		</td>
+		<td>
+			<input type="text" id="khGoukeiKin" title="合計金額" size="30" class="T_currency ipt" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="khGoukeiKinMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			備考
+		</td>
+		<td colspan="3">
+		<textarea id="khBikou" title="備考" rows="5" cols="80"/><br/>
+			<span id="khBikouMessage" class="valimes"></span>
+		</td>
+	</tr>
+</table>
+
+<br/>
+<input type="submit" class="btn" id="doHmmn00205" value="confbtnLabel"/>&nbsp;
+<input type="submit" class="btn" id="doHmmn00212" value="詳細画面に戻る"/>
+
+<input type="hidden" id="coMailFolderCnt"/>
+
+<script type="text/javascript">
+<!--
+	selectAddService('hmmn00204Form','service');
+ -->
+</script>
+
+</form>
+
+</body>
+</html>

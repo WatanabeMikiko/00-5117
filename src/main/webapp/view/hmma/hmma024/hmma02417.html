@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－業務商品編集</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02417.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+</head>
+<body>
+<form id="hmma02417Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+				</li>
+
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none"/>
+				</li>
+
+				<span id ="isHmma02440AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isposKbn" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none"/>
+					</li>
+
+					<li>
+						<a onclick="linkSubmit('doHmma02422');">原材料</a>
+						<input type="submit" id="doHmma02422" style="display:none"/>
+					</li>
+				</span>
+
+				<li>
+					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+					<input type="submit" id="doHmma02474" style="display:none;"/>
+				</li>
+				<li>
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doHmma02404Link" onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" alt="" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			<a id="doHmma02405Link" onclick="linkSubmit('doHmma02405');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_export.png" alt="" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<h2 class="mb10"><div class="h2border">&nbsp;</div><a id="doHmma02400Link2" onclick="linkSubmit('doHmma02400');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/item_work.png" /><span id="goodsWorkNameOld-1" te:omittag="true"/>編集
+		<div class="fright mr15 light">
+			<span>登録日付：</span>
+			<span id="regDate" te:omittag="true"/><input type="hidden" id="regDate"/>
+			&nbsp;<span class="fGrayExLight">|</span>&nbsp;
+			<span>商品コード：</span>
+			<span class="arial"><span id="gwPublicGoodsCdDisp" te:omittag="true"/><input type="hidden" id="gwPublicGoodsCdDisp"/></span>
+		</div>
+	</h2>
+
+<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+
+<div class="pt10 pl15 pr15">
+	<h4>商品区分<span class="hissu">(※)</span></h4>
+	<ul id="genreContainer" class="clearfix">
+		<li id="genreTeq" class="down">
+			<div id="goods_sales_kbn_tech">
+				技術
+			</div>
+		</li>
+		<li id="genreShop" class="down">
+			<div id="genreShopName">店販</div>
+		</li>
+		<li id="genreUses" class="stay">
+			<div id="goods_sales_kbn_work">
+				業務
+			</div>
+		</li>
+	</ul>
+
+	<span id="allMessages" class="stames"></span>
+
+	<div class="pl15 pr15">
+		<h4>基本情報</h4>
+		<table width="100%" class="normalTable mb15">
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>商品名<span class="hissu">(※)</span></p>
+				</th>
+				<td colspan="3">
+					<input type="text" class="inputText" id="goodsWorkName" title="商品名" style="height:30px; font-size:24px; width:98%;" onblur="chkGoodsWorkName()" onkeypress="enterCancel(event||window.event);"/><font id="chkGoodsWorkNameMessage" class="valimes"/><br/>
+					<span id="goodsWorkNameMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>商品名フリガナ</p>
+				</th>
+				<td colspan="3">
+					<input type="text" class="inputText" id="goodsWorkNameKana" title="商品名フリガナ" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="goodsWorkNameKanaMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>所属店舗グループ<span class="hissu">(※)</span></p>
+				</th>
+				<td colspan="3">
+					<select id="tenpoGroupWork" class="mb4" onchange="changeTenpoGroupWork();" onblur="chkGoodsWorkName();"/>
+					<p class="f10">※所属店舗グループを変更すると、店舗ごとに設定した商品金額、アプローチ商品はクリアされます。</p>
+					<!-- 除外店舗名 -->
+					<div id="excludeBusinessUseShopList">
+						<br/>
+						<span id="isNotExistsexcludeBusinessUseShopDtoItems" te:omittag="true">
+							除外店舗は選択されていません。
+						</span>
+						<span id="isExistsexcludeBusinessUseShopDtoItems" te:omittag="true">
+							<span id="excludeBusinessUseShopNameDsp" te:omittag="true"/>を除く
+						</span>
+					</div>
+					<div id="excludeBusinessUseShopBtn">
+						<a id="excludeBusinessUseShopListLnk" onclick="linkSubmit('doHmma024B1');" class="btn_s btn_11c_s"><img src="../../../img/hmma/icon/shop.png" />除外店舗を選択する</a>
+						<input type="submit" id="doHmma024B1" style="display:none;" />
+						<p class="f10">※除外店舗を変更すると、店舗ごとに設定した商品金額、アプローチ商品はクリアされます。</p>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>商品グループ<span class="hissu">(※)</span></p>
+				</th>
+				<td colspan="3">
+					<select id="goodsGroupWork" title="商品グループ" onchange="changeGoodsGroupWork()" onblur="chkGoodsWorkName()"/>
+					<p id="changeTenpoGroupWorkMessage" class="warning" style="display:none;"></p>
+					<input type="hidden" id="goodsGroupWorkSelected" title="商品グループ"/>
+					<span id="goodsGroupWorkSelectedMessage" class="valimes"></span>
+					<input type="submit" id="doHmma02426" style="display:none;" />
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>商品コード</p>
+				</th>
+				<td>
+					<a class="btn_s btn_10c_s" style="display:inline-block;" shape="rect" onclick="gwPublicGoodsCdClick()">商品コード自動発行</a>
+					<input type="submit" id="doGwPublicGoodsCd" style="display:none;"/>
+					<span class="f10">※商品コード自動発行を行う際は、先に商品グループを選択してから実行してください。</span>
+					<p class="f10">商品コード</p>
+					<input type="text" class="inputText" id="gwPublicGoodsCd" title="商品コード" style="width:300px;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="gwPublicGoodsCdMessage" class="valimes"></span>
+					<img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" /><a class="arial" target="_blank" href="../hmma090/hmma090A2.html?newwindow=true" style="color:#5C7EE6;">商品コードの設定ページはこちら</a>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>メーカー品番</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="gwManufacturerPartNumber" title="メーカー品番" style="width:300px;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="gwManufacturerPartNumberMessage" class="valimes"></span>
+					<p class="f10">※商品に記載されている番号、もしくはバーコード上に記載されている番号を記入してください。</p>
+				</td>
+			</tr>
+
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>同一商品(店販)</p>
+				</th>
+				<td colspan="3">
+					<select id="sameGoodsSell" onchange="changeSameGoodsSell()" title="同一商品"/>
+					<input type="hidden" id="sameGoodsSellSelected" title="新同一商品"/>
+					<input type="hidden" id="oldSameGoodsSellId"    title="旧同一商品"/>
+				</td>
+			</tr>
+
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>仕入先</p>
+				</th>
+				<td colspan="3">
+					<table width="100%">
+						<tr>
+							<th class="nowrap" style="width:90px; padding-right:0;">
+								<p><img src="../../../img/hmma/icon/config.gif" class="mr2 mb2" /><span class="bold">設定範囲</span></p>
+							</th>
+							<td>
+								<span id="gwSupplierFlg">
+									<p>
+										<input type="radio" id="gwSupplierFlg0" name="gwSupplierFlg" value="dummy" onclick="gwSupplierFlgCheck();" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="gwSupplierFlg0">一括</label>　／
+										<input type="radio" id="gwSupplierFlg1" name="gwSupplierFlg" value="dummy" onclick="gwSupplierFlgCheck();" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="gwSupplierFlg1">店舗ごと</label>
+									</p>
+								</span>
+							</td>
+						</tr>
+						<tr id="gwSupplierCheckTr00">
+							<th class="nowrap" style="width:90px; padding-right:0;">
+								<p><span class="bold">仕入先</span></p>
+							</th>
+							<td>
+								<div>
+									<p>
+										<select id="gwdSupplierCd"/>
+									</p>
+								</div>
+							</td>
+						</tr>
+						<tr id="gwSupplierCheckTr01">
+							<th class="nowrap" style="width:90px; padding-right:0;">
+								<p><span class="bold">仕入先</span></p>
+							</th>
+							<td>
+								 <a id="doHmma02418Link" onclick="linkSubmit('doHmma02418');" class="btn btn_10c mb5"><img src="../../../img/hmma/icon/shop.png" />店舗ごとに設定</a>
+								 <input type="submit" id="doHmma02418" value="店舗ごとに設定" class="btn" style="display:none;" />
+								 <p class="f10">
+								 ※店舗ごとの設定は<a class="f10 linkColor" href="../hmma002/hmma00221.html">「自社情報の編集」</a>画面の「店舗・営業所の編集」で、「POS端末有り」をチェックした店舗のみ対象です。
+								</p>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+
+			<tr id="isAuthBrowseCost">
+				<th class="nowrap" style="width:150px;">
+					<p>商品原価</p>
+				</th>
+				<td colspan="3">
+					<table width="100%">
+						<tr>
+							<th class="nowrap" style="width:90px; padding-right:0;">
+								<p><img src="../../../img/hmma/icon/config.gif" class="mr2 mb2" /><span class="bold">設定範囲</span></p>
+							</th>
+							<td>
+								<span id="gwGoodsCostFlg">
+									<p>
+										<input type="radio" id="gwGoodsCostFlg0" name="gwGoodsCostFlg" value="dummy" onclick="gwGoodsCostFlgCheck();" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="gwSupplierFlg0">一括</label>　／
+										<input type="radio" id="gwGoodsCostFlg1" name="gwGoodsCostFlg" value="dummy" onclick="gwGoodsCostFlgCheck();" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="gwSupplierFlg1">店舗ごと</label>
+									</p>
+								</span>
+							</td>
+						</tr>
+						<tr id="gwGoodsCostFlgCheckTr00">
+							<th class="nowrap" style="width:90px; padding-right:0;">
+								<p><span class="bold">商品原価</span></p>
+							</th>
+							<td>
+								<div>
+									<p>
+										<input type="text" class="T_currency inputText mr2" id="gwdGoodsCost" title="商品原価" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円<br/>
+										<span id="gwdGoodsCostMessage" class="valimes"></span>
+									</p>
+								</div>
+							</td>
+						</tr>
+						<tr id="gwGoodsCostFlgCheckTr01">
+							<th class="nowrap" style="width:90px; padding-right:0;">
+								<p><span class="bold">商品原価</span></p>
+							</th>
+							<td>
+								 <a id="doHmma02406Link-2" onclick="linkSubmit('doHmma02406');" class="btn btn_10c mb5"><img src="../../../img/hmma/icon/shop.png" />店舗ごとに設定</a>
+								 <input type="submit" id="doHmma02406" value="店舗ごとに設定" class="btn" style="display:none;" />
+								 <p class="f10">
+								 ※店舗ごとの設定は<a class="f10 linkColor" href="../hmma002/hmma00221.html">「自社情報の編集」</a>画面の「店舗・営業所の編集」で、「POS端末有り」をチェックした店舗のみ対象です。
+								</p>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<!-- 業務 -->
+			<span id="isCustomizeExpand-3" te:omittag="true">
+				<tr>
+					<th class="nowrap" style="width:150px;">
+						<p>使用回数算出</p>
+					</th>
+					<td style="background-color:#e9eae3; padding:6px 9px 6px 9px; border:1px solid #babbb3;">
+						<a class="arial" target="_blank" href="../hmma021/hmma021M6.html?newwindow=true" ></a>使用回数算出帳票に表示の有無と並び順を設定します。<br/>
+						<a class="arial" target="_blank" href="../hmma021/hmma021M6.html?newwindow=true" style="color:#5C7EE6;"><img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" />売上データ</a>に使用回数を表示します。
+						<table width="100%">
+							<tr>
+								<td style="background-color:#e9eae3;white-space: nowrap;border-top-width: 0px;border-right-width: 0px;border-bottom-width: 0px;border-left-width: 0px;">
+									<a onclick="linkSubmit('doHmma024D5');" class="btn btn_10c mb5">設定</a>
+									<input type="submit" id="doHmma024D5" value="使用回数算出設定" class="btn" style="display:none;" />
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</span>
+		</table>
+		<p>※<span class="fRed">（※）</span>は必須入力です。</p>
+	</div>
+
+	<div class="tableBackBottom pt5 pb10">
+		<a onclick="linkSubmit('doUpdateGoodsWork');" class="btn btn_8c centerAuto">保存</a>
+		<input type="submit" id="doUpdateGoodsWork" value="updbtnLabel" class="btn" onclick="return updateConfirm();" style="display:none;" />
+	</div>
+
+</div>
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02400');" class="backSamePage">商品一覧へ戻る</a>
+	<input type="submit" id="doHmma02400" value="商品一覧へ戻る[Alt-c]" class="btn" style="display:none;" />
+</div>
+
+<input type="hidden" id="goodsWorkDto4UpdSave"/>
+<input type="hidden" id="goodsWorkNameOld"/>
+
+<input type="hidden" id="schTenpoGroup"/>
+
+<input type="hidden" id="goodsGroupFixedValueNotSetList" />
+
+</form>
+</body></html>

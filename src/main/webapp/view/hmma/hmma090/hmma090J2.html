@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 利用設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma090J2Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p class="mb10">
+			概要書面（同意書）及び、契約書をご利用の場合は「有効」、ご利用されない場合は「無効」にチェックを入れ「保存」してください。
+		</p>
+		<p class="f10">
+			※「有効」に設定すると予約管理画面に「概要書面・契約書」ボタンが表示されます。<br/>
+			&nbsp;&nbsp;&nbsp;POS端末の会計画面には「契約内容送信」ボタンが表示されます。<br/>
+			&nbsp;&nbsp;&nbsp;POS端末でコースチケットを選択し「契約内容送信」ボタンをタップすると予約管理画面に該当顧客の「概要書面・契約書」が作成されます。
+		</p>
+	</div>
+
+	<div class="tableBack pl15 pr15 pb10">
+		<table width="100%" class="tableTypeB">
+			<tr>
+				<th width="10" class="nowrap">
+					<p>利用設定</p>
+				</th>
+				<td>
+				<div id="contractEnableFlg">
+					<label><input type="radio" name="contractEnableFlg"  value="true" /><span class="f12 light">有効　／　</span></label>
+					<label><input type="radio" name="contractEnableFlg"  value="false" /><span class="f12 light">無効</span></label>
+				</div>
+				</td>
+			</tr>
+		</table>
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" style="display:none;" onclick="return saveConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+	 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+</form>
+</body>
+</html>

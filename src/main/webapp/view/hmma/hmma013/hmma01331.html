@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－アンケート分析</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma013/hm013.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01331.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma01331Form">
+
+<script LANGUAGE="javascript">
+<!--
+	window.onload = function() {
+		fncReload();
+	}
+	function fncReload() {
+		if (document.getElementById("initFlg").value=="1") {
+			var timerID = setInterval("document.getElementById('chkTotaling').click()", 5000)
+		} else if (document.getElementById("initFlg").value=="2") {
+			clearTimeout(timerID);
+		}
+	}
+-->
+</script>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+		<div id="subMenu">
+			<div id="subMenuCenter" style="width:auto;" class="pl15">
+				<table>
+					<tr>
+						<td class="off">
+							<span id="isdoHmma01301999AuthFlg-1">
+	    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+	    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+							</span>
+						</td>
+						<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+			</div><!-- subMenuCenter -->
+			<div id="subMenuRight" class="subMenuLinks">
+				<span id="isdoHmma01301999AuthFlg-2">
+					<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+					<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+					<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+					<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+					<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+					<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+				</span>
+			</div><!-- subMenuRight -->
+		</div><!-- subMenu -->
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<h2><span id="enqName-1" te:omittag="true"/>の集計結果</h2>
+
+	<div class="pt10 pl15 pr15 pb10 tableBackBottom clearfix">
+		<a id="doRefreshPageLink" onclick="linkSubmit('doRefreshPage');" class="btn btn_8c fleft mr10" disabled="dummy">最新の情報に更新</a>
+		<input type="submit" id="doRefreshPage" value="画面更新" disabled="dummy" class="btn" style="display:none;" />
+		<a id="dohmma01356Link" onclick="linkSubmit('dohmma01356');" class="btn btn_8c fleft mr10"><img src="../../../img/hmma/icon/pdf.gif" />レポート作成</a>
+		<input type="submit" id="dohmma01356" value="レポート作成" class="btn" style="display:none;" />
+
+		<span id="isTotalEnqq-1" te:omittag="true">
+		<span id="isEnableCrossCount" te:omittag="true">
+    		<a id="dohmma01358Link" onclick="linkSubmit('dohmma01358');" class="btn btn_8c fleft mr10">クロス集計を見る</a>
+    		<input type="submit" id="dohmma01358" value="クロス集計を見る" class="btn" style="display:none;" />
+    </span>
+    </span>
+	</div>
+
+	<div class="pt10 pl15 pr15 pb10 tableBack">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th width="15%">
+					アンケート名
+				</th>
+				<td>
+					<span id="enqName-2" te:omittag="true"/>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					アンケート公開期間
+				</th>
+				<td>
+					<span id="isNotEnqNoTerm" te:omittag="true">
+						<span id="enqCloseDatetime" te:omittag="true"/>まで
+					</span>
+					<span id="isEnqNoTerm" te:omittag="true">
+						無期限
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					回答の集計
+				</th>
+				<td>
+					<span id="enqTotalingStatusName" te:omittag="true"/>&nbsp;
+					<span id="enqTotalingDatetime" te:omittag="true"/>
+					<br/>
+					<br/>
+					<span id="enqDisplayMess1" te:omittag="true"/>
+					<br/>
+					<span id="enqDisplayMess2" te:omittag="true"/>
+					<br/>
+					<a id="dohmma01330Link" onclick="linkSubmit('dohmma01330');" disabled="dummy"><img src="../../../img/hmma/buttons/btn_right02_off.gif" class="mr2" />回答者一覧を見る</a>
+					<input type="submit" id="dohmma01330" value="回答者一覧を見る" disabled="dummy" class="btn" style="display:none;"/>
+
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<span id="isTotalEnqq" te:omittag="true">
+	<h3 class="mb0"><img src="../../../img/hmma/icon/hukidasi2.gif" />設問回答の単純集計</h3>
+
+	<!-- 繰り返し -->
+	<div id="totalEnqqItems">
+		<div class="pl15 pt10 pr15 pb10 centerAlign">
+			<div class="bunsekiBox">
+				<div class="bunsekiTitle mb10">
+					<span id="enqqText-1" te:omittag="true"/>
+				</div>
+	      <img src="dummy" id="enqChartImg" usemap="dummy" border="0"/>
+	      <span id="enqChartMap" te:omittag="true" te:escape="false"/>
+				<table class="mt10 normalTable centerAuto">
+					<tr>
+						<th colspan="3"><span id="enqqText" te:omittag="true"/></th>
+					</tr>
+					<tr>
+						<th>項目</th>
+						<th>カウント</th>
+						<th>％</th>
+					</tr>
+					<tbody id="enqSimpleTotalItems">
+						<tr>
+							<td align="left"><span id="aitemText" te:omittag="true"/></td>
+							<td align="right"><span id="totalCnt" te:omittag="true"/></td>
+							<td align="right"><span id="totalRate" te:omittag="true"/>%</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</span>
+
+
+<span id="isFreeEnqq" te:omittag="true">
+	<div class="tableBackBottom"></div>
+	<h3 class="mb0"><img src="../../../img/hmma/icon/hukidasi2.gif" />フリー回答項目</h3>
+
+	<div id="freeEnqqItems">
+	<div class="pl15 pt10 pr15 pb10 centerAlign">
+		<div class="bunsekiBox">
+			<div class="bunsekiTitle mb10"><span id="enqqText" te:omittag="true"/></div>
+			<table class="normalTable centerAuto" style="width:75%;">
+				<tr>
+					<th>回答数</th>
+					<th>回答一覧</th>
+				</tr>
+				<!-- 繰り返し -->
+				<tr>
+
+					<td class="nowrap tleft">
+						<span id="answerCnt" te:omittag="true"/>件
+					</td>
+					<td width="50">
+						<a id="doHmma01355Link" onclick="dummy" class="btn btn_4c fleft mr10">回答一覧</a>
+						<input type="submit" id="doHmma01355" value="回答一覧" class="btn" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	</div>
+</span>
+
+	<div class="tableBackBottom"></div>
+
+<input type="submit" id="doTotaling" value="集計実行" class="btn" disabled="dummy" style="display:none;" onclick="totalingConfirm()"/>
+
+<input type="hidden" id="initFlg"/>
+<input type="submit" id="chkTotaling" style="display:none;" />
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="enqqNo4Param-30"/>
+<input type="hidden" id="freeEnqqItemsSave-30"/>
+<input type="hidden" id="totalEnqqItemsSave-30"/>
+
+</form>
+</body></html>

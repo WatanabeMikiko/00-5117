@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>スケジュール＞表示販促ユーザ選択</title>
+</head>
+<body>
+<form id="hmmb05104Form">
+<!-- 画面遷移用パラメータ -->
+<input type="hidden" id="haUserIdPara"/>
+<input type="hidden" id="datePara"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd"/>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+販促ユーザグループ
+<select id="defHaUserGroup"><option value="0"></option></select><br/>
+販促ユーザ名
+<input type="text" id="defHaUserName"/><br/>
+<input type="submit" id="doSearch" value="検索"/><br/>
+<hr/>
+<div id="haUserItems">
+	<a href="dummy" id="haUserLink"><span id="haUserName"/></a><input type="hidden" id="haUserId"/><br/>
+</div>
+<br/>
+<a href="dummy" id="goHmmb05100">スケジュールTopに戻る</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>シフト表</title> 
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma058/hmma058.css"/>
+<!-- pk共通 css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<!-- pk共通 js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+
+</head>
+
+<body>
+<form id="hmma05801Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<!-- サーバパラメータ -->
+<input type="hidden" id="today" />
+<!-- ボタン -->
+<input type="button" id="doPriv" value="前月"/>
+<input type="button" id="doNow" value="当月"/>
+<input type="button" id="doNext" value="次月"/>
+<table class="maillist">
+	<thead class="theader">
+		<th>日にち</th>
+		<th>シフト</th>
+	</thead>
+	<tbody id="shiftItems">
+		<tr id="shiftrow" class="dummy" align="center">
+			<td>
+				<p><span id="shiftDate" te:omittag="true"/>(<span id="shiftWeek" te:omittag="true"/>)</p>
+			</td>
+			<td>
+				<span id="shiftKbn" te:omittag="true"/>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<input type="button" id="doPriv-1" value="前月"/>
+<input type="button" id="doNow-1" value="当月"/>
+<input type="button" id="doNext-1" value="次月"/>
+
+</form>
+</body>
+
+</html>

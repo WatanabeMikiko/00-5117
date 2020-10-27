@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－売上分配</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma02191.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma02191.js?t=20160519"></script>
+
+
+<script type="text/javascript">
+
+//カレンダー
+$(document).ready(function(){
+	$('.billTable > table > tbody > tr:odd > td.billStuff').css('background-color', '#f7f7f5');
+	// 日付入力Datepickerの設定
+	$('#schOpenDate').datepicker({
+		showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin:['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+});
+
+</script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02191Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021C1');">店舗営業報告</a>
+					<input type="submit" id="doHmma021C1" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021D1');">担当別営業報告</a>
+					<input type="submit" id="doHmma021D1" style="display:none;"/>
+					</td>
+
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma02191');">売上分配</a>
+					<input type="submit" id="doHmma02191" style="display:none;"/>
+					</td>
+
+					<span id="isReservationChangeLogFlg" te:omittag="true">
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02148');">予約変更履歴</a>
+					<input type="submit" id="doHmma02148" style="display:none;"/>
+					</td>
+					</span>
+
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<span id="isTenpo">
+
+<div class="tableBackBottom pl15 pt5">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<table width="100%">
+		<tr>
+			<span id="istenpoGroup" te:omittag="true">
+				<td width="126" class="pb5">
+					<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02191Form');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+				</td>
+			</span>
+			<td class="pr15">
+				<div class="icoShop"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class="tableBack pl15 pt10 pr15 pb15">
+	施術担当：<select id="schHaUserId"/>
+	売上営業日：<input type="text" id="schOpenDate" title="売上営業日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+	<span id="schOpenDateMessage" class="valimes"></span>
+
+	<a id="doSearchLink" onclick="linkSubmit('doSearch');" class="btn btn_4c centerAuto">検索</a>
+	<input type="submit" id="doSearch" style="display:none;" />
+</div>
+
+<div class="tableBackTop">
+	<div class="subNavigation relative">
+		<ul>
+			<li style="width: 150px;">
+				<a id="doNoDivisionListLnk" class="dummy" onclick="linkSubmit('doNoDivisionList');" style="width: 128px; text-align:center;">未分配･分配未確定</a><input type="submit" id="doNoDivisionList" style="display:none;"/>
+			</li>
+			<li style="width: 150px;">
+				<a id="doDivisionListLnk" class="dummy" onclick="linkSubmit('doDivisionList');" style="width: 128px; text-align:center;">分配確定済</a><input type="submit" id="doDivisionList" style="display:none;"/>
+			</li>
+		</ul>
+		<span id="isdoUpdateFlg-1" te:omittag="true">
+		<div class="hm02191atTime">
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<p>入力基準(※)：</p>
+						</td>
+						<td>
+							<a href="#" class="btnAtTimeMoney btnAtTime" id="byTime" onclick="inputStandardOnClick('0');linkSubmit('doChangeInputStandard');">時間</a>
+							<a href="#" class="btnAtTimeMoney btnAtMoney"  id="byAmount" onclick="inputStandardOnClick('1');linkSubmit('doChangeInputStandard');">金額</a>
+							<input type="hidden" id="inputStandard"/>
+							<input type="submit" id="doChangeInputStandard" style="display:none;"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		</span>
+	</div>
+</div>
+
+
+
+
+<div class="tableBackBottom pt10 pr5 pl5">
+	<div class="clearfix">
+		<table class="fright mb5 mr5">
+			<tr>
+			<td class="vTop" align="right">
+			<div class="pager fright">
+			<span id="isdspPrevFlg-11">
+			<a id="goHmma02191-13" class="ml30"
+			href="javascript:void(0);"
+			onclick="movePage021('02191','doMoveSelfPage',0,true,false);return false;"
+			style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+			<a id="goHmma02191-15"
+			href="javascript:void(0);"
+			onclick="movePage021('02191','doMoveSelfPage',0,false,true);return false;"
+			style="cursor:pointer;text-decoration: none;">
+			次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+			</a>&nbsp;
+			</span>
+			</div>
+			<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+			</td>
+			</tr>
+		</table>
+	</div>
+	<div class="billTable">
+		<table>
+			<tbody id="salesStaffDtoItems">
+				<tr id="salesRow" name="dummy" class="dummy">
+					<!-- 売上日付 -->
+					<td id="isSalSales" rowspan="2" class="billTopLeft">
+						<h3><span id="salKyaName" te:omittag="true"/><span class="mTani">様</span></h3>
+						<h4>
+							<span id="salOpenDate" te:omittag="true"/><br/>
+							<span id="isExistsReservationTime" te:omittag="true">
+								<span id="reservationStartTime" te:omittag="true"/>~<span id="reservationEndTime" te:omittag="true"/>
+						</span>
+						</h4>
+						<br/>
+						<a id="doChangeHaUserLink" name="dummy" onClick="dummy" class="btn btn_6c mb15" style="display:none;">施術担当変更</a>
+						<input type="submit" id="doChangeHaUser" style="display:none;" />
+					</td>
+
+					<!-- 商品 -->
+					<td id="isSalSalesDetails" rowspan="2" class="billTopCenter billService">
+						<!-- 商品名 -->
+						<h3><span id="sadGoodsName" te:omittag="true"/></h3>
+						<!-- 合計施術時間 -->
+						<h4>
+							<span id="isNotNullsadWorkingMinsDsp" te:omittag="true">
+								<span id="sadWorkingMinsDsp" te:omittag="true"/><span class="mTani">分</span>&nbsp;
+							</span>
+							<!-- 合計金額 -->
+							<span id="sadSaleProceeds" te:omittag="true"/><span class="mTani">円</span>
+						</h4>
+
+						<!-- 商品担当者 -->
+						<span id="salesGoodsTantouName" te:omittag="true"/>
+
+						<!-- 工程担当者 -->
+						<span id="processDetailsDtoItems" te:omittag="true">
+						<table class="kotei">
+							<tr>
+								<td class="kotei-title">
+									<p><span id="processName" te:omittag="true"/></p>
+								</td>
+								<td>
+								<table>
+									<span id="salesGoodsProcessChargeDtoItems" te:omittag="true">
+									<tr>
+										<span id="isExistsSalesProceeds" te:omittag="true">
+										<td class="kotei-kingaku">
+											<span id="goodsProcessSadSaleProceeds" te:omittag="true"/><span>円</span>
+										</td>
+										</span>
+										<span id="isExistsWorkPoint" te:omittag="true">
+										<td class="kotei-score">
+											<span>スコア</span><span id="rpcWorkPoint" te:omittag="true"/><span>点</span>
+										</td>
+										</span>
+										<td class="kotei-tanto">
+											<span id="goodsProcesshaUserName" te:omittag="true"/>
+										</td>
+									</tr>
+									</span>
+		 						</table>
+								</td>
+							</tr>
+						</table>
+						</span>
+					</td>
+
+					<!-- 担当スタッフ -->
+					<td class="billTopCenter billStuff">
+						<!-- 取消時、未登録の担当者は非表示 -->
+						<div id="staffRow" name="dummy" style="display:block;">
+								<!-- スタッフがいれば以下表示 -->
+							<span id="isExistStaff" te:omittag="true">
+								<table class="billStuffTable">
+									<tbody>
+											<tr>
+												<!-- スタッフ名 -->
+												<td id="staffSex" class="dummy">
+													<p class="stuffClass"><span id="userRoleName" te:omittag="true"/></p>
+													<h3><span id="haUserName" te:omittag="true"/></h3>
+												</td>
+												<td>
+												<!-- 分配比率（閲覧用） -->
+												<div id="inputDisable" name="dummy" style="display:block;">
+
+													<table>
+														<tbody>
+															<tr>
+																<td class="time">
+																	<!-- スタッフ売上の施術時間 -->
+																	<span id="isNullsadWorkingMinsDsp"  te:omittag="true">
+																		-
+																	</span>
+																	<span id="isNotNullsadWorkingMinsDsp"  te:omittag="true">
+																		<p class="numberL"><span id="workingMinsDsp"/><span class="mTani">分</span></p>
+																	</span>
+																</td>
+																<td class="price">
+																	<!-- スタッフ売上の金額 -->
+																	<p class="numberL"><span id="saleProceedsDsp"/><span class="mTani">円</span></p>
+																</td>
+																<td class="price">
+																	<!-- スタッフ売上の金額 -->
+																	<p class="numberL"><span id="workPointDsp"/><span class="mTani">点</span></p>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+
+												</div>
+
+												<!-- 分配比率（入力用） -->
+												<div id="inputAble" name="dummy" style="display:none;">
+													<table>
+														<tbody>
+															<tr>
+																<td class="tright col2">
+																	<!-- 割合（金額または時間） （明細ごとに金額、時間のチェック、計算するためnameを担当者一意でつけたいのでpageクラスの変数にはしない-->
+																	<input type="text" class="inputText input02191" style="width:60px;" id="inputRate" onblur="inputRateOnBlur(this);" name="dummy"/>
+																	<!-- 担当変更で入力値をこの変数に入れてサーバに渡す -->
+																	<input type="hidden" id="inputValHidden"/>
+																	<input type="hidden" id="proceedsHidden"/>
+																	<input type="hidden" id="inputWorkPointValHidden"/>
+																</td>
+																<!-- 入力基準が金額 -->
+																<span id="isNotInputStandardByTime" te:omittag="true">
+																<td class="billEditStuffYen2">
+																	<span class="mTani">円</span>
+																</td>
+																<td class="billEditStuffEcall col4">
+																	&#8260;
+																</td>
+																<td class="billEditStuffYen col6">
+																	<span id="sadSaleProceeds-2" name="dummy"/><span class="mTani">円</span>
+																</td>
+																</span>
+
+																<!-- スタッフ売上の金額（入力が金額の場合は表示しない）-->
+																<span id="isInputStandardByTime-2" te:omittag="true">
+																<td class="billEditStuffHun col3">
+																	<span class="mTani">分</span><span class="fEditKei">&nbsp;&#8260;&nbsp;</span>
+																</td>
+																<td class="billEditStuffTime col4">
+																	<span id="sadWorkingMinsDsp-2" te:omittag="true"/><span class="mTani">分</span>
+																</td>
+																<td class="billEditStuffEcall col5">
+																	=
+																</td>
+																<td class="billEditStuffYen col6">
+																				<span id="saleProceeds" name="dummy"/><span class="mTani">円</span>
+																</td>
+																</span>
+																<td class="tright col7">
+																	<input type="text" class="inputText input02191" style="width:40px;" id="workPoint" name="dummy"/>
+																	<span class="mTani">点</span>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+													</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</span>
+
+								<span id="isNotExistStaff" te:omittag="true">
+									<input type="hidden" id="inputRate" name="dummy"/>
+								</span>
+
+						</div>
+					</td>
+					<!-- 編集ボタン -->
+					<td id="isSalSalesUpdate" rowspan="2" class="billTopRight">
+						<span id="isdoUpdateFlg">
+						<a id="doUpdateLink" name="dummy" onClick="dummy" class="btn btn_4c" style="display:block;">編集</a>
+						<input type="submit" id="doEdit" style="display:none;" />
+						</span>
+						<a id="doSaveLink" name="dummy" onClick="dummy" class="btn btn_4c mb10" style="display:none;">保存</a>
+						<a id="doCancelLink" name="dummy" onClick="dummy" class="btn btn_4c" style="display:none;">取消</a>
+						<input type="submit" id="doCancel" style="display:none;" />
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+		<span id="isExistsSales-2" te:omittag="true">
+			<div class="billFrameBottom">
+				<table>
+					<tbody>
+						<tr>
+							<td><img src="../../../img/hmma/other/space.gif" height="18" />
+							</td>
+							<td><img src="../../../img/hmma/other/space.gif" height="18" />
+							</td>
+							<td><img src="../../../img/hmma/other/space.gif" height="18" />
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</span>
+
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+						<a id="goHmma02191-23"
+						href="javascript:void(0);"
+						onclick="movePage021('02191','doMoveSelfPage',0,true,false);return false;"
+						style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+						<span id="isNotnowPageFlg">
+						<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+						<span id="page" te:omittag="true"/>
+						</a>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+						<span id="page" te:omittag="true"/>
+						</span>
+						</span>
+						<span id="isdspNextFlg-21" class="next">
+						<a id="goHmma02191-25"
+						href="javascript:void(0);"
+						onclick="movePage021('02191','doMoveSelfPage',0,false,true);return false;"
+						style="cursor:pointer;text-decoration: none;">
+						次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</span>
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:
+					<div id="pageLimit02191Items">
+						<input type="hidden" id="pageLimit02191Index"/>
+						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="pl15 pr15 pt15 pb10">
+		<div class="commentBox">
+			<div class="article noBorder">
+				<p>※店販商品の場合、入力基準は金額固定です。</p>
+				<p>※未分配・分配未確定タブ内には「分配していない売上」、「工程管理機能により分配した売上」が表示されます。</p>
+				<p>　分配確定済タブへ移動させたい場合には、それぞれの会計毎に「編集」ボタンクリック後、「保存」ボタンを押すことで分配確定済タブへ振り分けされます。</p>
+			</div>
+		</div>
+	</div>
+</div>
+	</span>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum02191"/>
+<input type="hidden" id="pageLimit02191ItemsSave" />
+<input type="hidden" id="page02191"/>
+<input type="hidden" id="clkPrevFlg02191"/>
+<input type="hidden" id="clkNextFlg02191"/>
+<input type="hidden" id="clkLastFlg02191"/>
+<input type="hidden" id="lastPageNum02191"/>
+<input type="hidden" id="pageLimit02191"/>
+<input type="hidden" id="savedSalesNos"/>
+<input type="hidden" id="schAllotmentFlg"/>
+<input type="hidden" id="schHaUserIdItemsSave"/>
+<input type="hidden" id="salesStaffDtoItemsSave"/>
+<input type="hidden" id="schTenpoGroup"/>
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="editSalesNo"/>
+<input type="hidden" id="cancelSalesNo"/>
+<input type="hidden" id="scrollX"/>
+<input type="hidden" id="scrollY"/>
+
+<input type="hidden" id="hmma02192PageAllDataCnt"/>
+
+<input type="hidden" id="reservationChangeLogFlg"/>
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

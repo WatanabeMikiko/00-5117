@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>業者詳細</title>
+</head>
+<body>
+<form id="hmmn00502Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+登録日付：<span id="regDate" te:omittag="true"/>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">業者名</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="gySyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">フリガナ</td>
+		<td width="35%" class="tsel">
+			<span id="gyFurigana" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">頭文字</td>
+		<td width="35%" class="tsel">
+			<span id="gyKashira" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<span id="gyPostNo" te:omittag="true"></span><br/><span id="gyAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">業種</td>
+		<td width="35%" class="tsel">
+			<span id="gyGyousyuName" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<span id="gyTel" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="gyMailAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">ＨＰアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="isGoGyHpUrlFlg"><a id="goGyHpUrl" href="dummy.html" onclick="window.open(this.href);return false;" ><span id="gyHpUrl" te:omittag="true"/></a></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td><input type="submit" class="btn" id="doHmmn00503" value="editbtnLabel"/>&nbsp;</td>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00500" value="業者一覧に戻る"/></td>
+</tr>
+</table>
+</form>
+</body></html>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>バナー設定設定- 編集画面</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M23.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+
+<script src="../../../js/tiny_mce-4.6.2/tinymce.min.js"></script>
+
+<script>
+tinymce.init({
+	selector: "#TinyMCE",
+	language: "ja",
+	menubar: false,   // メニューバーを隠す
+	plugins: "textcolor image link", // 文字色、画像ボタン、リンク用のプラグインを適用
+	toolbar: "undo redo | fontsizeselect | forecolor bold | alignleft aligncenter alignright | link",
+	height: 200,
+	content_css: "../../../css/wysiwyg.css",
+});
+</script>
+
+</head>
+<body>
+
+<form id="hmma090M23Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	<div id="subMenu">
+    <!-- サブ機能メニュー -->
+        <div id="subMenuCenter" class="pl15">
+            <ul class="groupTabContainer">
+            	<li>
+					<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+				</li>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li  class="stay">
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istextBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+			</ul>
+        </div>
+	</div>
+<!-- subMenu -->
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M22');"></a><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" /><span id="ofNameDisp-1"/>バナー作成</h2>
+<input type="submit" id="doHmma090M22" style="display:none;"/>
+<h3 class="mb0">バナー作成</h3>
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<div class="">
+			<p>LiveMembersにバナーを画像、テキスト、または両方で掲載する事ができます。<br/>掲載場所は店舗トップページになります。</p>
+		</div>
+		<div id="bncreate" class="mt10 clfx">
+			<div class="bannerimage">
+				<h4>バナー画像</h4>
+				<p class="mt5 mb5 ml10">画像にリンクを貼る場合はURL欄にリンク先を記入してください。</p>
+				<table class="normalTable">
+					<tr>
+						<th rowspan="2">画像</th>
+						<td>
+							<div style="margin:5px 0;">
+								<span id="isNotattachFileImgBanerImgFlg-1" te:omittag="true">
+									<label class="file_design" style="display:inline-block;">
+										<div class="btn_s btn_6c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像挿入</div>
+											<input type="file" id="imgBanerImgFile" onchange="linkSubmit('doBanerImageUpLoad');"  />
+											<input type="submit" id="doBanerImageUpLoad" style="display:none;"/>
+											<p class="f10">※横画像推奨</p>
+									</label>
+								</span>
+								<span id="isattachFileImgBanerImgFlg-1" te:omittag="true">
+									<label class="file_design" style="display:inline-block;">
+										<div class="btn_s btn_4c_s" style="margin-top: 10px;">
+											<a href="javascript:void(0);" onclick="linkSubmit('doBanerImageDelete');"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+											<input type="submit" id="doBanerImageDelete" style="display:none;"/>
+										</div>
+									</label>
+								</span>
+							</div>
+							<span id="isattachFileImgBanerImgFlg-2" te:omittag="true">
+								<div class="shop-mainpicture">
+									<div class="image">
+										<span><img id="imgBanerImg" src="dummy"/></span>
+									</div>
+								</div>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table class="urlinput">
+								<tr>
+									<td colspan="2">リンク先 URL を入力してください</td>
+								</tr>
+								<tr>
+									<td style="width:25px; padding-right:5px;">URL</td>
+									<td>
+									<input type="text" id="imgBanerLinkUrl" class="inputText"></input></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="textbanner">
+				<h4>テキストバナー</h4>
+				<p class="mt5 mb5 ml10">画像とテキストを掲載する場合は画像の下にテキストが記載されます。</p>
+				<table class="normalTable">
+					<tr>
+						<th>テキスト</th>
+						<td>
+							<div class="wysiwyg">
+								<textarea id="TinyMCE"></textarea>
+								<input type="hidden" id="textBanerText" title="テキストバナー"/>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div style="margin:20px 0 5px;">
+			<a href="javascript:void(0);" onclick="linkSubmit('doOnceFinishSave');" class="btn btn_10c centerAuto">設定</a>
+			<input type="submit" id="doOnceFinishSave" style="display:none;" onclick="return insertConfirm();"/>
+		</div>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+     <a class="backSamePage" onclick="linkSubmit('doHmma090M22');">戻る</a>
+     <input type="submit" id="doHmma090M22" style="display:none;"/>
+    </div>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+</form>
+</body>
+</html>

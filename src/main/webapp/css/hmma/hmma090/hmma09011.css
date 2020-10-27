@@ -1,0 +1,11 @@
+.reservetime 												{margin-top:-1px;}
+.reservetime table.normalTable								{width:auto;}
+.reservetime table.normalTable th							{background:#d5d6cd;}
+.reservetime table.normalTable td							{padding:10px; background:#e9eae3; border:1px solid #babbb3;}
+.reservetime table.normalTable td .week label				{padding:2px; margin-right:13px; float:left;}
+.reservetime table.normalTable td .week label input			{margin-right:2px;}
+.reservetime table.normalTable th							{font-weight:normal; padding:6px 9px 6px 9px; border:1px solid #babbb3;}
+.reservetime table.normalTable th a.btn_s.delete			{}
+.reservetime table.normalTable th a.btn_s.delete img		{margin-top:-2px; margin-right:2px;}
+.reservetime table.normalTable td .time						{margin-top:6px;}
+.reservetime table.normalTable td .time select				{padding:2px;}

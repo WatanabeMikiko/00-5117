@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－クレジットカード消込－日付別一覧</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma021E2Form" onSubmit="return doubleSubmitChk()">
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma021E1');">クレジットカード消込</a>
+					<input type="submit" id="doHmma021E1" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a>
+						<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3 class="mb0 noBorder"><img src="../../../img/hmma/icon/employGroup.png" class="mb3" />日付別一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb10 pt10 pr15">
+					<table width="100%"><tr>
+						<td class="vTop" width="102">
+							<a onclick="linkSubmit('doHmma021E1');"><img src="../../../img/hmma/icon/send.png" />顧客一覧表示</a><input type="submit" id="doHmma021E1" />
+							<input type="submit" id="doHmma021E1" style="display:none;" />
+						</td>
+						<td class="vTop" align="right">
+							<input type="submit" id="doHmma021E1" style="display:none;"/>
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11">
+								<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage021('021E2','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+								</span>
+								<span id="isdspNextFlg-11">&nbsp;|
+								<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage021('021E2','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<div>
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tbody>
+					<tr class="maillist_title">
+						<td width="100" class="nowrap">
+							<p>消込処理日</p>
+						</td>
+						<td width="100" class="nowrap">
+							<p>支払金額</p>
+						</td>
+						<td width="100">
+							<p>入金額</p>
+						</td>
+						<td width="80">
+							<p>未入金残高</p>
+						</td>
+						<td class="end nowrap">
+						</td>
+					</tr>
+				</tbody>
+				<tbody id="crListByDayItems" class="dummy">
+					<tr class="cellRight">
+						<td style="text-align:center;">
+							<p><a id="doHmma021E2Link" onclick="linkSubmit('doHmma021E2to021E1');"><span id="listDate">dummy</span></a></p>
+							<input type="submit" id="doHmma021E2to021E1" style="display:none;" />
+							<input type="hidden" id="crListByDayIndex"/>
+						</td>
+						<td>
+							<p><span id="listPaidAmount" class="mTani">円</span></p>
+						</td>
+						<td>
+							<p><span id="listDepositAmount" class="mTani">円</span></p>
+						</td>
+						<td>
+							<p><span id="listZandakaAmount" class="mTani">円</span></p>
+						</td>
+						<td>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+		</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+		            	<a id="prevPageLinksBottom"
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage021('021E2','doMoveSelfPage',0,true,false,false,0);return false;"
+		            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+
+		            	<span id="isNotnowPageFlg">
+		            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		            			<span id="page" te:omittag="true"/>
+		            		</a>
+		            	</span>
+		            	<span id="isnowPageFlg" class="stay">
+		            		<span id="page" te:omittag="true"/>
+		            	</span>
+		            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+		            	<a id="nextPageLinksBottom"
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage090('09081','doMoveSelfPage',0,false,true,false,0);return false;"
+		            	   style="cursor:pointer;text-decoration: none;">
+		            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</span>
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:
+<!-- 					<div id="pageLimit021E2Items"><input type="hidden" id="pageLimit021E2Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div> -->
+					<div id="pageLimit021E2Items"><input type="hidden" id="pageLimit021E2Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+<!--
+	<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+		<a onclick="linkSubmit('doUpdate');" class="btn btn_4c mr2">確定</a>
+		<input type="submit" id="doUpdate" style="display:none;"/>
+	</div>
+ -->
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="page021E2"/>
+<input type="hidden" id="clkPrevFlg021E2"/>
+<input type="hidden" id="clkNextFlg021E2"/>
+<input type="hidden" id="clkLastFlg021E2"/>
+<input type="hidden" id="lastPageNum021E2"/>
+
+<input type="hidden" id="pageLimit021E2ItemsSave" />
+
+</form>
+</body></html>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売掛金データのインポート</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+</head>
+<body>
+
+<form id="hmma017B0Form">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<span id="isCrDspFlg" te:omittag="true">
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021E1');">クレジットカード消込</a>
+							<input type="submit" id="doHmma021E1" style="display:none;"/>
+						</td>
+					</span>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a>
+						<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id="isdoPosUseFlg">
+				<a onclick="linkSubmit('doHmma017C1');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" />売掛金データのインポート</a>
+				<input type="submit" id="doHmma017C1" style="display:none;" />
+			</span>
+				<a onclick="linkSubmit('doHmma02100');" class="subMenuLink" shape="rect"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" name="includeChildBody:hmma021C1Form:doHmma02100" style="display:none;" />
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><img src="../../../img/hmma/icon/import_book.png" />売掛金データのインポート</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepOn">
+				    	<a id="doHmma017C1-1Link" onclick="linkSubmit('doHmma017C1-1');" style="cursor:pointer;" title="1. インポート項目の選択">ステップ1<br/><p>インポート項目の選択</p></a>
+	    				<input type="submit" id="doHmma017C1-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ2
+						<p>CSVファイルの<br/>&nbsp;&nbsp;&nbsp;&nbsp;アップロード</p>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ3
+						<p>インポート項目と<br/>CSVデータの関連付け</p>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ4
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>インポートする項目を選択して［次のステップへ］ボタンをクリックしてください。
+		</td>
+		<td align="right" class="pr15">
+			<a onclick="linkSubmit('doHmma017C2');" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doHmma017C2" value="次へ" style="display:none;" src="../../../img/common/btn_next.gif" />
+
+		</td>
+		</tr></table>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15">
+		<a href="impreceivablecolumn.xls" target="_blank"><img src="../../../img/hmma/icon/save.gif" />ＣＳＶファイル作成用フォーマットのダウンロード</a>
+		<br/>
+		【注意】フォーマットを使用してデータを作成する場合は以下の手順でcsvファイルを作成してください。<br/>
+		データの入力後、1行目（項目名の行）を削除して『名前を付けて保存』から[ ファイルの種類 ]でＣＳＶを選択してファイルを保存。<br/>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<h3>インポートする項目の選択</h3>
+				<div class="pt10 pl15 pr15">
+				<table class="normalTable mb10">
+				<tr>
+					<th>選択</th>
+					<th>売上情報の項目</th>
+					<th>説明</th>
+					<tbody id="receivableColumnItems">
+						<tr id="receivableColrow" class="dummy">
+							<td align="center">
+								<input type="checkbox" id="delflg" name="delchk" onkeypress="enterCancel(event||window.event);"/>
+							</td>
+						  	<th>
+						  		<span id="itemName" te:escape="false" te:omittag="true"/>
+						  	</th>
+							<td>
+						  		<span id="haNote" te:escape="false" te:omittag="true"/>
+							</td>
+						</tr>
+					</tbody>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="right" class="tableBack padding1015">
+				<a onclick="linkSubmit('doHmma017C2');" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pb10 centerAlign clearfix">
+		<a href="./hmma017C5.html" id="importResulte" target="_blank" class="btn btn_14c centerAuto">前回インポート結果を見る</a>
+	</div>
+
+<script LANGUAGE="javascript">
+<!--
+	//店舗コードを選択済に設定
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:0:delflg").checked = true;
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:0:delflg").disabled = true;
+	//会員番号を選択済に設定
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:1:delflg").checked = true;
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:1:delflg").disabled = true;
+	//商品コードを選択済に設定
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:2:delflg").checked = true;
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:2:delflg").disabled = true;
+	//購入金額を選択済に設定
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:3:delflg").checked = true;
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:3:delflg").disabled = true;
+	//売掛残金を選択済に設定
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:4:delflg").checked = true;
+	document.getElementById("includeChildBody:hmma017B0Form:receivableColumnItems:4:delflg").disabled = true;
+-->
+</script>
+
+<input type="hidden" id="encode-30"/>
+<input type="hidden" id="importType-30"/>
+<input type="hidden" id="kyaColumnItemsSave-30"/>
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+
+</html>

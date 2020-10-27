@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>担当編集</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmmn/hmmn003/hmmn003.js"></script>
+<script language="JavaScript" src="../../../js/prototype.js"></script>
+</head>
+<body>
+<form id="hmmn00303Form" enctype="multipart/form-data">
+<!-- 標準メッセージ  -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div>全メッセージ一括表示-->
+登録日付：<span id="regDate" te:omittag="true"/>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">名前[<font color="red">必須</font>]</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="taName" title="名前" size="100" style="ime-mode: active;" onblur="chkTaName00303()" onkeypress="enterCancel(event||window.event);"/>
+			<input type="hidden" id="taNameOld"/><!-- JavaScriptでの比較用 -->
+			<br/>
+			<span id="taNameMessage" class="valimes"></span>
+			<font id="chkTaNameMessage" class="valimes"></font>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">役割</td>
+		<td width="85%" colspan="3" class="tsel">
+			<select id="taRole">
+				<option value="0"></option>
+			</select><br/>
+			<span id="taRoleMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">ログインＩＤ[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="taEigyoCd" title="ログインＩＤ" size="30" style="ime-mode: disabled;" onblur="chkTaEigyoCd00303()" onkeypress="enterCancel(event||window.event);" />
+			<input type="hidden" id="taEigyoCdOld"/><!-- JavaScriptでの比較用 -->&nbsp;
+			<br/>
+			<span id="taEigyoCdMessage" class="valimes"></span>
+			<font id="chkTaEigyoCdMessage" class="valimes"></font>
+		</td>
+		<td width="15%" class="theader">パスワード[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="taPass" title="パスワード" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/>
+			<span id="taPassMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<input type="text" class="ipt" id="taPostNo1" title="郵便番号1" size="10" style="ime-mode: disabled;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+			<input type="submit" class="btn" id="doSetAddressByZipCode" value="住所に変換"/>
+			<br/>
+			<select id="taAddCd"><option value="0"></option></select>&nbsp;
+			<input type="text" class="ipt" id="taAddress1" title="住所1" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<input type="text" class="ipt" id="taAddress2" title="住所2" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<input type="text" class="ipt" id="taAddress3" title="住所3" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="taPostNo1Message" class="valimes"></span>
+			<span id="taAddress1Message" class="valimes"></span>
+			<span id="taAddress2Message" class="valimes"></span>
+			<span id="taAddress3Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="taTel1" title="電話番号1" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/>
+			<span id="taTel1Message" class="valimes"></span>
+		</td>
+		<td width="15%" class="theader">携帯番号</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="taMTel1" title="携帯番号1" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/>
+			<span id="taMTel1Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="taMail" title="メールアドレス" size="100" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="taMailMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">画像添付</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="file" id="uploadedFile" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<label for="delOption">削除</label><input type="checkbox" id="delOption" />&nbsp;
+			<span id="isImageFlg"><a id="imageUrl" href="dummy" target="_blank">現在登録されている画像を確認する</a></span>
+			<span id="isNotImageFlg">画像なし</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メール受信区分</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="taMailKbn" te:col="2">
+				<input type="checkbox" name="taMailKbn" value="0" checked="checked"/>dummy
+			</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">備考</td>
+		<td width="85%" colspan="3" class="tsel">
+			<textarea id="taBikou" title="備考" rows="15" cols="100" style="ime-mode: active;"></textarea><br/>
+			<span id="taBikouMessage" class="valimes"></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td>
+		<input type="submit" class="btn" id="doOnceUpdate" value="updbtnLabel" onclick="return updateConfirm();"/>
+		&nbsp;<input type="submit" class="btn" id="doOnceDelete" value="delbtnLabel" onclick="return deleteConfirm();" disabled="dummy"/>
+	</td>
+	<td align="right"><input type="submit" class="btn" id="jumpHmmn00302" value="詳細画面に戻る [Alt-c]"/>&nbsp;&nbsp;
+	<input type="submit" class="btn" id="doHmmn00300" value="担当営業一覧に戻る [Alt-c]"/></td>
+</tr>
+</table>
+</form>
+</body></html>

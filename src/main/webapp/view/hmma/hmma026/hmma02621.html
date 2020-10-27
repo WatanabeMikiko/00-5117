@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターテンプレート管理－テンプレート登録</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma02621.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02621Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma02620Link" onclick="linkSubmit('doFinishHmma02620');" class="subMenuLink"><img src="../../../img/hmma/icon/template.png" alt="" />ニュースレターテンプレート管理</a>
+ 			<input type="submit" id="doFinishHmma02620" style="display:none;"/>
+			<a id="doFinishHmma02617Link" onclick="linkSubmit('doFinishHmma02617');" class="subMenuLink"><img src="../../../img/hmma/icon/write.gif" alt="" />署名一覧</a>
+ 			<input type="submit" id="doFinishHmma02617" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2><img src="../../../img/hmma/icon/template.png" alt="" />ニュースレターテンプレート新規作成</h2>
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+		<div class="tableBack pt10 pr15 pl15 pb10">
+		<table width="100%">
+			<tr>
+				<td width="180">
+					<p class="f12 bold">テンプレート名</p>
+				</td>
+				<td class="pr10">
+					<input type="text" class="inputText" id="nltName" title="テンプレート名" style="width:100%;" onblur="chkNltName02621()" onkeypress="enterCancel(event||window.event);"/>
+					<span id="nltNameMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+		<div class="tableBack pt5 pl15 pb5">
+		<table width="100%">
+			<tr>
+				<td width="180">
+					<p class="f12 bold">添付ファイル</p>
+				</td>
+				<td>
+
+					<input type="file" size="70" id="attachFile" class="inputText" onchange="document.getElementById( 'doAddAttachFile' ).click()" onkeypress="enterCancel(event||window.event);"/>
+					<input type="submit" id="doAddAttachFile" style="display:none;" value="添付ファイル追加"/>
+						<div id="attachFileNameItems">
+							<div style="margin:2px;">
+								<input type="submit" id="doDelAttach" src="../../../img/common/btn_delete2.gif"/>&nbsp;
+								<a id="openAttach" href="dummy"><span id="attachFileName" te:omittag="true"/></a>
+							</div>
+						</div>
+				</td>
+				<td width="202" class="pl10 pr10">&nbsp;
+
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<div class="tableBack pt5 pl15 pb5">
+		<table width="100%">
+			<tr>
+				<td width="180">
+					<p class="f14 bold">ニュースレタータイトル：</p>
+				</td>
+				<td>
+					<input type="text" class="kenmei inputText" id="nltTitle" title="ニュースレタータイトル" style="width:98%;" onkeypress="enterCancel(event||window.event);"/>
+					<span id="nltTitleMessage" class="valimes"></span>
+				</td>
+				<td width="202" class="pl10 pr10">
+					<a id="nltTxtFormatButton1" class="btn_open btn_open6Stay fleft" onclick="clickTextorHtml('nltTxtFormatButton1')">テキスト形式</a>
+					<a id="nltTxtFormatButton2" class="btn_open btn_open6 fleft" onclick="clickTextorHtml('nltTxtFormatButton2')">HTML形式</a>
+
+					<span id="nltTxtFormat">
+						<input type="radio" id="nltTxtFormat1" name="nltTxtFormat" value="1" style="display:none;" onclick="changeTextFormat()" onkeypress="enterCancel(event||window.event);"/>
+						<input type="radio" id="nltTxtFormat2" name="nltTxtFormat" value="2" style="display:none;" onclick="changeTextFormat()" onkeypress="enterCancel(event||window.event);"/>
+					</span>
+				  <input type="hidden" id="nltText" title="本文"/>
+ 				  <span id="nltTextMessage" class="valimes"></span>
+
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<table width="100%">
+			<tr>
+				<td>
+					<div class="tableBack pt15 pl15 pr25">
+
+						<div>
+			            <a class="btn_6c_s btn_s centerAuto fleft" onclick="setKokyakuNameTag();">顧客名挿入</a>
+			            &nbsp;※顧客名を本文に埋め込む場合は顧客名挿入ボタンを押して下さい。顧客名は一行目に表示されます。
+						</div>
+						<br/>
+						<div>
+						<a class="btn_10c_s btn_s centerAuto fleft" onclick="setMlmUrlTag();">LiveMembers挿入</a>
+						&nbsp;※LiveMembers 携帯版 ログインURLを本文に埋め込む場合はLiveMembers挿入ボタンを押して下さい。LiveMembers 携帯版 ログインURLは一行目に表示されます。
+						</div>
+						<br/>
+
+  						<div id="nltTextTextDisp" style="display:none;">
+		    	   		<textarea class="inputText sendBodyForm" id="nltTextText" title="ニュースレター本文" rows="33" /><br/>
+     					</div>
+			   			<div id="nltTextHtmlDisp" style="display:none;">
+    			       	<div class="pl15 pt10"><textarea id="nltTextHtml" title="ニュースレター本文" rows="33" /></div>
+						</div>
+						<div class="padding10">
+						<img src="../../../img/hmma/icon/pdf.png" /><a href="../../../../hm_data/manual/phrases_mail.pdf" class="subMenuLink" target="_blank">メール文例集(理美容)はこちら</a><br />
+						<img src="../../../img/hmma/icon/pdf.png" /><a href="../../../../hm_data/manual/phrases_mail_salon.pdf" class="subMenuLink" target="_blank">メール文例集(エステサロン)はこちら</a><br />
+						<div id="imgUpload-1" style="dumy">
+						※携帯の機種により受信したメールの文字修飾が無効になることがあります。<br />
+						</div>
+						※本文に顧客名を埋込みたい場合は、<strong>{name}</strong>で埋め込むことができます。<br />
+						※本文にLiveMembers 携帯版 ログインURLを埋込みたい場合は、<strong>{mlm_url}</strong>で埋め込むことができます。
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<div id="imgUpload" style="dumy" class="tableBack pb15">
+	    <a name="htmlImg"/>
+			<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+	    <span id="isattachFileHtmlImgFlg" te:omittag="true">
+	   	  <img id="attachFileHtmlImgUrl" src="dummy"/>
+			</span>
+			<div class="pl15">
+			<table>
+				<tr>
+					<td>
+						画像選択：
+					</td>
+					<td>
+				    <input type="file" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+						伸縮率<input type="text" class="inputText" id="expandRate" title="伸縮率" size="5"/> %
+				    <input type="file" size="70" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+						伸縮率<input type="text" class="inputText" id="expandRate" title="伸縮率" size="5" style="ime-mode:inactive;"/> %
+						<span id="expandRateMessage" class="valimes"></span>
+				    <input type="submit" id="doAddAttachFileHtmlImg" value="画像をアップロード" class="btn1" onclick="setRichText();"/><br/>
+				    <input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+					</td>
+				</tr>
+			</table>
+			<p class="pt5">画像を本文へドラックするとカーソル位置に画像が挿入されます。</p>
+			</div>
+		</div>
+
+
+
+		<table width="100%">
+			<tr>
+				<td class="tableBack centerAlign pt10 pl15 pr15 pb10">
+					<a id="doInsertLink" onclick="linkSubmit('doInsert');" class="btn btn_4c bold centerAuto">登録する</a>
+					<input type="submit" id="doInsert" value="insbtnLabel" class="btn" onclick="return insertConfirm02621();" style="display:none;" />
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack pt10 pl15 pr15 pb10">
+					<a id="doHmma02620Link" onclick="linkSubmit('doHmma02620');" class="backSamePage">テンプレート一覧へ戻る</a>
+					<input type="submit" id="doHmma02620" value="テンプレート一覧に戻る [Alt-c]" class="btn" style="display:none;" />
+				</td>
+			</tr>
+		</table>
+
+
+
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+	changeTextFormat();
+  if (document.getElementById("messages") == null) {
+  	if (document.getElementById("attachFileHtmlImgFlgOffsetTop").value == "true") {
+    	//location.href = "#htmlImg";
+    }
+	}
+
+</script>
+
+<!-- 画面保持項目	Hmma02620 -->
+<input type="hidden" id="schNltName"/>
+<input type="hidden" id="pageNum02620"/>
+<input type="hidden" id="sortType02620"/>
+<input type="hidden" id="pageLimit02620"/>
+
+<input type="hidden" id="nltTempDir"/>
+
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<input type="hidden" id="attachFileHtmlImgNameItemsSave-30"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>客層別注文傾向（レコメンド分析）</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02203Form" onSubmit="return doubleSubmitChk()">
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+<input type="hidden" id="goHmma02614FlgSave"/>
+<input type="hidden" id="customerKbn"/>
+
+<input type="hidden" id="analyzeSta-1" />
+<input type="hidden" id="analyzeEnd-1" />
+<input type="hidden" id="sadGoodsIdItemsSave"/>
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma02203');">レコメンド分析<br />（客層別注文傾向）</a>
+					<input type="submit" id="doHmma02203" style="display:none;"/>
+					</td>
+					
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02226');">商品グループ別購買層分析</a>
+					<input type="submit" id="doHmma02226" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="営業分析トップ" />営業分析トップ</a>
+			<input type="submit" id="doHmma02200" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="pt5 pl15 pr15 pb5 tableBackBottom">
+		<span class="bold">分析期間：</span>
+		<span id="analyzeSta" title="分析開始日" te:omittag="true"/>
+		～
+		<span id="analyzeEnd" title="分析終了日" te:omittag="true"/>
+		<p><span id="analyzeStaMessage" class="valimes"/></p>
+		<p><span id="analyzeEndMessage" class="valimes"/></p>
+	</div>
+	
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">【<span id="selectTenpoGroupName" te:omittag="true"/>】客層別注文傾向（レコメンド分析）<span id="customerKbnName"/></div>
+	</h3>
+	
+	<div class="pt5 pl15 pr15 pb5 tableBack">
+		<span id="isGoHmma02614Flg"><a href="dummy" id="doKupon" class="btn btn_14c">この客層にクーポンを発行する</a></span>
+	</div>
+	
+	<div class="tableBack clear">
+	<!-- メールリスト -->
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td rowspan="2" colspan="2"></td>
+			<td>
+				<p>客層</p>
+			</td>
+		</tr>
+		<tr class="maillist_title">
+			<td class="nowrap">
+				<p><span id="customerKbnName-1"/></p>
+			</td>
+		</tr>
+		<div id="sadGoodsIdItems" >
+		<tr align="center" id="sadAmountrow" class="dummy">
+			<span id="isRank" te:omittag="true">
+			<th width="10" id="rankMoji" rowspan="dummy" style="border-right:1px solid #898985; background:#dfe0d8;">
+				客<br />層<br />別<br />注<br />文<br />ラ<br />ン<br />キ<br />ン<br />グ
+			</th>
+			</span>
+			<th width="20" class="nowrap tright" style="padding-right:0;">
+				<input type="hidden" id="sadGoodsIdIndex"/>
+				<p><span id="ranking" te:omittag="true"/>位</p>
+			</th>
+			<td class="tleft">
+				<input type="hidden" id="sadGoodsIdIndex"/>
+				<span id="gdsGoodsName"/>
+			</td>
+		</tr>
+		</div>
+	</table>
+	</div>
+	
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02203');" class="backSamePage">レコメンド分析に戻る</a>
+		<input type="submit" id="doHmma02203" style="display:none;"/>
+	</div>
+</form>
+</body>
+
+</html>

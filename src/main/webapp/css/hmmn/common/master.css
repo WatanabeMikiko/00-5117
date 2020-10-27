@@ -1,0 +1,117 @@
+/* Sub Menu
+___________________________________________________________________________________________________ */
+#subMenu
+{
+	width:100%;
+	overflow:hidden;
+	background:#5a595b url(../../../img/hmma/tab/bg.gif) repeat-x 0 5px;
+	height:41px;
+}
+
+#subMenu table
+{
+}
+
+#subMenuPrev
+{
+	margin-top:4px;
+	text-align:left;
+	float:left;
+	width:28px;
+	height:39px;
+}
+
+#subMenuCenter
+{
+	overflow:hidden;
+	padding-top:2px;
+	float:left;
+	height:39px;
+}
+
+#subMenuCenterOther
+{
+	overflow:hidden;
+	padding-top:2px;
+	float:left;
+	height:34px;
+}
+
+
+#subMenuCenter table tr td a p 
+{
+	color:#efefef;
+	text-align:center;
+	width:162px;
+	height:39px;
+	overflow:hidden;
+}
+
+#subMenuCenter table tr td a span 
+{
+	display:block;
+	text-align:center;
+	overflow:hidden;
+	width:162px;
+	height:14px;
+	font-size:9px;
+}
+
+#subMenuCenter table tr td a
+{
+	color:#efefef;
+	line-height:39px;
+	display:block;
+	vertical-align:middle;
+	text-align:center;
+	width:162px;
+	height:39px;
+}
+
+#subMenuCenter table tr td.off a { background:url(../../../img/hmma/tab/tab_off.png) no-repeat;}
+
+#subMenuCenter table tr td.off a:link { color:#efefef; text-decoration:none; }
+#subMenuCenter table tr td.off a:visited { color:#efefef; text-decoration:none; }
+#subMenuCenter table tr td.off a:hover { color:#efefef; text-decoration:none; background:url(../../../img/hmma/tab/tab_on.png) no-repeat;}
+
+#subMenuCenter table tr td.stay a
+{
+	cursor:default;
+	color:#333333;
+	font-weight:bold;
+	background:url(../../../img/hmma/tab/tab_stay.png) no-repeat;
+}
+#subMenuCenter table tr td.stay a p
+{
+	color:#333333;
+	font-weight:bold;
+}
+
+#subMenuCenter table tr td.stay a:link { color:#333333; text-decoration:none; }
+#subMenuCenter table tr td.stay a:visited { color:#333333; text-decoration:none; }
+#subMenuCenter table tr td.stay a:hover { color:#333333; text-decoration:none; }
+
+#subMenuNext
+{
+	margin-top:4px;
+	text-align:right;
+	float:Right;
+	width:28px;
+	height:57px;
+}
+
+#subMenuRight
+{
+}
+
+#subMenu a.subMenuLink
+{
+	color:#ffffff;
+	margin-right:15px;
+}
+.subMenuLinks
+{
+	text-align:right;
+	padding-top:12px;
+}
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- 新規客簡易登録削除処理タスク -->
+    <component name="hmma090C1" class="jp.co.groony.hm.batch.statical.hmma.hmma090.Hmma090C1STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="deleteConnectionInfo">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- POS管理DAO -->
+	<component name="PosSystemManageDao" class="jp.co.groony.hm.dao.PosSystemManageDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+
+	<!-- 顧客DAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+	<!-- 簡易登録削除履歴顧客DAO -->
+	<component name="KokyakuSimpleRegDelRirekiDao" class="jp.co.groony.hm.dao.KokyakuSimpleRegDelRirekiDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+</components>

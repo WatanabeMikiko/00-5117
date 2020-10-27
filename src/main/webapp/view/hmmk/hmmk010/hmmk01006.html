@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS"/>
+<title id="hmmk01003title">会員メニュー</title>
+</head>
+<body>
+
+<form id="hmmk01006Form">
+
+<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+	<font size="-1" color="#ffffff">
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" />予約取消 - 確認<br />
+	</font>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+</td></tr></table>
+
+<table width="100%" cellpadding="0" border="0" cellspacing="0" bgcolor="#eaeaea"><tr><td colspan="1" rowspan="1">
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+	<font color="#404040" size="-1">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" height="1" width="8" /><span id="officeName" te:omittag="true"/><br />
+	</font>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+</td></tr></table>
+
+<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="4" /><br />
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+<td width="8">
+</td>
+<td>
+	<font color="#404040" size="1">
+		<span id="allMessages" te:omittag="true"/>
+		予約を取り消します。<br />
+		よろしいですか？<br />
+		<hr size="1" width="100%" align="center" color="#eaeaea" />
+		<img src="../../../img/hmma/icon/mastermente.gif" />来店日時：<br />
+		<span id="reservationDate-1" te:omittag="true"/>(<span id="reservationDateWeek" te:omittag="true"/>)<br />
+
+		<span id="isNotCustomizeCompany-1" te:omittag="true">
+			予約開始&nbsp;<span id="reservationStartTime" te:omittag="true"/>
+			<!--(施術目安時間)-->
+			<br />
+			<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+				終了時間&nbsp;<span id="reservationEndTime-1" te:omittag="true"/><br />
+				※終了時間は目安となります
+				<br/>
+			</span>
+		</span>
+
+		<span id="isCustomizeCompany-1" te:omittag="true">
+			<span id="reservationStartTime" te:omittag="true"/>-<span id="reservationEndTime" te:omittag="true"/><br />
+			(ご利用時間)<br />
+		</span>
+
+		<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+			<br/>
+			<img src="../../../img/hmma/icon/mobile/price_bg_white.gif" />&nbsp;合計金額：<br/>
+			<span id="serviceTotalPrice" te:omittag="true"/><br />
+			<span id="ispriceInputFlg" te:omittag="true">
+				※別途追加料金が発生します<br/>
+			</span>
+		</span>
+
+		<br/>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		<span id="isNotCustomizeCompany-2" te:omittag="true">
+		<img src="../../../img/hmma/icon/mobile/stylist.gif" />指名：<br />
+		</span>
+		<span id="isCustomizeCompany-2" te:omittag="true">
+		<img src="../../../img/hmma/icon/mobile/stylist.gif" />選択マシン：<br />
+		</span>
+		<span id="tantouName" te:omittag="true"/><br />
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		<img src="../../../img/hmma/icon/mobile/menu.gif" />予約ｻｰﾋﾞｽ：<br />
+		<span id="serviceItems" te:omittag="true">
+			<span id="goodsName" te:omittag="true"/><br />
+		</span>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+
+
+	</font>
+
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" height="1" width="8" /><input type="submit" id="doHmmk01007" value="はい"/>
+	<input type="submit" id="doHmmk01005" value="いいえ"/>
+</td>
+<td width="8">
+</td>
+</tr></table>
+<br />
+
+<input type="hidden" id="officeCd-999"/>
+<input type="hidden" id="officeName-999"/>
+<input type="hidden" id="tantouId-999"/>
+<input type="hidden" id="tantouName-999"/>
+<input type="hidden" id="reservationDate-999"/>
+<input type="hidden" id="reservationStartTime-999"/>
+<input type="hidden" id="reservationEndTime-999"/>
+<input type="hidden" id="serviceTotalPrice-999"/>
+<input type="hidden" id="serviceItemsSave-999"/>
+<input type="hidden" id="reservationDtoSave-999"/>
+
+<input type="hidden" id="sessionCompanyCd"/>
+<input type="hidden" id="sessionKokyakuCd"/>
+
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+<input type="hidden" id="displayServiceTimeFlg-999"/>
+<input type="hidden" id="displayServicePriceFlg-999"/>
+
+</form>
+</body>
+</html>

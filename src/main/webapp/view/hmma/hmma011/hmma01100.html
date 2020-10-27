@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="aaa">POP作成</title>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma011/hmma011.js"></script>
+<link rel="stylesheet" href="../../../css/hmma/hm011/hm01100.css" type="text/css" />
+
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma01100Form" enctype="multipart/form-data">
+	
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+   					<a id="doHmma01100-999Link" onclick="linkSubmit('doHmma01100-999');" style="cursor:pointer;">POP作成</a>
+   					<input type="submit" id="doHmma01100-999" value="POP作成" class="submenu_sel" style="display:none;" />
+					</td>
+					<td class="off">
+    				<a id="doHmma01200-999Link" onclick="linkSubmit('doHmma01200-999');" style="cursor:pointer;">業者検索</a>
+    				<input type="submit" id="doHmma01200-999" value="業者検索" class="submenu_nonsel" style="display:none;" />	
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+		<p class="pb10">作成したい用途をお選びください</p>
+		<table class="centerAuto">
+	    	<tbody id="popCategoryRowItems">
+		       	<tr id="popCategoryColItems" height="100">
+					<td width="200">
+						<a id="goHmma01101" href="hmma01101.html?pcNo=dummy&pcName=dummy&pcDesignCol=dummy" class="dummy">
+							<p class="temp">
+								テンプレート数：<span id="pdCount" te:omittag="true"></span>
+							</p>
+						</a>
+					</td>
+		     	</tr>
+	    	</tbody>
+		</table>
+	</div>
+
+</form>
+</body>
+</html>

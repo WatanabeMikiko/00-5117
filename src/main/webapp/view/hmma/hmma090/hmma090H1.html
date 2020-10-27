@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > カスタマイズ受付票番号設定</title>
+
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+
+<script type="text/javascript" src="../../../js/hmma/hmma090/hmma090A1.js"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090A1.css"/>
+</head>
+<body>
+<form id="hmma090A1Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<p>
+			カスタマイズ受付票番号の開始番号を設定できます。<br/>
+		</p>
+	</div>
+
+	<span id="isTenpo">
+		<h3>カスタマイズ受付票番号設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th class="nowrap" style="width:10px;">
+						<p>連番の現在値</p>
+					</th>
+					<td>
+						<div id="numberKbnCompanyDiv">
+							現在値&nbsp;<input type="text" class="inputText" id="sequenceValue" title="現在値" style="text-align:right;width:70px;" onkeypress="enterCancel(event||window.event,'');" maxlength="9"/>&nbsp;<span id="sequenceValueMessage" class="valimes"/><span id="sequenceValueError" class="valimes"/>
+						</div>
+						<p>
+							※現在値を半角数字で指定すると、その値の連番から始まります。現在値の初期値は1となります。
+						</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="tableBack pt10 pl15 pr15 pb5" align="center">
+			<a onclick="settingClick();" class="btn btn_4c mr2">設定</a>
+			<input type="submit" id="doSetting" style="display:none;"/>
+		</div>
+	</span>
+	
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+</form>
+</body></html>

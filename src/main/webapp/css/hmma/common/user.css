@@ -1,0 +1,75 @@
+
+body
+{
+	margin:20px 20px 20px 20px;
+	color:#333;
+	font-size:12px;
+	background:#fff;
+	font-family:'‚l‚r ‚oƒSƒVƒbƒN','MS PGothic','ƒqƒ‰ƒMƒmŠpƒS Pro W3','Hiragino Kaku Gothic Pro',osaka,Verdana,sans-serif;
+	/font-family:'ƒƒCƒŠƒI',Meiryo,'‚l‚r ‚oƒSƒVƒbƒN','MS PGothic','ƒqƒ‰ƒMƒmŠpƒS Pro W3','Hiragino Kaku Gothic Pro',osaka,Verdana,sans-serif;
+	line-height:1.5;
+	margin:0;
+	padding:0;
+}
+
+h1
+{
+	font-size:16px;
+	padding:8px 10px 5px 0px;
+	margin:0 0 10px 0;
+}
+a{ cursor:pointer;
+	color:#085ad5;
+}
+
+a:link{ text-decoration:underline; color:#085ad5; }
+a:visited{ text-decoration:underline; color:#085ad5; }
+a:hover{ text-decoration:underline; color:#085ad5; }
+
+/* Table
+___________________________________________________________________________________________________ */
+table.normalTable
+{
+	width:70%;
+}
+
+table.normalTable tr th
+{
+	font-weight:bold;
+	background-color:#e8e8e8;
+	white-space: nowrap;
+	padding:9px;
+	border:1px solid #fff;
+}
+
+table.normalTable tr td
+{
+	background-color:#f1f1f1;
+	padding:9px;
+	border:1px solid #fff;
+}
+
+
+table.formTable
+{
+
+}
+
+table.formTable tr th
+{
+	padding-left:15px;
+	padding-bottom:5px;
+	text-align:left;
+}
+
+table.formTable tr td
+{
+	padding-left:15px;
+	padding-bottom:5px;
+}
+
+.f10{ font-size:10px !important;}
+
+
+
+

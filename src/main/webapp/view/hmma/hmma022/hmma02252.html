@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－来店動機分析</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/tablefix/jquery.tablefix_1.0.1.js"></script>
+
+<!-- CSS -->
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+
+<!-- JS -->
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02252.js"></script>
+
+</head>
+
+<body>
+
+	<form id="hmma02252Form" onsubmit="return doubleSubmitChk()">
+
+		<!-- save (店舗グループ) -->
+		<input type="hidden" id="schTenpoGroup"/>
+		<input type="hidden" id="schTenpoGroupItemsSave"/>
+		<input type="hidden" id="kengenTenpoGroupKbn"/>
+		<input type="hidden" id="selectTenpoGroupName-1"/>
+
+		<!-- 表・グラフパラメータ -->
+		<input type="hidden" id="analyzeStaPara"/>
+		<input type="hidden" id="analyzeEndPara"/>
+		<input type="hidden" id="raitenDoukiAnalyzeDtoItemsSave"/>
+		<input type="hidden" id="gdsGoodsName-1"/>
+
+
+
+		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="subMenu">
+			<div id="subMenuCenter" class="pl15">
+				<table>
+					<tr>
+						<td class="off">
+							<a onclick="linkSubmit('doHmma02212');">クーポン分析</a>
+							<input type="submit" id="doHmma02212" style="display:none;"/>
+						</td>
+						<td class="stay">
+							<a onclick="linkSubmit('doHmma02252');">来店動機分析</a>
+							<input type="submit" id="doHmma02252" style="display:none;"/>
+						</td>
+						<td class="off">
+	                        <a onclick="linkSubmit('doHmma02253');">初回来店動機別反響分析</a>
+	                        <input type="submit" id="doHmma02253" style="display:none;"/>
+	                    </td>
+					</tr>
+				</table>
+			</div><!-- subMenuCenter -->
+			<div id="subMenuRight" class="subMenuLinks">
+				<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+			</div><!-- subMenuRight -->
+		</div><!-- subMenu -->
+
+
+
+		<span id="isTenpo">
+
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="dummy">
+				<div class="warning tableBack fRed">
+					<span id="messages" class="stames"/>
+				</div>
+			</div>
+
+
+
+			<div class="tableBackBottom pt5 pl15 pr15">
+				<table width="100%">
+					<tr>
+						<span id="istenpoGroup" te:omittag="true">
+							<td width="126" class="pb5">
+								<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(true);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+								<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+							</td>
+						</span>
+						<td class="pr15">
+							<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-2"/></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<h3 class="mb0">絞り込み項目</h3>
+			<div class="tableBackBottom pl15 pr15 pt10 pb10">
+				<table class="tableType">
+					<tr class="pt10 pb10">
+						<th>
+							<p>分析期間</p>
+						</th>
+						<td style="width:300px;">
+							<input type="text" class="inputText inputTextTime" id="analyzeSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+							～
+							<input type="text" class="inputText inputTextTime" id="analyzeEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+							<p><span id="analyzeStaMessage" class="valimes"/></p>
+							<p><span id="analyzeEndMessage" class="valimes"/></p>
+						</td>
+						<td>
+							<span id="isRaitenDokiVisible-1" te:omittag="true">
+							<select id="doukiSelectKbn" style="display:inline;"></select>&nbsp;&nbsp;
+							</span>
+							<span id="isNotRaitenDokiVisible-1" te:omittag="true">
+							<input type="hidden" id="doukiSelectKbn"/>
+							</span>
+						</td>
+						<td style="text-align:left">
+                <a class="btn_s btn_4c_s mr15 ml5" onclick="linkSubmit('doCreate');">出力</a>
+        				<input type="submit" id="doCreate" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+				<input type="hidden" id="generationKbn"/>
+
+				<table width="100%" class="tableTypeB">
+					<span id="isGoodsSelected-1" te:omittag="true">
+						<tr>
+							<td>
+								<table class="normalTable">
+									<tr id="goodsOpen">
+										<th>
+											<p>商品コード</p>
+										</th>
+										<th>
+											<p>商品グループ</p>
+										</th>
+										<th>
+											<p>商品名</p>
+										</th>
+										<th>
+											<p>価格</p>
+										</th>
+									</tr>
+									<tr id = "goodsOpen2">
+										<td><span id="gdsPublicGoodsCd" te:omittag="true"/></td>
+										<td><span id="gdsGoodsGroupName" te:omittag="true"/>&nbsp;&nbsp;</td>
+										<td><span id="gdsGoodsName-2" te:omittag="true"/>&nbsp;&nbsp;</td>
+										<td>
+											<span id="isgoodsPriceFlg" >
+									  			<span id="isNotGddPriceInputFlg" >
+									  				<span id="gddGoodsPrice" te:omittag="true"/>
+									  			</span>
+												<span id="isGddPriceInputFlg" >
+													会計時に入力
+												</span>
+											</span>
+											<span id="isnotgoodsPriceFlg">
+												<a href="#" id="doHmma02616" onclick="dummy" class="fleft btn btn_5c">価格詳細</a>
+												<input type="submit" id="doHmma02616" value="価格詳細" class="btn" style="display:none;"/>
+											</span>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</span>
+					<tr>
+						<td>
+							<a id="gdsGoodsLink" onclick="openGoods();" class="fleft btn btn_9c"><img src="../../../img/hmma/icon/item.png" class="mr2" />商品を選択する</a>
+							<input type="hidden" id="mcGoodsId" />
+							<span id="isGoodsSelected-2" te:omittag="true">
+								<a id="cancelGoodsLink" onclick="cancelGoods();" class="fleft btn btn_9c">選択を解除する</a>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<span>
+							<span id="isRaitenDokiVisible-2" te:omittag="true">
+							※会計時に来店動機の選択をされていないお客様は、『未設定』にカウントされています。<br/>
+							※来店動機はPOSレジ用設定の『来店動機』から設定して下さい。<br/>
+							</span>
+            	※初回来店動機について<br/>
+            	&nbsp;&nbsp;&nbsp;&nbsp;店舗が複数登録されている場合は、POSレジ用初期設定の『所属店舗顧客検索設定』を「利用する」に設定し、顧客管理から顧客ごとの所属店舗を設定してください。<br/>
+            	&nbsp;&nbsp;&nbsp;&nbsp;設定が無い場合、初回来店動機はカウントされません。（登録店舗が１つの場合は上記設定に関係なく、全顧客を対象にカウントします。）<br/>
+							</span>
+						</td>
+					</tr>
+				</table>
+
+			</div>
+
+		</span>
+
+
+
+		<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+			<div class="fleft"><span class="h3TextRightBorder">分析結果</span><span id="analyzeSta" te:omittag="true"/>～<span id="analyzeEnd" te:omittag="true"/></div>
+			<!-- <div class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a></div> -->
+			<!-- <input type="submit" id="doPdfPrint" style="display:none;"/> -->
+			<div class="fright f12 light mr10"><a href="#" onclick="callHmma02252Graph()"><img src="../../../img/hmma/icon/btn_graph.png" class="mr2" alt="グラフを表示する" title="グラフを表示する" />グラフを表示する</a></div>
+		</h3>
+		<div class="tableBack clear">
+			<table width="98%" class="maillist" id="tablefix">
+				<thead>
+
+					<tr class="maillist_title">
+     					<span id="istenpoGroupFlg" te:omittag="true">
+					    <td class="nowrap" width="60" rowspan="2">
+                            <p>店舗</p>
+                        </td>
+                        </span>
+                        <span id="isnottenpoGroupFlg" te:omittag="true">
+						<td class="nowrap" width="60" rowspan="2">
+							<p>日時</p>
+						</td>
+						</span>
+						<td class="nowrap" rowspan="2">
+							<p>性別</p>
+						</td>
+						<td id="doukiHeader" class="nowrap" colspan="999">
+							<p>来店動機</p>
+						</td>
+					</tr>
+
+					<tr id="doukiItems" class="maillist_title cellRight">
+						<td class="nowrap">
+							<p><span id="itemName" te:omittag="true"/></p>
+						</td>
+					</tr>
+
+				</thead>
+
+				<tbody>
+
+					<span id="raitenDoukiAnalyzeDtoItems" te:omittag="true">
+
+						<tr class="cellRight fNumber nowrap">
+						    <span id="istenpoGroupFlg-2" te:omittag="true">
+						        <th rowspan="4" class="nowrap  borderBottom">
+                                    <p><span id="ofName" style="dummy"/></p>
+                                </th>
+						    </span>
+						    <span id="isnottenpoGroupFlg-2" te:omittag="true">
+							<span id="isholidayFlg" te:omittag="true">
+								<th rowspan="4" class="nowrap  borderBottom" style="background:#eec3b0;">
+									<p><span id="salesDate" style="dummy"/>（<span id="weekText" style="dummy"/>）</p>
+									<div style="text-align: center;"><p>休業日</p></div>
+								</th>
+							</span>
+							<span id="isnotHolidayFlg" te:omittag="true">
+								<th rowspan="4" class="nowrap  borderBottom">
+									<p><span id="salesDate" style="dummy"/>（<span id="weekText" style="dummy"/>）</p>
+								</th>
+							</span>
+							</span>
+							<th class="nowrap"><p>女性</p></th>
+							<span id="womensDataItems" te:omittag="true">
+								<td>
+									<span id="count" te:omittag="true"/><span class="mTani">人</span>
+								</td>
+							</span>
+						</tr>
+						<tr class="cellRight fNumber table_alt nowrap">
+							<th class="nowrap"><p>男性</p></th>
+							<span id="mensDataItems" te:omittag="true">
+								<td>
+									<span id="count" te:omittag="true"/><span class="mTani">人</span>
+								</td>
+							</span>
+						</tr>
+						<tr class="cellRight fNumber nowrap">
+							<th class="nowrap"><p>その他</p></th>
+							<span id="othersDataItems" te:omittag="true">
+								<td>
+									<span id="count" te:omittag="true"/><span class="mTani">人</span>
+								</td>
+							</span>
+						</tr>
+						<tr class="cellRight fNumber cellTotal bottomBorder nowrap">
+							<th class="nowrap"><p>全体</p></th>
+							<span id="allDataItems" te:omittag="true">
+								<td>
+									<span id="count" te:omittag="true"/><span class="mTani">人</span>
+								</td>
+							</span>
+						</tr>
+
+					</span>
+
+					<tr class="cellRight cellTotal_alt fNumber nowrap">
+						<th rowspan="4" class="nowrap">
+							<p>期間合計</p>
+						</th>
+						<th class="rightBorder nowrap">
+							<p>女性</p>
+						</th>
+						<span id="womensDataTotalItems" te:omittag="true">
+							<td>
+								<span id="count" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal fNumber nowrap">
+						<th class="rightBorder nowrap">
+							<p>男性</p>
+						</th>
+						<span id="mensDataTotalItems" te:omittag="true">
+							<td>
+								<span id="count" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal_alt fNumber nowrap">
+						<th class="rightBorder nowrap">
+							<p>その他</p>
+						</th>
+						<span id="othersDataTotalItems" te:omittag="true">
+							<td>
+								<span id="count" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal fNumber nowrap">
+						<th class="rightBorder nowrap">
+							<p>全体</p>
+						</th>
+						<span id="allDataTotalItems" te:omittag="true">
+							<td>
+								<span id="count" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+
+					<tr class="cellRight cellTotal_alt fNumber nowrap">
+						<th rowspan="4" class="nowrap">
+							<p>期間平均</p>
+						</th>
+						<th class="rightBorder nowrap">
+							<p>女性</p>
+						</th>
+						<span id="womensDataAvgItems" te:omittag="true">
+							<td>
+								<span id="womensDataAvg" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal fNumber nowrap">
+						<th class="rightBorder nowrap">
+							<p>男性</p>
+						</th>
+						<span id="mensDataAvgItems" te:omittag="true">
+							<td>
+								<span id="mensDataAvg" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal_alt fNumber nowrap">
+						<th class="rightBorder nowrap">
+							<p>その他</p>
+						</th>
+						<span id="othersDataAvgItems" te:omittag="true">
+							<td>
+								<span id="othersDataAvg" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal fNumber nowrap">
+						<th class="rightBorder nowrap">
+							<p>全体</p>
+						</th>
+						<span id="allDataAvgItems" te:omittag="true">
+							<td>
+								<span id="allDataAvg" te:omittag="true"/><span class="mTani">人</span>
+							</td>
+						</span>
+					</tr>
+
+				</tbody>
+			</table>
+		</div>
+
+
+
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+			<input type="submit" id="doHmma02200" style="display:none;"/>
+		</div>
+
+		<span id="testMapItems" te:omittag="true">
+			<span id="testMap" te:omittag="true"/>
+		</span>
+
+
+	</form>
+
+	<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+	<te:include id="goodsListModal" te:src="/layout/hmma/modal/goodsListModal.html" />
+
+</body>
+
+</html>

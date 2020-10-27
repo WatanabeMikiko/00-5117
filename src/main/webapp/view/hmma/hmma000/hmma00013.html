@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客検索</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma000/hmma000.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma000/hmma00013.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<base target="_self"/>
+</head>
+<body id="blankWindow">
+<form id="hmma00013Form" onSubmit="return doubleSubmitChk()">
+
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div id="skroll" class="skrollKokyakuListModal">
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+
+				<h3 class="noBorder"><img src="../../../img/hmma/icon/search.png" />検索</h3>
+				<div class="tableBackBottom pt5 pl15 pr15 pb15">
+					<h4>通常検索</h4>
+					<div class="pl10 pb10">
+						<table width="100%">
+							<tr>
+								<th style="width:auto;">
+			        					<div class="inlineBox">顧客名 <input type="text" class="inputText" id="kyaNameCond00013" title="顧客名" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event, 'doSerchByMultiple');"/></div>
+			        					<div class="inlineBox">住所 <input type="text" class="inputText" id="kyaAddressCond00013" title="住所" style="ime-mode: active; width:220px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/></div>
+			        					<div class="inlineBox">メールアドレス <input type="text" class="inputText" id="kyaMailAddressCond00013" title="メールアドレス" style="ime-mode: inactive; width:134px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/></div>
+			        					<div class="inlineBox">会員番号 <input type="text" class="inputText" id="kyaKaiinNo00013" title="メールアドレス" style="ime-mode: inactive; width:100px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/></div>
+								</th>
+							</tr>
+						</table>
+					</div>
+
+					<h4>五十音順検索</h4>
+					<div class="pl10 pb10">
+						<table>
+						<tr>
+							<td>
+								<a id="kashiraA" name="[あいうえおアイウエオ]" onclick="kashiramojiSet(this, '[あいうえおアイウエオ]');" class="btn btn_1c mr2">あ</a>
+							</td>
+							<td>
+								<a id="kashiraK" name="[かきくけこがぎぐげごカキクケコガギグゲゴ]" onclick="kashiramojiSet(this, '[かきくけこがぎぐげごカキクケコガギグゲゴ]');" class="btn btn_1c mr2">か</a>
+							</td>
+							<td>
+								<a id="kashiraS" name="[さしすせそざじずぜぞサシスセソザジズゼゾ]" onclick="kashiramojiSet(this, '[さしすせそざじずぜぞサシスセソザジズゼゾ]');" class="btn btn_1c mr2">さ</a>
+							</td>
+							<td>
+								<a id="kashiraT" name="[たちつてとだぢづでどタチツテトダヂズデド]" onclick="kashiramojiSet(this, '[たちつてとだぢづでどタチツテトダヂズデド]');" class="btn btn_1c mr2">た</a>
+							</td>
+							<td>
+								<a id="kashiraN" name="[なにぬねのナニヌネノ]" onclick="kashiramojiSet(this, '[なにぬねのナニヌネノ]');" class="btn btn_1c mr2">な</a>
+							</td>
+							<td>
+								<a id="kashiraH" name="[はひふへほばびぶべぼぱぴぷぺぽハヒフヘホバビブベボパピプペポ]" onclick="kashiramojiSet(this, '[はひふへほばびぶべぼぱぴぷぺぽハヒフヘホバビブベボパピプペポ]');" class="btn btn_1c mr2">は</a>
+							</td>
+							<td>
+								<a id="kashiraM" name="[まみむめもマミムメモ]" onclick="kashiramojiSet(this, '[まみむめもマミムメモ]');" class="btn btn_1c mr2">ま</a>
+							</td>
+							<td>
+								<a id="kashiraY" name="[やゆよヤユヨ]" onclick="kashiramojiSet(this, '[やゆよヤユヨ]');" class="btn btn_1c mr2">や</a>
+							</td>
+							<td>
+								<a id="kashiraR" name="[らりるれろラリルレロ]" onclick="kashiramojiSet(this, '[らりるれろラリルレロ]');" class="btn btn_1c mr2">ら</a>
+							</td>
+							<td>
+								<a id="kashiraW" name="[わをんワヲン]" onclick="kashiramojiSet(this, '[わをんワヲン]');" class="btn btn_1c mr2">わ</a>
+							</td>
+						</tr>
+						</table>
+					</div>
+					<a onclick="linkSubmit('doSerchByMultiple');" class="btn btn_4c centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+					<input type="submit" id="doSerchByMultiple" style="display:none;"/>
+					<input type="submit" id="doOpenSearch" style="display:none;"/>
+				</div>
+
+
+
+			<!-- Table -->
+			<h3>顧客一覧</h3>
+			<div class="tableBackBottom pl15 pr15 pb5">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage000('00013','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage000('00013','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="tableBack clear">
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="sort" onclick="linkSubmit('doKyaNameSort');">
+							<div  class="maillist_title_cell">
+								<a id="doKyaNameSortLink" title="商品名">
+									<p>顧客名</p>
+								</a>
+								<input type="submit" id="doKyaNameSort" style="display:none;"/>
+								<div id="kyaNameSortAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="kyaNameSortDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<span id="isdoHmma000AddrRefAuthFlg-1">
+						<td class="sort" onclick="linkSubmit('doKyaAddressSort');">
+							<div  class="maillist_title_cell">
+								<a id="doKyaAddressSortLink" title="住所">
+									<p>住所</p>
+								</a>
+								<input type="submit" id="doKyaAddressSort" style="display:none;"/>
+								<div id="kyaAddressSortAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="kyaAddressSortDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						</span>
+						<span id="isdoHmma000MailRefAuthFlg-1">
+						<td class="nowrap"><p>メールアドレス</p></td>
+						</span>
+						<td class="sort" onclick="linkSubmit('doKyaKaiinNoSort');">
+							<div  class="maillist_title_cell">
+								<a id="doKyaKaiinNoSortLink" title="会員番号">
+									<p>会員番号</p>
+								</a>
+								<input type="submit" id="doKyaKaiinNoSort" style="display:none;"/>
+								<div id="kyaKaiinNoSortAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="kyaKaiinNoSortDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<td class="sort" onclick="linkSubmit('doLiveMembersSort');">
+							<div  class="maillist_title_cell">
+								<a id="doLiveMembersSortLink" title="Live Members">
+									<p>Live Members</p>
+								</a>
+								<input type="submit" id="doLiveMembersSort" style="display:none;"/>
+								<div id="liveMembersSortAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="liveMembersSortDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+					</tr>
+					<!-- 繰り返し-->
+					<tbody id="kokyakuItems">
+						<tr id="kokyakurow" class="dummy">
+							<td class="nowrap" width="15"><!-- 顧客名 -->
+							  	<p>
+							  		<a href="#" id="kokyakuLink1" onclick="dummy" style="cursor:hand;">
+
+											<span id="isKojin"><img src="../../../img/hmma/icon/personal.png" class="mr2" /></span>
+											<span id="isNotKojin"><img src="../../../img/hmma/icon/company.png" class="mr2" /></span>
+			    						<span id="isKyaNameEmpty" te:omittag="true">
+			    							[未登録]
+			    						</span>
+			    						<span id="isNotKyaNameEmpty" te:omittag="true">
+			    				  		<span id="kyaNameDsp" te:omittag="true"/>
+			    				  	</span>
+
+							  		</a>
+							  	</p>
+						  </td>
+						  <span id="isdoHmma000AddrRefAuthFlg-2">
+						  <td class="nowrap" width="15">
+						  		<p><a href="#" id="kokyakuLink2" onclick="dummy" style="cursor:hand;"><span id="kyaCutAddressDsp" te:omittag="true"/></a></p>
+							</td>
+						   </span>
+						  <span id="isdoHmma000MailRefAuthFlg-2">
+							<td class="nowrap" width="15">
+							  	<p><a href="#" id="kokyakuLink3" onclick="dummy" style="cursor:hand;"><span id="kyaCutMailAddressDsp" te:escape="false" te:omittag="true"/></a></p>
+						  </td>
+						  </span>
+							<td class="nowrap" width="15">
+							  	<p><a href="#" id="kokyakuLink4" onclick="dummy" style="cursor:hand;"><span id="kyaPublicKaiinNo" te:escape="false" te:omittag="true"/></a></p>
+						  </td>
+						  <td class="nowrap" width="15">
+								<p class="price"><span id="isLiveMembers" te:omittag="true">登録済み</span></p>
+						  </td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+
+			<div class="tableBack pt15 pb15">
+				<table width="100%">
+					<tr>
+						<td width="320">
+							&nbsp;
+						</td>
+						<td class="pagerBottom" align="center">&nbsp;
+							<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage000('00013','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage000('00013','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+						</td>
+						<td class="pagerBottom2" width="320" align="right">
+							表示件数:
+							<div id="pageLimit00013Items"><input type="hidden" id="pageLimit00013Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+
+			<div class="tableBackTop centerAlign pt10 pb10">
+				<a onclick="closeModal();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+			</div>
+
+			<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+	</div>
+
+<!-- save data 00013 -->
+<input type="hidden" id="kokyakuItemsSave" />
+<input type="hidden" id="pageNum00013"/>
+<input type="hidden" id="sortType00013"/>
+<input type="hidden" id="pageLimit00013ItemsSave" />
+<input type="hidden" id="page00013"/>
+<input type="hidden" id="clkPrevFlg00013"/>
+<input type="hidden" id="clkNextFlg00013"/>
+<input type="hidden" id="clkPrevBlockFlg00013"/>
+<input type="hidden" id="clkNextBlockFlg00013"/>
+<input type="hidden" id="clkLastFlg00013"/>
+<input type="hidden" id="lastPageNum00013"/>
+
+<input type="hidden" id="schKashira00013"/>
+
+<script language="Javascript">
+	<!--
+	{
+	initKashiraBtn();
+	}
+	 -->
+</script>
+
+</form>
+<!-- ダミーフォーム -->
+<form id="hmma00013DummyForm"></form>
+</body></html>

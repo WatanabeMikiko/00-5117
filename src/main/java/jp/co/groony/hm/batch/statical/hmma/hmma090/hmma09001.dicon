@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- 顧客カルテのデータを容量制限に登録する -->
+    <component name="hmma09001" class="jp.co.groony.hm.batch.statical.hmma.hmma090.Hmma09001STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="regStorageLimit">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 顧客カルテ画像テーブルDAO -->
+	<component name="KokyakuKarteImagesDao" class="jp.co.groony.hm.dao.KokyakuKarteImagesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 容量制限の対象ファイルDAO -->
+	<component name="StorageLimitFilesDao" class="jp.co.groony.hm.dao.StorageLimitFilesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 容量制限の対象ファイルDAO -->
+	<component name="StorageLimitFilesDelTableDao" class="jp.co.groony.hm.dao.StorageLimitFilesDelTableDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+    <!-- 容量制限ロジック -->
+    <component name="StorageLimitLogic" class="jp.co.groony.hm.logic.StorageLimitLogic"/>
+
+    <!-- 容量制限ロジック -->
+    <component name="HmProp" class="jp.co.groony.hm.util.HmProp"/>
+
+
+</components>

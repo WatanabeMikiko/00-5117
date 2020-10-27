@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+
+	<title>Live Members | ご予約</title>
+
+<script type="text/javascript">
+<!--
+var svcArray = new Array();
+var SVCLST_NAME = "svcLst";
+var SVC_NAME    = "svc0000000000";
+var SVC_ADD = 0;
+
+function getSvcTimeValue(aItem) {
+	var firstItem =  aItem.children[aItem.children.length-2];
+	return parseInt(firstItem.innerHTML);
+}
+function getSvcPriceValue(aItem) {
+	var firstItem =  aItem.children[aItem.children.length-2];
+	return parseInt(firstItem.innerHTML);
+}
+
+function getSvcInputItem(aItem) {
+	var inpItem =  aItem.children[aItem.children.length-1];
+	return inpItem;
+}
+
+// function calcSvcTotalTime() {
+// 	var svcList = document.getElementById(SVCLST_NAME);
+// 	var svcAList = svcList.getElementsByTagName('a');
+// 	var timeValue = SVC_ADD;
+// 	var revTime = parseInt(document.getElementById("rsvTime").value);
+// 	for(var i=0; i < svcAList.length; i++) {
+// 		var aItem = svcAList.item(i);
+// 		var inpItem = getSvcInputItem(aItem);
+// 		if( inpItem.checked == true ) {
+// 			timeValue += getSvcTimeValue(aItem);
+// 		}
+// 	}
+// 	timeValue += revTime;
+
+// 	document.getElementById("hh").innerHTML = Math.floor(timeValue / 60);
+// 	document.getElementById("mm").innerHTML = timeValue % 60;
+// }
+
+function calcSvcTotalPrice() {
+	var svcList = document.getElementById(SVCLST_NAME);
+	var svcAList = svcList.getElementsByTagName('a');
+	var priceValue = SVC_ADD;
+	var revPrice = parseInt(document.getElementById("rsvPrice").value);
+	for(var i=0; i < svcAList.length; i++) {
+		var aItem = svcAList.item(i);
+		var inpItem = getSvcInputItem(aItem);
+		if( inpItem.checked == true ) {
+			priceValue += getSvcPriceValue(aItem);
+		}
+	}
+	priceValue += revPrice;
+	document.getElementById("totalGoodsPrice").innerHTML = priceValue;
+}
+
+
+function checkSvcSearch(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+
+	if( inpItem.checked == false ) {
+		aItem.className = "active";
+		inpItem.checked = true;
+	} else {
+		aItem.className = "off";
+		inpItem.checked = false;
+	}
+}
+
+function resetSvcCheck(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+
+	aItem.className = "off";
+	inpItem.checked = false;
+}
+
+function checkSvcCtm(name) {
+	checkSvcSearch(name);
+	//calcSvcTotalTime();
+	calcSvcTotalPrice();
+}
+
+function initSvcStyle(svcAList) {
+	for(var i=0; i < svcAList.length; i++) {
+		var aItem = svcAList.item(i);
+		var inpItem = getSvcInputItem(aItem);
+		if( inpItem.checked == true ) {
+			aItem.className = "active";
+		}
+	}
+}
+//-->
+</script>
+
+<script type="text/javascript">
+<!--
+function loadInitFunc() {
+	var svcList = document.getElementById(SVCLST_NAME);
+	var svcAList = svcList.getElementsByTagName('a');
+	var len = svcAList.length;
+	if(0 == len)
+		return;
+
+	for(var i=0; i < len; i++) {
+		svcArray[i] = svcAList.item(i).name;
+	}
+
+	initSvcStyle(svcAList);
+	//calcSvcTotalTime();
+	calcSvcTotalPrice();
+}
+
+
+//-->
+</script>
+
+
+
+</head>
+<body>
+<!--
+<div style="border:3px solid #D73232;"><div style="color:#fff;background:#D73232;padding:5px;"><b>システムメンテナンスのお知らせ</b></div><div style="padding:20px;">2013年8月13日にシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。お客様にはご不便をお掛けしますが、予めご了承ください。<br /><br />メンテナンス日時：<b>2013年8月13日（火）03:00～07:00</b><br />※本サービスのご利用停止については、上記時間帯の中で最大10分間となります。</div></div>
+-->
+<form id="hmml01007Form"  onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+<input type="hidden" id="rsvTime" />
+<input type="hidden" id="rsvPrice"/>
+
+	<div id="contentsContainer" class="clearfix">
+
+		<div id="allMessagesDisp" class="error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+		<h2 class="step clearfix">ご予約</h2>
+		<div id="baseContentsContainer">
+			<ul id="stepContainer">
+				<li class="on">1</li>
+				<li>2</li>
+				<li>3</li>
+				<li>4</li>
+				<li class="mr0">5</li>
+			</ul>
+		<span id="isNotCustomizeCompany-3" te:omittag="true">
+				<img src="../../../img/hmml/white/pic_topabout.png" style="margin-bottom:36px;" />
+		</span>
+		<span id="isCustomizeCompany-3" te:omittag="true">
+				<img src="../../../img/hmml/white/pic_topabout_customize.png" style="margin-bottom:36px;" />
+		</span>
+			<div id="contentsContainer">
+				<h4 class="title">希望オプションがございましたら選択してください。</h4>
+
+				<table class="chooseService">
+					<tbody>
+						<tr>
+							<td colspan="2">
+								<div id="svcLst">
+									<span id="optGoodsGroupDtoItems-15" te:omittag="true">
+										<h5 class="price"><span id="goodsGroupName-15" te:omittag="true"/></h5>
+										<ul>
+											<input type="hidden" id="optGoodsGroupDtoIndex-15"/>
+											<input type="hidden" id="rsvGoodsGroup-15"/>
+											<span id="rsvGoodsDtoItems-15" te:omittag="true">
+												<input type="hidden" id="rsvGoodsDtoIndex-15"/>
+												<input type="hidden" id="goodsId-15"/>
+												<li>
+													<span id="isCustomizeOMG-33" te:omittag="true">
+														<a onClick="checkSvcCtm(this.name)" id="anchorId" name="dummy">
+															<p><span id="goodsName" te:omittag="true"/></p>
+															<p><span id="goodsPrice" te:omittag="true"/>円</p>
+															<p class="ExplanatoryText"><span id="gdsSdGoodsText" te:omittag="true" te:escape="false"/></p>
+															<input id="goodsCheck" type="checkbox"  class="displaynone" />
+				 										</a>
+			 										</span>
+												</li>
+											</span>
+										</ul>
+									</span>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<td colspan="2">
+								<p><span id=""></span><span class="unit"></span><span id="totalGoodsPrice">0</span><span class="unit"> 円</span></p>
+								<p>料金合計</p>
+								<input type="hidden" id="hh" /><input type="hidden" id="mm" />
+							</td>
+						</tr>
+					</tfoot>
+				</table>
+				<br/><br/>
+
+				<table align="center">
+					<tr>
+						<td>
+							<span class="clearfix">
+								<input type="submit" id="doHmml01000"  style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01000');">戻る</a>
+							</span>
+						</td>
+						<td>
+							<span>
+								<input type="submit" id="doHmml01001"  style="display:none;"/><a class="btnWSL btnNext"  onclick="linkSubmit('doHmml01001');">次へ</a>
+							</span>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+	</div>
+
+</form>
+
+</body>
+</html>

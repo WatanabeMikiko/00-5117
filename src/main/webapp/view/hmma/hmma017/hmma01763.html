@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客データのエクスポート</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma017/hmma017.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<!--<script type="text/javascript" src="../../../js/prototype/prototype.js"></script>
+<script type="text/javascript" src="../../../js/bramus/jsProgressBarHandler.js"></script>-->
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01763Form" enctype="multipart/form-data">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+});
+//-->
+</script>
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	<h2>顧客データのエクスポート</h2>
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+
+	<input type="hidden" id="outsideRezeptLinkFlg" />
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+		<div class="tableBackBottom pl15 pr15 pt5">
+			<p class="mb5">
+				出力データ、データタイプ、出力項目を選択して「エクスポート」ボタンをクリックしてください。
+			</p>
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:140px;">
+						出力データ<span class="hissu">(※)</span>
+					</th>
+					<td style="width:auto;">
+						<input type="checkbox" id="kojinFlg"/>個人データ<br/>
+						<input type="checkbox" id="kigyouFlg"/>企業データ
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						データタイプ<span class="hissu">(※)</span>
+					</th>
+					<td style="width:auto;">
+						<input type="checkbox" id="dispFlg"/>表示型<br/>
+						<input type="checkbox" id="codeFlg"/>コード型<br/>
+						※対象になる項目：性別・血液型・都道府県・年代・職業・業種・メールアドレス区分<br/><br/>
+						<input type="checkbox" id="ketugouFlg"/>結合型<br/>
+						<input type="checkbox" id="bunkatuFlg"/>分割型<br/>
+						※対象になる項目：住所
+						<br />※「結合型」は、３分割で入力したデータを結合して住所を出力します。「分割型」はそのまま３分割で出力します。
+						<!--
+						&nbsp;<a href="../../help/page_017_customerManagement/hmma01763help.html#bunkatu" target="_blank">詳細</a>
+						-->
+					</td>
+				</tr>
+			</table>
+			<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。<br/>
+				※チェックボックスのない項目は全て出力されます。<br/>
+				※ユーザ権限によっては出力されない場合があります。<br/></p>
+		</div>
+
+		<div class="tableBack pr15 pl15 pt10">
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:140px;">
+						出力項目
+					</th>
+					<td colspan="3" style="width:400px;">
+						顧客コード<br/>
+						顧客区分<br/>
+						当社担当コード<br/>
+						姓<br/>
+						名<br/>
+						フリガナ<br/>
+						性別コード<br/>
+						血液型コード<br/>
+						郵便番号<br/>
+						都道府県<br/>
+						住所１<br/>
+						住所２<br/>
+						住所３<br/>
+						年代コード<br/>
+						生年月日・設立日<br/>
+						電話番号<br/>
+						携帯番号<br/>
+						FAX番号<br/>
+						ホームページ<br/>
+						メールアドレス<br/>
+						メールアドレス区分コード<br/>
+						会員番号<br/>
+						<span id="isCustomizePatientRegistrationCard-1" te:omittag="true">診察券番号<br/></span>
+						職業コード<br/>
+						勤務先名<br/>
+						部署<br/>
+						役職<br/>
+						勤務先郵便番号<br/>
+						勤務先都道府県<br/>
+						勤務先電話番号<br/>
+						カルテ<br/>
+						ポイント残高<br/>
+						最終来店日<br/>
+						ログインパスワード<br/>
+
+						<!-- 他社レセコン連携 -->
+						<span id="isoutsideRezeptLinkFlg" te:omittag="true">
+							施術開始日<br/>
+							保険者情報の有無<br/>
+							保険者番号<br/>
+							保険者種別<br/>
+							保険者名<br/>
+							記号<br/>
+							番号<br/>
+							資格取得日<br/>
+							期限<br/>
+							事業所名<br/>
+							事業所住所<br/>
+							続柄<br/>
+							負担割合<br/>
+							被保険者・世帯主 名前（姓）<br/>
+							被保険者・世帯主 名前（名）<br/>
+							被保険者・世帯主 フリガナ<br/>
+							被保険者・世帯主 性別<br/>
+							被保険者・世帯主 郵便番号<br/>
+							被保険者・世帯主 都道府県<br/>
+							被保険者・世帯主 住所１<br/>
+							被保険者・世帯主 住所２<br/>
+							被保険者・世帯主 住所３<br/>
+							被保険者・世帯主 電話番号<br/>
+							医療助成の有無<br/>
+						</span>
+
+						<br/>
+
+						<input type="checkbox" id="seimeiFlg"/>氏名[個人]<br/>
+						<!--
+						<input type="checkbox" id="keisyouFlg"/>敬称<br/>
+						<input type="checkbox" id="telFlg"/>電話番号<br/>
+						<input type="checkbox" id="mTelFlg"/>携帯番号[個人]<br/>
+						<input type="checkbox" id="faxFlg"/>FAX番号<br/>
+						<input type="checkbox" id="karteFlg"/>カルテ<br/>
+						<input type="checkbox" id="lastPurchaseDateFlg"/>最新来店日<br/>
+						<input type="checkbox" id="KaiinNoFlg"/>会員番号<br/>
+						-->
+						<input type="checkbox" id="kojinSyousaiFlg"/>個人詳細（性別・血液型・年代・職業・都道府県コード・住所・メールアドレス区分）[個人]<br/>
+						<!--
+						<input type="checkbox" id="kinmuSakiMeiFlg"/>勤務先名[個人]<br/>
+						-->
+						<input type="checkbox" id="kinmuSakiKihonFlg"/>勤務先基本情報（住所・電話・FAX）[個人]<br/>
+						<input type="checkbox" id="kinmuSakiSyousaiFlg"/>勤務先詳細（部署・役職）[個人]<br/>
+						<input type="checkbox" id="renmeiFlg"/>連名[個人]<br/>
+						<input type="checkbox" id="kigyouSyousaiFlg"/>企業詳細(業種・資本金・従業員数・年商)[企業]<br/>
+						<input type="checkbox" id="tanNameFlg"/>担当者・決裁者・代表者氏名[企業]<br/>
+						<input type="checkbox" id="tanRenrakuFlg"/>担当者・決裁者・代表者連絡先（電話・携帯・メール）[企業]<br/>
+						<input type="checkbox" id="tanSyousaiFlg"/>担当者・決裁者・代表者詳細（年齢・性別・部署・部課・役職・備考）[企業]
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+
+					</th>
+					<td colspan="3" style="width:1060px;">
+						<a name="htmlImg"/>
+						<a name="expResult"/>
+						<a id="doExportLink" onclick="linkSubmit('doExport');" class="btn btn_6c">エクスポート</a>
+						<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();"/>
+						<input type="hidden" id="OffsetTop"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBack pr15 pl15 pt10 pb10">
+
+	    	<div id="exportMsg" style="display:none;">
+	    		<span class="bold">≫ </span>エクスポート中です。しばらくお待ちください。
+	    	</div>
+
+			<table width="100%" class="normalTable">
+				<tr>
+					<th colspan="4" style="width:120px;">
+						<div class="c_title">エクスポート結果</div>
+					</th>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポートファイル
+						<!--
+						<br />
+						<a href="./kokyaku_export_file.pdf" target="_blank"><img src="../../../img/hmma/icon/help_w.png" />ファイル仕様書</a>
+						-->
+					</th>
+					<td colspan="3" style="width:auto;">
+						<a id="doDownloadLink" onclick="linkSubmit('doDownload');" class="btn btn_6c" disabled="dummy">ダウンロード</a>
+						<input type="submit" id="doDownload" value="ダウンロード" class="btn" style="display:none;"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポート日時<br/>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportDatetime" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						ステータス／進捗
+					</th>
+					<td style="width:auto;">
+						<input type="text" id="exportStatusName" class="tsb" readonly="true" style="background:#EEEEEE;"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+						<br/>
+						<span id="isexpProgressDspFlg" te:omittag="true">
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--<span class="progressBar" id="exportProgressBar">0%</span>--><div id="progressBar"></div>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						処理結果
+					</th>
+					<td colspan="3" style="width:auto;">
+						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
+					</td>
+				</tr>
+    		<tr>
+    			<td colspan="2" align="center" class="tableBack padding1015">
+    				<a onclick="linkSubmit('doHmma01708');" class="btn btn_7c centerAuto">戻る</a>
+
+    			</td>
+    		</tr>
+
+			</table>
+		</div>
+
+
+
+
+<script language="javascript" type="text/javascript">
+	if (document.getElementById("OffsetTop").value == "true") {
+   	//location.href = "#htmlImg";
+	}
+</script>
+	<input type="hidden" id="salesImportAuth" />
+
+
+</form>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01763.js"></script>
+</body>
+</html>

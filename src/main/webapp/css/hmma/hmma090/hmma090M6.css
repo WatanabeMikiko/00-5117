@@ -1,0 +1,33 @@
+@charset "UTF-8";
+
+label.file_design input							{display:none;}
+
+.commentBox .accordion table tr th 				{width:180px;}
+.commentBox .accordion table tr th,
+.commentBox .accordion table tr td				{padding:10px;}
+
+.reflectionacc	.accordionbox					{display:none; padding:10px;}
+
+
+input[disabled]									{cursor:default;}
+
+.non_admin label								{cursor:default;}
+
+
+
+.commentBox .icon-description					{padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid #9cc97e;}
+.commentBox .icon-description ul li				{margin-right:20px; float:left;}
+.commentBox .icon-description ul li img			{margin-bottom:1px;}
+
+.commentBox .notes table tr td					{border:none; padding:7px 0 0 0; vertical-align:top;}
+.commentBox .notes table tr:first-child td		{padding-top:0;}
+.commentBox .notes table tr td:first-child		{padding-right:5px;}
+.commentBox .notes table tr td img				{margin-bottom:1px;}
+
+
+
+
+
+
+
+

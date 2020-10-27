@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ToDoリスト通知ウィンドウ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma029/hmma02901.js?a=20181228"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body id="blankWindow">
+<form id="hmma02901Form" onSubmit="return doubleSubmitChk();">
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table summary="">
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td><span id="messages" class="stames"></span></td>
+</tr>
+</table>
+<hr/>
+</div>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeTodoModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div>
+		<div class="tableBackBottom">
+			<table width="300">
+				<tr height="40" bgcolor="#cccccc">
+					<td>&nbsp;</td>
+					<span id="isTodoListItemsZero" te:omittag="true">
+					<td colspan="3">承認（又は確認）依頼の通知はありません</td>
+					</span>
+					<span id="isNotTodoListItemsZero" te:omittag="true">
+					<td colspan="3">承認（又は確認）依頼の通知が来ています</td>
+					</span>
+					<td>&nbsp;</td>
+				</tr>
+				<tbody id="todoListItems">
+					<tr height="40" style="border-top:solid 1px #CCCC99;">
+						<td>&nbsp;</td>
+						<td><span id="regDate" te:omittag="true" /></td>
+						<td>&nbsp;</td>
+						<td><span id="message" te:omittag="true" te:escape="false" /></td>
+						<td>&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="closeTodoModal();" class="btn btn_4c centerAuto mb15">ＯＫ</a>
+		</div>
+	</div>
+
+</form>
+</body></html>

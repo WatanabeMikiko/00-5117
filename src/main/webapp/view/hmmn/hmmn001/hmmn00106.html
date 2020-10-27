@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>サービスの追加・変更</title>
+</head>
+<body>
+<form id="hmma00106Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">アカウント数</td>
+		<td width="85%" class="tsel">
+			<span id="coAppAccuntKubun-hoge">
+				<input type="radio" name="coAppAccuntKubun" value="1" />&nbsp;<select id="coAppAccuntCdItems"><option value="0"></option></select><br/>
+				<input type="radio" name="coAppAccuntKubun" value="2" />&nbsp;１０人以上&nbsp;<input type="text" class="ipt" id="coAppAccuntInput" title="アカウント数" size="10" maxlength="3" />&nbsp;人<br/>
+				<span id="coAppAccuntInputMessage" class="valimes"></span>
+			</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">サービス</td>
+		<td width="85%" class="tsel">
+			<span id="coApp" te:col="2">
+				<input type="checkbox" name="coApp" value="0" checked="checked"/>dummy
+			</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メルマガ購入数</td>
+		<td width="85%" class="tsel">
+			<input type="text" class="ipt" id="coMgKounyuCnt" title="メルマガ購入数" size="10" maxlength="10" />
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールBOXサイズ</td>
+		<td width="85%" class="tsel">
+			<select id="coMailBoxSize">
+				<option value="0"></option>
+			</select>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td><input type="submit" class="btn" id="doOnceInsert" value="insbtnLabel"/>&nbsp;<input type="submit" class="btn" id="doFarst" value="編集前に戻す"/></td>
+	<td align="right">
+		<span id="isNotUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00101" value="新規利用者登録画面に戻る"/></span>
+		<span id="isUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00102" value="利用者編集画面に戻る"/></span></td>
+</tr>
+</table>
+</form>
+</body></html>

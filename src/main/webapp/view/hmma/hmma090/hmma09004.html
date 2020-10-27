@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>会員ランクマスタ</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09004.css?var=1" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09004.js?var=2"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+<script>
+<!--
+
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+-->
+</script>
+
+
+
+</head>
+<body>
+<form id="hmma09004Form" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+					<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+
+				<span id="isNewReservationFormFlg" te:omittag="true">
+				<span id="isnewReservationFormBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M4');" shape="rect">&nbsp;</a>会員ランクマスタ</h2>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+
+		<p>ゴールド会員やプラチナ会員など、お客様にランクを設定できる機能です。この画面では、ランクの作成を行います。</p>
+		<p>
+		お客様にランクを紐付けるには、「顧客管理 顧客画面」を開いて、この画面で登録した「会員ランク」を選択してください。<br/>
+		<span class="fRed">※お客様に会員ランクを紐付けると、お客様のLiveMembers会員画面に会員ランクが表示されます。</span>
+		</p>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop">ランク</th>
+					<td>
+						大きい数字ほど、高ランクになります。<span class="fRed">※同順位のランクは登録できません</span>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">有効期間</th>
+					<td>
+						有効期間有にすると「顧客管理 顧客画面」で、この会員ランクを選択したときに有効期間の入力項目が表示されます。<br/>
+						有効期間を設定することで、期間を過ぎたお客様は夜間処理により自動でランクダウンされます。<br/>
+						<br/>
+						<span class="fRed">
+							※ランクダウンした場合の有効期間は、現ランクの期間から日数を取得し、ランクダウン当日から、この日数までを新しい期間とします。<br/>
+							&nbsp;ランクダウンで、現ランクより低ランクが無い場合はお客様と会員ランクの紐付けは無くなります。<br/>
+							<br/>
+							※既に登録されている有効期間無しの会員ランクの有効期間を[有]に変更した場合、紐付くお客様の有効期間は無期限(未入力)になります。<br/>
+							&nbsp;必要に応じて、各お客様の有効期間を「顧客管理 顧客画面」で登録してください。
+						</span>
+					</td>
+				</tr> <tr>
+					<th class="f12 vTop">期限切れ間近のお知らせ</th>
+					<td>
+						有効期間有の場合のみ有効<br/>
+						入力した日数により、お客様のLiveMembers会員画面に期限切れ間近のお知らせを表示します。未入力の場合、お知らせは表示されません。
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">LiveMembersからの予約を許可</th>
+					<td>OFFになっている場合、このランクを紐付けたお客様はLiveMembersからの予約が出来ません。</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<span id="rank_insert">
+<!--
+<div class="reflectionacc">
+-->
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />会員ランクの新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>会員ランク名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="memberRankNameIns" title="会員ランク名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="memberRankNameInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>ランク</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="memberRankNumberIns" title="ランク" style="ime-mode: active; width:30px;" onkeypress="enterCancel(event||window.event,'');"/>
+						&nbsp;（数字で入力してください）
+						<span id="memberRankNumberInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10" rowspan="2">
+						<p>ランクに有効期間を設定</p>
+					</th>
+					<td>
+						<label><input type="checkbox" id="memberRankLimitFlgIns"/>&nbsp;有効期間有</label>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<span id="memberRankNoticeDayIns_title" name="memberRankNoticeDayIns_title" class="dummy">
+
+						期限切れ間近のお知らせ：
+						<input type="text" class="inputText" id="memberRankNoticeDayIns" title="期限切れ間近のお知らせ日数" style="ime-mode: active; width:30px;" onkeypress="enterCancel(event||window.event,'');"/>
+						日前&nbsp;（数字で入力してください）
+						</span>
+						<span id="memberRankNoticeDayInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>LiveMembersからの予約を許可</p>
+					</th>
+					<td>
+						<labnel><input type="checkbox" id="memberRankReservationFlgIns"/>&nbsp;許可</labnel>
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく会員ランクを追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+</table>
+<!--
+</div>
+-->
+</span>
+
+<table width="100%">
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/employGroup.png" />会員ランク一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div id="edit_div">
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap">
+							<p>会員ランク名</p>
+						</td>
+						<td width="8%" class="nowrap">
+							<p>ランク　</p>
+						</td>
+						<td width="8%" class="nowrap">
+							<p>有効期限有　</p>
+						</td>
+						<td width="8%" class="nowrap">
+							<p>期限切れ間近のお知らせ　</p>
+						</td>
+						<td width="8%" class="nowrap">
+							<p>LiveMembersからの予約を許可　</p>
+						</td>
+
+						<span id="islMServiceFuncEdit-1" te:omittag="true">
+						<td width="8%" class="end nowrap">
+							<p>	削除</p>
+						</td>
+						</span>
+					</tr>
+
+					<span id="memberRankDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+					  	<td>
+				  			<input type="hidden" id="memberRankDtoIndex-90"/><!-- ボタン押したときにIndexが設定される -->
+				  			<input type="hidden" id="memberRankCd-90"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="memberRankName" title="会員ランク名" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="memberRankNameMessage" class="valimes"/>
+					  	</td>
+					  	<td style="text-align: center;">
+					  		<input type="text" class="inputText" id="memberRankNumber" title="ランク" onkeypress="enterCancel(event||window.event);" style="ime-mode: active; width:30px;"/><br/>
+					  		<span id="memberRankNumberMessage" class="valimes"/>
+					  	</td>
+					  	<td style="text-align: center;">
+							<input type="checkbox" id="memberRankLimitFlg"/><br/>
+					  	</td>
+					  	<td style="text-align: center;">
+							<input type="text" class="inputText" id="memberRankNoticeDay" title="期限切れ間近のお知らせ" style="ime-mode: active; width:30px;" onkeypress="enterCancel(event||window.event,'');"/>
+							<span id="memberRankNoticeDay_title" name="memberRankNoticeDay_title" class="dummy">日前</span>
+							<span id="memberRankNoticeDayMessage" class="valimes"/>
+					  	</td>
+					  	<td style="text-align: center;">
+							<input type="checkbox" id="memberRankReservationFlg"/><br/>
+					  	</td>
+
+						<span id="islMServiceFuncEdit-2" te:omittag="true">
+					  	<td width="60">
+					  		<a id="memberRankDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" style="display:none"/>
+						</td>
+						</span>
+
+					</tr>
+					</span>
+				</table>
+			</div>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a id="doUpdateLink" class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a>
+	<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a class="backSamePage" onclick="linkSubmit('doHmma090M4');">戻る</a>
+ <input type="submit" id="doHmma090M4" style="display:none;"/>
+</div>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="newReservationFormFlg"/>
+
+</form>
+</body></html>

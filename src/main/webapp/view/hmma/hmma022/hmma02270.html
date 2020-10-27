@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規・リピート率分析表</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+<!-- <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script> -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/monthly-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+<script type="text/javascript" >
+<!--
+window.onload = function() {
+	var mySt = new superTable("jissekiTable", {
+		fixedCols : 1,
+		headerRows : 2,
+		onStart : function () {
+			//高さ設定
+			var height;
+			//画面の高さ取得
+			if(window.innerHeight){
+				height = window.innerHeight;
+			}else if(document.documentElement && document.documentElement.clientHeight){
+				height = document.documentElement.clientHeight;
+			}else if(document.body && document.body.clientHeight){
+				height = document.body.clientHeight;
+			}
+
+			//ヘッダーと表以外の高さを引く（表はデフォルトで高さ0となっているためmainContainerの高さを引けばよい）
+			height -= (document.getElementById("mainContainer").offsetHeight - document.getElementById("jissekiContainer").offsetHeight);
+
+			//500ピクセルを下回る場合、500ピクセルか表の高さ+20の小さい方を指定する
+			if(height < 500){
+				if(document.getElementById("jissekiTable").offsetHeight < 480){
+					height = document.getElementById("jissekiTable").offsetHeight + 20;
+				}else{
+					height = 500;
+				}
+			}
+
+			//containerの高さをピクセル指定で設定する
+			document.getElementById("jissekiContainer").style.height = height + "px";
+
+			//containerの幅をピクセル指定で設定する（mainContainerの幅を設定）
+			document.getElementById("jissekiContainer").style.width = document.getElementById("mainContainer").offsetWidth + "px";
+
+		}
+	});
+}
+-->
+</script>
+</head>
+<body>
+<form id="hmma02270Form" onSubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+	<input type="hidden" id="monthlySelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+	<input type="hidden" id="listSelected"/>
+<!-- save list -->
+	<input type="hidden" id="yearItemsSave"/>
+	<input type="hidden" id="monthItemsSave"/>
+	<input type="hidden" id="thItemsSave"/>
+
+<input type="hidden" id="calendarDispIndex"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a><input type="submit" id="doHmma02200" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+	<div class="tableBackBottom pt5 pl15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02270Form');"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="monthCalendarLeft">
+						<div><a onclick="prevYear();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png"/></a></div>
+					</td>
+					<td id="monthCalendarCenter" class="monthCalendarCenter">
+						<span id="yearItems" te:omittag="true">
+							<div style="display:none;">
+								<p id="calendarTitle" class="title"><span id="label" te:omittag="true"/><span class="mTani">年</span></p>
+								<ul>
+									<li id="calendarJanLi" class="dummy"><a id="calendarJanA" onclick="dummy"><p>1<span class="mTani">月</span></p></a></li>
+									<li id="calendarFebLi" class="dummy"><a id="calendarFebA" onclick="dummy"><p>2<span class="mTani">月</span></p></a></li>
+									<li id="calendarMarLi" class="dummy"><a id="calendarMarA" onclick="dummy"><p>3<span class="mTani">月</span></p></a></li>
+									<li id="calendarAprLi" class="dummy"><a id="calendarAprA" onclick="dummy"><p>4<span class="mTani">月</span></p></a></li>
+									<li id="calendarMayLi" class="dummy"><a id="calendarMayA" onclick="dummy"><p>5<span class="mTani">月</span></p></a></li>
+									<li id="calendarJunLi" class="dummy"><a id="calendarJunA" onclick="dummy"><p>6<span class="mTani">月</span></p></a></li>
+									<li id="calendarJulLi" class="dummy"><a id="calendarJulA" onclick="dummy"><p>7<span class="mTani">月</span></p></a></li>
+									<li id="calendarAugLi" class="dummy"><a id="calendarAugA" onclick="dummy"><p>8<span class="mTani">月</span></p></a></li>
+									<li id="calendarSepLi" class="dummy"><a id="calendarSepA" onclick="dummy"><p>9<span class="mTani">月</span></p></a></li>
+									<li id="calendarOctLi" class="dummy"><a id="calendarOctA" onclick="dummy"><p>10<span class="mTani">月</span></p></a></li>
+									<li id="calendarNovLi" class="dummy"><a id="calendarNovA" onclick="dummy"><p>11<span class="mTani">月</span></p></a></li>
+									<li id="calendarDecLi" class="dummy"><a id="calendarDecA" onclick="dummy"><p>12<span class="mTani">月</span></p></a></li>
+								</ul>
+							</div>
+						</span>
+					</td>
+					<td class="monthCalendarRight">
+						<a onclick="nextYear();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png"/></a>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb5"/>
+
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft"><span class="h3TextRightBorder">リピート率分析</span><span id="year-2" te:omittag="true"/>/<span id="month-2" te:omittag="true"/></div>
+		<!-- <div class="fright mr15">
+			<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+		</div> -->
+	</h3>
+	<div class="tableBack clear" id="jissekiContainer" >
+		<table width="100%" class="maillist" >
+			<tr class="maillist_title">
+				<td class="nowrap" colspan="1" rowspan="3" >
+					<p align="center" style="margin-right:10px">施術者</p>
+				</td>
+				<td class="nowrap" colspan="1" rowspan="3" >
+					<p align="center" style="margin-right:10px">新規<br />リピーター</p>
+				</td>
+				<td class="nowrap bold" colspan="12" rowspan="1">
+					<p align="center" style="margin-right:10px">リピート</p>
+				</td>
+			</tr>
+			<tr class="maillist_title">
+				<td class="nowrap" colspan="2" rowspan="1">
+					<p align="center" style="margin-right:10px">７日</p>
+				</td>
+				<td class="nowrap" colspan="2" rowspan="1">
+					<p align="center" style="margin-right:10px">１４日</p>
+				</td>
+				<td class="nowrap" colspan="2" rowspan="1">
+					<p align="center" style="margin-right:10px">２１日</p>
+				</td>
+				<td class="nowrap" colspan="2" rowspan="1">
+					<p align="center" style="margin-right:10px">３０日</p>
+				</td>
+				<td class="nowrap" colspan="2" rowspan="1">
+					<p align="center" style="margin-right:10px">６０日</p>
+				</td>
+				<td class="nowrap" colspan="2" rowspan="1">
+					<p align="center" style="margin-right:10px">１８０日</p>
+				</td>
+			</tr>
+			<tr class="maillist_title">
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">数</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">数</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">数</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">数</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">数</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">数</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">率</p>
+				</td>
+			</tr>
+
+			<!-- 繰り返し -->
+			<span id="customerVisitAnalyzeItems" te:omittag="true">
+				<!-- 新規 -->
+				<tr id="firstVisitAnalyzeItems" class="dummy">
+					<th rowspan="2" class="rightBorder">
+						<p class="nowrap" align="left"><span id="tantouName" te:omittag="true"/></p>
+					</th>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitCountMounth" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount7days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate7days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount14days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate14days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount21days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate21days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount30days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate30days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount60days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate60days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount180days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate180days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+				</tr>
+				<!-- リピーター -->
+				<tr id="repeatVisitAnalyzeItems" class="dummy">
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitCountMounth" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount7days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate7days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount14days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate14days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount21days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate21days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount30days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate30days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount60days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate60days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<td>
+						<p class="nowrap" align="right"><span id="visitCount180days" te:omittag="true"/><span class="mTani">名</span></p>
+					</td>
+					<td class="rightBorder">
+						<p class="nowrap" align="right"><span id="visitRate180days" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+				</tr>
+			</span>
+		</table>
+	</div>
+</span>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum02270"/>
+<input type="hidden" id="pageLimit02270ItemsSave" />
+
+<input type="hidden" id="page02270"/>
+<input type="hidden" id="clkPrevFlg02270"/>
+<input type="hidden" id="clkNextFlg02270"/>
+<input type="hidden" id="clkLastFlg02270"/>
+<input type="hidden" id="lastPageNum02270"/>
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+<input type="hidden" id="tmpFolder" />
+<input type="hidden" id="ecSiteAble" />
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

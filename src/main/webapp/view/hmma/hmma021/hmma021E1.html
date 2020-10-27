@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－クレジットカード消込</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021E1.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/datepicker-single.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+-->
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma021E1Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tbody>
+				<tr>
+					<td colspan="1" class="stay" rowspan="1">
+						<a onclick="linkSubmit('doHmma021E1');" shape="rect">クレジットカード消込</a>
+						<input type="submit" id="doHmma021E1" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a>
+						<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" />
+					</td>
+					<td colspan="1" class="off" rowspan="1">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma02100');" class="subMenuLink" shape="rect"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" name="includeChildBody:hmma021C1Form:doHmma02100" style="display:none;" />
+	</div><!-- subMenuRight -->
+</div>
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<span id="isDspNameFlg" te:omittag="true" >
+<h2>
+<!-- 	<div class="h2border">&nbsp;</div> -->
+		<span id="kokyakuName" te:omittag="true" ></span>様のクレジットカード履歴
+</h2>
+	</span>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<span id="isTenpo">
+		<div class="tableBackBottom">
+			<table width="100%"><!-- 検索条件 -->
+				<tr>
+					<td>
+						<h3 class="noBorder">
+							<img src="../../../img/hmma/icon/search.png" />検索
+						</h3>
+					</td>
+				</tr>
+			</table>
+
+			<div class="pl10">
+				<table width="100%">
+					<tr>
+						<th colspan="1" class="pb5 pr15" rowspan="1">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />カード利用日</p>
+						</th>
+						<td class="pb5">
+							<input type="text" id="paymentDateSta" class="inputText"/>
+							～
+							<input type="text" id="paymentDateEnd" class="inputText"/>
+						</td>
+						<th class="pb5 nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />カード名</p>
+						</th>
+						<td class="pb5">
+							<div class="inlineBox">
+								<select id="cardCorpName"/>
+							</div>
+						</td>
+						<th class="pb5 nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />消込処理</p>
+						</th>
+						<td class="pb5">
+							<div class="inlineBox">
+								<select id="reconSearchFlg"/>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />利用店舗</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="schOfficeCd" />
+							</div>
+						</td>
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />売上区分</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="schSalesDivision">
+								</select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<div class="inlineBox">
+								<p>
+									<img src="../../../img/hmma/icon/circle.gif" class="mr2" />顧客名
+								</p>
+							</div>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="kyaNameCond" title="顧客名" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event, 'doSerchByMultiple');"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div>
+				<table width="100%">
+					<tr  width="100%">
+						<td align="center" colspan="1" class="tableBackBottom centerAlign pb15 pt10" rowspan="1">
+							<a class="btn btn_3c centerAuto" onclick="linkSubmit('doSerch');" >
+							<img src="../../../img/hmma/icon/search.png" />検索
+							</a>
+							<input type="submit" id="doSerch" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<h3 class="mb0 clearfix" style="border-bottom:1px solid #9e9e9d;">
+				<div class="fleft">
+					<p>顧客一覧</p>
+				</div>
+				<div class="fright f12 light mr15">
+					<img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/>
+				</div>
+				<div class="fright f12 light mr2">
+					<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+				</div>
+			</h3>
+
+			<div class="tableBackTop">
+				<div align="left" class="table tableMargin salesTable pt15 mt0">
+					<table align="center">
+						<thead class="header1 totalHeader">
+							<tr>
+								<td width="100px"><p></p></td>
+								<td width="100px"><p>利用金額</p></td>
+								<td width="100px"><p>入金額</p></td>
+								<td width="100px"><p>未入金額</p></td>
+							</tr>
+						</thead>
+						<!-- span id=で値を取るように。minamikawa -->
+						<tbody>
+							<tr>
+								<td><center>合計</center></td>
+								<td align="right"><span id="sumPaidAmount"></span><span class="mTani">円</span></td>
+								<td align="right"><span id="sumDepositAmount"></span><span class="mTani">円</span></td>
+								<td align="right"><span id="sumRemainderAmount"></span><span class="mTani">円</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+<span id="isAuthUriageEdit-1" te:omittag="true">
+			<div class="pl15 pb15">
+			<p>複数に一括消込処理日を適用する場合は、各項目左にあるチェックを入れ一括消込処理日にて日付を設定し反映ボタンを押してください。<br/>
+			指定された箇所に日付が反映された事を確認しページ下部の確定ボタンで設定が保存されます。</p>
+			</div>
+</span>
+
+			<div class="tableBackBottom">
+			<table width="100%">
+				<tr>
+<span id="isAuthUriageEdit-2" te:omittag="true">
+					<td align="left" width="100px" class="pl15 pb5">
+						<input type="checkbox" id="allchk" onclick="allcheckId(this,'setChk','hmma021E1Form','cardReconciliationItems')" onkeypress="enterCancel(event||window.event);"/>
+						すべて選択
+					</td>
+					<td align="left"  width="250px" class="pb5">
+						一括消込処理日
+							<input type="text" id="bundleDate" class="inputText" style="width: 75px;"/>
+							<span id="bundleDateMessage" class="valimes" te:omittag="true" />
+					</td>
+					<td align="left" width="100px" class="pb5">
+							<a class="btn btn_3c centerAuto" onclick="linkSubmit('doBundleDate');" >
+								反映
+							</a>
+							<input type="submit" id="doBundleDate" style="display:none;" te:omittag="true"/>
+					</td>
+					<td align="right"  class="pb5">
+						<div class="pager fright"><a onclick="linkSubmit('doHmma021E2');">消込処理を日付順に表示</a><input type="submit" id="doHmma021E2" style="display:none;"/></div>
+					</td>
+</span>
+					<td align="right" width="200px" class="pb5">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage021('021E1','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="movePage021('021E1','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+					</td>
+				</tr>
+			</table>
+			</div>
+			<div class="tableTop">
+				<table width="100%" class="maillist"><!-- 一覧リストのテーブル -->
+					<tbody>
+						<tr class="maillist_title">
+							<!-- 日付一括指定用チェックボックスの分 -->
+							<td colspan="1" class="maillist_check" rowspan="1">
+							</td>
+
+							<td colspan="1" rowspan="1">
+								<p><nobr>顧客名</nobr></p>
+							</td>
+
+							<td id="doSalesNoSortLink" title="レシート番号で並替" colspan="1" style="cursor:pointer;" class="sort" onclick="linkSubmit('doSalesNoSort');" rowspan="1">
+								<div class="maillist_title_cell">
+									<a shape="rect"><nobr>レシート番号</nobr></a>
+									<input type="submit" id="doSalesNoSort" style="display:none;"/>
+									<div id="salesNoSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="salesNoSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+
+							<td id="doPaymentDateSortLink" title="カード利用日で並替" colspan="1" style="cursor:pointer;" class="sort" onclick="linkSubmit('doPaymentDateSort');" rowspan="1">
+								<div class="maillist_title_cell">
+									<a shape="rect"><nobr>カード利用日</nobr></a>
+									<input type="submit" id="doPaymentDateSort" style="display:none;"/>
+									<div id="paymentDateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="paymentDateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+
+							<td colspan="1" rowspan="1">
+								<p><nobr>売上区分/店舗/レジ担当</nobr></p>
+							</td>
+
+							<td colspan="1" style="width:80px;" class="nowrap" rowspan="1">
+								<p><nobr>カード名</nobr></p>
+							</td>
+
+							<td colspan="1" style="width:80px;" class="nowrap" rowspan="1">
+								<p><nobr>利用金額</nobr></p>
+							</td>
+
+							<td colspan="1" style="width:80px;" class="nowrap" rowspan="1">
+<span id="isAuthUriageEdit-3" te:omittag="true">
+								<p><nobr>入金額/残高</nobr></p>
+</span>
+<span id="isNotAuthUriageEdit-3" te:omittag="true">
+								<p><nobr>残高</nobr></p>
+</span>
+							</td>
+
+							<td colspan="1" style="width:80px;" class="nowrap" rowspan="1">
+								<p><nobr>消込処理日</nobr></p>
+							</td>
+
+							<td colspan="1" style="width:80px;" class="nowrap" rowspan="1">
+								<p><nobr>備考</nobr></p>
+							</td>
+
+							<td colspan="1" style="width:80px;" class="nowrap" rowspan="1">
+								<p><nobr>作業者</nobr></p>
+							</td>
+
+						</tr>
+					</tbody>
+
+					<tbody id="cardReconciliationItems">
+						<tr id="reconciliationrow" class="dummy">
+
+							<!-- 消込日適用チェックボックス -->
+							<td colspan="1" class="maillist_check" rowspan="1">
+<span id="isAuthUriageEdit-4" te:omittag="true">
+								<input type="checkbox" id="setChk" />
+</span>
+							</td>
+
+							<!-- 顧客ID、顧客名 -->
+							<td class="nowrap" width="60">
+								<p class="price"><span id="publicKaiinNo" te:omittag="true"/></p>
+								<p class="price"><span id="kyaName" te:omittag="true"/></p>
+							</td>
+
+							<!-- レシート番号 -->
+							<td width="100" class="nowrap" rowspan="1">
+								<p>
+									<span id="rctNo" te:omittag="true"/>
+								</p>
+							</td>
+
+							<!-- カード支払日 -->
+							<td rowspan="1">
+								<p>
+									<span id="paidDate"></span>
+								</p>
+							</td>
+
+							<!-- 売上区分、店舗、レジ担当 -->
+							<td width="80" class="mailAddress nowrap" rowspan="1">
+								<p>
+									<span id="salesDivision"  te:escape="false"/>
+								</p>
+								<p>
+									<span id="officeNameDisp"></span>
+								</p>
+								<p>
+									<span id="shopOperator"></span>
+								</p>
+							</td>
+
+							<!-- カード会社 -->
+							<td width="80" class="nowrap" rowspan="1">
+								<p class="price"><span id="cardTypeName"></span></p>
+							</td>
+
+							<!-- 支払金額 -->
+							<td width="80" class="nowrap" rowspan="1">
+<!-- 								<p><input type="text" id="paidAmount" class="inputText inputTextNumber"/><span class="mTani">円</span></p> -->
+								<p><span id="paidAmount" class="dummy" /><span class="mTani" />円</p>
+							</td>
+
+							<!-- 入金額、残高 -->
+							<td align="right" colspan="1" class="nowrap" rowspan="1">
+<span id="isAuthUriageEdit-5" te:omittag="true">
+								<p><span id="depAttrAmount" class="dummy" /><input type="text" id="depositAmount" class="inputText inputTextNumber"/><span class="mTani" />円</p>
+</span>
+								<p><span id="remainderAmount" class="dummy" /><span class="mTani">円</span></p>
+							</td>
+
+							<!-- 消込処理日、消込済み、消込解除チェックボックス -->
+							<td colspan="1" class="nowrap" rowspan="1">
+<span id="isAuthUriageEdit-6" te:omittag="true">
+								<p><span><input type="text" width="80" id="reconciliationDate" class="inputText" style="width: 75px;"/></span></p>
+</span>
+<span id="isNotAuthUriageEdit-6" te:omittag="true">
+								<p><span id="reconciliationDate" te:omittag="true"></span></p>
+</span>
+								<p><span id="isReconciliationFlag-1" class="always_cr">消込済</span></p>
+<span id="isAuthUriageEdit-7" te:omittag="true">
+								<p><span id="isReconciliationFlag-2"><input type="checkbox" id="cancelFlag" />消込済の取消</span></p>
+</span>
+							</td>
+
+							<!-- 備考 -->
+							<td colspan="1" width="80" class="nowrap" >
+<span id="isAuthUriageEdit-8" te:omittag="true">
+								<textarea id="note-1" rows="3" cols="30" class="inputText line15"/>
+</span>
+<span id="isNotAuthUriageEdit-8" te:omittag="true">
+								<textarea id="note-2" rows="3" cols="30" class="inputText line15" readonly="readonly" />
+</span>
+							</td>
+
+							<!-- 作業者 -->
+							<td colspan="1" width="80" class="nowrap" rowspan="1">
+								<span id="updUserName"></span>
+							</td>
+						</tr>
+					</tbody>
+				</table><!-- 一覧リストのテーブル -->
+			</div><!-- tableBack -->
+		</div><!-- tableBackBottom -->
+	</span>
+
+	<div class="tableBackTop pt15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+				</td>
+	 			<td class="pagerBottom" align="center">&nbsp;<span id="isdspPrevFlg-21" class="prev">
+	 			<a onclick="movePage021('021E1','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+	 			</span>
+	 			<span id="pageItems-21">
+	 			<span id="isNotnowPageFlg"><a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;"><span id="page" te:omittag="true"/></a>
+	 			</span><span id="isnowPageFlg" class="stay"><span id="page" te:omittag="true"/></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage021('021E1','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a>&nbsp;</span></td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:
+					<div id="pageLimit021E1Items"><input type="hidden" id="pageLimit021E1Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		<hr/>
+		<table width="100%" align="center">
+			<tr>
+				<td colspan="1" class="tableBackBottom centerAlign pb15 pt10" rowspan="1">
+<span id="isAuthUriageEdit-9" te:omittag="true">
+					<a class="btn btn_3c centerAuto" onclick="linkSubmit('doSubmit');" >
+						確定
+					</a>
+					<input type="submit" id="doSubmit" style="display:none;"/>
+</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+<!-- save data 021E1 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="pageNum021E1"/>
+<input type="hidden" id="sortType021E1"/>
+<input type="hidden" id="pageLimit021E1ItemsSave" />
+<input type="hidden" id="page021E1"/>
+<input type="hidden" id="clkPrevFlg021E1"/>
+<input type="hidden" id="clkNextFlg021E1"/>
+<input type="hidden" id="clkLastFlg021E1"/>
+<input type="hidden" id="lastPageNum021E1"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit021E1"/>
+<input type="hidden" id="ajaxCompanyCd"/>
+
+<input type="hidden" id="salesImportAuth" />
+
+<!-- <input type="hidden" id="remainderAmount" /> -->
+
+<input type="hidden" id="dropDownSSalesFlg" />
+<input type="hidden" id="dropDownSOtherFlg" />
+<input type="hidden" id="dropDownSGroupFlg" />
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+</form>
+<script type="text/javascript">
+<!--
+	window.onload = function() {
+		printEnqPDF();
+	}
+-->
+</script>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

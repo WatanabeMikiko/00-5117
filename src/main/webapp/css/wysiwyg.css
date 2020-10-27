@@ -1,0 +1,6 @@
+@charset "UTF-8";
+
+/* 新tinymce wysiwyg */
+html							{height:100%;}
+body							{height:100%; margin:0; padding:15px; max-width:750px; box-sizing:border-box;}
+img								{max-width:100%;}

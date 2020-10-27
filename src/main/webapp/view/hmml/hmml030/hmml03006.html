@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/customizeproject_omg.css?var=201801"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doBackPage');
+}
+
+function changeGoodsCheck(){
+	var cnt =
+		$("input[type=checkbox][id$=goodsCheck-18]:checked").length
+		+ $("input[type=checkbox][id$=goodsCheck-15]:checked").length
+		+ $("input[type=checkbox][id$=goodsCheck-341]:checked").length;
+	if(cnt > 0){
+		$("#buttonDiv").addClass("menuselectup");
+	}else{
+		$("#buttonDiv").removeClass("menuselectup");
+	}
+}
+
+function allUncheck(){
+	$("input[type=checkbox][id$=goodsCheck-18]:checked").prop("checked", false);
+	$("input[type=checkbox][id$=goodsCheck-15]:checked").prop("checked", false);
+	$("input[type=checkbox][id$=goodsCheck-341]:checked").prop("checked", false);
+	changeGoodsCheck();
+	linkSubmit('doMoveSelfPage');
+}
+
+function goodsGroupAllUncheck(){
+	$("input[type=checkbox][id$=checked]:checked").prop("checked", false);
+	changeGoodsGroupCheck();
+}
+
+function goodsGroupAllCheck(){
+	$("input[type=checkbox][id$=checked]").prop("checked", "checked");
+	changeGoodsGroupCheck();
+}
+
+function changeGoodsGroupCheck(){
+	if($("input[type=checkbox][id$=checked]:checked").length > 0){
+		$(".goodsGroupAllCheck").addClass("dnone");
+		$(".goodsGroupAllUncheck").removeClass("dnone");
+	}else{
+		$(".goodsGroupAllUncheck").addClass("dnone");
+		$(".goodsGroupAllCheck").removeClass("dnone");
+	}
+}
+
+$(document).ready(function() {
+	changeGoodsGroupCheck();
+	changeGoodsCheck();
+	$(".acczone").each(function(i, elem) {
+		if($(elem).next().find("input[type=checkbox][id$=goodsCheck-18]:checked").length > 0){
+			$(elem).click();
+		}
+	});
+
+	$("#revPreDateInput").val($("#revPreDate").val().replace(/\//g,"-") + "T" + $("#revPreDatehour").val() + ":" + $("#revPreDatemin").val());
+	$("#revPreDateInput").on("change", function(){
+		var inputVal = $("#revPreDateInput").val();
+		var tIndex = inputVal.indexOf("T");
+		var colonIndex = inputVal.indexOf(":");
+		var dateStr = inputVal.substring(0,tIndex).replace(/-/g,"/");
+		var hourStr = inputVal.substring(tIndex+1,colonIndex);
+		var minStr = inputVal.substring(colonIndex+1,inputVal.length);
+		$("#revPreDate").val(dateStr);
+		$("#revPreDatehour").val(hourStr);
+		$("#revPreDatemin").val(minStr);
+	});
+});
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml03006Form" onSubmit="return doubleSubmitChk()">
+
+<div id="customizeproject" class="dummy">
+<div class="customizeproject_hmml03006">
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doBackPage');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>メニュー</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+    				<div>
+    					<a onclick="linkSubmit('doHmml03090');">
+    						<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+    					</a>
+    					<input type="submit" id="doHmml03090" style="display:none;"/>
+    				</div>
+    		</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+    				<div class="clfx">
+    					<a>
+    						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+    						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+    					</a>
+    				</div>
+    		</span>
+			</div>
+		</div>
+	</div>
+
+		<div class="reserve_menu mgt45 pdb115">
+
+	    	<div id="allMessagesDisp" class="master_error" style="dummy">
+	    		<span id="allMessages" te:omittag="true"/>
+	    	</div>
+
+			<div id="isCustomizeOMG-3" te:omittag="true">
+				<div class="title_normal small">
+					<p>絞り込み</p>
+				</div>
+				<div class="content_search">
+					<div class="box_search">
+						<div>
+							<div class="title_normal small">
+								<div>
+									<p>希望日時選択</p>
+								</div>
+							</div>
+							<div>
+								<ul>
+									<li>
+										<label>
+											<div class="displaytable">
+												<div>
+													<p class="th">日付</p>
+												</div>
+												<div class="tr">
+													<div class="inputdatetime">
+														<input type="datetime-local" id="revPreDateInput" class="fb f14" required="required" />
+														<input type="hidden" id="revPreDate" />
+														<input type="hidden" id="revPreDatehour" />
+														<input type="hidden" id="revPreDatemin" />
+													</div>
+												</div>
+											</div>
+										</label>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div>
+							<div class="title_normal small">
+								<div>
+									<p>スタッフ選択</p>
+								</div>
+							</div>
+							<div>
+								<ul>
+									<li>
+										<label class="pdr0">
+											<div class="displaytable">
+												<div>
+													<p class="th">指名</p>
+												</div>
+												<div>
+													<select id="tantouStaffItems" class="fb f14" title="指名" dir="rtl"/>
+												</div>
+											</div>
+										</label>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div>
+							<div class="title_normal_acc close">
+								<div>
+									<p class="f12">メニュー選択<span class="f10">（タップで表示します）</span></p>
+								</div>
+								<div>
+									<span class="title_acc_arrow"></span>
+								</div>
+							</div>
+							<div style="display:none;">
+								<input type="hidden" id="checkGoodsGroupItemsSave" />
+								<ul>
+									<li class="allcheck_false">
+										<label class="goodsGroupAllUncheck" onclick="goodsGroupAllUncheck();">
+											選択中のメニューすべて解除
+										</label>
+										<label class="goodsGroupAllCheck" onclick="goodsGroupAllCheck();">
+											メニューすべて選択
+										</label>
+									</li>
+									<span id="checkGoodsGroupItems" te:omittag="true">
+										<li>
+											<label>
+												<div class="displaytable">
+													<div>
+														<p class="th fb"><span id="name" te:omittag="true"/></p>
+													</div>
+													<div class="w18">
+														<input type="checkbox" class="" id="checked" value="dummy" onchange="changeGoodsGroupCheck();"/>
+														<span class="lmcheck"></span>
+													</div>
+												</div>
+												<input type="hidden" id="name-2" value="dummy" />
+											</label>
+										</li>
+									</span>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div>
+						<button class="button h44 lesp1" onclick="linkSubmit('doMoveSelfPage');">絞り込み</button>
+						<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+					</div>
+				</div>
+			</div>
+
+			<span id="isCourseTicketFlg" te:omittag="true">
+			<div class="title_normal_acc">
+				<div>
+					<p>購入済みのコースチケット</p>
+				</div>
+				<div>
+					<span class="title_acc_arrow"></span>
+				</div>
+			</div>
+			<div class="coursetickets_paid">
+				<ul>
+
+					<span id="rsvCourseTicketItems" te:omittag="true">
+					<li>
+
+						<input type="hidden" id="rsvCourseTicketIndex"/>
+						<input type="hidden" id="rsvGoodsGroup"/>
+
+						<div class="courseticket_box acczone">
+							<div class="pd15">
+
+								<div class="displaytable">
+									<span id= "isGdsImgCt" te:omittag="true">
+	    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+											<div class="imagebox">
+												<div class="thumbnail">
+													<div class="centered">
+														<img id="rsvGdsGrpImg"  src="dummy" />
+													</div>
+												</div>
+											</div>
+										</div>
+									</span>
+									<div>
+										<div class="pdr15 tj">
+											<p class="menu_name"><span id="goodsGroupName-19" te:omittag="true"/></p>
+
+											<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+												<p class="menu_paid">購入済み</p>
+											</span>
+
+											<span id="isNotNullCourseTicketText-1" te:omittag="true">
+												<p class="menu_description"><span id="gdsSdGoodsText-2" te:omittag="true" te:escape="false"/></p>
+											</span>
+											<p style="display:none"><span id="workingMinutesTickets" te:omittag="true"/></p>
+											<p style="display:none"><input id="groopCheck" type="checkbox"  class="displaynone" /></p>
+										</div>
+									</div>
+									<div>
+										<span class="acc_arrow"></span>
+									</div>
+								</div>
+
+							</div>
+							<div class="hrline">
+								<hr />
+							</div>
+						</div>
+						<div class="courseticketcontents">
+							<ul>
+
+								<span id="rsvGoodsDtoItems" te:omittag="true">
+    								<input type="hidden" id="rsvGoodsDtoIndex"/>
+    								<input type="hidden" id="goodsId"/>
+    								<input type="submit" id="doHmml01006Detail" style="display:none;"/>
+    								<li id="doHmml01006DetailLink" onclick="dummy">
+    									<label>
+    										<div class="box">
+    											<div class="displaytable">
+													<span id="isUsed" te:omittag="true">
+														<div class="ctticket used">
+															<p class="menu_name"><span id="goodsName-20" te:omittag="true"/></p>
+															<p class="menu_time">
+																<span class="used">使用済み</span>
+																<span class="minute"><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span>分</span></span>
+																<span class="slash">/</span>
+																<span>使用日<span class="colon">:</span><span id="usedDate" te:omittag="true"/></span>
+															</p>
+														</div>
+													</span>
+													<span id="isNotUsed" te:omittag="true">
+														<span id="isReservationFlg" te:omittag="true">
+															<div class="ctticket used">
+																<p class="menu_name"><span id="goodsName-19" te:omittag="true"/></p>
+																<p class="menu_time">
+																	<span class="used">予約済</span>
+																	<span class="minute"><span id="workingMinutesCourseTickets-2" te:omittag="true"/><span>分</span></span>
+																	<span class="slash">/</span>
+																	<span>予約日<span class="colon">:</span><span id="rsvStartDate" te:omittag="true"/></span>
+																</p>
+															</div>
+														</span>
+		    											<span id="isNotReservationFlg" te:omittag="true">
+		    												<div class="ctticket">
+		    													<p class="menu_name"><span id="goodsName-17" te:omittag="true"/></p>
+		    													<p class="menu_time">
+		    														<span class="unused">未使用</span>
+
+																		<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+		    															<span class="minute"><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span>分</span></span>
+		    														</span>
+		    													</p>
+		    												</div>
+		    												<div class="ctcheck">
+																	<p style="display:none"><span id="workingMinutesCourseTickets" te:omittag="true"/></p>
+																	<input id="goodsCheck-18" type="checkbox"  class="displaynone" onchange="changeGoodsCheck();"/>
+		    													<span class="lmcheck"></span>
+		    												</div>
+	    												</span>
+	    											</span>
+    											</div>
+    										</div>
+    									</label>
+    								</li>
+								</span>
+
+							</ul>
+						</div>
+					</li>
+					</span>
+
+				</ul>
+			</div>
+			</span>
+
+			<span id="regGoodsGroupDtoItems" te:omittag="true">
+				<span id="regGoodsGroupField" style="dummy">
+					<div class="title_normal_acc" id="goodsGroupBackgroundColor" style="dummy">
+						<div>
+							<p><span id="goodsGroupName" style="dummy"/></p>
+						</div>
+						<div>
+							<span class="title_acc_arrow"></span>
+						</div>
+					</div>
+					<div class="menulist">
+						<ul>
+
+							<input type="hidden" id="groopKind" value="3"/>
+							<input type="hidden" id="rsvGoodsGroupDtoIndex"/>
+							<input type="hidden" id="rsvGoodsGroup"/>
+							<span id="rsvGoodsDtoItems" te:omittag="true">
+							<input type="submit" id="doHmml01006"  style="display:none;"/>
+
+									<input type="hidden" id="rsvGoodsDtoIndex"/>
+									<input type="hidden" id="goodsId"/>
+
+		    					<li id="doHmml01006Link" onclick="dummy">
+		    						<label>
+		    							<div class="displaytable">
+			    							<span id="isGdsImg" te:omittag="true">
+			    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+													<div class="imagebox">
+														<div class="thumbnail">
+															<div class="centered">
+																<img id="rsvGdsImg"  src="dummy" />
+															</div>
+														</div>
+													</div>
+												</div>
+											</span>
+		    								<div class="pdr15 tj">
+		    									<p class="menu_name"><span id="goodsName-13" te:omittag="true"/></p>
+		    									<p class="menu_price_time">
+													<span id="isdisplayServicePriceFlg-5" te:omittag="true">
+														<span id="isgddPriceInputFlg-4" te:omittag="true">
+			    											<span class="price">お問合せ下さい</span>
+														</span>
+														<span id="isNotgddPriceInputFlg-4" te:omittag="true">
+				    										<span class="price"><span id="goodsPrice-2" te:omittag="true"/><span>円</span></span>
+														</span>
+			    									</span>
+													<span id="isdisplayServiceTimeFlg-4" te:omittag="true">
+		   		 										<span class="minute">
+		   		 											<span id="regWorkingMinutes-2" te:omittag="true"/><span>分</span>
+		   		 										</span>
+		    										</span>
+													<span id="isNotNullRegGoodsGddLastReservationTime-15" te:omittag="true">
+		    											<span class="minute">&nbsp;最終予約時間&nbsp;<span id="gddLastReservationTime-13" te:omittag="true"/>
+		    											</span>
+		    										</span>
+		    									</p>
+		    									<p class="menu_description">
+														<span id="isNotNullGoodsText-2" te:omittag="true">
+															<span id="gdsSdGoodsText-1" te:omittag="true" te:escape="false"/>
+		    										</span>
+		    									</p>
+		    								</div>
+		    								<div>
+													<input id="goodsCheck-15" type="checkbox"  class="displaynone" onchange="changeGoodsCheck();"/>
+		    									<span class="lmcheck"></span>
+		    								</div>
+		    							</div>
+		    						</label>
+		    					</li>
+		    			</span>
+
+						</ul>
+					</div>
+				</span>
+			</span>
+
+			<span id="isOptionDispFlg" te:omittag="true">
+				<h4 class="title pd15 pdt20 pdb10 f13" >希望オプションがございましたら選択してください。</h4>
+			</span>
+
+			<span id="optGoodsGroupDtoItems" te:omittag="true">
+			<span id="optGoodsGroupField" style="dummy">
+
+			<div class="title_normal_acc" id="optGoodsGroupBackgroundColor" style="dummy">
+				<div>
+					<p><span id="optGoodsGroupName" style="dummy"/></p>
+				</div>
+				<div>
+					<span class="title_acc_arrow"></span>
+				</div>
+			</div>
+			<div class="menulist">
+				<ul>
+
+					<input type="hidden" id="optGoodsGroupDtoIndex"/>
+					<input type="hidden" id="rsvGoodsGroup-335"/>
+					<span id="rsvGoodsDtoItems-1" te:omittag="true">
+
+						<input type="hidden" id="rsvGoodsDtoIndex-336"/>
+						<input type="hidden" id="goodsId-337"/>
+
+						<input type="submit" id="doHmml01006o" style="display:none;"/>
+
+    					<li id="doHmml01006oLink" onclick="dummy">
+    						<label>
+    							<div class="displaytable">
+	    							<span id="isOptGdsImg" te:omittag="true">
+	    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+											<div class="imagebox">
+												<div class="thumbnail">
+													<div class="centered">
+														<img id="optGdsImg"  src="dummy" />
+													</div>
+												</div>
+											</div>
+										</div>
+									</span>
+    								<div class="pdr15 tj">
+    									<p class="menu_name"><span id="goodsName-339" te:omittag="true"/></p>
+    									<p class="menu_price_time">
+											<span id="isdisplayServicePriceFlg-6" te:omittag="true">
+												<span id="isgddPriceInputFlg-5" te:omittag="true">
+	    											<span class="price">お問合せ下さい</span>
+												</span>
+												<span id="isNotgddPriceInputFlg-5" te:omittag="true">
+		    										<span class="price"><span id="goodsPriceDisp-2" te:omittag="true"/><span>円</span></span>
+												</span>
+	    									</span>
+											<span id="isdisplayServiceTimeFlg-5" te:omittag="true">
+   		 										<span class="minute">
+   		 											<span id="optWorkingMinutes-2" te:omittag="true"/><span>分</span>
+   		 										</span>
+    										</span>
+											<span id="isNotNullOptGoodsGddLastReservationTime-339" te:omittag="true">
+    											<span class="minute">&nbsp;最終予約時間&nbsp;<span id="gddLastReservationTime-339" te:omittag="true"/>
+    											</span>
+    										</span>
+    									</p>
+    									<p class="menu_description">
+												<span id="isNotNullGoodsText-3" te:omittag="true">
+													<span id="gdsSdGoodsText-2" te:omittag="true" te:escape="false"/>
+    										</span>
+    									</p>
+    								</div>
+    								<div>
+											<input id="goodsCheck-341" type="checkbox"  class="displaynone" onchange="changeGoodsCheck();"/>
+    									<span class="lmcheck"></span>
+    								</div>
+    							</div>
+    						</label>
+    					</li>
+    			</span>
+
+				</ul>
+			</div>
+
+			</span>
+			</span>
+
+		</div>
+
+		<div id="buttonDiv" class="buttonbox half menuselectno">
+			<div>
+				<button class="button cancel" type="button" onclick="allUncheck();">選択を解除</button>
+			</div>
+			<div>
+				<button type="button" class="button" onclick="linkSubmit('doHmml01001');">次へ</button>
+			</div>
+		</div>
+
+</div>
+</div>
+
+<input type="submit" id="doHmml01001" style="display:none;" />
+<input type="submit" id="doBackPage" style="display:none;" />
+
+<input type="hidden" id="displayServiceTimeFlg-999"/>
+<input type="hidden" id="displayServicePriceFlg-999"/>
+
+<input type="hidden" id="sCompanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+</form>
+
+</body>
+</html>

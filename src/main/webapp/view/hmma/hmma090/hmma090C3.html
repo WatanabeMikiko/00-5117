@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 年代種別の設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090C3Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		削除した年代種別は集計できなくなります。
+	</p>
+</div>
+
+
+<h3><img src="../../../img/hmma/icon/plus2.gif" />年代種別の新規追加</h3>
+
+<div class="tableBackBottom pl15 pr15 pb10">
+	<table class="normalTable mb5" width="100%">
+		<tr>
+			<th class="nowrap" width="10">
+				<p>種別</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="consumerKbnCdIns" size="2"  maxlength="2" title="種別" style="width:30px;" onkeypress="enterCancel(event||window.event);"/>
+				<span id="consumerKbnCdInsMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>名称</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="consumerKbnNameIns" size="10"  maxlength="10" title="名称" style="ime-mode: active; width:360px;" onkeypress="enterCancel(event||window.event);"/>
+				<span id="consumerKbnNameInsMessage" class="valimes"/>
+				<p class="f10">※10文字まで入力できます。</p>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>年代</p>
+			</th>
+			<td>
+				<select id="generationCdIns"><option value="0"></option></select>
+				<span id="generationCdInsMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>集計単位（性別）</p>
+			</th>
+			<td>
+				<select id="sexIns"><option value="0"></option></select>
+				<span id="sexInsMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>並び順</p>
+			</th>
+			<td>
+				<input type="text" class="T_currency inputText" id="dspOrderIns" size="3" maxlength="3" title="並び順" style="width:50px;" onkeypress="enterCancel(event||window.event);"/>
+				<span id="dspOrderInsMessage" class="valimes"/>
+			</td>
+		</tr>
+	</table>
+
+	<a onclick="linkSubmit('doInsert');" class="btn btn_15c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />追加</a>
+	<input type="submit" id="doInsert" onclick="return insertConfirm();" style="display:none"/>
+</div>
+
+<h3 class="mb0">年代種別一覧</h3>
+
+<div class="tableBack">
+	<!-- リスト -->
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap" style="width:12%">
+				<p>種別</p>
+			</td>
+			<td class="nowrap" style="width:40%">
+				<p>名称</p>
+			</td>
+			<td class="nowrap" style="width:20%">
+				<p>年代</p>
+			</td>
+			<td class="nowrap" style="width:10%">
+				<p>集計単位（性別）</p>
+			</td>
+			<td class="nowrap" style="width:10%">
+				<p>並び順</p>
+			</td>
+			<td width="8%" class="end nowrap">
+				<p>	削除</p>
+			</td>
+		</tr>
+		<!-- 繰り返し-->
+		<tbody>
+			<span id="consumerItems" te:omittag="true">
+				<tr id="sgrow" class="dummy">
+					<td class="nowrap">
+						<input type="hidden" id="consumerKbnNo" />
+						<input type="text" class="inputText" id="consumerKbnCd" title="種別" size="2" maxlength="2" style="width:30px;" onkeypress="enterCancel(event||window.event);"/>
+						<span id="consumerKbnCdMessage" class="valimes"/>
+					</td>
+					<td class="nowrap">
+						<input type="text" class="inputText" id="consumerKbnName" title="名称"  size="10" maxlength="10" style="ime-mode: active; width:360px;" onkeypress="enterCancel(event||window.event);"/>
+						<span id="consumerKbnNameMessage" class="valimes"/>
+					</td>
+					<td class="nowrap">
+						<select id="generationCd"><option value="0"></option></select>
+						<span id="generationCdMessage" class="valimes"/>
+					</td>
+					<td class="nowrap">
+						<select id="sex"><option value="0"></option></select>
+						<span id="sexMessage" class="valimes"/>
+					</td>
+					<td class="nowrap">
+						<input type="text" class="T_currency inputText" id="dspOrder" title="並び順"  size="3" maxlength="3" style="width:50px;" onkeypress="enterCancel(event||window.event);"/>
+						<span id="dspOrderMessage" class="valimes"/>
+					</td>
+					<td width="60">
+						<a id="deleteLink" onclick="dummy" class="btn btn_5c mr10"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+			  		<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none"/>
+					</td>
+				</tr>
+			</span>
+		</tbody>
+	</table>
+</div>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');"> 更新する</a>
+	<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+</form>
+</body></html>

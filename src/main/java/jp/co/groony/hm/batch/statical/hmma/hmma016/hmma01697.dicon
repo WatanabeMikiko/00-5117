@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- ディスク使用サイズ更新処理タスク -->
+    <component name="hmma01697" class="jp.co.groony.hm.batch.statical.hmma.hmma016.Hmma01697STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txUpdMailBoxUsedSize">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 購入サービステーブルDAO -->
+	<component name="KounyuServiceDao" class="jp.co.groony.hm.dao.KounyuServiceDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+	<!-- メールアカウントテーブルDAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- メールフォルダテーブルDAO -->
+	<component name="MailProFolderDao" class="jp.co.groony.hm.dao.MailProFolderDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 受信メールテーブルDAO -->
+	<component name="ReceiptMailDataDao" class="jp.co.groony.hm.dao.ReceiptMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 送信メールテーブルDAO -->
+	<component name="SendMailDataDao" class="jp.co.groony.hm.dao.SendMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- メールテンプレートテーブルDAO -->
+	<component name="MailProTemplateDao" class="jp.co.groony.hm.dao.MailProTemplateDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 未送信メールテーブルDAO -->
+	<component name="SaveSendMailDao" class="jp.co.groony.hm.dao.SaveSendMailDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+</components>

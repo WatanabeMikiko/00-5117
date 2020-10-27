@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターTOP > ニュースレター追加（配信日）</title>
+
+</head>
+<body>
+<form id="hmma02602Form" onSubmit="return doubleSubmitChk()">
+
+	<h2><img src="../../../img/hmma/icon/write.png" />ニュースレター作成</h2>
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<div id="mainContents" class="pt10 pb10 tableBackBottom">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7"><tr>
+				<td class="stepOn">
+					ステップ1
+        	<a id="doHmma02602-1Link" onclick="linkSubmit('doHmma02602-1');" style="cursor:pointer;" title="配信日時の入力"><p>配信日時の入力</p></a>
+        	<input type="submit" id="doHmma02602-1" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img id="step1to2Img" src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+				</td>
+				<td id="step2Pan" class="stepOff">
+					ステップ2
+        	<span id="isNothmma02603Flg">
+        		<p>送信元情報の入力</p>
+        	</span>
+        	<span id="ishmma02603Flg">
+            <a id="doHmma02603-1Link" onclick="linkSubmit('doHmma02603-1');" style="cursor:pointer;" title="送信元情報の入力"><p>送信元情報の入力</p></a>
+            <input type="submit" id="doHmma02603-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step2to3Img" src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+				</td>
+				<td id="step3Pan" class="stepOff">
+					ステップ3
+        	<span id="isNothmma02604Flg">
+        		<p>本文の作成</p>
+        	</span>
+        	<span id="ishmma02604Flg">
+            <a id="doHmma02604-1Link" onclick="linkSubmit('doHmma02604-1');" style="cursor:pointer;" title="本文の作成"><p>本文の作成</p></a>
+            <input type="submit" id="doHmma02604-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step3to4Img" src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+				</td>
+				<td id="step4Pan" class="stepOff">
+					ステップ4
+        	<span id="isNothmma02608Flg">
+        		<p>登録内容の確認</p>
+        	</span>
+        	<span id="ishmma02608Flg">
+            <a id="doHmma02608-1Link" onclick="linkSubmit('doHmma02608-1');" style="cursor:pointer;" title="登録内容の確認"><p>登録内容の確認</p></a>
+            <input type="submit" id="doHmma02608-1" style="display:none;"/>
+        	</span>
+				</td>
+			</tr></table>
+		</td>
+		<td align="right" class="pr15">
+			<a id="doHmma02603-2Link" onclick="linkSubmit('doHmma02603-2');" style="cursor:pointer;" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" />
+			</a>
+			<input type="submit" id="doHmma02603-2" style="display:none;"/>
+		</td>
+		</tr></table>
+	</div>	
+
+	
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBackTop">
+				<h3>配信日時を入力してください。</h3>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" class="pl15 pr15 pb10 tableBackBottom">
+				<table class="normalTable">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>配信日<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<select id="nlSendKbn"/>／<select id="nlSendDay"/>日&nbsp;&nbsp;<select id="nlSendHour"/>時<select id="nlSendMin"/>分
+					</td>
+				</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack padding1015">
+				<a id="doHmma02601-2Link" onclick="linkSubmit('doHmma02601-2');" class="btn btn_large1" style="cursor:pointer;">
+					<img src="../../../img/hmma/icon/cursor_prev.gif" alt="" /><strong>戻る</strong>
+				</a>
+				<input type="submit" id="doHmma02601-2" class="btn" style="display:none;" />   			
+			</td>
+			<td align="right" class="tableBack padding1015">
+				<a id="doHmma02603-2Link" onclick="linkSubmit('doHmma02603-2');" class="btn btn_large1" style="cursor:pointer;">
+					<strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" />
+				</a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<a class="backSamePage" onclick="linkSubmit('doHmma02601-3');">ニュースレター管理へ戻る</a>
+		<input type="submit" id="doHmma02601-3" style="display:none;"/>
+	</div>
+
+
+<input type="hidden" id="rfgCd-30"/>
+<input type="hidden" id="hmma02602Flg-30"/>
+<input type="hidden" id="hmma02603Flg-30"/>
+<input type="hidden" id="hmma02604Flg-30"/>
+<input type="hidden" id="hmma02608Flg-30"/>
+<input type="hidden" id="nlTextMethod-30"/>
+<input type="hidden" id="nlTitle-30"/>
+<input type="hidden" id="nlText-30"/>
+<input type="hidden" id="nlSign-30"/>
+<!--<input type="hidden" id="nlSendKbn-30"/>-->
+<!--<input type="hidden" id="nlSendDay-30"/>-->
+<!--<input type="hidden" id="nlSendHour-30"/>-->
+<!--<input type="hidden" id="nlSendMin-30"/>-->
+<input type="hidden" id="nlFromMadd-30"/>
+<input type="hidden" id="nlFromName-30"/>
+<input type="hidden" id="nlTextFormat-30"/>
+<input type="hidden" id="nlTextText-30"/>
+<input type="hidden" id="nlTextHtml-30"/>
+<input type="hidden" id="nlSignText-30"/>
+<input type="hidden" id="nlSignHtml-30"/>
+
+<input type="hidden" id="nlTempDir-30"/>
+
+<input type="hidden" id="attachFileHtmlImgNameItemsSave-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="attachFileHtmlImgFlgOffsetTop-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30"/>
+
+
+<input type="hidden" id="nlSendKbnItemsSave"/>
+<input type="hidden" id="nlSendDayItemsSave"/>
+<input type="hidden" id="nlSendHourItemsSave"/>
+<input type="hidden" id="nlSendMinItemsSave"/>
+
+</form>
+</body></html>

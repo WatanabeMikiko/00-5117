@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガテンプレート管理－テンプレート詳細</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm005/hm005.css"/>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma007/hmma007.js"></script>
+</head>
+<body>
+<form id="hmma00702Form">
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+			<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+			<!--
+    	<span id="isdoHmma00405999AuthFlg-1">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+			<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+			<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2 class="mb5">テンプレート内容</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="pl15 pr15 pt10 pb10">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th>テンプレート名</th>
+				<td width="85%" class="tsel">
+					<span id="mgtName" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>メルマガタイトル（Subject）</th>
+				<td width="85%" class="tsel">
+					<span id="mgtTitle" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					添付
+				</th>
+				<td>
+					<div id="attachFileNameItems">
+						<a id="openAttach" href="dummy">
+							<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+							<span id="attachFileName" te:omittag="true"/>
+						</a>
+						<br/>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					メルマガ本文
+				</th>
+				<td class="bodyText" style="background:#ffffff;">
+					<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+					<span id="ispreFlg" te:omittag="true">
+					<pre><span name="mgtText" id="mgtText" te:omittag="true"/><br/></pre>
+					</span>
+					<span id="isNotpreFlg" te:omittag="true">
+						<!-- iframeに変更 2011/03/02 shimajiri -->
+						<iframe src="./hmma00702If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+					    <!--<span name="mgtText" id="mgtText" te:escape="false" te:omittag="true"/>-->
+					</span>
+				</td>
+			</tr>
+				<!--
+			<tr>
+				<th>
+					携帯プレビュー
+				</th>
+				<td class="bodyText" style="background:#ffffff;">
+						<div class="mobilePreview">
+							<div class="mobilePreviewMonitor">
+								<span id="ispreFlg-2" te:omittag="true">
+								    <span name="mgtTextMobPrev" id="mgtTextMobPrev" te:escape="false" te:omittag="true"/>
+								</span>
+								<span id="isNotpreFlg-2" te:omittag="true">
+								    <span name="mgtText-2" id="mgtText-2" te:escape="false" te:omittag="true"/>
+								</span>
+							</div>
+						</div>
+						<p>※各キャリア、機種によって見え方が異なる場合があります。</p>
+				</td>
+			</tr>
+			-->
+		</table>
+	</div>
+
+
+<div class="tableBackBottom centerAlign pb10">
+	<a onclick="linkSubmit('doHmma00703');" class="btn btn_6c centerAuto" >編集する</a>
+	<input type="submit" id="doHmma00703" value="editbtnLabel" class="btn" style="display:none;" />
+</div>
+
+<div class="tableBackBottom pl15 pt10 pb10">
+	<a onclick="linkSubmit('doFinishHmma00700');" style="cursor:pointer;" class="backSamePage">戻る</a>
+</div>
+
+<input type="hidden" id="mgtNo-30"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="mgtDtoForUpdItemsSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+
+</form>
+</body>
+</html>

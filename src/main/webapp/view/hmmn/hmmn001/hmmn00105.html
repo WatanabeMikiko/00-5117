@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>決裁者編集</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+</head>
+<body>
+<form id="hmma00105Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<span id="isUpDateFlg-0">登録日付：<span id="coKetRegDate" te:omittag="true"/></span>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">社名</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coSyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">名前[<font color="red">必須</font>]</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="coKetName" title="名前" size="100" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coKetNameMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="coKetMail" title="メールアドレス" style="ime-mode: inactive;" size="100" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="coKetMailMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="coKetTel1" title="電話番号1" size="30" style="ime-mode: disabled;"  onkeypress="enterCancel(event||window.event);" />
+			<br/>
+			<span id="coKetTel1Message" class="valimes"></span>
+		</td>
+		<td width="15%" class="theader">携帯番号</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="coKetMTel1" title="携帯番号1" size="30" style="ime-mode: disabled;"  onkeypress="enterCancel(event||window.event);" />
+			<br/>
+			<span id="coKetMTel1Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">年齢</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="coKetAge" title="年齢" size="30" style="ime-mode: disabled;"  maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="coKetAgeMessage" class="valimes"/>
+		</td>
+		<td width="15%" class="theader">性別</td>
+		<td width="35%" class="tsel">
+			<select id="coKetSexCd">
+				<option value="0"></option>
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">役職</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="coKetYaku" title="役職" size="30" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coKetYakuMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">備考</td>
+		<td width="85%" colspan="3" class="tsel">
+			<textarea id="coKetBikou" title="備考" rows="15" cols="100" style="ime-mode: active;"></textarea><br/>
+			<span id="coKetBikouMessage" class="valimes"></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+	<tr>
+		<td><span id="isUpDateFlg-1"><input type="submit" class="btn" id="doOnceDelete" value="delbtnLabel" />&nbsp;</span>
+			<input type="submit" class="btn" id="doFarst" value="編集前に戻す"/>&nbsp;
+			<input type="submit" class="btn" id="doOnceInsert" value="insbtnLabel" onclick="return subInsertConfirm();"/>
+		</td>
+		<td align="right">
+			<span id="isNotUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00101" value="新規利用者登録画面に戻る"/></span>
+			<span id="isUpDateFlg-2"><input type="submit" class="btn" id="jumpHmmn00103" value="利用者編集画面に戻る"/></span>
+		</td>
+	</tr>
+</table>
+</form>
+</body></html>

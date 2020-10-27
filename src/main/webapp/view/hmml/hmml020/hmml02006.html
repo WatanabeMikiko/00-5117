@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201715"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slick.css?var=201712"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml020/hmml020.js"></script>
+
+<script type="text/javascript">
+<!--
+
+//並び替え
+function sortSalesDate(ascSortFlg) {
+	$('#pageNum02006').val(0);
+	$('#sort_date_asc_flg').val(ascSortFlg);
+	linkSubmit('doMoveSelfPage');
+}
+
+//カテゴリ選択
+function selectCategoryCd(categoryCd, categoryName) {
+	$('#pageNum02006').val(0);
+	$('#schCategoryCd').val(categoryCd);
+	$('#schCategoryName').val(categoryName);
+
+	linkSubmit('doMoveSelfPage');
+}
+
+//投稿者選択
+function selectToukouUserId(toukouUserId, toukouUserName) {
+	$('#pageNum02006').val(0);
+	$('#schToukouUserId').val(toukouUserId);
+	$('#schToukouUserName').val(toukouUserName);
+
+	linkSubmit('doMoveSelfPage');
+}
+
+function clickBackButton() {
+	linkSubmit('doBackPage');
+}
+
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml02006Form" onSubmit="return doubleSubmitChk()">
+
+<div>
+
+	<div class="slidebackground">
+	</div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doBackPage');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>お知らせ一覧</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+    				<div>
+    					<a onclick="linkSubmit('doHmml03090');">
+    						<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+    					</a>
+    					<input type="submit" id="doHmml03090" style="display:none;"/>
+    				</div>
+    		</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+    				<div class="clfx">
+    					<a>
+    						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+    						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+    					</a>
+    				</div>
+    		</span>
+			</div>
+		</div>
+	</div>
+	<div class="title_sort clfx">
+		<p>件数<span class="colon">:</span><span id="allDataCnt" te:omittag="true"/>件</p>
+		<div class="sortarea">
+			<div class="">
+				<span class="sortname slidebar_right">
+					<span id="issort_date_asc_flg" te:omittag="true">
+						日付の古い順
+					</span>
+					<span id="isNotsort_date_asc_flg" te:omittag="true">
+						日付の新しい順
+					</span>
+				</span>
+				<span class="slash">|</span>
+				<span class="sortname slidebar_right2">
+					<span id="isNotNullSchCategoryName" te:omittag="true"><span id="schCategoryName" te:omittag="true"/></span>
+					<span id="isNullSchCategoryName" te:omittag="true">全て</span>
+				</span>
+				<span class="slash">|</span>
+				<span class="sortname slidebar_right3">
+					<span id="isNotNullSchToukouUserName" te:omittag="true"><span id="schToukouUserName" te:omittag="true"/></span>
+					<span id="isNullSchToukouUserName" te:omittag="true">全スタッフ</span>
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div canvas="container">
+
+		<span id="isExistsOshirase" te:omittag="true">
+
+		<div class="shop_infolist mgt72">
+			<div>
+				<ul class="infolist">
+					<span id="oshiraseDtoItems" te:omittag="true">
+					<li>
+						<a  id="doHmml02007Link" onclick="dummy">
+							<input type="submit" id="doHmml02007" style="display:none;"/>
+							<div class="tablebox">
+								<div class="imagebox">
+
+									<span id="isNewIcon" te:omittag="true">
+									<div class="infonew">
+										<p>NEW</p>
+									</div>
+									</span>
+
+									<span id="isExistsRoEyeCatchingImgUrl" te:omittag="true">
+									<div class="thumbnail">
+										<div class="centered">
+											<img id="roEyeCatchingImgUrl" src="dummy" />
+										</div>
+									</div>									</span>
+									<span id="isNotExistsRoEyeCatchingImgUrl" te:omittag="true">
+									<div class="thumbnail noimage">
+										<div class="centered">
+											<img src="../../../img/hmml/app_common/svg/lmapp_noimage_symbol_LM_W.svg" />
+										</div>
+									</div>
+									</span>
+
+								</div>
+								<div class="infodescription">
+									<div class="clfx">
+										<p class="date"><span id="roKoukaiDate" te:omittag="true"/></p>
+										<p class="staff"><span id="roToukouUserName" te:omittag="true"/></p>
+									</div>
+									<p class="category"><span id="categoryName" te:omittag="true" te:escape="false"/></p>
+									<h6 class="infotitle"><span id="roTitle" te:omittag="true"/></h6>
+
+									<div class="infoarticle"><span id="replaceRoText" te:omittag="true" te:escape="false"/></div>
+
+								</div>
+								<div class="linkarrow">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+								</div>
+							</div>
+						</a>
+					</li>
+					</span>
+				</ul>
+			</div>
+		</div>
+		<span id="isDspPrevNextFlg" te:omittag="true">
+			<div class="master_pager F1bg pd15">
+				<table>
+					<tr>
+						<td class="prev">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage020('02006','doMoveSelfPage',0,true,false,false,0);"><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前へ</span></a>
+							</span>
+							<span id="isNotdspPrevFlg-11" te:omittag="true">
+								<a class="disable" ><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前へ</span></a>
+							</span>
+						</td>
+						<td>
+						</td>
+						<td class="next">
+							<span id="isdspNextFlg-11" te:omittag="true">
+								<a onclick="movePage020('02006','doMoveSelfPage',0,false,true,false,0);"><span>次へ</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+							</span>
+							<span id="isNotdspNextFlg-11" te:omittag="true">
+								<a class="disable"><span>次へ</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+							</span>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</span>
+		</span>
+
+
+		<span id="isNotExistsOshirase" te:omittag="true">
+		<div class="master_noreserve">
+			<div>
+				<p>お知らせはありません</p>
+			</div>
+		</div>
+		</span>
+
+	</div>
+
+
+		<div off-canvas="slidebar_right right overlay">
+			<div  class="slidecontainer">
+				<div class="closearea">
+				</div>
+				<div class="itemarea">
+					<div class="header_slide">
+						<div class="displaytable">
+							<div class="slidesorttitle">
+								<div>
+									<h4>並び順</h4>
+								</div>
+							</div>
+							<div class="w70">
+								<div class="slidesortdone">
+									<p class="closearea">キャンセル</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="sortlist">
+						<ul>
+							<li>
+								<label onclick="sortSalesDate('false');">
+									<div class="displaytable">
+										<div>
+											<p>日付の新しい順</p>
+										</div>
+										<div>
+											<span id="isNotsort_date_asc_flg-1" te:omittag="true">
+												<input type="radio" name="sort1" value="" checked="checked" />
+												<span class="lmradio"></span>
+											</span>
+										</div>
+									</div>
+								</label>
+							</li>
+							<li>
+								<label onclick="sortSalesDate('true');">
+									<div class="displaytable">
+										<div>
+											<p>日付の古い順</p>
+										</div>
+										<div>
+											<span id="issort_date_asc_flg-1" te:omittag="true">
+												<input type="radio" name="sort1" value="" checked="checked" />
+												<span class="lmradio"></span>
+											</span>
+										</div>
+									</div>
+								</label>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div off-canvas="slidebar_right2 right overlay">
+			<div  class="slidecontainer">
+				<div class="closearea">
+				</div>
+				<div class="itemarea">
+					<div class="header_slide">
+						<div class="displaytable">
+							<div class="slidesorttitle">
+								<div>
+									<h4>カテゴリ</h4>
+								</div>
+							</div>
+							<div class="w70">
+								<div class="slidesortdone">
+									<p class="closearea">キャンセル</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="sortlist">
+						<ul>
+
+							<li>
+								<label onclick="selectCategoryCd(null, '全て');">
+									<div class="displaytable">
+										<div>
+											<p>全て<span class="sortnumber">(<span id="allOshiraseCntCategory" te:omittag="true"/>)</span></p>
+										</div>
+										<div>
+											<span id="isNotSelectCategolyNameFlg" te:omittag="true">
+												<input type="radio" name="sort2" value="" checked="checked" />
+												<span class="lmradio"></span>
+											</span>
+										</div>
+									</div>
+								</label>
+							</li>
+
+							<span id="categoryNameItems" te:omittag="true">
+							<li>
+								<label>
+								<a id="schCategoryNameLabel" onclick="dummy">
+									<div class="displaytable">
+										<div>
+											<p>
+												<span id="isNotNullSchCategoryNameList" te:omittag="true"><span id="rocCategoryName" te:omittag="true"/></span>
+												<span id="isNullSchCategoryNameList" te:omittag="true">カテゴリ未設定</span>
+												<span class="sortnumber">(<span id="oshiraseCnt" te:omittag="true"/>)</span>
+											</p>
+										</div>
+										<div>
+											<span id="isSelectCategolyNameFlg" te:omittag="true">
+												<input type="radio" name="sort2" value="" checked="checked" />
+												<span class="lmradio"></span>
+											</span>
+										</div>
+									</div>
+								</a>
+								</label>
+							</li>
+							</span>
+
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div off-canvas="slidebar_right3 right overlay">
+			<div  class="slidecontainer">
+				<div class="closearea">
+				</div>
+				<div class="itemarea">
+					<div class="header_slide">
+						<div class="displaytable">
+							<div class="slidesorttitle">
+								<div>
+									<h4>スタッフ</h4>
+								</div>
+							</div>
+							<div class="w70">
+								<div class="slidesortdone">
+									<p class="closearea">キャンセル</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="sortlist">
+						<ul>
+
+							<li>
+								<label onclick="selectToukouUserId(null, '全スタッフ');">
+									<div class="displaytable">
+										<div>
+											<p>全スタッフ<span class="sortnumber">(<span id="allOshiraseCntToukouUser" te:omittag="true"/>)</span></p>
+										</div>
+										<div>
+											<span id="isNotSelectToukouUserFlg" te:omittag="true">
+												<input type="radio" name="sort3" value="" checked="checked" />
+												<span class="lmradio"></span>
+											</span>
+										</div>
+									</div>
+								</label>
+							</li>
+
+							<span id="toukouUserNameItems" te:omittag="true">
+							<li>
+								<label>
+								<a id="schToukouUserNameLabel" onclick="dummy">
+									<div class="displaytable">
+										<div>
+											<p>
+												<span id="isNotNullSchToukouUserNameList" te:omittag="true"><span id="roToukouUserName" te:omittag="true"/></span>
+												<span id="isNullSchToukouUserNameList" te:omittag="true">投稿者未設定</span>
+												<span class="sortnumber">(<span id="oshiraseCnt" te:omittag="true"/>)</span></p>
+										</div>
+										<div>
+											<span id="isSelectToukouUserFlg" te:omittag="true">
+												<input type="radio" name="sort3" value="" checked="checked" />
+												<span class="lmradio"></span>
+											</span>
+										</div>
+									</div>
+								</a>
+								</label>
+							</li>
+							</span>
+
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+</div>
+
+
+<!-- save data 02006 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+<input type="submit" id="doBackPage" style="display:none;" />
+
+
+<input type="hidden" id="pageNum02006"/>
+<input type="hidden" id="pageLimit02006" />
+<input type="hidden" id="pageLimit02006ItemsSave" />
+<input type="hidden" id="page02006"/>
+<input type="hidden" id="clkPrevFlg02006"/>
+<input type="hidden" id="clkNextFlg02006"/>
+<input type="hidden" id="clkPrevBlockFlg02006"/>
+<input type="hidden" id="clkNextBlockFlg02006"/>
+<input type="hidden" id="clkLastFlg02006"/>
+<input type="hidden" id="lastPageNum02006"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="sort_date_asc_flg"/>
+<input type="hidden" id="schCategoryCd"/>
+<input type="hidden" id="schToukouUserId"/>
+
+<input type="hidden" id="schCategoryName"/>
+<input type="hidden" id="schToukouUserName"/>
+
+
+</form>
+
+
+
+<script>
+( function ( $ ) {
+	var controller = new slidebars();
+	controller.init();
+
+	$( '.slidebar_right' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.open( 'slidebar_right' );
+		$('.slidebackground').fadeIn('slow');
+	} );
+	$( '.closearea' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.close( 'slidebar_right' );
+		$('.slidebackground').fadeOut('slow');
+	} );
+	$( '.slidebar_right2' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.open( 'slidebar_right2' );
+		$('.slidebackground').fadeIn('slow');
+	} );
+	$( '.closearea' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.close( 'slidebar_right2' );
+		$('.slidebackground').fadeOut('slow');
+	} );
+	$( '.slidebar_right3' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.open( 'slidebar_right3' );
+		$('.slidebackground').fadeIn('slow');
+	} );
+	$( '.closearea' ).on( 'click', function ( event ) {
+		event.stopPropagation();
+		controller.close( 'slidebar_right3' );
+		$('.slidebackground').fadeOut('slow');
+	} );
+
+	$( controller.events ).on( 'opened', function () {
+		$( '[canvas="container"]' ).addClass( 'js-close-any-slidebar' );
+	} );
+	$( controller.events ).on( 'closed', function () {
+		$( '[canvas="container"]' ).removeClass( 'js-close-any-slidebar' );
+	} );
+	$( 'body' ).on( 'click', '.js-close-any-slidebar', function ( event ) {
+		event.stopPropagation();
+		controller.close();
+	} );
+
+} ) ( jQuery );
+
+</script>
+
+</body>
+</html>

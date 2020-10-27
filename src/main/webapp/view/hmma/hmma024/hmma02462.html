@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－よく使う商品－商品グループ一覧</title>
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript">
+<!--
+//初期化
+$(document).ready(function() {
+	$('#goodsGroupItems tr:nth-child(1)').addClass("itemGroupSelected");
+});
+
+function selectGroup(obj, goodsGroup) {
+	$("tr").removeClass("itemGroupSelected");
+	obj.className = "itemGroupSelected";
+	window.parent.goodsFrame.submitGroup(goodsGroup);
+}
+//-->
+</script>
+</head>
+<body style="background:#ffffff;">
+<form id="hmma02462Form">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<!--  商品グループ一覧 -->
+	<table class="reserveSelectGroup">
+		<tbody id="goodsGroupItems">
+			<tr id="doGoodsGroupSelectLink" onclick="dummy">
+				<td class="nowrap">
+					<p><span id="goodsGroupName" te:omittag="true"/></p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<input type="hidden" id="gdsSalesKbn02462"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－回答フォーム作成ライブプレビュー(PC)</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01320IfForm" onSubmit="return doubleSubmitChk()">
+<font id="textfont" color="black">
+<table id="tablestyle" width="100%" bgcolor="white" border="1" cellspacing="0" bordercolor="black" rules="none">
+<tr>
+	<td colspan="2">
+		<b>
+		<!-- デバッグ↓1行 -->
+		<span id="enqName" te:omittag="true"/><br/>
+
+		【公開期限】<!--<span id="enqOpenDatetime" te:omittag="true"/>　～-->　
+			<span id="enqCloseDatetime" te:omittag="true"/>
+
+		</b>
+		<hr/>
+	</td>
+</tr>
+<tr id="ansKeyDisp2" style="display:inline;">
+	<td colspan="2">
+		<!--回答キーを入力し適用ボタンを押下して下さい。<br/>
+		※回答キーを入力しなくてもアンケートに回答することは可能です。<br/>-->
+		回答キー&nbsp;<input type="text" class="ipt" size="30"/><button onclick="return false;">適用</button><br/>
+		※回答キーを適用することにより、基本項目の入力を自動で行う事が出来ます。<br/>
+		&nbsp;&nbsp;必要が無ければ、回答キーを適用しなくてもアンケートに回答する事が可能です。
+		<hr/>
+	</td>
+</tr>
+
+<tr>
+	<td colspan="2"><b>■回答項目</b></td>
+</tr>
+<tr>
+<td colspan="2">
+<table width="100%">
+	<input type="hidden" id="enqqItemsSave" />
+	<!-- 繰り返し -->
+	<tbody id="enqqItems">
+	<tr id="enqqrow" class="dummy">
+		<td width="100%">
+			<span id="enqqText" te:omittag="true"/>
+			<span id="isEnqqRequiredFlg" te:omittag="true">（必須入力）</span>
+			<span id="isMultiAnsq-1" te:omittag="true">（複数選択可）</span>
+			<br/>
+			<!-- 択一回答設問の場合　→ラジオボタン繰り返し -->
+			<span id="isOneAnsq" te:omittag="true">
+				<span id="enqOneAnsResult" te:layout="pageDirection">
+	　　		<input type="radio" name="enqOneAnsResult" value="dummy"/>
+				</span>
+			</span>
+			<!-- フリー回答設問の場合　→テキストエリア -->
+			<span id="isFreeq" te:omittag="true">
+				　　<textarea id="freeqAns" title="フリー回答欄" rows="3" cols="75"></textarea>
+						<br/>&nbsp;(2000文字以内)<br/>
+			</span>
+			<!-- 複数選択回答設問の場合　→チェックボックス繰り返し -->
+			<span id="isMultiAnsq-2" te:omittag="true">
+				<div id="enqOneAnsItems">
+					<input type="checkbox" id="selFlg" onkeypress="enterCancel(event||window.event);"/>
+					<input type="hidden" id="chkDumHide"/>
+					<span id="aitemText"/><br/>
+				</div>
+				<br/>
+			</span>
+			<br/>
+		</td>
+	</tr>
+	</tbody>
+</table>
+</td>
+</tr>
+
+
+
+<tr id="isBaseItemflg-1">
+	<td colspan="2"><b>■基本項目</b></td>
+</tr>
+<tr id="isnameflg">
+	<td width="190"><span id="nameLabel" te:omittag="true"/></td>
+	<td><input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(全角文字　50文字以内)</td>
+</tr>
+<tr id="isnameflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isnickflg">
+	<td width="190"><span id="nickLabel" te:omittag="true"/></td>
+	<td><input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(全角文字　50文字以内)</td>
+</tr>
+<tr id="isnickflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="istelflg">
+	<td><span id="telLabel"/></td>
+	<td><input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(半角数字　各10文字以内)</td>
+</tr>
+<tr id="istelflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isgeneflg">
+	<td width="190"><span id="geneLabel"/></td>
+	<td><select id="kyaNendai"/></td>
+</tr>
+<tr id="isgeneflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="issexflg">
+	<td width="190"><span id="sexLabel"/></td>
+	<td><select id="kyaSex"/></td>
+</tr>
+<tr id="issexflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isjobflg">
+	<td width="190"><span id="jobLabel"/></td>
+	<td><select id="kyaSyokugyoCd" onkeypress="enterCancel(event||window.event);"/></td>
+</tr>
+<tr id="isjobflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="ismaddflg">
+	<td width="190"><span id="maddLabel"/></td>
+	<td>
+		<input type="text" class="ipt" size="30" onkeypress="enterCancel(event||window.event);"/>&nbsp;(半角英数字　100文字以内)
+	</td>
+</tr>
+<tr id="ismaddflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isaddcdflg">
+	<td width="190"><span id="addcdLabel"/></td>
+	<td><select id="kyaAddCd"/></td>
+</tr>
+<tr id="isaddcdflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isaddflg">
+	<td width="190"><span id="addLabel"/></td>
+	<td><input type="text" class="ipt" size="70" onkeypress="enterCancel(event||window.event);"/></td>
+</tr>
+<tr id="isaddflg-1">
+	<td width="190">&nbsp;</td>
+	<td>&nbsp;(全角文字　100文字以内)</td>
+</tr>
+<tr id="isaddflg-2">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isincomeflg">
+	<td width="190"><span id="incomeLabel"/></td>
+	<td><select id="incomeCd"/></td>
+</tr>
+<tr id="isincomeflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isfamilyflg">
+	<td width="190"><span id="familyLabel"/></td>
+	<td><select id="familyCd"/></td>
+</tr>
+<tr id="isfamilyflg-1">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr id="isBaseItemflg-2">
+	<td colspan="2">&nbsp;</td>
+</tr>
+<tr>
+	<td colspan="2" align="center"><button onclick="return false;">回答する</button></td>
+</tr>
+</table>
+</font>
+</form>
+</body></html>

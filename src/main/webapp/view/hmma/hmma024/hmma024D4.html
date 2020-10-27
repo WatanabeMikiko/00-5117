@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－業務商品紐付</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02471.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma024D4Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a id="doBackLink2" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>
+ 	業務商品紐付を店舗ごとに設定
+	<span id="isExistsGoodsName" te:omittag="true">
+		&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="goodsName" te:omittag="true"/>
+	</span>
+	</h2>
+
+	<div class="tableBackBottom">
+	<!-- メールリスト -->
+
+	<table id="goodsTbl" width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap">
+				<p>店舗名</p>
+			</td>
+			<td class="end nowrap">
+				<p>業務商品紐付</p>
+			</td>
+		</tr>
+		<!-- 繰り返し-->
+		<tbody id="goodsWorkLinkItems">
+
+			<tr id="approachGoodsRows" class="dummy" style="dummy">
+				<td class="nowrap">
+					<p><img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp" te:omittag="true"/></p>
+				</td>
+				<td width="350">
+
+   				<!-- アプローチ商品名 -->
+   				<span id="isExistsOfficeGoodsWorkLinkItems" te:omittag="true">
+    					<p>
+    						<span id="goodsWorkDtoItems" te:omittag="true">
+    							<span id="goodsWorkNameDsp" te:omittag="true"/>
+    							<span id="isNotLastgoodsWorkLinkDtoItems" te:omittag="true">／</span>
+    						</span>
+    					</p>
+					</span>
+   				<span id="isNotExistsOfficeGoodsWorkLinkItems" te:omittag="true">
+   					<p>業務商品紐付は選択されていません。</p>
+   				</span>
+
+				<a id="approachGoodsListLnk" onclick="dummy" class="fleft btn btn_9c"><img src="../../../img/hmma/icon/item.png" class="mr2" />商品を選択する</a>
+					<input type="submit" id="doHmma024D3" style="display:none;" />
+				</td>
+			</tr>
+
+		</tbody>
+		</table>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定する" class="btn" style="display:none;" />
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+<input type="hidden" id="goodsText" />
+<input type="hidden" id="goodsImageItemsSave" />
+<input type="hidden" id="thumbnailImageUrl" />
+<input type="hidden" id="tempFolder" />
+
+<input type="hidden" id="goodsWorkLinkItemsSize" />
+<input type="hidden" id="goodsWorkLinkBackupItemsSave" />
+
+<input type="hidden" id="goodsId-30" />
+
+</form>
+</body></html>

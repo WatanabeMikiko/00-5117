@@ -1,0 +1,16 @@
+html{
+	width:478px;
+	height:758px;
+	border:1px solid gray;
+}
+
+body{
+	width:460px;
+	height:740px;
+	border:1px solid gray;
+	-webkit-text-size-adjust: none;
+}
+
+button{
+	height:50px;
+}

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ECサイトポータル－購入商品詳細</title>
+
+<!-- パワナレ共通css -->
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<!-- パワナレ共通js -->
+<script src="../../../js/hmma/common/over.js" type="text/javascript"></script>
+<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+
+<body id="blankWindow">
+<form id="hmma02410Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="blankWindowSubTitle">
+		<span id="ecstKyaNameSei" te:omittag="true"/>&nbsp;<span id="ecstKyaNameMei" te:omittag="true"/>の購入商品
+	</div>
+	<!-- メールリスト -->
+	<div class="tableBackBottom">
+	<table id="goodsTbl" width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td width="50">
+				<p>商品コード</p>
+			</td>
+			<td width="190">
+				<p>商品名</p>
+			</td>
+			<td width="60">
+				<p>単価</p>
+			</td>
+			<td width="60">
+				<p>数量</p>
+			</td>
+			<td width="60">
+				<p>合計金額</p>
+			</td>
+			<td  width="60" class="end">
+				<p>送料</p>
+			</td>
+			<td width="190">
+				<p>オプション</p>
+			</td>
+		</tr>
+		<tbody id="EcSalesTemporaryDetailDtoItems">
+
+		<tr id="goodsDetailsrow" class="dummy" style="dummy">
+			<td>
+				<p><span id="ecstdPublicGoodsCd" te:omittag="true"/></p>
+			</td>
+			<td>
+				<img src="../../../img/hmma/icon/item3.png" class="mr2" /><span id="ecstdGoodsName" te:omittag="true"/>
+			</td>
+			<td class="nowrap" align="right">
+				<p><span class="arial"><span id="ecstdGoodsPrice" te:omittag="true"/></span><span class="mTani">円</span></p>
+			</td>
+			<td class="nowrap" align="right">
+				<p><span class="arial"><span id="ecstdAmount" te:omittag="true"/></span><span class="mTani">個</span></p>
+			</td>
+			<td class="nowrap" align="right">
+				<p><span class="arial"><span id="ecstdGoodsTotal" te:omittag="true"/></span><span class="mTani">円</span></p>
+			</td>
+			<td class="nowrap">
+				<span id="isFreePostage" te:omittag="true"><p>無料</p></span>
+				<span id="isNotFreePostage" te:omittag="true"><p>有料</p></span>
+			</td>
+            <td class="nowrap">
+				<p><span class="arial"><span id="ecstdNotes" te:escape="false" te:omittag="true"/></span></p>
+            </td>
+		</tr>
+
+		</tbody>
+	</table>
+	</div>
+
+  <span id="isNotNullEcstNotes" te:omittag="true">
+  <br />
+  	<div class="tableBackBottom">
+  	<table id="goodsTbl" width="100%" class="maillist">
+  		<tr class="maillist_title">
+  			<td>
+  				<p>備考</p>
+  			</td>
+  		</tr>
+  		<tr>
+  			<td>
+  				<p>
+  					<span id="ecstNotes" te:omittag="true" te:escape="false"/>
+  				</p>
+  			</td>
+  		</tr>
+  	</table>
+  	</div>
+  </span>
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+	</div>
+
+</form>
+</body></html>

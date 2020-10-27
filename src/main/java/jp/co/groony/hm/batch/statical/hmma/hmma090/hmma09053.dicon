@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- ユーザ接続情報削除処理タスク -->
+    <component name="hmma09053" class="jp.co.groony.hm.batch.statical.hmma.hmma090.Hmma09053STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="deleteConnectionInfo">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 会計開始期DAO -->
+	<component name="AccountingYearDao" class="jp.co.groony.hm.dao.AccountingYearDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 会計期DAO -->
+	<component name="AccountingPeriodDao" class="jp.co.groony.hm.dao.AccountingPeriodDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+</components>

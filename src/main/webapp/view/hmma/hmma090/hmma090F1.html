@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP &gt; 端末設定</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090F1.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+</head>
+<body>
+	<form id="hmma090F1Form" onsubmit="return doubleSubmitChk()">
+		<div id="subMenu">
+			<div id="subMenuRight" class="subMenuLinks">
+				<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png"
+					alt="" />マスタメンテトップ</a> <input type="submit" id="doHmma09000" style="display: none;" />
+			</div>
+			<!-- subMenuRight -->
+		</div>
+		<!-- subMenu -->
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames" />
+			</div>
+		</div>
+
+		<div id="isLimitTermCount" te:omittag="true">
+			<span class="warning tableBack">既に登録上限数のタブレット端末が登録されています。新たにタブレット端末を追加登録する場合は、利用タブレット端末数を追加購入して下さい。</span>
+		</div>
+
+		<h2>
+			<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：<span id="syozokuTenpoGroupName-1"
+				te:omittag="true" /> &rsaquo; <span id="ofName" te:omittag="true" /></span> <input type="hidden" id="syozokuTenpoGroupName" />
+		</h2>
+
+
+		<div class="tableBack pt10 pb10 pl15 pr15">
+			<p>タブレット端末を設定します。</p>
+			<br />
+			<p class="commentBox">タブレット端末の「削除」、ならびに[型名]の「変更」を行った場合にはタブレット端末の動作に重大な悪影響を及ぼす可能性がありますので取扱には十分注意してください。</p>
+		</div>
+
+
+		<table width="100%">
+
+			<tr>
+				<td>
+					<h3>
+						<img src="../../../img/hmma/icon/plus2.gif" />タブレット端末の新規追加
+					</h3>
+
+					<div class="pl15 pr15 mb0">
+						<table class="normalTable" width="100%">
+							<tr>
+								<th class="nowrap" width="10">
+									<p>型名</p>
+								</th>
+								<td class="nowrap"><input type="text" class="inputText" id="tabSerialNoIns" title="型名"
+									onkeypress="enterCancel(event||window.event,'');" /> <span id="tabSerialNoInsMessage" class="valimes" /></td>
+							</tr>
+							<tr>
+								<th class="nowrap" width="10">
+									<p>端末名</p>
+								</th>
+								<td class="nowrap"><input type="text" class="inputText" id="termNameIns" title="端末名"
+									onkeypress="enterCancel(event||window.event,'');" style="width: 50%;" /> <span id="termNameInsMessage"
+									class="valimes" /></td>
+							</tr>
+							<tr>
+								<th class="nowrap" width="10">
+									<p>端末上限数</p>
+								</th>
+								<td class="nowrap">
+									<span id="termCnt" />／<span id="ptAllCnt" />
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+
+			<tr>
+				<td align="left" class="tableBackBottom pb10 pt5">
+					<div id="isShowInsert" te:omittag="true">
+						<a id="insBtn" onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto">新しく端末を追加する</a>
+						<input type="submit" id="doInsert" style="display: none" onclick="return insertConfirm();" />
+					</div>
+				</td>
+			</tr>
+
+			<!-- =======================一覧======================= -->
+			<tr>
+				<td align="left" class="tableBackTop">
+					<h3 class="mb0 bottomBorder">
+						<img src="../../../img/hmma/icon/users.png" />端末一覧
+					</h3>
+				</td>
+			</tr>
+
+			<!--<span id="istabletTermListFlg" te:omittag="true">-->
+			<tr>
+				<td>
+					<div class="tableBackBottom">
+						<!-- メールリスト -->
+						<table width="100%" class="maillist">
+							<tr class="maillist_title">
+								<td class="nowrap" width="22">
+									<p>型名</p>
+								</td>
+								<td class="nowrap">
+									<p>端末名</p>
+								</td>
+								<td class="nowrap">
+									<p>バージョン</p>
+								</td>
+								<td class="nowrap">
+									<p>業種</p>
+								</td>
+								<td class="nowrap">
+									<p>QRコード</p>
+								</td>
+								<td width="60" class="end nowrap">
+									<p>削除</p>
+								</td>
+							</tr>
+
+							<span id="tabletTermNewItems" te:omittag="true">
+								<tr id="sgrow" class="dummy" align="left">
+									<th class="nowrap" width="22"><input type="hidden" id="tabletTermNewIndex" />
+										<p>
+											<input type="text" class="inputText" id="modelName" title="型名" onkeypress="enterCancel(event||window.event);" /><br />
+											<span id="tabSerialIdMessage" class="valimes" />
+										</p> <input type="hidden" id="tabSerialIdPara" /> <input type="hidden" id="tabTermId" /></th>
+									<td class="nowrap">
+										<p>
+											<input type="text" class="inputText" id="termName" title="端末名" onkeypress="enterCancel(event||window.event);"
+												style="width: 96%;" /><br /> <span id="termNameMessage" class="valimes" />
+										</p>
+									</td>
+									<td class="nowrap">
+										<p>
+											<span id="termVersion" />
+										</p>
+									</td>
+									<td width="100"><select id="appTypeItems" /></td>
+									<td class="vTop mt4 pr10"><img id="tabletQrUrl" src="dummy" /></td>
+									<td width="60"><a id="posTermDelLink" onclick="dummy" class="btn btn_5c mr10"><img
+											src="../../../img/hmma/icon/delete.png" />削除する</a> <input type="submit" class="btn" id="doDelete"
+										value="delbtnLabel" onclick="return deleteConfirm();" style="display: none" /></td>
+								</tr>
+							</span>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<div class="tableBack pt10 pb10 pl15 pr15">
+			<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a> <input type="submit" id="doUpdate"
+				onclick="return updateConfirm();" style="display: none;" />
+		</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a id="backBtn" onclick="linkSubmit('doHmma090F0')" class="backSamePage">店舗選択に戻る</a>
+		</div>
+		<input type="submit" id="doHmma090F0" value="店舗選択に戻る" class="btn" style="display: none;" />
+
+		<!--画面遷移パラメータ-->
+		<input type="hidden" id="selectOffice" />
+
+		<!-- 更新元リスト -->
+		<input type="hidden" id="tabletTermListSave" />
+		<input type="hidden" id="ptAllCnt" />
+
+	</form>
+</body>
+</html>

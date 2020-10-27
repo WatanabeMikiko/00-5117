@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザデータエクスポート</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<!--<script type="text/javascript" src="../../../js/prototype/prototype.js"></script>
+<script type="text/javascript" src="../../../js/bramus/jsProgressBarHandler.js"></script>-->
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma00110.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma00110Form" enctype="multipart/form-data">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	
+	<h2>ユーザデータのエクスポート</h2>
+	<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+	<br />
+	<div class="c_title">&nbsp;&nbsp;&nbsp;&nbsp;出力項目を選択して「エクスポート」ボタンをクリックしてください。</div>
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pr15 pl15 pt10">
+				<table width="100%" class="normalTable mb10">
+					<tr>
+						<th style="width:140px;">
+							出力項目
+						</th>
+						<td colspan="3" style="width:400px;">
+        			<input type="checkbox" id="haUserNameChk" disabled="true"/><label for="haUserNameChk">名前[必須]</label><br/>
+        			<input type="checkbox" id="haUserIdChk" disabled="true"/><label for="haUserIdChk">ログインID[必須]</label><br/>
+        			<input type="checkbox" id="haPassChk" disabled="true"/><label for="haPassChk">パスワード[必須]</label><br/>
+        			<input type="checkbox" id="haUserMailChk"/><label for="haUserMailChk">メールアドレス[任意]</label><br/>
+        			<input type="checkbox" id="haUserBikouChk"/><label for="haUserBikouChk">備考[任意]</label>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+						
+						</th>
+						<td colspan="3" style="width:1060px;">
+							<a name="htmlImg"/>
+							<a name="expResult"/>
+							<a id="doExportLink" onclick="linkSubmit('doExport');" class="btn btn_6c" >エクスポート</a>
+							<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();"/>
+							<input type="hidden" id="OffsetTop"/>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack pr15 pl15 pt10 pb10">
+			
+    	<div id="exportMsg" style="display:none;">
+    		<span class="bold">≫ </span>エクスポート中です。しばらくお待ちください。
+    	</div>
+    	
+				<table width="100%" class="normalTable">
+				<tr>
+					<th colspan="4" style="width:120px;">
+						<div class="c_title">エクスポート結果</div>
+					</th>
+				</tr>
+				<tr class="alt">
+					<th style="width:140px;">
+						最終エクスポートファイル<br />
+						<li><a href="./haUser_export_file.pdf" target="_blank">ファイル仕様書</a></li>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<a id="doDownloadLink" onclick="linkSubmit('doDownload');" class="btn btn_6c" disabled="dummy">ダウンロード</a>
+						<input type="submit" id="doDownload" value="ダウンロード" class="btn" style="display:none;"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポート日時<br/>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportDatetime" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>					
+					</td>
+				</tr>
+				<tr class="alt">
+					<th style="width:140px;">
+						ステータス／進捗
+					</th>
+					<td style="width:auto;">
+						<input type="text" id="exportStatusName" class="tsb" readonly="true" style="background:#EEEEEE;"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+						<br/>
+						<span id="isexpProgressDspFlg" te:omittag="true">
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--<span class="progressBar" id="exportProgressBar">0%</span>--><div id="progressBar"></div>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						処理結果
+					</th>
+					<td colspan="3" style="width:auto;">
+						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="inputText line15" readonly="true" style="background:#EEEEEE;" /><br/>
+					</td>
+				</tr>
+			</table>
+			</td>
+		</tr>
+		<!--
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a onclick="linkSubmit('doHmma01700');" class="btn btn_7c centerAuto">顧客一覧に戻る</a>
+				<input type="submit" id="doHmma01700" value="顧客一覧に戻る" style="display:none;" class="btn"/>
+
+			</td>
+		</tr>
+		-->
+	</table>
+
+<script language="javascript" type="text/javascript">
+	if (document.getElementById("OffsetTop").value == "true") {
+   	//location.href = "#htmlImg"; 
+	}
+</script>
+
+
+</form>
+</body></html>

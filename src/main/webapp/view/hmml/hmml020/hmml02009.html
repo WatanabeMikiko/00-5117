@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=yes" />
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+
+var clickDialogLeftButton;
+var clickDialogRightButton;
+var noneFunction = function(){
+};
+var cancelFunction = function(){
+	linkSubmit('doHmml02003');
+};
+
+function clickBackButton() {
+	var updateFlag = false;
+	$("#officeItems").find("li").each(function(index, element){
+		if("true" == $(element).find("input[id$=existFlag]").val()
+				&& false == $(element).find("input[id$=checkFlag]").prop("checked")){
+			updateFlag = true;
+		}else if("false" == $(element).find("input[id$=existFlag]").val()
+				&& true == $(element).find("input[id$=checkFlag]").prop("checked")){
+			updateFlag = true;
+		}
+	});
+	if(updateFlag){
+		clickDialogLeftButton = noneFunction;
+		clickDialogRightButton = cancelFunction;
+		lmappShowDialog("キャンセル","内容を変更してます。変更内容をキャンセルしてホーム画面へ戻ります。よろしいですか？","1","いいえ","1","ホーム画面へ");
+	}else{
+		linkSubmit('doHmml02003');
+	}
+}
+
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml02009Form" onSubmit="return doubleSubmitChk()">
+
+	<div class="header cancelver">
+		<div class="displaytable">
+			<div>
+				<a onClick="clickBackButton();" data-remodal-target="cancelreservation">
+					キャンセル
+				</a>
+			</div>
+			<div>
+				<h2>関連する店舗を追加</h2>
+			</div>
+			<div>
+				<button type="button" onClick="linkSubmit('doDone');">完了</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="affiliatedshoplist mgt45">
+
+		<div id="allMessagesDisp" class="master_error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+
+		<div class="title_normal clfx">
+			<p>店舗数<span class="colon">:</span><span id="officeCount" te:omittag="true"/>件</p>
+		</div>
+
+		<div>
+			<ul class="master_shopchecklist" id="officeItems">
+				<li>
+					<input type="hidden" id="officeIndex"/>
+					<label>
+						<p class="listtitle"><span id="ofName" te:omittag="true"/></p>
+						<div class="displaytable">
+							<div class="imagebox">
+								<span id="isNotSyoukaiEyeCatchingImg" te:omittag="true">
+									<div class="thumbnail noimage">
+										<div class="centered">
+											<img src="../../../img/hmml/app_common/svg/lmapp_noimage_symbol_LM_W.svg"/>
+										</div>
+									</div>
+								</span>
+								<span id="isSyoukaiEyeCatchingImg" te:omittag="true">
+									<div class="thumbnail">
+										<div class="centered">
+											<img id="syoukaiEyeCatchingImg" src="dummy"/>
+										</div>
+									</div>
+								</span>
+							</div>
+							<div class="shopinfo">
+								<div class="displaytable">
+									<div>
+										<div class="th">住所</div>
+										<div class="td"><p><span id="ofAddress" te:omittag="true"/></p></div>
+									</div>
+									<div>
+										<div class="th">最寄り駅</div>
+										<div class="td"><p><span id="syoukaiMoyoriEkiText" te:omittag="true"/></p></div>
+									</div>
+									<div>
+										<div class="th">営業時間</div>
+										<div class="td"><p><span id="syoukaiEigiyouJikanText" te:omittag="true"/></p></div>
+									</div>
+									<div>
+										<div class="th">定休日</div>
+										<div class="td"><p><span id="syoukaiTeikilyuubiText" te:omittag="true"/></p></div>
+									</div>
+								</div>
+							</div>
+							<div class="checkbox">
+								<input type="checkbox" id="checkFlag"/>
+								<span class="lmcheck"></span>
+							</div>
+						</div>
+						<input type="hidden" id="dispOrder"/>
+						<input type="hidden" id="existFlag"/>
+					</label>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+
+<input type="submit" id="doDone" style="display:none;"/>
+<input type="submit" id="doHmml02003" style="display:none;"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+</form>
+</body>
+</html>

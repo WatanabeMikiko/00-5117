@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+
+
+.tableBack table.maillist tr td.shop img							{margin-right:3px;}
+.tableBack table.maillist tr td.banner								{}
+
+.tableBack table.maillist tr td.banner .bannerbox					{width:100px; height:60px; border:1px solid #bdbeb6; position:relative; overflow:hidden; cursor:pointer;}
+.tableBack table.maillist tr td.banner .bannerbox span				{width:100%; height:100%; position:absolute; top:0; left:0; transform: translate(50%,50%); -webkit-transform: translate(50%,50%); -ms-transform: translate(50%,50%);}
+.tableBack table.maillist tr td.banner .bannerbox span img			{max-height:100%; transform: translate(-50%,-50%); -webkit-transform: translate(-50%,-50%); -ms-transform: translate(-50%,-50%);}
+
+
+
+.remodal.pkmodal .box img											{max-width:100%;}

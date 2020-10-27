@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=yes" />
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slick.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slick-theme.css"/>
+
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+	<script src="../../../js/hmml/app_common/slick.min.js"></script>
+
+<script type="text/javascript">
+<!--
+$(document).ready(function() {
+	$(".slider2").slick({
+		arrows: false,
+		dots: true,
+		centerMode: true,
+		centerPadding:"25px",
+	});
+});
+function clickBackButton() {
+	linkSubmit('doHmml02003');
+}
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml02010Form" onSubmit="return doubleSubmitChk()">
+
+<div class="G3bg">
+
+	<div class="header nothing">
+		<div class="displaytable">
+			<div>
+				<a onClick="linkSubmit('doHmml02003');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2></h2>
+			</div>
+			<div>
+			</div>
+		</div>
+	</div>
+
+	<div class="about_lm pdt45">
+		<h2>
+			<img src="../../../img/hmml/app_common/svg/lmapp_logomark_LM_W.svg" />
+			<p>ライブメンバーズとは</p>
+		</h2>
+		<div class="pd15 tj text13">
+			<p>会員機能のライブメンバーズは、24時間いつでも簡単にお店の予約を行え、予約の変更やキャンセルもライブメンバーズひとつで行えます。<br />アプリ版の独自機能としてお知らせや予約日をプッシュ通知でお知らせします。</p>
+		</div>
+		<div>
+			<div class="slider2">
+				<div class="p_relative">
+					<div class="positionimg">
+						<img src="../../../img/hmml/app_common/lmabout_image01.png" />
+					</div>
+					<div class="positiontext">
+						<p class="text17b mgb10">夜中でもいつでもお店予約</p>
+						<p>お店の空き状況を見ながら<br />24時間いつでもかんたんにお店予約<br />予約のキャンセルもスマホから</p>
+					</div>
+				</div>
+				<div class="p_relative">
+					<div class="positionimg">
+						<img src="../../../img/hmml/app_common/lmabout_image02.png" />
+					</div>
+					<div class="positiontext">
+						<p class="text17b mgb10">プッシュ通知でお知らせ</p>
+						<p>お得な情報や予約日を<br />プッシュ通知で事前にお知らせ<br />うっかり予約忘れの防止に</p>
+					</div>
+				</div>
+				<div class="p_relative">
+					<div class="positionimg">
+						<img src="../../../img/hmml/app_common/lmabout_image03.png" />
+					</div>
+					<div class="positiontext">
+						<p class="text17b mgb10">履歴一覧</p>
+						<p>来店した履歴はもちろん、<br />回数券やチケットの残高を<br />かんたんに確認できます</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="privacypolicylink">
+			<a onClick="linkSubmit('doHmml02011');">プライバシーポリシー</a>
+		</div>
+
+	</div>
+
+</div>
+
+<input type="submit" id="doHmml02003" style="display:none;"/>
+<input type="submit" id="doHmml02011" style="display:none;"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 領収書設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090B13.js?var=20170514"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090B13Form" onSubmit="return doubleSubmitChk()">
+
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h3>領収書：一括変更</h3>
+	<div class="tableBackBottom pt10 pb15 pl15 pr15">
+
+		<div class="pl15 pr15 pb10">
+			<table width="100%" class="normalTable mb5">
+				<tr>
+					<th class="nowrap" style="width:80px;">
+						<p>宛名</p>
+					</th>
+					<td align="left">
+        		&nbsp;&nbsp;<input type="radio" id="ikkatuPsmReceiptNameKbn0" name="ikkatuPsmReceiptNameKbn" value="0" checked="checked" />
+        			<label for="ikkatuPsmReceiptNameKbn0">顧客名を印字する</label>&nbsp;／
+        		&nbsp;&nbsp;<input type="radio" id="ikkatuPsmReceiptNameKbn1" name="ikkatuPsmReceiptNameKbn" value="1" />
+        			<label for="ikkatuPsmReceiptNameKbn1">印字しない</label>
+					</td>
+
+				</tr>
+			</table>
+		</div>
+
+		<a class="btn btn_6c centerAuto" id="ikkatuButton">一括変更する</a>
+	</div>
+
+	<h3 class="mb0">個別変更</h3>
+	<div class="tableBackBottom">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" colspan="2" >
+					<p>店舗名</p>
+				</td>
+				<td class="nowrap">
+					<p>宛名</p>
+				</td>
+
+			</tr>
+			<tbody id="posSystemManageItems">
+				<tr id="posSystemManageRow" class="dummy">
+					<td class="nowrap" width="10">
+						<p><span id="ofNameDisp" te:omittag="true"/></p>
+							<input type="hidden" id="officeCd" />
+					</td>
+					<td class="nowrap">
+						<p>&nbsp;&nbsp;&nbsp;</p>
+					</td>
+
+					<td class="nowrap" style="padding-left:5;">
+        			<select id="psmReceiptNameKbn"/>
+					</td>
+
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<a onclick="linkSubmit('doSetPsmReceiptChangeKbn');" class="btn btn_4c centerAuto">設定する</a>
+		<input type="submit" id="doSetPsmReceiptChangeKbn" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+</form>
+</body></html>

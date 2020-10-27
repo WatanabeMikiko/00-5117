@@ -1,0 +1,12 @@
+@charset "UTF-8";
+
+.scroll_div							{overflow: auto; overflow-scrolling:touch;}
+.scroll_div table					{border-collapse:collapse; border-spacing:0;}
+.scroll_div table thead,
+.scroll_div table tbody				{}
+.scroll_div table th,
+.scroll_div table td				{padding:5px; background: #fff; border:1px solid #DFE0D8; text-align: center;}
+.scroll_div table thead th			{font-size:12px; background:#DFE0D8; border:1px solid #fff; border-bottom:1px solid #BABBB3; min-width:130px; white-space: nowrap;}
+.scroll_div table tbody th,
+.scroll_div table tbody th			{background:#DFE0D8; border:1px solid #fff; white-space: nowrap;}
+.scroll_div table tbody td			{font-size:11px; width:125px; height:125px; padding:0;}

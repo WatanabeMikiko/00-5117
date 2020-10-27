@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+	<link rel="stylesheet" href="../../../css/hmml/white/reset.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmml/white/coupon.css" type="text/css" />
+	<title>Live Members | クーポン</title>
+</head>
+<body>
+<form id="hmml00700Form">
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+<div id="coupon" class="white">
+	<div id="baseContainer">
+		<p style="margin-bottom:18px;">このページをプリントアウトしたものを会計の際ご提示ください。</p>
+		<div class="ticketContainer">
+<span id="isErrCouponFlag" te:omittag="true">
+			<h1><font color="#f00000">このクーポン券はご利用になれません。</font></h1>
+</span>
+<span id="isUsedCouponFlag" te:omittag="true">
+			<h1><font color="#f00000">このクーポン券はご利用済みです。</font></h1>
+</span>
+			<h1><span id="pctTitle" te:omittag="true"/></h1>
+			<div class="box1">
+				<table>
+					<tr>
+						<td width="440">
+<span id="isNotPctDiscountZero" te:omittag="true">
+			<h2><span id="isPctWariSyuAccount" te:omittag="true">会計から</span>
+			<span id="isPctWariSyuGoods" te:omittag="true"><span id="gdsName" te:omittag="true"/></span></h2>
+			<h3><span id="isPctDiscountKbnPrice" te:omittag="true">&yen;<span id="pctDiscountPrice" te:omittag="true"/></span>
+			<span id="isPctDiscountKbnPercent" te:omittag="true"><span id="pctDiscountPercent" te:omittag="true"/><span>%</span></span>
+			<span>OFF</span></h3>
+</span>
+						</td>
+						<td valign="top">
+							<h4>有効期間</h4>
+							<div class="limit">
+<span id="isPctLimitFlg" te:omittag="true">
+
+								<p class="year"><span id="pctLimitDateYy"/>年</p>
+								<p class="day"><span id="pctLimitDateMm"/>/<span id="pctLimitDateDd"/><span class="f18"><span id="pctLimitDateWeek"/></span></p>
+</span>
+<span id="isNotPctLimitFlg" te:omittag="true">
+								<p class="year"></p>
+								<p class="day">無期限</p>
+</span>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+<span id="ismcTextHtmlDisp" te:omittag="true">
+			<div class="box2">
+				<p><span id="mcTextHtml" te:escape="false" te:omittag="true"/></p>
+			</div>
+</span>
+			<div class="box3">
+				<table>
+					<tr>
+						<td width="32">
+							<img src="" height="32" alt="" />
+						</td>
+						<td class="add">
+							<p>
+<span id="coKaiinSyaMei" te:omittag="true"/>&nbsp;<span id="coOfficeMei" te:omittag="true"/>　Tel.<span id="coOfficeTelNo" te:omittag="true"/><br />
+<span id="coOfficeAddress" te:omittag="true"/>
+							</p>
+						</td>
+						<td class="no">
+							<p>
+<span>No.</span><span id="sOfficeCd" te:omittag="true"/>-<span id="termId" te:omittag="true"/>-<span id="pctPrintCouponNo" te:omittag="true"/>
+							</p>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+	<!-- baseContainer -->
+
+</div>
+</form>
+</body>
+</html>

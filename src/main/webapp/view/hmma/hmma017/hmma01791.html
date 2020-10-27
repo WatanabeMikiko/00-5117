@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客グループ項目編集</title>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	// 日付入力Datepickerの設定
+  $(":input[id*=itemColumnDateValue]").datepicker({
+	  	showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+      dateFormat: 'yy/mm/dd',
+      showMonthAfterYear: true,
+      monthNames: ['年１月', '年２月', '年３月', '年４月', '年５月', '年６月', '年７月', '年８月', '年９月', '年１０月', '年１１月', '年１２月']
+  });
+});
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmma01791Form" onSubmit="return doubleSubmitChk()">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01780');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/users.png" />顧客グループ[<span id="kokyakuGroupName" te:omittag="true"/>]の項目編集</h2>
+	<div class="tableBack pl15 pt10 pr15 pb10">
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+
+
+		<span id="isEditFlg" te:omittag="true">
+			<p class="fRed">項目が変更されました。[更新]ボタンをクリックすると登録が行われます。</p>
+		</span>
+
+		<p>300行まで追加できます。</p>
+	</div>
+	<div class="tableBack pl15 pt10 pr15 pb10">
+		<span id="isRowAddAble" te:omittag="true">
+			<a onclick="linkSubmit('doAddRow');" class="btn btn_10c mb10"><img src="../../../img/hmma/icon/plus2.png" />行を追加</a>
+			<input type="submit" id="doAddRow" value="行追加" style="display:none;"/>
+		</span>
+
+		<table class=" mb10" width="100%">
+			<tbody id="kokyakuGroupItemLayoutDtoItems">
+				<tr>
+					<td style="padding:0; border:0;">
+						<table class="resetTable mb10" width="100%" style="height:80px;">
+							<tr>
+								<span id="kokyakuGroupItemDtoItems">
+								<td>
+									<table class="normalTable" width="100%" style="height:80px;">
+				    						<tr>
+											<th style="width:120px;">
+												<span id="itemName" te:omittag="true"/>
+							            		</th>
+							            		<td id="itemColumn" class="tsel" colspan="dummy">
+												<!-- テキスト形式 -->
+												<span id="isTextColumn" te:omittag="true">
+													<input type="text" id="itemColumnTextValue" class="inputText" size="dummy" style="ime-mode: active;"/>
+												</span>
+												<!-- 日付形式 -->
+												<span id="isDateColumn" te:omittag="true">
+													<input type="text" id="itemColumnDateValue" class="inputText" style="ime-mode: disabled;"/>
+												</span>
+												<!-- リスト形式 -->
+												<span id="isSelectColumn" te:omittag="true">
+						    						<select id="itemColumnSelectValue">
+						    							<option value="0"></option>
+						    						</select>
+												</span>
+												<!-- チェック形式 -->
+												<span id="isCheckColumn" te:omittag="true">
+													<input type="checkbox" id="itemColumnCheckValue"/>
+												</span>
+							           			</td>
+				    						</tr>
+				    						<tr>
+				    							<th class="colorDark1" colspan="2">
+												<span id="isNullItemName" te:omittag="true">
+													<p class="fRed">項目が設定されていません。「編集」ボタンから設定してください。</p>
+												</span>
+												<span id="isColDelAble" te:omittag="true">
+													<a id="doDelColLink" onclick="dummy" class="btn_s btn_6c_s fright ml2 light"><img src="../../../img/hmma/icon/delete.png" class="mb2 mr2" />列を削除</a>
+													<input type="submit" id="doDelCol" value="削除" style="display:none;"/>
+												</span>
+										    		<a id="doHmma01792Link" onclick="dummy" class="btn_s btn_6c_s fright light"><img src="../../../img/hmma/icon/edit.png" class="mr2" />編集</a>
+												<input type="submit" id="doHmma01792" value="編集" style="display:none;"/>
+				    							</th>
+				    						</tr>
+	    								</table>
+								</td>
+		       					</span>
+	    						</tr>
+	    					</table>
+					</td>
+					<td>
+	    					<table class="mb10" style="height:80px;">
+	    						<tr>
+								<th width="92" class="pl10" style="background:#cecfc7; border-right:1px solid #babbb3; border-top:1px solid #babbb3; border-bottom:1px solid #babbb3;">
+									<span id="isColAddAble" te:omittag="true">
+										<a id="doAddColLink" onclick="dummy" class="btn_s btn_6c_s light"><img src="../../../img/hmma/icon/plus_mini.png" />列を追加</a>
+										<input type="submit" id="doAddCol" value="列追加" style="display:none;"/>
+						    			</span>
+								</th>
+								<th width="100" class="pl10" style="background:#cecfc7; border-right:1px solid #babbb3; border-top:1px solid #babbb3; border-bottom:1px solid #babbb3;">
+						    			<span id="isRowDelAble" te:omittag="true">
+										<a id="doDelRowLink" onclick="dummy" class="btn btn_5c light"><img src="../../../img/hmma/icon/delete.png" />行を削除</a>
+						    				<input type="submit" id="doDelRow" value="行削除" style="display:none;"/>
+						    			</span>
+								</th>
+	    						</tr>
+	    					</table>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="tableBack pl15 pr15 pt10 pb10 centerAlign">
+		<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto mb5">更新</a>
+		<input type="submit" id="doUpdate" value="updbtnLabel" class="btn btn_5c centerAuto" style="display:none;" onclick="return updateConfirm();"/>
+
+		<span id="isregedFlg" te:omittag="true">
+    		<a onclick="linkSubmit('doDelete');" class="btn btn_5c centerAuto"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+    		<input type="submit" id="doDelete" value="editbtnLabel" style="display:none;" onclick="return deleteConfirm();"/>
+    </span>
+	</div>
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<a onclick="linkSubmit('doHmma01780');" class="backSamePage">顧客グループ一覧</a>
+	</div>
+
+	<input type="hidden" id="selKokyakuGroupCode" />
+	<input type="hidden" id="kgiItemCdItemsSave-30" />
+	<input type="hidden" id="kgiItemCdIndex" />
+	<input type="hidden" id="regedFlg" />
+
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+
+</html>

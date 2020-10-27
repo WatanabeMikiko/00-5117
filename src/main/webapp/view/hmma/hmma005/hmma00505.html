@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガ配信－配信メルマガ編集確認</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm005/hm005.css"/>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma005/hmma005.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma005/hmma00502.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00505Form">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+         	</span>
+         	</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+			<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+			<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+    			<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+    			<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+			</span>
+			-->
+			<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+			<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom">
+
+				<h2><span id="smgTitle-1" te:omittag="true"/>のメルマガ内容</h2>
+				<div class="pl15 pr15 pt10">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th width="10" class="nowrap">
+						送信元メールアドレス
+					</th>
+					<td>
+						<span id="mgFromMadd" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th width="10" class="nowrap">
+						送信者名
+					</th>
+					<td>
+						<span id="mgFromName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th width="10" class="nowrap">
+						メルマガタイトル
+					</th>
+					<td>
+						<span id="smgTitle" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th width="10" class="nowrap">
+						配信区分（配信日時）
+					</th>
+					<td>
+        			<span id="smgSendKbnName" te:omittag="true"/>
+        			<span id="issmgSendDatetimeTimerFlg" te:omittag="true">
+        			（<span id="smgSendDate" te:omittag="true"/>　<span id="smgSendTime" te:omittag="true"/>）
+        			</span>
+					</td>
+				</tr>
+				<tr>
+					<th width="10" class="nowrap">
+						<p>添付ファイル</p>
+					</th>
+					<td>
+    				<div id="attachFileNameItems" class="attach">
+    					<a id="openAttach" href="dummy" class="mr3">
+    						<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+    						<span id="attachFileName" te:omittag="true"/>
+    					</a>
+    					<br/>
+    				</div>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th width="10" class="nowrap">
+						<p>メルマガ本文</p>
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+
+						<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+						<span id="ispreFlg" te:omittag="true">
+
+<!-- preタグを使うので本文の表示に影響しないようインデントしない -->
+<pre>
+<span name="smgText" id="smgText" te:omittag="true"/><br/>
+<span name="smgFooter" id="smgFooter" te:omittag="true"/>
+</pre>
+						</span>
+						<span id="isNotpreFlg" te:omittag="true">
+										<!-- iframeに変更 2011/03/02 shimajiri -->
+			            	<iframe src="./hmma00515If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+<!--						    <span name="smgTextHtml" id="smgTextHtml" te:escape="false" te:omittag="true"/>
+						    <br/>
+						    <span name="smgFooterHtml" id="smgFooterHtml" te:escape="false" te:omittag="true"/>-->
+						</span>
+
+					</td>
+				</tr>
+				<!--
+				<tr>
+					<th>
+						<p>携帯プレビュー</p>
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+						<div class="mobilePreview">
+							<div class="mobilePreviewMonitor">
+								<span name="mgtTextMobPrev" id="mgtTextMobPrev" te:escape="false" te:omittag="true"/><br/>
+								<span name="smgFooter-2" id="smgFooter-2" te:omittag="true"/>
+								<span id="isNotpreFlg-2" te:omittag="true">
+								    <span name="smgText-2" id="smgText-2" te:escape="false" te:omittag="true"/><br/>
+								    <span name="smgFooter-2" id="smgFooter-2" te:escape="false" te:omittag="true"/>
+								</span>
+							</div>
+						</div>
+						<p>※各キャリア、機種によって見え方が異なる場合があります。</p>
+					</td>
+				</tr>
+				-->
+				<tr>
+					<th>
+						<p>配信対象設定</p>
+					</th>
+					<td>
+						<p class="mb5">配信顧客数は<strong><span id="mgIndividualKokyakuCnt" te:omittag="true"/></strong>人です。</p>
+						<a id="doIndividualWindowLink" onclick="linkSubmit('doIndividualWindow');" style="cursor:pointer;" class="btn btn_10c">配信顧客リスト参照</a>
+						<input type="submit" id="doIndividualWindow" style="display:none;"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="pb10">
+				<h5>テスト送信</h5>
+
+				<div class="pl15 pr15">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th>
+						送信先アドレス
+					</th>
+					<td>
+						<input type="text" id="sendTestMadd" label="送信先アドレス" class="inputText fleft mb5 mr2" style="width:300px;" onkeypress="enterCancel(event||window.event);"/>
+        		<a class="btn_6c_s btn_s centerAuto fleft" onclick="openTenpoRef();">履歴から選択</a>
+						<a id="doSendTestLink" onclick="return smgTestSendConfirm('doSendTest');" style="cursor:pointer;" class="btn_s btn_6c_s fleft">テスト送信</a>
+			 			<input type="submit" id="doSendTest" style="display:none;"/>
+        		<span id="sendTestMaddMessage" class="valimes"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doSmgUpdate-2Link" onclick="return smgUpdateConfirm('doSmgUpdate-2');" style="cursor:pointer;" class="btn btn_6c centerAuto">更新する</a>
+				<input type="submit" id="doSmgUpdate-2" style="display:none;"/>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a id="doHmma00504-2Link" onclick="linkSubmit('doHmma00504-2');" style="cursor:pointer;" class="backSamePage">戻る</a>
+				<input type="submit" id="doHmma00504-2" style="display:none;"/>
+			</td>
+		</tr>
+
+		</table>
+
+<input type="hidden" id="smgDtoForUpdItemsSave-30"/>
+<input type="hidden" id="mgDtoItemsSave-30"/>
+<input type="hidden" id="schSmgTitle-30"/>
+<input type="hidden" id="schSmgSendStatus-30"/>
+<input type="hidden" id="schSmgSendDatetimeFrom-30"/>
+<input type="hidden" id="schSmgSendDatetimeTo-30"/>
+<input type="hidden" id="mgNoPd00500-30"/>
+<input type="hidden" id="pageNum00500-30"/>
+<input type="hidden" id="sortType00500-30"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+<input type="hidden" id="mgTargetKbn-30"/>
+<input type="hidden" id="mgTargetTadd-30"/>
+<input type="hidden" id="mgFromMadd-30"/>
+<input type="hidden" id="mgFromName-30"/>
+<input type="hidden" id="mgTargetKokbn-30"/>
+<input type="hidden" id="mgTargetSex-30"/>
+<input type="hidden" id="mgTargetArea-30"/>
+<input type="hidden" id="mgTargetJob-30"/>
+<input type="hidden" id="mgTargetGene-30"/>
+<input type="hidden" id="mgExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="mgIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="mgExceptKokyakuAddItemsSave-30"/>
+<input type="hidden" id="mgExceptKokyakuRemoveItemsSave-30"/>
+<input type="hidden" id="mgTargetKbnKokyakuFlg-30"/>
+<input type="hidden" id="mgTargetKbnIndividualFlg-30"/>
+<input type="hidden" id="mgTargetKbnFormregistFlg-30"/>
+<input type="hidden" id="coDtoItemsSave-30"/>
+<input type="hidden" id="initSendCnt-30"/>
+<input type="hidden" id="windowRetPageSave-30"/>
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="smgNo-30"/>
+<input type="hidden" id="mgFromMadd-30"/>
+<input type="hidden" id="mgFromName-30"/>
+<input type="hidden" id="mgNoPd-30"/>
+<input type="hidden" id="mgtNoPd-30"/>
+<input type="hidden" id="smgTitle-30"/>
+<input type="hidden" id="smgSendKbn-30"/>
+<input type="hidden" id="smgSendDate-30"/>
+<input type="hidden" id="smgSendTime-30"/>
+<input type="hidden" id="smgText-30"/>
+<input type="hidden" id="smgFooter-30"/>
+<input type="hidden" id="mgExceptKokyakuCnt-30"/>
+<input type="hidden" id="mgIndividualKokyakuCnt-30"/>
+<input type="hidden" id="smgSendKbnName-30"/>
+<input type="hidden" id="smgSendDatetimeTimerFlg-30"/>
+<input type="hidden" id="mgTargetKbnName-30"/>
+<input type="hidden" id="mgTargetkbnKokyakuFlg-30"/>
+<input type="hidden" id="mgTargetKokbnName-30"/>
+<input type="hidden" id="mgTargetSexName-30"/>
+<input type="hidden" id="mgTargetAreaName-30"/>
+<input type="hidden" id="mgTargetJobName-30"/>
+<input type="hidden" id="mgTargetGeneName-30"/>
+<input type="hidden" id="mgTargetTaddName-30"/>
+<input type="hidden" id="preMgTargetKbn-30"/>
+<input type="hidden" id="preMgDtoItemsSave-30"/>
+<input type="hidden" id="kyaKanriGrpCd-30"/>
+<input type="hidden" id="mgTargetNoPd-30"/>
+<input type="hidden" id="smgTxtFormat-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="smgTextText-30"/>
+<input type="text" id="smgTextHtml-30" style="display:none;"/>
+<input type="hidden" id="smgFooterText-30"/>
+<input type="text" id="smgFooterHtml-30" style="display:none;"/>
+<input type="hidden" id="smgTempDir-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="smgQuitLink-30"/>
+
+<input type="hidden" id="mgSendKokyakuCnt-30"/>
+
+</form>
+
+<te:include id="mailTestRecieverModal" te:src="/layout/hmma/modal/mailTestRecieverModal.html" />
+
+</body></html>

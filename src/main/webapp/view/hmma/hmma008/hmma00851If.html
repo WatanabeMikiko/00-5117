@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>カンタン宛名（表面用）</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<!-- CSS  -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm005/hm005.css" type="text/css" />
+
+<!-- JS -->
+<script LANGUAGE="javascript" src="../../../js/hmma/select_kokyaku.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma00851If.js?a=1"></script>
+
+</head>
+<body>
+<form id="hmma00851IfForm">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+					<span id="isgoHmma00800999AuthFlg-1">
+						<td class="stay">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true">宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<!-- 差出人面印刷権限有り -->
+					<span id="isgoHmma00803999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true" onclick="return warningDialog(true)" >差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<!-- 差出人登録権限有り -->
+					<span id="isgoHmma00900999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(true)" >差出人の登録</a>
+						</td>
+					</span>
+					<!-- ユーザ定義用紙権限有り -->
+					<span id="isgoHmma00820999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(true)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<h2>宛先の選択</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td class="stepEnd">
+						ステップ1
+	        	<a id="doHmma00800-1Link" onclick="linkSubmit('doHmma00800-1');" style="cursor:pointer;" title="用紙の選択"><p>用紙の選択</p></a>
+	        	<input type="submit" id="doHmma00800-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img id="step1to2Img" src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td id="step2Pan" class="stepOn">
+						ステップ2
+	        	<span id="isNotpan2Flg">
+	        		<p>宛先の選択</p>
+	        	</span>
+	        	<span id="ispan2Flg">
+	            <a id="doHmma00851-1Link" onclick="linkSubmit('doHmma00851-1');" style="cursor:pointer;" title="宛先の選択"><p>宛先の選択</p></a>
+	            <input type="submit" id="doHmma00851-1" style="display:none;"/>
+	        	</span>
+					</td>
+					<td width="20">
+						<img id="step2to3Img" src="../../../img/hmma/step/step_on_off.gif" alt="" />
+					</td>
+					<td id="step3Pan" class="stepOff">
+						ステップ3
+	        	<span id="isNotpan3Flg">
+	        		<p>印刷</p>
+	        	</span>
+	        	<span id="ispan3Flg">
+	            <a id="doHmma00808-1Link" onclick="linkSubmit('doHmma00808-1');" style="cursor:pointer;" title="DMの印刷"><p>印刷</p></a>
+	            <input type="submit" id="doHmma00808-1" style="display:none;"/>
+	        	</span>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>①顧客を検索し、②顧客一覧から、③宛先リストへ追加してください。
+		</td>
+		<td align="right" class="pr15">
+			<a onclick="linkSubmit('doNext-1');" class="btn btn_large1 bold">次のステップへ<img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doNext-1" value="nextbtnLabel" class="btn" style="display:none;" />
+		</td>
+		</tr></table>
+	</div>
+
+
+	<div id="" class="tableBack">
+		<table width="100%"><tr>
+		<td width="356" class="vTop">
+			<table>
+				<tr>
+					<td width="356" class="stepTitle tableBack bold">
+						<img src="../../../img/hmma/other/num01.gif" class="mr3" alt="" />顧客を選んでください
+					</td>
+				</tr>
+
+				<tr>
+					<td class="tableBack pl10 pb10 pt10 pr10">
+
+						<table class="normalTable">
+
+							<tr class="alt">
+							<th>
+								顧客名
+							</th>
+							<td>
+								<input type="text" class="inputText" id="schKyaName" title="顧客名" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event);"/>
+							</td>
+							</tr>
+							<tr class="alt">
+							<th>
+								メールアドレス
+							</th>
+							<td>
+								<input type="text" class="inputText" id="schKyaMailAddress" title="メールアドレス" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event);"/>
+							</td>
+							</tr>
+						</table>
+
+					</td>
+				</tr>
+
+				<tr>
+					<td class="tableBack pl10 pb10 pt10 pr10">
+						<p class="bold mb10">
+							<a onclick="dispDetail();" style="color:#333;">
+							その他条件から<img id="openClose" src="dummy"/>
+
+							</a>
+						</p>
+						<div id="step1other" class="step1_other" style="dummy">
+							<table class="normalTable">
+								<tr>
+								<th>
+										顧客区分
+									</th>
+									<td>
+        						<input type="checkbox" id="senqPersonal" /><label for="senqPersonal">個人</label>　
+        						<input type="checkbox" id="senqCompany" /><label for="senqCompany">企業</label>　
+									</td>
+								</tr>
+								<tr>
+									<th>
+										性別
+									</th>
+									<td>
+        						<input type="checkbox" id="senqMan" /><label for="senqMan">男</label>　
+        						<input type="checkbox" id="senqWoman" /><label for="senqWoman">女</label>　
+									</td>
+								</tr>
+								<tr>
+									<th>
+										年代
+									</th>
+									<td>
+        						<label>
+        						<select id="mgTargetGene" size="3" multiple="multiple" style="width:200px;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+        						</label>
+									</td>
+								</tr>
+								<tr>
+									<th>
+										都道府県
+									</th>
+									<td>
+        						<label>
+        						<select id="mgTargetArea" size="3" multiple="multiple" style="width:200px;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+        						</label>
+									</td>
+								</tr>
+								<tr>
+									<th>
+										職業
+									</th>
+									<td>
+        						<label>
+        						<select id="mgTargetJob" size="3" multiple="multiple" style="width:200px;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+        						</label>
+									</td>
+								</tr>
+								<tr>
+									<th>
+										顧客グループ
+									</th>
+									<td>
+        						<label>
+        						<select id="kyaKanriGrpCd" size="3" multiple="multiple" style="width:200px;" onkeypress="enterCancel(event||window.event,'doSerch');" disabled="dummy"/>
+        						</label>
+									</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									メール種別
+								</th>
+								<td>
+									<input type="checkbox" value="PC" id="senqPc" /><label for="smgPc">PC</label>
+									<input type="checkbox" value="mobile" id="senqMobile" /><label for="smgMobile">携帯</label>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									誕生日月
+								</th>
+								<td>
+									<select id="birthdayMMCondItems"><option value="0"></option></select>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									新規客
+								</th>
+								<td>
+									<input type="checkbox" id="newVisiterFlg" /><label for="newVisiterFlg"></label>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									売上期間
+								</th>
+								<td>
+									開始&nbsp;<input type="text" class="inputText inputTextTime" id="schSalesTermSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/><br/>
+									終了&nbsp;<input type="text" class="inputText inputTextTime" id="schSalesTermEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									売上合計
+								</th>
+								<td>
+									開始&nbsp;<input type="text" class="inputText inputTextTime" id="schSalesTotalSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>万円<br/>
+									終了&nbsp;<input type="text" class="inputText inputTextTime" id="schSalesTotalEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>万円
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									最終来店日
+								</th>
+								<td>
+									開始&nbsp;<input type="text" class="inputText inputTextTime" id="schKyaLastPurchaseDateFrom" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/><br/>
+									終了&nbsp;<input type="text" class="inputText inputTextTime" id="schKyaLastPurchaseDateTo" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									売上担当者
+								</th>
+								<td>
+									<select id="schSalesTantouCd"><option value="0"></option></select>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									売上店舗
+								</th>
+								<td>
+									<!-- 検索可能な店舗が１箇所しかない場合はラベル表示 -->
+									<!--
+									<span id="isSingleOffice" te:omittag="true">
+										<span id="schOfficeName"  te:omittag="true"/>
+										<input type="hidden" id="schOfficeCd" />
+									</span>
+									<span id="isNotSingleOffice" te:omittag="true">
+										<select id="schOfficeCd"><option value="0"></option></select>
+									</span>
+									-->
+									<select id="schOfficeCd"><option value="0"></option></select>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									購入商品
+								</th>
+								<td>
+									<span id="isGoodsSelected-1" te:omittag="true">
+										<br/><span id="gdsGoodsName" te:omittag="true"/><br/><br/>
+									</span>
+
+									<a id="gdsGoodsLink" onclick="openGoods();" class="fleft btn btn_9c"><img src="../../../img/hmma/icon/item.png" class="mr2" />商品を選択する</a>
+									<input type="hidden" id="schGoodsId" />
+									<input type="submit" id="doSelectGoods" style="display:none;"/>
+									<span id="isGoodsSelected-2" te:omittag="true">
+										<a id="cancelGoodsLink" onclick="cancelGoods();" class="fleft btn btn_9c">選択を解除する</a>
+									</span>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									初回来店動機
+								</th>
+								<td>
+									<select id="schDoukiCd"><option value="0"></option></select>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									Live Members
+								</th>
+								<td>
+									<input type="checkbox" id="liveMembersFlg" />
+								</td>
+								</tr>
+
+								<!-- コースチケット-->
+								<tr class="alt" >
+								<th width="30px" align="center">
+									コースチケット
+								</th>
+								<td>
+									<p class="pb3" name="schCourseTicketsMultiLabel"><label for="schCourseTicketsMultiFlg">複数所持：</label><input type="checkbox" id="schCourseTicketsMultiFlg" name="schCourseTicketsMultiFlg" class="ml5"/></p>
+									<p>残日数　：<select id="schCourseTicketsLimit"><option value="0"></option></select></p>
+									<p>残枚数　：<select id="schCourseTicketsRemnantCount"><option value="0"></option></select></p>
+								</td>
+								</tr>
+
+								<!-- チャージチケット -->
+								<tr class="alt">
+								<th width="30px" align="center">
+									チャージチケット
+								</th>
+								<td>
+									<p class="pb3" name="schChargeTicketsMultiLabel"><label for="schChargeTicketsMultiFlg">複数所持：</label><input type="checkbox" id="schChargeTicketsMultiFlg" name="schChargeTicketsMultiFlg" class="ml5" /></p>
+									<p>残日数　：<select id="schChargeTicketsLimit"><option value="0"></option></select></p>
+								</td>
+								</tr>
+
+								<tr class="alt">
+								<th>
+									郵便番号
+								</th>
+								<td>
+									<input type="text" class="inputText" id="schKyaPostNo1" title="郵便番号" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								</tr>
+								<tr class="alt">
+								<th>
+									住所
+								</th>
+								<td>
+									<input type="text" class="inputText" id="schKyaAddress" title="住所" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								</tr>
+								<tr class="alt">
+								<th>
+									備考
+								</th>
+								<td>
+									<input type="text" class="inputText" id="schKyaBikou" title="備考" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event);"/>
+								</td>
+								</tr>
+
+								<span id="iscustomizeMemberRankFlg" te:omittag="true">
+								<tr class="alt">
+								<th>
+									会員ランク
+								</th>
+								<td>
+
+									<p><select id="schMemberRankCd"><option value="0"></option></select></p>
+									<br/>
+									<p>
+										<label><input type="checkbox" id="schMemberRankLimitFlg" name="unKnownMailAdd" />&nbsp;期限切れ間近</label>
+										<br/>
+										<br/>
+										<div name="schMemberRankLimitNoticeKbnTitle">
+										<div class="pl10" id="schMemberRankLimitNoticeKbn">
+											<div class="mb5">
+												<label><input type="radio" name="schMemberRankLimitNoticeKbn" value="1" /><span class="ml2 mr10">会員ランクごとに設定した日数で絞込み</span></label>
+												<br/>
+												<span class="f10 ml10 light">※「期限切れ間近のお知らせ 日数」が未設定の場合は検索対象外です</span>
+											</div>
+											<div>
+												<label><input type="radio" name="schMemberRankLimitNoticeKbn" value="2"/>
+													<input type="text" class="inputText" id="schMemberRankLimitOverDay" title="日数" style="ime-mode: disabled; width:30px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+													<span class="ml2">日後までに期限切れ</span>
+												</label>
+											</div>
+										</div>
+										</div>
+
+									</p>
+
+								</td>
+								</tr>
+								</span>
+
+							</table>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td class="tableBackTop pt10 pb10 centerAlign">
+						<a onclick="linkSubmit('doTargetSerch');" class="btn btn_large3 mb10 centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />対象を検索する</a>
+						<input type="submit" id="doTargetSerch" value="serchbtnLabel" src="../../../img/common/btn_search.gif" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</td>
+		<td class="stepBg">
+		</td>
+		<td class="vTop">
+			<!-- ::::::::::::::::: Step2 Off :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+			<div id="isNotableKokyakuList" class="step1-2down">
+				<table width="100%">
+					<tr>
+						<td class="stepTitleDown tableBack bold">
+							<img src="../../../img/hmma/other/num02.gif" class="mr3" alt="" />顧客一覧
+						</td>
+						<td class="stepTitleNumberDown tableBack">
+							0<span>件</span>
+						</td>
+					</tr>
+				</table>
+				<table width="100%" class="tableListTitleDown">
+					<tr>
+						<td width="51" style="text-indent:0px;">
+							<img src="../../../img/hmma/buttons/btn_add_all_down.jpg" />
+						</td>
+						<td width="130">
+							<p>顧客名</p>
+						</td>
+						<td>
+							<p>住所</p>
+						</td>
+					</tr>
+				</table>
+				<table width="100%" height="336">
+					<tr>
+						<td class="tableBackTop centerAlign vMiddle">
+							<img src="../../../img/hmma/other/mg_01.gif" alt="" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<!-- ::::::::::::::::: Step2 Off END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+			<!-- ::::::::::::::::: Step2 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+			<div id="isableKokyakuList" class="step1-2on">
+				<table width="100%">
+					<tr>
+						<td class="stepTitle tableBack bold">
+							<img src="../../../img/hmma/other/num02.gif" class="mr3" alt="" />顧客一覧
+						</td>
+						<td class="stepTitleNumber tableBack">
+							<span id="kokyakuCnt"/><span>件</span>
+						</td>
+					</tr>
+				</table>
+				<table width="100%" class="tableListTitle">
+					<tr>
+						<td width="51" style="text-indent:0px;">
+							<input type="submit" id="doAllAddButton" value="すべて追加" src="../../../img/hmma/buttons/btn_add_all_off.jpg"/>
+						</td>
+						<td width="130">
+							<p>顧客名</p>
+						</td>
+						<td>
+							<p>住所</p>
+						</td>
+					</tr>
+				</table>
+				<div class="scrollBoxMG1">
+		<table width="100%" class="maillist">
+		<!-- 繰り返し -->
+			<tbody id="kokyakuItems">
+				<tr id="korow" class="dummy">
+            		<td width="51" class="mgButtonTd">
+						<!-- <input type="button" id="addButton" src="../../../img/hmma/buttons/btn_add_off.jpg" name="dummy" class="dummy" onclick="dummy" disabled="dummy"/>-->
+						<input type="button" id="addButton" name="dummy" class="dummy" onclick="dummy" disabled="dummy"/>
+    		    	</td>
+        		    <td width="120">
+        		    	<p class="mgListTh"><span id="kyaName" te:omittag="true"/></p>
+		        	</td>
+				    <td>
+    				    <p class="mgListTd"><span id="kyaAddTp1"><span id="kyaAddressDsp" te:omittag="true"/></span></p>
+		        	</td>
+		    			</tr>
+						</tbody>
+					</table>
+				</div><!-- ScrollBox -->
+
+    	<div class="tableBack pt15 pb15">
+    		<table width="100%">
+    			<tr>
+    				<td class="pagerBottom" align="center">&nbsp;
+
+    					<span id="isdspPrevFlg-21" class="prev">
+                	<a id="goHmma00851If-23"
+                	   href="javascript:void(0);"
+                	   onclick="movePage008('00851If','doMoveSelfPage',0,true,false);return false;"
+                	   style="cursor:pointer;text-decoration: none;">
+                	   <img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ
+                	</a>
+              </span>
+              <span id="pageItems-21">
+                	<span id="isNotnowPageFlg">
+                		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+                			<span id="page" te:omittag="true"/>
+                		</a>
+                	</span>
+                	<span id="isnowPageFlg" class="stay">
+                		<span id="page" te:omittag="true"/>
+                	</span>
+             </span>
+
+    					<span id="isdspNextFlg-21" class="next">
+                	<a id="goHmma00851If-25"
+                	   href="javascript:void(0);"
+                	   onclick="movePage008('00851If','doMoveSelfPage',0,false,true);return false;"
+                	   style="cursor:pointer;text-decoration: none;">
+                		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+    					</span>
+    				</td>
+    			</tr>
+    		</table>
+    	</div>
+			<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+
+
+
+				<table width="100%">
+					<tr>
+						<td class="tableBackTop centerAlign pb10 pt10">
+							<a onclick="linkSubmit('doClear');" class="btn_8c btn centerAuto mb10ie6">検索結果をクリア</a>
+							<input type="submit" id="doClear" value="検索結果クリア" style="display:none;" src="../../../img/common/btn_searchclear.gif"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+		<!-- ::::::::::::::::: Step2 On END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		</td>
+		<td class="stepBg">
+		</td>
+		<td class="vTop">
+
+
+		<!-- ::::::::::::::::: Step3 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	 	<div id="isNotableSelectedKokyakuList" class="step1-3down" style="display:none;">
+			<table width="100%">
+			<tr>
+				<td class="stepTitleDown tableBack bold">
+					<img src="../../../img/hmma/other/num03.gif" class="mr3" alt="" />宛先リスト
+				</td>
+				<td class="stepTitleNumberDown tableBack">
+					0<span>件</span>
+				</td>
+			</tr>
+			</table>
+
+			<table width="100%" class="tableListTitleDown">
+				<tr>
+					<td width="51" style="text-indent:0px;">
+						<img src="../../../img/hmma/buttons/btn_exclusion_all_down.jpg" />
+					</td>
+					<td width="130">
+						<p>顧客名</p>
+					</td>
+					<td>
+						<p>住所</p>
+					</td>
+				</tr>
+			</table>
+
+			<table width="100%" height="336">
+			<tr>
+				<td class="tableBackTop centerAlign vMiddle">
+					<img src="../../../img/hmma/other/mg_02.gif" alt="" />
+				</td>
+			</tr>
+			</table>
+		</div>
+		<!-- ::::::::::::::::: Step3 Off END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+		<!-- ::::::::::::::::: Step3 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="isableSelectedKokyakuList" class="step1-3on" style="display:none;">
+			<table width="100%"><tr>
+			<td class="stepTitle tableBack bold">
+				<img src="../../../img/hmma/other/num03.gif" class="mr3" alt="" />宛先リスト
+			</td>
+			<td class="stepTitleNumber tableBack">
+				<span id="selectedKokyakuCnt"/><span>件</span>
+			</td>
+			</tr>
+			</table>
+					<table width="100%" class="tableListTitle">
+						<tr>
+							<td width="51" style="text-indent:0px;">
+								<input type="submit" id="doAllDelButton" value="すべて取消" src="../../../img/hmma/buttons/btn_exclusion_all_off.jpg" te:renderJs="true"/>
+							</td>
+							<td width="130">
+								<p>顧客名</p>
+							</td>
+							<td>
+								<p>住所</p>
+							</td>
+						</tr>
+					</table>
+
+			<div id="selectedRange" class="scrollBoxMG1">
+						<table id="selectedList" width="100%" class="maillist">
+							<!-- 繰り返し -->
+							<tbody id="mgIndividualKokyakuItems" ></tbody>
+						</table>
+					</div><!-- ScrollBox -->
+
+    	<div class="tableBack pt15 pb15">
+    		<table width="100%">
+    			<tr>
+    				<td class="pagerBottom" align="center">&nbsp;
+    					<span id="tmpPrevLink" class="prev"></span>
+              <span id="tmpPageItems"></span>
+    					<span id="tmpNextLink" class="next"></span>
+    				</td>
+    			</tr>
+    		</table>
+    	</div>
+
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<table width="100%">
+		<tr>
+			<td width="260" align="left" class="tableBackPerfect padding1015">
+				<a id="doBackPageLink" onclick="linkSubmit('doBackPage');" class="btn btn_large1 bold"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前のステップへ</a>
+				<input type="submit" id="doBackPage" style="display:none;"/>
+			</td>
+			<td class="tableBackPerfect">&nbsp;</td>
+			<td width="260" align="right" class="tableBackPerfect padding1015">
+				<a onclick="linkSubmit('doNext-1');" class="btn btn_large1 fright"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+				<input type="submit" id="doNext-1" value="nextbtnLabel" class="btn" style="display:none;" />
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBackTop padding1015">
+				<p class="bold"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />ヘルプ</p>
+				※リストは<span class="key">[Ctrl]</span>キーを押しながらクリックすると複数選択できます。<br />
+	</div>
+
+
+
+	</div>
+
+
+<script LANGUAGE="javascript">
+<!--
+		initTableRow(0);
+ -->
+</script>
+<input type="hidden" id="step1otherOpen-30"/>
+
+<input type="hidden" class="ipt" id="ueYohaku" title="用紙上余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="hidariYohaku" title="用紙左余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="shitaYohaku" title="用紙下余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="migiYohaku" title="用紙右余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="sheYoko" title="シール横幅" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="sheTate" title="用シール縦幅" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="horizonSP" title="シール横間隔" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="verticalSP" title="シール上下間隔" style="ime-mode: disabled;" size="10"/>
+
+
+<input type="hidden" id="putAteAddTP" />
+<input type="hidden" id="putAteTP" />
+<input type="hidden" id="putSashiAddTP" />
+<input type="hidden" id="putSashiTP" />
+
+
+<input type="hidden" id="pRegType1" />
+<input type="hidden" id="pRegType2" />
+<input type="hidden" id="dmLblCount" />
+
+<input type="hidden" id="putFormY" />
+<input type="hidden" id="putFormX" />
+<input type="hidden" id="putPrintDest" />
+<input type="hidden" id="putTextDest" />
+<input type="hidden" id="putAddWaku" />
+<input type="hidden" id="putPostCardStr" />
+<input type="hidden" id="putPostSp" />
+<input type="hidden" id="putAtesaki" />
+<input type="hidden" id="putSashi" />
+
+<input type="hidden" id="putKouY"/>
+<input type="hidden" id="putKouX"/>
+<input type="hidden" id="putAddNoY" />
+<input type="hidden" id="putAddNoX" />
+<input type="hidden" id="putAtesakiY" />
+<input type="hidden" id="putAtesakiX" />
+<input type="hidden" id="putAtesakiAddY" />
+<input type="hidden" id="putAtesakiAddX" />
+<input type="hidden" id="putSashiY" />
+<input type="hidden" id="putSashiX" />
+<input type="hidden" id="putSashiAddY" />
+<input type="hidden" id="putSashiAddX" />
+<input type="hidden" id="putSashiAddNoY" />
+<input type="hidden" id="putSashiAddNoX" />
+
+<input type="hidden" id="setXYFlg" />
+<input type="hidden" id="paperPosX" />
+<input type="hidden" id="paperPosY" />
+
+<input type="hidden" id="sideMenuOpenflg"/>
+<input type="hidden" id="wFilePath"/>
+<input type="hidden" id="wFilePath2"/>
+<input type="hidden" id="wFilePath3"/>
+
+
+<input type="hidden" id="putKouWidth"/>
+<input type="hidden" id="putKouHeight"/>
+<input type="hidden" id="putPostWidth"/>
+<input type="hidden" id="putPostHeight"/>
+<input type="hidden" id="putAteWidth"/>
+<input type="hidden" id="putAteHeight"/>
+<input type="hidden" id="putAteAddWidth"/>
+<input type="hidden" id="putAteAddHeight"/>
+<input type="hidden" id="putSashiWidth"/>
+<input type="hidden" id="putSashiHeight"/>
+<input type="hidden" id="putSashiAddWidth"/>
+<input type="hidden" id="putSashiAddHeight"/>
+<input type="hidden" id="putSashiPostWidth"/>
+<input type="hidden" id="putSashiPostHeight"/>
+
+<input type="hidden" id="fputKouY"/>
+<input type="hidden" id="fputKouX"/>
+<input type="hidden" id="fputAddNoY" />
+<input type="hidden" id="fputAddNoX" />
+<input type="hidden" id="fputAtesakiY" />
+<input type="hidden" id="fputAtesakiX" />
+<input type="hidden" id="fputAtesakiAddY" />
+<input type="hidden" id="fputAtesakiAddX" />
+<input type="hidden" id="fputSashiY" />
+<input type="hidden" id="fputSashiX" />
+<input type="hidden" id="fputSashiAddY" />
+<input type="hidden" id="fputSashiAddX" />
+<input type="hidden" id="fputSashiAddNoY" />
+<input type="hidden" id="fputSashiAddNoX" />
+<input type="hidden" id="fputFormY" />
+<input type="hidden" id="fputFormX" />
+
+<input type="hidden" id="initFlg"/>
+
+<input type="hidden" id="intIndex" />
+<input type="hidden" id="intMaxIndex" />
+<input type="hidden" id="omoteUra" />
+
+<input type="hidden" id="openSelTempWindowFlg" />
+<input type="hidden" id="blnConf"/>
+
+<input type="hidden" id="fontStyle" />
+<input type="hidden" id="putSheeruKyaku" />
+<input type="hidden" id="putKojinSyo" />
+<input type="hidden" id="putKigyoSyo" />
+
+<input type="hidden" id="pageNum00851If"/>
+<input type="hidden" id="page00851If"/>
+<input type="hidden" id="clkPrevFlg00851If"/>
+<input type="hidden" id="clkNextFlg00851If"/>
+<input type="hidden" id="clkLastFlg00851If"/>
+<input type="hidden" id="lastPageNum00851If"/>
+
+<input type="hidden" id="pan3Flg" />
+
+<input type="hidden" id="customizeMemberRankFlg" />
+<input type="hidden" id="schMemberRankCdItemsSave" />
+
+</form>
+
+<te:include id="goodsListModal" te:src="/layout/hmma/modal/goodsListModal.html" />
+
+</body>
+</html>

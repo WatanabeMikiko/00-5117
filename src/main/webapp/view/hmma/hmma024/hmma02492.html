@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品データのインポート</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma024/hmma024.css" />
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+
+<!-- JS -->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+</head>
+<body>
+<form id="hmma02492Form" enctype="multipart/form-data">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+				</li>
+
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none"/>
+				</li>
+
+				<span id ="isHmma02440AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isposKbn" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none"/>
+					</li>
+
+					<li>
+						<a onclick="linkSubmit('doHmma02422');">原材料</a>
+						<input type="submit" id="doHmma02422" style="display:none"/>
+					</li>
+				</span>
+
+    		<li>
+    				<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+    				<input type="submit" id="doHmma02474" style="display:none;"/>
+    		</li>
+				<li>
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" alt="" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			<a onclick="linkSubmit('doHmma02405');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_export.png" alt="" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><img src="../../../img/hmma/icon/item2_import.png" />商品データのインポート</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepEnd">
+			    	ステップ1<br/>&nbsp;&nbsp;&nbsp;&nbsp;商品項目の選択
+    				<input type="submit" id="doHmma02404-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepEnd">
+						ステップ2<p>CSVファイルの<br/>アップロード</p>
+	    				<input type="submit" id="doHmma02490-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepEnd">
+						ステップ3<p>商品項目と<br/>CSVデータの関連付け</p>
+	    				<input type="submit" id="doHmma02491-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOn">
+						ステップ4
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<div id="inportMsg" style="display:none;">
+				<span class="bold">≫ </span>インポート中です。しばらくお待ちください。
+			</div>
+		</td>
+		<td align="right" class="pr15">
+
+		</td>
+		</tr></table>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+						<tr>
+							<th class="nowrap">
+								<p>最終インポートファイル</p>
+							</th>
+							<td>
+								<input type="text" id="importFile" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>ステータス／進捗</p>
+							</th>
+							<td>
+								<input type="text" id="importStatusName" class="tsb mb3" readonly="true" style="background:#EEEEEE;" size="25"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+								<span id="isimpProgressDspFlg" te:omittag="true">
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--<span class="progressBar" id="importProgressBar">0%</span>--><div id="progressBar"></div>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>処理結果</p>
+							</th>
+							<td>
+								<textarea id="importResult" title="処理結果" rows="20" class="textInput" readonly="true" style="width:600px;background:#EEEEEE;" /><br/>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+    <tr>
+    		<td colspan="2" align="center" class="tableBack padding1015">
+    			<a id="finishButton" onclick="linkSubmit('doHmma02400');" class="btn btn_large1">戻る</a>
+    			<input type="submit" id="doHmma02400" style="display:none;" />
+    		</td>
+    </tr>
+	</table>
+
+<input type="hidden" id="impProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+<input type="hidden" id="salesImportAuth" />
+
+</form>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma024/hmma02492.js"></script>
+</body>
+</html>

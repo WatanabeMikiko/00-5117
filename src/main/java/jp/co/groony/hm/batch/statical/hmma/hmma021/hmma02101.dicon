@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- 売上消費税移行バッチ -->
+    <component name="hmma02101" class="jp.co.groony.hm.batch.statical.hmma.hmma021.Hmma02101STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="createSalesDetailTax,createEcSalesTax,createStaffSalesTax">j2ee.requiredTx</aspect>
+    </component>
+
+    <!-- 会社DAO -->
+    <component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- 売上DAO -->
+	<component name="SalesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上消費税DAO -->
+    <component name="SalesTaxDao" class="jp.co.groony.hm.dao.SalesTaxDao">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- 売上明細DAO -->
+	<component name="SalesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上明細消費税DAO -->
+	<component name="SalesDetailsTaxDao" class="jp.co.groony.hm.dao.SalesDetailsTaxDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 消費税DAO -->
+	<component name="ConsumptionTaxRateDao" class="jp.co.groony.hm.dao.ConsumptionTaxRateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 仮売上DAO -->
+	<component name="EcSalesTemporaryDao" class="jp.co.groony.hm.dao.EcSalesTemporaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 仮売上明細DAO -->
+	<component name="EcSalesTemporaryDetailDao" class="jp.co.groony.hm.dao.EcSalesTemporaryDetailDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- スタッフ売上DAO -->
+	<component name="SalesStaffDao" class="jp.co.groony.hm.dao.SalesStaffDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- スタッフ売上消費税DAO -->
+	<component name="SalesStaffTaxDao" class="jp.co.groony.hm.dao.SalesStaffTaxDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上消費税移行バッチパラメータDAO -->
+	<component name="SalesTaxCreateParamDao" class="jp.co.groony.hm.dao.SalesTaxCreateParamDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

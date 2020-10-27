@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－クロス集計</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma013/hm013.css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+
+<!-- 
+<script type="text/javascript" language="javascript" 
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript" 
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01358Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<span id="isdoHmma01301999AuthFlg-1">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+						</span>
+					</td>
+					<td class="off">
+						<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+						<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id="isdoHmma01301999AuthFlg-2">
+				<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+				<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+				<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+				<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<table width="100%">
+		<tr>
+			<td>
+				<h2>アンケート－クロス集計</h2>
+					<div class="pl15 pr15 pt10">
+					<table width="100%" class="normalTable mb10">
+					<tr>
+						<th>
+							設問
+						</th>
+						<td>
+							<select id="enqqNo" style="width:500px;"><option value="0"></option></select>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							基本項目
+						</th>
+						<td>
+							<select id="bItemNo" style="width:150px;"><option value="0"></option></select> 
+						</td>
+					</tr>
+					<tr>
+						<th>
+							集計結果を見る
+						</th>
+						<td>
+							<a id="doResultCrossLink" onclick="linkSubmit('doResultCross');" class="btn btn_7c leftAuto">集計結果を見る</a>
+							<input type="submit" id="doResultCross" value="集計結果を見る" class="btn" style="display:none;" /> 
+						</td>
+					</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+		
+		<span id="isDataExist-1" te:omittag="true">
+		<tr>
+			<td  class="tableBackBottom pl15 pt10 pb10">
+				<!-- 繰り返し -->
+				<div class="pl15 pt10 pr15 pb10 centerAlign">
+					<div class="bunsekiBox">
+						<div id="crossItems">
+							<div class="bunsekiTitle mb10">
+								<span id="enqqText-1" te:omittag="true" te:escape="false"/>
+							</div>
+			    	  <img src="dummy" id="enqCrossChartImg" usemap="dummy" border="0"/>
+			      	<span id="enqCrossChartmap" te:omittag="true" te:escape="false"/>
+						</div>
+				    <table class="mt10 normalTable centerAuto" style="width:75%;">
+    					<!-- 繰り返し -->			        
+    					<tbody id="tableItems">
+								<tr id="enqCrossTotalItems">
+					     		<td>
+										<span id="label" te:omittag="true"/>
+									</td>
+					     	</tr>
+							</tbody>
+						</table>		
+					</div>
+				</div>
+			</td>
+		</tr>
+		</span>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a id="doBackPageLink" onclick="linkSubmit('doBackPage');" class="backSamePage">戻る</a>
+				<input type="submit" id="doBackPage" value="backbtnLabel" class="btn" style="display:none;" />
+			</td>
+		</tr>
+		
+		
+		</table>
+		
+
+
+
+<input type="submit" id="doBackPage" value="backbtnLabel" class="btn"/>
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="enqqNoItemsSave-30"/>
+<input type="hidden" id="bItemNoItemsSave-30"/>
+<input type="hidden" id="tmpFolder-30"/>
+
+<input type="hidden" id="enqCrossChartImg-30"/>
+<input type="hidden" id="enqCrossChartName-30"/>
+<input type="hidden" id="tableItemsSave-30"/>
+<input type="hidden" id="enqCrossTotalItemsSave-30"/>
+
+</form>
+</body></html>

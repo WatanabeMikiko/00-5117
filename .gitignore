@@ -1,0 +1,8 @@
+log
+log/*
+target
+target/*
+work
+work/*
+src/main/webapp/WEB-INF/classes
+src/main/webapp/WEB-INF/classes/*

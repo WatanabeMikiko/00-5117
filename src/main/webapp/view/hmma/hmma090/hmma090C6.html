@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>シフトのインポート</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+
+<!-- JS -->
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090C6.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+</head>
+<body>
+
+<form id="hmma090C6Form">
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2>
+		<a class="back" onclick="linkSubmit('doHmma090C4');" shape="rect">&nbsp;</a>
+		<img src="../../../img/hmma/icon/item2_import.png" />シフトパターンのインポート
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepEnd">
+			    	<a id="doHmma090C4-1Link" onclick="linkSubmit('doHmma090C4-1');" style="cursor:pointer;" title="1. シフト項目の選択">ステップ1<p>CSVファイルの<br/>アップロード</p></a>
+    				<input type="submit" id="doHmma090C4-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOn">
+						<a id="doHmma090C6-1Link" onclick="linkSubmit('doHmma090C6-1');" style="cursor:pointer;" title="1. シフト項目の選択">ステップ2<p>シフト項目と<br/>CSVデータの関連付け</p></a>
+	    				<input type="submit" id="doHmma090C6-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ3
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>下記の指示に従いシフト項目をCSVデータと関連付けてください。関連付け完了後[インポート開始]ボタンのクリックでインポートが開始されます。
+		</td>
+		<td align="right" class="pr15">
+			<a onclick="linkSubmit('doHmma090C7');" class="btn btn_large1"><strong>インポート開始</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doHmma090C7" value="インポート開始" style="display:none;" src="../../../img/common/btn_next.gif"/>
+		</td>
+		</tr></table>
+	</div>
+
+		<h3>シフト項目とCSVデータとの関連付け</h3>
+
+			<div class="pl15 pr15 pb10" style="border-right:1px solid #b3b3a9">
+			<table>
+				<tr>
+					<td class="pr10">
+						<a onclick="linkSubmit('doAutoSet');" class="btn btn_12c">CSVの並び順で自動設定</a>
+						<input type="submit" id="doAutoSet" value="CSVの並び順で自動設定" style="display:none;" class="btn" />
+					    <input type="hidden" id="shiftSelColumnItemsSave"/>
+			    </td>
+		    </tr>
+			</table>
+			</div>
+
+			<table width="100%">
+			<tr>
+				<td  class="solidBox" style="width:15px; border-left:0;">
+				</td>
+
+				<td>
+					<table width="100%">
+						<tr>
+							<td class="stepTitle tableBack bold">
+								<img src="../../../img/hmma/icon/users.png" class="mr2 mb2" />シフト項目
+							</td>
+						</tr>
+					</table>
+
+		  		<div class="tableBack pt5 pb5 pl10 pr10" style="height:40px;">
+			  		シフト項目を一つ選択してください。<br/>
+			  		データとの関連付けを取り消す場合は取消ボタンをクリックしてください。
+		  		</div>
+
+					<table width="100%" class="tableListTitle" >
+						<tr>
+							<td width="94" height="24">
+							</td>
+							<td width="154" class="nowrap">
+								<p>スタッフ名</p>
+							</td>
+							<td width="80">
+								<p>	項目番号</p>
+							</td>
+							<td class="nowrap">
+								<p>データ</p>
+							</td>
+							<td width="80" class="nowrap">
+								<p>取消</p>
+							</td>
+						</tr>
+					</table>
+
+			<div class="scrollBoxMG1">
+          		<div id="colTbl">
+	    			<table width="100%" class="maillist">
+	      	    	<!-- 繰り返し -->
+		      		    <tbody id="shiftSelColumnItems">
+							<tr id="shiftColrow" name="shiftColrow" class="dummy">
+								<td width="80">
+									<a id="doAddShiftCol" name="doAddShiftCol" onclick="dummy" class="btn btn_4c mr2 fleft bold"><img src="../../../img/hmma/icon/accept.png" />選択</a>
+
+								</td>
+								<td width="148">
+								  	 <strong><span id="itemName" te:omittag="true"/></strong>
+								</td>
+								<td width="70">
+									<span id="colNum"/>
+								</td>
+								<td>
+									<span id="colLab"/>
+								</td>
+								<td width="80">
+									<a id="doDelShiftCol" name="doDelShiftCol" onclick="dummy" class="btn_s btn_3c_s fleft ie6hackFloat">取消</a>
+								</td>
+							</tr>
+						</tbody>
+	    			</table>
+    			</div>
+			</div><!-- ScrollBox -->
+				</td>
+
+				<td  class="solidBox" style="width:20px;">
+				</td>
+
+				<td>
+					<table width="100%">
+    					<tr>
+        					<td class="stepTitle tableBack bold" style="background:#2c6fad;">
+        						<img src="../../../img/hmma/icon/save.gif" class="mr2 mb2" /><span id="colName2" />関連づけるデータ
+        					</td>
+    					</tr>
+					</table>
+
+		  			<div class="tableBack pt5 pb5 pl10 pr10" style="height:40px;">
+						<p class="fBlue f16"><span id="colName"/></p>
+					</div>
+
+					<table width="100%" class="tableListTitle" >
+						<tr>
+							<td width="88" height="24">
+							</td>
+							<td width="80">
+								<p>	項目番号</p>
+							</td>
+							<td class="nowrap">
+								<p>データ</p>
+							</td>
+						</tr>
+					</table>
+
+					<div class="scrollBoxMG1">
+
+          <div id="dataTbl">
+    					<table width="100%" class="maillist">
+              	<!-- 繰り返し -->
+                <tbody id="goodsDataItems">
+    						<tr id="goodsDatrow" class="dummy">
+    							<td width="79">
+    								<a id="doAddData" name="doAddData" onclick="dummy" class="btn btn_3c fleft bold ie6hackFloat"><img src="../../../img/hmma/buttons/btn_left03_off.gif" />選択</a>
+    							</td>
+    							<td width="70">
+    								<span id="value" te:omittag="true"/>
+    							</td>
+    							<td>
+    								<span id="label" te:omittag="true"/>
+    							</td>
+    						</tr>
+    						</tbody>
+    					</table>
+    			</div>
+					</div><!-- ScrollBox -->
+				</td>
+
+				<td  class="solidBox" style="width:15px; border-right:0;">
+				</td>
+			</tr>
+		</table>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBack padding1015">
+    			<a onclick="linkSubmit('doHmma090C4');" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" /><strong>前のステップへ</strong></a>
+    			<input type="submit" id="doHmma090C4" value="一つ前" style="display:none;" src="../../../img/common/btn_back.gif"/>
+			</td>
+			<td align="right" class="tableBack padding1015">
+    			<a onclick="linkSubmit('doHmma090C7');" class="btn btn_large1"><strong>インポート開始</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			</td>
+		</tr>
+	</table>
+
+<div class="tableBack pt10 pb10 centerAlign clearfix">
+	<a href="./hmma090C5.html" id="importResulte" target="_blank" class="btn btn_14c centerAuto">前回インポート結果を見る</a>
+</div>
+
+
+
+<!-- /mainContainer -->
+
+<input type="hidden" id="encode-30"/>
+<input type="hidden" id="importType-30"/>
+<input type="hidden" id="shiftDataItemsSave-30"/>
+<input type="hidden" id="salesImportAuth" />
+<input type="hidden" id="prevHmma09083Flg"/>
+
+</form>
+</body>
+
+</html>

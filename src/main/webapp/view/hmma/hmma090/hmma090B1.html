@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > レシート発行設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090B1.js?var=20170513"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090B1Form" onSubmit="return doubleSubmitChk()">
+
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h3>レシート発行：一括変更</h3>
+	<div class="tableBackBottom pt10 pb15 pl15 pr15">
+
+		<div class="pl15 pr15 pb10">
+			<table width="100%" class="normalTable mb5">
+				<tr>
+					<th class="nowrap" style="width:80px;">
+						<p>自動発行</p>
+					</th>
+					<td align="left" style="width:150px;">
+        		&nbsp;&nbsp;<input type="radio" id="ikkatuReceiptChangeKbn0" name="ikkatuReceiptChangeKbn" value="0" checked="checked" />
+        			<label for="ikkatuReceiptChangeKbn0">はい</label>&nbsp;／
+        		&nbsp;&nbsp;<input type="radio" id="ikkatuReceiptChangeKbn1" name="ikkatuReceiptChangeKbn" value="1" />
+        			<label for="ikkatuReceiptChangeKbn1">いいえ</label>
+					</td>
+
+					<td align="left">
+						<p class="f10">
+            「はい」にすると、会計終了時に自動でレシートが発行されるようになります。<br/>
+							<br/>
+
+            ※レシートは、会計終了時の[レシート発行]ボタンからも発行出来ます。<br/>
+            ※クーポン発行は常に会計終了時に自動で行われます。
+						</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<span id="isCustomizeNotKeizAndJyusei-1" te:omittag="true">
+    		<div class="pl15 pr15 pb15">
+    			<table width="100%" class="normalTable mb5">
+    				<tr>
+    					<th class="nowrap" style="width:80px;">
+    						<p>出力タイプ</p>
+    					</th>
+    					<td colspan="2">
+            		&nbsp;&nbsp;<input type="radio" id="ikkatu_receipt_output_type0" name="ikkatu_receipt_output_type" value="0" checked="checked" />
+            			<label for="ikkatu_receipt_output_type0">レシートのみ出力</label>&nbsp;／
+            		&nbsp;&nbsp;<input type="radio" id="ikkatu_receipt_output_type1" name="ikkatu_receipt_output_type" value="1" />
+            			<label for="ikkatu_receipt_output_type1">レシートと接骨院向け領収証を出力</label>&nbsp;／
+            		&nbsp;&nbsp;<input type="radio" id="ikkatu_receipt_output_type2" name="ikkatu_receipt_output_type" value="2" />
+            			<label for="ikkatu_receipt_output_type2">接骨院向け領収証のみ出力</label>
+    					</td>
+    				</tr>
+    			</table>
+    		</div>
+		</span>
+
+		<a class="btn btn_6c centerAuto" id="ikkatuButton">一括変更する</a>
+	</div>
+
+	<h3 class="mb0">個別変更</h3>
+	<div class="tableBackBottom">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" colspan="2" >
+					<p>店舗名</p>
+				</td>
+				<td class="nowrap">
+					<p>自動発行</p>
+				</td>
+
+				<span id="isCustomizeNotKeizAndJyusei-2" te:omittag="true">
+    				<td class="nowrap">
+    					<p>出力タイプ</p>
+    				</td>
+    		</span>
+				<span id="isNotCustomizeNotKeizAndJyusei-2" te:omittag="true">
+    				<td class="nowrap" style="display:none;">
+    					<p>出力タイプ</p>
+    				</td>
+    		</span>
+
+			</tr>
+			<tbody id="posSystemManageItems">
+				<tr id="posSystemManageRow" class="dummy">
+					<td class="nowrap" width="10">
+						<p><span id="ofNameDisp" te:omittag="true"/></p>
+							<input type="hidden" id="officeCd" />
+					</td>
+					<td class="nowrap">
+						<p>&nbsp;&nbsp;&nbsp;</p>
+					</td>
+
+					<td id="td_receiptKbn" class="nowrap" style="dummy">
+        			<select id="receiptKbn"/>
+					</td>
+					<td id="td_psmReceiptOutputType" class="nowrap" style="dummy">
+        			<select id="psmReceiptOutputType"/>
+					</td>
+
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<a onclick="linkSubmit('doSetPsmReceiptChangeKbn');" class="btn btn_4c centerAuto">設定する</a>
+		<input type="submit" id="doSetPsmReceiptChangeKbn" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+</form>
+</body></html>

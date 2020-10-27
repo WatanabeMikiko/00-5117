@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>未連携顧客をレセコンから取込</title>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm017/hm017.css" />
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+
+<script>
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+</script>
+</head>
+<body>
+
+<form id="hmma01770Form" onSubmit="return doubleSubmitChk()">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+    			<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+    			<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+    			<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+    			<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+    	</span>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01700');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/import_book.png" />未連携顧客をレセコンから取込</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />取込方法</p>
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop"><br/>取込の開始</th>
+					<td>
+						<br/>
+						レセコンで「未連携患者の出力」を行ってください。出力が完了すると【取込】欄に[開始する]ボタンが表示されます。<br/>
+						[開始する]ボタンをクリックすると顧客の取込が開始され、詳細画面に遷移します。<br/>
+						<br/>
+						取込処理が実行中の場合、【取込】欄は[詳細を表示]ボタンになります
+						<br/>
+						<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>前回の取込結果</th>
+					<td>
+						<br/>
+						前回の取込結果を表示します。<br/>
+						（取込から1ヶ月経過した履歴は自動で削除されます。）
+						<br/>
+						<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>再描画ボタン</th>
+					<td>
+						<br/>
+						クリックすると一覧が最新表示されます。
+						<br/>
+						<br/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+
+	<table width="100%">
+
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<a id="doReviewLink" class="btn btn_4c" onclick="linkSubmit('doReview');">再描画</a>
+				<input type="submit" id="doReview" style="display:none;"/>
+			</td>
+		</tr>
+
+		<tr>
+
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+
+				<div class="tableBackBottom">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+
+					<tr class="maillist_title">
+						<td class="nowrap">店舗</td>
+						<!--
+						<td class="nowrap" style="width:110px;">データファイル数</td>
+						-->
+						<td align = "center" class="nowrap" style="width:300px;">取込</td>
+						<td align = "center" class="nowrap" style="width:300px;">前回の取込結果</td>
+					</tr>
+					<!-- 繰り返し -->
+					<span id="rezeptOfficeDtoItems" te:omittag="true">
+					<tr id="officeExpRow" class="dummy">
+						<td>
+							<span id="ofName" te:omittag="true"/>
+							<input type="hidden" id="dtaskId" />
+							<input type="hidden" id="outsideRezeptCsvDir" />
+						</td>
+						<!--
+						<td>
+							<span id="rezeptKokyakuFileCnt" te:omittag="true"/>
+						</td>
+						-->
+						<!-- タスク実行中 -->
+						<span id="isExecDTask" te:omittag="true">
+							<td align = "center">
+								<a id="doHmma01772Link" class="btn btn_4c centerAuto" onclick="dummy">詳細を表示</a>
+								<input type="submit" id="doHmma01772" style="display:none;"/>
+							</td>
+						</span>
+
+						<!-- タスク未実行 -->
+						<span id="isNotExecDTask" te:omittag="true">
+							<td align = "center">
+								<!-- データファイル有 -->
+								<span id="isExistsDataFile" te:omittag="true">
+									<a id="doRegDynamicTaskLink" class="btn btn_4c centerAuto" onclick="dummy">開始する</a>
+									<input type="submit" id="doRegDynamicTask" style="display:none;"/>
+								</span>
+								<span id="isNotExistsDataFile" te:omittag="true">
+									対象のデータが有りません
+								</span>
+							</td>
+						</span>
+
+						<td align = "center">
+							<span id="isExecDTask2" te:omittag="true">
+								<a id="doHmma01772_preLink" class="btn btn_4c centerAuto" onclick="dummy">詳細を表示</a>
+								<input type="submit" id="doHmma01772_pre" style="display:none;"/>
+							</span>
+							<span id="isNotExecDTask2" te:omittag="true">
+								対象のデータが有りません
+							</span>
+						</td>
+					</tr>
+					</span>
+				</table>
+				</div>
+			</td>
+		</tr>
+
+	</table>
+
+	</div>
+
+
+</form>
+</body>
+
+</html>

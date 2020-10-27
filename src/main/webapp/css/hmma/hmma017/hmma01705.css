@@ -1,0 +1,10 @@
+.insuranceinfo																{}
+.insuranceinfo table th														{width:120px;}
+.insuranceinfo .column2														{width:100%; display:flex;}
+.insuranceinfo .column2 > div												{width:50%;}
+.insuranceinfo .column2 > div:nth-of-type(1)								{padding-right:5px;}
+.insuranceinfo .column2 > div:nth-of-type(2)								{padding-left:5px;}
+.insuranceinfo .column2 .table_insurance tr th,
+.insuranceinfo .column2 .table_insured tr th								{width:90px;}
+.insuranceinfo .column2 .table_insurance tr:nth-of-type(1) th,
+.insuranceinfo .column2 .table_insured tr:nth-of-type(1) th					{width:12px; white-space:normal; word-break:break-word;}

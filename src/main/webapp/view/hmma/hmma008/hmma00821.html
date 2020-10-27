@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00821title">カンタン宛名ユーザ定義用紙</title>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+
+</head>
+<body>
+<form id="hmma00821Form">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<!-- 宛名面印刷権限有り -->
+				<span id="isgoHmma00800999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true">宛名面印刷（表面用）</a>
+					</td>
+				</span>
+				<!-- 差出人面印刷権限有り -->
+				<span id="isgoHmma00803999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true">差出人面印刷（裏面用）</a>
+					</td>
+				</span>
+				<!-- 差出人登録権限有り -->
+				<span id="isgoHmma00900999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00900-999" href="../hmma009/hmma00900.html">差出人の登録</a>
+					</td>
+				</span>
+				<!-- ユーザ定義用紙権限有り -->
+				<span id="isgoHmma00820999AuthFlg-1">
+					<td class="stay">
+						<a id="doHmma00820-999" href="../hmma008/hmma00820.html">ユーザ定義用紙</a>
+					</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h3>ユーザ定義用紙新規作成</h3>
+
+	<!-- 選択項目 -->
+	<div class="pt5 pb10" align="center">
+		<table>
+			<tr>
+				<td class="pb5">
+					<a onclick="linkSubmit('doHmma00822omote');" class="btn btn_14c fleft bold mr2">宛名面（表面用）</a>
+					<input type="submit" id="doHmma00822omote" style="display:none;"/>
+					<a onclick="linkSubmit('doHmma00822ura');" class="btn btn_14c fleft bold mr2">差出人面（裏面用）</a>
+					<input type="submit" id="doHmma00822ura" style="display:none;"/>
+					<a onclick="linkSubmit('doHmma00824');" class="btn btn_14c fleft bold mr2">宛名シール</a>
+					<input type="submit" id="doHmma00824" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<!-- フッタ -->
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma00820');" class="backSamePage">ユーザ定義用紙一覧へ戻る</a>
+		<input type="submit" id="doHmma00820" style="display:none;" />
+	</div>
+
+</form>
+</body></html>

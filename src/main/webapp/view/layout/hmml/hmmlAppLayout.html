@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no"/>
+	<meta name="format-detection" content="telephone=yes"/>
+
+	<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"/>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/app_common/hmml_lmapp.js"/>
+	<title></title>
+<script type="text/javascript">
+<!--
+var submitcount = 1;
+
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		return false;
+	} else {
+		submitcount++;
+		loadingDivDisplay();
+		return true;
+	}
+}
+function linkSubmit( btnId ) {
+	document.getElementById( btnId ).click();
+}
+
+window.onunload = function(){
+	submitcount = 0;
+}
+
+window.onload = function(){
+	if(typeof(loadInitFunc) == 'function') {
+		loadInitFunc();
+	}
+	submitcount = 0;
+}
+
+function lmappClickButton(buttonType){
+	if(buttonType == "11"){
+		if(typeof clickBackButton == "function"){
+			clickBackButton();
+		}
+	}else if(buttonType == "31"){
+		if(typeof clickDialogLeftButton == "function"){
+			clickDialogLeftButton();
+		}
+	}else if(buttonType == "32"){
+		if(typeof clickDialogRightButton == "function"){
+			clickDialogRightButton();
+		}
+	}
+}
+
+function loadingDivDisplay(){
+	$("#loadingDiv").css("display", "");
+}
+
+//-->
+</script>
+</head>
+<body>
+
+<div id="loadingDiv" class="master_lord" style="display:none;">
+	<img src="../../../img/hmml/app_common/svg/lmapp_icon_loading.svg" />
+</div>
+
+<te:includeChildBody id="includeChildBody"/>
+
+<input type="hidden" id="kokyakuCd-10" />
+<input type="hidden" id="androidAppFlag-10" />
+<input type="hidden" id="iosAppFlag-10" />
+
+</body>
+</html>

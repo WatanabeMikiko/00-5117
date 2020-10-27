@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >送料設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+</head>
+<body>
+<form id="hmma09077Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2 class="mb10">送料　編集</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<h4>1.配送会社<span class="hissu">(※)</span></h4>
+		<div class="mb15">
+			<table class="normalTable">
+				<tr>
+					<th style="width:120px;">
+						<p>社名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText mb2" id="cspDeliveryCompanyName" title="配送会社" style="ime-mode: active; width:300px;" onkeypress="enterCancel(event||window.event);"/>
+						<span id="cspDeliveryCompanyNameMessage" class="valimes"></span>
+						<p>
+						例）佐川急便、クロネコメール便、普通郵便 等
+						</p>
+						<p>
+						※購入手続きで使用する「配送方法の選択」で表示されます。
+						</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+
+
+		<h4>2.送料 （選択されている料金設定の送料が登録されます。）</h4>
+		<div class="mb15">
+			<span id="cspPostageKbn">
+				<table class="normalTable">
+					<tr>
+						<th style="width:120px;">
+							<label><input type="radio" name="cspPostageKbn" value="1"/>無料</label>
+						</th>
+						<td>
+							<p>サイト上の送料には「無料」が表示されます。</p>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<label><input type="radio" name="cspPostageKbn" value="2"/>全国一律</label>
+						</th>
+						<td>
+							<input type = "text" title="送料一律金額" id="cspUniformlyPostage" style="width:90px;" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+							<br/><span id="cspUniformlyPostageMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<label><input type="radio" name="cspPostageKbn" value="3"/>都道府県別</label>
+						</th>
+						<td>
+							<a class="btn btn_4c" onclick="linkSubmit('doHmma09078Area');">料金設定</a>
+							<input type="submit" id="doHmma09078Area" style="display:none;"/>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<label><p><input type="radio" name="cspPostageKbn" value="4"/>商品合計金額別</p></label>
+						</th>
+						<td>
+	  						<p><b>金額と送料はセットで入力してください。使用しない行は[一行削除]ボタンで削除してください。</b></p>
+							<div class="pb10 mb10" >
+								<span id="isRowAddAble" te:omittag="true">
+									<a class="btn btn_5c fleft mb10" onclick="linkSubmit('doAddRow');"><img src="../../../img/hmma/icon/plus2.png" />一行追加</a>
+									<input type="submit" id="doAddRow" style="display:none;"/>
+								</span>
+		            <p class="f10 fleft pt10">（50行まで）</p>
+							</div>
+
+							<table class="normalTable mb10">
+								<tr>
+									<th>
+										<p>金額</p>
+									</th>
+									<th style="min-width:400px;">
+										<p>送料 （選択されている料金設定の送料が登録されます。）</p>
+									</th>
+									<th>
+										&nbsp;
+									</th>
+								</tr>
+								<tr>
+									<td>
+										<span style="display:inline-block; width:90px;">0円から</span>
+										<input type = "text" title="範囲指定金額" style="width:90px;" id="csprToMoneyFirst" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円未満</span>
+										<span id="csprToMoneyFirstMessage" class="valimes"/>
+									</td>
+									<td>
+										<span id="csprPostageKbnFirst">
+						    			<div class="fleft pt5">
+        									<label><input type="radio" name="csprPostageKbnFirst" value="0"/>一律</label> 
+    										<input type = "text" title="範囲指定送料" style="width:90px;" id="csprPostageFirst" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+											　／　
+        									<label><input type="radio" name="csprPostageKbnFirst" value="1"/>都道府県別</label>　
+        								</div>
+        							<a class="btn btn_4c fleft" onclick="linkSubmit('doHmma09078RangeFirst');">料金設定</a>
+            					<input type="submit" id="doHmma09078RangeFirst" style="display:none;"/>
+        						</span>
+										<span id="csprPostageFirstMessage" class="valimes"/>
+
+									</td>
+									<td>
+										&nbsp;
+									</td>
+								</tr>
+								<span id="creditSettlePostageRangeItems">
+								<tr>
+									<td>
+										<span style="display:inline-block; width:90px;">上記金額から</span>
+										<input type = "text" title="範囲指定金額" style="width:90px;" id="csprToMoney" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円未満</span>
+										<span id="csprToMoneyMessage" class="valimes"/>
+									</td>
+									<td>
+										<span id="csprPostageKbn">
+						    			<div class="fleft pt5">
+        									<label><input type="radio" name="csprPostageKbn" value="0"/>一律</label> 
+											<input type = "text" title="範囲指定送料" style="width:90px;" id="csprPostage" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+											　／　
+        									<label><input type="radio" name="csprPostageKbn" value="1"/>都道府県別</label>　
+        								</div>
+        								<a id="doHmma09078RangeLink" class="btn btn_4c fleft" onclick="dummy">料金設定</a>
+            							<input type="submit" id="doHmma09078Range" style="display:none;"/>
+        								</span>
+										<span id="csprPostageMessage" class="valimes"/>
+									</td>
+									<td style="width:50px;">
+										<a id="doDelRowLink" class="btn btn_5c centerAuto" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />一行削除</a>
+										<input type="submit" id="doDelRow" style="display:none;"/>
+									</td>
+								</tr>
+								</span>
+								<tr>
+									<td>
+										<span style="display:inline-block; width:90px;">上記金額以上</span>
+									</td>
+									<td>
+										<span id="csprPostageKbnOverMoney">
+						    			<div class="fleft pt5">
+        									<label><input type="radio" name="csprPostageKbnOverMoney" value="0"/>一律</label> 
+											<input type = "text" title="範囲指定送料" style="width:90px;" id="postageRangeOverMoney" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+											　／　
+        									<label><input type="radio" name="csprPostageKbnOverMoney" value="1"/>都道府県別</label>　
+        								</div>
+        								<a class="btn btn_4c fleft" onclick="linkSubmit('doHmma09078RangeOverMoney');">料金設定</a>
+            							<input type="submit" id="doHmma09078RangeOverMoney" style="display:none;"/>
+        								</span>
+										<span id="postageRangeOverMoneyMessage" class="valimes"/>
+									</td>
+									<td>
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<label><input type="radio" name="cspPostageKbn" value="5"/>別途連絡</label>
+						</th>
+						<td>
+	  						<p>サイト上の送料には「別途連絡」が表示されます。送料は自動計算されません。</p>
+	  					</td>
+	  				</tr>
+	  			</table>
+			</span>
+		</div>
+
+		<h4>備考</h4>
+		<div class="mb10">
+			<p class="mb5"><label><input type="checkbox" id="cspExceptionFlg" value="true"/>備考をサイト上に表示する</label></p>
+			<textarea id="cspExceptionText" title="備考" class="inputText" style="width:99%; height:100px;"></textarea><br/>
+			<span id="cspExceptionTextMessage" class="valimes"></span>
+		</div>
+
+		<p>※<span class="fRed">（※）</span>は必須入力です。</p>
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">設定</a>
+		<input type="submit" id="doUpdate" style="display:none;" onclick="return updateConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a class="backSamePage" onclick="linkSubmit('doHmma09074');">送料一覧画面</a>
+		<input type="submit" id="doHmma09074" style="display:none;"/>
+		<a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+	<input type="hidden" id="creditSettlePostageAreaItemsSave"/>
+	<input type="hidden" id="creditSettlePostageAreaIndex"/>
+
+</form>
+</body>
+</html>

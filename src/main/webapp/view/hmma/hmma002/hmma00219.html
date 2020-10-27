@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="aaa">オプションの変更</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma00218Form">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+	<div class="subNavigation">
+		<ul>
+			<li><a id="goHmma02000" href="../hmma020/hmma02000.html">ジョイントメールの設定・編集</a></li>
+<!-- 			<li><a id="goHmma00208" href="./hmma00208.html">カンタン宛名ユーザ定義用紙</a></li> -->
+			<li><a id="goHmma00111" href="../hmma001/hmma00111.html">パスワード有効期限</a></li>
+			<li><a id="goHmma00202" href="./hmma00202.html">アプリケーションの追加</a></li>
+			<li><a class="stay" id="goHmma00218" href="./hmma00218.html">オプションの変更</a></li>
+			<li><a id="goHmma00204" href="./hmma00204.html">アプリケーションの解約</a></li>
+		</ul>
+	</div>
+
+
+	<h2>オプションを変更する</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<span id="issendFlg" te:omittag="true">
+	<div class="thankyou">
+	<p>ありがとうございました</p>
+	</div>
+	</span>
+
+
+	<div class="tableBackBottom pt10 pl15 pr15 pb15">
+		<div style="width:100%;">
+			<table class="normalTable mb10">
+			<tr>
+				<th width="30%">
+					メディア容量
+				</th>
+				<td>
+            <table>
+            	<thead class="theader">
+            		<th width="10%">店舗コード</th>
+            		<th width="50%">店舗名</th>
+            		<th width="20%">容量サイズ</th>
+            	</thead>
+            	<tbody id="kounyuOfficeFileSizeLimitDtoItems">
+            		<tr id="tarow" class="dummy">
+            		  <td width="10%"><span id="officeCd" te:omittag="true"/></td>
+            		  <td width="50%"><span id="ofName" te:omittag="true"/></td>
+            		  <td width="20%"><span id="sizeLimitStr" te:omittag="true"/></td>
+            		</tr>
+            	</tbody>
+            </table>
+				</td>
+			</tr>
+			<tr>
+				<th width="30%">
+					利用アカウント数<span class="hissu">(※)</span>
+				</th>
+				<td>
+	    		<span id="coAppAccuntStr" te:omittag="true"/>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					顧客管理レコード数
+				</th>
+				<td>
+	    		<span id="coKokyakuRecordCntStr" te:omittag="true"/>
+				</td>
+			</tr>
+
+			<span id="isMailProOwn" te:omittag="true">
+			<tr>
+				<th>
+					メールBOXサイズ<span class="hissu">(※)</span>
+				</th>
+				<td>
+	    		<span id="coMailBoxSizeStr" te:omittag="true"/>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					メールアプリケーション数<span class="hissu">(※)</span>
+				</th>
+				<td>
+	    		<span id="coMailAppCntStr" te:omittag="true"/>
+				</td>
+			</tr>
+			<!--
+			<tr>
+				<th>
+					メールフォルダ数<span class="hissu">(※)</span>
+				</th>
+				<td>
+	    		<span id="coMailFolderCntStr" te:omittag="true"/>
+				</td>
+			</tr>
+			-->
+			</span>
+
+			<span id="isMailMagazineOwn" te:omittag="true">
+			<tr>
+				<th>
+					メルマガ追加配信数<br />
+    			<font size="2">（現在、<span id="mgInitPurchaseCnt" te:omittag="true"/>通まで配信可能です。）	</font>
+				</th>
+				<td>
+		  			<span id="isAddPurchaseCnt">
+    		    		<span id="coMgAddMonthlyCnt" te:omittag="true"/>×
+                <span id="mgAddMonthlyPurchaseCnt" te:omittag="true"/>通<br/>
+    		    </span>
+		  			<span id="isNotAddPurchaseCnt">
+		  				なし
+		  			</span>
+				</td>
+			</tr>
+			</span>
+
+			</table>
+
+
+			<span id="isNotsendFlg" te:omittag="true">
+			<div><a onclick="linkSubmit('doSend');" class="btn btn_5c centerAuto mb10 mb10ie6">送信する</a></div>
+			<input type="submit" id="doSend" style="display:none;" onclick="return sendConfirm();"/>
+			</span>
+
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma00218');" class="backSamePage">戻る</a>
+	</div>
+	<input type="submit" id="doHmma00218" style="display:none;" />
+
+</form>
+
+</body>
+</html>

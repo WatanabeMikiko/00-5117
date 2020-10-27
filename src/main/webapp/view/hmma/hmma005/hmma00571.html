@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<link rel="stylesheet" href="../../../css/hmma/hmma005/hmma00571.css" type="text/css" />
+
+<script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../css/jquery/jquery.multiselect.css" />
+<script type="text/javascript" src="../../../js/jquery/jquery.multiselect.js"></script>
+
+<script src="../../../js/tiny_mce-4.6.2/tinymce.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma005/hmma00571.js"></script>
+
+<title>特定商品選択</title>
+
+</head>
+<body>
+<form id="hmma00571Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+					<td class="stay">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+			<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+			<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+			<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+			<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="pd15 tableBackBottom">
+
+	<table class="container_table">
+		<tr>
+			<td class="container_left">
+				<div id="contributor">
+					<h4>LiveMembersお知らせ有効</h4>
+					<div class="box">
+						<label><input type="checkbox" id="oshiraseFlag" onkeypress="enterCancel(event||window.event);"/>&nbsp;有効</label>
+					</div>
+				</div>
+				<div id="noticecontent">
+					<h4>お知らせ内容</h4>
+					<div class="box">
+						<input id="roTitle" class="inputText input100" style="font-size:14px; font-weight:bold; padding:8px;" type="text" value="" title="タイトル" placeholder="タイトル"/>
+						<hr class="line01"/>
+						<div>
+							<table class="article">
+								<tr>
+									<td class="wysiwyg">
+										<textarea id="TinyMCE"></textarea>
+										<input type="hidden" id="roText" title="本文"/>
+									</td>
+									<td class="photoupload">
+
+										<label class="file_design" style="display:inline-block;">
+											<div class="btn_s btn_12c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像をアップロード</div>
+											<input type="file" id="htmlImageFile" onchange="setRichTextSubmit('doHtmlImageUpLoad');"/>
+										</label>
+										<input type="submit" id="doHtmlImageUpLoad" style="display:none;"/>
+
+										<span id="isattachFileOshiraseHtmlImgFlg" te:omittag="true">
+										<div class="photofile">
+											<div class="photofile_head">
+												<table>
+													<tr>
+														<td>
+															<img src="../../../img/hmma090/arrow_yellow_left.png"/>
+														</td>
+														<td>
+															<p>画像を本文へドラックするとカーソル位置に画像が挿入されます。</p>
+														</td>
+													</tr>
+												</table>
+											</div>
+											<div class="photofile_body clfx">
+
+												<span id="htmlImageFileItems" te:omittag="true">
+												<div class="img_box">
+													<p class="megabyte"><span id="htmlUploadImageSize" te:omittag="true"/></p>
+													<div class="thumbnail">
+														<div class="centered">
+															<img id="htmlUploadImage" src="dummy"/>
+														</div>
+													</div>
+													<label><a id="doHtmlImageDeleteLink" href="javascript:void(0);" onclick="dummy"><span><img src="../../../img/hmma090/delete.png"/>削除</span></a></label>
+													<input type="submit" id="doHtmlImageDelete" style="display:none;"/>
+												</div>
+												</span>
+
+											</div>
+											<div class="photofile_foot">
+												<p>※お知らせ内容に挿入できる画像の<br/>合計サイズは3MBまでとなります。<br/>画像を挿入する際は容量にご注意ください。</p>
+											</div>
+
+										</div>
+										</span>
+
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td class="container_right">
+				<div id="contributor">
+					<h4>投稿者</h4>
+					<div class="box">
+						<table>
+							<tr>
+								<th>店舗</th>
+								<td>
+									<select id="roToukouOfficeCd" onchange="setRichTextSubmit('doRoToukouUserIdList');"/>
+									<input type="submit" id="doRoToukouUserIdList" style="display:none;"/>
+								</td>
+							</tr>
+							<tr>
+								<th>スタッフ</th>
+								<td>
+									<select id="roToukouUserId"/>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div id="category">
+					<h4>カテゴリ</h4>
+					<div class="box">
+						<table>
+							<tr>
+								<th>カテゴリ</th>
+								<td>
+									<div class="MultiSelect">
+										<select id="categoryCd" name="" multiple="multiple">
+										</select>
+									</div>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div id="eyecatch">
+					<h4>アイキャッチ画像</h4>
+					<div class="box">
+						<div class="eyeimage">
+							<div class="imageposition">
+
+								<span id="isattachFileEyecatchImgFlg" te:omittag="true">
+								<img id="eyecatchUploadImage" src="dummy"/>
+								</span>
+
+							</div>
+						</div>
+						<div style="text-align:center; margin:10px 0;">
+							<label class="file_design" style="display:inline-block;">
+								<div class="btn_s btn_6c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像挿入</div>
+								<input type="file" id="roEyeCatchingImgFile" onchange="setRichTextSubmit('doEyecatchImageUpLoad');"/>
+								<input type="submit" id="doEyecatchImageUpLoad" style="display:none;"/>
+							</label>
+							<label class="file_design" style="display:inline-block;">
+
+								<span id="isattachFileEyecatchImgFlg-1" te:omittag="true">
+								<div class="btn_s btn_6c_s">
+									<a href="javascript:void(0);" onclick="setRichTextSubmit('doEyecatchImageDelete');"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/delete.png"/>削除</a>
+								</div>
+								<input type="submit" id="doEyecatchImageDelete" style="display:none;"/>
+								</span>
+
+							</label>
+						</div>
+					</div>
+				</div>
+			</td>
+		</tr>
+	</table>
+	<div style="margin:20px 0 5px;">
+		<a href="javascript:void(0);" onclick="setRichTextSubmit('doHmma00565');" class="btn btn_10c centerAuto">確認画面へ</a>
+		<input type="submit" id="doHmma00565" style="display:none;"/>
+	</div>
+</div>
+
+<input type="hidden" id="koukaiOfficeCdItemsSave-30"/>
+<input type="hidden" id="roToukouOfficeCdItemsSave-30"/>
+<input type="hidden" id="roToukouUserIdItemsSave-30"/>
+<input type="hidden" id="categoryCdItemsSave-30"/>
+
+<input type="hidden" id="tempDir-30"/>
+<input type="hidden" id="htmlImageFileItemsSave-30"/>
+<input type="hidden" id="roEyeCatchingImgUrl-30"/>
+
+</form>
+
+</body></html>

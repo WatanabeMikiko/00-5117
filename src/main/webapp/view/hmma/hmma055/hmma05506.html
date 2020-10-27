@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メーリングリスト＞ログ一覧＞メール詳細＞メール内容確認</title>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>-->
+
+
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+
+
+<!-- ページスクリプト -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma055/hmma055.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma055/hmma05506.js"></script>
+
+</head>
+
+<body>
+<form id="hmma05506Form" enctype="multipart/form-data">
+<h3>メーリングリスト＞ログ一覧＞メール詳細＞メール送信</h3>
+
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="mailSenderAddPara"/>
+<input type="hidden" id="closeFlg"/>
+<input type="hidden" id="bodyTypePara"/>
+
+<input type="hidden" id="htmlImgFileListSave"/>
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="newWinPara"/>
+<input type="hidden" id="goToAddress"/>
+<input type="hidden" id="postingDate"/>
+<input type="hidden" id="subjectDisp"/>
+<input type="hidden" id="body"/>
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td height="30" valign="top">
+			<span id="messages" class="stames"/>
+		</td>
+	</tr>
+</table>
+</div>
+<hr/>
+
+<table border="1">
+	<tr>
+		<td>To:</td><td><span id="mailSenderAdd"></span></td>
+	</tr>
+	<tr>
+		<td>Cc:</td><td><span id="carbonCopyAdd"/></td>
+	</tr>
+	<tr>
+		<td>Bcc:</td><td><span id="brankCarbonCopyAdd"/></td>
+	</tr>
+	<tr>
+		<td>件名</td>
+		<td><span id="sendSubject"/><br/></td>
+	</tr>
+	<tr>
+		<td valign="top">
+			内容
+			<div id="bodyTypeTextDisp">テキスト形式</div>
+			<div id="bodyTypeHtmlDisp">ＨＴＭＬ形式</div>
+		</td>
+		<td>
+			<div id="inputTextDisp" style="display:none">
+				<span id="smdBodyText" te:escape="false"/>
+			</div>
+			<div id="inputHtmlDisp" style="display:none">
+				<span id="smdBodyHtml" te:escape="false"/>
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<th>
+			添付ファイル
+		</th>
+		<td>
+			<table>
+				<tbody id="attachFileNameItems">
+					<tr>
+						<td>
+							<input type="hidden" id="attachFileNameIndex-x"/>
+							<a id="attachProcLinks" onclick="dummy" style="cursor:pointer;"><span id="attachFileName" te:omittag="true"/></a>
+							<input type="submit" id="doAttachProc" style="display:none;"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>
+</table>
+
+<input type="submit" id="doHmma05505" value="戻る"/>
+<input type="submit" id="doSendingMail" value="送信"/>
+<input type="button" id="cansel" onclick="window.close();" value="キャンセル"/>
+
+<br/>
+<br/>
+</form>
+</body>
+</html>

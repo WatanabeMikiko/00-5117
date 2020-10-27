@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品別購買層分析　メルマガ送信顧客一覧</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<!-- パワナレ共通js -->
+<script src="../../../js/hmma/common/over.js" type="text/javascript"></script>
+<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+<script src="../../../js/hm.js" type="text/javascript"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<!-- favicon -->
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body id="blankWindow">
+<form id="hmma02229Form" onSubmit="return doubleSubmitChk()">
+
+<table class="blankWindowTitle">
+	<tr>
+		<td width="180">
+			<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+		</td>
+		<td>
+			<a onclick="self.window.close();" class="btnBlankClose">閉じる</a>
+		</td>
+	</tr>
+</table>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+
+<div class="blankWindowSubTitle">
+	商品別購買層分析　メルマガ送信顧客一覧
+</div>
+
+
+<span id="iskokyakuFlg-1" te:omittag="true">
+		<p><span id="consumerKbnName-1" te:omittag="true"/>のメルマガ送信対象顧客一覧</p>
+
+	<div class="tableBack">
+	<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td>
+					<p>顧客名</p>
+				</td>
+				<td>
+					<p>メールアドレス</p>
+				</td>
+				<td width="155" class="end">
+				</td>
+			</tr>
+
+			<span id="kokyakuItems" te:omittag="true">
+				<tr id="kokyakuItemsrow" class="dummy">
+					<td>
+						<p><span id="kyaName-1" te:omittag="true"/></p>
+					</td>
+					<td class="date">
+						<p><span id="kyaMailAddress" te:omittag="true"/></p>
+					</td>
+					<td>
+					</td>
+				</tr>
+			</span>
+		</table>
+	</div>
+</span>
+
+<span id="isnotkokyakuFlg-2" te:omittag="true">
+	<p><span id="consumerKbnName-2" te:omittag="true"/>のメルマガ送信対象の顧客は登録されていません</p>
+</span>
+
+<span id="isdoHmma00554999AuthFlg" te:omittag="true">
+	<span id="iskokyakuFlg-3" te:omittag="true">
+		<div class="tableBack centerAlign pt10">
+			<a onclick="linkSubmit('doHmma00554If')" class="btn btn_12c centerAuto mb15">この顧客にメルマガを送る</a>
+		</div>
+		<input type="submit" id="doHmma00554If" style="display:none"/>
+	</span>
+	<span id="isnotkokyakuFlg-4" te:omittag="true">
+		<div class="tableBack centerAlign pt10">
+			<a onclick="self.window.close();" class="btn btn_bk_12c centerAuto mb15"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+		</div>
+	</span>
+</span>
+<span id="isnotdoHmma00554999AuthFlg" te:omittag="true">
+	<div class="tableBack centerAlign pt10">
+		<a onclick="self.window.close();" class="btn btn_bk_12c centerAuto mb15"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+	</div>
+</span>
+<br/>
+<br/>
+
+</form>
+</body>
+</html>

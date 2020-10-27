@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja"
+	lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ランクアップ診察券</title>;
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript"
+	src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript"
+	src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript"
+	src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript"
+	src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script src="../../../js/tiny_mce-4.6.2/tinymce.min.js"></script>
+<script type="text/javascript" language="javascript"
+	src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript"
+	src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" language="javascript"
+	src="../../../js/hmma/hmma090/hmma090M15.js"></script>
+
+
+</head>
+<body>
+	<form id="hmma090M15Form" enctype="multipart/form-data"
+		onSubmit="return doubleSubmitChk()">
+		<input type="hidden" id="insTenpoGroup" /> <input type="hidden"
+			id="tenpoGroupItemsSave" /> <input type="hidden"
+			id="anoTenpoGroupItemsSave" />
+		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="subMenu">
+			<div id="subMenuCenter" class="pl15">
+
+				<ul class="groupTabContainer">
+					<span id="isoshiraseBtnFlg" te:omittag="true">
+						<li><a onclick="linkSubmit('doHmma090M6');">お知らせ管理</a> <input
+							type="submit" id="doHmma090M6" style="display: none;" /></li>
+					</span>
+
+					<span id="isbanerBtnFlg" te:omittag="true">
+						<li><a onclick="linkSubmit('doHmma090M22');">バナー設定</a> <input
+							type="submit" id="doHmma090M22" style="display: none;" /></li>
+					</span>
+					<li><a onclick="linkSubmit('doHmma090I0');">テキスト設定</a> <input
+						type="submit" id="doHmma090I0" style="display: none;" /></li>
+					<li><a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a> <input
+						type="submit" id="doHmma090I3" style="display: none;" /></li>
+					<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+						<li class="stay"><a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+							<input type="submit" id="doHmma090M14" style="display: none;" />
+					</li>
+					</span>
+				</ul>
+			</div>
+			<!-- subMenuCenter -->
+
+		</div>
+		<!-- subMenu -->
+
+		<h2>
+			<div class="h2border">&nbsp;</div>
+			<a class="back" onclick="linkSubmit('doBack');" shape="rect">&nbsp;</a>LiveMembers
+			デジタル診察券ランクアップ診察券
+		</h2>
+		<input type="submit" id="doBack" style="display: none;" /> <input
+			type="hidden" id="officeItemsSave" /> <input type="hidden"
+			id="attachName-1" /> <input type="hidden" id="selectOffice" />
+
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames" />
+			</div>
+		</div>
+
+		<h3 class="mb0">ランクアップ診察券の新規追加</h3>
+
+		<table class="normalTable" width="100%">
+			<tr>
+				<th class="nowrap" width="10">
+					<p>優先順位</p>
+				</th>
+				<td>
+				<span id="islMServiceFuncEdit-1" te:omittag="true">
+					<input type="text" class="inputText"
+					id="priorityOrderForIns" title="優先順位"
+					style="ime-mode: disabled; width: 44px;" maxlength="9"
+					onkeypress="enterCancel(event||window.event,'');" /> <span
+					id="priorityOrderForInsMessage" class="valimes" />
+				</span>
+				<span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+				<input type="text" class="inputText"
+					id="priorityOrderForIns" title="優先順位"
+					style="background:#EEEEEE; width: 44px;" maxlength="9"
+					onkeypress="enterCancel(event||window.event,'');" readonly="true" />
+				</span>
+
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="10">
+					<p>所属店舗・店舗グループ</p>
+				</th>
+				<td>
+					<table class="resetTable">
+						<tr>
+							<td>
+								<div id="tenpoGroupIcon" class="dummy" />
+								<p class="icoShopGroup2">
+									<span id="selectInsTenpoGroupName" /><input type="hidden"
+										id="selectInsTenpoGroupName-1" />
+								</p>
+							</td>
+							<td>
+							<span id="islMServiceFuncEdit-2" te:omittag="true">
+								<a class="btn btn_15c ml5"
+								onclick="openInsTenpoGroupDialog(true);"><img
+									src="../../../img/hmma/icon/group.png" />店舗・店舗グループ選択</a>
+							</span>
+							<span id="isNotlMServiceFuncEdit-2" te:omittag="true">
+								<a class="btn btn_15c_disabled ml5"><img
+									src="../../../img/hmma/icon/group.png" />店舗・店舗グループ選択</a>
+							</span>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<span id="islMServiceFuncEdit-3" te:omittag="true">
+			<tr>
+				<th class="nowrap" width="10">
+					<p>デジタル診察券画像</p>
+				</th>
+				<td>
+
+				<span id="isNotTemplateImgeDisplayFlg">
+						<div class="mt5">
+							<label class="file_design" style="display: inline-block;">
+								<div id="doTemplateImageUpLoadDisplay" class="btn_s btn_10c_s">
+									<img style="margin: -1px 4px 0 0;"
+										src="../../../img/hmma090/pic.gif" />画像アップロード <a><input
+										type="file" id="templateImgeFile"
+										onchange="linkSubmit('doTemplateImgeUpLoad');"
+										style="display: none;" /></a> <input type="submit"
+										id="doTemplateImgeUpLoad" style="display: none;" />
+								</div>
+							</label>
+						</div>
+				</span> <span id="isTemplateImgeDisplayFlg">
+						<div class="shop-mainpicture">
+							<span id="imagebox"> <img id="templateImgeUrl" src="dummy"
+								width="200" height="100" /> <a id="callTempHmmlLink"
+								onclick="dummy"><img style="margin: -1px 4px 0 0;" />サンプル表示</a>
+							</span> <label class="file_design"
+								style="display: inline-block; margin-bottom: 30px;"> <a
+								id="doTemplateImageDeleteLink" href="#"
+								onclick="linkSubmit('doTemplateImgeDelete');"
+								class="btn_s btn_4c_s centerAuto">削除</a> <input type="submit"
+								id="doTemplateImgeDelete" style="display: none;" />
+							</label>
+						</div>
+				</span></td>
+			</tr>
+			</span>
+
+			<span id="isNotlMServiceFuncEdit-3" te:omittag="true">
+				<tr>
+				<th class="nowrap" width="10">
+					<p>デジタル診察券画像</p>
+				</th>
+				<td>
+
+				<span id="isNotTemplateImgeDisplayFlg">
+						<div class="btn_s btn_10c_s_disabled"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像アップロード</div>
+				</span> <span id="isTemplateImgeDisplayFlg">
+						<div class="shop-mainpicture">
+							<span id="imagebox"> <img id="templateImgeUrl" src="dummy"
+								width="200" height="100" /> <a id="callTempHmmlLink"
+								onclick="dummy"><img style="margin: -1px 4px 0 0;" />サンプル表示</a>
+							</span>
+							<a class="btn_s btn_4c_s_disabled centerAuto">削除</a>
+						</div>
+				</span></td>
+			</tr>
+			</span>
+			<tr>
+				<th class="nowrap" width="10">
+					<p>ランクアップ対象チケット</p>
+				</th>
+				<td><span id="isGoodsNameExist"> <span
+						id="goodsNamesDisp" /></span>
+
+						<span id="islMServiceFuncEdit-4" te:omittag="true">
+							<a class="btn btn_3c mr10"
+					onclick="linkSubmit('doHmma090M16')"><img
+						src="../../../img/hmma/icon/config.gif" />設定</a> <input type="submit"
+					id="doHmma090M16" style="display: none" />
+						</span>
+						<span id="isNotlMServiceFuncEdit-4" te:omittag="true">
+							<a class="btn btn_3c_disabled mr10"><img
+						src="../../../img/hmma/icon/config.gif" />設定</a>
+						</span>
+						</td>
+			</tr>
+
+		</table>
+
+		<div>
+			<table width="100%">
+				<tr>
+					<td colspan="1" align="left" class="tableBackBottom pb10 pt10"
+						rowspan="1">
+					<span id="islMServiceFuncEdit-5" te:omittag="true">
+						<a
+						onclick="linkSubmit('doInsertRankUpImgAndGoods');"
+						class="btn btn_10c centerAuto">ランクアップ診察券追加</a> <input
+						type="submit" class="btn" id="doInsertRankUpImgAndGoods"
+						value="ランクアップ診察券追加" style="display: none;" />
+
+					</span>
+					<span id="isNotlMServiceFuncEdit-5" te:omittag="true">
+					<a class="btn btn_10c_disabled centerAuto">ランクアップ診察券追加</a>
+					</span>
+
+						</td>
+				</tr>
+
+			</table>
+		</div>
+		<h3>ランクアップ診察券一覧</h3>
+		<table width="100%">
+			<tr>
+				<td class="tableBack">
+					<div class="tableBack">
+						<table class="maillist" width="100%">
+
+							<tr class="maillist_title">
+								<td class="maillist_check" style="width: 60px;">
+									<p>優先順位</p>
+								</td>
+								<td class="nowrap" style="width: 150px;">
+									<p>所属</p>
+								</td>
+								<td class="nowrap" style="width: 80px;">
+									<p>所属変更</p>
+								</td>
+								<td class="nowrap" style="width: 270px;">
+									<p>デジタル診察券画像</p>
+								</td>
+								<td colspan="2" class="nowrap"
+									style="width: 700px; border-right: 0px;">
+									<p>ランクアップ対象チケット</p>
+								</td>
+								<td class="nowrap" style="width: 80px;">
+									<p>操作</p>
+								</td>
+							</tr>
+							<tbody id="rankUpPatientCardItems">
+								<tr id="rankUpPatientCardRow" class="dummy">
+									<input type="hidden" id="tenpoGroupNo" />
+									<td style="width: 60px;">
+										<p>
+										<span id="islMServiceFuncEdit-6" te:omittag="true">
+											<input type="text" id="ruprcPriority" class="inputText"
+												style="width: 20px;" /> <span id="ruprcPriorityMessage"
+												class="valimes" /> <input type="hidden" id="priorityBackup" />
+										</span>
+										<span id="isNotlMServiceFuncEdit-6" te:omittag="true">
+										<input type="text" id="ruprcPriority" class="inputText"	readonly="true" style="background:#EEEEEE;width: 20px;" />
+										</span>
+										</p>
+									</td>
+									<td align="left" style="width: 100px;">
+										<p class="icoShopGroup2">
+											<span id="tenpoGroupNameDisp" />
+										</p>
+									</td>
+									<td align="left">
+									<span id="islMServiceFuncEdit-7" te:omittag="true">
+										<a id="tenpoSelect"
+										class="btn_s btn_4c_s centerAuto" onclick="dummy"><img
+											src="../../../img/hmma/icon/group.png" />変更</a>
+									</span>
+									<span id="isNotlMServiceFuncEdit-7" te:omittag="true">
+										<a id="tenpoSelect"
+										class="btn_s btn_4c_s_disabled centerAuto" ><img
+											src="../../../img/hmma/icon/group.png" />変更</a>
+									</span>
+									</td>
+									<td align="left">
+									<span id="islMServiceFuncEdit-10" te:omittag="true">
+										<span
+										id="isNotRankUpPatientRegistrationCardImgUrlDisp">
+											<div class="mt5">
+												<label class="file_design" style="display: inline-block;">
+													<div id="doUpdateTemplateImgeUpLoadDisplay"
+														class="btn_s btn_10c_s centerAuto">
+														<img style="margin: -1px 4px 0 0;"
+															src="../../../img/hmma090/pic.gif" />画像アップロード<a><input
+															type="file" id="ruprcImage" onchange="dummy"
+															style="display: none;" /></a> <input type="submit"
+															id="doUpdateTemplateImgeUpLoad" style="display: none;" />
+													</div>
+												</label>
+											</div>
+									</span>
+
+									<span id="isRankUpPatientRegistrationCardImgUrlDisp"> <img
+											id="ruprcImgUrl" src="dummy"
+											style="vertical-align: middle; max-width: 100px; max-height: 100px;" />
+											<a id="callPatientCardHmmlLink" onclick="dummy"> <img
+												style="margin: -1px 4px 0 0;" />サンプル表示
+										</a> <label class="file_design" style="display: inline-block;">
+												<a id="doPatientRegistrationCardImgUrlDeleteLink" href="#"
+												onclick="dummy" class="btn_s btn_4c_s centerAuto">削除</a> <input
+												type="submit" id="doPatientRegistrationCardImgUrlDelete"
+												style="display: none;" />
+										</label>
+									</span>
+									</span>
+
+									<span id="isNotlMServiceFuncEdit-10" te:omittag="true">
+										<span id="isNotRankUpPatientRegistrationCardImgUrlDisp">
+											<div class="mt5">
+												<label class="file_design" style="display: inline-block;">
+													<div id="doUpdateTemplateImgeUpLoadDisplay"
+														class="btn_s btn_10c_s_disabled centerAuto">
+														<img style="margin: -1px 4px 0 0;"
+															src="../../../img/hmma090/pic.gif" />画像アップロード
+													</div>
+												</label>
+											</div>
+									</span>
+
+									<span id="isRankUpPatientRegistrationCardImgUrlDisp"> <img
+											id="ruprcImgUrl" src="dummy"
+											style="vertical-align: middle; max-width: 100px; max-height: 100px;" />
+											<a id="callPatientCardHmmlLink" onclick="dummy"> <img
+												style="margin: -1px 4px 0 0;" />サンプル表示
+										</a> <label class="file_design" style="display: inline-block;">
+												<a class="btn_s btn_4c_s_disabled centerAuto">削除</a>
+										</label>
+									</span>
+									</span>
+									 </td>
+									<td>
+										<div class="inlineBox">
+											<span id="goodsName" te:omittag="true"></span>
+										</div>
+									</td>
+									<td>
+									<span id="islMServiceFuncEdit-8" te:omittag="true">
+										<div class="inlineBox" style="float: right;">
+											<a class="btn_s btn_4c_s centerAuto"
+												id="doHmma090M16ConfigLink" onclick="dummy"><img
+												src="../../../img/hmma/icon/config.gif" />設定</a> <input
+												type="submit" id="doHmma090M16Config" style="display: none" />
+										</div>
+									</span>
+									<span id="isNotlMServiceFuncEdit-8" te:omittag="true">
+										<div class="inlineBox" style="float: right;">
+											<a class="btn_s btn_4c_s_disabled centerAuto"><img
+												src="../../../img/hmma/icon/config.gif" />設定</a>
+										</div>
+									</span>
+									</td>
+									<td>
+										<div class="inlineBox">
+
+										<span id="islMServiceFuncEdit-9" te:omittag="true">
+										<a class="btn_s btn_4c_s centerAuto" id="deleteLink"
+												onclick="dummy"><img
+												src="../../../img/hmma/icon/delete.png" />削除</a> <input
+												type="submit" id="doDelete"
+												onclick="return deleteConfirm();" style="display: none" />
+
+										</span>
+										<span id="isNotlMServiceFuncEdit-9" te:omittag="true">
+											<a class="btn_s btn_4c_s_disabled centerAuto"><img
+												src="../../../img/hmma/icon/delete.png" />削除</a>
+										</span>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<div class="mt5">
+			<table width="100%">
+				<tr>
+					<td colspan="1" align="left" class="tableBackBottom pb10 pt10"
+						rowspan="1">
+						<span id="islMServiceFuncEdit-9" te:omittag="true">
+							<a onclick="linkSubmit('doUpdateRankUpImageAndGoods');"
+						class="btn btn_5c centerAuto">保存</a> <input type="submit"
+						class="btn" id="doUpdateRankUpImageAndGoods" value="保存"
+						style="display: none;" />
+						</span>
+						<span id="isNotlMServiceFuncEdit-9" te:omittag="true">
+							<a class="btn btn_5c_disabled centerAuto">保存</a>
+						</span>
+
+						</td>
+				</tr>
+			</table>
+		</div>
+
+		<span id="goodsIdItems" te:omittag="true" style="display: none;" /> <span
+			id="goodsNameItems" te:omittag="true" style="display: none;" /> <span
+			id="selectedGoodsItems" te:omittag="true" style="display: none;" />
+		<input type="hidden" id="schRuprcNo" />
+
+	</form>
+	<te:include id="tenpoGroupModal"
+		te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+</body>
+</html>

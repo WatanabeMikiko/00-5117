@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > クレジットカード決済</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090D1.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090D1Form" onSubmit="return doubleSubmitChk()">
+
+
+<div id="subMenu">
+        <div id="subMenuCenter" class="pl15">
+            <table><tr>
+                <td class="off">
+                    <a onclick="linkSubmit('doHmma09097');" shape="rect">電子ﾏﾈｰ・ｸﾚｼﾞｯﾄｶｰﾄﾞ種類</a>
+                    <input type="submit" id="doHmma09097" style="display:none;"/>
+                </td>
+                <td class="stay">
+                    <a onclick="linkSubmit('doHmma090D1');" shape="rect">クレジットカード決済</a>
+                </td>
+                <td class="off">
+                    <a onclick="linkSubmit('doHmma090D7');" shape="rect">ｸﾚｼﾞｯﾄｶｰﾄﾞﾘｰﾀﾞｰ設定</a>
+                    <input type="submit" id="doHmma090D7" style="display:none;"/>
+                </td>
+            </tr></table>
+        </div>
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：<span id="syozokuTenpoGroupName" te:ommitag="true"/></span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+	<p>
+		POSレジでクレジットカード決済可能なカードのブランドを設定します。
+	</p>
+</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>
+			クレジットカード決済について、「利用する」・「利用しない」を設定します。
+		</p>
+		<p>
+			※「利用しない」に設定した場合は、ＰＯＳレジ上でクレジットカード決済はできません。
+		</p>
+	</div>
+
+
+<table width="100%">
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />クレジットカード決済の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+
+				<tr>
+					<th class="nowrap" width="10">
+						<p>店舗<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+							<select id="tenpoGroup" style="display:inline;"></select>&nbsp;&nbsp;
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>クレジットカード決済<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+							&nbsp;&nbsp;<label><input type="radio" name="cardBrandKbn" value="true" checked="checked" />利用する</label>&nbsp;／
+							&nbsp;&nbsp;<label><input type="radio" name="cardBrandKbn" value="false" />利用しない</label>
+					</td>
+				</tr>
+<!--
+				<tr>
+					<th class="nowrap" width="10">
+						<p>ＩＰコード<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="cardIpCodeForIns" title="ＩＰコード" onkeypress="enterCancel(event||window.event);" style="width:284px; ime-mode: disabled;"/>
+						<span id="cardIpCodeForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+-->
+				<tr>
+					<th class="nowrap" width="10">
+						<p>端末ＩＤ<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="crTermIdForIns" title="端末ＩＤ" onkeypress="enterCancel(event||window.event);" style="width:90px; ime-mode: disabled;"/>
+						<span id="crTermIdForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>ブランド<span class="hissu">(※)</span></p>
+					</th>
+					<td class="maillist_check">
+						<div class="tableBackBottom pt10 pb10 pl15 pr15">
+						<input type="checkbox" id="allchk" onclick="allcheckId090D1(this,'cardBrandForIns','hmma090D1Form','cardBrandDtoItems')" onkeypress="enterCancel(event||window.event);"/>
+						<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+						</div>
+						<span id="cardBrandDtoItems" te:omittag="true">
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<label><input type="checkbox" id="cardBrandForIns" name="cardBrand" value="dummy" />
+							<span id="cardName" te:omittag="true"/></label>&nbsp;
+							<input type="hidden" id="cardBrandForInsHidden" />
+							<input type="hidden" id="cardName-2" value="dummy" />
+						</span>
+
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_15c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しくクレジット決済を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+
+
+	<tr>
+		<td>
+
+		<h3 class="mb0">個別変更</h3>
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" colspan="2" >
+					<p>店舗名</p>
+				</td>
+				<td class="nowrap">
+					<p>クレジットカード決済設定</p>
+				</td>
+<!--
+				<td class="nowrap">
+					<p>ＩＰコード</p>
+				</td>
+-->
+				<td class="nowrap">
+					<p>端末ＩＤ</p>
+				</td>
+				<td class="nowrap">
+					<p>ブランド</p>
+				</td>
+				<td class="nowrap">
+					<p>対象カード</p>
+				</td>
+			</tr>
+			<tbody id="cardBrandInfoItems">
+				<tr id="cardBrandInfoRow" class="dummy" style="dummy" >
+					<td class="nowrap" width="10%">
+						<p><span id="ofName" te:omittag="true"/></p>
+					</td>
+					<td class="nowrap" width="2%">
+						<p>&nbsp;&nbsp;&nbsp;
+							<input type="hidden" id="officeCd" />
+					  		<input type="hidden" id="cardBrandDtoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+						</p>
+					</td>
+					<td class="nowrap" style="padding-left:0;" width="15%" >
+						<span id="kobetuCardBrandKbn">
+							&nbsp;&nbsp;<label><input type="radio" name="kobetuCardBrandKbn" value="true"/>&nbsp;利用する</label>&nbsp;／
+							&nbsp;&nbsp;<label><input type="radio" name="kobetuCardBrandKbn" value="false"/>&nbsp;利用しない</label>
+						</span>
+					</td>
+<!--
+					<td class="nowrap"  width="20%">
+						<input type="text" class="inputText" id="cardIpCd" title="ＩＰコード" onkeypress="enterCancel(event||window.event);" style="width:284px; ime-mode: disabled;"/>
+						<span id="cardIpCdMessage" class="valimes"/>
+					</td>
+-->
+					<td class="nowrap"  width="10%">
+						<input type="text" class="inputText" id="crTermId" title="端末ＩＤ" onkeypress="enterCancel(event||window.event);" style="width:90px; ime-mode: disabled;"/>
+						<span id="crTermIdMessage" class="valimes"/>
+					</td>
+					<td class="maillist_check"  width="23%">
+						<label for="kobetuChkBrandFlg"><span id="cardBrandNameUse" te:omittag="true">dummy</span></label>
+					</td>
+					<td class="nowrap" width="40%"><p><span id="targetCardName" te:omittag="true"/></p></td>
+				</tr>
+			</tbody>
+		</table>
+		</td>
+	</tr>
+</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="centerAuto btn btn_5c"  onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+	<input type="hidden" id="cardBrandInfoItemsSave" />
+	<input type="hidden" id="cardBrandDtoItemsSave" />
+
+</form>
+</body></html>

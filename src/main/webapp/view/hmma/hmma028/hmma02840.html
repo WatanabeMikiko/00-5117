@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<title>複数予約</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/selecttouislider/ui.slider.extras.css"/>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma000/hmma000.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/selecttouislider/selectToUISlider.jQuery.js"></script>
+
+<!-- time input -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/timepicker.customize.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.css" />
+<!-- time input -->
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma028.js?d=20170801"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02840.js?d=2019091800"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<!-- teeda ajax kumu -->
+<script type="text/javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" src="../../../js/kumu.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css?d=20150205" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02840.css?d=2019071247" type="text/css" />
+
+<span id="iswindowCloseFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+
+		if($("#karteLink").val() != ""){
+			window.open($("#karteLink").val());
+			$("#karteLink").val("");
+		}
+
+		if($("#kokyakuLinkFlag").val() == "true"){
+			$("#kokyakuLinkFlag").val("false");
+			parent.parent.location.href = '../hmma017/hmma01703.html?kokyakuCd=' + $('#kokyakuCd-100').val();
+			return;
+		}
+
+		if($("#rezeptLinkUrl").val() != ""){
+			window.open($("#rezeptLinkUrl").val());
+			$("#rezeptLinkUrl").val("");
+		}
+
+		//変更後の予約日時で予約表を表示する
+		if ($('#rsvTblChgDateFlg').val() == "true") {
+
+    		//予約表の選択日を変更後の予約日に変更
+    		parent.parent.$('#openDate').val($('#reservationDate').val());
+
+    		//変更後の予約開始日を保持
+    		if($('#reservationStartTime').length){
+	    		parent.parent.$('#update_reservationStartTime').val($('#reservationStartTime').val());
+    		} else if ($('#reservationStartTime-2').length) {
+	    		parent.parent.$('#update_reservationStartTime').val($('#reservationStartTime-2').val());
+    		}
+
+    		//予約表 日別表示
+    		if ($('#viewKbn').val() == '2') {
+    			//縦スクロール位置を初期化
+	    		parent.parent.$('#scrollWindowTop').val(0);
+    		}
+		}
+
+		//parent.window.close();
+		//parent.parent.$('#close').click();
+		parent.parent.$('#doCreate').click();
+	}
+	//-->
+	</script>
+</span>
+
+<script type="text/javascript">
+<!--
+
+function delReserveDate(reserveDate, reserveStartTime, reserveEndTime){
+	funcDelReserveDate(reserveDate, reserveStartTime, reserveEndTime);
+}
+
+//****
+//2019/5/21 追加(start)
+//複数予約登録処理（改良）
+
+function registInsertMulti() {
+	// window.confirm('debug InsertMulti 複数予約ボタン押下直後');
+
+	var w1 = '';
+
+	// dates配列内の日付を文字列結合
+	w1 = dates.join();
+
+	// window.confirm('debug InsertMulti 複数予約ボタン押下直後 w1=' + w1);
+
+	if(w1 == ''){
+		window.alert('予約日が選択されていません。予約日を選択後に「複数予約を完了」ボタンを押してください。\n予約を行わない場合は「予約をやめる」ボタンを押してください。');
+		return false;
+	}
+
+	if ($('#displayConfirmFlg').val() != "true") {
+		if($('#rezeptLinkMode').val() == "true" && $('#rezeptLinkAlert').val() == "true"){
+			if(!window.confirm('保険区分「' + $('#insuranceKbn option:selected"').text() + '」で予約を登録します。よろしいですか？')) {
+				return false;
+			}
+		}else{
+			if(!window.confirm('予約を登録します。よろしいですか？')) {
+				return false;
+			}
+		}
+	}
+	$('#displayConfirmFlg').val("true");
+
+	if($('#insuranceKbn').val() != null){
+		$('#insuranceKbn-100').val($('#insuranceKbn').val());
+	}
+
+	// 「複数予約」
+	linkSubmit('doInsertMulti');
+
+	return true;
+}
+
+//2019/5/21 追加(end)
+//****
+
+
+
+-->
+</script>
+
+<span id="isalertMessageFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+		window.alert(document.getElementById("alertMessage").value);
+		$('#alertMessageFlg').val(false)
+	}
+	//-->
+	</script>
+</span>
+
+<span id="isDisplayConfirmFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+		if(!confirmReservation()) return false;
+
+		// 複数予約画面は挿入のみ
+		// registInsertMulti();
+
+		if ($("#newReservationFlg").val() == "true") {
+			// registInsert();
+			registInsertMulti();
+		} else {
+		//	registUpdate();
+		}
+		return true;
+	 }
+	//-->
+	</script>
+</span>
+
+</head>
+
+<!-- 20190513 (add) -->
+<style type="text/css">
+	fieldset { border:1;height: 4em;}
+	.ui-slider {clear: both; top: 0em;}
+</style>
+
+
+<!-- 20190513 top (start) -->
+
+<body>
+<form id="hmma02840Form" onSubmit="return doubleSubmitChk();">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning">
+			<span id="allMessages" class="stames"/>
+	</div>
+</div>
+
+<div id="bwTitleContainer" class="clearfix">
+	<div id="reservationTitle" class="bwH1" style="float:none !important;">
+		<p class="fleft">ご予約</p>
+		<p class="fright">
+			<span id="iscompleted" te:omittag="true">
+				<img src="../../../img/hmma/icon/warning.png" class="mb4"/>会計処理が完了しているため削除、変更はできません。(レシート番号:<span id="receiptNoDisp" te:omittag="true"/>)
+			</span>
+		</p>
+	</div>
+</div>
+
+<div id="hm02804Title" class="tableBack bgH3 clearfix">
+	<p class="bgRed arial f14 bold miniBox24 binline mr5" style="width:56px;"><span id="reservationStartTime-1" te:omittag="true"/> ~</p>
+	<div id="icoSexUS" class="dummy">
+		<p class="lh24 rightBorderH3 binline mr5 pr10">
+			<span class="f14 bold ">
+				<span id="kyaName-1" te:omittag="true"/></span><span class="f10"> 様 <span id="mileageName" te:omittag="true" /></span>のご予約
+		</p>
+	</div>
+	<p class="lh24 rightBorderH3 binline mr5 pr10">No.<span id="publicKaiinNo" te:omittag="true"/></p>
+	<span id="isKyaTelDisp" te:omittag="true">
+	<p class="lh24 rightBorderH3 binline mr5 pr10"><img src="../../../img/hmma/icon/tel.png" class="mb4" /><span id="kyaTel" te:omittag="true"/></p>
+	</span>
+	<span id="isRezeptLinkMode" te:omittag="true">
+		保険区分：<select id="insuranceKbn" style="width:120px;"></select>
+	</span>
+	<span id="isCustomDispON">
+		<span class="lh24 rightBorderH3 binline mr5 pr10"><img src="../../../img/hmma/icon/print.gif" />
+			<a onclick="linkSubmit('doPdfPrint');">PDF印刷</a>
+			<input type="submit" id="doPdfPrint" style="display:none;"/>
+		</span>
+	</span>
+	<div class="fright mt3"><div id="icoSexEP" class="dummy"><p class="binline"><span id="haUserName" te:omittag="true"/></p></div></div>
+</div>
+
+<!-- 20190513 top (end) -->
+
+
+<div style="width:100%; height:100%; background:rgba(0, 0, 0, 0.3); display:flex; justify-content:center; align-items:center;">
+<div style="width:926px; height:462px; background:#dfe0d8;">
+
+
+
+
+<div class="body_bulkreserve">
+	<div class="layout_left">
+		<h4>予約内容</h4>
+		<div class="box">
+			<p class="mb8">予約開始時間のみ変更可能です。</p>
+
+			<!-- 2019/5/20 元に戻した：add id oneline id="reserveday_table" -->
+			<table class="normalTable">
+
+				<tr class="time">
+					<th>時間</th>
+					<td>
+						<div>
+							<input id="multiReservationStartTime" type="text" class="inputText time" value="00:00" onkeypress="enterCancel(event||window.event);" onchange="setEndTime();"/>
+							<p>～<span id="multiReservationEndTime">12:05</span></p>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th>担当</th>
+					<td>
+						<span id="isExistsStuff" te:omittag="true">
+							<span id="tantouNameDsp" te:omittag="true" />
+						</span>
+						<span id="isNotExistsStuff" te:omittag="true">
+							未設定
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th>サービス</th>
+					<td class="menulist">
+						<ul id="prtGoodsNameItems">
+							<li><span id="prtGoodsName">通常カット</span></li>
+						</ul>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="layout_right">
+		<h4>予約日選択</h4>
+		<div class="box">
+			<p class="mb8">予約する日をカレンダーより選択してください。一度に10件まで予約が可能です。</p>
+			<div class="content">
+				<div class="area_calendar">
+					<div class="calendar">
+						<!-- 2019/4/1 datePicker カレンダー (start) -->
+						<div id="multiReservationDateDatepicker" />
+						<BR />
+						<!-- 2019/4/1 datePicker カレンダー (end) -->
+					</div>
+					<div class="commentBox">
+						<div><span></span><p>予約可能</p></div>
+						<div><span></span><p>予約不可</p></div>
+						<div><span></span><p>予約済み</p></div>
+						<div><span></span><p>選択日</p></div>
+					</div>
+				</div>
+				<div class="area_reserveday">
+					<div class="reserveday_title">
+						<div>
+							<img src="../../../img/hmma/icon/calendar_mini.png" />
+							<p>予約日</p>
+						</div>
+						<div class="more">
+							<p>残り<span>00</span>件</p>
+						</div>
+					</div>
+					<div class="reserveday_body">
+
+					<!-- 2019/5/20 元に戻した：add id oneline id="reserveday_table" -->
+						<table id="reserveday_table">
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+		<div class="tableBackTop">
+			<table align="center">
+				<tr>
+					<td colspan="3" class="pt10">
+
+						<!-- 予約編集-ボタン部分 -->
+						<table id="reservationButtonArea" align="center" width="100%">
+							<tr>
+								<td width="200">
+								</td>
+
+								<td align="center">
+									<table>
+										<tr>
+											<td width="160">
+												<a class="btn btn_large1 bold"  onclick="registInsertMulti();">複数予約を完了</a>
+												<input type="submit" id="doInsertMulti" style="display:none;"/>
+											</td>
+											<td width="160">
+												<a class="btn btn_large1" onclick="parent.parent.$('#close').click();">予約をやめる</a>
+												<!-- <a class="btn btn_large1" onclick="linkSubmit('doClose');">予約をやめる</a> -->
+												<input type="submit" id="doClose" style="display:none;"/>
+											</td>
+										</tr>
+									</table>
+								</td>
+								<td width="200" align="right">
+									<span id="iskarteLinkDispFlag-1" te:omittag="true">
+										<span id="isnotnewReservationFlg-4" te:omittag="true">
+											<a id="karteLink" class="btn btn_large1" href="dummy" target="_blank">電子カルテ</a>
+										</span>
+										<span id="isnewReservationFlg-4" te:omittag="true">
+											<a class="btn btn_large1"  onclick="registInsertAndKarte();">電子カルテ</a>
+										</span>
+									</span>
+
+									<span id="iskarteLinkDispFlagiOS-1" te:omittag="true">
+										<span id="isnotnewReservationFlg-4" te:omittag="true">
+											<a id="electronicChartForIOS" class="btn btn_large1" onclick="doElectronicChartForIOSClick();">電子カルテ</a>
+											<input type="submit" id="dummy" style="display:none;"/>
+										</span>
+										<span id="isnewReservationFlg-4" te:omittag="true">
+											<a class="btn btn_large1"  onclick="registInsertAndKarte();">電子カルテ</a>
+										</span>
+									</span>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+
+
+<!-- 2019/5/13(start) 元の内容 -->
+
+<input type="hidden" id="rsvTblChgDateFlg" />
+
+<input type="hidden" id="alertMessage" />
+<input type="hidden" id="alertGoodsTantouMessage" />
+<input type="hidden" id="doKarteEditFlg" />
+
+<input type="hidden" id="reservationDialogKbn-100" />
+<input type="hidden" id="officeCd-100" />
+<input type="hidden" id="haUserId-100" />
+<input type="hidden" id="haUserName-100" />
+<input type="hidden" id="openDate-100" />
+<input type="hidden" id="selectTime-100" />
+<input type="hidden" id="kokyakuCd-100" />
+<input type="hidden" id="termId-100" />
+<input type="hidden" id="reservationCd-100" />
+<input type="hidden" id="reservationItemsSave" />
+<input type="hidden" id="goodsGroupItemsSave" />
+
+<input type="hidden" id="kaiinNo-100" />
+<input type="hidden" id="publicKaiinNo-100" />
+<input type="hidden" id="kyaName-100" />
+<input type="hidden" id="kyaSexDisp-100" />
+<input type="hidden" id="kyaTel-100" />
+<input type="hidden" id="tantouNameLastTime-100" />
+<input type="hidden" id="tantouNameLastButOne-100" />
+<input type="hidden" id="salTotalLastTime-100" />
+<input type="hidden" id="salesGroupLastTimeItemsSave" />
+
+<input type="hidden" id="reservationDispFlg" />
+<input type="hidden" id="originalKyaKarte" />
+<input type="hidden" id="salesItemsSave" />
+
+<input type="hidden" id="tantouIdItemsSave" />
+
+<input type="hidden" id="tantouId-100" />
+<input type="hidden" id="tantouName-100" />
+<input type="hidden" id="tantouNameDsp-100" />
+
+<input type="hidden" id="completedFlag-100"/>
+<input type="hidden" id="nominateFlg-100"/>
+
+<input type="hidden" id="goodsIdItemsCnt"/>
+
+<input type="hidden" id="newReservationFlg"/>
+
+<input type="hidden" id="specificEquipmentUseFlg"/>
+
+<input type="hidden" id="alertMessageFlg"/>
+
+<input type="hidden" id="reserveMessage" />
+<input type="hidden" id="impossibleReserveConfirmedFlg" />
+
+<input type="hidden" id="noFreeStaffConfirmMessage" />
+<input type="hidden" id="noFreeStaffConfirmedFlg" />
+<input type="hidden" id="ngOverLimitAllConfirmMessage" />
+<input type="hidden" id="ngOverLimitAllConfirmedFlg" />
+<input type="hidden" id="ngOverSeatConfirmMessage" />
+<input type="hidden" id="ngOverSeatConfirmedFlg" />
+<input type="hidden" id="ngServiceGoodsConfirmMessage" />
+<input type="hidden" id="ngServiceGoodsConfirmedFlg" />
+<input type="hidden" id="equipmentConfirmMessage" />
+<input type="hidden" id="equipmentConfirmedFlg" />
+<input type="hidden" id="offHourConfirmMessage" />
+<input type="hidden" id="offHourConfirmedFlg" />
+<input type="hidden" id="medicalIntervalConfirmMessage" />
+<input type="hidden" id="medicalIntervalConfirmedFlg" />
+
+<input type="hidden" id="reserveHelpConfirmMessage" />
+<input type="hidden" id="confirmedHelpMessageFlg" />
+<input type="hidden" id="reserveHelpOutTimeConfirmMessage" />
+<input type="hidden" id="confirmedHelpOutTimeMessageFlg" />
+<input type="hidden" id="displayConfirmFlg" />
+
+<input type="hidden" id="reservationFrameKbn-100"/>
+<input type="hidden" id="frameWebRegFlg-100"/>
+<input type="hidden" id="frameMissMatch-100"/>
+
+<input type="hidden" id="insuranceKbn-100"/>
+<input type="hidden" id="rezeptLinkMode"/>
+<input type="hidden" id="rezeptLinkUrl" />
+<input type="hidden" id="rezeptEditFlg" />
+<input type="hidden" id="insuranceKbnDisp" />
+<input type="hidden" id="insuranceKbnName-100" />
+<input type="hidden" id="rezeptLinkAlert" />
+<input type="hidden" id="electronicChartURI" />
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+<input type="hidden" id="karteLinkDispFlag"/>
+<input type="hidden" id="karteOpenFlag"/>
+<input type="hidden" id="karteLink"/>
+<input type="hidden" id="kokyakuLinkFlag"/>
+<input type="hidden" id="kokyakuRegistLinkFlag"/>
+
+<input type="hidden" id="endTimeBlock"/>
+
+<input type="hidden" id="defaultMinute"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+<!--  2019/4/30 追加１行 -->
+<input type="hidden" id="reservationMultiDates"/>
+
+<!--  2019/6/5  -->
+<!-- <input type="hidden" id="multiReservationDtoItemsSave"/> -->
+
+<!-- <input type="hidden" id="multiReservationDateTimeItems"/> -->
+
+<input type="hidden" id="multiReservationDateTimeString"/>
+
+<input type="hidden" id="multiReservationLastDateString"/>
+
+<!-- 2019/5/13(end) 元の内容 -->
+
+<!-- 2019/5/14 日付内部パラメータに変更 -->
+<input type="hidden" id="reservationDate" />
+<input type="hidden" id="reservationStartTime" />
+<input type="hidden" id="reservationEndTime" />
+
+<input type="hidden" id="multiReservationUnitTime" />
+
+<input type="hidden" id="multiReservationDate" />
+
+<input type="hidden" id="scnTenpoGroup" />
+
+<input type="hidden" id="reserveday_table" />
+
+<input type="hidden" id="oldStrReservationStartTime" />
+<input type="hidden" id="oldStrReservationEndTime" />
+
+<!-- 2019/6 予備 -->
+<input type="hidden" id="oldMultiReservationEndTime" />
+
+
+<!-- 2019/6 フラグ用 -->
+<input type="hidden" id="multiImpossibleReserveConfirmedFlg" />
+<input type="hidden" id="multiConfirmedHelpMessageFlg" />
+<input type="hidden" id="multiConfirmedHelpOutTimeMessageFlg" />
+<input type="hidden" id="multiNoFreeStaffConfirmedFlg" />
+<input type="hidden" id="multiNgOverLimitAllConfirmedFlg" />
+<input type="hidden" id="multiNgOverSeatConfirmedFlg" />
+<input type="hidden" id="multiNgServiceGoodsConfirmedFlg" />
+<input type="hidden" id="multiEquipmentConfirmedFlg" />
+<input type="hidden" id="multiOffHourConfirmedFlg" />
+<input type="hidden" id="multiMedicalIntervalConfirmedFlg" />
+<input type="hidden" id="multiValidateFlg" />
+
+<input type="hidden" id="multiReservationListLimit" />
+<input type="hidden" id="multiReservationListMonth" />
+
+<!-- 2019/6 メッセージ用 -->
+<input type="hidden" id="multiAlertMessage" />
+<input type="hidden" id="multiReserveMessage" />
+<input type="hidden" id="multiReserveHelpConfirmMessage" />
+<input type="hidden" id="multiReserveHelpOutTimeConfirmMessage" />
+<input type="hidden" id="multiNoFreeStaffConfirmMessage" />
+<input type="hidden" id="multiNgOverLimitAllConfirmMessage" />
+<input type="hidden" id="multiNgOverSeatConfirmMessage" />
+<input type="hidden" id="multiNgServiceGoodsConfirmMessage" />
+<input type="hidden" id="multiEquipmentConfirmMessage" />
+<input type="hidden" id="multiOffHourConfirmMessage" />
+<input type="hidden" id="multiMedicalIntervalConfirmMessage" />
+
+<!-- 2019/7/12 サービス一覧用 -->
+<!-- <input type="hidden" id="prtGoodsNameItems" /> -->
+
+
+<style>
+
+
+
+<!-- 2019/5/29 added -->
+
+</style>
+
+
+</div>
+</div>
+
+</form>
+
+</body>
+</html>

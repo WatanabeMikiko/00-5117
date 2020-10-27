@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+
+<title>メインメニュー</title>
+</head>
+<body>
+<form id="hmmb00001Form">
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd"/>
+<span id="haUserId"/><br/><br/>
+<span id="ismailDispFlg" >○新着メール<br/></span>
+<div id="catchMailItems">
+	<a href="dummy" id="goHmmb01603">
+		<span id="subject" te:omittag="true"/><br/>
+	</a>
+	<span id="name" te:omittag="true"/><br/>
+	<span id="mdDateStr" te:omittag="true"/>
+	<input type="hidden" id="mdNo"/>
+	<br/>
+</div>
+<br/>
+<span id="istodoDispFlg" >○本日のToDo<br/></span>
+<div id="toDoItems">
+	<span id="tiTextLimitcut"/><br/>
+</div>
+<br/>
+
+○メインメニュー<br/>
+<!--※10/09/16現在&nbsp;ジョイントメールについては開発中です。<br/>-->
+<div id="menyuItems">
+	<a href="dummy" id="serviceLink"><span id="serviceName"/></a><br/>
+</div>
+<br/>
+
+○管理メニュー<br/>
+<a href="dummy" id="doHmmb00002" >簡単ログイン設定</a><br/><br/>
+<input type="submit" value="ログアウト" id="doHmmb00000"/>
+</form>
+
+</body>
+</html>

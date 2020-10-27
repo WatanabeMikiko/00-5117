@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>購入履歴</title>
+</head>
+<body>
+<form id="hmma00106Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<span id="dispMonth" te:omittag="true"/>の購入履歴
+<br/>
+<br/>
+<table border="1">
+		<colgroup>
+			<col span="1" width="7%" />
+			<col span="3" width="31%" />
+		</colgroup>	
+		<thead class="theader">
+			<tr height="50px">
+				<th>&nbsp;</th>
+				<th>契約中のアプリケーション</th>
+				<th>当月追加</th>
+				<th>当月解約</th>
+			</tr>
+		</thead>
+		<tbody id="kounyuCatItems" >
+			<tr>
+				<td id="kounyuCatrow_1" class="dummy" align="center"><span id="koumoku" /></td>
+				<td id="kounyuCatrow_2" class="dummy" align="center"><span id="isKeiyakutyuPrFlg"><span id="keiyakutyu-1" /></span><span id="isNotKeiyakutyuPrFlg"><font color="#0080FF"><span id="keiyakutyu-2" /></font></span></td>
+				<td id="kounyuCatrow_3" class="dummy" align="center"><span id="isTuikaPrFlg"><span id="isTuikaPrDwnFlg"><font color="red"><span id="tuika-0" /></font></span><span id="isNotTuikaPrDwnFlg"><span id="tuika-1" /></span></span><span id="isNotTuikaPrFlg"><font color="#0080FF"><span id="tuika-2" /></font></span></td>
+				<td id="kounyuCatrow_4" class="dummy" align="center"><span id="isKaiyakuPrFlg"><span id="kaiyaku-1" /></span><span id="isNotKaiyakuPrFlg"><font color="#0080FF"><span id="kaiyaku-2" /></font></span></td>
+			</tr>
+		</tbody>
+</table>
+※<font color="#0080FF">青色</font>のアプリケーションは課金対象外です。<br/>
+※今月追加の<font color="red">赤色</font>のオプションは容量を下げて要る為、使用料がマイナス△のオプションです。
+
+<br/>
+<br/>
+<!-- 
+<span id="isWaribikiFlg-1">当月売上：￥<span id="goukeiPrice-1" te:omittag="true"/>&nbsp;&nbsp;△￥<span id="priceOff" te:omittag="true"/>（1アプリ割引）＝￥<span id="goukeiPriceOff" te:omittag="true"/></span>
+<span id="isNotWaribikiFlg">当月売上：￥<span id="goukeiPrice-2" te:omittag="true"/></span>
+-->
+<span id="isWaribikiFlg-1">当月売上：￥<span id="goukeiPrice-1" te:omittag="true"/></span>
+
+<br/>
+<br/>
+<div align="center">
+		<span id="isNotUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00102" value="戻る"/></span>
+		<span id="isUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00103" value="戻る"/></span></div>
+<br/>
+<br/>
+</form>
+経理上、売上計上は当月使用分が当月に計上されます。<br/>
+<!-- 
+当月に追加されたアプリケーションは、当月の使用日数が15日以上の場合は、一か月分の使用料が
+計上され、15日未満の場合は当月使用分はサービスとし、翌月からの使用料請求となります。<br/>
+-->
+当月解約は、当月一杯の使用が可能なので、当月分の使用料（売上）が計上されます。
+</body></html>

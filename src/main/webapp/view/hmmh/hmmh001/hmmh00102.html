@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客種別入力</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmmh/hmmh001/hmmh001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmmh/hmmh001/hmmh00102.js"></script>
+</head>
+<body>
+<form id="hmmh00102Form" >
+<!-- 標準メッセージ -->
+<span id="allMessages" class="stames"></span>
+<hr/>
+<div style="top:120px;left:30px;position:absolute;" >■顧客種別を入力してください。</div>
+<div style="top:80px;left:10px;position:relative;" >①セール適用</div>
+<div style="top:160px; left:200px; position:absolute;" >
+	<span id="saleDisp">現在セール適応中です。</span>
+</div>
+<div style="top:200px; left:200px; position:absolute;" >
+	<input id="saleButton" type="button" style="width:200px;height:50px;visibility:visible" value="適用しない" onclick="saleButtonClick();" />
+</div>
+<div style="top:180px;left:10px;position:relative;" >②人数</div>
+<div style="top:300px; left:200px; position:absolute;" >
+	<input id="headCount" title="人数" type="text" style="width:200px;height:50px;font-size:38px;" />
+</div>
+<div style="top:230px;left:10px;position:relative;" >③団体種別</div>
+<div style="top:410px;left:30px;position:absolute;" >
+<table >
+<tbody id="consumerGroupKbnRowItems" >
+	<tr id="consumerGroupKbnColItems" style="height:70px;" >
+		<span id="isConsumerGroupFirst">
+		<td colspan="2" >
+			<div id="consumerGroup" style="width:400px;height:50px;border:1px solid gray;" onclick="dummy">
+				<img id="consumerGroupKbnImg" /><br/>
+				<span id="itemName" />
+			</div>
+		</td>
+		</span>
+		<span id="isNotConsumerGroupFirst">
+		<td colspan="1" >
+			<div id="consumerGroup" style="width:200px;height:50px;border:1px solid gray;" onclick="dummy">
+				<img id="consumerGroupKbnImg" /><br/>
+				<span id="itemName" />
+			</div>
+		</td>
+		</span>
+	</tr>
+</tbody>
+</table>
+<input id="saleFlg" type="text" style="visibility:hidden;" />
+<input id="consumerGroupKbn" type="text" style="visibility:hidden;" />
+<input id="doHmmh00103" type="submit" style="visibility:hidden;" />
+</div>
+</form>
+</body>
+
+</html>

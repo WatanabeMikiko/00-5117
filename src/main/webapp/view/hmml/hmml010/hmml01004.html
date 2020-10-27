@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ご予約完了</title>
+</head>
+<body>
+
+<form id="hmml01004Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2 class="step">ご予約</h2>
+
+		<div id="baseContentsContainer">
+			<div id="isNotHmml01001SkipFlg" te:omittag="true">
+				<ul id="stepContainer">
+					<li>1</li>
+					<li>2</li>
+					<li>3</li>
+					<li>4</li>
+					<li class="on mr0">5</li>
+				</ul>
+			</div>
+			<div id="isHmml01001SkipFlg" te:omittag="true">
+				<ul id="stepContainer" class="step4">
+					<li>1</li>
+					<li>2</li>
+					<li>3</li>
+					<li class="on mr0">4</li>
+				</ul>
+			</div>
+			<span id="isMailSendFailFlg" te:omittag="true">
+			</span>
+			<span id="isNotMailSendFailFlg" te:omittag="true">
+			<h3>ご予約を承りました。</h3>
+			</span>
+
+			<div id="contentsContainer">
+				<div class="thankyou clearfix">
+					<span id="isNotMailSendFailFlg" te:omittag="true">
+					<h4>Thank You!</h4>
+					</span>
+					<div class="textarea_thankyou">
+					<span id="reservationCompletePageText" te:escape="false" te:omittag="true"/>
+					</div>
+				</div>
+				<div class="clearfix">
+					<p><a class="linkCursor2" id="goReservTop" href="dummy">新規ご予約</a></p>
+					<p><a class="linkCursor2" id="goOtherReserv" href="dummy">他のご予約内容の確認</a></p>
+				</div><br />
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+<input type="hidden" id="preViewStatus"/>
+</form>
+</body>
+</html>

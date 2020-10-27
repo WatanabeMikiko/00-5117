@@ -1,0 +1,774 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－在庫管理</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.easing.1.3.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/common/common_h.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02440.js"></script>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/datepicker.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02440Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<ul class="groupTabContainer">
+				<span id ="isHmma02400AgrpAuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+					<input type="submit" id="doHmma02400" style="display:none;"/>
+				</li>
+				</span>
+				<span id ="isHmma02420AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none;"/>
+				</li>
+				</span>
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				<span id="isPosKbn" te:omittag="true">
+					<span id ="isHmma02420AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none;"/>
+					</li>
+					</span>
+
+					<span id ="isHmma02420AuthFlg">
+					<li>
+							<a onclick="linkSubmit('doHmma02422');">原材料名</a>
+							<input type="submit" id="doHmma02422" style="display:none;"/>
+					</li>
+					</span>
+				</span>
+
+				<span id ="isHmma02400BgrpAuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+					<input type="submit" id="doHmma02474" style="display:none;"/>
+				</li>
+				<li>
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				</span>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id ="isHmma02404AuthFlg">
+			<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			</span>
+			<span id ="isHmma02405AuthFlg">
+			<a onclick="linkSubmit('doHmma02405');" class="subMenuLink" ><img src="../../../img/hmma/icon/item2_export.png" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<span id="isTenpo">
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+		<span id="isvisibleCommentBox" te:omittag="true">
+			<div class="commentBox">
+				<div class="accordion_header"><i></i><p>在庫の説明</p></div>
+				<div class="accordion_body">
+					<span id="isauthGoodsInOut-1" te:omittag="true">
+						<div id="goodsInvComment" class="article" >
+							<h5><img src="../../../img/hmma/icon/sheep.png" />在庫管理について</h5>
+							<p>
+								<h5>■本画面から以下の業務が行えます。</h5>
+								<li style="float:left" class="ml30">店販・業務商品の在庫数の確認</li>
+								<li style="float:left" class="ml30">注文リスト作成と承認依頼</li>
+								<li style="float:left" class="ml30">注文リストの承認</li>
+								<li style="float:left" class="ml30">入庫処理と承認依頼</li>
+								<li style="float:left" class="ml30">入庫処理の承認</li>
+								<li style="float:left" class="ml30">棚卸処理と承認依頼</li>
+								<li style="float:left" class="ml30">棚卸処理の承認</li>
+								<li style="float:left" class="ml30">商品区分間・店舗間の在庫移動</li>
+							</p>
+							<br class="clear" />
+						</div>
+					</span>
+					<span id="isauthGoodsInv-1" te:omittag="true">
+						<div class="article noBorder">
+							<h5>■システム上の在庫数増減について</h5>
+							　店販商品　増加：入庫処理、返品処理　　　　　　　　業務商品　増加：入庫処理<br />
+							　　　　　　減少：販売（会計処理）、破棄処理　　　　　　　　　減少：消費数入力処理、破棄処理<br />
+							<h5><img src="../../../img/hmma/icon/warning.png" />ご注意</h5>
+							<p>
+								本機能をご利用されている場合において、在庫数がマイナスになっている状態は通常発生しません。<br/>
+								棚卸を行ってください。<br/>
+								<br/>
+								棚卸する場合は、「<img src="../../../img/hmma/icon/sheep.png" />棚卸開始」ボタンをクリックしてください。
+							</p>
+						</div>
+					</span>
+				</div>
+			</div>
+		</span>
+	</div>
+	<div id="pageHeader" class="tableBack pl15 pt5">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(true,'hmma02440Form');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/><input type="hidden" id="selectTenpoGroupCode-1" /></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<span id="isNotAllTenpo-1" te:omittag="true">
+	<div id="pageHeader" class="tableBack pl15 pt5">
+		<table width="100%">
+			<tr>
+				<td class="pr15 pb5">
+					<span id="isauthGoodsInOut-2"  te:omittag="true">
+					<div class="fleft mr10">
+						<a class="btn btn_10c" onclick="linkSubmit('doHmma02449');"><p style="background-position:30px 0;">入庫管理</p></a>
+						<input type="submit" id="doHmma02449" style="display:none;"/>
+					</div>
+					</span>
+					<div class="fleft mr10">
+						<a class="btn btn_10c" onclick="linkSubmit('doHmma0244A');"><p style="background-position:30px 0;">入出庫履歴</p></a>
+						<input type="submit" id="doHmma0244A" style="display:none;"/>
+					</div>
+					<span id="isauthGoodsInv-2" te:omittag="true">
+					<div class="fleft mr10">
+							<span id="isNotLastGoodsStocktakingInput" te:omittag="true">
+								<a class="btn btn_10c" onclick="linkSubmit('doHmma02441');"><p class="icoSheep" style="background-position:30px 0;">棚卸開始</p></a>
+								<input type="submit" id="doHmma02441" style="display:none;"/>
+							</span>
+							<span id="isLastGoodsStocktakingInput" te:omittag="true">
+								<a class="btn btn_10c" onclick="linkSubmit('doHmma02442');"><p class="icoSheep" style="background-position:30px 0;">棚卸再開</p></a>
+								<input type="submit" id="doHmma02442" style="display:none;"/>
+							</span>
+					</div>
+					<div class="fleft">
+						<p class="f10 pt3">
+							<span id="isGoodsStocktakingFlg" te:omittag="true">
+								前回：<span id="goodsStocktakingDate" te:omittag="true"/>&nbsp;&nbsp;責任者：<span id="goodsStocktakingTantouName" te:omittag="true"/><br/>
+								<p class="icoTimeS"><a onclick="linkSubmit('doHmma02443');">過去の棚卸一覧</a></p>
+								<input type="submit" id="doHmma02443" style="display:none;"/>
+							</span>
+						</p>
+					</div>
+					</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<span id="isauthGoodsInOut-3" te:omittag="true">
+	<div id="pageHeader" class="tableBack pl15 pt5">
+		<table width="100%">
+			<tr>
+				<td class="pr15 pb5">
+						<div class="fleft mr15 borderRight">
+							<p class=" titleLink"><a onclick="linkSubmit('doHmma02445');">適正在庫設定</a></p>
+							<input type="submit" id="doHmma02445" style="display:none;"/>
+						</div>
+					<div class="fleft mr15 borderRight">
+						<p class="titleLink icoNote"><a onclick="linkSubmit('doHmma02446');">注文リスト履歴</a></p>
+						<input type="submit" id="doHmma02446" style="display:none;"/>
+					</div>
+					<!-- Add start n.shinki 日本ビューティ対応  -->
+					<div class="fleft mr15 borderRight">
+						<span id="isJapanBeauty" te:omittag="true">
+							<p class="titleLink icoCsv"><a onclick="openSetCVSConditionDialog('月次棚卸出力','hmma02440Form');">&nbsp;月次棚卸出力</a></p>
+							<input type="submit" id="doExport" style="display:none;"/>
+						</span>
+					</div>
+					<!-- Add end n.shinki 日本ビューティ対応  -->
+				</td>
+			</tr>
+		</table>
+	</div>
+	</span>
+	</span>
+	<!-- 日本ビューティ対応 -->
+	<input type="hidden" id="targetYMD" />
+	<input type="hidden" id="startNo" />
+	<h3 class="mb0 bottomBorder">
+		<p style="background-position:14px 9px;">
+		在庫管理商品一覧
+		<a class="fright icoCSV icoPositionH3 mr10" onclick="linkSubmit('doInCsvOut');submitcount=0;">入庫予定一覧出力</a>
+		<a class="fright icoPDFCSV mr10" onclick="openSelectPrintTypeDialog(this);">在庫管理商品一覧出力</a>
+		</p>
+		<input type="submit" id="doCsvPrint" style="display:none;"/>
+		<input type="submit" id="doPdfPrint" style="display:none;"/>
+		<input type="submit" id="doInCsvOut" style="display:none;"/>
+	</h3>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<table>
+			<tr>
+				<th style="width:auto; padding-top:4px;">
+					<div class="inlineBox" style="margin-right:0 !important;">商品名 <input type="text" class="inputText" id="schGoodsName02440" title="商品名" style="ime-mode: active; width:160px;" onkeypress="enterCancel(event||window.event);"/></div>
+				</th>
+				<span id="isNotAllTenpo-14" te:omittag="true">
+					<td>
+						<div class="pl15 pr15 pt10 pb10">
+							仕入先 <select id="schSupplierCd"/>
+						</div>
+					</td>
+				</span>
+				<td>
+					<!-- 入出庫期間  -->
+					<div class="pr15 pt10 pb10">
+						期間
+						<input type="text" id="searchFromDate" title="表示開始年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+						～
+						<input type="text" id="searchToDate"   title="表示終了年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+					</div>
+				</td>
+				<td>
+					<div class="pl15 pr15 pt10 pb10">
+					<a onclick="linkSubmit('doSerchGoodsList');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+					<input type="submit" id="doSerchGoodsList" style="display:none;"/>
+					</div>
+				</td>
+				<span id="isNotAllTenpo-15" te:omittag="true">
+					<span id="isAllTenpoSyozokuUser-4" te:omittag="true">
+						<td>
+							<a id="doMultiMoveGoodsLink" onclick="linkSubmit('doMultiMoveGoods');" class="btn btn_4c disabled" disabled="true">一括出庫</a>
+							<input type="submit" id="doMultiMoveGoods" style="display:none;" disabled="true"/>
+						</td>
+					</span>
+				</span>
+			</tr>
+		</table>
+		<input type="hidden" id="selectSalesKbnTab02440" />
+		<input type="submit" id="doSelectSalesKbnTab" style="display:none;"/>
+	</div>
+	<div class="tableBack clearfix">
+		<table width="100%">
+			<tr>
+				<td class="pl0">
+					<div class="subNavigation">
+						<ul>
+							<li>
+								<a id="salesKbnTabAll" class="dummy" onclick="selectSalesKbnTabFunction('salesKbnTabAll');" style="width:105px;"><p class="icoItem">すべて</p></a>
+							</li>
+							<li>
+								<a id="salesKbnTabSell" class="dummy" onclick="selectSalesKbnTabFunction('salesKbnTabSell');" style="width:105px;"><p class="icoItemGoods">店販</p></a>
+							</li>
+							<li>
+								<a id="salesKbnTabWork" class="dummy" onclick="selectSalesKbnTabFunction('salesKbnTabWork');" style="width:105px;"><p class="icoItemUses">業務</p></a>
+							</li>
+						</ul>
+					</div>
+				</td>
+				<td class="vmiddle tableBack" align="right">
+					<div class="pager fright pr10">
+						<span id="isdspPrevFlg-11" te:omittag="true">
+							<a onclick="movePage024('02440','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+							</a>
+						</span>
+						<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+							<a onclick="movePage024('02440','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+							</a>&nbsp;
+						</span>
+					</div>
+					<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td class="pl0">
+				</td>
+				<td class="vmiddle pt5 pb5" align="right">
+					<div id="isNotAllTenpo-7" class="pager fright">
+						<a id="orderAllItem" onclick="check_order_all(this)" class="btn_s btn_check_13c_s fleft pr0">注文リストにすべて追加</a>
+						<input type="hidden" id="goodsOrderAllItem" value="false" />
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<!-- 入出庫対象商品無し -->
+	<span id="isGoodsInOutInputTempItemsZero" te:omittag="true">
+		<div class="pt10 pl15 pr15 pb10">
+			<div class="commentBox">
+				<!-- switch (tab)-->
+				<!-- 店販 -->
+				<span id="isSalesKbnTabSellFlg-1" te:omittag="true">
+					「<img src="../../../img/hmma/icon/item_goods.png" />店販」
+				</span>
+
+				<!-- 業務 -->
+				<span id="isSalesKbnTabWorkFlg-1" te:omittag="true">
+					「<img src="../../../img/hmma/icon/item_work.png" />業務」
+				</span>商品は見つかりませんでした。
+			</div>
+			<!-- 説明 =============================================================== -->
+			<div class="">
+				<div class="commentBox clearfix">
+					<div class="mb15 clearfix">
+						<!-- すべてのとき -->
+						<span id="isSalesKbnTabAllFlg" te:omittag="true">
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_goods_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">店販商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_goods.png" />店販」に設定した商品は、物販商品です。顧客に販売する物販商品になります。
+								</p>
+							</div>
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_uses_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">業務商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_work.png" />業務」に設定した商品は、予約やPOSレジの会計時には表示されません。業務で利用するトリートメント剤などを「<img src="../../../img/hmma/icon/item_work.png" />業務」に設定します。
+								</p>
+							</div>
+						</span>
+
+						<!-- 店販 -->
+						<span id="isSalesKbnTabSellFlg" te:omittag="true">
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_goods_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">店販商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_goods.png" />店販」に設定した商品は、物販商品です。顧客に販売する物販商品になります。
+								</p>
+							</div>
+						</span>
+
+						<!-- 業務 -->
+						<span id="isSalesKbnTabWorkFlg" te:omittag="true">
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_uses_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">業務商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_work.png" />業務」に設定した商品は、予約やPOSレジの会計時には表示されません。業務で利用するトリートメント剤などを「<img src="../../../img/hmma/icon/item_work.png" />業務」に設定します。
+								</p>
+							</div>
+						</span>
+					</div>
+					<div class="fleft mr15">
+						<h5>各区分の利用箇所</h5>
+						<table class="mb15 tdBold">
+							<thead>
+								<tr>
+									<td class="hidden"></td>
+									<th><p>予約管理</p></th>
+									<th><p>会計(POS)</p></th>
+									<th><p>在庫管理</p></th>
+									<th><p>LiveMembers</p></th>
+								</tr>
+							</thead>
+							<tbody class="tbodyTrueOrFalse">
+								<tr>
+									<th><p class="icoItemGoods">店販</p></th>
+									<td><p>×</p></td>
+									<td><p>○</p></td>
+									<td><p>○</p></td>
+									<td><p>×</p></td>
+								</tr>
+								<tr>
+									<th><p class="icoItemUses">業務</p></th>
+									<td><p>×</p></td>
+									<td><p>×</p></td>
+									<td><p>○</p></td>
+									<td><p>×</p></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="fleft">
+						<h5>各区分の対応項目</h5>
+						<table class="tdBold">
+							<thead>
+								<tr>
+									<td class="hidden"></td>
+									<th><p>商品グループ</p></th>
+									<th><p>販売価格</p></th>
+									<th><p>作業時間</p></th>
+									<th><p>区分変更</p></th>
+								</tr>
+							</thead>
+							<tbody class="tbodyTrueOrFalse">
+								<tr>
+									<th><p class="icoItemGoods">店販</p></th>
+									<td><p>技術・店販共通</p></td>
+									<td><p>○</p></td>
+									<td><p>×</p></td>
+									<td><p>○</p></td>
+								</tr>
+								<tr>
+									<th><p class="icoItemUses">業務</p></th>
+									<td><p>独立</p></td>
+									<td><p>×</p></td>
+									<td><p>×</p></td>
+									<td><p>×</p></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</span>
+
+	<span id="isNotGoodsInOutInputTempItemsZero" te:omittag="true">
+		<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<span id="isNotAllTenpo-16" te:omittag="true">
+						<span id="isAllTenpoSyozokuUser-1" te:omittag="true">
+							<td class="maillist_check"></td>
+						</span>
+					</span>
+					<td id="doGoodsIdSortLink" class="dummy" onclick="linkSubmit('doGoodsIdSort');" style="cursor:pointer;" title="商品コードで並べ替え" width="90">
+						<div  class="maillist_title_cell">
+							<p><a><nobr>商品コード</nobr></a></p>
+						</div>
+						<input type="submit" id="doGoodsIdSort" style="display:none;"/>
+					</td>
+					<td id="doGoodsNameSortLink" class="dummy" onclick="linkSubmit('doGoodsNameSort');" style="cursor:pointer;" title="商品名で並べ替え" width="300">
+						<div  class="maillist_title_cell">
+							<p><a><nobr>商品名</nobr></a></p>
+						</div>
+						<input type="submit" id="doGoodsNameSort" style="display:none;"/>
+					</td>
+					<span id="isNotAllTenpo-10" te:omittag="true">
+						<td id="doSupplierNameSortLink" class="dummy" onclick="linkSubmit('doSupplierNameSort');" style="cursor:pointer;" title="仕入先で並べ替え" width="150">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>仕入先</nobr></a></p>
+							</div>
+							<input type="submit" id="doSupplierNameSort" style="display:none;"/>
+						</td>
+					</span>
+					<td class="nowrap" width="70">
+						<p>繰越数</p>
+					</td>
+					<td class="nowrap" width="70">
+						<p>総入庫数</p>
+					</td>
+					<td class="nowrap" width="80">
+						<p>店販販売・<br/>業務消費数</p>
+					</td>
+					<td class="nowrap" width="70">
+						<p>調整数</p>
+					</td>
+					<td class="nowrap" width="70">
+						<p>出庫数</p>
+					</td>
+					<td class="nowrap" width="70">
+						<p>移動入庫数</p>
+					</td>
+					<td id="doGoodsStockShortCntSortLink" class="dummy" width="100" onclick="linkSubmit('doGoodsStockShortCntSort');" style="cursor:pointer;" title="不足数で並べ替え">
+						<div class="maillist_title_cell">
+							<a style="width:84%;">
+								<p class="fleft">在庫数</p><p class="fright tright">不足数</p>
+							</a>
+							<input type="submit" id="doGoodsStockShortCntSort" style="display:none;"/>
+						</div>
+					</td>
+					<td class="nowrap" width="70">
+						<p>適正在庫数</p>
+					</td>
+					<td class="nowrap" width="150">
+						<p id="isNotAuthBrowseCost-1">在庫金額</p>
+						<p id="isAuthBrowseCost-1">在庫金額<br/>在庫原価</p>
+					</td>
+					<td class="nowrap" width=""><!-- 注文対象選択 -->
+						<span id="isNotAllTenpo-2" te:omittag="true">
+						<p>注文リスト</p>
+						</span>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="goodsInOutInputTempItems">
+					<tr id="goodsInOutInputTempRow" class="dummy" >
+						<input type="hidden" id="dummyChk" />
+						<!-- チェックボックスダミー -->
+						<span id="isNotAllTenpo-15" te:omittag="true">
+							<span id="isAllTenpoSyozokuUser-2" te:omittag="true">
+								<td class="maillist_check">
+									<input type="checkbox" id="moveGoodsFlag" onclick="moveGoodsSelectCheck()" name="moveGoodsFlag" class="moveGoodsFlag" onkeypress="enterCancel(event||window.event);" style="display: inline;"/>
+								</td>
+							</span>
+						</span>
+						<!-- 商品コード -->
+						<td class="nowrap" width="60">
+							<p><span id="goodsCd" te:omittag="true"/></p>
+							<input type="hidden" id="goodsId"/>
+							<input type="hidden" id="goodsSalesKbn"/>
+						</td>
+						<!-- 商品名 -->
+						<td id="goodsNameTd" class="dummy">
+							<p id="goodsSalesKbnIcon" class="dummy" style="white-space:normal;">
+							<span id="goodsNameTp" title="dummy">
+								<span id="goodsName" te:omittag="true"/>
+							</span>
+							</p>
+						</td>
+						<!--仕入先 -->
+						<span id="isNotAllTenpo-11" te:omittag="true">
+							<td class="nowrap">
+								<span id="supplierName" te:omittag="true"/>
+							</td>
+						</span>
+						<!-- 繰越数 -->
+						<td class="nowrap">
+							<p class="numberM tright"><span id="gsdGoodsStockCnt" te:omittag="true"/></p>
+						</td>
+						<!-- 入庫数 -->
+						<td class="nowrap">
+							<p class="numberM tright"><span id="goodsInCnt" te:omittag="true"/></p>
+						</td>
+						<!-- 販売数 -->
+						<td class="nowrap">
+							<p class="numberM tright"><span id="goodsOutSalesCnt" te:omittag="true"/></p>
+						</td>
+						<!-- 調整数 -->
+						<td class="nowrap">
+							<div id="isNotAllTenpo-3" class="fleft">
+								<span id="isauthGoodsInOut-4" te:omittag="true">
+									<input type="text" id="goodsOutDisposalCnt-1" title="調整数" name="goodsOutDisposalCnt" class="inputText inputTextComboNum numberL f14" style="width:72px;" onkeypress="enterCancel(event||window.event);"/>
+									<input type="hidden" id="goodsOutDisposalCntOld-1" />
+								</span>
+								<span id="isNotauthGoodsInOut-5" te:omittag="true">
+									<input type="text" id="goodsOutDisposalCnt-2" title="調整数" class="inputText inputTextComboNum numberL f14" style="width:72px;" readonly="readonly" onkeypress="enterCancel(event||window.event);"/>
+									<input type="hidden" id="goodsOutDisposalCntOld-2" />
+								</span>
+
+								<p><span id="goodsOutDisposalCntMessage" class="valimes" /></p>
+							</div>
+							<span id="isAllTenpo-1" te:omittag="true">
+								<p class="numberM tright"><span id="goodsOutDisposalCnt" te:omittag="true"/></p>
+							</span>
+						</td>
+						<!-- 出庫数 -->
+						<td class="nowrap">
+							<span id="isauthGoodsInOut-6" te:omittag="true">
+								<span id="isNotAllTenpo-4" te:omittag="true">
+									<a id="moveGoodsOut" class="btn btn_1c fright ml5" onclick="openMoveGoodsDialog(this, 'out');">出庫</a>
+									<p class="numberM tright mt7"><span id="goodsOutMoveCnt" te:omittag="true"/></p>
+								</span>
+								<span id="isAllTenpo-2" te:omittag="true">
+									<p class="numberM tright"><span id="goodsOutMoveCnt" te:omittag="true"/></p>
+								</span>
+							</span>
+						</td>
+						<!-- 入庫数 -->
+						<td class="nowrap">
+							<span id="isauthGoodsInOut-7" te:omittag="true">
+								<p class="numberM tright"><span id="goodsInMoveCnt" te:omittag="true"/></p>
+							</span>
+						</td>
+						<!-- 在庫数(理論)/不足数商品名 -->
+						<td class="nowrap tright">
+							<div class="hmma024Graph" style="position:relative;top:-10px;left:-5px;">
+								<div class="stockGraphRed"/>
+								<div id="stockGraphGreen" class="stockGraphGreen" style="dummy"/>
+								<div id="stockGraphBar" class="stockGraphBar" style="dummy"/>
+								<p class="stockGraphNumber stockGraphNumberLeft"><span id="goodsStockCnt-1"/></p>
+								<p class="stockGraphNumber stockGraphNumberRight"><span id="goodsStockShortCnt" te:omittag="true"/></p>
+								<div class="stockGraphRoof"></div>
+							</div>
+						</td>
+						<!-- 適正在庫数 -->
+						<td class="nowrap tright">
+							<p class="numberM">
+								<span id="goodsProperStockCnt" te:omittag="true"/>
+							</p>
+						</td>
+						<!-- 在庫金額／在庫原価 -->
+						<td class="nowrap tright">
+							<p id="isNotAuthBrowseCost-2" class="numberM">
+								<span id="isNotGoodsWork">
+									<span class="price"><span id="goodsStockMoney" te:omittag="true"/></span><span class="mTani">円</span>
+								</span>
+								<span id="isGoodsWork">
+									<span class="mTani">－円</span>
+								</span>
+							</p>
+							<p id="isAuthBrowseCost-2" class="numberM">
+								<span id="isNotGoodsWork">
+									<span class="price"><span id="goodsStockMoney" te:omittag="true"/></span><span class="mTani">円</span>
+								</span>
+								<span id="isGoodsWork">
+									<span class="mTani">－円</span>
+								</span>
+								<br/>
+								<span class="price"><span id="goodsStockCost" te:omittag="true"/></span><span class="mTani">円</span>
+							</p>
+						</td>
+						<!-- 注文対象選択チェック -->
+						<td class="nowrap">
+							<span id="isNotAllTenpo-5" te:omittag="true">
+							<a id="orderIndex" name="orderIndex" onclick="check_order(this, true)" class="btn_s btn_check_10c_s fleft" style="position:static;">注文リストに追加</a>
+							<input type="hidden" id="goodsOrderTarget"/>
+							</span>
+						</td>
+					</tr>
+				</tbody>
+					<tr class="cellTotal">
+						<span id="isAllTenpo-12" te:omittag="true">
+							<th class="nowrap tright w10" colspan="10">
+								<p class="f16" style="font-weight:bold">合計</p>
+							</th>
+						</span>
+						<span id="isNotAllTenpo-13" te:omittag="true">
+							<span id="isAllTenpoSyozokuUser-3" te:omittag="true">
+								<th class="nowrap tright w10" colspan="12">
+									<p class="f16" style="font-weight:bold">合計</p>
+								</th>
+							</span>
+							<span id="isNotAllTenpoSyozokuUser-3" te:omittag="true">
+								<th class="nowrap tright w10" colspan="11">
+									<p class="f16" style="font-weight:bold">合計</p>
+								</th>
+							</span>
+						</span>
+						<!-- 在庫金額／在庫原価 -->
+						<td class="nowrap tright">
+							<p id="isNotAuthBrowseCost-3" class="numberM">
+								<span class="f16" style="font-weight:bold"><span id="goodsStockMoneyTotal" te:omittag="true"/></span><span class="mTani">円</span>
+							</p>
+							<p id="isAuthBrowseCost-3" class="numberM">
+								<span class="f16" style="font-weight:bold"><span id="goodsStockMoneyTotal" te:omittag="true"/></span><span class="mTani">円</span>
+								<br/>
+								<span class="f16" style="font-weight:bold"><span id="goodsStockCostTotal" te:omittag="true"/></span><span class="mTani">円</span>
+							</p>
+						</td>
+						<!-- 注文対象選択チェック -->
+						<td class="nowrap">
+							<p></p>
+						</td>
+					</tr>
+			</table>
+		</div>
+
+		<div class="tableBackTop pt15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage024('02440','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage024('02440','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit02440Items"><input type="hidden" id="pageLimit02440Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</span>
+	<span id="isauthGoodsInOut-8"  te:omittag="true">
+		<div class="tableBackBottom" style="height:60px">
+			<span id="isNotAllTenpo-6"  te:omittag="true">
+			<div class="centerAuto pb15 pt15" style="width:261px;">
+				<a class="btn btn_8c mr5 fleft" onclick="openSaveDialog();">保存</a>
+				<input type="submit" id="doUpdate" style="display:none;"/>
+				<a class="btn btn_8c fleft" onclick="linkSubmit('doCreateOrderList');"><p class="icoNote" style="background-position:0 0;">注文リスト作成</p></a>
+				<input type="submit" id="doCreateOrderList" style="display:none;"/>
+			</div>
+			</span>
+		</div>
+	</span>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+	<input type="hidden" id="goodsInOutInputTempItemsSave" />
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="selectTenpoGroupName" />
+	<input type="hidden" id="pageNum02440"/>
+	<input type="hidden" id="sortType02440"/>
+	<input type="hidden" id="pageLimit02440ItemsSave" />
+	<input type="hidden" id="page02440"/>
+	<input type="hidden" id="clkPrevFlg02440"/>
+	<input type="hidden" id="clkNextFlg02440"/>
+	<input type="hidden" id="clkPrevBlockFlg02440"/>
+	<input type="hidden" id="clkNextBlockFlg02440"/>
+	<input type="hidden" id="clkLastFlg02440"/>
+	<input type="hidden" id="lastPageNum02440"/>
+	<!-- PDF印刷 -->
+	<input type="hidden" id="pdfPrintFlg" />
+	<input type="hidden" id="hmDataUrl" />
+	<input type="hidden" id="tmpFolder" />
+	<!-- 入出庫 -->
+	<input type="hidden" id="movingDirection" />
+	<input type="hidden" id="moveGoodsCode" />
+	<input type="hidden" id="moveGoodsKbn" />
+	<input type="hidden" id="movePlaceFlg" />
+	<input type="hidden" id="moveFromPlace" />
+	<input type="hidden" id="moveToPlace" />
+	<input type="hidden" id="moveGoodsCnt" />
+	<input type="hidden" id="protectGoodsInOut" />
+	<input type="hidden" id="schSupplierCdItemsSave" />
+	<input type="submit" id="doMoveGoods" style="display:none;"/>
+
+	<!-- ダイアログ -->
+	<div id="saveDialog" style="display:none;">
+		指定調整数は保存されたあと取消ができません。<br/>
+		よろしいですか？
+	</div>
+
+</span>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+<te:include id="moveGoodsModal" te:src="/layout/hmma/modal/moveGoodsModal.html" />
+<te:include id="selectPrintTypeModal" te:src="/layout/hmma/modal/selectPrintTypeModal.html" />
+<!-- 日本ビューティ対応 -->
+<te:include id="csvConditionModal" te:src="/layout/hmma/modal/csvConditionModal.html" />
+
+</body></html>

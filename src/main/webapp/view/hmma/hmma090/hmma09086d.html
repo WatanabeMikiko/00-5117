@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>シフト表削除ダイアログ</title>
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09086d.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery.ui.ympicker.js"></script>
+<style type="text/css">
+<!--
+body {
+    min-width: 100%;
+    width :100%;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+table {
+    width: 450px;
+    overflow: hidden;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+table tbody {
+    width: 100%;
+    overflow: hidden;
+}
+
+.tableBack {
+    top: 0px;
+    left: 0px;
+}
+.ui-datepicker-trigger {
+     margin-left:5px;
+     margin-top: 8px;
+}
+
+.errorMsg {
+     display:inline-block;
+     color: #ffffff;
+     background:#ea3d3d;
+     margin-left:15px;
+     width:90%
+}
+
+-->
+</style>
+<span id="iswindowCloseFlgUpdate" te:omittag="true">
+<script>
+<!--
+window.onload = function(){
+	confirm("更新処理が完了しました。")
+	window.parent.location.reload();
+	parent.$('#closehmma09086d').click();
+}
+-->
+</script>
+</span>
+<span id="iswindowCloseFlgDelete" te:omittag="true">
+<script>
+<!--
+window.onload = function(){
+	confirm("削除処理が完了しました。")
+	window.parent.location.reload();
+	parent.$('#closehmma09086d').click();
+}
+-->
+</script>
+</span>
+</head>
+
+<span id="isInitFlg" te:omittag="true">
+<body id="isInit" style="background:rgb(223, 224, 216);">
+<form id="hmma09086dForm" onSubmit="return doubleSubmitChk();">
+	<span id="allMessages"/>
+	<div class="tableBack mb5" style="margin-left: -9px;">
+		<h3 class="mb0 ml10" style="font-size:14px;"><img src="../../../img/hmma/icon/holiday.png" class="mb3" />　シフト表</h3>
+	</div>
+		<input type="submit" id="doSetTargetCell" value="処理対象セル設定" style="display:none;"/>
+	<input type="hidden" id="targetRowIdx"/>
+	<input type="hidden" id="targetColIdx"/>
+	<input type="hidden" id="targetDay"/>
+</form>
+</body>
+</span>
+<span id="isNotInitFlg" te:omittag="true">
+<body id="isNotInit" style="background:rgb(223, 224, 216);">
+<form id="hmma09086dForm" onSubmit="return doubleSubmitChk();">
+    <div class="tableBack mb5" style="margin-left: -9px;">
+        <h3 class="mb0 ml10" style="font-size:14px;"><img src="../../../img/hmma/icon/holiday.png" class="mb3" />　シフト表</h3>
+    </div>
+    <table>
+        <tr>
+            <td>
+                <div id="workTimeSetting">
+                    <label><input type="radio" name="workTimeSetting" value="false" />　休日追加</label>　
+                    <label><input type="radio" name="workTimeSetting" value="true" />　出退勤時間追加</label>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <div class="padding1015">
+        <hr style="height:1px;background-color:#c6c7be; margin-left:-25px;width:600px"></hr>
+        <table>
+            <tr>
+                <td>
+                    スタッフ名<br/>
+                    <select id="staffName" >
+                        <option value="0">dummy</option>
+                    </select>
+                </td>
+            </tr>
+            <tr><td><div style="height:5px"></div></td></tr>
+            <tr>
+                <td>
+                シフトパターン<br/>
+                    <select id="shiftPattern">
+                        <option value="0">dummy</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <table>
+            <tr>
+                <td>
+                    <div id="daySetting">
+                        <label><input type="radio" name="daySetting" value="true"/>　日付指定</label>　
+                        <label><input type="radio" name="daySetting" value="false"/>　特定曜日設定</label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table style="height:18px">
+            <tr>
+                <td>
+                    <div id="daySelectArea">
+                    <input type="text" class="inputText" id="targetDay" title="日付選択" onkeypress="enterCancel(event||window.event);"/>
+                    </div>
+                    <div id="weekTermArea" style="display:none">
+                        <img src="../../../img/hmma/icon/clock.png" />
+                                                        設定期間
+                        <input type="text" class="inputText" style="width:100px" id="startMonth" title="開始月" onkeypress="enterCancel(event||window.event);"/>
+                                                        ～
+                        <input type="text" class="inputText" style="width:100px" id="endMonth" title="終了月 " onkeypress="enterCancel(event||window.event);"/>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table id="tokuteiyoubiArea">
+            <tr>
+                <td>
+                    <div id="maisyu">
+                        <label><input type="radio" name="maisyu" value="true"/>　毎週</label>　
+                    </div>
+                    <label><input type="checkbox" id="dai1" value="true" />　第1</label>　
+                    <label><input type="checkbox" id="dai2" value="true" />　第2</label>　
+                    <label><input type="checkbox" id="dai3" value="true" />　第3</label>　
+                    <label><input type="checkbox" id="dai4" value="true" />　第4</label>　
+                    <label><input type="checkbox" id="dai5" value="true" />　第5</label>　
+                </td>
+            </tr>
+            <tr>
+                <td style="width:100%">
+                    <label><input type="checkbox" id="getsuyou" value="true"/>　月曜</label>　
+                    <label><input type="checkbox" id="kayou" value="true" />　火曜</label>　
+                    <label><input type="checkbox" id="suiyou" value="true" />　水曜</label>　
+                    <label><input type="checkbox" id="mokuyou" value="true" />　木曜</label>　
+                    <label><input type="checkbox" id="kinyou" value="true" />　金曜</label>　
+                </td>
+            </tr>
+            <tr>
+                <td style="width:100%">
+                    <label><input type="checkbox" id="doyou" value="true" />　土曜</label>　
+                    <label><input type="checkbox" id="nichiyou" value="true" />　日曜</label>　
+                </td>
+            </tr>
+        </table>
+        <table id="workTimeArea">
+            <tr>
+                <td>
+                出勤時間　　　　　　　退勤時間
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <select id="workStartHour" >
+                        <option value="0">dummy</option>
+                    </select>
+                    ：
+                    <select id="workStartTime">
+                        <option value="0">dummy</option>
+                    </select>～
+                    <select id="workEndHour">
+                        <option value="0">dummy</option>
+                    </select>
+                    ：
+                    <select id="workEndTime">
+                        <option value="0">dummy</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <span id="isHaUserAttendanceEnable" te:omittag="true" >
+            <!-- 休憩時間 -->
+            <table id="restTimeArea">
+                <tr>
+                    <td>
+                    休憩開始時間　　　　　休憩終了時間
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select id="restStartHour" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>
+                        ：
+                        <select id="restStartTime" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>～
+                        <select id="restEndHour" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>
+                        ：
+                        <select id="restEndTime" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 折衝・その他時間 -->
+            <table id="otherTimeArea">
+                <tr>
+                    <td>
+                    折衝・その他開始時間　折衝・その他終了時間
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select id="otherStartHour" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>
+                        ：
+                        <select id="otherStartTime" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>～
+                        <select id="otherEndHour" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>
+                        ：
+                        <select id="otherEndTime" class="timeSetting">
+                            <option value="0">dummy</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+        </span>
+
+        <table>
+            <tr>
+                <td>
+                    <div id="yoyakuEnable1">
+                        <label><input type="radio" name="yoyakuEnable1" value="true"/>　1.予約不可時間を設定する</label>　
+                        <label><input type="radio" name="yoyakuEnable1" value="false"/>　しない</label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table id="yoyakuTimeArea1">
+            <tr>
+                <td>
+                    <select id="yoyakuHukaStartHour1">
+                        <option value="0">dummy</option>
+                    </select>
+                    ：
+                    <select id="yoyakuHukaStartTime1">
+                        <option value="0">dummy</option>
+                    </select>
+                    ～
+                    <select id="yoyakuHukaEndHour1">
+                        <option value="0">dummy</option>
+                    </select>
+                    ：
+                    <select id="yoyakuHukaEndTime1">
+                        <option value="0">dummy</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <table>
+            <tr>
+                <td>
+                    <div id="yoyakuEnable2">
+                        <label><input type="radio" name="yoyakuEnable2" value="true"/>　2.予約不可時間を設定する</label>　
+                        <label><input type="radio" name="yoyakuEnable2" value="false"/>　しない</label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table id="yoyakuTimeArea2">
+            <tr>
+                <td>
+                    <select id="yoyakuHukaStartHour2">
+                        <option value="0">dummy</option>
+                    </select>
+                    ：
+                    <select id="yoyakuHukaStartTime2">
+                        <option value="0">dummy</option>
+                    </select>
+                    ～
+                    <select id="yoyakuHukaEndHour2">
+                        <option value="0">dummy</option>
+                    </select>
+                    ：
+                    <select id="yoyakuHukaEndTime2">
+                        <option value="0">dummy</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <span id="isErrorMsgExist" te:omittag="true" >
+        <span id="errMessage1" class="errorMsg"/>
+    </span>
+
+    <table>
+        <tr>
+            <td class="pl20 pr10 mr5" style="width:40px;">
+                <a class="btn btn_5c" onclick="updClick()">編集</a>
+            </td>
+            <td>
+                <a class="btn btn_5c" onclick="parent.$('#closehmma09086d').click();">キャンセル</a>
+            </td>
+            <td>
+                <a class="btn btn_5c" onclick="delClick()"><img src="../../../img/hmma/icon/delete.gif" />削除</a>
+            </td>
+        </tr>
+    </table>
+    <input type="hidden" id="targetRowIdx"/>
+    <input type="hidden" id="targetColIdx"/>
+    <!-- セーブ -->
+    <input type="hidden" id="errFlg"/>
+    <input type="hidden" id="daySettingDisable"/>
+    <input type="submit" id="doSelectShitfPattern" value="パターン選択" style="display:none;"/>
+    <input type="submit" id="doUpdate" value="編集" style="display:none;"/>
+    <input type="submit" id="doChangeWorkTimeSetting" value="休日出退勤区分変更" style="display:none;"/>
+	<input type="submit" id="doDelete" value="削除" style="display:none;"/>
+	<input type="submit" id="doSetTargetCell" value="処理対象セル設定" style="display:none;"/>
+</form>
+</body>
+</span>
+</html>

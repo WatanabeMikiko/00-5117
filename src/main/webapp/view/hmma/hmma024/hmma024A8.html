@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－商品予約可能日時登録</title>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024A8.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+</head>
+<body>
+<form id="hmma024A8Form" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+					<input type="submit" id="doHmma02400" style="display:none;"/>
+				</li>
+				<span id ="isHmma02420AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none;"/>
+				</li>
+				</span>
+				<span id ="isHmma02440AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				</span>
+				<span id="isPosKbn" te:omittag="true">
+					<span id ="isHmma02420AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none;"/>
+					</li>
+					</span>
+
+					<span id ="isHmma02420AuthFlg">
+					<li>
+							<a onclick="linkSubmit('doHmma02422');">原材料名</a>
+							<input type="submit" id="doHmma02422" style="display:none;"/>
+					</li>
+					</span>
+				</span>
+				<li>
+					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+					<input type="submit" id="doHmma02474" style="display:none;"/>
+				</li>
+				<li>
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id ="isHmma02404AuthFlg">
+			<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			</span>
+			<span id ="isHmma02405AuthFlg">
+			<a onclick="linkSubmit('doHmma02405');" class="subMenuLink" ><img src="../../../img/hmma/icon/item2_export.png" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2><div class="h2border">&nbsp;</div><a id="doHmma02400Link2" onclick="linkSubmit('doHmma02400');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/item2.png" class="mr2" style="/margin-top:4px;" />商品予約可能日時登録</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h3 class="noBorder"><p class="icoPlus icoPositionH3">新規追加</p></h3>
+	<div class="pb5 pl15 pr15">
+		<table width="100%" class="normalTable">
+		<tr>
+			<th class="nowrap" width="10">
+				<p>店舗</p>
+			</th>
+			<td>
+				<select id="insTenpoGroup"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>商品</p>
+			</th>
+			<td>
+				<table>
+					<tr>
+						<td>
+							<a id="insGoodsIdLink" onclick="openGoods();" class="fleft btn btn_3c">
+								<img src="../../../img/hmma/icon/item.png" class="mr2" />選択
+								<input type="submit" id="doInsGoodsSet" style="display:none;"/>
+							</a>
+						</td>
+						<td id="selectGoods" style="dummy">
+						<table>
+							<tr>
+								<th width="100">
+									<p>商品コード</p>
+								</th>
+								<th width="150">
+									<p>商品グループ</p>
+								</th>
+								<th width="200">
+									<p>商品名</p>
+								</th>
+								<th width="100">
+									<p>価格</p>
+								</th>
+							</tr>
+							<tr>
+								<td><span id="insPublicGoodsCd" te:omittag="true"/></td>
+								<td><span id="insGoodsGroupName" te:omittag="true"/></td>
+								<td><span id="insGoodsName" te:omittag="true"/></td>
+								<span id="isInsGoodsPriceFlg" te:omittag="true">
+						  			<span id="isNotInsPriceInputFlg" te:omittag="true">
+										<td class="tright">
+							  				<span id="insGoodsPrice" te:omittag="true"/><span class="mTani">円</span>
+										</td>
+						  			</span>
+									<span id="isInsPriceInputFlg" te:omittag="true">
+										<td>
+											会計時に入力
+										</td>
+									</span>
+								</span>
+								<span id="isNotInsGoodsPriceFlg" te:omittag="true">
+									<td>
+										<a href="#" id="doHmma02616" onclick="dummy" class="fleft btn btn_5c">価格詳細</a>
+										<input type="submit" id="doHmma02616" style="display:none;"/>
+									</td>
+								</span>
+							</tr>
+						</table>
+						</td>
+					</tr>
+				</table>
+				<input type="hidden" id="insGoodsId" title="商品"/>
+				<span id="insGoodsIdMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>週</p>
+			</th>
+			<td>
+				<div class="inlineBox">
+					<input type="checkbox" id="insWeeklyFlg"/><label for="insWeeklyFlg">&nbsp;毎週&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insFirstFlg"/><label for="insFirstFlg">&nbsp;第1週&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insSecondFlg"/><label for="insSecondFlg">&nbsp;第2週&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insThirdFlg"/><label for="insThirdFlg">&nbsp;第3週&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insFourthFlg"/><label for="insFourthFlg">&nbsp;第4週&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insFifthFlg"/><label for="insFifthFlg">&nbsp;第5週&nbsp;</label>&nbsp;
+					<p><span id="insWeeklyFlgMessage" class="valimes"/></p>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>曜日</p>
+			</th>
+			<td>
+				<div class="inlineBox">
+					<input type="checkbox" id="insMonday"/><label for="insMonday">&nbsp;月曜&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insTuesday"/><label for="insTuesday">&nbsp;火曜&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insWednesday"/><label for="insWednesday">&nbsp;水曜&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insThursday"/><label for="insThursday">&nbsp;木曜&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insFriday"/><label for="insFriday">&nbsp;金曜&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insSaturday"/><label for="insSaturday">&nbsp;土曜&nbsp;</label>&nbsp;
+					<input type="checkbox" id="insSunday"/><label for="insSunday">&nbsp;日曜&nbsp;</label>&nbsp;
+					<p><span id="insMondayMessage" class="valimes"/></p>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>開始・終了時刻</p>
+			</th>
+			<td>
+				<table class="resetTable">
+					<tr>
+						<td>
+							<table>
+								<tbody id="grdTimeItems">
+								<tr>
+									<td>
+										<select id="insStartHour"/>:<select id="insStartMinute"/>～<select id="insEndHour"/>:<select id="insEndMinute"/>
+										<p><span id="insStartHourMessage" class="valimes"/></p>
+									</td>
+									<td class="pl5 pt5">
+										<input id="doDelTime" value="削除" type="image" src="../../../img/hmma/form/recycle.png" class="inputDelete" onclick="linkSubmit('doDelTime');" />
+									</td>
+								</tr>
+								</tbody>
+							</table>
+						</td>
+						<td class="pl5">
+							<a onclick="linkSubmit('doAddTime');" class="btn btn_3c"><img src="../../../img/hmma/icon/plus2.gif" /></a>
+							<input type="submit" id="doAddTime" style="display:none"/>
+						</td>
+					</tr>
+				</table>
+				<p><span id="grdTimeItemsMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>期間</p>
+			</th>
+			<td>
+				<input type="text" class="inputText inputTextTime" id="insGrdDateStart" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="開始日付"/>
+				～
+				<input type="text" class="inputText inputTextTime" id="insGrdDateEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="終了日付"/>
+				<p><span id="insGrdDateStartMessage" class="valimes"/></p>
+				<p><span id="insGrdDateEndMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		</table>
+	</div>
+
+	<div class="tableBackBottom pb10">
+		<a onclick="linkSubmit('doInsert');" class="btn btn_15c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />追加</a>
+		<input type="submit" id="doInsert" style="display:none"/>
+	</div>
+
+	<h3 class="mb0 bottomBorder"><p class="icoItem icoPositionH3" style="background-position:14px 9px;">商品予約可能日時一覧</p></h3>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<h4>検索</h4>
+		<div class="pl10">
+			<table>
+				<tr>
+					<th style="width:auto; padding-top:4px;">
+						<div class="inlineBox">店舗名 <select id="schOfficeCd"/></div>
+						<div class="inlineBox">商品名 <input type="text" class="inputText" id="schGoodsName" title="商品名" style="ime-mode: active; width:160px;" onkeypress="enterCancel(event||window.event);"/></div>
+					</th>
+					<td>
+						<a onclick="linkSubmit('doSerch');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+						<input type="submit" id="doSerch" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<!-- =======================一覧======================= -->
+	<div class="tableBack">
+
+		<input type="hidden" id="selectSalesKbnTab02400" />
+		<input type="hidden" id="dummyChkItemsSave" /><!-- チェックボックスダミー -->
+		<input type="hidden" id="delflgItemsSave" /><!-- 削除フラグ取得用 -->
+
+		<!-- Table -->
+		<div class="tableBackBottom pl15 pr15 pt10 pb5">
+			<table width="100%">
+				<tr>
+					<td class="vTop" width="102">
+						<span id="isAllchkDisplay-1" te:omittag="true" >
+						<table style="margin-right:20px;">
+							<tr>
+								<td valign="top">
+									<input type="checkbox" id="allchk" onclick="allDelChk()" />
+								</td>
+								<td valign="top">
+									<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+								</td>
+							</tr>
+						</table>
+						</span>
+					</td>
+					<td class="hackDelete vTop" width="100">
+						<span id="isAllchkDisplay-2" te:omittag="true" >
+						<input id="doDelete" value="削除" type="image" src="../../../img/hmma/form/recycle.png" class="inputDelete" onclick="return deleteConfirm();" />
+						</span>
+					</td>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage024A8('024A8','doMoveSelfPage',0,true,false,0);" style="text-decoration:none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="movePage024A8('024A8','doMoveSelfPage',0,false,true,0);" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBack">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="maillist_check">
+					</td>
+					<td class="nowrap" width="150">
+						<p>店舗</p>
+					</td>
+					<td class="nowrap" width="75">
+						<p>日付</p>
+					</td>
+					<td class="nowrap" width="60">
+						<p>開始時刻</p>
+					</td>
+					<td class="nowrap" width="60">
+						<p>終了時刻</p>
+					</td>
+					<td class="nowrap" width="150">
+						<p>商品グループ</p>
+					</td>
+					<td class="nowrap">
+						<p>商品</p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="goodsReservationDatetimeTempItems">
+					<tr id="goodsReservationDatetimeTempRow" class="dummy">
+						<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+						<td class="maillist_check">
+							<input type="checkbox" id="delchk" name="delchk" onkeypress="enterCancel(event||window.event);" style="display:inline;"/>
+							<input type="hidden" id="grdNo" />
+						</td>
+						<td>
+							<p><span id="ofNameDisp" te:omittag="true"/></p>
+						</td>
+						<td class="nowrap">
+							<p><span id="grdDate" te:omittag="true"/></p>
+						</td>
+						<td class="nowrap">
+							<p><span id="grdStartTime" te:omittag="true"/></p>
+						</td>
+						<td class="nowrap">
+							<p><span id="grdEndTime" te:omittag="true"/></p>
+						</td>
+						<td>
+							<p><span id="goodsGroupName" te:omittag="true"/></p>
+						</td>
+						<td>
+							<p><span id="gdsGoodsName" te:omittag="true"/></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="tableBackTop pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage024A8('024A8','doMoveSelfPage',0,true,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage024A8('024A8','doMoveSelfPage',0,false,true,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit024A8Items"><input type="hidden" id="pageLimit024A8Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="btn btn_15c centerAuto" onclick="linkSubmit('doSave');">保存</a>
+		<input type="submit" id="doSave" onclick="return saveConfirm();" style="display:none;"/>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	<input type="hidden" id="goodsReservationDatetimeTempItemsSave" />
+
+	<input type="hidden" id="pageNum024A8"/>
+	<input type="hidden" id="sortType024A8"/>
+	<input type="hidden" id="pageLimit024A8ItemsSave" />
+	<input type="hidden" id="page024A8"/>
+	<input type="hidden" id="clkPrevFlg024A8"/>
+	<input type="hidden" id="clkNextFlg024A8"/>
+	<input type="hidden" id="lastPageNum024A8"/>
+</form>
+<te:include id="goodsListModal" te:src="/layout/hmma/modal/goodsListModal.html" />
+</body></html>

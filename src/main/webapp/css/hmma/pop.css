@@ -1,0 +1,23 @@
+﻿@charset "utf-8";
+
+/*リスト*/
+img.thumb{
+	width:100px;
+}
+
+.ground{
+	border:none;
+}
+.trash{
+	width:216px;
+	height:85px;
+	background:transparent url(../../img/hmma011/trash.gif) no-repeat;
+}
+.trash span{
+	display:none;
+}
+
+
+
+
+

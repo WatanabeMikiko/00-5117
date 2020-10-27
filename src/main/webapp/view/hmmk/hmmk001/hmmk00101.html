@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS"/>
+<title id="hmmk00101title">会員メニュー</title>
+</head>
+<body>
+	<form id="hmmk00101Form">
+		<center>
+		<font size="1" color="#404040">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+			前回ご来店から<br />
+			<span id="elapsedDays" te:omittag="true"/>日経ちました<br />
+			<span id="isPointActiveFlg">
+			┏━━━━━━━━━┓<br />
+			累計ﾎﾟｲﾝﾄ:<font color="#e3233e"><span id="kyaPoint" te:omittag="true"/></font>pt<br />
+			┗━━━━━━━━━┛<br />
+			</span>
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		</font>
+		</center>
+
+		<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+			<font size="1" color="#ffffff">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" />予約情報<br />
+			</font>
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+		</td></tr></table>
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		<span id="reservationItems" te:omittag="true">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+			<td width="24" align="center" valign="middle" bgcolor="#d2dfed">
+				<img src="../../../img/hmma/icon/mobile/reserved.gif" border="0" />
+			</td>
+			<td><input type="hidden" id="reservationIndex"/>
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="4" height="1" /><font size="1" color="#404040"><span id="reservationStartDateDisp" te:omittag="true"/></font><br />
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="4" height="1" /><font size="1" color="#404040"><span id="reservationStartTimeDisp" te:omittag="true"/></font>
+			</td>
+			<td>
+				<img src="../../../img/hmma/icon/mobile/search.gif" border="0" /><a id="goHmmk01005" href="hmmk00101.html?sessionCompanyCd=dummy&sessionKokyakuCd=dummy&reservationIndex=dummy&page00101=dummy&ts=dummy&fixed_rdFlag=true"><font size="1">詳細</font></a>
+			</td>
+			</tr></table>
+			<hr size="1" width="100%" align="center" color="#eaeaea" />
+		</span>
+		<span id="isNotReservation">
+		<center>
+		<font size="1" color="#404040">
+			現在ご予約を承っておりません。<br />
+			ご予約をお待ちしております。<br />
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		</font>
+		</center>
+		</span>
+
+		<span id="isdspPrevNextFlg" te:omittag="true">
+			<center>
+			<font size="1" color="#404040">
+				<span id="isdspPrevFlg-21" te:omittag="true"><a href="dummy" id="prevLink">＜前へ</a>&nbsp;</span>
+				<span id="isdspNextFlg-21" te:omittag="true"><a href="dummy" id="nextLink">次へ＞</a>&nbsp;</span>
+			</font>
+			</center>
+			<hr size="1" width="100%" align="center" color="#eaeaea" />
+		</span>
+<!-- save data 00101 -->
+<input type="hidden" id="pageNum00101"/>
+<input type="hidden" id="pageLimit00101" />
+<input type="hidden" id="page00101"/>
+<input type="hidden" id="clkPrevFlg00101"/>
+<input type="hidden" id="clkNextFlg00101"/>
+<input type="hidden" id="reservationItemsSave"/>
+
+<input type="hidden" id="pointActiveFlg"/>
+
+<input type="hidden" id="sessionCompanyCd"/>
+<input type="hidden" id="sessionKokyakuCd"/>
+
+</form>
+</body>
+</html>

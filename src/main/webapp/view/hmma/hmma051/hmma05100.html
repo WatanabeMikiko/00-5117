@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>ToDo</title>
+
+<!-- yui calendar -->
+<link rel="stylesheet" type="text/css" href="../../../css/calendar/calendar.css"/>
+<script type="text/javascript" src="../../../js/calendar/yahoo-dom-event.js"></script> 
+<script type="text/javascript" src="../../../js/calendar/calendar.js"></script>
+
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<!-- jquery関数を別名で使用する -->
+<script type="text/javascript">
+<!--
+jQuery.noConflict();
+var j$ = jQuery;
+-->
+</script>
+<!-- hm common js css -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<!-- page js css -->
+<link rel="stylesheet" type="text/css" href="../../../css/hmma/hmma051/hmma05100.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma051/hmma05100.js"></script>
+</head>
+
+<body>
+<form id="hmma05100Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<table>
+	<tr>
+		<td valign="top" height="180px">
+			<!-- 日付選択カレンダー -->
+			<div id="calendarArea"/>
+		</td>
+	</tr>
+</table>
+<br/>
+<table width="100%">
+	<tr>
+		<td>
+			<div id="dispDate"/>&nbsp;&nbsp;<div id="targetHaUserName"/><br/>
+			<input type="button" id="selfToDo" value="個人" style="font-weight:bold;"/>
+			<input type="button" id="otherToDo" value="全社" style="font-weight:normal;"/><br/>
+			<div id="searchObj" style="display:none;">
+				グループ：<select id="haUserGrpCdSearch">
+					<option value="0"></option>
+				</select>&nbsp;
+				ユーザ名：<input type="text" class="ipt" id="haUserNameSeacrh" title="ユーザ名" size="20" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+				<input type="button" id="searchHaUser" value="検索"/>
+				<table width="100%">
+					<thead class="theader">
+						<th width="10%"></th>
+						<th width="45%">グループ名</th>
+						<th width="45%">ユーザ名</th>
+					</thead>
+				</table>
+				<table id="haUserTable" class="tbl1">
+					<tbody id="targetUserItems"></tbody>
+				</table>
+			</div>
+			<br/><br/>
+			<input type="submit" id="doUpdDisposeYet" value="未処理に変更"/>
+			<input type="submit" id="doUpdDisposeAlready" value="処理済みに変更"/>
+			<input type="submit" id="doDelTodo" value="削除"/>
+			<!--<input type="submit" id="doHmma05104" value="ToDo個人設定" style="dummy"/>-->
+			<input type="submit" id="doHmma05102" value="行動区分設定" style="dummy"/>
+			<div class="ajaxLink" align="right">
+				<a id="prevDay">前へ</a>
+				<a id="nextDay">次へ</a>
+			</div>
+		</td>
+		<td valign="bottom">
+			<input type="button" id="addToDoInfo" value="新規作成"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="50%" valign="top">
+			<table width="100%">
+				<thead class="theader">
+					<th width="5%">選</th>
+					<th width="15%">処理状況</th>
+					<th width="80%">内容</th>
+				</thead>
+			</table>
+			<div id="tiTableDom">
+			  <table id="tiTable" class="tbl1">
+			    	<tbody id="tiJsonItems"></tbody>
+				</table>
+			</div>
+		</td>
+		<td valign="top">
+			<table width="100%">
+				<tr>
+					<td class="theader">
+						重要度
+					</td>
+					<td class="tsel">
+						<select id="tiImportantKbnInput" ><option value="0"/></select>
+					</td>
+				</tr>
+				<tr>
+					<td class="theader">
+						本文
+					</td>
+					<td class="tsel">
+						<textarea id="tiTextInput" title="本文" rows="10" cols="100" style="ime-mode: active;"/>
+						<!--<br/><span id="tiTextInputMessage" class="valimes"/>-->
+						<br/><span id="tiTextInputErrors" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="theader">
+						行動区分
+					</td>
+					<td class="tsel">
+						<select id="tiActionKbnInput"><option value="0"/></select>
+					</td>
+				</tr>
+				<tr>
+					<td class="theader">
+						会う人
+					</td>
+					<td class="tsel">
+						<select id="tiMeetingKbnInput"><option value="0"/></select>
+						<input type="text" class="ipt" id="tiMeetingPersonSelected" title="会う人" size="50" style="display:none;" readonly="true" onkeypress="enterCancel(event||window.event);"/>
+						<input type="text" class="ipt" id="tiMeetingPersonInput" title="会う人" size="50" style="display:none;" onkeypress="enterCancel(event||window.event);"/>
+						<input type="hidden" id="tiMeetingKokyakuCd"/>
+						<!--<br/><span id="tiMeetingPersonInputMessage" class="valimes"/>-->
+						<br/><span id="tiMeetingPersonInputErrors" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="theader">
+						公開区分
+					</td>
+					<td class="tsel">
+						<select id="tiOpenKbnInput"><option value="0"/></select>
+						<input type="hidden" id="tiId"/>
+						<input type="hidden" id="timestampStr"/>
+					</td>
+				</tr>
+				<!-- ToDoには時間設定がない為、アラート機能削除 -->
+				<!--<tr>
+					<td class="theader">
+						アラート通知
+					</td>
+					<td class="tsel">
+						<input type="checkbox" id="tiAlertKbnInput" onkeypress="enterCancel(event||window.event);"/>
+						<div>※PC・モバイル端末アプリケーションを仕様の場合、アラート通知を行うことができます。</div>
+						<input type="hidden" id="tiId"/>
+						<input type="hidden" id="timestampStr"/>
+					</td>
+				</tr>-->
+			</table>
+			<input type="submit" id="doInsert" value="登録" style="dummy"/>
+			<input type="submit" id="doUpdate" value="更新" style="dummy"/>
+		</td>
+	</tr>
+</table>
+
+<!-- save data 05100 -->
+<input type="hidden" id="tiItemsSave"/>
+<input type="hidden" id="selectedDate"/>
+<input type="hidden" id="nowDispDate"/>
+<input type="hidden" id="updateBtnDispFlg"/>
+<input type="hidden" id="loginUserId"/>
+<input type="hidden" id="loginUserName"/>
+<input type="hidden" id="targetHaUserId"/>
+<input type="hidden" id="takeoverConfirmFlg"/>
+
+</form>
+</body>
+
+</html>

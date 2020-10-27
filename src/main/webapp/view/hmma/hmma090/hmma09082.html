@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 担当者設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09082Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09081');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/calendar.png" /><span id="staffName-2" te:omittag="true"/>の設定
+	</h2>
+
+	<h3 class="mb0 bottomBorder">
+		<img src="../../../img/hmma/icon/item_teq.png" style="/margin-top:5px;" />対応不可能商品・施術選択
+	</h3>
+	<div class="tableBack">
+		<table width="100%" class="maillist">
+			<thead>
+				<tr class="maillist_title">
+					<td class="end nowrap">
+						<p>対応不可能商品・施術</p>
+					</td>
+				</tr>
+			</thead>
+			<tbody id="goodsItems">
+				<tr id="goodsrow" class="dummy">
+					<td class="nowrap">
+						<p id="goodsSalesKbnIcon" class="dummy">
+							<span id="gdsGoodsName" te:omittag="true"/>
+						</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<a class="btn btn_5c centerAuto" onclick="linkSubmit('doHmma09085')">編集</a>
+		<input type="submit" id="doHmma09085" style="display:none;"/>
+	</div>
+
+</span>
+
+<!-- 一覧 -->
+<input type="hidden" id="targetHansokuUserDtoSave" />
+<input type="hidden" id="staffName-2" />
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09081');" class="backSamePage">スタッフ一覧に戻る</a>
+	<input type="submit" id="doHmma09081" style="display:none"/>
+</div>
+</form>
+</body></html>

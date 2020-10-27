@@ -1,0 +1,25 @@
+@charset "UTF-8";
+
+label.file_design input							{display:none;}
+
+/* .commentBox .accordion table tr th 				{width:180px;} */
+/* .commentBox .accordion table tr th, */
+/* .commentBox .accordion table tr td				{padding:10px;} */
+
+.reflectionacc	.accordionbox					{display:none; padding:10px;}
+
+
+input[disabled]									{cursor:default;}
+
+/* .non_admin label								{cursor:default;} */
+
+
+
+
+
+
+
+
+
+
+

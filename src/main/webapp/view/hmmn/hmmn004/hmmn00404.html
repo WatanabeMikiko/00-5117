@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>groonyレセコン連携設定</title>
+</head>
+<body>
+<form id="hmmn00404Form">
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+
+<!-- 会社検索 -->
+<table>
+	<tr>
+		<td>会社コード検索：</td>
+	<tr>
+	</tr>
+		<td>
+			<input type="text" class="ipt" id="schCompanyCd" title="会社コード" size="50" onkeypress="enterCancel(event||window.event,'doSerch');"/><br/>
+			<span id="schCompanyCdMessage" class="valimes"></span>
+		</td>
+		<td><input type="submit" class="btn" id="doSearch" value="serchbtnLabel"/></td>
+	</tr>
+</table>
+<hr/>
+
+<!-- 一覧表示 -->
+<table width="100%">
+	<tr>
+		<td style="width:120px">
+			会社コード
+		</td>
+		<td>
+			<span id="companyCd" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			会社名
+		</td>
+		<td>
+			<span id="companyNm" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			暗号化キー
+		</td>
+		<td>
+			<input type="text" class="ipt" size="3000" id="encryptKey" style="ime-mode:disabled; width:300px;" maxlength="3000" onkeypress="enterCancel(event||window.event);" />
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			本番
+		</td>
+		<td>
+			<input type="checkbox" id="honbanFlg" onclick="linkSubmit('doPostBack');" /><font color="red">※ローカル、テスト環境では、チェックを外してください。</font>
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+
+		</td>
+		<td>
+			<input type="submit" class="btn" id="doUpdate" value="更新" onclick="return updateConfirm();"/>
+			<input type="submit" class="hidden" id="doPostBack" value="ポストバック" style="display:none;" />
+		</td>
+	</tr>
+</table>
+<font color="red">※先にレセコン側の登録を行ってから、SGLite側の設定を行ってください。</font>
+<table>
+	<thead class="theader">
+		<th>店舗名</th>
+		<th>レセコン連携</th>
+		<th>アラート表示</th>
+		<th>ユーザーID</th>
+		<th>ユーザーパスワード</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="officeExpItems">
+	<tr id="officeExpRow" class="dummy">
+		<td>
+			<span id="officeNm" />
+			<input type="hidden" id="officeExpIndex" />
+		</td>
+		<td align="center">
+			<input type="checkbox" id="useRezeptLink" onclick="linkSubmit('doPostBack');" />
+		</td>
+		<td align="center">
+			<input type="checkbox" id="useAlertDisp" onclick="linkSubmit('doPostBack');" />
+		</td>
+	  	<td>
+			<input type="text" class="ipt" size="3000" id="loginId" style="ime-mode:disabled; width:200px" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="loginIdMessage"/>
+	  	</td>
+	  	<td>
+			<input type="text" class="ipt" size="3000" id="loginPassword" style="ime-mode:disabled; width:200px" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="loginPasswordMessage"/>
+	  	</td>
+	</tr>
+	</tbody>
+</table>
+
+<input type="hidden" id="officeExpItemsSave" /><!-- フラグ取得用 -->
+
+</form>
+</body></html>

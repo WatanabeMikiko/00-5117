@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－トータル時間算出詳細</title>
+
+<!-- パワナレ共通css -->
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<!-- パワナレ共通js -->
+<script src="../../../js/hmma/common/over.js" type="text/javascript"></script>
+<!--
+<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+-->
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+
+<body id="blankWindow">
+<form id="hmma024D8Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2 style="margin-bottom:0;"><img src="../../../img/hmma/icon/item3.png" /><span id="goodsName" te:omittag="true"/></h2>
+	<!-- メールリスト -->
+	<div class="tableBack">
+	<table id="goodsTbl" width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td width="350">
+				<p>店舗名</p>
+			</td>
+			<td class="end">
+				<p id="isAuthBrowseCost">設定する／設定しない</p>
+			</td>
+		</tr>
+		<tbody id="goodsDetailsItems">
+
+		<tr id="goodsDetailsrow" class="dummy" style="dummy">
+			<td>
+				<img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp"/>
+			</td>
+			<td>
+				<span id="isTotalTimeKbn">
+	  				<p>設定する</p>
+	  			</span>
+				<span id="isNotTotalTimeKbn">
+  					<p>設定しない</p>
+				</span>
+			</td>
+		</tr>
+
+		</tbody>
+	</table>
+	</div>
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+	</div>
+
+
+</form>
+</body></html>

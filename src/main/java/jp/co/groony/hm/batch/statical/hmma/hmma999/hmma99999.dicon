@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!--サンプルタスク -->
+    <component name="hmma99999" class="jp.co.groony.hm.batch.statical.hmma.hmma999.Hmma99999STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txProc">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- ダイナミックタスク情報DAO -->
+	<component name="DynamicTaskDao" class="jp.co.groony.hm.dao.DynamicTaskDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+
+</components>

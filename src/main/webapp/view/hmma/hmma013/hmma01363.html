@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>複数選択回答項目設定</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01350If.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01350IfForm" onSubmit="return doubleSubmitChk()">
+<!-- タイトル／ヘルプ -->
+<table class="c_subkinou">
+	<tr>
+		<td><font size="+1"><b>複数選択回答項目設定</b></font></td>
+	</tr>
+</table>
+<!-- 標準メッセージ -->
+<hr/>
+<div id="messageDisp" style="dummy">
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td height="30" valign="top">
+		<span id="messages" class="stames" te:omittag="true"></span>
+	</td>
+</tr>
+</table>
+<hr/>
+</div>
+<!-- 回答項目リスト -->
+<input type="submit" id="doAdd" value="回答項目追加" class="btn"/>
+<table width="100%">
+	<thead class="theader">
+		<th width="15%">順序[<font class="hissu">必須</font>]</th>
+		<th width="70%">回答項目テキスト[<font class="hissu">必須</font>]</th>
+		<th width="15%">削除</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="tmpEnqOneAnsItems">
+	<tr id="enqoarow" class="dummy">
+  	<td width="15%" align="center">
+			<input type="text" class="ipt" id="aitemDispOrder" title="順序" size="2"/><br/>
+			<span id="aitemDispOrderMessage" class="valimes"></span>
+  	</td>
+  	<td width="70%">
+			<input type="text" class="ipt" id="aitemText" title="回答項目テキスト" size="65"/><br/>
+			<span id="aitemTextMessage" class="valimes"></span>
+  	</td>
+		<td width="15%" align="center">
+			<input type="submit" id="doDelete" class="btn" value="削除" te:renderJs="true"/>
+		</td>
+	</tr>
+	</tbody>
+</table>
+<hr/>
+<center>
+	<input type="submit" id="doDecide" value="decidebtnLabel" class="btn"/>
+	<input type="button" value="キャンセル" class="btn" id="doCancel"/>
+</center>
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="windowRetPage-30"/>
+<input type="hidden" id="enqNoTermLimit-30"/>
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqOpenDate-30"/>
+<input type="hidden" id="enqOpenTime-30"/>
+<input type="hidden" id="enqCloseDate-30"/>
+<input type="hidden" id="enqCloseTime-30"/>
+<input type="hidden" id="enqNote-30"/>
+<input type="hidden" id="nameflg-30"/>
+<input type="hidden" id="nickflg-30"/>
+<input type="hidden" id="telflg-30"/>
+<input type="hidden" id="ageflg-30"/>
+<input type="hidden" id="sexflg-30"/>
+<input type="hidden" id="jobflg-30"/>
+<input type="hidden" id="maddflg-30"/>
+<input type="hidden" id="addcdflg-30"/>
+<input type="hidden" id="addflg-30"/>
+<input type="hidden" id="incomeflg-30"/>
+<input type="hidden" id="familyflg-30"/>
+<input type="hidden" id="enqqKbn-30"/>
+<input type="hidden" id="enqQuestionItemsSave-30"/>
+<input type="hidden" id="tmpEnqOneAnsItemsSave-30"/>
+<input type="hidden" id="enqQuestionIndex-30"/>
+<input type="hidden" id="enqNo-30"/>
+
+</form>
+</body>
+</html>

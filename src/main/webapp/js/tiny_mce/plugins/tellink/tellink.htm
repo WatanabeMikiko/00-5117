@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+	<title>電話番号</title>
+	<script type="text/javascript" src="../../tiny_mce_popup.js"></script>
+	<script type="text/javascript" src="js/tellink.js"></script>
+</head>
+<body style="display: none; margin:0; padding:0;" onload="document.getElementById('telNo').focus()">
+	<div align="center">
+		<div class="title" style="background:#2f6ea9; color:#fff; padding:4px 4px 6px 4px; margin-bottom:10px;">
+		挿入する電話番号を入力してください。
+		</div>
+		<div id="telNoerror" style="color: red"></div>
+		<table border="0" cellspacing="0" cellpadding="4">
+		  <tr>
+    			<td>電話番号</td>
+    			<td>
+        			<input type="text" id="telNo" title="電話番号" />
+        	</td>
+    	</tr>
+    </table>
+    <table>
+    	<tr>
+					<td>
+						<input type="button" id="telIns" value="挿入" onclick="javascript:TellinkDialog.teladd();"/>
+					</td>
+					<td>
+						<input type="button" id="telCencel" value="キャンセル" onclick="javascript:TellinkDialog.cancel();"/>
+					</td>
+    	</tr>
+		</table>
+	</div>
+</body>
+</html>

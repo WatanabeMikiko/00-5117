@@ -1,0 +1,425 @@
+/**
+ * 日別勤怠簿一覧ロジック
+ * @author m.kayahara
+ */
+package jp.co.groony.hm.web.hmma.hmma060;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+
+import au.com.bytecode.opencsv.CSVWriter;
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HaUserAttendanceDto;
+import jp.co.groony.hm.logic.HaUserAttendanceLogic;
+import jp.co.groony.hm.util.HmProp;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+
+/**
+ * 日別勤怠簿一覧ロジック
+ * @author m.kayahara
+ */
+public class Hmma06001Logic extends Hmma060Logic {
+				
+	/**
+	 * 日別勤怠一覧を取得する
+	 * ※一覧表示用に日跨ぎに対応するために取得データから表示フォーマットを変更する
+	 * @param companyCd 会社コード
+	 * @param haUserId 販促ユーザID
+	 * @param year  年
+	 * @param month 月
+	 */
+	public List<HaUserAttendanceDto> selectDailyUserAttendanceDtoExp( Integer companyCd, String haUserId ,Integer year, Integer month ) throws Exception {
+		return selectDailyUserAttendanceDtoExpInternal(companyCd  , haUserId , year , month);
+	}
+	
+	/**
+	 * エクスポートするデータのCSVファイルを作成
+	 * @author m.kayahara
+	 * @param tmpFolder テンポラリフォルダ
+	 * @param companyCd 会社コード
+	 * @param haUserId 販促ユーザＩＤ
+	 * @param year 年
+	 * @throws Exception 
+	 * @parma month 月
+	 */
+	public void createExportFile(String tmpFolder, Integer companyCd, String haUserId , String haUserName , Integer year, Integer month ) throws Exception {
+		List<HaUserAttendanceDto> attendanceDtoList = null;
+		attendanceDtoList = this.selectDailyUserAttendanceDtoExpInternal(companyCd  , haUserId , year , month );
+		
+		// エクスポートファイルパスの作成
+		String dir = getExportResultDirectoryPathInternal( companyCd ) + File.separator + tmpFolder;
+		String filename = dir + File.separator + HmConst.EXPDATA_CSV_PATH;
+		GrFile.del(filename);
+
+		//ディレクトリの作成
+		GrFile.makeDirectory(dir);
+		
+		//エクスポートCSVファイルライターの生成
+		CSVWriter csvWriter = 
+			new CSVWriter(new OutputStreamWriter(new FileOutputStream(filename), "windows-31J" ), ',');
+
+		// スタッフ名を出力する
+		List<String> staffLine = new ArrayList<String>();	//1行
+		staffLine.add("スタッフ名");
+		staffLine.add(haUserName);
+		csvWriter.writeNext( (String[])staffLine.toArray( new String[0] ) );
+		
+		// 集計月を出力する
+		List<String> summaryMonthLine = new ArrayList<String>();	//1行
+		summaryMonthLine.add("集計月");
+		summaryMonthLine.add( this.getExportSummaryMonthString(year, month) );
+		csvWriter.writeNext( (String[])summaryMonthLine.toArray( new String[0] ) );
+		
+		//////////////////////////////////////////////////////////////
+		// エクスポートループ
+		//////////////////////////////////////////////////////////////
+
+		List<String> attendanceLine = new ArrayList<String>();	//1行
+		attendanceLine.add( "日付" );
+		attendanceLine.add( "曜日" );
+		attendanceLine.add( "出勤時間" );
+		attendanceLine.add( "退勤時間" );		
+		attendanceLine.add( "実働時間" );
+		attendanceLine.add( "休憩時間" );
+		attendanceLine.add( "残業時間" );
+		attendanceLine.add( "折衝・その他時間" );
+
+		// CSV出力
+		csvWriter.writeNext( (String[])attendanceLine.toArray( new String[0] ) );
+		
+		final String DISABLE_TEXT = "-";
+		List<String> tmpLine = null;
+		for( HaUserAttendanceDto dto : attendanceDtoList ) {
+			tmpLine = new ArrayList<String>();	//1行
+			// 日付
+			tmpLine.add( GrDate.dateToStr( dto.getOpenDate() , "dd") );
+
+			// 曜日
+			tmpLine.add( dto.getWeekText() );
+			
+			// 出勤時間
+			tmpLine.add( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkStartTime() , dto.getWorkDay() ) );
+			
+			// 退勤時間		
+			tmpLine.add( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkEndTime() , dto.getWorkDay() ) );
+			
+			// 実働時間
+			if( !isWorkTimeExist(dto) ) {
+				tmpLine.add("");
+			} else {
+				if( isWorkTimeEnable( dto ) ) {
+					tmpLine.add( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getWorkTime() ) );
+				} else {
+					tmpLine.add(DISABLE_TEXT);
+				}
+			}
+			
+			// 休憩時間
+			if( !isRestTimeExist(dto) ) {
+				tmpLine.add("");
+			} else {
+				if( isRestTimeEnable( dto ) ) {
+					tmpLine.add( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime() ) );
+				} else {
+					tmpLine.add(DISABLE_TEXT);
+				}
+			}
+			
+			// 残業時間
+			if( !isOverworkTimeExist(dto) ) {
+				tmpLine.add("");
+			} else {
+				if( isOverworkTimeEnable( dto ) ) {
+					tmpLine.add( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOvertimeWork() ) );
+				} else {
+					tmpLine.add(DISABLE_TEXT);
+				}
+			}
+			
+			// 折衝・その他時間
+			if( !isOtherTimeExist(dto) ) {
+				tmpLine.add("");
+			} else {
+				if( isOtherTimeEnable( dto ) ) {
+					tmpLine.add( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOtherTime() ) );
+				} else {
+					tmpLine.add(DISABLE_TEXT);
+				}
+			}
+			
+			// CSV出力
+			csvWriter.writeNext( (String[])tmpLine.toArray( new String[0] ) );
+			
+		}
+		
+		if( null != csvWriter ) {
+			csvWriter.close();	//エクスポートCSVファイルのクローズ
+		}
+	}
+
+	/**
+	 * エクスポート結果のディレクトリパスを取得します。
+	 * @param companyCd 会社コード
+	 * @return ディレクトリパス
+	 * @throws IOException
+	 */
+	public String getExportResultDirectoryPath(final Integer companyCd) throws IOException{
+		return getExportResultDirectoryPathInternal( companyCd );
+	}
+
+	/**
+	 * 稼動時間が入力されているかチェックする
+	 * @param dto
+	 * @return isTimeExist() 参照のこと
+	 * @throws IOException
+	 */	
+	public boolean isWorkTimeExist(HaUserAttendanceDto dto) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return isTimeExist( dto.getWorkStartTime(), dto.getWorkEndTime() );
+	}
+	
+	/**
+	 * 稼動時間が有効かチェックする
+	 * @param dto
+	 * @return isTimeEnable 参照のこと
+	 * @throws IOException
+	 */		
+	public boolean isWorkTimeEnable(HaUserAttendanceDto dto) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+
+		return isTimeEnable(dto.getWorkStartTime() , dto.getWorkEndTime() );
+	}	
+	
+	/**
+	 * 休憩時間が入力されているかチェックする
+	 * @param dto
+	 * @return isTimeExist() 参照のこと
+	 * @throws IOException
+	 */	
+	public boolean isRestTimeExist(HaUserAttendanceDto dto) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return isTimeExist( dto.getRestStartTime(), dto.getRestEndTime() );
+	}
+	
+	/**
+	 * 休憩時間が有効かチェックする
+	 * @param dto
+	 * @return isTimeEnable() 参照のこと
+	 * @throws IOException
+	 */	
+	public boolean isRestTimeEnable(HaUserAttendanceDto dto) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		return isTimeEnable(dto.getRestStartTime() , dto.getRestEndTime() );
+	}		
+	
+	/**
+	 * 折衝・その他時間が入力されているかチェックする
+	 * @param dto
+	 * @return isTimeExist() 参照のこと
+	 * @throws IOException
+	 */
+	public boolean isOtherTimeExist(HaUserAttendanceDto dto) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return isTimeExist( dto.getOtherStartTime(), dto.getOtherEndTime() );
+	}
+	
+	/**
+	 * 折衝・その他時間が有効かチェックする
+	 * @param dto
+	 * @return isTimeEnable 参照のこと
+	 * @throws IOException
+	 */
+	public boolean isOtherTimeEnable(HaUserAttendanceDto dto) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		return isTimeEnable(dto.getOtherStartTime() , dto.getOtherEndTime() );
+	}
+	
+	/**
+	 * 残業時間が入力されているかチェックする
+	 * 出退勤が行われていること
+	 * @param dto
+	 * @return isTimeExist() 参照のこと
+	 * @throws IOException
+	 */
+	public boolean isOverworkTimeExist(HaUserAttendanceDto dto ) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+
+		// 残業編集が行われた場合(無条件で表示)
+		if( dto.isOvertimeWorkEditFlg() ) {
+			return true;
+		} else {
+			return isTimeExist( dto.getWorkStartTime(), dto.getWorkEndTime() );
+		}
+	}
+	/**
+	 * 残業時間の編集が行われたどうかチェックする
+	 * @param dto
+	 * @return<br>
+	 *    true  : 編集された
+	 *    false : 編集されていない
+	 * @throws IOException
+	 */
+	public boolean isOverworkTimeEdit(HaUserAttendanceDto dto ) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.isOvertimeWorkEditFlg();
+	}
+	
+	/**
+	 * 残業時間が有効されているかチェックする
+	 * 1.出退勤が行われていること
+	 * 2.残業時間の算出が行われていること(※)
+	 * ※null で ないこと
+	 * @param dto
+	 * @return isTimeEnable 参照のこと
+	 * @throws IOException
+	 */
+	public boolean isOverworkTimeEnable( HaUserAttendanceDto dto ) throws IOException {
+		if( null == dto ) {
+			return false;
+		}
+		// 残業算出されていない場合は無効
+		if( ( null == dto.getOvertimeWork() ) || ( 0 == dto.getOvertimeWork() ) ) {
+			return false;
+		}
+		
+		// 残業編集されていない場合は開始時間、終了時間が入力されているかチェックする
+		return isTimeEnable(dto.getWorkStartTime(), dto.getWorkEndTime() );
+	}
+	
+	/**
+	 * 開始、終了時間が入力されているかチェックする
+	 * @param startTime
+	 * @param endTime
+	 * @return
+	 *   true  : 開始、終了時間の両方またはいづれかが入力されている
+	 *   false : 開始、終了時間ともに未入力
+	 */
+	private boolean isTimeExist( Timestamp startTime , Timestamp endTime ) {
+		if( ( null != startTime ) || ( null != endTime ) ) {
+			return true;
+		}
+		return false;
+	}
+	
+	/**
+	 * 開始、終了時間が入力されているかチェックする
+	 * @param startTime
+	 * @param endTime
+	 * @return
+	 *   true  : 開始、終了時間の両方が入力されている
+	 *   false : 開始、終了時間の両方またはいづれかが入力されている<br>
+	 *   (isTimeExist()にて両方が空の情報はチェック済み)
+	 */
+	private boolean isTimeEnable( Timestamp startTime , Timestamp endTime ) {
+		if( ( null != startTime ) && ( null != endTime ) ) {
+			return true;
+		}
+		// それ以外は"-"表示
+		return false;
+	}
+	
+	
+	/**
+	 * 
+	 * @param companyCd
+	 * @param haUserId
+	 * @param year
+	 * @param month
+	 * @return
+	 * @throws Exception
+	 */
+	private List<HaUserAttendanceDto> selectDailyUserAttendanceDtoExpInternal( Integer companyCd, String haUserId ,Integer year, Integer month ) throws Exception {
+
+		List<HaUserAttendanceDto> retList = null;
+		retList = this.selectDailyUserAttendanceDto(companyCd  , haUserId , year , month );
+		
+		// 表示用にDTOに値を設定する
+		for(HaUserAttendanceDto dto : retList) {
+			if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+				continue;
+			}
+			dto.setWorkStartTimeDisp( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkStartTime() , dto.getWorkDay() ) );
+			dto.setWorkEndTimeDisp( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkEndTime() , dto.getWorkDay() ) );
+			dto.setWorkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getWorkTime() ) );
+			dto.setRestTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime() ) );
+			dto.setOverworkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOvertimeWork() ) );
+			dto.setOtherTimeDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOtherTime() ) );
+		}
+		return retList;		
+	}
+	
+	/**
+	 * Internal
+	 * エクスポート結果ファイルのディレクトリパスを取得する
+	 * @param companyCd
+	 * @return
+	 * @throws IOException
+	 */
+	private String getExportResultDirectoryPathInternal(final Integer companyCd) throws IOException{
+
+		HmProp hmProp = new HmProp();
+		String ret =
+			hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+			HmConst.COMPANY_FOLDER_NAME + File.separator +
+			companyCd + File.separator +
+			HmConst.ATTENDANCE_FOLDER_NAME + File.separator +
+			HmConst.HAUSER_EXPORT_FOLDER_NAME;
+
+		return ret;
+	}
+	
+	/**
+	 * エクスポートの集計月の文字列を取得します。
+	 * @param year
+	 * @param month
+	 * @return
+	 */
+	private String getExportSummaryMonthString( int year , int month ) {
+		// 無効値のチェック
+		if( 0 == year || 0 == month)  {
+			return "-";
+		}
+		
+		StringBuilder sb = new StringBuilder();
+		sb.append( String.valueOf(year) );
+		sb.append( "年" );
+		sb.append( String.format( "%1$02d" , month ) );
+		sb.append( "月" );
+		return sb.toString();
+		
+	}
+}

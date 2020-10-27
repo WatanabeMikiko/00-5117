@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/hmml03005.css?var=201800"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/customizeproject_omg.css"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+<script>
+function clickBackButton() {
+	linkSubmit('doHmml01001');
+}
+</script>
+</head>
+<body>
+
+<form id="hmml03005Form" onSubmit="return doubleSubmitChk()">
+<div id="customizeproject" class="dummy">
+<div class="customizeproject_hmml03005">
+
+	<div class="header reserve">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doHmml01001');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+				<input type="submit" id="doHmml01001"  style="display:none;"/>
+			</div>
+			<div>
+				<h2>来店日時</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+    				<div>
+    					<a onclick="linkSubmit('doHmml03090');">
+    						<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+    					</a>
+    					<input type="submit" id="doHmml03090" style="display:none;"/>
+    				</div>
+    		</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+    				<div class="clfx">
+    					<a>
+    						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+    						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+    					</a>
+    				</div>
+    		</span>
+			</div>
+		</div>
+	</div>
+
+	<span id = "isNotCustomizeOMG" te:omittag="true">
+		<div class="reserveprocess">
+			<div class="dottedline">
+				<hr class="dashed"/>
+			</div>
+			<div class="processbox">
+				<div class="displaytable">
+					<div>
+						<span>1</span>
+						<p>メニュー</p>
+					</div>
+					<div>
+						<span>2</span>
+						<p>スタッフ</p>
+					</div>
+					<div>
+						<span class="here">3</span>
+						<p>来店日時</p>
+					</div>
+					<div>
+						<span>4</span>
+						<p>予約内容</p>
+					</div>
+					<div>
+						<span>5</span>
+						<p>完了</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</span>
+
+	<div class="reserve_datetime mgt98">
+
+		<div id="allMessagesDisp" class="master_error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+
+		<div class="weekandstaff">
+			<table>
+				<tr>
+					<td>
+						<span id="isdspPrevFlg" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01002p')"><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前の週</span></a>
+						</span>
+						<span id="isNotdspPrevFlg" te:omittag="true">
+							<a class="disable" ><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_left.svg" /><span>前の週</span></a>
+						</span>
+					</td>
+					<td>
+						<span id="isdspNextFlg" te:omittag="true">
+							<a onclick="linkSubmit('doHmml01002n')"><span>次の週</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</span>
+						<span id="isNotdspNextFlg" te:omittag="true">
+							<a class="disable" ><span>次の週</span><img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right.svg" /></a>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="calendar mgb15">
+			<div class="title_normal">
+				<p>日付選択</p>
+			</div>
+			<div class="calendar_header">
+				<table>
+					<tr>
+        				<span id="monthTitleItems" te:omittag="true">
+        					<th id="colsValue" colspan="dummy">
+        				<span id="yearStr" te:omittag="true"/>年<span id="monthStr" te:omittag="true"/>月
+        					</th>
+        				</span>
+					</tr>
+					<tr>
+          				<span id="dateTitleItems" te:omittag="true">
+							<input type="submit" id="doHmml01002d" style="display:none;" disabled="dummy"/>
+							<th id="dateTitleTh" class="dummy">
+								<div id="dateStrLink" onClick="dummy">
+									<span>
+										<span id="dateStr"  te:omittag="true"/>
+									</span>
+									<span>
+										<span id="weekStr"  te:omittag="true"/>
+									</span>
+								</div>
+							</th>
+        			    </span>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="title_normal">
+			<p>時間帯選択　/　<span id="reservationDate"/></p>
+		</div>
+		<span id="isResvTimeAvailable-2" te:omittag="true">
+			<div class="mgb15">
+				<div>
+					<ul class="master_list">
+						<span id="resvTimeItems" te:omittag="true">
+							<input type="hidden" id="resvTimeIndex"/>
+							<li>
+								<a id="anchorId" onClick="dummy">
+									<div class="displaytable">
+										<div>
+											<p><span id="startTime" te:omittag="true"/> ～ <span id="endTime" te:omittag="true"/></p>
+											<p><span id="workingHours" te:omittag="true"/></p>
+										</div>
+										<div class="linkarrow">
+											<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+										</div>
+									</div>
+			 					</a>
+								<input type="submit" id="doHmml01003"  style="display:none;"/>
+							</li>
+						</span>
+					</ul>
+				</div>
+			</div>
+		</span>
+		<span id="isNotResvTimeAvailable" te:omittag="true">
+			<div class="nottimelineday">
+				<p>予約可能な時間帯がありません。<br/>別の日付を選択してください。</p>
+			</div>
+		</span>
+
+		<div class="reservationscontent_enroute">
+			<div class="title_normal">
+				<p>現在の予約内容</p>
+			</div>
+			<div class="box">
+				<ul>
+					<li class="staff">
+						<div class="title_normal">スタッフ</div>
+						<div>
+							<table>
+								<tr>
+
+									<td>
+										<div class="thumbnail">
+											<div class="centered">
+
+												<span id="isDisplayStaffPicUnknown" te:omittag="true">
+													<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+												</span>
+												<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+													<img id="rsvStaffImage" src="dummy" />
+												</span>
+
+											</div>
+										</div>
+									</td>
+
+									<span id="isDisplayReservationStaff" te:omittag="true">
+    									<td>
+    										<span id="isNotNoName" te:omittag="true">
+        										<p class="staffname_kana"><span id="rsvStaffNameFurigana" te:omittag="true"/></p>
+        								</span>
+        								<p class="staffname"><span id="rsvStaffName" te:omittag="true"/></p>
+    									</td>
+									</span>
+									<span id="isNotDisplayReservationStaff" te:omittag="true">
+										<td></td>
+									</span>
+
+								</tr>
+							</table>
+						</div>
+					</li>
+					<li class="menu">
+						<div class="title_normal">メニュー</div>
+						<div>
+							<ul>
+								<span id="isdisplayServicePriceFlg-4" te:omittag="true">
+    								<li class="total">
+    									<p><span>合計</span><span><span id="serviceTotalPrice" te:omittag="true"/></span><span>円</span></p>
+
+            					<span id="ispriceInputFlg" te:omittag="true">
+            						<p class="f10">※別途追加料金が発生します</p>
+            					</span>
+    								</li>
+    						</span>
+
+								<span id="goodsNameItems" te:omittag="true">
+    								<li class="menulist">
+    									<div>
+    										<table>
+    											<tr>
+    												<td><span id="goodsName" te:omittag="true"/></td>
+    	 											<td><!--100,000<span class="f12 mgl3">円</span>--></td>
+    											</tr>
+    										</table>
+    									</div>
+    								</li>
+    						</span>
+
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+
+	</div>
+
+</div>
+</div>
+
+<input type="submit" id="doHmml01002n" style="display:none;"/>
+<input type="submit" id="doHmml01002p" style="display:none;"/>
+<input type="hidden" id="displayServiceTimeFlg-999"/>
+<input type="hidden" id="displayServicePriceFlg-999"/>
+<input type="hidden" id="sCompanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+<input type="hidden" id="resvTime01ItemsSave"/>
+<input type="hidden" id="resvTime02ItemsSave"/>
+<input type="hidden" id="resvTime03ItemsSave"/>
+<input type="hidden" id="resvTime04ItemsSave"/>
+<input type="hidden" id="resvTime05ItemsSave"/>
+<input type="hidden" id="resvTime06ItemsSave"/>
+<input type="hidden" id="resvTime07ItemsSave"/>
+<input type="hidden" id="dspPageNo"/>
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

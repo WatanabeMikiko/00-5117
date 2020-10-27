@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 部門設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<style type="text/css">
+<!--
+.ui-datepicker-trigger {
+     margin-left:5px;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090B7Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3><img src="../../../img/hmma/icon/plus2.gif" />部門の新規追加</h3>
+
+				<div class="pl15 pr15 mb0">
+					<table class="normalTable" width="100%">
+					<tr>
+						<th class="nowrap" width="10">
+							<p>部門名</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="insSectionName" title="部門名" onkeypress="enterCancel(event||window.event);" style="width:500px;"/>
+							<span id="insSectionNameMessage" class="valimes"/>
+						</td>
+					</tr>
+
+					<tr>
+						<th class="nowrap" width="10">
+							<p>略称名</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="insSectionNameShort" title="略称名" onkeypress="enterCancel(event||window.event);" style="width:60px;"/>
+							（5文字以内で入力してください。）
+							<span id="insSectionNameShortMessage" class="valimes"/>
+							<br/>
+							※予約管理画面では略称名が表示されます。（何も記入されない場合は、部門名の先頭5文字が表示されます。）
+						</td>
+					</tr>
+
+					<tr>
+						<th class="nowrap" width="10">
+							<p>並び順</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="insDspOrder" title="並び順" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:30px;"/>
+							<span id="insDspOrderMessage" class="valimes"/>
+						</td>
+					</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
+			<a class="btn btn_10c centerAuto" onclick="linkSubmit('doInsert');" shape="rect"><img src="../../../img/hmma/icon/plus2.gif" />新しく部門を追加</a>
+			<input type="submit" id="doInsert" onclick="return saveConfirm();" style="display:none" />
+		</td></tr>
+
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/employGroup.png" />部門一覧</h3>
+			</td>
+		</tr>
+
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td>
+						<p><nobr>並び順</nobr></p>
+					</td>
+					<td>
+						<p><nobr>部門名</nobr></p>
+					</td>
+					<td>
+						<p><nobr>略称名</nobr></p>
+					</td>
+					<td>
+					</td>
+					<td class="nowrap" style="width:80px;">
+						<p><nobr>削除</nobr></p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="goodsSectionItems">
+					<tr id="helprows" class="dummy">
+						<td width="60px">
+							<input type="text" class="T_currency inputText" id="dspOrder" maxlength="3" style="width:30px;" title="並び順" onkeypress="enterCancel(event||window.event);"/><br/>
+							<span id="dspOrderMessage" class="valimes"/>
+							<!--
+							<p><span id="dspOrder" te:omittag="true" /></p> -->
+						</td>
+						<td width="530px">
+							<input type="text" class="inputText" id="sectionName" style="width:500px;" title="部門名" onkeypress="enterCancel(event||window.event);"/><br/>
+							<span id="sectionNameMessage" class="valimes"/>
+							<!--
+							<p><span id="sectionName" te:omittag="true" /></p> -->
+							<input type="hidden" id="goodsSectionIndex"/>
+						</td>
+						<td width="90px">
+							<input type="text" class="inputText" id="sectionNameShort" style="width:60px;" title="略称名" onkeypress="enterCancel(event||window.event);"/><br/>
+							<span id="sectionNameShortMessage" class="valimes"/>
+						</td>
+						<td>
+						</td>
+						<td width="80px">
+							<a id="doDeleteLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+							<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none;"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none" />
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+
+
+<input type="hidden" id="officeCdItemsSave" />
+<input type="hidden" id="sortType090B7"/>
+
+</form>
+</body>
+
+</html>

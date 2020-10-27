@@ -1,0 +1,192 @@
+
+/* フォルダメニュー */
+.folderMenu{
+	height:100%;
+	vertical-align:top;
+	text-align:left;
+	white-space:nowrap;
+	width:170px;
+	background:#EBEEE3;
+}
+.folderMenu img{
+	vertical-align:middle;
+	margin:0 0 3px 0;
+}
+.lnkBtn {
+	color: #000;
+	/*background:url(../../../img/hmma016/folder_close.gif) no-repeat;*/
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+}
+.lnkBtnSel {
+	color: #333333;
+	/*background:url(../../../img/hmma016/folder_open.gif) no-repeat;*/
+	font-weight:bold;
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+	font-size:14px;
+}
+.lnkBtnNoReaded {
+	color: #000;
+	/*background:url(../../../img/hmma016/folder_close.gif) no-repeat;*/
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+	font-size:14px;
+	font-weight:bold;
+}
+.lnkBtnSelNoReaded {
+	color: #333333;
+	/*background:url(../../../img/hmma016/folder_open.gif) no-repeat;*/
+	font-weight:bold;
+	padding:0 0 0 3px;
+	border:none;
+	cursor:pointer;
+	text-align:left;
+	font-size:14px;
+}
+
+/* ジョイントメール一覧の表示項目『状況』の表示カラー*/
+
+.statBlack {
+	color: #000;
+}
+.statRed {
+	color: #fff;
+	background:#c61d2a;
+	padding:1px 3px 1px 3px;
+}
+.statBlue {
+	color: #fff;
+	background:#316ac5;
+	padding:1px 3px 1px 3px;
+}
+.statGreen {
+	color: #fff;
+	background:#579812;
+	padding:1px 3px 1px 3px;
+}
+.statOrange {
+	color: #fff;
+	background:#f26600;
+	padding:1px 3px 1px 3px;
+}
+.statYellow {
+	color: #fff;
+	background:#ec9b00;
+	padding:1px 3px 1px 3px;
+}
+.statGray {
+	color: #fff;
+	background:#9C9C9C;
+	padding:1px 3px 1px 3px;
+}
+.statBrouwn {
+	color: #fff;
+	background:#A0522D;
+	padding:1px 3px 1px 3px;
+}
+
+
+.bar1{
+	width:100%;
+	background:#BDC6CC;
+}
+
+/* JMコメント欄 */
+table.maillist tr td table tr .greenBoxLT
+{
+	height:16px;
+	background:url(../../../img/hmma/other/greenBoxCT.gif);
+	padding:0;
+	text-align:left;
+	vertical-align:top;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxRT
+{
+	width:9px;
+	height:16px;
+	padding:0;
+	text-align:right;
+	vertical-align:top;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxLM
+{
+	width:9px;
+	background:url(../../../img/hmma/other/greenBoxLM.gif) repeat-y;
+	padding:0;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxCM
+{
+	color:#4e653d;
+	font-size:10px;
+	line-height:15px;
+	background:#dceecf;
+	padding:0;
+	text-align:left;
+	vertical-align:top;
+}
+
+table.maillist tr td table tr .greenBoxCM p
+{
+	color:#4e653d;
+	font-size:10px;
+	line-height:15px;
+}
+
+table.maillist tr td table tr .greenBoxRM
+{
+	width:9px;
+	background:url(../../../img/hmma/other/greenBoxRM.gif) repeat-y;
+	padding:0;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxLB
+{
+	width:9px;
+	height:9px;
+	padding:0;
+	text-align:left;
+	vertical-align:bottom;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxCB
+{
+	height:9px;
+	background:url(../../../img/hmma/other/greenBoxCB.gif) repeat-x;
+	padding:0;
+	text-align:left;
+	vertical-align:bottom;
+	font-size:1px;
+	line-height:1px;
+}
+
+table.maillist tr td table tr .greenBoxRB
+{
+	width:9px;
+	height:9px;
+	padding:0;
+	text-align:right;
+	vertical-align:bottom;
+	font-size:1px;
+	line-height:1px;
+}
+

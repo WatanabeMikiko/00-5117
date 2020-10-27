@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－クーポン測定メニュー</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02212Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma02212');">クーポン分析</a>
+						<input type="submit" id="doHmma02212" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02252');">来店動機分析</a>
+						<input type="submit" id="doHmma02252" style="display:none;"/>
+					</td>
+					<td class="off">
+                        <a onclick="linkSubmit('doHmma02253');">初回来店動機別反響分析</a>
+                        <input type="submit" id="doHmma02253" style="display:none;"/>
+                    </td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="pl15 pr15 pt10 pb10 tableBack">
+
+
+		分析期間を指定する
+		<input type="text" id="analyzeSta" title="分析開始年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/> ～
+		<input type="text" id="analyzeEnd" title="分析終了年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+		<span id="analyzeStaMessage" class="valimes"/><br/><span id="analyzeEndMessage" class="valimes"/>
+	</div>
+	<h3 class="mb0">クーポン測定</h3>
+	<div class="tableBackBottom pl15 pr15 pt10 pb10 clearfix" style="height:200px;">
+		<div class="fleft mr15">
+			<div class="mr20 mb20 fleft" style="width:191px;">
+				<a onclick="linkSubmit('doHmma02213');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />クーポン別利用率</a>
+				<input type="submit" id="doHmma02213" style="display:none"/>
+				<p>
+					発行されたクーポンに対して客層別に利用率を
+					一覧とグラフで閲覧することが出来ます。
+				</p>
+			</div>
+			<div class="fleft mr20" style="width:191px;">
+				<a onclick="linkSubmit('doHmma02214');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />クーポン別客単価</a>
+				<input type="submit" id="doHmma02214" style="display:none"/>
+				<p>
+					発行されたクーポンに対して客層別に客単価を
+					一覧で閲覧することが出来ます。
+				</p>
+			</div>
+			<div class="mr20 fleft" style="width:191px;">
+				<a onclick="linkSubmit('doHmma02215');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />クーポン別利用時間帯</a>
+				<input type="submit" id="doHmma02215" style="display:none"/>
+				<p>
+					発行されたクーポンに対して客層別に利用時間帯を
+					一覧で閲覧することが出来ます。
+				</p>
+			</div>
+			<div class="fleft" style="width:191px;">
+				<a onclick="linkSubmit('doHmma02216');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />クーポン別返信期間</a>
+				<input type="submit" id="doHmma02216" style="display:none"/>
+				<p>
+					発行されたクーポンに対して客層別に発行してから利用するまでの
+					サイクルを一覧で閲覧することが出来ます。
+				</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+		<input type="submit" id="doHmma02200" style="display:none"/>
+	</div>
+
+</form>
+</body>
+
+</html>

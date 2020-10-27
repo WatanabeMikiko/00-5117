@@ -1,0 +1,4 @@
+#eyecatch .box																	{position:relative;}
+#eyecatch .box .eyeimage												{width:165px; height:200px; overflow:hidden; position:relative;}
+#eyecatch .box .eyeimage .imageposition					{width:100%; height:100%; position:absolute; top:0; left:0; transform: translate(50%,50%); -webkit-transform: translate(50%,50%); -ms-transform: translate(50%,50%);}
+#eyecatch .box .eyeimage .imageposition img			{max-height:100%; transform: translate(-50%,-50%); -webkit-transform: translate(-50%,-50%); -ms-transform: translate(-50%,-50%);}

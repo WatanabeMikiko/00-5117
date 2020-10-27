@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- POS側データ削除（アーカイブ）対象データを生成タスク -->
+    <component name="hmma00005" class="jp.co.groony.hm.batch.statical.hmma.hmma000.Hmma00005STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="executeTask">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 予約 -->
+	<component name="reservationDao" class="jp.co.groony.hm.dao.ReservationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 予約詳細 -->
+	<component name="reservationDetailsDao" class="jp.co.groony.hm.dao.ReservationDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 予約施術担当者 -->
+	<component name="reservationStaffDao" class="jp.co.groony.hm.dao.ReservationStaffDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 測定施術時間 -->
+	<component name="TreatmentTimeDao" class="jp.co.groony.hm.dao.TreatmentTimeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上 -->
+	<component name="salesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 別会計売上 -->
+	<component name="salesCombineAddDao" class="jp.co.groony.hm.dao.SalesCombineAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 合算前売上 -->
+	<component name="salesCombineBaseDao" class="jp.co.groony.hm.dao.SalesCombineBaseDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上明細 -->
+	<component name="salesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 別会計売上明細 -->
+	<component name="salesDetailsCombineAddDao" class="jp.co.groony.hm.dao.SalesDetailsCombineAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 合算前売上明細 -->
+	<component name="salesDetailsCombineBaseDao" class="jp.co.groony.hm.dao.SalesDetailsCombineBaseDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上明細消費税 -->
+	<component name="salesDetailsTaxDao" class="jp.co.groony.hm.dao.SalesDetailsTaxDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上グループ -->
+	<component name="salesGroupDao" class="jp.co.groony.hm.dao.SalesGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- スタッフ売上 -->
+	<component name="salesStaffDao" class="jp.co.groony.hm.dao.SalesStaffDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- スタッフ売上消費税 -->
+	<component name="salesStaffTaxDao" class="jp.co.groony.hm.dao.SalesStaffTaxDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上消費税 -->
+	<component name="salesTaxDao" class="jp.co.groony.hm.dao.SalesTaxDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済チャージチケット -->
+	<component name="salesChargeTicketsDao" class="jp.co.groony.hm.dao.SalesChargeTicketsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済チャージチケット履歴 -->
+	<component name="salesChargeTicketsHistoryDao" class="jp.co.groony.hm.dao.SalesChargeTicketsHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済チャージチケット利用済み履歴 -->
+	<component name="salesChargeTicketsUsedHistoryDao" class="jp.co.groony.hm.dao.SalesChargeTicketsUsedHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済コースチケット -->
+	<component name="salesCourseTicketsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済コースチケット明細 -->
+	<component name="salesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- クレジットカード消込 -->
+	<component name="cardReconciliationDao" class="jp.co.groony.hm.dao.CardReconciliationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 予約特定機材 -->
+	<component name="reservationSpecificEquipmentDao" class="jp.co.groony.hm.dao.ReservationSpecificEquipmentDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済コースチケット明細(会計前保存用) -->
+	<component name="salesCourseTicketsDetailsTmpDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

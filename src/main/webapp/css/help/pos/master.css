@@ -1,0 +1,357 @@
+@charset "utf-8";
+
+body
+{
+	font-size:12px;
+	color:#333;
+	background:#fbfbf8;
+	overflow-y:scroll;
+	font-family:"メイリオ";
+}
+
+a:link		{color:#0949ff; text-decoration:none;}
+a:visited	{color:#0949ff; text-decoration:none; }
+a:hover		{color:#0078ff; text-decoration:underline;}
+
+
+table
+{
+	border:1px solid #e3e3e2;
+	width:100%;
+}
+
+table tr th
+{
+	white-space: nowrap;
+	width:10px;
+	padding:4px 6px 4px 6px;
+	background:			#f5f5f2;
+	border-bottom:		1px solid #e3e3e2;
+	border-right:		1px solid #e3e3e2;
+}
+
+table tr td
+{
+	padding:4px 6px 4px 6px;
+	border-bottom:		1px solid #e3e3e2;
+}
+
+
+
+/* Header
+---------------------------------------------------------- */
+#header
+{
+	width:100%;
+	position:fixed;
+	height:34px;
+	border-bottom:1px solid #070707;
+	background:#363638 url(../../../img/help/pos/logo.png) no-repeat;
+	text-align:right;
+}
+
+.seachForm
+{
+	padding-left:5px;
+	_width:136px;
+	width:131px;
+	margin-top:6px;
+	height:20px;
+	border-radius: 4px;        /* CSS3草案 */
+    -webkit-border-radius: 4px;    /* Safari,Google Chrome用 */
+    -moz-border-radius: 4px;   /* Firefox用 */
+	background:#000 url(../../../img/help/pos/bg_search.png) no-repeat;
+	border:1px solid #1d1d1d;
+}
+
+
+
+/* Left Navigation
+---------------------------------------------------------- */
+#leftNavigation
+{
+	width:231px;
+	overflow-y:scroll;
+	position:fixed;
+	top:35px;
+}
+
+#leftNavigation h2
+{
+	width:191px;
+	display:block;
+	height:27px;
+	line-height:27px;
+	font-size:12px;
+	text-indent:30px;
+	border-radius: 4px;        /* CSS3草案 */
+    -webkit-border-radius: 4px;    /* Safari,Google Chrome用 */
+    -moz-border-radius: 4px;   /* Firefox用 */
+	margin-bottom:8px;
+}
+
+#leftNavigation h2.pos	{background:#e3e3e2 url(../../../img/hmma/icon/pos.png) no-repeat 8px 5px;}
+#leftNavigation h2.be	{background:#e3e3e2 url(../../../img/hmma/icon/pc.png) no-repeat  8px 5px;}
+#leftNavigation h2 a:link		{color:#333; text-decoration:none;}
+#leftNavigation h2 a:visited	{color:#333; text-decoration:none; }
+#leftNavigation h2 a:hover		{color:#333; text-decoration:underline;}
+
+
+#leftNavigation #leftNavigationContainer
+{
+	padding-top:10px;
+	margin-left:12px;
+}
+
+#leftNavigation ul		{margin-bottom:19px;}
+#leftNavigation ul ul	{margin-bottom:10px;}
+
+#leftNavigation ul li
+{
+	height:18px;
+	line-height:18px;
+	display:block;
+	font-size:12px;
+	text-indent:33px;
+	background:url(../../../img/help/pos/ico_link.png) no-repeat 20px 4px;
+}
+
+#leftNavigation ul li.now
+{
+	font-weight:bold;
+	background:url(../../../img/help/pos/ico_link_now.png) no-repeat 20px 4px;
+}
+
+#leftNavigation ul li a:link		{color:#333333; text-decoration:none;}
+#leftNavigation ul li a:visited		{color:#333333; text-decoration:none; }
+#leftNavigation ul li a:hover		{color:#333333; text-decoration:underline;}
+
+#leftNavigation ul ul li
+{
+	height:18px;
+	line-height:18px;
+	display:block;
+	font-size:10px;
+	text-indent:45px;
+	background:url(../../../img/help/pos/ico_link2.png) no-repeat 33px 4px;
+}
+#leftNavigation ul ul li a:link		{color:#3a5392; text-decoration:none;}
+#leftNavigation ul ul li a:visited	{color:#3a5392; text-decoration:none; }
+#leftNavigation ul ul li a:hover	{color:#3a5392; text-decoration:underline;}
+
+
+
+/* Right Contents
+---------------------------------------------------------- */
+#rightContents
+{
+	margin-top:35px;
+	float:right;
+	width:100%;
+	margin-left:-231px;
+}
+
+#rightContents>* {margin-left:231px;}
+#rightContentsContainer
+{
+	margin-left:261px;
+}
+
+.topSection
+{
+	margin-right:30px;
+}
+
+
+/* Level
+-------------------------------------------------------------- */
+#level
+{
+	text-indent:15px;
+	background:#e3e3e2;
+	font-size:10px;
+	height:33px;
+	line-height:33px;
+	margin-bottom:29px;
+}
+#level a:link		{color:#333; text-decoration:underline;}
+#level a:visited	{color:#333; text-decoration:underline;}
+#level a:hover		{color:#333; text-decoration:underline;}
+
+.history{float:left;}
+
+.pageLink
+{
+	float:right;
+	height:33px;
+	padding-top:30px;
+	line-height:33px;
+	margin-right:16px;
+	margin-bottom:30px;
+	text-align:right;
+}
+
+.pageLinkTop
+{
+	float:right;
+	height:33px;
+	line-height:33px;
+	margin-right:16px;
+	text-align:right;
+}
+
+.pageLinkTop img,.pageLink img
+{
+	vertical-align:middle;
+	margin-bottom:3px;
+}
+
+.pageLinkPrevBorder
+{
+	margin-right:3px;
+	padding-right:3px;
+	border-right:1px solid #e3e3e2;
+}
+
+.pageLinkPrevBorderTop
+{
+	margin-right:3px;
+	padding-right:3px;
+	border-right:1px solid #d4d4d4;
+}
+
+
+
+/* Contents
+-------------------------------------------------------------- */
+#rightContentsContainer h2#pageTitle
+{
+	text-indent:-2px;
+	font-size:30px;
+	margin-bottom:42px;
+}
+
+#rightContentsContainer h2#pageTitle + .topSection > p
+{
+	margin-bottom:24px;
+	margin-right:30px;
+	line-height:18px;
+}
+
+#rightContentsContainer h2#pageTitle + .topSection > p > img
+{
+}
+
+#rightContentsContainer h3
+{
+	margin-right:30px;
+	display:block;
+	height:27px;
+	line-height:27px;
+	font-size:12px;
+	text-indent:12px;
+	border-radius: 4px;        /* CSS3草案 */
+    -webkit-border-radius: 4px;    /* Safari,Google Chrome用 */
+    -moz-border-radius: 4px;   /* Firefox用 */
+	margin-bottom:11px;
+	background:#e3e3e2;
+}
+
+#rightContentsContainer h3+p
+{
+	margin-right:30px;
+	line-height:18px;
+	margin-left:12px;
+	margin-bottom:18px;
+}
+
+#rightContentsContainer h4
+{
+	line-height:18px;
+	margin-left:12px;
+	margin-bottom:9px;
+	padding-bottom:8px;
+	border-bottom:1px solid #e3e3e2;
+}
+#rightContentsContainer h4 a:link		{color:#333; text-decoration:none;}
+#rightContentsContainer h4 a:visited	{color:#333; text-decoration:none; }
+#rightContentsContainer h4 a:hover		{color:#333; text-decoration:underline;}
+
+
+#rightContentsContainer .subsection
+{
+	margin-bottom:24px;
+	margin-right:30px;
+}
+#rightContentsContainer .subsection p
+{
+	margin-left:24px;
+	line-height:18px;
+	margin-bottom:12px;
+}
+
+#rightContentsContainer .subsection img
+{
+	margin-left:24px;
+	margin-bottom:12px;
+}
+
+#rightContentsContainer p>img
+{
+	margin:0 !important;
+}
+
+h5
+{
+	font-size:12px;
+	font-weight:lighter;
+}
+
+
+/* 汎用パーツ
+------------------------------------------------------ */
+.nowrap				{white-space: nowrap;}
+.nowrap p			{white-space: nowrap;	margin-right:10px;}
+.centerAlign		{text-align:center;}
+span.point			{font-weight:bold;}
+.vmiddle			{vertical-align:middle;}
+.imgborder{border:1px solid #e3e3e2;}
+.w410{width:410px;}
+.mb10{margin-bottom:10px; display:block;}
+
+.pointLink
+{
+	border:1px solid #e3e3e2;
+	border-radius: 4px;        /* CSS3草案 */
+    -webkit-border-radius: 4px;    /* Safari,Google Chrome用 */
+    -moz-border-radius: 4px;   /* Firefox用 */
+	height:24px;
+	line-height:24px;
+	display:block;
+	text-indent:26px;
+	margin-top:4px;
+	background:url(../../../img/hmma/icon/pointer_hand.png) no-repeat 6px 3px;
+}
+
+a.pointLink:link		{color:#3a5392; text-decoration:none;}
+a.pointLink:visited		{color:#3a5392; text-decoration:none;}
+a.pointLink:hover		{color:#3a5392; text-decoration:underline;}
+
+.warning
+{
+	color:#cf1c1c;
+	padding-left:18px;
+	background:url(../../../img/hmma/icon/warning.png) no-repeat;
+}
+
+
+
+.warningText
+{
+	color:#cf1c1c;
+}
+
+
+
+
+

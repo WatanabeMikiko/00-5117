@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>特定機材時間変更</title>
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=8" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/selecttouislider/ui.slider.extras.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+	<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+ 	<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+
+  <script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+  <script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02821_left.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02821_right.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/selecttouislider/selectToUISlider.jQuery.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02821.class.EquipmentTimeRow.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/stuffSelect.css" type="text/css" />
+
+<span id="isalertMessageFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+
+		if (!window.confirm($("#alertMessage").val())) {
+			$('#alertMessageFlg').val("false");
+			return false;
+		}
+
+		setReservationTime();
+		linkSubmit('doUpdate02804')
+
+	}
+	//-->
+	</script>
+</span>
+
+</head>
+<body>
+
+<form id="hmma02821Form" onSubmit="return doubleSubmitChk();">
+
+	<div id="bwTitleContainer" class="clearfix">
+		<p class="bwH1">特定機材時間変更</p>
+	</div>
+	<div class="tableBack bgH3 clearfix">
+		<p class="bgRed arial f14 bold miniBox24 binline mr5" style="width:56px;"><span id="reservationStartTime-1" te:omittag="true"/> ~</p>
+		<p class="lh24 rightBorderH3 binline mr5 pr10"><span class="f14 bold "><span id="kyaName-1" te:omittag="true"/></span><span class="f10"> 様 </span>のご予約</p>
+		<p class="binline"><span class="f10">施術：</span><span id="haUserName" te:omittag="true"/></p>
+
+	</div>
+	<div class="tableBack">
+		<table width="100%">
+			<tr>
+				<td>
+					<table width="100%">
+						<tbody>
+							<tr>
+								<td colspan="1" style="width:500px;" rowspan="1">
+
+
+        					<div class="ml15 mr15 pb10  borderBottomShadowLight">
+        						<table class="centerAuto" style="width:479px;">
+        							<tbody>
+        								<tr>
+        									<td colspan="3" style="padding-top:13px;">
+        										<img src="../../../img/hmma/icon/clock.png" />ご予約時間
+        									</td>
+        								</tr>
+        								<tr>
+        									<td colspan="3" style="padding-bottom:13px;">
+        										<div class="tableBackBottom pl15 pr15 pt5 pb5"/>
+        									</td>
+        								</tr>
+        								<tr>
+        									<td class="centerAlign" style="padding-bottom:13px;">
+        											<input type="text" id="reservationStartTime" class="inputText hm02804InputTime arial" title="予約開始時間" readonly="readonly" />
+        									</td>
+        									<td rowspan="3" class="vTop" style="width:44px;">
+        										<p style="padding-top:5px; font-size:24px;">～</p>
+        									</td>
+        									<td class="centerAlign" style="padding-bottom:13px;">
+        											<input type="text" id="reservationEndTime" class="inputText hm02804InputTime arial" title="予約終了時間" readonly="readonly" />
+        									</td>
+        								</tr>
+        							</tbody>
+        						</table>
+        					</div>
+
+									<!-- ################ 左側：特定機材使用時間入力 ################-->
+									<div style="height:340px; overflow-y:scroll;">
+
+                			<table style="width: 100%;">
+                				<tr>
+                					<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+                					</td>
+                					<td class="vTop">
+                						<div>
+                							<!-- Timeline -->
+                							<table width="490" class="vTop">
+                								<thead>
+                								<tr>
+                									<td width="130" class="borderShadowRight vTop">
+                										<!-- Scroll Left Cell ただの余白-->
+                										<table width="100%">
+                											<tr>
+                												<td class="thSlider fontZero">&nbsp;
+                												</td>
+                											</tr>
+                										</table>
+                										<!-- 左の名前が入るところ-->
+                										<table width="100%">
+                											<tr>
+                												<td class="thTimeline fontZero">&nbsp;
+                												</td>
+                											</tr>
+                										</table>
+                									</td>
+                									<td class="reserveData">
+                										<!-- Scroll Bar -->
+                										<table width="100%">
+                											<tr>
+                												<td height="1" bgcolor="#ffffff"></td>
+                											</tr>
+                											<tr><!-- Scroll -->
+                												<td class="" style="height:16px;">
+                													<div id="scrollbarContainer_left">
+                														<div id="scrollbarWrap_left" class="scroll-bar-wrap">
+                															<div id="scrollbar_left"/>
+                														</div>
+                													</div>
+                												</td>
+                											</tr>
+                											<tr>
+                												<td height="1" bgcolor="#9e9e9d"></td>
+                											</tr>
+                										</table>
+                										<!-- 予約をいれるところ-->
+                										<div id="reserveContainer_left" class="reserveContainer" style="height:26px;">
+
+                											<!-- 15min = 26px , 30min = 52px , 60min = 104px -->
+                											<div id="reserveNote_left" class="reserveNote" style="left:0px; width:1144px; "><!-- この場合 7:00~18:00なので、合計11時間 x 104px = 1144px -->
+                												<table width="100%">
+                													<tr>
+                														<td class="borderLightTop borderShadowBottom borderShadowRight timeBar" style="position:relative; white-space: nowrap;">
+                        											<span id="nowTime_left" style="display:none">
+                        												<div id="nowTimeCursor_left"></div>
+                        												<div id="nowTimeBorder_left"></div>
+                        											</span>
+                															<!-- Timeline Images 7:00-18:00 -->
+                															<span id="timelyItems-4" te:omittag="true"><img id="timelyImg2" src="dummy" width="104" height="24"  /></span>
+                														</td>
+                													</tr>
+                												</table>
+                											</div>
+
+                										</div>
+                									</td>
+                								</tr>
+                								</thead>
+
+                								<tbody id="stuffRow">
+                									<!-- Here Stuff Rows Field -->
+                								</tbody>
+
+                							</table>
+                							<!-- Timeline End -->
+                						</div>
+                					</td>
+                				</tr>
+                			</table>
+
+						      </div>
+								</td>
+								<td colspan="1" style="width:1px; background:#babbb3;" class="fontZero" rowspan="1">
+									<img src="../../../img/hmma/other/space.gif" width="1"/>
+								</td>
+								<td colspan="1" class="vTop" rowspan="1">
+
+									<!-- ################ 右側：予約表 ################-->
+									<div style="height:460px; overflow-y:scroll; background:#f7f8f4;">
+
+            				<table width="100%" class="vTop">
+            					<tr>
+            						<td style="vertical-align:top;" width="105" class="borderShadowRight">
+            							<!-- Scroll Left Cell ただの余白-->
+            							<table width="100%">
+            								<tr>
+            									<td class="thSlider fontZero">&nbsp;
+            									</td>
+            								</tr>
+            							</table>
+            							<!-- 左の名前が入るところ-->
+            							<table width="100%">
+            								<tr>
+            									<td class="thTimeline fontZero">&nbsp;
+            									</td>
+            								</tr>
+            								<span id="specificEquipmentDtoItems-1" te:omittag="true">
+            									<tr id="tantouReservationTantouColumn" class="reserveCell normalReserve" style="height:198px;">
+            										<th id="tantouReservationTantouNameCell" title="dummy" >
+            											<p id="stuff01" class="icoEquipment" style="padding:1px;"><span id="seEquipmentNameShort" te:omittag="true"/></p>
+            										</th>
+            									</tr>
+            									<tr>
+            										<td height="1" bgcolor="#9e9e9d">
+
+            										</td>
+            									</tr>
+            								</span>
+            							</table>
+            						</td>
+            						<td class="reserveData">
+            							<!-- Scroll Bar -->
+            							<table width="100%">
+            								<tr>
+            									<td height="1" bgcolor="#ffffff">
+
+            									</td>
+            								</tr>
+            								<tr><!-- Scroll -->
+            									<td class="" style="height:36px;">
+            										<div id="scrollbarContainer">
+            											<div id="scrollbarWrap" class="scroll-bar-wrap">
+            												<div id="scrollbar"/>
+            											</div>
+            										</div>
+            									</td>
+            								</tr>
+            								<tr>
+            									<td height="1" bgcolor="#9e9e9d">
+
+            									</td>
+            								</tr>
+            							</table>
+            							<!-- 予約をいれるところ-->
+            							<div id="reserveContainer" class="reserveContainer" style="dummy">
+            								<!--下にいったときの時間 -->
+            								<div id="timeBarMod" class="timeBarNone">
+            									<table id="timeBarModTable" width="10000" style="left:0px;">
+            										<tr>
+            											<td class="borderLightTop borderShadowBottom borderShadowRight timeBar" style="white-space: nowrap;">
+            												<span id="timelyItems-1" te:omittag="true"><img id="timelyImg1"  src="dummy" width="104" height="24"  /></span>
+            											</td>
+            										</tr>
+            									</table>
+            								</div>
+            								<!--ここまで下にいったときの時間 -->
+            								<div id="reserveNote" class="reserveNote" style="left:0px;"><!-- ここを調整することで中枠だけが移動する -->
+            									<table width="100%" style="">
+            										<tr>
+            											<td class="borderLightTop borderShadowBottom borderShadowRight timeBar" style="position:relative; white-space: nowrap;">
+            												<span id="nowTime" style="display:none">
+            													<div id="nowTimeCursor"></div>
+            													<div id="nowTimeBorder"></div>
+            												</span>
+            												<span id="timelyItems-2" te:omittag="true"><img id="timelyImg2" src="dummy" width="104" height="24"  /></span>
+            											</td>
+            										</tr>
+            										<span id="specificEquipmentDtoItems" te:omittag="true">
+            											<tr id="tantouReservationReservationColumn" class="normalReserve">
+            												<td class="reserveCell borderShadowRight">
+            													<div class="reserveCellContainer">
+            														<span id="reservationSpecificEquipmentDtoItems" te:omittag="true">
+            															<a id="reservation" class="reserveBox normal" style="dummy" onclick="dummy">
+            																<div id="wrapper" class="wrapper" style="dummy">
+            																	<div id="wrapabsolute" class="wrapabsolute" style="dummy">
+            																		<!--<span id="isGaibuFlg" te:omittag="true"><div id="gaibuImg"></div></span>-->
+            																		<span id="isLiveMembers" te:omittag="true"><div id="liveMembersImg"></div></span>
+            																		<span id="isRseNominateFlg-2" te:omittag="true"><div id="nominateImg"></div></span>
+            																	</div>
+            																</div>
+            																<div>
+            																	<h4><span id="equipmentKyaName" te:omittag="true"/></h4>
+            																	<!--<h5><span id="abbreviateName" te:omittag="true"/></h5>-->
+            																</div>
+            															</a>
+            														</span>
+            													</div>
+
+            													<!-- WEB予約以外枠(POS、予約管理で登録した予約) -->
+            													<span id="timelyItems-2" te:omittag="true">
+            														<div id="timelyJustSelect" class="timelyDiv" style="height:198px;" onclick="dummy"/>
+            														<div id="timelyHalfSelect" class="timelyDiv" style="height:198px;" onclick="dummy"/>
+            													</span>
+            												</td>
+            											</tr>
+            											<tr>
+            												<td height="1" bgcolor="#9e9e9d">
+
+            												</td>
+            											</tr>
+            										</span>
+            									</table>
+            								</div>
+            							</div>
+            						</td>
+            					</tr>
+            				</table>
+
+			           	</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBackTop pt10">
+		<!-- 予約編集-ボタン部分 -->
+		<table id="reservationButtonArea" width="100%" align="center">
+			<tbody>
+				<tr>
+					<td colspan="1" width="200" rowspan="1">
+					</td>
+					<td colspan="1" align="center" rowspan="1">
+						<table>
+							<tbody>
+								<tr>
+									<td colspan="1" width="160" rowspan="1">
+										<a class="btn btn_large1 bold" shape="rect" onclick="setReservationTime();linkSubmit('doUpdate02804')">保存</a>
+										<input type="submit" id="doUpdate02804" style="display:none;"/>
+									</td>
+									<td colspan="1" width="160" rowspan="1">
+										<a class="btn btn_large1" shape="rect" onclick="linkSubmit('doBack')">戻る</a>
+										<input type="submit" id="doBack" style="display:none;"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+					<td colspan="1" width="200" rowspan="1">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+<input type="hidden" id="alertMessage" />
+<input type="hidden" id="alertMessageFlg" />
+
+	<input type="hidden" id="officeCd-33"/>
+	<input type="hidden" id="termId-33"/>
+	<input type="hidden" id="reservationCd-33"/>
+
+	<input type="hidden" id="kaiinNo-33"/>
+	<input type="hidden" id="kyaName-33"/>
+	<input type="hidden" id="kyaSexDisp-33"/>
+	<input type="hidden" id="kyaTel-33"/>
+	<input type="hidden" id="kyaSex-33"/>
+	<input type="hidden" id="haUserSex-33"/>
+	<input type="hidden" id="nominateFlg-33"/>
+
+	<input type="hidden" id="selectedSalesCourseTicketsDtoSave"/>
+	<input type="hidden" id="selectedSalesCourseTicketsDetailsDtoItemsSave"/>
+
+	<input type="hidden" id="goodsIdItemsSave"/>
+	<input type="hidden" id="goodsIdItemsCnt-33"/>
+	<input type="hidden" id="groupIdItemsSave"/>
+	<input type="hidden" id="goodsNameItemsSave"/>
+	<input type="hidden" id="completedFlag-33"/>
+	<input type="hidden" id="reservationDate-33"/>
+	<input type="hidden" id="reservationStartTime-33"/>
+	<input type="hidden" id="reservationEndTime-33"/>
+	<input type="hidden" id="tantouIdItemsSave"/>
+
+	<input type="hidden" id="ticketOwnerName-33"/>
+
+	<input type="hidden" id="schTicketsNoRemarks-33"/>
+
+
+	<input type="hidden" id="rsvOfficeCd-33"/>
+	<input type="hidden" id="rsvTermId-33"/>
+	<input type="hidden" id="rsvReservationCd-33"/>
+
+	<input type="hidden" id="reservationFrameKbn-100"/>
+
+<input type="hidden" id="reservationNominateFlg"/>
+
+	<!-- 右側予約表 -->
+	<input type="hidden" id="scrollWindowTop"/>
+	<input type="hidden" id="scrollReserveNoteValue"/>
+	<input type="hidden" id="scrollResetFlg"/>
+	<input type="hidden" id="startTime"/>
+	<input type="hidden" id="endTime"/>
+	<input type="hidden" id="specificEquipmentDtoItemsSave"/>
+
+
+<!-- 予約商品 特定機材-->
+<span id="goodsTantouReservationDetailsDtoItems">
+	<input type="hidden" id="goodsName"/>
+	<span id="reservationSpecificEquipmentDtoItems">
+    <input type="hidden" id="goodsName"/>
+    <input type="hidden" id="rseEquipmentName"/>
+    <input type="hidden" id="rseStartTime"/>
+    <input type="hidden" id="rseEndTime"/>
+    <input type="hidden" id="rseDeleteFlag"/>
+	</span>
+</span>
+
+<!-- 予約コースチケット 特定機材-->
+<span id="selectedSalesCourseTicketsDetailsDtoItems">
+	<input type="hidden" id="goodsName"/>
+	<span id="reservationSpecificEquipmentDtoItems">
+		<input type="hidden" id="goodsName"/>
+		<input type="hidden" id="salesRoundNo"/>
+		<input type="hidden" id="ctdName"/>
+		<input type="hidden" id="rseEquipmentName"/>
+		<input type="hidden" id="rseStartTime"/>
+		<input type="hidden" id="rseEndTime"/>
+		<input type="hidden" id="rseDeleteFlag"/>
+	</span>
+</span>
+
+<input type="hidden" id="timelytemsCnt"/>
+<span id="timelyItems-3">
+	<input type="hidden" id="timely"/>
+</span>
+
+<input type="hidden" id="scrollWindowTop_left"/>
+<input type="hidden" id="scrollReserveNoteValue_left"/>
+<input type="hidden" id="scrollResetFlg_left"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+<script>
+<!--
+	initView();
+//-->
+</script>
+
+
+
+	</form>
+</body>
+
+</html>

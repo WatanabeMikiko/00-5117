@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > クレジットカードリーダー設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090D7.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090D7Form" onSubmit="return doubleSubmitChk()">
+
+
+<div id="subMenu">
+        <div id="subMenuCenter" class="pl15">
+            <table><tr>
+                <td class="off">
+                    <a onclick="linkSubmit('doHmma09097');" shape="rect">電子ﾏﾈｰ・ｸﾚｼﾞｯﾄｶｰﾄﾞ種類</a>
+                    <input type="submit" id="doHmma09097" style="display:none;"/>
+                </td>
+                <td class="off">
+                    <a onclick="linkSubmit('doHmma090D1');" shape="rect">クレジットカード決済</a>
+                    <input type="submit" id="doHmma090D1" style="display:none;"/>
+                </td>
+                <td class="stay">
+                    <a onclick="linkSubmit('doHmma090D7');" shape="rect">ｸﾚｼﾞｯﾄｶｰﾄﾞﾘｰﾀﾞｰ設定</a>
+                </td>
+            </tr></table>
+        </div>
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：<span id="syozokuTenpoGroupName" te:ommitag="true"/></span>
+</h2>
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+	<p>ご使用になるクレジットカードリーダーの端末を選択してください。</p>
+</div>
+
+<table width="100%">
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/shop.png" />店舗一覧</h3>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+
+	<tr>
+		<td>
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist">
+					<thead>
+						<tr class="maillist_title">
+							<td>
+								店舗名
+							</td>
+							<td>
+								クレジットカードリーダー端末
+							</td>
+						</tr>
+					</thead>
+					<tbody id="creditCardReaderTypeDtoItems">
+						<tr id="creditCardReaderRow" class="dummy">
+							<td><span id="ofName" te:ommitag="true"/></td>
+							<td>
+								<span id="creditCardReaderTypeCd" te:col="3">
+									<input type="radio" name="creditCardReaderTypeCd"/>itemName
+								</span>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="centerAuto btn btn_5c"  onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+	<input type="hidden" id="cardBrandInfoItemsSave" />
+	<input type="hidden" id="cardBrandDtoItemsSave" />
+
+</form>
+</body></html>

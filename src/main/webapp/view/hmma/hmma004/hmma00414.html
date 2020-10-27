@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>クーポンテンプレート詳細</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm005/hm005.css"/>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00414Form">
+
+<!-- mainContainer -->
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+    	<span id="isdoHmma00500999AuthFlg-3">
+				<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+				<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+    	</span>
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	<span id="isdoHmma00500999AuthFlg-4">
+				<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+				<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+
+
+	<h2 class="mb5"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート内容</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="pl15 pr15 pb10 pt10">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th>テンプレート名</th>
+				<td width="85%" class="tsel">
+					<span id="ctName" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>クーポン内容</th>
+				<td width="85%" class="bodyText" style="background:#ffffff;">
+					<!-- iframeに変更 2011/03/02 shimajiri -->
+					<iframe src="./hmma00414If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+					<!--<span name="ctText" id="ctText" te:escape="false" te:omittag="true"/>-->
+				</td>
+			</tr>
+				<!--
+			<tr>
+				<th>携帯プレビュー</th>
+				<td width="85%" class="bodyText" style="background:#ffffff;">
+						<div class="mobilePreview">
+							<div class="mobilePreviewMonitor">
+								<span name="ctText-2" id="ctText-2" te:escape="false" te:omittag="true"/>
+							</div>
+						</div>
+						<p>※各キャリア、機種によって見え方が異なる場合があります。</p>
+				</td>
+			</tr>
+			-->
+		</table>
+	</div>
+
+	<div class="tableBackBottom centerAlign pb10">
+		<a onclick="linkSubmit('doHmma00415');" style="cursor:pointer;" class="btn btn_6c centerAuto" >編集する</a>
+		<input type="submit" id="doHmma00415" value="editbtnLabel" class="btn" style="display:none;" />
+	</div>
+
+	<div class="tableBack pl15 pt10 pb10">
+	<a onclick="linkSubmit('doFinishHmma00412');" style="cursor:pointer;" class="backSamePage">戻る</a>
+	</div>
+
+
+<input type="hidden" id="ctNo-30"/>
+<input type="hidden" id="ctDtoForUpdItemsSave-30"/>
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+</html>

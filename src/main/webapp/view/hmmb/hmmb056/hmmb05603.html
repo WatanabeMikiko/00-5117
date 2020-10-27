@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>掲示板 - 投稿内容編集</title>
+</head>
+<body>
+<form id="hmmb05603Form">
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="bbsCategoryCd"/>
+<input type="hidden" id="bbsThreadCd"/>
+<input type="hidden" id="bbsWriteDataCd"/>
+<input type="hidden" id="haUserId"/>
+
+<h3>掲示板 - 投稿内容編集</h3>
+
+<span id="haUserName"></span><br/>
+<span id="bbsThreadNameInputMessage"></span>
+本文<textarea id="bbsWriteText"></textarea><br/>
+<span id="bbsWriteTextMessage"></span>
+画像更新(新規投稿)：<br/>
+<input type="checkbox" id="updBbsImg"/>する<br/>
+<span id="isdelImgFlg"><input type="checkbox" id="delBbsImg"/>画像削除<br/></span>
+<input type="submit" id="doUpdate" value="更新"/>
+<input type="submit" id="doDelete" value="削除"/><br/>
+
+<br/><a href="dummy" id="goHmmb05602">戻る</a>
+
+</form>
+</body>
+</html>

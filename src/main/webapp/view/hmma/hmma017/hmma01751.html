@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>担当者登録ウインドウ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma0175.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01751Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+});
+//-->
+</script>
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2 class="mb10"><div class="h2border">&nbsp;</div>
+		<span id="isNotUpDateFlg-2">
+			<a onclick="linkSubmit('jumpHmma01702');" class="back">&nbsp;</a>
+		</span>
+		<span id="isUpDateFlg-3">
+			<a onclick="linkSubmit('jumpHmma01706');" class="back">&nbsp;</a>
+		</span>
+		<img src="../../../img/hmma/icon/company.png" />担当者登録
+	</h2>
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+			<div class="tableBackBottom pl15 pb10 pr15">
+				<table width="100%" class="normalTable mb10">
+					<span id="isUpDateFlg-0">
+					<tr>
+						<th style="width:120px;">
+							登録日付
+						</th>
+						<td colspan="3" style="width:120px;">
+							<span id="kyaTanRegDate" te:omittag="true"/>
+						</td>
+					</tr>
+					</span>
+					<tr>
+						<th style="width:120px;">
+							社名
+						</th>
+						<td colspan="3" style="width:120px;">
+							<span id="kyaName" te:omittag="true"></span>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							名前<span class="hissu">(※)</span>
+						</th>
+						<td colspan="3" style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanName" title="名前" size="100" style="ime-mode: active; width:249px;" onblur="chkKyaTanName01751()" onkeypress="enterCancel(event||window.event);" /><br/>
+							<span id="kyaTanNameMessage" class="valimes"></span>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							年齢
+						</th>
+						<td style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanAge" title="年齢" size="30" style="ime-mode: disabled; width:120px;"  maxlength="3" onkeypress="enterCancel(event||window.event);"/> 歳
+							<span id="kyaTanAgeMessage" class="valimes"/>
+						</td>
+						<th style="width:120px;">
+							性別
+						</th>
+						<td style="width:auto;">
+							<select id="kyaTanSex">
+								<option value="0"></option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							電話番号
+						</th>
+						<td style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanTel1" title="電話番号1" size="30" style="ime-mode: disabled; width:249px;"  onkeypress="enterCancel(event||window.event);" />
+							<br/>
+							<span id="kyaTanTel1Message" class="valimes"></span>
+						</td>
+						<th style="width:120px;">
+							携帯番号
+						</th>
+						<td style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanMTel1" title="携帯番号1" size="30" style="ime-mode: disabled; width:249px;"  onkeypress="enterCancel(event||window.event);" />
+							<br/>
+							<span id="kyaTanMTel1Message" class="valimes"></span>
+						</td>
+					</tr>
+					<span id="isdoHmma017MailAddAuthFlg-1">
+					<tr>
+						<th style="width:120px;">
+							メールアドレス
+						</th>
+						<td colspan="3" style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanMail" title="メールアドレス" size="100" style="ime-mode: inactive; width:249px;" onkeypress="enterCancel(event||window.event);"/><br/>
+							<span id="kyaTanMailMessage" class="valimes"></span>
+						</td>
+					</tr>
+					</span>
+					<tr>
+						<th style="width:120px;">
+							部署
+						</th>
+						<td style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanBsyo" title="部署" size="30" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+							<span id="kyaTanBsyoMessage" class="valimes"></span>
+						</td>
+						<th style="width:120px;">
+							部課
+						</th>
+						<td style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanBuka" title="部課" size="30" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+							<span id="kyaTanBukaMessage" class="valimes"></span>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							役職
+						</th>
+						<td colspan="3" style="width:auto;">
+							<input type="text" class="inputText" id="kyaTanYaku" title="役職" size="30" style="ime-mode: active; width:249px;" onkeypress="enterCancel(event||window.event);" /><br/>
+							<span id="kyaTanYakuMessage" class="valimes"></span>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							備考
+						</th>
+						<td colspan="3" style="width:auto;">
+							<textarea id="kyaTanBikou" class="inputText line15" title="備考" rows="15" cols="100" style="ime-mode: active; width:500px;"></textarea><br/>
+							<span id="kyaTanBikouMessage" class="valimes"></span>
+						</td>
+					</tr>
+				</table>
+
+				<div class="centerAuto clearfix">
+					<a id="doInsertLink" onclick="linkSubmit('doInsert');" disabled="dummy" class="centerAuto btn btn_4c mb10">登録</a>
+					<input type="submit" id="doInsert" disabled="dummy" value="insbtnLabel" style="display:none;" class="btn" onclick="return subInsertConfirm();"/>
+					<!--<span id="isUpDateFlg-1">
+						<a onclick="linkSubmit('doFarst');" class="btn btn_6c fleftCenter mr2">編集前に戻す</a>
+						<input type="submit" id="doFarst" value="編集前に戻す" style="display:none;" class="btn"/>
+					</span>-->
+					<a onclick="linkSubmit('doDelete');" class="btn btn_4c centerAuto "><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					<input type="submit" id="doDelete" value="delbtnLabel" class="btn" style="display:none;" onclick="return subDeleteConfirm();"/>
+				</div>
+			</div>
+
+			<div class="tableBack pt10 pl15 pr15 pb10">
+				<span id="isNotUpDateFlg">
+					<a onclick="linkSubmit('jumpHmma01702');"  class="backSamePage">戻る</a>
+					<input type="submit" id="jumpHmma01702" value="戻る" style="display:none;" src="../../../img/hmma/btn_back.gif"/>
+				</span>
+				<span id="isUpDateFlg-2">
+					<a onclick="linkSubmit('jumpHmma01706');" class="backSamePage">戻る</a>
+					<input type="submit" id="jumpHmma01706" value="企業編集画面" style="display:none;" src="../../../img/hmma/btn_back.gif"/>
+				</span>
+			</div>
+
+<!-- mainContainer -->
+
+	<script language="Javascript">
+	<!--
+	{
+	chkKyaTanName01751();
+	}
+	 -->
+	</script>
+
+	<input type="hidden" id="companyCd-30" />
+	<input type="hidden" id="kokyakuCd-30" />
+	<input type="hidden" id="salesImportAuth" />
+	<input type="hidden" id="windowRetPageSave" />
+
+</form>
+</body>
+</html>

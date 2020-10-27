@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>署名選択</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma005/hmma00521.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body>
+<form id="hmma00521Form" >
+
+<!-- mainContainer -->
+<div id="mainContainer">
+<div id="mg">
+
+<div class="c_title">署名名称をクリックしてください。</div>
+<!--<input type="button" id="cancel-1" onclick="cancelSelSignature();" value="閉じる" class="btn"/>-->
+<input type="button" id="doAddSig-1" value="新規追加" class="btn"/>
+
+<div class="mailList">
+<table width="680">
+	<thead class="theader">
+		<th class="thT" width="30%">署名名称</th>
+		<th class="thT" width="60%">署名内容</th>
+		<th class="thT" width="10%">&nbsp;</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="signatureItems">
+		<!-- 
+		<tr id="signaturerow" class="dummy">
+			<td width="30%">
+				<span id="mmsName" te:omittag="true"/><br/>
+				<input type="button" id="doDecide" value="selectbtnLabel" class="btn"/>
+				<input type="hidden" id="signatureIndex-x"/>
+			</td>
+			<td width="50%">
+	  		<textarea id="mmsText" title="署名内容" rows="15" cols="80" readonly="true" style="font-family:'ＭＳ Ｐゴシック',sans-serif;"/>
+	  	</td>
+		</tr>
+		-->	
+    	<tr id="expkorow" class="dummy">
+      	<td align="center" width="30%">
+    			<a href="#" id="mmsNameLink" onclick="dummy"><span id="mmsName" te:omittag="true"/></a>
+      	</td>
+    		<td width="60%">
+    			<span id="mmsTextView" te:escape="false" te:omittag="true"/>
+    		</td>
+    		<td align="center" width="10%">
+    			<input type="submit" id="doEditSig" value="編集" class="btn"/>
+    			<br/>	
+    			<br/>	
+    			<input type="submit" id="doDelete" value="削除" class="btn" onclick="return deleteConfirm();"/>
+    		</td>
+    	</tr>
+		
+	</tbody>
+</table>
+</div><!-- /mailList -->
+
+<hr/>
+<input type="button" id="doAddSig-2" value="新規追加" class="btn"/>
+
+<input type="hidden" id="smgSendKbn-30"/>
+<input type="hidden" id="mgNoPd-30"/>
+<input type="hidden" id="mgtNoPd-30"/>
+<input type="hidden" id="smgTitle-30"/>
+<input type="hidden" id="smgSendDate-30"/>
+<input type="hidden" id="smgSendTime-30"/>
+<input type="hidden" id="smgText-30"/>
+<input type="hidden" id="smgFooter-30"/>
+<input type="hidden" id="schSmgTitle-30"/>
+<input type="hidden" id="schSmgSendStatus-30"/>
+<input type="hidden" id="schSmgSendDatetimeFrom-30"/>
+<input type="hidden" id="schSmgSendDatetimeTo-30"/>
+<input type="hidden" id="mgNoPd00500-30"/>
+<input type="hidden" id="pageNum00500-30"/>
+<input type="hidden" id="sortType00500-30"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+<input type="hidden" id="mgTargetKbn-30"/>
+<input type="hidden" id="mgTargetTadd-30"/>
+<input type="hidden" id="mgFromMadd-30"/>
+<input type="hidden" id="mgFromName-30"/>
+<input type="hidden" id="mgTargetKokbn-30"/>
+<input type="hidden" id="mgTargetSex-30"/>
+<input type="hidden" id="mgTargetArea-30"/>
+<input type="hidden" id="mgTargetJob-30"/>
+<input type="hidden" id="mgTargetGene-30"/>
+<input type="hidden" id="mgExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="mgIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="kyaKanriGrpCd-30"/>
+<input type="hidden" id="smgTxtFormat-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="smgTextText-30"/>
+<input type="hidden" id="smgTextHtml-30"/>
+<input type="hidden" id="smgFooterText-30"/>
+<input type="hidden" id="smgFooterHtml-30"/>
+<input type="hidden" id="smgTempDir-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="smgQuitLink-30"/>
+<input type="hidden" id="mgTextMethod-30"/>
+
+
+</div>
+</div>
+<!-- /mainContainer -->
+
+</form>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>新着メール表示ガジェット設定</title>
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body>
+<form id="hmma05002Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="closeFlg"/>
+<script language="javascript" type="text/javascript">
+	if( document.getElementById("closeFlg").value == 'true' ) {
+		document.getElementById("closeFlg").value = false;
+		self.window.close();
+	}
+</script>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<table width="100%">
+	<tbody id="mpaItems">
+		<tr>
+			<td>
+				<br/>
+				<span id="mpaName" te:omittag='true'/>【<span id="mpaMailAddress" te:omittag='true'/>】<br/><br/>
+				<table>
+					<tbody id="mpfRowItems">
+					<tr id="mpfColItems">
+						<td>
+							<input type="checkbox" id="selectFlg" onkeypress="enterCancel(event||window.event);"/><label for="selectFlg"><span id="mpfName" te:omittag='true'/></label>&nbsp;&nbsp;&nbsp;&nbsp;<br/>
+							表示順序：<input type="text" class="ipt" id="pdgDispOrder" title="表示順序" size="5" onkeypress="enterCancel(event||window.event);"/>&nbsp;&nbsp;&nbsp;&nbsp;<br/><br/>
+							<span id="pdgDispOrderMessage" class="valimes"/>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<input type="button" id="doSettings" value="設定" class="btn"/>&nbsp;<input type="button" id="cancel" value="キャンセル" onclick="self.window.close();" class="btn"/><br/><br/>
+
+<!-- save data 05002 -->
+<input type="hidden" id="mpaItemsSave"/>
+
+</form>
+</body>
+
+</html>

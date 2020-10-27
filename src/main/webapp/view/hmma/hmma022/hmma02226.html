@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－商品グループ別購買層分析</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02226.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+<style>
+#ggcaContainer {height: auto !important; min-height: 538px;}
+.sBase		{height:auto !important; min-height: 538px !important;}
+.sData		{height:auto !important;}
+.maillist tr th{height:25px;}
+</style>
+</head>
+<body>
+<form id="hmma02226Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02203');">レコメンド分析<br />（客層別注文傾向）</a>
+					<input type="submit" id="doHmma02203" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+					<a onclick="linkSubmit('doHmma02226');">商品グループ別購買層分析</a>
+					<input type="submit" id="doHmma02226" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="営業分析トップ" />営業分析トップ</a>
+		<input type="submit" id="doHmma02200" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<input type="hidden" id="schTenpoGroup"/>
+		<!-- 店舗グループ -->
+	<div class="tableBackBottom pt5 pl15 pr15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="button" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+				<td class="tright">
+					<table align="right">
+						<tr>
+							<th>
+								<p><img src="../../../img/hmma/icon/clock.png" />分析期間</p>
+							</th>
+							<td>
+								<input type="text" class="inputText inputTextTime" id="analyzeSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								～
+								<input type="text" class="inputText inputTextTime" id="analyzeEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								<p><span id="analyzeStaMessage" class="valimes"/></p>
+								<p><span id="analyzeEndMessage" class="valimes"/></p>
+							</td>
+							<td>
+								<a onclick="linkSubmit('doCreate');"><img src="../../../img/hmma/buttons/btn_bunseki.png" class="ml5" alt="分析する"/></a>
+								<input type="submit" id="doCreate" style="display:none;"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">分析結果&nbsp;&nbsp;<span id="analyzeStaPara-1" te:omittag="true"/>～<span id="analyzeEndPara-1" te:omittag="true"/></div>
+		<span id="isallGraphButtonDisp" te:omittag="true">
+			<div class="fright f12 light mr2"><img src="../../../img/hmma/icon/graph.gif" /><a onclick="linkSubmit('doGraphAll');">グラフで表示</a></div>
+			<input type="submit" id="doGraphAll" style="display:none;"/>
+		</span>
+	</h3>
+
+	<div class="tableBack clear" id="ggcaContainer" style="width:0px;height:0px;overflow:hidden;">
+		<table class="maillist" id="ggcaTable">
+			<tr class="maillist_title">
+				<td rowspan="3" class="nowrap sort01" id="kyaku" onclick="linkSubmit('doGgcaDispOrderSort');">
+					<div class="maillist_title_cell">
+						<a>
+							<nobr>年齢</nobr>
+						</a>
+						<input type="submit" id="doGgcaDispOrderSort" style="display:none"/>
+					</div>
+				</td>
+				<span id="isdoHmma02229999AuthFlg-1" te:omittag="true">
+				<td rowspan="3" style="padding-left:5px; padding-right:5px;">
+					<nobr>メルマガ</nobr>
+				</td>
+				</span>
+				<td rowspan="3" style="padding-left:5px; padding-right:5px;">
+					<img src="../../../img/hmma/other/txt_graph.png" />
+				</td>
+				<span id="ggItems" te:omittag="true">
+					<td colspan="2" id="ggpricerow">
+						<div class="nowrap">
+							<table>
+								<tr>
+									<td style="border:0; background:none; padding:0; margin:0;">
+										<p><span id="goodsGroupName" te:omittag="true"/></p>
+									</td>
+									<td style="border:0; background:none; padding:0; margin:0;">
+									</td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</span>
+				<td colspan="2">
+					<div class="nowrap">
+						<table>
+							<tr>
+								<td style="border:0; background:none; padding:0; margin:0;">
+									<p>売上合計</p>
+								</td>
+								<td style="border:0; background:none; padding:0; margin:0;">
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="maillist_title">
+				<span id="ggItems-2" te:omittag="true">
+					<td class="area_sort_quantity sort01 sort01" id="ggamountrow" onclick="dummy">
+						<a title="並べ替え">数量</a>
+						<input type="submit" id="doGgcaGoodsGroupAmountTotalSort" style="display:none"/>
+					</td>
+					<td class="area_sort_price sort01" id="ggrow" onclick="dummy">
+						<a title="並べ替え">金額</a>
+						<input type="submit" id="doGgcaGoodsGroupTotalSort" style="display:none"/>
+					</td>
+				</span>
+
+				<span te:omittag="true">
+					<td class="area_sort_quantity sort01 sort01" id="suryo" onclick="linkSubmit('doGgcaAmountTotalSort');">
+						<a title="並べ替え">数量</a>
+						<input type="submit" id="doGgcaAmountTotalSort" style="display:none"/>
+					</td>
+					<td class="area_sort_price sort01 sort01" id="kingaku" onclick="linkSubmit('doGgcaTotalSort');">
+						<a title="並べ替え">金額</a>
+						<input type="submit" id="doGgcaTotalSort" style="display:none"/>
+					</td>
+				</span>
+			</tr>
+
+			<tr class="maillist_title">
+				<span id="ggItems-1" te:omittag="true">
+					<td colspan="2">
+						<span id="isgoodsGroupGraphButtonDisp" te:omittag="true">
+							<a href="#" id="goodsGroupLink" onclick="dummy"><img src="../../../img/hmma/buttons/btn_zoom.png" id="gdsImg" alt="dummy" title="dummy" class="fleft mr2" /></a>
+							<input type="submit" id="doHmma02227" style="display:none;"/>
+							<a id="ggGraph" onclick="dummy"><img src="../../../img/hmma/icon/btn_graph.png" /></a>
+							<input type="submit" id="doGraphGoodsGroup" style="display:none"/>
+						</span>
+					</td>
+				</span>
+				<td colspan="2">
+					<span id="isgoodsGroupTotalGraphButtonDisp" te:omittag="true">
+						<a onclick="linkSubmit('doGraphGoodsGroupTotal');"><img src="../../../img/hmma/icon/btn_graph.png" /></a>
+						<input type="submit" id="doGraphGoodsGroupTotal" style="display:none;"/>
+					</span>
+				</td>
+			</tr>
+
+			<span id="ggcaItems" te:omittag="true">
+				<tr id="ggcaItemsRow" class="dummy">
+					<th class="nowrap" width="10">
+						<p><span id="ggcaConsumerKbnName" te:omittag="true"/></p>
+					</th>
+					<span id="isdoHmma02229999AuthFlg-2" te:omittag="true">
+					<th class="nowrap" width="10">
+						<span id="isconsumerKbnButtonDisp" te:omittag="true">
+							<a id="consumerKbnButton" style="color:#085ad5; text-decoration:underline;" onclick="dummy">
+								<img src="../../../img/hmma/icon/sendmailmagazine.png" />
+							</a>
+							<input type="submit" id="doHmma02229" style="display:none"/>
+						</span>
+					</th>
+					</span>
+					<th class="nowrap" width="10">
+						<span id="isconsumerGraphButtonDisp" te:omittag="true">
+							<a id="ggcaGraph" style="color:#085ad5; text-decoration:underline;" onclick="dummy">
+								<img src="../../../img/hmma/icon/btn_graph.png" />
+							</a>
+							<input type="submit" id="doGraphConsumer" style="display:none;"/>
+						</span>
+					</th>
+					<span id="ggcaGoodsGroupTotalItems" te:omittag="true">
+						<td class="dummy">
+							<P><span id="ggcaGoodsGroupAmountTotal" te:omittag="true"/><span class="mTani">個</span></P>
+						</td>
+						<td id="ggcaGoodsGroupTotalItemsRow" class="dummy">
+							<p><span id="ggcaGoodsGroupTotal" te:omittag="true"/><span class="mTani">円</span></p>
+						</td>
+					</span>
+
+					<td class="cellTotal">
+						<P><span id="ggcaAmountTotal" te:omittag="true"/><span class="mTani">個</span></P>
+					</td>
+					<td class="cellTotal">
+						<p><span id="ggcaTotal" te:omittag="true"/><span class="mTani">円</span></p>
+					</td>
+				</tr>
+			</span>
+
+			<tr class="cellRight cellTotal">
+				<th>
+					<p>売上合計</p>
+				</th>
+				<span id="isdoHmma02229999AuthFlg-3" te:omittag="true">
+				<th>
+				</th>
+				</span>
+				<th>
+					<span id="isconsumerTotalGraphButtonDisp" te:omittag="true">
+						<a style="color:#085ad5; text-decoration:underline;" onclick="linkSubmit('doGraphConsumerTotal');"><img src="../../../img/hmma/icon/btn_graph.png" /></a>
+						<input type="submit" id="doGraphConsumerTotal" style="display:none"/>
+					</span>
+				</th>
+				<span id="totalGgcaGoodsGroupTotalItems" te:omittag="true">
+					<td id="ttgggtRow-1" class="dummy"><p><span id="ggcaGoodsGroupAmountTotal" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<td id="ttgggtRow" class="dummy"><p><span id="ggcaGoodsGroupTotal" te:omittag="true"/><span class="mTani">円</span></p></td>
+				</span>
+				<td><p><span id="totalGgcaAmountTotal" te:omittag="true"/><span class="mTani">個</span></p></td>
+				<td><p><span id="totalGgcaTotal" te:omittag="true"/><span class="mTani">円</span></p></td>
+			</tr>
+		</table>
+
+	</div>
+
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<p>※「メルマガ」表示内容は、該当する顧客情報に「年代」「性別」「メールアドレス」が予め入力されていた場合に該当者を表示します。</p>
+	<p>※「数量」「金額」枠をクリックし昇順・降順の操作を行った後に、顧客年齢層順に表示を戻したい場合は、「年齢」枠をクリックして下さい。</p>
+	<p>※本分析表のデフォルト表示は、顧客年齢層昇順です。</p>
+</div>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+	<input type="submit" id="doHmma02200"  style="display:none"/>
+</div>
+
+<input type="hidden" id="graphViewFlg"/>
+<input type="hidden" id="doHmma02229999AuthFlg"/>
+<input type="hidden" id="totalGgcaTotal-30"/>
+<input type="hidden" id="totalGgcaAmountTotal-30"/>
+<input type="hidden" id="ggItemsSave"/>
+<input type="hidden" id="ggcaItemsSave"/>
+<input type="hidden" id="totalGgcaGoodsGroupTotalItemsSave"/>
+<input type="hidden" id="schTenpoGroupItemsSave"/>
+
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara"/>
+<input type="hidden" id="analyzeEndPara"/>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析メニュー</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02200Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="pl15 pr15 pt10 pb10 tableBack">
+		分析期間を指定する
+		<input type="text" id="analyzeSta" title="分析開始年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/> ～
+		<input type="text" id="analyzeEnd" title="分析終了年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+		<span id="analyzeStaMessage" class="valimes"/><br/><span id="analyzeEndMessage" class="valimes"/>
+	</div>
+
+
+	<span id="isposKbn" te:omittag="true">
+		<div class="tableBack pl15 pr15 pt10 pb10 clearfix">
+			<div class="fleft mr15 mb15">
+				<!-- 飲食用 -->
+				<table width="434" height="267">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">顧客動向分析</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02219-1');" class="btn btn_13c_ad bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上動向分析</a>
+									<input type="submit" id="doHmma02219-1" style="display:none"/>
+									<p>
+性別、新規、リピート、客単価、注文数、回転数などの
+全ての売上動向に関するクロス集計。
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02500-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />RF分析</a>
+									<input type="submit" id="doHmma02500-1" style="display:none"/>
+									<p>
+最終来店日（Recency）、来店頻度（Frequency）により、
+お客様の来店履歴・購買履歴等を分析します。
+この機能を利用すると、「優良客」や「失客予備軍」
+などの把握が容易にできます。
+									</p>
+								</div>
+							</div>
+						</td>
+					</tr>
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+								<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+								<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				</table>
+			</div>
+
+			<div class="fleft mr15 mb15">
+				<table width="434" height="267">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">
+										商品売れ筋分析
+									</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix vTop" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02203-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />レコメンド分析</a>
+									<input type="submit" id="doHmma02203-1" style="display:none;"/>
+									<p>
+客層別に人気商品をランキングした分析表です。
+この分析をもとに客層別に自動でクーポンを発行することが出来ます。<br />
+<span class="f10">※[客層]とは年代・性別に分けたグループのことです。</span>
+
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02226-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />客層別商品グループ分析</a>
+									<input type="submit" id="doHmma02226-1" style="display:none;"/>
+									<p>
+客層別に商品グループ毎の売上を分析できます。
+この分析から人気のある商品グループや商品を見極めることによって、
+客層別に効率のよいプロモーションを行なうことが可能です。<br />
+<span class="f10">※[客層]とは年代・性別に分けたグループのことです。</span>
+
+									</p>
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="clear"></div>
+
+			<div class="fleft mr15 mb15">
+				<table width="434" height="267">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">
+										販売促進分析
+									</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02212-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />クーポン分析</a>
+									<input type="submit" id="doHmma02212-1" style="display:none"/>
+									<p>
+										発行したクーポンについて利用率、客単価、
+										利用時間帯、利用サイクルを詳細に分析できます。
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02252-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />来店動機分析</a>
+									<input type="submit" id="doHmma02252-1" style="display:none"/>
+									<p>
+										お客様の来店動機を集計し、
+										分析に利用する事が可能です。
+									</p>
+								</div>
+								<div class="mr15 mb20 fleft" style="width:191px;">
+                                    <a onclick="linkSubmit('doHmma02253-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />初回来店動機別反響分析</a>
+                                    <input type="submit" id="doHmma02253-1" style="display:none"/>
+                                    <p>
+                                    </p>
+                                </div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="fleft mr15 mb15">
+				<table width="434" height="267">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">
+										店舗分析
+									</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02201-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />FLコストの算出</a>
+									<input type="submit" id="doHmma02201-1" style="display:none"/>
+									<p>
+一人当たり1時間で対応できる人数を職種ごとに設定でき、
+過去の来客数から時間帯ごとの必要人数を算出します。<br />
+<span class="f10">※職種、1時間当たり対応人数は自由に設定できます。</span>
+
+									</p>
+								</div>
+								<div class="mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02205-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />原材料分析</a>
+									<input type="submit" id="doHmma02205-1" style="display:none"/>
+									<p>
+期間中の売上高上位20％、下位20％の
+平均売上高・入客数・客席回転数・単価・一人当たり注文数を
+算出し比較します。各項目時間帯別で一覧とグラフで閲覧することも出来ます。
+
+									</p>
+								</div>
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02202-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />スタッフ必要人数の算出</a>
+									<input type="submit" id="doHmma02202-1" style="display:none"/>
+									<p>
+一人当たり1時間で対応できる人数を職種ごとに設定でき、
+過去の来客数から時間帯ごとの必要人数を算出します。<br />
+<span class="f10">※職種、1時間当たり対応人数は自由に設定できます。</span>
+
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02300-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上高別高低比較</a>
+									<input type="submit" id="doHmma02300-1" style="display:none"/>
+									<p>
+天候別に入客数、売上高、商品販売数を
+時間帯ごとに一覧とグラフで閲覧出来ます。
+
+									</p>
+								</div>
+								<div class="mr15 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02310-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上高別高低比較2</a>
+									<input type="submit" id="doHmma02310-1" style="display:none"/>
+									<p>
+									ECサイトでの新規訪問者数の推移や、商品を購入した顧客の経路分析など高度な分析も可能です。
+									</p>
+								</div>
+								<div class="fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02204-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />天候別販売分析</a>
+									<input type="submit" id="doHmma02204-1" style="display:none"/>
+									<p>
+									ECサイトでの新規訪問者数の推移や、商品を購入した顧客の経路分析など高度な分析も可能です。
+									</p>
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</span>
+
+	<span id="isnotposKbn" te:omittag="true">
+		<div class="tableBack pl15 pr15 pt10 pb10 clearfix">
+			<div class="fleft mr15 mb15">
+				<!-- 理美容用 -->
+				<table width="434" height="310">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">顧客動向分析</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02219-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上動向分析</a>
+									<input type="submit" id="doHmma02219-2" style="display:none"/>
+									<p>
+性別、新規、リピート、客単価、注文数、回転数などの
+全ての売上動向をクロス集計します。
+
+
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02500-2');" class="btn btn_12c_ad bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />RF分析</a>
+									<input type="submit" id="doHmma02500-2" style="display:none"/>
+									<p>
+
+お客様の来店履歴・購買履歴等を分析し「優良客」や「失客予備軍」を把握します。
+
+									</p>
+								</div>
+								<div class="mr15 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02206-2');" class="btn btn_12c_ad bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />再来店分析</a>
+									<input type="submit" id="doHmma02206-2" style="display:none"/>
+									<p>
+再来店率の推移表です。
+店舗・担当単位の再来店率を分析可能です。
+
+
+									</p>
+								</div>
+								<div class="fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02230-2');" class="btn btn_12c_ad bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />アフターフォローメール</a>
+									<input type="submit" id="doHmma02230-2" style="display:none"/>
+									<p>
+メールアドレス登録のある初回来店顧客を、指定した期間、担当者で抽出し、アフターフォローメールを送信することができます。
+
+									</p>
+								</div>
+								<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+									<div class="mr15 fleft" style="width:191px;">
+										<a onclick="linkSubmit('doHmma022J1-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />初診率・継続率分析表</a>
+										<input type="submit" id="doHmma022J1-2" style="display:none"/>
+										<p>
+	店舗グループ単位・店舗単位で初診率・継続率を分析します。
+										</p>
+									</div>
+								</span>
+								<span id="isCustomizeDaiki" te:omittag="true">
+								<div class="mr15 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02260');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />継続率表</a>
+									<input type="submit" id="doHmma02260" style="display:none"/>
+									<p>
+店舗単位で初来店者の継続率を分析します。
+									</p>
+								</div>
+								</span>
+								<span id="isCustomizeCeltori" te:omittag="true">
+								<div class="fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02270');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />リピート率分析</a>
+									<input type="submit" id="doHmma02270" style="display:none"/>
+									<p>
+店舗・担当単位でのリピート率を分析します。
+
+									</p>
+								</div>
+								</span>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+
+			<div class="fleft mr15 mb15">
+				<table width="434" height="310">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">
+										商品売れ筋分析
+									</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr></table></td></tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix vTop" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02203-2');" class="btn btn_12c_ad bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />レコメンド分析</a>
+									<input type="submit" id="doHmma02203-2" style="display:none;"/>
+									<p>
+										客層別<sup>※1</sup>の売れ筋商品ランキングです。
+										客層別に自動クーポンを発行可能です。
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02226-2');" class="btn btn_12c_ad bold mb5" style="text-align:left; letter-spacing:-1px !important;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />商品グル-プ別購買層分析</a>
+									<input type="submit" id="doHmma02226-2" style="display:none;"/>
+									<p>
+										人気のある商品グループ・商品を見極め、効率のよいプロモーションを行なうことが可能です。
+									</p>
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="clear"></div>
+
+			<div class="fleft mr15 mb15">
+				<table width="434" height="320">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">
+										販売促進分析
+									</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02212-2');"  class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />クーポン分析</a>
+									<input type="submit" id="doHmma02212-2" style="display:none"/>
+									<p>
+										発行したクーポンについて利用率、客単価、
+										利用時間帯、利用サイクルを詳細に分析できます。
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02252-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />来店動機分析</a>
+									<input type="submit" id="doHmma02252-2" style="display:none"/>
+									<p>
+										お客様の来店動機を集計し、
+										分析に利用する事が可能です。
+									</p>
+								</div>
+								<div class="mr15 mb20 fleft" style="width:191px;">
+                                    <a onclick="linkSubmit('doHmma02253-1');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />初回来店動機別反響分析</a>
+                                    <input type="submit" id="doHmma02253-1" style="display:none"/>
+                                    <p>
+                                    反響数や予約数、実来店数、実来店率等が確認できます。
+                                    </p>
+                                </div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="fleft mr15 mb15">
+				<table width="434" height="320">
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td class="rBoxTitleLeft">
+										&nbsp;
+									</td>
+									<td class="rBoxTitle" height="34">
+										店舗分析
+									</td>
+									<td class="rBoxTitleRight">
+										&nbsp;
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td class="vTop" style="height:100%;">
+							<div class="rBoxBody clearfix" style="height:100%;">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02202-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />スタッフ必要人数の算出</a>
+									<input type="submit" id="doHmma02202-2" style="display:none"/>
+									<p>
+1時間で対応できる人数を職種<sup>※2</sup>ごとに設定でき、
+過去の来客数から時間帯ごとの必要人数を算出します。
+									</p>
+								</div>
+<!-- 売上高高低比較1、2を削除(2012/09/07)
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02300-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上高別高低比較</a>
+									<input type="submit" id="doHmma02300-2" style="display:none"/>
+									<p>
+期間中の売上高上位20％、下位20％の各項目を比較します。
+グラフで閲覧することも出来ます。
+									</p>
+								</div>
+								<div class="mr15 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02310-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上高別高低比較2</a>
+									<input type="submit" id="doHmma02310-2" style="display:none"/>
+									<p>
+期間中の売上高上位20％、下位20％の各項目を比較します。
+グラフで閲覧することも出来ます。
+
+
+									</p>
+								</div>
+-->
+								<div class="fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma02204-2');" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />天候別販売分析</a>
+									<input type="submit" id="doHmma02204-2" style="display:none"/>
+									<p>
+天候別に入客数、売上高、商品販売数を
+時間帯ごとに一覧とグラフで閲覧出来ます。
+
+									</p>
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table width="100%">
+								<tr>
+									<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+									<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+									<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+
+			</div>
+			<p class="clear mb5"><img src="../../../img/hmma/icon/ad.png" /> このマークがついている機能には、販促機能がついています。（ニュースレター配信、メルマガ配信など）</p>
+			<p class="f10">
+			※1 [客層]とは年代・性別に分けたグループのことです。<br />
+			※2 職種、1時間当たり対応人数は自由に設定できます。
+			</p>
+		</div>
+	</span>
+</span>
+
+</form>
+</body>
+
+</html>

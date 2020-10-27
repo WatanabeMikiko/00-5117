@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザ権限の設定</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma001.js?var=3"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00105Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->	<!-- 標準メッセージ -->
+
+	<h2>ユーザ[<span id="haUserName-1" te:omittag="true"/>]の権限設定</h2>
+
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="pt10 pr10 pb10 pl15">
+		<input type="checkbox" id="allchk" disabled="dummy" onclick="allcheckId(this,'','hmma00105Form','srvFuncMapItems')" onkeypress="enterCancel(event||window.event);"/><label for="allchk">すべてチェック</label>
+	</div>
+	<div id="funcItems" class="pl15 pr15 pt15">
+		<input type="hidden" id="funcIndex-x"/>
+
+		<div class="pl15">
+			<table width="100%" class="normalTable">
+				<tr>
+					<th width="20%">
+			            <span id="serviceName"/>
+			            <input type="hidden" id="serviceCd"/>
+					</th>
+			        <td width="80%">
+			            <div id="srvFuncMapItems">
+
+						 <!-- POS契約が無ければ、ステップメールは非表示 -->
+						 <span id="isEnableStepMail" te:omittag="true">
+
+
+											<span id="isbreak" te:omittag="true"><br/></span>
+			                <input type="hidden" id="srvFuncMapIndex-x"/>
+			                <div id="funcDisp" style="dummy">
+			                <label><input type="checkbox" jsmarker="dummy" id="selected" disabled="dummy" onclick="checkRelateFunc(this,'selected','hmma00105Form','funcItems','srvFuncMapItems','serviceCd','funcCd')" onkeypress="enterCancel(event||window.event);"/>
+			                <input type="hidden" id="chkDumHide"/><span id="funcName"/></label>
+			                <span class="borderColor">／</span>
+			                <input type="hidden" id="funcCd"/>
+			                </div>
+
+
+
+			       </span>
+			            </div>
+			            <br/><span id="explain" class="explain" te:escape="false"><br/></span>
+			        </td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="tableBackBottom centerAlign pb10 pt10">
+		<a id="doUpdateLink" onclick="linkSubmit('doUpdate');" class="dummy">更新する</a>
+		<input type="submit" id="doUpdate" style="display:none;" disabled="dummy" onclick="return updateConfirm();"/>
+	</div>
+
+	<div align="left" class="tableBack pl15 pt10 pb10">
+		<a onclick="linkSubmit('doHmma00100');" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma00100" style="display:none;" />
+	</div>
+
+<!-- 09/09/16 ootsubo  save data -->
+<input type="hidden" id="funcItemsSave"/>
+<input type="hidden" id="haUserIdReg"/>
+
+
+</form>
+</body>
+
+</html>

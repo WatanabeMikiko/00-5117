@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+var clickDialogLeftButton;
+var clickDialogRightButton;
+var noneFunction = function(){
+};
+var cancelFunction = function(){
+	linkSubmit('doCancelReservation');
+};
+function showCancelDialog(){
+	clickDialogLeftButton = noneFunction;
+	clickDialogRightButton = cancelFunction;
+	lmappShowDialog("予約を取消す","予約を取消します。よろしいですか？","1","キャンセル","2","予約を取消す");
+}
+
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml02501Form" onSubmit="return doubleSubmitChk()">
+
+<span id="isNotPreviousHome-1" te:omittag="true">
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doPrevious');
+}
+//-->
+</script>
+</span>
+<span id="isPreviousHome-2" te:omittag="true">
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	lmappBackHome();
+}
+//-->
+</script>
+</span>
+
+<div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onclick="clickBackButton();">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>予約確認</h2>
+			</div>
+			<div>
+				<!--
+				<div>
+					<a href="">
+						<img src="./img/hmml/app_common/svg/lmapp_icon_key.svg" />
+					</a>
+				</div>
+				-->
+				<div class="clfx">
+					<a>
+						<p><b><span id="appCommonKyaNameSei-1" te:omittag="true"/></b>さん</p>
+						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+	<div class="reserveconfirm mgt45">
+
+		<div class="master_shoplogoname">
+			<div class="title_normal">
+				<p>店舗</p>
+			</div>
+			<div class="shop_name">
+			<span id="isAppCommonExistOfficeLogoImage" te:omittag="true"><img id="appCommonOfficeLogoImageImg" src="dummy" /></span>
+
+			<p class="shopname_kana"><span id="rsvOfKname" te:omittag="true"/></p>
+			<p class="shopname"><span id="rsvOfName" te:omittag="true"/></p>
+			</div>
+		</div>
+
+		<div class="master_detaandtime">
+			<div class="title_normal">
+				<p>来店日時</p>
+			</div>
+			<div class="detaandtime">
+				<p>
+					<span id="rsvMm" te:omittag="true"/>月<span id="rsvDd" te:omittag="true"/>日<span id="rsvWeekDay" te:omittag="true"/><span class="mgl5"><span id="rsvStart" te:omittag="true"/></span>
+				</p>
+				<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+					<p>目安時間<span><span id="workingMins" te:omittag="true"/>分</span></p>
+					<p>※あくまで目安のメニュー合計時間となります</p>
+				</span>
+			</div>
+		</div>
+
+		<div class="master_staff">
+			<div class="title_normal">
+				<p>スタッフ</p>
+			</div>
+			<div class="staff">
+				<table>
+					<tr>
+						<td>
+							<div class="thumbnail">
+								<div class="centered">
+									<span id="isDisplayStaffPicNo" te:omittag="true">
+								 		<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+									</span>
+									<span id="isNotdisplayStaffPicNo" te:omittag="true">
+									<span id="isDisplayStaffPicUnknown" te:omittag="true">
+								 		<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+									</span>
+									<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+										<img id="rsvStaffImage" src="dummy" alt="" />
+									</span>
+									</span>
+								</div>
+							</div>
+						</td>
+						<td>
+							<p class="staffname_kana"><span id="haUserFurigana" te:omittag="true"/></p>
+							<p class="staffname"><span id="rsvStaffName" te:omittag="true"/></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="master_menu">
+			<div class="title_normal">
+				<p>メニュー</p>
+			</div>
+			<div class="menu">
+				<div>
+					<ul>
+						<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+							<li class="total">
+								<p><span>合計</span><span><span id="serviceTotalPrice" te:omittag="true"/></span><span>円</span></p>
+							</li>
+						</span>
+						<span id="rsvDetailsGoodsItems" te:omittag="true">
+							<li class="menulist">
+								<div>
+									<table>
+										<tr>
+											<td><span id="goodsName" te:omittag="true"/></td>
+											<td>
+												<span id="isdisplayServicePriceFlg-3" te:omittag="true">
+				 									<span id="isNotPriceInputFlg" te:omittag="true">
+				 										<span id="isNotSoldTicketFlg" te:omittag="true">
+				 											<span id="reservationGoodsPrice" te:omittag="true"/><span class="f12 mgl3">円</span>
+				 										</span>
+				 										<span id="isSoldTicketFlg" te:omittag="true">
+		    	 												<p>購入済み</p>
+		    	 										</span>
+				 									</span>
+			 									<span id="isPriceInputFlg" te:omittag="true">お問合せ下さい</span>
+			 									</span>
+		 									</td>
+										</tr>
+									</table>
+								</div>
+							</li>
+						</span>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div>
+			<div class="title_normal">
+				<p>予約日前のお知らせ通知</p>
+			</div>
+			<div class="request">
+				<ul>
+					<li>
+						<div>
+							<span id= "isReservationMailDays" te:omittag="true">
+								<p><span id="kyaReservationMailDays" te:omittag="true"/>日前</p>
+							</span>
+							<span id= "isnotReservationMailDays" te:omittag="true">
+								<p>通知しない</p>
+							</span>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<span id="isNotrsvBikouDisabledFlg" te:omittag="true">
+		<span id= "isRsvBikouFlg" te:omittag="true">
+			<div>
+				<div class="title_normal">
+					<p>ご要望内容</p>
+				</div>
+				<div class="request">
+					<ul>
+						<li>
+							<div>
+								<p><span id="rsvBikou" te:omittag="true"/></p>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</span>
+		</span>
+
+		<span id="isAvailableReservation-1" te:omittag="true">
+			<div>
+				<div class="title_normal">
+					<p>キャンセル</p>
+				</div>
+
+				<!--キャンセル可能-->
+				<span id="isNotCancelLimitOver" te:omittag="true">
+					<!--キャンセル可能 締切期限-->
+					<span id="isCancelLimit" te:omittag="true">
+						<div class="cancel_possible">
+							<div class="pd15 F1bg">
+								<p class="mgb5"><span id="cancelLimitRsvMm" te:omittag="true"/>月<span id="cancelLimitRsvDd" te:omittag="true"/>日 <span id="cancelLimitRsvTime" te:omittag="true"/>まで</p>
+								<p>※キャンセル可能日を過ぎた場合はお電話にて直接店舗までご連絡ください。</p>
+							</div>
+						</div>
+					</span>
+					<span id="isNotFromHome-1" te:omittag="true">
+						<div class="buttonbox">
+							<a class="button out" onclick="showCancelDialog();">予約を取消す</a>
+						</div>
+					</span>
+					<span id="isFromHome-2" te:omittag="true">
+						<div class="buttonbox half">
+							<div>
+								<a class="button out" type="button" onclick="showCancelDialog();">予約を取消す</a>
+							</div>
+							<div>
+								<a class="button" onclick="linkSubmit('doHmml02004');">店舗ページへ</a>
+							</div>
+						</div>
+					</span>
+				</span>
+				<!--キャンセル不可-->
+				<span id= "isCancelLimitOver" te:omittag="true">
+					<div class="cancel_impossible">
+						<div class="pd15 F1bg">
+							<p class="mgb5">キャンセル可能期間が過ぎています。</p>
+							<p>キャンセルご希望の場合は恐れ入りますがお電話にて直接店舗までご連絡お願い致します。</p>
+						</div>
+						<span id="isNotFromHome-3" te:omittag="true">
+							<div class="buttonbox">
+								<a id="ofTelLink1" class="button cancel" href="dummy">店舗に電話</a>
+							</div>
+						</span>
+						<span id="isFromHome-4" te:omittag="true">
+							<div class="buttonbox half">
+								<a id="ofTelLink1" class="button cancel"  href="dummy">
+									<div>
+										<p>店舗に電話</p>
+									</div>
+								</a>
+								<div>
+									<a class="button" onclick="linkSubmit('doHmml02004');">店舗ページへ</a>
+								</div>
+							</div>
+						</span>
+					</div>
+				</span>
+
+			</div>
+		</span>
+
+	</div>
+
+	<input type="button" id="doPrevious" style="display:none;"/>
+	<input type="submit" id="doHmml02004" style="display:none;"/>
+	<input type="submit" id="doCancelReservation" style="display:none;"/>
+
+	<input type="hidden" id="openFlag"/>
+
+	<input type="hidden" id="sCompanyCd"/>
+	<input type="hidden" id="sOfficeCd"/>
+	<input type="hidden" id="sKokyakuCd"/>
+
+	<input type="hidden" id="rsvOfficeCd"/>
+	<input type="hidden" id="termId"/>
+	<input type="hidden" id="rsvCode"/>
+
+</div>
+</form>
+</body>
+</html>

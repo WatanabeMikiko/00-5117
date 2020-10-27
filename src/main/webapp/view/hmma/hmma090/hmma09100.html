@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >商品券種類のメンテナンス</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09100.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09100Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：全店</span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		POSレジの商品券支払画面で表示する商品券種類を設定します。
+	</p>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />商品券種類の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>順序</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="dispOrderForIns" title="順序" style="ime-mode: disabled; width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dispOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>商品券名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="ticketNameForIns" title="商品券名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="ticketNameForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>商品券金額</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="ticketPriceForIns" title="商品券金額" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="ticketPriceForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>商品券区分</p>
+					</th>
+					<td>
+						<select id="ticketKbnForIns" title="カード区分"/>
+						<span id="ticketKbnForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく商品券種類を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">商品券種類一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap" width="22">
+							<p>順序</p>
+						</td>
+						<td class="nowrap">
+							<p>商品券名</p>
+						</td>
+						<td class="nowrap" width="20%">
+							<p>商品券金額</p>
+						</td>
+						<td class="nowrap" width="10%">
+							<p>商品券区分</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>	削除</p>
+						</td>
+					</tr>
+
+					<span id="ticketTypeDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap" width="22">
+				  			<input type="hidden" id="ticketTypeDtoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="dispOrder" title="順序" onkeypress="enterCancel(event||window.event);" style="width:30px; ime-mode: disabled;"/><br/>
+					  		<span id="dispOrderMessage" class="valimes"/>
+					  	</td>
+					  	<td>
+					  		<input type="text" class="inputText" id="ticketName" title="商品券名" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="ticketNameMessage" class="valimes"/>
+					  	</td>
+					  	<td>
+					  		<input type="text" class="inputText" id="ticketPrice" title="商品券金額" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="ticketPriceMessage" class="valimes"/>
+					  	</td>
+					  	<td>
+								<select id="ticketKbn" title="カード区分"/>
+					  		<span id="ticketKbnMessage" class="valimes"/>
+					  	</td>
+					  	<td width="60">
+					  		<a id="ticketTypeDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+							</td>
+						</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a>
+	<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+
+</form>
+</body></html>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00809title">カンタン宛名（裏面用）</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/event/event-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop-min.js"></script>
+<script LANGUAGE="javascript">
+<!--
+	window.onload = function() {
+		setPaperSize();
+		setPrintForm(true);
+
+	};
+ -->
+</script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma00808Form">
+
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+					<span id="isgoHmma00800999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true" onclick="return warningDialog(false)" >宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<!-- 差出人面印刷権限有り -->
+					<span id="isgoHmma00803999AuthFlg-1">
+						<td class="stay">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true">差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<!-- 差出人登録権限有り -->
+					<span id="isgoHmma00900999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(false)" >差出人の登録</a>
+						</td>
+					</span>
+					<!-- ユーザ定義用紙権限有り -->
+					<span id="isgoHmma00820999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(false)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+			<div id="mainContents" class="pl15 pt10 pb10 tableBackBottom">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td class="stepEnd">
+						ステップ1
+	        	<a id="doHmma00803-1Link" onclick="linkSubmit('doHmma00803-1');" style="cursor:pointer;" title="用紙の選択"><p>用紙の選択</p></a>
+	        	<input type="submit" id="doHmma00803-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img id="step1to2Img" src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+					</td>
+					<td id="step2Pan" class="stepOn">
+						ステップ2
+	        	<span id="isNotpan2Flg">
+	        		<p>印刷</p>
+	        	</span>
+	        	<span id="ispan2Flg">
+	            <a id="doHmma00809-1Link" onclick="linkSubmit('doHmma00809-1');" style="cursor:pointer;" title="印刷"><p>印刷</p></a>
+	            <input type="submit" id="doHmma00809-1" style="display:none;"/>
+	        	</span>
+					</td>
+				</tr>
+			</table>
+		</td>
+		</tr></table>
+	</div>
+
+
+
+	<!-- ココカラ -->
+
+	<div class="tableBack pt5 pb5 pl15 clearfix">
+		<a id="doPrintPdfLink" href="javascript:void(0)" onclick="javascript:printPDF('hmma00807.html', true)" class="dummy"><img src="../../../img/hmma/icon/pdf.gif" />印刷用PDFを出力する</a>
+
+		<a id="doOperationOpenSelTempWindowLink" class="dummy" onclick="linkSubmit('doOperationOpenSelTempWindow');">デザインの編集</a>
+		<input type="button" id="doOperationOpenSelTempWindow" style="display:none;" disabled="dummy"/>
+
+		<a id="doSenderEditLink" class="dummy" onclick="linkSubmit('doSenderEdit');">差出人の編集</a>
+		<input type="button" id="doSenderEdit" style="display:none;" disabled="dummy"/>
+
+		<select id="putFont" style="visibility:hidden;">
+			<option value="0"></option>
+		</select>
+
+	</div>
+
+	<div id="layoutView">
+		<!--
+		<font class="c_title">＜レイアウト＞</font><br/>
+		<img src="../../../img/dm/layout_color.gif" /><br/>
+		-->
+		<!--枠-->
+		<!--
+		<div id="waku" class="dm_waku">
+	  </div>
+		-->
+	</div>
+
+	<div class="tableBack pt15 pb15" style="background:#edd8b7;">
+		<table width="100%">
+			<tr>
+				<td colspan="3" align="center">
+					<span id="pdfToImageInfo" style="dummy"/>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+				</td>
+				<td align="center" width="10%">
+					<br/>
+					<img id="pdfToImage" src="dummy" style="dummy"/>
+				</td>
+				<td align="left">
+				</td>
+			</tr>
+		</table>
+	</div>
+	<!-- ココマデ -->
+
+	<table width="100%">
+		<tr>
+				<td align="left" class="tableBack padding1015">
+					<a onclick="linkSubmit('doHmma00803-1');" style="cursor:pointer;" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前の操作へ</a>
+        	<input type="submit" id="doHmma00803-1" style="display:none;"/>
+				</td>
+		</tr>
+	</table>
+
+
+
+
+<input type="submit" id="submit" style="display:none;"/>
+<input type="submit" id="doMakePdf" value="pdf作成" style="display:none;" class="btn"/>
+
+
+<input type="hidden" class="ipt" id="ueYohaku" title="用紙上余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="hidariYohaku" title="用紙左余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="shitaYohaku" title="用紙下余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="migiYohaku" title="用紙右余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="sheYoko" title="シール横幅" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="sheTate" title="用シール縦幅" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="horizonSP" title="シール横間隔" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="verticalSP" title="シール上下間隔" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" id="putAteAddTP" name="putAteAddTP" value="0" />
+<input type="hidden" id="putAteTP" name="putAteTP" value="0" />
+
+<input type="hidden" id="putSashiAddTP" name="putSashiAddTP" value="0" />
+<input type="hidden" id="putSashiTP" name="putSashiTP" value="0" />
+
+
+<input type="hidden" id="pRegType1" />
+<input type="hidden" id="pRegType2" />
+<input type="hidden" id="dmLblCount" />
+
+<input type="hidden" id="putFormY" />
+<input type="hidden" id="putFormX" />
+<input type="hidden" id="putPrintDest" />
+<input type="hidden" id="putTextDest" />
+<input type="hidden" id="putAddWaku" />
+<input type="hidden" id="putPostSp" />
+<input type="hidden" id="putAtesaki" />
+<input type="hidden" id="putSashi" />
+
+<input type="hidden" id="putKouY"/>
+<input type="hidden" id="putKouX"/>
+<input type="hidden" id="putAddNoY" />
+<input type="hidden" id="putAddNoX" />
+<input type="hidden" id="putAtesakiY" />
+<input type="hidden" id="putAtesakiX" />
+<input type="hidden" id="putAtesakiAddY" />
+<input type="hidden" id="putAtesakiAddX" />
+<input type="hidden" id="putSashiY" />
+<input type="hidden" id="putSashiX" />
+<input type="hidden" id="putSashiAddY" />
+<input type="hidden" id="putSashiAddX" />
+<input type="hidden" id="putSashiAddNoY" />
+<input type="hidden" id="putSashiAddNoX" />
+
+<input type="hidden" id="setXYFlg" />
+<input type="hidden" id="paperPosX" />
+<input type="hidden" id="paperPosY" />
+
+<input type="hidden" id="sideMenuOpenflg"/>
+<input type="hidden" id="wFilePath"/>
+<input type="hidden" id="wFilePath2"/>
+<input type="hidden" id="wFilePath3"/>
+
+
+<input type="hidden" id="putKouWidth"/>
+<input type="hidden" id="putKouHeight"/>
+<input type="hidden" id="putPostWidth"/>
+<input type="hidden" id="putPostHeight"/>
+<input type="hidden" id="putAteWidth"/>
+<input type="hidden" id="putAteHeight"/>
+<input type="hidden" id="putAteAddWidth"/>
+<input type="hidden" id="putAteAddHeight"/>
+<input type="hidden" id="putSashiWidth"/>
+<input type="hidden" id="putSashiHeight"/>
+<input type="hidden" id="putSashiAddWidth"/>
+<input type="hidden" id="putSashiAddHeight"/>
+<input type="hidden" id="putSashiPostWidth"/>
+<input type="hidden" id="putSashiPostHeight"/>
+
+<input type="hidden" id="fputKouY"/>
+<input type="hidden" id="fputKouX"/>
+<input type="hidden" id="fputAddNoY" />
+<input type="hidden" id="fputAddNoX" />
+<input type="hidden" id="fputAtesakiY" />
+<input type="hidden" id="fputAtesakiX" />
+<input type="hidden" id="fputAtesakiAddY" />
+<input type="hidden" id="fputAtesakiAddX" />
+<input type="hidden" id="fputSashiY" />
+<input type="hidden" id="fputSashiX" />
+<input type="hidden" id="fputSashiAddY" />
+<input type="hidden" id="fputSashiAddX" />
+<input type="hidden" id="fputSashiAddNoY" />
+<input type="hidden" id="fputSashiAddNoX" />
+<input type="hidden" id="fputFormY" />
+<input type="hidden" id="fputFormX" />
+
+<input type="hidden" id="initFlg"/>
+
+<input type="hidden" id="intIndex" />
+<input type="hidden" id="intMaxIndex" />
+<input type="hidden" id="omoteUra" />
+
+<input type="hidden" id="openSelTempWindowFlg" />
+<input type="hidden" id="blnConf"/>
+<input type="text" id="putFontSave" style="display:none;" />
+<input type="hidden" id="fontStyle" />
+
+<input type="hidden" id="dmsCoName" />
+<input type="hidden" id="dmsBusyo" />
+<input type="hidden" id="dmsBuka" />
+<input type="hidden" id="dmsName" />
+<input type="hidden" id="dmsPostNo1" />
+<input type="hidden" id="dmsAddcd" />
+<input type="hidden" id="dmsAddress1" />
+<input type="hidden" id="dmsAddress2" />
+<input type="hidden" id="dmsAddress3" />
+<input type="hidden" id="dmsTel1" />
+
+<input type="hidden" id="dummyWakuFlag"/>
+
+<script language="javascript" type="text/javascript">
+	//openSelTempWindow();
+</script>
+
+</form>
+</body></html>

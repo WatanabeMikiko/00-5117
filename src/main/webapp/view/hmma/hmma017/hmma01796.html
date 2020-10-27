@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガ配信最新履歴</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/hmma017/hmma01796.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+<form id="hmma01796Form">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="blankWindowSubTitle">
+		メルマガ配信最新履歴
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td width="10%">
+							送信ステータス
+						</td>
+						<td id="doSmgSendDatetimeSortLink" onclick="linkSubmit('doSmgSendDatetimeSort');" style="cursor:pointer;" title="配信日で並べ替え" width="10%">
+              <div class="maillist_title_cell nowrap">
+        					<a><p>配信日</p></a>
+        					<input type="submit" id="doSmgSendDatetimeSort" style="display:none;"/>
+        					<div id="smgSendDatetimeSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+    	    				<div id="smgSendDatetimeSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+              </div>
+						</td>
+						<td id="doSmgTitleSortLink" onclick="linkSubmit('doSmgTitleSort');" style="cursor:pointer;" title="配信メルマガタイトル(Subject)で並べ替え" width="20%">
+              <div class="maillist_title_cell nowrap">
+        					<a><p>配信メルマガタイトル(Subject)</p></a>
+        					<input type="submit" id="doSmgTitleSort" style="display:none;"/>
+        					<div id="smgTitleSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+        					<div id="smgTitleSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+              </div>
+						</td>
+					</tr>
+					<tbody id="sendMgRirekiItems" >
+						<tr id="sendMgRirekirow" class="dummy">
+							<td><img id="smcSendStatusImg" src="dummy" align="absmiddle"/><span id="smcSendStatusName" te:omittag="true"/></td>
+							<td><span id="smgSendDatetime" te:omittag="true"/></td>
+							<td>&nbsp;
+								<span id="smgTitleTp" title="dummy"><span id="smgCutTitleDsp" te:omittag="true"/></span>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+	</div>
+
+
+
+</form>
+</body></html>

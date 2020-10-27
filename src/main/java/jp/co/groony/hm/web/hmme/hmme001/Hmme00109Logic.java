@@ -1,0 +1,1057 @@
+package jp.co.groony.hm.web.hmme.hmme001;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.security.KeyManagementException;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import java.security.cert.X509Certificate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.xml.parsers.ParserConfigurationException;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
+import jp.co.groony.hm.dao.CreditSettleFeeDao;
+import jp.co.groony.hm.dao.CreditSettleFeeRangeDao;
+import jp.co.groony.hm.dao.CreditSettlePostageAreaDao;
+import jp.co.groony.hm.dao.CreditSettlePostageDao;
+import jp.co.groony.hm.dao.CreditSettlePostageRangeAreaDao;
+import jp.co.groony.hm.dao.CreditSettlePostageRangeDao;
+import jp.co.groony.hm.dao.EcSalesTemporaryDao;
+import jp.co.groony.hm.dao.EcSalesTemporaryDetailDao;
+import jp.co.groony.hm.dao.HansokuUserDao;
+import jp.co.groony.hm.dao.KokyakuDao;
+import jp.co.groony.hm.dao.KokyakuKanriGroupDao;
+import jp.co.groony.hm.dao.KokyakuKanriGroupLinkDao;
+import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleFeeDto;
+import jp.co.groony.hm.dto.CreditSettlePostageDto;
+import jp.co.groony.hm.dto.CreditSettlePostageRangeDto;
+import jp.co.groony.hm.dto.EcSalesTemporaryDetailDto;
+import jp.co.groony.hm.dto.EcSalesTemporaryDto;
+import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.KokyakuKanriGroupDto;
+import jp.co.groony.hm.dto.KokyakuKanriGroupLinkDto;
+import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.ParamMastDto;
+import jp.co.groony.hm.logic.PublicKaiinNoLogic;
+import jp.co.groony.hm.logic.PublicKaiinNoLogic.PublicKaiinNoLogicException;
+import jp.co.groony.hm.web.hmme.HmmeLogic;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
+import net.arnx.jsonic.JSON;
+
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.conn.ClientConnectionManager;
+import org.apache.http.conn.scheme.Scheme;
+import org.apache.http.conn.scheme.SchemeRegistry;
+import org.apache.http.conn.ssl.AllowAllHostnameVerifier;
+import org.apache.http.conn.ssl.SSLSocketFactory;
+import org.apache.http.conn.ssl.TrustStrategy;
+import org.apache.http.conn.ssl.X509HostnameVerifier;
+import org.apache.http.impl.client.DefaultHttpClient;
+import org.apache.http.impl.conn.tsccm.ThreadSafeClientConnManager;
+import org.apache.http.message.BasicNameValuePair;
+import org.apache.http.params.HttpConnectionParams;
+import org.apache.http.params.HttpParams;
+import org.apache.http.util.EntityUtils;
+import org.jdom.JDOMException;
+import org.seasar.framework.exception.SRuntimeException;
+import org.xml.sax.SAXException;
+
+
+/**
+ *  ECサイト － 決済前確認画面 ロジック
+ *
+ * @author ikemoto
+ *
+ */
+public class Hmme00109Logic extends HmmeLogic {
+
+/*----------------------------------------------*/
+/* メンバ変数									*/
+/*----------------------------------------------*/
+
+	/**
+	 * 顧客Dao
+	 */
+	public KokyakuDao kokyakuDao;
+
+	/**
+	 * 顧客グループ共通DAO
+	 */
+	public KokyakuKanriGroupDao kokyakuKanriGroupDao;
+
+	/**
+	 * 顧客グループ共通DAO
+	 */
+	public KokyakuKanriGroupLinkDao kokyakuKanriGroupLinkDao;
+
+	/**
+	 * 販促ユーザDao
+	 */
+	public HansokuUserDao hansokuUserDao;
+
+	/**
+	 * クレジット送料Dao
+	 */
+	public CreditSettlePostageDao creditSettlePostageDao;
+
+	/**
+	 * クレジット決済手数料Dao
+	 */
+	public CreditSettleFeeDao creditSettleFeeDao;
+
+	/**
+	 * クレジット：都道府県別の送料Dao
+	 */
+	public CreditSettlePostageAreaDao creditSettlePostageAreaDao;
+
+	/**
+	 * クレジット：商品金額別の送料Dao
+	 */
+	public CreditSettlePostageRangeDao creditSettlePostageRangeDao;
+
+	/**
+	 * クレジット決済手数料範囲指定Dao
+	 */
+	public CreditSettleFeeRangeDao creditSettleFeeRangeDao;
+
+	/**
+	 * ECサイトでの仮売上Dao
+	 */
+	public EcSalesTemporaryDao ecSalesTemporaryDao;
+
+	/**
+	 * ECサイトでの仮売上明細Dao
+	 */
+	public EcSalesTemporaryDetailDao ecSalesTemporaryDetailDao;
+
+	/**
+	 * クレジット決済画面への遷移情報
+	 */
+	public CreditSettleActingInfoDao creditSettleActingInfoDao;
+
+	/**
+	 * 商品金額別の都道府県別送料Dao
+	 */
+	public CreditSettlePostageRangeAreaDao creditSettlePostageRangeAreaDao;
+
+	/**
+	 * 公開会員番号ロジック
+	 */
+	public transient PublicKaiinNoLogic publicKaiinNoLogic;
+
+/*----------------------------------------------*/
+/* メソッド										*/
+/*----------------------------------------------*/
+
+	/**
+	 * 決済代行会社情報
+	 */
+	public CreditSettleActingInfoDto getCreditSettleActingInfoDto(Integer companyCd) {
+		return creditSettleActingInfoDao.selectById(companyCd);
+	}
+
+	/**
+	 * 送料の取得
+	 *
+	 * @param companyCd
+	 * @param cspPostageCd
+	 * @return
+	 */
+	public CreditSettlePostageDto getCreditSettlePostageDto(Integer companyCd, Integer cspPostageCd) {
+
+		return creditSettlePostageDao.selectById(companyCd, cspPostageCd);
+	}
+
+	/**
+	 * クレジット決済手数料の取得
+	 *
+	 * @param csfMethodCd
+	 * @return
+	 */
+	public CreditSettleFeeDto getCreditSettleFeeDto(Integer companyCd, String csfMethodCd) {
+
+		return creditSettleFeeDao.selectByCompanyCdMethod(companyCd, csfMethodCd);
+	}
+
+	/**
+	 * 都道府県別送料
+	 *
+	 * @param companyCd
+	 * @param cspaPostageCd
+	 * @param cspaAddCd
+	 * @return
+	 */
+	public Integer getPostageByAddress(Integer companyCd, Integer cspaPostageCd, String cspaAddCd) {
+
+		return creditSettlePostageAreaDao.selectCspaPostageByAddCd(companyCd, cspaPostageCd, cspaAddCd);
+	}
+
+	/**
+	 * 商品合計金額別送料
+	 *
+	 * @param companyCd
+	 * @param cspaPostageCd
+	 * @param subtotal
+	 * @return
+	 */
+	public Integer getPostageBySubtotal(Integer companyCd, Integer cspaPostageCd, Integer subtotal, String cspraAddCd) {
+
+		CreditSettlePostageRangeDto creditSettlePostageRangeDto = creditSettlePostageRangeDao.selectCsprPostageBySubtotal(companyCd, cspaPostageCd, subtotal);
+
+		//一律
+		if ("0".equals(creditSettlePostageRangeDto.getCsprPostageKbn())) {
+			return creditSettlePostageRangeDto.getCsprPostage();
+		} else {
+
+			return creditSettlePostageRangeAreaDao.selectPostageById(companyCd, cspaPostageCd, creditSettlePostageRangeDto.getCsprFromMoney(), cspraAddCd);
+
+		}
+	}
+
+	/**
+	 * 範囲指定決済手数料
+	 *
+	 * @param companyCd
+	 * @param cspaPostageCd
+	 * @param addCd
+	 * @return
+	 */
+	public Integer getFeeByAmount(Integer companyCd, String csfrMethodCd, Integer amount) {
+
+		return creditSettleFeeRangeDao.selectCsfrFeeByAmount(companyCd, csfrMethodCd, amount);
+	}
+
+	/**
+	 * 仮売上の登録
+	 *
+	 * @param page
+	 */
+	public void doInsert(Hmme00109Page page, BigDecimal orderNo) throws IOException {
+
+		//仮売上
+		EcSalesTemporaryDto ecSalesTemporaryDto = new EcSalesTemporaryDto();
+
+        ecSalesTemporaryDto.setCompanyCd(page.eCompanyCd);
+        ecSalesTemporaryDto.setOfficeCd(page.eOfficeCd);
+
+        //注文番号
+        ecSalesTemporaryDto.setEcstNo(orderNo);
+
+        //売上日付
+        ecSalesTemporaryDto.setEcstSalesDate(GrDate.getSysTimestamp());
+        //消費者区分
+        ecSalesTemporaryDto.setEcstConsumerKbn(kokyakuDao.getConsumerKbn(page.getEcKokyakuLoginDto().getKyaNendai(), page.getEcKokyakuLoginDto().getKyaSex()));
+        //顧客コード
+        ecSalesTemporaryDto.setEcstKokyakuCd(page.getEcKokyakuLoginDto().getKokyakuCd());
+
+        //個人
+		if (HmConst.KYA_KBN_KOJIN.equals(page.getEcKokyakuLoginDto().getKyaKbn())) {
+            //顧客名（性）
+            ecSalesTemporaryDto.setEcstKyaNameSei(page.getEcKokyakuLoginDto().getKyaNameSei());
+            //顧客名（名）
+            ecSalesTemporaryDto.setEcstKyaNameMei(page.getEcKokyakuLoginDto().getKyaNameMei());
+
+        //企業
+		} else {
+            //社名
+            ecSalesTemporaryDto.setEcstKyaNameSei(page.getEcKokyakuLoginDto().getKyaName());
+            //顧客名（名）
+            ecSalesTemporaryDto.setEcstKyaNameMei("");
+		}
+        //顧客名フリガナ
+        ecSalesTemporaryDto.setEcstKyaFurigana(page.getEcKokyakuLoginDto().getKyaFurigana());
+        //顧客会員番号
+        ecSalesTemporaryDto.setEcstKaiinNo(page.getEcKokyakuLoginDto().getKyaKaiinNo());
+        //顧客メールアドレス
+        ecSalesTemporaryDto.setEcstKyaMailAddress(page.getEcKokyakuLoginDto().getKyaMailAddress());
+        //顧客電話番号
+        ecSalesTemporaryDto.setEcstKyaTel1(page.getEcKokyakuLoginDto().getKyaTel1());
+        //顧客携帯電話番号
+        ecSalesTemporaryDto.setEcstKyaMTel1(page.getEcKokyakuLoginDto().getKyaMTel1());
+        //顧客都道府県コード
+        ecSalesTemporaryDto.setEcstKyaAddCd(page.getEcKokyakuLoginDto().getKyaAddCd());
+        //顧客郵便番号
+        ecSalesTemporaryDto.setEcstKyaPostNo1(page.getEcKokyakuLoginDto().getKyaPostNo1());
+        //顧客住所１
+        ecSalesTemporaryDto.setEcstKyaAddress1(page.getEcKokyakuLoginDto().getKyaAddress1());
+        //顧客住所２
+        ecSalesTemporaryDto.setEcstKyaAddress2(page.getEcKokyakuLoginDto().getKyaAddress2());
+        //顧客住所３
+        ecSalesTemporaryDto.setEcstKyaAddress3(page.getEcKokyakuLoginDto().getKyaAddress3());
+        //顧客担当者コード
+        ecSalesTemporaryDto.setEcstKyaTantouCd(page.getEcKokyakuLoginDto().getKyaTantouCd());
+        //顧客担当者名
+        if (!GrStr.isBlank(page.getEcKokyakuLoginDto().getKyaTantouCd())) {
+        	HansokuUserDto hansokuUserDto = hansokuUserDao.selectById(page.eCompanyCd, page.getEcKokyakuLoginDto().getKyaTantouCd());
+        	if (hansokuUserDto != null) {
+        		ecSalesTemporaryDto.setEcstKyaTantouName(hansokuUserDto.getHaUserName());
+        	}
+        }
+        //商品合計金額
+        ecSalesTemporaryDto.setEcstSubtotal(page.subtotal);
+        //決済総額
+        ecSalesTemporaryDto.setEcstTotal(page.total);
+        //決済手数料
+        if (page.csfFee != null) {
+        	ecSalesTemporaryDto.setEcstFee(page.csfFee);
+        } else {
+        	ecSalesTemporaryDto.setEcstFee(0);
+        }
+        //送料
+        if (page.cspPostage != null) {
+        	ecSalesTemporaryDto.setEcstPostage(page.cspPostage);
+        } else {
+        	ecSalesTemporaryDto.setEcstPostage(0);
+        }
+        //決済方法コード
+        ecSalesTemporaryDto.setEcstMethodCd(page.creditSettleFeeDto.getCsfMethodCd());
+        //決済方法名
+        ecSalesTemporaryDto.setEcstMethodName(page.creditSettleFeeDto.getCsfMethodName());
+        //配送会社コード
+        ecSalesTemporaryDto.setEcstPostageCd(page.creditSettlePostageDto.getCspPostageCd());
+        //配送会社名
+        ecSalesTemporaryDto.setCspDeliveryCompanyName(page.creditSettlePostageDto.getCspDeliveryCompanyName());
+        //状態
+        //クレジットカードの場合
+        if (HmConst.SETTLEMENT_CREDIT.equals(page.creditSettleFeeDto.getCsfMethodCd())) {
+        	//未決済
+        	ecSalesTemporaryDto.setEcstStatus(HmConst.NOT_CREDIT_COMPLETE);
+
+        //クレジットカード以外の場合
+        } else {
+        	//未入金
+        	ecSalesTemporaryDto.setEcstStatus(HmConst.NOT_MONEY_RECEIVED);
+        }
+
+        //決済手数料区分
+        ecSalesTemporaryDto.setEcstFeeKbn(page.creditSettleFeeDto.getCsfFeeKbn());
+        //送料区分
+        ecSalesTemporaryDto.setEcstPostageKbn(page.creditSettlePostageDto.getCspPostageKbn());
+        //全ての商品が送料無料ならばtrue
+        ecSalesTemporaryDto.setEcstGdPostageFreeFlg(page.ecstGdPostageFreeFlg);
+
+        //非アクティブ
+        ecSalesTemporaryDto.setEcstActiveFlg(false);
+
+        //備考
+        ecSalesTemporaryDto.setEcstNotes(page.ecstNotes);
+
+        // 消費税の計算 /////////////////////////////
+        ecSalesTemporaryDto.setEcstConsumptionTax(calculateConsumptionTax(page));
+
+        ecSalesTemporaryDao.insert(ecSalesTemporaryDto);
+
+        // 商品IDでソートも不要
+//        //商品IDでソート
+//        final class NowBuyGoodsDtoComparator implements Comparator<BuyGoodsDto>{
+//			@Override
+//			public int compare(BuyGoodsDto arg0, BuyGoodsDto arg1) {
+//				return arg0.getGdsGoodsId().compareTo(arg1.getGdsGoodsId());
+//			}
+//
+//        }
+//        Collections.sort(page.buyGoodsDtoItems, new NowBuyGoodsDtoComparator());
+
+        //仮売上明細
+        int seq = 0;
+        for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
+
+        	EcSalesTemporaryDetailDto ecSalesTemporaryDetailDto = new EcSalesTemporaryDetailDto();
+			ecSalesTemporaryDetailDto.setCompanyCd(page.eCompanyCd);
+			ecSalesTemporaryDetailDto.setOfficeCd(page.eOfficeCd);
+			// 仮売上コード
+			ecSalesTemporaryDetailDto.setEcstNo(orderNo);
+			// 仮売上コード明細番号
+			ecSalesTemporaryDetailDto.setEcstNoSeq(BigDecimal.valueOf(++seq));
+			// 商品ID
+			ecSalesTemporaryDetailDto.setEcstdGoodsId(buyGoodsDto.getGdsGoodsId());
+			// 商品名
+			ecSalesTemporaryDetailDto.setEcstdGoodsName(buyGoodsDto.getGdsGoodsName());
+			// 商品グループ
+			ecSalesTemporaryDetailDto.setEcstdGoodsGroup(buyGoodsDto.getGdsGoodsGroup());
+			// 商品グループ名
+			ecSalesTemporaryDetailDto.setEcstdGoodsGroupName(buyGoodsDto.getGdsGoodsGroupName());
+			// 数量
+			ecSalesTemporaryDetailDto.setEcstdAmount(buyGoodsDto.getAmount());
+			// 商品単価
+			ecSalesTemporaryDetailDto.setEcstdGoodsPrice(buyGoodsDto.getKgaGoodsPrice());
+			// 合計金額
+			ecSalesTemporaryDetailDto.setEcstdGoodsTotal(buyGoodsDto.getAmount() * buyGoodsDto.getKgaGoodsPrice());
+			// 送料無料
+			ecSalesTemporaryDetailDto.setEcstdPostageFreeFlg(buyGoodsDto.isKgaPostageFreeFlg());
+			// 備考
+			ecSalesTemporaryDetailDto.setEcstdNotes(buyGoodsDto.getNotes());
+			// 公開商品コード
+			ecSalesTemporaryDetailDto.setEcstdPublicGoodsCd(buyGoodsDto.getGdsPublicGoodsCd());
+			// 消費税率
+			ecSalesTemporaryDetailDto.setEcstdConsumptionTaxRate(buyGoodsDto.getConsumptionTaxRate());
+			// 消費税対象額
+			ecSalesTemporaryDetailDto.setEcstdConsumptionTaxPrice(buyGoodsDto.getConsumptionTaxPrice());
+			// 消費税額
+			ecSalesTemporaryDetailDto.setEcstdConsumptionTax(buyGoodsDto.getConsumptionTax());
+			// 税区分
+			ecSalesTemporaryDetailDto.setEcstdConsumptionTaxKbn(buyGoodsDto.getConsumptionTaxKbn());
+
+			ecSalesTemporaryDetailDao.insert(ecSalesTemporaryDetailDto);
+		}
+	}
+
+	/**
+	 * イプシロンに問い合わせて、決済画面のURLを取得
+	 * TLS1.2対応
+	 * java8のサーバ経由でイプシロンへ問い合わせる
+	 *
+	 * @throws IOException
+	 * @throws ParserConfigurationException
+	 * @throws SAXException
+	 * @throws JDOMException
+	 * @throws KeyStoreException
+	 * @throws NoSuchAlgorithmException
+	 * @throws UnrecoverableKeyException
+	 * @throws KeyManagementException
+	 */
+	public ResultEpsilonDto goJava8EpsilonServer(Hmme00109Page page, BigDecimal orderNo) throws IOException, ParserConfigurationException, SAXException, JDOMException, KeyManagementException, UnrecoverableKeyException, NoSuchAlgorithmException, KeyStoreException {
+
+        DefaultHttpClient httpclient = null;
+        HttpPost post = null;
+        HttpEntity entity = null;
+
+        String resultStr = "";
+
+        CreditSettleActingInfoDto creditSettleActingInfoDto = creditSettleActingInfoDao.selectById(page.eCompanyCd);
+
+        try {
+/*
+        	//サーバー証明書の検証を行わない
+        	TrustStrategy trustStrategy = new TrustStrategy() {
+				@Override
+				public boolean isTrusted(X509Certificate[] chain, String authType)
+						throws CertificateException {
+					return true;
+				}
+			};
+			X509HostnameVerifier hostnameVerifier = new AllowAllHostnameVerifier();
+	        SSLSocketFactory sslSf = new SSLSocketFactory(trustStrategy, hostnameVerifier);
+	        SchemeRegistry schemeRegistry = new SchemeRegistry();
+	        schemeRegistry.register(new Scheme("https", 443, sslSf));
+	        ClientConnectionManager connection = new ThreadSafeClientConnManager(schemeRegistry);
+
+        	httpclient = new DefaultHttpClient(connection);
+*/
+
+        	httpclient = new DefaultHttpClient();
+
+			HttpParams httpParams = httpclient.getParams();
+			//接続確立のタイムアウトを設定（単位：ms）
+			HttpConnectionParams.setConnectionTimeout(httpParams, 500*1000);
+			//接続後のタイムアウトを設定（単位：ms）
+			HttpConnectionParams.setSoTimeout(httpParams, 500*1000);
+
+			//java8のサーバ
+			ParamMastDto paramMastDto = this.hmCommonLogic.getParam("ec.epsilon.pk.url");
+			post = new HttpPost(paramMastDto.getParamValue());
+
+	    	ArrayList<NameValuePair> params = new ArrayList<NameValuePair>();
+
+	    	//イプシロンURL
+            params.add(new BasicNameValuePair("csai_settle_url", creditSettleActingInfoDto.getCsaiSettleUrl()));
+            //イプシロン契約コード
+            params.add(new BasicNameValuePair("contract_code", creditSettleActingInfoDto.getCsaiContractCode()));
+
+            //会社コード/店舗コード/顧客コード（決済画面から戻った時にセッションが切れ、これらの情報が取れなくなるので、ここに入れて決済画面の戻りで受け取る）
+            params.add(new BasicNameValuePair("user_id", page.eCompanyCd + "/" + page.eOfficeCd + "/" + page.getEcKokyakuLoginDto().getKokyakuCd()));
+
+            String userName = "";
+    		if (HmConst.KYA_KBN_KOJIN.equals(page.getEcKokyakuLoginDto().getKyaKbn())) {
+    			userName = page.getEcKokyakuLoginDto().getKyaNameSei() + " " + page.getEcKokyakuLoginDto().getKyaNameMei();
+    		//企業
+    		} else {
+    			userName = page.getEcKokyakuLoginDto().getKyaName();
+    		}
+    		if (userName.length() > 32) {
+    			params.add(new BasicNameValuePair("user_name", userName.substring(0, 32)));
+    		} else {
+    			params.add(new BasicNameValuePair("user_name", userName));
+    		}
+
+            params.add(new BasicNameValuePair("user_mail_add", page.getEcKokyakuLoginDto().getKyaMailAddress()));
+
+            String itemCode = "";
+            String itemName = "";
+            for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
+				itemCode += buyGoodsDto.getGdsGoodsId() + "/";
+				itemName += buyGoodsDto.getGdsGoodsName() + "/";
+			}
+            itemCode = itemCode.substring(0, itemCode.lastIndexOf("/"));
+            itemName = itemName.substring(0, itemName.lastIndexOf("/"));
+
+            if (itemCode.length() > 64) {
+            	params.add(new BasicNameValuePair("item_code", itemCode.substring(0, 64)));
+            } else {
+            	params.add(new BasicNameValuePair("item_code", itemCode));
+            }
+            if (itemName.length() > 32) {
+            	params.add(new BasicNameValuePair("item_name", itemName.substring(0, 32)));
+            } else {
+            	params.add(new BasicNameValuePair("item_name", itemName));
+            }
+            params.add(new BasicNameValuePair("order_number", orderNo.toString()));
+            params.add(new BasicNameValuePair("st_code", "10000-0000-00000"));
+
+            params.add(new BasicNameValuePair("mission_code", "1"));
+            params.add(new BasicNameValuePair("item_price", page.total.toString()));
+            params.add(new BasicNameValuePair("process_code", "1"));
+            params.add(new BasicNameValuePair("xml", "1"));
+
+	    	post.setEntity(new UrlEncodedFormEntity(params, "EUC-JP"));
+
+	    	HttpResponse response = null;
+	    	try {
+	    		response = httpclient.execute(post);
+	    	} catch (Exception e) {
+	    		//java8サーバ接続エラー
+    			List<Object> olist = new ArrayList<Object>();
+    			olist.add("PK");
+    			throw new SRuntimeException("Eapp6023", olist.toArray());
+			}
+
+            if(response.getStatusLine().getStatusCode() != 200 ){
+    			List<Object> olist = new ArrayList<Object>();
+    			olist.add("PK");
+    			throw new SRuntimeException("Eapp6022", olist.toArray());
+            }
+
+            entity = response.getEntity();
+            if (entity != null) {
+
+            	resultStr = EntityUtils.toString(entity);
+
+                EntityUtils.consume(entity);
+                post.abort();
+            }
+
+        }finally {
+            httpclient.getConnectionManager().shutdown();
+        }
+
+        //結果の戻り無し
+        if (GrStr.isBlank(resultStr)) {
+			throw new SRuntimeException("Eapp6045");
+        }
+
+		//java8サーバからの戻り
+		HashMap<String, Object> map = JSON.decode( resultStr );
+		if (map == null) {
+			throw new SRuntimeException("Eapp6045");
+		}
+
+		if (map.get("local-err-goEpsilon") != null) {
+
+			String localErrGoEpsilon = (String)map.get("local-err-goEpsilon");
+
+			if ("1".equals(localErrGoEpsilon)) {
+
+				//代行会社への接続エラー
+    			List<Object> olist = new ArrayList<Object>();
+    			olist.add("epsilon");
+    			throw new SRuntimeException("Eapp6023", olist.toArray());
+
+			} else if ("2".equals(localErrGoEpsilon)) {
+				//status != 200
+    			List<Object> olist = new ArrayList<Object>();
+    			olist.add("epsilon");
+    			throw new SRuntimeException("Eapp6022", olist.toArray());
+			}
+		}
+
+		//java8サーバでエラー有り
+		if (map.get("local-err-prerender") != null) {
+
+			//処理中にException発生
+			String localErrPrerender = (String)map.get("local-err-prerender");
+			page.logger.error(localErrPrerender);
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("PK-prerender");
+			throw new SRuntimeException("Eapp6023", olist.toArray());
+		}
+
+        //イプシロンからの戻り
+        ResultEpsilonDto resultEpsilonDto = new ResultEpsilonDto();
+		if (map.get("result") != null) {
+			resultEpsilonDto.setResult((String)map.get("result"));
+		}
+		if (map.get("err_code") != null) {
+			resultEpsilonDto.setErrCode((String)map.get("err_code"));
+		}
+		if (map.get("err_detail") != null) {
+			resultEpsilonDto.setErrDetail((String)map.get("err_detail"));
+		}
+		if (map.get("memo1") != null) {
+			resultEpsilonDto.setMemo1((String)map.get("memo1"));
+		}
+		if (map.get("memo2") != null) {
+			resultEpsilonDto.setMemo2((String)map.get("memo2"));
+		}
+		if (map.get("redirect") != null) {
+			resultEpsilonDto.setRedirect((String)map.get("redirect"));
+		}
+
+        //イプシロンからの戻りがエラー
+        if (GrStr.isBlank(resultEpsilonDto.getResult()) || "0".equals(resultEpsilonDto.getResult())) {
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("err_code=" + resultEpsilonDto.getErrCode() + ":err_detail=" + resultEpsilonDto.getErrDetail());
+			throw new SRuntimeException("Eapp6020", olist.toArray());
+        }
+
+        return resultEpsilonDto;
+	}
+
+	/**
+	 * イプシロンに問い合わせて、決済画面のURLを取得
+	 *
+	 * @throws IOException
+	 * @throws ParserConfigurationException
+	 * @throws SAXException
+	 * @throws JDOMException
+	 */
+	/*
+	public ResultEpsilonDto goEpsilon(Hmme00109Page page, BigDecimal orderNo) throws IOException, ParserConfigurationException, SAXException, JDOMException {
+
+        DefaultHttpClient httpclient = null;
+        HttpPost post = null;
+        HttpEntity entity = null;
+
+        String resultXML = "";
+
+        CreditSettleActingInfoDto creditSettleActingInfoDto = creditSettleActingInfoDao.selectById(page.eCompanyCd);
+
+        try {
+        	httpclient = new DefaultHttpClient();
+
+			HttpParams httpParams = httpclient.getParams();
+			//接続確立のタイムアウトを設定（単位：ms）
+			HttpConnectionParams.setConnectionTimeout(httpParams, 500*1000);
+			//接続後のタイムアウトを設定（単位：ms）
+			HttpConnectionParams.setSoTimeout(httpParams, 500*1000);
+
+			post = new HttpPost(creditSettleActingInfoDto.getCsaiSettleUrl());
+
+	    	ArrayList<NameValuePair> params = new ArrayList<NameValuePair>();
+            params.add(new BasicNameValuePair("contract_code", creditSettleActingInfoDto.getCsaiContractCode()));
+
+            //会社コード/店舗コード/顧客コード（決済画面から戻った時にセッションが切れ、これらの情報が取れなくなるので、ここに入れて決済画面の戻りで受け取る）
+            params.add(new BasicNameValuePair("user_id", page.eCompanyCd + "/" + page.eOfficeCd + "/" + page.getEcKokyakuLoginDto().getKokyakuCd()));
+
+            String userName = "";
+    		if (HmConst.KYA_KBN_KOJIN.equals(page.getEcKokyakuLoginDto().getKyaKbn())) {
+    			userName = page.getEcKokyakuLoginDto().getKyaNameSei() + " " + page.getEcKokyakuLoginDto().getKyaNameMei();
+    		//企業
+    		} else {
+    			userName = page.getEcKokyakuLoginDto().getKyaName();
+    		}
+    		if (userName.length() > 32) {
+    			params.add(new BasicNameValuePair("user_name", userName.substring(0, 32)));
+    		} else {
+    			params.add(new BasicNameValuePair("user_name", userName));
+    		}
+
+            params.add(new BasicNameValuePair("user_mail_add", page.getEcKokyakuLoginDto().getKyaMailAddress()));
+
+            String itemCode = "";
+            String itemName = "";
+            for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
+				itemCode += buyGoodsDto.getGdsGoodsId() + "/";
+				itemName += buyGoodsDto.getGdsGoodsName() + "/";
+			}
+            itemCode = itemCode.substring(0, itemCode.lastIndexOf("/"));
+            itemName = itemName.substring(0, itemName.lastIndexOf("/"));
+
+            if (itemCode.length() > 64) {
+            	params.add(new BasicNameValuePair("item_code", itemCode.substring(0, 64)));
+            } else {
+            	params.add(new BasicNameValuePair("item_code", itemCode));
+            }
+            if (itemName.length() > 32) {
+            	params.add(new BasicNameValuePair("item_name", itemName.substring(0, 32)));
+            } else {
+            	params.add(new BasicNameValuePair("item_name", itemName));
+            }
+            params.add(new BasicNameValuePair("order_number", orderNo.toString()));
+            params.add(new BasicNameValuePair("st_code", "10000-0000-00000"));
+
+            params.add(new BasicNameValuePair("mission_code", "1"));
+            params.add(new BasicNameValuePair("item_price", page.total.toString()));
+            params.add(new BasicNameValuePair("process_code", "1"));
+            params.add(new BasicNameValuePair("xml", "1"));
+
+	    	post.setEntity(new UrlEncodedFormEntity(params, "EUC-JP"));
+
+	    	HttpResponse response = null;
+	    	try {
+	    		response = httpclient.execute(post);
+	    	} catch (Exception e) {
+	    		//代行会社への接続エラー
+	    		throw new SRuntimeException("Eapp6023");
+			}
+
+            if(response.getStatusLine().getStatusCode() != 200 ){
+            	throw new SRuntimeException("Eapp6022");
+            }
+
+            entity = response.getEntity();
+            if (entity != null) {
+
+            	resultXML = EntityUtils.toString(entity);
+
+                EntityUtils.consume(entity);
+                post.abort();
+            }
+
+        }finally {
+            httpclient.getConnectionManager().shutdown();
+        }
+
+        //イプシロンからの戻り解析
+        //エンコードx-sjis-cp932だとSAXBuilderでエラーになるので置換
+        resultXML = resultXML.replace("x-sjis-cp932", "EUC-JP");
+
+        Document doc = new SAXBuilder().build(new ByteArrayInputStream(resultXML.getBytes()));
+        Element root = doc.getRootElement();
+        Iterator itr  = root.getChildren().iterator();
+
+        ResultEpsilonDto resultEpsilonDto = new ResultEpsilonDto();
+        while (itr.hasNext()) {
+        	Element e = (Element) itr.next();
+        	List<Attribute> elist = e.getAttributes();
+        	for (Attribute attribute : elist) {
+
+        		if ("result".equals(attribute.getName())) {
+        			resultEpsilonDto.setResult(attribute.getValue());
+        		} else if ("err_code".equals(attribute.getName())) {
+        			resultEpsilonDto.setErrCode(attribute.getValue());
+        		} else if ("err_detail".equals(attribute.getName())) {
+        			resultEpsilonDto.setErrDetail(GrURLDecoder.decode(attribute.getValue(), "sjis"));
+        		} else if ("memo1".equals(attribute.getName())) {
+        			resultEpsilonDto.setMemo1(GrURLDecoder.decode(attribute.getValue(), "sjis"));
+        		} else if ("memo2".equals(attribute.getName())) {
+        			resultEpsilonDto.setMemo2(GrURLDecoder.decode(attribute.getValue(), "sjis"));
+        		} else if ("redirect".equals(attribute.getName())) {
+        			resultEpsilonDto.setRedirect(GrURLDecoder.decode(attribute.getValue(), "sjis"));
+        		}
+        	}
+        }
+
+        //イプシロンからの戻りがエラー
+        if (GrStr.isBlank(resultEpsilonDto.getResult()) || "0".equals(resultEpsilonDto.getResult())) {
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("err_code=" + resultEpsilonDto.getErrCode() + ":err_detail=" + resultEpsilonDto.getErrDetail());
+			throw new SRuntimeException("Eapp6020", olist.toArray());
+        }
+
+        return resultEpsilonDto;
+	}
+	*/
+
+	/**
+	 * 非アクティブの仮売上を削除
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param orderNo
+	 */
+	public void deleteNotActive(Integer companyCd, Integer officeCd, BigDecimal orderNo) {
+		ecSalesTemporaryDao.deleteNotActiveByKey(companyCd, officeCd, orderNo);
+	}
+	/**
+	 * 一見様顧客情報を既存のECサイト顧客情報に設定する。
+	 * @param page
+	 */
+	public void notRegularCustomerToEcKokyakuLogin(Hmme00109Page page) {
+		//顧客名（姓)
+		page.getEcKokyakuLoginDto().setKyaNameSei(page.kyaNameSeiXXX);
+		//顧客名(名)
+		page.getEcKokyakuLoginDto().setKyaNameMei(page.kyaNameMeiXXX);
+		//社名
+		page.getEcKokyakuLoginDto().setKyaName(page.kyaNameXXX);
+		//顧客名フリガナ
+		page.getEcKokyakuLoginDto().setKyaFurigana(page.kyaFuriganaXXX);
+		//顧客メールアドレス
+		page.getEcKokyakuLoginDto().setKyaMailAddress(page.kyaMailAddressXXX);
+		//顧客電話番号
+		page.getEcKokyakuLoginDto().setKyaTel1(page.kyaTel1XXX);
+		//顧客携帯番号
+		page.getEcKokyakuLoginDto().setKyaMTel1(page.kyaMTel1XXX);
+		//顧客郵便番号
+		page.getEcKokyakuLoginDto().setKyaPostNo1(page.kyaPostNo1XXX);
+		//顧客都道府県
+		page.getEcKokyakuLoginDto().setKyaAddCd(page.kyaAddCd);
+		//顧客住所１
+		page.getEcKokyakuLoginDto().setKyaAddress1(page.kyaAddress1XXX);
+		//顧客住所２
+		page.getEcKokyakuLoginDto().setKyaAddress2(page.kyaAddress2XXX);
+		//顧客住所３
+		page.getEcKokyakuLoginDto().setKyaAddress3(page.kyaAddress3XXX);
+	}
+	/**
+	 * 一見様入力項目必須チェック
+	 * @param page
+	 */
+	public void checkGuestInputItem(Hmme00109Page page){
+		//メールアドレス重複チェック
+		if(chkKyaMailAddress(page.eCompanyCd, page.kyaMailAddress) ){
+			List<Object> olist = new ArrayList<Object>();
+			olist.add(page.kyaMailAddress);
+			throw new SRuntimeException("Eapp1172", olist.toArray());
+		}
+
+	}
+	/**
+	 * ユーザ登録と完了のお知らせメール送信
+	 *
+	 * @param page
+	 * @throws PublicKaiinNoLogicException
+	 */
+	public KokyakuDto registKokyakuData(Hmme00109Page page) throws IOException, PublicKaiinNoLogicException {
+
+		// 会員番号を作成
+		String kaiinNo = page.eOfficeCd + "-0-" +  this.kokyakuDao.getNextvalKyaKaiinNoSeq();
+
+		//顧客テーブルに追加
+		KokyakuDto kokyakuDto = new KokyakuDto();
+		kokyakuDto.setCompanyCd(page.eCompanyCd);						// 会社コード
+		kokyakuDto.setKyaKaiinNo(kaiinNo);								// 会員番号
+		kokyakuDto.setKyaNameSei(page.kyaNameSei);
+		kokyakuDto.setKyaNameMei(page.kyaNameMei);
+		kokyakuDto.setKyaName(page.kyaNameSei + " " + page.kyaNameMei);	// 顧客名
+		kokyakuDto.setKyaTel1(page.kyaTel1XXX);							// 顧客（電話番号）
+		kokyakuDto.setKyaMTel1(page.kyaMTel1XXX);						// 顧客（携帯番号）
+		kokyakuDto.setKyaPostNo1(page.kyaPostNo1XXX);					// 顧客（郵便番号）
+		kokyakuDto.setKyaAddCd(page.kyaAddCd);							// 顧客（都道府県）
+		kokyakuDto.setKyaAddress1(page.kyaAddress1);					// 顧客（住所１）
+		kokyakuDto.setKyaAddress2(page.kyaAddress2);					// 顧客（住所２）
+		kokyakuDto.setKyaAddress3(page.kyaAddress3);					// 顧客（住所３）
+		kokyakuDto.setKyaKbn(HmConst.KYA_KBN_KOJIN);					// 顧客区分
+		kokyakuDto.setKyaFurigana(page.kyaFurigana);					// フリガナ
+		kokyakuDto.setKyaMailAddress(page.kyaMailAddress);				// メールアドレス
+//		kokyakuDto.setMakKbn(page.makKbn);								// メールアドレス区分(PC)
+		kokyakuDto.setMgFlg(true);										// メルマガ購読フラグ
+		kokyakuDto.setEnqFlg(true);										// アンケート対象フラグ
+		kokyakuDto.setKyaPoint(0);										// ポイント
+		kokyakuDto.setKyaPass(page.kyaPassXXX);							// パスワード
+		kokyakuDto.setKyaKaiinFirstLoginFlg(true);						// 会員ページ初回ログインフラグ
+		kokyakuDto.setRegUser(HmConst.WEB_SYSTEM_USERID);				// 登録ユーザ
+		kokyakuDto.setRegDate(GrDate.getSysTimestamp());				// 登録日付
+		kokyakuDto.setUpdUser(HmConst.WEB_SYSTEM_USERID);				// 更新ユーザ
+		kokyakuDto.setTimestamp(GrDate.getSysTimestamp());				// 更新日付
+		kokyakuDto.setKyaPublicKaiinNo(this.publicKaiinNoLogic.getNewPublicKaiinNo(page.eCompanyCd, page.eOfficeCd, HmConst.WEB_SYSTEM_USERID));
+
+		this.kokyakuDao.insert(kokyakuDto);
+
+		// 追加したデータを検索し、顧客コード(kokyaku_cd) 取得
+		kokyakuDto = null;
+		kokyakuDto = this.kokyakuDao.selectByCoKyaNo(page.eCompanyCd, kaiinNo);
+
+		//会員登録時にデフォルトで所属する顧客管理グループの登録
+		KokyakuKanriGroupDto kokyakuKanriGroupDto = kokyakuKanriGroupDao.selectEcNewKokyakuAttacheGroup(page.eCompanyCd);
+		if (kokyakuKanriGroupDto != null) {
+
+			KokyakuKanriGroupLinkDto kkglDto = new KokyakuKanriGroupLinkDto();
+			//顧客グループコード
+			kkglDto.setKokyakuGroupCode( kokyakuKanriGroupDto.getKokyakuGroupCode() );
+			//顧客コード
+			kkglDto.setKokyakuCd( kokyakuDto.getKokyakuCd() );
+			//登録ユーザ
+			kkglDto.setRegUser( HmConst.WEB_SYSTEM_USERID );
+			//登録日付
+			kkglDto.setRegDate( GrDate.getSysTimestamp() );
+			//更新ユーザ
+			kkglDto.setUpdUser( HmConst.WEB_SYSTEM_USERID );
+			//更新日付
+			kkglDto.setTimestamp( GrDate.getSysTimestamp() );
+
+			//顧客管理グループリンク登録
+			this.kokyakuKanriGroupLinkDao.insert(kkglDto);
+			kkglDto = null;
+
+		}
+
+        //メール送信失敗時、DB更新はロールバックしない
+        try {
+        	sendMailToUser(page);
+        } catch (Exception e) {
+		}
+
+        return kokyakuDto;
+	}
+	/**
+	 * メール存在チェック
+	 * @return
+	 */
+	private boolean chkKyaMailAddress(final Integer companyCd, final String chkKyaMailAddress ){
+
+		//メールアドレスで検索
+		int ret = this.kokyakuDao.selectByKyaMailAddress(companyCd, chkKyaMailAddress ).size();
+
+		if(0==ret){
+			return false;
+		}else{
+			return true;
+		}
+	}
+	/**
+	 * 完了のお知らせメール送信
+	 *
+	 * @param page
+	 * @throws IOException
+	 *
+	 */
+	private void sendMailToUser(Hmme00109Page page) throws IOException {
+
+		OfficeDto officeDto = this.officeDao.selectByCompanyCdOfficeCd(page.eCompanyCd, page.eOfficeCd);
+
+		String ecSiteUrl = this.hmProp.rPropStr(HmConst.HM_LOGIN_ROOT_PROPKEY) + "eclogin/" + page.eCompanyCd + "/" + page.eOfficeCd + "/";
+
+		// 会員登録メール送信
+		String toMailAdd = page.kyaMailAddress;
+		String fromMailAdddd = this.hmCommonLogic.getStrParam(null, null, "webmaster.address");	// 送信者アドレス
+		String fromName = "";				// 送信者表示名
+
+		if (officeDto != null) {
+			fromName = GrStr.nullChanged(officeDto.getOfName(), "");
+		}
+
+		// 件名
+		String subject = this.hmCommonLogic.getStrParam(null, null, "hmme00117.mail.subject");
+
+		// 本文
+		String body = this.hmCommonLogic.getStrParam(null, null, "hmme00117.mail.body");
+
+		if (officeDto != null) {
+			body = body.replace(HmConst.EC_MAIL_BODY_LABEL_CONTACT, GrStr.nullChanged(officeDto.getOfMail(), ""));
+			body = body.replace(HmConst.EC_MAIL_BODY_LABEL_OFFICE_NAME, GrStr.nullChanged(officeDto.getOfName(), ""));
+		}
+
+		body = body.replace( HmConst.EC_MAIL_BODY_LABEL_NAME, page.kyaNameSei + " " + page.kyaNameMei);
+
+		body = body.replace("{ecloginUrl}", GrStr.nullChanged(ecSiteUrl, ""));
+		// メール送信
+		this.hmMailSender.setSmtpSvrInfo();
+		List<String> toMailAddList = new ArrayList<String>();
+		toMailAddList.add(toMailAdd);
+		this.hmMailSender.setSendMailInfo(subject, body, toMailAddList, fromMailAdddd, fromName, null, null, null);
+		this.sendMail();
+
+	}
+
+	/**
+	 * 消費税を計算する
+	 * @return
+	 */
+	private Integer calculateConsumptionTax(Hmme00109Page page) {
+		Integer comsumptionTax = 0;
+
+		// Mapを生成　同じ消費税率のDTOをまとめる
+		Map<Double, List<BuyGoodsDto>>  mapBuyGoods = new HashMap<Double, List<BuyGoodsDto>>();
+
+		List<BuyGoodsDto> lstMapGoodsDto = null;
+		for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
+			// Mapに消費税が登録済かチェック
+			if(mapBuyGoods.containsKey(buyGoodsDto.getConsumptionTaxRate())) {
+				lstMapGoodsDto = mapBuyGoods.get(buyGoodsDto.getConsumptionTaxRate());
+			} else {
+				lstMapGoodsDto = new ArrayList<BuyGoodsDto>();
+			}
+			lstMapGoodsDto.add(buyGoodsDto);
+			// Mapに格納
+			mapBuyGoods.put(buyGoodsDto.getConsumptionTaxRate(), lstMapGoodsDto);
+		}
+
+		// レシート単位の消費税
+		BigDecimal bdSalesConTax = new BigDecimal(0);
+
+		for(Map.Entry<Double, List<BuyGoodsDto>> e : mapBuyGoods.entrySet()) {
+			Double taxRitsu = e.getKey();
+			List<BuyGoodsDto> lstMapVal = e.getValue();
+
+			// 集計値から消費税を算出する
+			BigDecimal bdProceeds = new BigDecimal(0);
+			for(BuyGoodsDto buyGoodsDto : lstMapVal) {
+				// 商品金額
+				BigDecimal goodsSaleProceeds = new BigDecimal(buyGoodsDto.getAmount() * buyGoodsDto.getKgaGoodsPrice());
+				bdProceeds = bdProceeds.add(goodsSaleProceeds);
+			}
+			BigDecimal bdTax = new BigDecimal(0);
+			if(0 != taxRitsu) {	// 税率が0でないとき
+				bdTax = bdProceeds.multiply(new BigDecimal(taxRitsu));
+				bdTax = bdTax.divide(new BigDecimal(100 + taxRitsu), BigDecimal.ROUND_DOWN);
+			}
+
+			// レシート単位の消費税に加算
+			bdSalesConTax = bdSalesConTax.add(bdTax);
+
+			// 商品毎の消費税を算出する
+			BigDecimal bdSumGoodsTax = new BigDecimal(0);	// 商品消費税合計値
+			for(BuyGoodsDto buyGoodsDto : lstMapVal) {
+				BigDecimal bdGoodsTax = new BigDecimal(0);
+				BigDecimal goodsSaleProceeds = new BigDecimal(buyGoodsDto.getAmount() * buyGoodsDto.getKgaGoodsPrice());
+				if(!BigDecimal.ZERO.equals(goodsSaleProceeds) && 0 != taxRitsu) { // ゼロ除算よけ
+					bdGoodsTax = goodsSaleProceeds.multiply(new BigDecimal(taxRitsu));
+					bdGoodsTax = bdGoodsTax.divide(new BigDecimal(100 + taxRitsu), BigDecimal.ROUND_DOWN);
+				}
+
+				// 消費税額
+				buyGoodsDto.setConsumptionTax(bdGoodsTax.intValue());
+
+				// 商品合計を算出する
+				bdSumGoodsTax = bdSumGoodsTax.add(bdGoodsTax);
+			}
+
+			// 誤差を算出
+			Integer diff = (bdTax.subtract(bdSumGoodsTax)).intValue();
+			int pos = 0;
+			while(0 != diff) {
+				int fugo = 1;
+				if(diff < 0) fugo = -1;
+
+				if(lstMapVal.size() <= pos) pos = 0;
+				// 1づつ加算
+				BuyGoodsDto buyGoodsDto = lstMapVal.get(pos);
+				buyGoodsDto.setConsumptionTax(buyGoodsDto.getConsumptionTax() + (1 * fugo));
+
+				pos++;
+				if(fugo < 0) {
+					diff++;
+				} else {
+					diff--;
+				}
+			}
+
+			// 税対象額を設定する
+			for(BuyGoodsDto buyGoodsDto : lstMapVal) {
+				Integer goodsProceeds = buyGoodsDto.getAmount() * buyGoodsDto.getKgaGoodsPrice();
+				buyGoodsDto.setConsumptionTaxPrice(goodsProceeds - buyGoodsDto.getConsumptionTax());
+			}
+		}
+
+		comsumptionTax = bdSalesConTax.intValue();
+
+		return comsumptionTax;
+	}
+}

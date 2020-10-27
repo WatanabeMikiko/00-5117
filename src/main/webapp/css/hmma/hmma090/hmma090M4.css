@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+.LMcontainer .LM_left												{min-width:642px; vertical-align:top;}
+.LMcontainer .LM_right												{width:100%; padding-left:15px; vertical-align:top;}
+
+.LMcontainer .LM_left > table,
+.LMcontainer .LM_right > table										{width:100%; margin-bottom:15px;}
+.LMcontainer .LM_left > table tr th,
+.LMcontainer .LM_right > table tr th								{padding:0;}
+
+.LMcontainer .LM_left .box_head,
+.LMcontainer .LM_right .box_head									{height:34px; padding-left:15px; line-height:34px; font-size:16px; font-weight:bold; color:#fff; background-color:#3e3c41; border-top:1px solid #cacbc6; border-left:1px solid #cacbc6; border-right:1px solid #cacbc6; border-radius:6px 6px 0 0;}
+.LMcontainer .LM_left .box_head img									{vertical-align:middle; margin-top:-4px; margin-right:4px;}
+.LMcontainer .LM_right .box_head									{font-size:12px;}
+.LMcontainer .LM_left .box_body,
+.LMcontainer .LM_right .box_body									{padding:15px 5px 0; background-color:#ebece6; border-bottom:1px solid #cacbc6; border-left:1px solid #cacbc6; border-right:1px solid #cacbc6; border-radius:0 0 6px 6px;}
+.LMcontainer .LM_right .box_body									{padding:5px 15px 5px;}
+.LMcontainer .LM_left .box_body > table tr td						{width:190px; padding:0 10px 15px; vertical-align:top;}
+.LMcontainer .LM_left .box_body > table tr td p.description			{text-align: justify; padding:5px;}
+.LMcontainer .LM_right .box_body .involved							{padding:10px 0 10px; border-top:1px solid #cacbc6;}
+.LMcontainer .LM_right .box_body .involved:first-child				{border:none;}
+.LMcontainer .LM_right .box_body .involved a img					{opacity:0.8; filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=80); width:14px; height:auto; margin-top: -3px; margin-right:3px; vertical-align: middle;}
+.LMcontainer .LM_right .box_body .involved a:hover img				{opacity:1; filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=100);}
+.LMcontainer .LM_right .box_body .involved p						{margin-top:2px; text-align: justify;}
+
+.box_head									{height:34px; padding-left:15px; line-height:34px; font-size:16px; color:#fff; background-color:#3e3c41; border-top:1px solid #cacbc6; border-left:1px solid #cacbc6; border-right:1px solid #cacbc6; border-radius: 6px;}

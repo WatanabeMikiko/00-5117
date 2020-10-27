@@ -1,0 +1,90 @@
+@charset "utf-8";
+.addedItem		{ display:block; list-style:none; }
+.addedItem li	{
+	font-size:16px;
+	font-weight:bold;
+	line-height:20px;
+	margin-bottom:5px;
+	background:#ffffff;
+	display:block;
+	padding: 8px 12px 7px 12px;
+	border-radius: 3px;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-top: 1px solid #c6c7be;
+	border-right: 1px solid #c3c4bb;
+	border-bottom: 1px solid #a8a9a0;
+	border-left: 1px solid #c3c4bb;
+
+	-moz-box-shadow:
+		0px 1px 2px rgba(142,143,136,0.3);
+	-webkit-box-shadow:
+		0px 1px 2px rgba(142,143,136,0.3);
+}
+
+
+
+.addedItem li table				{ width:100%; }
+.addedItem li .btnDelete			{ margin-top:2px; float:right; display:block; width:15px; height:16px; background: url(../../../img/hmma/buttons/btn_sort_delete_off.png) no-repeat 1px 1px;}
+.addedItem li .btnDelete:hover	{ background: url(../../../img/hmma/icon/delete_sort.png) no-repeat;}
+
+/* Sort Table */
+.sortTable table					{ width:100%; }
+.sortTable .btnDelete			{ margin-top:3px; margin-right:17px; float:right; display:block; width:15px; height:16px; background: url(../../../img/hmma/buttons/btn_sort_delete_off.png) no-repeat 1px 1px;}
+.sortTable .btnDelete:hover		{ background: url(../../../img/hmma/icon/delete_sort.png) no-repeat;}
+
+body.sortItemPage								{ background:#f7f8f4; }
+div.sortItemTable								{ background-color:#f7f8f4; padding-top:3px; padding-bottom:5px; }
+tbody.sortTable tr								{ cursor:move; }
+tbody.sortTable tr.noSort						{ cursor:default; }
+div.sortItemTable .sortTable td					{ height:43px; background:url( ../../../img/hmma/bg/bg_sort_row_center_off.png ) repeat-x; padding-top:0px; padding-bottom:0px; border-bottom:none; border-top:none;}
+div.sortItemTable .sortTable td.mainCell			{ font-size:14px; font-weight:bold; padding-left:10px; }
+div.sortItemTable .sortTable td:first-child			{ background:url( ../../../img/hmma/bg/bg_sort_row_left_off.png ) no-repeat; width:47px; }
+div.sortItemTable .sortTable td.noSort			{ width:10px; }
+div.sortItemTable .sortTable td.end				{ background:url( ../../../img/hmma/bg/bg_sort_row_right_off.png ) no-repeat right; width:47px; }
+
+div.sortItemTable .customDragClass				{ color:#ffffff;  background-color:transparent; }
+div.sortItemTable .customDragClass td			{ background-image:url( ../../../img/hmma/bg/bg_sort_row_center_on.png ); }
+div.sortItemTable .customDragClass td:first-child	{ background-image:url( ../../../img/hmma/bg/bg_sort_row_left_on.png );}
+div.sortItemTable .customDragClass td.end		{ background-image:url( ../../../img/hmma/bg/bg_sort_row_right_on.png );}
+div.sortItemTable .customDragClass .btnDelete	{ background-image:url(../../../img/hmma/buttons/btn_sort_delete_drag.png); }
+
+div.sortItemTable2 .sortTable td				{ height:65px; background:url( ../../../img/hmma/bg/bg_sort_row_center_h57_off.png ) repeat-x; padding-top:0px; padding-bottom:0px; border-bottom:none; border-top:none;}
+div.sortItemTable2 .sortTable td.mainCell		{ font-size:14px; font-weight:bold; padding-left:10px; }
+div.sortItemTable2 .sortTable td:first-child	{ background:url( ../../../img/hmma/bg/bg_sort_row_left_h57_off.png ) no-repeat; width:47px; }
+div.sortItemTable2 .sortTable td.noSort			{ width:10px; }
+div.sortItemTable2 .sortTable td.end			{ background:url( ../../../img/hmma/bg/bg_sort_row_right_h57_off.png ) no-repeat right; width:47px; }
+
+div.sortItemTable2 .customDragClass				{ color:#ffffff;  background-color:transparent; }
+div.sortItemTable2 .customDragClass td			{ background-image:url( ../../../img/hmma/bg/bg_sort_row_center_h57_on.png ); }
+div.sortItemTable2 .customDragClass td:first-child	{ background-image:url( ../../../img/hmma/bg/bg_sort_row_left_h57_on.png );}
+div.sortItemTable2 .customDragClass td.end		{ background-image:url( ../../../img/hmma/bg/bg_sort_row_right_h57_on.png );}
+div.sortItemTable2 .customDragClass .btnDelete	{ background-image:url(../../../img/hmma/buttons/btn_sort_delete_drag.png); }
+
+/* Course Ticket */
+tbody.sortTableCourse											{  }
+tbody.sortTableCourse > tr										{ cursor:pointer; }
+tbody.sortTableCourse > tr.courseTicketUsed						{ cursor:default; }
+tbody.sortTableCourse > tr > td									{ font-size:14px; height:43px; background:url( ../../../img/hmma/bg/bg_sort_row_center_off.png ) repeat-x; padding-top:0px; padding-bottom:0px; border-bottom:none; border-top:none;}
+tbody.sortTableCourse > tr.courseTicketUsed > td					{ color:#c6c7be; background:url( ../../../img/hmma/bg/bg_row_center_siyouzumi_down.png ) ; }
+tbody.sortTableCourse > tr.courseTicketReserve > td				{ color:#c6c7be; background:url( ../../../img/hmma/bg/bg_row_center_siyouzumi_down.png ) ; }
+tbody.sortTableCourse > tr.courseTicketUse > td					{ color:#ffffff; background:url( ../../../img/hmma/bg/bg_row_center_siyou_off.png ) ; }
+tbody.sortTableCourse > tr.courseTicketUsed > td:first-child		{ width:79px; background:url( ../../../img/hmma/bg/bg_row_left_siyouzumi_down.png ) no-repeat; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketOK > td:first-child			{ width:79px; background:url( ../../../img/hmma/bg/bg_row_left_siyouka_off.png ) no-repeat; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketUse > td:first-child		{ width:79px; background:url( ../../../img/hmma/bg/bg_row_left_siyou_off.png ) no-repeat; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketReserve > td:first-child	{ width:79px; background:url( ../../../img/hmma/bg/bg_row_left_yoyakuzumi_down.png ) no-repeat; text-indent:-9999px; }
+
+tbody.sortTableCourse > tr.courseTicketUsed > td.courseRight		{ width:40px; background:url( ../../../img/hmma/bg/bg_row_right_siyouzumi_down.png ) no-repeat right; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketReserve > td.courseRight	{ width:40px; background:url( ../../../img/hmma/bg/bg_row_right_siyouzumi_down.png ) no-repeat right; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketOK > td.courseRight		{ width:40px; background:url( ../../../img/hmma/bg/bg_sort_row_right_off.png ) no-repeat right; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketUse > td.courseRight		{ width:40px; background:url( ../../../img/hmma/bg/bg_row_right_siyou_off.png ) no-repeat right; text-indent:-9999px; }
+
+tbody.sortTableCourse > tr.courseTicketUse:hover > td				{ color:#ffffff; background:url( ../../../img/hmma/bg/bg_row_center_on.png ) ; }
+tbody.sortTableCourse > tr.courseTicketOK:hover > td				{ color:#ffffff; background:url( ../../../img/hmma/bg/bg_row_center_on.png ) ; }
+tbody.sortTableCourse > tr.courseTicketOK:hover > td:first-child		{ width:79px; background:url( ../../../img/hmma/bg/bg_row_left_siyouka_on.png ) no-repeat; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketUse:hover > td:first-child		{ width:79px; background:url( ../../../img/hmma/bg/bg_row_left_siyou_on.png ) no-repeat; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketOK:hover > td.courseRight		{ width:40px; background:url( ../../../img/hmma/bg/bg_row_right_on.png ) no-repeat right; text-indent:-9999px; }
+tbody.sortTableCourse > tr.courseTicketUse:hover > td.courseRight	{ width:40px; background:url( ../../../img/hmma/bg/bg_row_right_on.png ) no-repeat right; text-indent:-9999px; }
+
+/* icons */
+td.icoTeq						{ background: url(../../../img/hmma/icon/item_teq.png) no-repeat; text-indent:19px;}

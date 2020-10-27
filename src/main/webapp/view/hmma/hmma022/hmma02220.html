@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>クーポン詳細</title>
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<!-- パワナレ共通js -->
+<script src="../../../js/hmma/common/over.js" type="text/javascript"></script>
+<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<base target="_self"/>
+</head>
+<body id="blankWindow">
+<form id="hmma02220Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="jsInitFlg" />
+<input type="hidden" id="clIndex"/>
+<input type="submit" id="doRePrerender" style="display:none;"/>
+
+
+
+<table class="blankWindowTitle">
+	<tr>
+		<td width="180">
+			<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+		</td>
+		<td>
+			<a class="btn btn_bk_12c" onclick="self.window.close();"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+		</td>
+	</tr>
+</table>
+
+<div class="blankWindowSubTitle">
+	クーポン詳細
+</div>
+
+<div class="tableBackBottom pb10">
+	<div class="mt10 ml15 mr15">
+		<div id="isAutoFlg">
+			<table class="normalTable">
+				<tr>
+					<th>
+						自動設定or手動設定
+					</th>
+					<td>
+						<span id="pctCouponKbnDisp-1" te:omittag="true"/>
+			 		</td>
+				</tr>
+				<tr>
+					<th>
+						適応期限
+					</th>
+					<td>
+						<span id="pctLimitDisp-1" te:omittag="true"/>
+			 		</td>
+				</tr>
+				<tr>
+					<th>
+						割引内容
+					</th>
+					<td>
+						<span id="pctDiscountDisp-1" te:omittag="true"/>
+			 		</td>
+				</tr>
+				<tr>
+					<th>
+						備考
+					</th>
+					<td>
+						<span id="pctNoteDisp-1" te:omittag="true"/>
+			 		</td>
+				</tr>
+				<tr>
+					<th>
+						店舗グループ
+					</th>
+					<td>
+						<span id="tenpoGroupNameDisp-1" te:omittag="true"/>
+			 		</td>
+				</tr>
+			</table>
+		</div>
+		<div id="isNotAutoFlg">
+			<table class="normalTable">
+				<tr>
+					<th>自動設定or手動設定</th>
+					<td><span id="pctCouponKbnDisp-2" te:omittag="true"/></td>
+				</tr>
+				<tr>
+					<th>タイトル</th>
+					<td><span id="pctTitleDisp-2" te:omittag="true"/></td>
+				</tr>
+				<tr>
+					<th>適応期限</th>
+					<td><span id="pctLimitDisp-2" te:omittag="true"/></td>
+				</tr>
+				<tr>
+					<th>割引種別</th>
+					<td><span id="pctWariSyuGoodsDisp-2" te:omittag="true"/></td>
+				</tr>
+				<tr>
+					<th>割引内容</th>
+					<td><span id="pctDiscountDisp-2" te:omittag="true"/></td>
+				</tr>
+				<tr>
+					<th>備考</th>
+					<td><span id="pctNoteDisp-2" te:omittag="true"/></td>
+				</tr>
+				<tr>
+					<th>店舗グループ</th>
+					<td><span id="tenpoGroupNameDisp-2" te:omittag="true"/></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+<div class="tableBackTop centerAlign pt10">
+	<a class="btn btn_bk_12c centerAuto mb15" onclick="self.window.close()"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+</div>
+
+
+<input type="hidden" id="clItemsSave" />
+<input type="hidden" id="pctCouponKbn"/>
+<input type="hidden" id="pctTitle"/>
+<input type="hidden" id="pctLimitFlg"/>
+<input type="hidden" id="pctLimitDate"/>
+<input type="hidden" id="pctWariSyu"/>
+<input type="hidden" id="gdsGoodsName"/>
+<input type="hidden" id="pctDiscountKbn"/>
+<input type="hidden" id="pctDiscountPrice"/>
+<input type="hidden" id="pctDiscountPercent"/>
+<input type="hidden" id="pctNote"/>
+<input type="hidden" id="tenpoGroupNo"/>
+</form>
+</body>
+</html>

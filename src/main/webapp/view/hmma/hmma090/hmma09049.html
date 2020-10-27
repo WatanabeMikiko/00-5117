@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LiveMembers 会員募集設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09049.js?var=201712"></script>
+
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+
+<body>
+<form id="hmma09049Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+
+	    	<span id="iskihonBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				</span>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+						<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<span id="isNewReservationFormFlg" te:omittag="true">
+				<span id="isnewReservationFormBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M4');" shape="rect">&nbsp;</a>LiveMembers 会員募集設定</h2>
+
+
+
+<!--戻る対応-->
+<input type="hidden" id="posSystemManageItemsSave"/>
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		会員募集にチェックがついていると、レシートに会員募集のQRコードが出力されます。<br />
+		クーポン発行設定で、新規会員登録された方にクーポンを発行することもできます。<br />
+		※クーポンの発行は携帯版からの新規会員登録のみとなります。
+	</p>
+</div>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" width="10">
+					<p>店舗名</p>
+				</td>
+				<td class="nowrap" width="10">
+					<p>会員募集</p>
+				</td>
+<!-- 				<td class="nowrap" width="10" > -->
+<!-- 					<p>QRコード印字</p> -->
+<!-- 				</td> -->
+				<td colspan="2" >
+					<p>クーポン発行</p>
+				</td>
+			</tr>
+
+			<tbody id="posSystemManageItems">
+				<tr id="posSystemManageRow" class="dummy">
+					<td class="nowrap" width="10">
+						<p><span id="ofNameDisp" te:omittag="true"/></p>
+						<input type="hidden" id="officeCd" />
+					</td>
+				  	<td class="nowrap" width="10">
+				  		<input type="checkbox" id="psmKaiinRecruitKbn" onclick="dummy" />
+				  	</td>
+<!-- 				  	<td class="nowrap" width="10"> -->
+<!-- 						<label><input type="checkbox" id="psmLiveMembersQrKbn" name="psmLiveMembersQrKbn" disabled="dummy"/><span id="psmLiveMembersQrKbnCode" name="psmLiveMembersQrKbnCode"  class="ml2 disabled">アプリ版を印字</span></label> -->
+<!--     				</td> -->
+				  	<td class="nowrap" width="10" style="padding-right:10px;">
+		  				<span id="isCoupon"><p class="onFlag">発行する</p></span>
+			  			<span id="isNotCoupon"><p class="offFlag">発行しない</p></span>
+			  		</td>
+			  		<td style="padding-left:0;">
+			  			<a id="doHmma09054Link" name="doHmma09054Link" onclick="dummy" class="btn_s btn_4c_s">設定</a>
+						<input type="submit" id="doHmma09054" style="display:none;" disabled="dummy"/>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<a id="doSetPsmKaiinrecruitKbnLink" onclick="linkSubmit('doSetPsmKaiinrecruitKbn');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetPsmKaiinrecruitKbn" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma090M4');">戻る</a>
+		 <input type="submit" id="doHmma090M4" style="display:none;"/>
+	</div>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="newReservationFormFlg"/>
+
+
+<span id="isNotlMServiceFuncEdit" te:omittag="true">
+	<input type="hidden" id="posSystemManageItemsSave"/>
+</span>
+
+</form>
+</body></html>

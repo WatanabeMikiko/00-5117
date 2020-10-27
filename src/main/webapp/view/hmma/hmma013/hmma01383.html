@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>クーポンテンプレート登録</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma01383.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01383Form" enctype="multipart/form-data">
+
+<!-- mainContainer -->
+<div id="mainContainer">
+<div id="mg">
+</div>
+</div>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート新規作成</h2>
+		<div class="tableBack pt10 pr15 pl15 pb10">
+		<table width="100%">
+			<tr>
+				<td width="130">
+						<p class="bold">テンプレート名<span class="hissu">(※)</span></p>
+				</td>
+				<td class="pr10">
+					<input type="text" class="inputText" id="ctName" title="テンプレート名" style="width:80%;" onkeypress="enterCancel(event||window.event);"/>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+		<div class="tableBackTop pt5 pl6 pb5">
+			<table width="100%">
+				<tr>
+					<td class="pl6">
+						<p class="f16 bold mr3">クーポン内容<span class="hissu">(※)</span></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="tableBackBottom pr25 pl15">
+	    <textarea id="ctTextHtml" title="本文" rows="33" cols="152"/>
+			<input type="hidden" id="ctText"/>
+	 		<span id="ctTextMessage" class="valimes"></span>
+			※携帯の機種により受信したメールの文字修飾が無効になることがあります。
+		</div>
+
+
+		<div id="imgUpload" style="dumy">
+	    <a name="htmlImg"/>
+			<div class="tableBack pb15">
+				<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+				<div class="pl15">
+				<table>
+					<tr>
+						<td>
+							画像選択：
+						</td>
+						<td>
+					    <input type="file" size="70" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+								伸縮率<input type="text" class="inputText" id="expandRate" title="伸縮率" size="5"/> %
+								<span id="expandRateMessage" class="valimes"></span>
+					    <input type="submit" id="doAddAttachFileHtmlImg" value="画像をアップロード" class="btn1" onclick="setRichText();"/><br/>
+						</td>
+					</tr>
+				</table>
+				<span id="isattachFileHtmlImgFlg" te:omittag="true">
+					  <img id="attachFileHtmlImgUrl" src="dummy"/>
+				</span>
+				<p class="pt5">画像を本文へドラックするとカーソル位置に画像が挿入されます。</p>
+				</div>
+			</div>
+	    <input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+		</div>
+
+
+		<table width="100%">
+			<tr>
+				<td class="tableBack centerAlign pt10 pl15 pr15 pb10">
+					<a id="doInsertLink" onclick="return insertConfirm01383();" class="btn btn_4c bold centerAuto">登録する</a>
+					<input type="submit" id="doInsert" value="insbtnLabel" class="btn" style="display:none;" />
+
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack pt10 pl15 pr15 pb10">
+					<a onclick="linkSubmit('doFinishHmma01382-1');" class="backSamePage">テンプレート一覧へ戻る</a>
+
+				</td>
+			</tr>
+		</table>
+
+
+<input type="hidden" id="openSelSigWindowFlg"/>
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+
+	if( document.getElementById("openSelSigWindowFlg").value == 'false' ) {
+    	initTextArea();
+    	changeTextFormat();
+
+			document.getElementById("ctName").focus();
+	}
+
+	if (document.getElementById("attachFileHtmlImgFlgOffsetTop").value == "true") {
+   	//location.href = "#htmlImg";
+	}
+</script>
+
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<!-- /mainContainer -->
+
+
+</form>
+</body>
+</html>

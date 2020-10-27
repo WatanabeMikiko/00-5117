@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>仮予約登録ダイアログ</title>
+
+<meta http-equiv="X-UA-Compatible" content="IE=8"/>
+
+<!-- jquery-ui -->
+<!--
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.12.custom.css"/>
+-->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/selecttouislider/ui.slider.extras.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/selecttouislider/selectToUISlider.jQuery.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma028.js?d=20170801"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02817.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" src="../../../js/kumu.js"></script>
+
+<style type="text/css">
+	fieldset { border:1;height: 4em;}
+	.ui-slider {clear: both; top: 0em;}
+</style>
+
+<span id="iswindowCloseFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+
+		//変更後の予約日時で予約表を表示する
+		if ($('#rsvTblChgDateFlg').val() == "true") {
+
+    		//予約表の選択日を変更後の予約日に変更
+    		parent.parent.$('#openDate').val($('#reservationDate').val());
+
+    		//変更後の予約開始日を保持
+    		if($('#reservationStartTime').length){
+	    		parent.parent.$('#update_reservationStartTime').val($('#reservationStartTime').val());
+    		} else if ($('#reservationStartTime-2').length) {
+	    		parent.parent.$('#update_reservationStartTime').val($('#reservationStartTime-2').val());
+    		}
+
+    		//予約表 日別表示
+    		if ($('#viewKbn').val() == '2') {
+    			//縦スクロール位置を初期化
+	    		parent.parent.$('#scrollWindowTop').val(0);
+    		}
+		}
+
+		parent.parent.$('#doCreate').click();
+	}
+	//-->
+	</script>
+</span>
+
+<span id="isalertMessageFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+		window.alert(document.getElementById("alertMessage").value);
+	}
+	//-->
+	</script>
+</span>
+
+<span id="isDisplayConfirmFlg" te:omittag="true">
+	<script>
+	<!--
+	window.onload = function(){
+		if(!confirmReservation()) return false;
+
+		registInsert();
+		return true;
+	 }
+	//-->
+	</script>
+</span>
+
+<script type="text/javascript">
+<!--
+//予約登録
+function registInsert() {
+
+	if(!setRegistData())
+		return false;
+
+	if ($('#displayConfirmFlg').val() != "true") {
+		if(!window.confirm('予約を登録します。よろしいですか？')) {
+			return false;
+		}
+	}
+	$('#displayConfirmFlg').val("true");
+
+	linkSubmit('doInsert');
+
+	return true;
+}
+
+//-->
+</script>
+</head>
+
+<body>
+<form id="hmma02817Form" onSubmit="return doubleSubmitChk();">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning">
+			<span id="allMessages" class="stames"/>
+	</div>
+</div>
+
+<div id="bwTitleContainer" class="clearfix">
+	<div id="reservationTitle" class="bwH1" style="float:none !important;">
+		<p class="fleft">ご予約</p>
+		<p class="fright">
+		</p>
+	</div>
+	<p id="karteTitle" class="bwH1" style="display:none;">ご予約</p>
+</div>
+
+<div id="hm02804Title" class="tableBack bgH3 clearfix">
+	<p class="bgRed arial f14 bold miniBox24 binline mr5" style="width:56px;"><span id="reservationStartTime-1" te:omittag="true"/> ~</p>
+	<div id="icoSexUS" class="dummy">	<p class="lh24 rightBorderH3 binline mr5 pr10"><span class="f14 bold "><span id="kyaName-1" te:omittag="true"/></span><span class="f10"> 様 </span>のご予約</p></div>
+	<p class="lh24 rightBorderH3 binline mr5 pr10">No.<span id="publicKaiinNo" te:omittag="true"/></p>
+	<span id="isKyaTelDisp" te:omittag="true"><p class="lh24 rightBorderH3 binline mr5 pr10"><img src="../../../img/hmma/icon/tel.png" class="mb4" /><span id="kyaTel" te:omittag="true"/></p></span>
+	<div class="fright mt3"><div id="icoSexEP" class="dummy"><p class="binline"><span id="haUserName" te:omittag="true"/></p></div></div>
+</div>
+
+<div id="bwMainContainer" style="padding:0;">
+	<div id="viewReserve">
+		<table width="100%">
+			<tr>
+				<td class="vTop" >
+					<table>
+					<tr>
+					<td rowspan="1" class="vTop tableBackBottom" style="width:151px; height:246px;">
+						<p class="tableTitle">商品グループ</p>
+						<iframe name="groupFrame" id="groupFrame" width="151" height="246" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="no">
+						商品グループ一覧
+						</iframe>
+					</td>
+					<td rowspan="2" class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+					</td>
+					<td rowspan="2" class="vTop tableBackBottom" style="width:203px; height:292px;">
+						<p class="tableTitle">サービス</p>
+						<iframe name="goodsFrame" id="goodsFrame" width="203" height="292" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="no">
+						商品一覧
+						</iframe>
+					</td>
+					</tr>
+					<tr>
+						<td class="tableBack pt10 pb10">
+							<a id="doHmma02814Lnk" class="btn_s btn_9c_s centerAuto" onclick="selectCourseTicket();">コースチケット</a>
+							<input type="submit" id="doHmma02814" style="display:none;"/>
+						</td>
+					</tr>
+					</table>
+					<h3>外部予約内容
+					<span id="isCancelFlag-1" te:omittag="true"><span class="explain">※キャンセルメールが届いています</span></span>
+					</h3>
+					<textarea id="mailText" style="width:345px; height:107px; background-color:#ffffff; padding:5px;" readonly="readonly"></textarea>
+				</td>
+				<td rowspan="2" class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+				</td>
+				<!-- 予約編集-予約入力部分 -->
+				<td rowspan="2" id="reservationEditArea" class="vTop centerAlign" width="567" style="border-top:1px solid #ffffff; padding-top:15px; ">
+
+
+					<!-- 複数選択でのロック表示(kamehamehaをはずすとロックされます) -->
+					<span id="isExistsOtherStuff-1" te:omittag="true">
+						<div class="timeLock">
+							<img src="../../../img/hmma028/bg_timelock.png" />
+						</div>
+					</span>
+
+					<div class="ml15 mr15 pb15  borderBottomShadowLight">
+						<table class="centerAuto" style="width:479px;">
+							<tbody>
+								<tr>
+									<td class="centerAlign" style="padding-bottom:13px;">
+
+										<span id="isNotExistsOtherStuff-2" te:omittag="true">
+											<input type="text" id="reservationStartTime" class="inputText hm02804InputTime arial" title="予約開始時間" readonly="readonly" />
+											<span id="reservationStartTimeMessage" class="valimes"/>
+										</span>
+
+										<span id="isExistsOtherStuff-2" te:omittag="true">
+											<input type="text" id="reservationStartTime-2" class="inputText hm02804InputTime arial" title="予約開始時間" readonly="readonly" />
+										</span>
+
+									</td>
+									<td rowspan="3" class="vTop" style="width:44px;">
+										<p style="padding-top:5px; font-size:24px;">～</p>
+									</td>
+									<td class="centerAlign" style="padding-bottom:13px;">
+
+										<span id="isNotExistsOtherStuff-3" te:omittag="true">
+											<input type="text" id="reservationEndTime" class="inputText hm02804InputTime arial" title="予約終了時間" readonly="readonly" />
+											<span id="reservationEndTimeMessage" class="valimes"/>
+										</span>
+
+										<span id="isExistsOtherStuff-3" te:omittag="true">
+											<input type="text" id="reservationEndTime-2" class="inputText hm02804InputTime arial" title="予約終了時間" readonly="readonly" />
+										</span>
+
+									</td>
+								</tr>
+								<tr id="hourTimeslider" class="dummy">
+									<td>
+										<div class="hm028TimeCell">
+											<p class="startTxt"><span id="stHh-1" te:omittag="true"/></p>
+											<div class="background">&nbsp;</div>
+											<fieldset class="sliderInTD">
+												<!-- <legend>開始時間</legend> -->
+												<select id="startHour"></select>
+											</fieldset>
+											<p class="endTxt"><span id="edHh-1" te:omittag="true"/></p>
+
+											<!-- 開始時間帯ごとの色 -->
+											<ul class="reserveTimeColor">
+												<span id="startHourScaleItems">
+													<li id="stHourScale" class="dummy" style="dummy"><p><span id="startHourScale" te:omittag="true"/></p></li>
+												</span>
+											</ul>
+										</div>
+									</td>
+									<td>
+										<div class="hm028TimeCell">
+											<p class="startTxt"><span id="stHh-2" te:omittag="true"/></p>
+											<div class="background">&nbsp;</div>
+											<fieldset class="sliderInTD">
+												<!-- <legend>終了時間</legend> -->
+												<select id="endHour"></select>
+											</fieldset>
+											<p class="endTxt"><span id="edHh-2" te:omittag="true"/></p>
+											<!-- 終了時間帯ごとの色 -->
+											<ul class="reserveTimeColor">
+												<span id="endHourScaleItems">
+												<li id="edHourScale" class="dummy" style="dummy"><p><span id="endHourScale" te:omittag="true"/></p></li>
+												</span>
+											</ul>
+										</div>
+									</td>
+								</tr>
+								<tr id="minTimeslider" class="dummy">
+									<td>
+										<div class="hm028TimeCell hm028StartM">
+											<p class="startTxt"><span id="stMm-1" te:omittag="true"/></p>
+											<div class="background">&nbsp;</div>
+											<fieldset class="sliderInTD">
+												<!-- <legend>開始 分</legend> -->
+												<select id="startMinutes"></select>
+											</fieldset>
+											<p class="endTxt"><span id="edMm-1" te:omittag="true"/></p>
+											<!-- 開始時間帯（分）ごとの色 -->
+											<ul class="reserveTimeColor reserveTimeM">
+												<span id="startMinutesScaleItems">
+												<li id="stMinutesScale"><p><span id="startMinutesScale" te:omittag="true"/></p></li>
+												</span>
+											</ul>
+										</div>
+									</td>
+									<td>
+										<div class="hm028TimeCell hm028EndM">
+											<p class="startTxt"><span id="stMm-2" te:omittag="true"/></p>
+											<div class="background">&nbsp;</div>
+											<fieldset class="sliderInTD">
+												<!-- <legend>終了 分</legend> -->
+												<select id="endMinutes"></select>
+											</fieldset>
+											<p class="endTxt"><span id="edMm-2" te:omittag="true"/></p>
+											<!-- 開始時間帯（分）ごとの色 -->
+											<ul class="reserveTimeColor reserveTimeM">
+												<span id="endMinutesScaleItems">
+												<li id="edMinutesScale"><p><span id="endMinutesScale" te:omittag="true"/></p></li>
+												</span>
+											</ul>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="tableBackBottom pl15 pr15 pt10 pb10">
+						<table style="width:100%;">
+							<tbody>
+								<tr>
+									<td class="pl5 vMiddle" style="width:46px;">
+										<p class="bold tleft">
+											<img src="../../../img/hmma/icon/employGroup.png" class="mr1 mb1" />施術
+										</p>
+									</td>
+									<td class="tleft vMiddle pr10" style="width:162px;">
+										<p class="fleft" style="padding-top:5px;">
+											<span id="isExistsStuff" te:omittag="true">
+												<span id="tantouNameDsp" te:omittag="true" />
+											</span>
+											<span id="isNotExistsStuff" te:omittag="true">
+												未設定
+											</span>
+											<!--
+											<span id="isExistsOtherStuff" te:omittag="true">
+												（他<span id="otherStuffCnt" te:omittag="true" />名）
+											</span>
+											-->
+										</p>
+										<p class="fright mt3">
+											<a class="btn_s btn_5c_s"  onclick="selectTantou();">変更</a>
+											<input type="submit" id="doSelectTantou" style="display:none;"/>
+										</p>
+									</td>
+									<td class="pl5" style="width:62px;">
+										<p><img src="../../../img/hmma/icon/calendar_mini.png" class="mr1 mb2" />予約日</p>
+									</td>
+									<td style="width:135px; padding-right:20px;">
+										<input type="text" id="reservationDate" class="inputText mr2 arial f14" title="予約日" style="width:86px;" onkeypress="enterCancel(event||window.event);" readonly="readonly"/>
+										<span id="reservationDateMessage" class="valimes"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="tableBackBottom pl15 pr15 pt10 pb10">
+						<table style="width:100%;">
+							<tbody>
+								<tr>
+									<td class="pl5 vMiddle" style="width:40px;">
+										<p class="bold tleft">
+											<img src="../../../img/hmma/icon/employGroup.png" class="mr1 mb1" />施術工程担当
+										</p>
+									</td>
+									<td class="tleft vMiddle pr10" style="width:12px;">
+										<p class="fleft">
+											<a id="doSelectGoodsTantouLink" class="btn_s btn_5c_s" onclick="selectGoodsTantou();">設定</a>
+											<input type="submit" id="doSelectGoodsTantou" style="display:none;" disabled="false"/>
+										</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="ml15 mr15 pt10 pb10 borderBottomShadowLight" style="width:537px;">
+						<iframe name="selectFrame" id="selectFrame" width="537" height="117" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="auto">
+						選択商品
+						</iframe>
+					</div>
+
+					<!-- 予約編集-会員情報部分 -->
+					<div class="tableBack" style="padding-top:1px;">
+						<table style="width:100%;">
+							<tbody>
+								<tr>
+									<td class="borderShadowRight vTop" style="width:50%;">
+										<h3 class="hm028H3">
+											<p class="fleft">カルテ</p>
+											<a id="reservationKarteButton" class="fright mr10 mt2" onclick="selectKarte();"><img src="../../../img/hmma/icon/newfile.png" title="カルテの編集" alt="カルテの編集" /></a>
+										</h3>
+										<div class="karuteBox">
+											<p id="dispKyaKarte">
+												<span id="kyaKarte-1" te:omittag="true" />
+											</p>
+										</div>
+									</td>
+									<td style="background:#babbb3; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
+									</td>
+									<td style="background:#ffffff; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
+									</td>
+									<td class="vTop">
+										<h3 class="hm028H3">
+											<p class="fleft">前回注文</p>
+											<p class="fright mr15 light"><span class="f10">合計 </span><span><span id="salTotalLastTime" te:omittag="true"/></span><span class="f10"> 円</span></p>
+										</h3>
+										<div class="itemList pl15 pr15 pt3" style="height:55px;">
+											<table width="100%">
+												<span id="salesGroupLastTimeItems" te:omittag="true">
+												<tr>
+													<td class="icoTeq tleft" style="background-position:0 4px;"><p><span id="sagGoodsGroupName" te:omittag="true"/></p></td>
+													<td class="tright"><p><span class="arial"><span id="sagGoodsGroupTotalDiscounted" te:omittag="true"/></span><span class="mTani">円</span></p></td>
+												</tr>
+												</span>
+												<!-- 利用済みコースチケット -->
+												<span id="lastSalesCourseTicketsDetailsDtoItems" te:omittag="true">
+												<tr>
+													<td class="icoTeq tleft" style="background-position:0 4px;">
+														<p>
+															<span id="goodsName" te:omittag="true"/>
+														</p>
+													</td>
+													<td class="tright"><p><span class="arial">0</span><span class="mTani">円</span></p></td>
+												</tr>
+												</span>
+
+											</table>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+
+
+		<div class="tableBackTop">
+			<table align="center">
+				<tr>
+					<td colspan="3" class="pt10">
+
+						<!-- 予約-ボタン部分 -->
+						<table id="reservationButtonArea" align="center" width="100%">
+							<tr>
+								<td width="200">
+									<a id="doDeleteLnk" class="btn btn_9c" onclick="if(window.confirm('予約を取り消します。よろしいですか？'))linkSubmit('doDelete');"><img src="../../../img/hmma/icon/delete.png" />この予約を削除</a>
+									<input type="submit" id="doDelete" style="display:none;"/>
+								</td>
+								<td align="center">
+									<table>
+										<tr>
+											<td width="160">
+												<a class="btn btn_large1 bold"  onclick="registInsert();">予約を完了</a>
+												<input type="submit" id="doInsert" style="display:none;"/>
+											</td>
+											<td width="160">
+												<a class="btn btn_large1" onclick="parent.parent.$('#close').click();">予約をやめる</a>
+											</td>
+										</tr>
+									</table>
+								</td>
+								<td width="200">
+								</td>
+							</tr>
+						</table>
+
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div id="viewKarute" style="display:none;">
+		<!-- カルテ-カルテ入力部分 -->
+		<h2><div class="h2border">&nbsp;</div><a onclick="selectReservation();" class="back">&nbsp;</a><img src="../../../img/hmma/icon/newfile.png" class="mb2" />カルテの編集</h2>
+		<div  class="tableBackBottom">
+			<table>
+			<tr>
+				<td id="karteEditArea" class="vTop pd0">
+					<textarea id="kyaKarte" readonly="dummy" class="inputText inputKarute" title="カルテ" wrap="soft" style="resize:none;overflow:auto;"/><!-- <textarea cols="40" rows="100" wrap="soft" style="width:400px;height:200px;resize:none;overflow:auto;"/> -->
+					<span id="kyaKarteMessage" class="valimes"/>
+				</td>
+				<td class="wspaceBg" style="background-position:0 -80px;">
+				</td>
+				<!-- カルテ-施術履歴 -->
+				<td id="karteHistoryArea" class="vTop tleft ">
+					<h3>施術履歴</h3>
+					<div class="history">
+						<span id="salesItems" te:omittag="true">
+							<div id="historyBoxDiv" class="dummy">
+								<table width="100%">
+									<tr>
+										<td>
+											<p><span class="numberM binline mr2"><span id="salOpenDateYear" te:omittag="true"/></span><span class="f10 binline mr2">年</span><span class="numberM binline mr2"><span id="salOpenDateMonth" te:omittag="true"/></span><span class="f10 binline mr2">月</span><span class="numberM binline mr2"><span id="salOpenDateDay" te:omittag="true"/></span><span class="f10">日</span></p>
+										</td>
+										<td>
+											<p class="tright"><span class="f10">施術：</span><span><span id="cutSalHaUserName" te:omittag="true"/></span></p>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="2" class="pt5 pb10">
+											<p>
+												<span id="salesDetailsItems" te:omittag="true"><span class="bold"><span id="sadGoodsName" te:omittag="true"/></span><span id="issadGoodsNameSlash" te:omittag="true"> ／ </span></span>
+
+												<span id="isSadCourseTicketsGoodsNameSlash" te:omittag="true"> ／ </span>
+												<!-- 利用コースチケット -->
+												<span id="salesCourseTicketsDetailsDtoItems" te:omittag="true">
+													<span class="bold">
+														<span id="goodsName" te:omittag="true"/>
+													</span>
+													<span id="isCourseTicketsGoodsNameSlash" te:omittag="true"> ／ </span>
+												</span>
+
+											</p>
+										</td>
+									</tr>
+									<tr>
+										<td class="borderBottomBlack">
+											<p>合計</p>
+										</td>
+										<td class="borderBottomBlack">
+											<p class="tright"><span class="f16 arial"><span id="salTotal" te:omittag="true"/></span><span class="f10"> 円</span></p>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</span>
+					</div>
+				</td>
+			</tr>
+			</table>
+		</div>
+
+		<!-- カルテ-ボタン部分 -->
+		<div  class="tableBack pt10 pb15">
+			<a id="karteButton" class="btn btn_9c centerAuto" onclick="selectReservation();">保存</a>
+			<input type="submit" id="doKarteUpdate" style="display:none;"/>
+		</div>
+		<div align="left" class="tableBack pl15 pt10 pb15">
+			<a onclick="selectReservation();" class="backSamePage">戻る</a>
+		</div>
+	</div>
+</div>
+
+
+<input type="hidden" id="rsvTblChgDateFlg" />
+
+<input type="hidden" id="alertMessage" />
+<input type="hidden" id="alertGoodsTantouMessage" />
+<input type="hidden" id="doKarteEditFlg" />
+
+<input type="hidden" id="reservationDialogKbn-100" />
+<input type="hidden" id="officeCd-100" />
+<input type="hidden" id="haUserId-100" />
+<input type="hidden" id="haUserName-100" />
+<input type="hidden" id="openDate-100" />
+<input type="hidden" id="selectTime-100" />
+<input type="hidden" id="kokyakuCd-100" />
+<input type="hidden" id="termId-100" />
+<input type="hidden" id="reservationCd-100" />
+<input type="hidden" id="reservationItemsSave" />
+<input type="hidden" id="goodsGroupItemsSave" />
+
+<input type="hidden" id="kaiinNo-100" />
+<input type="hidden" id="publicKaiinNo-100" />
+<input type="hidden" id="kyaName-100" />
+<input type="hidden" id="kyaSexDisp-100" />
+<input type="hidden" id="kyaTel-100" />
+<input type="hidden" id="tantouNameLastTime-100" />
+<input type="hidden" id="tantouNameLastButOne-100" />
+<input type="hidden" id="salTotalLastTime-100" />
+<input type="hidden" id="salesGroupLastTimeItemsSave" />
+
+<input type="hidden" id="reservationDispFlg" />
+<input type="hidden" id="originalKyaKarte" />
+<input type="hidden" id="salesItemsSave" />
+
+<input type="hidden" id="tantouIdItemsSave" />
+
+<input type="hidden" id="tantouId-100" />
+<input type="hidden" id="tantouName-100" />
+<input type="hidden" id="tantouNameDsp-100" />
+
+<input type="hidden" id="completedFlag-100"/>
+<input type="hidden" id="nominateFlg-100"/>
+
+<input type="hidden" id="goodsIdItemsCnt"/>
+
+<input type="hidden" id="newReservationFlg"/>
+
+<input type="hidden" id="specificEquipmentUseFlg"/>
+
+<input type="hidden" id="alertMessageFlg"/>
+
+<input type="hidden" id="reserveMessage" />
+<input type="hidden" id="impossibleReserveConfirmedFlg" />
+
+<input type="hidden" id="noFreeStaffConfirmMessage" />
+<input type="hidden" id="noFreeStaffConfirmedFlg" />
+<input type="hidden" id="ngOverLimitAllConfirmMessage" />
+<input type="hidden" id="ngOverLimitAllConfirmedFlg" />
+<input type="hidden" id="ngOverSeatConfirmMessage" />
+<input type="hidden" id="ngOverSeatConfirmedFlg" />
+<input type="hidden" id="ngServiceGoodsConfirmMessage" />
+<input type="hidden" id="ngServiceGoodsConfirmedFlg" />
+<input type="hidden" id="equipmentConfirmMessage" />
+<input type="hidden" id="equipmentConfirmedFlg" />
+<input type="hidden" id="offHourConfirmMessage" />
+<input type="hidden" id="offHourConfirmedFlg" />
+<input type="hidden" id="medicalIntervalConfirmMessage" />
+<input type="hidden" id="medicalIntervalConfirmedFlg" />
+
+<input type="hidden" id="reserveHelpConfirmMessage" />
+<input type="hidden" id="confirmedHelpMessageFlg" />
+<input type="hidden" id="reserveHelpOutTimeConfirmMessage" />
+<input type="hidden" id="confirmedHelpOutTimeMessageFlg" />
+<input type="hidden" id="displayConfirmFlg" />
+
+<input type="hidden" id="reservationFrameKbn-100"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+</form><div style="transparent; height:30px;"></div>
+</body></html>

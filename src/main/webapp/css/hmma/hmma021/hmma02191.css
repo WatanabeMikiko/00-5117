@@ -1,0 +1,145 @@
+.billTable > table										{ width:100%; }
+.billTable > table > tbody > tr > td					{ vertical-align:top; }
+.billFrame > td										{ padding-top:48px; }
+.billFrame > td.billTopRight							{ width:104px; padding-left:12px; padding-top:43px; }
+.billTopCenter										{ padding-left:20px; background-color:#ffffff; }
+.billFrame .billTopLeft								{ width:140px; padding-left:40px; background:#ffffff url(../../../img/hmma021/bill/billframe_top_left_w150.png) no-repeat; }
+.billFrame .billBorder									{ top:34px; }
+.billFrame .billTopRight								{ padding-right:16px; background:#ffffff url(../../../img/hmma021/bill/billframe_top_right.png) no-repeat top right; }
+/* 蝠�刀縺斐→縺ｮ邱�*/
+.billService											{ padding-top:14px; width:380px; background:#ffffff url(../../../img/hmma021/bill/billframe_top_left_service_w400.png) no-repeat 0 -60px; border-top:1px solid #dfe0d8; }
+.billFrame .billService									{ border:none; background-position:0 0; }
+.billStuff												{ padding-left:0; background:#ffffff url(../../../img/hmma021/bill/billframe_top_center.png) repeat-x 0 -60px; }
+
+/* 蝠�刀縺斐→縺ｮ邱�*/
+.billTable > table > tbody > tr > td + td.billStuff		{ border-top:1px solid #dfe0d8; }
+.billTable > table > tbody > tr.billFrame > td + td.billStuff		{ border:none; }
+
+.billFrame .billStuff									{ border-top:none; background-position:0 0; }
+.billStuff table tbody tr td table						{ width:100%; }
+.billFrame .billStuff									{ padding-top:34px; }
+.billFrameBottom										{ margin-bottom:5px; }
+.billFrameBottom table								{ width:100%; }
+.billFrameBottom table td								{ height:18px; background:url(../../../img/hmma021/bill/billframe_top_left.png) no-repeat; }
+.billFrameBottom table td+td							{ background:url(../../../img/hmma021/bill/billframe_top_center.png) repeat-x; }
+.billFrameBottom table td+td+td						{ background:url(../../../img/hmma021/bill/billframe_top_right.png) no-repeat right top; }
+table.billStuffTable									{ width:100%; }
+table.billStuffTable > tbody > tr > td					{ padding:7px 20px 7px 46px; }
+.billFrame table.billStuffTable > tbody > tr > td		{ padding-top:9px; }
+
+
+
+/* Edit
+-------------------------------------------------------------------------------------------------------------------------- */
+.billEdit .billTopCenter								{ background-color:#e6f1f6; }
+.billFrame.billEdit  .billTopLeft							{ background:#e6f1f6 url(../../../img/hmma021/bill/billframe_top_left_w150.png) no-repeat; }
+.billFrame.billEdit  .billTopRight						{ background:#e6f1f6 url(../../../img/hmma021/bill/billframe_top_right_on.png) no-repeat top right; }
+.billEdit .billStuff										{ padding-left:0; }
+/* 蝠�刀縺斐→縺ｮ邱�*/
+.billTable > table > tbody > tr.billEdit > td + td.billStuff				{ border-top:1px solid #c2d2db; }
+.billTable > table > tbody > tr.billFrame.billEdit > td + td.billStuff		{ border:none; }
+
+.billEdit .billService									{ padding-top:14px; width:380px; background:#e6f1f6 url(../../../img/hmma021/bill/billframe_top_left_service_w400.png) no-repeat 0 -60px; border-top:1px solid #c2d2db; }
+.billFrame.billEdit .billService							{ padding-top:48px; border:none; background-position:0 0; }
+
+.billEdit table.billStuffTable > tbody > tr > td			{ padding:7px 20px 7px 46px;  }
+.billFrame.billEdit table.billStuffTable > tbody > tr > td	{ padding-top:9px; }
+td.billEditStuffHun									{ text-align:right; font-size:14px; width:30px; }
+td.billEditStuffTime									{ text-align:right; font-size:14px; width:44px; }
+td.billEditStuffEcall									{ text-align:center; font-size:12px; width:28px; }
+td.billEditStuffYen									{ text-align:right; font-size:14px; width:70px; }
+td.billEditStuffYen2									{ text-align:right;width:14px; }
+
+
+
+/* Finish
+-------------------------------------------------------------------------------------------------------------------------- */
+.billFinish .billTopCenter								{ background-color:#eeefea; }
+.billFrame.billFinish  .billTopLeft						{ background:#eeefea url(../../../img/hmma021/bill/billframe_top_left_w150.png) no-repeat; }
+.billFrame.billFinish  .billTopCenter						{ }
+.billFrame.billFinish  .billTopRight						{ background:#eeefea url(../../../img/hmma021/bill/billframe_top_right_down.png) no-repeat top right; }
+.billFinish .billService									{ background:#eeefea url(../../../img/hmma021/bill/billframe_top_left_service_w400.png) no-repeat 0 -60px; border-top:1px solid #dfe0d8; }
+.billFrame.billFinish .billService						{ border:none; background-position:0 0; }
+.billFinish .billStuff									{ padding-left:0; }
+/* 蝠�刀縺斐→縺ｮ邱�*/
+.billTable > table > tbody > tr.billFinish > td + td.billStuff				{ border-top:1px solid #dfe0d8; }
+.billTable > table > tbody > tr.billFrame.billFinish > td + td.billStuff		{ border:none; }
+.billFinish table.billStuffTable > tbody > tr > td			{ padding:7px 20px 7px 46px; }
+.billFrame.billFinish table.billStuffTable > tbody > tr > td	{ padding-top:9px; }
+
+
+
+/* Frame First
+-------------------------------------------------------------------------------------------------------------------------- */
+.billFrame.billFrameFirst > td								{ padding-top:28px; }
+.billFrame.billFrameFirst > td.billTopRight					{ padding-top:23px; }
+.billFrameFirst .billService									{ padding-top:14px; }
+.billFrame.billFrameFirst .billStuff							{ padding-top:12px; }
+.billFrame.billFrameFirst .billBorder							{ top:14px; }
+.billFrame.billFrameFirst  .billTopLeft						{ background-position:0 -20px; }
+.billFrame.billFrameFirst  .billTopCenter					{ background-position:0 -20px; }
+.billFrame.billFrameFirst  .billTopRight						{ background-position:100% -20px; }
+
+/* In Table */
+.billTable > table h3									{ margin-bottom:0px; line-height:20px; height:auto; text-indent:0; background:transparent; }
+.billTable > table .billTopLeft h3						{ margin-bottom:3px; }
+.billTable > table h4									{ margin-bottom:8px; font-size:14px; line-height:14px; height:14px; font-weight:lighter; border:none; text-indent:0; background:transparent; }
+
+/* Method */
+.numberL 											{ font-size:18px !important; font-family:'繝｡繧､繝ｪ繧ｪ'; }
+.stuffClass											{ font-size:10px; line-height:12px; margin-bottom:2px; }
+.billFrame .stuffClass									{ margin-top:3px; }
+.time												{ text-align:right; }
+.price												{ text-align:right; width:120px; }
+.fEditKei												{ color:#94b2c0; font-size:14px; }
+.input02191											{ font-family:'繝｡繧､繝ｪ繧ｪ', Arial; text-align:right; font-size:18px; line-height:18px; padding:3px 8px 3px 8px; }
+
+.icoMan28											{ background:url(../../../img/hmma/icon/bis_man_28.png) no-repeat 16px center; }
+.icoWoman28										{ background:url(../../../img/hmma/icon/bis_woman_28.png) no-repeat 16px center; }
+.icoOther28											{ background:url(../../../img/hmma/icon/bis_other_28.png) no-repeat 16px center; }
+
+/* Buttons */
+.btnAtTimeMoney									{ float:left; text-indent:-9999px; display:block; width:82px; height:30px; background:url(../../../img/hmma021/bill/btn_attimemoney.png) no-repeat; }
+.btnAtMoney										{ background-position:-82px 0; }
+.btnAtTime:hover									{ background-position:0px -50px; }
+.btnAtMoney:hover									{ background-position:-82px -50px; }
+.btnAtTime:active									{ background-position:0px -100px; }
+.btnAtMoney:active									{ background-position:-82px -100px; }
+.btnAtTime.btnActive								{ background-position:0px -150px; }
+.btnAtMoney.btnActive								{ background-position:-82px -150px; }
+
+
+/* etc */
+.hm02191atTime										{ position:absolute; top:3px; right:15px; }
+
+
+
+table								{border-collapse:collapse;  word-break: break-all;}
+table.kotei							{border-collapse:collapse; border:1px solid #dfe0d8;}
+table.kotei span					{font-size:10px; margin-left:2px;}
+table.kotei td						{}
+table.kotei table					{border:none;}
+table.kotei table td				{border:1px solid #dfe0d8; padding:6px 9px; border-right:none; border-top:none;}
+table.kotei table tr:last-child td	{border-bottom:none;}
+
+
+table.kotei tr td.kotei-title					{width:115px;}
+table.kotei tr td.kotei-title p					{padding:6px 9px;}
+
+table.kotei tr td.kotei-kingaku					{width:57px; text-align:right;}
+table.kotei tr td.kotei-score					{width:69px; text-align:right;}
+table.kotei tr td.kotei-score span:first-child	{float:left; margin-left:0px;}
+
+table.kotei tr td.kotei-tanto					{width:60px;}
+
+
+
+
+td.col1{width:100px;padding: 7px 0px 7px 46px !important;}
+td.col2{width:100px;}
+td.col3{width: 40px;}
+td.col4{width: 70px;text-align:rigth;}
+td.col5{width: 30px;}
+td.col6{width:120px;text-align:rigth;}
+td.col7{width: 95px;}
+

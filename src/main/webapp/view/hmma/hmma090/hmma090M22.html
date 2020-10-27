@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LM設定 > バナー設定 店舗選択画面</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/remodal.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/remodal-default-theme.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/pkremodal.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M22.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/remodal.min.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+
+.Btn_none_icon			{display:none;}
+
+</style>
+</head>
+<body>
+<form id="hmma090M22Form" enctype="multipart/form-data"  onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+
+<div id="subMenu">
+    <!-- サブ機能メニュー -->
+        <div id="subMenuCenter" class="pl15">
+            <ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+				</li>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li  class="stay">
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istextBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+			</ul>
+        </div>
+	<!--<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma090M4');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />LM設定</a>
+	</div>--><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M4');"></a><span class="light pr5">バナー設定・店舗選択</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<!--
+<div class="tableBackBottom pl15  pr15 pt10 pb10 clearfix">
+	<div id="setAllBtnNone" class="dummy">
+		<a class="btn btn_6c fleft mr10" onclick="linkSubmit('doAllHmma090M23');"><img src="../../../img/hmma/icon/config.gif" />一括設定</a>
+		<input type="submit" id="doAllHmma090M23" style="display:none;"/>
+	</div>
+</div>
+-->
+
+<h3 class="mb0"><!--  <p class="icoShop2">店舗一覧</p></h3>--><img class="mr5" src="../../../img/hmma/icon/shop.png" />店舗一覧</h3>
+
+<span id="isNotCustomizeESALON" te:omittag="true">
+
+<table width="100%">
+<!-- =======================一覧======================= -->
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td align="left">
+							<p>
+
+							</p>
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('090M22','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('090M22','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+
+
+<!-- 一覧表示 -->
+
+		<tr>
+			<td class="tableBack">
+
+			<!-- <div class="tableBackBottom"> -->
+			<!-- メールリスト -->
+			<input type="hidden" id="officeBanerItemsSave" />
+			<div class="tableBack">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<!-- <td style="width:120px;" class="sort01">更新日</td> -->
+					<td class="sort" onclick="linkSubmit('doBanerUpdDateSort');" width="130px">
+						<div class="maillist_title_cell" title="更新日で並べ替え">
+							<a>更新日</a>
+							<input type="submit" id="doBanerUpdDateSort" style="display:none;"/>
+							<div id="banerUpdDateSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="banerUpdDateSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap sort" onclick="linkSubmit('doPosUserGrpNameSort');" width="180px">
+						<div class="maillist_title_cell" title="店舗名で並べ替え">
+							<a>店舗名</a>
+							<input type="submit" id="doPosUserGrpNameSort" style="display:none;"/>
+							<div id="posUserGrpNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="posUserGrpNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td style="width:105px;">バナー画像</td>
+					<td>テキストバナー</td>
+					<td style="width:60px;">削除</td>
+					<td style="width:60px;">設定</td>
+				</tr>
+			<!-- 繰り返し-->
+				<tbody id="officeBanerItems" te:omittag="true">
+					<tr id="officeBaner" class="dummy">
+						<td class="nowrap">
+							<p><span id="banerUpdDate" te:omittag="true"/></p>
+						</td>
+						<td class="shop" style="width:150px;">
+							<p class="icoShop2"><span id="ofNameDisp" te:omittag="true"/></p>
+						</td>
+
+						<td class="banner">
+							<span id="isImgBanerNotFlag-1" te:omittag="true">
+								<div id="banerDiv" class="bannerbox" data-remodal-target="modal-banner" onclick="dummy">
+									<span><img id="imgBanerImg" src="dummy"/></span>
+								</div>
+							</span>
+						</td>
+						<td class="bodyText" align="left">
+			    			<span id="textBanerText" te:escape="false" te:omittag="true"/>
+			        	</td>
+						<td class="nowrap" width="22">
+							<div id="delBtnNone" class="dummy">
+								<a class="btn btn_5c mr10" id="doBanerDeleteLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+								<input type="submit" id="doBanerDelete" style="display:none;"/>
+								<input type="hidden" id="officeBaner-100"/>
+							</div>
+						</td>
+						<td class="nowrap" width="22">
+							<div id="setBtnNone" class="dummy">
+								<a class="btn btn_6c mr10" id="doHmma090M23Link" onclick="dummy"><img src="../../../img/hmma/icon/mastermente.png" />設定</a>
+								<input type="submit" id="doHmma090M23" style="display:none;"/>
+							</div>
+							<input type="hidden" id="officeBanerIndex-x"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- モーダル -->
+		<div class="remodal pkmodal" data-remodal-id="modal-banner">
+			<div class="header clfx">
+				<img src="../../../img/hmma/header/blank_logo.png" alt="PowerKnowledge" />
+				<a data-remodal-action="close" class="close"><span>閉じる</span></a>
+			</div>
+			<h6>バナー画像</h6>
+			<div class="box" style="text-align:center;">
+				<img id="bannerModal"/>
+			</div>
+			<div class="btnarea">
+				<div class="btncenter">
+					<a class="btn btn_4c" data-remodal-action="close" >閉じる</a>
+				</div>
+			</div>
+		</div>
+		<!-- /モーダル -->
+
+		<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="320">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">
+					<span id="isdspPrevFlg-21" class="prev">
+						<a onclick="movePage090('090M22','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ
+						</a>
+					</span>
+					<span id="pageItems-21">
+						<span id="isNotnowPageFlg" te:omittag="true">
+							<span><a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+								<span id="page" te:omittag="true"/>
+							</a>
+							</span>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+							<a><span id="page" te:omittag="true"/></a>
+						</span>
+					</span>
+					<span id="isdspNextFlg-21" class="next">
+						<a onclick="movePage090('090M22','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+						</a>
+					</span>
+				</td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:<div id="pageLimit090M22Items"><input type="hidden" id="pageLimit090M22Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		</td>
+		</tr>
+</table>
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma090M4')" class="backSamePage">LM設定に戻る</a>
+ <input type="submit" id="doHmma090M4" style="display:none"/>
+</div>
+
+<!-- save data 090M22 -->
+<input type="hidden" id="pageNum090M22"/>
+<input type="hidden" id="sortType090M22"/>
+<input type="hidden" id="pageLimit090M22ItemsSave" />
+<input type="hidden" id="page090M22"/>
+<input type="hidden" id="clkPrevFlg090M22"/>
+<input type="hidden" id="clkNextFlg090M22"/>
+<input type="hidden" id="clkLastFlg090M22"/>
+<input type="hidden" id="lastPageNum090M22"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+</form>
+</body></html>

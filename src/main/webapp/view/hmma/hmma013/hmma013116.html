@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－通知メール配信（入力確定）</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01311Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td id="createEnqTab" class="dummy">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pt10 pb10 tableBackBottom">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7"><tr>
+				<td class="stepEnd">
+					ステップ1
+        	<a id="doHmma013110-1Link" onclick="linkSubmit('doHmma013110-1');" style="cursor:pointer;" title="配信対象の選択"><p>配信対象の選択</p></a>
+        	<input type="submit" id="doHmma013110-1" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img id="step1to2Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+				</td>
+				<td id="step2Pan" class="stepEnd">
+					ステップ2
+        	<span id="isNotpan2Flg">
+        		<p>送信元情報の入力</p>
+        	</span>
+        	<span id="ispan2Flg">
+            <a id="doHmma013112-1Link" onclick="linkSubmit('doHmma013112-1');" style="cursor:pointer;" title="送信元情報の入力"><p>送信元情報の入力</p></a>
+            <input type="submit" id="doHmma013112-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step2to3Img" src="../../../img/hmma/step/step_end_on.gif" alt="" />
+				</td>
+				<td id="step3Pan" class="stepOn">
+					ステップ3
+        	<span id="isNotpan3Flg">
+        		<p>本文の作成</p>
+        	</span>
+        	<span id="ispan3Flg">
+            <a id="doHmma013113-1Link" onclick="linkSubmit('doHmma013113-1');" style="cursor:pointer;" title="本文の作成"><p>本文の作成</p></a>
+            <input type="submit" id="doHmma013113-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step3to4Img" src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+				</td>
+				<td id="step4Pan" class="stepOff">
+					ステップ4
+        	<span id="isNotpan4Flg">
+        		<p>配信日時の入力</p>
+        	</span>
+        	<span id="ispan4Flg">
+            <a id="doHmma013117-1Link" onclick="linkSubmit('doHmma013117-1');" style="cursor:pointer;" title="配信日時の入力"><p>配信日時の入力</p></a>
+            <input type="submit" id="doHmma013117-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step4to5Img" src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+				</td>
+				<td id="step5Pan" class="stepOff">
+					ステップ5
+        	<span id="isNotpan5Flg-1">
+        		<p>登録内容の確認</p>
+        	</span>
+        	<span id="ispan5Flg-1">
+            <a id="doHmma013118-1Link" onclick="linkSubmit('doHmma013118-1');" style="cursor:pointer;" title="登録内容の確認"><p>登録内容の確認</p></a>
+            <input type="submit" id="doHmma013118-1" style="display:none;"/>
+        	</span>
+				</td>
+			</tr></table>
+			<span class="bold">≫ </span>内容を確認して、[次のステップへ]ボタンを押して下さい。
+		</td>
+		<td align="right" class="pr15">
+			<a id="doHmma013117-2Link" onclick="linkSubmit('doHmma013117-2');" class="btn btn_large1" style="cursor:pointer;"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doHmma013117-2" style="display:none;"/>
+		</td>
+		</tr></table>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td colspan="3" class="tableBackTop">
+				<h3>メルマガの送信内容を確認</h3>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" class="padding015 tableBackBottom">
+				<table class="normalTable mb15">
+				<tr>
+					<th>
+						送信元メールアドレス
+					</th>
+					<td>
+						<span id="senqFromMadd-1" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						送信者名
+					</th>
+					<td>
+						<span id="senqFromName-1" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						タイトル
+					</th>
+					<td>
+						<span id="senqSubject-1" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						メルマガ本文
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+            <span id="isnotHtmlMail" te:omittag="true">
+<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+<pre>
+<span name="senqText" id="senqText-1" te:omittag="true"/><br/>
+<span name="senqFooter" id="senqFooter-1" te:omittag="true"/>
+</pre>
+            </span>
+            <span id="isHtmlMail" te:omittag="true">
+            							<!-- iframeに変更 2011/03/02 shimajiri -->
+							<iframe src="./hmma013116If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+
+<!--                <span name="senqTextHtml" id="senqTextHtml" te:escape="false" te:omittag="true"/>
+                <br/>
+                <span name="senqFooterHtml" id="senqFooterHtml" te:escape="false" te:omittag="true"/>-->
+            </span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						配信対象
+					</th>
+					<td>
+    				<br/>　配信顧客数は<span class="number"><span id="senqIndividualKokyakuCnt"/></span>人です。&nbsp;
+						<a id="doHmma01362Link" onclick="linkSubmit('doHmma01362');" style="cursor:pointer;" class="btn_12c_s btn_s centerAuto fleft">配信顧客リスト参照</a>
+    				<input type="submit" id="doHmma01362" value="配信顧客リスト参照" style="display:none;"/>
+					</td>
+				</tr>
+				</table>
+
+				<h4>テスト送信</h4>
+
+				<table class="normalTable">
+                    <tr>
+                        <th>
+                            送信先アドレス
+                        </th>
+                        <td width="100">
+                            <input type="text" style="width:318px;" class="inputText ipt" id="sendTestMadd" label="送信先アドレス" onkeypress="enterCancel(event||window.event);"/>
+                        </td>
+                        <td align="left">
+                            <a class="btn_6c_s btn_s fleft mr2" onclick="openTenpoRef();">履歴から選択</a>
+                            <a id="doSendTestLink" onclick="return senqTestSendConfirm('doSendTest');" style="cursor:pointer;" class="btn_s btn_6c_s fleft">テスト送信</a>
+                            <input type="submit" id="doSendTest" style="display:none;"/>
+                            <span id="sendTestMaddMessage" class="valimes"/>
+                        </td>
+                        <td>
+                        </td>
+                    </tr>
+				</table>
+
+
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack padding1015">
+				<a id="doHmma013115Link" onclick="linkSubmit('doHmma013115');" class="btn btn_large1" style="cursor:pointer;"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前の操作へ</a>
+				<input type="submit" id="doHmma013115" style="display:none;"/>
+			</td>
+			<td align="center" class="tableBack padding1015">
+				&nbsp;
+			</td>
+			<td align="right" class="tableBack padding1015">
+				<a id="doHmma013117Link" onclick="linkSubmit('doHmma013117');" class="btn btn_large1" style="cursor:pointer;"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+				<input type="submit" id="doHmma013117" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+
+
+    <div class="tableBack pl15 pr15 pb10 pt5 clearfix">
+    	<div class="mb5">
+        <!-- &nbsp;公開期間：<span id="enqOpenDate" te:omittag="true"/>（<span id="enqOpenTimeDisp" te:omittag="true"/>）から -->
+        <span class="bold">公開期間：</span>
+        <span id="isenqNoTermLimit" te:omittag="true">
+        	無期限
+        </span>
+        <span id="isNotenqNoTermLimit" te:omittag="true">
+        <!-- <span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）-->
+        	<span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）まで
+
+        </span>
+        </div>
+        <a href="dummy" id="pcEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/pc.gif" class="mr2" alt="" />PC版アンケート参照</a>
+        <a href="dummy" id="mbEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />携帯版アンケート参照</a>
+
+    </div>
+<!-- 09/09/04 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqOpenDate-30"/>
+<input type="hidden" id="enqOpenTime-30"/>
+<input type="hidden" id="enqOpenTimeHour-30"/>
+<input type="hidden" id="enqOpenTimeMin-30"/>
+<input type="hidden" id="enqCloseDate-30"/>
+<input type="hidden" id="enqCloseTime-30"/>
+<input type="hidden" id="enqCloseTimeHour-30"/>
+<input type="hidden" id="enqCloseTimeMin-30"/>
+<input type="hidden" id="enqNoTermLimit-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="senqTextFormat-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="senqTextText-30"/>
+<input type="text" id="senqTextHtml-30" style="display:none;"/>
+<input type="hidden" id="senqFooterText-30"/>
+<input type="text" id="senqFooterHtml-30" style="display:none;"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="senqTargetKokbn-30"/>
+<input type="hidden" id="senqTargetSex-30"/>
+<input type="hidden" id="senqTargetArea-30"/>
+<input type="hidden" id="senqTargetJob-30"/>
+<input type="hidden" id="senqTargetGene-30"/>
+<input type="hidden" id="senqTargetTadd-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<input type="hidden" id="senqSendTime-30"/>
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqTargetkbnKokyakuFlg-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqSendDatetimeTimerFlg-30"/>
+<input type="hidden" id="mgTextMethod-30"/>
+<input type="hidden" id="linktext-30"/>
+<input type="hidden" id="fromListFlg-30"/>
+
+</form>
+
+<te:include id="mailTestRecieverModal" te:src="/layout/hmma/modal/mailTestRecieverModal.html" />
+
+</body></html>

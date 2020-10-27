@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－ポイント設定</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma02407.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02407Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<h2 class="mb0"><div class="h2border">&nbsp;</div><a id="doBackLink2" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>ポイントを店舗ごとに設定 <span id="goodsName" te:omittag="true"/></h2>
+	
+	<div class="tableBackBottom pb10">
+	<!-- メールリスト -->
+	<table id="goodsTbl" width="100%" class="maillist mb10">
+		<tr class="maillist_title">
+			<td class="nowrap">
+				<p>店舗名</p>
+			</td>
+			<td class="end nowrap">
+				<p>ポイント</p>
+			</td>
+		</tr>
+	<!-- 繰り返し-->
+		<tbody id="goodsDetailsItems">
+			<tr id="goodsDetailsRows" class="dummy">
+				<td class="nowrap">
+					<p><img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp"/></p>
+				</td>
+				<td width="350">
+					<div id="gddPointKbn">
+						<span id="gddPointRadio0" onclick="dummy">
+						<label><input type="radio" id="gddPointKbn0" name="gddPointKbn" value="0" onkeypress="enterCancel(event||window.event);"/>対象外</label>&nbsp;<span class="mTani">／</span>
+						</span>
+						<span id="gddPointRadio1" onclick="dummy">
+						<label><input type="radio" id="gddPointKbn1" name="gddPointKbn" value="1" onkeypress="enterCancel(event||window.event);"/>対象</label>&nbsp;<span class="mTani"></span>
+						</span>
+					</div>
+					<span id="gddManualPointMessage" class="valimes"/>
+				</td>
+			</tr>
+		</tbody>
+		</table>
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定する" class="btn" style="display:none;" />	
+	</div>
+	
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+	<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+</div>
+</form>
+</body></html>

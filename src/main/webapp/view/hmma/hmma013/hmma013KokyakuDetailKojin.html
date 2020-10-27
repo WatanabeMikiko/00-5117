@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客(個人)詳細ウインドウ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00011Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+<span id="isKokyakuDspFlg" te:omittag="true">
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">区分け／担当</td>
+		<td width="85%" class="tsel">
+			顧客グループ：個人&nbsp;&nbsp;&nbsp;<span id="isDkoTantou" te:omittag="true">担当：<span id="haUserName" te:omittag="true"></span>&nbsp;&nbsp;&nbsp;</span><span id="isDkoRegDate" te:omittag="true">登録日付：<span id="regDate" te:omittag="true"/></span>
+		</td>
+	</tr>
+	<span id="isDkoName" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">名前</td>
+			<td width="85%" class="tsel">
+				<span id="kyaName" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoFurigana" te:omittag="true">
+	<tr>
+			<td width="15%" class="theader">フリガナ</td>
+			<td width="85%" class="tsel">
+				<span id="kyaFurigana" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoKeisyo" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">敬称</td>
+			<td width="85%" class="tsel">
+				<span id="kyaKeisyo" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoSex" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">性別</td>
+			<td width="85%" class="tsel">
+				<span id="kyaSexDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoBType" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">血液型</td>
+			<td width="85%" class="tsel"><span id="kyaBtypeDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" class="tsel">
+			<span id="isDkoPostNo" te:omittag="true">〒<span id="kyaPostNo" te:omittag="true"></span><br/></span><span id="isDkoAdd" te:omittag="true"><span id="kyaAddDsp" te:omittag="true"></span></span><span id="isDkoAddress" te:omittag="true"><span id="kyaAddressDsp" te:omittag="true"></span></span>
+		</td>
+	</tr>
+	<span id="isDkoBirthday" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">生年月日</td>
+			<td width="85%" class="tsel">
+				<span id="kyaBirthday" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoTel" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">電話番号</td>
+			<td width="85%" class="tsel">
+				<span id="kyaTelDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoMTel" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">携帯番号</td>
+			<td width="85%" class="tsel">
+				<span id="kyaMTelDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoFax" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">FAX番号</td>
+			<td width="85%" class="tsel">
+				<span id="kyaFaxDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoHpUrl" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">ＨＰアドレス</td>
+			<td width="85%" class="tsel">
+				<span id="isGoKyaHpUrlFlg" te:omittag="true"><a id="goKyaHpUrl" href="dummy.html" onclick="window.open(this.href);return false;" ><span id="kyaHpUrl" te:omittag="true"/></a></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoMailAddress" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">メールアドレス</td>
+			<td width="85%" class="tsel">
+				<span id="kyaMailAddress" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">アドレス区分</td>
+			<td width="85%" class="tsel">
+				<span id="makKbnDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">メールグループ</td>
+			<td width="85%" class="tsel">
+				<span id="mailGrpMaiDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">メルマガ読者登録</td>
+			<td width="85%" class="tsel">
+				<span id="isMgFlg" te:omittag="true">ON</span>
+				<span id="isNotMgFlg" te:omittag="true">OFF</span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoKaiinNo" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">会員番号</td>
+			<td width="85%" class="tsel">
+				<span id="kyaKaiinNo" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoSyokugyo" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">職業</td>
+			<td width="85%" class="tsel">
+				<span id="kyaSyokugyoDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoKinmuSakiMei" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">勤務先名</td>
+			<td width="85%" class="tsel">
+				<span id="kyaKinmuSakiMei" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoBusyo" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">部署名</td>
+			<td width="85%" class="tsel">
+				<span id="kyaBsyo" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoYakus" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">役職名</td>
+			<td width="85%" class="tsel">
+				<span id="kyaYakusyoku" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoKinmuSakiTel" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">勤務先電話</td>
+			<td width="85%" class="tsel">
+				<span id="kyaKinmuSakiTelDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoKinmuSakiAdd" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">勤務先住所</td>
+			<td width="85%" class="tsel">
+				〒<span id="kyaKinmuSakiPostDsp" te:omittag="true"></span><br/><span id="kyaKinmuSakiAddDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isKihonnSelectFlg-1" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">連名１</td>
+			<td width="85%" class="tsel">
+				<span id="kyaRenmei1Sei" te:omittag="true"></span>&nbsp;
+				<span id="kyaRenmei1Mei" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">連名２</td>
+			<td width="85%" class="tsel">
+				<span id="kyaRenmei2Sei" te:omittag="true"></span>&nbsp;
+				<span id="kyaRenmei2Mei" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">連名３</td>
+			<td width="85%" class="tsel">
+				<span id="kyaRenmei3Sei" te:omittag="true"></span>&nbsp;
+				<span id="kyaRenmei3Mei" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">連名４</td>
+			<td width="85%" class="tsel">
+				<span id="kyaRenmei4Sei" te:omittag="true"></span>&nbsp;
+				<span id="kyaRenmei4Mei" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">購入回数</td>
+			<td width="85%" class="tsel">
+				<span id="kyaVisitCount" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">最新購入・来店日</td>
+			<td width="85%" class="tsel">
+				<span id="kyaLastPurchaseDate" te:omittag="true"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isDkoBikou" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">備考</td>
+			<td width="85%" class="tsel">
+				<span id="kyaBikou" te:omittag="true" te:escape="false"></span>
+			</td>
+		</tr>
+	</span>
+	<span id="isKihonDmSelCommonFlg" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">DM宛先住所</td>
+			<td width="85%" class="tsel">
+				<span id="dmAddressKbnDsp" te:omittag="true"></span>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">DM宛先表示項目</td>
+			<td width="85%" class="tsel">
+				<span id="isKyaKinmuSakiDmFlg" te:omittag="true">・勤務先名&nbsp;</span>
+				<span id="isKyaBsyoDmFlg" te:omittag="true">・部署名&nbsp;</span>
+				<span id="isKyaYakusyokuDmFlg" te:omittag="true">・役職名</span>
+			</td>
+		</tr>
+	</span>
+	<span id="isMgSelectFlg-1" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">メルマガ配信最新履歴
+			</td>
+			<td width="85%" colspan="3" class="tsel">
+				<table id="sendMgRirekiGridY" width="700px" height="130px">
+					<colgroup>
+						<col span="1" width="150px" />
+						<col span="1" width="2px" />
+						<col span="1" width="220px" />
+						<col span="1" width="2px" />
+						<col span="1" width="450px" />
+					</colgroup>	
+					<thead class="theader">
+						<tr height="50px">
+							<th class="theader">
+								送信ステータス
+							</th><th></th>
+							<th class="theader">
+								配信日
+								</th><th></th>
+							<th class="theader">
+								配信メルマガタイトル(Subject)
+							</th>
+						</tr>
+					</thead>
+					<tbody id="sendMgRirekiItems" >
+						<tr>
+							<td id="sendMgRirekirow_0" class="dummy" width="150px" align="left"><img id="smcSendStatusImg" src="dummy" align="absmiddle"/><span id="smcSendStatusName" te:omittag="true"/></td><td></td>
+							<td id="sendMgRirekirow_1" class="dummy" width="220px" align="center"><span id="smgSendDatetime" te:omittag="true"/></td><td width="2px" ></td>
+							<td id="sendMgRirekirow_2" class="dummy" width="450px" align="left">&nbsp;
+								<span id="smgTitleTp" title="dummy"><span id="smgCutTitleDsp" te:omittag="true"/></span>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td width="15%" class="theader">読者登録メルマガ</td>
+			<td width="85%" class="tsel">
+				<table width="600px">
+					<tbody id="mailMagazineItems">
+						<tr>
+					  	<td width="90%">
+					  		・<span id="mgName" te:omittag="true"/>［対象アドレス区分：<span id="mgTargetTaddName" te:omittag="true"/>］<span id="isSelectFlg">（読者登録有り）</span><span id="isNotSelectFlg">（読者登録無し）</span>
+					  	</td>
+						</tr>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+	</span>
+	<span id="isUriageSelectFlg-1" te:omittag="true">
+		<tr>
+			<td width="15%" class="theader">売上最新履歴
+			</td>
+			<td width="85%" colspan="3" class="tsel">
+				<table id="uriageRirekiGridY" width="700px" height="200px">
+					<colgroup>
+						<col span="1" width="150px" />
+						<col span="1" width="2px" />
+						<col span="1" width="300px" />
+						<col span="1" width="2px" />
+						<col span="1" width="100px" />
+						<col span="1" width="2px" />
+						<col span="1" width="100px" />
+						<col span="1" width="2px" />
+						<col span="1" width="100px" />
+					</colgroup>	
+					<thead>
+						<tr>
+							<th height="20" class="tbl1_th">
+								<font color="#FFFFFF">売上日時</font>
+							</th><th></th>
+							<th height="20" class="tbl1_th" >
+								<font color="#FFFFFF">内容</font>
+							</th><th></th>
+							<th height="20" class="tbl1_th" >
+								<font color="#FFFFFF">合計金額</font>
+							</th><th></th>
+							<th height="20" class="tbl1_th">
+								<font color="#FFFFFF">担当</font>
+							</th><th></th>
+							<th height="20" class="tbl1_th">
+								<font color="#FFFFFF">備考</font>
+							</th><th></th>
+						</tr>
+					</thead>
+					<tbody id="uriageRirekiItems" >
+						<tr>
+							<td id="uriageRirekirow_1" class="dummy" width="150px" align="center"><span id="uriTime" te:omittag="true"/></td><td width="2px"></td>
+							<td id="uriageRirekirow_2" class="dummy" width="300px" align="left">&nbsp;<span id="uriGdsNameTp" title="dummy"><span id="uriCutGosNameDsp" te:omittag="true"/></span></td><td width="2px"></td>
+							<td id="uriageRirekirow_3" class="dummy" width="100px" align="right"><span id="uriSum" te:omittag="true"/>&nbsp;</td><td width="2px"></td>
+							<td id="uriageRirekirow_4" class="dummy" width="100px" align="left">&nbsp;<span id="uriTanName" te:omittag="true"/></td><td width="2px"></td>
+							<td id="uriageRirekirow_5" class="dummy" width="100px" align="left">&nbsp;<span id="uriNote" te:omittag="true"/></td><td width="2px"></td>
+						</tr>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+	</span>
+</table>
+</span>
+<span id="isNotKokyakuDspFlg" te:omittag="true">
+登録情報が存在しない顧客です。
+</span>
+
+<br/>
+<input type="submit" id="doBackPage" value="backbtnLabel" class="btn"/>
+</form>
+</body></html>

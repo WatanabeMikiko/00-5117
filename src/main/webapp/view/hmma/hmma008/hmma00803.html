@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>カンタン宛名（裏面用）</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script>
+    $(function(){
+        $(".accordion p").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+</script>
+<style type="text/css">
+.fBlue:hover	{text-decoration:underline; color:#5c7ee6 !important;}
+</style>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma00803Form" enctype="multipart/form-data">
+<!-- モーダルウインドウ制御用 -->
+<input type="hidden" id="windowCtrl"/>
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+					<span id="isgoHmma00800999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true" onclick="return warningDialog(true)" >宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<!-- 差出人面印刷権限有り -->
+					<span id="isgoHmma00803999AuthFlg-1">
+						<td class="stay">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true">差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<!-- 差出人登録権限有り -->
+					<span id="isgoHmma00900999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(true)" >差出人の登録</a>
+						</td>
+					</span>
+					<!-- ユーザ定義用紙権限有り -->
+					<span id="isgoHmma00820999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(false)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<h2><span id="enqName" te:omittag="true"/>用紙の選択</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<div class="pl15 pt10 pr15">
+		<div class="commentBox">
+			<h5>注意事項</h5>
+			<p style="margin-bottom:5px;">本アプリケーションは、あて名印刷時にPDFファイルを用いますが、PDFファイルを開く際には<a target="_blank" href="http://www.adobe.com/go/getreader">Adobe Acrobat Reader</a>をご使用して下さい<br />特にGoogle Chromeをご利用の場合は、PDFファイルを開く際のアプリケーションの初期設定がCHROME PDF VIEWERになってる場合がありますので、ご留意下さい</p>
+			<p style="margin-bottom:10px; font-size:10px;">※MacのSafariをご利用の場合、印刷プレビューが正しく表示されない事があります。その際は、Safari以外のブラウザをご利用下さい<br />※登録されている顧客データに常用漢字以外の漢字がある場合、デザイン編集画面の「PDFで確認」で正しく表示されない場合があります。その場合、顧客データを常用漢字に直してからご利用下さい</p>
+			<a target="_blank" href="http://www.adobe.com/go/getreader" alt="Adobe Acrobat Readerダウンロードページへ"><img src="../../../img/hmma/Adobe_Acrobat_Reader_DC.png" /></a>
+			<hr style="border:1px solid #9cc97e; border-width:1px 0 0 0; margin:15px 0;" />
+			<div class="accordion">
+				<p style="display:inline-block; cursor:pointer;" class="fBlue"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+				<table style="margin-top:10px; display:none;">
+					<tr>
+						<th class="f12 vTop">印刷の種類①</th>
+						<td>印刷する用紙を選択します。<br />「ユーザー定義用紙」とは、デザイン編集を行って名称をつけてを保存した用紙です</td>
+					</tr>
+					<tr>
+						<th class="f12 vTop">印刷の種類②</th>
+						<td>印刷の種類１で選択した用紙のサイズを選択します<br />ただし、印刷の種類１で「ユーザー定義用紙」を選択した場合は、以前に名称をつけて保存した用紙が選択できるようになります</td>
+					</tr>
+					<tr>
+						<th class="f12 vTop">郵便番号枠</th>
+						<td>枠あり<span class="ml5 mr5">･････････</span>郵便番号枠＋郵便番号を印字します。<br />〒表記<span class="ml5 mr5">･････････</span>〒＋郵便番号を印字します<br />郵便番号のみ<span class="ml5 mr5">･･･</span>郵便番号のみ印字します<br />全てなし<span class="ml5 mr5">･･･････</span>何も印字しません</td>
+					</tr>
+					<tr>
+						<th class="f12 vTop">差出人</th>
+						<td>「差出人の登録」で登録された差出人がプルダウンで表示選択できます</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+
+
+		<div id="mainContents" class="pl15 pt10 pb10 tableBackBottom">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td class="stepOn">
+						ステップ1
+	        	<a id="doHmma00803-1Link" onclick="linkSubmit('doHmma00803-1');" style="cursor:pointer;" title="用紙の選択"><p>用紙の選択</p></a>
+	        	<input type="submit" id="doHmma00803-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img id="step1to2Img" src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+					</td>
+					<td id="step2Pan" class="stepOff">
+						ステップ2
+	        	<span id="isNotpan2Flg">
+	        		<p>印刷</p>
+	        	</span>
+	        	<span id="ispan2Flg">
+	            <a id="doHmma00809-1Link" onclick="linkSubmit('doHmma00809-1');" style="cursor:pointer;" title="印刷"><p>印刷</p></a>
+	            <input type="submit" id="doHmma00809-1" style="display:none;"/>
+	        	</span>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>用紙を選択してください。
+		</td>
+		<td align="right" class="pr15">
+			<a id="doNextLink-1" onclick="linkSubmit('doNext-1');" class="btn btn_large1 bold">次の操作へ<img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doNext-1" value="nextbtnLabel" class="btn" style="display:none;" />
+		</td>
+		</tr></table>
+	</div>
+
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom">
+				<div class="pl15 pr15 pt10">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th width="15%">
+						印刷の種類①
+					</th>
+					<td>
+						<select id="pRegType1Items" onchange="linkSubmit('doReflesh');">
+							<option value="0"></option>
+						</select>
+
+						<input type="submit" id="doReflesh" style="display:none;"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						印刷の種類②
+					</th>
+					<td>
+						<select id="pRegType2Items">
+							<option value="0"></option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						印刷の向き
+					</th>
+					<td>
+		        <span id="putPrintDest">
+		        	<input type="radio" name="putPrintDest" value="true" />縦
+		        	<input type="radio" name="putPrintDest" value="false" />横
+		        </span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						テキストの向き
+					</th>
+					<td>
+		        <span id="putTextDest">
+		        	<input type="radio" name="putTextDest" value="true" />縦
+		        	<input type="radio" name="putTextDest" value="false" />横
+						</span>
+						<p class="f10">※印刷の向きを横に選択してる場合、テキストの向きを縦に選択して印字することができません</p>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						郵便番号枠
+					</th>
+					<td>
+		        <span id="putAddWaku">
+		        	<input type="radio" name="putAddWaku" value="0" />枠あり
+		        	<input type="radio" name="putAddWaku" value="1" />〒表記
+		        	<input type="radio" name="putAddWaku" value="3" />郵便番号のみ
+		        	<input type="radio" name="putAddWaku" value="2" />全てなし
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						差出人
+					</th>
+					<td>
+						<select id="pDmSender" title="差出人">
+							<option value="0"></option>
+						</select>
+						<span id="pDmSenderMessage" class="valimes"></span>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		</table>
+
+
+	<table width="100%">
+		<tr>
+			<td width="260" align="left" class="tableBack padding1015">
+			</td>
+			<td align="center" class="tableBack padding1015">
+			</td>
+			<td width="260" align="right" class="tableBack padding1015">
+				<a id="doNextLink-1" onclick="linkSubmit('doNext-1');" class="btn btn_large1 bold">次の操作へ<img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+				<input type="submit" id="doNext-1" value="nextbtnLabel" class="btn" style="display:none;" />
+			</td>
+		</tr>
+	</table>
+
+	<input type="hidden" id="pan2Flg" />
+
+<script LANGUAGE="javascript">
+<!--
+		setPaperDisable();
+ -->
+</script>
+
+
+</form>
+</body></html>

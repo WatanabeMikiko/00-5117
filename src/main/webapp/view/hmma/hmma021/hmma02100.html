@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－メニュー</title>
+<!-- 売上管理スタイルシート -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02100Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="tableBack pl15 pr15 pt10 pb10 clearfix">
+<!-- ======= 営業報告 ======= -->
+		<div class="mr15 mb15" style="display:inline-block; vertical-align: top;">
+			<table width="434" height="300" style="margin-bottom: 4px;">
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td class="rBoxTitleLeft">
+									&nbsp;
+								</td>
+								<td class="rBoxTitle" height="34">
+									営業報告
+								</td>
+								<td class="rBoxTitleRight">
+									&nbsp;
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" class="vTop" style="height:100%;">
+						<div class="rBoxBody clearfix vTop" style="min-height:300px">
+							<div class="mr15 mb20 fleft" style="width:191px;">
+								<a onclick="linkSubmit('doHmma021C1')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />店舗営業報告</a>
+								<input type="submit" id="doHmma021C1" style="display:none;"/>
+								<p>
+								店舗毎の営業日報、営業月報、会計詳細、金種別売上一覧、割引内容一覧、チケット利用一覧、期限切れチケット一覧を閲覧できます。
+
+								</p>
+
+							</div>
+							<div class="fleft mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma021D1')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />担当別営業報告</a>
+								<input type="submit" id="doHmma021D1" style="display:none;"/>
+								<p>
+								担当者毎の営業日報、営業月報、会計詳細、金種別売上一覧、割引内容一覧、チケット利用一覧、期限切れチケット一覧を閲覧できます。
+
+								</p>
+							</div>
+							<div class="mr15 fleft" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02191')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />売上分配</a>
+								<input type="submit" id="doHmma02191" style="display:none;"/>
+								<p>
+								会計済みの売上をサービス時間、売上金額を基準に各担当に分配することができます。
+								</p>
+							</div>
+
+							<span id="isReservationChangeLogFlg" te:omittag="true">
+							<div class="fleft mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02148')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />予約変更履歴</a>
+								<input type="submit" id="doHmma02148" style="display:none;"/>
+								<p>
+								変更した予約の内容を閲覧できます。
+								</p>
+							</div>
+							</span>
+
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+								<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+								<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+<!-- ======= 売上レポート ======= -->
+		<div class="mr15 mb15" style="display:inline-block; vertical-align: top;">
+			<table width="434" height="300" style="margin-bottom: 4px;">
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td class="rBoxTitleLeft">
+									&nbsp;
+								</td>
+								<td class="rBoxTitle" height="34">
+									各種売上レポート
+								</td>
+								<td class="rBoxTitleRight">
+									&nbsp;
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" class="vTop" style="height:100%;">
+						<div class="rBoxBody clearfix" style="min-height:300px">
+							<div class="mr15 mb20 fleft" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02103')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />会計別売上</a>
+								<input type="submit" id="doHmma02103" value="会計別売上" style="display:none;"/>
+								<p>
+								会計別の売上情報です。時間帯別、日別、月別、曜日別で閲覧できます。また、期間を指定して集計し、曜日別、時間帯別に閲覧することもできます。
+								</p>
+							</div>
+							<div class="fleft mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02113')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />商品別売上</a>
+								<input type="submit" id="doHmma02113" value="商品別売上" style="display:none;"/>
+								<p>
+								商品別の売上と販売数情報です。時間帯別、日別、月別、曜日別で閲覧できます。また、期間を指定して集計し、曜日別、時間帯別に閲覧することもできます。
+								</p>
+							</div>
+<!--
+							<div class="mr15 fleft" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02123')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />担当別売上</a>
+								<input type="submit" id="doHmma02123" value="担当別売上" style="display:none;"/>
+								<p>
+								担当者別の売上と客数情報です。時間帯別、日別、月別、曜日別で閲覧できます。また、期間を指定して集計し、曜日別、時間帯別に閲覧することもできます。※コースチケットの消化分は含まれません。
+								</p>
+							</div>
+-->
+							<div class="fleft mr15 mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02133')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />客層別<sup>※</sup>売上</a>
+								<input type="submit" id="doHmma02133" value="客層別売上" style="display:none;"/>
+								<p>
+								客層別の売上・来店者数情報です。時間帯別、日別、月別、曜日別と、期間を指定して集計した曜日別、時間帯別に閲覧できます。
+								</p>
+							</div>
+							<div class="fleft mb20 clearfix" style="width:191px;">
+								<a onclick="linkSubmit('doHmma021B0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />技術・店販別売上</a>
+								<input type="submit" id="doHmma021B0" value="技術・店販別売上" style="display:none;"/>
+								<p>
+								金種別の技術・店販売上情報です。
+								日別、月別に閲覧できます。
+								</p>
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+								<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+								<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+			<span class="f10">※[客層]とは年代・性別に分けたグループのことです。</span>
+		</div>
+
+
+<!-- ======= 予算実績レポート ======= -->
+		<div class="mr15 mb15" style="display:inline-block; vertical-align: top;">
+			<table width="434" height="300" style="margin-bottom: 4px;">
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td class="rBoxTitleLeft">
+									&nbsp;
+								</td>
+								<td class="rBoxTitle" height="34">
+									全店売上レポート
+								</td>
+								<td class="rBoxTitleRight">
+									&nbsp;
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" class="vTop" style="height:100%;">
+						<div class="rBoxBody clearfix vTop" style="min-height:300px">
+							<div class="mr15 mb20 fleft" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02181')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />会計別予算実績</a>
+								<input type="submit" id="doHmma02181" style="display:none;"/>
+
+								<p>
+								時間別、日別、月別に予算(目標)に対する売上実績を閲覧できます。
+								</p>
+
+							</div>
+							<div class="fleft mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02183')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />担当別売上集計表</a>
+								<input type="submit" id="doHmma02183" style="display:none;"/>
+
+								<p>
+								担当別の売上集計一覧を、日別、月別で閲覧できます。
+								</p>
+							</div>
+							<div class="mr15 fleft" style="width:191px;">
+								<a onclick="linkSubmit('doHmma021A0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />店舗売上集計表</a>
+								<input type="submit" id="doHmma021A0" style="display:none;"/>
+
+								<p>
+								店舗別の売上集計一覧を、日別、月別、会計期間別で閲覧できます。
+								</p>
+							</div>
+							<div class="fleft mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma021F1')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />商品別売上集計表</a>
+								<input type="submit" id="doHmma021F1" style="display:none;"/>
+
+								<p>
+								商品別の売上集計一覧を、日別、月別で閲覧できます。
+								</p>
+							</div>
+							<span id="isCustomizeMock" te:omittag="true">
+								<div class="mr15 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma021L0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />担当別売上集計表Ⅱ</a>
+									<input type="submit" id="doHmma021L0" style="display:none;"/>
+
+									<p>
+									担当別の売上集計一覧を、日別、月別で閲覧できます。
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma021K0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />店舗売上集計表Ⅱ</a>
+									<input type="submit" id="doHmma021K0" style="display:none;"/>
+
+									<p>
+									店舗別の売上集計一覧を、日別、月別、会計期間別で閲覧できます。
+									</p>
+								</div>
+							</span>
+							<span id="isDedicatedForm" te:omittag="true">
+								<div class="mr15 fleft" style="width:191px;">
+									<a onclick="linkSubmit('doHmma021M0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />専用帳票出力</a>
+									<input type="submit" id="doHmma021M0" style="display:none;"/>
+
+									<p>
+									<span id="isCustomizeHiei" te:omittag="true">
+									商品別売上月報、営業月報をエクスポートします。<br/>
+									</span>
+									<span id="isCustomizeSonia" te:omittag="true">
+									ｽﾀｯﾌ顧客商品別売上一覧をエクスポートします。<br/>
+									</span>
+									<span id="isCustomizeExpand" te:omittag="true">
+									店舗別の数値管理シートを閲覧できます。<br/>
+									</span>
+									<span id="isCustomizeMuse" te:omittag="true">
+									スタッフ別売上集計をエクスポートします。<br/>
+									</span>
+									<span id="isCustomizeRinx" te:omittag="true">
+									新規管理表・追加表・日報・月報・集計表出力を閲覧できます。<br/>
+									</span>
+									<br/></p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+								</div>
+							</span>
+							<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+								<div class="fleft mr15 mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma021G0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />店舗来店集計表</a>
+									<input type="submit" id="doHmma021G0" style="display:none;"/>
+
+									<p>
+									店舗別の来店集計一覧を、日別、月別で閲覧できます。
+									</p>
+								</div>
+								<div class="fleft mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma021H0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />店舗売上推計表</a>
+									<input type="submit" id="doHmma021H0" style="display:none;"/>
+
+									<p>
+									店舗別の売上推計一覧を、日別、月別、会計期間別で閲覧できます。
+									</p>
+								</div>
+
+								<div class="fleft mr15 mb20" style="width:191px;">
+									<a onclick="linkSubmit('doHmma021J0')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />店舗売上来店総括表</a>
+									<input type="submit" id="doHmma021J0" style="display:none;"/>
+
+									<p>
+									店舗別の売上・来院等に関する総括情報を閲覧できます。
+									</p>
+								</div>
+							</span>
+
+							<span id="isCustomizeBeautySupport" te:omittag="true">
+							<div class="fleft mr15 mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma02187')" class="btn btn_12c bold mb5" style="text-align:left;"><img src="../../../img/hmma/buttons/btn_right_bk.gif" />スタッフ別入金ランキング</a>
+								<input type="submit" id="doHmma02187" style="display:none;"/>
+
+									<p>
+									前日時点での入金ランキングを閲覧できます。
+									</p>
+							</div>
+							</span>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+								<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+								<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+<!-- 各種清算管理 start -->
+		<div class="mr15 mb15" style="display:inline-block; vertical-align: top;">
+			<table width="434" height="300" style="margin-bottom: 4px;">
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td class="rBoxTitleLeft">
+									&nbsp;
+								</td>
+								<td class="rBoxTitle" height="34">
+									各種精算管理
+								</td>
+								<td class="rBoxTitleRight">
+									&nbsp;
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" class="vTop" style="height:100%;">
+						<div class="rBoxBody clearfix vTop" style="min-height:300px">
+							<span id="isCrDspFlg" te:omittag="true">
+								<div class="mr15 mb20 fleft" style="width:191px;">
+  									<a onclick="linkSubmit('doHmma021E1')" class="btn btn_12c bold mb5" style="text-align:left;">
+ 									<img src="../../../img/hmma/buttons/btn_right_bk.gif" />クレジットカード消込</a>
+ 									<input type="submit" id="doHmma021E1" style="display:none;"/>
+
+									<p>
+クレジットカード会社等からの入金（カード売上分）について、消込（チェック、確認）を行います。また過去の履歴の参照や編集が行えます。
+									</p>
+
+								</div>
+							</span>
+
+							<div class="fleft mb20" style="width:191px;">
+								<a onclick="linkSubmit('doHmma017A0')" class="btn btn_12c bold mb5" style="text-align:left;">
+									<img src="../../../img/hmma/buttons/btn_right_bk.gif" />売掛管理</a>
+								<input type="submit" id="doHmma017A0" style="display:none;"/>
+								<p>
+									売掛金のある顧客や、その入金状況が確認できます。
+								</p>
+							</div>
+
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table width="100%">
+							<tr>
+								<td width="15" height="15" class="rBoxBottomLeft">&nbsp;</td>
+								<td class="rBoxBottom" height="15" style="margin:0;padding:0;">&nbsp;</td>
+								<td width="15" height="15" align="right" class="rBoxBottomRight">&nbsp;</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+<!-- 各種清算管理 end -->
+
+		<div class="clear"></div>
+
+	</div>
+</span>
+
+<input type="hidden" id="reservationChangeLogFlg"/>
+
+</form>
+</body></html>

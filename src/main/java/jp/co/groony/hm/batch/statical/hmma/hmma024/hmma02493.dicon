@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+	
+	<!-- 入出庫集計棚卸データ作成バッチ -->
+	<component name="hmma02493" class="jp.co.groony.hm.batch.statical.hmma.hmma024.Hmma02493STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="goodsDailySalesTotale,goodsMonthlySalesTotale">j2ee.requiredTx</aspect>
+	</component>
+	
+	<!-- オフィスDAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- POS端末DAO -->
+	<component name="PosTermDao" class="jp.co.groony.hm.dao.PosTermDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 商品棚卸DAO -->
+	<component name="GoodsStocktakingDao" class="jp.co.groony.hm.dao.GoodsStocktakingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 商品棚卸明細DAO -->
+	<component name="GoodsStocktakingDetailsDao" class="jp.co.groony.hm.dao.GoodsStocktakingDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 商品入出庫DAO -->
+	<component name="GoodsInOutDao" class="jp.co.groony.hm.dao.GoodsInOutDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+</components>

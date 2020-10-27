@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- メール受信バッチ処理タスク -->
+    <component name="hmma01691" class="jp.co.groony.hm.batch.statical.hmma.hmma016.Hmma01691STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txReceive,txUpdateLatestReceiveDate">j2ee.requiredTx</aspect>
+    </component>
+	
+	<!-- Lucene処理ロジック -->
+	<component name="HmMailLuceneUtil" class="jp.co.groony.hm.HmMailLuceneUtil"/>
+    <!-- メール受信ロジック -->
+	<component name="HmMailReceiver" class="jp.co.groony.hm.HmMailReceiver"/>
+	<!-- プロパティ処理共通DAO -->
+	<component name="HmProp" class="jp.co.groony.hm.util.HmProp"/>
+	<!-- フォルダテーブルDAO -->
+	<component name="MailProFolderDao" class="jp.co.groony.hm.dao.MailProFolderDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 状況アプリテーブルDAO -->
+	<component name="MailProStatDao" class="jp.co.groony.hm.dao.MailProStatDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 振り分けアプリテーブルDAO -->
+	<component name="MailProDivideDao" class="jp.co.groony.hm.dao.MailProDivideDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- メール振分条件テーブルDAO -->
+	<component name="MailProDivideConditionDao" class="jp.co.groony.hm.dao.MailProDivideConditionDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 受信メールテーブルDAO -->
+	<component name="ReceiptMailDataDao" class="jp.co.groony.hm.dao.ReceiptMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 顧客テーブルDAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+	<!-- システム共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- ジョイントメールアプリテーブルDAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+    <!-- 顧客管理グループ共通ロジック -->
+	<component name="HmKokyakuKanriGroupLogic" class="jp.co.groony.hm.logic.HmKokyakuKanriGroupLogic"/>
+	<!-- 顧客管理グループテーブルDAO -->
+	<component name="KokyakuKanriGroupDao" class="jp.co.groony.hm.dao.KokyakuKanriGroupDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<component name="KokyakuKanriGroupLinkDao" class="jp.co.groony.hm.dao.KokyakuKanriGroupLinkDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+	<!-- 受信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="RmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.RmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+</components>

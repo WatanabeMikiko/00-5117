@@ -1,0 +1,46 @@
+<project name="hm" basedir=".">
+
+	<path id="hm.classpath">
+		<fileset dir="/var/lib/jenkins/jobs/grcommon/workspace">
+			<include name="**/*.jar" />
+		</fileset>
+		<fileset dir="./lib">
+			<include name="**/*.jar" />
+		</fileset>
+		<fileset dir="./src/main/webapp/WEB-INF/lib">
+			<include name="**/*.jar" />
+		</fileset>
+	</path>
+
+	<target name="compile">
+		<mkdir dir="./reports"/>
+		<javac srcdir="./src/main/java" destdir="./src/main/webapp/WEB-INF/classes" includeAntRuntime="no">
+			<classpath refid="hm.classpath"/>
+		</javac>
+		<mkdir dir="./src/test/webapp/WEB-INF/classes"/>
+		<javac srcdir="./src/test/java" destdir="./src/test/webapp/WEB-INF/classes" includeAntRuntime="no">
+			<classpath refid="hm.classpath"/>
+			<classpath location="./src/main/webapp/WEB-INF/classes"/>
+		</javac>
+	</target>
+
+	<target name="build-unitTest" depends="compile">
+		<junit haltonfailure="false" printsummary="on">
+			<formatter type="xml"/>
+			<classpath location="./src/main/webapp/WEB-INF/classes"/>
+			<classpath location="./src/test/webapp/WEB-INF/classes"/>
+			<classpath location="./src/main/resources"/>
+
+			<classpath refid="hm.classpath"/>
+			<classpath>
+     		<pathelement path="./bin"/>
+ 		 	</classpath>
+			<batchtest fork="yes" todir="./reports">
+				<fileset dir="./src/test/webapp/WEB-INF/classes">
+					<include name="**/*Test.*"/>
+				</fileset>
+			</batchtest>
+		</junit>
+	</target>
+
+</project>

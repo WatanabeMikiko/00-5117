@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－売上分配</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma021/hmma02192.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02192Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021C1');">店舗営業報告</a>
+					<input type="submit" id="doHmma021C1" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021D1');">担当別営業報告</a>
+					<input type="submit" id="doHmma021D1" style="display:none;"/>
+					</td>
+
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma02191');">売上分配</a>
+					<input type="submit" id="doHmma02191" style="display:none;"/>
+					</td>
+
+					<span id="isReservationChangeLogFlg" te:omittag="true">
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02148');">予約変更履歴</a>
+					<input type="submit" id="doHmma02148" style="display:none;"/>
+					</td>
+					</span>
+
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="submit" id="doBack" style="display:none;"/>
+	<h2>
+		<div class="h2border">&nbsp;</div><a href="#" onclick="linkSubmit('doBack');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/employGroup.png" class="mr2" style="/margin-top:4px;" />
+
+		<span id="isExistsReservationTime" te:omittag="true">
+			<span id="reservationStartTime" te:omittag="true"/>~<span id="reservationEndTime" te:omittag="true"/>
+			<span class="fGrayExLight2">|</span>
+		</span>
+		<span id="salOpenDate" te:omittag="true"/>&nbsp;<span id="salKyaName" te:omittag="true"/>様の施術担当
+	</h2>
+
+<div class="tableBack">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<table width="100%">
+		<tr>
+			<td class="hm02192SelectList">
+				<!-- ユーザ一覧 -->
+				<table width="100%" class="reserveSelectItem">
+					<tbody id="hansokuUserDtoItems">
+							<!-- 未選択の担当者 -->
+							<span id="isNotSelectedUser" te:omittag="true">
+								<tr>
+									<td id="doSelectHaUserLink" href="#" onclick="dummy">
+										<p id="haUserIcon" class="icoManEP">
+											<span id="haUserName" te:omittag="true"/>
+											<input type="submit" id="doSelectHaUser" style="display:none;"/>
+										</p>
+									</td>
+								</tr>
+							</span>
+							<!-- 選択済みの担当者 -->
+							<span id="isSelectedUser" te:omittag="true">
+								<tr class="itemGoodsSelected">
+									<td>
+										<p id="haUserIcon" class="icoManEP">
+											<span id="haUserName-1" te:omittag="true"/>
+											<input type="submit" id="doSelectHaUser" style="display:none;"/>
+										</p>
+									</td>
+								</tr>
+							</span>
+					</tbody>
+				</table>
+			</td>
+			<td width="70%" class="hm02192SelectedList">
+				<!-- 選択ユーザ -->
+				<div id="goodsTableContainer" class="sortItemTable">
+					<table width="100%">
+						<tbody id="selectedSalesStaffDtoItems" class="sortTable">
+							<tr class="noSort">
+								<td class="noSort"></td>
+								<td class="mainCell">
+									<img id="staffIcon" src="../../../img/hmma/icon/bis_man.png" class="mb2 mr1" /><span id="haUserName" te:omittag="true"/>&nbsp;<span id="userRoleName" te:omittag="true"/>
+								</td>
+								<td class="end">
+									<a id="doDeleteHaUserLink" href="#" onclick="dummy" class="btnDelete"></a>
+									<input type="submit" id="doDeleteHaUser" style="display:none;"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBack pt10 pb15">
+	<a id="doSearchLink" onclick="linkSubmit('doSetUp');" class="btn btn_4c centerAuto">設定</a>
+	<input type="submit" id="doSetUp" style="display:none;" />
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a href="#" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+</div>
+
+
+<input type="hidden" id="savedSalesNos"/>
+<input type="hidden" id="schAllotmentFlg"/>
+<input type="hidden" id="schHaUserIdItemsSave"/>
+<input type="hidden" id="salesStaffDtoItemsSave"/>
+<input type="hidden" id="schTenpoGroup"/>
+
+<input type="hidden" id="schHaUserId"/>
+<input type="hidden" id="schOpenDate"/>
+<input type="hidden" id="salesStaffDtoIndex"/>
+<input type="hidden" id="officeCd"/>
+
+<input type="hidden" id="listTopSalesStaffDtoSave"/>
+<input type="hidden" id="hmma02192PageAllDataCnt"/>
+
+
+<input type="hidden" id="scrollX"/>
+<input type="hidden" id="scrollY"/>
+
+<input type="hidden" id="reservationChangeLogFlg"/>
+
+</form>
+</body></html>

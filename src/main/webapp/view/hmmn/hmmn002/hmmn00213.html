@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>追加・解約詳細</title>
+</head>
+<body>
+<form id="hmmn00213Form" onSubmit="return doubleSubmitChk()">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+
+<table width="100%">
+	<tr>
+		<td width="20%" class="theader">システム利用者名</td>
+		<td width="80%" class="tsel">
+			<span id="coSyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">入力担当</td>
+		<td width="80%" class="tsel">
+			<span id="coTaName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">契約種別</td>
+		<td width="80%" class="tsel">
+			<span id="khKeiyakuSyubetuName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">他社レセコン連携</td>
+		<td width="80%" class="tsel">
+	        <span id="isOutsideRezept" te:omittag="true">
+				<span id="outsideRezeptName" te:omittag="true"/>
+				&nbsp;
+		        <span id="isOutsideOcrFlg" te:omittag="true">(OCR有)</span>
+		        <span id="isNotOutsideOcrFlg" te:omittag="true">(OCR無)</span>
+			</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">追加アプリケーション</td>
+		<td width="80%" class="tsel">
+			<table>
+				<tbody id="serviceAddSelItems">
+					<tr>
+						<td>
+							<span id="serviceCatName" te:omittag="true"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>
+
+  <span id="isPosServiceAble" te:omittag="true">
+	<tr>
+		<td width="20%" class="theader">POS詳細</td>
+		<td width="80%" class="tsel">
+			<table>
+				<tbody id="excludeServiceAddItems">
+					<tr>
+						<td>
+							<span id="serviceName" te:omittag="true"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<table>
+				<tbody id="appFunctionCtrlAddItems">
+					<tr>
+						<td>
+							<span id="label" te:omittag="true"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>
+	</span>
+
+	<tr>
+		<td width="20%" class="theader">解約アプリケーション</td>
+		<td width="80%" class="tsel">
+			<table>
+				<tbody id="serviceCancelSelItems">
+					<tr>
+						<td>
+							<span id="serviceCatName" te:omittag="true"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>
+
+	<tr>
+		<td width="20%" class="theader">メディア容量</td>
+		<td width="80%" class="tsel">
+
+        <table>
+        	<thead class="theader">
+        		<th width="10%">店舗コード</th>
+        		<th width="50%">店舗名</th>
+        		<th width="20%">容量サイズ</th>
+        	</thead>
+        	<tbody id="keiyakuOfficeFileSizeLimitDtoItems">
+        		<tr id="tarow" class="dummy">
+        		  <td width="10%"><span id="officeCd" te:omittag="true"/></td>
+        		  <td width="50%"><span id="ofName" te:omittag="true"/></td>
+        		  <td width="20%">
+        		  		&nbsp;<span id="sizeLimitStr" te:omittag="true"/>
+        		  </td>
+        		</tr>
+        	</tbody>
+        </table>
+		</td>
+	</tr>
+
+	<tr>
+		<td width="20%" class="theader">アプリケーション利用アカウント数</td>
+		<td width="80%" class="tsel">
+			<span id="coAppAccuntName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">メールBOXサイズ</td>
+		<td width="80%" class="tsel">
+			<span id="coMailBoxSizeName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">メールアプリケーション数</td>
+		<td width="80%" class="tsel">
+			<span id="coMailAppCntName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<!--
+	<tr>
+		<td width="20%" class="theader">メールフォルダ数</td>
+		<td width="80%" class="tsel">
+			<span id="coMailFolderCntName" te:omittag="true"></span>
+		</td>
+	</tr>
+	-->
+	<tr>
+		<td width="20%" class="theader">メルマガ追加配信数</td>
+		<td width="80%" class="tsel">
+        <span id="isAddPurchaseCnt">
+        		（毎月&nbsp;
+        		<span id="coMgAddMonthlyCnt" te:omittag="true"/>×<span id="mgAddMonthlyPurchaseCnt" te:omittag="true"/>＝
+        		<span id="coMgAddMonthlyTotalCnt" te:omittag="true"/>
+        		通）
+        </span>
+		</td>
+	</tr>
+	<!-- 2009/09/25 ikemoto 追加購入をやめ2000通/月に変更
+	<tr>
+		<td width="20%" class="theader">メルマガ配信数追加購入数</td>
+		<td width="80%" class="tsel">
+			<span id="coMgKounyuCnt" te:omittag="true"></span>
+		</td>
+	</tr>
+	-->
+	<!--
+	<tr>
+		<td width="20%" class="theader">グループ企業用統合アプリケーション</td>
+		<td width="80%" class="tsel">
+			<span id="coAppGroupName" te:omittag="true"></span>
+		</td>
+	</tr>
+	-->
+	<tr>
+		<td width="20%" class="theader">顧客管理レコード数</td>
+		<td width="80%" class="tsel">
+			<span id="coKokyakuRecordCntName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">POS区分</td>
+		<td width="80%" class="tsel">
+			<span id="kosPosKbnName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">店舗数</td>
+		<td width="80%" class="tsel">
+			<span id="coTenpoCnt" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">POS端末数</td>
+		<td width="80%" class="tsel">
+			<span id="coPosTermCnt" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">契約日</td>
+		<td width="80%" class="tsel">
+			<span id="khKeiyakuDate" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">利用開始日</td>
+		<td width="80%" class="tsel">
+			<span id="khRiyouDate" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">クライアントへの契約通知メール送信</td>
+		<td width="80%" class="tsel">
+			<span id="isKhMailSendFlg" te:omittag="true">送信する</span>
+			<span id="isNotKhMailSendFlg" te:omittag="true">送信しない</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">支払日</td>
+		<td width="80%" class="tsel">
+			<span id="khShihaDate" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">支払形態</td>
+		<td width="80%" class="tsel">
+			<span id="khShiharaiKbnName" te:omittag="true"></span>
+		</td>
+	</tr>
+
+	<tr>
+		<td width="20%" class="theader">請求書の宛名</td>
+		<td width="80%" class="tsel">
+			<span id="khSeikyuMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">請求先住所</td>
+		<td width="80%" class="tsel">
+			<span id="khSeikyuAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">日割金額</td>
+		<td width="80%" class="tsel">
+			<span id="khHiwariKin" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">合計金額</td>
+		<td width="80%" class="tsel">
+			<span id="khGoukeiKin" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">備考</td>
+		<td width="80%" class="tsel">
+			<pre><span id="khBikou" te:omittag="true" te:escape="false"></span></pre>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td><input type="submit" class="btn" id="doHmmn00208" value="editbtnLabel" disabled="dummy"/>&nbsp;</td>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00201" value="作業進捗一覧に戻る"/></td>
+</tr>
+</table>
+
+</form>
+</body></html>

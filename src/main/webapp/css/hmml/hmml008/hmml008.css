@@ -1,0 +1,98 @@
+@charset "utf-8";
+
+.pager
+{
+	color:#c6c7be;
+}
+.pager a
+{
+
+
+}
+
+.pagerBottom
+{
+	font-family:Arial;
+	height:14px;
+	font-family:Arial;
+}
+
+.pagerBottom .prev
+{
+	padding-right:10px;
+	border-right:1px solid #bdbeb9;
+}
+.pagerBottom .next
+{
+	border-right:0;
+}
+
+.pagerBottom  span
+{
+	padding-left:6px;
+	padding-right:6px;
+	border-right:1px solid #bdbeb9;
+}
+
+.pagerBottom span.stay a
+{
+	font-weight:bold;
+	color:#333333 !important;
+	padding:1px 12px 1px 8px;
+/* 	background:url(../../../img/hmma/other/pagerBottomStay.gif) no-repeat right; */
+	margin:0 -4px 0 4px;
+}
+
+.pagerBottom2
+{
+	font-family:Arial;
+	padding-right:15px;
+	height:14px;
+	font-size:12px;
+}
+.pagerBottom2  span
+{
+	font-family:Arial;
+	padding-left:6px;
+	padding-right:6px;
+	border-right:1px solid #bdbeb9;
+}
+
+.pagerBottom2  span.stay a
+{
+	font-weight:bold;
+	color:#333333;
+	padding:1px 4px 1px 4px;
+	background:#ffffff;
+}
+
+
+
+/* Icons */
+.icoSort				{ background:url(../../../img/hmma/icon/btn_sort_off.png) no-repeat 15px 9px;}
+.icoShop2			{ background:url(../../../img/hmma/icon/shop.png) no-repeat 3px 1px; text-indent:21px; }
+.icoShopGroup2		{ background:url(../../../img/hmma/icon/group.png) no-repeat 3px -1px; text-indent:21px; }
+.icoManEP			{ background:url(../../../img/hmma/icon/bis_man.png) no-repeat 0 -1px; text-indent:16px; }
+.icoWomanEP		{ background:url(../../../img/hmma/icon/bis_women.png) no-repeat 0 -1px; text-indent:16px; }
+.icoOthersexEP		{ background:url(../../../img/hmma/icon/othersex.png) no-repeat 0 -1px; text-indent:16px; }
+td.icoManEP			{ background-position:10px 7px; }
+td.icoWomanEP		{ background-position:10px 7px; }
+.icoManUS			{ background:url(../../../img/hmma/icon/personal.png) no-repeat 0 -1px; text-indent:16px; }
+.icoWomanUS		{ background:url(../../../img/hmma/icon/woman.png) no-repeat 0 -1px; text-indent:16px; }
+.icoOthersexUS		{ background:url(../../../img/hmma/icon/othersex.png) no-repeat 0 -1px; text-indent:16px; }
+.icoItem				{ background:url(../../../img/hmma/icon/item3.png) no-repeat 0px 0px; text-indent:19px; }
+.icoItemGroup		{ background:url(../../../img/hmma/icon/item2.png) no-repeat 1px 0px; text-indent:21px; }
+.icoItemGoodsTeq	{ background:url(../../../img/hmma/icon/item_goodsteq.png) no-repeat 0px 0px; text-indent:21px; }
+.icoItemGoods		{ background:url(../../../img/hmma/icon/item_goods.png) no-repeat 0 0px; text-indent:21px; }
+.icoOsusumeGroup	{ background:url(../../../img/hmma/icon/osusume.png) no-repeat 1px -1px; text-indent:21px; }
+.icoItemTeq			{ background:url(../../../img/hmma/icon/item_teq.png) no-repeat 0 -1px; text-indent:21px; }
+.icoItemUses		{ background:url(../../../img/hmma/icon/item_work.png) no-repeat 2px 0px; text-indent:21px; }
+.icoCoin				{ background:url(../../../img/hmma/icon/coin.png) no-repeat 0 -1px; text-indent:16px; }
+.icoPDF				{ background:url(../../../img/hmma/icon/pdf.png) no-repeat 0 -1px; text-indent:16px; }
+.icoTimeS			{ background:url(../../../img/hmma/icon/clock_s.png) no-repeat 1px 1px; text-indent:16px; }
+.icoPlus				{ background:url(../../../img/hmma/icon/plus2.png) no-repeat 1px -1px; text-indent:16px; }
+.icoEdit				{ background:url(../../../img/hmma/icon/edit.png) no-repeat 0 -1px; text-indent:16px; }
+.icoStar				{ background:url(../../../img/hmma/icon/point.png) no-repeat 0 0px; text-indent:16px; }
+.icoSetting			{ background:url(../../../img/hmma/icon/setting.png) no-repeat 0 0px; text-indent:16px; }
+.icoAccept			{ background:url(../../../img/hmma/icon/accept.png) no-repeat 1px 0px; text-indent:21px; }
+.icoAcceptDown		{ background:url(../../../img/hmma/icon/accept_down.png) no-repeat 1px 0px; text-indent:21px; }

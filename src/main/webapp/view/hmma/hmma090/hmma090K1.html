@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > セルフ属性登録必須設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090K1.js"></script>
+
+</head>
+<body>
+
+<form id="hmma090K0Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<h3 class="noBorder">
+	<span id="isNotAllConfigurationFlag-1" te:omittag="true"><span id="officeName-1" te:omittag="true"/>の</span>セルフ属性登録必須設定
+</h3>
+
+<div class="pt10 pb10 pl15 pr15">
+	<p>
+		Live Members登録時の登録顧客情報にも適用されます。
+	</p>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+</div>
+
+
+
+	<div class="pl15 pr15">
+		<table class="normalTable" width="100%">
+			<tr>
+				<th class="nowrap" width="10"><p>性別</p></th>
+				<td><input type="checkbox" id="ksrsKyaSexRequired"/><label for="ksrsKyaSexRequired" class="pl3">必須</label></td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="10"><p>名前 (名)</p></th>
+				<td><input type="checkbox" id="ksrsKyaNameMeiRequired"/><label for="ksrsKyaNameMeiRequired" class="pl3">必須</label></td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="10"><p>生年月日</p></th>
+				<td><input type="checkbox" id="ksrsKyaBirthdayRequired"/><label for="ksrsKyaBirthdayRequired" class="pl3">必須</label></td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="10"><p>電話番号</p></th>
+				<td>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaTel1Required"/><label for="ksrsKyaTel1Required">電話番号必須 (固定電話)</label></span>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaMTel1Required"/><label for="ksrsKyaMTel1Required">携帯番号必須 (スマホ・モバイルフォン)</label></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="10"><p>住所</p></th>
+				<td>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaPostNo1Required"/><label for="ksrsKyaPostNo1Required" class="pl3">郵便番号必須</label></span>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaAddCdRequired"/><label for="ksrsKyaAddCdRequired" class="pl3">都道府県必須</label></span>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaAddress1Required"/><label for="ksrsKyaAddress1Required" class="pl3">市・区必須</label></span>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaAddress2Required"/><label for="ksrsKyaAddress2Required" class="pl3">番地必須</label></span>
+					<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaAddress3Required"/><label for="ksrsKyaAddress3Required" class="pl3">アパート・マンション必須</label></span>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+	<div class="pt10 pb10">
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doSetting');">保存</a>
+		<input type="submit" id="doSetting" style="display:none;" onclick="return saveConfirm();"/>
+	</div>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<span id="isnotisbackBtnFlg" >
+			<a onclick="linkSubmit('doHmma090K0-1')" class="backSamePage">店舗選択に戻る</a>
+			<input type="submit" id="doHmma090K0-1" style="display:none;"/>
+		</span>
+		<span id="isisbackBtnFlg" >
+			<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+		</span>
+	</div>
+
+	<input type="hidden" id="kokyakuSelfRegistrationSettingDtoSave" />
+
+</form>
+</body>
+</html>

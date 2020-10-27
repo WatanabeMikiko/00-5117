@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>POSレジ情報一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmmn/common/superTables.css?d=20191101"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+<script type="text/javascript" >
+<!--
+window.onload = function() {
+	var mySt = new superTable("jissekiTable", {
+		fixedCols : 0,
+		headerRows : 1,
+		onStart : function () {
+			//高さ設定
+			var height;
+			//画面の高さ取得
+			if(window.innerHeight){
+				height = window.innerHeight;
+			}else if(document.documentElement && document.documentElement.clientHeight){
+				height = document.documentElement.clientHeight;
+			}else if(document.body && document.body.clientHeight){
+				height = document.body.clientHeight;
+			}
+
+			//ヘッダーと表以外の高さを引く（表はデフォルトで高さ0となっているためmainContainerの高さを引けばよい）
+			height -= (document.getElementById("mainContainer").offsetHeight - document.getElementById("jissekiContainer").offsetHeight);
+
+			//600ピクセルを下回る場合、500ピクセルか表の高さ+20の小さい方を指定する
+			if(height < 600){
+				if(document.getElementById("jissekiTable").offsetHeight < 580){
+					height = document.getElementById("jissekiTable").offsetHeight + 20;
+				}else{
+					height = 600;
+				}
+			}
+
+			//containerの高さをピクセル指定で設定する
+			document.getElementById("jissekiContainer").style.height = height + "px";
+
+			//containerの幅をピクセル指定で設定する（mainContainerの幅を設定）
+			document.getElementById("jissekiContainer").style.width = document.getElementById("mainContainer").offsetWidth - 210 + "px";
+		}
+	});
+}
+-->
+</script>
+</head>
+<body>
+<form id="hmmn00403Form">
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- 一覧表示 -->
+<div id="jissekiContainer" style="width:0px;height:0px;overflow:hidden;font-size:12px;">
+<table width="100%" id="jissekiTable">
+	<thead class="theader">
+		<th style="width: 50px;">会社<br/>コード</th>
+		<th style="width: 200px;">会社名</th>
+		<th style="width: 50px;">店舗<br/>コード</th>
+		<th style="width: 200px;">店舗名</th>
+		<th style="width: 50px;">端末<br/>ID</th>
+		<th style="width:100px;">端末バージョン</th>
+		<th style="width:100px;">OSバージョン</th>
+		<th>同期テーブル</th>
+		<th>同期日時<br/>(開始)</th>
+		<th>同期日時<br/>(終了)</th>
+		<th style="width:100px;">同期データ<br/>件数</th>
+		<th>同期(下り)<br/>更新日時</th>
+		<th style="width:100px;">端末バージョン<br/>チェック</th>
+		<th style="width:100px;">OSバージョン<br/>チェック</th>
+		<th style="width:100px;">未同期<br/>チェック</th>
+		<th style="width:100px;">テストモード</th>
+		<th style="width:80px;">操作</th>
+	</thead>
+	<!-- 繰り返し -->
+	<span id="ptItems" te:omittag="true">
+	<tr id="cpmRow" class="dummy">
+		<td style="text-align:center;">
+			<span id="companyCd" />
+		</td>
+		<td>
+			<span id="coSyaMei" />
+		</td>
+		<td style="text-align:center;">
+			<span id="officeCd" />
+		</td>
+		<td>
+			<span id="ofName" />
+		</td>
+		<td style="text-align:center;">
+			<span id="potTermId" />
+		</td>
+		<td>
+			<span id="termVersion" />
+		</td>
+		<td>
+			<span id="termOsVersion" />
+		</td>
+		<td>
+			<span id="tableName" />
+		</td>
+		<td>
+			<span id="syncKeyDateStart" />
+		</td>
+		<td>
+			<span id="syncKeyDateEnd" />
+		</td>
+		<td style="text-align:right;padding-right:5px;">
+			<span id="syncDataCount" />
+		</td>
+		<td>
+			<span id="psdmUpdDate" />
+		</td>
+		<td style="text-align:center;">
+			<input type="checkbox" id="termVersionCheckFlag" />
+		</td>
+		<td style="text-align:center;">
+			<input type="checkbox" id="osVersionCheckFlag" />
+		</td>
+		<td style="text-align:center;">
+			<input type="checkbox" id="syncDateCheckFlag" />
+		</td>
+		<td style="text-align:center;">
+			<input type="checkbox" id="testModeFlag" />
+		</td>
+		<td style="text-align:center;">
+			<input type="submit" id="doUpdate" value="更新" />
+		</td>
+	</tr>
+	</span>
+</table>
+</div>
+	<input type="hidden" id="ptItemsSave" />
+</form>
+</body></html>

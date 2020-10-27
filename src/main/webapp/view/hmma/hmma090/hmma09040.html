@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 消費税率のメンテナンス</title>
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09040.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09040Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<!-- サブ機能メニュー -->
+	<div id="subMenuCenter" class="pl15">
+		<table><tr>
+			<td colspan="1" class="off" rowspan="1">
+				<a onclick="linkSubmit('doHmma090A8');" shape="rect">消費税の扱い</a>
+				<input type="submit" id="doHmma090A8" style="display:none;"/>
+			</td>
+			<td colspan="1" class="stay" rowspan="1">
+				<a onclick="linkSubmit('doHmma09040');" shape="rect">消費税率</a>
+				<input type="submit" id="doHmma09040" style="display:none;"/>
+			</td>
+			<td colspan="1" class="off" rowspan="1">
+				<a onclick="linkSubmit('doHmma090A6');" shape="rect">商品個別消費税率</a>
+				<input type="submit" id="doHmma090A6" style="display:none;"/>
+			</td>
+		</tr></table>
+	</div>
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>
+			商品の消費税率を設定します。
+		</p>
+	</div>
+
+	<h3><img src="../../../img/hmma/icon/plus2.gif" />消費税率の新規追加</h3>
+
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<table class="normalTable mb5" width="100%">
+			<tr>
+				<th class="nowrap" width="10">
+					<p>開始年月日 ～ 終了年月日</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="ctrStartDateForIns" title="開始年月日" style="ime-mode: active; width:130px;" onkeypress="enterCancel(event||window.event,'');"/>
+					～ <input type="text" class="inputText" id="ctrEndDateForIns" title="終了年月日" style="ime-mode: active; width:130px;" onkeypress="enterCancel(event||window.event,'');"/>
+					<span id="ctrStartDateForInsMessage" class="valimes"/>
+					<span id="ctrEndDateForInsMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="10">
+					<p>消費税率</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="ctrRateForIns" title="消費税率" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+					％
+					<span id="ctrRateForInsMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+
+		<a onclick="linkSubmit('doInsert');" class="btn btn_15c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しい消費税率を追加する</a>
+		<input type="submit" id="doInsert" onclick="return insertConfirm();" style="display:none"/>
+	</div>
+
+	<h3 class="mb0">消費税率一覧</h3>
+
+	<div class="tableBack">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap">
+					<p>開始年月日</p>
+				</td>
+				<td class="nowrap">
+					<p>終了年月日</p>
+				</td>
+				<td class="nowrap">
+					<p>消費税率（％）</p>
+				</td>
+				<td width="8%" class="end nowrap">
+					<p>	削除</p>
+				</td>
+			</tr>
+			<!-- 繰り返し-->
+			<tbody>
+				<span id="ctrItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap">
+							<input type="text" id="ctrStartDate" title="開始年月日" class="inputText" style="width:95%; ime-mode: disabled;" /><br/>
+				  		<span id="ctrStartDateMessage" class="valimes"/>
+						</td>
+						<td class="nowrap">
+							<input type="text" id="ctrEndDate" title="終了年月日" class="inputText" style="width:95%; ime-mode: disabled;" /><br/>
+				  		<span id="ctrEndDateMessage" class="valimes"/>
+						</td>
+						<td class="nowrap">
+							<input type="text" id="ctrRate" title="消費税率" class="inputText" style="width:95%; ime-mode: disabled;" /><br/>
+	  							<span id="ctrRateMessage" class="valimes"/>
+						</td>
+						<td width="60">
+							<a id="deleteLink" onclick="dummy" class="btn btn_5c mr10"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+				  		<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none"/>
+						</td>
+					</tr>
+				</span>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');"> 更新する</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+	</div>
+</span>
+
+<!-- 一覧 -->
+<input type="hidden" id="ctrStartDateItemsSave" />
+<input type="hidden" id="ctrEndDateItemsSave" />
+<input type="hidden" id="ctrRateItemsSave" />
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+</form>
+</body></html>

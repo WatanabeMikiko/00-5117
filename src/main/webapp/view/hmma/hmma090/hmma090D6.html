@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>店舗グループ作成</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm001/hm001.css?v=20171212"/>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090D6.js?v=20171212"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090D6Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="rinxEventGroupCd"/>
+<input type="hidden" id="regOfficeCdList"/>
+<input type="hidden" id="delOfficeCdList"/>
+<input type="hidden" id="officeRightItemsSave"/>
+<input type="hidden" id="allSelectFlg"/>
+<input type="hidden" id="initFlg"/>
+
+<h2>店舗グループ新規追加</h2>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"></span>
+	</div>
+</div>
+
+<div class="tableBackBottom pt5 pl15 pr15 pb10">
+	<table class="tableTypeB">
+		<tr>
+			<th class="nowrap" width="10">
+				<p>店舗グループ名</p>
+			</th>
+			<td>
+				<input type="text" id="rinxEventGroupName" class="inputText" style="width:400px;" /><br/>
+				<span id="rinxEventGroupNameMessage" class="valimes"/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+<div class="tableBack" width="100%">
+	<table width="100%">
+		<tr>
+			<td>
+				<table width="100%">
+					<tr>
+						<td class="">
+							<!-- ::::::::::::::::: Step2 Off :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+							<div id="isNotTableTenpoList" class="step1-2down">
+								<table width="100%">
+								<tr>
+									<td class="stepTitleDown tableBack bold">
+										店舗一覧
+									</td>
+									<td class="stepTitleNumberDown tableBack">
+										0<span>件</span>
+									</td>
+								</tr>
+								</table>
+
+								<table width="100%" class="tableListTitleDown">
+									<tr>
+										<td width="51" style="text-indent:0px;">
+											<img src="../../../img/hmma/buttons/btn_add_all_down.jpg" />
+										</td>
+										<td>
+											<p>店舗名</p>
+										</td>
+									</tr>
+								</table>
+
+								<table width="100%" height="336">
+								<tr>
+									<td class="tableBackTop centerAlign vMiddle">
+									</td>
+								</tr>
+								</table>
+							</div>
+							<!-- ::::::::::::::::: Step2 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+							<div id="isTableTenpoList" class="step1-2on">
+								<table width="100%">
+									<tr>
+										<td class="stepTitle tableBack bold">
+											店舗一覧
+										</td>
+										<td class="stepTitleNumber tableBack">
+											<span id="tenpoCnt" te:omittag="true"/><span>件</span>
+										</td>
+									</tr>
+								</table>
+
+								<table width="100%" class="tableListTitle">
+									<tr>
+										<td width="51" style="text-indent:0px;">
+
+											<input type="image" id="doAllAddButton" value="すべて追加" src="../../../img/hmma/buttons/btn_add_all_off.jpg" onclick="allSelect();"/>
+
+										</td>
+										<td>
+											<p>店舗名</p>
+										</td>
+									</tr>
+								</table>
+
+								<div class="scrollBoxMG1">
+								<table width="100%" class="maillist">
+									<!-- 繰り返し -->
+									<tbody id="officeLeftItems">
+									<tr  id="ofrow" class="dummy">
+									<td width="51" class="mgButtonTd">
+										<input type="button" id="addButton" name="dummy" class="dummy" onclick="dummy" disabled="dummy"/>
+									</td>
+									<td>
+										<p><span id="officeLeft" /></p>
+									</td>
+									</tr>
+									</tbody>
+								</table>
+								</div><!-- ScrollBox -->
+							</div>
+							<!-- ::::::::::::::::: Step2 On END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+						</td>
+						<td class="stepBg">
+						</td>
+						<td class="vTop">
+
+							<!-- ::::::::::::::::: Step3 Off :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+							<div id="isNotTableSelectedTenpoList" class="step1-3down" style="display:none">
+								<table width="100%">
+									<tr>
+										<td class="stepTitleDown tableBack bold">
+											<p>登録する店舗一覧</p>
+										</td>
+										<td class="stepTitleNumberDown tableBack">
+											0<span>件</span>
+										</td>
+									</tr>
+								</table>
+
+								<table width="100%" class="tableListTitleDown">
+									<tr>
+										<td width="51" style="text-indent:0px;">
+											<img src="../../../img/hmma/buttons/btn_exclusion_all_down.jpg" />
+										</td>
+										<td>
+											<p>店舗名</p>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<!-- ::::::::::::::::: Step3 Off END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+							<!-- ::::::::::::::::: Step3 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+							<div id="isTableSelectedTenpoList" class="step1-3on">
+								<table width="100%">
+									<tr>
+										<td class="stepTitle tableBack bold">
+											登録する店舗一覧
+										</td>
+										<td class="stepTitleNumber tableBack">
+											<span id="selectedTenpoCnt" style="font-size:14px;"/><span>件</span>
+										</td>
+									</tr>
+								</table>
+
+								<table width="100%" class="tableListTitle">
+									<tr>
+										<td width="51" style="text-indent:0px;">
+											<input type="image" id="doAllDelButton" value="すべて取消" src="../../../img/hmma/buttons/btn_exclusion_all_off.jpg" te:renderJs="true" onclick="allDelete();" />
+										</td>
+										<td>
+											<p>店舗名</p>
+										</td>
+									</tr>
+								</table>
+
+								<div class="scrollBoxMG1">
+									<table id="selectedList" width="100%" class="maillist">
+
+									<!-- 繰り返し -->
+									<tbody id="officeRightItems" ></tbody>
+
+									</table>
+								</div><!-- ScrollBox -->
+							</div>
+							<!-- ::::::::::::::::: Step3 On END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+						</td>
+					</tr>
+				</table>
+
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class="tableBack pt5 pl15 pr15 pb10">
+	<span id="isAddMode" te:omittag="true">
+	<a class="btn btn_10c centerAuto" onclick="linkSubmit('doSave')">登録</a>
+	<input type="submit" id="doSave" onclick="return insertConfirm();" style="display:none;"/>
+	</span>
+	<span id="isNotAddMode" te:omittag="true">
+	<a class="btn btn_10c centerAuto" onclick="linkSubmit('doSave')">更新</a>
+	<input type="submit" id="doSave" onclick="return updateConfirm();" style="display:none;"/>
+	</span>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma090D5')" class="backSamePage">グループ一覧に戻る</a>
+	<input type="submit" id="doHmma090D5" style="display:none"/>
+</div>
+
+<script LANGUAGE="javascript">
+<!--
+	initTableRow();
+ -->
+</script>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ジョイントメール - メール送信画面</title>
+</head>
+<body>
+<form id="hmmb01604SendForm">
+
+<table height="16" bgcolor="#97bcde" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+<span id="mpaName" te:omittag="true"/>-送信メール確認
+</td></tr></table>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+<font size="2">
+	<p>To：<span id="mtToAddress-1" te:omittag="true"/></p>
+	<p>Cc：<span id="mtCcAddress-1" te:omittag="true"/></p>
+	<p>Bcc：<span id="mtBccAddress-1" te:omittag="true"/></p>
+			<hr color="#c6c7be" />
+
+	<p>件名：<span id="subject-1" te:omittag="true"/></p>
+			<hr color="#c6c7be" />
+
+	<p>本文：</p>
+	<pre><span id="smdBodyText-1" te:omittag="true"/></pre>
+			<hr color="#c6c7be" />
+
+	<p>署名：</p>
+	<pre><span id="signatureText-1" te:omittag="true"/></pre>
+			<hr color="#c6c7be" />
+</font>
+
+<input type="submit" id="doSender" value="送信"/>
+<!--<a href="./hmmb01604.html">編集画面に戻る</a><br/><br/>-->
+<input type="submit" id="doHmmb01604" value="戻る"/><br/><br/>
+<!--<a href="dummy" id="goHmmb00001">メニューに戻る</a>-->
+
+<!-- save data 01604Send -->
+<input type="hidden" id="sessionCompanyCd" />
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="mtToAddress-2"/>
+<input type="hidden" id="mtCcAddress-2"/>
+<input type="hidden" id="mtBccAddress-2"/>
+<input type="hidden" id="selfSendFlg-2"/>
+<input type="hidden" id="subject-2"/>
+<input type="hidden" id="smdBodyText-2"/>
+<input type="hidden" id="signatureText-2"/>
+
+</form>
+</body>
+</html>

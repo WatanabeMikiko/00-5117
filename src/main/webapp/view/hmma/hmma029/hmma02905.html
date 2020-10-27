@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>印刷形式選択ウィンドウ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma029/hmma02905.js?dummy=20151208"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body>
+<div id="mainContainer">
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal02905(false);" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div>
+		<div class="tableBackBottom">
+			<table width="400">
+				<tr height="46" bgcolor="#cccccc">
+					<td colspan="3" class="pl15"><span id="dialogTitle" te:omittag="true"/></td>
+				</tr>
+			</table>
+		</div>
+		<div class="tableBackBottom pl15 pr15 pt15 pb15">
+			<table width="380">
+				<tr height="16">
+					<span id="sheetName" te:omittag="true" />帳票の印刷形式を選択し、印刷ボタンを押してください。
+				</tr>
+				<tr height="16">
+					<td><label><input type="radio" id="pdfListType" name="printType" value="pdf" checked="checked"><span class="icoPDF pl20">PDF形式</span></input></label></td>
+					<td><label><input type="radio" id="csvListType" name="printType" value="csv" ><span class="icoCSV pl20">CSV形式</span></input></label></td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="closeModal02905(true);" class="btn btn_4c centerAuto mb15">印刷</a>
+		</div>
+	</div>
+	<input type="hidden" id="orderNo" />
+</div>
+</body>
+</html>

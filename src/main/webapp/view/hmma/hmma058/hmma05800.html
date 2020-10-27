@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>ToDoガジェット</title> 
+<!-- pk共通 css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<!-- pk共通 js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+</head>
+
+<body>
+<form id="hmma05800Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<input type="submit" id="doUpdDisposeYet" value="未処理に変更"/>
+<input type="submit" id="doUpdDisposeAlready" value="処理済みに変更"/>
+<input type="submit" id="doDelTodo" value="削除"/>
+			
+<table width="100%">
+	<thead class="theader">
+		<th width="5%"></th>
+		<th width="20%">処理状況</th>
+		<th width="75%">内容</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="todoInfoItems">
+	<tr>
+		<td width="5%">
+			<input type="checkbox" id="selectedFlg" onkeypress="enterCancel(event||window.event);"/>
+		</td>
+		<td width="20%">
+			<span id="tiDisposeKbnStr" te:omittag="true"/>
+		</td>
+		<td width="75%">
+			<span id="tiTextLimitcut" te:omittag="true"/>
+		</td>
+	</tr>
+	</tbody>
+</table>
+
+</form>
+</body>
+
+</html>

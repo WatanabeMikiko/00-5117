@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title id="title"/>
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/kumu.js"></script>
+
+<!-- 2重サブミット防止制御 -->
+<script language="javascript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+
+<form id="hmme00113Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+    	<div class="pankuzu">
+    		<a id="gohmme00101" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a> &raquo;プライバシーポリシー
+    	</div>
+
+    	<h2>プライバシーポリシー</h2>
+
+    	<span id="isRegEcpPrivacyPolicy" te:omittag="true">
+        <span id="ecpPrivacyPolicy" te:omittag="true" te:escape="false"/>&nbsp;
+    	</span>
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+	<h3>プライバシーポリシー</h3>
+	<span id="isRegEcpPrivacyPolicy" te:omittag="true">
+			<div class="box"><span id="ecpPrivacyPolicy" te:omittag="true" te:escape="false"/>&nbsp;</div>
+	</span>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+	<h3>プライバシーポリシー</h3>
+	<span id="isRegEcpPrivacyPolicy" te:omittag="true">
+			<div class="box"><span id="ecpPrivacyPolicy" te:omittag="true" te:escape="false"/>&nbsp;</div>
+	</span>
+
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kokyakuLoginDtoSave" />
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+
+</body>
+</html>

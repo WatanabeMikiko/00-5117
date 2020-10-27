@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>テンプレート管理－テンプレート編集</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script language="javascript" type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/hmma/hmma022/hmma02244.js"></script>
+
+</head>
+<body>
+<form id="hmma02244Form" enctype="multipart/form-data">
+
+<!-- mainContainer -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02500Link" onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+			<span id="isnotposKbn" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+					<input type="submit" id="doHmma02206" style="display:none;"/>
+				</td>
+			</span>
+
+				<td class="off">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a id="doHmma02241Link" onclick="linkSubmit('doHmma02241');" class="subMenuLink"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+		<input type="submit" id="doHmma02241" style="display:none;"/>
+		<a id="doHmma02245Link" onclick="linkSubmit('doHmma02245');" class="subMenuLink"><img src="../../../img/hmma/icon/sine.png" alt="" />署名一覧</a>
+		<input type="submit" id="doHmma02245" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+	<h2>テンプレート更新</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+		<div class="tableBack pt10 pr15 pl15 pb10">
+		<table width="100%">
+			<tr>
+				<th width="146">
+					<p>テンプレート名</p>
+				</th>
+				<td class="pr10">
+					<input type="text" class="inputText" id="afmtName" title="テンプレート名" style="width:100%;" onblur="chkAfmtName02244()" onkeypress="enterCancel(event||window.event);"/><font id="chkAfmtNameMessage" class="valimes"/><br/>
+					<span id="AfmtNameMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+		<div class="tableBack pt10 pr10 pl15 pb10">
+		<table width="100%">
+			<tr>
+				<th width="146">
+					<p>添付</p>
+				</th>
+				<td>
+					<input type="file" size="70" id="attachFile" class="inputText" onchange="document.getElementById( 'doAddAttachFile' ).click()" onkeypress="enterCancel(event||window.event);"/>
+					<input type="submit" id="doAddAttachFile" style="display:none;" value="添付ファイル追加" class="btn1"/>
+
+						<div id="attachFileNameItems">
+							<div class="bgGray pl10 pt6 pb5 clearfix">
+
+								<a id="openAttach" href="dummy">
+									<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+									<span id="attachFileName" te:omittag="true"/>
+								</a><input type="submit" id="doDelAttach" src="../../../img/hmma/buttons/btn_delete_off.png"/>
+							</div>
+						</div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+		<div class="tableBack pt10 pr10 pl15 pb10">
+		<table width="100%">
+			<tr>
+				<th width="146">
+					<p class="f16">タイトル</p>
+				</th>
+				<td>
+					<input type="text" class="kenmei inputText" id="afmtTitle" title="タイトル" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="afmtTitleMessage" class="valimes"/>
+				</td>
+				<td width="202" class="pl10 pr10">
+					<a id="afmtTextFormatButton1" class="btn_open btn_open6Stay fleft" onclick="clickTextorHtml('afmtTextFormatButton1')">テキスト形式</a>
+					<a id="afmtTextFormatButton2" class="btn_open btn_open6 fleft" onclick="clickTextorHtml('afmtTxtFormatButton2')">HTML形式</a>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<div class="tableBack pt10 pl15 pr25">
+
+			<div>
+	    	<a class="btn_6c_s btn_s centerAuto fleft" onclick="setKokyakuNameTag();">顧客名挿入</a>
+	    	&nbsp;※顧客名を本文に埋め込む場合は顧客名挿入ボタンを押して下さい。顧客名は一行目に表示されます。
+			</div>
+			<br/>
+			<div>
+			<a class="btn_10c_s btn_s centerAuto fleft" onclick="setMlmUrlTag();">LiveMembers挿入</a>
+			&nbsp;※LiveMembers 携帯版 ログインURLを本文に埋め込む場合はLiveMembers挿入ボタンを押して下さい。LiveMembers 携帯版 ログインURLは一行目に表示されます。
+			</div>
+			<br/>
+
+			<input type="hidden" id="afmtText" title="本文"/>
+ 			<span id="afmtTextMessage" class="valimes"></span>
+  			<div id="afmtTextTextDisp" style="display:none;">
+	   			<textarea id="afmtTextText" title="本文" class="inputText sendBodyForm f14" />
+ 			</div>
+
+	   		<div id="afmtTextHtmlDisp" style="display:none;">
+	   			<div class="pl10 pt10"><textarea id="afmtTextHtml" title="本文" /></div>
+   	  		</div>
+
+   	  		<div class="pl15 pt5 pb10">
+				<img src="../../../img/hmma/icon/pdf.png" /><a href="../../../../hm_data/manual/phrases_mail.pdf" class="subMenuLink" target="_blank">メール文例集(理美容)はこちら</a><br />
+				<img src="../../../img/hmma/icon/pdf.png" /><a href="../../../../hm_data/manual/phrases_mail_salon.pdf" class="subMenuLink" target="_blank">メール文例集(エステサロン)はこちら</a><br />
+				<div id="imgUpload-1" style="dumy">
+				※携帯の機種により受信したメールの文字修飾が無効になることがあります。<br />
+				</div>
+				※本文に顧客名を埋込みたい場合は、<strong>{name}</strong>で埋め込むことができます。<br />
+    			※本文にLiveMembers 携帯版 ログインURLを埋込みたい場合は、<strong>{mlm_url}</strong>で埋め込むことができます。
+			</div>
+		</div>
+
+		<div id="imgUpload" style="dumy" class="tableBack pb15">
+	    <a name="htmlImg"/>
+			<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+	    <span id="isattachFileHtmlImgFlg" te:omittag="true">
+	   	  <img id="attachFileHtmlImgUrl" src="dummy"/>
+			</span>
+			<div class="pl15">
+			<table>
+				<tr>
+					<td>
+						画像選択：
+					</td>
+					<td>
+				    <input type="file" size="70" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+						伸縮率<input type="text" class="inputText" id="expandRate" title="伸縮率" size="5" style="ime-mode:inactive;"/> %
+						<span id="expandRateMessage" class="valimes"></span>
+				    <input type="submit" id="doAddAttachFileHtmlImg" value="画像をアップロード" class="btn1" onclick="setRichText();"/><br/>
+				    <input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+					</td>
+				</tr>
+			</table>
+			<p class="pt5">画像を本文へドラックするとカーソル位置に画像が挿入されます。</p>
+			</div>
+		</div>
+
+		<div class="tableBack centerAlign pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doUpdate');" class="btn btn_5c bold centerAuto">更新する</a>
+			<input type="submit" id="doUpdate" value="updbtnLabel" class="btn" style="display:none;" onclick="return updateConfirm00703();"/>
+		</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doHmma02243');" class="backSamePage">テンプレート内容へ戻る</a>
+			<input type="submit" id="doHmma02243" style="display:none;"/>
+		</div>
+
+<input type="hidden" id="afmtNo-30"/>
+<input type="hidden" id="afmtNameOld"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<input type="hidden" id="afmtTextFormat"/>
+
+<input type="hidden" id="afmtDtoForUpdItemsSave"/>
+<input type="hidden" id="schAfmtName"/>
+<input type="hidden" id="pageNum02241"/>
+<input type="hidden" id="sortType02241"/>
+<input type="hidden" id="pageLimit02241"/>
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+	changeTextFormat();
+	$("input[id^='doUpdate']").click(function () {setRichText();});
+</script>
+
+</form>
+</body></html>

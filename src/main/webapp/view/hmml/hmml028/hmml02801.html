@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/remodal.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/remodal.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doBackPage');
+}
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml02801Form" onSubmit="return doubleSubmitChk()">
+
+<div class="header">
+	<div class="displaytable">
+		<div>
+			<a onclick="linkSubmit('doBackPage');">
+				<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+			</a>
+		</div>
+		<div>
+			<h2>来店履歴</h2>
+		</div>
+		<div>
+			<div class="clfx">
+				<a>
+					<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+					<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class="visithistory mgt45">
+
+	<div class="master_shoplogoname">
+		<div class="title_normal">
+			<p>店舗</p>
+		</div>
+		<div class="shop_name">
+			<span id="isAppCommonExistOfficeLogoImage" te:omittag="true"><img id="appCommonOfficeLogoImageImg" src="dummy" /></span>
+
+			<p class="shopname_kana"><span id="paramOfKname" te:omittag="true"/></p>
+			<p class="shopname"><span id="paramOfName" te:omittag="true"/></p>
+		</div>
+	</div>
+
+	<span id="isKarte-1" te:omittag="true">
+	<div>
+		<div class="title_normal">
+			<p>カルテ画像</p>
+		</div>
+		<div class="kartebox">
+			<table>
+				<tr>
+					<td>
+
+						<span id="isImage1LiveMembersDispFlag-1" te:omittag="true">
+						<div class="master_imagebox">
+							<div class="thumbnail" data-remodal-target="modal">
+								<div class="centered">
+									<img id="karteImage1" src="dummy" />
+								</div>
+							</div>
+						</div>
+						<div class="remodal modal_karte" data-remodal-id="modal" data-remodal-options="hashTracking:false">
+							<button data-remodal-action="close" class="remodal-close"></button>
+							<div>
+								<img id="remodalKarteImage1" src="dummy" />
+							</div>
+						</div>
+						</span>
+
+					</td>
+					<td>
+
+						<span id="isImage2LiveMembersDispFlag-1" te:omittag="true">
+						<div class="master_imagebox" data-remodal-target="modal2">
+							<div class="thumbnail">
+								<div class="centered">
+									<img id="karteImage2" src="dummy" />
+								</div>
+							</div>
+						</div>
+						<div class="remodal modal_karte" data-remodal-id="modal2" data-remodal-options="hashTracking:false">
+							<button data-remodal-action="close" class="remodal-close"></button>
+							<div>
+								<img id="remodalKarteImage2" src="dummy" />
+							</div>
+						</div>
+						</span>
+
+					</td>
+				</tr>
+				<tr>
+					<td>
+
+						<span id="isImage3LiveMembersDispFlag-1" te:omittag="true">
+						<div class="master_imagebox" data-remodal-target="modal3">
+							<div class="thumbnail">
+								<div class="centered">
+									<img id="karteImage3" src="dummy" />
+								</div>
+							</div>
+						</div>
+						<div class="remodal modal_karte" data-remodal-id="modal3" data-remodal-options="hashTracking:false">
+							<button data-remodal-action="close" class="remodal-close"></button>
+							<div>
+								<img id="remodalKarteImage3" src="dummy" />
+							</div>
+						</div>
+						</span>
+
+					</td>
+					<td>
+
+						<span id="isImage4LiveMembersDispFlag-1" te:omittag="true">
+						<div class="master_imagebox" data-remodal-target="modal4">
+							<div class="thumbnail">
+								<div class="centered">
+									<img id="karteImage4" src="dummy" />
+								</div>
+							</div>
+						</div>
+						<div class="remodal modal_karte" data-remodal-id="modal4" data-remodal-options="hashTracking:false">
+							<button data-remodal-action="close" class="remodal-close"></button>
+							<div>
+								<img id="remodalKarteImage4" src="dummy" />
+							</div>
+						</div>
+						</span>
+
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	</span>
+
+	<div>
+		<div class="title_normal">
+			<p>来店日時</p>
+		</div>
+		<div class="pd15 F1bg">
+			<p><span id="salSalesDateJP" te:omittag="true"/></p>
+		</div>
+	</div>
+
+	<div>
+		<div class="title_normal">
+			<p>スタッフ</p>
+		</div>
+		<div class="pd15 F1bg">
+			<p><span id="staffName" te:omittag="true"/></p>
+		</div>
+	</div>
+
+	<div>
+		<div class="title_normal">
+			<p>メニュー</p>
+		</div>
+		<div class="visitmenu">
+			<ul>
+
+				<span id="salDataSubtotalItems" te:omittag="true">
+				<li>
+					<div class="visitmenubox">
+						<p><span id="sadCutGoodsNameDsp" te:omittag="true"/></p>
+						<div class="clfx">
+							<p><span class="mgr10 f12">単価</span><span id="salDataPrice" te:omittag="true"/><span class="unit12">円</span>
+								<span class="slash f10">×</span><span id="sadAmount" te:omittag="true"/><span class="unit12">個</span></p>
+							<p><span class="f12">合計</span><span class="money"><span id="salDataSubtotal" te:omittag="true"/></span><span class="unit12">円</span></p>
+						</div>
+					</div>
+				</li>
+				</span>
+
+			</ul>
+		</div>
+
+
+		<div class="visittotal">
+			<ul>
+				<li>
+					<div class="visittotalbox clfx">
+						<div>
+							<p><span class="f12">小計</span><span class="money"><span id="salSubTotal" te:omittag="true"/></span><span class="unit12">円</span></p>
+							<span id="isChargeDisp" te:omittag="true">
+								<p class="R1cl"><span class="f12">利用チャージ分</span><span class="money">-<span id="chargeTotal" te:omittag="true" /></span><span class="unit12">円</span></p>
+							</span>
+							<span id="isUsePointDisp" te:omittag="true">
+								<p class="R1cl"><span class="f12">ポイント利用</span><span class="money">-<span id="salUsePoint" te:omittag="true" /></span><span class="unit12">円</span></p>
+							</span>
+							<span id="isSalKmDiscountDisp" te:omittag="true">
+								<p class="R1cl"><span class="f12">マイレージ割引</span><span class="money"><span id="salKmDiscount" te:omittag="true" /></span><span class="unit12">円</span></p>
+							</span>
+							<span id="isSalesDiscountDisp" te:omittag="true">
+								<p class="R1cl"><span class="f12">割引合計</span><span class="money"><span id="salesDiscount" te:omittag="true" /></span><span class="unit12">円</span></p>
+							</span>
+						</div>
+					</div>
+				</li>
+				<li>
+					<div class="visittotalbox clfx">
+						<div>
+							<p class="fb"><span>合計</span><span class="money"><span id="salSaleProceeds" te:omittag="true" /></span><span class="unit12">円</span></p>
+							<!--<p><span class="f12">発生ポイント</span><span class="money">1,000</span><span class="unit12">pt</span></p>-->
+						</div>
+					</div>
+				</li>
+				<li>
+					<div class="visittotalbox clfx">
+						<div>
+							<p><span>現金</span><span class="money"><span id="cashTotal" te:omittag="true" /></span><span class="unit12">円</span></p>
+							<p><span>クレジット</span><span class="money"><span id="cregitTotal" te:omittag="true" /></span><span class="unit12">円</span></p>
+							<p><span>商品券</span><span class="money"><span id="ticketTotal" te:omittag="true" /></span><span class="unit12">円</span></p>
+							<p><span>売掛金</span><span class="money"><span id="salSaleProceedsReceivable" te:omittag="true" /></span><span class="unit12">円</span></p>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+
+	</div>
+
+
+</div>
+
+
+<input type="submit" id="doBackPage" style="display:none;" />
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="sessionCompanyCd"/>
+<!-- <input type="hidden" id="sessionKokyakuCd"/> -->
+
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="salTermId"/>
+<input type="hidden" id="salesNo"/>
+
+<input type="hidden" id="pageNum00800"/>
+
+<input type="hidden" id="staffName"/>
+
+
+</form>
+</body>
+</html>

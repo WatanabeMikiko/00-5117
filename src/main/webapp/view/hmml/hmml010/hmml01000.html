@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+
+<title>Live Members | 会員ページ</title>
+<script type="text/javascript">
+<!--
+var svcArray = new Array();
+var SVC_NAME    = "svc0000000000";
+
+function getSvcTimeValue(aItem) {
+	var firstItem =  aItem.children[aItem.children.length-2];
+	return parseInt(firstItem.innerHTML);
+}
+function getSvcPriceValue(aItem) {
+	var firstItem =  aItem.children[aItem.children.length-2];
+	return parseInt(firstItem.innerHTML);
+}
+
+function getSvcInputItem(aItem) {
+	var inpItem =  aItem.children[aItem.children.length-1];
+	return inpItem;
+}
+
+function calcSvcTotalTime() {
+	var svcAList = $("#svcLst").find("a[id^='anchorId']");
+	var timeValue = 0;
+	for(var i=0; i < svcAList.length; i++) {
+		var aItem = svcAList.get(i);
+		var inpItem = getSvcInputItem(aItem);
+		if(inpItem.checked == true ) {
+			timeValue += getSvcTimeValue(aItem);
+		}
+	}
+	document.getElementById("hh").innerHTML = Math.floor(timeValue / 60);
+	document.getElementById("mm").innerHTML = timeValue % 60;
+	document.getElementById("hh-1").innerHTML = Math.floor(timeValue / 60);
+	document.getElementById("mm-1").innerHTML = timeValue % 60;
+}
+
+function calcSvcTotalPrice() {
+	var svcAList = $("#svcLst").find("a[id^='anchorId']");
+	var priceValue = 0;
+	for(var i=0; i < svcAList.length; i++) {
+		var aItem = svcAList.get(i);
+		var inpItem = getSvcInputItem(aItem);
+		if(inpItem.checked == true ) {
+			priceValue += getSvcPriceValue(aItem);
+		}
+	}
+	document.getElementById("serviceTotalPrice").innerHTML = priceValue;
+}
+
+function checkSvcSearch(name, dblChkCd) {
+	if ($("#customizeHotyogaFlg").val() == "true") {
+		var aItem =  document.getElementsByName(name).item(0);
+		var inpItem = getSvcInputItem(aItem);
+		if(inpItem.checked == false ) {
+			aItem.className = "active";
+			inpItem.checked = true;
+			if( name != SVC_NAME ) {
+				var aItem =  document.getElementsByName(SVC_NAME).item(0);
+				if (aItem != null) {
+					var inpItem = getSvcInputItem(aItem);
+					aItem.className = "off";
+					inpItem.checked = false;
+				}
+			}
+		} else {
+			aItem.className = "off";
+			inpItem.checked = false;
+		}
+	} else {
+		var aItem =  document.getElementsByName(name).item(0);
+		var inpItem = getSvcInputItem(aItem);
+		if(inpItem.checked == false ) {
+			var workOneMiddleName = name.substring(0,8);
+			var dbl_flg = false;
+			for (var i=0 ; svcArray.length > i ; i++ ) {
+				var chkItem = document.getElementsByName(svcArray[i]).item(0);
+				var chkInpItem = getSvcInputItem(chkItem);
+				var chkInpItemFlg = chkInpItem.checked;
+				if(name != svcArray[i]){
+					var workAryMiddleName = svcArray[i].substring(0,8);
+					if($('#reservationGoodsGroupNotDouble').val() == 'on' && dblChkCd != "" && chkInpItemFlg && workOneMiddleName == workAryMiddleName){
+						dbl_flg = true;
+					}
+				}
+			}
+			if(name != SVC_NAME && dbl_flg == false){
+				aItem.className = "active";
+				inpItem.checked = true;
+			} else {
+				alert("このカテゴリは、一つの商品しか選択出来ません。");
+			}
+			if( name != SVC_NAME ) {
+				var aItem =  document.getElementsByName(SVC_NAME).item(0);
+				if (aItem != null) {
+					var inpItem = getSvcInputItem(aItem);
+					aItem.className = "off";
+					inpItem.checked = false;
+				}
+			}
+		} else {
+			aItem.className = "off";
+			inpItem.checked = false;
+		}
+	}
+}
+
+function checkSvcSearchTickets(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+	var selectFlg = false;
+	var ticketsMiddleName = name.substring(0,7);
+	var ticketsLastName = name.substring(7,13);
+	for (var i=1 ; svcArray.length > i ; i++ ) {
+		var detailMiddleName = svcArray[i].substring(0,7);
+		var detailLastName = svcArray[i].substring(7,13);
+		if (ticketsMiddleName == detailMiddleName
+				&& ticketsLastName != detailLastName) {
+			var aItemDetal =  document.getElementsByName(svcArray[i]).item(0);
+			var inpItemDetail = getSvcInputItem(aItemDetal);
+			if (inpItemDetail.checked == true) {
+				selectFlg = true;
+				break;
+			}
+		}
+	}
+	if( inpItem.checked == false ) {
+		if (selectFlg == true) {
+			aItem.className = "ticketsdetailselect";
+		} else {
+			aItem.className = "ticketsactive";
+		}
+		inpItem.checked = true;
+	} else {
+		if (selectFlg == true) {
+			aItem.className = "ticketsdetail";
+		} else {
+			aItem.className = "ticketsoff";
+		}
+		inpItem.checked = false;
+	}
+}
+
+function checkSvcSearchDetail(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+	if( inpItem.checked == false ) {
+		aItem.className = "detailactive";
+		inpItem.checked = true;
+		var ticketsName = aItem.name.substring(0,7) + "999999";
+ 		var aItemTickets = document.getElementsByName(ticketsName).item(0);
+ 		aItemTickets.className = "ticketsdetailselect";
+		if( name != SVC_NAME ) {
+			var aItem =  document.getElementsByName(SVC_NAME).item(0);
+			if (aItem != null) {
+				var inpItem = getSvcInputItem(aItem);
+				aItem.className = "off";
+				inpItem.checked = false;
+			}
+		}
+	} else {
+		aItem.className = "detailoff";
+		inpItem.checked = false;
+	}
+}
+
+function resetSvcCheck(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+	if (aItem.className == "detail") {
+		aItem.className = "detailoff";
+		inpItem.checked = false;
+	} else if (aItem.className == "detailactive") {
+		aItem.className = "detailoff";
+		inpItem.checked = false;
+	} else if (aItem.className != "tickets"
+				&& aItem.className != "ticketsoff"
+					&& aItem.className != "ticketsactive"
+						&& aItem.className != "detailoff") {
+		aItem.className = "off";
+		inpItem.checked = false;
+	}
+}
+
+function resetSvcCheckTickets(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+	var selectFlg = false;
+	var ticketsMiddleName = name.substring(0,7);
+	var ticketsLastName = name.substring(7,13);
+	for (var i=1 ; svcArray.length > i ; i++ ) {
+		var detailMiddleName = svcArray[i].substring(0,7);
+		var detailLastName = svcArray[i].substring(7,13);
+		if (ticketsMiddleName == detailMiddleName
+				&& ticketsLastName != detailLastName) {
+			var aItemDetal =  document.getElementsByName(svcArray[i]).item(0);
+			var inpItemDetail = getSvcInputItem(aItemDetal);
+			if (inpItemDetail.checked == true) {
+				selectFlg = true;
+				break;
+			}
+		}
+	}
+	if (inpItem.checked == true && selectFlg == true) {
+		aItem.className = "ticketsactive";
+	} else {
+		aItem.className = "ticketsoff";
+		inpItem.checked = false;
+	}
+}
+
+function resetSvcCheckDetail(name) {
+	var aItem =  document.getElementsByName(name).item(0);
+	var inpItem = getSvcInputItem(aItem);
+	aItem.className = "detailoff";
+	inpItem.checked = false;
+}
+
+function checkSvc(name, dblChkCd) {
+	if ($("#customizeHotyogaFlg").val() == "true") {
+		checkSvcSearch(name, dblChkCd);
+		for (var i=0 ; svcArray.length > i ; i++ ) {
+			if (name != svcArray[i]) {
+				var aItem =  document.getElementsByName(svcArray[i]).item(0);
+				if (aItem.className == "ticketsactive"
+					|| aItem.className == "ticketsdetail"
+					|| aItem.className == "ticketsdetailselect") {
+				} else if (aItem.className == "detailactive"){
+					resetSvcCheckDetail(svcArray[i]);
+				} else {
+					resetSvcCheck(svcArray[i]);
+				}
+			}
+		}
+	} else {
+		if ( name == SVC_NAME ) {
+			checkSvcSearch(name, dblChkCd);
+
+			for (var i=1 ; svcArray.length > i ; i++ ) {
+				var aItem =  document.getElementsByName(svcArray[i]).item(0);
+				var inpItem = getSvcInputItem(aItem);
+				if (aItem.className == "ticketsactive"
+						|| aItem.className == "ticketsdetail"
+						|| aItem.className == "ticketsdetailselect") {
+					resetSvcCheckTickets(svcArray[i])
+				} else if (aItem.className == "detailactive"){
+					resetSvcCheckDetail(svcArray[i]);
+				} else {
+					resetSvcCheck(svcArray[i]);
+				}
+			}
+		} else {
+			checkSvcSearch(name, dblChkCd);
+		}
+	}
+	calcSvcTotalTime();
+}
+
+function checkSvcDetail(name) {
+	if ($("#customizeHotyogaFlg").val() == "true") {
+		checkSvcSearchDetail(name);
+		for (var i=0 ; svcArray.length > i ; i++ ) {
+			if (name != svcArray[i]) {
+				var aItem =  document.getElementsByName(svcArray[i]).item(0);
+				if (aItem.className == "ticketsactive"
+					|| aItem.className == "ticketsdetail"
+					|| aItem.className == "ticketsdetailselect") {
+				} else if (aItem.className == "detailactive"){
+					resetSvcCheckDetail(svcArray[i]);
+				} else {
+					resetSvcCheck(svcArray[i]);
+				}
+			}
+		}
+	} else {
+		if ( name == SVC_NAME ) {
+			checkSvcSearchDetail(name);
+			for (var i=1 ; svcArray.length > i ; i++ ) {
+				resetSvcCheckDetail(svcArray[i]);
+			}
+		} else {
+			checkSvcSearchDetail(name);
+			var onFlg = 0;
+			for (var i=0 ; svcArray.length > i ; i++ ) {
+				if (name.substring(0,7) == svcArray[i].substring(0,7)) {
+					var aItem =  document.getElementsByName(svcArray[i]).item(0);
+					if (aItem.className == "detailactive" ) {
+						onFlg = 1;
+					}
+				}
+			}
+			//onフラグが立っていない場合
+			if ( onFlg == 0 ) {
+				for (var i=0 ; svcArray.length > i ; i++ ) {
+					if (name.substring(0,7) == svcArray[i].substring(0,7)) {
+						var aItem2 =  document.getElementsByName(svcArray[i]).item(0);
+						aItem2.className = "ticketsactive";
+						break;
+					}
+				}
+			}
+		}
+	}
+	calcSvcTotalTime();
+}
+
+function checkSvcTickets(name) {
+	if ($("#customizeHotyogaFlg").val() == "true") {
+		checkSvcSearchTickets(name);
+	} else {
+		if ( name == SVC_NAME ) {
+			checkSvcSearchTickets(name);
+			for (var i=1 ; svcArray.length > i ; i++ ) {
+				resetSvcCheckTickets(svcArray[i]);
+			}
+		} else {
+			checkSvcSearchTickets(name);
+		}
+	}
+}
+
+function checkSvcCtm(name) {
+	if ( name == SVC_NAME ) {
+		checkSvcSearch(name, "");
+		for (var i=1 ; svcArray.length > i ; i++ ) {
+			resetSvcCheck(svcArray[i]);
+		}
+	} else {
+		checkSvcSearch(name, "");
+	}
+	calcSvcTotalPrice();
+}
+
+function initSvcStyle(svcAList) {
+	for(var i=0; i < svcAList.length; i++) {
+		var aItem = svcAList.get(i);
+		var inpItem = getSvcInputItem(aItem);
+		if( inpItem.checked == true ) {
+			if (aItem.className == "usually") {
+				aItem.className = "active";
+			} else if (aItem.className == "detail") {
+				aItem.className = "detailactive";
+				var ticketsName = aItem.name.substring(0,7) + "999999";
+				var aItemTickets = document.getElementsByName(ticketsName).item(0);
+				aItemTickets.className = "ticketsdetail";
+				var liElement = aItem.parentNode;
+				var devElement = liElement.parentNode;
+				var ulElement = devElement.parentNode;
+				ulElement.style.display = "block";
+				aItemTickets.className = "ticketsdetailselect";
+				var inpTicketItem = getSvcInputItem(aItemTickets);
+				inpTicketItem.checked = true;
+			}
+		}
+	}
+}
+//-->
+</script>
+
+<script type="text/javascript">
+<!--
+function loadInitFunc() {
+	var svcAList = $("#svcLst").find("a[id^='anchorId']");
+	var len = svcAList.length;
+	if(0 == len)
+		return;
+	for(var i=0; i < len; i++) {
+ 		svcArray[i] = svcAList.get(i).name;
+	}
+	initSvcStyle(svcAList);
+	calcSvcTotalPrice();
+	calcSvcTotalTime();
+}
+//-->
+</script>
+
+<script type="text/javascript">
+<!--
+$(function(){
+	// 日付入力Datepickerの設定
+	$("#revPreDate").datepicker({
+	  	showOn: 'button',
+		buttonImage: '../../../img/hmma/icon/calendar_s.png',
+		buttonImageOnly: true,
+		buttonText:"希望日付",
+		dateFormat: 'yy/mm/dd',
+		showMonthAfterYear: true,
+		dayNamesMin:['日','月','火','水','木','金','土'],
+		monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+});
+
+// アコーディオン処理
+$(function() {
+    $("#accordion > li > a").click(function(e){
+        var click = $("+ul",this);
+        if (click.is(":hidden")) {
+        	click.slideDown();
+        	var $kids = $(e.target).children();
+        } else {
+        	click.slideUp();
+        }
+        return false;
+    });
+ });
+-->
+</script>
+
+
+</head>
+<body>
+<!--
+<div style="border:3px solid #D73232;"><div style="color:#fff;background:#D73232;padding:5px;"><b>システムメンテナンスのお知らせ</b></div><div style="padding:20px;">2013年8月13日にシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。お客様にはご不便をお掛けしますが、予めご了承ください。<br /><br />メンテナンス日時：<b>2013年8月13日（火）03:00～07:00</b><br />※本サービスのご利用停止については、上記時間帯の中で最大10分間となります。</div></div>
+-->
+<form id="hmml01000Form"  onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+
+	<div id="contentsContainer" class="clearfix">
+
+		<div id="allMessagesDisp" class="error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+		<h2 class="step clearfix">ご予約</h2>
+		<div id="baseContentsContainer">
+			<div id="isNotHmml01001SkipFlg" te:omittag="true">
+				<ul id="stepContainer">
+					<li class="on">1</li>
+					<li>2</li>
+					<li>3</li>
+					<li>4</li>
+					<li class="mr0">5</li>
+				</ul>
+			</div>
+			<div id="isHmml01001SkipFlg" te:omittag="true">
+				<ul id="stepContainer" class="step4">
+					<li class="on">1</li>
+					<li>2</li>
+					<li>3</li>
+					<li class="mr0">4</li>
+				</ul>
+			</div>
+			<div id="contentsContainer">
+				<h4 class="title">当日はどのようなサービスをご希望しますか？<br/><span class="txt-en">[what type of service do you prefer today?]</span></h4>
+
+				<div id="svcLst">
+				<table>
+					<tbody>
+						<tr class="accordionServiceTr">
+							<td colspan="2">
+								<span id="isCourseTicketFlg" te:omittag="true">
+									<h5 class="coursetickets">購入済みのコースチケット
+
+									<span id="isdisplayServicePriceFlg-1" te:omittag="true">
+										<span class="label2 PC-VIEW">料金&nbsp;<span class="txt-en">[Price]</span></span>
+									</span>
+									<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+										<span id="isNotCustomizeHotyogaFlg-1" te:omittag="true">
+											<span class="label2 PC-VIEW">施術時間&nbsp;<span class="txt-en">[Time]</span></span>
+										</span>
+										<span id="isCustomizeHotyogaFlg-1" te:omittag="true">
+											<span class="label2 PC-VIEW">所要時間&nbsp;<span class="txt-en">[Time]</span></span>
+										</span>
+									</span>
+
+									</h5>
+									<ul id="accordion">
+										<span id="rsvCourseTicketItems" te:omittag="true">
+											<li>
+												<input type="hidden" id="rsvCourseTicketIndex"/>
+												<input type="hidden" id="rsvGoodsGroup"/>
+
+												<a class="tickets" onClick="checkSvcTickets(this.name)" id="anchorIdCourseTickets" name="dummy">
+													<div class="section_displayflx">
+														<span id= "isGdsImgCt" te:omittag="true">
+															<div class="section_image">
+							    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+																	<div class="imagebox">
+																		<div class="thumbnail">
+																			<div class="centered">
+																				<img id="rsvGdsGrpImg"  src="dummy" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</span>
+														<div class="section_goods">
+															<span class="clfx">
+																<span class="ml14" id="goodsGroupName-19"/>
+															</span>
+															<span id="isNotNullCourseTicketText-1" te:omittag="true">
+																<p class="ExplanatoryText">
+																	<div class="area_goods_wysiwyg"><span id="gdsSdGoodsText-2" te:omittag="true" te:escape="false"/></div>
+																</p>
+															</span>
+															<!-- <p><span id="workingHours-1" te:omittag="true"/></p> -->
+															<p style="display:none"><span id="workingMinutesTickets" te:omittag="true"/></p>
+														</div>
+													</div>
+													<input id="groopCheck" type="checkbox"  class="displaynone" />
+												</a>
+												<ul style="margin-bottom:0px; display:none;">
+													<span id="rsvGoodsDtoItems" te:omittag="true">
+														<input type="hidden" id="rsvGoodsDtoIndex"/>
+														<input type="hidden" id="goodsId"/>
+														<div style="padding:0 10px;">
+															<li>
+																<a class="detail" onClick="checkSvcDetail(this.name)" id="anchorIdCourseTicketsDetail" name="dummy">
+
+																	<div class="clfx">
+																		<div class="CourseTicketName">
+																			<span class="ml14" id="goodsName-17"/>
+																		</div>
+																		<table class="TimePrice">
+																			<tr>
+																				<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+																				<td>
+																					<span id="isNotCustomizeHotyogaFlg-2" te:omittag="true">
+																						<p><span class="SP_Time">施術時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																					</span>
+																					<span id="isCustomizeHotyogaFlg-2" te:omittag="true">
+																						<p><span class="SP_Time">所要時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																					</span>
+																				</td>
+																				</span>
+																				<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+																				<td>
+																					<p><span class="SP_Price">料金<span class="txt-en"> [Price]</span></span>購入済</p>
+																				</td>
+																				</span>
+																			</tr>
+																		</table>
+																	</div>
+
+																	<p style="display:none"><span id="workingMinutesCourseTickets" te:omittag="true"/></p>
+																	<input id="goodsCheck-18" type="checkbox"  class="displaynone" />
+																</a>
+															</li>
+														</div>
+													</span>
+												</ul>
+											</li>
+										</span>
+									</ul>
+								</span>
+							</td>
+						</tr>
+						<tr class="chooseServiceTr">
+							<td colspan="2">
+								<span id="rsvGoodsGroupDtoItems" te:omittag="true">
+
+									<h5 id="goodsGroupBackgroundColor" style="dummy">
+										<span id="goodsGroupName" style="dummy"/>
+										<span id="isdisplayServicePriceFlg-3" te:omittag="true">
+											<span class="label2 PC-VIEW" id="price_title" style="dummy">料金&nbsp;<span class="txt-en">[Price]</span></span>
+										</span>
+										<span id="isdisplayServiceTimeFlg-3" te:omittag="true">
+											<span id="isNotCustomizeHotyogaFlg-3" te:omittag="true">
+												<span class="label2 PC-VIEW" id="time_title" style="dummy">施術時間&nbsp;<span class="txt-en">[Time]</span></span>
+											</span>
+											<span id="isCustomizeHotyogaFlg-3" te:omittag="true">
+												<span class="label2 PC-VIEW" id="time_title_h" style="dummy">所要時間&nbsp;<span class="txt-en">[Time]</span></span>
+											</span>
+										</span>
+									</h5>
+
+									<ul>
+										<input type="hidden" id="groopKind" value="3"/>
+										<input type="hidden" id="rsvGoodsGroupDtoIndex"/>
+										<input type="hidden" id="rsvGoodsGroup"/>
+										<span id="rsvGoodsDtoItems" te:omittag="true">
+											<input type="hidden" id="rsvGoodsDtoIndex"/>
+											<input type="hidden" id="goodsId"/>
+
+											<input type="hidden" id="goodsGroupDoubleNoFlg"/>
+
+
+											<li>
+												<a class="usually" onClick="dummy" id="anchorId" name="dummy">
+													<div class="section_displayflx">
+														<span id="isGdsImg" te:omittag="true">
+															<div class="section_image">
+							    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+																	<div class="imagebox">
+																		<div class="thumbnail">
+																			<div class="centered">
+																				<img id="rsvGdsImg"  src="dummy" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</span>
+														<div class="section_goods">
+															<div class="clfx">
+																<div id="isNotCustomizeOMGFlg-6" te:omittag="true">
+																	<p>
+																		<span class="ml14" id="goodsName-13"/>
+																		<!-- 最終予約可能時間 -->
+																		<span id="isNotNullGddLastReservationTime-13" te:omittag="true">
+																			<br/>
+																			<span class="label2 f10">最終予約時間&nbsp;<span id="gddLastReservationTime-13" te:omittag="true"/>&nbsp;<span class="txt-en">[Last order]</span></span>
+																		</span>
+																	</p>
+																</div>
+																<div id="isCustomizeOMGFlg-6" te:omittag="true">
+																	<p><span class="ml14" id="goodsName-13"/></p>
+																</div>
+																<div class="clear SP-VIEW"></div>
+																<span id="isDisplayFlg-10" te:omittag="true">
+																<table class="TimePrice">
+																	<tr>
+																		<span id="isdisplayServiceTimeFlg-4" te:omittag="true">
+																		<td class="Time_w">
+																			<!-- 施術時間 -->
+																			<span id="isNotCustomizeHotyogaFlg-4" te:omittag="true">
+																				<p><span class="SP_Time">施術時間<span class="txt-en"> [Time]</span></span><span id="workingMinutes-2" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																			</span>
+																			<span id="isCustomizeHotyogaFlg-4" te:omittag="true">
+																				<p><span class="SP_Time">所要時間<span class="txt-en"> [Time]</span></span><span id="workingMinutes-2" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																			</span>
+																		</td>
+																		</span>
+																		<span id="isdisplayServicePriceFlg-5" te:omittag="true">
+																		<td class="Price_w">
+																			<!-- 料金 -->
+																			<span id="isgddPriceInputFlg-4" te:omittag="true">
+																				<p><span class="SP_Price">料金<span class="txt-en"> [Price]</span></span>お問合せ下さい</p>
+																			</span>
+																			<span id="isNotgddPriceInputFlg-4" te:omittag="true">
+																				<p><span class="SP_Price">料金<span class="txt-en"> [Price]</span></span><span id="goodsPrice-2" te:omittag="true"/><span class="f10 ml4">円</span></p>
+																			</span>
+																		</td>
+																		</span>
+																	</tr>
+																</table>
+																</span>
+															</div>
+															<p style="display:none"><span id="workingMinutes" te:omittag="true"/></p>
+															<span id="isNotNullGoodsText-2" te:omittag="true">
+																<p class="ExplanatoryText">
+																	<div class="area_goods_wysiwyg"><span id="gdsSdGoodsText-1" te:omittag="true" te:escape="false"/></div>
+																</p>
+															</span>
+														</div>
+													</div>
+													<input id="goodsCheck-15" type="checkbox"  class="displaynone" />
+				 								</a>
+											</li>
+
+										</span>
+									</ul>
+								</span>
+							</td>
+						</tr>
+					</tbody>
+
+					<!-- 目安施術時間合計非表示 -->
+					<tfoot style="display:none">
+						<tr class="chooseServiceTfoot">
+							<span id="isDisplayServicePriceFlg-8" te:omittag="true">
+								<td>
+									<p><span id="dummyid"></span><span class="unit"></span><span id="serviceTotalPrice" >0</span><span class="unit"> 円</span></p>
+									<p>料金合計</p>
+								</td>
+							</span>
+							<span id="isNotDisplayServicePriceFlg-8" te:omittag="true">
+								<td>
+									<input type="hidden" id="serviceTotalPrice" />
+								</td>
+							</span>
+							<span id="isDisplayServiceTimeFlg-6" te:omittag="true">
+								<td>
+									<p><span id="hh">0</span><span class="unit"> 時間 </span><span id="mm">0</span><span class="unit"> 分</span></p>
+									<p>施術時間合計（目安）</p>
+								</td>
+							</span>
+							<span id="isNotDisplayServiceTimeFlg-6" te:omittag="true">
+								<td>
+									<input type="hidden" id="hh" /><input type="hidden" id="mm" />
+								</td>
+							</span>
+						</tr>
+
+						<span id="isDisplayServiceTimeFlg-7" te:omittag="true">
+						<tr class="chooseServiceTfoot">
+							<td colspan="2">
+									<span class="txt-en">[Total treatment period&nbsp;&nbsp;
+									<span id="hh-1">0</span><span class="unit"> hrs </span><span id="mm-1">0</span><span class="unit"> mins.]</span></span>
+							</td>
+						</tr>
+						</span>
+						<span id="isNotDisplayServiceTimeFlg-7" te:omittag="true">
+						<tr class="chooseServiceTfoot">
+							<td colspan="2">
+								<input type="hidden" id="hh-1" /><input type="hidden" id="mm-1" />
+							</td>
+						</tr>
+						</span>
+
+					</tfoot>
+				</table>
+				</div>
+
+				<br/><br/>
+				<div id= "isNotCustomizeOMGFlg-10">
+					<span id="isNotCustomizeCompany-11" te:omittag="true">
+						<div class="contentsBottomMessage mb28">
+							<p>
+								<ul>
+									<li>
+										<p>※必ず、1つ以上メニューを選択してください。当日ご相談の上、変更も可能です。</p>
+										<span class="txt-en">[Please be sure to select more than one menu.&nbsp;Change after consultation is also possible on the day.]</span>
+									</li>
+								</ul>
+							</p>
+						</div>
+					</span>
+					<span id="isCustomizeCompany-12" te:omittag="true">
+						<div class="contentsBottomMessage mb28" style="color:#ff5a85;">
+							<p>
+								<ul>
+									<li><p>※必ず1つのメニューを選択して下さい。初めてのご利用の方はライセンス講習を選択して下さい。</p></li>
+									<li><p>※1時間超の連続利用やペア予約等は、お店までお電話ください。</p></li>
+									<li><p>※見学・ご相談希望の方は、未定を選択してください。</p></li>
+								</ul>
+							</p>
+						</div>
+					</span>
+				</div>
+				<div>
+					<input type="submit" id="doHmml01001"  style="display:none;"/><a class="btnWL btnReservationStep1"  onclick="linkSubmit('doHmml01001');">サービスを決定して次へ</a>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+	</div>
+
+	<input type="hidden" id="customizeHotyogaFlg"/>
+	<input type="hidden" id="customizeOMGFlg"/>
+	<input type="hidden" id="preViewStatus"/>
+
+	<input type="hidden" id="displayServiceTimeFlg-999"/>
+	<input type="hidden" id="displayServicePriceFlg-999"/>
+
+	<input type="hidden" id="reservationGoodsGroupNotDouble"/>
+</form>
+
+</body>
+</html>

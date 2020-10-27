@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>業者新規登録</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="JavaScript" src="../../../js/prototype.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmmn/hmmn005/hmmn005.js"></script>
+</head>
+<body>
+<form id="hmmn00501Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">業者名[<font color="red">必須</font>]</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="gySyaMei" title="業者名" size="100" style="ime-mode: active;" onblur="chkGrSyaMai00501()" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="gySyaMeiMessage" class="valimes"></span>
+			<font id="chkGrSyaMeiMessage" class="valimes"></font>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">フリガナ[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="gyFurigana" title="フリガナ" size="50" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="gyFuriganaMessage" class="valimes"></span>
+		</td>
+		<td width="15%" class="theader">頭文字[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="gyKashira" title="頭文字" size="5" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="gyKashiraMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<input type="text" class="ipt" id="gyPostNo1" title="郵便番号1" size="10" style="ime-mode: disabled;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+			<input type="submit" class="btn" id="doSetAddressByZipCode" value="住所に変換"/>
+			<br/>
+			<select id="gyAddCd"><option value="0"></option></select>&nbsp;
+			<input type="text" class="ipt" id="gyAddress1" title="住所1" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<input type="text" class="ipt" id="gyAddress2" title="住所2" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<input type="text" class="ipt" id="gyAddress3" title="住所3" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="gyPostNo1Message" class="valimes"></span>
+			<span id="gyAddress1Message" class="valimes"></span>
+			<span id="gyAddress2Message" class="valimes"></span>
+			<span id="gyAddress3Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">業種</td>
+		<td width="35%" class="tsel">
+			<select id="gyGyousyuCd"><option value="0"></option></select>
+		</td>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="gyTel1" title="電話番号1" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/>
+			<span id="gyTel1Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="gyMailAddress" title="メールアドレス" style="ime-mode: inactive;" size="50" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="gyMailAddressMessage" class="valimes"></span>
+		</td>
+		<td width="15%" class="theader">ＨＰアドレス&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="button" value="test" onClick="openTestUrl(gyHpUrl.value)"/></td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="gyHpUrl" title="ＨＰアドレス" style="ime-mode: inactive;" size="50" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="gyHpUrlMessage" class="valimes"></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td align="left"><input type="submit" class="btn" id="doOnceInsert" value="insbtnLabel" onclick="return insertConfirm();"/></td>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00500" value="業者一覧に戻る"/></td>
+</tr>
+</table>
+</form>
+</body></html>

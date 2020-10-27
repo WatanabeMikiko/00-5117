@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>スケジュール</title>
+<!-- カレンダースタイルシート -->
+<link rel="stylesheet" type="text/css" href="../../../css/calendar/calendar.css"/>
+<!-- カレンダーscript-->
+<script type="text/javascript" src="../../../js/calendar/yahoo-dom-event.js"></script>
+<script type="text/javascript" src="../../../js/calendar/calendar.js"></script>
+
+<!-- fullカレンダーscript-->
+<link rel='stylesheet' type='text/css' href='../../../css/hmma/hmma052/jquery-ui.css' />
+<link rel='stylesheet' type='text/css' href='../../../css/hmma/hmma052/fullcalendar.css' />
+<!-- jquery dhtmlxCombo -->
+<!--<link rel="stylesheet" type="text/css" href="../../../css/jquery/dhtmlxCombo/style.css"/>-->
+<link rel="stylesheet" type="text/css" href="../../../css/jquery/dhtmlxCombo/dhtmlxcombo.css"/>
+<script  src="../../../js/jquery/dhtmlxCombo/dhtmlxcommon.js"></script>
+<script  src="../../../js/jquery/dhtmlxCombo/dhtmlxcombo.js"></script>
+
+
+<!-- jquery datepicker -->
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type='text/javascript' src='../../../js/hmma/hmma052/fullcalendar.js'></script>
+<!-- ページスクリプト -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma052/hmma05200.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma052/hmma05200.js"></script>
+
+</head>
+<body>
+<form id="hmma05200Form" onSubmit="return doubleSubmitChk()">
+<h2>スケジュール管理</h2>
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames" te:omittag="true"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<!-- 戻る対策 -->
+<input type="hidden" id="scheduleCategoryItemsSave"/>
+<!-- カレンダー選択(アクション呼出し用) -->
+<input type="hidden" id="calendarSelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 基準日検索キー(カレンダーから変更) -->
+<input type="hidden" id="kijyunDate" />
+<!-- カレンダー選択可能最終日付(現在日) -->
+<input type="hidden" id="selMaxDate" />
+<!-- 選択中の日付 -->
+<input type="hidden" id="selDate" />
+<!-- 表示中の月日（カレンダー初期表示月） -->
+<input type="hidden" id="selMonth" />
+<!-- スケジュール表示フラグ -->
+<input type="hidden" id="changeList"/>
+
+
+<table>
+	<tr>
+		<td width="20%" valign="top">
+			<table width="100%" id="leftTable">
+				<tr>
+					<td align="center">
+						<h3>日付選択</h3>
+						<table align="center">
+							<tr>
+								<td>
+									<span id="calendarContainer" te:omittag="true"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<h3>マイカテゴリー</h3>
+						<input type="submit" id="doHmma05204" class="btn" value="作成"/>
+						<table width="100%">
+							<span id="scheduleCategoryItems" te:omittag="true">
+								<tr>
+									<td width="70%" id="scheduleCategoryrow" bgcolor="dummy" align="center" onclick="dummy" style="cursor:pointer;">
+										<span id="schCategoryNameLimitCut" te:omittag="true"/><br/>
+										<input type="hidden" id="schCategoryCd"/>
+									</td>
+									<td>
+										<input type="submit" id="doChangeCategory" value="dummy" class="btn"/>
+										<input type="submit" id="doHmma05205" value="更新" style="display:none;"/>
+									</td>
+								</tr>
+							</span>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<h3>共有カテゴリー</h3>
+						<input type="submit" id="doHmma05206" class="btn" value="追加・変更"/>
+						<table width="100%" border="3">
+							<span id="schOtherCategoryItems" te:omittag="true">
+								<tr>
+									<td width="50%" id="schOtherCategoryrow" bgcolor="dummy" align="center">
+										<span id="schOtherCategoryName" te:omittag="true"/>
+										<input type="hidden" id="schOtherCategoryCd"/>
+									</td>
+									<td width="20%" id="schOtherCateHaUserrow" bgcolor="dummy" align="center">
+										<span id="haUserId" te:omittag="true"/>
+									</td>
+									<td>
+										<input type="button" id="doChangeOtherCategory" value="切り替え" class="btn"/>
+									</td>
+								</tr>
+							</span>
+						</table>
+					</td>
+				</tr>
+				<tr id="todoAllTable">
+					<td align="center" style="dummy" id="todoDisp">
+						<h3>ToDoリスト</h3>
+						<table width="100%">
+							<tr>
+								<td id="dateTodo" align="center"><p>日付</p></td>
+								<td id="textTodo" align="center"><p>内容</p></td>
+							</tr>
+						</table>
+						<div class="scrollBox" style="height:100px;" id="todoTable" >
+
+							<table width="100%">
+								<span id="todoInfoItems" te:omittag="true">
+									<tr id="todoInforow" class="" align="center">
+										<td id="dateInfo">
+											<span id="tiDate" te:omittag="true"/>
+										</td>
+										<td id="textInfo">
+											<span id="tiTextLimitcut" te:omittag="true"/>
+										</td>
+									</tr>
+								</span>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</td>
+		<td width="80%" align="right" id="rightT">
+
+			<div id="aaa">
+				<input type="submit" id="doHmma05203" value="スケジュール調整" class="btn"/>
+				<span id="isCalListDisp" te:omittag="true"><input type="submit" value="予定リスト" class="btn" id="doScheduleList"/></span>
+				<span id="isNotCalListDisp" te:omittag="true"><input type="submit" value="ビジュアル" class="btn" id="doScheduleCalendar"/></span>
+				<h3 align="center">スケジュール</h3>
+				<span id="isNotScheduleListFlg">
+					<!--<div style="width:450px;height:450px;overflow:hidden;">-->
+						<table width="100%" id="scheduleTable" border="3">
+							<tr align="center">
+								<td><p>カテゴリー</p></td>
+								<td><p>日付</p></td>
+								<td><p>開始時</p></td>
+								<td><p>終了時</p></td>
+								<td><p>内容</p></td>
+								<td><p>会う人</p></td>
+							</tr>
+
+							<span id="scheduleItems" te:omittag="true">
+								<tr id="schedulerow" class="dummy" align="center">
+									<td class="nowrap"><p><span id="categoryName" te:omittag="true"/></p></td>
+									<td class="nowrap"><p><span id="scheduleDate" te:omittag="true"/></p></td>
+									<td class="nowrap"><p><span id="schStartTimeStr" te:omittag="true"/></p></td>
+									<td class="nowrap"><p><span id="schEndTimeStr" te:omittag="true"/></p></td>
+									<td class="nowrap"><p><span id="scheduleText" te:omittag="true"/></p></td>
+									<td class="nowrap"><p><span id="meetingPerson" te:omittag="true"/></p></td>
+								</tr>
+							</span>
+						</table>
+<!--					</div>-->
+				</span>
+				<span id="isScheduleListFlg">
+					<table width="100%">
+						<tr>
+							<td>
+								<div id="calendar"></div>
+							</td>
+						</tr>
+					</table>
+				</span>
+			</div>
+			<div id="calAddHeight"></div>
+		</td>
+	</tr>
+</table>
+<!-- ダイアログ -->
+<div id="event_edit_container">
+	<ul>
+		<li>
+			<span te:omittag="true">日付: </span>
+			<div id="src_datepicker" style="display:none;"/>
+			<input type="text" id="startDate" name="schStartDate" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/><span id="startDateErros" class="valimes"/>
+			～
+			<input type="text" id="endDate" name="schEndDate" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/><span id="endDateErros" class="valimes"/>
+		</li>
+		<li>
+			<label for="allDayFlg">全日指定: </label><input type="checkbox" id="allDayFlg"/>
+		</li>
+		<li id="strTime" style="display:inline;">
+			<label for="start">開始時間: </label>
+			<table>
+				<tr>
+					<td><div id="startHourDom"><select id="schStaHourInput" style="width:60px;"><option value="1">00</option></select></div></td><td>時</td>
+					<td><div id="startMinuteDom"><select id="schStaMinuteInput" style="width:60px;"><option value="1">00</option></select></div></td><td>分</td>
+				</tr>
+			</table>
+			<span id="startTimeErros" class="valimes"/>
+		</li>
+		<li id="endTime" style="display:inline;">
+			<label for="end">終了時間: </label>
+			<table>
+				<tr>
+					<td><div id="endHourDom"><select id="schEndHourInput" style="width:60px;"><option value="1">00</option></select></div></td><td>時</td>
+					<td><div id="endMinuteDom"><select id="schEndMinuteInput" style="width:60px;"><option value="1">00</option></select></div></td><td>分</td>
+				</tr>
+			</table>
+			<span id="endTimeErros" class="valimes"/>
+		</li>
+		<li>
+			<label for="title">内容: </label><textarea id="title" name="title"></textarea>
+			<br/><span id="titleErros" class="valimes"/>
+		</li>
+		<li>
+			<label for="actionKbn">行動: </label><select id="actionKbn"><option value="0"></option></select>
+		</li>
+		<li>
+			<label for="loopKbn">繰り返し: </label><select name="loopKbn" id="loopKbn"><option value="0"></option></select>
+			<br/><span id="mesDisp" style="display:none;">該当日より一年分登録します。</span>
+			<span id="mesDispYear" style="display:none;">該当日より十年分登録します。</span>
+		</li>
+		<li>
+			<label for="category">カテゴリー: </label><select name="category" id="category"><option value="0"></option></select>
+			<br/><span id="categoryErros" class="valimes"/>
+		</li>
+		<li>
+			<label for="schMeetingKbnInput">会う人: </label><select id="schMeetingKbnInput"><option value="0"></option></select>
+			<input type="text" class="ipt" id="schMeetingPersonSelected" name="schMeetingPersonSelected" title="会う人" size="20" style="display:none;" readonly="true" onkeypress="enterCancel(event||window.event);"/>
+			<input type="text" class="ipt" id="schMeetingPersonInput" name="schMeetingPersonInput" title="会う人" size="20" style="display:none;" onkeypress="enterCancel(event||window.event);"/>
+			<input type="hidden" id="schMeetingKokyakuSelectCd" name="schMeetingKokyakuSelectCd"/>
+			<br/><span id="meetingErros" class="valimes"/>
+		</li>
+		<li>
+			<label for="alertKbn">アラート: </label><input type="checkbox" name="alertKbn" id="alertKbn"/>
+		</li>
+		<li id="unit" style="display:none;">
+			<label for="unityKbn">関連イベント変更: </label><input type="checkbox" name="unityKbn" id="unityKbn"/>
+		</li>
+		<li id="toDoInfo" style="display:none;">
+			<label for="cheToDo">ToDo登録: </label><input type="checkbox" name="cheToDo" id="cheToDo"/>
+		</li>
+	</ul>
+</div>
+
+<!-- スケジュール表示用(表示はされない) -->
+<input type="hidden" id="listCount"/>
+<table style="display:none;">
+	<span id="resItems" te:omittag="true">
+		<tr>
+			<td>
+				<input type="text" id="schText"/>
+				<input type="text" id="schStartTimeStr"/>
+				<input type="text" id="schEndTimeStr"/>
+				<input type="text" id="schStartDate"/>
+				<input type="text" id="schEndDate"/>
+				<input type="text" id="schCategoryDispFlg"/>
+				<input type="text" id="schScheduleCd"/>
+				<input type="text" id="schCategoryColor"/>
+				<input type="text" id="schAlertKbn"/>
+				<input type="text" id="schActionKbn"/>
+				<input type="text" id="schMeetingKokyakuCd"/>
+				<input type="text" id="schMeetingPerson"/>
+				<input type="text" id="categoryCd"/>
+				<input type="text" id="kyaName"/>
+				<input type="text" id="schUnityCd"/>
+				<input type="text" id="allDayFlg"/>
+				<input type="text" id="otherUserFlg"/>
+			</td>
+		</tr>
+	</span>
+</table>
+<!-- カレンダー表示切り替え用 -->
+<input type="hidden" id="sswStartWeek"/>
+<input type="hidden" id="daysCount"/>
+<input type="hidden" id="changeCalendar"/>
+<input type="hidden" id="eventId"/>
+<!-- スケジュール登録・変更・削除用 -->
+<input type="submit" id="doInsertSchedule" style="display:none;" />
+<input type="submit" id="doDeleteSchedule" style="display:none;" />
+<input type="submit" id="doUpdateSchedule" style="display:none;" />
+<input type="hidden" id="eventStartDate"/>
+<input type="hidden" id="eventEndDate"/>
+<input type="hidden" id="eventStart"/>
+<input type="hidden" id="eventEnd"/>
+<input type="hidden" id="eventTitle"/>
+<input type="hidden" id="eventCategory"/>
+<input type="hidden" id="eventCategoryCd"/>
+<input type="hidden" id="eventAlertKbn"/>
+<input type="hidden" id="eventActionKbn"/>
+<input type="hidden" id="eventMeetingKokyakuCd"/>
+<input type="hidden" id="eventMeetingPerson"/>
+<input type="hidden" id="eventUnityCd"/>
+<input type="hidden" id="eventToDoFlg"/>
+<input type="hidden" id="allDay"/>
+<input type="hidden" id="loop"/>
+<input type="hidden" id="loopDefo"/>
+<input type="hidden" id="loopChangeFlg"/>
+<!-- カレンダーコンテナークリック時用 -->
+<input type="submit" id="doRelodeSchedule" style="display:none;" />
+<input type="submit" id="doRelodeScheduleChangeCal" style="display:none;" />
+<input type="hidden" id="today"/>
+<input type="hidden" id="daysCnt"/>
+
+</form>
+</body>
+</html>

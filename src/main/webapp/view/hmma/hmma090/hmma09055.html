@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<title id="title">dummy</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma09055.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+</head>
+<body>
+<form id="hmma09055Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+	<span id="isScreenModeInput-1" te:omittag="true">
+	<h3>新規会員用クーポンの追加</h3>
+	</span>
+	<span id="isScreenModeEdit-1" te:omittag="true">
+	<h3>新規会員用クーポンの編集</h3>
+	</span>
+
+	<div class="tableBackBottom pb10 pl15 pr15 pt5">
+		<table class="tableTypeB mb10">
+		<tr>
+			<th>
+				<p>クーポンタイトル<span class="hissu">(※)</span></p>
+			</th>
+			<td>
+				<input type="text" class="inputText" style="width:400px;" id="mcTitle" title="タイトル"/>
+				<span id="mcTitleMessage" class="valimes"/>
+			</td>
+		</tr>
+
+		<tr>
+			<th>
+				<p>割引種別<span class="hissu">(※)</span></p>
+			</th>
+			<td style="margin:0; padding:0;">
+				<div id="mcWariSyu"><!-- ラジオボタン用 -->
+					<table width="100%" class="mb10">
+						<tr>
+							<td class="nowrap">
+								<p class="fleft" style="margin-top:6px;">
+									<label title="商品ごとに割引します">
+									<input type="radio" id="mcWariSyu1" name="mcWariSyu" value="1" class="mr2" onclick="changeMcWariSyu()" />
+									<img src="../../../img/hmma/icon/item.png" class="mr2" />商品
+									</label>
+								</p>
+
+								<a id="gdsGoodsLink" onclick="openGoods();" class="fleft btn btn_9c">
+									<img src="../../../img/hmma/icon/item.png" class="mr2" />商品を選択する
+								</a>
+
+								<input type="submit" id="doGoodsSet" style="display:none;"/>
+								<input type="hidden" id="mcGoodsId"/>
+								<span id="mcGoodsIdMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<td>
+							<span id="goodsDisp">
+								<table class="normalTable">
+
+									<tr id="goodsOpen" style="dummy">
+										<th>
+											<p>商品コード</p>
+										</th>
+
+										<th>
+											<p>商品グループ</p>
+										</th>
+
+										<th>
+											<p>商品名</p>
+										</th>
+
+										<th>
+											<p>価格</p>
+										</th>
+
+									</tr>
+
+									<tr id = "goodsOpen2" style="dummy">
+										<td><span id="gdsPublicGoodsCd" te:omittag="true"/></td>
+										<td><span id="gdsGoodsGroupName" te:omittag="true"/>&nbsp;&nbsp;</td>
+										<td><span id="gdsGoodsName-1" te:omittag="true"/>&nbsp;&nbsp;</td>
+
+										<td>
+											<span id="isgoodsPriceFlg" >
+									  			<span id="isNotGddPriceInputFlg" >
+									  				<span id="gddGoodsPrice" te:omittag="true"/>
+									  			</span>
+												<span id="isGddPriceInputFlg" >
+													会計時に入力
+												</span>
+											</span>
+											<span id="isnotgoodsPriceFlg">
+												<a href="#" id="doHmma02616" onclick="dummy" class="fleft btn btn_5c">価格詳細</a>
+												<input type="submit" id="doHmma02616" style="display:none;"/>
+											</span>
+
+										</td>
+									</tr>
+
+								</table>
+							</span>
+							</td>
+						</tr>
+
+						<tr>
+							<td>
+								<label title="会計に割引します">
+								<input type="radio" id="mcWariSyu2" name="mcWariSyu" value="2" onclick="changeMcWariSyu()"/>
+								<img src="../../../img/hmma/icon/cart.png" class="mr2" />会計
+								</label>
+							</td>
+						</tr>
+					</table>
+				</div><!-- ラジオボタン用 -->
+			</td>
+		</tr>
+
+		<tr>
+			<th>
+				<p>有効期限<span class="hissu">(※)</span></p>
+			</th>
+			<td>
+				<div id="mcLimitFlg"><!-- ラジオボタン用 -->
+					<label for="" class="mr2">
+						<input type="radio" id="mcLimitFlg1" name="mcLimitFlg" value="true" onclick="changeMcLimitDate()"/>期限あり
+					</label>
+					<input type="text" id="mcLimitDate" title="適応期限" class="inputText"/>&nbsp;／&nbsp;
+					<label for="" class="mr2">
+						<input type="radio" id="mcLimitFlg2" name="mcLimitFlg" value="false" onclick="changeMcLimitDate()"/>期限なし
+					</label><br/>
+					<span id="mcLimitDateMessage" class="valimes"/>
+				</div><!-- ラジオボタン用 -->
+			</td>
+		</tr>
+
+		<tr>
+			<th>
+				<p>割引内容<span class="hissu">(※)</span></p>
+			</th>
+			<td>
+				<div id="mcDiscountKbn"><!-- ラジオボタン用 -->
+					<input type="radio" id="mcDiscountKbn1" name="mcDiscountKbn" value="1" onclick="changeMcDiscount()"/>
+					<input type="text" class="inputText mr2" style="ime-mode:inactive;" id="mcDiscountPrice" title="割引円" size="20"/>
+					円引き　／　
+					<input type="radio" id="mcDiscountKbn2" name="mcDiscountKbn" value="2" onclick="changeMcDiscount()"/>
+					<input type="text" class="inputText mr2" style="ime-mode:inactive;" id="mcDiscountPercent" title="割引％引き" size="20"/>
+					％引き<br/>
+					<span id="mcDiscountPriceMessage" class="valimes"/>
+					<span id="mcDiscountPercentMessage" class="valimes"/>
+				</div><!-- ラジオボタン用 -->
+			</td>
+		</tr>
+
+		<tr>
+			<th>
+				<p>注意書き</p>
+			</th>
+			<td>
+				<textarea id="mcTextHtml" title="注意書き" rows="33" cols="132" class="inputText line15" />
+				<span id="mcTextHtmlMessage" class="valimes"></span>
+				<div id="imgUpload-1" style="dummy" class="">
+				<p class="f10">※携帯の機種により受信したメールの文字修飾が無効になることがあります。</p>
+				</div>
+			</td>
+		</tr>
+
+		<tr>
+			<th>
+				<p>画像挿入</p>
+			</th>
+			<td>
+				<table class="resetTable">
+					<tr>
+						<td>
+						    <span id="isAttachFileHtmlImgFlg" te:omittag="true">
+					    	  <img id="attachFileHtmlImgUrl" src="dummy" class="mb10"/><br/>
+						  	</span>
+						    <p class="fleft"><input type="file" id="attachFileHtmlImg" onchange="linkSubmit('doAddAttachFileHtmlImg');" />　伸縮率<input type="text" class="inputText" id="expandRate" title="伸縮率" size="5" style="ime-mode:inactive;"/></p>
+							<span id="expandRateMessage" class="valimes"></span>
+							<input type="submit" id="doAddAttachFileHtmlImg" style="display:none;"/>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p class="pt5">画像を本文へドラックするとカーソル位置に画像が挿入されます。</p>
+						    <input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+						</td>
+					</tr>
+				</table>
+
+			</td>
+		</tr>
+
+		<tr id="mcNoteDisp" style="dummy">
+			<th>
+				<p>レジ表示コメント<span class="hissu">(※)</span></p>
+
+			</th>
+			<td>
+				<table class="resetTable">
+					<tr>
+						<td>
+							<textarea id="mcNote" title="レジ表示コメント" rows="4" cols="18" maxlength="32" class="inputText"/><br/>
+							<span id="mcNoteMessage" class="valimes"/>
+						</td>
+						<td>
+							<p class="fLight f10 ml10">１行８文字になるように改行してください。<br />最大行数は４行です。<br />それ以上になりますとレイアウトが崩れます。</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		</table>
+
+		<div class="centerAuto clearfix" style="width:360px;">
+			<a id="callHmmk00701Link" class="btn btn_9c fleft mr2" onclick="dummy">携帯画面プレビュー</a>
+			<span id="isScreenModeInput-2" te:omittag="true">
+			<a class="btn btn_4c fleft" onclick="linkSubmit('doInsert')">登録する</a>
+			<input type="submit" id="doInsert" onclick="return insertConfirm();" style="display:none;"/>
+			</span>
+			<span id="isScreenModeEdit-2" te:omittag="true">
+			<a class="btn btn_4c fleft" onclick="linkSubmit('doInsert')">更新する</a>
+			<input type="submit" id="doInsert" onclick="return updateConfirm();" style="display:none;"/>
+			</span>
+		</div>
+
+	</div>
+	<div class="tableBack pt10 pb10 pl15 pr10">
+		<a class="backSamePage mt10" onclick="linkSubmit('doHmma09054');">新規会員用クーポン設定へ</a>
+		<input type="submit" id="doHmma09054" style="display:none"/>
+	</div>
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+</script>
+<input type="hidden" id="schTenpoGroup"/>
+<!--戻る対応-->
+<input type="hidden" id="posSystemManageItemsSave"/>
+<input type="hidden" id="marketingCouponDtoSave"/>
+<input type="hidden" id="screenMode"/>
+<input type="hidden" id="companyCd"/>
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="ofName"/>
+<input type="hidden" id="gdsGoodsName-2"/>
+<input type="hidden" id="mcNoteDispFlag"/>
+<!-- /mainContainer -->
+</form>
+
+<te:include id="goodsListModal" te:src="/layout/hmma/modal/goodsListModal.html" />
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/customizeproject_omg.css"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doHmml01002');
+}
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml03003Form" onSubmit="return doubleSubmitChk()">
+
+<div id="customizeproject" class="dummy">
+<div class="customizeproject_hmml03003">
+
+	<div class="header reserve">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doHmml01002');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+				<input type="submit" id="doHmml01002"  style="display:none;"/>
+			</div>
+			<div>
+				<h2>予約内容確認</h2>
+			</div>
+			<div>
+				<div class="clfx">
+					<a>
+						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<span id = "isNotCustomizeOMG" te:omittag="true">
+		<div class="reserveprocess">
+			<div class="dottedline">
+				<hr class="dashed"/>
+			</div>
+			<div class="processbox">
+				<div class="displaytable">
+					<div>
+						<span>1</span>
+						<p>メニュー</p>
+					</div>
+					<div>
+						<span>2</span>
+						<p>スタッフ</p>
+					</div>
+					<div>
+						<span>3</span>
+						<p>来店日時</p>
+					</div>
+					<div>
+						<span class="here">4</span>
+						<p>予約内容</p>
+					</div>
+					<div>
+						<span>5</span>
+						<p>完了</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</span>
+
+	<div class="reserve_confirmation mgt98">
+		<span id="isNotNullreservationConfirmationPageText" te:omittag="true">
+			<div class="pd15">
+				<p><span id="reservationConfirmationPageText" te:omittag="true" te:escape="false"/></p>
+			</div>
+		</span>
+
+		<div class="master_shoplogoname">
+			<div class="title_normal">
+				<p>店舗</p>
+			</div>
+			<div class="shop_name">
+				<span id="isAppCommonExistOfficeLogoImage" te:omittag="true"><img id="appCommonOfficeLogoImageImg" src="dummy" /></span>
+				<p class="shopname_kana"><span id="ofKname" te:omittag="true"/></p>
+				<p class="shopname"><span id="ofName" te:omittag="true"/></p>
+			</div>
+		</div>
+
+		<div class="master_detaandtime">
+			<div class="title_normal">
+				<p>来店日時</p>
+			</div>
+			<div class="detaandtime">
+				<p><span><span id="rsvMm" te:omittag="true"/></span>月<span><span id="rsvDd" te:omittag="true"/></span>日<span id="rsvWeek" te:omittag="true"/><span class="mgl5"><span id="rsvStartTime" te:omittag="true"/></span></p>
+				<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+					<p>目安時間<span><span id="rsvMinute" te:omittag="true"/>分</span></p>
+					<p>※あくまで目安のメニュー合計時間となります</p>
+				</span>
+			</div>
+		</div>
+
+		<div class="master_staff">
+			<div class="title_normal">
+				<p>スタッフ</p>
+			</div>
+			<div class="staff">
+				<table>
+					<tr>
+						<td>
+							<div class="thumbnail">
+								<div class="centered">
+        						<span id="isDisplayStaffPicUnknown" te:omittag="true">
+        							<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+        						</span>
+        						<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+        							<img id="rsvStaffImage" src="dummy" />
+        						</span>
+								</div>
+							</div>
+						</td>
+						<td>
+							<p class="staffname_kana"><span id="rsvStaffNameFurigana" te:omittag="true"/></p>
+							<p class="staffname"><span id="rsvStaffName" te:omittag="true"/></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="master_menu">
+			<div class="title_normal">
+				<p>メニュー</p>
+			</div>
+			<div class="menu">
+				<div>
+					<ul>
+
+						<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+							<li class="total">
+								<p><span>合計</span><span><span id="serviceTotalPrice" te:omittag="true"/></span><span>円</span></p>
+							</li>
+						</span>
+
+						<span id="rsvDetailsGoodsMiteiItems" te:omittag="true">
+    						<li class="menulist">
+    							<div>
+    								<table>
+    									<tr>
+    										<td>
+    											<span id="goodsGroupName" te:omittag="true"/>
+    										</td>
+    	 									<td>
+    	 										<span id="isDisplayServicePriceFlg" te:omittag="true">
+    	 											<span id="isPriceInputFlg" te:omittag="true">
+    	 												<p>お問合せ下さい</p>
+    	 											</span>
+	    	 										<span id="isNotPriceInputFlg" te:omittag="true">
+	    	 											<span id="isSoldTicketFlg" te:omittag="true">
+	    	 												<p>購入済み</p>
+	    	 											</span>
+	    	 											<span id="isNotSoldTicketFlg" te:omittag="true">
+	    	 												<span id="reservationGoodsPrice" te:omittag="true"/><span class="f12 mgl3">円</span>
+	    	 											</span>
+	    	 										</span>
+
+    	 										</span>
+    	 									</td>
+    									</tr>
+    								</table>
+    							</div>
+    						</li>
+    					</span>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<span id="isNotrsvBikouDisabledFlg" te:omittag="true">
+			<div>
+				<div class="title_normal">
+					<p>ご要望</p>
+				</div>
+				<div class="request">
+					<div class="textareabox">
+						<p>ご要望内容（最大400文字）</p>
+						<textarea placeholder="他にご要望がありましたらご入力ください。" id="rsvBikou"/>
+					</div>
+				</div>
+			</div>
+		</span>
+
+
+		<div class="buttonbox">
+			<div>
+				<span id="isAvailableReservation-1" te:omittag="true">
+					<button type="button" class="button" onclick="linkSubmit('doHmml01004');">上記の内容で予約する</button>
+					<input type="submit" id="doHmml01004"  style="display:none;"/>
+				</span>
+			</div>
+		</div>
+
+	</div>
+
+</div>
+</div>
+
+<input type="hidden" id="displayServiceTimeFlg-999"/>
+<input type="hidden" id="displayServicePriceFlg-999"/>
+<input type="hidden" id="sCompanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

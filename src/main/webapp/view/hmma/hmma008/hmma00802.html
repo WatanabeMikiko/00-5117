@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00802title">カンタン宛名（表面用）</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/event/event-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop-min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma008/hmma008.css"/>
+
+<!-- パワナレ共通css -->
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<!-- パワナレ共通js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmConst.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaValidator/hmmaValidator.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+
+<!-- jquery js -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma008/jquery-ui.min.css" />
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<script type="text/javascript" src="../../../js/hmma/hmma008/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="../../../js/hmma/hmma008/jquery-ui.min.js"></script>
+<!-- jquery js -->
+
+</head>
+<body>
+
+
+<form id="hmma00802Form" enctype="multipart/form-data">
+
+	<script type="text/javascript"><!--
+		$(document).ready(function(){
+			setPaperSize();
+			setPrintForm(true);
+			getPaperAdjust();
+			setXY();
+			setMoveLimit();
+			//setFontSetting();
+
+			if($("input[name$=saveRadio]").length == 2){
+				var saveRadioChange = function(){
+					if($("input[name$=saveRadio]:checked").val() == "saveAs"){
+						$("#newPutName").prop("disabled", false);
+						$("#newPutName").removeClass("disabled");
+						$("#doSaveAsBtnEnable").css("display", "");
+						$("#doSaveAsBtnDisable").css("display", "none");
+						$("#doSaveBtnEnable").css("display", "none");
+						$("#doSaveBtnDisable").css("display", "");
+					}else{
+						$("#newPutName").prop("disabled", true);
+						$("#newPutName").addClass("disabled");
+						$("#doSaveAsBtnEnable").css("display", "none");
+						$("#doSaveAsBtnDisable").css("display", "");
+						$("#doSaveBtnEnable").css("display", "");
+						$("#doSaveBtnDisable").css("display", "none");
+					}
+				}
+				$("input[name$=saveRadio]").change(saveRadioChange);
+				saveRadioChange();
+			}
+
+		});
+	// -->
+	</script>
+
+	<script type="text/javascript"><!--
+		$(function() {
+		  $('.fontSize').spinner({max: 99.5, min: 0, step: 0.5, icons: {up: "ui-icon-plus", down: "ui-icon-minus"}});
+		});
+
+	//-->
+	</script>
+
+	<script type="text/javascript"><!--
+		function yohakuCheck(saveFlag){
+			var msg;
+			if(saveFlag){
+				msg = "保存できません。";
+			}else{
+				msg = "表示できません。";
+			}
+			if($("#ueYohaku").length > 0 && $("#hidariYohaku").length > 0
+					&& $("#sheYoko").length > 0 && $("#sheTate").length > 0
+					&& $("#horizonSP").length > 0 && $("#verticalSP").length > 0){
+				if(isNaN(parseFloat($("#ueYohaku").val())) || isNaN(parseFloat($("#hidariYohaku").val()))
+						|| isNaN(parseFloat($("#sheYoko").val())) || isNaN(parseFloat($("#sheTate").val()))
+						|| isNaN(parseFloat($("#horizonSP").val())) || isNaN(parseFloat($("#verticalSP").val()))){
+					window.alert("数値以外の値が入力されている為、" + msg);
+					return false;
+				}else if(parseFloat($("#ueYohaku").val()) < 0 || parseFloat($("#hidariYohaku").val()) < 0
+						|| parseFloat($("#sheYoko").val()) < 0 || parseFloat($("#sheTate").val()) < 0
+						|| parseFloat($("#horizonSP").val()) < 0 || parseFloat($("#verticalSP").val()) < 0){
+					window.alert("マイナスの値が入力されている為、" + msg);
+					return false;
+				}
+			}
+			if($("#migiYohakuDisp").length > 0 && $("#shitaYohakuDisp").length > 0){
+				if(parseFloat($("#migiYohakuDisp").html()) < 0
+						|| parseFloat($("#shitaYohakuDisp").html()) < 0){
+					window.alert("用紙余白の一部がマイナスになっている為、" + msg);
+					return false;
+				}
+			}
+			return true;
+		}
+	//-->
+	</script>
+
+<span id="isSheeruFlg-1" te:omittag="true">
+	<script type="text/javascript"><!--
+		$(document).ready(function(){
+			var sheeruChange = function(){
+
+				var yoko = 21000;
+				var hidariYohaku = parseFloat($("#hidariYohaku").val());
+				yoko -= (hidariYohaku * 100);
+				yoko -= (parseFloat($("#sheYoko").val()) * 100 * parseInt($("#columns").val()));
+				yoko -= (parseFloat($("#horizonSP").val()) * 100 * (parseInt($("#columns").val()) - 1));
+				var migiYohaku = Math.round(yoko) / 100;
+				$("#migiYohakuDisp").html(migiYohaku);
+
+				var ueYohaku = parseFloat($("#ueYohaku").val());
+				var tate = 29700;
+				tate -= (ueYohaku * 100);
+				tate -= (parseFloat($("#sheTate").val()) * 100 * parseInt($("#rows").val()));
+				tate -= (parseFloat($("#verticalSP").val()) * 100 * (parseInt($("#rows").val()) - 1));
+				var shitaYohaku = Math.round(tate) / 100;
+				$("#shitaYohakuDisp").html(shitaYohaku);
+
+				$("#hidariAdjust").val(0);
+				$("#migiAdjust").val(0);
+				$("#ueAdjust").val(0);
+				$("#shitaAdjust").val(0);
+
+				if(hidariYohaku < 5){
+					$("#hidariAdjust").val(5 - hidariYohaku);
+				}
+				if(migiYohaku < 5){
+					$("#migiAdjust").val(5 - migiYohaku);
+				}
+				if(ueYohaku < 5){
+					$("#ueAdjust").val(5 - ueYohaku);
+				}
+				if(shitaYohaku < 5){
+					$("#shitaAdjust").val(5 - shitaYohaku);
+				}
+
+			}
+			sheeruChange();
+			$("#ueYohaku").change(sheeruChange);
+			$("#hidariYohaku").change(sheeruChange);
+			$("#sheYoko").change(sheeruChange);
+			$("#sheTate").change(sheeruChange);
+			$("#horizonSP").change(sheeruChange);
+			$("#verticalSP").change(sheeruChange);
+		});
+	//-->
+	</script>
+</span>
+
+<input type="hidden" id="selectedFlg"/>
+<script language="javascript" type="text/javascript">
+//	if( document.getElementById("selectedFlg").value == 'true' ) {
+//		document.getElementById("selectedFlg").value = false;
+		//self.window.close();
+		//parent.close();
+//	}
+</script>
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<!-- 宛名面印刷権限有り -->
+				<span id="isgoHmma00800999AuthFlg-1">
+					<span id="isPreviousHmma00808-1" te:omittag="true">
+						<td class="stay">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true" onclick="return warningDialog(false)" >宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<span id="isNotPreviousHmma00808-1" te:omittag="true">
+						<td class="off">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true" onclick="return warningDialog(false)" >宛名面印刷（表面用）</a>
+						</td>
+					</span>
+				</span>
+				<!-- 差出人面印刷権限有り -->
+				<span id="isgoHmma00803999AuthFlg-1">
+					<span id="isPreviousHmma00809-1" te:omittag="true">
+						<td class="stay">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true" onclick="return warningDialog(false)" >差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<span id="isNotPreviousHmma00809-1" te:omittag="true">
+						<td class="off">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true" onclick="return warningDialog(false)" >差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+				</span>
+				<!-- 差出人登録権限有り -->
+				<span id="isgoHmma00900999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(false)" >差出人の登録</a>
+					</td>
+				</span>
+				<!-- ユーザ定義用紙権限有り -->
+				<span id="isgoHmma00820999AuthFlg-1">
+					<span id="isPreviousHmma00820-1" te:omittag="true">
+						<td class="stay">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(false)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+					<span id="isNotPreviousHmma00820-1" te:omittag="true">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(false)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+</div><!-- subMenu -->
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doBack');" shape="rect"></a>デザインの編集</h2>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"></span>
+	</div>
+</div>
+
+<div class="printtitle">
+	<table>
+		<tr>
+			<th>印刷の種類①</th>
+			<th>印刷の種類②</th>
+		</tr>
+		<tr>
+			<td><span id="pRegType1Name" te:omittag="true"/></td>
+			<td><span id="pRegType2Name" te:omittag="true"/></td>
+		</tr>
+	</table>
+</div>
+
+<span id="isNotsheeruFlg-1" te:omittag="true">
+	<center>
+		<div class="tableBack" style="background:#c0c0c0; border-bottom:none;">
+			<div class="pt10 pb10" style="width:980px; position:relative;">
+				<div id="layoutView">
+					<div style="position:absolute; top:10px; right:50px; z-index:9999;">
+						<span id="isNotUraFlag-1" te:omittag="true"><img src="../../../img/hmma008/description1.gif" /></span>
+						<span id="isUraFlag-2" te:omittag="true"><img src="../../../img/hmma008/description2.gif" /></span>
+					</div>
+					<!--枠-->
+					<div id="waku" class="dm_waku">
+						<div id="postCardStr" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</center>
+</span>
+
+<span id="isSheeruFlg-2" te:omittag="true">
+	<div class="margincustom">
+		<table>
+			<tr>
+				<th class="theader" rowspan="2" style="padding-top:21px;">用紙余白</th>
+				<td class="tsel" style="padding-top:21px;">
+					<span>
+						<span style="margin-right:12px;">上</span>
+						<input type="text" class="ipt" id="ueYohaku" title="用紙上余白" style="ime-mode: disabled;" />mm
+						<span id="ueYohakuMessage" class="valimes"/>
+					</span>
+					<span>
+						<span style="padding:0 5px;">/</span>
+						<span style="margin-right:12px;">左</span>
+						<input type="text" class="ipt" id="hidariYohaku" title="用紙左余白" style="ime-mode: disabled;" />mm
+						<span id="hidariYohakuMessage" class="valimes"/>
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<td class="tsel">
+					<span class="clfx" style="display:inline-block; width:94px;">
+						<span style="">下</span>
+						<span style="float:right;"><span id="shitaYohakuDisp" style="padding-right:7px;"/>mm</span>
+					</span>
+					<span class="clfx" style="display:inline-block; width:114px;">
+						<span style="padding:0 5px;">/</span>
+						<span>右</span>
+						<span style="float:right;"><span id="migiYohakuDisp" style="padding-right:7px;"/>mm</span>
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th class="theader">シールサイズ</th>
+				<td class="tsel">
+					<span>
+						<span style="margin-right:12px;">横</span>
+						<input type="text" class="ipt" id="sheYoko" title="シール横幅" style="ime-mode: disabled;" />mm
+						<span id="sheYokoMessage" class="valimes"/>
+					</span>
+					<span>
+						<span style="padding:0 5px;">/</span>
+						<span style="margin-right:12px;">縦</span>
+						<input type="text" class="ipt" id="sheTate" title="シール縦幅" style="ime-mode: disabled;" />mm
+						<span id="sheTateMessage" class="valimes"/>
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th class="theader">シール間隔</th>
+				<td class="tsel">
+					<span>
+						<span>左右</span>
+						<input type="text" class="ipt" id="horizonSP" title="シール横間隔" style="ime-mode: disabled;" />mm
+						<span id="horizonSPMessage" class="valimes"/>
+					</span>
+					<span>
+						<span style="padding:0 5px;">/</span>
+						<span>上下</span>
+						<input type="text" class="ipt" id="verticalSP" title="シール上下間隔" style="ime-mode: disabled;" />mm
+						<span id="verticalSPMessage" class="valimes"/>
+					</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+</span>
+
+<div class="textcustom">
+	<table>
+		<tr>
+			<th><span class="fonticon"><img src="../../../img/hmma008/txt_font.gif" style="margin-top:3px; margin-bottom:2px;" data-pin-nopin="true"/></span><span style="display:inline-block; vertical-align:top;">フォント</span></th>
+			<td colspan="3">
+				<select id="putFont" title="フォント">
+					<option value="0"></option>
+				</select>
+				<label>&nbsp;<input type="checkbox" id="fontStyle" value="太字" style="margin:0 3px 0 10px;"/>&nbsp;太字</label>
+				<span id="putFontMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<span id="isPutAtesaki-1" te:omittag="true">
+				<span id="isNotSheeruFlg-2" te:omittag="true">
+					<th><span style="border-left:3px solid #FF0000;">宛名郵便番号</span></th>
+					<td>
+						<span class="tsize">フォントサイズ</span><label><input class="fontSize" title="宛名郵便番号 フォントサイズ" size="2" type="text" id="putFontSizeAtePost" onkeydown="return numOnly()" onblur="deleteEndingComma(event);" /></label><span id="putFontSizeAtePostMessage" class="valimes"/>
+					</td>
+				</span>
+			</span>
+			<span id="isPutSashi-1" te:omittag="true">
+				<th><span style="border-left:3px solid #FF0000;">差出人郵便番号</span></th>
+				<td>
+					<span class="tsize">フォントサイズ</span><label><input class="fontSize" title="差出人郵便番号 フォントサイズ" size="2" type="text" id="putFontSizeSashiPost" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label><span id="putFontSizeSashiPostMessage" class="valimes"/>
+				</td>
+			</span>
+		</tr>
+		<tr>
+			<span id="isPutAtesaki-2" te:omittag="true">
+				<th><span style="border-left:3px solid #1b78e0;">宛名住所</span></th>
+				<td>
+					<span class="tsize">フォントサイズ</span><label><input class="fontSize" title="宛名住所 フォントサイズ" size="2" type="text" id="putFontSizeAteAddress" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label><span id="putFontSizeAteAddressMessage" class="valimes"/>
+					<span style="padding:0 5px;">/</span>
+					<span id="putAteAddTP">
+						<label><input type="radio" name="putAteAddTP" value="0" /><span id="isPutTextDest-1" te:omittag="true">上</span><span id="isNotPutTextDest-1" te:omittag="true">左</span>詰め</label>
+						<label style="margin:0 5px;"><input type="radio" name="putAteAddTP" value="1" />中央揃え</label>
+						<label><input type="radio" name="putAteAddTP" value="2" /><span id="isPutTextDest-2" te:omittag="true">下</span><span id="isNotPutTextDest-2" te:omittag="true">右</span>詰め</label>
+					</span>
+				</td>
+			</span>
+			<span id="isPutSashi-2" te:omittag="true">
+				<th><span style="border-left:3px solid #006600;">差出人住所</span></th>
+				<td>
+					<span class="tsize">フォントサイズ</span><label><input class="fontSize" title="差出人住所 フォントサイズ" size="2" type="text" id="putFontSizeSashiAddress" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label><span id="putFontSizeSashiAddressMessage" class="valimes"/>
+					<span style="padding:0 5px;">/</span>
+					<span id="putSashiAddTP">
+						<label><input type="radio" name="putSashiAddTP" value="0" /><span id="isPutTextDest-3" te:omittag="true">上</span><span id="isNotPutTextDest-3" te:omittag="true">左</span>詰め</label>
+						<label style="margin:0 5px;"><input type="radio" name="putSashiAddTP" value="1" />中央揃え</label>
+						<label><input type="radio" name="putSashiAddTP" value="2" /><span id="isPutTextDest-4" te:omittag="true">下</span><span id="isNotPutTextDest-4" te:omittag="true">右</span>詰め</label>
+					</span>
+				</td>
+			</span>
+		</tr>
+		<tr>
+			<span id="isPutAtesaki-3" te:omittag="true">
+				<th><span style="border-left:3px solid #ee8c18;">宛名氏名</span></th>
+				<td>
+					<span class="tsize">フォントサイズ</span><label><input class="fontSize" title="宛名氏名 フォントサイズ" size="2" type="text" id="putFontSizeAte" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label><span id="putFontSizeAteMessage" class="valimes"/>
+					<span style="padding:0 5px;">/</span>
+					<span id="putAteTP">
+						<label><input type="radio" name="putAteTP" value="0" /><span id="isPutTextDest-5" te:omittag="true">上</span><span id="isNotPutTextDest-5" te:omittag="true">左</span>詰め</label>
+						<label style="margin:0 5px;"><input type="radio" name="putAteTP" value="1" />中央揃え</label>
+						<label><input type="radio" name="putAteTP" value="2" /><span id="isPutTextDest-6" te:omittag="true">下</span><span id="isNotPutTextDest-6" te:omittag="true">右</span>詰め</label>
+					</span>
+				</td>
+			</span>
+			<span id="isPutSashi-3" te:omittag="true">
+				<th><span style="border-left:3px solid #92E30C;">差出人氏名</span></th>
+				<td>
+					<span class="tsize">フォントサイズ</span><label><input class="fontSize" title="差出人氏名 フォントサイズ" size="2" type="text" id="putFontSizeSashi" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label><span id="putFontSizeSashiMessage" class="valimes"/>
+					<span style="padding:0 5px;">/</span>
+					<span id="putSashiTP">
+						<label><input type="radio" name="putSashiTP" value="0" /><span id="isPutTextDest-7" te:omittag="true">上</span><span id="isNotPutTextDest-7" te:omittag="true">左</span>詰め</label>
+						<label style="margin:0 5px;"><input type="radio" name="putSashiTP" value="1" />中央揃え</label>
+						<label><input type="radio" name="putSashiTP" value="2" /><span id="isPutTextDest-8" te:omittag="true">下</span><span id="isNotPutTextDest-8" te:omittag="true">右</span>詰め</label>
+					</span>
+				</td>
+			</span>
+		</tr>
+	</table>
+		<div class="pdfconf">
+			<span id="isNotSheeruFlg-3" te:omittag="true">
+				<a onclick="javascript:printPDF(document.getElementById('printPdfHtml').value, true);" class="btn btn_9c centerAuto" shape="rect" href="javascript:void(0)"><img src="../../../img/hmma/icon/pdf.gif"/>PDFで確認する</a>
+			</span>
+			<span id="isSheeruFlg-3" te:omittag="true">
+				<a onclick="javascript:document.getElementById('hmma00802Form').removeChild(document.getElementById('waku'));document.getElementById('setXYFlg').value='false';document.getElementById('initFlg').value='false';setPaperSize();setPrintForm(true);if(yohakuCheck(false)){printPDF(document.getElementById('printPdfHtml').value, true);}" class="btn btn_9c centerAuto" shape="rect" href="javascript:void(0)"><img src="../../../img/hmma/icon/pdf.gif"/>PDFで確認する</a>
+			</span>
+		</div>
+</div>
+
+<div class="btntable tableBack clfx">
+	<div>
+		<a class="backSamePage" onclick="linkSubmit('doBack');" shape="rect" style="width: auto;"><span id="isNotPreviousHmma00820-10" te:omittag="true">印刷画面</span><span id="isPreviousHmma00820-10" te:omittag="true">ユーザ定義用紙一覧</span>へ戻る</a>
+		<input type="submit" id="doBack" onclick="return warningDialog(false)" style="display:none;" />
+	</div>
+	<div class="savetable">
+		<span id="saveRadio">
+			<table>
+				<span id="isDmUserPaper-1" te:omittag="true">
+					<tr>
+						<th>
+							<label><input type="radio" name="saveRadio" value="save"/>上書きで保存する</label>
+						</th>
+						<td>
+							<a id="doSaveBtnEnable" class="btn btn_11c" onclick="if(yohakuCheck(true)){linkSubmit('doSave');}">上書き保存</a>
+							<a id="doSaveBtnDisable" class="btn btn_11c_disabled" style="display:none;">上書き保存</a>
+							<input type="button" id="doSave" onclick="setPosValue();" value="上書き保存" class="btn" style="display:none;" />
+						</td>
+					</tr>
+				</span>
+				<tr>
+					<th>
+						<label><span id="isDmUserPaper-2" te:omittag="true"><input type="radio" name="saveRadio" value="saveAs"/></span>名前を付けて保存する</label>
+					</th>
+					<td>
+						<span style="display:table-cell;">
+							<input type="text" class="inputText" id="newPutName" title="用紙名" style="padding:11px; margin-right:5px; width:146px;" onkeypress="enterCancel(event||window.event);" placeholder="ファイル名"/>
+						</span>
+						<span style="display:table-cell;">
+							<a id="doSaveAsBtnEnable" class="btn btn_8c" onclick="if(yohakuCheck(true)){linkSubmit('doSaveAs');}">名前を付けて保存</a>
+							<a id="doSaveAsBtnDisable" class="btn btn_8c_disabled" style="display:none;">名前を付けて保存</a>
+							<input type="button" id="doSaveAs" onclick="setPosValue();" value="名前を付けて保存" class="btn" style="display:none;" />
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th></th>
+					<td>
+						<span id="newPutNameMessage" class="valimes" />
+					</td>
+				</tr>
+			</table>
+		</span>
+	</div>
+</div>
+
+<input type="hidden" id="paperAdjustX" />
+
+<input type="hidden" id="pRegType1" />
+<input type="hidden" id="pRegType2" />
+<input type="hidden" id="putFormY" />
+<input type="hidden" id="putFormX" />
+<input type="hidden" id="putPrintDest" />
+<input type="hidden" id="putTextDest" />
+<input type="hidden" id="putAddWaku" />
+<input type="hidden" id="putPostCardStr" />
+<input type="hidden" id="putPostSp" />
+<input type="hidden" id="putAtesaki" />
+<input type="hidden" id="putSashi" />
+
+<input type="hidden" id="putKouY"/>
+<input type="hidden" id="putKouX"/>
+<input type="hidden" id="putAddNoY" />
+<input type="hidden" id="putAddNoX" />
+<input type="hidden" id="putAtesakiY" />
+<input type="hidden" id="putAtesakiX" />
+<input type="hidden" id="putAtesakiAddY" />
+<input type="hidden" id="putAtesakiAddX" />
+<input type="hidden" id="putSashiY" />
+<input type="hidden" id="putSashiX" />
+<input type="hidden" id="putSashiAddY" />
+<input type="hidden" id="putSashiAddX" />
+<input type="hidden" id="putSashiAddNoY" />
+<input type="hidden" id="putSashiAddNoX" />
+
+<input type="hidden" id="setXYFlg" />
+<input type="hidden" id="paperPosX" />
+<input type="hidden" id="paperPosY" />
+
+<input type="hidden" id="sideMenuOpenflg"/>
+
+
+
+<input type="hidden" id="putKouWidth"/>
+<input type="hidden" id="putKouHeight"/>
+<input type="hidden" id="putPostWidth"/>
+<input type="hidden" id="putPostHeight"/>
+<input type="hidden" id="putAteWidth"/>
+<input type="hidden" id="putAteHeight"/>
+<input type="hidden" id="putAteAddWidth"/>
+<input type="hidden" id="putAteAddHeight"/>
+<input type="hidden" id="putSashiWidth"/>
+<input type="hidden" id="putSashiHeight"/>
+<input type="hidden" id="putSashiAddWidth"/>
+<input type="hidden" id="putSashiAddHeight"/>
+<input type="hidden" id="putSashiPostWidth"/>
+<input type="hidden" id="putSashiPostHeight"/>
+
+<input type="hidden" id="fputKouY"/>
+<input type="hidden" id="fputKouX"/>
+<input type="hidden" id="fputAddNoY" />
+<input type="hidden" id="fputAddNoX" />
+<input type="hidden" id="fputAtesakiY" />
+<input type="hidden" id="fputAtesakiX" />
+<input type="hidden" id="fputAtesakiAddY" />
+<input type="hidden" id="fputAtesakiAddX" />
+<input type="hidden" id="fputSashiY" />
+<input type="hidden" id="fputSashiX" />
+<input type="hidden" id="fputSashiAddY" />
+<input type="hidden" id="fputSashiAddX" />
+<input type="hidden" id="fputSashiAddNoY" />
+<input type="hidden" id="fputSashiAddNoX" />
+<input type="hidden" id="fputFormY" />
+<input type="hidden" id="fputFormX" />
+<input type="hidden" id="omoteUra" />
+<input type="hidden" id="initFlg"/>
+<input type="hidden" id="blnConf"/>
+<input type="hidden" id="intIndex" />
+
+<input type="hidden" id="putSheeruKyaku" />
+<input type="hidden" id="putThreePrint" />
+<input type="hidden" id="putKojinSyo" />
+<input type="hidden" id="putKigyoSyo" />
+
+<input type="hidden" id="dmLblCount" />
+
+<input type="hidden" id="pdfKokyakuFromto" />
+
+<input type="hidden" id="sheeruFlg" />
+
+<input type="hidden" id="dummyWakuFlag"/>
+
+<input type="hidden" id="putFontItemsSave" />
+
+<input type="hidden" id="ueYohakuBackup" />
+<input type="hidden" id="hidariYohakuBackup" />
+<input type="hidden" id="sheYokoBackup" />
+<input type="hidden" id="sheTateBackup" />
+<input type="hidden" id="horizonSPBackup" />
+<input type="hidden" id="verticalSPBackup" />
+<input type="hidden" id="putAteAddTPBackup" />
+<input type="hidden" id="putAteTPBackup" />
+<input type="hidden" id="putSashiAddTPBackup" />
+<input type="hidden" id="putSashiTPBackup" />
+<input type="hidden" id="putFontBackup" />
+<input type="hidden" id="fontStyleBackup" />
+<input type="hidden" id="putFontSizeAtePostBackup" />
+<input type="hidden" id="putFontSizeAteAddressBackup" />
+<input type="hidden" id="putFontSizeAteBackup" />
+<input type="hidden" id="putFontSizeSashiAddressBackup" />
+<input type="hidden" id="putFontSizeSashiBackup" />
+<input type="hidden" id="putFontSizeSashiPostBackup" />
+
+<input type="hidden" id="previousClassSave" />
+<input type="hidden" id="printPdfHtml" />
+
+<input type="hidden" id="uraFlag" />
+
+<input type="hidden" id="columns" />
+<input type="hidden" id="rows" />
+
+<input type="hidden" id="dummyFlag" />
+
+<input type="hidden" id="hidariAdjust" />
+<input type="hidden" id="migiAdjust" />
+<input type="hidden" id="ueAdjust" />
+<input type="hidden" id="shitaAdjust" />
+
+</form>
+</body></html>

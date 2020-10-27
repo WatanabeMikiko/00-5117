@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >電子マネー・クレジットカード種類のメンテナンス</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09097.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090D1.js"></script>
+
+<script language="JavaScript">
+<!--
+window.onload = function(){
+	changeCardBrandForIns();
+	changeCardBrand();
+
+}
+
+changeCardBrandForIns = function() {
+
+	  var select = document.getElementById('cardKbnForIns');
+	  var options = document.getElementById('cardKbnForIns').options;
+	  var value = options.item(select.selectedIndex).value;
+
+	  if (value == '1') {
+			document.getElementById('cardBrandForIns').disabled = false;
+	  } else {
+			document.getElementById('cardBrandForIns').disabled = true;
+	  }
+
+}
+
+changeCardBrand = function () {
+	var selecttd = document.getElementById('tdhangeCard');
+	var selecttr = document.getElementById('sgrow');
+    var elements = document.getElementById('tablelist');
+
+    var collection = elements.rows;
+
+	for (var idx = 0; idx <= collection.length; idx++){
+		var elemCardName = 'includeChildBody:hmma09097Form:cardTypeDtoItems:' + idx + ':cardKbn';
+		var elemBrandName = 'includeChildBody:hmma09097Form:cardTypeDtoItems:' + idx + ':cardBrand';
+		var select = document.getElementById(elemCardName);
+		var options = document.getElementById(elemCardName).options;
+		var value = options.item(select.selectedIndex).value;
+
+		if(value !=  '1' ){
+   			document.getElementById(elemBrandName).disabled = true;
+   	    } else {
+   	  		document.getElementById(elemBrandName).disabled = false
+   	  	}
+
+	}
+}
+function deleteConfirm(){
+  return window.confirm("削除します。よろしいですか？");
+}
+//-->
+</script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09097Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+
+<div id="subMenu">
+        <div id="subMenuCenter" class="pl15">
+            <table><tr>
+                <td class="stay">
+                    <a onclick="linkSubmit('doHmma09097');" shape="rect">電子ﾏﾈｰ・ｸﾚｼﾞｯﾄｶｰﾄﾞ種類</a>
+                </td>
+                <td class="off">
+                    <a onclick="linkSubmit('doHmma090D1');" shape="rect">クレジットカード決済</a>
+                    <input type="submit" id="doHmma090D1" style="display:none;"/>
+                </td>
+                <td class="off">
+                    <a onclick="linkSubmit('doHmma090D7');" shape="rect">ｸﾚｼﾞｯﾄｶｰﾄﾞﾘｰﾀﾞｰ設定</a>
+                    <input type="submit" id="doHmma090D7" style="display:none;"/>
+                </td>
+            </tr></table>
+        </div>
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：全店</span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+	<p>
+		POSレジの電子マネー・クレジットカード支払画面で表示するカード種類を設定します。
+	</p>
+</div>
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />電子マネー・クレジットカード種類の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>順序</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="dispOrderForIns" title="順序" style="ime-mode: disabled; width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dispOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>カード名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="cardNameForIns" title="カード名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="cardNameForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>カード区分</p>
+					</th>
+					<td>
+						<select id="cardKbnForIns"  onchange="changeCardBrandForIns()"  title="カード区分"/>
+						<span id="cardKbnForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>ブランド</p>
+					</th>
+					<td>
+						<select id="cardBrandForIns"  disabled="dummy"  title="ブランド"/>
+						<span id="cardBrandForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しくカード種類を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">電子マネー・クレジットカード種類一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist" id="tablelist">
+					<tr class="maillist_title">
+						<td class="nowrap" width="60px">
+							<p>順序</p>
+						</td>
+						<td class="nowrap">
+							<p>カード名</p>
+						</td>
+						<td class="nowrap" width="180px">
+							<p>カード区分</p>
+						</td>
+						<td class="nowrap" width="210px">
+							<p>ブランド</p>
+						</td>
+						<td width="60px" class="end nowrap">
+							<p>	削除</p>
+						</td>
+					</tr>
+
+					<span id="cardTypeDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap">
+				  			<input type="hidden" id="cardTypeDtoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="dispOrder" title="順序" onkeypress="enterCancel(event||window.event);" style="width:32px; ime-mode: disabled;"/><br/>
+					  		<span id="dispOrderMessage" class="valimes"/>
+					  	</td>
+					  	<td>
+					  		<input type="text" class="inputText" id="cardName" title="カード名" onkeypress="enterCancel(event||window.event);" style="width:90%;"/><br/>
+					  		<span id="cardNameMessage" class="valimes"/>
+					  	</td>
+					  	<td id ="tdhangeCard">
+							<select id="cardKbn" name="changeBrand"  onchange="changeCardBrand()"  title="カード区分"/>
+							<input type="submit" id="doChangeCard" style="display:none;"/>
+					  		<span id="cardKbnMessage" class="valimes"/>
+					  	</td>
+
+					  	<td>
+							<select id="cardBrand" title="ブランド"/>
+					  		<span id="cardBrandMessage" class="valimes"/>
+					  	</td>
+					  	<td>
+					  		<a id="cardTypeDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+						</td>
+					</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a>
+	<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+
+</form>
+</body></html>

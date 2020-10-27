@@ -1,0 +1,127 @@
+/* Title
+--------------------------------------------------------------------- */
+/* White */
+body div.white h2			{ background:url( ../../../img/hmml/white/title.png ) no-repeat; display:block; height:36px; width:500px; text-indent:-9999px; margin-bottom:13px; }
+body div.reserve h2			{ background-position:0 0; }
+body div.reserve h2.top		{ background-position:0 -324px; margin-bottom:18px; }
+body div.signup h2			{ background-position:0 -36px; }
+body div.password h2		{ background-position:0 -72px; }
+body div.shop h2			{ background-position:0 -108px; }
+body div.profile h2			{ background-position:0 -144px; }
+body div.reservation h2		{ background-position:0 -180px; }
+body div.mobile h2			{ background-position:0 -216px; }
+body div.coupon h2			{ background-position:0 -252px; }
+body div.members h2			{ background-position:0 -288px; }
+body div.course h2			{ background-position:0 -396px; }
+body div.charge h2			{ background-position:0 -432px; }
+body div.pp h2				{ background-position:0 -360px; }
+body div.history h2			{ background-position:0 -468px; }
+body div.opinion h2			{ background-position:0 -504px; }
+
+/* Time Icon */
+p.icoRSOK					{ margin-top:2px; text-indent:29px; line-height:15px; float:left; margin-right:16px; background:url(../../../img/hmml/white/icon.png) no-repeat 0 -400px; }
+p.icoRSTel					{ margin-top:2px; text-indent:29px; line-height:15px; float:left; margin-right:16px; background:url(../../../img/hmml/white/icon.png) no-repeat 0 -450px; }
+p.icoRSOver					{ margin-top:2px; text-indent:29px; line-height:15px; float:left; margin-right:16px; background:url(../../../img/hmml/white/icon.png) no-repeat 0 -500px; }
+p.icoRSOut					{ margin-top:2px; text-indent:29px; line-height:15px; float:left; margin-right:16px; background:url(../../../img/hmml/white/icon.png) no-repeat 0 -550px; }
+
+.btnContainerS2					{ width:336px; margin:0 auto; }
+#navigation						{ display:block; height:40px; margin:22px 0 54px 0; }
+#navigation li					{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation li a				{ display:block; height:40px; text-indent:-9999px;}
+#navigation li a:hover			{ background-position:0 -40px; }
+#navigation li a:active			{ background-position:0 -80px; }
+
+#navigation .navProfile			{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navProfile a		{ width: 100px; background:url(../../../img/hmml/white/btn/navProfile.png) no-repeat; }
+#navigation .navReserve			{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navReserve a		{ width: 130px; background:url(../../../img/hmml/white/btn/navReserve.png) no-repeat; }
+#navigation .navReserveList		{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navReserveList a	{ width: 130px; background:url(../../../img/hmml/white/btn/navReserveList.png) no-repeat; }
+#navigation .navCourseTickets 		{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navCourseTickets a		{ width:185px; background:url(../../../img/hmml/white/btn/navCourseTickets.png) no-repeat; }
+#navigation .navChargeTickets 		{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navChargeTickets a		{ width: 190px; background:url(../../../img/hmml/white/btn/navChargeTickets.png) no-repeat; }
+#navigation .navVisitHistory		{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navVisitHistory a		{ width: 100px; background:url(../../../img/hmml/white/btn/navVisitHistory.png) no-repeat; }
+#navigation .navOpinion			{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navOpinion a		{ width: 112px; background:url(../../../img/hmml/white/btn/navOpinion.png) no-repeat; }
+#navigation .navNotReserve			{ display:block; height:40px; text-indent:-9999px; float:left;}
+#navigation .navNotReserve span		{ width: 254px; height:40px; text-indent:-9999px; background:url(../../../img/hmml/white/btn/navNotReserve.png) no-repeat; display:block;}
+
+
+a.btnWL									{ display:block; width:343px; height:48px; text-indent:-9999px; margin:0 auto; }
+a.btnWL:hover							{ background-position:0 -48px; }
+a.btnWL:active							{ background-position:0 -96px; }
+
+a.btnWSL								{ display:block; width:162px; height:48px; text-indent:-9999px; margin:0 auto; }
+a.btnWSL:hover							{ background-position:0 -48px; }
+a.btnWSL:active							{ background-position:0 -96px; }
+
+a.btnWSLBK								{ display:block; width:162px; height:40px; text-indent:-9999px; margin:0 auto; }
+a.btnWSLBK:hover						{ background-position:0 -40px; }
+a.btnWSLBK:active						{ background-position:0 -80px; }
+
+a.btnWS								{ display:block; width:162px; height:33px; text-indent:-9999px; }
+a.btnWS:hover							{ background-position:0 -33px; }
+a.btnWS:active							{ background-position:0 -66px; }
+
+div.btnWS								{ display:block; width:162px; height:33px; text-indent:-9999px; }
+
+a.btnfleft								{ float:left; margin-right:12px; }
+
+a.btnReservationStep1					{ background:url(../../../img/hmml/white/btn/btnReserveStep1-en.png) no-repeat; margin-bottom:56px; }
+a.btnSignup01							{ background:url(../../../img/hmml/white/btn/btnSubmit-en.png) no-repeat; margin-bottom:56px; }
+a.btnBack								{ background:url(../../../img/hmml/white/btn/btnBack-en.png) no-repeat; margin-bottom:56px; }
+a.btnNext								{ background:url(../../../img/hmml/white/btn/btnNext.png) no-repeat; margin-bottom:56px; }
+a.btnBack_s								{ background:url(../../../img/hmml/white/btn/btn_back_s-en.png) no-repeat; margin-bottom:16px; }
+a.btnLogin								{ background:url(../../../img/hmml/white/btn/btnLogin-en.png) no-repeat; margin-bottom:16px; }
+a.btnSignup								{ background:url(../../../img/hmml/white/btn/btnSignup-en.png) no-repeat; margin-bottom:16px; }
+a.btnStep2None							{ position:absolute; top:85px; background:url(../../../img/hmml/white/btn/btnReserveStep2_none-en.png) no-repeat; }
+a.btnStep2None2							{ position:absolute; top:85px; background:url(../../../img/hmml/white/btn/btnReserveStep2_none2-en.png) no-repeat; }
+a.btnStep2								{ position:absolute; top:85px; background:url(../../../img/hmml/white/btn/btnReserveStep2-en.png) no-repeat; }
+a.btnStep2Select						{ position:absolute; top:85px; background:url(../../../img/hmml/white/btn/btnReserveStep2_select-en.png) no-repeat; }
+a.btnBackBK								{ background:url(../../../img/hmml/white/btn/btnBackBK.png) no-repeat; float:left; margin-right:12px; }
+a.btnReserveBK							{ background:url(../../../img/hmml/white/btn/btnReserveBK.png) no-repeat; float:left; }
+a.btnReserveContinue					{ background:url(../../../img/hmml/white/btn/btnContinue-en.png) no-repeat; margin-bottom:56px; }
+a.btnSend								{ background:url(../../../img/hmml/white/btn/btnSend-en.png) no-repeat; margin-bottom:56px; }
+a.btnEdit								{ background:url(../../../img/hmml/white/btn/btnEdit.png) no-repeat; margin-bottom:56px; }
+a.btnEdited								{ background:url(../../../img/hmml/white/btn/btnEdited.png) no-repeat; margin-bottom:56px; }
+a.btnReserveCancel						{ background:url(../../../img/hmml/white/btn/btnCancel_bk-en.png) no-repeat; margin: 0 auto; }
+a.btnCancel								{ background:url(../../../img/hmml/white/btn/btnCancel.png) no-repeat; margin-bottom:56px; }
+a.btnReserveOK							{ background:url(../../../img/hmml/white/btn/btnReserveOK-en.png) no-repeat; margin-bottom:8px; }
+a.btnLoginW								{ background:url(../../../img/hmml/white/btn/btnLoginW-en.png) no-repeat; margin-bottom:8px; }
+a.btnNextW								{ background:url(../../../img/hmml/white/btn/btnNextW-en.png) no-repeat; margin-bottom:8px; }
+a.btnSignupW							{ background:url(../../../img/hmml/white/btn/btnSignupW-en.png) no-repeat; margin-bottom:8px; }
+a.btnCheckBK							{ background:url(../../../img/hmml/white/btn/btnCheckBK.png) no-repeat; margin-bottom:56px; }
+a.btnCorrectionBK						{ background:url(../../../img/hmml/white/btn/btnCorrectionBK.png) no-repeat; margin-bottom:56px; }
+a.btnTransmissionBK						{ background:url(../../../img/hmml/white/btn/btnTransmissionBK.png) no-repeat; margin-bottom:56px; }
+a.btnRefineBK							{ background:url(../../../img/hmml/white/btn/btnRefineBK.png) no-repeat; margin-bottom:56px; }
+
+div.btnReserveCancelNone				{ background:url(../../../img/hmml/white/btn/btnCancel_bk-en.png) no-repeat; margin: 0 auto; opacity:0.2;}
+
+/* Calendar */
+td.reserveTable					{  }
+tr.reserveOK td a				{  }
+tr.reserveBefore td p				{  }
+tr.reserveAfter td p				{  }
+tr.reservePassed td p			{ }
+tr.reserveHoliday td p			{ }
+tr.reserveHolidayStaff td p		{ }
+tr.reserveOverTime td p			{ }
+tr.reserveOverLimit td p			{ }
+tr.reserveOverLimitAll td p		{ }
+tr.reserveOverSeat td p			{ }
+tr.reserveTimeStaff td p			{ }
+tr.tr.reserveImpossibleOnTime td p	{ }
+
+.reserveInfo			{ width:137px; float:left;}
+.reserveInfo div		{ width:137px; height:73px; background:url(../../../img/hmml/white/pics.png) no-repeat;}
+.reserveInfo01 div	{ background-position:41px -950px; }
+.reserveInfo02 div	{ background-position:41px -1050px; }
+.reserveInfo03 div	{ background-position:41px -1150px; }
+.reserveInfo04 div	{ background-position:41px -1250px; }
+.reserveInfo05 div	{ background-position:41px -1350px; }
+
+h5.members			{ width:369px; height:28px; background:#242424 url(../../../img/hmml/white/pics.png) no-repeat 0 -700px; text-indent:-9999px;}
+
+h4.icoLive			{ display:block; background:url(../../../img/hmml/white/ico_live.png) no-repeat; text-indent:33px; height:26px !important; line-height:30px !important;  }

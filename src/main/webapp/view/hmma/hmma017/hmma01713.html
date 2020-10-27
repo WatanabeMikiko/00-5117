@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客個人 -アプリ利用-</title>
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js?a=1"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01700.js?a=36"></script>
+
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+<link rel="stylesheet" href="../../../css/hmma/hmma017/hmma017.css" type="text/css" />
+
+<script>
+<!--
+
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+-->
+</script>
+
+
+</head>
+<body>
+<form id="hmma01713Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+<!-- 									<ul id="lmappKokyakuRegistItems">
+										<li class="shopBox"><span id="signUpDate" title="dummy"/></li>
+										<li class="shopBox"><span id="ofNameDispCut" title="dummy"/></li>
+									</ul> -->
+
+<!-- mainContainer -->
+
+<!-- 	::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+	    	<span id="isdoHmma017CstmImpAuthFlg">
+	    	<span id="iscustomersDataImportEnableFlg-1">
+	    			<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+	    			<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+				</span>
+				</span>
+				<span id="isdoHmma017CstmExpAuthFlg">
+				<span id="iscustomersDataImportEnableFlg-2">
+				<span id="isNotDataExportDisableFlg">
+	    			<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+	    			<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+				</span>
+				</span>
+				</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+<!-- 	::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2 class="mb5"><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/personal.png" />アプリ利用</h2>
+
+<!-- 	標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+<h3>Live Membersアプリ利用</h3>
+<div class="tableBackBottom pl15 pr15 pb10">
+	<p style="padding: 3px 0px 5px 0px;">お客様ごとにアプリご利用の設定ができます。</p>
+	<table width="100%" class="normalTable mb5">
+		<tr>
+			<th width="110"><p>アプリ利用</p></th>
+			<td colspan="3">
+				<span><input type="checkbox" id="lmAppUseFlag" disabled="false"/>Live Membersアプリ版を利用する<br/></span>
+				<span>※チェックを外すとお客様はアプリのご利用が出来なくなります。</span>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<h3>Live Membersアプリ利用状況</h3>
+	<p style="padding: 3px 0px 5px 15px;">現在のお客様のLive Membersアプリ版の利用状況です。店舗ごとに制限を設けることが可能です。</p>
+
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th width="80" class="f12 vTop pt10">状況</th>
+					<td  style="padding:10px;">
+						<img src="/hm-hmma/img/hmma005/smgSendStatus_3.gif"/>利用中･････････････････････通常通り利用できる状態です。<br/>
+						<img src="/hm-hmma/img/hmma005/smgSendStatus_7.gif"/>利用中（ログアウト状態）･･･利用制限を解除するとログアウト状態になります。本人認証で再度ログインすると利用中ステータスに戻ります。<br/>
+						<img src="/hm-hmma/img/hmma005/smgSendStatus_5.gif"/>利用制限中･････････････････ご利用を制限している状態です。該当店舗は現在ご利用できません。<br/>
+						<p style="padding-left:14.8em;">端末を紛失した場合等で　特定の端末のLive Membersアプリを使用できない状態にしたい場合は利用制限を行ってください。</p>
+						<p style="padding-left:14.8em;;">端末に複数の店舗（系列店）が登録されている場合があるので注意してください。</p>
+						<p style="padding-left:14.8em;;">アプリを使用させたくない場合は、ページ上部のLive Membersアプリ利用・登録チェックを外して下さい。</p>
+
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop pt10">店舗ID</th>
+					<td  style="padding:10px;">
+						Live Membersアプリ版で店舗を登録、追加する際に使用します。お客様専用のIDが店舗毎に発行されてます。
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop pt10">削除</th>
+					<td  style="padding:10px;">
+						お客様が登録していいる店舗を削除することができます。<br/>
+						店舗を削除せず、アプリをアンインストールしてしまったり、紛失や故障等でアプリから店舗を削除できなくなってしまった場合に使用してください。
+
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<p class="f10" style="text-align: right"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+</div>
+<table width="100%">
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+
+
+
+
+	<table width="100%" class="maillist">
+
+		<tr class="maillist_title">
+			<td id="doStatusKbnSortLink" onclick="linkSubmit('doStatusKbnSort');" style="cursor:pointer;min-width:48px;" title="利用状況で並び替え" class="dummy">
+				<div  class="maillist_title_cell">
+					<a><nobr>状況</nobr></a>
+					<input type="submit" id="doStatusKbnSort" style="display:none;"/>
+				</div>
+			</td>
+			<td id="doOfficeNameSortLink" onclick="linkSubmit('doOfficeNameSort');" style="cursor:pointer;min-width:48px;" title="店舗名で並び替え" class="sort01">
+				<div  class="maillist_title_cell">
+					<a><nobr>店舗名</nobr></a>
+					<input type="submit" id="doOfficeNameSort" style="display:none;"/>
+				</div>
+			</td>
+			<td>
+				<div  class="maillist_title_cell">
+					<a><nobr>店舗ID</nobr></a>
+					<input type="submit" id="doRegDateSort" style="display:none;"/>
+				</div>
+			</td>
+			<td>
+				<div  class="maillist_title_cell">
+					<a><nobr>機種名</nobr></a>
+					<input type="submit" id="doRegDateSort" style="display:none;"/>
+				</div>
+			</td>
+			<td  id="doSignUpDateSortLink" onclick="linkSubmit('doSignUpDateSort');" style="cursor:pointer;min-width:48px;" title="登録日で並び替え" class="sort">
+				<div  class="maillist_title_cell">
+					<a><nobr>登録日</nobr></a>
+					<input type="submit" id="doSignUpDateSort" style="display:none;"/>
+				</div>
+			</td>
+			<td  id="doLastUseDateSortLink" onclick="linkSubmit('doLastUseDateSort');" style="cursor:pointer;min-width:48px;" title="最終利用日で並び替え" class="sort">
+				<div  class="maillist_title_cell">
+					<a><nobr>最終利用日</nobr></a>
+					<input type="submit" id="doLastUseDateSort" style="display:none;"/>
+				</div>
+			</td>
+			<td colspan="2">
+				<div  class="maillist_title_cell">
+				</div>
+			</td>
+		</tr>
+
+		<tbody id="lmappKokyakuRegistItems">
+			<tr id="lmappKokyakuRegistrow" class="dummy" style="height:40px;">
+				<td class="nowrap" width="190">
+					<p>
+						<span id="isLmRegist" te:omittag="true"><img id="appStatusKbnImg" src="dummy" alt="dummy" /><span id="appStatusMsg" te:omittag="true"></span></span>
+						<span id="isNotLmRegist-1" te:omittag="true">-</span>
+					</p>
+				</td>
+				<td class="nowrap" >
+					<p class="icoShop2">
+						<span id="ofName"  te:omittag="true"></span>
+					</p>
+				</td>
+				<td class="nowrap" >
+					<p >
+						<span id="tenpoId" te:omittag="true"></span>
+
+					</p>
+				</td>
+				<td class="nowrap">
+					<p >
+						<span id="appModelInfoDisp" te:omittag="true"></span>
+						<span id="isNotLmRegist-3" te:omittag="true">-</span>
+					</p>
+				</td>
+				<td class="nowrap">
+					<p >
+						<span id="signUpDate" te:omittag="true"></span>
+						<span id="isNotLmRegist-4" te:omittag="true">-</span>
+					</p>
+				</td>
+				<td class="nowrap">
+					<p >
+						<span id="lastUseDate" te:omittag="true"></span>
+						<span id="isNotLmRegist-5" te:omittag="true">-</span>
+					</p>
+				</td>
+			  	<td class="nowrap" width="190">
+				  	<span id="isLmRegist-5" te:omittag="true">
+				  		<span id="isNotLmRestriction "  te:omittag="true">
+					  		<a id="restrictionLink" onclick="dummy" class="btn btn_4c mr7" style="float:left">制限する</a>
+					  		<input type="submit" class="btn" id="doRestriction" value="delbtnLabel-41" onclick="return restrictionConfirm();" style="display:none"/>
+					  	</span>
+					  	<span id="isLmRestriction "  te:omittag="true">
+					  		<a id="cxlRestrictionLink" onclick="dummy" class="btn btn_4c mr7" style="float:left">制限解除</a>
+					  		<input type="submit" class="btn" id="doCxlRestriction" value="delbtnLabel-42" onclick="return cxlRestrictionConfirm();" style="display:none"/>
+					  	</span>
+				  		<a id="deleteRegistLink" onclick="dummy" class="btn btn_4c mr7" style="float:left"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+				  		<input type="submit" class="btn" id="doDeleteRegist" value="delbtnLabel-5" onclick="return deleteConfirm();" style="display:none"/>
+			  		</span>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	</div>
+	</td>
+	</tr>
+	</table>
+
+<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+				</td>
+				<td class="pagerBottom"  align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+						<a id="goHmma01713-23" href="javascript:void(0);" onclick="movePage017('01713','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ
+						</a>
+					</span>
+					<span id="pageItems-21">
+						<span id="isNotnowPageFlg">
+							<a id="pageNumLinksBottom" onclick="dummy">
+								<span id="page" te:omittag="true"/>
+							</a>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+							<a>
+								<span id="page" te:omittag="true"/>
+							</a>
+						</span>
+					</span>
+					<span id="isdspNextFlg-21" class="next">
+						<a id="goHmma01713-25" href="javascript:void(0);" onclick="movePage017('01713','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">次へ
+							<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+						</a>&nbsp;
+					</span>
+				</td>
+
+				<td class="pagerBottom2" width="260" align="right">
+			表示件数:<div id="pageLimit01713Items">
+						<input type="hidden" id="pageLimit01713Index"/>
+						<span id="pageLimitList" class="dummy">
+							<a id="doSelectPageLimitLinks" onclick="dummy">
+								<span id="value" te:omittag="true"/>
+							</a>
+							<input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+			<a id="doUpdateLink" onclick="linkSubmit('doUpdate');" class="btn btn_4c centerAuto">更新</a>
+			<input type="submit" id="doUpdate" value="updbtnLabel" class="btn btn_5c centerAuto" style="display:none;" onclick="return updateConfirm();"/>
+	</div>
+
+<input type="submit" id="doBack" class="btn" style="display:none;" />
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="pageNum01713"/>
+<input type="hidden" id="sortType01713"/>
+<input type="hidden" id="pageLimit01713ItemsSave" />
+<input type="hidden" id="page01713"/>
+<input type="hidden" id="clkPrevFlg01713"/>
+<input type="hidden" id="clkNextFlg01713"/>
+<input type="hidden" id="clkLastFlg01713"/>
+<input type="hidden" id="lastPageNum01713"/>
+
+</form>
+	<te:include id="kokyakuDetailModal" te:src="/layout/hmma/modal/kokyakuDetailModal.html" />
+	<te:include id="regMailMagazineModal" te:src="/layout/hmma/modal/regMailMagazineModal.html" />
+	<te:include id="mileageDetailModal" te:src="/layout/hmma/modal/mileageDetailModal.html" />
+</body>
+</html>

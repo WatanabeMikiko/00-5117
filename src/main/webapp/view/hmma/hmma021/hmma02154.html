@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－商品別売上－会計日別－グラフ</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/over.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/jquery-1.4.2.js" ></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body id="blankWindow">
+<form id="hmma02154Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save data 021 -->
+	<!-- 基準日(start) -->
+	<input type="hidden" id="kijyunDateStart" />
+	<!-- 基準日(end) -->
+	<input type="hidden" id="kijyunDateEnd" />
+	<!-- 時間帯 -->
+	<input type="hidden" id="timely" />
+	<!-- 選択中商品名 -->
+	<input type="hidden" id="selectGoodsName" />
+	<!-- 選択中商品ＩＤ -->
+	<input type="hidden" id="selectGoodsId" />
+	<!-- 販売数(小計) -->
+	<input type="hidden" id="sumSadAmount" />
+	<!-- 購入金額(小計) -->
+	<input type="hidden" id="sumSalTotal" />
+	<!-- 戻り先３ -->
+	<input type="hidden" id="windowRetPage3Save" />
+	<!-- 一覧絞込みキー（商品グループ） -->
+	<input type="hidden" id="schGoodsGroup" />
+	<!-- 曜日表示順 -->
+	<input type="hidden" id="week" />
+	
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="blankWindowSubTitle">
+	
+		<font size="+1">
+			<b>
+				■商品別売上
+				【<span id="selectTenpoGroupName" te:omittag="true"/>】
+				<span id="kijyunDateStart-1" te:omittag="true"/>
+				<span id="kara" te:omittag="true"/>
+				<span id="kijyunDateEnd-1" te:omittag="true"/>
+				（<span id="selectGoodsName-1" te:omittag="true"/>）
+				<span id="groupName" te:omittag="true"/>会計日別
+			</b>
+		</font>
+	
+	</div>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="tableBackBottom pb10 pl15 pt10 pr15">
+
+	<table width="100%">
+		<tr>
+			<td align="center">
+	      <img src="dummy" id="salChartImg" usemap="dummy" border="0"/>
+	      <span id="salChartMap" te:omittag="true" te:escape="false"/>
+			</td>
+		</tr>
+	</table>
+	
+</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+
+<!--<center>
+<table width="100%" summary="">
+<tr>
+	<td>
+		<input type="submit" id="doHmma02153" value="戻る" class="btn"/>
+	</td>
+</tr>
+</table>
+</center>-->
+
+</form>
+</body></html>

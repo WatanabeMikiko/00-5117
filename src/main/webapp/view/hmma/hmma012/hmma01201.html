@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>業者詳細</title>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma012/hmma012.js"></script>
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma01201Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+   					<a id="doHmma01100-999Link" onclick="linkSubmit('doHmma01100-999');" style="cursor:pointer;">POP作成</a>
+   					<input type="submit" id="doHmma01100-999" value="POP作成" class="submenu_sel" style="display:none;" />
+					</td>
+					<td class="stay">
+    				<a id="doHmma01200-999Link" onclick="linkSubmit('doHmma01200-999');" style="cursor:pointer;">業者検索</a>
+    				<input type="submit" id="doHmma01200-999" value="業者検索" class="submenu_nonsel" style="display:none;" />	
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2 class="mb5">業者詳細</h2>
+
+	<div class="tableBackBottom pl15 pb10 pr15">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>登録日付</p>
+				</th>
+				<td>
+					<span id="regDate" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>業者名</p>
+				</th>
+				<td>
+					<span id="gySyaMei" te:omittag="true"></span>				
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>フリガナ</p>
+				</th>			
+				<td>
+					<span id="gyFurigana" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>住所</p>
+				</th>
+				<td>
+					〒<span id="gyPostNo" te:omittag="true"></span><br/><span id="gyAddress" te:omittag="true"></span>				
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>業種</p>
+				</th>
+				<td>
+					<span id="gyGyousyuName" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>電話番号</p>
+				</th>
+				<td>
+					<span id="gyTel" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>メールアドレス</p>
+				</th>
+				<td>
+					<span id="gyMailAddress" te:omittag="true"></span>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>ＨＰアドレス</p>
+				</th>
+				<td>
+					<span id="isGoGyHpUrlFlg"><a id="goGyHpUrl" href="dummy.html" onclick="window.open(this.href);return false;" ><span id="gyHpUrl" te:omittag="true"/></a></span>				
+				</td>
+			</tr>
+		</table>	
+	</div>
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<a onclick="linkSubmit('doHmma01200');" class="backSamePage">業者一覧に戻る</a>
+		<input type="submit" id="doHmma01200" value="業者一覧に戻る" class="btn" style="display:none;" />
+	</div>
+
+</form>
+</body></html>

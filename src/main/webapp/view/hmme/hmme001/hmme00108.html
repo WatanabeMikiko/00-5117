@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+
+<!-- パワナレ共通js -->
+<script language="javascript" src="../../../js/hm.js"></script>
+<script language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<title id="title"/>
+
+<!-- 2重サブミット防止制御 -->
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+<form id="hmme00108Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+<div id="cart">
+
+	<div class="header">
+
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<a id="gohmme00101" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a>
+		</span>
+
+	</div><!--/header-->
+
+	<ul class="cartflow">
+		<li>買い物カゴ</li>
+		<li class="arrow"></li>
+		<li class="current">お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li>注文完了</li>
+	</ul>
+	<br clear="all" /><br />
+
+	<h2>お客様情報編集</h2>
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<table class="FormTable">
+		<tr>
+			<th>メールアドレス<font color="red">※必須</font></th>
+			<td>
+	        <input id="kyaMailAddress" class="inputText" type="text"  title="メールアドレス" style="width:300px;" /><span class="needM">(※半角)</span>
+	        <div id="kyaMailAddressError" class="errorMes" style="dummy"><span id="kyaMailAddressMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>パスワード<font color="red">※必須</font></th>
+			<td>
+	        <input id="kyaPass" class="inputText" type="password"  title="パスワード" style="width:100px;" te:redisplay="true" /><span class="needM">(※半角)</span>
+	        <div id="kyaPassError" class="errorMes" style="dummy"><span id="kyaPassMessage"/></div><br />
+			</td>
+		</tr>
+		<tr>
+			<th>
+    			<span id="isPersonal" te:omittag="true">
+    				氏名
+    			</span>
+    			<span id="isNotPersonal" te:omittag="true">
+    				社名
+    			</span>
+    			<font color="red">※必須</font>
+    	</th>
+			<td>
+    			<span id="isPersonal-1" te:omittag="true">
+            姓：<input id="kyaNameSei" class="inputText" type="text"  title="姓" style="width:100px;" />
+            名：<input id="kyaNameMei" class="inputText" type="text"  title="名" style="width:100px;" /><span class="needM">(※全角)</span>
+            <input id="kyaName" type="text" style="display:none" disabled="true"/><span class="needM">(※全角)</span>
+          </span>
+    			<span id="isNotPersonal-1" te:omittag="true">
+            <input id="kyaNameSei" type="text" style="display:none" disabled="true"/>
+            <input id="kyaNameMei" type="text" style="display:none" disabled="true"/>
+            <input id="kyaName" class="inputText" type="text"  title="社名" style="width:200px;" /><span class="needM">(※全角)</span>
+    			</span>
+          <div id="kyaNameSeiError" class="errorMes" style="dummy"><span id="kyaNameSeiMessage"/></div>
+          <div id="kyaNameMeiError" class="errorMes" style="dummy"><span id="kyaNameMeiMessage"/></div>
+          <div id="kyaNameError" class="errorMes" style="dummy"><span id="kyaNameMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>フリガナ<font color="red">※必須</font></th>
+			<td>
+	        <input id="kyaFurigana" class="inputText" type="text"  title="フリガナ" style="width:200px;" /><span class="needM">(※全角カナ)</span>
+	        <div id="kyaFuriganaError" class="errorMes" style="dummy"><span id="kyaFuriganaMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>
+    			<span id="isPersonal-4" te:omittag="true">
+    				電話番号（※）
+    			</span>
+    			<span id="isNotPersonal-2" te:omittag="true">
+    				電話番号<font color="red">※必須</font>
+    			</span>
+			</th>
+			<td>
+	        <input id="kyaTel1" class="inputText" type="text"  title="電話番号" style="width:100px;" /><span class="needM">(※半角 例:<em>03-0000-0000</em>)</span>
+	        <div id="kyaTel1Error" class="errorMes" style="dummy"><span id="kyaTel1Message"/></div>
+			</td>
+		</tr>
+		<span id="isPersonal-2" te:omittag="true">
+		<tr>
+			<th>携帯番号（※）</th>
+			<td>
+	        <input id="kyaMTel1" class="inputText" type="text"  title="携帯番号" style="width:100px;" /><span class="needM">(※半角 例:<em>090-0000-0000</em>)</span>
+	        <div id="kyaMTel1Error" class="errorMes" style="dummy"><span id="kyaMTel1Message"/></div>
+			</td>
+		</tr>
+		</span>
+		<tr>
+			<th>郵便番号<font color="red">※必須</font></th>
+			<td>
+	        <input id="kyaPostNo1" class="inputText" type="text"  title="郵便番号" style="width:100px;" /><span class="needM">(※半角 例:<em>135-0000</em>)</span>
+          &nbsp;
+					<input type="button" value="住所に変換" class="SubmitBtn" onclick="linkSubmit('doSetAddressByZipCode');"/>
+    			<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+	        <div id="kyaPostNo1Error" class="errorMes" style="dummy"><span id="kyaPostNo1Message"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>都道府県<font color="red">※必須</font></th>
+			<td>
+	        <select id="kyaAddCd" size="1"  title="都道府県" />
+	        <div id="kyaAddCdError" class="errorMes" style="dummy"><span id="kyaAddCdMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>住所１<font color="red">※必須</font></th>
+			<td>
+	        <input id="kyaAddress1" class="inputText" type="text"  title="住所１" style="width:300px;" /><span class="needM">(※全角)</span>
+	        <div id="kyaAddress1Error" class="errorMes" style="dummy"><span id="kyaAddress1Message"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>住所２</th>
+			<td>
+	        <input id="kyaAddress2" class="inputText" type="text"  title="住所２" style="width:300px;" /><span class="needM">(※全角)</span>
+	        <div id="kyaAddress2Error" class="errorMes" style="dummy"><span id="kyaAddress2Message"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>住所３（ビル・マンション名）</th>
+			<td>
+	        <input id="kyaAddress3" class="inputText" type="text"  title="住所３（ビル・マンション名）" style="width:300px;" /><span class="needM">(※全角)</span>
+	        <div id="kyaAddress3Error" class="errorMes" style="dummy"><span id="kyaAddress3Message"/></div>
+			</td>
+		</tr>
+	</table>
+	<br/>
+
+<span id="isPersonal-3" te:omittag="true">
+	<p>※商品のお届けに問題が起きた場合にご連絡できるよう、電話番号、携帯番号のどちらかを入力してください。</p>
+	<br/>
+</span>
+
+	<center>
+	<table>
+	<tr>
+		<td>
+		<a href="javascript:void(0);" onclick="linkSubmit('doHmme00106');" class="SubmitBtn"><span>戻る</span></a>
+		<input type="submit" id="doHmme00106" style="display:none;"/>
+		</td>
+		<td>
+		<a href="javascript:void(0);" onclick="sendConfirmSubmit('doUpdate');" class="SubmitBtn"><span>送信</span></a>
+		<input type="submit" id="doUpdate" style="display:none;"/>
+		</td>
+	</tr>
+	</table>
+	</center>
+
+<br clear="all" />
+</div>
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+	<ul class="cartflow">
+		<li>買い物カゴ</li>
+		<li class="arrow"></li>
+		<li class="current">お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li>注文完了</li>
+		<div class="clear"></div>
+	</ul>
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<h3>お客様情報編集</h3>
+	<div class="listtable">
+	<div class="comment">
+		<p><span class="req">※マーク</span>は必ず入力してください。</p>
+		<p>※商品のお届けに問題が起きた場合にご連絡できるよう、電話番号、携帯番号のどちらかを入力してください。</p>
+	</div>
+	<table>
+		<tr>
+			<th>メールアドレス<span class="req">※</span></th>
+			<td>
+        <input id="kyaMailAddress" class="inputText" type="text" title="メールアドレス" style="width:400px;" />
+        <div id="kyaMailAddressError" class="errorMes" style="dummy"><span id="kyaMailAddressMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>パスワード<span class="req">※</span></th>
+			<td>
+        <input id="kyaPass" class="inputText" type="password"  title="パスワード" style="width:200px;" te:redisplay="true" />
+        <div id="kyaPassError" class="errorMes" style="dummy"><span id="kyaPassMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>
+    		<span id="isPersonal" te:omittag="true">
+    			氏名
+    		</span>
+    		<span id="isNotPersonal" te:omittag="true">
+    			社名
+    		</span>
+				<span class="req">※</span>
+			</th>
+			<td>
+    			<span id="isPersonal-1" te:omittag="true">
+            姓：<input id="kyaNameSei" class="inputText" type="text"  title="姓" style="width:150px;" />
+            名：<input id="kyaNameMei" class="inputText" type="text"  title="名" style="width:150px;" />
+            <input id="kyaName" type="text" style="display:none" disabled="true"/><span class="needM"></span>
+          </span>
+    			<span id="isNotPersonal-1" te:omittag="true">
+            <input id="kyaNameSei" type="text" style="display:none" disabled="true"/>
+            <input id="kyaNameMei" type="text" style="display:none" disabled="true"/>
+            <input id="kyaName" class="inputText" type="text"  title="社名" style="width:300px;" />
+    			</span>
+          <div id="kyaNameSeiError" class="errorMes" style="dummy"><span id="kyaNameSeiMessage"/></div>
+          <div id="kyaNameMeiError" class="errorMes" style="dummy"><span id="kyaNameMeiMessage"/></div>
+          <div id="kyaNameError" class="errorMes" style="dummy"><span id="kyaNameMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>フリガナ<span class="req">※</span></th>
+			<td>
+        <input id="kyaFurigana" class="inputText" type="text"  title="フリガナ" style="width:315px;" />
+        <div id="kyaFuriganaError" class="errorMes" style="dummy"><span id="kyaFuriganaMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>
+    			<span id="isPersonal-4" te:omittag="true">
+    				電話番号
+    			</span>
+    			<span id="isNotPersonal-2" te:omittag="true">
+    				電話番号<font color="red">※</font>
+    			</span>
+			</th>
+			<td>
+				<label>
+					<span class="iptexample">(半角入力 例:<em>03-0000-0000</em>)</span>
+        	<input id="kyaTel1" class="inputText" type="text" title="電話番号" style="width:200px;" />
+        	<div id="kyaTel1Error" class="errorMes" style="dummy"><span id="kyaTel1Message"/></div>
+        </label>
+			</td>
+		</tr>
+   	<span id="isPersonal-2" te:omittag="true">
+		<tr>
+			<th>携帯番号</th>
+			<td>
+				<label>
+					<span class="iptexample">(半角入力 例:<em>090-0000-0000</em>)</span>
+        	<input id="kyaMTel1" class="inputText" type="text"  title="携帯番号" style="width:200px;" />
+        	<div id="kyaMTel1Error" class="errorMes" style="dummy"><span id="kyaMTel1Message"/></div>
+        </label>
+			</td>
+		</tr>
+		</span>
+		<tr>
+			<th>住所</th>
+			<td>
+				<label>
+					<span class="iptexample">〒:&nbsp;(半角入力 例:<em>135-0000</em>)</span><span class="req">※</span>
+          <input id="kyaPostNo1" class="inputText" type="text"  title="郵便番号" style="width:100px;" />
+          <div id="kyaPostNo1Error" class="errorMes" style="dummy"><span id="kyaPostNo1Message"/></div>
+				</label>
+				<label>
+          &nbsp;
+				</label>
+				<label>
+					<span>&nbsp;</span>
+    			<input type="button" value="住所に変換" class="SubmitBtn" onclick="linkSubmit('doSetAddressByZipCode');"/>
+    			<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+				</label>
+				<label>
+          &nbsp;
+				</label>
+				<label>
+					<span>都道府県:</span><span class="req">※</span>
+          <select id="kyaAddCd" size="1"  title="都道府県" />
+          <div id="kyaAddCdError" class="errorMes" style="dummy"><span id="kyaAddCdMessage"/></div>
+				</label>
+				<div class="clear"></div>
+				<label>
+					<span>市町村区:&nbsp;(全角入力)</span><span class="req">※</span>
+          <input id="kyaAddress1" class="inputText" type="text"  title="市町村区" style="width:400px;" />
+          <div id="kyaAddress1Error" class="errorMes" style="dummy"><span id="kyaAddress1Message"/></div>
+				</label>
+				<div class="clear"></div>
+				<label>
+					<span>番地:&nbsp;(全角入力)</span>
+        	<input id="kyaAddress2" class="inputText" type="text"  title="番地" style="width:400px;" />
+        	<div id="kyaAddress2Error" class="errorMes" style="dummy"><span id="kyaAddress2Message"/></div>
+				</label>
+				<div class="clear"></div>
+				<label>
+					<span>マンション・ビル名:&nbsp;(全角入力)</span>
+          <input id="kyaAddress3" class="inputText" type="text"  title="マンション・ビル名" style="width:400px;" />
+          <div id="kyaAddress3Error" class="errorMes" style="dummy"><span id="kyaAddress3Message"/></div>
+				</label>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div class="buttongp">
+		<input type="button" value="戻る" class="back" onclick="linkSubmit('doHmme00106');"/>
+		<input type="submit" id="doHmme00106" style="display:none;"/>
+		<input type="button" value="　　送信　　" onclick="sendConfirmSubmit('doUpdate');"/>
+		<input type="submit" id="doUpdate" style="display:none;"/>
+	</div>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+	<ul class="cartflow">
+		<li>買い物カゴ</li>
+		<li class="arrow"></li>
+		<li class="current">お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li>注文完了</li>
+		<div class="clear"></div>
+	</ul>
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<h3>お客様情報編集</h3>
+	<div class="listtable">
+	<div class="comment">
+		<p><span class="req">※マーク</span>は必ず入力してください。</p>
+		<p>※商品のお届けに問題が起きた場合にご連絡できるよう、電話番号、携帯番号のどちらかを入力してください。</p>
+	</div>
+	<table>
+		<tr>
+			<th>メールアドレス<span class="req">※</span></th>
+			<td>
+        <input id="kyaMailAddress" class="inputText" type="text" title="メールアドレス" style="width:400px;" />
+        <div id="kyaMailAddressError" class="errorMes" style="dummy"><span id="kyaMailAddressMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>パスワード<span class="req">※</span></th>
+			<td>
+        <input id="kyaPass" class="inputText" type="password"  title="パスワード" style="width:200px;" te:redisplay="true" />
+        <div id="kyaPassError" class="errorMes" style="dummy"><span id="kyaPassMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>
+    		<span id="isPersonal" te:omittag="true">
+    			氏名
+    		</span>
+    		<span id="isNotPersonal" te:omittag="true">
+    			社名
+    		</span>
+				<span class="req">※</span>
+			</th>
+			<td>
+    			<span id="isPersonal-1" te:omittag="true">
+            姓：<input id="kyaNameSei" class="inputText" type="text"  title="姓" style="width:150px;" />
+            名：<input id="kyaNameMei" class="inputText" type="text"  title="名" style="width:150px;" />
+            <input id="kyaName" type="text" style="display:none" disabled="true"/><span class="needM"></span>
+          </span>
+    			<span id="isNotPersonal-1" te:omittag="true">
+            <input id="kyaNameSei" type="text" style="display:none" disabled="true"/>
+            <input id="kyaNameMei" type="text" style="display:none" disabled="true"/>
+            <input id="kyaName" class="inputText" type="text"  title="社名" style="width:300px;" />
+    			</span>
+          <div id="kyaNameSeiError" class="errorMes" style="dummy"><span id="kyaNameSeiMessage"/></div>
+          <div id="kyaNameMeiError" class="errorMes" style="dummy"><span id="kyaNameMeiMessage"/></div>
+          <div id="kyaNameError" class="errorMes" style="dummy"><span id="kyaNameMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>フリガナ<span class="req">※</span></th>
+			<td>
+        <input id="kyaFurigana" class="inputText" type="text"  title="フリガナ" style="width:315px;" />
+        <div id="kyaFuriganaError" class="errorMes" style="dummy"><span id="kyaFuriganaMessage"/></div>
+			</td>
+		</tr>
+		<tr>
+			<th>
+    			<span id="isPersonal-4" te:omittag="true">
+    				電話番号
+    			</span>
+    			<span id="isNotPersonal-2" te:omittag="true">
+    				電話番号<font color="red">※</font>
+    			</span>
+			</th>
+			<td>
+				<label>
+					<span class="iptexample">(半角入力 例:<em>03-0000-0000</em>)</span>
+        	<input id="kyaTel1" class="inputText" type="text" title="電話番号" style="width:200px;" />
+        	<div id="kyaTel1Error" class="errorMes" style="dummy"><span id="kyaTel1Message"/></div>
+        </label>
+			</td>
+		</tr>
+   	<span id="isPersonal-2" te:omittag="true">
+		<tr>
+			<th>携帯番号</th>
+			<td>
+				<label>
+					<span class="iptexample">(半角入力 例:<em>090-0000-0000</em>)</span>
+	        <input id="kyaMTel1" class="inputText" type="text"  title="携帯番号" style="width:200px;" />
+	        <div id="kyaMTel1Error" class="errorMes" style="dummy"><span id="kyaMTel1Message"/></div>
+	      </label>
+			</td>
+		</tr>
+		</span>
+		<tr>
+			<th>住所</th>
+			<td>
+				<label>
+					<span class="iptexample">〒:&nbsp;(半角入力 例:<em>135-0000</em>)</span><span class="req">※</span>
+          <input id="kyaPostNo1" class="inputText" type="text"  title="郵便番号" style="width:100px;" />
+          <div id="kyaPostNo1Error" class="errorMes" style="dummy"><span id="kyaPostNo1Message"/></div>
+				</label>
+				<label>
+          &nbsp;
+				</label>
+				<label>
+					<span>&nbsp;</span>
+    			<input type="button" value="住所に変換" class="SubmitBtn" onclick="linkSubmit('doSetAddressByZipCode');"/>
+    			<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+				</label>
+				<label>
+          &nbsp;
+				</label>
+				<label>
+					<span>都道府県:</span><span class="req">※</span>
+          <select id="kyaAddCd" size="1"  title="都道府県" />
+          <div id="kyaAddCdError" class="errorMes" style="dummy"><span id="kyaAddCdMessage"/></div>
+				</label>
+				<div class="clear"></div>
+				<label>
+					<span>市町村区:&nbsp;(全角入力)</span><span class="req">※</span>
+          <input id="kyaAddress1" class="inputText" type="text"  title="市町村区" style="width:400px;" />
+          <div id="kyaAddress1Error" class="errorMes" style="dummy"><span id="kyaAddress1Message"/></div>
+				</label>
+				<div class="clear"></div>
+				<label>
+					<span>番地:&nbsp;(全角入力)</span>
+        	<input id="kyaAddress2" class="inputText" type="text"  title="番地" style="width:400px;" />
+        	<div id="kyaAddress2Error" class="errorMes" style="dummy"><span id="kyaAddress2Message"/></div>
+				</label>
+				<div class="clear"></div>
+				<label>
+					<span>マンション・ビル名:&nbsp;(全角入力)</span>
+          <input id="kyaAddress3" class="inputText" type="text"  title="マンション・ビル名" style="width:400px;" />
+          <div id="kyaAddress3Error" class="errorMes" style="dummy"><span id="kyaAddress3Message"/></div>
+				</label>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div class="buttongp">
+		<input type="button" value="戻る" class="back" onclick="linkSubmit('doHmme00106');"/>
+		<input type="submit" id="doHmme00106" style="display:none;"/>
+		<input type="button" value="　　送信　　" onclick="sendConfirmSubmit('doUpdate');"/>
+		<input type="submit" id="doUpdate" style="display:none;"/>
+	</div>
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kyaMailAddressOld" />
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="buyGoodsDtoItemsSave" />
+<input type="hidden" id="subtotal-30" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

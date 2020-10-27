@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規契約時送信メール詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+</head>
+<body>
+<form id="hmmn00111Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15" style="font-size:11px">
+		<table>
+			<tr>
+				<td class="stay">
+					<a onclick="linkSubmit('doFinishHmma00111')">新規契約時送信メール</a>
+					<input type="submit" id="doFinishHmma00111" style="display:none;"/>
+				</td>
+				<td class="off">
+					<a onclick="linkSubmit('doFinishHmma00113')">追加契約時送信メール</a>
+					<input type="submit" id="doFinishHmma00113" style="display:none;"/>
+				</td>
+				<td class="off">
+					<a onclick="linkSubmit('doFinishHmma00115')">解約契約時送信メール</a>
+					<input type="submit" id="doFinishHmma00115" style="display:none;"/>
+				</td>
+				<td class="off">
+					<a onclick="linkSubmit('doFinishHmma00117')">Groony担当者への通知メール</a>
+					<input type="submit" id="doFinishHmma00117" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+</div><!-- subMenu -->
+
+<table>
+	<tr>
+		<td class="theader">
+			送信されるタイミング
+		</td>
+		<td class="tsel">
+			１．『システム利用者詳細』画面の[利用開始メールを送信]ボタン押下時に送信されます。<br/>
+			　　{date}には"本日"が挿入されます。<br/><br/>
+			２．利用開始日が未来日の新規契約情報に対して、作業者確認・経理確認が行われたタイミングで送信されます。<br/>
+			　　{date}には利用開始日が挿入されます。
+		</td>
+	</tr>
+</table>
+
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">タイトル（Subject）</td>
+		<td width="85%" class="tsel">
+			<span id="subject" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">本文</td>
+		<td width="85%" class="tsel">
+			<div><span id="header" te:omittag="true" te:escape="false"/></div>
+				<pre><span id="body"/></pre>
+			<div><span id="footer" te:omittag="true" te:escape="false"/></div>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td><input type="submit" class="btn" id="doHmmn00112" value="editbtnLabel"/></td>
+</tr>
+</table>
+</form>
+</body></html>

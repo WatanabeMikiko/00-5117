@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 端末設定</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09060.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+</head>
+<body>
+<form id="hmma09060Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="officeItemsSave"/>
+<!-- 戻る対応所属 -->
+<input type="hidden" id="attachName-1"/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="selectOffice"/>
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isLimitTermCount" te:omittag="true">
+	<div class="warning tableBack">
+		既に登録上限数のPOS端末が登録されています。新たにPOS端末を追加登録する場合は、利用POS端末数を追加購入して下さい。
+	</div>
+</span>
+
+<span id="isTenpo">
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10 clearfix">
+		<p>
+			各店舗の端末の設定ができます。
+		</p>
+	</div>
+
+	<h3><img src="../../../img/hmma/icon/pc.gif" />現在登録台数</h3>
+
+	<span id="isofficeFlg">
+		<div class="tableBackBottom pl15 pr15 pb10 pt10">
+			<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>会社登録台数 / 登録可能端末台数</p>
+					</th>
+					<td>
+						<p><span id="ptAllCnt" te:omittag="true"/>台 /　<span id="cPosTermCnt" te:omittag="true"/>台</p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>店舗グループ登録端末数</p>
+					</th>
+					<td>
+						<p><span id="ptTgAllCnt" />台</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<h3 class="mb0">
+			<div class="fleft"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />店舗一覧</div>
+		</h3>
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom pl15 pb5 pt5 pr15" colspan="2">
+					<table width="100%"><tr>
+						<td class="vTop" width="102">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+	    					<span id="isdspPrevFlg-11">
+                	<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage090('09060','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a>
+                </span>
+                <span id="isdspNextFlg-11">&nbsp;
+                	<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage090('09060','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+                		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                	</a>&nbsp;
+    						</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack" colspan="2">
+				<div>
+				<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td width="8%" class="nowrap">
+								<p>店舗コード</p>
+							</td>
+							<td class="nowrap">
+								<p>店舗名</p>
+							</td>
+							<td class="nowrap">
+								<p>端末台数</p>
+							</td>
+							<td width="8%" class="end nowrap">
+								<p>設定</p>
+							</td>
+						</tr>
+
+						<tbody>
+							<span id="officeItems" te:omittag="true">
+								<tr id="officerow" class="dummy">
+									<td class="nowrap">
+										<p><span id="officeCd-999" te:omittag="true"/></p>
+									</td>
+									
+									<td class="nowrap">
+										<input type="hidden" id="officeIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+										<input type="hidden" id="officeCd"/>
+										<p><span id="ofNameDisp" te:omittag="true"/></p>
+									</td>
+
+									<td class="nowrap">
+										<p><span id="ptCnt" te:omittag="true"/>台</p>
+									</td>
+
+									<td width="60">
+										<a id="doConfigurationrow" class="btn btn_6c mr10" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />設定する</a>
+										<input type="submit" class="btn" id="doHmma09061" value="設定する" style="display:none;"/>
+									</td>
+								</tr>
+							</span>
+						</tbody>
+					</table>
+				</div>
+				</td>
+			</tr>
+		</table>
+
+		<div class="tableBack pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="260">&nbsp;</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev">
+			      	<a id="prevPageLinksBottom" onclick="movePage090('09060','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+			      </span>
+
+		        <span id="pageItems-21">
+		        	<span id="isNotnowPageFlg">
+		        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		        			<span id="page" te:omittag="true"/>
+		        		</a>
+		        	</span>
+		        	<span id="isnowPageFlg" class="stay">
+		        		<span id="page" te:omittag="true"/>
+		        	</span>
+		        </span>
+						<span id="isdspNextFlg-21" class="next">
+	        		<a id="nextPageLinksBottom" onclick="movePage090('09060','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+	        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+						</span>
+					</td>
+
+					<td class="pagerBottom2" width="260" align="right">
+						表示件数:
+						<div id="pageLimit09060Items"><input type="hidden" id="pageLimit09060Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</span>
+	<span id="isNotofficeFlg"><h3>&nbsp;&nbsp;&nbsp;&nbsp;所属を設定してください。</h3><br/></span>
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageLimit09060ItemsSave" />
+<input type="hidden" id="page09060"/>
+<input type="hidden" id="clkPrevFlg09060"/>
+<input type="hidden" id="clkNextFlg09060"/>
+<input type="hidden" id="clkLastFlg09060"/>
+<input type="hidden" id="lastPageNum09060"/>
+<input type="hidden" id="ptAllCnt-1"/>
+<input type="hidden" id="cPosTermCnt-1"/>
+
+</form>
+</body>
+</html>

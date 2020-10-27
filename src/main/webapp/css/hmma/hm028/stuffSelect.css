@@ -1,0 +1,77 @@
+.stuffDropContainer															{ overflow-y:scroll; height:440px;}
+.tdSliderContainer															{ background:url(../../../img/hmma028/stuff/bg_selectedstuff.png); width:440px; overflow:hidden; vertical-align:top; }
+.sliderContainer																{ position:relative; height:111px; overflow:hidden; }
+.sliderInTD																	{ height:111px; position:absolute; padding-top: 47px; top:0; left:0; background:url(../../../img/hmma028/stuff/bg_selectedstuff_time.png) repeat-x 0 46px; }
+.sliderInTD .ui-widget-header {
+	height:38px;
+	background:#7cb1e3;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+	border: 1px solid #4778b1;
+	-moz-box-shadow:inset 0px 1px 1px rgba(169,208,245,0.8);
+	-webkit-box-shadow:inset 0px 1px 1px rgba(169,208,245,0.8);
+	box-shadow:inset 0px 1px 1px rgba(169,208,245,0.8);
+}
+.sliderInTD .ui-slider-handle													{ top: -22px; }
+.ui-slider li span.ui-slider-label-show, .ui-slider dd span.ui-slider-label-show		{ display:none; }
+.sliderInTD .ui-slider-handle .tooltipbottom									{ top: 18px; left:14px; }
+.ui-slider .ui-state-active .ui-slider-tooltip, .ui-slider .ui-state-focus .ui-slider-tooltip, .ui-slider .ui-state-hover .ui-slider-tooltip {
+	display: block;
+	position: absolute;
+	bottom: 26px;
+	text-align: center;
+	padding: 0px;
+	font-size: .9em;
+	width: 8em;
+	margin-left: -37px;
+}
+
+.tdStuffInfo 								{ height:97px; padding:5px; background-color:#ffffff; vertical-align:top; }
+.tdStuffCloseField						{ background-color:#ffffff; vertical-align:top; }
+.tdStuffCloseField a						{ display:block; cursor:pointer; width:42px; height:111px; background:url(../../../img/hmma/buttons/btn_sort_delete_off.png) no-repeat center center; text-indent:-9999px; }
+.tdStuffCloseField a:hover				{ background-image:url(../../../img/hmma/buttons/btn_sort_delete_on.png) no-repeat; }
+
+.stuffRow td								{ border-bottom:1px solid #9e9e9d; }
+.tdStuffInfo p.stuffClass					{ margin-bottom:0; font-size:10px; text-indent:15px; line-height:20px; }
+.tdStuffInfo p.stuffClass.icoMan			{ background:url(../../../img/hmma/icon/bis_man.png) no-repeat 0 -1px; }
+.tdStuffInfo p.stuffClass.icoWoman		{ background:url(../../../img/hmma/icon/bis_women.png) no-repeat 0 -1px; }
+.tdStuffInfo p.stuffClass.icoOther			{ background:url(../../../img/hmma/icon/bis_other.png) no-repeat 0 -1px; }
+.tdStuffInfo h3							{ font-size:16px; font-weight:lighter; margin-top:-2px; margin-bottom:4px; line-height:20px; height:auto; text-indent:0; background:transparent; }
+.tdStuffInfo .time						{ margin-bottom:4px; }
+.tdStuffInfo .time img					{ vertical-align:middle; }
+
+
+
+/* Stuff Selecter */
+.reserveSelectItem > tbody > tr > td						{ padding-top:7px;}
+.reserveSelectItem > tbody > tr > td >div					{ padding:0px 0 0 36px;  }
+.reserveSelectItem > tbody > tr > td >div	 p.stuffClass		{ margin-bottom:0; font-size:10px; line-height:18px; }
+.reserveSelectItem > tbody > tr > td >div	 h3				{ font-weight:lighter; font-size:16px; margin-top:-2px; margin-bottom:4px; line-height:20px; height:auto; text-indent:0; background:transparent; }
+.stuffSelectList											{ vertical-align:top; background-color:#f6f6f3; border-right:1px solid #babbb3; }
+.stuffSelectList > table > tbody > tr:last-child > td		{ border-bottom:1px solid #dfe0d8; }
+.reserveSelectItem td:hover 								{ background: #499AE4 url(../../../img/hmma028/bg_plus.png) no-repeat right center !important; }
+.reserveSelectItem td:hover h3 							{ color:#ffffff; }
+.icoMan01								{ background: url(../../../img/hmma028/stuff/ico_btn_man01.png) no-repeat left center; }
+.icoMan02								{ background: url(../../../img/hmma028/stuff/ico_btn_man02.png) no-repeat left center; }
+.icoMan03								{ background: url(../../../img/hmma028/stuff/ico_btn_man03.png) no-repeat left center; }
+.icoMan04								{ background: url(../../../img/hmma028/stuff/ico_btn_man04.png) no-repeat left center; }
+.icoMan05								{ background: url(../../../img/hmma028/stuff/ico_btn_man05.png) no-repeat left center; }
+.icoWoman01							{ background: url(../../../img/hmma028/stuff/ico_btn_woman01.png) no-repeat left center; }
+.icoWoman02							{ background: url(../../../img/hmma028/stuff/ico_btn_woman02.png) no-repeat left center; }
+.icoWoman03							{ background: url(../../../img/hmma028/stuff/ico_btn_woman03.png) no-repeat left center; }
+.icoWoman04							{ background: url(../../../img/hmma028/stuff/ico_btn_woman04.png) no-repeat left center; }
+.icoWoman05							{ background: url(../../../img/hmma028/stuff/ico_btn_woman05.png) no-repeat left center; }
+.icoOther01								{ background: url(../../../img/hmma028/stuff/ico_btn_nosex01.png) no-repeat left center; }
+.icoOther02								{ background: url(../../../img/hmma028/stuff/ico_btn_nosex02.png) no-repeat left center; }
+.icoOther03								{ background: url(../../../img/hmma028/stuff/ico_btn_nosex03.png) no-repeat left center; }
+.icoOther04								{ background: url(../../../img/hmma028/stuff/ico_btn_nosex04.png) no-repeat left center; }
+.icoOther05								{ background: url(../../../img/hmma028/stuff/ico_btn_nosex05.png) no-repeat left center; }
+
+
+
+
+
+
+
+

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS"/>
+<meta name = "viewport" content = "width = device-width, initial-scale = 1, user-scalable = no"/>
+<title id="hmmk00801title">会員登録ページ</title>
+</head>
+<body bgcolor="#ffffff" link="#2b4794" vlink="#5770b5" alink="#ffffff" style="font-family:monospace; width=100%">
+<form id="hmmk00801Form">
+
+<input type = "hidden" id="companyCd-30"/>
+<input type = "hidden" id="officeCd-30"/>
+<input type = "hidden" id="kyaKaiinNo-30"/>
+<input type = "hidden" id="kokyakuListSave"/>
+<input type = "hidden" id="kaiinSyamei-30"/>
+<input type = "hidden" id="kaiinSyaLogoImagePath-30"/>
+
+<span id="isnotcheckTakeOverFlg" te:omittag="true">
+
+	<div align="center">
+		<span id="isKaiinSyaLogoImageDisp" te:omittag="true">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+			<img id="kaiinSyaLogoImage" src="dummy" alt="" /><br />
+		</span>
+		<font size="1" color="#404040">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="16" /><br />
+			<span id="kaiinSyamei" te:omittag="true"/><br />
+			会員登録<br />
+		</font>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="16" /><br />
+	</div>
+
+
+	<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+		<font size="-1" color="#ffffff">
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" />会員情報入力<br />
+		</font>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+	</td></tr></table>
+
+
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="4" /><br />
+	<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+	<td width="8">
+	</td>
+	<td>
+		<font color="#404040" size="1">
+		入力されている項目にお間違いがなければ、ﾊﾟｽﾜｰﾄﾞを設定し次へを押してください。
+		<hr size="1" width="100%" align="center" color="#eaeaea" />
+
+		<font color="#d2dfed">■</font>会員番号：<span id="kyaPublicKaiinNo" te:omittag="true"/><br />
+		<font color="#d2dfed">■</font>姓：<br />
+		<input type="text" id="kyaNameSei" name="hmmk00801Form:kyaNameSei" maxlength="30" title="姓"/><br />
+		<font color="#ff0000" size="1"><span id="kyaNameSeiMessage"/></font>
+		<br />
+		<font color="#d2dfed">■</font>名：<br />
+		<input type="text" id="kyaNameMei" maxlength="30" title="名"/><br />
+		<font color="#ff0000" size="1"><span id="kyaNameMeiMessage"/></font>
+		<br />
+		<font color="#d2dfed">■</font>ﾌﾘｶﾞﾅ(ﾌﾙﾈｰﾑ)：<br />
+		<input type="text" id="kyaFurigana" maxlength="30" name="hmmk00801Form:kyaFurigana" title="フリガナ"/><br />
+		<font color="#ff0000" size="1"><span id="kyaFuriganaMessage"/></font>
+		<br />
+		<font color="#d2dfed">■</font>ﾊﾟｽﾜｰﾄﾞ設定：<br />
+		<input type="text" id="kyaPass" maxlength="30" name="hmmk00801Form:kyaPass" title="パスワード" istyle="4" mode="numeric"/><br />
+		<font color="#ff0000" size="1"><span id="kyaPassMessage"/></font>
+		<br />
+		</font>
+	</td>
+	<td width="8">
+	</td>
+	</tr></table>
+
+	<center>
+		<input type="submit" id="doNext" name="hmmk00801Form:doNext" value="次へ" />
+	</center>
+
+</span>
+
+<span id="ischeckTakeOverFlg" te:omittag="true">
+	<font color="#ff0000" size="1"><span id="messages"/></font>
+</span>
+
+</form>
+</body>
+</html>

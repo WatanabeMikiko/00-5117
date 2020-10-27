@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>掲示板 - スレッド作成</title>
+</head>
+<body>
+<form id="hmmb05601Form">
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="bbsCategoryCd"/>
+
+<h3>掲示板 - スレッド作成</h3><br/>
+
+<span id="haUserName"></span>
+<input type="hidden" id="haUserId"/><br/><br/>
+<span id="categoryName"></span>
+タイトル<br/><input type="text" id="bbsThreadNameInput" title="タイトル"/><br/>
+<span id="bbsThreadNameInputMessage"></span><br/>
+本文<br/><textarea id="bbsWriteText"></textarea><br/>
+<span id="bbsWriteTextMessage"></span><br/>
+<!--画像<a href="dummy" id="attachFileHtmlImg">メールで投稿</a><br/>-->
+<input type="submit" id="doExecute" value="スレッド登録"/><br/><br/>
+
+
+<span id="isBbsWriteDispFlg">新着投稿</span><br/>
+<div id="bbsNewWriteItems">
+	<input type="hidden" id="bbsNewWriteIndex"/>
+	<a id="goHmmb05602Thread" href="dummy"><span id="bbsThreadName"></span>(<span id="bbsNewWriteNumber"></span>)</a><br/>
+</div>
+<br/>
+<span id="isBbsFavoriteDiapFlg">お気に入り</span><br/>
+<div id="bbsFavoriteThreadItems">
+	<input type="hidden" id="bbsFavoriteThreadIndex"/>
+	<a id="goHmmb05602Favorite" href="dummy"><span id="bbsFavoriteThreadName"></span>(<span id="bbsThreadNumber"></span>)</a><br/>
+</div>
+
+<br/>
+<a href="dummy" id="goHmmb05600">掲示板Topに戻る</a>
+<br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

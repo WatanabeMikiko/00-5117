@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メール内容の表示</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- 016 js css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/jm_lefticon.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma016.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma01608.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/*margin-bottom:0px;*/
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma01608Form">
+<!--<form id="hmma01608Form" onSubmit="return doubleSubmitChk()">-->
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenuCenterJM">
+	<div class="allMpaClass" style="display:none;">
+		<div id="remakeMpaUi">
+			<table class="ml10">
+				<tr>
+					<td>
+						<div id="mainMpa"></div>
+					</td>
+					<td>
+						<ul class="mailTabDropdown" style="z-index:100000;">
+							<li>
+							<div id="etcMpaList" class="jmAllButton">
+								<div class="textBox">
+									<p id="allMpaTitle">すべてのメールアプリ</p>
+								</div>
+							</div>
+							<ul class="allMailBox"></ul>
+							</li>
+						</ul>
+						<div id="allMailBoxIe6" style="display:none;"><select id="allMailBoxIe6Select" class="allMailBoxIe6SelectClass" onchange="selectOtherMpa();" ></select></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<input type="submit" id="doSelMpa" style="display:none;"/>
+<input type="hidden" id="selListMpaNoIndex"/>
+<div id="subMenu" style="display:none;">
+<div id="selListMpaNoItems">
+	<div>
+		<span id="mpaName" class="mpaNameClass"/>
+		<span id="mpaMailAddress" class="mpaMailAddressClass"/>
+		<span id="mpaNo" class="mpaNoClass"/>
+		<span id="mpaDispOrder" class="mpaDispOrderClass"/>
+	</div>
+</div>
+</div>
+
+
+<div id="mainContents">
+	<table width="100%"><tr>
+	<!-- Left Column -->
+	<td id="leftJointMail">
+		<div class="leftTitleTop">メールフォルダ</div>
+		<div>
+			<ol class="leftMenuJM">
+				<div id="mpfRowItems">
+					<div id="mpfColItems">
+						<input type="submit" id="doSelMpf" style="display:none;"/>
+						<li id="mpfIcon" class="mbox">
+							<a id="mpfLinks" class="mr10" onclick="dummy">
+								<span id="mpfName" class="dummy"/><div id="noReadCntDisp" style="dummy"><nobr><span class="f10 ml2" style="font-size:10px;">(<span style="font-size:10px;" id="notReadedCnt"/>)</span></nobr></div>
+							</a>
+						</li>
+					</div>
+				</div>
+			</ol>
+		</div>
+		<img src="../../../img/hmma/other/space.gif" width="168" />
+		<input type="submit" id="doHmma01625" style="display:none;"/>
+	</td>
+	<!-- Right Column -->
+	<td valign="top" class="mailRight">
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+
+		<div class="tableBackBottom pl10 pt5 pb5">
+			<table>
+				<tr>
+					<td>
+						<input type="submit" id="doReMail" style="display:none;"/>
+						<a class="btn_6c mr2 btn fleft bold" id="doReMailLink-1" onclick="linkSubmitReMail('doReMail');"><img src="../../../img/hmma/icon/replay.gif" />返信する</a>
+
+						<span id="issmdFlg-1" te:omittag="true">
+							<input type="submit" id="doReSend" style="display:none;"/>
+							<a class="btn_7c mr10 btn fleft" id="doReSendLink-1" onclick="linkSubmitReSend('doReSend');"><img src="../../../img/hmma/icon/replay.gif" />再送信する</a>
+						</span>
+
+						<input type="submit" id="doFwMail" style="display:none;"/>
+						<a class="btn_5c mr2 btn fleft" id="doReMailLink-1" onclick="linkSubmitFwMail('doFwMail');"><img src="../../../img/hmma/icon/foward.gif" />転送する</a>
+
+						<!--<div id="doHmma01603Disp" style="display:'';">
+							<a class="btn_9c mr2 btn fleft" id="doHmma01603Link" href="./hmma01603.html?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/address_add.gif" />顧客管理に追加</a>
+						</div>
+						<input type="submit" id="doHistory" style="display:none;"/>
+						<a class="btn_5c mr10 btn fleft" id="doHistory" onclick="linkSubmit('doHistory');"><img src="../../../img/hmma/icon/history.gif" />履歴確認</a>-->
+						<input type="submit" id="doDelete" style="display:none;"/>
+						<a class="btn_5c mr10 btn fleft ie6hackFloat" id="doDeleteLink" onclick="linkSubmitDeleteMail('doDelete');"><img src="../../../img/hmma/icon/recycle.png" />削除する</a>
+						<a class="btn_6c btn mr2 fright" onclick="linkSubmit('doUpdateStat')"><img src="../../../img/hmma/icon/accept.png" />処理済み</a>
+						<input type="submit" id="doUpdateStat" onclick="return updateConfirm();" style="display:none;" />
+					</td>
+					<span id="isAppendDispFlg" te:omittag="true">
+					<td>
+						<a id="attachProcAllLinks" onclick="linkSubmit('doAttachProcAll');" class="btn_9c btn mr10"><img src="../../../img/hmma/icon/save.gif" /><span>一括ダウンロード</span></a>
+            <input type="submit" id="doAttachProcAll" style="display:none;"/>
+
+					</td>
+					</span>
+				</tr>
+
+				<tr>
+					<td colspan="2">
+						<div id="attachFileNameItems">
+							<div class="mt4 pt5 pb5 pr5 pl10 fleft bgGray ">
+								<a id="attachProcLinks" onclick="dummy" class="mr3"><img src="../../../img/hmma/icon/clipfile.gif" class="mr2;" /><span id="attachFileName" te:omittag="true"/></a>
+								<!--<a id="doDelAttachLinks" onclick="dummy"><img src="../../../img/hmma/buttons/btn_delete.png"/></a>
+								<input type="submit" id="doDelAttach" value="削除する" style="display:none;"/>-->
+							</div>
+							<input type="hidden" id="attachFileNameIndex-x"/>
+							<input type="submit" id="doAttachProc" style="display:none;"/>
+						</div>
+					</td>
+				</tr>
+
+			</table>
+		</div>
+
+		<table width="100%">
+		<tr>
+			<td class="tableBack">
+				<table width="100%">
+					<tr>
+						<td>
+							<table style="margin:7px 0 10px 0;"><!-- ヘッダ情報 -->
+								<tr>
+									<td align="left" class="pl15 vBottom">
+										<span class="bold" style="line-height16px;">　件名:</span>
+										<span class="f16 bold"><span id="subjectDisp-1" te:omittag="true" te:escape="false"/></span>
+									</td>
+								</tr>
+								<tr>
+									<td height="22" class="pl15 vBottom">
+										<span class="bold">差出人:</span>
+										<a id="fromInfoLink" class="mr3" onclick="dummy"><span id="fromNameDisp-1" te:omittag="true"/>【<span id="fromAddressDisp-1" te:omittag="true"/>】</a>
+
+										<span id="issmdFlg-2" te:omittag="true">
+											<span id="isDispTargetAddress" te:omittag="true">
+												<select id="histDispAddress" style="margin:0 0 2px 0;" onchange="changeHistDispAddress();"><option value="0"></option></select>
+											</span>
+										</span>
+										
+										<span id="isRealizeKokyakuFlg">
+											<img src="../../../img/hmma/icon/address_add_disabled.png" class="vmiddle" alt="既に顧客管理に登録されています" title="既に顧客管理に登録されています" />
+										</span>
+										<span id="isnotRealizeKokyakuFlg">
+											<a id="doHmma01603Link" href="./hmma01603.html?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/address_add.gif" class="vmiddle" alt="顧客管理に追加" title="顧客管理に追加" />顧客管理に追加</a>
+										</span>
+
+										<span id="isDispToInfo-1" te:omittag="true">
+											<span class="ml10 bold">To:</span>
+										</span>
+										<span id="isDispToInfo-2" te:omittag="true">
+											<span id="toInfoDisp" te:omittag="true"/>
+										</span>
+
+
+										<span id="isDispCcInfo-1" te:omittag="true">
+											<span class="ml10 bold">CC:</span>
+										</span>
+										<span id="isDispCcInfo-2" te:omittag="true">
+											<span id="ccInfoDisp" te:omittag="true"/>
+										</span>
+
+
+										<span id="isDispBccInfo-1" te:omittag="true">
+											<span class="ml10 bold">BCC:</span>
+										</span>
+										<span id="isDispBccInfo-2" te:omittag="true">
+											<span id="bccInfoDisp" te:omittag="true"/>
+										</span>
+
+										<span class="ml10 bold"><br/>日時:</span>
+										<span id="mdDateDisp-1" te:omittag="true"/>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBodyNoScroll"><!-- 本文 -->
+				<input type="submit" id="doMailtoClick" style="display:none;"/>
+				<div>
+					<div id="confirmOpenTr" style="display:none;">
+					<span id="isDisConfirmOpenInfo">
+						<div class="attention">送信者は開封確認を要求しています。
+						&nbsp;&nbsp;<a id="doSendConfirmOpenLink" onclick="linkSubmitFwMail('doSendConfirmOpen');" style="cursor:pointer;">確認メッセージを送信する</a>
+						&nbsp;&nbsp;<a id="doNotSendConfirmOpenLink" onclick="linkSubmitFwMail('doNotSendConfirmOpen');">確認メッセージを送信しない</a>
+						</div>
+					</span>
+					</div>
+					<input type="submit" id="doSendConfirmOpen" style="display:none;"/>
+					<input type="submit" id="doNotSendConfirmOpen" style="display:none;"/>
+				</div>
+				<span id="isTextMail" te:omittag="true">
+					<div class="jmMailBody pr15">
+						<pre class="f16"><span id="bodyDisp" te:omittag="true" te:escape="false"/></pre>
+					</div>
+					<input id="bodyDispKbn" type="text" value="1" style="display:none" />
+				</span>
+				<span id="isHtmlMail" te:omittag="true">
+					<iframe id="bodyFrame" src="dummy" frameborder="0" width="100%" height="600"/><br/><br/>
+					<input id="bodyDispKbn" type="text" value="2" style="display:none" />
+				</span>
+				<div class="bodyBottomBox">
+					<div class="pt8 pb8 pl15 pr15">
+					<span id="isBodyFileDownload" te:omittag="true">
+						<a id="bodyFileLinks" onclick="dummy" style="cursor:pointer;" class="mr10"><img src="../../../img/hmma/icon/save.gif" class="mr2" alt="" />本文格納ファイル(.txt)をダウンロードする</a>
+						<input type="submit" id="doDownloadBodyTextFile" style="display:none;"/>
+					</span>
+					<span id="isheaderInfoFlg" te:escape="false" te:omittag="true">
+						<a id="headerFile" href="dummy.html" target="_blank"><img src="../../../img/hmma/icon/note.gif" class="mr2" alt="" />このメールのヘッダ情報を確認する</a>
+					</span>
+					</div>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+				<table width="100%" style="margin:7px 0 0px 0;">
+				<tr>
+					<td class="vmiddle">
+						<div class="fleft mr7 pl15">
+							<table>
+								<tr>
+									<span id="isnotsmdFlg-1" te:omittag="true">
+									<td class="vmiddle">
+										緊急
+									</td>
+									<td class="vmiddle">
+										<input type="checkbox" id="emgFlgInput" onkeypress="enterCancel(event||window.event);"/>
+									</td>
+									</span>
+								</tr>
+							</table>
+						</div>
+
+						<div class="fleft mr7">
+						状況:<select id="mpsNoInput">
+							<option value="0"></option>
+						</select>
+						</div>
+
+						<div class="fleft mr7">
+						担当:<select id="haUserIdInput">
+							<option value="0"></option>
+						</select>
+						</div>
+
+						<div class="fleft mr7">
+						<span id="isnotsmdFlg-2" te:omittag="true">
+						開封状況:<select id="readedStsInput" style="width:50px;">
+							<option value="0"></option>
+						</select>
+						</span>
+						</div>
+
+						<div class="fleft">
+						フォルダ:<select id="mpfNoInput">
+							<option value="0"></option>
+						</select>
+						</div>
+
+					</td>
+				</tr>
+				</table>
+
+				<table width="100%" class="tableBackBottom">
+				<tr>
+					<td width="31">
+						<img src="../../../img/hmma/icon/comment.gif" alt="" class="pl15 mr3" style="_margin-left:10px;" />
+					</td>
+					<td>
+						<textarea id="commentInput" class="inputText" rows="2" style="width:99%; height:54px; font-size:12px; line-height:1.3;"/>
+						<span id="commentInputMessage" class="valimes"></span>
+					</td>
+					<td width="134" style="padding-top:7px;">
+						<input type="submit" id="doUpdate" value=" " onclick="return updateConfirm();" class="updateButtonJM2 mr15 ml2" />
+					</td>
+				</tr>
+				</table>
+
+				<div class="tableBack pl15 pr15 pt10 pb10">
+					<table width="100%">
+						<tr>
+							<td>
+								このメールの閲覧用URL:<input type="text" class="inputText" onclick="this.select(0,this.value.length)" style="width:300px;" id="directAccessUrl" readonly="true"/>
+							</td>
+							<td align="right">
+								<p style="line-height:13px;">
+								<span>最終更新者:</span><span id="dispUpdUser" te:omittag="true"/>
+								<span class="verdana"> (<span id="dispUpdDate" te:omittag="true"/>)</span>
+								</p>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+				<div class="tableBackTop pl15 pr15 pt10 pb10">
+					<table width="100%">
+						<tr>
+							<td>
+								<input type="submit" id="doPrevPage" style="display:none;"/>
+								<a id="doPrevPageLink-2" onclick="linkSubmit('doPrevPage');" class="backSamePage">メール一覧へ戻る</a>
+							</td>
+							<td align="right">
+								<input type="submit" id="doPrevMailTop" style="display:none;" disabled="dummy"/>
+								<a id="doPrevMailBottomLink" onclick="linkSubmit('doPrevMailTop');" class="dummy"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" align="absmiddle" />前のメール</a> <span style="color:#898985;">|</span>
+								<input type="submit" id="doNextMailTop" style="display:none;" disabled="dummy"/>
+								<a id="doNextMailBottomLink" onclick="linkSubmit('doNextMailTop');" class="dummy">次のメール<img src="../../../img/hmma/buttons/btn_right03_off.gif"  style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" align="absmiddle" /></a>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+
+			</td>
+		</tr>
+		</table>
+	</td>
+	</tr></table>
+</div>
+
+<!-- save data 01608 -->
+<input type="hidden" id="fromAddressDisp-2"/>
+<input type="hidden" id="fromNameDisp-2"/>
+<input type="hidden" id="subjectDisp-2"/>
+<input type="hidden" id="mdDateDisp-2"/>
+<input type="hidden" id="smdTxtFormat"/>
+<input type="hidden" id="mailToAddress"/>
+<!--<input type="hidden" id="body"/>-->
+<input type="hidden" id="bodyText"/>
+<input type="hidden" id="bodyHtml"/>
+<input type="hidden" id="smdNo"/>
+<input type="hidden" id="selSmdHistIndex"/>
+<input type="hidden" id="smdHistAllItemsSave"/>
+<input type="hidden" id="smdHistAllCnt"/>
+<input type="hidden" id="attachFileNameItemsSave"/>
+<input type="hidden" id="dispHtmlMail"/>
+<input type="hidden" id="errorMsgNo"/>
+<input type="hidden" id="viewUrlStr"/>
+<!-- save data 01604 -->
+<input type="hidden" id="selSmdHistIndex"/>
+<input type="hidden" id="pageNum01604"/>
+<input type="hidden" id="sortType01604"/>
+<input type="hidden" id="pageLimit01604"/>
+<!-- save data 01602 -->
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="smdFlg"/>
+<input type="hidden" id="mailDataUpdDate"/>
+<input type="hidden" id="mailAddressDisp"/>
+<input type="hidden" id="mdNo"/>
+<input type="hidden" id="selMailDataIndex"/>
+<input type="hidden" id="mailDataAllCnt"/>
+<!-- save data 01600 -->
+<input type="hidden" id="prevNoSideMenuFlg"/>
+<input type="hidden" id="mpsNo"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="mpfRowItemsSave"/>
+<input type="hidden" id="selListMpaNoItemsSave"/>
+<input type="hidden" id="selMpfRowIdx"/>
+<input type="hidden" id="selMpfColIdx"/>
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="selMpfName"/>
+<input type="hidden" id="pageNum01600"/>
+<input type="hidden" id="pageLimit01600"/>
+<input type="hidden" id="sortType01600"/>
+<input type="hidden" id="searchOpendFlg"/>
+<input type="hidden" id="searchFromInfo"/>
+<input type="hidden" id="searchToInfo"/>
+<input type="hidden" id="searchSubject"/>
+<input type="hidden" id="searchComment"/>
+<input type="hidden" id="searchBody"/>
+<input type="hidden" id="searchTermSta"/>
+<input type="hidden" id="searchTermEnd"/>
+<input type="hidden" id="searchAppend"/>
+<input type="hidden" id="searchAppendItemsSave"/>
+<input type="hidden" id="searchHanyouCond"/>
+<input type="hidden" id="searchHanyouText"/>
+
+</form>
+</body>
+</html>

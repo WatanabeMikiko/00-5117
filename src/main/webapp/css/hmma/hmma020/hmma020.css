@@ -1,0 +1,51 @@
+/*アプリ一覧のボタン*/
+.mailbtn{
+	color: #085ad5;
+	background:#f1f1f1 url(../../../img/hmma016/mailbtn_back.gif) no-repeat;
+	border:1px solid #BAC3C9;
+	width: 15em;
+	line-height:2.3em;
+}
+.lnkBtn {
+	color: #085ad5;
+	background:#f1f1f1 url(../../../img/common/btn_back3.gif) repeat-x;
+	border:1px solid #BAC3C9;
+	width: 15em;
+	line-height:2em;
+}
+
+.listBtn {
+	font-size: 10pt;
+	height: 20px;
+}
+
+.listTextBox {
+	font-size: 10pt;
+	height: 20px;
+}
+
+/* 『状況』の表示カラー*/
+.statBlack {
+	color: #000000;
+}
+.statRed {
+	color: #FF0000;
+}
+.statBlue {
+	color: #085ad5;
+}
+.statGreen {
+	color: #008B00;
+}
+.statOrange {
+	color: #FF8C00;
+}
+.statYellow {
+	color: #EEC900;
+}
+.statGray {
+	color: #9C9C9C;
+}
+.statBrouwn {
+	color: #A0522D;
+}

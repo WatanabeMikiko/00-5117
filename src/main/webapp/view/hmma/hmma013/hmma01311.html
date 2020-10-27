@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－通知メール配信（入力確定）</title>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01311Form" onSubmit="return doubleSubmitChk()">
+
+<!-- サブ機能メニュー -->
+<table class="menuBtn">
+<tr>
+<td><input type="submit" id="doHmma01300-1" value="アンケート一覧" class="btn"/></td>
+<td><input type="submit" id="doHmma013100-1" value="アンケートを作成する" class="btn"/></td>
+<td><input type="submit" id="doHmma01370-1" value="アンケート署名一覧" class="btn"/></td>
+<td><input type="submit" id="doHmma01390-1" value="通知メールテンプレート一覧" class="btn"/></td>
+<td><input type="submit" id="doHmma01391-1" value="通知メールテンプレート作成" class="btn"/></td>
+<td><input type="submit" id="doHmma01382-1" value="クーポンテンプレート一覧" class="btn"/></td>
+<td><input type="submit" id="doHmma01383-1" value="クーポンテンプレート作成" class="btn"/></td>
+</tr>
+</table>
+<hr/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td height="30" valign="top">
+		<span id="messages" class="stames"/>
+	</td>
+</tr></table>
+<hr/>
+</div>
+
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<!-- アンケート名 -->
+<font size="+1"><b>アンケート名：<span id="enqName" te:omittag="true"/></b></font>
+<hr/>
+<!-- 配信先設定 -->
+<font size="+1"><b>１．配信対象設定</b></font>
+<span id="issenqTargetkbnKokyakuFlg" te:omittag="true">
+<table width="100%">
+	<tr>
+		<td width="20%" class="theader">配信対象区分</td>
+		<td width="80%" class="tsel">
+			<span id="senqTargetKbnName" te:omittag="true"/>
+				<!-- キーワード有り -->
+				<span id="isschKyaKeyWordFlg" te:omittag="true">
+					<br/>
+					<br/>
+					<!-- AND -->
+					<span id="isschAndorFlg" te:omittag="true">
+						<B>すべて</B>のキーワードを含む
+					</span>
+					<!-- OR -->
+					<span id="isNotschAndorFlg" te:omittag="true">
+						<B>いずれか</B>のキーワードを含む
+					</span>
+					[<span id="schKyaKeyWord-1" te:omittag="true"/>]
+					<br/>
+				</span>
+				<br/>
+				（顧客区分：<span id="senqTargetKokbnName" te:omittag="true"/>、
+				性別：<span id="senqTargetSexName" te:omittag="true"/>、
+				都道府県：<span id="senqTargetAreaName" te:omittag="true"/>、
+				職業：<span id="senqTargetJobName" te:omittag="true"/>、
+				年代：<span id="senqTargetGeneName" te:omittag="true"/>、
+				アドレス：<span id="senqTargetTaddName" te:omittag="true"/>、
+				顧客グループ：<span id="senqTargetKyaKanriGrpName" te:omittag="true"/>）
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">配信除外顧客設定</td>
+		<td width="80%" class="tsel">配信除外顧客数は<span id="senqExceptKokyakuCnt"/>人です。　
+		<!-- <input type="button" value="配信除外顧客リスト参照" onclick="callHmma01361()"/> -->
+		</td>
+	</tr>
+</table>
+</span>
+<span id="isNotsenqTargetkbnKokyakuFlg" te:omittag="true">
+<table width="100%">
+	<tr>
+		<td width="20%" class="theader">配信対象設定</td>
+		<td width="80%" class="tsel"><span id="senqTargetKbnName" te:omittag="true"/></td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">個別指定顧客設定</td>
+		<td width="80%" class="tsel">個別指定顧客数は<span id="senqIndividualKokyakuCnt"/>人です。　
+		<!-- <input type="button" value="個別指定配信顧客リスト参照" onclick="callHmma01362()"/> -->
+		</td>
+	</tr>
+</table>
+</span>
+<hr/>
+<!-- 配信メール内容 -->
+<font size="+1"><b>２．配信メール内容</b></font>
+<table width="100%">
+	<tr>
+		<td width="20%" class="theader">タイトル(Subject)</td>
+		<td width="80%" class="tsel">
+			<span id="senqSubject-1" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">送信元メールアドレス</td>
+		<td width="80%" class="tsel">
+			<span id="senqFromMadd-1" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">送信元表示名</td>
+		<td width="80%" class="tsel">
+			<span id="senqFromName-1" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="20%" class="theader">配信区分（配信日時）</td>
+		<td width="80%" class="tsel">
+			<span id="senqSendKbnName" te:omittag="true"/>
+			<span id="issenqSendDatetimeTimerFlg" te:omittag="true">
+				（<span id="senqSendDate-1" te:omittag="true"/>　<span id="senqSendTime-1" te:omittag="true"/>）
+			</span>
+		</td>
+	</tr>
+	<tr><td colspan="2" class="theader">メール本文</td></tr>
+</table>
+<span id="isnotHtmlMail" te:omittag="true">
+<pre>
+<span name="senqText" id="senqText-1" te:escape="false"/>
+<br/>
+<span name="senqFooter" id="senqFooter-1" te:escape="false"/>
+</pre>
+</span>
+<span id="isHtmlMail" te:omittag="true">
+<span name="senqText" id="senqText-1" te:escape="false"/>
+<br/>
+<span name="senqFooter" id="senqFooter-1" te:escape="false"/>
+</span>
+<hr/>
+<!-- テスト送信 -->
+<font size="+1"><b>３．テスト送信</b></font>
+<table width="100%">
+	<tr>
+		<td width="20%" class="theader">送信先アドレス</td>
+		<td width="80%" class="tsel">
+			<input type="text" class="ipt" id="sendTestMadd" title="テスト送信先メールアドレス" size="70" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+ 			<input type="submit" id="doSendTest" value="テスト送信" class="btn" onclick="return senqTestSendConfirm()"/><br/>
+			<span id="sendTestMaddMessage" class="valimes"/>
+		</td>
+	</tr>
+</table><br/>
+<hr/>
+
+<input type="submit" id="doSenqRegist" value="配信登録する" class="btn" onclick="return senqRegistConfirm()"/>
+
+
+<!-- 09/09/04 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="senqTextFormat-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="senqTextText-30"/>
+<input type="text" id="senqTextHtml-30" style="display:none;"/>
+<input type="hidden" id="senqFooterText-30"/>
+<input type="text" id="senqFooterHtml-30" style="display:none;"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="senqTargetKokbn-30"/>
+<input type="hidden" id="senqTargetSex-30"/>
+<input type="hidden" id="senqTargetArea-30"/>
+<input type="hidden" id="senqTargetJob-30"/>
+<input type="hidden" id="senqTargetGene-30"/>
+<input type="hidden" id="senqTargetTadd-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<input type="hidden" id="senqSendTime-30"/>
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqTargetkbnKokyakuFlg-30"/>
+<input type="hidden" id="senqSendDatetimeTimerFlg-30"/>
+
+</form>
+</body></html>

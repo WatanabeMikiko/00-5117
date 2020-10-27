@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=yes" />
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?a=3"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?a=3"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slick.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/remodal.css"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+	<script src="../../../js/hmml/app_common/slick.min.js"></script>
+	<script src="../../../js/hmml/app_common/remodal.min.js"></script>
+
+<script type="text/javascript">
+<!--
+
+$(document).ready(function() {
+	$(".slider").slick({
+		arrows: false,
+		centerMode: true,
+		centerPadding: "24px",
+		variableWidth: true,
+	});
+});
+
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml02004Form" onSubmit="return doubleSubmitChk()">
+
+<span id="isNotLmappMultiLogin-1" te:omittag="true">
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doHmml02003');
+}
+//-->
+</script>
+</span>
+<span id="isLmappMultiLogin-2" te:omittag="true">
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	lmappBackHome();
+}
+//-->
+</script>
+</span>
+
+<div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<span id="isNotLmappMultiLogin-3" te:omittag="true">
+					<a onClick="linkSubmit('doHmml02003');">
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+					</a>
+				</span>
+				<span id="isLmappMultiLogin-4" te:omittag="true">
+					<a onClick="lmappBackHome();">
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+					</a>
+				</span>
+			</div>
+			<div>
+				<h2><span id="appCommonOfName-1" te:omittag="true"/></h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+					<div>
+						<a onclick="linkSubmit('doHmml03090');">
+							<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+						</a>
+						<input type="submit" id="doHmml03090" style="display:none;"/>
+					</div>
+				</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+					<div class="clfx">
+						<a>
+							<p><b><span id="appCommonKyaNameSei-1" te:omittag="true"/></b>さん</p>
+							<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+						</a>
+					</div>
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="mgt45">
+<!--
+		<div class="pd15">
+			<div class="master_message_important">
+				<div class="area_text">
+					<p class="fb mgb5"><span class="f12 R2cl">メンテナンスのお知らせ</span><br/>2019/7/25(水) 00:00～00:00</p>
+					<p class="f12">上記の日程でシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。<br/>ご不便をお掛けしますが、予めご了承ください。</p>
+				</div>
+			</div>
+		</div>
+-->
+
+		<span id="iscustomizeMemberRankFlg" te:omittag="true">
+		<span id="ismemberRankLimitNoticeFlg" te:omittag="true">
+			<div class="reservation_next">
+				<div class="reservation_box">
+					<p class="pd15 text14">
+					会員ランクの有効期間切れまであと<span class="text20b mgl2 mgr1 va-1"><span id="memberRankLimitDay" te:omittag="true"/></span>日です。 &nbsp;
+					[現在の会員ランク：<span class="bold"><span id="memberRankName" te:omittag="true"/></span>&nbsp;&nbsp;
+					期間終了日： <span class="bold"><span id="rankLimitEndDate" te:omittag="true"/></span>]
+					</p>
+				</div>
+			</div>
+		</span>
+		</span>
+
+		<span id="isExistFirstReservation" te:omittag="true">
+			<div class="reservation_next">
+				<div class="reservation_box">
+					<a class="clfx" id="goHmml02500Next" href="dummy" onclick="loadingDivDisplay();">
+						<p class="text14">次回の予約は<span class="text20b mgl2 mgr1 va-1"><span id="reservationMonth" te:omittag="true"/></span><span class="text14b mgl1">月</span><span class="text20b mgl1 mgr1 va-1"><span id="reservationDay" te:omittag="true"/></span><span class="text14b">日<span class="va1 mgl1 mgr1">(</span><span><span id="reservationWeek" te:omittag="true"/></span><span class="va1 mgl1 mgr3">)</span></span><span class="text20b va-1"><span id="reservationHour" te:omittag="true"/><span class="va1">:</span><span id="reservationMinute" te:omittag="true"/></span></p>
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+					</a>
+				</div>
+			</div>
+		</span>
+
+		<div class="shop_mainvisual">
+			<span id="isExistSyoukaiMainImg" te:omittag="true"><img id="syoukaiMainImg" class="mainimage" src="dummy" /></span>
+			<div class="shop_name">
+				<span id="isAppCommonExistOfficeLogoImage" te:omittag="true"><img id="appCommonOfficeLogoImageImg" src="dummy" /></span>
+				<p class="text10"><span id="appCommonOfKname-2" te:omittag="true"/></p>
+				<h2 class="text17b"><span id="appCommonOfName-2" te:omittag="true"/></h2>
+			</div>
+		</div>
+
+		<span id="isExistImgBanerImg" te:omittag="true">
+			<div class="banner_original">
+				<span id="isExistImgBanerLink" te:omittag="true">
+					<a id="imgBanerLink" href="dummy">
+						<div><img id="imgBanerImg" src="dummy" /></div>
+					</a>
+				</span>
+				<span id="isNotExistImgBanerLink" te:omittag="true">
+					<a>
+						<div><img id="imgBanerImg" src="dummy" /></div>
+					</a>
+				</span>
+			</div>
+		</span>
+
+		<span id="isExistTextBaner" te:omittag="true">
+			<div class="textbanner_original"><span id="textBanerText" te:omittag="true" te:escape="false"/></div>
+		</span>
+
+		<div class="glnav">
+			<table>
+				<tr>
+					<td>
+						<a onClick="linkSubmit('doHmml02006');">
+							<img src="../../../img/hmml/app_common/svg/lmapp_navi_info.svg" />
+							<p>お知らせ</p>
+						</a>
+					</td>
+					<span id="isAvailableReservation-1" te:omittag="true">
+
+						<!-- 通常版（会員ランク以外） -->
+						<span id="isNotcustomizeMemberRankFlg-1" te:omittag="true">
+							<td>
+								<a id="goHmml03000" href="dummy" onclick="loadingDivDisplay();">
+									<img src="../../../img/hmml/app_common/svg/lmapp_navi_menu.svg" />
+									<p>メニュー</p>
+								</a>
+							</td>
+						</span>
+
+
+						<!-- 会員ランク -->
+						<span id="iscustomizeMemberRankFlg-1" te:omittag="true">
+							<!-- 予約可 -->
+							<span id="ismemberRankReservationFlg-1" te:omittag="true">
+								<td>
+									<a id="goHmml03000" href="dummy" onclick="loadingDivDisplay();">
+										<img src="../../../img/hmml/app_common/svg/lmapp_navi_menu.svg" />
+										<p>メニュー</p>
+									</a>
+								</td>
+							</span>
+
+							<!-- 予約不可 -->
+							<span id="isNotmemberRankReservationFlg-1" te:omittag="true">
+								<td>
+									<span class="notreserve">
+										<img src="../../../img/hmml/app_common/svg/lmapp_navi_menu.svg" />
+										<p>お客様の会員種別では予約は行なえません</p>
+									</span>
+								</td>
+							</span>
+						</span>
+
+					</span>
+					<td>
+						<a onClick="linkSubmit('doHmml02008');">
+							<img src="../../../img/hmml/app_common/svg/lmapp_navi_staff.svg" />
+							<p>スタッフ</p>
+						</a>
+					</td>
+				</tr>
+				<span id="isNotLogoutStatus-2" te:omittag="true">
+					<tr>
+						<td>
+							<a id="goHmml02500" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_navi_reserve.svg" />
+								<p>予約確認</p>
+							</a>
+						</td>
+						<td>
+							<a id="goHmml02800" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_navi_visit.svg" />
+								<p>来店履歴</p>
+							</a>
+						</td>
+						<td>
+							<a id="goHmml03071" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_navi_myprofile.svg" />
+								<p>MY<span class="lesp-1">ﾌﾟﾛﾌｨｰﾙ</span></p>
+							</a>
+						</td>
+					</tr>
+				</span>
+			</table>
+			<span id="isNotLogoutStatus-3" te:omittag="true">
+				<table>
+					<tr>
+						<td>
+							<a id="goHmml03080" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_navi_course.svg" />
+								<p><span class="lesp-1">未使用コースチケット</span><br/>回数券</p>
+							</a>
+						</td>
+						<td>
+							<a id="goHmml03081" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_navi_charge.svg" />
+								<p><span class="lesp-1">チャージ・プリペイド</span><br/>金券残高</p>
+							</a>
+						</td>
+					</tr>
+				</table>
+			</span>
+		</div>
+
+		<div class="shop_sabvisual">
+			<div class="slider sabimage">
+				<span id="isExistSyoukaiSubImg1" te:omittag="true"><div><img id="syoukaiSubImg1" src="dummy" /></div></span>
+				<span id="isExistSyoukaiSubImg2" te:omittag="true"><div><img id="syoukaiSubImg2" src="dummy" /></div></span>
+				<span id="isExistSyoukaiSubImg3" te:omittag="true"><div><img id="syoukaiSubImg3" src="dummy" /></div></span>
+				<span id="isExistSyoukaiSubImg4" te:omittag="true"><div><img id="syoukaiSubImg4" src="dummy" /></div></span>
+				<span id="isExistSyoukaiSubImg5" te:omittag="true"><div><img id="syoukaiSubImg5" src="dummy" /></div></span>
+			</div>
+			<div class="shopdescription">
+				<h3 class="text14b"><span id="syoukaiTitle-1" te:omittag="true" te:escape="false"/></h3>
+				<p><span id="syoukaiText-1" te:omittag="true" te:escape="false"/></p>
+			</div>
+		</div>
+
+		<span id="isExistsOshirase" te:omittag="true">
+			<div class="shop_infolist">
+				<div class="title_normal">
+					<p>お知らせ</p>
+				</div>
+				<div>
+					<ul class="infolist">
+						<span id="oshiraseDtoItems" te:omittag="true">
+							<li>
+								<a id="doHmml02007Link" onclick="dummy">
+									<input type="submit" id="doHmml02007" style="display:none;"/>
+									<div class="tablebox">
+										<div class="imagebox">
+											<span id="isNewIcon" te:omittag="true">
+												<div class="infonew">
+													<p>NEW</p>
+												</div>
+											</span>
+											<span id="isExistsRoEyeCatchingImgUrl" te:omittag="true">
+												<div class="thumbnail">
+													<div class="centered">
+														<img id="roEyeCatchingImgUrl" src="dummy" />
+													</div>
+												</div>
+											</span>
+											<span id="isNotExistsRoEyeCatchingImgUrl" te:omittag="true">
+												<div class="thumbnail noimage">
+													<div class="centered">
+														<img src="../../../img/hmml/app_common/svg/lmapp_noimage_symbol_LM_W.svg" />
+													</div>
+												</div>
+											</span>
+										</div>
+										<div class="infodescription">
+											<div class="clfx">
+												<p class="date"><span id="roKoukaiDate" te:omittag="true"/></p>
+												<p class="staff"><span id="roToukouUserName" te:omittag="true"/></p>
+											</div>
+											<p class="category"><span id="categoryName" te:omittag="true" te:escape="false"/></p>
+											<h6 class="infotitle"><span id="roTitle" te:omittag="true"/></h6>
+											<div class="infoarticle"><span id="replaceRoText" te:omittag="true" te:escape="false"/></div>
+										</div>
+										<div class="linkarrow">
+											<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+										</div>
+									</div>
+								</a>
+							</li>
+						</span>
+					</ul>
+				</div>
+			</div>
+		</span>
+
+		<div class="shop_about">
+			<div class="title_normal">
+				<p>店舗情報</p>
+			</div>
+			<ul>
+				<li class="shopname">
+					<p class="text10"><span id="appCommonOfKname-3" te:omittag="true"/></p>
+					<h4 class="text17b"><span id="appCommonOfName-3" te:omittag="true"/></h4>
+				</li>
+				<li class="shoptel">
+					<span id="isExistOfTel-1" te:omittag="true">
+						<a id="ofTelLink1" href="dummy">
+							<div>
+								<div>
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+								</div>
+								<div>
+									<p><span id="ofTel1-1" te:omittag="true"/></p>
+								</div>
+							</div>
+						</a>
+					</span>
+					<span id="isNotExistOfTel-1" te:omittag="true">
+						<a>
+							<div>
+								<div>
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+								</div>
+								<div>
+									<p><span id="ofTel1-1" te:omittag="true"/></p>
+								</div>
+							</div>
+						</a>
+					</span>
+
+				</li>
+				<li class="shopaddress">
+					<a onClick="linkSubmit('doHmml02005');">
+						<div>
+							<div>
+								<img src="../../../img/hmml/app_common/svg/lmapp_icon_map.svg" />
+							</div>
+							<div>
+								<p><span id="ofAddress-1" te:omittag="true"/></p>
+							</div>
+							<div>
+								<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+							</div>
+						</div>
+					</a>
+				</li>
+				<li class="shopothers">
+					<table>
+						<tr>
+							<th>定休日</th>
+							<td><span id="syoukaiTeikilyuubiText-1" te:omittag="true" te:escape="false"/></td>
+						</tr>
+						<tr>
+							<th>営業時間</th>
+							<td><span id="syoukaiEigiyouJikanText-1" te:omittag="true" te:escape="false"/></td>
+						</tr>
+						<tr>
+							<th>最寄り駅</th>
+							<td><span id="syoukaiMoyoriEkiText-1" te:omittag="true" te:escape="false"/></td>
+						</tr>
+						<tr>
+							<th>アクセス</th>
+							<td><span id="syoukaiAccessText-1" te:omittag="true" te:escape="false"/></td>
+						</tr>
+					</table>
+				</li>
+			</ul>
+		</div>
+		<div style="width:100%; height:120px;">
+		</div>
+	</div>
+
+<span id="isNotCustomizePatientRegistrationCard-1" te:omittag="true">
+	<div class="footer">
+		<div class="footerarea">
+			<span id="isAvailableReservation-2" te:omittag="true">
+
+				<!-- 通常版（会員ランク以外） -->
+				<span id="isNotcustomizeMemberRankFlg-2" te:omittag="true">
+					<div class="reservebox">
+						<a id="goHmml03000f" href="dummy" onclick="loadingDivDisplay();">
+							<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg" />
+							<p>予約する</p>
+						</a>
+					</div>
+				</span>
+
+
+				<!-- 会員ランク -->
+				<span id="iscustomizeMemberRankFlg-2" te:omittag="true">
+					<!-- 予約可 -->
+					<span id="ismemberRankReservationFlg-2" te:omittag="true">
+						<div class="reservebox">
+							<a id="goHmml03000f" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg" />
+								<p>予約する</p>
+							</a>
+						</div>
+					</span>
+
+					<!-- 予約不可 -->
+					<span id="isNotmemberRankReservationFlg-2" te:omittag="true">
+						<div class="reservebox">
+							<span class="notreserve">
+								<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg" />
+								<p>お客様の会員種別では予約は行なえません</p>
+							</span>
+						</div>
+					</span>
+				</span>
+
+			</span>
+			<div class="box">
+				<div class="displaytable">
+					<div>
+						<div>
+							<span id="isNotLmappMultiLogin-5" te:omittag="true">
+								<a onClick="linkSubmit('doHmml02003');">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_symbol.svg" />
+									<p>ホーム</p>
+								</a>
+							</span>
+							<span id="isLmappMultiLogin-6" te:omittag="true">
+								<a onClick="lmappBackHome();">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_symbol.svg" />
+									<p>ホーム</p>
+								</a>
+							</span>
+						</div>
+					</div>
+					<div>
+						<div>
+							<a href="" class="goshoptop">
+								<img src="../../../img/hmml/app_common/svg/lmapp_icon_home.svg" />
+								<p>お店トップ</p>
+							</a>
+						</div>
+					</div>
+					<span id="isAvailableReservation-3" te:omittag="true">
+
+						<div style="width:121px;">
+
+						</div>
+
+					</span>
+					<div>
+						<div>
+							<a onClick="linkSubmit('doHmml02005');">
+								<img src="../../../img/hmml/app_common/svg/lmapp_icon_map.svg" />
+								<p>地図</p>
+							</a>
+						</div>
+					</div>
+					<div>
+						<div>
+							<span id="isExistOfTel-2" te:omittag="true">
+								<a id="ofTelLink2" href="dummy">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+									<p>お店に電話</p>
+								</a>
+							</span>
+							<span id="isNotExistOfTel-2" te:omittag="true">
+								<a>
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+									<p>お店に電話</p>
+								</a>
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="footerbg">
+			<div class="bgflat">
+			</div>
+			<span id="isAvailableReservation-4" te:omittag="true">
+
+				<div class="bgcircle">
+				</div>
+				<div class="bgcircle2">
+				</div>
+
+			</span>
+		</div>
+	</div>
+</span>
+
+<span id="isCustomizePatientRegistrationCard-2" te:omittag="true">
+	<div class="footer2">
+		<div class="inner">
+			<div class="group">
+
+				<div class="box home">
+					<a onClick="lmappBackHome();">
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_home_B.svg"/>
+						<p>ホーム</p>
+					</a>
+				</div>
+
+				<span id="isAvailableReservation-2" te:omittag="true">
+					<!-- 通常版（会員ランク以外） -->
+					<span id="isNotcustomizeMemberRankFlg-2" te:omittag="true">
+						<div class="box reserve">
+							<a id="goHmml03000f" href="dummy" onclick="loadingDivDisplay();">
+								<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg"/>
+								<p>予約する</p>
+							</a>
+						</div>
+					</span>
+					<!-- 会員ランク -->
+					<span id="iscustomizeMemberRankFlg-2" te:omittag="true">
+						<!-- 予約可 -->
+						<span id="ismemberRankReservationFlg-2" te:omittag="true">
+							<div class="box reserve">
+								<a id="goHmml03000f" href="dummy" onclick="loadingDivDisplay();">
+									<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg"/>
+									<p>予約する</p>
+								</a>
+							</div>
+						</span>
+						<!-- 予約不可 -->
+						<span id="isNotmemberRankReservationFlg-2" te:omittag="true">
+							<div class="box notreserve">
+								<span>
+									<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg"/>
+									<p>お客様の会員種別では予約は行えません</p>
+								</span>
+							</div>
+						</span>
+					</span>
+				</span>
+
+				<span id="isPatientRegistrationCardEnable-1" te:omittag="true">
+					<div class="box membership">
+						<a data-remodal-target="cancelreservation" onclick="">
+							<img src="../../../img/hmml/app_common/svg/lmapp_icon_membership_B.svg"/>
+							<p>会員証</p>
+						</a>
+					</div>
+				</span>
+				<span id="isNotPatientRegistrationCardEnable-2" te:omittag="true">
+					<div class="box myprofile">
+						<a id="goHmml03071f" href="dummy" onclick="loadingDivDisplay();">
+							<img src="../../../img/hmml/app_common/svg/lmapp_navi_myprofile_B.svg"/>
+							<p>プロフィール</p>
+						</a>
+					</div>
+				</span>
+
+			</div>
+		</div>
+		<span id="isPatientRegistrationCardEnable-3" te:omittag="true">
+			<div class="remodal modal_membership" data-remodal-id="cancelreservation" data-remodal-options="hashTracking:false, closeOnOutsideClick:false">
+				<div>
+					<div class="modal_body">
+						<div id="patientRegistrationCardDiv" class="cardsize" style="dummy">
+							<div class="box">
+								<div class="area_shop"></div>
+								<div class="area_contents">
+									<p class="number"><span>診察券番号</span><span>：</span><span><span id="patientRegistrationCardNumber" te:omittag="true"/></span></p>
+									<p class="name"><span><span id="patientRegistrationCardKyaName" te:omittag="true"/></span></p>
+									<div class="barcode"><img id="patientRegistrationCardBarCodeImg" src="dummy"/></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal_close">
+						<button class="button h44" data-remodal-action="cancel">閉じる</button>
+					</div>
+				</div>
+			</div>
+		</span>
+	</div>
+</span>
+
+</div>
+
+<input type="submit" id="doHmml02003" style="display:none;"/>
+<input type="submit" id="doHmml02005" style="display:none;"/>
+<input type="submit" id="doHmml02006" style="display:none;"/>
+<input type="submit" id="doHmml02008" style="display:none;"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="firstReservationSave"/>
+
+<input type="hidden" id="passChangeFlg"/>
+<span id="isNotLmappMultiLogin-7" te:omittag="true">
+<span id="isPassChangeFlg-1" te:omittag="true">
+	<input type="hidden" id="kyaPass"/>
+	<script type="text/javascript">
+		<!--
+		$(document).ready(function() {
+			lmappChangeKyaPassword($("#kyaPass").val());
+		});
+		//-->
+	</script>
+</span>
+</span>
+
+<input type="hidden" id="customizeMemberRankFlg"/>
+<input type="hidden" id="memberRankReservationFlg"/>
+
+<input type="hidden" id="memberRankLimitNoticeFlg"/>
+<input type="hidden" id="memberRankName-30"/>
+<input type="hidden" id="memberRankLimitDay-30"/>
+<input type="hidden" id="rankLimitEndDate-30"/>
+
+</form>
+</body>
+</html>

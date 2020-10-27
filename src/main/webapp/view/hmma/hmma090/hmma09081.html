@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 担当者設定</title>
+<script type="text/javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alphaNumeric/jquery.alphanumeric.js"></script>
+</head>
+<body>
+<form id="hmma09081Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+		<p>
+			スタッフの表示順序の並び替え、スタッフの休みを設定できます。休みは会員ページからの予約を受付けません。
+		</p>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15 clearfix">
+		<a class="btn btn_15c fleft mr15" onclick="linkSubmit('doHmma09083');"><img src="../../../img/hmma/icon/rowChange.png"  />スタッフの並び替え・休日設定</a>
+		<p class="fleft pt8">各店舗ごとにスタッフの表示順を変更します。</p>
+	</div>
+
+	<div class="tableBack">
+		<table>
+			<tr height="50px">
+				<th style="width:auto; padding-top:4px;">&nbsp;&nbsp;&nbsp;&nbsp;所属店舗</th>
+				<td align="left">
+					<select id="tenpoGroup" style="display:inline;"></select>&nbsp;&nbsp;
+				</td>
+				<td align="left">
+					<a onclick="linkSubmit('doSerchTenpo');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+					<input type="submit" id="doSerchTenpo" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3 class="mb0"><img src="../../../img/hmma/icon/employGroup.png" class="mb3" />スタッフ一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb10 pt10 pr15">
+					<table width="100%"><tr>
+						<td class="vTop" >
+							<span id="isWindows">
+								<p>※対応可能人数を0にするとLive Members、帳票（「担当別売上集計表」、「担当別売上」）に表示されません</p>
+							</span>
+							<span id="isNotWindows">
+								<p>※対応可能人数を0にすると予約管理画面、Live Members、帳票（「担当別売上集計表」、「担当別売上」）に表示されません</p>
+							</span>
+							<p>
+								※「LiveMembers予約可能人数」には、同じ時間帯に施術可能なお客様の人数を設定してください。Live Membersは同じ時間帯に「LiveMembers予約可能人数」を超える予約を受付けなくなります。<br/>
+								（設定しない場合は「対応可能人数－予約マージン数」が「LiveMembers予約可能人数」となります。）<br/>
+							</p>
+							<p>PC Live Members 予約マージン数:<span id="hmmkReservMarginValue"/>人、Mobile Live Members 予約マージン数:<span id="hmmlReservMarginValue"/>人</p>
+							<p>※同時間帯予約数合計が「LiveMembers予約可能人数」合計を超えると予約を受付けなくなります。</p>
+							<span id="isCustomizeExpand-1" te:omittag="true">
+							<p>※施術可能にチェックしたスタッフが数値管理の1人あたり生産性を計算するときの全店スタッフ数になります。</p>
+							</span>
+						</td>
+						<td class="vTop" align="right">
+							<!--<p class="btnSort"><a onclick="linkSubmit('doHmma09083');">並び替え</a></p>-->
+							<input type="submit" id="doHmma09083" style="display:none;"/>
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11">
+								<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage090('09081','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+								</span>
+								<span id="isdspNextFlg-11">&nbsp;|
+								<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage090('09081','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<div>
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap">
+						<p>スタッフ名</p>
+					</td>
+					<td class="nowrap">
+						<p>所属店舗</p>
+					</td>
+					<td>
+						<p>施術時間調整</p>
+					</td>
+					<td>
+						<p>ヘルプ設定</p>
+					</td>
+					<td class="nowrap">
+						<p>職種</p>
+					</td>
+					<span id="isCustomizeExpand-2" te:omittag="true">
+					<td>
+						<p>施術<br />可能</p>
+					</td>
+					</span>
+					<td>
+						<p>対応可能人数</p>
+					</td>
+					<td>
+						<p>LiveMembers予約可能人数</p>
+					</td>
+					<span id="isAutoStaffAssignSettingFlg-1" te:omittag="true">
+						<td>
+							<p>LiveMembers予約優先順位</p>
+						</td>
+					</span>
+					<td>
+						<p>部門紐付け</p>
+					</td>
+					<td class="end nowrap">
+						<p>対応不可能商品設定</p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+					<tbody id="hansokuUserItems">
+						<tr id="tempoGrouprows" class="dummy">
+							<td>
+								<p id="icoSex" class="dummy"><span id="haUserName" te:omittag="true" /><span id="haUserSex" style="display:none;"></span></p>
+								<input type="hidden" id="hansokuUserIndex"/>
+							</td>
+							<td width="100">
+								<p><span id="tenpoGroupNameDisp" te:omittag="true" /></p>
+							</td>
+							<td width="100">
+								<a id="doHmma090D2Link" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+								<input type="submit" id="doHmma090D2" style="display:none;"/>
+							</td>
+							<td width="100">
+								<a id="doHmma090A5Link" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+								<input type="submit" id="doHmma090A5" style="display:none;" disabled="dummy"/>
+							</td>
+							<td width="150">
+								<select id="userRoleCd"></select>
+							</td>
+							<span id="isCustomizeExpand-3" te:omittag="true">
+							<td width="35">
+								<input type="checkbox" id="treatmentAvailableFlg" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+							</td>
+							</span>
+							<td width="100">
+								<span id="isCustomizeReservationCapacity" te:omittag="true">
+								<input type="text" id="reservationCapacity-1" class="inputText" maxlength="3" title="対応可能人数"/>
+								</span>
+								<span id="isNotCustomizeReservationCapacity" te:omittag="true">
+								<select id="reservationCapacity-2"/>
+								</span>
+								<p><span id="reservationCapacityErMsg" class="valimes"></span></p>
+								<p><span id="reservationCapacityMessage" class="valimes"/></p>
+							</td>
+							<td width="100">
+								<select id="reservationCapacityWeb"/>
+								<p><span id="reservationCapacityWebErMsg" class="valimes"></span></p>
+								<p><span id="reservationCapacityWebMessage" class="valimes"/></p>
+							</td>
+							<span id="isAutoStaffAssignSettingFlg-2" te:omittag="true">
+								<td width="100">
+									<input type="text" class="inputText" id="reservationWebPriority" title="LiveMembers予約優先順位" onkeypress="enterCancel(event||window.event);" style="ime-mode: disabled;width:24px;"/>
+									<p><span id="reservationWebPriorityErMsg" class="valimes"></span></p>
+									<p><span id="reservationWebPriorityMessage" class="valimes"/></p>
+								</td>
+							</span>
+							<td width="100">
+								<a id="doHmma090B9Link" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+								<input type="submit" id="doHmma090B9" style="display:none;"/>
+							</td>
+							<td width="120">
+								<a id="doHmma09082Link" onclick="linkSubmit('doHmma09082');" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+								<input type="submit" id="doHmma09082" style="display:none;" disabled="dummy"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</td>
+		</tr>
+		</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+		            	<a id="prevPageLinksBottom"
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage090('09081','doMoveSelfPage',0,true,false,false,0);return false;"
+		            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+
+		            	<span id="isNotnowPageFlg">
+		            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		            			<span id="page" te:omittag="true"/>
+		            		</a>
+		            	</span>
+		            	<span id="isnowPageFlg" class="stay">
+		            		<span id="page" te:omittag="true"/>
+		            	</span>
+		            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+		            	<a id="nextPageLinksBottom"
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage090('09081','doMoveSelfPage',0,false,true,false,0);return false;"
+		            	   style="cursor:pointer;text-decoration: none;">
+		            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</span>
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:
+					<div id="pageLimit09081Items"><input type="hidden" id="pageLimit01300Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+			<a onclick="linkSubmit('doUpdate');" class="btn btn_8c mr2">保存</a>
+			<input type="submit" id="doUpdate" style="display:none;"/>
+		</div>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none;" />
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="page09081"/>
+<input type="hidden" id="clkPrevFlg09081"/>
+<input type="hidden" id="clkNextFlg09081"/>
+<input type="hidden" id="clkLastFlg09081"/>
+<input type="hidden" id="lastPageNum09081"/>
+
+<input type="hidden" id="hansokuUserItemsSave"/>
+<input type="hidden" id="pageLimit09081ItemsSave" />
+<input type="hidden" id="hansokuUserFullItemsSave" />
+
+
+</form>
+</body></html>

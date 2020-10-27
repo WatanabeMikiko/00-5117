@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >ポイントシステム</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09043.js?a=20181226"></script>
+<style type="text/css">
+<!--
+.labelWidth		{ display:inline-block; }
+
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma09043Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/> &rsaquo; <span id="ofName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+	<input type="hidden" id="ofName" />
+</h2>
+
+<span id="isAllSetSW" te:omittag="true">
+	<div class="tableBack pt10 pl15 pb5 pr15">
+		<div class="commentBox">
+			一括設定を行うと、現在設定されている店舗ごとの設定がすべて上書きされます。
+		</div>
+	</div>
+</span>
+<span id="isNotAllSetSW"  te:omittag="true">
+</span>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="dspOrderForInsMessage" class="valimes"/>
+<span id="itemNameForInsMessage" class="valimes"/>
+
+<h3><p class="icoStar icoPositionH3">ポイントシステムの利用</p></h3>
+<div class="tableBackBottom pt5 pl15 pr15 pb10">
+	<table width="100%" class="normalTable">
+		<tr>
+			<th style="width:180px;">
+				<p class="icoStar">ポイントシステム</p>
+			</th>
+			<td>
+				<span id="psmPointActive">
+					<label class="labelWidth"><input type="radio" name="psmPointActive" value="true"/><img src="../../../img/hmma/icon/accept.png" class="mr2" />利用する</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+					<label class="labelWidth"><input type="radio" name="psmPointActive" value="false"/><img src="../../../img/hmma/icon/accept_down.png" class="mr2" />利用しない</label>
+				</span>
+		  	</td>
+		</tr>
+	</table>
+
+	<span id="isNotCustomizeESALON-1" te:omittag="true">
+		<table width="100%" class="normalTable mt10 pointActiveDisp">
+			<tr>
+				<th style="width:180px;">
+					<p>POS 付加ポイントボタン</p>
+				</th>
+				<td>
+					<span id="psmAddPointBtnViewFlag">
+						<label class="labelWidth"><input type="radio" name="psmAddPointBtnViewFlag" value="true"/><img src="../../../img/hmma/icon/accept.png" class="mr2" />表示する</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+						<label class="labelWidth"><input type="radio" name="psmAddPointBtnViewFlag" value="false"/><img src="../../../img/hmma/icon/accept_down.png" class="mr2" />表示しない</label>
+					</span>
+				</td>
+			</tr>
+		</table>
+	</span>
+</div>
+
+<h3 class="pointActiveDisp"><p>ポイント設定</p></h3>
+<div class="tableBackBottom pt10 pl15 pr15 pb10 pointActiveDisp">
+	<table width="100%" class="normalTable mb10">
+		<tr>
+			<th style="width:180px;">
+				<p class="icoTimeS">発行期間</p>
+			</th>
+			<td>
+				<span id="systemHakoukigen">
+				<label class="labelWidth"><input type="radio" id="systemHakoukigen1" name="systemHakoukigen" value="2"/>無期限</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+				<label><input type="radio" id="systemHakoukigen2" name="systemHakoukigen" value="1"/>期間限定</label>
+				</span>
+				<input type="text" class="inputText inputTextTime" id="psmPointUseTermFrom" title="システム発行期間　開始年月日" onkeypress="enterCancel(event||window.event);"/>
+				～&nbsp;<input type="text" class="inputText inputTextTime" id="psmPointUseTermTo" title="システム発行期間　終了年月日" onkeypress="enterCancel(event||window.event);"/>
+				<p><span id="psmPointUseTermFromMessage" class="valimes"/></p>
+				<p><span id="psmPointUseTermToMessage" class="valimes"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th style="width:180px;">
+				<p>消費税の扱い</p>
+			</th>
+			<td>
+				<span id="psmPointConsumptionTaxKbn">
+				<label class="labelWidth"><input type="radio" name="psmPointConsumptionTaxKbn" value="true"/>税抜きで計算</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+				<label class="labelWidth"><input type="radio" name="psmPointConsumptionTaxKbn" value="false"/>税込みで計算</label>
+				</span>
+		  	</td>
+		</tr>
+	</table>
+
+	<div class="subNavigation">
+		<ul>
+			<span id="psmPointTarget">
+				<li>
+					<a style="width:150px;"><label class="labelWidth"><input type="radio" name="psmPointTarget" value="1"/><img src="../../../img/hmma/icon/coin.png"  />合計支払い金額&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label></a>
+				</li>
+				<li>
+					<a style="width:150px;"><label class="labelWidth"><input type="radio" name="psmPointTarget" value="2"/><img src="../../../img/hmma/icon/item3.png" />商品ごと支払い金額&nbsp;&nbsp;&nbsp;&nbsp;</label></a>
+				</li>
+				<li>
+					<a style="width:150px;"><label class="labelWidth"><input type="radio" name="psmPointTarget" value="3"/><img src="../../../img/hmma/icon/shop.png" />来店ごと&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label></a>
+				</li>
+			</span>
+		</ul>
+	</div>
+	<div style="border-left:solid 1px #babbb3; border-right:solid 1px #babbb3; border-bottom:solid 1px #babbb3;">
+		<div class="pl10 pr10 pt10 pb10">
+
+			<p class="pointTarget1Disp pb10 pl10">合計金額でポイントを算出します。</p>
+			<p class="pointTarget2Disp pb10 pl10">商品ごとの金額でポイントを算出します。</p>
+			<p class="pointTarget3Disp pb10 pl10">1日に1回を限度とし会計時にポイントを付与します。</p>
+
+			<table width="100%" class="normalTable mb10 pointTarget1_2Disp">
+				<tr>
+					<th style="width:180px;">
+						<p class="icoStar">ポイント付与基準</p>
+					</th>
+					<td>
+						<span id="psmPointCreateKbn">
+							<label class="labelWidth"><input type="radio" name="psmPointCreateKbn" value="1"/>基準金額</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+							<label class="labelWidth"><input type="radio" name="psmPointCreateKbn" value="2"/>付与率</label>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p class="icoStar">ポイント付与単価</p>
+					</th>
+					<td>
+						<span id="psmPointDenominationFlag">
+							<label class="labelWidth"><input type="radio" name="psmPointDenominationFlag" value="true"/>個別に設定</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+							<label class="labelWidth"><input type="radio" name="psmPointDenominationFlag" value="false"/>一括設定</label>
+						</span>
+						<input type="text" class="inputText number arial mb2 ml10" style="width:120px; ime-mode: inactive;" id="psmPointCreatePrice" title="ポイント付与単価" onkeypress="enterCancel(event||window.event);"/><span class="f10 vBottom pointCreateKbn1Disp">&nbsp;円</span><span class="f10 vBottom pointCreateKbn2Disp">&nbsp;%</span>
+						<p><span id="psmPointCreatePriceMessage" class="valimes"/></p>
+
+						<table width="100%" class="normalTable mb10 mt5">
+							<tr>
+								<th style="width:110px;">
+									<p><img src="../../../img/hmma/icon/coin.png" />現金</p>
+								</th>
+								<td>
+									<span id="psmPointCashKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointCashKbn" value="true"/>対象に含める</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointCashKbn" value="false"/>対象に含めない</label>
+									</span>
+									<input type="text" class="inputText number arial mb2 ml10" style="width:120px; ime-mode: inactive;" id="psmPointCreateCashPrice" title="ポイント付与単価[現金]" onkeypress="enterCancel(event||window.event);"/><span class="f10 vBottom pointCreateKbn1Disp">&nbsp;円</span><span class="f10 vBottom pointCreateKbn2Disp">&nbsp;%</span>
+								</td>
+							</tr>
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/credit.png" />クレジット</p>
+								</th>
+								<td>
+									<span id="psmPointCreditKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointCreditKbn" value="true"/>対象に含める</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointCreditKbn" value="false"/>対象に含めない</label>
+									</span>
+									<input type="text" class="inputText number arial mb2 ml10" style="width:120px; ime-mode: inactive;" id="psmPointCreateCreditPrice" title="ポイント付与単価[クレジット]" onkeypress="enterCancel(event||window.event);"/><span class="f10 vBottom pointCreateKbn1Disp">&nbsp;円</span><span class="f10 vBottom pointCreateKbn2Disp">&nbsp;%</span>
+								</td>
+							</tr>
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/aCoopon.png" />商品券</p>
+								</th>
+								<td>
+									<span id="psmPointTicketKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointTicketKbn" value="true"/>対象に含める</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointTicketKbn" value="false"/>対象に含めない</label>
+									</span>
+									<input type="text" class="inputText number arial mb2 ml10" style="width:120px; ime-mode: inactive;" id="psmPointCreateTicketPrice" title="ポイント付与単価[金券]" onkeypress="enterCancel(event||window.event);"/><span class="f10 vBottom pointCreateKbn1Disp">&nbsp;円</span><span class="f10 vBottom pointCreateKbn2Disp">&nbsp;%</span>
+								</td>
+							</tr>
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/star_2.png" class="mb2" />ポイント</p>
+								</th>
+								<td>
+									<span id="psmPointPointKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointPointKbn" value="true"/>対象に含める</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointPointKbn" value="false"/>対象に含めない</label>
+									</span>
+									<input type="text" class="inputText number arial mb2 ml10" style="width:120px; ime-mode: inactive;" id="psmPointCreatePointPrice" title="ポイント付与単価[ポイント]" onkeypress="enterCancel(event||window.event);"/><span class="f10 vBottom pointCreateKbn1Disp">&nbsp;円</span><span class="f10 vBottom pointCreateKbn2Disp">&nbsp;%</span>
+								</td>
+							</tr>
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/star_2.png" class="mb2" />売掛金</p>
+								</th>
+								<td>
+									<span id="psmPointReceivableKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointReceivableKbn" value="true"/>対象に含める</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointReceivableKbn" value="false"/>対象に含めない</label>
+									</span>
+									<input type="text" class="inputText number arial mb2 ml10" style="width:120px; ime-mode: inactive;" id="psmPointCreateReceivablePrice" title="ポイント付与単価[売掛金]" onkeypress="enterCancel(event||window.event);"/><span class="f10 vBottom pointCreateKbn1Disp">&nbsp;円</span><span class="f10 vBottom pointCreateKbn2Disp">&nbsp;%</span>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>ポイント対象除外</p>
+					</th>
+					<td>
+
+						<table width="100%" class="normalTable mt5 mb5">
+							<tr>
+								<th style="width:110px;">
+									<p><img src="../../../img/hmma/icon/down.png" class="mb2" />割引</p>
+								</th>
+								<td>
+									<span id="psmPointDiscountKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointDiscountKbn" value="true"/>除外する</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointDiscountKbn" value="false"/>除外しない</label>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/coopon.png" />クーポン</p>
+								</th>
+								<td>
+									<span id="psmPointCouponKbn">
+									<label class="labelWidth"><input type="radio" name="psmPointCouponKbn" value="true"/>除外する</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+									<label class="labelWidth"><input type="radio" name="psmPointCouponKbn" value="false"/>除外しない</label>
+									</span>
+								</td>
+							</tr>
+							<!--特定クーポン(割引マスタ)-->
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/coopon.png" />特定クーポン</p>
+								</th>
+								<td>
+									<span id="psmPointDiscountTicketKbn">
+									<label class="labelWidth"><input type="radio" name="psmPointDiscountTicketKbn" value="true"/>除外する</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+									<label class="labelWidth"><input type="radio" name="psmPointDiscountTicketKbn" value="false"/>除外しない</label>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<th>
+									<p><img src="../../../img/hmma/icon/coopon.png" />マイレージ</p>
+								</th>
+								<td>
+									<span id="psmPointKmKbn">
+										<label class="labelWidth"><input type="radio" name="psmPointKmKbn" value="true"/>除外する</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+										<label class="labelWidth"><input type="radio" name="psmPointKmKbn" value="false"/>除外しない</label>
+									</span>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+			<table width="100%" class="normalTable mb10 pointTarget3Disp">
+				<tr>
+					<th style="width:180px;">
+						<p class="icoStar">来店ポイント</p>
+					</th>
+					<td>
+						<input type="text" class="inputText number arial mb2" style="width:120px; ime-mode: inactive;" id="psmPointVisit" title="来店ポイント" onkeypress="enterCancel(event||window.event);"/><span class="mTani arial">pt</span>
+						<p><span id="psmPointVisitMessage" class="valimes"/></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+</div>
+
+<div class="tableBackBottom pt10 pl15 pr15 pb10">
+	<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+	<input type="submit" id="doUpdate" style="display:none;"/>
+
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+<span id="isnotisbackBtnFlg" >
+ <a class="backSamePage" onclick="linkSubmit('doHmma09044');">店舗一覧に戻る</a>
+ <input type="submit" id="doHmma09044" style="display:none;"/>
+</span>
+ <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+<!-- 一覧 -->
+<input type="hidden" id="allSetSW" />
+<input type="hidden" id="psmDtoSave" />
+
+<input type="hidden" id="customizeESALON" />
+
+</form>
+</body></html>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 予約管理アラート設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090E2.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090E2Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="officeItemsSave"/>
+<!-- 戻る対応所属 -->
+<input type="hidden" id="attachName-1"/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="selectOffice"/>
+
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		POS端末・WEB予約管理画面で予約登録時に表示されるアラートの有無を設定します。<br/>
+	</p>
+	</div>
+
+
+	<span id="isIkkatuAble" te:omittag="true">
+		<h3 class="mb0">予約管理アラート&nbsp;一括反映</h3>
+		<div class="tableBackBottom">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td colspan="1" class="nowrap" rowspan="1">
+						<p>予約管理アラート</p>
+					</td>
+					<td colspan="1" class="nowrap" rowspan="1">
+						<p>説明</p>
+					</td>
+				</tr>
+				<tbody>
+					<tr>
+						<td><input type="checkbox" id="ikkatuPsmAlertSeatFull"/><label for="ikkatuPsmAlertSeatFull">&nbsp;満席&nbsp;</label></td>
+						<td>予約時間帯の予約数が店舗座席数を超える</td>
+					</tr>
+					<tr class="table_alt">
+						<td><input type="checkbox" id="ikkatuPsmAlertStaffHoliday"/><label for="ikkatuPsmAlertStaffHoliday">&nbsp;スタッフ休日&nbsp;</label></td>
+						<td>予約当日に指名、施術で指定されたスタッフが休日</td>
+					</tr>
+					<tr>
+						<td><input type="checkbox" id="ikkatuPsmAlertStaffTime"/><label for="ikkatuPsmAlertStaffTime">&nbsp;スタッフ予約可能時間外&nbsp;</label></td>
+						<td>予約時間帯に指名、施術で指定されたスタッフが次のいずれか。[勤務時間外]、[休憩時間]、[折衝時間]、[予約不可時間]</td>
+					</tr>
+					<tr class="table_alt">
+						<td><input type="checkbox" id="ikkatuPsmAlertStaffGoods"/><label for="ikkatuPsmAlertStaffGoods">&nbsp;スタッフ対応不可能商品&nbsp;</label></td>
+						<td>施術担当に指定されたスタッフが該当商品対応不可能</td>
+					</tr>
+					<tr>
+						<td><input type="checkbox" id="ikkatuPsmAlertMaxEquipment"/><label for="ikkatuPsmAlertMaxEquipment">&nbsp;特定機材最大数超過&nbsp;</label></td>
+						<td>特定機材使用時間帯の使用数が最大数を超える</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="tableBack pt10 pb10">
+			<a class="btn btn_6c centerAuto" id="ikkatuButton">一括反映</a>
+		</div>
+	</span>
+
+	<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />予約管理アラート&nbsp;店舗別</h3>
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('090E2','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('090E2','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+		<td class="tableBack">
+		<div>
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap" colspan="2" >
+						<p>店舗名</p>
+					</td>
+					<td class="nowrap">
+						<p>予約管理アラート</p>
+					</td>
+				</tr>
+				<tbody id="posSystemManageItems">
+					<tr id="posSystemManageRow" class="dummy">
+						<td class="nowrap" width="10">
+							<p><span id="ofNameDisp" te:omittag="true"/></p>
+								<input type="hidden" id="officeCd" />
+						</td>
+						<td class="nowrap">
+							<p>&nbsp;&nbsp;&nbsp;</p>
+						</td>
+						<td class="nowrap" style="padding-left:0;">
+							<label><input type="checkbox" id="psmAlertSeatFull"/>&nbsp;満席&nbsp;&nbsp;</label>
+							<label><input type="checkbox" id="psmAlertStaffHoliday"/>&nbsp;スタッフ休日&nbsp;&nbsp;</label>
+							<label><input type="checkbox" id="psmAlertStaffTime"/>&nbsp;スタッフ予約可能時間外&nbsp;&nbsp;</label>
+							<label><input type="checkbox" id="psmAlertStaffGoods"/>&nbsp;スタッフ対応不可能商品&nbsp;&nbsp;</label>
+							<label><input type="checkbox" id="psmAlertMaxEquipment"/>&nbsp;特定機材最大数超過&nbsp;&nbsp;</label>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+		<tr>
+			<td width="260">&nbsp;</td>
+			<td class="pagerBottom" align="center">&nbsp;
+				<span id="isdspPrevFlg-21" class="prev">
+		        	<a id="prevPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090E2','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+		        </span>
+
+		        <span id="pageItems-21">
+		        	<span id="isNotnowPageFlg">
+		        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		        			<span id="page" te:omittag="true"/>
+		        		</a>
+		        	</span>
+		        	<span id="isnowPageFlg" class="stay">
+		        		<span id="page" te:omittag="true"/>
+		        	</span>
+		        </span>
+				<span id="isdspNextFlg-21" class="next">
+	        		<a id="nextPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090E2','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+	        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+				</span>
+			</td>
+
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:
+				<div id="pageLimit090E2Items"><input type="hidden" id="pageLimit090E2Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<a onclick="linkSubmit('doSetCancelCountKbn');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetCancelCountKbn" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	<input type="hidden" id="pageLimit090E2ItemsSave" />
+	<input type="hidden" id="page090E2"/>
+	<input type="hidden" id="clkPrevFlg090E2"/>
+	<input type="hidden" id="clkNextFlg090E2"/>
+	<input type="hidden" id="clkLastFlg090E2"/>
+	<input type="hidden" id="lastPageNum090E2"/>
+
+</form>
+</body></html>

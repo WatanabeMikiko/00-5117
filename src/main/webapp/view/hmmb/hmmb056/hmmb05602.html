@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>掲示板 - 内容</title>
+</head>
+<body>
+<form id="hmmb05602Form">
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="bbsCategoryCd"/>
+<input type="hidden" id="bbsThreadCd"/>
+<input type="hidden" id="bbsWriteDataCd"/>
+
+<input type="hidden" id="npFlg"/>
+<input type="hidden" id="startNum"/>
+
+<h3>掲示板 - 内容</h3><br/>
+<span id="haUserName"></span><br/><br/>
+掲示板名：<span id="bbsThreadName"></span>
+<input type="hidden" id="haUserId"/><br/><br/>
+
+<span id="isWriteFlg">
+	本文<br/><textarea id="bbsWriteTextInput"></textarea><br/>
+	<span id="bbsWriteTextMessage"></span><br/>
+	<!--画像<input type="file" id="bbsUploadImgPathInput"/><br/>-->
+	<input type="submit" id="doExecute" value="投稿"/><br/>
+</span>
+
+<input type="submit" id="doFavoriteThread" value="dummy"/><br/><br/>
+<hr/>
+投稿一覧<br/>
+<hr/>
+<div id="bbsItems">
+	<input type="hidden" id="bbsIndex"/>
+	[<span id="haUserName"></span>]&nbsp;<span id="bbsWriteDataCd"></span><br/>
+	<!--<span id="???????"></span><br/>--><!-- 投稿日時 -->
+	<pre><span id="bbsWriteText"></span></pre><br/>
+	<input type="hidden" id="bbsWriteDataCd"/>
+	<span id="isloodImgFlg"><a href="dummy" id="goHmmb05605">画像表示</a></span>
+	<span id="iscompileFlg">
+		<input type="submit" id="doCompile" value="編集"/><br/>
+	</span>
+	<hr/>
+</div>
+
+<span id="isPriveFlg"><a href="dummy" id="goPriv">前</a></span>&nbsp;&nbsp;
+<span id="isNextFlg"><a href="dummy" id="goNext">次</a></span>
+
+<br/>
+<a href="dummy" id="goHmmb05601">スレッド一覧に戻る</a>
+<br/>
+<a href="dummy" id="goHmmb05600">掲示板Topに戻る</a>
+<br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

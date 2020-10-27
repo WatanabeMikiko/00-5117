@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>会計情報ウィンドウ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma029/hmma02907.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma029/hmma02907style.css"/>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body id="blankWindow">
+<form id="hmma02907Form" onSubmit="return doubleSubmitChk();">
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table summary="">
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td><span id="messages" class="stames"></span></td>
+</tr>
+</table>
+<hr/>
+</div>
+
+<div id="subwindow">
+
+	<span id="salReportTotalUpDtoItems" te:omittag="true">
+
+		<div class="title">
+			<div class="left"><h1>注文内容：<img src="https://ag1.power-k.jp/hm-hmma/img/hmma/icon/personal.png" class="mr2"/><span id="kya_name-1" te:omittag="true"/></h1></div>
+			<div class="close"><input type="button" value="×" onclick="closeModal();"/></div>
+		</div>
+		<div class="maincontainer">
+
+			<div class="table salesTable">
+				<table>
+					<thead class="header1">
+					<tr class="tbodyHeader nowrap">
+						<th><p>店舗名</p></th>
+						<th><p>レシート番号</p></th>
+						<th><p>会計日時(売上営業日)</p></th>
+						<th><p>レジ担当</p></th>
+						<th><p>顧客名</p></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+						<th class="nowrap"><p><span id="of_name-1" te:omittag="true"/></p></th>
+						<th class="nowrap"><p><span id="receiptNo" te:omittag="true"/></p></th>
+						<th class="nowrap"><p><span id="sal_sales_date-1" te:omittag="true"/><br />(<span id="sal_open_date-1" te:omittag="true"/>)</p></th>
+						<th class="nowrap"><p><span id="reg_user_name" te:omittag="true"/></p></th>
+						<th class="nowrap"><p><span id="kya_name-2" te:omittag="true"/></p></th>
+					</tr>
+					</tbody>
+				</table>
+				<br />
+				<table>
+					<tr class="tbodyHeader nowrap">
+						<th><p>購入商品</p></th>
+						<th><p>区分</p></th>
+						<th><p>単価</p></th>
+						<th><p>数量</p></th>
+						<th><p>小計</p></th>
+						<th><p>割引</p></th>
+						<th><p>商品売上</p></th>
+						<th><p>コースチケット</p></th>
+						<th><p>担当名</p></th>
+						<th><p>施術担当時間</p></th>
+						<th><p>指名</p></th>
+					</tr>
+
+					<span id="salReportTotalUpGoodsDtoItems" te:omittag="true">
+						<tr>
+							<span id="isDetailsMainDisp-1" te:omittag="true">
+								<td id="detailsTd-1" rowspan="dummy"><p class="tleft"><span id="sad_goods_name-1" te:omittag="true"/><span id="isChkSalesRoundNoCtdName" te:omittag="true"><br clear="none" /><span id="sales_round_no_ctd_name-1" te:omittag="true"/></span></p></td>
+								<td id="detailsTd-2" rowspan="dummy"><p class="tleft"><span id="gds_sales_kbn_name-1" te:omittag="true"/></p></td>
+								<td id="detailsTd-3" rowspan="dummy" class="nowrap"><p><span id="sad_goods_price-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+								<td id="detailsTd-4" rowspan="dummy" class="nowrap"><p><span id="sad_amount-1" te:omittag="true"/></p></td>
+								<td id="detailsTd-5" rowspan="dummy" class="nowrap"><p><span id="sad_goods_total-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+								<td id="detailsTd-6" rowspan="dummy" class="nowrap"><p><span id="sad_discount-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+								<td id="detailsTd-7" rowspan="dummy" class="nowrap"><p><span id="sad_proceeds-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+								<td id="detailsTd-8" rowspan="dummy" class="nowrap"><p><span id="sad_course_used-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							</span>
+							<td><p class="tleft"><span id="sad_ha_user_name-1" te:omittag="true"/></p></td>
+							<td class="nowrap"><p><span id="sad_working_mins-1" te:omittag="true"/><span class="mTani">分</span></p></td>
+							<td class="nowrap"><p class="tleft"><span id="sad_nominate_flg_name-1" te:omittag="true"/></p></td>
+						</tr>
+					</span>
+
+					<tbody class="header1 totalHeader">
+						<tr class="nowrap">
+							<span id="isEcSiteAble-1" te:omittag="true">
+								<th colspan="2"><p>　</p></th>
+								<th><p>送料</p></th>
+								<th><p>手数料</p></th>
+							</span>
+							<span id="isNotEcSiteAble-1" te:omittag="true">
+								<th colspan="4"><p>　</p></th>
+							</span>
+							<th><p>小計合計</p></th>
+							<th><p>割引<br />(ﾎﾟｲﾝﾄ利用)</p></th>
+							<th><p>売上合計<br />(内税)</p></th>
+							<th><p>コースチケット</p></th>
+							<th><p>施術担当</p></th>
+							<th><p>施術時間</p></th>
+							<th><p>指名</p></th>
+						</tr>
+					</tbody>
+					<tr>
+						<span id="isEcSiteAble-2" te:omittag="true">
+							<td colspan="2"><p class="tleft"></p></td>
+							<td class="nowrap"><p><span id="salPostage-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="salSettlementFee-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+						</span>
+						<span id="isNotEcSiteAble-2" te:omittag="true">
+							<td colspan="4"><p class="tleft"></p></td>
+						</span>
+						<td class="nowrap"><p><span id="sal_subtotal-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+						<td class="nowrap"><p><span id="sal_discount_all-1" te:omittag="true"/><span class="mTani">円</span><br />(<span id="sal_use_point-1" te:omittag="true"/><span class="mTani">pt</span>)</p></td>
+						<td class="nowrap"><p><span id="sal_sale_proceeds-1" te:omittag="true"/><span class="mTani">円</span><br />(<span id="sal_consumption_tax-1" te:omittag="true"/><span class="mTani">円</span>)</p></td>
+						<td class="nowrap"><p><span id="sal_course_used-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+						<td><p class="tleft"><span id="sal_ha_user_name-1" te:omittag="true"/></p></td>
+						<td class="nowrap"><p><span id="sal_working_mins-1" te:omittag="true"/><span class="mTani">分</span></p></td>
+						<td class="nowrap"><p class="tleft"><span id="sal_nominate_flg_name-1" te:omittag="true"/></p></td>
+					</tr>
+				</table>
+			</div>
+			<br />
+			<div class="table salesTable totalHeader">
+				<table style="table-layout: fixed;">
+					<thead class="header2">
+						<tr class="nowrap">
+							<td><p>預り金</p></td>
+							<td><p>売掛金</p></td>
+							<td><p>現金支払</p></td>
+							<td><p>クレジット支払</p></td>
+							<td><p>商品券支払</p></td>
+							<td><p>チャージ支払</p></td>
+							<td><p>非課税商品券売上</p></td>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="nowrap"><p><span id="sal_deposit-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="sal_sale_proceeds_receivable-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="sal_sale_proceeds_cash-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="sal_sale_proceeds_credit-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="sal_sale_proceeds_ticket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="sal_use_charge-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+							<td class="nowrap"><p><span id="sal_sale_proceeds_taxfree-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+
+	</span>
+</div>
+
+</form>
+</body></html>

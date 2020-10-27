@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="text/css" http-equiv="Content-Style-Type" />
+<meta content="text/javascript" http-equiv="Content-Script-Type" />
+
+<span id="truckingHeadTag" te:omittag="true" te:escape="false"/>
+<span id="completionHeadTag" te:omittag="true" te:escape="false"/>
+
+<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/master.css?var=3" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmml/hmml010/new_form/sp.css" type="text/css" />
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous" />
+<script src="../../../js/jquery/jquery-2.1.4.min.js"></script>
+
+<link rel="stylesheet" href="../../../js/jquery/animsition/animsition.min.css" type="text/css" />
+<script src="../../../js/jquery/animsition/animsition.min.js"></script>
+<script src="../../../js/jquery/animsition/animsition.edit.js"></script>
+
+<script type="text/javascript">
+<!--
+var submitcount = 1;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(){
+  submitcount = 0;
+}
+function linkSubmit( btnId ) {
+	document.getElementById( btnId ).click();
+}
+window.onload = function(){
+	if(typeof(loadInitFunc) == 'function') {
+		loadInitFunc();
+	}
+	submitcount = 0;
+}
+
+$(function(){
+	$(".password .pw2").css("display", "none");
+	$(".pwbutton").click(function() {
+		$(".password .pw1").css("display", "none");
+		$(".password .pw2").css("display", "inline-block");
+	});
+});
+
+//-->
+</script>
+
+
+</head>
+<body class="animsition">
+
+<form id="hmml01013Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 予期せぬエラー -->
+<div id="allMessagesDisp">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+<span id="iserrFlg" te:omittag="true">
+	<div class="error">
+		<div class="contents">
+			<span id="header_err_msg" te:omittag="true"/>
+		</div>
+	</div>
+</span>
+
+<div id="container">
+
+<div id="header">
+	<span id="isNotNullFormTitleImage" te:omittag="true">
+		<div class="logo"><img id="formTitleImage" src="dummy"/></div>
+	</span>
+</div><!--/header-->
+<div id="main">
+
+	<span id="isNotNullFormTitle" te:omittag="true">
+		<h2><span id="formTitle"  te:omittag="true" te:escape="false"/></h2>
+	</span>
+
+	<div class="contents">
+		<div class="notes">
+			<p style="font-size:18px; text-align:center; color: #ff0000;">ご予約を承りました</p><br />
+			<p style="font-size:14px; text-align:center;">ご入力頂いたメールアドレスへ予約内容を送信しておりますのでご確認ください。</p>
+		</div>
+	</div>
+
+	<hr />
+
+	<div class="contents">
+		<h3><i class="fas fa-building"></i>ご予約のクリニック</h3>
+		<h4><span id="ofName"  te:omittag="true"/></h4>
+		<span id="isNotNullOfAddress" te:omittag="true">
+			<p>
+				<span id="ofAddress"  te:omittag="true"/>&nbsp;
+				<span id="isNotNullSyoukaiMapUrl" te:omittag="true">
+					<a id="syoukaiMap" href="dummy" target="_blank"><img src="../../../img/ico/googlemap.png" style="width:30px;" /></a>
+				</span>
+			</p>
+		</span>
+		<span id="isNotNullOfTel1" te:omittag="true">
+			<p><a id="ofTel1Link" href="dummy"><span id="ofTel1" te:omittag="true"/></a></p>
+		</span>
+
+	</div>
+
+	<hr />
+
+	<div class="contents">
+		<h3><i class="fas fa-clock"></i>ご予約日時</h3>
+		<div class="reserveday"><p>
+			<b><span id="reservationYear"  te:omittag="true"/></b>年
+			<b><span id="reservationMonth"  te:omittag="true"/></b>月
+			<b><span id="reservationDay"  te:omittag="true"/></b>日&nbsp;<span id="reservationWeek"  te:omittag="true"/>
+			<b><span id="reservationTime"  te:omittag="true"/></b>から
+		</p></div>
+	</div>
+
+	<hr />
+
+		<div class="contents">
+		<div class="form">
+
+			<table>
+				<tr>
+					<th>お名前</th>
+					<td>
+						<ul>
+							<li><p>姓:</p><b><span id="kyaNameSei"  te:omittag="true"/></b></li>
+							<li><p>名:</p><b><span id="kyaNameMei"  te:omittag="true"/></b></li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<th>フリガナ</th>
+					<td>
+						<b><span id="kyaFurigana"  te:omittag="true"/></b>
+					</td>
+				</tr>
+				<tr>
+					<th>性別</th>
+					<td>
+						<b><span id="kyaGender"  te:omittag="true"/></b>
+					</td>
+				</tr>
+				<tr>
+					<th>生年月日</th>
+					<td>
+						<span id="isNotNullBirthday" te:omittag="true">
+							<b><span id="kyaBirthdayYear"  te:omittag="true"/>年<span id="kyaBirthdayMonth"  te:omittag="true"/>月<span id="kyaBirthdayDay"  te:omittag="true"/>日</b>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th>ご連絡先電話番号</th>
+					<td>
+						<ul>
+							<li><p>電話番号:</p><b><span id="kyaTel1"  te:omittag="true"/></b></li>
+							<li><p>携帯番号:</p><b><span id="kyaMTel1"  te:omittag="true"/></b></li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<th>メールアドレス</th>
+					<td>
+						<b><span id="kyaMailAddress"  te:omittag="true"/></b>
+					</td>
+				</tr>
+				<tr>
+					<th>ご希望ログインパスワード</th>
+					<td>
+						<div class="password"><b class="pw1">************</b><b class="pw2"><span id="kyaPass"  te:omittag="true"/></b></div>
+						<div class="button mini"><input type="button" value="パスワードを表示" class="pwbutton" /></div>
+					</td>
+				</tr>
+				<tr>
+					<th>その他ご要望など</th>
+					<td>
+						<b><span id="reservBikouDsp"  te:omittag="true" te:escape="false"/></b>
+					</td>
+				</tr>
+			</table>
+
+		</div>
+	</div>
+
+
+
+</div><!--/main-->
+<div id="footer">
+<!--
+	<p>&copy; All Rights Reserved.</p>
+-->
+</div><!--/footer-->
+
+</div><!--/container-->
+
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sFormNo" />
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="officeCnt"/>
+
+<input type="hidden" id="reservationDate"/>
+<input type="hidden" id="reservationStartTime"/>
+
+<input type="hidden" id="kyaNameSei-30"/>
+<input type="hidden" id="kyaNameMei-30"/>
+<input type="hidden" id="kyaFurigana-30"/>
+<input type="hidden" id="kyaSex-30"/>
+<input type="hidden" id="kyaBirthdayYear-30"/>
+<input type="hidden" id="kyaBirthdayMonth-30"/>
+<input type="hidden" id="kyaBirthdayDay-30"/>
+<input type="hidden" id="kyaTel1-30"/>
+<input type="hidden" id="kyaMTel1-30"/>
+<input type="hidden" id="kyaMailAddress-30"/>
+<input type="hidden" id="kyaPass-30"/>
+<input type="hidden" id="reservBikou-30"/>
+
+<input type="hidden" id="rsvMinVal"/>
+
+</form>
+
+<div id="waiting_cursor" style="display:none;">
+	<div class="loading">
+	<div class="lds-css ng-scope"><div style="width:100%; height:100%" class="lds-ellipsis"><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div></div></div>
+	</div>
+</div>
+
+</body>
+</html>

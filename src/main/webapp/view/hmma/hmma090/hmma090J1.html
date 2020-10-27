@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 書面設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script>
+	$(document).ready(function(){
+		$("#csAdvancesConservationFlag0,#csAdvancesConservationFlag1").change(csAdvancesConservationFlagChange);
+		csAdvancesConservationFlagChange();
+	});
+	var csAdvancesConservationFlagChange = function(){
+		if($("#csAdvancesConservationFlag1").is(":checked")){
+			$("#csAdvancesConservationContent").removeAttr("disabled");
+			$("#csAdvancesConservationContent").removeClass("disabled");
+		}else{
+			$("#csAdvancesConservationContent").attr("disabled", "disabled");
+			$("#csAdvancesConservationContent").addClass("disabled");
+		}
+	}
+</script>
+
+</head>
+<body>
+<form id="hmma090J1Form" onSubmit="return doubleSubmitChk()" enctype="multipart/form-data">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<h3 class="noBorder">
+	<span id="isNotAllConfigurationFlag-1" te:omittag="true"><span id="officeName-1" te:omittag="true"/>の</span>書面設定
+</h3>
+
+<div class="tableBackBottom pt5 pl15 pr15 pb15">
+	<h4>概要書面・同意書</h4>
+	<table width="100%" class="normalTable mb15">
+		<tr>
+			<th style="width:180px;">
+				<p>法人名（個人事業主様は屋号）</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="csCorporateName" title="法人名" onkeypress="enterCancel(event||window.event);" style="width:240px;"/><br/>
+				<span id="csCorporateNameMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th style="width:180px;">
+				<p>代表社名</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="csRepresentativeName" title="代表者名" onkeypress="enterCancel(event||window.event);" style="width:240px;"/><br/>
+				<span id="csRepresentativeNameMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th style="width:180px;">
+				<p>住所・電話</p>
+			</th>
+			<td>
+				<div class="fleft mr3">
+					<p class="f10">郵便番号：</p><input type="text" class="inputText" id="csPostNo" title="郵便番号" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+					<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+					<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+					<br/><span id="csPostNoMessage" class="valimes"/>
+				</div>
+				<div class="clear"></div>
+				<div class="fleft mr3">
+					<p class="f10">住所：</p>
+					<input type="text" class="inputText" id="csAddress" title="住所" size="100" style="ime-mode: active; width:500px;" onkeypress="enterCancel(event||window.event);" /><br/>
+					<span id="csAddressMessage" class="valimes"/>
+				</div>
+				<div class="fleft mr3">
+					<p class="f10">電話番号：</p>
+					<input type="text" class="inputText" id="csTel" title="電話番号" size="30" style="ime-mode: disabled; width:249px;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="csTelMessage" class="valimes"/>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th style="width:180px;">
+				<p>概要書面</p>
+				<ul class="mt5">
+					<li><a style="font-weight:normal;" href="../../../img/contractpdf/g2.pdf?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="概要書面pdf(雛形)" class="mr5 vTop" />概要書面.pdf (雛形)</a></li>
+					<li><a style="font-weight:normal;" href="../../../img/contractpdf/g2.docx?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/doc.gif" alt="概要書面docx(雛形)" class="mr5 vTop" />概要書面.docx (雛形)</a></li>
+				</ul>
+			</th>
+			<td class="pt15">
+				<span id="isNotOutlinePdf" te:omittag="true">
+					<p class="mb5">
+						<a href="../../../img/contractpdf/g2.pdf?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="雛形概要書面pdf" class="mr5 vTop" />概要書面.pdf (雛形)</a>
+						<span class="f10 ml10">※予め雛形が設定されています、修正される場合は、雛形のWORDファイル等をご利用頂き、PDFファイルを作成の上アップロードしてください。</span>
+					</p>
+				</span>
+				<span id="isOutlinePdf" te:omittag="true">
+					<span id="isOutlinePdfFileExists" te:omittag="true">
+						<p class="mb5"><a id="outlinePdfLink" href="dummy" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="概要書面pdf" class="mr5 vTop" />概要書面.pdf</a></p>
+					</span>
+					<span id="isNotOutlinePdfFileExists" te:omittag="true">
+						<p class="mb5">概要書面PDFファイルが見つかりません。</p>
+					</span>
+				</span>
+				<div class="commentBox">
+					<input type="file" id="csOutlinePdfUploadedFile" onchange="linkSubmit('doCsOutlinePdfUpLoad');"/><br/>
+					<span id="csOutlinePdfUploadedFileMessage" class="valimes"/>
+				</div>
+				<input type="submit" id="doCsOutlinePdfUpLoad" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+
+	<h4>契約書・約款</h4>
+	<table width="100%" class="normalTable">
+		<tr>
+			<th style="width:180px;">
+				<p>入会金</p>
+			</th>
+			<td>
+				<span id="csEntranceFeeFlag">
+					<p>
+						<input type="radio" id="csEntranceFeeFlag0" name="csEntranceFeeFlag" value="true"/>&nbsp;<label for="csEntranceFeeFlag0">有効</label>　／
+						<input type="radio" id="csEntranceFeeFlag1" name="csEntranceFeeFlag" value="false" />&nbsp;<label for="csEntranceFeeFlag1">無効</label>
+					</p>
+				</span>
+			</td>
+		</tr>
+		<tr>
+			<th style="width:180px;">
+				<p>前受金保全措置</p>
+			</th>
+			<td>
+				<span id="csAdvancesConservationFlag">
+					<p><input type="radio" id="csAdvancesConservationFlag0" name="csAdvancesConservationFlag" value="false"/>&nbsp;<label for="csAdvancesConservationFlag0">行っていません</label></p>
+					<p><input type="radio" id="csAdvancesConservationFlag1" name="csAdvancesConservationFlag" value="true" />&nbsp;<label for="csAdvancesConservationFlag1">行っています</label></p>
+				</span>
+				<input type="text" class="inputText" id="csAdvancesConservationContent" title="前受金保全措置" onkeypress="enterCancel(event||window.event);" style="width:98%;"/>
+				<span id="csAdvancesConservationContentMessage" class="valimes"></span>
+			</td>
+		</tr>
+		<tr>
+			<th style="width:180px;">
+				<p>約款</p>
+				<ul class="mt5">
+					<li><a style="font-weight:normal;" href="../../../img/contractpdf/k2.pdf?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="約款pdf(雛形)" class="mr5 vTop" />約款.pdf (雛形)</a></li>
+					<li><a style="font-weight:normal;" href="../../../img/contractpdf/k2.docx?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/doc.gif" alt="約款docx(雛形)" class="mr5 vTop" />約款.docx (雛形)</a></li>
+				</ul>
+			</th>
+			<td class="pt15">
+				<span id="isNotClausePdf" te:omittag="true">
+					<p class="mb5">
+						<a href="../../../img/contractpdf/k2.pdf?newwindow=true" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="雛形約款PDF" class="mr5 vTop" />約款.pdf (雛形)</a>
+						<span class="f10 ml10">※予め雛形が設定されています、修正される場合は、雛形のWORDファイル等をご利用頂き、PDFファイルを作成の上アップロードしてください。</span>
+					</p>
+				</span>
+				<span id="isClausePdf" te:omittag="true">
+					<span id="isClausePdfFileExists" te:omittag="true">
+						<p class="mb5"><a id="clausePdfLink" href="dummy" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="約款PDF" class="mr5 vTop" />約款.pdf</a></p>
+					</span>
+					<span id="isNotClausePdfFileExists" te:omittag="true">
+						<p class="mb5">約款PDFファイルが見つかりません。</p>
+					</span>
+				</span>
+				<div class="commentBox">
+					<input type="file" id="csClausePdfUploadedFile" onchange="linkSubmit('doCsClausePdfUpLoad');"/><br/>
+					<span id="csClausePdfUploadedFileMessage" class="valimes"/>
+				</div>
+				<input type="submit" id="doCsClausePdfUpLoad" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBack pt10 pb10">
+	<a onclick="linkSubmit('doSetting');" class="btn btn_8c centerAuto">設定を反映する</a>
+	<input type="submit" id="doSetting" style="display:none" onclick="return settingConfirm();"/>
+</div>
+<div style="padding:20px 15px;">
+	<div class="commentBox" style="padding:20px;">
+		<h4>アップロード用ファイルの編集手順について</h4>
+		<br/>
+		■アップロード用PDFファイルを作成します。<br/>
+		1.「概要書面」及び「約款」の内容を変更するにはWORDファイルをダウンロードし画面を開きます。<br/>
+		2.&nbsp;&nbsp;編集を終えたらPDF形式で保存します。<br/>
+		<br/>
+		■PDFファイルをアップロードします。<br/>
+		3.「参照」をクリックし作成したPDFファイルを選択し画面下部の「設定を反映する」ボタンをクリックします。<br/>
+		4.&nbsp;&nbsp;編集したPDFファイルから元の雛型に戻したい場合は「概要書面.pdf(雛型)」をダウンロードし保存します。<br/>
+		5.「参照」をクリックし保存した「概要書面.pdf(雛型)」を選択し「設定を反映する」ボタンをクリックします。<br/>
+		<br/>
+		※「概要書面」のWORDファイル編集時のご注意<br/>
+		　　同意署名欄を挿入する為、書面下部10行程度のスペースをあけるようにしてください。<br/>
+		　　PDFファイルアップロード後は、予め<a id="outlinePreviewPdfLink" href="dummy" target="_blank">印刷プレビュー</a>をご確認くださいますようお願い致します。<br/>
+	</div>
+</div>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<span id="isnotisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma090J0-1')" class="backSamePage">店舗選択に戻る</a>
+	<input type="submit" id="doHmma090J0-1" style="display:none;"/>
+	</span>
+	<span id="isisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	</span>
+</div>
+
+<input type="hidden" id="selectOffice-100"/>
+<input type="hidden" id="officeName-100" />
+
+<input type="hidden" id="csAddCdItemsSave" />
+<input type="hidden" id="contractSettingDtoSave" />
+<input type="hidden" id="allConfigurationFlag-100" />
+<input type="hidden" id="insertFlag-100" />
+
+</form>
+</body>
+</html>

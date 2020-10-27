@@ -1,0 +1,104 @@
+table.maillist tr td.mgButtonTd
+{
+	margin:0;
+	text-indent:0px;
+	padding:1px 0 1px 0 ;
+	line-height:1px;
+}
+
+.addButtonMG
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_add_off.jpg) no-repeat;
+}
+.addButtonMG:hover
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_add_on.jpg) no-repeat;
+}
+.addButtonMG_off
+{
+	line-height:1px;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_add_down.jpg) no-repeat;
+}
+
+.exclusionButtonMG
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_exclusion_off.jpg) no-repeat;
+}
+.exclusionButtonMG:hover
+{
+	line-height:1px;
+	cursor:pointer;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_exclusion_on.jpg) no-repeat;
+}
+.exclusionButtonMG_off
+{
+	line-height:1px;
+	padding:0;
+	margin:0;
+	border:0;
+	width:51px;
+	height:26px;
+	background:url(../../../img/hmma/buttons/btn_exclusion_down.jpg) no-repeat;
+}
+
+
+.mgListTh
+{
+	width:110px;
+	overflow:hidden;
+}
+
+.mgListTd
+{
+	width:100%;
+	overflow:hidden;
+}
+
+.step1-2down
+{
+
+}
+
+.step1-3down
+{
+
+}
+
+
+
+
+
+
+
+

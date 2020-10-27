@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LiveMembersお知らせ内容</title>
+
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M12.css?var=201703" type="text/css" />
+
+<script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090M12.js?var=201711"></script>
+
+</head>
+<body>
+
+<form id="hmma090M12Form" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+				</li>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istextBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M6');" shape="rect">&nbsp;</a>LiveMembers お知らせ内容</h2>
+
+<!--
+	<span id="allMessages" class="stames"></span>
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+-->
+
+<div class="pd15 tableBackBottom">
+
+    <table width="100%" class="normalTable">
+    	<tr>
+        	<th width="10" class="nowrap">
+        		公開日
+        	</th>
+        	<td>
+						<span id ="isroKoukaiKbn1" te:omittag="true">非公開</span>
+						<span id ="isroKoukaiKbn2" te:omittag="true">今すぐ公開</span>
+						<span id ="isroKoukaiKbn3" te:omittag="true">公開日指定</span>
+
+						<span id ="isroKoukaiKbn3-1" te:omittag="true">
+							&nbsp;
+							<span id ="roKoukaiDate" te:omittag="true"/>
+						</span>
+
+        	</td>
+    	</tr>
+    	<span id ="isRoRangeKbnOffice" te:omittag="true">
+	     	<tr>
+	        	<th width="10" class="nowrap">
+	        		公開範囲（店舗）
+	        	</th>
+	        	<td>
+	        		<div id="koukaiOfficeNameItems" te:omittag="true">
+	        			<img style="margin:-1px 4px 0 0;" src="../../../img/hmma/icon/shop.png"/><span id ="ofName" te:omittag="true"/>
+								<span id ="isNotLastIndex_KoukaiOfficeNameItems" te:omittag="true">／</span>
+	        		</div>
+	        	</td>
+	    	</tr>
+    	</span>
+    	<span id ="isNotRoRangeKbnOffice" te:omittag="true">
+	    	<tr>
+	        	<th width="10" class="nowrap">
+	        		公開範囲（顧客）
+	        	</th>
+	        	<td>
+								<span id ="isNotZeroKokyakuCnt" te:omittag="true">
+	    						<a id="goHmma090M13" href="hmma090M13.html?reservationOshiraseId=dummy" class="btn_s btn_11c_s"><span id="kokyakuCnt" te:omittag="true"/>&nbsp;<span>名</span></a>
+								</span>
+								<span id ="isZeroKokyakuCnt" te:omittag="true">
+									0&nbsp;名
+								</span>
+	        	</td>
+	    	</tr>
+    	</span>
+    	<tr>
+        	<th width="10" class="nowrap">
+        		投稿者（店舗）
+        	</th>
+        	<td>
+        		<img style="margin:-1px 4px 0 0;" src="../../../img/hmma/icon/shop.png"/><span id ="roToukouOfficeName" te:omittag="true"/>
+        	</td>
+    	</tr>
+    	<tr>
+        	<th width="10" class="nowrap">
+        		投稿者（スタッフ）
+        	</th>
+        	<td>
+							<span id ="isExistsRoToukouUserName" te:omittag="true">
+		        		<img id ="roToukouUserIcon" style="margin:-1px 4px 0 0;" src="dummy"/><span id ="roToukouUserName" te:omittag="true"/>
+		        	</span>
+        	</td>
+    	</tr>
+    	<tr>
+        	<th width="10" class="nowrap">
+        		カテゴリー
+        	</th>
+        	<td>
+        		<div id="categoryNameItems" te:omittag="true">
+        			<span id ="rocCategoryName" te:omittag="true"/>
+							<span id ="isNotLastIndex_CategoryNameItems" te:omittag="true">／</span>
+        		</div>
+        	</td>
+    	</tr>
+    	<tr>
+        	<th width="10" class="nowrap">
+        		アイキャッチ画像
+        	</th>
+        	<td align="left">
+						<span id="isattachFileEyecatchImgFlg" te:omittag="true">
+							<div id="eyecatch">
+								<div class="box">
+									<div class="eyeimage">
+										<div class="imageposition">
+											<img id="eyecatchUploadImage" src="dummy"/>
+										</div>
+									</div>
+								</div>
+							</div>
+						</span>
+        	</td>
+    	</tr>
+    	<tr>
+        	<th width="10" class="nowrap">
+        		タイトル
+        	</th>
+        	<td>
+    				<span id="roTitle" te:omittag="true"/>
+        	</td>
+    	</tr>
+    	<tr>
+        	<th width="10" class="nowrap">
+        		本文
+        	</th>
+        	<td class="bodyText" style="background:#ffffff;" align="left">
+						<span id="roText" te:escape="false" te:omittag="true"/>
+        	</td>
+    	</tr>
+    </table>
+
+    <span id="isNotDeleteable-1" te:omittag="true">
+    		<div style="margin:20px 0 5px;">
+					<p style="text-align:center;">ログインユーザの所属店舗以外で[投稿]、[公開]されているお知らせは、編集･削除できません。</p>
+    		</div>
+    </span>
+
+    <span id="isDeleteable-1" te:omittag="true">
+    		<div style="margin:20px 0 5px;">
+    			<a id="doEditLink" href="javascript:void(0);" onclick="linkSubmit('doEdit');" class="btn btn_10c centerAuto">編集</a>
+    			<input type="submit" id="doEdit" style="display:none;"/>
+    		</div>
+    </span>
+
+		<div style="margin:20px 0 5px;">
+			<a id="doCopyLink" href="javascript:void(0);" onclick="linkSubmit('doCopy');" class="btn btn_15c centerAuto">お知らせ内容をコピーして新規作成</a>
+			<input type="submit" id="doCopy" style="display:none;"/>
+		</div>
+
+</div>
+
+<div align="left" class="tableBack pl15 pt10 pb10">
+
+
+  <span id="isDeleteable-2" te:omittag="true">
+    	<div style="margin:20px 0 5px;">
+    		<a id="doDelLink" href="javascript:void(0);" onclick="linkSubmit('doDel');" class="btn btn_10c centerAuto">削除</a>
+    		<input type="submit" id="doDel" style="display:none;" onclick="return deleteConfirm();"/>
+    	</div>
+  </span>
+
+	<a class="backSamePage" onclick="linkSubmit('doHmma090M6');" shape="rect">戻る</a>
+	<input type="submit" id="doHmma090M6" style="display:none;"/>
+</div>
+
+<input type="hidden" id="reservationOshiraseId-30"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="deleteable-30"/>
+
+</form>
+</body>
+</html>

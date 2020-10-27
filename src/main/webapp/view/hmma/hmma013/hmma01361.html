@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>通知メール配信除外顧客参照</title>
+</head>
+<body>
+<form id="hmma01361Form" onSubmit="return doubleSubmitChk()">
+<!-- タイトル／ヘルプ -->
+<table class="c_subkinou">
+	<tr>
+		<td><font size="+1"><b>通知メール配信除外顧客参照</b></font></td>
+	</tr>
+</table>
+<!-- 標準メッセージ -->
+<hr/>
+<div id="messageDisp" style="dummy">
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td height="30" valign="top">
+		<span id="messages" class="stames" te:omittag="true"></span>
+	</td>
+</tr>
+</table>
+<hr/>
+</div>
+<!-- 配信除外顧客リスト -->
+<font size="+1"><b>配信除外顧客リスト</b></font>
+<table width="100%">
+	<thead class="theader">
+		<th width="10%"><span title="アンケート通知メールフラグ">アンケート通知</span></th>
+		<th width="30%">メールアドレス</th>
+		<th width="20%">顧客名</th>
+		<th width="40%">住所</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="senqExceptKokyakuItems">
+	<tr id="korow" class="dummy">
+		<td width="5%" align="center">
+			<span id="isenqFlg" te:omittag="true"><span title="アンケート通知メールフラグ=ON">希望する</span></span>
+			<span id="isNotenqFlg" te:omittag="true"><span title="アンケート通知メールフラグ=OFF">希望しない</span></span>
+		</td>
+  	<td width="35%">
+			<span id="kyaMailAddress" te:omittag="true"/>
+  	</td>
+		<td width="20%">
+			<span id="kyaName" te:omittag="true"/>
+		</td>
+  	<td width="40%">
+			<span id="kyaAddTp" title="dummy"><span id="kyaCutAddressDsp" te:omittag="true"/></span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+
+<br/>
+<input type="submit" id="doBackPage" value="backbtnLabel" class="btn"/>
+
+<!-- 09/09/05 ootsubo  save data -->
+<input type="hidden" id="windowRetPage-30"/>
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="htmlCode-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqExceptKokyakuCnt-30"/>
+
+</form>
+</body>
+</html>

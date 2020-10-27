@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > スタッフ管理 > ヘルプ設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/timepicker.customize.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090A5.js"></script>
+
+<style type="text/css">
+<!--
+.ui-datepicker-trigger {
+     margin-left:5px;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090A5Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09081');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/calendar.png" /><span id="staffName-2" te:omittag="true"/>のヘルプ設定
+	</h2>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3><img src="../../../img/hmma/icon/plus2.gif" />ヘルプ新規追加</h3>
+
+				<div class="pl15 pr15 mb0">
+					<table class="normalTable" width="100%">
+					<tr>
+						<th class="nowrap" width="10">
+							<p>所属店舗</p>
+						</th>
+						<td>
+							<p><span id="tenpoGroupName" te:omittag="true"/></p>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>スタッフ名</p>
+						</th>
+						<td>
+							<p><span id="staffName-3" te:omittag="true"/></p>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>ヘルプ日</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="insHelpDate" title="ヘルプ日" onkeypress="enterCancel(event||window.event);"/>
+							<span id="insHelpDateMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>ヘルプ先店舗</p>
+						</th>
+						<td>
+							<select id="insOfficeCd" title="ヘルプ先店舗" onkeypress="enterCancel(event||window.event,'doSerch');">
+								<option value="0"></option>
+							</select>
+							<span id="insOfficeCdMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>出退勤時間</p>
+						</th>
+						<td>
+							<input type="text" id="insHelpStart" class="inputText time" maxlength="5"/>
+							<span id="insHelpStartMessage" class="valimes"/>
+							～
+							<input type="text" id="insHelpEnd" class="inputText time" maxlength="5"/>
+							<span id="insHelpEndMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>移動時間(分)</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="insTransitMinutes" title="移動時間(分)" maxlength="4" onkeypress="enterCancel(event||window.event);"/>
+							<span id="insTransitMinutesMessage" class="valimes"/>
+						</td>
+					</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doInsert');" shape="rect"><img src="../../../img/hmma/icon/plus2.gif" />追加</a>
+			<input type="submit" id="doInsert" onclick="return saveConfirm();" style="display:none" />
+		</td></tr>
+
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/employGroup.png" />ヘルプ一覧</h3>
+			</td>
+		</tr>
+
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td id="doHelpDateSortLink" onclick="linkSubmit('doHelpDateSort');" style="cursor:pointer;" title="ヘルプ日で並べ替え" class="sort">
+						<div  class="maillist_title_cell">
+							<a><nobr>ヘルプ日</nobr></a>
+							<input type="submit" id="doHelpDateSort" style="display:none;"/>
+							<div id="helpDateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="helpDateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td id="doHelpOfficeNameSortLink" onclick="linkSubmit('doHelpOfficeNameSort');" style="cursor:pointer;" title="ヘルプ先店舗で並べ替え" class="sort">
+						<div  class="maillist_title_cell">
+							<a><nobr>ヘルプ先店舗</nobr></a>
+							<input type="submit" id="doHelpOfficeNameSort" style="display:none;"/>
+							<div id="helpOfficeNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="helpOfficeNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td>
+						<p><nobr>出勤時間</nobr></p>
+					</td>
+					<td>
+						<p><nobr>退勤時間</nobr></p>
+					</td>
+					<td>
+						<p><nobr>移動時間(分)</nobr></p>
+					</td>
+					<td class="nowrap" style="width:80px;">
+						<p><nobr>削除</nobr></p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="haUserHelpItems">
+					<tr id="helprows" class="dummy">
+						<td width="100px">
+							<p><span id="helpDate" te:omittag="true" /></p>
+							<input type="hidden" id="haUserHelpIndex"/>
+						</td>
+						<td>
+							<p id="icoShop" class="dummy"><span id="ofNameDisp" te:omittag="true" /></p>
+						</td>
+						<td width="60px">
+							<p><span id="helpStartTime" te:omittag="true" /></p>
+						</td>
+						<td width="60px">
+							<p><span id="helpEndTime" te:omittag="true" /></p>
+						</td>
+						<td width="80px" class="nowrap tright">
+							<p><span id="transitMinutes" te:omittag="true" /></p>
+						</td>
+						<td width="80px">
+							<a id="doDeleteLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+							<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none;"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			</td>
+		</tr>
+	</table>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<span id="isIsbackBtnFlg-1" te:omittag="true"><a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a></span>
+	</div>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09081');" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma09081" style="display:none"/>
+	</div>
+
+
+<input type="hidden" id="officeCdItemsSave" />
+<input type="hidden" id="sortType090A5"/>
+
+</form>
+</body>
+
+</html>

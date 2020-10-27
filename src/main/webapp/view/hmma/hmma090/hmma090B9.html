@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 担当者設定 > 部門紐付け設定</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09085.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090B9.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090B9Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテに戻る</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2>
+	<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09081');" class="back">&nbsp;</a>部門紐付け設定
+</h2>
+
+<div class="tableBack">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBack">
+		<table>
+			<tr height="50px">
+				<th style="width:auto; padding-top:4px;">&nbsp;&nbsp;&nbsp;&nbsp;所属店舗</th>
+				<td align="left">
+					<select id="tenpoGroup" style="display:inline;"></select>&nbsp;&nbsp;
+				</td>
+				<td align="left">
+					<a onclick="linkSubmit('doSerchTenpo');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+					<input type="submit" id="doSerchTenpo" style="display:none;"/>
+				</td>
+				<td align="left">
+					<p>&nbsp;&nbsp;※検索を実行すると、保存していない変更は取消されます。</p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="vTop" style="width:170px;">
+				<p class="tableTitle">スタッフ</p>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="vTop" style="width:250px;">
+					<p class="tableTitle">
+						部門
+					</p>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="vTop" >
+				<p class="tableTitle">
+					スタッフに紐付ける部門
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<div style="overflow-y:scroll; height:460px; background:#ffffff;" id="goodsGroupScrollDiv">
+					<!-- スタッフ一覧 -->
+					<table width="100%" class="goodsGroup">
+						<tbody id="hansokuUserItems">
+								<tr id="hansokuUserRow" class="dummy">
+									<td id="doSelectHansokuUserLink" href="#" onclick="dummy">
+										<p>
+											<span id="haUserName" te:omittag="true"/>
+											<input type="submit" id="doSelectHansokuUser" style="display:none;"/>
+										</p>
+									</td>
+								</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td>
+				<div style="overflow-y:scroll; height:460px; background:#ffffff;" id="goodsScrollDiv">
+					<!-- 部門一覧 -->
+					<table width="100%" id="stripe-table" class="goods">
+						<tbody id="goodsSectionDtoItems">
+							<!-- 未選択の部門 -->
+							<tr id="goodsSectionRow" class="dummy">
+								<td id="doSelectGoodsSectionLink" href="#" onclick="dummy">
+									<p>
+										<span id="sectionName" te:omittag="true"/>
+										<input type="submit" id="doSelectGoodsSection" style="display:none;"/>
+									</p>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td>
+				<div style="overflow-y:scroll; height:460px;" class="selectedGoodsBackgroundColor" id="selectedGoodsScrollDiv">
+					<span id="isExistsSelectedGoodsSection" te:omittag="true">
+						<!-- 選択商品 -->
+						<div class="sortItemTable">
+							<table width="100%">
+								<tbody id="selectedGoodsSectionItems" class="sortTable">
+
+									<span id="isNotDeleteGoodsSection" te:omittag="true">
+
+									<tr class="noSort">
+										<td class="noSort"></td>
+										<td class="mainCell">
+											<p>
+												<span id="sectionName" te:omittag="true"/>
+											</p>
+										</td>
+										<td class="end">
+											<a id="doDeleteGoodsSectionLink" href="#" onclick="dummy" class="btnDelete"></a>
+											<input type="submit" id="doDeleteGoodsSection" style="display:none;"/>
+										</td>
+									</tr>
+
+									</span>
+
+								</tbody>
+							</table>
+						</div>
+					</span>
+					<span id="isNotExistsSelectedGoodsSection" te:omittag="true">
+						<img src="../../../img/hmma090/hmma090B9/bg_item_nothing03.png" />
+					</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class="tableBack pt10 pb15">
+	<a id="doSearchLink" onclick="linkSubmit('doUpdate');" class="btn btn_4c centerAuto">保存</a>
+	<input type="submit" id="doUpdate" style="display:none;" onclick="return updateConfirm();"/>
+</div>
+
+<input type="hidden" id="targetHansokuUserDtoSave" />
+<input type="hidden" id="staffName" />
+<input type="hidden" id="selectedGoodsGroup" />
+<input type="hidden" id="goodsGroupItemsSave"/>
+<input type="hidden" id="goodsItemsSave"/>
+<input type="hidden" id="selectedGoodsItemsSave"/>
+
+<input type="hidden" id="goodsGroupScroll"/>
+<input type="hidden" id="goodsScroll"/>
+<input type="hidden" id="selectedGoodsScroll"/>
+<input type="hidden" id="selectedGoodsAddFlg"/>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09081');" class="backSamePage">スタッフ一覧に戻る</a>
+	<input type="submit" id="doHmma09081" style="display:none"/>
+</div>
+</form>
+</body></html>

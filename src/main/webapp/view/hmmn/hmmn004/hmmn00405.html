@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>日別売上集計バッチ制御一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmmn/common/superTables.css?d=20191101"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+<script type="text/javascript" >
+<!--
+window.onload = function() {
+	var mySt = new superTable("jissekiTable", {
+		fixedCols : 0,
+		headerRows : 1,
+		onStart : function () {
+			//高さ設定
+			var height;
+			//画面の高さ取得
+			if(window.innerHeight){
+				height = window.innerHeight;
+			}else if(document.documentElement && document.documentElement.clientHeight){
+				height = document.documentElement.clientHeight;
+			}else if(document.body && document.body.clientHeight){
+				height = document.body.clientHeight;
+			}
+
+			//ヘッダーと表以外の高さを引く（表はデフォルトで高さ0となっているためmainContainerの高さを引けばよい）
+			height -= (document.getElementById("mainContainer").offsetHeight - document.getElementById("jissekiContainer").offsetHeight);
+
+			//600ピクセルを下回る場合、500ピクセルか表の高さ+20の小さい方を指定する
+			if(height < 600){
+				if(document.getElementById("jissekiTable").offsetHeight < 580){
+					height = document.getElementById("jissekiTable").offsetHeight + 20;
+				}else{
+					height = 600;
+				}
+			}
+
+			//containerの高さをピクセル指定で設定する
+			document.getElementById("jissekiContainer").style.height = height + "px";
+
+			//containerの幅をピクセル指定で設定する（mainContainerの幅を設定）
+			document.getElementById("jissekiContainer").style.width = document.getElementById("mainContainer").offsetWidth - 210 + "px";
+		}
+	});
+}
+-->
+</script>
+</head>
+<body>
+<form id="hmmn00405Form">
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<table width="100%" style="font-size:12px;">
+	<tr>
+		<td colspan="2">
+			抽出条件
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			会社コード
+		</td>
+		<td>
+			<input type="text" class="ipt" size="5" id="extCompanyCd" style="ime-mode:disabled; width:300px;" maxlength="5" onkeypress="enterCancel(event||window.event);" />
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			店舗コード
+		</td>
+		<td>
+			<input type="text" class="ipt" size="5" id="extOfficeCd" style="ime-mode:disabled; width:300px;" maxlength="5" onkeypress="enterCancel(event||window.event);" />
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			対象営業日
+		</td>
+		<td>
+			<input type="text" class="ipt" size="8" id="extOpenDate" style="ime-mode:disabled; width:300px;" maxlength="8" onkeypress="enterCancel(event||window.event);" />
+			※LIKE条件可能
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			処理ステータス
+		</td>
+		<td>
+			<select id="extProcStat" onkeypress="enterCancel(event||window.event,'doSerch');">
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2">
+			<input type="submit" class="btn" id="doExtract" value="抽出"/>
+		</td>
+	</tr>
+</table>
+<hr/>
+<table width="100%" style="font-size:12px;">
+	<tr>
+		<td style="width:120px">
+			会社コード
+		</td>
+		<td>
+			<input type="text" class="ipt" size="5" id="insCompanyCd" style="ime-mode:disabled; width:300px;" maxlength="5" onkeypress="enterCancel(event||window.event);" title="会社コード" />
+			<br/><span id="insCompanyCdMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			店舗コード
+		</td>
+		<td>
+			<input type="text" class="ipt" size="5" id="insOfficeCd" style="ime-mode:disabled; width:300px;" maxlength="5" onkeypress="enterCancel(event||window.event);" title="店舗コード" />
+			<br/><span id="insOfficeCdMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			対象営業日
+		</td>
+		<td>
+			<input type="text" class="ipt" size="8" id="insOpenDate" style="ime-mode:disabled; width:300px;" maxlength="8" onkeypress="enterCancel(event||window.event);" title="対象営業日" />
+			<br/><span id="insOpenDateMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td align="left">
+			<input type="submit" class="btn" id="doInsert" value="登録" onclick="return insertConfirm();"/>
+		</td>
+		<td colspan="2" align="right">
+			<span id="allDataCnt" />件
+		</td>
+	</tr>
+</table>
+<!-- 一覧表示 -->
+<div id="jissekiContainer" style="width:0px;height:0px;overflow:hidden;font-size:12px;">
+<table width="100%" id="jissekiTable">
+	<thead class="theader">
+		<th style="width: 50px;">会社<br/>コード</th>
+		<th style="width: 200px;">会社名</th>
+		<th style="width: 50px;">店舗<br/>コード</th>
+		<th style="width: 200px;">店舗名</th>
+		<th style="width: 80px;">対象営業日</th>
+		<th style="width: 100px;">処理<br/>ステータス</th>
+		<th style="width: 80px;">処理日時</th>
+		<th>処理結果メッセージ</th>
+	</thead>
+	<!-- 繰り返し -->
+	<span id="sdstItems" te:omittag="true">
+	<tr id="sdstRow" class="dummy">
+		<td style="text-align:center;">
+			<span id="companyCd" />
+		</td>
+		<td>
+			<span id="coSyaMei" />
+		</td>
+		<td style="text-align:center;">
+			<span id="officeCd" />
+		</td>
+		<td>
+			<span id="ofName" />
+		</td>
+		<td style="text-align:center;">
+			<span id="openDate" />
+		</td>
+		<td style="text-align:center;">
+			<span id="procStatDisp" />
+		</td>
+		<td style="text-align:center;">
+			<span id="procDate" />
+		</td>
+		<td>
+			<span id="procResultMsg" />
+		</td>
+	</tr>
+	</span>
+</table>
+</div>
+	<input type="hidden" id="ptItemsSave" />
+</form>
+</body></html>

@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>POSポータル</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/sizeAlign.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/monthCalendar/monthCalendar.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/monthCalendar/monthCalendar.css"/>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma030/hmma030.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma030/hmma03000.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" src="../../../js/swfobject.js"></script>
+
+<script type="text/javascript">
+var flashvars = {};
+var params = {};
+params.allowscriptaccess = "always";
+params.wmode = "transparent";
+var params1 = {};
+params1.allowscriptaccess = "always";
+var attributes = {id:"graph01swf",name:"graph01swf"};
+swfobject.embedSWF("../../../flash/hmma030/main.swf", "graph01", "100%", "320", "9.0.0", false, flashvars, params, attributes);
+
+var attributes2 = {id:"pie01swf",name:"pie01swf"};
+swfobject.embedSWF("../../../flash/hmma030/piechart01.swf", "pie01", "100%", "174", "9.0.0", false, flashvars, params1, attributes2);
+var attributes3 = {id:"pie02swf",name:"pie02swf"};
+swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "174", "9.0.0", false, flashvars, params1, attributes3);
+
+</script>
+
+</head>
+<body>
+<form id="hmma03000Form" onSubmit="return doubleSubmitChk()">
+
+<span id="isTenpo-1">
+	<div id="subMenu">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="215">
+						<a class="btn btn_13c ml10" onclick="openTenpoGroupDialog(true,'doTenpoGroupChange');"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗・店舗グループ切替</a>
+						<input type="submit" id="doTenpoGroupChange" style="display:none;"/>
+					</td>
+				</span>
+				<td>
+					<div id="subMenuCenter" class="pl10">
+						<table>
+							<tr>
+								<td class="stay">
+									<a><span id="selectTenpoGroupName-1" te:omittag="true"/></a>
+								</td>
+							</tr>
+						</table>
+					</div><!-- subMenuCenter -->
+					<div id="subMenuRight" class="subMenuLinks">
+						<a href="#Gotomanual" class="subMenuLink">各種マニュアルへ</a>
+					</div>
+				</td>
+				<span id="istenpoGroupKbnOneFlg-1" te:omittag="true">
+					<td>
+						<p class="f10 verdana fWhite fright mr12"><img src="../../../img/hmma/icon/reload.png" /><img src="../../../img/hmma030/txt_reload.png" /><span id="posSyncDate" te:omittag="true"/></p>
+					</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenu -->
+</span>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo-2">
+	<div class="hmma030Background tableBackBottom">
+
+		<table class="hmma030TitleGray">
+			<tr>
+				<td>
+					<img src="../../../img/hmma030/title_black_left.png" />
+				</td>
+				<td class="center" id="clock">
+					<img src="../../../img/hmma/icon/shop.png" class="mb2 mr1 vmiddle" /><span class="f14 fWhite bold mr12"><span id="selectTenpoGroupName-2" te:omittag="true"/></span>
+					<img src="../../../img/hmma/icon/calendar.png" class="mb2 vmiddle" /><span id="clockDate" class="f14 fWhite verdana mr10"/><span id="clockTime" class="f12 fWhite verdana"/>
+				</td>
+				<span id="isThisMonthFlag-1" te:omittag="true">
+					<td class="center tright">
+						<span class="hmma030LabelYesterday">昨日の売上</span>
+						<img src="../../../img/hmma030/label_todaysale.png" class="mb2 mr1 vmiddle" /><span class="f14 fWhite arial mr3"><span id="yesterdaySalTotal" te:omittag="true"/></span><span class="f10 hmma030fGray mr5">円</span>
+						<img src="../../../img/hmma030/label_todaycount.png" class="mb2 vmiddle" /><span class="f14 fWhite arial mr2"><span id="yesterdaySalHeadCount" te:omittag="true"/></span><span class="f10 hmma030fGray">人</span>
+					</td>
+				</span>
+ 				<td class="center tright" style="width:246px;">
+					<table class="resetTable" align="right">
+						<tr>
+							<td class="tright">
+								<p><img src="../../../img/hmma030/changedate.png" /></p>
+							</td>
+							<td>
+								<input id="analyzeMonth" type="text" style="display:none;"/>
+								<input type="submit" id="doAnalyze" style="display:none;"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td>
+					<img src="../../../img/hmma030/title_black_right.png" />
+				</td>
+			</tr>
+		</table>
+
+		<table width="100%">
+			<tr>
+				<td width="164" class="vTop">
+
+					<!--
+					<span id="isMascotDisp" te:omittag="true">
+						<div id="mascot" class="dummy">
+							<p><span id="mascotComment" te:omittag="true"/></p>
+						</div>
+						<span id="isActionDisp" te:omittag="true">
+							<div class="ml10 mb18">
+							<table class="hmma030FrameWhiteBox2">
+								<tr><td class="tl corner">&nbsp;</td><td class="tc">&nbsp;</td><td class="tr corner">&nbsp;</td></tr>
+								<tr><td class="ml">&nbsp;</td>
+									<td class="mc pl4 pr4" style="background:#fbfbf8;">
+										<img src="../../../img/hmma/icon/nextstep.png" class="mb2" /><a onclick="linkSubmit('doMascotAction');"><span id="mascotAction" te:omittag="true"/></a>
+										<input type="submit" id="doMascotAction" style="display:none;"/>
+									</td>
+								<td class="mr">&nbsp;</td></tr><tr><td class="bl corner">&nbsp;</td><td class="bc">&nbsp;</td><td class="br corner">&nbsp;</td></tr>
+							</table>
+							</div>
+						</span>
+					</span>
+					-->
+
+					<!-- サイドメニュー開始 契約されていないアプリは非表示にすること -->
+					<span id="isuriageReadAuthFlg" te:omittag="true">
+						<div class="mb6">
+							<a onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma030/navi/title_sale_off.png" /></a><br />
+							<input type="submit" id="doHmma02100" style="display:none;"/>
+							<a onclick="linkSubmit('doHmma02105');"><img src="../../../img/hmma030/navi/sale01_off.png" /></a><br />
+							<input type="submit" id="doHmma02105" style="display:none;"/>
+							<a onclick="linkSubmit('doHmma02107');"><img src="../../../img/hmma030/navi/sale02_off.png" /></a><br />
+							<input type="submit" id="doHmma02107" style="display:none;"/>
+<!--
+							<a onclick="linkSubmit('doHmma02125');"><img src="../../../img/hmma030/navi/sale03_off.png" /></a><br />
+							<input type="submit" id="doHmma02125" style="display:none;"/>
+-->
+							<a onclick="linkSubmit('doHmma02115');"><img src="../../../img/hmma030/navi/sale04_off.png" /></a><br />
+							<input type="submit" id="doHmma02115" style="display:none;"/>
+						</div>
+					</span>
+					<span id="isobjectivesUseAuthFlg" te:omittag="true">
+						<div class="mb6">
+							<img src="../../../img/hmma030/navi/title_goal_off.png" /><br />
+							<a onclick="linkSubmit('doHmma02700');"><img src="../../../img/hmma030/navi/goal01_off.png" /></a><br />
+							<input type="submit" id="doHmma02700" style="display:none;"/>
+						</div>
+					</span>
+					<!-- 営業分析を契約していない場合は非表示 -->
+					<span id="isbusinessAnalyzeFlg" te:omittag="true">
+					<span id="isanalyzeUseAuthFlg" te:omittag="true">
+						<div class="mb6">
+							<a onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma030/navi/title_analysis_off.png" /></a><br />
+							<input type="submit" id="doHmma02200" style="display:none;"/>
+							<a onclick="linkSubmit('doHmma02219');"><img src="../../../img/hmma030/navi/analysis01_off.png" /></a><br />
+							<input type="submit" id="doHmma02219" style="display:none;"/>
+							<a onclick="linkSubmit('doHmma02500');"><img src="../../../img/hmma030/navi/analysis02_off.png" /></a><br />
+							<input type="submit" id="doHmma02500" style="display:none;"/>
+							<a onclick="linkSubmit('doHmma02206');"><img src="../../../img/hmma030/navi/analysis03_off.png" /></a><br />
+							<input type="submit" id="doHmma02206" style="display:none;"/>
+							<a onclick="linkSubmit('doHmma02203');"><img src="../../../img/hmma030/navi/analysis04_off.png" /></a><br />
+							<input type="submit" id="doHmma02203" style="display:none;"/>
+						</div>
+					</span>
+					</span>
+
+					<span id="isgoodsReadAuthFlg" te:omittag="true">
+						<div class="mb6">
+							<a onclick="linkSubmit('doHmma02400');"><img src="../../../img/hmma030/navi/title_items_off.png" /></a><br />
+							<input type="submit" id="doHmma02400" style="display:none;"/>
+							<span id="isgoodsEditAuthFlg" te:omittag="true">
+								<a onclick="linkSubmit('doHmma02401');"><img src="../../../img/hmma030/navi/items01_off.png" /></a><br />
+								<input type="submit" id="doHmma02401" style="display:none;"/>
+								<a onclick="linkSubmit('doHmma02420');"><img src="../../../img/hmma030/navi/items02_off.png" /></a><br />
+								<input type="submit" id="doHmma02420" style="display:none;"/>
+							</span>
+						</div>
+					</span>
+					<span id="ismenteUseAuthFlg" te:omittag="true">
+						<div class="mb6">
+							<a onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma030/navi/title_master_off.png" /></a><br />
+							<input type="submit" id="doHmma09000" style="display:none;"/>
+							<span id="ismenteEigyoAuthFlg" te:omittag="true">
+								<a onclick="linkSubmit('doHmma09033');"><img src="../../../img/hmma030/navi/master01_off.png" /></a><br />
+								<input type="submit" id="doHmma09033" style="display:none;"/>
+								<a onclick="linkSubmit('doHmma09035');"><img src="../../../img/hmma030/navi/master02_off.png" /></a><br />
+								<input type="submit" id="doHmma09035" style="display:none;"/>
+							</span>
+
+							<span id="ismentePosRegAuthFlg" te:omittag="true">
+								<!-- ポイント設定が契約されていない場合は非表示 -->
+								<span id="isHmma09044able" te:omittag="true">
+								<a onclick="linkSubmit('doHmma09044');"><img src="../../../img/hmma030/navi/master03_off.png" /></a><br />
+								<input type="submit" id="doHmma09044" style="display:none;"/>
+								</span>
+
+								<!-- 会員募集設定が契約されていない場合は非表示 -->
+								<span id="isHmma09049able" te:omittag="true">
+								<a onclick="linkSubmit('doHmma09049');"><img src="../../../img/hmma030/navi/master04_off.png" /></a><br />
+								<input type="submit" id="doHmma09049" style="display:none;"/>
+								</span>
+							</span>
+						</div>
+					</span>
+					<span id="isdemandUseAuthFlg" te:omittag="true">
+						<div class="mb6">
+							<a href="../../hmma/hmma014/hmma01400.html"><img src="../../../img/hmma030/navi/title_request_off.png" /></a><br />
+						</div>
+					</span>
+					<!-- PDFマニュアル -->
+					<div class="mb6">
+						<div class="pdfmanual" id="Gotomanual">
+							<img src="../../../img/hmma030/pdfmanual_title.png" />
+								<ul>
+									<li><a target="_blank" href="../../../../hm_data/manual/manual_web_setup.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>初期設定マニュアル</span></a></li>
+									<li><a target="_blank" href="../../../../hm_data/manual/phrases_mail.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>メール文例集(理美容)</span></a></li>
+									<li><a target="_blank" href="../../../../hm_data/manual/phrases_mail_salon.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>メール文例集(エステサロン)</span></a></li>
+									<li><a target="_blank" href="../../../../hm_data/manual/manual_pos_lite.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>POS操作マニュアル(SG Lite)</span></a></li>
+									<li><a target="_blank" href="../../../../hm_data/manual/manual_web.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>WEB管理ページ<br />マニュアル</span></a></li>
+									<li><a target="_blank" href="../../../../hm_data/manual/manual_web_sv.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>WEB管理ページ<br />マニュアル別冊</span></a></li>
+									<li><a target="_blank" href="../../../../hm_data/manual/manual_LiveMembers.pdf"><img src="../../../img/hmma030/pdficon_small.png" /><span>Live Members<br />マニュアル</span></a></li>
+								</ul>
+							<img src="../../../img/hmma030/pdfmanual_bottom.png" />
+						</div>
+					</div>
+					<!-- PDFマニュアルここまで -->
+				</td>
+				<td width="32">
+				</td>
+				<td class="vTop pr20">
+					<!-- 右カラム -->
+					<table class="hmma030Title2" style="margin-bottom:11px;">
+						<tr>
+							<td>
+								<img src="../../../img/hmma030/title_gray_left.png" />
+							</td>
+							<td class="center">
+								<span id="isThisMonthFlag-2" te:omittag="true"><img src="../../../img/hmma030/title_report.png" /></span>
+								<span id="isNotThisMonthFlag-3" te:omittag="true"><img src="../../../img/hmma030/title_report_old.png" /></span>
+							</td>
+							<td>
+								<img src="../../../img/hmma030/title_gray_right.png" />
+							</td>
+						</tr>
+					</table>
+
+					<div class="mr12 ml12 mb12">
+					<table>
+						<tr>
+							<td width="232">
+								<img src="../../../img/hmma030/label_sales.png" class="mb5" />
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td width="146">
+								<img src="../../../img/hmma030/label_count.png" class="mb5" />
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td width="132">
+								<img src="../../../img/hmma030/label_price.png" class="mb5" />
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td width="99">
+								<img src="../../../img/hmma030/label_goal.png" class="mb5" />
+							</td>
+						</tr>
+						<tr>
+							<td class="hmma030ReportToday">
+								<p><span class="price30"><span id="thisMonthSalTotal" te:omittag="true"/></span><span><img src="../../../img/hmma030/unit_yen_12.png" width="12" height="22" alt="円" /></span></p>
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td class="hmma030ReportToday">
+								<p><span class="price30"><span id="thisMonthSalHeadCount" te:omittag="true"/></span><span><img src="../../../img/hmma030/unit_nin_12.png" width="12" height="22" alt="人" /></span></p>
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td class="hmma030ReportToday">
+								<p><span class="price30"><span id="thisMonthSalTotalPerHeadCnt" te:omittag="true"/></span><span><img src="../../../img/hmma030/unit_yen_12.png" width="12" height="22" alt="円" /></span></p>
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td class="hmma030ReportToday">
+								<p><span class="price30"><span id="thisMonthAchievement" te:omittag="true"/></span><span><img src="../../../img/hmma030/unit_per_12.png" width="13" height="22" alt="%" /></span></p>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<p class="hmma030ReportYesterday"><img src="../../../img/hmma030/label_sengetu.png" /><span class="price12"><span id="lastMonthSalTotal" te:omittag="true"/></span><img src="../../../img/hmma030/unit_yen_10.png" width="10" height="18" alt="円" /></p>
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td>
+								<p class="hmma030ReportYesterday"><img src="../../../img/hmma030/label_sengetu.png" /><span class="price12"><span id="lastMonthSalHeadCount" te:omittag="true"/></span><img src="../../../img/hmma030/unit_nin_10.png" width="11" height="18" alt="人" /></p>
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td>
+								<p class="hmma030ReportYesterday"><img src="../../../img/hmma030/label_sengetu.png" /><span class="price12"><span id="lastMonthSalTotalPerHeadCnt" te:omittag="true"/></span><img src="../../../img/hmma030/unit_yen_10.png" width="10" height="18" alt="円" /></p>
+							</td>
+							<td width="32">
+								&nbsp;
+							</td>
+							<td>
+								<p class="hmma030ReportYesterday"><img src="../../../img/hmma030/label_sengetu.png" /><span class="price12"><span id="lastMonthAchievement" te:omittag="true"/></span><img src="../../../img/hmma030/unit_per_10.png" width="11" height="18" alt="%" /></p>
+							</td>
+						</tr>
+					</table>
+					</div>
+
+					<div class="mr10 ml10">
+					<table class="hmma030FrameWhiteBox" id="flash1">
+						<tr>
+							<td class="tl corner">
+								&nbsp;
+							</td>
+							<td colspan="3" class="tc">
+								&nbsp;
+							</td>
+							<td class="tr corner">
+								&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td class="ml">
+								&nbsp;
+							</td>
+							<td colspan="3" class="mc">
+								<div class="kakunouYouki">
+									<div id="graph01" style="height:320px;">
+										<style>
+										<!--
+											#flash1{ display:none !important; }
+											-->
+
+										</style>
+									</div>
+								</div>
+								<input type="hidden" id="selectGraphTimestamp"/>
+								<input type="submit" id="doSelectGraphMonth" style="display:none;"/><br/>
+								<input type="submit" id="doSelectGraphDay" style="display:none;"/>
+							</td>
+							<td class="mr">
+								&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td class="mlBorder">
+								&nbsp;
+							</td>
+							<td class="mcBorder">
+								&nbsp;
+							</td>
+							<td class="mcBorder2">
+								&nbsp;
+							</td>
+							<td class="mcBorder">
+								&nbsp;
+							</td>
+							<td class="mrBorder">
+								&nbsp;
+							</td>
+						</tr>
+
+						<tr id="pie">
+							<td class="ml">
+								&nbsp;
+							</td>
+							<td class="mc">
+								<div class="kakunouYouki" style="margin-right:14px !important;">
+									<div class="hmma030GraphTitle mb12" style="height:174px; width:460px">
+										<div id="pie01" style="height:174px;">
+										</div>
+									</div>
+									<div class="tright">
+										<img src="../../../img/hmma/icon/search.png" /><a onclick="linkSubmit('doGoodsGroup');">会計別予算実績・日別へ</a>
+										<input type="submit" id="doGoodsGroup" style="display:none;"/>
+									</div>
+								</div>
+							</td>
+							<td class="hmma030FrameVborder">
+								&nbsp;
+							</td>
+							<td class="mc">
+								<div class="kakunouYouki" style="margin-right:11px !important;">
+									<div class="hmma030GraphTitle mb12" style="height:174px; width:463px">
+										<div id="pie02" style="height:174px;">
+										</div>
+									</div>
+									<span id="istenpoGroupKbnOneFlg-3" te:omittag="true">
+										<div class="tright">
+											<img src="../../../img/hmma/icon/search.png" /><a onclick="linkSubmit('doGoods');">商品別売上管理へ</a>
+											<input type="submit" id="doGoods" style="display:none;"/>
+										</div>
+									</span>
+								</div>
+							</td>
+							<td class="mr">
+								&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td class="bl corner">
+								&nbsp;
+							</td>
+							<td class="bc">
+								&nbsp;
+							</td>
+							<td class="bcBorder">
+								&nbsp;
+							</td>
+							<td class="bc">
+								&nbsp;
+							</td>
+							<td class="br corner">
+								&nbsp;
+							</td>
+						</tr>
+
+					</table>
+					</div>
+					<div class="tright mb20 mr10 ml10">
+						<span class="f10">※各売上の内訳でマイナス金額がある場合、円グラフは表示されません。</span>
+					</div>
+
+					<span id="isThisMonthFlag-4" te:omittag="true">
+						<!-- ニュースレター配信情報 -->
+						<div class="mb30 clearfix">
+						<table width="100%">
+							<tr>
+								<!-- 営業分析が契約されていない場合は非表示 -->
+								<span id="isbusinessAnalyzeFlg" te:omittag="true">
+								<td class="vTop">
+									<!-- ニュースレター配信情報 -->
+									<table class="hmma030TitleGray">
+										<tr>
+											<td>
+												<img src="../../../img/hmma030/title_gray_left.png" />
+											</td>
+											<td class="center2">
+												<img src="../../../img/hmma030/title_newsletter.png" />
+											</td>
+											<td>
+												<img src="../../../img/hmma030/title_gray_right.png" />
+											</td>
+										</tr>
+									</table>
+
+									<span id="isNewsletterDisp" te:omittag="true">
+
+										<div class="hmma030NewsletterTxt"><img src="../../../img/hmma030/txt_newsletter.png" /></div>
+
+										<span id="newsletterContainer">
+											<span id="newsletterItems" te:omittag="true">
+												<div class="ml10 mr10" style="display:none;">
+													<table class="hmma030FrameWhiteBox">
+														<tr><td class="tl corner">&nbsp;</td><td class="tc">&nbsp;</td><td class="tr corner">&nbsp;</td></tr>
+														<tr>
+															<td class="ml">
+																&nbsp;
+															</td>
+															<td class="mc pl4 pr4">
+																<div class="fleft">
+																	<p class="arial bold"><img src="../../../img/hmma030/letterday.png" class="mr5" /><span id="nlSendDate" te:omittag="true"/><span style="color:#e6e7de;">|</span> <span id="nlSendHour" te:omittag="true"/>:<span id="nlSendMin" te:omittag="true"/></p>
+																</div>
+																<div class="fright">
+																	<img id="nlState" src="dummy" />
+																</div>
+																<div class="clear pt3">
+																	<a><span id="nlTitle" te:omittag="true"/></a>
+																	<input type="submit" id="doNewsLetter" style="display:none;"/>
+																</div>
+																<div class="clear tright">
+																	<a><img src="../../../img/hmma/icon/write.png" /></a>
+																	<input type="submit" id="doNewsLetterEdit" style="display:none;"/>
+																</div>
+															</td>
+														<td class="mr">&nbsp;</td></tr><tr><td class="bl corner">&nbsp;</td><td class="bc">&nbsp;</td><td class="br corner">&nbsp;</td></tr>
+													</table>
+												</div>
+											</span>
+										</span>
+
+										<div class="centerAlign">
+											<a id="nlPrevPage"><img src="../../../img/hmma030/pager_prev_off.png" /></a><a id="nlNextPage"><img src="../../../img/hmma030/pager_next_off.png" /></a>
+										</div>
+									</span>
+
+									<span id="isNotNewsletterDisp" te:omittag="true">
+										<div class="ml10 mr10">
+											<div style="background:#eeeee7; width:100%; text-align:center;">
+												<img src="../../../img/hmma030/newsletter_no.png" alt="" />
+											</div>
+										</div>
+									</span>
+
+								</td>
+								</span>
+
+								<span id="istenpoGroupKbnOneFlg-4" te:omittag="true">
+									<td width="52" style="fontZero">
+										&nbsp;
+									</td>
+									<td class="vTop">
+										<!-- 予約状況 -->
+										<table class="hmma030TitleGray mb5">
+											<tr>
+												<td>
+													<img src="../../../img/hmma030/title_gray_left.png" />
+												</td>
+												<td class="center2">
+													<img src="../../../img/hmma030/title_reserved.png" />
+												</td>
+												<td>
+													<img src="../../../img/hmma030/title_gray_right.png" />
+												</td>
+											</tr>
+										</table>
+										<span id="isReservationDisp" te:omittag="true">
+											<div class="ml12 mr12">
+											<table class="hmma030NormalTable">
+												<span id="reservationItems" te:omittag="true">
+													<tr>
+														<td>
+															<p><img src="../../../img/hmma/icon/clock_s.png" /><span id="reservationStartTime" te:omittag="true"/>-<span id="reservationEndTime" te:omittag="true"/></p>
+														</td>
+														<td>
+															<p><img id="tantouSexIcon" src="dummy" /><span id="tantouName" te:omittag="true"/></p>
+														</td>
+													</tr>
+												</span>
+											</table>
+											</div>
+										</span>
+
+										<span id="isNotReservationDisp" te:omittag="true">
+											<div class="ml12 mr12">
+												<div style="background:#eeeee7; width:100%; text-align:center;">
+													<img src="../../../img/hmma030/reserved_no.png" alt="" />
+												</div>
+
+											</div>
+										</span>
+<!--
+										<div class="tright mr12">
+											<img src="../../../img/hmma/icon/search.png" /><a onclick="linkSubmit('doReservationMove');">すべてを表示する</a>
+											<input type="submit" id="doReservationMove" style="display:none;"/>
+										</div>
+ -->
+									</td>
+								</span>
+							</tr>
+						</table>
+						</div>
+					</span>
+
+					<span id="istenpoRankingDisp" te:omittag="true">
+						<!-- 店舗売上ランキング -->
+						<div class="mb30">
+							<table class="hmma030TitleGray">
+								<tr>
+									<td>
+										<img src="../../../img/hmma030/title_gray_left.png" />
+									</td>
+									<td class="center2">
+										<img src="../../../img/hmma030/title_ranking.png" />
+									</td>
+									<td>
+										<img src="../../../img/hmma030/title_gray_right.png" />
+									</td>
+								</tr>
+							</table>
+							<div class="ml12 mr12">
+								<table class="hmma030NormalTable tdmb">
+									<span id="tenpoRankingItems" te:omittag="true">
+										<tr id="rankRow" class="dummy">
+											<td class="rank">
+												<span id="isRankImgDisp" te:omittag="true"><img id="nowRankImg" src="dummy"/></span>
+												<span id="isNotRankImgDisp" te:omittag="true"><p><span id="nowRank" te:omittag="true"/></p></span>
+											</td>
+											<td class="arrow">
+												<img id="rankFluctuationImg" src="dummy" />
+											</td>
+											<td class="name">
+												<p><span id="tenpoGroupName" te:omittag="true"/></p>
+											</td>
+											<td class="data">
+												<p><span class="price"><span id="nowSalSaleProceeds" te:omittag="true"/></span><span class="price10Unit">円</span></p>
+											</td>
+											<td class="exdata">
+												<p><img src="../../../img/hmma030/label_sengetu.png" /><span class="price10"><span id="previousSalSaleProceeds" te:omittag="true"/></span><span class="price10Unit">円</span></p>
+											</td>
+										</tr>
+									</span>
+								</table>
+
+								<div class="tright">
+									<img src="../../../img/hmma/icon/table.png" /><a onclick="linkSubmit('doTenpo');">店舗売上集計表へ</a>
+									<input type="submit" id="doTenpo" style="display:none;"/>
+								</div>
+
+							</div>
+						</div>
+					</span>
+
+					<!-- 担当別売上ランキング -->
+					<div class="mb30">
+						<table class="hmma030TitleGray">
+							<tr>
+								<td>
+									<img src="../../../img/hmma030/title_gray_left.png" />
+								</td>
+								<td class="center2">
+									<img src="../../../img/hmma030/title_person.png" />
+								</td>
+								<td>
+									<img src="../../../img/hmma030/title_gray_right.png" />
+								</td>
+							</tr>
+						</table>
+						<div class="ml12 mr12">
+						<table class="hmma030NormalTable tdmb">
+							<span id="haUserRankingItems" te:omittag="true">
+								<tr id="rankRow" class="dummy">
+									<td class="rank">
+										<span id="isRankImgDisp" te:omittag="true"><img id="nowRankImg" src="dummy"/></span>
+										<span id="isNotRankImgDisp" te:omittag="true"><p><span id="nowRank" te:omittag="true"/></p></span>
+									</td>
+									<td class="arrow">
+										<img id="rankFluctuationImg" src="dummy" />
+									</td>
+									<td class="name">
+										<p><span id="haUserName" te:omittag="true"/></p>
+									</td>
+									<td class="place">
+										<p><span id="tenpoGroupName" te:omittag="true"/></p>
+									</td>
+									<td class="data">
+										<p><span class="price"><span id="nowSalSaleProceeds" te:omittag="true"/></span><span class="price10Unit">円</span></p>
+									</td>
+									<td class="exdata">
+										<p><img src="../../../img/hmma030/label_sengetu.png" /><span class="price10"><span id="previousSalSaleProceeds" te:omittag="true"/></span><span class="price10Unit">円</span></p>
+									</td>
+								</tr>
+							</span>
+						</table>
+
+						<div class="tright">
+							<img src="../../../img/hmma/icon/table.png" /><a onclick="linkSubmit('doHaUser');">担当別売上集計表へ</a>
+							<input type="submit" id="doHaUser" style="display:none;"/>
+						</div>
+
+						</div>
+					</div>
+
+				</td>
+			</tr>
+		</table>
+
+	</div>
+</span>
+
+<input type="hidden" id="firstMonth"/>
+<input type="hidden" id="lastMonth"/>
+
+<input type="hidden" id="salesGraphDataMonth"/>
+<input type="hidden" id="salesGraphDataYear"/>
+<input type="hidden" id="goodsGroupSalesPieGraphDataAll"/>
+<input type="hidden" id="goodsGroupSalesPieGraphDataMan"/>
+<input type="hidden" id="goodsGroupSalesPieGraphDataWoman"/>
+<input type="hidden" id="goodsSalesPieGraphDataAll"/>
+<input type="hidden" id="goodsSalesPieGraphDataMan"/>
+<input type="hidden" id="goodsSalesPieGraphDataWoman"/>
+
+<input type="hidden" id="thisMonthFlag-30"/>
+<input type="hidden" id="tenpoGroupKbnOneFlg-30"/>
+<input type="hidden" id="tenpoRankingDisp-30"/>
+<input type="hidden" id="newsletterItemsSave"/>
+<input type="hidden" id="reservationItemsSave"/>
+<input type="hidden" id="ppcdItemsSave"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+
+<input type="hidden" id="appFunctionCdsSave-30"/>
+<input type="hidden" id="businessAnalyzeFlg-30"/>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

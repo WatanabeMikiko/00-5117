@@ -1,0 +1,7 @@
+
+#overlay{background:url('./overlay.png'); }
+#lightbox {
+	background:#fff;
+	border:3px solid #DDD;
+	padding:10px;
+}

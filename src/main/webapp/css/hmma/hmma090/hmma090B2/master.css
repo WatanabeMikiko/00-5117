@@ -1,0 +1,37 @@
+@charset "utf-8";
+
+
+/*MemoryCapacity
+------------------------------------------------*/
+#MemoryCapacity 							{width:970px; margin:0 auto;}
+
+#MemoryCapacity	.Memory 					{font-weight:bold; float:left; margin:4px 4px 0;}
+#MemoryCapacity	.Memory span				{font-size:14px; vertical-align:baseline;}
+
+#MemoryCapacity	.Meter 						{background:url('../../../../img/hmma090/hmma090B2/meter_bg_bottom.png'); width:806px; height:26px; position:relative; float:left;}
+#MemoryCapacity	.Meter ul					{position:absolute; left:0; top:0; width:806px;}
+#MemoryCapacity	.Meter ul li				{float:left; height:26px;}
+#MemoryCapacity	.Meter ul li.m01			{background:url('../../../../img/hmma090/hmma090B2/meter_blue.png');}
+#MemoryCapacity	.Meter ul li.m02			{background:url('../../../../img/hmma090/hmma090B2/meter_green.png');}
+#MemoryCapacity	.Meter ul li.m03			{background:url('../../../../img/hmma090/hmma090B2/meter_orange.png');}
+#MemoryCapacity	.Meter .cover				{position:absolute; left:0; top:0; background:url('../../../../img/hmma090/hmma090B2/meter_bg_top.png'); width:806px; height:26px;}
+
+#MemoryCapacity a.BtnCapacity	 			{width:70px; height:26px; background:url("../../../../img/hmma090/hmma090B2/meter_btn_capacity.png") no-repeat; margin-left:3px; display:block; text-indent:-9999px; float:left;}
+#MemoryCapacity a.BtnCapacity:hover			{background-position: 0px -26px;}
+#MemoryCapacity a.BtnCapacity:active		{background-position: 0px -52px;}
+
+#MemoryCapacity .Category					{width:780px; margin:10px auto 0px;}
+#MemoryCapacity .Category li				{float:left; margin-left:40px;}
+#MemoryCapacity .Category li:first-child	{margin-left:0px;}
+#MemoryCapacity .Category li img			{margin:0 2px 0 0; vertical-align: text-top;}
+
+/*tooltip
+------------------------------------------------*/
+div.tooltip						{position:relative; width:50px;}
+div.tooltip span.thumb 			{width:50px; height:50px; overflow:hidden; display:block; border: 1px solid #cccccc; background:#fff; float:left;}
+div.tooltip span.thumb img		{width:50px;}
+div.tooltip span.photo			{display:none; padding:8px; background:#fff; border:1px solid #cccccc; float:left; position:absolute; left:52px; z-index:999; margin:0 0 30px 0;}
+div.tooltip:hover span.photo	{display:block;}
+div.tooltip span.photo img		{max-width:450px;}
+
+

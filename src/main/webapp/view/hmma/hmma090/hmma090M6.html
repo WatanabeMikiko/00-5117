@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LiveMembers お知らせ一覧</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M6.css?var=201703" type="text/css" />
+<script src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090M6.js?var=201712"></script>
+
+<script>
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+						$(this).toggleClass('minus');
+
+						if ($("#searchOpenFlg").val() != "true") {
+							$("#searchOpenFlg").val("true");
+						} else {
+							$("#searchOpenFlg").val("false");
+						}
+
+        });
+    });
+</script>
+
+</head>
+<body>
+<form id="hmma090M6Form" onSubmit="$('#schKoukaiOfficeCd').prop('disabled', false);return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+				</li>
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+				<span id="istextBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doFinishHmma090M4');" shape="rect">&nbsp;</a>LiveMembers お知らせ管理</h2>
+
+	<div id="touroku_div" class="tableBackBottom pt6 pl15 pb6" style="overflow:hidden;">
+		<table>
+    		<tr>
+    			<td class="pl5">
+     				<a onclick="linkSubmit('doHmma090M7');" class="btn btn_11c fleft mr10"><img src="../../../img/hmma/icon/plus2.gif"/>お知らせ新規作成</a>
+    				<input type="submit" id="doHmma090M7" style="display:none;"/>
+    			</td>
+    			<td class="pl5">
+     				<a onclick="linkSubmit('doHmma090M11');" class="btn btn_11c fleft mr10"><img src="../../../img/hmma/icon/plus2.gif"/>カテゴリ作成</a>
+    				<input type="submit" id="doHmma090M11" style="display:none;"/>
+    			</td>
+    		</tr>
+		</table>
+  </div>
+
+	<table width="100%">
+
+
+		<tr>
+			<td>
+				<h3 class="noBorder"><img src="../../../img/hmma/icon/search.png" />LiveMembers お知らせ検索</h3>
+
+        <div class="reflectionacc pl15 pr15 pb10">
+				<h4 class="dropDown">お知らせ検索</h4>
+    		<div class="accordionbox" style="padding-bottom:0px;">
+				<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						<p>公開日</p>
+					</th>
+					<td>
+						<input type ="text" class="inputText" id="schFromKoukaiDate" style="ime-mode: disabled; width:65px;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+						～
+						<input type ="text" class="inputText" id="schToKoukaiDate" style="ime-mode: disabled; width:65px;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>状況</p>
+					</th>
+					<td>
+						<select id="schStateKbn" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>投稿者（店舗）</p>
+					</th>
+					<td>
+						<select id="schToukouOfficeCd" onchange="linkSubmit('doRoToukouUserIdList');" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+						<input type="submit" id="doRoToukouUserIdList" style="display:none;"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>投稿者（スタッフ）</p>
+					</th>
+					<td>
+						<select id="schToukouUserId" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>公開範囲（店舗）</p>
+					</th>
+					<td>
+						<select id="schKoukaiOfficeCd" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>公開範囲（顧客）</p>
+					</th>
+					<td>
+						<input type="text" class="inputText ipt" id="schKoukaiKyaName" title="メルマガタイトル" size="30" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>カテゴリ</p>
+					</th>
+					<td>
+						<select id="schCategoryCd" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>タイトル</p>
+					</th>
+					<td>
+						<input type="text" class="inputText ipt" id="schTitle" title="メルマガタイトル" size="50" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2" class="centerAlign pt15" style="border-bottom:none; padding-bottom:0px;">
+						<a id="doSerchLink" onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/search.png" alt="" />検索する</a>
+						<input type="submit" id="doSerch" style="display:none;"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+				</div>
+			</td>
+		</tr>
+
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>LiveMembers お知らせ一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="pl15">
+        <p>公開済と公開予定のお知らせが合わせて100件を超えた場合、公開日の古いものから自動で削除されます。</p>
+
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+					<table width="100%"><tr>
+						<td class="subeteSentaku vTop delete_func">
+							<table style="margin-right:20px;"><tr>
+								<td valign="top"><input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma090M6Form','oshiraseItems')" onkeypress="enterCancel(event||window.event);"/></td>
+								<td valign="top"><label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label></td>
+							</tr></table>
+						</td>
+						<td class="hackDelete vTop delete_func" style="width:60px;">
+							<input type="image" src="../../../img/hmma/form/recycle.png" id="doUpdSmgDelflg" class="inputDelete" value="削除"  onclick="return deleteConfirm();"/>
+						</td>
+						<td class="vTop delete_func" align="left">
+							<div class="f10 ml5 nowrap" style="margin-top:2px;"><p>削除を行うと復元は出来ませんのでお気を付け下さい。</p></div>
+						</td>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="goHmma090M6-13" class="ml30"
+                    	   href="javascript:void(0);"
+							           onclick="movePage090('090M6','doMoveSelfPage',0,true,false,false,0);return false;"
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+                    	<a id="goHmma090M6-15"
+                    	   href="javascript:void(0);"
+							           onclick="movePage090('090M6','doMoveSelfPage',0,false,true,false,0);return false;"
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr></table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+
+
+				<tr class="maillist_title">
+					<td class="maillist_check delete_func">
+
+					</td>
+					<td id="doStatusSortLink" onclick="linkSubmit('doStatusSort');" style="cursor:pointer;" title="状況で並べ替え" class="dummy" width="80">
+						<div  class="maillist_title_cell">
+							<p><a><nobr>状況</nobr></a></p>
+						</div>
+						<input type="submit" id="doStatusSort" style="display:none;"/>
+					</td>
+					<td id="doRoKoukaiDateSortLink" onclick="linkSubmit('doRoKoukaiDateSort');" style="cursor:pointer;" title="公開日で並べ替え" width="80" class="dummy">
+						<div class="maillist_title_cell">
+								<p><a><nobr>公開日</nobr></a></p>
+						</div>
+    				<input type="submit" id="doRoKoukaiDateSort" style="display:none;"/>
+					</td>
+					<td id="doTimestampSortLink" onclick="linkSubmit('doTimestampSort');" style="cursor:pointer;" title="編集日で並べ替え" width="80" class="dummy">
+						<div class="maillist_title_cell">
+								<p><a><nobr>編集日</nobr></a></p>
+						</div>
+    				<input type="submit" id="doTimestampSort" style="display:none;"/>
+					</td>
+					<td width="15%" class="nowrap">
+						<div class="maillist_title_cell">
+    						<p>カテゴリ</p>
+						</div>
+					</td>
+					<td id="doRoTitleSortLink" onclick="linkSubmit('doRoTitleSort');" style="cursor:pointer;" title="タイトルで並べ替え" width="20%" class="dummy">
+						<div class="maillist_title_cell">
+								<p><a><nobr>タイトル</nobr></a></p>
+						</div>
+    				<input type="submit" id="doRoTitleSort" style="display:none;"/>
+					</td>
+					<td id="doRoToukouOfficeNameSortLink" onclick="linkSubmit('doRoToukouOfficeNameSort');" style="cursor:pointer;" title="投稿者（店舗）で並べ替え" width="10%" class="dummy">
+						<div class="maillist_title_cell">
+								<p><a><nobr>投稿者（店舗）</nobr></a></p>
+						</div>
+    				<input type="submit" id="doRoToukouOfficeNameSort" style="display:none;"/>
+					</td>
+					<td id="doRoToukouUserNameSortLink" onclick="linkSubmit('doRoToukouUserNameSort');" style="cursor:pointer;" title="投稿者（スタッフ）で並べ替え" width="10%" class="dummy">
+						<div class="maillist_title_cell">
+								<p><a><nobr>投稿者（スタッフ）</nobr></a></p>
+						</div>
+    				<input type="submit" id="doRoToukouUserNameSort" style="display:none;"/>
+					</td>
+					<td width="15%" class="nowrap">
+						<div class="maillist_title_cell">
+    						<p>公開範囲（店舗）</p>
+						</div>
+					</td>
+					<td width="15%" class="nowrap">
+						<div class="maillist_title_cell">
+    						<p>公開範囲（顧客）</p>
+						</div>
+					</td>
+				</tr>
+
+        	<!-- 繰り返し -->
+        	<tbody id="oshiraseItems">
+        	<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+        	<tr id="smgrow" class="dummy">
+        		<td class="maillist_check delete_func">
+        			<input type="checkbox" id="delflg" name="delchk" disabled="dummy" style="dummy" onkeypress="enterCancel(event||window.event);"/>
+        		</td>
+        		<!-- 状況 -->
+          	<td class="nowrap">
+          		<p>
+	          		<img id="statusImg" src="dummy" align="absmiddle"/><span id="statusName" class="pl5"/>
+							</p>
+          	</td>
+          	<!-- 公開日 -->
+          	<td class="date nowrap">
+          		<p>
+          			<span id="roKoukaiDate" te:omittag="true"/>
+          		</p>
+          	</td>
+          	<!-- 編集日 -->
+        		<td class="date nowrap">
+         			<p><span id="timestamp" te:omittag="true"/></p>
+        		</td>
+          	<!-- カテゴリ -->
+    				<td>
+    					<p><span id="categoryName" te:omittag="true"/></p>
+    				</td>
+          	<!-- タイトル -->
+        		<td>
+							<a id="goHmma090M12" href="hmma090M12.html?reservationOshiraseId=dummy">
+        				<p><span id="roTitle" te:omittag="true"/></p>
+        			</a>
+        		</td>
+          	<!-- 投稿者（店舗） -->
+        		<td>
+         			<p><span id="roToukouOfficeName" te:omittag="true"/></p>
+        		</td>
+          	<!-- 投稿者（スタッフ） -->
+        		<td>
+         			<p><span id="roToukouUserName" te:omittag="true"/></p>
+        		</td>
+<!--           	公開範囲（店舗） -->
+        		<td>
+    					<p><span id ="isRoRangeKbnOffice" te:omittag="true"><span id="koukaiOfficeName" te:omittag="true"/></span></p>
+        		</td>
+          	<!-- 公開範囲（顧客） -->
+        		<td>
+    					<p><span id ="isNotRoRangeKbnOffice" te:omittag="true"><span id="koukaiKyaName" te:omittag="true"/></span></p>
+        		</td>
+        	</tr>
+        	</tbody>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+
+					<span id="isdspPrevFlg-21" class="prev">
+            	<a id="goHmma090M6-23"
+            	   href="javascript:void(0);"
+                 onclick="movePage090('090M6','doMoveSelfPage',0,true,false,false,0);return false;"
+            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+            	<span id="isNotnowPageFlg">
+            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+            			<span id="page" te:omittag="true"/>
+            		</a>
+            	</span>
+            	<span id="isnowPageFlg" class="stay">
+            		<span id="page" te:omittag="true"/>
+            	</span>
+            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+            	<a id="goHmma090M6-25"
+            	   href="javascript:void(0);"
+                 onclick="movePage090('090M6','doMoveSelfPage',0,false,true,false,0);return false;"
+            	   style="cursor:pointer;text-decoration: none;">
+            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+					</span>
+
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+
+					表示件数:
+					<div id="pageLimit090M6Items">
+						<input type="hidden" id="pageLimit090M6Index"/>
+						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+					<!--
+					表示件数:
+					<span id="selDispLimit50" class="stay">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit090M6').value = 50; linkSubmit('doSerch');">50</a>
+					</span>
+					<span id="selDispLimit75" class="dummy">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit090M6').value = 75; linkSubmit('doSerch');">75</a>
+					</span>
+					<span id="selDispLimit100" class="dummy">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit090M6').value = 100; linkSubmit('doSerch');">100</a>
+					</span>
+					-->
+				</td>
+			</tr>
+		</table>
+	</div>
+<div class="tableBack pt10 pl15 pr15">
+	<div class="commentBox">
+		<div class="icon-description clfx">
+			<h5>アイコン種類</h5>
+			<ul>
+				<li><img src="../../../img/hmma005/smgSendStatus_1.gif"/>公開予定</li>
+				<li><img src="../../../img/hmma005/smgSendStatus_3.gif"/>公開済</li>
+				<li><img src="../../../img/hmma005/smgSendStatus_7.gif"/>非公開</li>
+			</ul>
+		</div>
+		<div class="notes">
+			<h5>注意事項</h5>
+			<table>
+				<tr>
+					<td>・</td>
+					<td><img src="../../../img/hmma005/smgSendStatus_1.gif"/>公開予定と<img src="../../../img/hmma005/smgSendStatus_3.gif"/>公開済のお知らせが合わせて100件を超えた場合、公開日の古いものから自動で削除されます。</td>
+				</tr>
+				<tr>
+					<td>・</td>
+					<td><img src="../../../img/hmma005/smgSendStatus_7.gif"/>非公開のお知らせは編集日から6ヶ月経過すると自動で削除されます。</td>
+				</tr>
+				<tr>
+					<td>・</td>
+					<td>ログインユーザの所属店舗以外で[投稿][公開]されているお知らせは、編集･削除はできません。　編集･削除をする場合は、お知らせの投稿者に直接編集してもらうか、ログインユーザの所属店舗をお知らせの公開店舗を含む設定にすることで編集･削除が可能になります。</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doFinishHmma090M4');">戻る</a>
+	 <input type="submit" id="doFinishHmma090M4" style="display:none;"/>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum090M6"/>
+<input type="hidden" id="sortType090M6"/>
+<input type="hidden" id="pageLimit090M6ItemsSave" />
+<input type="hidden" id="page090M6"/>
+<input type="hidden" id="clkPrevFlg090M6"/>
+<input type="hidden" id="clkNextFlg090M6"/>
+<input type="hidden" id="clkLastFlg090M6"/>
+<input type="hidden" id="lastPageNum090M6"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit090M6"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+<input type="hidden" id="searchOpenFlg"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="memberOfficeCdItemsSave"/>
+
+</form>
+</body></html>

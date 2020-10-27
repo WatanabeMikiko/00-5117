@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－売上動向分析</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+
+<body>
+
+<form id="hmma02219Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+
+<input type="hidden" id="salesAddItemsSave"/>
+
+<input type="hidden" id="avgSalTotalPerHeadCntText-30"/>
+<input type="hidden" id="avgSadAmountPerHeadCntText-30"/>
+<input type="hidden" id="avgSalTotalPerGroupCntText-30"/>
+<input type="hidden" id="avgSadAmountPerGroupCntText-30"/>
+<input type="hidden" id="avgSumSalHeadCountText-30"/>
+<input type="hidden" id="avgScSeatCountText-30"/>
+<input type="hidden" id="avgHeadCntPerSeatCntText-30"/>
+<input type="hidden" id="avgSumSalTotalText-30"/>
+<input type="hidden" id="avgSeatFlg-30"/>
+
+<input type="hidden" id="holidayColumnName"/>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder2" />
+
+<input type="hidden" id="from_date" />
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="stay">
+					<a onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+				<span id="isnotposKbn" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+						<input type="submit" id="doHmma02206" style="display:none;"/>
+					</td>
+				</span>
+
+				<td class="off">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+
+				<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
+						<input type="submit" id="doHmma022J1" style="display:none;"/>
+					</td>
+				</span>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="tableBackBottom pt5 pl15 pr15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+				<td class="tright">
+					<table align="right">
+						<tr>
+							<th>
+								<p><img src="../../../img/hmma/icon/clock.png" />分析期間</p>
+							</th>
+							<td>
+								<input type="text" class="inputText inputTextTime" id="analyzeSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								～
+								<input type="text" class="inputText inputTextTime" id="analyzeEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								<p><span id="analyzeStaMessage" class="valimes"/></p>
+								<p><span id="analyzeEndMessage" class="valimes"/></p>
+							</td>
+							<td>
+								<a onclick="linkSubmit('doCreate');"><img src="../../../img/hmma/buttons/btn_bunseki.png" class="ml5" alt="分析する"/></a>
+								<input type="submit" id="doCreate" style="display:none;"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft"><span class="h3TextRightBorder">分析結果</span><span id="analyzeStaPara-1" te:omittag="true"/>～<span id="analyzeEndPara-1" te:omittag="true"/></div>
+		<div class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a></div>
+		<input type="submit" id="doPdfPrint" style="display:none;"/>
+	</h3>
+	<div class="tableBack clear">
+	<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" width="60" rowspan="2">
+					<p>日時</p>
+				</td>
+				<td class="nowrap" rowspan="2">
+					<p>性別</p>
+				</td>
+				<td class="nowrap" colspan="6">
+					<p>全顧客</p>
+				</td>
+				<td class="nowrap" colspan="4">
+					<p>新規客</p>
+				</td>
+				<td class="nowrap" colspan="4">
+					<p>リピート客</p>
+				</td>
+			</tr>
+
+			<tr class="maillist_title">
+				<td class="nowrap">
+					<p>客数</p>
+				</td>
+				<td class="nowrap">
+					<p>売上</p>
+				</td>
+				<td class="nowrap">
+					<p>単価</p>
+				</td>
+				<td class="nowrap">
+					<p>一人当たり注文数</p>
+				</td>
+				<td class="nowrap">
+					<p>座席数</p>
+				</td>
+				<td class="nowrap">
+					<p>回転数</p>
+				</td>
+				<td class="nowrap">
+					<p>客数</p>
+				</td>
+				<td class="nowrap">
+					<p>売上</p>
+				</td>
+				<td class="nowrap">
+					<p>単価</p>
+				</td>
+				<td class="nowrap">
+					<p>一人当たり注文数</p>
+				</td>
+				<td class="nowrap">
+					<p>客数</p>
+				</td>
+				<td class="nowrap">
+					<p>売上</p>
+				</td>
+				<td class="nowrap">
+					<p>単価</p>
+				</td>
+				<td class="nowrap">
+					<p>一人当たり注文数</p>
+				</td>
+			</tr>
+
+		<!-- 繰り返し -->
+			<tbody>
+				<span id="salesAddItems" te:omittag="true">
+					<tr class="cellRight fNumber nowrap">
+						<span id="isnotholidayFlg" te:omittag="true">
+							<th rowspan="4" class="nowrap  borderBottom"><p><span id="openDate" style="dummy"/>（<span id="weekText" style="dummy"/>）</p></th>
+						</span>
+						<span id="isholidayFlg" te:omittag="true">
+							<th rowspan="4" class="nowrap borderBottom" style="background:#eec3b0;">
+								<p><span id="openDate" style="dummy"/>（<span id="weekText" style="dummy"/>）</p>
+								<div style="text-align: center;"><p>休業日</p></div>
+							</th>
+						</span>
+						<th class="nowrap"><p>女性</p></th>
+						<td id="wemanHeadCnt" style="dummy"><p><span id="wemensSumSalHeadCountText" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+						<td id="wemanTotal" style="dummy"><p><span id="wemensSumSalTotalText" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+						<td id="wemanTotalHead" style="dummy"><p><span id="wemensSalTotalPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+						<td id="wemanAmount" style="dummy"><p><span id="wemensSadAmountPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+						<span id="isSeatFlg-1" te:omittag="true">
+							<td><p></p></td>
+							<td id="wemanHeadSeat" style="dummy" class="nowrap rightBorder"><p><span id="wemensHeadCntPerSeatCntText" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+						</span>
+						<span id="isnotSeatFlg-1" te:omittag="true">
+							<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+						</span>
+						<td id="wemanFirstHead" style="dummy"><p><span id="wemensSrFirstHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="wemanFirstTotal" style="dummy"><p><span id="wemensSrFirstTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="wemanFirstUnit" style="dummy"><p><span id="wemensSrFirstUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="wemanFirstAmount" style="dummy" class="nowrap rightBorder "><p><span id="wemensSrFirstAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+						<td id="wemanRepHead" style="dummy"><p><span id="wemensSrRepeaterHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="wemanRepTotal" style="dummy"><p><span id="wemensSrRepeaterTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="wemanRepUnit" style="dummy"><p><span id="wemensSrRepeaterUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="wemanRepAmount" style="dummy"><p><span id="wemensSrRepeaterAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					</tr>
+					<tr class="cellRight fNumber table_alt nowrap">
+						<th class="nowrap"><p>男性</p></th>
+						<td id="manHeadCnt" style="dummy"><p><span id="mensSumSalHeadCountText" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+						<td id="manTotal" style="dummy"><p><span id="mensSumSalTotalText" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+						<td id="manTotalHead" style="dummy"><p><span id="mensSalTotalPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+						<td id="manAmount" style="dummy"><p><span id="mensSadAmountPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+						<span id="isSeatFlg-2" te:omittag="true">
+							<td><p></p></td>
+							<td id="manHeadSeat" style="dummy" class="nowrap rightBorder"><p><span id="mensHeadCntPerSeatCntText" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+						</span>
+						<span id="isnotSeatFlg-2" te:omittag="true">
+							<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+						</span>
+						<td id="manFirstHead" style="dummy"><p><span id="mensSrFirstHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="manFirstTotal" style="dummy"><p><span id="mensSrFirstTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="manFirstUnit" style="dummy"><p><span id="mensSrFirstUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="manFirstAmount" style="dummy" class="nowrap rightBorder"><p><span id="mensSrFirstAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+						<td id="manRepHead" style="dummy"><p><span id="mensSrRepeaterHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="manRepTotal" style="dummy"><p><span id="mensSrRepeaterTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="manRepUnit" style="dummy"><p><span id="mensSrRepeaterUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="manRepAmount" style="dummy"><p><span id="mensSrRepeaterAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					</tr>
+					<tr class="cellRight fNumber nowrap">
+						<th class="nowrap"><p>その他</p></th>
+						<td id="otherHeadCnt" style="dummy"><p><span id="otherSumSalHeadCountText" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+						<td id="otherTotal" style="dummy"><p><span id="otherSumSalTotalText" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+						<td id="otherTotalHead" style="dummy"><p><span id="otherSalTotalPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+						<td id="otherAmount" style="dummy"><p><span id="otherSadAmountPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+						<span id="isSeatFlg-3" te:omittag="true">
+							<td><p></p></td>
+							<td id="otherHeadSeat" style="dummy" class="nowrap rightBorder"><p><span id="otherHeadCntPerSeatCntText" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+						</span>
+						<span id="isnotSeatFlg-3" te:omittag="true">
+							<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+						</span>
+						<td id="otherFirstHead" style="dummy"><p><span id="otherSrFirstHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="otherFirstTotal" style="dummy"><p><span id="otherSrFirstTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="otherFirstUnit" style="dummy"><p><span id="otherSrFirstUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="otherFirstAmount" style="dummy" class="nowrap rightBorder"><p><span id="otherSrFirstAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+						<td id="otherRepHead" style="dummy"><p><span id="otherSrRepeaterHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="otherRepTotal" style="dummy"><p><span id="otherSrRepeaterTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="otherRepUnit" style="dummy"><p><span id="otherSrRepeaterUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="otherRepAmount" style="dummy"><p><span id="otherSrRepeaterAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					</tr>
+					<tr class="cellRight fNumber cellTotal bottomBorder nowrap">
+						<th class="nowrap"><p>全体</p></th>
+						<td id="allHeadCnt" style="dummy"><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allsSumSalHeadCountText" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+						<td id="allTotal" style="dummy"><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allsSumSalTotalText" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+						<td id="allTotalHead" style="dummy"><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allsSalTotalPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+						<td id="allAmount" style="dummy"><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allsSadAmountPerHeadCntText" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+						<span id="isSeatFlg-4" te:omittag="true">
+							<td><p><img src="../../../img/hmma/icon/table.png" class="mb5" /> <span id="scSeatCountText-4" te:escape="false" te:omittag="true"/><span class="mTani">席</span></p></td>
+							<td id="allHeadSeat" style="dummy" class="nowrap rightBorder"><p><img src="../../../img/hmma/icon/repeat.png" class="mb4" /> <span id="allsHeadCntPerSeatCntText" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+						</span>
+						<span id="isnotSeatFlg-4" te:omittag="true">
+							<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+						</span>
+						<td id="allFirstHead" style="dummy"><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allsSrFirstHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="allFirstTotal" style="dummy"><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allsSrFirstTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="allFirstUnit" style="dummy"><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allsSrFirstUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="allFirstAmount" style="dummy" class="nowrap rightBorder"><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allsSrFirstAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+						<td id="allRepHead" style="dummy"><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allsSrRepeaterHeadCountText" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td id="allRepTotal" style="dummy"><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allsSrRepeaterTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="allRepUnit" style="dummy"><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allsSrRepeaterUnitTotalText" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+						<td id="allRepAmount" style="dummy"><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allsSrRepeaterAmountText" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					</tr>
+				</span>
+
+				<!--合計-->
+				<tr class="cellRight cellTotal_alt fNumber nowrap">
+					<th rowspan="4" class="nowrap">
+						<p>期間合計</p>
+					</th>
+					<th class="rightBorder nowrap">
+						<p>女性</p>
+					</th>
+					<td><p><span id="wemanSumHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><span id="wemanSumTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanSumTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanSumAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="issumSeatFlg-5" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><span id="wemanSumHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotsumSeatFlg-5" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><span id="wemanSumNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="wemanSumNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanSumNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><span id="wemanSumNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><span id="wemanSumRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="wemanSumRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanSumRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanSumRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+				<tr class="cellRight cellTotal fNumber nowrap">
+					<th class="rightBorder nowrap">
+						<p>男性</p>
+					</th>
+					<td><p><span id="menSumHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><span id="menSumTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><span id="menSumTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menSumAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="issumSeatFlg-6" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><span id="menSumHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotsumSeatFlg-6" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><span id="menSumNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="menSumNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menSumNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><span id="menSumNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><span id="menSumRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="menSumRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menSumRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menSumRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+				<tr class="cellRight cellTotal_alt fNumber nowrap">
+					<th class="rightBorder nowrap">
+						<p>その他</p>
+					</th>
+					<td><p><span id="otherSumHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><span id="otherSumTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><span id="otherSumTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherSumAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="issumSeatFlg-7" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><span id="otherSumHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotsumSeatFlg-7" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><span id="otherSumNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="otherSumNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherSumNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><span id="otherSumNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><span id="otherSumRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="otherSumRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherSumRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherSumRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+				<tr class="cellRight cellTotal fNumber nowrap">
+					<th class="rightBorder nowrap">
+						<p>全体</p>
+					</th>
+					<td><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allSumHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allSumTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allSumTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allSumAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="issumSeatFlg-8" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><img src="../../../img/hmma/icon/repeat.png" class="mb4" /> <span id="allSumHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotsumSeatFlg-8" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allSumNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allSumNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allSumNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allSumNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allSumRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allSumRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allSumRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allSumRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+
+
+				<!--平均-->
+				<tr class="cellRight cellTotal_alt fNumber nowrap">
+					<th rowspan="4" class="nowrap">
+						<p>期間平均</p>
+					</th>
+					<th class="rightBorder nowrap">
+						<p>女性</p>
+					</th>
+					<td><p><span id="wemanAvgHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><span id="wemanAvgTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanAvgTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanAvgAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="isavgSeatFlg-5" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><span id="wemanAvgHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotavgSeatFlg-5" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><span id="wemanAvgNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="wemanAvgNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanAvgNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><span id="wemanAvgNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><span id="wemanAvgRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="wemanAvgRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanAvgRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="wemanAvgRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+				<tr class="cellRight cellTotal fNumber nowrap">
+					<th class="rightBorder nowrap">
+						<p>男性</p>
+					</th>
+					<td><p><span id="menAvgHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><span id="menAvgTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><span id="menAvgTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menAvgAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="isavgSeatFlg-6" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><span id="menAvgHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotavgSeatFlg-6" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><span id="menAvgNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="menAvgNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menAvgNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><span id="menAvgNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><span id="menAvgRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="menAvgRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menAvgRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="menAvgRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+				<tr class="cellRight cellTotal_alt fNumber nowrap">
+					<th class="rightBorder nowrap">
+						<p>その他</p>
+					</th>
+					<td><p><span id="otherAvgHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><span id="otherAvgTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><span id="otherAvgTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherAvgAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="isavgSeatFlg-7" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><span id="otherAvgHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotavgSeatFlg-7" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><span id="otherAvgNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="otherAvgNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherAvgNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><span id="otherAvgNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><span id="otherAvgRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><span id="otherAvgRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherAvgRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><span id="otherAvgRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+				<tr class="cellRight cellTotal fNumber nowrap">
+					<th class="rightBorder">
+						<p>全体</p>
+					</th>
+					<td><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allAvgHeadCnt" te:omittag="true" te:escape="false" /><span class="mTani">人</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allAvgTotal" te:omittag="true" te:escape="false" /><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allAvgTotalParHead" te:escape="false" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allAvgAmountParHead" te:escape="false" te:omittag="true"/><span class="mTani">個</span></p></td>
+					<span id="isavgSeatFlg-8" te:omittag="true">
+						<td class="nowrap rightBorder" colspan="2"><p><img src="../../../img/hmma/icon/repeat.png" class="mb4" /> <span id="allAvgHeadCntPerSeatCnt" te:omittag="true" te:escape="false"/><span class="mTani">回転</span></p></td>
+					</span>
+					<span id="isnotavgSeatFlg-8" te:omittag="true">
+						<td colspan="2" align="center" class="nowrap rightBorder"><p class="f10">座席設定をしてください。</p></td>
+					</span>
+					<td><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allAvgNewHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allAvgNewTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allAvgNewTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td class="rightBorder"><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allAvgNewAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/users.png" class="mb4" /> <span id="allAvgRepHeadCnt" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb5" /> <span id="allAvgRepTotal" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/coin.png" class="mb4" /> <span id="allAvgRepTotalParHead" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p></td>
+					<td><p><img src="../../../img/hmma/icon/cart.png" class="mb4" /> <span id="allAvgRepAmountParHead" te:omittag="true" te:escape="false"/><span class="mTani">個</span></p></td>
+				</tr>
+
+				<!--グラフ-->
+				<tr class="cellRight cellBlack">
+					<th class="nowrap">
+						<p>グラフ</p>
+					</th>
+					<th class="nowrap">
+						<p></p>
+					</th>
+					<td><p><a onclick="callHmma02210Graph();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02211Graph();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02207Graph();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02208Graph();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td colspan="2"><p><a onclick="callHmma02209Graph();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph1();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph2();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph3();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph4();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph5();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph6();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph7();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+					<td><p><a onclick="callHmma02219Graph8();"><img src="../../../img/hmma/icon/btn_graph.png" alt="グラフを表示する" title="グラフを表示する" /></a></p></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pr15 pt5 pb10" align="right">
+		<p>※<span style="color:#fef266;">■</span>一番高い</p>
+	</div>
+
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+</div>
+
+<input type="submit" id="doHmma02200" style="display:none;"/>
+
+</form>
+
+<script type="text/javascript">
+     <!--
+       printEnqPDF();
+     -->
+</script>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+
+</html>

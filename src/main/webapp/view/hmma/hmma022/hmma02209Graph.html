@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－客席回転数 グラフ</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/over.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/jquery-1.4.2.js" ></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body id="blankWindow">
+<form id="hmma02209GraphForm" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	
+	<div class="blankWindowSubTitle">
+		客席回転数 グラフ【<span id="selectTenpoGroupName-1" te:omittag="true"/>】&nbsp;&nbsp;
+		分析期間&nbsp;&nbsp;<span id="analyzeSta" te:omittag="true"/>(<span id="stratWeekCd"/>)&nbsp;～&nbsp;<span id="analyzeEnd" te:omittag="true"/>(<span id="endWeekCd"/>)
+	</div>
+	
+	<div class="subNavigation tableBack pl10 pb5">
+		<table>
+			<tr>
+				<td>
+					<div class="mr15 mt10">
+						<a id="wemanBtn" class="dummy" onclick="linkSubmit('doWeman');">女性</a>
+						<input type="submit" id="doWeman" style="display:none;"/>
+					</div>
+				</td>
+				<td>
+					<div class="mr15 mt10">
+						<a id="manBtn" class="dummy" onclick="linkSubmit('doMan');">男性</a>
+						<input type="submit" id="doMan" style="display:none;"/>
+					</div>
+				</td>
+				<td>
+					<div class="mr15 mt10">
+						<a id="otherBtn" class="dummy" onclick="linkSubmit('doOther');">その他</a>
+						<input type="submit" id="doOther" style="display:none;"/>
+					</div>
+				</td>
+				<td>
+					<div class="mr15 mt10">
+						<a id="allBtn" class="dummy" onclick="linkSubmit('doAll');">全体</a>
+						<input type="submit" id="doAll" style="display:none;"/>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="subNavigation tableBack">
+		<ul>
+			<li>
+				<a id="barChart" class="dummy" onclick="linkSubmit('doBerChart');">棒グラフ</a>
+				<input type="submit" id="doBerChart" style="display:none;"/>
+			</li>
+			<li>
+				<a id="lineChart" class="dummy" onclick="linkSubmit('doLineChart');">折れ線グラフ</a>
+				<input type="submit" id="doLineChart" style="display:none;"/>
+			</li>
+		</ul>
+
+		<div class="fright mr15 mt5">
+			<a class="btn_s btn_6c_s" onclick="linkSubmit('doNumber');"><span id="numberDspName" te:omittag="true"/></a>
+			<input type="submit" id="doNumber" style="display:none;"/>
+		</div>
+	</div>	
+	<div class="tableBackBottom pb10 pl15 pt10 pr15">
+<table width="100%">
+	<tr>
+		<td align="center">
+			<span id="istermSalesFlg" te:omittag="true">
+				<img id="graphImgPath" src="dummy" usemap="dummy" border="0"/>
+				<span id="orderCntChartMap" te:omittag="true" te:escape="false"/>
+			</span>
+			<span id="isnottermSalesFlg" te:omittag="true">
+				<span id="isnotseatFlg">座席設定をしてください。</span>
+				<span id="isseatFlg">指定期間内に売上情報が存在しません。</span>
+			</span>
+		</td>
+	</tr>
+</table>
+	</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+		
+</form>
+</body>
+
+</html>

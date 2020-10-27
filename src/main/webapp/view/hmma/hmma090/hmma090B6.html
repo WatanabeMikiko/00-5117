@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > シフトパターン管理－シフトパターン編集</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/timepicker.customize.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<style type="text/css">
+<!--
+.text-disabled {
+     background-color : transparent;
+}
+.label-disabled {
+     color : silver;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090B6Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+
+$(document).ready( function() {
+
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+
+	$(".inputText.time").timepickerCustomize(1,true);
+});
+//-->
+</script>
+
+	<div id="subMenu">
+        <div id="subMenuRight" class="subMenuLinks">
+            <a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+            <input type="submit" id="doHmma09000" style="display:none;"/>
+        </div><!-- subMenuRight -->
+    </div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma090B4');" class="back">&nbsp;</a>シフトパターン管理
+	</h2>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+
+				<div class="pl15 pr15 pt15 mb0">
+					<table class="normalTable" width="100%">
+
+					<tr>
+						<th class="nowrap" width="10">
+							<p>パターン名</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="shift_pattern_nm" title="名称" maxlength="2" onkeypress="enterCancel(event||window.event);" style="width:300px;"/>
+							<span id="shift_pattern_nmMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>パターン色</p>
+						</th>
+						<td>
+							<input type="hidden" id="color_map_cdItemsSave" />
+                            <div id="color_map_cd">
+                                <div id="color_map_cdItems">
+                                    <label>
+                                        <span style="float:left;">
+                                        <input type="radio" id="code" name="color_map_cd" value="dummy" style="float:left;" />
+                                        <div id="shiftColor" style="dummy"></div>
+                                        <span id="shift_color_nm" style="padding-left:5px; padding-right:10px;" />
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+							<span id="color_map_cdMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>並び順</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="disp_order" title="並び順" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:100px;"/>
+							<span id="disp_orderMessage" class="valimes"/>
+						</td>
+					</tr>
+
+					<tr>
+						<th class="nowrap" width="10">
+							<p>出勤時間</p>
+						</th>
+						<td>
+							<input type="text" id="work_start_time" class="inputText time" maxlength="5" title="出勤時間"/>
+							<span id="work_start_timeMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>退勤時間</p>
+						</th>
+						<td>
+							<input type="text" id="work_end_time" class="inputText time" maxlength="5" title="退勤時間"/>
+							<span id="work_end_timeMessage" class="valimes"/>
+						</td>
+					</tr>
+					<span id="isHaUserAttendanceEnable" te:omittag="true" >
+                    <tr>
+                        <th class="nowrap" width="10">
+                            <p>休憩時間</p>
+                        </th>
+                        <td>
+							<input type="text" id="rest_start_time" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
+							<span id="rest_start_timeMessage" class="valimes"/>
+                            &nbsp;～&nbsp;
+							<input type="text" id="rest_end_time" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
+							<span id="rest_end_timeMessage" class="valimes"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="nowrap" width="10">
+                            <p>折衝・その他</p>
+                        </th>
+                        <td>
+							<input type="text" id="other_start_time" class="inputText time" maxlength="5" title="折衝・その他（開始）"/>
+							<span id="other_start_timeMessage" class="valimes"/>
+                            &nbsp;～&nbsp;
+							<input type="text" id="other_end_time" class="inputText time" maxlength="5" title="折衝・その他（終了）"/>
+							<span id="other_end_timeMessage" class="valimes"/>
+                        </td>
+                    </tr>
+                    </span>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>予約不可時間</p>
+						</th>
+						<td>
+							<input type="text" id="impossible_first_start_time" class="inputText time" maxlength="5" title="予約不可時間1（開始）"/>
+							<span id="impossible_first_start_timeMessage" class="valimes"/>
+							&nbsp;～&nbsp;
+							<input type="text" id="impossible_first_end_time" class="inputText time" maxlength="5" title="予約不可時間1（終了）"/>
+							<span id="impossible_first_end_timeMessage" class="valimes"/>
+
+							<br/>
+
+							<input type="text" id="impossible_second_start_time" class="inputText time" maxlength="5" title="予約不可時間2（開始）"/>
+							<span id="impossible_second_start_timeMessage" class="valimes"/>
+							&nbsp;～&nbsp;
+							<input type="text" id="impossible_second_end_time" class="inputText time" maxlength="5" title="予約不可時間2（終了）"/>
+							<span id="impossible_second_end_timeMessage" class="valimes"/>
+
+
+						</td>
+					</tr>
+
+					</table>
+				</div>
+			</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
+			<a class="btn btn_5c centerAuto" onclick="if(confirm('登録済みシフト（過去分除く）にも編集内容が反映されますが、よろしいですか？')) { linkSubmit('doUpdate');}" shape="rect">編集</a>
+			<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none" />
+		</td></tr>
+	</table>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma090B4');" class="backSamePage">シフトパターン一覧</a>
+		<input type="submit" id="doHmma090B4" style="display:none"/>
+	</div>
+
+<input type="hidden" id="salesImportAuth" />
+
+</form>
+</body>
+
+</html>

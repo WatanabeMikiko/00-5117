@@ -1,0 +1,30 @@
+/* RESET */
+html,body,hr, div,ul,ol,li,dl,dt,dd,h1,h2,h3,h4,h5,h6,pre,form,p,b,blockquote,fieldset,input,abbr,article,aside,command,details,figcaption,figure,footer,header,hgroup,mark,meter,nav,output,progress,section,summary,time { margin: 0; padding: 0; }
+h1,h2,h3,h4,h5,h6,pre,code,address,caption,cite,code,em,strong,th,figcaption { font-size: 1em; font-weight: normal; font-style: normal; }
+fieldset,iframe,img { border: none; }
+caption,th { text-align: left; }
+table { border-collapse: collapse; border-spacing: 0; }
+article,aside,footer,header,hgroup,nav,section,figure,figcaption { display: block; }
+hr{ display:block; line-height:1px; clear:both; border: 0; height: 1px; font-size:1px;  }
+nav li{display:block;	float:left;}
+ol,ul {
+	list-style:none;
+}
+.clearfix:after {  
+  content: ".";   
+  display: block;   
+  height: 0;   
+  clear: both;   
+  visibility: hidden;  
+}  
+
+label{ cursor:pointer; }
+  
+.clearfix { display: inline-table; }  
+  
+/* Hides from IE-mac \*/  
+* html .clearfix { height: 1%; }  
+.clearfix { display: block; }  
+/* End hide from IE-mac */  
+input{ vertical-align:middle; }
+html{font-size:62.5%;}

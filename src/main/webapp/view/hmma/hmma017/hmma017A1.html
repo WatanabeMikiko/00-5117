@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－売掛会計詳細</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm017/hm017.css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/common/common_h.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017A.js"></script>
+
+</head>
+
+<body>
+<form id="hmma017A1Form" onSubmit="return doubleSubmitChk()">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<span id="isCrDspFlg" te:omittag="true">
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021E1');">クレジットカード消込</a>
+							<input type="submit" id="doHmma021E1" style="display:none;"/>
+						</td>
+					</span>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a>
+						<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma017C1');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" />売掛金データのインポート</a>
+			<input type="submit" id="doHmma017C1" style="display:none;" />
+			<a onclick="linkSubmit('doHmma02100');" class="subMenuLink" shape="rect"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" name="includeChildBody:hmma021C1Form:doHmma02100" style="display:none;" />
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="kokyakuCd" />
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pt15">
+		<table width="100%">
+			<tr>
+				<td class="vBottom pr15">
+					<div class="subNavigation subNavigationNoBorder">
+						<ul>
+							<li style="width:130px">
+								<a class="stay" onclick="linkSubmit('doHmma017A0');"><p class="centerAlign" style="width:108px">売掛顧客</p></a>
+								<input type="submit" id="doHmma017A0-2" style="display:none;"/>
+							</li>
+							<li style="width:130px">
+								<a onclick="linkSubmit('doHmma017A8');"><p class="centerAlign" style=":center;width:108px">売掛入金管理</p></a>
+								<input type="submit" id="doHmma017A8" style="display:none;"/>
+							</li>
+							<span id="isdoHmma017RecievableDeposit" te:omittag="true">
+								<li style="width:130px">
+	                                <a onclick="linkSubmit('doHmma017A9');"><p class="centerAlign" style=":center;width:108px">売掛入金処理</p></a>
+	                                <input type="submit" id="doHmma017A9" style="display:none;"/>
+	                            </li>
+                            </span>
+						</ul>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h2 class="mb10">
+		<div class="h2border">&nbsp;</div>
+		<a onclick="linkSubmit('doHmma017A0');" class="back">&nbsp;</a>
+		<img src="../../../img/hmma/icon/item3.png" />
+		<span id="kyaName-1" te:omittag="true"/>様　売掛会計詳細
+
+		<div class="fright mr15 light">
+			前回入金日：
+			<span id="titleReceivableLastUpdate" te:omittag="true">dummy</span>
+			&nbsp;
+		</div>
+	</h2>
+
+	<div class="tableBackBottom pl15 pr15 pb15">
+		<table width="100%" class="normalTable mb15">
+			<tr>
+				<th class="nowrap" width="150px">
+					<p>会員番号</p>
+				</th>
+				<td>
+					<span id="publicKaiinNo" te:omittag="true"/>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="150px">
+					<p>顧客名</p>
+				</th>
+				<td colspan="3">
+					<p class="f10" style="line-height:8px;"><span id="kyaFurigana" te:omittag="true"/></p>
+					<p class="f20 bold"><span id="kyaName" te:omittag="true"/></p>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap" width="150px">
+					<p>売掛金総残高</p>
+				</th>
+				<td colspan="3">
+					<span id="totalAccountsReceivableBalance" te:omittag="true"/>円
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h4><img src="../../../img/hmma/icon/item3.png" class="mb4" />売掛商品一覧
+	   <div class="fright mr15">
+        <img src="../../../img/hmma/icon/export_book.png" style="vertical-align:middle"/><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+        </div>
+	</h4>
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+					<table width="100%"><tr>
+						<td align="right" class="inlineBox">
+							売掛金残高なし
+							<span id="schZandakaZeroFlg017A1">
+								<input type="radio" id="schZandakaZeroFlg0" name="schZandakaZeroFlg017A1" value="false" onkeypress="enterCancel(event||window.event);" onclick="linkSubmit('doSerch');"/>
+								<label for="schZandakaZeroFlg0">表示しない</label> ／
+								<input type="radio" id="schZandakaZeroFlg1" name="schZandakaZeroFlg017A1" value="true" onkeypress="enterCancel(event||window.event);" onclick="linkSubmit('doSerch');"/>
+								<label for="schZandakaZeroFlg1">表示する</label>
+							</span>
+							<input type="submit" id="doSerch" style="display:none;"/>
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+		        					<span id="isdspPrevFlg-11">
+					                    	<a id="goHmma017A1-13" class="ml30"
+					                    	   href="javascript:void(0);"
+									            	   onclick="movePage017('017A1','doMoveSelfPage',0,true,false,false,0);return false;"
+					                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+					                    	<a id="goHmma017A1-15"
+					                    	   href="javascript:void(0);"
+									            	   onclick="movePage017('017A1','doMoveSelfPage',0,false,true,false,0);return false;"
+					                    	   style="cursor:pointer;text-decoration: none;">
+					                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+					                    	</a>&nbsp;
+		        					</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中(<span id="dispCntFrom"/>－<span id="dispCntTo"/>)</span></p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<thead>
+					<tr class="maillist_title">
+						<td>
+							<p><nobr>購入店舗名</nobr></p>
+						</td>
+						<td>
+                            <p><nobr>商品コード / 商品名</nobr></p>
+                        </td>
+						<td>
+                            <p><nobr>レシート番号</nobr></p>
+                        </td>
+						<td>
+							<p><nobr>金額 / 数量 / 合計金額</nobr></p>
+						</td>
+						<td>
+                            <p><nobr>購入日</nobr></p>
+                        </td>
+						<td>
+							<p><nobr>頭金 / 売掛金</nobr></p>
+						</td>
+						<td>
+                            <p><nobr>初回入金日</nobr></p>
+                        </td>
+						<td>
+							<p><nobr>売掛入金済回数</nobr></p>
+						</td>
+						<td>
+							<p><nobr>入金合計</nobr></p>
+						</td>
+						<td>
+                            <p><nobr>最終入金日</nobr></p>
+                        </td>
+						<td>
+							<p><nobr>売掛金残高</nobr></p>
+						</td>
+						<td>
+                            <p><nobr>契約担当</nobr></p>
+                        </td>
+						<td>
+							<p><nobr>入金履歴</nobr></p>
+						</td>
+					</tr>
+				</thead>
+			<!-- 繰り返し-->
+				<tbody id="hirePurchaseItems">
+					<tr id="hirePurchaserow" class="dummy">
+
+						<!-- 購入店舗名 -->
+						<td>
+							<p><span id="ofName">dummy</span></p>
+						</td>
+
+						<!-- 商品コード / 商品名 -->
+						<td>
+							<p><span id="publicGoodsCd1">dummy</span></p>
+							<p><span id="goodsName">dummy</span></p>
+						</td>
+
+						<!-- レシート番号 -->
+						<td>
+							<p><span id="receiptNo">dummy</span></p>
+						</td>
+
+						<!-- 金額/数量/合計金額 -->
+						<td align="right">
+							<p><span id="goodsPrice">dummy</span><span class="mTani">円</span></p>
+							<p><span id="amount">dummy</span><span class="mTani">個</span></p>
+							<p>合計 <span id="total">dummy</span><span class="mTani">円</span></p>
+						</td>
+
+						<!-- 購入日 -->
+                        <td>
+                            <span id="sadOpenDate">dummy</span>
+                        </td>
+
+						<!-- 頭金 / 売掛金 -->
+						<td align="right">
+							<p><span id="handsel">dummy</span><span class="mTani">円</span></p>
+							<p><span id="accountsReceivable">dummy</span><span class="mTani">円</span></p>
+						</td>
+
+						<!-- 初回入金日 -->
+                        <td>
+                            <span id="handselDate">dummy</span>
+                        </td>
+
+						<!-- 支払済回数 -->
+						<td align="right">
+							<span id="paidCount">dummy</span><span class="mTani">回</span>
+						</td>
+
+						<!-- 入金合計 -->
+						<td align="right">
+							<span id="dspPaidTotal">dummy</span><span class="mTani">円</span>
+						</td>
+
+						<!-- 最終入金日 -->
+                        <td>
+                            <span id="receivableLastUpdate">dummy</span>
+                        </td>
+
+						<!-- 売掛金残高 -->
+						<td align="right">
+							<span id="receivable">dummy</span><span class="mTani">円</span>
+						</td>
+
+						<!-- 契約担当 -->
+                        <td>
+                            <span id="salesGoodsTantouName">dummy</span>
+                        </td>
+
+						<!-- 詳細ボタン -->
+						<td colspan="1" rowspan="1">
+							<!--  <a id="goHmma017A2" class="btn btn_3c centerAuto" href="hmma017A2.html?kaiinNo=dummy"> -->
+							<a id="doHmma017A2Link" class="btn btn_3c centerAuto" onclick="dummy" >
+								詳細
+							</a>
+							<input type="submit" id="doHmma017A2" style="display:none;"/>
+							<input type="hidden" id="hirePurchaseIndex"/>
+						</td>
+
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev"><a id="goHmma017A1-23" href="javascript:void(0);" onclick="movePage017('017A1','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg"><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a id="goHmma017A1-25" href="javascript:void(0);" onclick="movePage017('017A1','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a>&nbsp;</span>
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:<div id="pageLimit017A1Items"><input type="hidden" id="pageLimit017A1Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		</td>
+	</table>
+
+<!-- /mainContainer -->
+
+<!-- save data 017A1 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="pageNum017A1"/>
+<input type="hidden" id="sortType017A1"/>
+<input type="hidden" id="pageLimit017A1ItemsSave" />
+<input type="hidden" id="hirePurchaseItemsSave" />
+<input type="hidden" id="page017A1"/>
+<input type="hidden" id="clkPrevFlg017A1"/>
+<input type="hidden" id="clkNextFlg017A1"/>
+<input type="hidden" id="clkLastFlg017A1"/>
+<input type="hidden" id="lastPageNum017A1"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit017A1"/>
+<input type="hidden" id="kashiraMoji"/>
+<input type="hidden" id="schKokyakuGroupCode"/>
+<input type="hidden" id="ajaxCompanyCd"/>
+
+<input type="hidden" id="salesImportAuth" />
+
+<input type="hidden" id="dropDownS50Flg" />
+<input type="hidden" id="dropDownSSalesFlg" />
+<input type="hidden" id="dropDownSOtherFlg" />
+<input type="hidden" id="dropDownSGroupFlg" />
+
+<script language="Javascript">
+	<!--
+	{
+	initKashiraBtn();
+	}
+	 -->
+</script>
+
+</form>
+<form id="hmma017A1DummyForm" style="display:none;">
+</form>
+
+<te:include id="goodsListModal" te:src="/layout/hmma/modal/goodsListModal.html" />
+
+</body></html>
+
+

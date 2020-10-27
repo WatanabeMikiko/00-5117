@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規予約 店舗設定</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09008.css" type="text/css" />
+<script src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09008.js?var=2"></script>
+
+
+<script>
+<!--
+
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+-->
+</script>
+
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+</head>
+<body>
+
+<form id="hmma09008Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+					<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doBack');" shape="rect">&nbsp;</a>新規予約 店舗設定【<span id="formTitle" te:omittag="true"/>】 <span id="ofNameDisp"/></h2>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+	<div class="pt10 pl15 pr15 pb10">
+		<p><span class="fRed">※設定を変更するには[予約受付時間編集]の権限が必要です。</span></p>
+	</div>
+</span>
+
+<div class="tableBackBottom pt10 pl15 pr15">
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop"><br/><br/>予約受付時間<br/><br/><br/></th>
+					<td>
+						曜日と時間を選択し受付時間を設定してください。【受付時間を追加】をクリックで受付枠を増やす事が可能です。<br/>
+						<br/>
+						<span class="fRed">
+						※予約の可否判断は営業時間、スタッフの対応可能人数などLiveMembersの設定に従います。<br/>
+						LiveMembersで予約不可になる時間帯を[予約受付時間]に設定しても、予約は登録出来ません。<br/>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>注意事項<br/><br/></th>
+					<td>
+						予約フォームで予約確定前に表示されます。<br/>
+						注意事項に同意することで[予約確定]ボタンが有効になります。<br/>
+						※未入力の場合は注意事項の同意無しで[予約確定]ボタンが有効になります。<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>予約完了メール挿入文<br/><br/></th>
+					<td>
+						予約完了時にお客様に送信されるメール本文の[予約内容]と[店舗情報]の間に挿入されます。<br/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<h3 class="mb0">新規予約 店舗設定</h3>
+
+	<div class="tableBackBottom pt10 pr10 pl10 pb10">
+
+
+		<table class="normalTable mb15" width="100%">
+
+			<tr>
+				<th class="nowrap">
+					<p>予約受付時間<span class="hissu">(※)</span></p>
+				</th>
+				<td>
+					<a class="btn_s btn_9c_s mb6 delete_func" onclick="linkSubmit('doAddTime');"><img style="width:12px; margin-top:-2px; margin-right:2px;" src="../../../img/hmma/icon/plus2.png"/>受付時間を追加</a>
+					<input type="submit" id="doAddTime" style="display:none"/>
+					<div class="reservetime">
+					<table class="resetTable">
+						<tr>
+							<td>
+
+
+							<span id="newReservationFormTimeDtoItems" te:omittag="true">
+							<div class="reservetime">
+								<table class="normalTable">
+									<tr>
+										<td>
+											<div class="week clfx">
+												<label><input type="checkbox" id="monFlg"/>月曜</label>
+												<label><input type="checkbox" id="tueFlg"/>火曜</label>
+												<label><input type="checkbox" id="wedFlg"/>水曜</label>
+												<label><input type="checkbox" id="thursFlg"/>木曜</label>
+												<label><input type="checkbox" id="friFlg"/>金曜</label>
+												<label><input type="checkbox" id="satFlg"/>土曜</label>
+												<label><input type="checkbox" id="sunFlg"/>日曜</label>
+											</div>
+											<div class="time clfx">
+												<select id="startHour"/>
+												<span>:</span>
+												<select id="startMinute"/>
+												<span>～</span>
+												<select id="endHour"/>
+												<span>:</span>
+												<select id="endMinute"/>
+											</div>
+										</td>
+										<th class="delete_func">
+											<a id="doDelTimeLink" class="btn_s btn_3c_s delete" onclick="dummy"><img src="../../../img/hmma/icon/delete.png"/>削除</a>
+											<input type="submit" id="doDelTime" style="display:none"/>
+										</th>
+									</tr>
+								</table>
+							</div>
+							</span>
+
+
+							</td>
+
+						</tr>
+					</table>
+					</div>
+				</td>
+			</tr>
+
+            <tr>
+                <th class="nowrap">
+                    <p>注意事項</p>
+                </th>
+                <td>
+                    <textarea class="inputText" id="cautionText" title="注意事項" style="width:730px; height:150px; font-size:15px; line-height:1.2;"/>
+                    <br/>
+                    <span id="cautionTextMessage" class="valimes"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <th class="nowrap">
+                    <p>予約完了メール挿入文</p>
+                </th>
+                <td>
+                    <textarea class="inputText" id="completeMailText" title="予約完了メール挿入文" style="width:730px; height:200px;"/>
+                    <br/>
+                    <span id="completeMailTextMessage" class="valimes"></span>
+                </td>
+            </tr>
+		</table>
+
+		<p><span class="fRed">（※）</span>は必須入力です。</p>
+
+		<a id="doUpdateLink" class="btn btn_4c centerAuto mb15" onclick="linkSubmit('doUpdate');">設定</a>
+		<input type="submit" id="doUpdate" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doBack');">戻る</a>
+	 <input type="submit" id="doBack" style="display:none;"/>
+	</div>
+
+<input type="hidden" id="officeItemsSave" />
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="formNo"/>
+<input type="hidden" id="formTitle-30"/>
+
+</form>
+</body>
+</html>

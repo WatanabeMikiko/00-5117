@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ECサイト－購入者一覧エクスポート</title>
+
+<!-- CSS -->
+
+<!-- JS -->
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma040/hmma04004.js"></script>
+</head>
+<body>
+<form id="hmma04004Form" enctype="multipart/form-data">
+
+    <div id="subMenu">
+        <div id="subMenuCenter" class="pl15">
+            <table>
+                <tr>
+                    <td class="stay">
+                        <a onclick="linkSubmit('doHmma04000');">EC購入履歴</a>
+                        <input type="submit" id="doHmma04000" style="display:none;"/>
+                    </td>
+                </tr>
+            </table>
+        </div><!-- subMenuCenter -->
+        <div id="subMenuRight" class="subMenuLinks">
+            <span id ="isHmma02405AuthFlg">
+            <a onclick="linkSubmit('doHmma04003');" class="subMenuLink" ><img src="../../../img/hmma/icon/item2_export.png" />購入者一覧のエクスポート</a>
+            <input type="submit" id="doHmma04003" style="display:none;" />
+            </span>
+        </div><!-- subMenuRight -->
+
+    </div><!-- subMenu -->
+
+
+<table width="100%"><tr>
+<td valign="top" class="mailRight">
+
+
+<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+
+
+				<!-- 標準メッセージ -->
+				<div id="messageDisp" style="dummy">
+					<div class="warning tableBack fRed">
+						<span id="messages" class="stames"></span>
+					</div>
+				</div>
+
+				<h2><img src="../../../img/hmma/icon/item2_export.png" alt="" />購入者一覧のエクスポート</h2>
+
+				<div class="tableBack pr15 pl15 pt10">
+					<table width="100%" class="normalTable mb10">
+						<tr>
+							<th style="width:140px;">
+								出力項目
+							</th>
+							<td colspan="3" style="width:400px;">
+								<input class="mr2" type="checkbox" checked="true" disabled="true"/>注文番号<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>購入日付<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>商品合計金額<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>送料<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>手数料<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>決済総額<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>決済方法<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>配送会社<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>商品コード<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>商品名<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>単価<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>数量<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>合計金額<span class="hissu">(必須)</span><br/>
+                                <input class="mr2" type="checkbox" checked="true" disabled="true"/>状態<span class="hissu">(必須)</span><br/>
+                                <label><input class="mr2" type="checkbox" id="ofNameChk"/>顧客名<span class="f10 fGray">(任意)</span></label><br/>
+                                <label><input class="mr2" type="checkbox" id="ofAddressChk"/>顧客住所<span class="f10 fGray">(任意)</span></label><br/>
+                                <label><input class="mr2" type="checkbox" id="ofPhoneChk"/>電話番号<span class="f10 fGray">(任意)</span></label><br/>
+							</td>
+						</tr>
+						<tr>
+							<th style="width:120px;">
+
+							</th>
+							<td colspan="3" style="width:1060px;">
+								<a name="htmlImg"/>
+								<a name="expResult"/>
+								<a id="doExportLink" onclick="linkSubmit('doExport');" class="btn btn_6c"></a>
+								<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();"/>
+								<input type="hidden" id="OffsetTop"/>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doExportLink" class="dummy" onclick="linkSubmit('doExport');">エクスポート</a>
+				<input type="submit" id="doExport" value="エクスポート[Alt-x]" class="btn" onclick="return exportConfirm();" style="display:none" disabled="dummy"/>
+			</td>
+		</tr>
+
+		<tr>
+			<td class="">
+				<div class="tableBackBottom pl15 pr15 pb10">
+				<table width="100%" class="normalTable">
+				<tr>
+					<th colspan="4" style="width:120px;">
+						<div class="c_title">エクスポート結果</div>
+					</th>
+				</tr>
+				<tr>
+					<th style="width:150px;">
+						最終エクスポートファイル
+					</th>
+					<td colspan="3" style="width:auto;">
+						<div class="fleft mr15"><a id="doDownloadLink" class="dummy" onclick="linkSubmit('doDownload');">ダウンロード</a></div>
+						<input type="submit" id="doDownload" value="ダウンロード[Alt-d]" class="btn" style="display:none;" disabled="dummy"/>
+					</td>
+				</tr>
+
+				<tr>
+					<th>
+						<p>最終エクスポート日時</p>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportDatetime" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+					</td>
+				</tr>
+				<tr>
+
+					<th>
+						<p>ステータス／進捗</p>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportStatusName" class="tsb" readonly="true" style="background:#EEEEEE;"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+						<span id="isexpProgressDspFlg" te:omittag="true">
+							<div id="progressBar"></div>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>処理結果</p>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pl15 pr15 pb10" style="/margin-bottom:18px;">
+		<a id="doHmma04000Link" onclick="linkSubmit('doHmma04000');" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma04000" value="購入者一覧へ戻る[Alt-c]" class="btn" style="display:none;" />
+	</div>
+<input type="hidden" id="sortType04000"/>
+</form>
+</body></html>

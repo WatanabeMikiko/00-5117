@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/master_Tablet.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/hmml011_Tablet.css"/>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmml/hmml011/master_Tablet.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmml/hmml011/hmml011_Tablet.js"></script>
+
+<title>会員登録</title>
+</head>
+<body>
+<form id="hmml01103Form"  onSubmit="return doubleSubmitChk()" autocomplete="off">
+
+	<!-- 標準メッセージ -->
+	<span id="messages" class="alert2 tcenter" style="display:none;"/>
+
+	<span id="isKokyaku" te:omittag="true">
+		<div class="pb100">
+			<!--
+				<div class="alert tcenter">
+	 				<span id="allMessages" class="valimes " style="display:none;"/>
+				</div>
+			-->
+			<span id="alertTitle" class="alert2 tcenter" style="display:none;">入力に誤りが有ります</span>
+
+			<h5 class="kaintitle">お名前を教えてください<br/><span>Please teach your name</span></h5>
+			<div class="table_w480 mc">
+				<table class="table_form" >
+					<tr>
+						<td>
+							<span class="input_title">姓<span class="required">(必須)</span></span><input type="text" id="kyaNameSei" title="姓" onkeypress="enterCancel(event||window.event);" autocomplete="off"/><br/>
+							<span id="kyaNameSeiMessage" class=" alert2_r" />
+						</td>
+						<td>
+							<span class="input_title">名<span id="isKsrsKyaNameMeiRequired" te:omittag="true"><span class="required">(必須)</span></span></span><input type="text" id="kyaNameMei" title="名" onkeypress="enterCancel(event||window.event);" autocomplete="off"/><br/>
+							<span id="kyaNameMeiMessage" class=" alert2_r"/>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<span class="input_title">フリガナ<span class="required">(必須)</span></span><input type="text" id="kyaFurigana" placeholder="全角カタカナで入力してください" title="フリガナ" onkeypress="enterCancel(event||window.event);" autocomplete="off"/><br/>
+							<span id="kyaFuriganaMessage" class=" alert2_r"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="kainfooter f_fixed">
+			<table>
+				<tr>
+					<td>
+						<a class="tap" onclick="linkSubmit('doBack');"><img src="../../../img/hmml/hmml011/common/icon_arrow_prev_light.png"  />戻る</a>
+						<input type="submit" id="doBack" style="display:none;"/>
+					</td>
+					<td>
+						<span>●</span>
+						<span class="here">●</span>
+						<span>●</span>
+						<span>●</span>
+						<span>●</span>
+						<span>●</span>
+						<span id="isLiveMembersFlag-10" te:omittag="true"><span>●</span></span>
+					</td>
+					<td>
+						<a class="tap" onclick="linkSubmit('doNext');">進む<img src="../../../img/hmml/hmml011/common/icon_arrow_next_light.png"  /></a>
+						<input type="submit" id="doNext" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</span>
+
+
+
+<input type="hidden" id="officeCd" />
+<input type="hidden" id="kokyakuSelfRegistrationSettingDtoSave" />
+<input type="hidden" id="liveMembersFlag" />
+<input type="hidden" id="kaiinRecruitFlag" />
+
+</form>
+</body></html>

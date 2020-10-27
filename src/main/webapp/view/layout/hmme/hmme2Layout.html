@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"	xmlns:f="http://java.sun.com/jsf/core" xmlns:te="http://www.seasar.org/teeda/extension"	xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+<title>dummy</title>
+<!--
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Cache-Control" content="no-cache"/>
+<meta http-equiv="expires" content="0"/>
+-->
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta http-equiv="imagetoolbar" content="no" />
+<!-- パワナレ共通js -->
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<script language="javascript" src="../../../js/hmme/html5.js"></script>
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/kumu.js"></script>
+
+<!-- Jquery -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+<script>
+$(document).ready(function() {
+	var acc = function(){
+		$('.acc_area').slideToggle('slow');
+		$('.acc_btn').toggleClass('show');
+	};
+	$('.acc_btn').click(acc);
+});
+</script>
+
+<!-- 2重サブミット防止制御 -->
+<script language="javascript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+
+function onLoadFunction()
+{
+	  submitcount = 0;
+}
+window.onload = onLoadFunction;
+</script>
+
+
+</head>
+<body>
+
+<form id="hmme2LayoutForm-1">
+
+	<!-- IEのみ表示 -->
+	<div id="notsupport_ie">
+		<h2>このブラウザには対応していません</h2>
+		<p>Internet Explorer では正常に動作しない可能性があります。IE11をご利用中の場合は、お手数ですが<a target="_blank" href="https://www.google.com/intl/ja_jp/chrome/">Google Chrome</a>を始めとする他のブラウザをご利用ください。</p>
+	</div>
+
+	<!-- 共通ヘッダフリースペース -->
+	<span id="isEcpCommonHeaderFreeSpaceNotNull">
+		<div id="ecpCommonHeaderFreeSpace" class="freespace" te:escape="false">共通ヘッダフリースペース</div>
+	</span>
+	<div id="header">
+		<div class="h_Container">
+			<span id="isUpedEcpLogoFileImage" te:omittag="true">
+				<div class="logo"><a id="goHmme00101" href="../../hmme/hmme001/hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+			</span>
+
+			<span id="isNotLoginBtnDispOn-1" te:omittag="true"><div class="userinfo"><p>現在、<b><span id="loginUserName"/>さん</b>でログイン中です。本人でない場合は<a href="#" onclick="linkSubmit('doLogout');">こちら</a></p></div></span>
+	        <span id="isLoginBtnDispOn-1" te:omittag="true"><div class="userinfo"><p>ようこそ<b><span id="loginUserName"/>さん</b>。ログインは<a href="#" onclick="linkSubmit('doLogin');">こちら</a></p></div></span>
+			<input type="submit" id="doLogout" style="display:none;"/>
+			<input type="submit" id="doLogin" style="display:none;"/>
+
+			<div class="search">
+				<input type="text" id="searchKeyWordLayout" placeholder="商品検索" class="txt" onkeypress="enterCancel(event||window.event);"/>
+	   		<input type="button" onclick="clickSearchKeyWord()" value="検索" class="button" />
+				<input type="hidden" id="selGoodsGroup"/>
+			</div>
+
+			<div class="navi">
+				<ul>
+					<li class="home"><a id="goHmme00101-1" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><span>ホーム</span></a></li>
+					<span id="isNotLoginBtnDispOn-4" te:omittag="true"><li class="mypage"><a id="goHmme00102" href="hmme00102.html?eCompanyCd=dummy&eOfficeCd=dummy"><span>マイページ</span></a></li></span>
+					<span id="isNotLoginBtnDispOn-2" te:omittag="true"><li class="logout"><a href="#" onclick="linkSubmit('doLogout');"><span>ログアウト</span></a></li></span>
+					<span id="isLoginBtnDispOn-2" te:omittag="true"><li class="login"><a href="#" onclick="linkSubmit('doLogin');"><span>ログイン</span></a></li></span>
+					<li class="cart"><a id="goHmme00105" href="hmme00105.html?eCompanyCd=dummy&eOfficeCd=dummy"><span>カートを見る</span></a></li>
+				</ul>
+			</div>
+		</div>
+	</div><!--/header-->
+</form><!-- hmmeLayoutForm -->
+
+<div id="Container">
+
+	<div class="Main">
+		<div id="MainContainer">
+			<!-- 各アプリケーション -->
+			<te:includeChildBody id="includeChildBody"/>
+		</div><!--/MainContainer-->
+	</div><!--/Main-->
+
+	<div class="Side">
+		<div class="itemsearch">
+			<div class="acc_btn">
+				<p>商品検索</p>
+				<span class="triangle"></span>
+			</div>
+		</div>
+		<div class="category acc_area">
+			<dl>
+				<dt>Category</dt>
+		    	<span id="goodsGroupDtoItems" te:omittag="true">
+		    		<dd id="goodsGroupLi" class="dummy"><a href="dummy" id="goodsGroupSearch"><span><span id="goodsGroupName" te:omittag="true"/></span></a></dd>
+		    	</span>
+		   		<dd><a id="goHmme00111" href="../hmme001/hmme00111.html?fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><span>全商品を見る</span></a></dd>
+			</dl>
+		</div>
+		<!-- 共通サイドフリースペース -->
+		<span id="isEcpCommonSidebarFreeSpaceNotNull">
+			<div id="ecpCommonSidebarFreeSpace" class="freespace" te:escape="false">共通サイドフリースペース</div>
+		</span>
+	</div><!--/Side-->
+	<div class="clear"></div>
+
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<ul>
+			<li><a id="goHmme00101-5" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">ホーム</a></li>
+			<span id="isNotLoginBtnDispOn-5" te:omittag="true"><li><a id="goHmme00102-5" href="hmme00102.html?eCompanyCd=dummy&eOfficeCd=dummy">マイページ</a></li></span>
+			<li><a id="goHmme00105-5" href="hmme00105.html?eCompanyCd=dummy&eOfficeCd=dummy">カートを見る</a></li>
+			<li><a id="gohmme00112-5" href="hmme00112.html?eCompanyCd=dummy&eOfficeCd=dummy">特定商取引法</a></li>
+			<li><a id="goHmme00113-5" href="hmme00113.html?eCompanyCd=dummy&eOfficeCd=dummy">プライバシーポリシー</a></li>
+			<span id="isNotLoginBtnDispOn-3" te:omittag="true"><li><a href="#" onclick="linkSubmit('doLogout');">ログアウト</a></li></span>
+			<span id="isLoginBtnDispOn-3" te:omittag="true"><li><a href="#" onclick="linkSubmit('doLogin');">ログイン</a></li></span>
+		</ul>
+
+		<!-- 共通フッタフリースペース -->
+		<span id="isEcpCommonFooterFreeSpaceNotNull">
+			<div id="ecpCommonFooterFreeSpace" class="freespace" te:escape="false">フリースペース</div>
+		</span>
+
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja"
+	lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP &gt; 電子カルテダウンロード</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" language="javascript"
+	src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript"
+	src="../../../js/hm.js"></script>
+
+</head>
+<body>
+	<form id="hmma090F2Form" onsubmit="return doubleSubmitChk()">
+		<div id="subMenu">
+			<div id="subMenuRight" class="subMenuLinks">
+				<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img
+					src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a> <input
+					type="submit" id="doHmma09000" style="display: none;" />
+			</div>
+		</div>
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames" />
+			</div>
+		</div>
+
+		<table width="100%">
+
+			<tr>
+				<th>
+					<h3>パワーナレッジ電子カルテ利用規約</h3>
+				</th>
+			</tr>
+			<tr>
+				<td style="padding-left: 30px">
+					<ul class="normalList">
+						<li><a href="../../help/tablet/karte_terms_of_service.pdf"
+							target="_blank"><img src="../../../img/hmma/icon/pdf.gif" />パワーナレッジ電子カルテ利用規約（電子ファイル）</a></li>
+					</ul>
+				</td>
+			</tr>
+
+		</table>
+		<div class="tableBack pt10 pb10 pl15 pr15" style="text-align: center;text-decoration: underline;">
+			<a id="apkDownload" href="dummy"
+				onclick="return window.confirm('利用規約に同意し、アプリをダウンロードしますか？');"
+				class="btn_longtxt centerAuto">パワーナレッジ電子カルテ利用規約に<br />同意してダウンロードする
+			</a>
+		</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a id="backBtn" onclick="linkSubmit('doHmma09000')"
+				class="backSamePage">マスタメンテナンスに戻る</a>
+		</div>
+		<input type="submit" id="doHmma09000" value="マスタメンテナンスに戻る" class="btn"
+			style="display: none;" />
+
+		<!--画面遷移パラメータ-->
+		<input type="hidden" id="selectOffice" />
+
+	</form>
+</body>
+</html>

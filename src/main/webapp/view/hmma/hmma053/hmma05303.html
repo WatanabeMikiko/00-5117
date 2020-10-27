@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>勤怠管理＞休日編集</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+
+<script  src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+
+<!-- jqueryを別名指定 -->
+<script type="text/javascript">
+<!--
+	jQuery.noConflict();
+	var j$ = jQuery;
+-->
+</script>
+<!-- ページスクリプト -->
+<!--<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma053/hmma05303.js"></script>-->
+
+</head>
+<body>
+<form id="hmma05303Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻るボタン対策 -->
+<input type="hidden" id="holidayItemsSave"/>
+<!-- 前画面パラメータ -->
+<input type="hidden" id="monthHeadDay"/>
+<h3>休日設定</h3>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<table>
+	<tr>
+		<td>
+			休日区分名<input type="text" id="holidayName" title="休日区分名"/>
+			<br/><span id="holidayNameMessage" class="valimes"/>
+		</td>
+		<td>
+			表示順序<input type="text" id="holidayDisp" title="表示順序" style="ime-mode:disabled;"/>
+			<br/><span id="holidayDispMessage" class="valimes"/>
+		</td>
+		<td>
+			<input type="submit" id="doInsHoliday" value="登録"/><br/>
+		</td>
+	</tr>
+</table>
+<table id="holidayTable" style="display:inline;">
+	<tr><thead class="theader"><th>休日区分名</th><th>表示順序</th><th></th></thead></tr>
+	<tbody id="holidayItems">
+		<tr>
+			<td>
+				<input type="text" id="itemName" title="休日区分名"/><input type="hidden" id="itemCd"/>
+				<br/><span id="itemNameMessage" class="valimes"/>
+			</td>
+			<td>
+				<input type="text" id="dspOrder" title="表示順序" style="ime-mode:disabled;"/>
+				<br/><span id="dspOrderMessage" class="valimes"/>
+			</td>
+			<td>
+				<input type="submit" id="doDelHoliday" value="削除"/>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<br/>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a class="backSamePage" onclick="linkSubmit('doUpHoliday');">設定</a>
+	<a class="backSamePage" onclick="linkSubmit('doHmma05301');">シフト編集に戻る</a>
+</div>
+
+
+<input type="submit" id="doUpHoliday" style="display:none;" value="設定"/>
+<input type="submit" id="doHmma05301" style="display:none;" value="シフト編集に戻る"/>
+
+</form>
+</body>
+</html>

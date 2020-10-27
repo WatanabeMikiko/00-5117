@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>担当詳細</title>
+</head>
+<body>
+<form id="hmmn00302Form">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> -->
+登録日付：<span id="regDate" te:omittag="true"/>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">名前</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="taName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">役割</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="taRoleName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">ログインＩＤ</td>
+		<td width="35%" class="tsel">
+			<span id="taEigyoCd" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">パスワード</td>
+		<td width="35%" class="tsel">
+			<span id="taPass" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<span id="taPostNo" te:omittag="true"></span><br/><span id="taAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<span id="taTel" te:omittag="true"/>
+		</td>
+		<td width="15%" class="theader">携帯番号</td>
+		<td width="35%" class="tsel">
+			<span id="taMTel" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="taMail" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">画像添付</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="isimageFlg"><a id="imageUrl" href="dummy" target="_blank">画像を確認する</a></span>
+			<span id="isNotimageFlg">画像なし</span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メール受信区分</td>
+		<td width="85%" colspan="3" class="tsel">
+			<ul id="recMailAppNameItems">    
+				<li><span id="recMailAppName">dummy</span></li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">備考</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="taBikou" te:omittag="true" te:escape="false"></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td><input type="submit" class="btn" id="doHmmn00303" value="editbtnLabel"/>&nbsp;</td>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00300" value="担当営業一覧に戻る [Alt-c]"/></td>
+</tr>
+</table>
+</form>
+</body></html>

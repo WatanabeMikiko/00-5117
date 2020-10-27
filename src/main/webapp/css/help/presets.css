@@ -1,0 +1,275 @@
+﻿@charset "utf-8";
+
+
+
+.picInText {
+	margin:-4px 3px 0px 2px;
+}
+
+.picInText2 {
+	margin:-3px 2px 0px 2px;
+}
+
+.picInTextTable {
+	margin:-4px 3px 0px 2px;
+}
+
+.markOp {
+	height:19px;
+	padding-left:0px;
+	background:url(../../img/help/mark/bg_operation.gif) repeat-x;
+	margin:0 0 10px 0;
+}
+
+.operationFree {
+	width:403px;
+	height:19px;
+	color:#ffffff;
+	padding-left:16px;
+	background:url( ../../img/help/mark/operation_free.gif ) no-repeat;
+}
+
+.mark2Free {
+	width:121px;
+	height:19px;
+	color:#ffffff;
+	text-align:center;
+	padding-top:1px;
+	background:url( ../../img/help/mark/bg_2.gif ) no-repeat;
+}
+
+.mark3Free {
+	width:162px;
+	height:19px;
+	color:#ffffff;
+	text-align:center;
+	padding-top:1px;
+	background:url( ../../img/help/mark/bg_3.gif ) no-repeat;
+}
+
+.border_blue {
+	width:100%;
+	height:3px;
+	background:url( ../../img/help/border.gif ) repeat-x;
+	margin:-26px 0 30px 0;
+}
+
+
+
+
+/* Ul
+---------------------------------------------------------------------------- */
+.refer {
+	padding:0px 2px 0px 5px;
+	background:#eaf0f3;
+}
+
+.referShift {
+	padding:0px 2px 0px 5px;
+	background:#eaf0f3;
+	margin-left:15px;
+	margin-bottom:4px;
+}
+
+.shiftUl{
+	margin-left:7px;
+	list-style-type: none;
+}
+
+.styleNumber{
+	list-style-type: decimal;
+}
+
+.shiftUl2{
+	margin-left:7px;
+	margin-bottom:0px;
+	list-style-type: squere;
+}
+
+.shiftUl3{
+	margin-left:7px;
+	margin-bottom:0px;
+	list-style-type: squere;
+}
+
+.warning{
+	color:#ff0000;
+	font-weight:bold;
+}
+
+
+
+
+/* Fonts
+---------------------------------------------------------------------------- */
+.small {
+	font-size:10px;
+	margin:-2px 0 0 -3px;
+	color:#333333;
+	line-height:12px;
+}
+
+.fontHissu { color:#e20d0d; }
+.fontNini { color:#008526; }
+.fontKakko { color:#6618c6; }
+
+
+/* Operation Ivy
+---------------------------------------------------------------------------- */
+.left{
+	float:left;
+}
+
+.right{
+	float:right;
+}
+
+.clear{
+	clear:both;
+}
+
+/* Margin
+---------------------------------------------------------------------------- */
+.dammy {
+	clear:both;
+	margin-bottom:32px;
+}
+
+* html .dammy{
+	clear:both;
+	margin-bottom:-5px;
+	overflow:hidden;
+}
+
+.mb30{
+	margin-bottom:30px;
+}
+
+.mb5{
+	margin-bottom:10px;
+}
+
+.mb-20{
+	margin-bottom:-20px;
+}
+
+.mb0{
+	margin-bottom:0px;
+}
+
+
+.mr35{
+	margin-right:35px;
+}
+
+.ml35{
+	margin-left:35px;
+}
+
+.pb30{
+	padding-bottom:30px;
+}
+
+.pr35{
+	padding-right:35px;
+}
+
+.pl35{
+	padding-left:35px;
+}
+
+
+
+
+/* Buttons
+---------------------------------------------------------------------------- */
+.button1{
+	font-size:14px;
+}
+
+.button1 a:link{
+	color:#000000;
+	line-height:87px;
+	text-decoration:none;
+	font-weight:bold;
+	display:block;
+	text-align:center;
+	width:157px;
+	height:89px;
+	background:url(../../img/help/btns/btn_off.gif) no-repeat;
+}
+
+.button1 a:visited{
+	color:#000000;
+	line-height:87px;
+	text-decoration:none;
+	font-weight:bold;
+	display:block;
+	text-align:center;
+	width:157px;
+	height:89px;
+	background:url(../../img/help/btns/btn_off.gif) no-repeat;
+}
+
+.button1 a:hover{
+	color:#000000;
+	line-height:87px;
+	text-decoration:none;
+	font-weight:bold;
+	display:block;
+	text-align:center;
+	width:157px;
+	height:89px;
+	background:url(../../img/help/btns/btn_on.gif) no-repeat;
+}
+
+
+/* Blue Button
+---------------------------------------------------------------------------- */
+.blueButton{
+	overflow:hidden;
+	clear:both;
+	overflow:hidden;
+	font-size: 0;
+	margin:0 0 3px 0;
+}
+
+* html .blueButton{
+	margin-bottom:-7px;
+	background:#ff0000;
+}
+
+.blueButtonLeft{
+	font-size: 0;
+	overflow:hidden;
+	float:left;
+	background:url(../../img/help/btns/blue_left.gif) no-repeat;
+	width:9px;
+	height:18px;
+	margin-bottom:0px;
+}
+
+.blueButtonCenter{
+	font-size: 0;
+	overflow:hidden;
+	float:left;
+	font-weight:bold;
+	color:#fff;
+	font-size:12px;
+	line-height:18px;
+	background:#4e92b4;
+	margin-bottom:0px;
+	height:18px;
+}
+
+.blueButtonRight{
+	font-size: 0;
+	overflow:hidden;
+	float:left;
+	background:url(../../img/help/btns/blue_right.gif) no-repeat;
+	width:9px;
+	margin-bottom:0px;
+	height:18px;
+}
+
+

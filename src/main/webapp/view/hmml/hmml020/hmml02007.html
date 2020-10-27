@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=yes" />
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slick.css?var=201712"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+	<script src="../../../js/hmml/app_common/slick.min.js"></script>
+
+</head>
+<body>
+
+<form id="hmml02007Form" onSubmit="return doubleSubmitChk()">
+
+<span id="isNotPreviousHome-1" te:omittag="true">
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doBackPage');
+}
+//-->
+</script>
+</span>
+<span id="isPreviousHome-2" te:omittag="true">
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	lmappBackHome();
+}
+//-->
+</script>
+</span>
+
+<div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<span id="isNotPreviousHome-3" te:omittag="true">
+					<a onclick="linkSubmit('doBackPage');">
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+					</a>
+				</span>
+				<span id="isPreviousHome-4" te:omittag="true">
+					<a onClick="lmappBackHome();">
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+					</a>
+				</span>
+			</div>
+			<div>
+				<h2>お知らせ</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+    				<div>
+    					<a onclick="linkSubmit('doHmml03090');">
+    						<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+    					</a>
+    					<input type="submit" id="doHmml03090" style="display:none;"/>
+    				</div>
+    		</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+    				<div class="clfx">
+    					<a>
+    						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+    						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+    					</a>
+    				</div>
+    		</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="shop_info mgt45">
+		<div class="title_normal">
+			<p>お知らせ</p>
+		</div>
+		<div class="infobox">
+			<div class="infohd">
+
+				<span id="isMainNewIconFlg" te:omittag="true">
+				<div class="infonew">
+					<p>NEW</p>
+				</div>
+				</span>
+
+				<div class="clfx mgt9">
+					<div class="date">
+						<p><span id="mainRoKoukaiDate" te:omittag="true"/></p>
+					</div>
+					<span id="isToukouUserFlg" te:omittag="true">
+						<div class="staff">
+							<p>投稿者<span class="slash">/</span><span id="mainRoToukouUserName" te:omittag="true"/></p>
+						</div>
+					</span>
+				</div>
+				<div class="category">
+					<p><span id="mainCategoryName" te:omittag="true" te:escape="false"/></p>
+				</div>
+				<h6 class="infotitle">
+					<p><span id="mainRoTitle" te:omittag="true"/></p>
+				</h6>
+			</div>
+			<hr class="mgt15 mgb15" />
+			<div class="infoarticle">
+				<span id="mainRoText" te:omittag="true" te:escape="false"/>
+			</div>
+		</div>
+	</div>
+
+	<sapn id="isNewInfoCnt" te:omittag="true">
+		<div class="shop_infolist">
+			<div class="title_normal">
+				<p>新着<span class="colon">:</span><span id="oshiraseNewCnt" te:omittag="true"/>件</p>
+			</div>
+			<div>
+				<ul class="infolist">
+
+					<span id="oshiraseDtoItems" te:omittag="true">
+					<li>
+						<a id="doHmml02007Link" onclick="dummy">
+							<input type="submit" id="doHmml02007" style="display:none;"/>
+							<div class="tablebox">
+								<div class="imagebox">
+
+									<span id="isNewIcon" te:omittag="true">
+									<div class="infonew">
+										<p>NEW</p>
+									</div>
+									</span>
+
+									<span id="isExistsRoEyeCatchingImgUrl" te:omittag="true">
+									<div class="thumbnail">
+										<div class="centered">
+											<img id="roEyeCatchingImgUrl" src="dummy" />
+										</div>
+									</div>									</span>
+									<span id="isNotExistsRoEyeCatchingImgUrl" te:omittag="true">
+									<div class="thumbnail noimage">
+										<div class="centered">
+											<img src="../../../img/hmml/app_common/svg/lmapp_noimage_symbol_LM_W.svg" />
+										</div>
+									</div>
+									</span>
+
+								</div>
+								<div class="infodescription">
+									<div class="clfx">
+										<p class="date"><span id="roKoukaiDate" te:omittag="true"/></p>
+										<p class="staff"><span id="roToukouUserName" te:omittag="true"/></p>
+									</div>
+									<p class="category"><span id="categoryName" te:omittag="true" te:escape="false"/></p>
+									<h6 class="infotitle"><span id="roTitle" te:omittag="true"/></h6>
+
+									<div class="infoarticle"><span id="replaceRoText" te:omittag="true" te:escape="false"/></div>
+
+								</div>
+								<div class="linkarrow">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow2_right_G.svg" />
+								</div>
+							</div>
+						</a>
+					</li>
+					</span>
+
+				</ul>
+			</div>
+		</div>
+	</sapn>
+
+
+
+</div>
+
+
+<input type="submit" id="doBackPage" style="display:none;" />
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="sessionCompanyCd"/>
+
+<input type="hidden" id="reservationOshiraseId"/>
+<input type="hidden" id="stmgNo"/>
+<input type="hidden" id="stmgSendDatetime"/>
+
+<input type="hidden" id="hmml02007PreviousPageClassSave"/>
+
+</form>
+
+</body>
+</html>

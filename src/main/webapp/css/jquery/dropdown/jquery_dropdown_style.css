@@ -1,0 +1,23 @@
+/* 
+	LEVEL ONE
+*/
+ul.dropdown                         { margin:0; padding:0; position: relative; vertical-align:top;}
+ul.dropdown li                      { margin:0; padding:0; zoom: 1; vertical-align:top; }
+ul.dropdown li a                    { margin:0; padding:0; display: block;  vertical-align:top; }
+ul.dropdown li:last-child a         { margin:0; padding:0; border-right: none;  vertical-align:top; } /* Doesn't work in IE */
+ul.dropdown li.hover,
+ul.dropdown li:hover                { margin:0; padding:0; position: relative;  vertical-align:top; }
+
+/* 
+	LEVEL TWO
+*/
+ul.dropdown ul 						{ list-style: none; margin:0; padding:0; visibility: hidden; position: absolute; top: 100%; left: 0; }
+/*ul.dropdown ul 						{ visibility: hidden; position: absolute; }*/
+ul.dropdown ul li 					{ list-style: none; margin:0; padding:0; font-weight: normal;  background:#5a595b; }
+                                    /* IE 6 & 7 Needs Inline Block */
+ul.dropdown ul li a					{ list-style: none; margin:0; padding:0; border-right: none; display: inline-block; } 
+
+/* 
+	LEVEL THREE
+*/
+ul.dropdown li:hover > ul 			{ list-style: none; margin:0px; padding:0; visibility: visible; }

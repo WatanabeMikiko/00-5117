@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>チャージチケット履歴</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma017D1Form">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+						<input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+    			<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+    			<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+    			<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+    			<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+    		</span>
+    	</span>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack');" class="back">&nbsp;</a>
+		<span id="isExistsKyaName" te:omittag="true">
+			<span id="kyaName" te:omittag="true"/> 様
+		</span>
+		<span id="isNotExistsKyaName" te:omittag="true"> 様
+		</span>
+		のチャージチケット履歴
+		<input type="hidden" id="kokyakuCd" />
+	</h2>
+
+	<h3 class="mb5"><img src="../../../img/hmma/icon/search.png" alt="" />検索</h3>
+	<div class="tableBackBottom clear">
+		<div class="mt10 ml10 mr10 mb10">
+		<table width="100%">
+			<tr>
+				<td valign="top" style="padding-bottom: 5px;">
+					<input type="checkbox" id="checkbox2" />
+					<label for="checkbox2"><span class="pl3">有効期限切れのチケットは表示しない</span></label>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<input type="checkbox" id="checkbox1" />
+					<label for="checkbox1"><span class="pl3">利用可能金額</span><span class="pl3">0</span><span class="pl3">円、返品・解約済みチケットは表示しない</span></label>
+				</td>
+			</tr>
+			<tr>
+				<td><p class="pt5 f10">※パワーナレッジPOSで会計していないチャージチケットについては切替／返品／解約／マイナス会計が表示されませんのでご了承ください</p></td>
+			</tr>
+			<tr>
+				<td align="left" class="centerAlign pt10">
+					<a onclick="linkSubmit('doSelectDate');" class="btn btn_3c centerAuto"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+					<input type="submit" class="btn" id="doSelectDate" value="検索" style="display:none;" />
+				</td>
+				<td class="vBottom" align="right" style="width: 150px;">
+					<div class="pager fright">
+					<span id="isdspPrevFlg-11">
+				<a id="goHmma017D1-13" class="ml30"
+				   href="javascript:void(0);"
+				   onclick="movePage017('017D1','doMoveSelfPage',0,true,false,false,0);return false;"
+				   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+				<a id="goHmma017D1-15"
+				   href="javascript:void(0);"
+				   onclick="movePage017('017D1','doMoveSelfPage',0,false,true,false,0);return false;"
+				   style="cursor:pointer;text-decoration: none;">
+					次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+				</a>&nbsp;
+					</span>
+					</div>
+					<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中(<span id="dispCntFrom"/>－<span id="dispCntTo"/>)</span></p>
+				</td>
+			</tr>
+		</table>
+		</div>
+	</div>
+	<div class="TableBackBottom" style="border:1px solid #babbb3;">
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap pl10" colspan="2"><p><b>直近の取引項目</b></p></td>
+				<td class="nowrap pl10" width="25%"><p><b>チャージチケット名</b></p></td>
+				<td class="nowrap pl10" width="10%"><p><b>現在の利用可能金額</b></p></td>
+				<td class="nowrap pl10" width="7%"><p><b>有効期限</b></p></td>
+				<td class="nowrap pl10" width="8%"><p></p></td>
+				<td class="nowrap pl10"><p></p></td>
+			</tr>
+			<tbody id="ticketItems">
+				<tr id="chargeTicketsRowStyleClass" class="dummy" height="50px">
+					<!-- 直近の取引項目 -->
+					<td class="pl10" style="text-align: center; vertical-align: middle;" width="8%">
+						<span id="isSales" te:omittag="true">
+							<p style="border-radius: 3px; background: #daecce; color: #51753a;">購入</p>
+						</span>
+						<span id="isCharge" te:omittag="true">
+							<p style="border-radius: 3px; background: #daecce; color: #51753a;">追加チャージ</p>
+						</span>
+						<span id="isCancel" te:omittag="true">
+							<p style="border-radius: 3px; background: #9a9a9a; color: #ffffff;">解約</p>
+						</span>
+						<span id="isReturnTicket" te:omittag="true">
+							<p style="border-radius: 3px; background: #c0d9e7; color: #215d7e;">返品</p>
+						</span>
+						<span id="isUse" te:omittag="true">
+							<p style="border-radius: 3px; background: #efd9d9; color: #b24e4e;">チャージ利用</p>
+						</span>
+						<span id="isReturnService" te:omittag="true">
+							<p style="border-radius: 3px; background: #c0d9e7; color: #215d7e;">チャージ返金</p>
+						</span>
+						<span id="isMinusSales" te:omittag="true">
+							<p style="border-radius: 3px; background: #c0d9e7; color: #215d7e;">マイナス会計</p>
+						</span>
+						<span id="isChange" te:omittag="true">
+							<p style="border-radius: 3px; background: #e7e19c; color: #6e6609;">切替</p>
+						</span>
+						<span id="isSold" te:omittag="true">
+							<p style="border-radius: 3px; background: #daecce; color: #51753a;">購入済み</p>
+						</span>
+						<span id="isImport" te:omittag="true">
+							<p style="border-radius: 3px; background: #daecce; color: #51753a;">インポート</p>
+						</span>
+					</td>
+					<td class="pl10" style="text-align: center; vertical-align: middle;" width="7%"><p><span id="latestSalesDate" te:omittag="true"/></p></td>
+					<!-- チャージチケット名 -->
+					<td class="pl10" style="text-align: left; vertical-align: middle;"><span id="ticketName" te:omittag="true"/></td>
+					<!-- 現在の利用可能金額 -->
+					<td class="pl10" style="text-align: right; vertical-align: middle;"><span class="pl10" ><span id="servicesRemainder" te:omittag="true"></span><span class="mTani f10" >円</span></span></td>
+					<!-- 有効期限 -->
+					<td class="pl10" style="text-align: center; vertical-align: middle;"><p><span id="limitDate" te:omittag="true"/></p></td>
+					<!-- ボタン表示フィールド -->
+					<td>
+						<p>
+							<a id="doHmma017D2Link" onclick="dummy" class="btn btn_3c">詳細</a>
+							<input type="submit" id="doHmma017D2" style="display:none;"/>
+						</p>
+					</td>
+					<td></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pt15 pb15">
+	<table width="100%">
+		<tr>
+			<td width="260">&nbsp;</td>
+			<td class="pagerBottom" align="center">&nbsp;<span id="isdspPrevFlg-21" class="prev"><a id="goHmma017D1-23" href="javascript:void(0);" onclick="movePage017('017D1','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg"><a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;"><span id="page" te:omittag="true"/></a></span><span id="isnowPageFlg" class="stay"><span id="page" te:omittag="true"/></span></span><span id="isdspNextFlg-21" class="next"><a id="goHmma017D1-25" href="javascript:void(0);" onclick="movePage017('017D1','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a>&nbsp;</span></td>
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:<div id="pageLimit017D1Items"><input type="hidden" id="pageLimit017D1Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div class="tableBack pt15 pb15 pl15 pr15">
+		<table width="100%" style="border:1px solid #9cc97e; background: #b9d9a4;">
+			<tr>
+				<td style="width: 100px; padding-top: 10px; padding-bottom: 5px;"><p class="f12 fColor fbold pl10">取引項目説明</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #daecce; color: #51753a; border:1px solid #9cc97e;">購入</p></td>
+				<td class="pb10 pl10" ><p>チャージチケットの初回購入</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #daecce; color: #51753a; border:1px solid #9cc97e;">購入済み</p></td>
+				<td class="pb10 pl10" ><p>WEB管理画面「チケット管理」の「販売済チャージチケット追加」画面から作成したチャージチケット</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #daecce; color: #51753a; border:1px solid #9cc97e;">インポート</p></td>
+				<td class="pb10 pl10" ><p>WEB管理画面「チケット管理」のインポート機能から取り込んだチャージチケット</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #daecce; color: #51753a; border:1px solid #9cc97e;">追加チャージ</p></td>
+				<td class="pb10 pl10" ><p>チャージチケット購入後にチャージを行った会計</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #efd9d9; color: #b24e4e; border:1px solid #9cc97e;">チャージ利用</p></td>
+				<td class="pb10 pl10" ><p>商品購入時にチャージチケットを使用した会計</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #c0d9e7; color: #215d7e; border:1px solid #9cc97e;">チャージ返金</p></td>
+				<td class="pb10 pl10" ><p>チャージチケット利用による購入をPOS「会計済み一覧」から返品処理した会計</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #e7e19c; color: #6e6609; border:1px solid #9cc97e;">切替</p></td>
+				<td class="pb10 pl10" ><p>POS「チケット切替」から他のチャージチケットへ切替処理を行ったチャージチケット</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #c0d9e7; color: #215d7e; border:1px solid #9cc97e;">返品</p></td>
+				<td class="pb10 pl10" ><p>POS「会計済み一覧」から返品処理を行ったチャージチケット</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: middle;"><p style="border-radius: 3px; background: #c0d9e7; color: #215d7e; border:1px solid #9cc97e;">マイナス会計</p></td>
+				<td class="pb10 pl10" ><p>POS「マイナス会計」からマイナス売上処理を行った会計</p></td>
+			</tr>
+			<tr>
+				<td class="pl15 pb10" style="text-align: center; vertical-align: top;"><p style="border-radius: 3px; background: #9a9a9a; color: #ffffff; border:1px solid #9cc97e;">解約</p></td>
+				<td class="pb10 pl10" >
+					<p>POS「チケット解約」から解約処理を行ったチャージチケット</p>
+					<p>※取引内容の金額に解約料は含まれませんので詳細は商品管理のチケット管理でご確認ください。</p>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<a onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;" />
+	<input type="hidden" id="pageNum017D1"/>
+	<input type="hidden" id="pageLimit017D1ItemsSave" />
+	<input type="hidden" id="page017D1"/>
+	<input type="hidden" id="clkPrevFlg017D1"/>
+	<input type="hidden" id="clkNextFlg017D1"/>
+	<input type="hidden" id="clkLastFlg017D1"/>
+	<input type="hidden" id="lastPageNum017D1"/>
+	<input type="hidden" id="pageLimit017D1"/>
+
+	<input type="hidden" id="kyaDtoForUpdSave"/>
+	<input type="hidden" id="kyaDtoForSave"/>
+
+	<input type="hidden" id="checkbox1" />
+	<input type="hidden" id="checkbox2" />
+
+	<input type="hidden" id="kyaName-30"/>
+	<input type="hidden" id="posUsed" />
+
+	<input type="hidden" id="hmma017D1BackPageSave" />
+
+</form>
+
+<te:include id="kokyakuDetailModal" te:src="/layout/hmma/modal/kokyakuDetailModal.html" />
+</body></html>

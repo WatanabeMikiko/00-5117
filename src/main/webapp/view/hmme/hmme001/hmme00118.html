@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+
+<!-- パワナレ共通js -->
+<script language="javascript" src="../../../js/hm.js"></script>
+<script language="javascript" src="../../../js/hmConst.js"></script>
+<script language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<title id="title"/>
+
+<!-- 2重サブミット防止制御 -->
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+<form id="hmme00118Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+<div id="cart">
+
+	<div class="header">
+
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<a href="#"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a>
+		</span>
+
+	</div><!--/header-->
+	<br />
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<div>
+		<!--login-->
+		<div class="bg01">
+			<div class="bg01top"></div>
+			<div class="bg01main">
+				<img src="../../../img/hmme/ec_site_layout/1/member-registration.png" alt="新規会員登録" /><br />
+				<br/>
+				<br/>
+				<div align="center">
+    				<label>ご登録ありがとうございます。会員登録が完了しました。</label><br/><br/>
+    				<p><a href="javascript:void(0);" onclick="linkSubmit('doHmme00101');">・ ショッピングページへ</a><input type="submit" id="doHmme00101" style="display:none;"/></p>
+    		</div>
+				<br/>
+				<br/>
+
+				<div class="clear"></div>
+			</div>
+			<div class="bg01bottom"></div>
+		</div>
+		<!--/login-->
+		<div class="clear"></div>
+	</div>
+
+<br clear="all" />
+</div>
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+<div id="header">
+	<div class="h_Container">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<div class="logo"><a href="#"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+		</span>
+
+		<div class="userinfo"><p></p></div>
+		<!--
+		<div class="search">
+			<form>
+				<input type="text" placeholder="商品検索" class="txt" />
+				<input type="submit" value="検索" class="button" />
+			</form>
+		</div>
+		<div class="navi">
+			<ul>
+				<li class="home"><a href="/"><span>ホーム</span></a></li>
+				<li class="cart"><a href="/"><span>カートを見る</span></a></li>
+			</ul>
+		</div>
+		-->
+	</div>
+</div><!--/header-->
+
+<!--
+<div id="path">
+	<ul>
+		<li><a href="/">HOME</a></li>
+		<li><a href="/">ログイン</a></li>
+	</ul>
+</div>
+-->
+<!--/path-->
+
+<div id="Container">
+
+	<h3>新規会員登録</h3>
+	<div id="login">
+
+		<table>
+		<tr>
+			<th></th>
+			<td><p>ご登録ありがとうございます。会員登録が完了しました。</p></td>
+		</tr>
+		<tr>
+			<th></th>
+			<td><p><a href="javascript:void(0);" onclick="linkSubmit('doHmme00101');">・ ショッピングページへ</a><input type="submit" id="doHmme00101" style="display:none;"/></p></td>
+		</tr>
+		</table>
+
+	</div><!--/login-->
+
+<div class="clear"></div>
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+<div id="header">
+	<div class="h_Container">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<div class="logo"><a href="#"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+		</span>
+
+		<div class="userinfo"><p></p></div>
+		<!--
+		<div class="search">
+			<form>
+				<input type="text" placeholder="商品検索" class="txt" />
+				<input type="submit" value="検索" class="button" />
+			</form>
+		</div>
+		<div class="navi">
+			<ul>
+				<li class="home"><a href="/"><span>ホーム</span></a></li>
+				<li class="cart"><a href="/"><span>カートを見る</span></a></li>
+			</ul>
+		</div>
+		-->
+	</div>
+</div><!--/header-->
+
+<!--
+<div id="path">
+	<ul>
+		<li><a href="/">HOME</a></li>
+		<li><a href="/">ログイン</a></li>
+	</ul>
+</div>
+-->
+<!--/path-->
+
+<div id="Container">
+
+	<h3>新規会員登録</h3>
+	<div id="login">
+
+		<table>
+		<tr>
+			<th></th>
+			<td><p>ご登録ありがとうございます。会員登録が完了しました。</p></td>
+		</tr>
+		<tr>
+			<th></th>
+			<td><p><a href="javascript:void(0);" onclick="linkSubmit('doHmme00101');">・ ショッピングページへ</a><input type="submit" id="doHmme00101" style="display:none;"/></p></td>
+		</tr>
+		</table>
+
+	</div><!--/login-->
+
+<div class="clear"></div>
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kyaMailAddress" />
+<input type="hidden" id="kyaPass" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

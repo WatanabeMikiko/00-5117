@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=yes" />
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slick.css?var=201712"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+	<script src="../../../js/hmml/app_common/slick.min.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doBackPage');
+}
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml02005Form" onSubmit="return doubleSubmitChk()">
+
+<div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+				<a onClick="linkSubmit('doBackPage');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+			</div>
+			<div>
+				<h2>地図</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+					<div>
+						<a onclick="linkSubmit('doHmml03090');">
+							<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+						</a>
+						<input type="submit" id="doHmml03090" style="display:none;"/>
+					</div>
+				</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+					<div class="clfx">
+						<a>
+							<p><b><span id="appCommonKyaNameSei-1" te:omittag="true"/></b>さん</p>
+							<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+						</a>
+					</div>
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="mgt45">
+
+		<span id="isExistSyoukaiMap" te:omittag="true">
+    		<div class="master_map">
+    			<span id="syoukaiMapUrl" te:omittag="true" te:escape="false"/>
+    		</div>
+    </span>
+
+		<span id="isExistSyoukaiAccessText" te:omittag="true">
+    		<div>
+    			<div class="title_normal">
+    				<p>店舗までのアクセス</p>
+    			</div>
+    			<div class="pd15">
+    					<p><span id="syoukaiAccessText" te:omittag="true" te:escape="false"/></p>
+    			</div>
+    		</div>
+    </span>
+
+	</div>
+
+</div>
+
+<input type="submit" id="doBackPage" style="display:none;"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+</form>
+</body>
+</html>

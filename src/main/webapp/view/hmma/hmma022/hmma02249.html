@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アフターフォローメール－本文の作成</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma022/hmma02249.js"></script>
+
+</head>
+<body>
+<form id="hmma02249Form">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02500Link" onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+			<span id="isnotposKbn" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+					<input type="submit" id="doHmma02206" style="display:none;"/>
+				</td>
+			</span>
+
+				<td class="stay">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a id="doHmma02241Link" onclick="linkSubmit('doHmma02241');" class="subMenuLink"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+		<input type="submit" id="doHmma02241" style="display:none;"/>
+		<a id="doHmma02245Link" onclick="linkSubmit('doHmma02245');" class="subMenuLink"><img src="../../../img/hmma/icon/sine.png" alt="" />署名一覧</a>
+		<input type="submit" id="doHmma02245" style="display:none;"/>
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	
+	<table width="100%">
+		<tr>
+			<td colspan="3" class="tableBackTop">
+				<h3>テンプレート</h3>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" class="padding015 tableBackBottom">
+				<table class="normalTable mb15">
+				<tr>
+					<th>
+						<p>登録日付</p>
+					</th>
+					<td>
+						<span id="regDate" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						<p>テンプレート名</p>
+					</th>
+					<td>
+						<span id="afmtName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>タイトル（Subject）</p>
+					</th>
+					<td>
+						<span id="afmtTitle" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="alt">
+					<th>
+						<p>添付</p>
+					</th>
+					<td>
+    				<div id="tempattachFileNameItems">
+    					<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+    					<a id="openAttach" href="dummy"><span id="tempattachFileName" te:omittag="true"/></a><br/>
+    				</div>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>本文</p>
+					</th>
+					<td class="bodyText" style="background:#ffffff;">
+							<!-- 書式がテキストならば改行のためPREタグを出力。(PREタグがあるからインデントしない) -->
+							<span id="ispreFlg" te:omittag="true">
+<pre>
+<span id="afmtText" te:omittag="true"/><br/>
+</pre>
+							</span>
+							<span id="isNotpreFlg" te:omittag="true">
+								<iframe src="./hmma02249If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+						</span>
+					</td>
+				</tr>
+				</table>
+				
+			</td>
+		</tr>
+		<tr>
+			<td width="200" align="left" class="tableBack padding1015">
+        <a id="doHmma02234Link" onclick="linkSubmit('doHmma02234');" class="btn btn_large1" style="cursor:pointer;"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前の操作へ</a>
+        <input type="submit" id="doHmma02234" style="display:none;"/>
+			</td>
+			<td align="center" class="tableBack padding1015">
+        <a id="doHmma02236Link" onclick="linkSubmit('doHmma02236');" class="btn btn_large1" style="cursor:pointer;">決定</a>
+        <input type="submit" id="doHmma02236" style="display:none;"/>
+			</td>
+			<td width="200" class="tableBack">
+			</td>
+		</tr>
+	</table>
+
+<input type="hidden" id="afmtName-999"/>
+<input type="hidden" id="afmtTitle-999"/>
+<input type="hidden" id="afmText-999"/>
+<input type="hidden" id="regDate-999"/>
+
+<input type="hidden" id="schTenpoGroup"/>
+<input type="hidden" id="afmFromMadd"/>
+<input type="hidden" id="afmFromName"/>
+<input type="hidden" id="afmTextFormat"/>
+<input type="hidden" id="afmTitle"/>
+<input type="hidden" id="afmText"/>
+<input type="hidden" id="afmSign"/>
+<input type="text"   id="afmTextHtml" style="display:none;"/>
+<input type="hidden" id="afmTextText"/>
+<input type="text"   id="afmSignHtml" style="display:none;"/>
+<input type="hidden" id="afmSignText"/>
+<input type="hidden" id="afmtNo"/>
+<input type="hidden" id="afmtNoTemp"/>
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+</form>
+</body>
+</html>

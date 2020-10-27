@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="windows-31ｊ"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-31j" />
+<meta name="viewport" content="width=device-width" />
+
+<title>メルマガ購読登録／解除</title>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+</head>
+<body id="hmmb00603Body" bgcolor="white">
+<form id="hmmb00603Form">
+
+<div id="mbBorder" style="border:solid #000000 1px">
+
+<input type="hidden" id="companyCd" />
+<input type="hidden" id="mgNo" />
+<input type="hidden" id="maddflg" />
+<input type="hidden" id="nameflg" />
+<input type="hidden" id="telflg" />
+<input type="hidden" id="mphoneflg" />
+<input type="hidden" id="birthflg" />
+<input type="hidden" id="sexflg" />
+<input type="hidden" id="addcdflg" />
+<input type="hidden" id="postflg" />
+<input type="hidden" id="add1flg" />
+<input type="hidden" id="add2flg" />
+<input type="hidden" id="add3flg" />
+<input type="hidden" id="jobflg" />
+<input type="hidden" id="bikoflg" />
+<input type="hidden" id="bgColor" />
+<input type="hidden" id="fontColor" />
+<input type="hidden" id="bdColor" />
+
+<font id="textfont" color="black">
+
+<!-- 完了メッセージ -->
+<span id="isExistMsg" te:omittag="true">
+		<span id="messages" class="stames"></span>
+</span>
+<span id="iscommitedflg" te:omittag="true">
+	<br/>
+	<br/>
+	<br/>
+	<div align="center">
+	&nbsp;&nbsp;&nbsp;認証ﾒｰﾙを送信しました。<br/>5日以内に認証ﾒｰﾙ本文内のURLをｸﾘｯｸすると読者登録が完了します。
+	</div>
+	<br/>
+	<br/>
+	<br/>
+	<br/>
+</span>
+
+
+<!-- 完了後は入力項目を非表示 -->
+<span id="isNotExistMsg" te:omittag="true">
+<span id="isNotcommitedflg" te:omittag="true">
+
+<br/>
+&nbsp;&nbsp;&nbsp;<b><span id="mgName"/></b>
+<br/><br/>
+
+<font size="2">
+
+&nbsp;&nbsp;&nbsp;<b>購読登録</b><br/>
+<br/>
+
+
+
+<span id="ismbmesDspflg">
+	<font size="1">
+			<span id="announceTextMolink" te:omittag="true" te:escape="false"/>
+	</font><hr /><br/>
+</span>
+
+<span id="ismaddflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆ﾒｰﾙｱﾄﾞﾚｽ<span id="ismakKbnflg-1">（<span id="makKbnName-1"/>）</span><br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaMailAddress1" title="メルアド" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<span id="isNotmakKbnflg"><select id="makKbn"/><br/></span>
+	&nbsp;&nbsp;<font color="#ff0000"><span id="kyaMailAddress1Message" te:omittag="true"/></font>
+&nbsp;&nbsp;&nbsp;&nbsp;(半角英数字　100文字以内)
+<br/>
+<br/>
+</span>
+
+<span id="isnameflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆名前（姓）<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaNameSei" title="名前（姓）" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaNameMeiMessage" te:omittag="true"/></font>
+	&nbsp;&nbsp;&nbsp;(全角文字　25文字以内)
+<br/>
+<br/>
+	&nbsp;&nbsp;&nbsp;◆名前（名）<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaNameMei" title="名前（名）" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaNameSeiMessage" te:omittag="true"/></font>
+	&nbsp;&nbsp;&nbsp;(全角文字　25文字以内)
+<br/>
+<br/>
+</span>
+<span id="istelflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆電話番号<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaTel1" title="電話番号1" type="text"/><br/>
+	<!--
+	-<input id="kyaTel2" title="電話番号2" type="text"/>
+	-<input id="kyaTel3" title="電話番号3" type="text"/>
+	-->
+	&nbsp;&nbsp;&nbsp;
+	<font color="#ff0000">
+		<span id="kyaTel1Message" te:omittag="true"/>
+		<!--
+		<span id="kyaTel2Message" te:omittag="true"/>
+		<span id="kyaTel3Message" te:omittag="true"/>
+		-->
+	</font>
+		&nbsp;&nbsp;&nbsp;(半角数字　30文字以内)<br/>
+<br/>
+</span>
+<span id="ismphoneflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆携帯番号<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaMTel1" title="携帯番号1" type="text"/><br/>
+	<!--
+	-<input id="kyaMTel2" title="携帯番号2" type="text"/>
+	-<input id="kyaMTel3" title="携帯番号3" type="text"/>
+	-->
+	&nbsp;&nbsp;&nbsp;
+	<font color="#ff0000">
+		<span id="kyaMTel1Message" te:omittag="true"/>
+		<!--
+		<span id="kyaMTel2Message" te:omittag="true"/>
+		<span id="kyaMTel3Message" te:omittag="true"/>
+		-->
+	</font>
+		&nbsp;&nbsp;&nbsp;(半角数字　30文字以内)<br/>
+<br/>
+</span>
+<span id="isbirthflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆生年月日<br/>
+	<!--
+	<input id="birthday" title="生年月日" type="text"/><br/>
+	<span id="birthdayMessage" te:omittag="true"/>
+	-->
+		&nbsp;&nbsp;&nbsp;<select id="birthdayYYYY"/>
+		&nbsp;&nbsp;&nbsp;<select id="birthdayMM"/>
+		&nbsp;&nbsp;&nbsp;<select id="birthdayDD"/>
+	<br/>
+	<br/>
+</span>
+<span id="issexflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆性別<br/>
+	&nbsp;&nbsp;&nbsp;<select id="kyaSex"/>
+<br/>
+<br/>
+</span>
+<span id="ispostflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆郵便番号<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaPostNo1" title="郵便番号1" type="text"/><br/>
+	<font color="#ff0000">
+		&nbsp;&nbsp;&nbsp;<span id="kyaPostNo1Message" te:omittag="true"/>
+	</font>
+	&nbsp;&nbsp;&nbsp;(半角数字　30文字以内)
+<br/>
+<br/>
+</span>
+<span id="isaddcdflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆都道府県<br/>
+	&nbsp;&nbsp;&nbsp;<select id="kyaAddCd"/>
+<br/>
+<br/>
+</span>
+<span id="isadd1flg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆住所1<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaAddress1" title="住所１" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaAddress1Message" te:omittag="true"/></font>
+	&nbsp;&nbsp;&nbsp;(全角文字　25文字以内)
+<br/>
+<br/>
+</span>
+<span id="isadd2flg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆住所2<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaAddress2" title="住所２" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaAddress2Message" te:omittag="true"/></font>
+	&nbsp;&nbsp;&nbsp;(全角文字　25文字以内)
+<br/>
+<br/>
+</span>
+<span id="isadd3flg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆住所3<br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaAddress3" title="住所３" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaAddress3Message" te:omittag="true"/></font>
+	&nbsp;&nbsp;&nbsp;(全角文字　25文字以内)
+<br/>
+<br/>
+</span>
+<span id="isjobflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆職業<br/>
+	&nbsp;&nbsp;&nbsp;<select id="kyaSyokugyoCd"/>
+<br/>
+<br/>
+</span>
+<span id="isbikoflg" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;◆<span id="bikouItemName" te:omittag="true"/><br/>
+	&nbsp;&nbsp;&nbsp;<textarea id="kyaBikou" title="フリー項目" rows="3" cols="20"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaBikouMessage" /></font>
+	&nbsp;&nbsp;&nbsp;(全角文字　500文字以内)
+<br/>
+<br/>
+</span>
+
+<br/>
+&nbsp;&nbsp;&nbsp;<input type="submit" class="btn" id="doMgKariRegist" value="購読登録"/>
+<br/>
+<br/>
+<br/>
+
+<span id="ismadd2flg-1" te:omittag="true">
+	<br/><hr/><br/>
+</span>
+
+<br/>
+&nbsp;&nbsp;&nbsp;<b><span id="mgName-1"/></b>
+<br/><br/>
+
+&nbsp;&nbsp;&nbsp;<b>購読解除</b><br/>
+<br/>
+<span id="ismadd2flg-2" te:omittag="true">
+	&nbsp;&nbsp;&nbsp;ﾒｰﾙｱﾄﾞﾚｽ<span id="ismakKbnflg-2">（<span id="makKbnName-2"/>）</span><br/>
+	&nbsp;&nbsp;&nbsp;<input id="kyaMailAddress2" title="メルアド" type="text"/><br/>
+	&nbsp;&nbsp;&nbsp;<font color="#ff0000"><span id="kyaMailAddress2Message" /></font>
+	&nbsp;&nbsp;&nbsp;(半角英数字　100文字以内)
+<br/>
+<br/>
+<br/>
+	&nbsp;&nbsp;&nbsp;<input type="submit" class="btn" id="doMgCancel" value="購読解除"/><br/>
+</span>
+<br/>
+<br/>
+</font>
+
+
+</span>
+</span>
+
+</font>
+
+</div>
+
+</form>
+</body></html>

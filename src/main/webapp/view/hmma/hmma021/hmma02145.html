@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－曜日別詳細－会計日別</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+<form id="hmma02145Form" onSubmit="return doubleSubmitChk()">
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- グラフパラメータ -->
+	<!-- 基準日(start) -->
+	<input type="hidden" id="kijyunDateStart" />
+	<!-- 基準日(end) -->
+	<input type="hidden" id="kijyunDateEnd" />
+	<!-- 曜日コード-->
+	<input type="hidden" id="weekCd" />
+	<!-- 選択中販促ユーザ -->
+	<input type="hidden" id="selectHaUserId" />
+	<!-- 選択中消費者種別 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+
+<!-- 税抜フラグ引継ぎ用 -->
+<input type="hidden" id="dispZeinuki"/>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<!-- 一覧表示条件 -->
+<div class="blankWindowSubTitle">
+【<span id="selectTenpoGroupName" te:omittag="true"/>】
+期間：<span id="kijyunDateStart-1" te:omittag="true"/>
+<span id="kara" te:omittag="true"/>
+<span id="kijyunDateEnd-1" te:omittag="true"/>
+<span id="isNotDispZeinuki-1" te:omittag="true">税込で表示</span>
+<span id="isDispZeinuki-2" te:omittag="true">税抜で表示</span>
+
+<!--<a href="#" id="doHmma02146"  onclick="callHmma02146()">グラフを見る</a>-->
+</div>
+
+<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+	<div class="fleft">
+		<span id="selectNameDsp" style="display:none" >【<span id="selectName-1" te:omittag="true"/>】</span>
+		<span id="weekText-1" te:omittag="true"/>曜日会計日別一覧
+	</div>
+		<div class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/></div>
+		<div class="fright f12 light mr2"><img src="../../../img/hmma/icon/graph.gif" /><a href="#" id="doHmma02144"  onclick="callHmma02146()">グラフで表示</a></div>
+</h3>
+
+<div class="tableBack clear">
+
+	<table width="100%" class="maillist">
+
+		<tr class="maillist_title">
+			<td class="nowrap" width="60">
+				<p>会計日付</p>
+			</td>
+			<span id="isPosKbn-10"  te:omittag="true">
+				<td>
+					<p>組数</p>
+				</td>
+			</span>
+			<td>
+				<p>客数</p>
+			</td>
+			<td>
+				<p>新規</p>
+			</td>
+			<td>
+				<p>リピート</p>
+			</td>
+			<td>
+				<p>客単価</p>
+			</td>
+			<td>
+				<p>指名数</p>
+			</td>
+			<td>
+				<p>内訳</p>
+			</td>
+			<td>
+				<p>売上高</p>
+			</td>
+		</tr>
+
+		<!-- 繰り返し-->
+		<tbody>
+			<span id="salesAddItems">
+				<tr id="salesAddrow" class="dummy">
+				<th style="text-align: center;"><p><font id="salDateFont" class="dummy"><span id="openDate" te:omittag="true"/></font></p></th><!-- 会計日付 -->
+					<span id="isnotholidayFlg" te:omittag="true"><!-- 営業日 -->
+						<span id="isPosKbn-11" te:omittag="true">
+							<td><p><span id="sumSalGroupCount" te:omittag="true"/>組</p></td><!-- 組数 -->
+						</span>
+						<td><p><span id="sumSalHeadCount" te:omittag="true"/>人</p></td><!-- 客数 -->
+
+						<td><p><span id="sumSalFirstHeadCount" te:omittag="true"/>人</p></td><!-- 新規 -->
+						<td><p><span id="sumSalRepeaterHeadCount" te:omittag="true"/>人</p></td><!-- リピート -->
+						<td><p><span id="sumSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/>円</p></td><!-- 客単価 -->
+						<td><p><span id="sumSalNominateCount" te:omittag="true"/>人</p></td><!-- 指名数 -->
+						<td style="text-align: center;"><a href="#" style="display:none" id="doHmma02142" onclick="dummy"><img src="../../../img/hmma/icon/blankWindow.png" />詳細を見る</a></td><!-- 内訳 -->
+						<td><p><span id="sumSalTotal" te:omittag="true"/>円</p></td><!-- 売上高 -->
+					</span>
+					<span id="isholidayFlg" te:omittag="true"><!-- 休業日 -->
+						<td id="holidayColumn" colspan="dummy" style="text-align: center;" ><p><span id="holidayColumnName"  te:omittag="true"/></p></td>
+					</span>
+				</tr>
+			</span>
+
+			<tr class="cellTotal cellRight">
+				<th class="nowrap">
+					<p>合計</p>
+				</th>
+				<span id="isPosKbn-11"  te:omittag="true">
+					<td>
+						<p><span id="totalSalGroupCount" te:omittag="true"/>組</p>
+					</td>
+				</span>
+				<td>
+					<p><span id="totalSalHeadCount" te:omittag="true"/>人</p>
+				</td>
+				<td>
+					<p><span id="totalSalFirstHeadCount" te:omittag="true"/>人</p>
+				</td>
+				<td>
+					<p><span id="totalSalRepeaterHeadCount" te:omittag="true"/>人</p>
+				</td>
+				<td>
+					<p><span id="totalSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/>円</p>
+				</td>
+				<td>
+					<p><span id="totalSalNominateCount" te:omittag="true"/>人</p>
+				</td>
+				<td style="text-align: center;">
+					<p></p>
+				</td>
+
+				<td>
+					<p><span id="totalSalTotal" te:omittag="true"/>円</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<!-- PDF印刷save data -->
+<input type="hidden" id="max1" />
+<input type="hidden" id="totalSalGroupCount" />
+<input type="hidden" id="totalSalHeadCount" />
+<input type="hidden" id="totalSalTotal" />
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+
+<input type="hidden" id="schTenpoGroup"/>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+
+	<div class="tableBackBottom pb10 pl15 pr15">
+    	<p>※本帳票では社販利用スタッフ数が新規客に含まれます。</p>
+	</div>
+
+</form>
+<script type="text/javascript">
+<!--
+window.onload = function() {
+	printEnqPDF();
+}
+-->
+</script>
+</body></html>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－通知メール配信（入力）</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01310Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td id="createEnqTab" class="dummy">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	
+	<div id="mainContents" class="pt10 pb10 tableBackBottom">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7"><tr>
+				<td class="stepEnd">
+					ステップ1
+        	<a id="doHmma013110-1Link" onclick="linkSubmit('doHmma013110-1');" style="cursor:pointer;" title="配信対象の選択"><p>配信対象の選択</p></a>
+        	<input type="submit" id="doHmma013110-1" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img id="step1to2Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+				</td>
+				<td id="step2Pan" class="stepEnd">
+					ステップ2
+        	<span id="isNotpan2Flg">
+        		<p>送信元情報の入力</p>
+        	</span>
+        	<span id="ispan2Flg">
+            <a id="doHmma013112-1Link" onclick="linkSubmit('doHmma013112-1');" style="cursor:pointer;" title="送信元情報の入力"><p>送信元情報の入力</p></a>
+            <input type="submit" id="doHmma013112-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step2to3Img" src="../../../img/hmma/step/step_end_on.gif" alt="" />
+				</td>
+				<td id="step3Pan" class="stepOn">
+					ステップ3
+        	<span id="isNotpan3Flg">
+        		<p>本文の作成</p>
+        	</span>
+        	<span id="ispan3Flg">
+            <a id="doHmma013113-1Link" onclick="linkSubmit('doHmma013113-1');" style="cursor:pointer;" title="本文の作成"><p>本文の作成</p></a>
+            <input type="submit" id="doHmma013113-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step3to4Img" src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+				</td>
+				<td id="step4Pan" class="stepOff">
+					ステップ4
+        	<span id="isNotpan4Flg">
+        		<p>配信日時の入力</p>
+        	</span>
+        	<span id="ispan4Flg">
+            <a id="doHmma013117-1Link" onclick="linkSubmit('doHmma013117-1');" style="cursor:pointer;" title="配信日時の入力"><p>配信日時の入力</p></a>
+            <input type="submit" id="doHmma013117-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step4to5Img" src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+				</td>
+				<td id="step5Pan" class="stepOff">
+					ステップ5
+        	<span id="isNotpan5Flg-1">
+        		<p>登録内容の確認</p>
+        	</span>
+        	<span id="ispan5Flg-1">
+            <a id="doHmma013118-1Link" onclick="linkSubmit('doHmma013118-1');" style="cursor:pointer;" title="登録内容の確認"><p>登録内容の確認</p></a>
+            <input type="submit" id="doHmma013118-1" style="display:none;"/>
+        	</span>
+				</td>
+			</tr></table>
+			<span class="bold">≫ </span>メール本文の書式をクリックしてください。
+		</td>
+		</tr></table>
+	</div>
+	
+	<div class="tableBack centerAlign pt10 pb10">
+	<table class="centerAuto">
+		<tr>
+			<td>
+				<a id="doHmma013115TextLink" onclick="linkSubmit('doHmma013115Text');" style="cursor:pointer;" class="btn btn_large1 mr15"><img src="../../../img/hmma/icon/note.gif" alt="" />テキスト形式</a>
+				<input type="submit" id="doHmma013115Text" style="display:none;"/>
+			</td>
+			<td>
+				<a id="doHmma013115HtmlLink" onclick="linkSubmit('doHmma013115Html');" style="cursor:pointer;" class="btn btn_large1"><img src="../../../img/hmma/icon/html.gif" alt="" />HTML形式</a>
+				<input type="submit" id="doHmma013115Html" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBack padding1015">
+				<a id="doHmma013113Link" onclick="linkSubmit('doHmma013113');" style="cursor:pointer;" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前の操作へ</a>
+        <input type="submit" id="doHmma013113" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+	
+	
+    <div class="tableBack pl15 pr15 pb10 pt5 clearfix">
+    	<div class="mb5">
+        <!-- &nbsp;公開期間：<span id="enqOpenDate" te:omittag="true"/>（<span id="enqOpenTimeDisp" te:omittag="true"/>）から -->
+        <span class="bold">公開期間：</span>
+        <span id="isenqNoTermLimit" te:omittag="true">
+        	無期限
+        </span>
+        <span id="isNotenqNoTermLimit" te:omittag="true">
+        <!-- <span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）-->
+        	<span id="enqCloseDate" te:omittag="true"/>（<span id="enqCloseTimeDisp" te:omittag="true"/>）まで
+                
+        </span>
+        </div>
+        <a href="dummy" id="pcEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/pc.gif" class="mr2" alt="" />PC版アンケート参照</a>
+        <a href="dummy" id="mbEnqForm" target="_blank" class="btn btn_14c fleft mr2"><img src="../../../img/hmma/icon/mobile.gif" class="mr2" alt="" />携帯版アンケート参照</a>
+    	
+    </div>	
+<input type="hidden" id="openSelTempWindowFlg"/>
+
+<!-- 09/09/04 ootsubo  save data -->
+<input type="hidden" id="senqTextTemp-30"/>
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqOpenDate-30"/>
+<input type="hidden" id="enqOpenTime-30"/>
+<input type="hidden" id="enqOpenTimeHour-30"/>
+<input type="hidden" id="enqOpenTimeMin-30"/>
+<input type="hidden" id="enqCloseDate-30"/>
+<input type="hidden" id="enqCloseTime-30"/>
+<input type="hidden" id="enqCloseTimeHour-30"/>
+<input type="hidden" id="enqCloseTimeMin-30"/>
+<input type="hidden" id="enqNoTermLimit-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="htmlCode-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="pageRetClass-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="senqTargetTaddItemsSave-30"/>
+<input type="hidden" id="senqTargetKokbnItemsSave-30"/>
+<input type="hidden" id="senqTargetSexItemsSave-30"/>
+<input type="hidden" id="senqTargetAreaItemsSave-30"/>
+<input type="hidden" id="senqTargetJobItemsSave-30"/>
+<input type="hidden" id="senqTargetGeneItemsSave-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrpItemsSave-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<input type="hidden" id="senqSendTime-30"/>
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="senqTextText-30"/>
+<input type="text" id="senqTextHtml-30" style="display:none;"/>
+<input type="hidden" id="senqFooterText-30"/>
+<input type="text" id="senqFooterHtml-30" style="display:none;"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="senqTextFormat-30"/>
+<input type="hidden" id="mgTextMethod-30"/>
+<input type="hidden" id="linktext-30"/>
+<input type="hidden" id="fromListFlg-30"/>
+
+
+</form>
+</body></html>

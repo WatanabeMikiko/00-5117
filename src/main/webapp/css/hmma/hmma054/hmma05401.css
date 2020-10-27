@@ -1,0 +1,18 @@
+/* table */
+table td pre{
+	white-space: -moz-pre-wrap;
+	white-space: -pre-wrap;
+	white-space: -o-pre-wrap;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	overflow-x:hidden;
+	line-height:100%;
+	width:100%;
+}
+
+.linkSubmit {
+	align:right;
+	text-decoration:underline;
+	cursor:pointer;
+	color:#085ad5;
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>カルテ画像ダイアログ</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/hmma017/hmma017A7.js"></script>
+
+
+</head>
+<body id="blankWindow">
+<form id="hmma017A7Form" onSubmit="return doubleSubmitChk();">
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+	<div id="messageDisp" style="dummy">
+		<!-- 標準メッセージ -->
+		<table summary="">
+		<tr>
+			<td class="c_message"><label id="message"/></td>
+			<td><span id="messages" class="stames"></span></td>
+		</tr>
+		</table>
+	</div>
+	<h2 id="reservationTitle"><span id="hmma017A7Title"></span></h2>
+<div id="bwMainContainer" class="tableBackBottom" style="padding:0;">
+    <img id="karteImage" src="dummy" style="display:block; margin:auto;"/>
+</div>
+<div class="tableBackTop">
+	<table align="center">
+		<tr>
+			<td colspan="3" class="pt10">
+				<table id="karteButtonArea" align="center" width="100%">
+					<tr>
+						<td align="center">
+							<table>
+								<tr>
+									<td width="160">
+										<a class="btn btn_large1 bold" onclick="closeModal();">閉じる</a>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<input type="hidden" id="kokyakuCd-100" />
+<input type="hidden" id="originalKyaKarte" />
+<input type="hidden" id="salesItemsSave" />
+
+<span id="iswindowCloseFlg" te:omittag="true">
+	<input type="hidden" id="closeFlg" value="true"/>
+</span>
+<span id="isnotwindowCloseFlg" te:omittag="true">
+	<input type="hidden" id="closeFlg" value="false"/>
+</span>
+
+</form>
+</body></html>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 割引設定</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090A7.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma090A7Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="officeItemsSave"/>
+<!-- 戻る対応所属 -->
+<input type="hidden" id="attachName-1"/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="selectOffice"/>
+
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>
+			各店舗、税込に対して割引を行うか、税抜に対して割引を行うか設定ができます。
+		</p>
+	</div>
+
+	<h3>消費税の扱い一括反映</h3>
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<table width="100%" class="normalTable mb10">
+			<tr>
+				<th class="nowrap" style="width:100px;">
+					<p>消費税の扱い</p>
+				</th>
+				<td align="left">
+					&nbsp;&nbsp;<input type="radio" name="ikkatuDiscountTaxChangeKbn" value="0" checked="checked" />税込で計算&nbsp;／
+					&nbsp;&nbsp;<input type="radio" name="ikkatuDiscountTaxChangeKbn" value="1" />税抜で計算
+				</td>
+			</tr>
+		</table>
+		<a class="btn btn_6c centerAuto" id="ikkatuButton">一括反映</a>
+	</div>
+
+	<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />店舗一覧</h3>
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('090A7','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('090A7','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+		<td class="tableBack">
+		<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap" colspan="2" >
+						<p>店舗名</p>
+					</td>
+					<td class="nowrap">
+						<p>消費税の扱い</p>
+					</td>
+				</tr>
+				<tbody id="posSystemManageItems">
+					<tr id="posSystemManageRow" class="dummy">
+						<td class="nowrap" width="10">
+							<p><span id="ofNameDisp" te:omittag="true"/></p>
+								<input type="hidden" id="officeCd" />
+						</td>
+						<td class="nowrap">
+							<p>&nbsp;&nbsp;&nbsp;</p>
+						</td>
+						<td class="nowrap" style="padding-left:0;">
+							<select id="psmDiscountTaxKbn"></select>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+		<tr>
+			<td width="260">&nbsp;</td>
+			<td class="pagerBottom" align="center">&nbsp;
+				<span id="isdspPrevFlg-21" class="prev">
+		        	<a id="prevPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090A7','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+		        </span>
+
+		        <span id="pageItems-21">
+		        	<span id="isNotnowPageFlg">
+		        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		        			<span id="page" te:omittag="true"/>
+		        		</a>
+		        	</span>
+		        	<span id="isnowPageFlg" class="stay">
+		        		<span id="page" te:omittag="true"/>
+		        	</span>
+		        </span>
+				<span id="isdspNextFlg-21" class="next">
+	        		<a id="nextPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090A7','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+	        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+				</span>
+			</td>
+
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:
+				<div id="pageLimit090A7Items"><input type="hidden" id="pageLimit090A7Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<a onclick="linkSubmit('doSetPsmDiscountTaxKbn');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetPsmDiscountTaxKbn" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		 <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+		 <input type="submit" id="doHmma09000" style="display:none;"/>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	<input type="hidden" id="pageLimit090A7ItemsSave" />
+	<input type="hidden" id="page090A7"/>
+	<input type="hidden" id="clkPrevFlg090A7"/>
+	<input type="hidden" id="clkNextFlg090A7"/>
+	<input type="hidden" id="clkLastFlg090A7"/>
+	<input type="hidden" id="lastPageNum090A7"/>
+
+</form>
+</body></html>

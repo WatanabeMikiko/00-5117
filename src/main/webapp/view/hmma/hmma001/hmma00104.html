@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザ情報詳細</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma00100.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00104Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->	<!-- 標準メッセージ -->
+
+	<h2>ユーザの編集</h2>
+
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="">
+				<div class="pl15 pr15 pt15">
+					<table width="100%" class="normalTable mb10">
+						<tr>
+							<th width="10%" class="nowrap">
+								<p>ユーザグループ</p>
+							</th>
+							<td style="width:auto;">
+            			<span id="haUserGrpName-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th class="nowrap">
+								<p>役割</p>
+							</th>
+							<td style="width:auto;">
+									<span id="roleKbnDsp-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>所属店舗</p>
+							</th>
+							<td style="width:auto;">
+									<span id="tenpoGroupNoDsp-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<span id="isCustomizeRinx" te:omittag="true">
+						<tr>
+							<th class="nowrap">
+								<p>RINXフィード投稿閲覧範囲</p>
+							</th>
+							<td style="width:auto;">
+								<span id="rinxFeedTenpoGroupNoDsp-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>幹部フラグ</p>
+							</th>
+							<td colspan="3" style="width:auto;">
+							<input type="checkbox" id="executiveFlgDsp-1" disabled="true"/>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>Gentle表示フラグ</p>
+							</th>
+							<td colspan="3" style="width:auto;">
+							<input type="checkbox" id="gentleDispFlgDsp-1" disabled="true"/>
+							</td>
+						</tr>
+						</span>
+						<tr class="alt">
+							<th class="nowrap">
+								<p>名前</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserName-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th class="nowrap">
+								<p>フリガナ</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserFurigana-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th class="nowrap">
+								<p>略称名</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserNameShort-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>ログインID</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserIdReg-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th class="nowrap">
+								<p>パスワード</p>
+							</th>
+							<td style="width:auto;">
+                                <input type="password" class="inputText" id="haPassReg" te:redisplay="true" disabled="true"/><br/>
+                                <br/>
+                                <span id="isNormalUser">
+                                    最後に変更したのは<span id="haPassUpdDate-1" te:omittag="true"/>です。
+                                    <span id="isNotnoPeriodFlg" te:omittag="true">
+                                        このパスワードは<span id="haPassValidDate" te:omittag="true"/>まで有効です。
+                                    </span>
+                                </span>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>性別</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserSexDsp" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th class="nowrap">
+								<p>メールアドレス</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserMail-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								<p>画像</p>
+							</th>
+							<td style="width:auto;">
+            			<span id="ishaUserImgFlg" te:omittag="true">
+            				<a id="haUserImgUrlLink" href="dummy" target="_blank">現在登録されている画像を確認する</a>
+            			</span>
+							</td>
+						</tr>
+						<tr class="alt">
+							<th>
+								<p>プロフィール</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserProfile-1" te:omittag="true"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								<p>備考</p>
+							</th>
+							<td style="width:auto;">
+									<span id="haUserBikou-1" te:omittag="true"></span>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a onclick="linkSubmit('doHmma00103');" class="btn btn_5c centerAuto">編集する</a>
+				<input type="submit" id="doHmma00103" style="display:none;" />
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doHmma00100');" class="backSamePage">戻る</a>
+				<input type="submit" id="doHmma00100" style="display:none;" />
+			</td>
+		</tr>
+
+	</table>
+
+<!-- 09/09/15 ootsubo  save data -->
+<input type="hidden" id="companyCd"/>
+<input type="hidden" id="haUserIdReg-2"/>
+<input type="hidden" id="haUserIdOld"/>
+<input type="hidden" id="haUserName-2"/>
+<input type="hidden" id="haUserFurigana-2"/>
+<input type="hidden" id="haPassReg-2"/>
+<input type="hidden" id="haUserMail-2"/>
+<input type="hidden" id="haUserBikou-2"/>
+<input type="hidden" id="haUserImage"/>
+<input type="hidden" id="haUserImgFlg"/>
+<input type="hidden" id="haUserImgUrl"/>
+<input type="hidden" id="roleKbn"/>
+<input type="hidden" id="initServiceCd"/>
+<input type="hidden" id="initPartId"/>
+<input type="hidden" id="initMailApp"/>
+<input type="hidden" id="initMailFolder"/>
+<input type="hidden" id="initKokyakuYoutoKbn"/>
+<input type="hidden" id="regUser"/>
+<input type="hidden" id="regDate"/>
+<input type="hidden" id="regDateStr"/>
+<input type="hidden" id="updUser"/>
+<input type="hidden" id="timestamp"/>
+<input type="hidden" id="timestampStr"/>
+<input type="hidden" id="haPassUpdDate-2"/>
+<input type="hidden" id="haUserGrpCd"/>
+<input type="hidden" id="haUserGrpName-2"/>
+<input type="hidden" id="haAdminUserFlg"/>
+<input type="hidden" id="haUserDataDir"/>
+<input type="hidden" id="haUserSex"/>
+<input type="hidden" id="haLoginInfoCookieStr"/>
+<input type="hidden" id="haTodoTakeOverKbn"/>
+<input type="hidden" id="haTodoAlertTime"/>
+<input type="hidden" id="haTodoTakeoverConfirmDate"/>
+<input type="hidden" id="haJmlistDispKbn"/>
+<!-- 20100318 Hamada Add Start -->
+<input type="hidden" id="haUserGrpCdSerachItemsSave" />
+<input type="hidden" id="roleKbnSearchItemsSave" />
+<input type="hidden" id="tenpoGroupNoSearchItemsSave" />
+<input type="hidden" id="pageNum00104"/>
+<input type="hidden" id="sortType00104"/>
+<input type="hidden" id="pageLimit00104ItemsSave" />
+<input type="hidden" id="page00104"/>
+<input type="hidden" id="clkPrevFlg00104"/>
+<input type="hidden" id="clkNextFlg00104"/>
+<input type="hidden" id="clkLastFlg00104"/>
+<input type="hidden" id="lastPageNum00104"/>
+<!-- 20100318 Hamada Add End -->
+
+</form>
+</body></html>

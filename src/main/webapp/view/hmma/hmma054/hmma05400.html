@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>日報</title>
+
+<!-- yui calendar -->
+<link rel="stylesheet" type="text/css" href="../../../css/calendar/calendar.css"/>
+<script type="text/javascript" src="../../../js/calendar/yahoo-dom-event.js"></script> 
+<script type="text/javascript" src="../../../js/calendar/calendar.js"></script>
+<!-- jquery dhtmlxCombo -->
+<link rel="stylesheet" type="text/css" href="../../../css/jquery/dhtmlxCombo/dhtmlxcombo.css"/>
+<script  src="../../../js/jquery/dhtmlxCombo/dhtmlxcommon.js"></script>
+<script  src="../../../js/jquery/dhtmlxCombo/dhtmlxcombo.js"></script>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<!-- jquery関数を別名で使用する -->
+<script type="text/javascript">
+<!--
+jQuery.noConflict();
+var j$ = jQuery;
+-->
+</script>
+<!-- hm common js css -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<!-- page js css -->
+<link rel="stylesheet" type="text/css" href="../../../css/hmma/hmma054/hmma05400.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma054/hmma05400.js"></script>
+</head>
+
+<body>
+<form id="hmma05400Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<div class="report">
+<table width="100%">
+	<tr>
+		<td width="20%">
+			<table>
+				<tr>
+					<td>
+						<!-- 日付選択カレンダー -->
+						<div id="calendarArea"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="button" id="selfReport" value="個人" style="font-weight:bold;"/>
+						<input type="button" id="otherReport" value="全社" style="font-weight:normal;"/><br/>
+						<div id="searchObj" style="display:none;">
+							グループ<br/>
+							<select id="haUserGrpCdSearch">
+								<option value="0"></option>
+							</select><br/>
+							ユーザ名<br/>
+							<input type="text" class="ipt" id="haUserNameSeacrh" title="ユーザ名" size="20" onkeypress="enterCancel(event||window.event);"/><br/>
+							<input type="button" id="searchHaUser" value="検索"/>
+							<table width="100%">
+								<thead class="theader">
+									<th width="10%"></th>
+									<th width="45%">グループ名</th>
+									<th width="45%">ユーザ名</th>
+								</thead>
+							</table>
+							<table id="haUserTable" class="tbl1">
+								<tbody id="targetUserItems"></tbody>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</td>
+		<!-- input object -->
+		<td width="80%">
+			<div id="dispDate" style="display:inline;"/>&nbsp;&nbsp;&nbsp;&nbsp;<div id="targetHaUserName" style="display:inline;"/>&nbsp;&nbsp;&nbsp;&nbsp;<input type="button" id="doHmma05401" value="報告内容一覧"/><br/><br/>
+			<div align="right">
+				<input type="button" id="outputReportPdf" value="PDF印刷"/><br/><br/>
+				<div id="attendanceTimeDispDom" style="display:inline;">
+					出社時間：<div id="attendanceTimeDisp" style="display:inline;"/>&nbsp;&nbsp;
+					退勤時間：<div id="goHomeTimeDisp" style="display:inline;"/>&nbsp;&nbsp;
+				</div>
+				<div id="attendanceTimeInputDom" style="display:none;">
+					<table>
+						<tr>
+							<td>出社時間：</td>
+							<td><div id="drAttendanceTimeHourInputDom"><select id="drAttendanceTimeHourInput" style="width:40px;"><option value="1">00</option></select></div></td><td>時</td>
+							<td><div id="drAttendanceTimeMinuteInputDom"><select id="drAttendanceTimeMinuteInput" style="width:40px;"><option value="1">00</option></select></div></td><td>分</td>
+							<td width="10px"></td>
+							<td>退勤時間：</td>
+							<td><div id="drGoHomeTimeHourInputDom"><select id="drGoHomeTimeHourInput" style="width:40px;"><option value="1">00</option></select></div></td><td>時</td>
+							<td><div id="drGoHomeTimeMinuteInputDom"><select id="drGoHomeTimeMinuteInput" style="width:40px;"><option value="1">00</option></select></div></td><td>分</td>
+							<td>
+								<input type="hidden" id="drAttendanceTimeHourInputHidden"/>
+								<input type="hidden" id="drAttendanceTimeMinuteInputHidden"/>
+								<input type="hidden" id="drGoHomeTimeHourInputHidden"/>
+								<input type="hidden" id="drGoHomeTimeMinuteInputHidden"/>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="8">
+								<span id="drAttendanceTimeHourInputErrors" class="valimes"/>
+								<span id="drAttendanceTimeMinuteInputErrors" class="valimes"/>
+								<span id="drGoHomeTimeHourInputErrors" class="valimes"/>
+								<span id="drGoHomeTimeMinuteInputErrors" class="valimes"/>
+							</td>
+						</tr>
+					</table>
+				</div>
+				ToDo達成率：<div id="drAchievementRate" style="display:inline;"/><br/>
+			</div>
+			<table width="100%">
+				<thead class="theader">
+					<th width="10%">時間</th>
+					<th width="15%">行動区分</th>
+					<th width="15%">会った人</th>
+					<th width="50%">内容</th>
+					<th width="10%"></th>
+				</thead>
+			</table>
+			<div id="taskTableDom" style="height:150px; overflow-y:auto;">
+			<table id="reportTable" class="tbl1" border="1">
+				<tbody id="reportItems"></tbody>
+			</table>
+			</div>
+			<br/><br/>
+			<div id="inputObjDom" style="dummy">
+			<input type="button" id="newTask" value="タスク新規作成" style="dummy"/>
+			<input type="button" id="addTask" value="タスク登録" style="dummy"/>
+			<input type="button" id="updTask" value="タスク更新" style="dummy"/><br/><br/>
+			<table class="inputTbl">
+				<tr>
+					<th width="5%">時間</th>
+					<td width="5%"><div id="hourInputDom"><select id="drtTaskTimeHourInput" style="width:40px;"><option value="1">00</option></select></div><span id="drtTaskTimeHourInputErrors" class="valimes"/></td>
+					<td width="5%">時間</td>
+					<td width="5%"><div id="minuteInputDom"><select id="drtTaskTimeMinuteInput" style="width:40px;"><option value="1">00</option></select></div><span id="drtTaskTimeMinuteInputErrors" class="valimes"/></td>
+					<td width="5%">分</td>
+					<th width="5%">行動区分</th>
+					<td width="10%"><select id="drtActionKbnInput"><option value="0"/></select></td>
+					<th width="5%">会った人</th>
+					<td width="15%"><select id="drtMeetingPersonKbnInput"><option value="0"/></select>
+						<input type="text" class="ipt" id="drtMeetingPersonSelected" title="会う人" size="20" style="display:none;" readonly="true" onkeypress="enterCancel(event||window.event);"/>
+						<input type="text" class="ipt" id="drtMeetingPersonInput" title="会う人" size="20" style="display:none;" onkeypress="enterCancel(event||window.event);"/>
+						<input type="hidden" id="drtMeetingKokyakuCd"/>
+						<span id="drtMeetingPersonInputErrors" class="valimes"/>
+					</td>
+					<th width="5%">内容</th>
+					<td width="35%">
+						<textarea id="drtTextInput" title="内容" rows="1" cols="50" style="ime-mode: active;"/>
+						<br/><span id="drtTextInputErrors" class="valimes"/>
+						<input type="hidden" id="reportTaskCd"/>
+						<input type="hidden" id="timestampStr"/>
+					</td>
+				</tr>
+			</table>
+			</div>
+			<br/><br/>
+			<table class="inputTbl">
+				<tr>
+					<th>報告事項</th>
+					<td colspan="11">
+						<textarea id="drTextInput" title="報告事項" rows="10" cols="150" style="ime-mode: active;" readonly="false"/>
+						<input type="button" id="doUpdateDr" value="更新" style="dummy"/>
+						<input type="hidden" id="timestampStrDr"/>
+					</td>
+				</tr>
+				<tr>
+					<th>フィードバック</th>
+					<td colspan="11">
+						<textarea id="drResponseInput" title="フィードバック" rows="10" cols="150" style="ime-mode: active;" readonly="true"/>
+						<input type="button" id="doUpdateDrResponse" value="更新" style="dummy"/>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+</div>
+
+<!-- save data 05400 -->
+<input type="hidden" id="selectedDate"/>
+<input type="hidden" id="reportCd"/>
+<input type="hidden" id="targetHaUserId"/>
+<input type="hidden" id="updateBtnDispFlg"/>
+<input type="hidden" id="loginUserId"/>
+<input type="hidden" id="loginUserName"/>
+
+</form>
+</body>
+
+</html>

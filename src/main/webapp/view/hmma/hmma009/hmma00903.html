@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>カンタン宛名－差出人編集</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma009/hmma009.js"></script>
+<!--<script language="JavaScript" src="../../../js/prototype.js"></script>-->
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma00903Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+					<span id="isgoHmma00800999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html">宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<!-- 差出人面印刷権限有り -->
+					<span id="isgoHmma00803999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html">差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<!-- 差出人登録権限有り -->
+					<span id="isgoHmma00900999AuthFlg-1">
+						<td class="stay">
+							<a id="doHmma00900-999" href="../hmma009/hmma00900.html">差出人の登録</a>
+						</td>
+					</span>
+					<!-- ユーザ定義用紙権限有り -->
+					<span id="isgoHmma00820999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html">ユーザ定義用紙</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<h2>差出人の編集</h2>
+	<div class="tableBackBottom pb10 pt5 pl15 pr15">
+		<table width="100%" class="normalTable">
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					登録日付
+				</th>
+				<td width="80%">
+					<span id="regDate">dummy</span>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<input type="checkbox" id="dmsCoNameFlg" />
+					会社名
+				</th>
+				<td width="80%">
+					<input type="text" class="inputText" id="dmsCoName" title="会社名" size="70" onkeypress="enterCancel(event||window.event);"/>
+					<span id="dmsCoNameMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<input type="checkbox" id="dmsBusyoFlg" />
+					部署・部課名
+				</th>
+				<td width="80%">
+					<input type="text" class="inputText" id="dmsBusyo" title="部署名" size="40" onkeypress="enterCancel(event||window.event);"/>
+					<input type="text" class="inputText" id="dmsBuka" title="部課名" size="40" onkeypress="enterCancel(event||window.event);"/>
+					<span id="dmsBusyoMessage" class="valimes"/>
+					<span id="dmsBukaMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<input type="checkbox" id="dmsNameFlg" />
+					名前
+				</th>
+				<td width="80%">
+					<input type="text" class="inputText" id="dmsName" title="名前" size="70" onkeypress="enterCancel(event||window.event);"/>
+					<span id="dmsNameMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<input type="checkbox" id="dmsAddressFlg" />
+					〒/住所
+				</th>
+				<td width="80%">
+
+					<div class="mb5">
+						<p class="f10">郵便番号：</p>
+						<input type="text" class="inputText" style="ime-mode: inactive; width:55px;" id="dmsPostNo1" title="郵便番号" onkeypress="enterCancel(event||window.event);"/>
+						<span id="dmsPostNo1Message" class="valimes"/>
+
+   					<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+    				<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+    				&nbsp;
+						<select id="dmsAddcd">
+							<option value="0"></option>
+						</select>
+					</div>
+					<div class="fleft mr3">
+						<p class="f10">市・区：</p>
+						<input type="text" class="inputText" id="dmsAddress1" title="住所１" style="ime-mode: active; width:180px;" size="70" onkeypress="enterCancel(event||window.event);"/>
+					</div>
+					<div class="fleft mr3">
+						<p class="f10">番地：</p>
+						<input type="text" class="inputText" id="dmsAddress2" title="住所２" style="ime-mode: active; width:180px;" size="70" onkeypress="enterCancel(event||window.event);"/>
+					</div>
+					<div class="fleft mr3">
+						<p class="f10">アパート・マンション：</p>
+						<input type="text" class="inputText" id="dmsAddress3" title="住所３" style="ime-mode: active; width:180px;" size="70" onkeypress="enterCancel(event||window.event);"/>
+					</div>
+					<span id="dmsAddress1Message" class="valimes"/>
+					<span id="dmsAddress2Message" class="valimes"/>
+					<span id="dmsAddress3Message" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="20%" class="tableBackBottom pt6 pl15 pb5">
+					<input type="checkbox" id="dmsTelFlg" />
+					電話番号
+				</th>
+				<td width="80%">
+					<input type="text" class="inputText" style="ime-mode: inactive;" id="dmsTel1" title="電話番号" size="30" onkeypress="enterCancel(event||window.event);"/>
+					<span id="dmsTel1Message" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+	<div class="centerAuto" style="width:226px;">
+		<a id="doUpdateLink" class="btn btn_7c fleft bold mr2" onClick="linkSubmit('doUpdate');">更新する</a>
+		<a id="doDeleteLink" class="btn btn_7c fleft" onClick="linkSubmit('doDelete');"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+		<input type="submit" id="doUpdate" value="updbtnLabel" class="btn" onclick="return updateConfirm();" style="display:none;" />
+		<input type="submit" id="doDelete" value="delbtnLabel" class="btn" onclick="return deleteConfirm();" style="display:none;"  />
+	</div>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+	<a id="doHmma00900tLink" onClick="linkSubmit('doHmma00900');" class="backSamePage">DM差出人一覧に戻る</a>
+	<input type="submit" id="doHmma00900" value="DM差出人一覧に戻る" class="btn" style="display:none;" />
+</div>
+
+</form>
+</body></html>

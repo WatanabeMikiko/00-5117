@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品詳細</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+</head>
+<body>
+<form id="hmma00108Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">商品名</td>
+		<td width="85%"  class="tsel">
+			<span id="serviceCatName" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">契約報告日</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="keiyakuRegDate" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">サービス開始日</td>
+		<td width="85%"  class="tsel">
+			<span id="khSyoriDate" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">金額</td>
+		<td width="85%"  class="tsel">
+			<span id="servicePrice" te:omittag="true"/><span id="isPriceFlg">円</span>
+		</td>
+	</tr>
+	<tr>	
+		<td width="15%" class="theader">契約種別</td>
+		<td width="85%" class="tsel">
+			<span id="khKeiyakuSyubetu" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="taEigyoName" te:omittag="true"/>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td align="center">
+		<span id="isNotUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00102" value="戻る"/></span>
+		<span id="isUpDateFlg"><input type="submit" class="btn" id="jumpHmmn00103" value="戻る"/></span></td>
+</tr>
+</table>
+</form>
+</body></html>

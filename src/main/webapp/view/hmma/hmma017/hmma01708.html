@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客管理－顧客一覧</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../css/jquery/jquery.multiselect.css" />
+<script type="text/javascript" src="../../../js/jquery/jquery.multiselect.js"></script>
+
+<script type="text/javascript">
+// multiselect JQuery
+var $JQ_1_11_1 = jQuery.noConflict(true);
+</script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm017/hm017.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma017/hmma01700.css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/common/common_h.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01700.js"></script>
+
+</head>
+
+<body>
+<form id="hmma01700Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+
+	// 日付入力Datepickerの設定
+	$(":input[id*=itemColumnDateValue]").datepicker({
+	  	showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+      dateFormat: 'yy/mm/dd',
+      showMonthAfterYear: true,
+      monthNames: ['年１月', '年２月', '年３月', '年４月', '年５月', '年６月', '年７月', '年８月', '年９月', '年１０月', '年１１月', '年１２月']
+	});
+
+	changeNoticeKgiItemCd(false);
+
+	$("#dropDownDetails").click(function () {
+	  	dropDown("#dropDownDetails");
+
+	  	//検索条件を開いているか否かのフラグ
+	  	if ($("#dropDownDetailsFlg").val() == 'true') {
+    	  	$("#dropDownDetailsFlg").val("false");
+    	} else {
+    	  	$("#dropDownDetailsFlg").val("true");
+    	}
+	});
+	//詳細検索を開く
+	$("#dropDownDetailsBox").removeClass("dropDownBox");
+	$("#dropDownDetailsBox").removeClass("kamehameha");
+	$("#dropDownDetailsBox").addClass("dropDownBox");
+	if ($("#dropDownDetailsFlg").val() == 'false') {
+		$("#dropDownDetailsBox").addClass("kamehameha");
+	}
+
+	$("#dropDownS50").click(function () {
+	  	dropDown("#dropDownS50");
+
+	  	//検索条件を開いているか否かのフラグ
+	  	if ($("#dropDownS50Flg").val() == 'true') {
+    	  	$("#dropDownS50Flg").val("false");
+    	} else {
+    	  	$("#dropDownS50Flg").val("true");
+    	}
+	});
+	//50音検索条件を開く
+	$("#dropDownS50Box").removeClass("dropDownBox");
+	$("#dropDownS50Box").removeClass("kamehameha");
+	$("#dropDownS50Box").addClass("dropDownBox");
+	if ($("#dropDownS50Flg").val() == 'false') {
+		$("#dropDownS50Box").addClass("kamehameha");
+	}
+
+	$("#dropDownSSales").click(function () {
+		dropDown("#dropDownSSales");
+
+	  	//検索条件を開いているか否かのフラグ
+	  	if ($("#dropDownSSalesFlg").val() == 'true') {
+  	  	$("#dropDownSSalesFlg").val("false");
+  	} else {
+  	  	$("#dropDownSSalesFlg").val("true");
+  	}
+	});
+	//売上に関する検索条件を開く
+	$("#dropDownSSalesBox").removeClass("dropDownBox");
+	$("#dropDownSSalesBox").removeClass("kamehameha");
+	$("#dropDownSSalesBox").addClass("dropDownBox");
+	if ($("#dropDownSSalesFlg").val() == 'false') {
+		$("#dropDownSSalesBox").addClass("kamehameha");
+	}
+
+	$("#dropDownSOther").click(function () {
+	  	dropDown("#dropDownSOther");
+
+	  	//検索条件を開いているか否かのフラグ
+	  	if ($("#dropDownSOtherFlg").val() == 'true') {
+    	  	$("#dropDownSOtherFlg").val("false");
+    	} else {
+    	  	$("#dropDownSOtherFlg").val("true");
+    	}
+	});
+	//その他検索条件を開く
+	$("#dropDownSOtherBox").removeClass("dropDownBox");
+	$("#dropDownSOtherBox").removeClass("kamehameha");
+	$("#dropDownSOtherBox").addClass("dropDownBox");
+  if ($("#dropDownSOtherFlg").val() == 'false') {
+		$("#dropDownSOtherBox").addClass("kamehameha");
+	}
+
+	$("#dropDownSGroup").click(function () {
+	  	dropDown("#dropDownSGroup");
+
+	  	//検索条件を開いているか否かのフラグ
+	  	if ($("#dropDownSGroupFlg").val() == 'true') {
+    	  	$("#dropDownSGroupFlg").val("false");
+    	} else {
+    	  	$("#dropDownSGroupFlg").val("true");
+    	}
+	});
+	//その他検索条件を開く
+	$("#dropDownSGroupBox").removeClass("dropDownBox");
+	$("#dropDownSGroupBox").removeClass("kamehameha");
+	$("#dropDownSGroupBox").addClass("dropDownBox");
+  if ($("#dropDownSGroupFlg").val() == 'false') {
+		$("#dropDownSGroupBox").addClass("kamehameha");
+	}
+
+
+});
+
+//-->
+</script>
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    	<input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+    			<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+    			<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+    			<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+    			<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+    		</span>
+    	</span>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01700');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/export_book.png" />顧客データのエクスポート</h2>
+
+<div class="tableBack pl15 pr15 pt10 pb10">
+<p class="f14">① 検索条件を入力し顧客を検索してください。</p>
+<p class="f14 mb5">② <strong>[顧客データのエクスポート]</strong>をクリックすると、顧客データをエクスポートできます。</p>
+※検索条件を入力せずに検索を実行すると検索結果が表示されるまでに時間が掛かることがあります。
+</div>
+
+
+	<table width="100%">
+		<tr>
+			<td class="tableBackTop">
+				<h3><img src="../../../img/hmma/icon/search.png" />検索</h3>
+
+				<div class="pl15 pr15 mb5">
+				<h4>あいまい検索</h4>
+				<div class="pl10">
+				<table width="100%">
+				<tr>
+					<th style="width:auto;">
+						<div class="inlineBox">顧客名 <input type="text" class="inputText" id="kyaNameCond" title="顧客名" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event, 'doSerchByMultiple');"/></div>
+						<div class="inlineBox">住所 <input type="text" class="inputText" id="kyaAddressCond" title="住所" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/></div>
+						<div class="inlineBox">メールアドレス <input type="text" class="inputText" id="kyaMailAddressCond" title="メールアドレス" style="ime-mode: inactive; width:220px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/></div>
+					</th>
+				</tr>
+				</table>
+				</div>
+				</div>
+			</td>
+		</tr>
+		<!-- =======================詳細検索======================= -->
+		<tr>
+			<td>
+				<div class="pl15 pr15">
+				<h4 id="dropDownDetails" class="dropDown">詳細検索</h4>
+				<div id="dropDownDetailsBox">
+					<table width="100%">
+						<tr style="height:40px;  line-height:13px; /line-height:13px;">
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />会員番号</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<input type="text" class="inputText" id="schKyaKaiinNo" title="会員番号"  style="ime-mode: inactive; width:60px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+								</div>
+							</td>
+							<!--
+							<td width="270">
+								<div class="fleft">
+								<span class="bold" style="line-height:10px; /line-height:13px;">最新来店日</span><br /><span class="f10">(yyyy/MM/dd)</span>
+								</div>
+								<div class="fleft">
+								<input type="text" class="inputTextSmall" id="schKyaLastPurchaseDateFrom" title="最新来店日From" style="width:75px; margin-right:2px; ime-mode: inactive; " onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>～
+                                <input type="text" class="inputTextSmall" id="schKyaLastPurchaseDateTo" title="最新来店日To" style="width:75px; ime-mode: inactive;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+								</div>
+                                <div><span id="schKyaLastPurchaseDateFromMessage" class="valimes"/><span id="schKyaLastPurchaseDateToMessage" class="valimes"/></div>
+							</td>
+							-->
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />電話番号</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<input type="text" class="inputText" id="schKyaTel1" title="電話番号" style="ime-mode: disabled; width:94px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+								</div>
+							</td>
+							<th class="nowrap">
+								<p>
+									<img src="../../../img/hmma/icon/circle.gif" class="mr2" />職業
+									<br />
+									<span class="f10 ml10 light">(個人専用)</span>
+								</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<select id="schKyaSyokugyoCd" style="width:120px;"><option value="0"></option></select>
+								</div>
+							</td>
+							<th class="nowrap">
+								<p>
+									<img src="../../../img/hmma/icon/circle.gif" class="mr2" />業種
+									<br />
+									<span class="f10 ml10 light">(企業専用)</span>
+								</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<select id="schKyaGyosyuCd" style="width:120px;"><option value="0"></option></select>
+								</div>
+							</td>
+							<span id="isKokyakuOfficeSearchFlag-1" te:omittag="true">
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />所属店舗</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+									<span id="isSingleOffice" te:omittag="true">
+										<!-- 検索可能な店舗が１箇所しかない場合はラベル表示 -->
+										<span id="schOfficeName"  te:omittag="true"/>
+										<input type="hidden" id="schKokyakuOfficeCd" />
+									</span>
+									<span id="isNotSingleOffice" te:omittag="true">
+										<select id="schKokyakuOfficeCd"/>
+									</span>
+								</div>
+							</td>
+							</span>
+						</tr>
+						<tr style="height:40px;  line-height:13px; /line-height:13px;">
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />郵便番号</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<input type="text" class="inputText" id="schKyaPostNo1" title="郵便番号" style="ime-mode: disabled; width:60px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+								</div>
+							</td>
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />生年月日／設立日</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<input type="text" class="inputText" id="schKyaBirthday" title="生年月日/設立日" style="ime-mode: inactive; width:90px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+								<div><span id="schKyaBirthdayMessage" class="valimes"/></div>
+								</div>
+							</td>
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />FAX番号</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<input type="text" class="inputText" id="schKyaFax1" title="FAX番号" style="ime-mode: disabled; width:94px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+								</div>
+							</td>
+							<th class="nowrap">
+								<p>
+									<img src="../../../img/hmma/icon/circle.gif" class="mr2" />性別
+									<br />
+									<span class="f10 ml10 light">(個人専用)</span>
+								</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<select id="schKyaSex" style="width:110px;"><option value="0"></option></select>
+								</div>
+							</td>
+							<th class="nowrap">
+								<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />宛先不明メールアドレスのみ</p>
+							</th>
+							<td>
+								<div class="inlineBox">
+								<input type="checkbox" id="unKnownMailAdd" name="unKnownMailAdd" />
+								</div>
+							</td>
+						</tr>
+
+						<span id="isCustomizePatientRegistrationCard-2" te:omittag="true">
+							<tr>
+								<th class="nowrap">
+									<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />診察券番号</p>
+								</th>
+
+								<td colspan="2">
+									<div class="inlineBox">
+										<input type="text" class="inputText" id="schPatientRegistrationCardNumber" title="診察券番号" style="width:94px;" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>
+									</div>
+								</td>
+							</tr>
+						</span>
+					</table>
+				</div>
+				</div>
+			</td>
+		</tr>
+		<!-- =======================五十音======================= -->
+		<tr>
+			<td>
+				<div class="pl15 pr15">
+				<h4 id="dropDownS50" class="dropDown">五十音順</h4>
+				<div id="dropDownS50Box">
+					<table>
+					<tr>
+						<td>
+							<a id="kashiraA" name="[あいうえおアイウエオ]" onclick="kashiramojiSet(this, '[あいうえおアイウエオ]');" class="btn btn_1c mr2">あ</a>
+						</td>
+						<td>
+							<a id="kashiraK" name="[かきくけこがぎぐげごカキクケコガギグゲゴ]" onclick="kashiramojiSet(this, '[かきくけこがぎぐげごカキクケコガギグゲゴ]');" class="btn btn_1c mr2">か</a>
+						</td>
+						<td>
+							<a id="kashiraS" name="[さしすせそざじずぜぞサシスセソザジズゼゾ]" onclick="kashiramojiSet(this, '[さしすせそざじずぜぞサシスセソザジズゼゾ]');" class="btn btn_1c mr2">さ</a>
+						</td>
+						<td>
+							<a id="kashiraT" name="[たちつてとだぢづでどタチツテトダヂズデド]" onclick="kashiramojiSet(this, '[たちつてとだぢづでどタチツテトダヂズデド]');" class="btn btn_1c mr2">た</a>
+						</td>
+						<td>
+							<a id="kashiraN" name="[なにぬねのナニヌネノ]" onclick="kashiramojiSet(this, '[なにぬねのナニヌネノ]');" class="btn btn_1c mr2">な</a>
+						</td>
+						<td>
+							<a id="kashiraH" name="[はひふへほばびぶべぼぱぴぷぺぽハヒフヘホバビブベボパピプペポ]" onclick="kashiramojiSet(this, '[はひふへほばびぶべぼぱぴぷぺぽハヒフヘホバビブベボパピプペポ]');" class="btn btn_1c mr2">は</a>
+						</td>
+						<td>
+							<a id="kashiraM" name="[まみむめもマミムメモ]" onclick="kashiramojiSet(this, '[まみむめもマミムメモ]');" class="btn btn_1c mr2">ま</a>
+						</td>
+						<td>
+							<a id="kashiraY" name="[やゆよヤユヨ]" onclick="kashiramojiSet(this, '[やゆよヤユヨ]');" class="btn btn_1c mr2">や</a>
+						</td>
+						<td>
+							<a id="kashiraR" name="[らりるれろラリルレロ]" onclick="kashiramojiSet(this, '[らりるれろラリルレロ]');" class="btn btn_1c mr2">ら</a>
+						</td>
+						<td>
+							<a id="kashiraW" name="[わをんワヲン]" onclick="kashiramojiSet(this, '[わをんワヲン]');" class="btn btn_1c mr2">わ</a>
+						</td>
+					</tr>
+					</table>
+
+				</div>
+				</div>
+			</td>
+		</tr>
+
+		<!-- =======================売上に関する絞込み======================= -->
+		<tr>
+			<td>
+				<div class="pl15 pr15">
+					<h4 id="dropDownSSales" class="dropDown">売上に関する絞込み</h4>
+					<div id="dropDownSSalesBox">
+						<table width="100%">
+
+							<tr style="height:40px;  line-height:13px; /line-height:13px;">
+
+								<th class="nowrap">
+									<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />売上店舗</p>
+								</th>
+								<td>
+									<div class="inlineBox">
+										<select id="schOfficeCd"><option value="0"></option></select>
+									</div>
+								</td>
+
+								<th class="nowrap">
+									<p>
+										<img src="../../../img/hmma/icon/circle.gif" class="mr2" />売上期間
+    								<br />
+    									<span class="f10 ml10 light">(最大<span id="limitMonth"/>ヶ月間まで)</span>
+									</p>
+								</th>
+								<td style="padding-bottom:5px;">
+									<div class="inlineBox">
+										<input type="text" class="inputText inputTextTime" id="schSalesTermSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+										～
+										<input type="text" class="inputText inputTextTime" id="schSalesTermEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+										<p><span id="schSalesTermStaMessage" class="valimes"/></p>
+										<p><span id="schSalesTermEndMessage" class="valimes"/></p>
+									</div>
+								</td>
+
+								<th class="nowrap" style="padding-bottom:5px;">
+									<p name="schKyaLastPurchaseDateLabel">
+										<img src="../../../img/hmma/icon/circle.gif" class="mr2" />最終来店日
+									</p>
+								</th>
+								<td style="padding-bottom:5px;">
+									<input type="text" class="inputText inputTextTime" id="schKyaLastPurchaseDateFrom" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+									<span name="schKyaLastPurchaseDateSpan">～</span>
+									<input type="text" class="inputText inputTextTime" id="schKyaLastPurchaseDateTo" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+									<p><span id="schKyaLastPurchaseDateFromMessage" class="valimes"/></p>
+									<p><span id="schKyaLastPurchaseDateToMessage" class="valimes"/></p>
+								</td>
+
+							</tr>
+
+							<tr style="height:40px;  line-height:13px; /line-height:13px;">
+
+								<th class="nowrap">
+									<p name="schSalesTantouCdLabel"><img src="../../../img/hmma/icon/circle.gif" class="mr2" />売上担当者</p>
+								</th>
+								<td>
+									<div class="inlineBox">
+										<select id="schSalesTantouCd"><option value="0"></option></select>
+									</div>
+								</td>
+
+								<th class="nowrap">
+									<p name="newVisiterFlgLabel"><img src="../../../img/hmma/icon/circle.gif" class="mr2" />新規客</p>
+								</th>
+								<td>
+									<div class="inlineBox">
+										<label style="cursor:default;"><input type="checkbox" id="newVisiterFlg" name="newVisiterFlg" /><span name="newVisiterFlgTitle" class="ml2">新規客</span></label>
+									</div>
+								</td>
+
+								<th class="nowrap">
+									<p name="schSalesTotalLabel"><img src="../../../img/hmma/icon/circle.gif" class="mr2" />合計金額</p>
+								</th>
+								<td>
+									<div class="inlineBox">
+										<input type="text" class="inputText inputTextTime" id="schSalesTotalSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/><span name="schSalesTotalStaUnit">万円</span>
+										<span name="schSalesTotalSpan">～</span>
+										<input type="text" class="inputText inputTextTime" id="schSalesTotalEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/><span name="schSalesTotalEndUnit">万円</span>
+										<p><span id="schSalesTotalStaMessage" class="valimes"/></p>
+										<p><span id="schSalesTotalEndMessage" class="valimes"/></p>
+									</div>
+								</td>
+
+							</tr>
+
+							<!-- 診療詳細(ケイズ) -->
+							<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+								<tr style="height:40px;  line-height:13px; /line-height:13px;">
+									<th class="nowrap">
+										<p name="schMedicalDetailKbnLabel"><img src="../../../img/hmma/icon/circle.gif" class="mr2" />診療詳細</p>
+									</th>
+									<td colspan="2">
+										<div class="inlineBox">
+											<select id="schMedicalDetailKbn"><option value="0"></option></select>
+										</div>
+									</td>
+								</tr>
+							</span>
+
+							<tr style="height:10px;  line-height:13px; /line-height:13px;">
+								<td colspan="3">
+								</td>
+							</tr>
+
+							<tr style="height:40px;  line-height:13px; /line-height:13px;">
+								<th class="nowrap" style="vertical-align:top;">
+									<p name="schGoodsLabel">
+										<img src="../../../img/hmma/icon/circle.gif" class="mr2" />商品
+									</p>
+								</th>
+								<td colspan="2">
+									<div class="inlineBox mt5 mb10" id="schGoodsKbn">
+										<div>
+											<label><input type="radio" name="schGoodsKbn" value="1"/><span name="schGoodsGroupLabel" class="ml2 mr5">商品グループ</span></label>
+										 	<select id="schGoodsGroup"><option value="0"></option></select>
+										</div>
+										<div class="mt5">
+											<label class="fleft" style="margin-top:8px; margin-right:32px;"><input type="radio" name="schGoodsKbn" value="2"  checked="checked" /><span name="gdsGoodsLinkLabel" class="ml2">商品選択</span></label>
+											<a id="gdsGoodsLink" onclick="openGoods01700();" class="fleft btn btn_9c_disabled mr5"><img id="gdsGoodsLinkImg" src="../../../img/hmma/icon/item.png" class="mr2 disabled" />商品を選択する</a>
+											<input type="hidden" id="schGoodsId" />
+											<input type="submit" id="doSelectGoods" style="display:none;"/>
+											<span id="isGoodsSelected-2" te:omittag="true">
+												<a id="cancelGoodsLink" onclick="cancelGoods01700();" class="fleft btn btn_9c_disabled">選択を解除する</a>
+											</span>
+										</div>
+									</div>
+								</td>
+							</tr>
+
+							<span id="isGoodsSelected-1" te:omittag="true">
+								<tr>
+									<td colspan="999" style="padding-bottom:5px;padding-top:10px;">
+										<table id="goodsTable" class="normalTable disabled">
+											<tr id="goodsOpen">
+												<th>
+													<p>商品コード</p>
+												</th>
+												<th>
+													<p>商品グループ</p>
+												</th>
+												<th>
+													<p>商品名</p>
+												</th>
+												<th>
+													<p>価格</p>
+												</th>
+											</tr>
+											<tr id = "goodsOpen2">
+												<td><span id="gdsPublicGoodsCd" te:omittag="true"/></td>
+												<td><span id="gdsGoodsGroupName" te:omittag="true"/>&nbsp;&nbsp;</td>
+												<td><span id="gdsGoodsName-2" te:omittag="true"/>&nbsp;&nbsp;</td>
+												<td>
+													<span id="isgoodsPriceFlg" >
+											  			<span id="isNotGddPriceInputFlg" >
+											  				<span id="gddGoodsPrice" te:omittag="true"/>
+											  			</span>
+														<span id="isGddPriceInputFlg" >
+															会計時に入力
+														</span>
+													</span>
+													<span id="isnotgoodsPriceFlg">
+														<a href="#" id="doHmma02616" onclick="dummy" class="fleft btn btn_5c">価格詳細</a>
+														<input type="submit" id="doHmma02616" value="価格詳細" class="btn" style="display:none;"/>
+													</span>
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</span>
+
+						</table>
+						<br/>
+						<div class="commentBox mt5">
+							「売上店舗」を入力すると「最終来店日」を補助条件として使用できます。<br/>
+							「売上店舗」と「売上期間」を入力すると「売上担当者」「新規客」「合計金額」
+							<span id="isCustomizeKeizOrJyusei-1" te:omittag="true">「診療詳細」</span>
+							「商品」を補助条件として使用できます。
+						</div>
+					</div>
+				</div>
+			</td>
+		</tr>
+
+
+		<!-- =======================その他絞り込み======================= -->
+		<tr>
+			<td>
+				<div class="pl15 pr15">
+				<h4 id="dropDownSOther" class="dropDown">その他絞り込み</h4>
+				<div id="dropDownSOtherBox">
+				<table width="100%">
+					<tr style="height:40px;  line-height:13px; /line-height:13px;">
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />都道府県</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="kyaAddCdCond"><option value="0"></option></select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />担当者</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="kyaTantouCdCond"><option value="0"></option></select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />顧客グループ</p>
+						</th>
+						<td>
+							<div class="MultiSelect">
+								<select id="kokyakuGroupCodeCond" name="" multiple="multiple"></select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<!--
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />読者グループ</p>
+							-->
+						</th>
+						<td>
+							<!--
+							<div class="inlineBox">
+								<select id="mgNoCond"><option value="0"/></select>
+							</div>
+							-->
+						</td>
+					</tr>
+					<tr style="height:40px;  line-height:13px; /line-height:13px;">
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />顧客区分</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="kyaKbn"><option value="0"/></select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />インポート履歴</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="kirSearchKeyCondItems"><option value="0"></option></select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />誕生日月</p>
+						</th>
+						<td>
+							<select id="birthdayMMCondItems"><option value="0"></option></select>
+						</td>
+					</tr>
+					<tr style="height:40px;  line-height:13px; /line-height:13px;">
+						<th class="nowrap" style="vertical-align:top;">
+							<p class="mt5"><img src="../../../img/hmma/icon/circle.gif" class="mr2" />初回来店動機</p>
+						</th>
+						<td>
+							<div class="inlineBox" id="kyaDoukiCdCondKbn">
+								<div class="mb5">
+									<label><input type="radio" name="kyaDoukiCdCondKbn" value="1" /><span class="ml2 mr10">来店動機グループ</span></label>
+								 	<select id="kyaDoukiGroupCdCond"><option value="0"></option></select>
+							 	</div>
+							 	<div>
+								 	<label><input type="radio" name="kyaDoukiCdCondKbn" value="2"/><span class="ml2" style="margin-right:58px;">来店動機</span></label>
+								 	<select id="kyaDoukiCdCond"><option value="0"></option></select>
+								</div>
+							</div>
+						</td>
+					</tr>
+
+					<!-- コースチケット -->
+					<tr style="height:40px;  line-height:13px; /line-height:13px;">
+						<th class="nowrap">
+							<p name="schCourseTicketsMultiLabel">
+								<img src="../../../img/hmma/icon/circle.gif" />
+								<label for="schCourseTicketsMultiFlg" class="ml0">複数所持
+									<br />
+									<span class="f10 ml12 light">(コースチケット)</span>
+							   </label>
+							</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<label style="cursor:default;"><input type="checkbox" id="schCourseTicketsMultiFlg" name="schCourseTicketsMultiFlg" /><span name="schCourseTicketsMultiFlgTitle" class="ml2">コースチケット複数所持</span></label>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p>
+								<img src="../../../img/hmma/icon/circle.gif" class="mr2" />有効期限切れまで
+								<br />
+								<span class="f10 ml10 light">(コースチケット)</span>
+							</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="schCourseTicketsLimit"><option value="0"></option></select>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p>
+								<img src="../../../img/hmma/icon/circle.gif" class="mr2" />残枚数
+								<br />
+								<span class="f10 ml10 light">(コースチケット)</span>
+							</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="schCourseTicketsRemnantCount"><option value="0"></option></select>
+							</div>
+						</td>
+					</tr>
+					<!-- チャージチケット -->
+					<tr style="height:40px;  line-height:13px; /line-height:13px;">
+						<th class="nowrap">
+							<p name="schChargeTicketsMultiLabel">
+							<img src="../../../img/hmma/icon/circle.gif" class="mr2" />
+							   <label for="schChargeTicketsMultiLabel">
+							       <span class="bold" style="line-height:10px; /line-height:13px;">複数所持</span>
+							       <br />
+							       <span class="f10 ml12 light">(チャージチケット)</span>
+							   </label>
+							</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<label style="cursor:default;"><input type="checkbox" id="schChargeTicketsMultiFlg" name="schChargeTicketsMultiFlg" /><span name="schChargeTicketsMultiFlgTitle" class="ml2">チャージチケット複数所持</span></label>
+							</div>
+						</td>
+						<th class="nowrap">
+							<p>
+								<img src="../../../img/hmma/icon/circle.gif" class="mr2" />有効期限切れまで
+								<br />
+								<span class="f10 ml10 light">(チャージチケット)</span>
+							</p>
+						</th>
+						<td>
+							<div class="inlineBox">
+								<select id="schChargeTicketsLimit"><option value="0"></option></select>
+							</div>
+						</td>
+					</tr>
+
+				</table>
+				</div>
+				</div>
+			</td>
+		</tr>
+
+
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb15 pt10">
+				<a onclick="linkSubmit('doSerchByMultiple');" class="btn btn_3c centerAuto"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+				<input type="submit" class="btn" id="doSerchByMultiple" value="検索" style="display:none;" />
+			</td>
+		</tr>
+
+		</table>
+
+		<span id="isSearched" te:omittag="true">
+    <div align="left" class="tableBackTop tableBack centerAlign pt10 pb10">
+    		<p class="f14 mb5"><strong>
+        	<span id="allDataCnt-1" te:omittag="true"/>件の顧客データがあります。<br/>
+    		</strong></p>
+        エクスポートボタンをクリックしてください。
+    </div>
+
+	<span id="isotherOfficeSearchFlag-1" te:omittag="true">
+		<table width="100%">
+			<tr>
+				<td align="left" class="tableBackBottom centerAlign pb15 pt10">
+					<a onclick="linkSubmit('doSerchByOtherOffice');" class="btn btn_10c centerAuto"><img src="../../../img/hmma/icon/search.png" alt="" />他店舗の顧客を検索</a>
+					<input type="submit" class="btn" id="doSerchByOtherOffice" value="他店舗の顧客を検索" style="display:none;" />
+				</td>
+			</tr>
+		</table>
+	</span>
+
+    <div align="left" class="tableBack centerAlign pt10 pb10">
+        <a onclick="linkSubmit('doHmma01763');" class="btn btn_13c bold centerAuto">顧客データのエクスポート</a>
+        <input type="submit" id="doHmma01763" value="顧客データのエクスポート" style="display:none;" class="btn btn_5c centerAuto" />
+    </div>
+    </span>
+		<span id="isNotSearched" te:omittag="true">
+    <div align="left" class="tableBack centerAlign pt10 pb10">
+        <a class="btn btn_13c bold centerAuto disabled">顧客データのエクスポート</a>
+    </div>
+    </span>
+
+
+<!-- /mainContainer -->
+
+<!-- save data 01700 -->
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="pageNum01700"/>
+<input type="hidden" id="sortType01700"/>
+<input type="hidden" id="pageLimit01700ItemsSave" />
+<input type="hidden" id="page01700"/>
+<input type="hidden" id="clkPrevFlg01700"/>
+<input type="hidden" id="clkNextFlg01700"/>
+<input type="hidden" id="clkLastFlg01700"/>
+<input type="hidden" id="lastPageNum01700"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit01700"/>
+<input type="hidden" id="kashiraMoji"/>
+<input type="hidden" id="schKokyakuGroupCode"/>
+<input type="hidden" id="ajaxCompanyCd"/>
+
+<input type="hidden" id="salesImportAuth" />
+
+<input type="hidden" id="dropDownDetailsFlg" />
+<input type="hidden" id="dropDownS50Flg" />
+<input type="hidden" id="dropDownSSalesFlg" />
+<input type="hidden" id="dropDownSOtherFlg" />
+<input type="hidden" id="dropDownSGroupFlg" />
+
+<input type="hidden" id="kokyakuOfficeSearchFlag" />
+<input type="hidden" id="otherOfficeSearchFlag" />
+
+<script language="Javascript">
+	<!--
+	{
+	initKashiraBtn();
+	}
+	 -->
+</script>
+
+</form>
+<form id="hmma01700DummyForm" style="display:none;">
+</form>
+
+<te:include id="goodsListModal" te:src="/layout/hmma/modal/goodsListModal.html" />
+
+</body></html>

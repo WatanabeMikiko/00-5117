@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客グループ項目属性編集</title>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+
+<script language="JavaScript">
+<!--
+var submitcount = 0;
+function dispItemAttri() {
+	if ($("#kgiItemAttriItems").val() == "2") {
+      $("#itemNoticeTr").css( "display", "" );
+  } else {
+      $("#itemNoticeTr").css( "display", "none" );
+      $("#kgiItemDayBefore").val("0");
+  }
+	if ($("#kgiItemAttriItems").val() == "4") {
+      $("#itemOptionTr").css( "display", "" );
+  } else {
+      $("#itemOptionTr").css( "display", "none" );
+  }
+}
+$(document).ready( function() {
+    dispItemAttri();
+		$("#kgiItemName").focus();
+});
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmma01792Form" onSubmit="return doubleSubmitChk()">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01791');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/users.png" />顧客グループ[<span id="kokyakuGroupName" te:omittag="true"/>]の項目属性編集</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="tableBack pr15 pl15 pt10">
+
+				<table class="normalTable mb10" width="100%">
+					<tr>
+						<th style="width:150px;">
+							項目名<span class="hissu">(※)</span>
+						</th>
+        		<td style="width:auto;">
+							<input type="text" id="kgiItemName" title="項目名" class="inputText" size="50" style="ime-mode: active;"/>&nbsp;
+							<span id="kgiItemNameMessage" class="valimes"></span>
+        		</td>
+					</tr>
+					<tr>
+						<th style="width:150px;">
+							入力形式<span class="hissu">(※)</span>
+						</th>
+        		<td style="width:auto;">
+							<select id="kgiItemAttriItems" onchange="dispItemAttri();" disabled="dummy"><option value="0"></option></select>
+							<span id="iskokyakuDataExistsFlg" te:omittag="true">
+								<p>顧客データが登録されているため変更できません。</p>
+							</span>
+        		</td>
+					</tr>
+					<tr id="itemNoticeTr">
+						<th style="width:150px;">
+							更新間隔
+						</th>
+        		<td style="width:auto;">
+							<span id="kgiItemNoticeKbn"><!-- ラジオボタン用 -->
+    						<input type="radio" id="kgiItemNoticeKbn0" name="kgiItemNoticeKbn" value="0" onkeypress="enterCancel(event||window.event);"/><label for="kgiItemNoticeKbn1">使用しない</label>
+    						<br/>
+    						<input type="radio" id="kgiItemNoticeKbn1" name="kgiItemNoticeKbn" value="1" onkeypress="enterCancel(event||window.event);"/>
+								<select id="kgiNoticeByMonthItems"><option value="0"></option></select>
+    						&nbsp;
+    						<input type="radio" id="kgiItemNoticeKbn2" name="kgiItemNoticeKbn" value="2" onkeypress="enterCancel(event||window.event);"/>
+								<select id="kgiNoticeByYearItems"><option value="0"></option></select>
+							</span>
+        		</td>
+					</tr>
+					<tr id="itemOptionTr">
+						<th style="width:150px;">
+							リストの選択項目
+						</th>
+        		<td style="width:auto;">
+							<table>
+								<tr>
+									<td>
+										<p>100項目まで追加できます</p>
+										<span id="isAddAble" te:omittag="true">
+                    		<a onclick="linkSubmit('doAddRow');" class="btn btn_5c">追加</a>
+    										<input type="submit" id="doAddRow" value="追加" style="display:none;"/>
+    								</span>
+									</td>
+									<td>&nbsp;</td>
+								</tr>
+	    					<tbody id="itemOptionItems">
+								<tr>
+									<td>
+        							<input type="text" id="itemOptionVal" title="リストの選択項目" class="inputText" size="50" style="ime-mode: active;"/>&nbsp;
+											<span id="itemOptionValMessage" class="valimes"></span>
+											<span class="valimes"><span id="itemOptionValRequiredErrMsg" te:omittag="true"/></span>
+									</td>
+									<td>
+										<span id="isDelAble" te:omittag="true">
+											<span id="isNotDelDisAbleKokyakuDataExists" te:omittag="true">
+                    		<a id="doDelRowLink" onclick="dummy" class="btn btn_5c centerAuto">削除</a>
+												<input type="submit" id="doDelRow" value="削除" style="display:none;"/>
+											</span>
+											<span id="isDelDisAbleKokyakuDataExists" te:omittag="true">
+												<p>顧客データが登録されているため削除できません。</p>
+											</span>
+										</span>
+									</td>
+								</tr>
+								</tbody>
+							</table>
+						</td>
+					</tr>
+
+					<tr>
+						<th style="width:150px;">
+							検索条件として使用する
+						</th>
+        		<td style="width:auto;">
+							<input type="checkbox" id="kgiItemSearchFlg"/>
+        		</td>
+					</tr>
+				</table>
+
+			</td>
+		</tr>
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+    			<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto">設定</a>
+    			<input type="submit" id="doUpdate" value="updbtnLabel" class="btn btn_5c centerAuto" style="display:none;"/>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doHmma01791');" class="backSamePage">戻る</a>
+   			<input type="submit" id="doHmma01791" value="doHmma01790" class="btn btn_5c centerAuto" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+
+
+	<input type="hidden" id="selKokyakuGroupCode" />
+	<input type="hidden" id="kokyakuGroupItemLayoutDtoItemsSave-30" />
+	<input type="hidden" id="kokyakuGroupItemLayoutDtoIndex" />
+	<input type="hidden" id="kokyakuGroupItemDtoItemsSave-30" />
+	<input type="hidden" id="kokyakuGroupItemDtoIndex" />
+	<input type="hidden" id="kokyakuGroupItemOptionDtoItemsSave-30" />
+	<input type="hidden" id="kokyakuGroupItemOptionDtoIndex" />
+	<input type="hidden" id="kgiItemCdItemsSave-30" />
+	<input type="hidden" id="kgiItemCdIndex" />
+	<input type="hidden" id="itemOptionRequiredErrFlg" />
+	<input type="hidden" id="itemOptionCnt" />
+	<input type="hidden" id="regedFlg" />
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+
+</html>

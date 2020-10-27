@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- メール受信バッチ処理タスク -->
+    <component name="hmma00600" class="jp.co.groony.hm.batch.statical.hmma.hmma006.Hmma00600STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="dummyProc">j2ee.requiredTx</aspect>
+    </component>
+
+
+    <!-- メール受信ロジック -->
+	<component name="quitMailReceiver" class="jp.co.groony.hm.batch.statical.hmma.hmma006.Hmma006EmpQuitMailReceiver"/>
+	<component name="regMailReceiver" class="jp.co.groony.hm.batch.statical.hmma.hmma006.Hmma006EmpRegMailReceiver"/>
+	<!-- プロパティ処理共通DAO -->
+	<component name="hmProp" class="jp.co.groony.hm.util.HmProp"/>
+	<!-- 顧客テーブルDAO -->
+	<component name="kokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガ購読顧客TBL DAO -->
+	<component name="mgReaderByformDao" class="jp.co.groony.hm.dao.MgReaderByformDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メルマガ共通ロジックで使用 -->
+	<component name="MgTmpIndividualDao" class="jp.co.groony.hm.dao.MgTmpIndividualDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メルマガ共通ロジック -->
+	<component name="mailMagazineLogic" class="jp.co.groony.hm.logic.MailMagazineLogic"/>
+
+	<!-- メルマガTBL DAO -->
+	<component name="mailMagazineDao" class="jp.co.groony.hm.dao.MailMagazineDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガテンプレートTBL DAO -->
+	<component name="mgTemplateDao" class="jp.co.groony.hm.dao.MgTemplateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 配信メルマガTBL DAO -->
+	<component name="sendMailMagazineDao" class="jp.co.groony.hm.dao.SendMailMagazineDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガ配信除外顧客TBL DAO -->
+	<component name="mgExceptionDao" class="jp.co.groony.hm.dao.MgExceptionDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 会社TBL DAO -->
+	<component name="companyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 配信メルマガ送信管理TBLの拡張DAO -->
+	<component name="sendMgControlExpDao" class="jp.co.groony.hm.dao.SendMgControlExpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客共通ロジックで使用 -->
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客共通ロジック -->
+	<component name="kokyakuLogic" class="jp.co.groony.hm.logic.KokyakuLogic"/>
+	<!-- 販促ユーザ -->
+	<component name="hansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 購入サービス -->
+	<component name="kounyuServiceDao" class="jp.co.groony.hm.dao.KounyuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別配信総数 -->
+	<component name="mgsmSendCountDao" class="jp.co.groony.hm.dao.MgsmSendCountDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+
+	<!-- メルマガ仮登録 -->
+	<component name="mgKariKokyakuDao" class="jp.co.groony.hm.dao.MgKariKokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メール送信クラス(S2コンポーネント) -->
+	<component name="hmMailSender" class="jp.co.groony.hm.HmMailSender"/>
+
+	<!-- システム共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メルマガ解除顧客 -->
+	<component name="mailRejectionKokyakuDao" class="jp.co.groony.hm.dao.MailRejectionKokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客移行処理共通ロジックのインスタンス(アンケートメール配信で使用) -->
+	<component name="hmKokyakuDataIOLogic" class="jp.co.groony.hm.logic.HmKokyakuDataIOLogic" instance="prototype"/>
+
+	<!-- ステップメール DAO -->
+	<component name="stepSendMailMagazineDao" class="jp.co.groony.hm.dao.StepSendMailMagazineDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

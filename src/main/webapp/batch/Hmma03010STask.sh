@@ -1,0 +1,1 @@
+$JAVA_HOME/bin/java -classpath $HM_CLASS_ROOT:$HM_COMMON_CLASSPATH jp.co.groony.hm.batch.statical.HmSTaskLuncher jp/co/groony/hm/batch/statical/hmma/hmma030/hmma03010.dicon hmma03010

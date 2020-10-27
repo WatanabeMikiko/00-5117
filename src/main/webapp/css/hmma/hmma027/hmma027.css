@@ -1,0 +1,112 @@
+
+/*-------商品一覧START-------*/
+#kbnLis ul.example {
+margin: 0;
+padding: 0;
+list-style-type: none;
+overflow:auto;
+height:130px;
+}
+
+#kbnLis ul.example li {
+float: left;
+width: 8em;
+margin:0 5px 2px 0;
+padding: 2px;
+border: 1px #ffb366 solid;
+background-color: #fffdee;
+text-align: center;
+}
+
+#kbnLis .clearLeft { 
+clear: left; 
+}
+/*-------商品一覧END-------*/
+
+/*詳細画面遷移ボタン*/
+.nextPage{
+    border:1px solid #085ad5;
+    /*background:#fff;*/
+    cursor:pointer;
+    color:#085ad5;
+}
+
+/*サブ機能ボタン*/
+.subfunction_btn{
+		margin-right: 2px;
+		margin-left: 2px;
+		padding: 2px 5px;
+    border:1px solid #5BA4C2;
+    cursor:pointer;
+    color:#5BA4C2;
+    width: 9em;
+}
+
+/*売上メインボタン*/
+ul.mainfunction{
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	width: 20em;
+}
+
+ul.mainfunction li{
+	float: left;
+	width: 9em;
+	height:25px;
+	margin-right: 5px;
+	/*padding: 2px;*/
+	/*border: 1px #ffb366 solid;*/
+	/*background-color: #fffdee;*/
+	text-align: center;
+}
+
+/*一覧フッター*/
+#total td{
+	background:#E5E5E5;
+	font-weight: normal;
+	/*padding:5px 10px;*/
+	white-space:nowrap;
+}
+
+/*標準右寄せ td*/
+{
+	text-align: right;
+}
+
+/*--------一覧表--------*/
+table.list{
+	border-collapse:collapse;
+	width:100%;
+}
+table.list th{
+	font-weight:normal;
+	color:#fff;
+	background:#333333;
+	border:1px solid #6F7980;
+	padding:5px;
+	white-space:nowrap;
+	text-align:center;
+}
+table.list td{
+	padding:7px;
+	white-space:nowrap;
+}
+
+/*休業日文字*/
+.holiday {
+	color: #808080;
+	background-color: #C0C0C0;
+}
+/*土曜日文字*/
+.saturday {
+	color: #085ad5;
+}
+/*日曜日文字*/
+.sunday {
+	color: #FF0000;
+}
+/*平日文字*/
+.weekday {
+	color: #000000;
+}

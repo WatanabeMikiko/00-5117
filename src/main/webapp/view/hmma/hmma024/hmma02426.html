@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－業務商品グループ</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma024/hmma02426.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02426Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<ul class="groupTabContainer">
+			<li>
+				<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+				<input type="submit" id="doHmma02400" style="display:none"/>
+			</li>
+
+			<li class="stay">
+				<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+				<input type="submit" id="doHmma02420" style="display:none"/>
+			</li>
+
+			<span id ="isHmma02440AuthFlg">
+			<li>
+				<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+				<input type="submit" id="doHmma02440" style="display:none;"/>
+			</li>
+			</span>
+
+			<span id="isposKbn" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+					<input type="submit" id="doHmma02421" style="display:none"/>
+				</li>
+
+				<li>
+					<a onclick="linkSubmit('doHmma02422');">原材料</a>
+					<input type="submit" id="doHmma02422" style="display:none"/>
+				</li>
+			</span>
+
+			<li>
+				<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+				<input type="submit" id="doHmma02474" style="display:none;"/>
+			</li>
+			<li>
+				<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+				<input type="submit" id="doHmma02495" style="display:none;"/>
+			</li>
+			<span id ="isHmma090A3AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+					<input type="submit" id="doHmma090A3" style="display:none;"/>
+				</li>
+			</span>
+		</ul>
+
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" />商品のインポート</a>
+		<input type="submit" id="doHmma02404" style="display:none;" />
+		<a onclick="linkSubmit('doHmma02405');" class="subMenuLink" ><img src="../../../img/hmma/icon/item2_export.png" />商品のエクスポート</a>
+		<input type="submit" id="doHmma02405" style="display:none;" />
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+
+<div class="subNavigation tableBack pb5">
+	<ul><li>
+			<a onclick="linkSubmit('doHmma02420');" class="" shape="rect" style="width:105px;"><p class="icoItemGroup">技術・店販</p></a>
+			<input type="submit" id="doHmma02420" style="display:none;"/>
+		</li><li>
+			<a class="stay" shape="rect" style="width:105px;"><p class="icoItemGroupUses">業務</p></a>
+		</li></ul>
+</div>
+
+<h3 class="noBorder"><p class="icoPlus icoPositionH3">業務商品グループの新規追加</p></h3>
+<div class="pb5 pl15 pr15">
+	<table width="100%" class="normalTable">
+	<tr>
+		<th class="nowrap" width="10">
+			<p>順序</p>
+		</th>
+		<td>
+			<input type="text" class="inputText" id="dspOrderForIns" title="順序" style="ime-mode: disabled; width:44px;" maxlength="9" onkeypress="enterCancel(event||window.event,'');"/>
+			<span id="dspOrderForInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<th class="nowrap" width="10">
+			<p>所属店舗・店舗グループ</p>
+		</th>
+		<td>
+			<table class="resetTable">
+				<tr>
+					<td>
+						<div id="tenpoGroupIcon" class="dummy"/><p class="icoShopGroup2"><span id="selectInsTenpoGroupName"/><input type="hidden" id="selectInsTenpoGroupName-1"/><input type="hidden" id="insTenpoGroup" /></p>
+					</td>
+					<span id="istenpoGroup" te:omittag="true">
+						<td>
+							<a class="btn btn_15c ml5" onclick="openInsTenpoGroupDialog(true);"><img src="../../../img/hmma/icon/group.png" />店舗・店舗グループ選択</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<th class="nowrap" width="10">
+			<p>業務商品グループ名</p>
+		</th>
+		<td>
+			<input type="text" class="inputText" id="itemNameForIns" title="商品グループ名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+			<span id="itemNameForInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	</table>
+</div>
+
+<div class="tableBackBottom pb10">
+	<a onclick="linkSubmit('doInsert');" class="btn btn_15c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />業務商品グループ追加</a>
+	<input type="submit" id="doInsert" style="display:none"/>
+</div>
+
+	<!-- =======================一覧======================= -->
+	<h3 class="mb0 bottomBorder"><p class="icoItemGroupUses icoPositionH3" style="background-position:14px 9px;">業務商品グループ一覧</p></h3>
+
+	<!-- 商品グループがないとき -->
+	<span id="isGoodsGroupWorkItemsZero" te:omittag="true">
+		<div class="pt10 pl15 pr15">
+			<p class="commentBox">商品グループが見つかりませんでした。</p>
+			<div class="commentBox clearfix">
+				<div class="mb15 clearfix">
+					<div class="article">
+						<h5 class="mb0" style="line-height:30px;">商品グループとは</h5>
+						<p>
+						商品グループには「<img src="../../../img/hmma/icon/item2.png" />商品グループ(技術・店販)」と、「<img src="../../../img/hmma/icon/item_group_uses.png" />業務商品グループ」の2種類があります。<br />
+						「<img src="../../../img/hmma/icon/item_work.png" />業務」の商品を「<img src="../../../img/hmma/icon/item2.png" />商品グループ」に登録したり、「<img src="../../../img/hmma/icon/item_teq.png" />技術」や「<img src="../../../img/hmma/icon/item_goods.png" />店販」の商品を
+						「<img src="../../../img/hmma/icon/item_group_uses.png" />業務商品グループ」に登録することはできません。
+						</p>
+					</div>
+					<div class="article">
+						<h5 class="mb0" style="line-height:30px;">商品グループ(技術・店販)とは</h5>
+						<p>
+						「<img src="../../../img/hmma/icon/item2.png" />商品グループ(技術・店販)」には、「<img src="../../../img/hmma/icon/item2.png" />よく使う商品」というグループを持っています。<br />
+						また、作業時間を設定することができ、作業時間を設定していない商品は、商品グループの作業時間が設定されます。
+						</p>
+					</div>
+					<div class="article">
+						<h5 class="mb0" style="line-height:30px;">よく使う商品とは</h5>
+						<p>
+						「<img src="../../../img/hmma/icon/item2.png" />よく使う商品」に登録された商品は、予約や会計時に「<img src="../../../img/hmma/icon/item2.png" />よく使う商品」に表示されるようになり、すぐに選択ができるようになります。
+						</p>
+					</div>
+					<div class="article">
+						<h5 class="mb0" style="line-height:30px;">業務商品グループとは</h5>
+						<p>
+						トリートメント剤グループ、カラー剤グループなどを作成し、商品をわかりやすく管理することができます。
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</span>
+	<!-- 商品グループがないとき End -->
+
+	<!-- 商品グループがあるとき -->
+	<span id="isNotGoodsGroupWorkItemsZero" te:omittag="true">
+		<table width="100%">
+		<tr>
+			<td class="tableBack">
+				<div>
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap" width="10">
+								<p>ID</p>
+							</td>
+							<td class="nowrap" width="22">
+								<p>順序</p>
+							</td>
+							<td class="nowrap" width="200">
+								<p>商品グループ名</p>
+							</td>
+							<td class="nowrap">
+								<p>所属</p>
+							</td>
+							<td class="nowrap">
+								<p>所属変更</p>
+							</td>
+<!--
+							<td class="nowrap">
+								<p>保存</p>
+							</td>
+ -->
+							<td width="8%" class="end nowrap">
+								<p>	削除</p>
+							</td>
+						</tr>
+						<!-- 繰り返し-->
+						<tbody id="sgtbody">
+							<span id="goodsGroupWorkItems" te:omittag="true">
+								<tr id="ggwRow" class="dummy">
+									<td class="nowrap" width="10" align="right">
+										<input type="hidden" id="goodsGroupWorkIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+										<p>
+											<span id="goodsGroupWork" te:omittag="true"/>
+										</p>
+										<input type="hidden" id="tenpoGroupNo"/>
+										<input type="hidden" id="tenpoGroupNoTemp"/>
+									</td>
+									<td class="nowrap">
+										<span id="isEditFlg-1" te:omittag="true">
+											<input type="text" class="inputText" id="dspOrder-1" title="順序" style="width:20px;" onkeypress="enterCancel(event||window.event);" maxlength="9" /><br/>
+											<span id="dspOrderMessage" class="valimes"/>
+										</span>
+										<span id="isNotEditFlg-1" te:omittag="true">
+											<input type="text" class="inputText" id="dspOrder-2" title="順序" style="width:20px;" disabled="true" /><br/>
+										</span>
+									</td>
+									<td class="nowrap" width="200">
+										<span id="isEditFlg-2" te:omittag="true">
+											<input type="text" class="inputText" id="goodsGroupWorkName-1" style="width:200px;" title="商品グループ名" onkeypress="enterCancel(event||window.event);"/><br/>
+											<span id="goodsGroupWorkNameMessage" class="valimes"/>
+										</span>
+										<span id="isNotEditFlg-2" te:omittag="true">
+											<input type="text" class="inputText" id="goodsGroupWorkName-2" style="width:200px;" title="商品グループ名" disabled="true" /><br/>
+										</span>
+									</td>
+									<!-- 店舗編集 -->
+									<span id="isEditFlg-3" te:omittag="true">
+										<td class="pr15 nowrap">
+											<div id="tenpoGroupIcon" class="dummy"/><p class="icoShopGroup2"><span id="tenpoGroupNameDisp"/></p>
+											<span id="tenpoGroupNoMessage" class="valimes"/>
+										</td>
+										<span id="istenpoGroup" te:omittag="true">
+											<td width="70" class="pb5">
+												<a id="tenpoSelect" class="btn btn_4c" onclick="dummy"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />変更</a>
+											</td>
+										</span>
+										<span id="isNottenpoGroup" te:omittag="true">
+											<td width="68">
+												<a id="tenpoSelect" class="btn btn_4c_disabled"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />変更</a>
+											</td>
+										</span>
+									</span>
+									<span id="isNotEditFlg-3" te:omittag="true">
+										<td class="nowrap">
+											<p class="icoShopGroup2"><span id="tenpoGroupNameDisp-1" te:omittag="true" class="inputText" style="width:200px;"/></p>
+										</td>
+										<td></td>
+									</span>
+<!--
+									<td width="60">
+									 	<span id="isEditFlg-4" te:omittag="true">
+											<a class="btn btn_4c" id="updateLink" onclick="dummy">保存</a>
+											<input type="submit" id="doUpdate" onclick="dummy" style="display:none"/>
+										</span>
+									</td>
+-->
+									<td width="60">
+										<span id="isEditFlg-5" te:omittag="true">
+											<a class="btn btn_4c mr10" id="deleteLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+											<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none"/>
+										</span>
+									</td>
+								</tr>
+							</span>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+		</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+	</div>
+
+	</span>
+</span>
+
+<input type="hidden" id="goodsGroupWorkItemsSave" />
+<input type="hidden" id="parentTenpoGroupListSave" />
+<input type="hidden" id="childTenpoGroupListSave" />
+<input type="hidden" id="kengenTenpoGroupKbn-30" />
+
+<input type="hidden" id="schTenpoGroup"/>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

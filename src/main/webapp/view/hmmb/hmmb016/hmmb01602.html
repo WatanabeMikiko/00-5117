@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ジョイントメール - メール一覧</title>
+</head>
+<body bgcolor="#ffffff" link="#0048ff" vlink="#7e00ff" alink="#ffffff" style=" font-family: monospace; width:240px; border:2px solid black;">
+<form id="hmmb01602Form">
+
+<table height="16" bgcolor="#97bcde" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+<span id="mpaName" te:omittag="true"/>-<span id="mpfName" te:omittag="true"/>
+</td></tr></table>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+
+<span id="ismailListDispFlg" te:omittag="true">
+	<table height="16" bgcolor="#dfe0d8" width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr><td>
+			<select id="mpsNo"/>
+			<input type="submit" value="表示" id="doSearch"/>
+		</td></tr>
+	</table>
+</span>
+<hr color="#ffffff" />
+
+
+<!-- 未送信メール以外の表示データ-->
+	<div id="mailProItems">
+		<span id="name" te:escape="false" te:omittag="true"/><br/>
+		<span id="isEmgImg" te:omittag="true">
+			<span id="icoExclamation" te:escape="false" te:omittag="true"/>
+		</span>
+		<span id="isappendFlg" te:omittag="true">
+			<span id="icoClip" te:escape="false" te:omittag="true"/>
+		</span>
+		<span id="isCommentImg" te:omittag="true">
+			<span id="icoMemo" te:escape="false" te:omittag="true"/>
+		</span>
+		<a href="dummy" id="goHmmb01603"><span id="subject" te:omittag="true" te:escape="false"/></a><br/>
+
+		<font size="2"><font id="mpsNameFont" color="dummy"><span id="mpsName" te:omittag="true"/></font><span id="isDispMpaStat">:</span><span id="haUserName" te:omittag="true"/> <span id="mobileDateTimeStr" te:omittag="true"/></font><br/>
+		<hr color="#c6c7be" />
+		<input type="hidden" id="mailProIndex"/>
+		<input type="hidden" id="mdNo"/>
+	</div>
+
+<!-- 未送信メール表示データ -->
+<span id="isnotmailListDispFlg" te:omittag="true">
+	<div id="saveSendMailItems">
+
+		<!--<input type="checkbox" id="chkFlgInput"/>-->
+		宛先：<span id="smtName" te:omittag="true" te:escape="false"/><br/>
+		<a href="dummy" id="goHmmb01604"><span id="ssmSubject" te:omittag="true" te:escape="false"/></a><br/>
+		<font size="1"><span id="regMobileDateStr" te:omittag="true"/></font><br/>
+		<input type="hidden" id="mailProIndex"/>
+		<input type="hidden" id="ssmNo"/><br/><br/>
+	</div>
+</span>
+<!--
+<span id="isdustFlg" te:omittag="true">
+	<input type="submit" id="doInsDustBox" value="dummy"/>
+</span>
+-->
+<br/>
+
+
+
+<font size="2">
+	<span id="isdspPrevFlg" te:omittag="true"><a href="dummy" id="prevHmma01602" accesskey="*">前[*]</a></span>
+
+	<span id="pageItems">
+		<span id="isNotnowPageFlg" te:omittag="true">
+			<span>
+				<a id="pageNumLinks" href="dummy" style="cursor:pointer;">
+					<span id="page" te:omittag="true"/>
+				</a>
+			</span>
+		</span>
+		<span id="isnowPageFlg" te:omittag="true">
+			<span class="stay">
+				<span id="page" te:omittag="true"/>
+			</span>
+		</span>
+	</span>
+
+	<span id="isdspNextFlg" te:omittag="true"><a href="dummy" id="nextHmma01602" accesskey="#">次[#]</a></span>
+</font>
+
+<br /><br />
+
+<span id="isdspReceiveFlg">
+	<table height="16" bgcolor="#dfe0d8" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+	<span id="ico05" te:escape="false" te:omittag="true"/><a href="dummy" id="receiveMail">受信する</a><br />
+	</td></tr></table>
+</span>
+
+
+		<br />
+		
+		<span id="ico09" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01601" accesskey="9">ﾌｫﾙﾀﾞ一覧へ</a><br />
+		<span id="ico00" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01600" accesskey="0">ｱｶｳﾝﾄ一覧へ</a><br />
+
+
+<!-- save data 01601 -->
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="dispCntFrom"/>
+<input type="hidden" id="mpfName"/>
+<input type="hidden" id="mailProItemsSave"/>
+<input type="hidden" id="pageNumHmmb01602"/>
+<input type="hidden" id="pageLimHmmb01602"/>
+
+
+</form>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ジョイントメールの設定・編集</title>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma020/hmma02000.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma020/hmma020.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/jm_lefticon.css" type="text/css" />
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:-9px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02000Form" onSubmit="return doubleSubmitChk()">
+
+
+<div id="mainContainer">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100')">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200')">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300')">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221')">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<div class="subNavigation">
+		<ul>
+			<li><a class="stay" id="doHmma02000Link" onclick="linkSubmit('doHmma02000')">ジョイントメールの設定・編集</a>
+					<input type="submit" id="doHmma02000" style="display:none;"/>
+			</li>
+<!-- 			<li><a id="goHmma00208" href="../hmma002/hmma00208.html">カンタン宛名ユーザ定義用紙</a></li> -->
+			<li><a id="goHmma00111" href="../hmma001/hmma00111.html">パスワード有効期限</a></li>
+			<li><a id="goHmma00202" href="../hmma002/hmma00202.html">アプリケーションの追加</a></li>
+			<li><a id="goHmma00218" href="../hmma002/hmma00218.html">オプションの変更</a></li>
+			<li><a id="goHmma00204" href="../hmma002/hmma00204.html">アプリケーションの解約</a></li>
+		</ul>
+	</div>
+
+
+	<h2>ジョイントメールの設定・編集</h2>
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	<h3 class="mb10">ジョイントメールの追加・削除</h3>
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<div style="width:100%;">
+			<table class="normalTable">
+			<tr>
+				<th>
+					メールアプリケーションの追加
+				</th>
+				<td>
+					<a class="dummy" id="doAddMailAppLink" onclick="linkSubmit('doAddMailApp')"><img src="../../../img/hmma/icon/plus2.gif" />追加する</a>
+					<p style="margin-top:10px;"><span class="number"><span id="balanceAppCnt-1"/></span>個まで追加可能です。</p>
+					<input type="submit" id="doAddMailApp" style="display:none;" disabled="dummy"/>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					メールアプリケーションの削除
+				</th>
+				<td>
+					<table>
+					<tr>
+						<td>
+							<select id="mpaDelTar" class="fleft mr3">
+								<option value="0"></option>
+							</select>
+						</td>
+						<td>
+							<a id="doDeleteLink" class="dummy" onclick="linkSubmit('doDelete')"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+							<input type="submit" id="doDelete" style="display:none;" onclick="return deleteConfirm();" disabled="dummy"/>
+						</td>
+						<td>
+							<p style="margin-top:10px;">現在のメールBOX使用量：<span id="mailBoxUsedSize"/></p>
+						</td>
+					</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					署名の追加・編集・削除
+				</th>
+				<td>
+					<a id="doHmma02004Link" class="btn btn_4c fleft mr10" onclick="linkSubmit('doHmma02004')">署名一覧</a>
+					<input type="submit" id="doHmma02004" style="display:none;"/>
+				</td>
+			</tr>
+			</table>
+		</div>
+	</div>
+
+	<h3 style="margin-bottom:0px;">ジョイントメールの編集</h3>
+	<div class="subNavigation">
+		<ul>
+			<input type="hidden" id="mpaEditTarItemsSave" />
+			<div id="mpaEditTarItems">
+				<li>
+					<input type="hidden" id="mpaEditTarIndex-x"/>
+					<input type="submit" id="doEdit" style="display:none;"/>
+					<a id="doEditLink" class="dummy" onclick="dummy"><span id="mpaName"/></a>
+				</li>
+			</div>
+		</ul>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pb15">
+		<div style="width:100%;">
+			<table class="normalTable mb10">
+				<tr>
+					<th>
+						メールアドレス<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="mpaMailAddInput" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><br/>
+						<span id="mpaMailAddInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						メールアカウント<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="mpaAccountInput" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><br/>
+						<span id="mpaAccountInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						パスワード<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="password" class="inputText" id="mpaPasswordInput" te:redisplay="true" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><br/>
+						<span id="mpaPasswordInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						SMTPサーバ<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="smtpServerInput" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><br/>
+						<span id="smtpServerInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						POP3サーバ<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="pop3ServerInput" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><br/>
+						<span id="pop3ServerInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						SMTPポート<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="smtpPortInput" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>&nbsp;&nbsp;<input type="checkbox" id="smtpsFlgInput" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>&nbsp;<label for="smtpsFlgInput">SMTPS</label><!--&nbsp;&nbsp;標準：25--><br/>
+						<span id="smtpPortInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						POP3ポート<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="pop3PortInput" style="width:240px;ime-mode: inactive;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>&nbsp;&nbsp;<input type="checkbox" id="pop3sFlgInput" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>&nbsp;<label for="pop3sFlgInput">POP3S</label><!--&nbsp;&nbsp;標準：110--><br/>
+						<span id="pop3PortInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						名称<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="mpaNameInput" style="width:240px;ime-mode: active;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><br/>
+						<span id="mpaNameInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						SMTP認証の有無
+					</th>
+					<td>
+						<input type="checkbox" id="smtpAuthInput" onclick="smtpAuthClick();" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>
+						<span id="smtpAuthInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						SMTP認証アカウント
+					</th>
+					<td>
+						<input type="text" class="inputText" id="smtpAccountInput" style="width:240px;ime-mode: active;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>
+						<font size="2">省略時は受信用のアカウントが使用されます</font><br/>
+						<span id="smtpAccountInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						SMTP認証パスワード
+					</th>
+					<td>
+						<input type="password" class="inputText" id="smtpPasswordInput" te:redisplay="true" style="width:240px;ime-mode: active;" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>
+						<font size="2">省略時は受信用のパスワードが使用されます</font><br/>
+						<span id="smtpPasswordInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						受信したメールをメールサーバ内に保存する
+					</th>
+					<td>
+						<input type="checkbox" id="saveRecMailInput" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>
+						<span id="saveRecMailInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						ごみ箱から削除したメールをメールサーバから削除する[推奨]
+					</th>
+					<td>
+						<input type="checkbox" id="mpaCompleteDeleteFlgInput" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>
+						<span id="mpaCompleteDeleteFlgInputMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						メールアプリ参照権限設定
+					</th>
+					<td>
+						<table>
+							<input type="checkbox" id="allUserCheck" onclick="allcheckIdHmma02000(this,'userSelected','hmma02000Form','haUserRowItems','haUserColItems')" onkeypress="enterCancel(event||window.event);" disabled="dummy"/><label for="allUserCheck">すべてチェック</label><br/>
+							<tbody id="haUserRowItems">
+								<tr id="haUserColItems">
+									<td>
+										<input type="checkbox" id="userSelected" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>
+										<input type="hidden" id="chkDumHide"/>
+										<span id="haUserName" te:omittag="true"/>&nbsp;&nbsp;&nbsp;
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						署名設定
+					</th>
+					<td>
+						<select id="smsNo" disabled="dummy">
+							<option value="0"></option>
+						</select>&nbsp;
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+		<a class="dummy" id="doSettingLink" onclick="linkSubmit('doSetting')" ><span class="bold">設定する</span></a>
+		<input type="submit" id="doSetting" onclick="return settingConfirm();" style="display:none;" disabled="dummy"/>
+	</div>
+</div><!-- mainContainer -->
+
+<!-- 09/09/11 ootsubo  save data -->
+<input type="hidden" id="mpaEditTarItemsSave"/>
+<input type="hidden" id="balanceAppCnt-2"/>
+<input type="hidden" id="selectedMpaIdx"/>
+<input type="hidden" id="haUserRowItemsSave"/>
+<input type="hidden" id="mpsRowItemsSave"/>
+<input type="hidden" id="mpfRowItemsSave"/>
+<input type="hidden" id="mpdRowItemsSave"/>
+<input type="hidden" id="haUserRowItemsSave"/>
+<input type="hidden" id="inputDisabledFlg"/>
+
+<script type="text/javascript">
+<!--
+	smtpAuthClick();
+ -->
+</script>
+
+</form>
+</body>
+
+</html>

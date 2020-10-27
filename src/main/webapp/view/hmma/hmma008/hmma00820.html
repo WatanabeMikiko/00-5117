@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00820title">カンタン宛名ユーザ定義用紙</title>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma008/hmma008.css"/>
+</head>
+<body>
+<form id="hmma00820Form">
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<!-- 宛名面印刷権限有り -->
+				<span id="isgoHmma00800999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true">宛名面印刷（表面用）</a>
+					</td>
+				</span>
+				<!-- 差出人面印刷権限有り -->
+				<span id="isgoHmma00803999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true">差出人面印刷（裏面用）</a>
+					</td>
+				</span>
+				<!-- 差出人登録権限有り -->
+				<span id="isgoHmma00900999AuthFlg-1">
+					<td class="off">
+						<a id="doHmma00900-999" href="../hmma009/hmma00900.html">差出人の登録</a>
+					</td>
+				</span>
+				<!-- ユーザ定義用紙権限有り -->
+				<span id="isgoHmma00820999AuthFlg-1">
+					<td class="stay">
+						<a id="doHmma00820-999" href="../hmma008/hmma00820.html">ユーザ定義用紙</a>
+					</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<table width="100%">
+		<tr>
+			<td class="tableBack pt6 pl15 pb5">
+				<a class="btn btn_14c fleft mr2 bold" onClick="linkSubmit('doHmma00821');"><img src="../../../img/hmma/icon/plus2.gif" alt="" />ユーザ定義用紙新規作成</a>
+				<input type="submit" id="doHmma00821" style="display:none;" />
+			</td>
+		</tr>
+
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>ユーザ定義用紙一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+							<table style="margin-right:20px;">
+								<tr>
+									<td valign="top">
+										<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma00820Form','userPaperItems')"/>
+									</td>
+									<td valign="top">
+										<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+									</td>
+								</tr>
+							</table>
+						</td>
+						<td class="hackDelete vTop" style="width:63px;">
+							<img src="../../../img/hmma/form/recycle.png" id="doDeleteLink" class="inputDelete" value="削除" onClick="linkSubmit('doDelete');" />
+							<input type="submit" id="doDelete" value="delbtnLabel" class="btn" onclick="return deleteConfirm();" style="display:none;" />
+						</td>
+						<td class="nengatemplate"><a onClick="linkSubmit('doInsertTtemplateData');"><img src="../../../img/hmma/icon/nenga.png" alt="年賀はがきテンプレートを追加" />年賀はがきテンプレートを追加</a><input type="submit" id="doInsertTtemplateData" style="display:none;"/></td>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+	    					<span id="isdspPrevFlg-11">
+	                	<a id="goHmma00820-13" class="ml30"
+	                	   href="javascript:void(0);"
+				            	   onclick="movePage008('00820','doMoveSelfPage',0,true,false,false,0);return false;"
+	                	   style="text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+	                	<a id="goHmma00820-15"
+	                	   href="javascript:void(0);"
+				            	   onclick="movePage008('00820','doMoveSelfPage',0,false,true,false,0);return false;"
+	                	   style="cursor:pointer;text-decoration: none;">
+	                		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+	                	</a>&nbsp;
+	    					</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom" te:omittag="true"/>－<span id="dispCntTo" te:omittag="true"/>）</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+				<input type="hidden" id="dummyChkItemsSave" /><!-- チェックボックスダミー -->
+				<input type="hidden" id="delflgItemsSave" /><!-- 削除フラグ取得用 -->
+				<div class="tableBackBottom">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td width="5%" class="maillist_check">
+							</td>
+							<td id="doPaperNameSortLink" onclick="linkSubmit('doPaperNameSort');" title="用紙名で並べ替え" class="sort" width="40%">
+								<div class="maillist_title_cell " title="用紙名">
+									<a>用紙名</a>
+									<input type="submit" id="doPaperNameSort" style="display:none;"/>
+									<div id="doPaperNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+									<div id="doPaperNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+								</div>
+							</td>
+							<td>
+								用紙種別
+							</td>
+							<td>
+								用紙サイズ（mm）/面付
+							</td>
+						</tr>
+					</table>
+					<table width="100%" class="maillist">
+						<!-- 繰り返し -->
+						<tbody id="userPaperItems">
+							<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+							<tr id="putrow" class="dummy" >
+								<td width="5%" class="maillist_check">
+									<input type="checkbox" id="delflg" />
+								</td>
+								<td width="40%">
+									<a id="puNameLink" onclick="dummy">
+										<span id="puName" te:omittag="true"></span>
+									</a>
+									<input type="submit" id="doEdit" style="display:none;"/>
+								</td>
+								<td>
+									<span id="sheetSpeciationName" te:omittag="true"/>
+								</td>
+								<td>
+									<span id="isputFormFlg"><span id="putFormY" te:omittag="true"/>×<span id="putFormX" te:omittag="true"/></span>
+									<span id="labelCnt" te:omittag="true"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="tableBack pt15 pb15">
+					<table width="100%">
+						<tr>
+							<td width="220">
+							</td>
+							<td class="pagerBottom" align="center">
+								<span id="isdspPrevFlg-21" class="prev">
+		   	        	<a id="goHmma00820-23"
+			  	      	   href="javascript:void(0);"
+			    	    	   onclick="movePage008('00820','doMoveSelfPage',0,true,false,false,0);return false;"
+			      	  	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span>
+		    	        <span id="pageItems-21">
+			     	      	<span id="isNotnowPageFlg">
+				    	    		<a id="pageNumLinksBottom" onclick="dummy">
+				      	  			<span id="page" te:omittag="true"/>
+				        			</a>
+			           		</span>
+			            	<span id="isnowPageFlg" class="stay">
+			  	          		<span id="page" te:omittag="true"/>
+					        	</span>
+		      	      </span>
+									<span id="isdspNextFlg-21" class="next">
+			          	  	<a id="goHmma00820-25"
+			            		   href="javascript:void(0);"
+			            		   onclick="movePage008('00820','doMoveSelfPage',0,false,true,false,0);return false;"
+			            	  	 style="cursor:pointer;text-decoration: none;">
+			  	          		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+				            	</a>&nbsp;
+									</span>
+									&nbsp;
+							</td>
+							<td class="pagerBottom2" width="220" align="right">
+								表示件数:<div id="pageLimit00820Items"><input type="hidden" id="pageLimit00820Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+	<input type="hidden" id="pageNum00820"/>
+	<input type="hidden" id="sortType00820"/>
+	<input type="hidden" id="pageLimit00820ItemsSave" />
+	<input type="hidden" id="page00820"/>
+	<input type="hidden" id="clkPrevFlg00820"/>
+	<input type="hidden" id="clkNextFlg00820"/>
+	<input type="hidden" id="clkLastFlg00820"/>
+	<input type="hidden" id="lastPageNum00820"/>
+	<input type="hidden" id="searchType"/>
+	<input type="hidden" id="pageLimit00820"/>
+
+
+</form>
+</body></html>

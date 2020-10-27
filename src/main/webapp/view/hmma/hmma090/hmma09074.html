@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 送料設定</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+
+</head>
+<body>
+<form id="hmma09074Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="creditSettleFeeItemsSave"/>
+<!-- ヘルプメニュー -->
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+		<div class="tableBackBottom pl15 pr15 pt5 pb5 clearfix">
+			<a onclick="linkSubmit('doHmma09075');" class="btn btn_6c"><img src="../../../img/hmma/icon/plus2.png" />新規追加</a>
+			<input type="submit" id="doHmma09075" class="btn" style="display:none;"/>
+		</div>
+
+		<table width="100%">
+		<tr>
+			<td class="tableBack" colspan="2">
+			<div>
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap">
+							<p>配送会社</p>
+						</td>
+						<td class="nowrap">
+							<p>送料</p>
+						</td>
+						<td class="end nowrap">
+							&nbsp;
+						</td>
+					</tr>
+
+					<tbody>
+
+						<div id="creditSettlePostageItems">
+
+							<tr id="postagerow" class="dummy">
+							<input type="hidden" id="creditSettlePostageIndex"/><!-- ボタン押したときにIndexが設定される -->
+								<td class="nowrap">
+									<p><span id="cspDeliveryCompanyName" te:omittag="true"/></p>
+								</td>
+								<td class="nowrap">
+									<span id="isFree" te:omittag="true">
+										<p><img src="../../../img/hmma/icon/accept.png" class="mb1 mr2" />無料</p>
+									</span>
+									<span id="isUniformly" te:omittag="true">
+										<p><img src="../../../img/hmma/icon/mokuhyo.png" class="mb1" />全国一律　<span class="arial"><span id="cspUniformlyPostage" te:omittag="true"/></span><span class="mTani">円</span></p>
+									</span>
+									<span id="isByAddress" te:omittag="true">
+										<p><img src="../../../img/hmma/icon/shop.png" class="mb1 mr2" />都道府県別</p>
+									</span>
+									<span id="isByGoodsPrice" te:omittag="true">
+										<p><img src="../../../img/hmma/icon/item2.png" class="mb1" />商品合計金額別</p>
+									</span>
+									<span id="isContact" te:omittag="true">
+										<p><img src="../../../img/hmma/icon/tel.png" class="mb2 mr2" />別途連絡</p>
+									</span>
+								</td>
+
+								<td style="width:165px;">
+									<a id="doHmma09077Link" class="btn btn_3c fleft mr2" onclick="dummy"><img src="../../../img/hmma/icon/edit.gif" />編集</a>
+									<input type="submit" class="btn" id="doHmma09077" value="設定する" style="display:none;"/>
+									<a id="doDeleteLink" class="btn btn_3c fleft mr10" onclick="dummy"><img src="../../../img/hmma/icon/delete.gif" />削除</a>
+									<input type="submit" class="btn" id="doDelete" value="設定する" style="display:none;" onclick="return deleteConfirm();"/>
+								</td>
+							</tr>
+						</div>
+					</tbody>
+				</table>
+			</div>
+			</td>
+		</tr>
+	</table>
+
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>目標管理</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma027/hmma02700.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+
+<body>
+<form id="hmma02700Form-1" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="tenpoGroupItemsSave" />
+
+<!-- save (店舗) -->
+<input type="hidden" id="schTenpoGroup"/>
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+<div class="tableBackBottom pt5 pl15 pr15">
+	<table width="100%">
+		<tr>
+			<span id="istenpoGroup" te:omittag="true">
+				<td width="126" class="pb5">
+					<a class="btn btn_13c mr10" onclick="openTenpoGroupSelectDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+				</td>
+			</span>
+			<td class="pr15">
+				<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+			</td>
+		</tr>
+	</table>
+</div>
+
+	<h3>選択してください</h3>
+	<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+		<span id="maxDispTrue" style=""><!-- ajaxで表示変更しているので削除しない -->
+			<p class="mb5">
+				<span id="dispMessageTrue" style="">
+					現在は、<span class="bold" te:omittag="true">月別目標管理</span> で <span class="bold" te:omittag="true"><span id="maxMonth"/></span> まで入力されています。
+				</span>
+				<span id="dispMessageFalse" style="">
+					現在は、<span class="bold" te:omittag="true">月別目標管理</span> では <span class="bold" te:omittag="true">入力されていません。</span>
+				</span>
+			</p>
+			<a class="btn btn_large1 fleft mr15" onclick="linkSubmit('doHmma02706Input');">入力</a>
+			<a class="btn btn_large1 fleft" onclick="linkSubmit('doHmma02706Edit');">編集/確認</a>
+			<input type="submit" id="doHmma02706Input" style="display:none;" />
+			<input type="submit" id="doHmma02706Edit" style="display:none;" />
+
+		</span>
+		<span id="maxDispFalse" style="display:none;">
+			<p class="mb5">
+				<!--  現在は、<span class="bold" te:omittag="true">月別目標管理</span> では <span class="bold" te:omittag="true">入力されていません。</span> -->
+				 <span class="bold" te:omittag="true">マスタメンテから年度設定を入力してください。</span>
+			</p>
+		</span>
+		<!--
+		<a class="btn btn_large1 fleft mr15" onclick="linkSubmit('doHmma02706Input');">入力</a>
+		<a class="btn btn_large1 fleft" onclick="linkSubmit('doHmma02706Edit');">編集/確認</a>
+		<input type="submit" id="doHmma02706Input" style="display:none;" />
+		<input type="submit" id="doHmma02706Edit" style="display:none;" />
+		-->
+	</div>
+</span>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+
+</html>

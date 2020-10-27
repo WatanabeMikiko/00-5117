@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>グループ企業追加ウインドウ（インライン）</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmmn/hmmn.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+</head>
+<body>
+<form id="hmmn00150IfForm">
+<!-- タイトル／ヘルプ -->
+<table class="c_subkinou">
+	<tr>
+		<td><font size="+1"><b>グループ企業追加ウインドウ</b></font></td>
+		<td align="right"><a id="goHmmn00150Help" href="./hmmn00150help.txt" target="_blank"><span id="helpLabel" te:omittag="true"/></a></td>
+	</tr>
+</table>
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td height="30" valign="top">
+		<span id="messages" class="stames" te:omittag="true"></span>
+	</td>
+</tr>
+</table>
+<hr/>
+<!-- 企業検索 -->
+社名：<input type="text" class="ipt" id="schCoSyaMei" title="社名" size="20" onkeypress="enterCancel(event||window.event,'doSerch');"/>&nbsp;&nbsp;
+都道府県：<select id="schCoAddCd" onkeypress="enterCancel(event||window.event,'doSerch');"><option value="0"></option></select>&nbsp;&nbsp;
+営業担当：<select id="schCoTaEigyoCd" onkeypress="enterCancel(event||window.event,'doSerch');"><option value="0"></option></select>
+<input type="submit" id="doSerch" value="serchbtnLabel" class="btn"/>
+<input type="submit" id="doClear" value="検索結果クリア" class="btn"/>
+<!-- 企業一覧 -->
+<table width="100%">
+	<thead class="theader">
+		<th width="5%">追加</th>
+		<th width="15%">登録日</th>
+		<th width="20%">社名</th>
+		<th width="38%">住所</th>
+		<th width="12%">電話番号</th>
+		<th width="10%">担当</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="companyItems">
+	<tr id="companyrow" class="dummy">
+		<td width="5%" align="center">
+			<input type="submit" id="doAdd" value="追加" class="btn" te:renderJs="true"/>
+		</td>
+		<td width="15%" align="center">
+			<span id="regDate" te:omittag="true"/>
+		</td>
+		<td width="20%" align="center">
+			<a href="#" id="coSyaMeiLink" onclick="dummy"><span id="coSyaMeiTp1" title="dummy"><span id="coCutSyaMeiDsp" te:omittag="true"/></span></a>
+		</td>
+  	<td width="38%">
+			<span id="coAddTp1" title="dummy"><span id="coCutAddDsp" te:omittag="true"/></span>
+  	</td>
+		<td width="12%">
+			<span id="coTel" te:omittag="true"/>
+		</td>
+  	<td width="10%">
+			<span id="coTaNameTp" title="dummy"><span id="coCutTaNameDsp" te:omittag="true"/></span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+<hr/>
+
+<!-- グループ企業リスト -->
+<font size="+1"><b>グループ企業リスト</b></font>
+<input type="submit" id="doEditClear" value="編集前に戻す" class="btn"/>
+<!-- グループ企業一覧 -->
+<table width="100%">
+	<thead class="theader">
+		<th width="5%">追加</th>
+		<th width="15%">登録日</th>
+		<th width="20%">社名</th>
+		<th width="38%">住所</th>
+		<th width="12%">電話番号</th>
+		<th width="10%">担当</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="companyGroupItems">
+	<tr id="companyGrouprow" class="dummy">
+		<td width="5%" align="center">
+			<input type="submit" id="doException" value="除外" class="btn" te:renderJs="true"/>
+		</td>
+		<td width="15%" align="center">
+			<span id="regDate" te:omittag="true"/>
+		</td>
+		<td width="20%" align="center">
+			<a href="#" id="gkCoSyaMeiLink" onclick="dummy"><span id="coSyaMeiTp2" title="dummy"><span id="coCutSyaMeiDsp" te:omittag="true"/></span></a>
+		</td>
+  	<td width="38%">
+			<span id="coAddTp2" title="dummy"><span id="coCutAddDsp" te:omittag="true"/></span>
+  	</td>
+		<td width="12%">
+			<span id="coTel" te:omittag="true"/>
+		</td>
+  	<td width="10%">
+			<span id="coTaNameTp2" title="dummy"><span id="coCutTaNameDsp" te:omittag="true"/></span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+</form>
+</body>
+</html>

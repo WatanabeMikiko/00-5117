@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 営業設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/timepicker.customize.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js?var=20170227"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09021.js?var=20181029"></script>
+</head>
+<body>
+<form id="hmma09021Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="subNavigation subNavigationNoBorder tableBackBottom">
+	<ul>
+		<li>
+			<a onclick="linkSubmit('doHmma09030');"><p>座席数</p></a>
+			<input type="submit" id="doHmma09030" style="display:none;"/>
+		</li>
+		<li>
+			<a class="stay" onclick="linkSubmit('doHmma09021');"><p>営業時間</p></a>
+			<input type="submit" id="doHmma09021" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09022');"><p>営業時間[日付指定]</p></a>
+			<input type="submit" id="doHmma09022" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09023');"><p>予約単位時間</p></a>
+			<input type="submit" id="doHmma09023" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09025');"><p>休日</p></a>
+			<input type="submit" id="doHmma09025" style="display:none;"/>
+		</li>
+		<span id="isCustomizeExpand-999" te:omittag="true">
+		<li>
+			<a onclick="linkSubmit('doHmma09038');"><p>当月内予備日数</p></a>
+			<input type="submit" id="doHmma09038" style="display:none;"/>
+		</li>
+		</span>
+	</ul>
+</div>
+
+<h3>
+	<img src="../../../img/hmma/icon/clock.png" style="margin-top:5px;" /><span id="officeName-3"/>の営業時間設定
+</h3>
+
+<div class="tableBackBottom pl15 pr15 pb10 pt10">
+<p>営業時間・営業日切替時刻は休日に営業することも考慮し全曜日に入力してください。</p>
+</div>
+<div class="tableBack">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap">定休日</td>
+		</tr>
+	</table>
+	<table width="100%" class="maillist">
+		<thead>
+			<tr class="maillist_title">
+
+				<td class="nowrap" width="10">
+					<p>曜日</p>
+				</td>
+
+				<td class="nowrap">
+					<p>定休日</p>
+				</td>
+			</tr>
+		</thead>
+
+		<tbody>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>月曜日</p></th>
+				<td class="nowrap">
+					<span id="mondayTeikyuRadio">
+						<input type="radio" id="mondayTeikyuRadio0" name="mondayTeikyuRadio" value="0" onclick="mondayTeikyuRadioClick()"/><label for="mondayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="mondayTeikyuRadio1" name="mondayTeikyuRadio" value="1" onclick="mondayTeikyuRadioClick()"/><label for="mondayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="mondayTeikyuRadio2" name="mondayTeikyuRadio" value="2" onclick="mondayTeikyuRadioClick()"/><label for="mondayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="mondayTeikyu1"/><label for="mondayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="mondayTeikyu2"/><label for="mondayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="mondayTeikyu3"/><label for="mondayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="mondayTeikyu4"/><label for="mondayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="mondayTeikyu5"/><label for="mondayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap"><p>火曜日</p></th>
+				<td class="nowrap">
+					<span id="tuesdayTeikyuRadio">
+						<input type="radio" id="tuesdayTeikyuRadio0" name="tuesdayTeikyuRadio" value="0" onclick="tuesdayTeikyuRadioClick()"/><label for="tuesdayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="tuesdayTeikyuRadio1" name="tuesdayTeikyuRadio" value="1" onclick="tuesdayTeikyuRadioClick()"/><label for="tuesdayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="tuesdayTeikyuRadio2" name="tuesdayTeikyuRadio" value="2" onclick="tuesdayTeikyuRadioClick()"/><label for="tuesdayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="tuesdayTeikyu1"/><label for="tuesdayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="tuesdayTeikyu2"/><label for="tuesdayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="tuesdayTeikyu3"/><label for="tuesdayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="tuesdayTeikyu4"/><label for="tuesdayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="tuesdayTeikyu5"/><label for="tuesdayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>水曜日</p></th>
+				<td class="nowrap">
+					<span id="wednesdayTeikyuRadio">
+						<input type="radio" id="wednesdayTeikyuRadio0" name="wednesdayTeikyuRadio" value="0" onclick="wednesdayTeikyuRadioClick()"/><label for="wednesdayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="wednesdayTeikyuRadio1" name="wednesdayTeikyuRadio" value="1" onclick="wednesdayTeikyuRadioClick()"/><label for="wednesdayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="wednesdayTeikyuRadio2" name="wednesdayTeikyuRadio" value="2" onclick="wednesdayTeikyuRadioClick()"/><label for="wednesdayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="wednesdayTeikyu1"/><label for="wednesdayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="wednesdayTeikyu2"/><label for="wednesdayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="wednesdayTeikyu3"/><label for="wednesdayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="wednesdayTeikyu4"/><label for="wednesdayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="wednesdayTeikyu5"/><label for="wednesdayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap"><p>木曜日</p></th>
+				<td class="nowrap">
+					<span id="thursdayTeikyuRadio">
+						<input type="radio" id="thursdayTeikyuRadio0" name="thursdayTeikyuRadio" value="0" onclick="thursdayTeikyuRadioClick()"/><label for="thursdayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="thursdayTeikyuRadio1" name="thursdayTeikyuRadio" value="1" onclick="thursdayTeikyuRadioClick()"/><label for="thursdayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="thursdayTeikyuRadio2" name="thursdayTeikyuRadio" value="2" onclick="thursdayTeikyuRadioClick()"/><label for="thursdayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="thursdayTeikyu1"/><label for="thursdayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="thursdayTeikyu2"/><label for="thursdayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="thursdayTeikyu3"/><label for="thursdayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="thursdayTeikyu4"/><label for="thursdayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="thursdayTeikyu5"/><label for="thursdayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>金曜日</p></th>
+				<td class="nowrap">
+					<span id="fridayTeikyuRadio">
+						<input type="radio" id="fridayTeikyuRadio0" name="fridayTeikyuRadio" value="0" onclick="fridayTeikyuRadioClick()"/><label for="fridayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="fridayTeikyuRadio1" name="fridayTeikyuRadio" value="1" onclick="fridayTeikyuRadioClick()"/><label for="fridayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="fridayTeikyuRadio2" name="fridayTeikyuRadio" value="2" onclick="fridayTeikyuRadioClick()"/><label for="fridayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="fridayTeikyu1"/><label for="fridayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="fridayTeikyu2"/><label for="fridayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="fridayTeikyu3"/><label for="fridayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="fridayTeikyu4"/><label for="fridayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="fridayTeikyu5"/><label for="fridayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap"><p>土曜日</p></th>
+				<td class="nowrap">
+					<span id="saturdayTeikyuRadio">
+						<input type="radio" id="saturdayTeikyuRadio0" name="saturdayTeikyuRadio" value="0" onclick="saturdayTeikyuRadioClick()"/><label for="saturdayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="saturdayTeikyuRadio1" name="saturdayTeikyuRadio" value="1" onclick="saturdayTeikyuRadioClick()"/><label for="saturdayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="saturdayTeikyuRadio2" name="saturdayTeikyuRadio" value="2" onclick="saturdayTeikyuRadioClick()"/><label for="saturdayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="saturdayTeikyu1"/><label for="saturdayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="saturdayTeikyu2"/><label for="saturdayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="saturdayTeikyu3"/><label for="saturdayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="saturdayTeikyu4"/><label for="saturdayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="saturdayTeikyu5"/><label for="saturdayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>日曜日</p></th>
+				<td class="nowrap">
+					<span id="sundayTeikyuRadio">
+						<input type="radio" id="sundayTeikyuRadio0" name="sundayTeikyuRadio" value="0" onclick="sundayTeikyuRadioClick()"/><label for="sundayTeikyuRadio0">&nbsp;設定なし&nbsp;</label>&nbsp;
+						<input type="radio" id="sundayTeikyuRadio1" name="sundayTeikyuRadio" value="1" onclick="sundayTeikyuRadioClick()"/><label for="sundayTeikyuRadio1">&nbsp;毎週&nbsp;</label>&nbsp;
+						<input type="radio" id="sundayTeikyuRadio2" name="sundayTeikyuRadio" value="2" onclick="sundayTeikyuRadioClick()"/><label for="sundayTeikyuRadio2">&nbsp;特定曜日&nbsp;</label>&nbsp;
+					</span>
+					<input type="checkbox" id="sundayTeikyu1"/><label for="sundayTeikyu1">&nbsp;第1&nbsp;</label>&nbsp;
+					<input type="checkbox" id="sundayTeikyu2"/><label for="sundayTeikyu2">&nbsp;第2&nbsp;</label>&nbsp;
+					<input type="checkbox" id="sundayTeikyu3"/><label for="sundayTeikyu3">&nbsp;第3&nbsp;</label>&nbsp;
+					<input type="checkbox" id="sundayTeikyu4"/><label for="sundayTeikyu4">&nbsp;第4&nbsp;</label>&nbsp;
+					<input type="checkbox" id="sundayTeikyu5"/><label for="sundayTeikyu5">&nbsp;第5&nbsp;</label>&nbsp;
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div class="tableBack">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap">通常営業時間</td>
+		</tr>
+	</table>
+	<table width="100%" class="maillist">
+		<thead>
+			<tr class="maillist_title">
+
+				<td class="nowrap" width="10">
+					<p>曜日</p>
+				</td>
+
+				<td class="nowrap" width="130">
+					<p>営業時間<span class="hissu">(※)</span></p>
+				</td>
+
+				<span id="isCustomizeExpand-9" te:omittag="true">
+				<td class="nowrap" width="130">
+					<p>午前午後切替時刻<span class="hissu">(※)</span></p>
+				</td>
+				</span>
+
+				<td class="nowrap" width="130">
+					<p>予約可能時間</p>
+				</td>
+
+				<td class="nowrap" width="130">
+					<p>営業日切替時刻<span class="hissu">(※)</span></p>
+				</td>
+
+				<span id="isCustomizeExpand-1" te:omittag="true">
+				<td class="nowrap" width="70">
+					<p>稼動率<span class="hissu">(※)</span></p>
+				</td>
+				</span>
+
+				<td class="end nowrap">
+					<p></p>
+				</td>
+
+			</tr>
+		</thead>
+
+		<tbody>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>月曜日</p></th>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="mondayOpen" title="月曜日営業開始時刻" class="inputText time" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="mondayClose" title="月曜日営業終了時刻" class="inputText time" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="mondayOpenMessage" class="valimes"/></div>
+					<div><span id="mondayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-10" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="mondayAmPmSwitchingTime" class="inputText time" title="月曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="mondayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="mondayRsPossibleSta" class="inputText time" title="月曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="mondayRsPossibleEnd" class="inputText time" title="月曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="mondayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="mondayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="mondaySwitchingTime" class="inputText time" title="月曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="mondaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-2" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="mondayOperatingRate" class="inputText rate" title="月曜日稼動率" maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="mondayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap"><p>火曜日</p></th>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="tuesdayOpen" class="inputText time" title="火曜日営業開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="tuesdayClose" class="inputText time" title="火曜日営業終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="tuesdayOpenMessage" class="valimes"/></div>
+					<div><span id="tuesdayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-11" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="tuesdayAmPmSwitchingTime" class="inputText time" title="火曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="tuesdayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="tuesdayRsPossibleSta" class="inputText time" title="火曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="tuesdayRsPossibleEnd" class="inputText time" title="火曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="tuesdayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="tuesdayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="tuesdaySwitchingTime" class="inputText time" title="火曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="tuesdaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-3" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="tuesdayOperatingRate" class="inputText rate" title="火曜日稼動率" maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="tuesdayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>水曜日</p></th>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="wednesdayOpen" class="inputText time" title="水曜日営業開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="wednesdayClose" class="inputText time" title="水曜日営業終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="wednesdayOpenMessage" class="valimes"/></div>
+					<div><span id="wednesdayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-12" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="wednesdayAmPmSwitchingTime" class="inputText time" title="水曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="wednesdayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="wednesdayRsPossibleSta" class="inputText time" title="水曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="wednesdayRsPossibleEnd" class="inputText time" title="水曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="wednesdayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="wednesdayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="wednesdaySwitchingTime" class="inputText time" title="水曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="wednesdaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-4" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="wednesdayOperatingRate" class="inputText rate" title="水曜日稼動率" maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="wednesdayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap"><p>木曜日</p></th>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="thursdayOpen" class="inputText time" title="木曜日営業開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="thursdayClose" class="inputText time" title="木曜日営業終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="thursdayOpenMessage" class="valimes"/></div>
+					<div><span id="thursdayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-13" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="thursdayAmPmSwitchingTime" class="inputText time" title="木曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="thursdayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="thursdayRsPossibleSta" class="inputText time" title="木曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="thursdayRsPossibleEnd" class="inputText time" title="木曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="thursdayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="thursdayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="thursdaySwitchingTime" class="inputText time" title="木曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="thursdaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-5" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="thursdayOperatingRate" class="inputText rate" title="木曜日稼動率" maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="thursdayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>金曜日</p></th>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="fridayOpen" class="inputText time" title="金曜日営業開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="fridayClose" class="inputText time" title="金曜日営業終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="fridayOpenMessage" class="valimes"/></div>
+					<div><span id="fridayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-14" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="fridayAmPmSwitchingTime" class="inputText time" title="金曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="fridayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="fridayRsPossibleSta" class="inputText time" title="金曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="fridayRsPossibleEnd" class="inputText time" title="金曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="fridayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="fridayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="fridaySwitchingTime" class="inputText time" title="金曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="fridaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-6" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="fridayOperatingRate" class="inputText rate" title="金曜日稼動率" maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="fridayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+			<tr>
+				<th class="nowrap"><p>土曜日</p></th>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="saturdayOpen" class="inputText time" title="土曜日営業開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="saturdayClose" class="inputText time" title="土曜日営業終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="saturdayOpenMessage" class="valimes"/></div>
+					<div><span id="saturdayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-15" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="saturdayAmPmSwitchingTime" class="inputText time" title="土曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="saturdayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap"><!--  width="10" -->
+					<p>
+					<input type="text" id="saturdayRsPossibleSta" class="inputText time" title="土曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="saturdayRsPossibleEnd" class="inputText time" title="土曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="saturdayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="saturdayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="saturdaySwitchingTime" class="inputText time" title="土曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="saturdaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-7" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="saturdayOperatingRate" class="inputText rate" title="土曜日稼動率" maxlength="3" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="saturdayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+			<tr class="table_alt ">
+				<th class="nowrap"><p>日曜日</p></th>
+				<td>
+					<p>
+					<input type="text" id="sundayOpen" class="inputText time" title="日曜日営業開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="sundayClose" class="inputText time" title="日曜日営業終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="sundayOpenMessage" class="valimes"/></div>
+					<div><span id="sundayCloseMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<span id="isCustomizeExpand-16" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="sundayAmPmSwitchingTime" class="inputText time" title="日曜日午前午後切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="sundayAmPmSwitchingTimeMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="nowrap">
+					<p>
+					<input type="text" id="sundayRsPossibleSta" class="inputText time" title="日曜日予約可能開始時刻" onkeypress="enterCancel(event||window.event);"/>
+					<span class="f10">～</span>
+					<input type="text" id="sundayRsPossibleEnd" class="inputText time" title="日曜日予約可能終了時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<div><span id="sundayRsPossibleStaMessage" class="valimes"/></div>
+					<div><span id="sundayRsPossibleEndMessage" class="valimes"/></div>
+					</p>
+				</td>
+				<td class="nowrap">
+					<input type="text" id="sundaySwitchingTime" class="inputText time" title="日曜日営業日切替時刻" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="sundaySwitchingTimeMessage" class="valimes"/>
+				</td>
+				<span id="isCustomizeExpand-8" te:omittag="true">
+				<td class="nowrap">
+					<input type="text" id="sundayOperatingRate" class="inputText rate" title="日曜日稼動率" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="sundayOperatingRateMessage" class="valimes"/>
+				</td>
+				</span>
+				<td class="end nowrap">
+					<p></p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div class="tableBackTop pt10 pb10">
+	<p class="ml15">※<span class="fRed">（※）</span>は必須入力です。</p>
+	<span id="isNotCustomizeExpand-17" te:omittag="true">
+	<p class="ml15">※営業時間・予約可能時間・営業日切替時刻はhh:mmで入力してください。(例:23:16)</p>
+	</span>
+	<span id="isCustomizeExpand-18" te:omittag="true">
+	<p class="ml15">※営業時間・午前午後切替時刻・予約可能時間・営業日切替時間はhh:mmで入力してください。(例:23:16)</p>
+	</span>
+</div>
+
+<div class="tableBackBottom pt10 pb10">
+	<a class="btn btn_12c centerAuto" onclick="if(chkOperatingRate()){linkSubmit('doUpdateToTime')}"><img src="../../../img/hmma/icon/clock.png" />営業時間を設定する</a>
+	<input type="submit" class="btn" id="doUpdateToTime" value="営業時間を設定する" onclick="return updateConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<span id="isnotisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09033-1')" class="backSamePage">店舗選択に戻る</a>
+	<input type="submit" id="doHmma09033-1" style="display:none;"/>
+	</span>
+	<span id="isisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	</span>
+</div>
+
+
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="yearItemsSave"/>
+<!-- 戻る対応年(初期年) -->
+<input type="hidden" id="yearSelected"/>
+
+<input type="hidden" id="scSeatCnt" />
+<!-- 一覧 -->
+<input type="hidden" id="selectOffice"/>
+<input type="hidden" id="officeName-2" />
+<input type="hidden" id="delHolidayListSave"/>
+<input type="hidden" id="changeDateTimeListSave"/>
+
+<input type="hidden" id="holidayListSave"/>
+
+
+</form>
+</body>
+</html>

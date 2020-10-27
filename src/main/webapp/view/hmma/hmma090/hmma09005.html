@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規予約フォーム</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09005.css?var=201703" type="text/css" />
+<script src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09005.js?var=201712"></script>
+
+<script>
+<!--
+
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+-->
+</script>
+
+</head>
+<body>
+<form id="hmma09005Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+					<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doFinishHmma090M4');" shape="rect">&nbsp;</a>新規予約フォーム</h2>
+
+<div class="pt10 pl15 pr15">
+	<p>商品と予約受付時間が固定された予約フォームの作成を行います。</p>
+
+	<p>
+	<span class="fRed">
+	※この予約フォームは新規のお客様用です。予約は指名無しで登録されます。<br/>
+	</span>
+	</p>
+</div>
+
+<div class="tableBackBottom pt10 pl15 pr15">
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop">[新規作成]ボタン</th>
+					<td>
+						新規予約フォームを作成します。<br/>
+
+						<span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+							<span class="fRed">※[作成]の権限が必要です。</span><br/>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">削除</th>
+					<td>
+						新規予約フォームを削除します。<br/>
+
+						<span id="isNotlMServiceFuncEdit-2" te:omittag="true">
+							<span class="fRed">※[削除]の権限が必要です。</span><br/>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">一覧│タイトル</th>
+					<td>
+						新規予約フォームに表示されるタイトルです。<br/>
+						クリックで新規予約フォームの設定変更を行います。<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">一覧│商品</th>
+					<td>
+						新規予約対象の商品名です。<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">一覧│フォームURL</th>
+					<td>
+						フォームURLをHPに貼り付けることで、お客様からの予約登録を受け付けます。<br/>
+						<br/>
+						新規予約フォームは以下の流れで予約登録を行います。<br/>
+						①店舗選択<span class="fRed">（登録店舗が１つの場合はこの画面を表示せずに[予約日時の選択]が表示されます。）</span><br/>
+						↓<br/>
+						②予約日時の選択<br/>
+						↓<br/>
+						③お客様情報の登録<br/>
+						↓<br/>
+						④予約完了<br/>
+						<br/>
+						<span class="fRed">
+						※既に顧客登録済のお客様がこの画面からお客様情報の登録をした場合、別の顧客として登録されます。<br/>
+						既に顧客登録済のお客様は<a href="hmma090M20.html">LiveMembers URL</a>からログインして予約登録を行うようにしてください。<br/>
+						</span>
+					</td>
+				</tr>
+			</table>
+
+
+		</div>
+	</div>
+</div>
+
+<div id="touroku_div" class="tableBack pt10 pb10 pl15" style="overflow:hidden;">
+	<a onclick="linkSubmit('doHmma09006');" class="btn btn_11c fleft mr10"><img src="../../../img/hmma/icon/plus2.gif"/>新規作成</a>
+	<input type="submit" id="doHmma09006" style="display:none;"/>
+</div>
+
+<h3 class="mb0"><img src="../../../img/hmma/icon/search.png" />検索</h3>
+<div class="tableBackBottom searchTable pt10">
+	<table>
+		<tr>
+			<th>
+				<p>フォームタイトル</p>
+			</th>
+			<td>
+				<input type="text" class="inputText ipt" id="schTitle" title="フォームタイトル" size="50" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+			</td>
+			<td>
+				<a id="doSerchLink" onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+				<input type="submit" id="doSerch" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<h3 class="mb0">新規予約フォーム 一覧</h3>
+<div class="tableBackBottom pl15 pr15 pt10 pb5">
+	<table width="100%">
+		<tr>
+			<td class="subeteSentaku vTop delete_func">
+				<table style="margin-right:20px;"><tr>
+					<td valign="top"><input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma09005Form','newReservationFormDtoItems')" onkeypress="enterCancel(event||window.event);"/></td>
+					<td valign="top"><label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label></td>
+				</tr></table>
+			</td>
+			<td class="hackDelete vTop delete_func" style="width:60px;">
+				<input type="image" src="../../../img/hmma/form/recycle.png" id="doUpdSmgDelflg" class="inputDelete" value="削除"  onclick="return deleteConfirm();"/>
+			</td>
+			<td class="vTop delete_func" align="left">
+				<div class="f10 ml5 nowrap" style="margin-top:2px;"><p>削除を行うと復元は出来ませんのでお気を付け下さい。</p></div>
+			</td>
+			<td align="right">
+			</td>
+			<td class="vTop" align="right">
+				<div class="pager fright">
+				<span id="isdspPrevFlg-11">
+        	<a id="goHmma09005-13" class="ml30"
+        	   href="javascript:void(0);"
+				           onclick="movePage090('09005','doMoveSelfPage',0,true,false,false,0);return false;"
+        	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+        	<a id="goHmma09005-15"
+        	   href="javascript:void(0);"
+				           onclick="movePage090('09005','doMoveSelfPage',0,false,true,false,0);return false;"
+        	   style="cursor:pointer;text-decoration: none;">
+        		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+        	</a>&nbsp;
+				</span>
+				</div>
+				<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+			</td>
+		</tr>
+	</table>
+</div>
+<div>
+	<!-- メールリスト -->
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="maillist_check delete_func">
+			</td>
+			<td width="">
+				<p>タイトル</p>
+			</td>
+			<td width="">
+				<p>商品</p>
+			</td>
+			<td width="70%">
+				<p>フォームURL</p>
+			</td>
+		</tr>
+		<!-- 繰り返し -->
+		<tbody id="newReservationFormDtoItems">
+		<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+		<tr id="smgrow" class="dummy">
+			<td class="maillist_check delete_func">
+				<input type="checkbox" id="delflg" name="delchk" onkeypress="enterCancel(event||window.event);"/>
+			</td>
+	  		<!-- タイトル -->
+			<td class="nowrap">
+				<a id="goHmma09006" href="hmma09006.html?formNo=dummy">
+					<p><span id="formTitle" te:omittag="true"/></p>
+				</a>
+			</td>
+	  		<!-- 商品 -->
+			<td>
+				<p><span id="goodsNames" te:omittag="true"/></p>
+			</td>
+	  		<!-- フォームURL -->
+			<td class="nowrap">
+				<!-- フォーム登録済の店舗有り -->
+				<span id="isExists" te:omittag="true">
+					<img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2"/>
+					<a id="goLiveMemberTop" href="dummy" onclick="this.target='_blank';return true;">
+						<span id="newFormUrl" te:omittag="true"/>
+					</a>
+				</span>
+				<span id="isNotExists" te:omittag="true">
+					予約受付時間が設定されていません
+				</span>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+</div>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+
+					<span id="isdspPrevFlg-21" class="prev">
+            	<a id="goHmma09005-23"
+            	   href="javascript:void(0);"
+                 onclick="movePage090('09005','doMoveSelfPage',0,true,false,false,0);return false;"
+            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+            	<span id="isNotnowPageFlg">
+            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+            			<span id="page" te:omittag="true"/>
+            		</a>
+            	</span>
+            	<span id="isnowPageFlg" class="stay">
+            		<span id="page" te:omittag="true"/>
+            	</span>
+            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+            	<a id="goHmma09005-25"
+            	   href="javascript:void(0);"
+                 onclick="movePage090('09005','doMoveSelfPage',0,false,true,false,0);return false;"
+            	   style="cursor:pointer;text-decoration: none;">
+            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+					</span>
+
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+
+					表示件数:
+					<div id="pageLimit09005Items">
+						<input type="hidden" id="pageLimit09005Index"/>
+						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+					<!--
+					表示件数:
+					<span id="selDispLimit50" class="stay">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit09005').value = 50; linkSubmit('doSerch');">50</a>
+					</span>
+					<span id="selDispLimit75" class="dummy">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit09005').value = 75; linkSubmit('doSerch');">75</a>
+					</span>
+					<span id="selDispLimit100" class="dummy">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit09005').value = 100; linkSubmit('doSerch');">100</a>
+					</span>
+					-->
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doFinishHmma090M4');">戻る</a>
+	 <input type="submit" id="doFinishHmma090M4" style="display:none;"/>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum09005"/>
+<input type="hidden" id="sortType09005"/>
+<input type="hidden" id="pageLimit09005ItemsSave" />
+<input type="hidden" id="page09005"/>
+<input type="hidden" id="clkPrevFlg09005"/>
+<input type="hidden" id="clkNextFlg09005"/>
+<input type="hidden" id="clkLastFlg09005"/>
+<input type="hidden" id="lastPageNum09005"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit09005"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+
+<input type="hidden" id="newReservationFormFlg"/>
+<input type="hidden" id="hmLoginRoot"/>
+
+</form>
+</body></html>

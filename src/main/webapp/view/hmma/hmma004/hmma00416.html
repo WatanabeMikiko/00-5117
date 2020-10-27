@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>クーポンテンプレート参照</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma00416.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body id="blankWindow">
+<form id="hmma00416Form" onSubmit="return doubleSubmitChk();">
+
+
+<input type="hidden" id="selectedFlg"/>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+	
+	<div id="skroll" class="skrollCourponTemplateModal">
+
+		<div class="blankWindowSubTitle">
+			テンプレート選択
+		</div>
+	
+		<table width="100%">
+	
+			<tr>
+				<td class="tableBackTop">
+					<h3><img src="../../../img/hmma/icon/search.gif" />検索</h3>
+	
+					<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+					<tr>
+						<th>
+							<p>テンプレート名</p>
+						</th>
+						<td>
+							<input type="text" class="inputText ipt" id="mgctNameCond" title="テンプレート名" size="50" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);"/>
+						</td>
+					</tr>
+					</table>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" class="tableBackBottom centerAlign pb10">
+					<a id="doSerchLink" onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/search.gif" alt="" />検索する</a>
+					<input type="submit" id="doSerch" style="display:none;"/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td class="tableBack">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td >
+								<p>テンプレート名</p>
+							</td>
+							<td width="30" class="end">
+								<p>選択</p>
+							</td>
+						</tr>
+						<tbody id="ctRefItems">
+						<tr id="ctRefrow" class="dummy">
+							<td>
+	    					<a id="ctNameLinks" onclick="dummy" style="cursor:pointer;"><span id="ctNameCut"/></a>
+								<input type="submit" id="doHmma00417" style="display:none;"/>
+	    					<input type="hidden" id="ctRefIndex-x"/>
+							</td>
+							<td width="10">
+	    						<input type="hidden" id="ctNo"/>
+	        					<a id="doSelCtLink" onclick="dummy" class="btn btn_5c mr10">選択</a>
+								<input type="button" id="doSelCt" style="display:none;"/>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack centerAlign">
+					<a class="btn btn_12c centerAuto mt10 mb15" onclick="closeModal();"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+<input type="hidden" id="mgCouponUse-30"/>
+<input type="hidden" id="mgCostmCouponSend-30"/>
+<input type="hidden" id="mgCouponLimitDateFrom-30"/>
+<input type="hidden" id="mgCouponLimitDateTo-30"/>
+<input type="hidden" id="mgCouponNoLimit-30"/>
+<input type="hidden" id="mgCouponHtml-30"/>
+
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="formNotExistFlg-30"/>
+<input type="hidden" id="mgDtoItemsSave-30"/>
+<input type="hidden" id="mgTempDir-30"/>
+<input type="hidden" id="attachFileUrl-30"/>
+<input type="hidden" id="attachFileFlg-30"/>
+
+
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="pageNum00416"/>
+<input type="hidden" id="sortType00416"/>
+<input type="hidden" id="pageLimit00416ItemsSave" />
+<input type="hidden" id="page00416"/>
+<input type="hidden" id="clkPrevFlg00416"/>
+<input type="hidden" id="clkNextFlg00416"/>
+<input type="hidden" id="clkLastFlg00416"/>
+<input type="hidden" id="lastPageNum00416"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit00416"/>
+
+</form>
+</body>
+</html>

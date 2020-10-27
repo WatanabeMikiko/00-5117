@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 月間領収書設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<style type="text/css">
+<!--
+.ui-datepicker-trigger {
+     margin-left:5px;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma090L1Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h3>月間領収書の印字内容</h3>
+
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<table width="100%" class="normalTable mb5">
+			<tr>
+				<th style="width:10%;">
+					<p>印字内容</p>
+				</th>
+				<td>
+					<span id="receiptDetailKbn">
+						<p>
+							<input type="radio" id="receiptDetailKbn0" name="receiptDetailKbn" value="dummy" onkeypress="enterCancel(event||window.event);" />&nbsp;<label for="receiptDetailKbn0"><span class="f12 light">総額表示のみ</span></label>
+							<br/>
+							<input type="radio" id="receiptDetailKbn1" name="receiptDetailKbn" value="dummy" onkeypress="enterCancel(event||window.event);" />&nbsp;<label for="receiptDetailKbn1"><span class="f12 light">総額表示＋来店月日</span></label>
+							<br/>
+							<input type="radio" id="receiptDetailKbn2" name="receiptDetailKbn" value="dummy" onkeypress="enterCancel(event||window.event);" />&nbsp;<label for="receiptDetailKbn2"><span class="f12 light">総額表示＋来店月日・保険診療金額</span></label>
+						</p>
+					</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<table width="100%">
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3 class="mb0 bottomBorder">領収書費目(但書)一覧</h3>
+			</td>
+		</tr>
+
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td>
+						<p><nobr>領収書費目(但書)　<font color="red">※半角・全角関係なく最大１０文字まで</font></nobr></p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="receiptKbnNameItems">
+					<tr id="helprows" class="dummy">
+						<td>
+							<input type="text" class="inputText" id="itemName" style="width:600px;" 
+								title="領収書費目(但書)" onkeypress="enterCancel(event||window.event);" disabled="dummy" />として<br/>
+							<span id="itemNameMessage" class="valimes"/>
+							<input type="hidden" id="receiptKbnNameIndex"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none" />
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+
+
+<input type="hidden" id="officeCdItemsSave" />
+<input type="hidden" id="sortType090B7"/>
+
+</form>
+</body>
+
+</html>

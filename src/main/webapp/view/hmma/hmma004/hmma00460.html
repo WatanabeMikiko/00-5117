@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>読者登録フォーム管理－読者登録フォーム作成</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/colorpicker.css"/>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma00460.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/yui/colorpicker/assets/skins/sam/colorpicker.css" />
+
+
+<script type="text/javascript" src="../../../js/yui/utilities/utilities.js"></script>
+<script type="text/javascript" src="../../../js/yui/slider/slider-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/colorpicker/colorpicker-min.js"></script>
+
+<script type="text/javascript" src="../../../js/yui/utilities/utilities.js"></script>
+
+<!-- menu other dropdown -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/dropdown/jquery_dropdown_style.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css" />
+
+<link rel="stylesheet" href="../../../css/hmma/jquery/tab/main.css" type="text/css" media="all"/>
+<script type="text/javascript" src="../../../js/jquery/tab/sample.js"></script>
+<style type="text/css">
+.cpick {
+  position: relative;
+  padding: 6px;
+  background-color: #eeeeee;
+  width: 208px;
+  height:200px;
+}
+</style>
+
+</head>
+<body>
+<form id="hmma00460Form">
+
+<!-- mainContainer -->
+
+<!-- hidden -->
+<input type="hidden" id="hmmaSvurl"/>
+<input type="hidden" id="hmmbSvurl"/>
+<input type="hidden" id="mgNoPd00460"/>
+<input type="hidden" id="registMailAdd"/>
+<input type="hidden" id="quitMailAdd"/>
+<input type="hidden" id="companyCd"/>
+<input type="hidden" id="errFlg"/>
+<input type="hidden" id="regMesFlg"/>
+
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="stay">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+    	<span id="isdoHmma00500999AuthFlg-3">
+				<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+				<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+    	</span>
+    	<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+    	<span id="isdoHmma00500999AuthFlg-4">
+				<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+				<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+
+	<h2><span id="mgName" te:omittag="true"/>の登録フォーム作成</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBack pl15 pt10 pr15">
+		<table width="100%">
+			<tr>
+				<td>
+					<p class="mb10">
+						各PC、携帯の設置タイプごとにデザインと項目を設定してください。
+					</p>
+				</td>
+			</tr>
+		</table>
+
+		<table>
+			<tr>
+				<td>
+					<img src="../../../img/hmma004/label_type.png" alt="設置タイプ" title="設置タイプ" />
+				</td>
+				<td>
+					<a onclick="document.getElementById('webifmflg').checked = true; prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();tabStay('webifmflg');" onkeypress="enterCancel(event||window.event);"><img id="tab01" src="../../../img/hmma004/tab_pc01_stay.png" alt="WEBフォーム埋め込み(iframe用)" title="WEBフォーム埋め込み(iframe用)" /></a>
+					<a onclick="document.getElementById('weblinkflg').checked = true;prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();tabStay('weblinkflg');" onkeypress="enterCancel(event||window.event);"><img id="tab02" src="../../../img/hmma004/tab_pc02_off.png" alt="テキストリンク(PCページ用)" title="テキストリンク(PCページ用)" /></a>
+					<a onclick="document.getElementById('mblinkflg').checked = true;prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();tabStay('mblinkflg');" onkeypress="enterCancel(event||window.event);"><img id="tab03" src="../../../img/hmma004/tab_mobile01_off.png" alt="テキストリンク(携帯ページ用)" title="テキストリンク(携帯ページ用)" /></a>
+					<a onclick="document.getElementById('empMailflg').checked = true;prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();tabStay('empMailflg');" onkeypress="enterCancel(event||window.event);"><img id="tab04" src="../../../img/hmma004/tab_mobile02_off.png" alt="空メール送信で登録" title="空メール送信で登録" /></a>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<input style="display:none;" type="radio" value="1" name="linktype" id="webifmflg" checked="true" onkeypress="enterCancel(event||window.event);"/>
+	<input style="display:none;" type="radio" value="2" name="linktype" id="weblinkflg" onkeypress="enterCancel(event||window.event);"/>
+	<input style="display:none;" type="radio" value="3" name="linktype" id="mblinkflg"  onkeypress="enterCancel(event||window.event);"/>
+	<input style="display:none;" type="radio" value="4" name="linktype" id="empMailflg" onkeypress="enterCancel(event||window.event);"/>
+
+	<div class="tableBack pl15 pb10 pr15 pt10">
+				<table width="100%">
+					<tr>
+						<td width="170" class="vTop">
+						</td>
+						<td width="15">
+						</td>
+						<td class="vTop">
+							<div class="toolBox">
+								<p class="toolBoxTitle">お知らせメッセージの設定 (ページ上部に表示されます。)</p>
+								<div class="pt10 pl10 pr10 pb10">
+
+						            <textarea id="announceTextFrame" class="inputText" rows="5" cols="100" style="display:none; width:100%; height:103px;" onblur="prevRefresh();" onkeypress="prevRefresh();"/>
+						            <textarea id="announceTextPcLink" class="inputText" rows="5" cols="100" style="display:none; width:100%; height:103px;" onblur="prevRefresh();" onkeypress="prevRefresh();"/>
+						            <textarea id="announceTextMoLink" class="inputText" rows="5" cols="100" style="display:none; width:100%; height:103px;" onblur="prevRefresh();" onkeypress="prevRefresh();"/>
+						            <textarea id="announceTextEmpt" class="inputText" rows="5" cols="100" style="display:none; width:100%; height:103px;" onblur="prevRefresh();" onkeypress="prevRefresh();"/>
+								</div>
+							</div>
+
+						</td>
+						<td width="15">
+						</td>
+						<td class="vTop" width="231">
+							<div id="linktextView" style="display:none;">
+								<table>
+								<tr>
+								<td>
+									<div id="inputItemView"  class="toolBox">
+										<p class="toolBoxTitle">リンクテキスト設定</p>
+										<div class="pt10 pl10 pr10 pb10">
+											<input id="linktextstr" style="width:202px;" onkeyup="chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);" class="inputText" />
+										</div>
+									</div>
+								</td>
+								</tr>
+								</table>
+							</div>
+
+							<div id="empMaillinktextView" style="display:none;">
+								<table>
+									<tr>
+									<td>
+										<div id="inputItemView"  class="toolBox">
+											<p class="toolBoxTitle">登録用メールのリンクテキスト設定</p>
+											<div class="pt10 pl10 pr10 pb10">
+												<input id="empMailReglinktextstr" style="width:202px;" onkeyup="chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);" class="inputText" /><br/><span id="empMailReglinktextstrMessage" class="valimes"></span>
+											</div>
+										</div>
+									</td>
+									</tr>
+									<tr>
+									<td>
+										<div id="inputItemView"  class="toolBox">
+											<p class="toolBoxTitle">解除用メールのリンクテキスト設定</p>
+											<div class="pt10 pl10 pr10 pb10">
+												<input id="empMailQuitlinktextstr" style="width:202px;" onkeyup="chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);" class="inputText" /><br/><span id="empMailQuitlinktextstrMessage" class="valimes"></span>
+											</div>
+										</div>
+									</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+
+	<div class="tableBack pl15 pt10 pb10 pr15">
+	<table width="100%">
+		<tr>
+			<td width="170" class="vTop">
+				<div id="inputItemView"  class="toolBox">
+					<p class="toolBoxTitle">入力項目の設定</p>
+					<div class="pt10 pl10 pr10 pb10">
+						<table width="100%">
+							<tr class="nowrap">
+								<td>
+									<p class="mb3"><input type="checkbox" id="maddflg" checked="true" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="maddflg">メールアドレス</label></p>
+									<p class="mb3"><input type="checkbox" id="nameflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="nameflg">名前</label></p>
+									<p class="mb3"><input type="checkbox" id="telflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="telflg">電話番号</label></p>
+									<p class="mb3"><input type="checkbox" id="mphoneflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="mphoneflg">携帯電話</label></p>
+									<p class="mb3"><input type="checkbox" id="birthflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="birthflg">生年月日</label></p>
+									<p class="mb3"><input type="checkbox" id="sexflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="sexflg">性別</label></p>
+									<p class="mb3"><input type="checkbox" id="jobflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="jobflg">職業</label></p>
+									<p class="mb3"><input type="checkbox" id="postflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="postflg">郵便番号</label></p>
+									<p class="mb3"><input type="checkbox" id="addcdflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="addcdflg">都道府県</label></p>
+									<p class="mb3"><input type="checkbox" id="add1flg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="add1flg">市町村区</label></p>
+									<p class="mb3"><input type="checkbox" id="add2flg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="add2flg">番地</label></p>
+									<p class="mb3"><input type="checkbox" id="add3flg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/><label for="add3flg">建物名</label></p>
+									<p class="mb3">
+										<input type="checkbox" id="bikoflg" onclick="prevRefresh();chgHtmlcode();clearHtmlCodeToTxt();" onkeypress="enterCancel(event||window.event);"/>
+										<label for="bikoflg">
+										<input id="bikouItemName" style="width:120px;" onblur="prevRefresh();" onkeypress="prevRefresh();" class="inputText" />
+										<span id="bikouItemNameMessage" class="valimes"></span>
+										</label>
+									</p>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="3">
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+			</td>
+			<td width="15">
+			</td>
+			<td class="vTop" style="background:#d4d5cd;">
+				<div class="toolBoxBlue">
+					<p class="toolBoxTitleBlue">ライブプレビュー</p>
+						<div id="liveViewDisable" style="" class="pt10 pl10 pr10 pb10 centerAlign">
+							<iframe id="livePreview" src="./hmma00460If.html?mgNo=null&bgColor=FFFFFF&fontColor=000000&bdColor=000000&maddflg=true&nameflg=false&telflg=false&mphoneflg=false&birthflg=false&sexflg=false&addcdflg=false&add1flg=false&add2flg=false&add3flg=false&jobflg=false&bikoflg=false&mblinkflg=false" frameborder="0" width="600" scrolling="no"/>
+						</div>
+				</div>
+			</td>
+			<div id="customDisable" style="">
+			<td style="width:15px;">&nbsp;</td>
+			<td class="vTop" width="231">
+					<div class="toolBox">
+						<p class="toolBoxTitle">背景色</p>
+						<div id="bg_colorpicker" class="cpick"></div>
+       					<input type="hidden" id="bgcolfield"/>
+					</div>
+					<div class="toolBox">
+						<p class="toolBoxTitle">文字色</p>
+						<div id="font_colorpicker" class="cpick"></div>
+						<input type="hidden" id="fontcolfield"/>
+					</div>
+					<div class="toolBox">
+						<p class="toolBoxTitle">ボーダー色</p>
+						<div id="bd_colorpicker" class="cpick"></div>
+						<input type="hidden" id="bdcolfield"/>
+					</div>
+			</td>
+			</div>
+		</tr>
+	</table>
+	</div>
+
+
+	<div class="tableBack centerAlign pl15 pt10 pr15 pb10">
+		<a onclick="document.getElementById('maddflg').disabled = false;document.getElementById('maddflg').checked = true;linkSubmit('doUpdate');" class="btn btn_large1 bold centerAuto"><span id="buttonLabel" te:omittag="true"/></a>
+		<input type="submit" id="doUpdate" value="dumy" class="btn" style="display:none;" onclick="return confirm00460();"/>
+	</div>
+
+
+
+
+<input type="hidden" id="fromListFlg"/>
+<input type="hidden" id="htmlCodeTxt"/>
+<input type="hidden" id="htmlCode"/>
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="formNotExistFlg-30"/>
+<input type="hidden" id="formNotExistFlg-30"/>
+<!-- /mainContainer -->
+
+</form>
+</body>
+</html>

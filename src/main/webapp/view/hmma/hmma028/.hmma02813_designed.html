@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>予約編集ダイアログ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/selecttouislider/ui.slider.extras.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02800.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm028/hm028.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/selecttouislider/selectToUISlider.jQuery.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02813.class.StuffTimeRow.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02813.class.Stuff.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/stuffSelect.css" type="text/css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<style type="text/css">
+	fieldset { border:1;height: 4em;}
+	.ui-slider {clear: both; top: 0em;}
+</style>
+
+<!-- これを複製していくとスライダーが増える -->
+<script type="text/javascript">//<![CDATA[
+  $(document).ready(function(){
+  	//スタッフリストを作成
+	var stuff01 = new Stuff( "stuffID01", "icoMan03", "スタイリスト", "なまえA" );
+	var stuff02 = new Stuff( "stuffID02", "icoMan01", "スタイリスト", "なまえB" );
+	var stuff03 = new Stuff( "stuffID03", "icoWoman04", "スタイリスト", "なまえC" );
+  });
+//]]></script>
+
+</head>
+
+<body>
+<div id="bwTitleContainer" class="clearfix">
+	<p id="reservationTitle" class="bwH1">ご予約</p>
+	<p id="karteTitle" class="bwH1" style="display:none;">ご予約</p>
+</div>
+<div id="hm02804Title" class="tableBack bgH3 clearfix">
+	<p class="bgRed arial f14 bold miniBox24 binline mr10 fleft" style="width:56px;">16:00 ~</p>
+	<div id="icoSexUS">	<p class="lh24 rightBorderH3 binline mr5 pr10 fleft"><span class="f14 bold ">ああああ</span><span class="f10"> 様 </span>のご予約</p></div>
+		<p class="lh24 rightBorderH3 binline mr5 pr10 fleft">No.012</p>
+		<p class="lh24 rightBorderH3 binline mr5 pr10 fleft"><img src="../../../img/hmma/icon/tel.png" class="mb4" />080-888-8888</p>
+	<div class="fright mt3"><div class="icoManEP"><p class="binline">たははは</p></div></div>
+</div>
+<div id="bwMainContainer" style="padding:0;">
+	<div>
+		<div class="tableBackBottom">
+			<table>
+				<tr>
+					<td class="vTop" style="width:203px; height:472px; background:#ffffff url(../../../img/hmma028/stuff/bg_stuff_select.png) 0 30px;">
+						<p class="tableTitle">担当選択</p>
+						<div style="height:472px; overflow-y:scroll;">
+							<table id="stripe-table" class="reserveSelectItem">
+								<tbody id="stuffList">
+									<!-- Here Stuff Buttons -->
+								</tbody>
+							</table>
+						</div>
+					</td>
+					<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+					</td>
+					<td class="vTop">
+						<div class="stuffDropContainer">
+							<!-- Timeline -->
+							<table width="100%" class="vTop">
+								<thead>
+								<tr>
+									<td width="130" class="borderShadowRight vTop">
+										<!-- Scroll Left Cell ただの余白-->
+										<table width="100%">
+											<tr>
+												<td class="thSlider fontZero">&nbsp;
+												</td>
+											</tr>
+										</table>
+										<!-- 左の名前が入るところ-->
+										<table width="100%">
+											<tr>
+												<td class="thTimeline fontZero">&nbsp;
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td class="reserveData">
+										<!-- Scroll Bar -->
+										<table width="100%">
+											<tr>
+												<td height="1" bgcolor="#ffffff"></td>
+											</tr>
+											<tr><!-- Scroll -->
+												<td class="" style="height:16px;">
+													<div id="scrollbarContainer">
+														<div id="scrollbarWrap" class="scroll-bar-wrap">
+															<div id="scrollbar"/>
+														</div>
+													</div>
+												</td>
+											</tr>
+											<tr>
+												<td height="1" bgcolor="#9e9e9d"></td>
+											</tr>
+										</table>
+										<!-- 予約をいれるところ-->
+										<div id="reserveContainer" class="reserveContainer" style="height:26px;">
+											<!-- 15min = 26px , 30min = 52px , 60min = 104px -->
+											<div id="reserveNote" class="reserveNote" style="left:0px; width:1144px; "><!-- この場合 7:00~18:00なので、合計11時間 x 104px = 1144px -->
+												<table width="100%">
+													<tr>
+														<td class="borderLightTop borderShadowBottom borderShadowRight timeBar" style="position:relative;">
+															<div id="nowTimeCursor"></div>
+															<div id="nowTimeBorder"></div>
+															<!-- Timeline Images 7:00-18:00 -->
+															<img src="../../../img/hmma028/timeline/bg_timeline07.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline08.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline09.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline10.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline11.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline12.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline13.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline14.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline15.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline16.png" width="104" height="24"  /><img src="../../../img/hmma028/timeline/bg_timeline17.png" width="104" height="24"  />
+														</td>
+													</tr>
+												</table>
+											</div>
+										</div>
+									</td>
+									<td width="41" class="borderShadowLeft vTop">
+										<table width="100%">
+											<tr>
+												<td class="thSlider fontZero">&nbsp;
+												</td>
+											</tr>
+										</table>
+										<table width="100%">
+											<tr>
+												<td class="thTimeline fontZero">&nbsp;
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+								</thead>
+								<tbody id="stuffRow">
+									<!-- Here Stuff Rows Field -->
+								</tbody>
+							</table>
+							<!-- Timeline End -->
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="tableBackTop">
+			<table align="center">
+				<tr>
+					<td colspan="3" class="pt10">
+						<!-- 予約編集-ボタン部分 -->
+						<table id="reservationButtonArea" align="center" width="100%">
+							<tr>
+								<td align="center">
+									<table>
+										<tr>
+											<td width="160">
+												<span id="isnotnewReservationFlg-3" te:omittag="true">
+													<a class="btn btn_large1 bold" onclick="registUpdate();">変更を反映</a>
+													<input type="submit" id="doUpdate" style="display:none;"/>
+												</span>
+											</td>
+											<td width="160">
+												<span id="isnotnewReservationFlg-2" te:omittag="true">
+													<a class="btn btn_large1" onclick="parent.window.close();">閉じる</a>
+												</span>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+
+					</td>
+				</tr>
+			</table>
+		</div><!-- TableBackBottom -->
+	</div>
+</div>
+</body></html>

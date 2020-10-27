@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>クーポンテンプレート詳細</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01384Form">
+
+<!-- mainContainer -->
+<div id="mainContainer">
+<div id="mg">
+</div>
+</div>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom">
+
+				<h2><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート内容</h2>
+				<div class="pl15 pr15 pt10 pb10">
+				<table width="100%" class="normalTable mb10">
+				<tr>
+					<th>
+						<p>テンプレート名</p>
+					</th>
+					<td width="85%">
+						<span id="ctName" te:omittag="true"></span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>クーポン内容</p>
+					</th>
+					<td>
+						<!-- iframeに変更 2011/03/02 shimajiri -->
+						<iframe src="./hmma01384If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+						<!--<span name="ctText" id="ctText" te:escape="false" te:omittag="true"></span>-->
+					</td>
+				</tr>
+				</table>
+				<a id="doHmma01385Link" onclick="linkSubmit('doHmma01385');" class="btn btn_6c centerAuto">編集する</a>
+				<input type="submit" id="doHmma01385" value="editbtnLabel" class="btn" style="display:none;" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doFinishHmma01382-1');" class="backSamePage">戻る</a>
+			</td>
+		</tr>
+	</table>
+
+<input type="hidden" id="ctNo-30"/>
+<input type="hidden" id="ctDtoForUpdItemsSave-30"/>
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+</html>

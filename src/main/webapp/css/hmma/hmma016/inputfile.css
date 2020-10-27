@@ -1,0 +1,50 @@
+.writeTDwidth
+{
+	width:560px;
+	/width:525px;
+}
+
+
+.upload {
+	top:0px;
+	left:390px;
+	
+	/top:-35px;
+	/left:380px;
+	
+	position:relative;
+	width:173px;
+	height:35px;
+	list-style:none;
+	background:url(../../../img/hmma/buttons/btn_file_moz.gif) no-repeat; 
+	
+	/position:relative;
+	/width:121px;
+	/height:35px;
+	/overflow:hidden;
+	/list-style:none;
+	/background:url(../../../img/hmma/buttons/btn_file.gif) no-repeat;
+	
+}
+
+label.fileinput
+{
+	display:none;
+	overflow:hidden;
+}
+
+.realupload {
+	position:absolute;
+	cursor:pointer;
+	top:0;
+	right:50px;
+	/ right:0px; /* IE , Chorme */
+
+	opacity:0;
+	-moz-opacity:0;
+	filter:alpha(opacity:0);
+
+	z-index:2; /* bring the real upload interactivity up front */
+	width:120px;
+	overflow:hidden;
+}

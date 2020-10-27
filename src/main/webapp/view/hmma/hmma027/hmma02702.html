@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma027/hmma027.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma027/hmma02702.js"></script>
+
+<title id="title">dummy</title>
+
+</head>
+
+<body>
+<form id="hmma02702Form" onSubmit="return doubleSubmitChk()">
+
+	<h2>店舗：<span id="selectTenpoGroupName-1" te:omittag="true" /></h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<input type="hidden" id="year"/>
+	<input type="hidden" id="month"/>
+
+		<span id="isScreenModeInput-1" te:omittag="true">
+			<div class="tableBackBottom pt5 pl6 pr15 pb5">
+				<a onclick="linkSubmitSaveAlert('doHmma0704');" ><img src="../../../img/hmma027/btn_hibetu_back.png" alt="日別売上目標を入力" title="日別売上目標を入力" /></a>
+			</div>
+			<h3 class="mb0"><span id="year-1" te:omittag="true" />年<span id="month-1" te:omittag="true" />月：商品グループ別目標入力</h3>
+			<div class="tableBackBottom pt5 pl15 pr15 pb5 clearfix">
+				<a class="btn btn_11c fleft mr15" onclick="copyCheck();" >前月分目標をコピーする</a>
+				<input type="submit" id="doPrevMonthCopy" style="display:none"/>
+			</div>
+		</span>
+
+		<span id="isScreenModeView-1" te:omittag="true">
+			<div class="tableBackBottom pt5 pl6 pr15 pb5">
+				<a onclick="linkSubmit('doHmma0704');" ><img src="../../../img/hmma027/btn_hibetu_back.png" alt="日別売上目標を入力" title="日別売上目標を入力" /></a>
+			</div>
+			<h3 class="mb0"><span id="year-1" te:omittag="true" />年<span id="month-1" te:omittag="true" />月：商品グループ別目標確認</h3>
+		</span>
+
+		<span id="isScreenModeEdit-1" te:omittag="true">
+			<div class="tableBackBottom pt5 pl6 pr15 pb5">
+				<a onclick="linkSubmitSaveAlert('doHmma0704');" ><img src="../../../img/hmma027/btn_hibetu_back.png" alt="日別売上目標を入力" title="日別売上目標を入力" /></a>
+			</div>
+			<h3 class="mb0"><span id="year-1" te:omittag="true" />年<span id="month-1" te:omittag="true" />月：商品グループ別目標編集</h3>
+			<div class="tableBackBottom pt5 pl15 pr15 pb5 clearfix">
+				<a class="btn btn_11c fleft mr15" onclick="copyCheck();" >前月分目標をコピーする</a>
+				<input type="submit" id="doPrevMonthCopy" style="display:none"/>
+			</div>
+		</span>
+
+		<input type="submit" id="doHmma0704" style="display:none"/>
+
+
+	<div class="tableBackBottom">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap"><p>日にち</p></td>
+				<td class="nowrap"><p>売上目標</p></td>
+				<td class="nowrap"><p>商品グループ合計</p></td>
+				<div id="syohinGItems-1">
+				<td class="nowrap"><p id="goodsGroupNameTp" title="dummy"><span id="goodsGroupCutName" te:omittag="true"/></p></td>
+				</div>
+			</tr>
+
+			<tbody id="objItems">
+				<tr id="srRow" class="dummy">
+					<td class="nowrap">
+						<input type="hidden" id="holidayFlg"/>
+						<p class="bold"><span id="openDateDisp" te:omittag="true"/><span id="isholidayFlg" te:omittag="true"><span id="holidayColumnName" /></span>
+						</p>
+					</td>
+
+					<td align="right" class="nowrap">
+						<p><span id="objectivesProceedsDaily" te:omittag="true"/><span id="objectivesProceedsDailyYen" class="mTani" style="dummy">円</span></p>
+					</td>
+
+					<td align="right" class="nowrap">
+						<p>
+							<span class="f16"><span id="objectivesTotal"/></span><span id="objectivesTotalYen" name="objectivesTotalYen" class="mTani" style="dummy">円</span>
+						</p>
+						<input type="hidden" id="objectivesTotal-1"/>
+					</td>
+
+					<span id="soggItems" te:omittag="true">
+						<td align="right" class="nowrap">
+							<p>
+								<input type="text" id="objectivesProceeds" onchange="dummy" class="T_currency inputText inputTextNumber w60px" maxlength="8" style="dummy" onkeypress="enterCancel(event||window.event);" />
+								<span id="isNotScreenModeView" te:omittag="true"><span class="mTani">円</span></span>
+								<span id="isScreenModeView-2" te:omittag="true"><span id="isNotNullObjectivesProceeds" te:omittag="true"><span id="objectivesProceeds-1" /><span class="mTani">円</span></span></span>
+							</p>
+							<input type="hidden" id="updateFlg"/>
+						</td>
+					</span>
+				</tr>
+			</tbody>
+				<tr id="total" class="cellTotal">
+
+					<td class="nowrap"><p class="bold">当月目標合計</p></td>
+
+					<td align="right" class="nowrap">
+						<p>
+							<span class="f16"><span id="objectivesProceedsMonthly"/></span><span id="objectivesProceedsMonthlyYen" class="mTani" style="dummy">円</span>
+						</p>
+						<input type="hidden" id="objectivesProceedsMonthly"/>
+					</td>
+
+					<td align="right" class="nowrap">
+						<p>
+							<span class="f16"><span id="totalObjectivesTotal"/></span><span id="totalObjectivesTotalYen" name="totalObjectivesTotalYen" class="mTani" style="dummy">円</span>
+						</p>
+						<input type="hidden" id="totalObjectivesTotal-1"/>
+					</td>
+
+					<div id="totalItems" class="nowrap">
+						<td align="right" class="pr10">
+							<p>
+								<input type="hidden" id="totalIndex-x"/>
+								<span class="f16"><span id="totalObjectivesProceeds" /></span><span id="totalObjectivesProceedsYen" name="totalObjectivesProceedsYen" class="mTani" style="dummy">円</span>
+							</p>
+							<input type="hidden" id="totalObjectivesProceeds-1"/>
+						</td>
+					</div>
+				</tr>
+		</table>
+	</div>
+
+
+		<span id="isScreenModeInput-3" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+				<div class="clearfix centerAuto" style="width:320px;">
+					<a class="fleft btn btn_9c mr2" onclick="linkSubmit('doSaveObj');" >保存する</a>
+					<input type="submit" id="doSaveObj" onclick="return saveConfirm('商品グループ別目標');" style="display:none"/>
+					<a class="fleft btn btn_10c fleft" onclick="linkSubmit('doNextMonth');" >保存して翌月を入力する</a>
+					<input type="submit" id="doNextMonth" onclick="return saveConfirm('商品グループ別目標');" style="display:none"/>
+				</div>
+			</div>
+			<div class="tableBack pt10 pl15 pr15 pb10">
+				<a class="backSamePage" onclick="linkSubmitSaveAlert('doHmma02706');" >月別売上目標に戻る</a>
+				<input type="submit" id="doHmma02706" style="display:none"/>
+			</div>
+		</span>
+
+		<span id="isScreenModeView-3" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+				<div class="clearfix centerAuto" style="width:300px;">
+					<a class="fleft btn btn_9c mr2" onclick="linkSubmit('doObjEdit');" >編集する</a>
+					<input type="submit" id="doObjEdit" style="display:none"/>
+					<a class="fleft btn btn_9c fleft" onclick="linkSubmit('doNextMonth');" >翌月へ</a>
+					<input type="submit" id="doNextMonth" style="display:none"/>
+				</div>
+			</div>
+			<div class="tableBack pt10 pl15 pr15 pb10">
+				<a class="backSamePage mt10" onclick="linkSubmitSaveAlert('doHmma02706');" >月別売上目標に戻る</a>
+				<input type="submit" id="doHmma02706" style="display:none"/>
+			</div>
+		</span>
+
+		<span id="isScreenModeEdit-3" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10 clearfix">
+				<div class="clearfix centerAuto" style="width:300px;">
+					<a class="fleft btn btn_9c mr2" onclick="linkSubmit('doObjView');" >確認へ</a>
+					<a class="fleft btn btn_9c fleft" onclick="linkSubmitSaveAlert('doObjView');" >保存して確認へ</a>
+					<input type="submit" id="doObjView" style="display:none"/>
+				</div>
+			</div>
+		</span>
+
+<input type="hidden" id="yearItemsSave" />
+<input type="hidden" id="monthItemsSave" />
+
+<input type="hidden" id="syohinGItemsSave" />
+
+<input type="hidden" id="objItemsSave" />
+<input type="hidden" id="soggItemsSave" />
+
+<input type="hidden" id="moveAlertFlg" />
+<input type="hidden" id="objSaveFlag" />
+
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30" />
+<input type="hidden" id="schTenpoGroupItemsSave-30" />
+<input type="hidden" id="kengenTenpoGroupKbn-30"/>
+
+<input type="hidden" id="titleValue" />
+
+</form>
+</body>
+
+</html>

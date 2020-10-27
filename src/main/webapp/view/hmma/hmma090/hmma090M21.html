@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>店舗情報設定-店舗編集 画面</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/remodal.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/remodal-default-theme.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/pkremodal.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M21.css" type="text/css" />
+
+<script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+
+<script src="../../../js/tiny_mce-4.6.2/tinymce.min.js"></script>
+
+<script type="text/javascript" src="../../../js/hmma/hmma090/remodal.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090M21.js?var=201711a"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+
+.Sub_del_icon			{display:none;}
+
+</style>
+</head>
+<body>
+
+<form id="hmma090M21Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+    <!-- サブ機能メニュー -->
+        <div id="subMenuCenter" class="pl15">
+            <ul class="groupTabContainer">
+            	<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+						<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<span id="isNewReservationFormFlg" te:omittag="true">
+				<span id="isnewReservationFormBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+			</ul>
+        </div>
+	<!--<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma090M4');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />LM設定トップ</a>
+		<input type="submit" id="doHmma090M4" style="display:none;"/>
+	</div>--><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+	<h3 class="mb0" style="margin-top:-1px;"><p><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" /><span id="ofNameDisp-1"/>の店舗編集</p></h3>
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+
+	<div id="edit_div" >
+		<table class="normalTable mb10">
+	         <tr>
+	             <th width="100px" class="nowrap">
+	                 <p>店舗名</p>
+	             </th>
+	             <td align="left">
+	                 <span id="ofNameDisp-2"/>
+	             </td>
+	             <th width="100px" class="nowrap">
+	                 <p>LiveMembers URL</p>
+	             </th>
+	             <td align="left">
+	                 <span id="isNotLmNotFlag">
+		                 <p>
+							<span id="liveMembersURLSpan"><img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" /><a id="goLiveMemberTop" href="" onclick="this.target='_blank';return true;"><span id="liveMemberUrl-1" te:omittag="true"/></a></span>
+						</p>
+					</span>
+	             </td>
+	         </tr>
+                <tr>
+                    <th width="120px" class="nowrap">
+                        <p>プッシュ通知</p>
+                    </th>
+                    <td align="left"  colspan="3">
+                        <p style="border-bottom: 1px solid #babbb3; padding-bottom:5px;">プッシュ通知で知らせる機能を選択してください。<br/>
+                        ※ユーザ側でプッシュ通知をOFFに出来る為、設定した機能を必ずプッシュ通知でお知らせする訳ではありません</p>
+
+					    <div style="border-bottom: 1px solid #babbb3; padding:5px 0;"><label><input type="checkbox" id="pushJizenTuuchiFlg" onkeypress="enterCancel(event||window.event);" ></input><span class="pr10">予約メールが事前通知日数で設定した日時</span></label><a onclick="linkSubmit('doHmma090M1');">→ 予約メール事前通知日数初期値設定</a><input type="submit" id="doHmma090M1" style="display:none;"/><br/></div>
+                        <div style="border-bottom: 1px solid #babbb3; padding:5px 0;"><label><input type="checkbox" id="pushOshiraseUpdateFlg" onkeypress="enterCancel(event||window.event);" ></input><span class="pr10">お知らせが更新された時</span></label><a onclick="linkSubmit('doHmma090M6');">→ お知らせ管理</a><input type="submit" id="doHmma090M6" style="display:none;"/><br/></div>
+                        <div style="padding-top:5px;"><label><input type="checkbox" id="pushBanerUpdateFlg" onkeypress="enterCancel(event||window.event);" ></input><span class="pr10">バナーが更新された時</span></label><a onclick="linkSubmit('doHmma090M22');">→ バナー設定</a><input type="submit" id="doHmma090M22" style="display:none;"/></div>
+                    </td>
+                </tr>
+				<tr>
+					<th style="width:130px;">店舗メイン画像</th>
+					<td style="width:40%; vertical-align: top;">
+						<p>店舗トップページのメイン画像になります。<br/>画像をアップロードすると自動でスマホ用のサイズにリサイズします。</p>
+						<p>※最大1枚</p>
+						<p>※横画像推奨</p>
+						<div class="mt5">
+							<a href="#modal01"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma/icon/help_w.png"/>配置場所サンプルイメージ</a>
+						</div>
+
+						<!-- モーダル -->
+						<div class="remodal pkmodal" data-remodal-id="modal01">
+							<div class="header clfx">
+								<img src="../../../img/hmma/header/blank_logo.png" alt="PowerKnowledge" />
+								<a data-remodal-action="close" class="close"><span>閉じる</span></a>
+							</div>
+							<h6>画像配置場所</h6>
+							<div class="box" style="text-align:center;">
+								<p class="mb10">店舗トップページのメイン画像となります。</p>
+								<img class="mb10" src="../../../img/hmma090/hmma090M21/iphone01.png" />
+							</div>
+							<div class="btnarea">
+								<div class="btncenter">
+									<a class="btn btn_4c" data-remodal-action="close" >閉じる</a>
+								</div>
+							</div>
+						</div>
+						<!-- /モーダル -->
+
+						<span id="isattachFileMainImgFlg-1" te:omittag="true">
+							<div class="shop-mainpicture">
+								<img id="mainUploadImage" src="dummy"/>
+								<div class="mt5">
+									<label class="file_design" style="display:inline-block;">
+										<a id="doMainImageDeleteLink" href="#" onclick="linkSubmit('doMainImageDelete');" class="btn_s btn_4c_s centerAuto">削除</a>
+										<input type="submit" id="doMainImageDelete" style="display:none;"/>
+									</label>
+								</div>
+							</div>
+						</span>
+						<span id="isNotattachFileMainImgFlg-100" te:omittag="true">
+							<div class="mt5">
+								<label class="file_design" style="display:inline-block;">
+										<div id="doMainImageUpLoadDisplay" class="btn_s btn_6c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像挿入</div>
+										<a><input type="file" id="syoukaiMainImgFile" onchange="linkSubmit('doMainImageUpLoad');" /></a>
+										<input type="submit" id="doMainImageUpLoad" style="display:none;"/>
+								</label>
+							</div>
+						</span>
+					</td>
+					 <th width="120px" class="nowrap">
+                        <p>外観内視画像</p>
+                    </th>
+                    <td style="vertical-align: top;">
+                    	<p>店舗トップページのサブ画像となります。</p>
+						<p>※最大5枚</p>
+						<p>※アイキャッチ画像は他店舗も表示される一覧画面にも表示されますので自店舗だとわかる画像を選択してください（横画像推奨）</p>
+						<div class="mt5">
+							<a href="#modal02"><img class="mr2" src="../../../img/hmma/icon/help_w.png"/>配置場所サンプルイメージ</a>
+						</div>
+						<!-- モーダル -->
+						<div class="remodal pkmodal" data-remodal-id="modal02">
+							<div class="header clfx">
+								<img src="../../../img/hmma/header/blank_logo.png" alt="PowerKnowledge" />
+								<a data-remodal-action="close" class="close"><span>閉じる</span></a>
+							</div>
+							<h6>画像配置場所</h6>
+							<div class="box">
+								<table class="sample-sabpictures">
+									<tr>
+										<th><span>店舗トップページ</span></th>
+										<th><span>一覧ページ</span></th>
+									</tr>
+									<tr>
+										<td><p>店舗トップページの店舗紹介の箇所に最大5枚表示されます。※横画像推奨</p></td>
+										<td><p>アイキャッチに選択した画像は、他の店舗も表示される一覧ページに表示されますので自店舗だとわかる画像をアイキャッチに選択してください。</p></td>
+									</tr>
+									<tr>
+										<td><img src="../../../img/hmma090/hmma090M21/iphone02.png" /></td>
+										<td><img src="../../../img/hmma090/hmma090M21/iphone03.png" /></td>
+
+									</tr>
+								</table>
+							</div>
+							<div class="btnarea">
+								<div class="btncenter">
+									<a class="btn btn_4c" data-remodal-action="close" >閉じる</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="mt5">
+							<label class="file_design" style="display:inline-block;">
+								<span id="isSubImgMax5" te:omittag="true">
+									<div id="doEyecatchImageUpLoadLink" class="btn_s btn_6c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像挿入
+									<a><input type="file" id="syoukaiEyeCatchingImgFile" onchange="linkSubmit('doEyecatchImageUpLoad');"/></a>
+									<input type="submit" id="doEyecatchImageUpLoad" style="display:none;"/></div>
+								</span>
+								<span id="isNotSubImgMax5" te:omittag="true">
+									<p class="fRed">最大枚数の5枚となりました。画像を削除してから追加してください。</p>
+								</span>
+							</label>
+						</div>
+
+						<div class="shop-sabpictures">
+							<ul>
+								<div id="subImg" class="imageposition">
+									<span id="subImgItems">
+										<span id="isSubImgNotFlag" te:omittag="true">
+											<span id="isattachFileEyecatchImgFlg" te:omittag="true">
+												<li>
+													<div class="box clfx">
+														<div class="boxleft">
+															<span><img id="eyecatchUploadImage" src="dummy"/></span>
+														</div>
+														<div class="boxright">
+															<label>
+																<input id="eyeCatchingImgUsedFlg" name="subImg" type="radio" value="dummy"></input>アイキャッチに使用
+															</label>
+															<div id="subDel" class="dummy">
+																<label class="file_design" style="display:inline-block;">
+																	<a id="doSubImgDeleteLink" href="#" onclick="dummy" class="btn_s btn_4c_s">削除</a>
+																	<input type="submit" id="doSubImgDelete" style="display:none;"/>
+																</label>
+															</div>
+														</div>
+													</div>
+												</li>
+											</span>
+										</span>
+									</span>
+								</div>
+							</ul>
+						</div>
+                    </td>
+				</tr>
+                <tr>
+                    <th width="120px" class="nowrap" rowspan="2">
+                        <p>店舗紹介文</p>
+                    </th>
+                    <td rowspan="2" style="padding-bottom:12px;">
+                    	<P>店舗トップページに表示されます。<br/>
+                    	タイトル</P>
+                        <textarea id="syoukaiTitle" title="タイトル" class="inputText line15" style="width:450px; height:60px; margin-top: 5px; margin-bottom: 5px;"></textarea>
+                        <P>紹介文</P>
+                        <textarea id="syoukaiText" title="紹介文" class="inputText line15" style="width:450px; height:120px; margin-top: 5px;"></textarea>
+                    </td>
+                    <th width="120px" class="nowrap">
+                        <p>定休日</p>
+                    </th>
+                    <td style="vertical-align: top; top; padding-bottom:12px;">
+                    	<p>記載がない場合は<a onclick="linkSubmit('doHmma09021');">営業時間設定</a>で設定してる定休日が表示されます。</p>
+                        <textarea id="syoukaiTeikilyuubiText" title="定休日" class="inputText line15" style="width:450px; height:60px; margin-top: 5px;" placeholder="月、火曜日"></textarea>
+                        <input type="submit" id="doHmma09021" style="display:none;"/>
+                    </td>
+               </tr>
+               <tr>
+					<th width="120px" class="nowrap">
+                        <p>営業時間</p>
+                    </th>
+                    <td style="vertical-align: top; top; padding-bottom:12px; padding-top:5px">
+                   		<p>記載がない場合は<a onclick="linkSubmit('doHmma09021');">営業時間設定</a>で設定してる時間が表示されます。</p>
+                        <textarea id="syoukaiEigiyouJikanText" title="営業時間" class="inputText line15" style="width:450px; height:60px; margin-top: 5px;" placeholder="水木金10:00～21:00　土日10:00～20:00"></textarea>
+                        <input type="submit" id="doHmma09021" style="display:none;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <th width="120px" class="nowrap">
+                        <p>最寄り駅</p>
+                    </th>
+                    <td>
+                        <textarea id="syoukaiMoyoriEkiText" title="最寄り駅" class="inputText line15" style="width:450px; height:80px;"></textarea>
+                    </td>
+					<th width="120px" class="nowrap" rowspan="2">
+                        <p>アクセス</p>
+                    </th>
+                    <td rowspan="2" style="vertical-align: top; padding-bottom:12px; padding-top:5px">
+                    	<p>店舗までのアクセス方法を記入してください。</p>
+                        <textarea id="syoukaiAccessText" title="アクセス" class="inputText line15" style="width:450px; height:200px; margin-top: 5px;" placeholder="○○○駅の南出口からコンビニを右手に直進して1つ目の信号を左に曲がるとすぐです！"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th width="120px" class="nowrap">
+                        <p>地図</p>
+                    </th>
+                    <td style="vertical-align: top; padding-bottom:12px">
+                   		<p>Googleマップの埋め込みタグを貼り付けてください。※地図表示機能で使用します。</p>
+						<div class="mt5 mb5">
+							<a href="#modal03"><img src="../../../img/hmma/icon/help_w.png" class="mr2" />埋め込みタグの貼り付け方</a>
+						</div>
+						<!-- モーダル -->
+						<div class="remodal pkmodal" data-remodal-id="modal03">
+							<div class="header clfx">
+								<img src="../../../img/hmma/header/blank_logo.png" alt="PowerKnowledge" />
+								<a data-remodal-action="close" class="close"><span>閉じる</span></a>
+							</div>
+							<h6>埋め込みタグの貼り付け方</h6>
+							<div class="box" style="padding:15px;">
+								<p class="mb5"><a target="_blank" href="https://maps.google.co.jp/"><img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" />Googleマップ</a>を開き、埋め込みたい住所を表示します。</p>
+								<p class="mb5"><span class="mr5">1.</span>メニューアイコンをクリック</p>
+								<img src="../../../img/hmma090/hmma090M21/googlemap_01.jpg" />
+								<p class="mb5 mt15"><span class="mr5">2.</span>地図を共有または埋め込むをクリック</p>
+								<img src="../../../img/hmma090/hmma090M21/googlemap_02.jpg" />
+								<p class="mb5 mt15"><span class="mr5">3.</span>地図を埋め込むを選択し、下の赤枠の文字を全てコピーして貼り付けてください。</p>
+								<img src="../../../img/hmma090/hmma090M21/googlemap_03.jpg" />
+								<p class="mb10 mt15 f10">※ブラウザのバージョンによっては、埋め込みの場所が違う場所にある場合があります。</p>
+							</div>
+							<div class="btnarea">
+								<div class="btncenter">
+									<a class="btn btn_4c" data-remodal-action="close" >閉じる</a>
+								</div>
+							</div>
+						</div>
+						<!-- /モーダル -->
+
+                        <textarea id="syoukaiMapUrl" title="地図" class="inputText line15" style="width:380px; height:20px; margin-top: 5px;"></textarea>
+						<a class="btn_4c_s btn_s fright mt5" type="button" name="link" onclick="mapPreview();"><img src="../../../img/hmma/icon/blankWindow.png" class="mb2 mr2" />確認</a>
+						<!-- モーダル -->
+						<div class="remodal pkmodal" data-remodal-id="modal04">
+							<div class="header clfx">
+								<img src="../../../img/hmma/header/blank_logo.png" alt="PowerKnowledge" />
+								<a data-remodal-action="close" class="close"><span>閉じる</span></a>
+							</div>
+							<div id="mapPreview">
+							</div>
+							<div class="btnarea">
+								<div class="btncenter">
+									<a class="btn btn_4c" data-remodal-action="close" >閉じる</a>
+								</div>
+							</div>
+						</div>
+						<!-- /モーダル -->
+
+                    </td>
+                </tr>
+			</table>
+			</div>
+		</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10" >
+			<a id="doOnceFinishSaveLink"  href="javascript:void(0);" onclick="linkSubmit('doOnceFinishSave');" class="btn btn_10c centerAuto">更新</a>
+			<input type="submit" id="doOnceFinishSave" style="display:none;" onclick="return insertConfirm();"/>
+		</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+    <a class="backSamePage" onclick="linkSubmit('doHmma090M20');">戻る</a>
+    <input type="submit" id="doHmma090M20" style="display:none;"/>
+    </div>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="officeCd"/>
+
+<input type="hidden" id="newReservationFormFlg"/>
+
+</form>
+</body>
+</html>

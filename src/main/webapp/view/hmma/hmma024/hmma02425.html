@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－作業時間</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+</head>
+<body>
+<form id="hmma02425Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack');" class="back">&nbsp;</a>作業時間を店舗ごとに設定&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="goodsName" te:omittag="true"/></h2>
+	<div class="tableBack pt10 pb10 pl15">
+		<p>
+		通常技術商品は作業時間を必ず設定してください。<br />
+		</p>
+	</div>
+<!-- 	<div class="tableBack pt10 pb10 pl15"> -->
+<!-- 		<p> -->
+<!-- 		商品の作業時間を設定しない場合は商品グループ作業時間が適応されます。<br /> -->
+<!-- 		<table> -->
+<!-- 			<tr> -->
+<!-- 				<td>この商品の商品グループ</td> -->
+<!-- 				<td>: <img src="../../../img/hmma/icon/item2.png" /><span id="groupName" te:omittag="true"/></td> -->
+<!-- 			</tr> -->
+<!-- 			<tr> -->
+<!-- 				<td>商品グループ作業時間</td> -->
+<!-- 				<td>: <img src="../../../img/hmma/icon/clock.png" /><span class="bold"><span id="groupWorkingTime" te:omittag="true"/></span></td> -->
+<!-- 			</tr> -->
+<!-- 		</table> -->
+<!-- 		</p> -->
+<!-- 	</div> -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBack">
+		<table id="goodsTbl" width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap">
+					<p>店舗名</p>
+				</td>
+				<td class="end nowrap">
+					<p>作業時間</p>
+				</td>
+				<td class="end nowrap">
+                    <p>最終予約可能時間</p>
+                </td>
+			</tr>
+		<!-- 繰り返し-->
+			<tbody id="workTimeDtoItems">
+				<tr id="workTimeRows" class="dummy">
+					<td class="nowrap">
+						<p><img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp"/></p>
+					</td>
+					<td>
+						<select id="workHh"></select>:<select id="workMm" ></select>
+						<p><span id="workHhMessage" class="valimes"/></p>
+					</td>
+					<td>
+                        <select id="lastReservationHh"></select>:<select id="lastReservationMm" ></select>
+						<p><span id="lastReservationHhMessage" class="valimes"/></p>
+                    </td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<p>※商品区分が通常技術の場合、作業時間は必須入力です。</p>
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定" class="btn" style="display:none;" />
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+<input type="hidden" id="goodsText" />
+<input type="hidden" id="goodsImageItemsSave" />
+<input type="hidden" id="thumbnailImageUrl" />
+<input type="hidden" id="tempFolder" />
+
+</form>
+</body></html>

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ご予約</title>
+</head>
+<body>
+
+<form id="hmml01002Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2 class="step">ご予約</h2>
+
+		<div id="baseContentsContainer">
+			<div id="isNotHmml01001SkipFlg" te:omittag="true">
+				<ul id="stepContainer">
+					<li>1</li>
+					<li>2</li>
+					<li class="on">3</li>
+					<li>4</li>
+					<li class="mr0">5</li>
+				</ul>
+			</div>
+			<div id="isHmml01001SkipFlg" te:omittag="true">
+				<ul id="stepContainer" class="step4">
+					<li>1</li>
+					<li class="on">2</li>
+					<li>3</li>
+					<li class="mr0">4</li>
+				</ul>
+			</div>
+			<h3>来店日と時間を選択してください。<br/><span class="txt-en">[select the time and date of visit.]</span></h3>
+
+<!-- テキストSTART -->
+<div class="textarea_calender">
+<span id="reservationCalenderPageText" te:omittag="true" te:escape="false"/>
+</div>
+<!-- テキストEND -->
+			<div id="contentsContainer">
+				<div class="textBlock1 clearfix">
+					<p class="icoRSOK">ご予約可能<br/><span class="txt-en">[Reservation available]</span></p>
+					<div id="isNotSuppressAskByTel-1" te:omittag="true">
+					<p class="icoRSTel">一部ご予約可能(お電話にてお問合わせください。)<br/><span class="txt-en">[Partly possible reservation(Please call for Inquiry)]</span></p>
+					</div>
+					<p class="icoRSOut">ご予約不可<br/><span class="txt-en">[Reservation unavailable]</span></p>
+					<div id="isNotSuppressAskByTel-2" te:omittag="true">
+					<p class="tel fright">Tel: <span class="numL"><span id="telNumberStr-1"  te:omittag="true"/></span></p>
+					</div>
+				</div>
+
+				<table class="chooseDay">
+					<thead>
+						<tr class="month">
+							<td rowspan="2" class="prev">
+		<input type="submit" id="doHmml01002p" style="display:none;"/><a onclick="linkSubmit('doHmml01002p')"><p>前の週へ<br/><span class="txt-en">[Last week]</span></p></a>
+							</td>
+		<span id="monthTitleItems" te:omittag="true">
+			<td id="colsValue" class="monthText" colspan="dummy">
+				<p><span id="yearStr" te:omittag="true"/><span class="unit">年</span><span id="monthStr" te:omittag="true"/><span class="unit">月</span></p>
+			</td>
+		</span>
+							<td rowspan="2" class="next">
+		<input type="submit" id="doHmml01002n" style="display:none;"/><a onclick="linkSubmit('doHmml01002n')"><p>次の週へ<br/><span class="txt-en">[Next week]</span></p></a>
+							</td>
+						</tr>
+						<tr class="day">
+		<span id="dateTitleItems" te:omittag="true">
+							<td>
+								<p>	<span class="clDay"><span id="dateStr"  te:omittag="true"/></span><br /><span id="weekStr"  te:omittag="true"/></p>
+							</td>
+		</span>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="timeCell">
+								<table>
+		<span id="timeTitleItems-1" te:omittag="true">
+									<tr id="timeClassValue"  class="dummy">
+										<td>
+											<p><span id="timeStr-1"  te:omittag="true"/></p>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime01Items" te:omittag="true">
+									<tr id="sts01ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-1" te:omittag="true">
+				<input type="submit" id="doHmml01003c01" style="display:none;"/>
+														<a id="doHmml01003c01Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-1" te:omittag="true">
+				<span id="isHoliday-1" te:omittag="true">
+														<p id="row01HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-1" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime02Items" te:omittag="true">
+									<tr id="sts02ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-2" te:omittag="true">
+				<input type="submit" id="doHmml01003c02" style="display:none;"/>
+														<a id="doHmml01003c02Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-2" te:omittag="true">
+				<span id="isHoliday-2" te:omittag="true">
+														<p id="row02HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-2" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime03Items" te:omittag="true">
+									<tr id="sts03ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-3" te:omittag="true">
+				<input type="submit" id="doHmml01003c03" style="display:none;"/>
+														<a id="doHmml01003c03Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-3" te:omittag="true">
+				<span id="isHoliday-3" te:omittag="true">
+														<p id="row03HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-3" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime04Items" te:omittag="true">
+									<tr id="sts04ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-4" te:omittag="true">
+				<input type="submit" id="doHmml01003c04" style="display:none;"/>
+														<a id="doHmml01003c04Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-4" te:omittag="true">
+				<span id="isHoliday-4" te:omittag="true">
+														<p id="row04HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-4" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime05Items" te:omittag="true">
+									<tr id="sts05ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-5" te:omittag="true">
+				<input type="submit" id="doHmml01003c05" style="display:none;"/>
+														<a id="doHmml01003c05Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-5" te:omittag="true">
+				<span id="isHoliday-5" te:omittag="true">
+														<p id="row05HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-5" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime06Items" te:omittag="true">
+									<tr id="sts06ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-6" te:omittag="true">
+				<input type="submit" id="doHmml01003c06" style="display:none;"/>
+														<a id="doHmml01003c06Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-6" te:omittag="true">
+				<span id="isHoliday-6" te:omittag="true">
+														<p id="row06HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-6" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="reserveTable">
+								<table>
+		<span id="resvTime07Items" te:omittag="true">
+									<tr id="sts07ClassValue"  class="dummy">
+										<td>
+			<span id="isReservation-7" te:omittag="true">
+				<input type="submit" id="doHmml01003c07" style="display:none;"/>
+														<a id="doHmml01003c07Link" onclick="dummy"><span id="statusDsp"  te:omittag="true"/></a>
+			</span>
+			<span id="isNotReservation-7" te:omittag="true">
+				<span id="isHoliday-7" te:omittag="true">
+														<p id="row07HeightValue" style="dummy"><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+				<span id="isNotHoliday-7" te:omittag="true">
+														<p><span id="statusDsp"  te:omittag="true"/></p>
+				</span>
+			</span>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+							<td class="timeCell timeCellRight">
+								<table>
+		<span id="timeTitleItems-2" te:omittag="true">
+									<tr id="timeClassValue"  class="dummy">
+										<td>
+											<p><span id="timeStr-2"  te:omittag="true"/></p>
+										</td>
+									</tr>
+		</span>
+								</table>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="textBlock1 clearfix mb28">
+					<p class="fleft">
+						<p class="icoRSOK">ご予約可能<br/><span class="txt-en">[Reservation available]</span></p>
+						<div id="isNotSuppressAskByTel-3" te:omittag="true">
+						<p class="icoRSTel">一部ご予約可能(お電話にてお問合わせください。)<br/><span class="txt-en">[Partly possible reservation(Please call for Inquiry)]</span></p>
+						</div>
+						<p class="icoRSOut">ご予約不可<br/><span class="txt-en">[Reservation unavailable]</span></p>
+					</p>
+					<div id="isNotSuppressAskByTel-4" te:omittag="true">
+					<p class="tel fright">Tel: <span class="numL"><span id="telNumberStr-2"  te:omittag="true"/></span></p>
+					</div>
+				</div>
+
+				<div class="clearfix">
+					<input type="submit" id="doHmml01001"  style="display:none;"/><a class="btnWSL btnBack" onclick="linkSubmit('doHmml01001');">戻る</a>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+
+
+<br/>
+
+<input type="hidden" id="resvTime01ItemsSave"/>
+<input type="hidden" id="resvTime02ItemsSave"/>
+<input type="hidden" id="resvTime03ItemsSave"/>
+<input type="hidden" id="resvTime04ItemsSave"/>
+<input type="hidden" id="resvTime05ItemsSave"/>
+<input type="hidden" id="resvTime06ItemsSave"/>
+<input type="hidden" id="resvTime07ItemsSave"/>
+<input type="hidden" id="dspPageNo"/>
+</form>
+
+</body>
+</html>

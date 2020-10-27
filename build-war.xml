@@ -1,0 +1,821 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<project name="hm" basedir=".">
+
+	<path id="hm_temp.classpath">
+		<fileset dir="../hm_temp/src/main/webapp/WEB-INF/lib">
+			<include name="**/*.jar" />
+		</fileset>
+		<fileset dir="../hm_temp/lib">
+			<include name="**/*.jar" />
+		</fileset>
+	</path>
+
+	<target name="copyFiles">
+		<mkdir dir="../hm_temp"/>
+		<delete dir="../hm_temp" defaultexcludes="false" />
+		<copy todir="../hm_temp" >
+			<fileset dir="./" excludes="**/*.class" />
+		</copy>
+		<copy file="/var/lib/jenkins/jobs/grcommon/workspace/gr/gr.jar" todir="../hm_temp/src/main/webapp/WEB-INF/lib" />
+		<copy file="/var/lib/jenkins/jobs/grcommon/workspace/gr/lib/skutility.jar" todir="../hm_temp/src/main/webapp/WEB-INF/lib" />
+	</target>
+
+	<target name="deleteConfig">
+
+		<echo>設定ファイル削除</echo>
+		<delete file="../hm_temp/src/main/resources/jdbc.dicon" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/resources/env.txt" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/resources/creator.dicon" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/resources/hm.properties" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/resources/log4j.properties" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/resources/teedaErrorPage.dicon" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/resources/customizer.dicon" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/webapp/WEB-INF/web.xml" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmma">
+
+		<echo>hmma用のファイルを削除</echo>
+		<delete>
+			<fileset dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmma" defaultexcludes="false" >
+				<exclude name="**/hmma016/*Dto.java"/>
+				<exclude name="**/hmma016/*Dao.java"/>
+			</fileset>
+		</delete>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmma" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmaLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmma" includeEmptyDirs="true" defaultexcludes="false"/>
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmma" includeEmptyDirs="true" defaultexcludes="false"/>
+		<delete dir="../hm_temp/src/main/webapp/view/help" includeEmptyDirs="true" defaultexcludes="false"/>
+
+	</target>
+
+	<target name="deleteHmmb">
+
+		<echo>hmmb用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmmb" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmmb" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmbLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmmb" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmmb" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmmh">
+
+		<echo>hmmh用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmmh" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmmh" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmhSessionMonitoringInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmmh" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmmh" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmmk">
+
+		<echo>hmmk用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmmk" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmmk" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmkLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmmk" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmmk" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmml">
+
+		<echo>hmml用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmlLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmlLineupControlInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmme">
+
+		<echo>hmme用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmeLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmmn">
+
+		<echo>hmmn用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmmn" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmmn" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmnLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmmn" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmmn" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmtl">
+
+		<echo>batch用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/batch" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+	
+	<target name="deleteHmms">
+
+		<echo>hmms用のファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmms" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmms" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/hmmsLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmms" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmms" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="hmma.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmmb"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmtl"/>
+		
+		<antcall target="deleteHmms"/>
+
+	</target>
+
+	<target name="hmmb.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmtl"/>
+		
+		<antcall target="deleteHmms"/>
+
+	</target>
+
+	<target name="hmmh.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmb"/>
+
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmtl"/>
+		
+		<antcall target="deleteHmms"/>
+
+	</target>
+
+	<target name="hmmk.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmb"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmtl"/>
+		
+		<antcall target="deleteHmms"/>
+
+	</target>
+	
+	<!-- hmmeと同居するのでhmmeは消さない -->
+	<target name="hmml.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmb"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmtl"/>
+		
+		<antcall target="deleteHmms"/>
+
+	</target>
+
+	<target name="hmmn.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmb"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmtl"/>
+
+		<antcall target="deleteHmms"/>
+
+	</target>
+
+	<target name="hmtl.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmb"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmms"/>
+
+	</target>
+	
+	<target name="hmms.deleteFile" depends="copyFiles">
+
+		<antcall target="deleteConfig"/>
+
+		<antcall target="deleteHmma"/>
+
+		<antcall target="deleteHmmb"/>
+	
+		<antcall target="deleteHmmk"/>
+
+		<antcall target="deleteHmmh"/>
+
+		<antcall target="deleteHmml"/>
+
+		<antcall target="deleteHmme"/>
+
+		<antcall target="deleteHmmn"/>
+
+		<antcall target="deleteHmtl"/>
+		
+	</target>
+
+	<target name="settingHm">
+
+		<echo>テスト用の設定ファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/resources/test"/>
+
+		<echo>本番用の設定ファイルを削除</echo>
+		<delete dir="../hm_temp/src/main/resources/release"/>
+
+		<echo>コンパイル</echo>
+		<javac srcdir="../hm_temp/src/main/java" destdir="../hm_temp/src/main/webapp/WEB-INF/classes" includeAntRuntime="no" debug="true" debuglevel="lines,vars,source">
+			<classpath refid="hm_temp.classpath"/>
+		</javac>
+
+		<echo>ソースフォルダにあるjavaファイル以外をコピー</echo>
+		<copy todir="../hm_temp/src/main/webapp/WEB-INF/classes">
+			<fileset dir="../hm_temp/src/main/java" excludes="**/*.java"/>
+		</copy>
+
+		<echo>resourcesから設定ファイルをコピー</echo>
+		<copydir src="../hm_temp/src/main/resources" dest="../hm_temp/src/main/webapp/WEB-INF/classes"/>
+
+	</target>
+
+	<target name="hmma-war" depends="hmma.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmma/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmma.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmma-test-war" depends="hmma.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmma/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmma.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmb-war" depends="hmmb.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmb/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmmb.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmb-test-war" depends="hmmb.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmb/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmmb.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmh-war" depends="hmmh.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmh/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmmh.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmh-test-war" depends="hmmh.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmh/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmmh.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmk-war" depends="hmmk.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmk/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmmk.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmk-test-war" depends="hmmk.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmk/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmmk.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmml-war" depends="hmml.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmml/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmml.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmml-test-war" depends="hmml.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmml/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmml.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmn-war" depends="hmmn.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmmn/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmmn.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmmn-test-war" depends="hmmn.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmmn/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmmn.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmtl-war" depends="hmtl.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmtl/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmtl.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmtl-test-war" depends="hmtl.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmtl/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmtl.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+	
+	<target name="hmms-war" depends="hmms.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/release/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/release/config_hmms/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../release/hm-hmms.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="hmms-test-war" depends="hmms.deleteFile">
+
+		<echo>設定ファイルをコピー</echo>
+		<copy file="../hm_temp/src/main/resources/test/config_cm/jdbc.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/env.txt" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/creator.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/hm.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/log4j.properties" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/teedaErrorPage.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/customizer.dicon" todir="../hm_temp/src/main/resources"/>
+		<copy file="../hm_temp/src/main/resources/test/config_hmms/web.xml" todir="../hm_temp/src/main/webapp/WEB-INF"/>
+
+		<antcall target="settingHm"/>
+
+		<echo>war作成</echo>
+		<jar jarfile="../test/hm-hmms.war">
+			<fileset dir="../hm_temp/src/main/webapp"/>
+		</jar>
+
+	</target>
+
+	<target name="clear-war">
+
+		<antcall target="clear-test-war"/>
+		<antcall target="clear-release-war"/>
+
+	</target>
+
+	<target name="clear-test-war">
+
+		<mkdir dir="../test"/>
+		<delete dir="../test" defaultexcludes="false" />
+
+	</target>
+
+	<target name="clear-release-war">
+
+		<mkdir dir="../release"/>
+		<delete dir="../release" defaultexcludes="false" />
+
+	</target>
+
+	<target name="create-hmma-test-war" depends="clear-test-war">
+
+		<antcall target="hmma-test-war"/>
+
+	</target>
+
+	<target name="create-hmmb-test-war" depends="clear-test-war">
+
+		<antcall target="hmmb-test-war"/>
+
+	</target>
+
+	<target name="create-hmmh-test-war" depends="clear-test-war">
+
+		<antcall target="hmmh-test-war"/>
+
+	</target>
+
+	<target name="create-hmmk-test-war" depends="clear-test-war">
+
+		<antcall target="hmmk-test-war"/>
+
+	</target>
+
+	<target name="create-hmml-test-war" depends="clear-test-war">
+
+		<antcall target="hmml-test-war"/>
+
+	</target>
+
+	<target name="create-hmmn-test-war" depends="clear-test-war">
+
+		<antcall target="hmmn-test-war"/>
+
+	</target>
+
+	<target name="create-hmtl-test-war" depends="clear-test-war">
+
+		<antcall target="hmtl-test-war"/>
+
+	</target>
+	
+	<target name="create-hmms-test-war" depends="clear-test-war">
+
+		<antcall target="hmms-test-war"/>
+
+	</target>
+
+	<target name="create-hmma-war" depends="clear-release-war">
+
+		<antcall target="hmma-war"/>
+
+	</target>
+
+	<target name="create-hmmb-war" depends="clear-release-war">
+
+		<antcall target="hmmb-war"/>
+
+	</target>
+
+	<target name="create-hmmh-war" depends="clear-release-war">
+
+		<antcall target="hmmh-war"/>
+
+	</target>
+
+	<target name="create-hmmk-war" depends="clear-release-war">
+
+		<antcall target="hmmk-war"/>
+
+	</target>
+
+	<target name="create-hmml-war" depends="clear-release-war">
+
+		<antcall target="hmml-war"/>
+
+	</target>
+
+	<target name="create-hmmn-war" depends="clear-release-war">
+
+		<antcall target="hmmn-war"/>
+
+	</target>
+
+	<target name="create-hmtl-war" depends="clear-release-war">
+
+		<antcall target="hmtl-war"/>
+
+	</target>
+	
+	<target name="create-hmms-war" depends="clear-release-war">
+
+		<antcall target="hmms-war"/>
+
+	</target>
+
+	<target name="create-test-war" depends="clear-test-war">
+
+		<antcall target="hmma-test-war"/>
+		<antcall target="hmmb-test-war"/>
+		<antcall target="hmmk-test-war"/>
+		<antcall target="hmml-test-war"/>
+		<antcall target="hmmn-test-war"/>
+		<antcall target="hmtl-test-war"/>
+		<antcall target="hmms-test-war"/>
+
+	</target>
+
+	<target name="create-release-war" depends="clear-release-war">
+
+		<antcall target="hmma-war"/>
+		<antcall target="hmmb-war"/>
+		<antcall target="hmmk-war"/>
+		<antcall target="hmml-war"/>
+		<antcall target="hmmn-war"/>
+		<antcall target="hmtl-war"/>
+		<antcall target="hmms-war"/>
+
+	</target>
+
+	<target name="create-war" depends="clear-war">
+
+		<antcall target="create-test-war"/>
+		<antcall target="create-release-war"/>
+
+	</target>
+
+</project>

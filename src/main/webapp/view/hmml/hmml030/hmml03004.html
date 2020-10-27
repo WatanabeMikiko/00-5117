@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201714"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/customizeproject_omg.css"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doHmml02004');
+}
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml03004Form" class="bg100" onSubmit="return doubleSubmitChk()">
+
+<div id="customizeproject" class="dummy">
+<div class="customizeproject_hmml03004 F1bg bg100">
+
+
+	<div class="header reserve">
+		<div class="displaytable">
+			<div>
+			</div>
+			<div>
+				<h2>完了</h2>
+			</div>
+			<div>
+				<div class="clfx">
+					<a>
+						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<span id = "isNotCustomizeOMG" te:omittag="true">
+		<div class="reserveprocess">
+			<div class="dottedline">
+				<hr class="dashed"/>
+			</div>
+			<div class="processbox">
+				<div class="displaytable">
+					<div>
+						<span>1</span>
+						<p>メニュー</p>
+					</div>
+					<div>
+						<span>2</span>
+						<p>スタッフ</p>
+					</div>
+					<div>
+						<span>3</span>
+						<p>来店日時</p>
+					</div>
+					<div>
+						<span>4</span>
+						<p>予約内容</p>
+					</div>
+					<div>
+						<span class="here">5</span>
+						<p>完了</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</span>
+
+	<div class="reserve_finish">
+		<div class="finishbox">
+			<div class="master_imagebox">
+
+        <span id="isDisplayStaffPicUnknown" te:omittag="true">
+    				<div class="thumbnail noimage">
+    					<div class="centered">
+    						<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+    					</div>
+    				</div>
+        </span>
+
+        <span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+    				<div class="thumbnail">
+    					<div class="centered">
+    						<img id="rsvStaffImage" src="dummy" />
+    					</div>
+    				</div>
+    		</span>
+
+			</div>
+
+			<div class="finishmess">
+				<span id="isMailSendFailFlg" te:omittag="true">
+				<h5>送信エラー</h5>
+				</span>
+				<span id="isNotMailSendFailFlg" te:omittag="true">
+				<h5>Thank You!<br/><span>ご予約を承りました。</span></h5>
+				</span>
+				<div class="customtext">
+					<p><span id="reservationCompletePageText" te:escape="false" te:omittag="true"/></p>
+				</div>
+				<a id="goOtherReserv" href="dummy" onclick="loadingDivDisplay();">ご予約内容の確認</a>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="footer">
+		<div class="footerarea">
+			<div class="box">
+				<div class="displaytable">
+					<div>
+						<div>
+							<span id="isNotLmappMultiLogin-1" te:omittag="true">
+								<a onClick="linkSubmit('doHmml02003');">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_symbol.svg" />
+									<p>ホーム</p>
+								</a>
+							</span>
+							<span id="isLmappMultiLogin-2" te:omittag="true">
+								<a onClick="lmappBackHome();">
+									<img src="../../../img/hmml/app_common/svg/lmapp_icon_symbol.svg" />
+									<p>ホーム</p>
+								</a>
+							</span>
+						</div>
+					</div>
+					<div>
+						<div>
+							<a onClick="linkSubmit('doHmml02004');" class="goshoptop">
+								<img src="../../../img/hmml/app_common/svg/lmapp_icon_home.svg" />
+								<p>お店トップ</p>
+							</a>
+						</div>
+					</div>
+					<div>
+						<div>
+							<a onClick="linkSubmit('doHmml02005');">
+								<img src="../../../img/hmml/app_common/svg/lmapp_icon_map.svg" />
+								<p>地図</p>
+							</a>
+						</div>
+					</div>
+					<div>
+						<div>
+
+    						<span id="isExistOfTel-2" te:omittag="true">
+    							<a id="ofTelLink" href="dummy">
+    								<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+    								<p>お店に電話</p>
+    							</a>
+    						</span>
+    						<span id="isNotExistOfTel-2" te:omittag="true">
+    							<a>
+    								<img src="../../../img/hmml/app_common/svg/lmapp_icon_phone.svg" />
+    								<p>お店に電話</p>
+    							</a>
+    						</span>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="footerbg">
+			<div class="bgflat">
+			</div>
+		</div>
+	</div>
+
+
+
+</div>
+</div>
+
+<input type="submit" id="doHmml02003" style="display:none;"/>
+<input type="submit" id="doHmml02004" style="display:none;"/>
+<input type="submit" id="doHmml02005" style="display:none;"/>
+<input type="submit" id="doHmml02006" style="display:none;"/>
+<input type="hidden" id="displayServiceTimeFlg-999"/>
+<input type="hidden" id="displayServicePriceFlg-999"/>
+<input type="hidden" id="sCompanyCd"/>
+<input type="hidden" id="sOfficeCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

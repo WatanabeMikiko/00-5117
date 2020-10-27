@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+    <component name="hmma01692" class="jp.co.groony.hm.batch.statical.hmma.hmma016.Hmma01692STask" instance="prototype">
+	    <!-- トランザクションの設定 -->
+        <aspect pointcut="txMakeIndex">j2ee.requiredTx</aspect>
+    </component>
+    
+    <!-- メール受信ロジック -->
+	<component name="HmMailLuceneUtil" class="jp.co.groony.hm.HmMailLuceneUtil"/>
+	<!-- 受信メールテーブルDAO -->
+	<component name="ReceiptMailDataDao" class="jp.co.groony.hm.dao.ReceiptMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 送信メールテーブルDAO -->
+	<component name="SendMailDataDao" class="jp.co.groony.hm.dao.SendMailDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- ジョイントメールアプリテーブルDAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- ジョイントメールフォルダテーブルDAO -->
+	<component name="MailProFolderDao" class="jp.co.groony.hm.dao.MailProFolderDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+</components>

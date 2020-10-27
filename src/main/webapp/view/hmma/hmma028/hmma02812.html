@@ -1,0 +1,590 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>選択した商品一覧</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+
+<script type="text/javascript">
+<!--
+var oldReservationType = false;
+//初期化
+$(document).ready(function() {
+	// goodsTable に ul タグが存在しなければ作成する
+	if(0 == $("#goodsTable").find("#goodsBody").length) {
+		$("#goodsTable").append('<ul id="goodsBody" />');
+	}
+	// 元のテーブルから goodsTable へ データコピー
+	var orgTblBody = $("#orgGoodsTable").find("#reservationDetailsItems");
+	if(0 < orgTblBody.length) {
+		var max = orgTblBody[0].rows.length;
+		for(var i=0; i < max ; i++) {
+			var rowData = orgTblBody[0].rows[i];
+			var gId = rowData.cells[0].children[0].value;
+			var gName = rowData.cells[1].children[0].value;
+			var groupId = rowData.cells[2].children[0].value;
+
+			if((null == gId) || ("" == gId)) {
+				oldReservationType = true;
+			}
+
+			$('#goodsTable').find('#goodsBody').append(getAddData(gName, gId, groupId));
+		}
+	} else{
+
+		//コースチケット数
+		var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
+		var rowCourseCnt = tblCourseBody[0].children.length
+
+		if (rowCourseCnt == 0) {
+			$('#goodsTable').addClass('reserveItemNothing');
+		}
+	}
+
+	var goodsTable = $('#goodsTable').find('#goodsBody').get(0);
+	var rowMax = goodsTable.children.length;
+
+	//商品が無ければ商品担当設定ボタンを無効
+	if(0 == rowMax) {
+    window.parent.disableDoSelectGoodsTantou(true);
+	}
+
+ 	//特定機材設定ボタン切替
+ 	window.parent.disableDoSpecificEquipmentUseTime($('#specificEquipmentUseFlg').val());
+
+	// 商品一覧フレームの選択状態をリセット
+	try {
+		if("function" != typeof window.parent.goodsFrame.resetCheckSelectGodos) {
+			return;
+		}
+	} catch( err ) {
+		return;
+	}
+	window.parent.goodsFrame.resetCheckSelectGodos();
+
+});
+
+// 古い予約データ削除
+function deleteOldReservationData() {
+
+	var msg = "商品グループによる予約につきましては予約サービスの追加／削除を行うことができません。\n予約サービスから商品グループを削除し、商品の追加／削除を行いますか？";
+	if(!confirm(msg)) {
+		return false;
+	}
+
+	// 全データ削除
+	$("#goodsTable #goodsBody li").remove();
+
+	oldReservationType = false;
+
+	return true;
+}
+
+// 追加データ作成
+function getAddData(name, gId, groupId) {
+	if ( $('.reserveItemNothing').size() > 0 ) { //element is true
+		$('#goodsTable').removeClass('reserveItemNothing');
+	}
+	var data = '<li style="width:229px; float:left; margin-right:5px;"><table><tbody><tr id="' + gId + '"><td id="gName" class="icoTeq">' + name + '<input type="hidden" id="groupId" value="'+groupId+'"><input type="hidden" id="goodsName" value="'+name+'"></td>';
+	data += '<td id="gDel"><a class="btnDelete" onClick="deleteGoods(this)"></a></td></tr></tbody></table></li>';
+	return data;
+}
+
+// 最後にデータ追加
+function addGoods(name, gId, groupId) {
+
+	if(oldReservationType) {
+		var ret = deleteOldReservationData();
+		if(!ret)
+			return false;
+	}
+
+	var ul = $("#goodsTable").find("#goodsBody");
+	if(0 == ul.length) {
+		// ul 追加
+		$('#goodsTable').append('<ul id="goodsBody" />');
+		ul = $("#goodsTable").find("#goodsBody");
+	}
+
+	var search = "#"+ gId;
+	var result = ul.find(search);
+
+	if(0 < result.length) {
+		//alert("既に指定されています。");
+//		return false;;
+	} else if($('#reservationGoodsGroupNotDouble').val() == 'on' && chkDblGoodsGroup(groupId)){
+		// 商品グループID重複時は登録しない(falseで戻る)
+		return false;
+	}
+
+	$('#goodsBody').append(getAddData(name, gId, groupId));
+
+	return true;
+}
+
+
+// 商品グループID重複チェック
+function chkDblGoodsGroup(groupId){
+
+	var retFlg = false;
+	var goodsTable = $("#goodsTable").find("#goodsBody").get(0);
+
+	if(0 == goodsTable.length){
+		// チェックデータが存在しない
+		return retFlg;
+	}
+
+	var rowMax = goodsTable.children.length;
+	var chkGroupId = "";
+
+	if (rowMax == null) {
+		rowMax = 0;
+	}
+
+	if(0 < rowMax) {
+		for(var i=0; i < rowMax ; i++) {
+			// 商品ID（今回未使用）
+			// w_goodsId = goodsTable.children[i].children[0].children[0].rows[0].id;
+			// 商品グループID（今回使用）
+			chkGroupId = goodsTable.children[i].getElementsByTagName("input").item(0).value;
+			// 商品名（今回未使用）
+			// w_goodsName = goodsTable.children[i].getElementsByTagName("input").item(1).value;
+			if(chkGroupId != null && chkGroupId != "" && chkGroupId == groupId){
+				// 商品グループIDが同一時
+				retFlg = true;
+				break;
+			}
+		}
+	}
+
+	return retFlg;
+}
+
+
+// データ削除
+function deleteGoods(obj) {
+
+	if(oldReservationType) {
+		var ret = deleteOldReservationData();
+		if(!ret)
+			return;
+	}
+
+	var li = obj.parentNode.parentNode.parentNode.parentNode.parentNode;
+	var ul = li.parentNode;
+	ul.removeChild(li);
+
+	window.parent.goodsFrame.resetCheckSelectGodos();
+
+	var tblBody = $("#goodsTable").find("#goodsBody");
+	var rowCnt = tblBody[0].children.length
+
+	//コースチケット数
+	var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
+	var rowCourseCnt = tblCourseBody[0].children.length
+
+	if(0 >= rowCnt && 0 >= rowCourseCnt) {
+		$('#goodsTable').addClass('reserveItemNothing');
+	}
+
+}
+
+// 登録済み確認
+function existGoods(gId) {
+	var ul = $("#goodsTable").find("#goodsBody");
+	if(0 == ul.length) {
+		return false;
+	}
+
+	var search = "#"+ gId;
+	var result = ul.find(search);
+	if(0 < result.length) {
+		return true;	// 登録済み
+	}
+	return false;
+}
+
+// 予約するサービスデータを設定する
+function setRegistData() {
+
+	// 既存のデータを削除
+	$('#hmma02812Form').find('#goodsIdItems').remove();
+	$('#hmma02812Form').find('#groupIdItems').remove();
+	$('#hmma02812Form').find('#goodsNameItems').remove();
+
+	var goodsTable = $('#goodsTable').find('#goodsBody').get(0);
+	var rowMax = goodsTable.children.length;
+
+	if (rowMax == null) {
+    	$('#goodsIdItemsCnt').val(0);
+	} else {
+    	$('#goodsIdItemsCnt').val(rowMax);
+	}
+
+	if(0 >= rowMax) {
+		return true;	// サービス未定
+	}
+	for(var i=0; i < rowMax ; i++) {
+
+		var goodsId = goodsTable.children[i].children[0].children[0].rows[0].id;
+		$('#hmma02812Form').append('<input type="hidden" id="goodsIdItems" name="goodsIdItems" value="'+ goodsId +'">');
+
+		var groupId = goodsTable.children[i].getElementsByTagName("input").item(0).value;
+		$('#hmma02812Form').append('<input type="hidden" id="groupIdItems" name="groupIdItems" value="'+ groupId +'">');
+
+		var goodsName = goodsTable.children[i].getElementsByTagName("input").item(1).value;
+		$('#hmma02812Form').append('<input type="hidden" id="goodsNameItems" name="goodsNameItems" value="'+ goodsName +'">');
+	}
+
+	return true;
+}
+
+
+// 商品削除でのサブミット
+function delGoodsSubmit(btnId) {
+
+	setRegistData();
+
+	var goodsTable = $('#goodsTable').find('#goodsBody').get(0);
+	var rowMax = goodsTable.children.length;
+
+	//最後の一個を削除なら商品担当設定ボタンを無効
+	if(1 == rowMax) {
+    window.parent.disableDoSelectGoodsTantou(true);
+	}
+
+	var hhmm =  $("input[id='" + btnId.replace("doDeleteGoods", "workingHours") + "']").val().split(":");
+	var amount = $("input[id='" + btnId.replace("doDeleteGoods", "reservationGoodsAmount") + "']").val();
+	var adjustmentTime = $("input[id='" + btnId.replace("doDeleteGoods", "adjustmentTime") + "']").val();
+	var goodsWorkingHours = ((parseInt(hhmm[0]) * 60) + parseInt(hhmm[1]) + parseInt(adjustmentTime));
+	if(goodsWorkingHours < 0){
+		goodsWorkingHours = 0;
+	}
+
+	var wp = window.parent;
+
+	var eh = parseInt($("#startHour", wp.form).val());
+	var em = parseInt($("#startMinutes", wp.form).val());
+	var emd = em;
+
+	em += getWorkingHoursTotal();
+	//削除商品の施術時間を引く
+	em -= goodsWorkingHours * parseInt(amount);
+
+	//予約終了時間の設定
+	calculateReservationEndTime(eh, em, emd);
+
+	wp.getReservEnd();
+
+	linkSubmit(btnId);
+}
+
+// コースチケット削除でのサブミット
+function delCourseTiketsSubmit(btnId) {
+
+	setRegistData();
+
+	var goodsTable = $('#goodsTable').find('#goodsBody').get(0);
+	var rowMax = goodsTable.children.length;
+
+	//商品が無ければ商品担当設定ボタンを無効
+	if(0 == rowMax) {
+    window.parent.disableDoSelectGoodsTantou(true);
+	}
+
+	var mm =  $("input[id='" + btnId.replace("doDeleteTicketDetail", "courseTicketWorkingMins") + "']").val();
+
+	var wp = window.parent;
+
+	var eh = parseInt($("#startHour", wp.form).val());
+	var em = parseInt($("#startMinutes", wp.form).val());
+	var emd = em;
+
+	em += getWorkingHoursTotal();
+
+	//削除商品の施術時間を引く
+	em -= parseInt(mm);
+
+	//予約終了時間の設定
+	calculateReservationEndTime(eh, em, emd);
+
+	wp.getReservEnd();
+
+	linkSubmit(btnId);
+}
+
+//予約終了時間の設定
+function calculateReservationEndTime(eh, em, emd) {
+
+	var wp = window.parent;
+
+	//施術時間が0分の場合は初期値30分を設定
+	if (emd == em) {
+		em += parseInt($("#defaultMinute").val());
+	}
+	if(em >= 60 ) {
+		eh += Math.floor(em / 60);
+		em = em % 60;
+	}
+	if(eh >= 24 ) {
+		eh -= 24;
+	}
+	if(eh.toString(10).length == 1) {
+		eh = "0" + eh.toString(10);
+	}
+	if(em.toString(10).length == 1) {
+		em = "0" + em.toString(10);
+	}
+	$("#endHour", wp.form).val(eh);
+	$("#handle_endHour", wp.form).attr("style", $("#endHour", wp.form).next().find("span:contains(" + eh + ")").parent().attr("style"));
+	$("#handle_endHour", wp.form).find("span[class='ttContent']").html(eh);
+
+	$("#endMinutes", wp.form).val(em);
+	$("#handle_endMinutes", wp.form).attr("style", $("#endMinutes", wp.form).next().find("span:contains(" + em + ")").parent().attr("style"));
+	$("#handle_endMinutes", wp.form).find("span[class='ttContent']").html(em);
+
+}
+
+//商品のサブミット
+function doAddGoodsSelectGoodsProcessSubmit() {
+
+	//メイン担当を保持
+	$('#tantouId').val(window.parent.document.getElementById("tantouId-100").value);
+	$('#tantouName').val(window.parent.document.getElementById("tantouName-100").value);
+
+	//予約終了時間を保持
+	$('#reservationEndTime').val($("input[id^='reservationEndTime']", window.parent.document).val());
+
+	linkSubmit('doAddGoodsSelectGoodsProcess');
+}
+
+//施術目安時間合計取得
+function getWorkingHoursTotal() {
+
+	var m = 0;
+
+	//商品
+	$("#reservationBody li").each(function(index) {
+		var hhmm =  $("input[id$='workingHours']", this).val().split(":");
+		var amount = $("input[id$='reservationGoodsAmount']", this).val();
+		var adjustmentTime = $("input[id$='adjustmentTime']", this).val();
+		var goodsWorkingHours = ((parseInt(hhmm[0]) * 60) + parseInt(hhmm[1]) + parseInt(adjustmentTime));
+		if(goodsWorkingHours < 0){
+			goodsWorkingHours = 0;
+		}
+		m += goodsWorkingHours * parseInt(amount);
+	});
+
+	//コースチケット
+	$("#courseTicketBody li").each(function(index) {
+		var mm =  $("input[id$='courseTicketWorkingMins']", this).val();
+		m += parseInt(mm);
+	});
+
+	return m;
+}
+
+//-->
+</script>
+
+<style type="text/css">
+	.f12b  { font-size: 12px; font-weight: bold; }
+	.f10b-gray { font-size: 10px; font-weight: bold; color: #919191; }
+</style>
+
+</head>
+<body>
+<form id="hmma02812Form">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div id="reservationDetailsItemsData" style="display:none;">
+	<!--  商品一覧 画面上非表示 -->
+	<table id="orgGoodsTable" width="100%" border="1">
+		<tbody id="reservationDetailsItems">
+			<tr>
+				<td>
+					<input type="hidden" id="goodsId" />
+				</td>
+				<td>
+					<input type="hidden" id="goodsName" />
+				</td>
+				<td>
+					<input type="hidden" id="goodsGroup" />
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<!-- 商品工程担当者追加のため使わない。但し、javascriptで使用しているので非表示で残す -->
+<div style="display:none;">
+<div id="goodsTable">
+	<ul id="goodsBody" class="addedItem">
+	</ul>
+</div>
+</div>
+
+<div id="goodsTable">
+	<ul id="reservationBody" class="addedItem">
+	<span id="goodsTantouReservationDetailsDtoItems" te:omittag="true">
+    	<li style="width:229px; float:left; margin-right:5px;">
+    	<table>
+    	<tbody>
+    		<!-- 商品名 -->
+    		<tr>
+        		<td class="icoTeq">
+        			<span id="goodsName" te:omittag="true"/>
+        			<span id="reservationGoodsAmount-1" te:omittag="true"/>個
+					<input type="hidden" id="reservationGoodsAmount" />
+					<input type="hidden" id="workingHours" />
+					<input type="hidden" id="adjustmentTime" />
+        		</td>
+        		<td>
+        			<a id="doDeleteGoodsLnk" class="btnDelete" onclick="dummy"></a>
+    					<input type="submit" id="doDeleteGoods" style="display:none;"/>
+        		</td>
+    		</tr>
+    		<!-- 商品担当者 -->
+    		<tr>
+        		<td colspan="2" class="f12b">
+        			<span id="reservationGoodsTantouName" te:omittag="true"/>
+        		</td>
+    		</tr>
+    		<tr>
+    				<!-- 工程 -->
+        		<td colspan="2">
+    				<table>
+			    	<tbody id="processDetailsDtoItems">
+			    			<!-- 工程名 -->
+			    			<tr>
+			    				<td class="f10b-gray">
+				        			<span id="processName" te:omittag="true"/>
+			    				</td>
+			    			</tr>
+			    			<!-- 工程担当 -->
+			    			<tr>
+			    				<td>
+			    					<table>
+							    	<tbody id="reservationGoodsProcessChargeDtoItems">
+			    						<tr>
+			    							<td class="f12b">
+						        			<span id="processHaUserName" te:omittag="true"/>
+			    							</td>
+			    						</tr>
+			    					</tbody>
+			    					</table>
+			    				</td>
+			    			</tr>
+			    	</tbody>
+    				</table>
+    				</td>
+    		</tr>
+    		<tr>
+	    			<!-- 予約特定機材 -->
+    				<td colspan="2">
+    				<table>
+				    <tbody id="reservationSpecificEquipmentDtoItems">
+    						<tr>
+    							<td class="f12b">
+			        			<span id="rseEquipmentName" te:omittag="true"/>
+    							</td>
+    							<td class="f12b">
+										<span id="isrseDeleteFlag" te:omittag="true">
+											<p>未使用</p>
+										</span>
+										<span id="isNotrseDeleteFlag" te:omittag="true">
+				        			<p><span id="rseStartTime" te:omittag="true"/>～<span id="rseEndTime" te:omittag="true"/></p>
+										</span>
+    							</td>
+    						</tr>
+    				</tbody>
+    				</table>
+    				</td>
+    		</tr>
+    	</tbody>
+    	</table>
+    	</li>
+	</span>
+	</ul>
+</div>
+
+<!-- コースチケット -->
+<div id="courseTicketTable">
+	<ul id="courseTicketBody" class="addedItem">
+	<span id="selectedSalesCourseTicketsDetailsDtoItems" te:omittag="true">
+    	<li style="width:229px; float:left; margin-right:5px;">
+    	<table>
+    	<tbody>
+    		<tr>
+    		<td class="icoTeq">
+    			<span id="ticketName" te:omittag="true"/>
+					<input type="hidden" id="courseTicketWorkingMins" />
+    		</td>
+    		<td>
+    			<a id="deleteTicketDetailLnk" class="btnDelete" onclick="dummy"></a>
+					<input type="submit" id="doDeleteTicketDetail" style="display:none;"/>
+    		</td>
+    		</tr>
+    		<tr>
+	    			<!-- 予約特定機材 -->
+    				<td colspan="2">
+    				<table>
+				    <tbody id="reservationSpecificEquipmentDtoItems">
+    						<tr>
+    							<td class="f12b">
+			        			<span id="rseEquipmentName" te:omittag="true"/>
+    							</td>
+    							<td class="f12b">
+										<span id="isrseDeleteFlag" te:omittag="true">
+											<p>未使用</p>
+										</span>
+										<span id="isNotrseDeleteFlag" te:omittag="true">
+				        			<p><span id="rseStartTime" te:omittag="true"/>～<span id="rseEndTime" te:omittag="true"/></p>
+										</span>
+    							</td>
+    						</tr>
+    				</tbody>
+    				</table>
+    				</td>
+    		</tr>
+    	</tbody>
+    	</table>
+    	</li>
+	</span>
+	</ul>
+</div>
+
+
+<input type="submit" id="doAddGoodsSelectGoodsProcess" style="display:none;"/>
+
+<input type="hidden" id="goodsIdItemsCnt"/>
+
+<input type="hidden" id="tantouId"/>
+<input type="hidden" id="tantouName"/>
+
+<input type="hidden" id="specificEquipmentUseFlg"/>
+
+<input type="hidden" id="reservationEndTime"/>
+
+<input type="hidden" id="defaultMinute"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+<input type="hidden" id="reservationGoodsGroupNotDouble"/>
+
+</form>
+</body>
+</html>

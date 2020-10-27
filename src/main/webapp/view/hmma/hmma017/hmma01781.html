@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客グループ登録</title>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma01781Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+});
+//-->
+</script>
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-1">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->	<!-- 標準メッセージ -->
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma01780');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/users.png" />顧客グループの追加</h2>
+
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td class="">
+				<div class="pl15 pr15 pt15">
+					<table width="100%" class="normalTable mb10">
+
+						<tr>
+							<th style="width:120px;">
+								表示順序
+							</th>
+							<td colspan="3" style="width:auto;">
+								<input type="text" class="inputText" id="dspOrder" title="並び順" size="50" style="ime-mode: inactive; width:200px;" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="dspOrderMessage" class="valimes"></span>
+							</td>
+						</tr>
+
+						<tr>
+							<th style="width:120px;">
+								名称<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+								<input type="text" class="inputText" id="kokyakuGroupName" title="名称" size="50" style="ime-mode: active; width:200px;" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="kokyakuGroupNameMessage" class="valimes"></span>
+							</td>
+						</tr>
+
+						<span id="isitemAble" te:omittag="true">
+						<tr>
+							<th style="width:120px;">
+								新規グループ
+							</th>
+							<td colspan="3" style="width:auto;">
+	    					<label><input type="checkbox" id="ecNewKokyakuAttacheFlg" name="ecNewKokyakuAttacheFlg"/>&nbsp;ECサイトから登録された顧客の所属グループ</label>
+	    					<br/>
+                ※この設定は複数の顧客グループに適用できません。この設定を有効にすると、他の顧客グループの設定は無効になります。
+							</td>
+						</tr>
+						</span>
+
+					</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a onclick="linkSubmit('doInsert');" class="btn btn_5c centerAuto">登録</a>
+				<input type="submit" id="doInsert" value="insbtnLabel" class="btn" style="display:none;" onclick="return insertConfirm();"/>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doHmma01780');" class="backSamePage">顧客グループ一覧</a>
+			</td>
+		</tr>
+
+	</table>
+
+	<input type="hidden" id="salesImportAuth" />
+
+<!-- /mainContainer -->
+
+</form>
+</body>
+
+</html>

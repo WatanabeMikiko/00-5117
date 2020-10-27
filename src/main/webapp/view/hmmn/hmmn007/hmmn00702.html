@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>DTPデザイン詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/pop.css" />
+</head>
+<body>
+<form id="hmmn00702Form">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> -->
+登録日付：<span id="regDate" te:omittag="true"/>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">カテゴリ名</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="pcName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td rowspan="2" width="15%" class="theader">画像</td>
+		<td width="85%" colspan="3" class="tsel">
+			<img id="imageUrl" src="dummy" class="thumb"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="pdTate" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">表示順序</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="pdDispOrder" te:omittag="true"></span>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<td><input type="submit" class="btn" id="doHmmn00703" value="editbtnLabel"/>&nbsp;</td>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00700" value="DTPデザイン一覧に戻る [Alt-c]"/></td>
+</tr>
+</table>
+</form>
+</body></html>

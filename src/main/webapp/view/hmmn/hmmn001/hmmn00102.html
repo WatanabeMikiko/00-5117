@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>システム利用者詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+</head>
+<body>
+<form id="hmmn00102Form" enctype="multipart/form-data">
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+登録日付：<span id="mRegDate" te:omittag="true"/>&nbsp;&nbsp;
+担当：<span id="coTaName" te:omittag="true"></span>&nbsp;&nbsp;
+契約区分：<span id="coKeiyakuKbnName" te:omittag="true"></span>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">会社コード</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="companyCd" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">社名</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coSyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">フリガナ</td>
+		<td width="35%" class="tsel">
+			<span id="coFurigana" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">頭文字</td>
+		<td width="35%" class="tsel">
+			<span id="coKashira" te:omittag="true"></span>
+		</td>
+	</tr>
+	<span id="isKeiyakuServicePos">
+	<tr>
+		<td width="15%" class="theader">会員向け社名</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coKaiinSyaMei" te:omittag="true"></span>
+		</td>
+	</tr>
+	</span>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<span id="coPostNo" te:omittag="true"></span><br/><span id="coAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">業種</td>
+		<td width="35%" class="tsel">
+			<span id="coGyousyuName" te:omittag="true"></span>
+		</td>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<span id="mCoTel" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coMailAddress" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当者</td>
+		<td width="35%" class="tsel">
+			<a id="goHmmn00109" href="hmmn00109.html"><span id="haUserName" te:omittag="true"></span></a>
+		</td>
+		<td width="15%" class="theader">決裁者</td>
+		<td width="35%" class="tsel">
+			<a id="goHmmn00110" href="hmmn00110.html"><span id="coKetName" te:omittag="true"></span></a>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当者連絡先１</td>
+		<td width="35%" class="tsel">
+			<span id="coTanTel" te:omittag="true"/>
+		</td>
+		<td width="15%" class="theader">担当者連絡先２</td>
+		<td width="35%" class="tsel">
+			<span id="coTanMTel" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td class="theader">
+			<p>通知メール送信先アドレス</p>
+		</td>
+		<td colspan="3" class="tsel">
+			<span id="keiyakuAnnounceMailTo1" te:omittag="true"/><br/>
+			<span id="keiyakuAnnounceMailTo2" te:omittag="true"/><br/>
+			<span id="keiyakuAnnounceMailTo3" te:omittag="true"/><br/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">ログインＵＲＬ</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="isGoCoLoginUrlFlg"><a id="goCoLoginUrl" href="dummy" onclick="this.target='_blank';return true;"><span id="hmLoginRoot" te:omittag="true"/><span id="coLoginUrl" te:omittag="true"/></a><input type="submit" class="btn" id="doLoginMail" value="利用開始メールを送信" onclick="return sendConfirm();"/></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">備考</td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="coBikou" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">取引サービス</td>
+		<td width="85%" colspan="3" class="tsel">
+			<table><tr>
+				<td>
+				<table id="kounyuServiceCatGridY" width="300px" height="150px" >
+					<colgroup>
+						<col span="1" width="302px" />
+						<col span="1" width="100px" />
+						<col span="1" width="100px" />
+					</colgroup>
+					<thead class="theader">
+						<tr height="50px">
+							<th class="theader">商品名</th>
+							<th class="theader">契約種別</th>
+							<th class="theader">金額</th>
+						</tr>
+					</thead>
+					<tbody id="kounyuServiceCatItems" >
+						<tr>
+							<td id="kounyuServiceCatrow_1" class="dummy"><a id="goHmmn00108" href="hmmn00108.html?companyCd=dummy&serviceCatCd=dummy&serviceKbn=dummy&serviceCatName=dummy"><span id="serviceCatName" /></a></td>
+
+							<td id="kounyuServiceCatrow_3" class="dummy">
+								<span id="keiyakuSyubetuString"/>
+							</td>
+
+							<td id="kounyuServiceCatrow_2" class="dummy" align="right"><span id="isPriceFlg"><span id="servicePrice" />円</span><span id="isNotPriceFlg">---</span></td>
+						</tr>
+					</tbody>
+				</table>
+				</td>
+				<td align="right">
+					<span id="isWaribikiFlg-1">小計：&nbsp;<span id="kounyuServicSumPrice-1" te:omittag="true"/>円<br/>1アプリ割引：&nbsp;△<span id="priceOff" te:omittag="true"/>円<br/><hr/>合計金額：&nbsp;<span id="kounyuServicSumPriceOff" te:omittag="true"/>円</span>
+					<span id="isNotWaribikiFlg-2">合計金額：<span id="kounyuServicSumPrice-2" te:omittag="true"/>円</span>
+				</td>
+			</tr></table>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">購入履歴</td>
+		<td width="85%" colspan="3" class="tsel">
+			<table><tr>
+				<td>
+				<table id="kounyuRirekiGridY" width="300px" height="150px">
+					<colgroup>
+						<col span="1" width="200px" />
+						<col span="1" width="2px" />
+						<col span="1" width="200px" />
+						<col span="1" width="2px" />
+						<col span="1" width="100px" />
+					</colgroup>
+					<thead class="theader">
+						<tr height="50px">
+							<th class="theader">年月</th><th></th>
+							<th class="theader">購入サービス</th><th></th>
+							<th class="theader">合計金額</th>
+						</tr>
+					</thead>
+					<tbody id="kounyuRirekiItems" >
+						<tr>
+							<td id="kounyuRirekirow_1" class="dummy" align="center"><span id="dispMonth" /></td><td></td>
+							<td id="kounyuRirekirow_2" class="dummy" align="center"><a id="goHmmn00107" href="hmmn00107.html?companyCd=dummy&dispMonth=dummy">確認する</a></td><td></td>
+							<td id="kounyuRirekirow_3" class="dummy" align="right"><span id="goukeiPrice" />円</td>
+						</tr>
+					</tbody>
+				</table>
+				</td>
+				<td>
+					各購入履歴の合計金額は割引後の金額を表示しています。
+				</td>
+			</tr></table>
+		</td>
+	</tr>
+	<!-- 10/11/05 ootsubo グループ企業という概念自体存在しないので削除 -->
+	<!--<tr>
+		<td width="15%" class="theader">グループ企業一覧</td>
+		<td width="85%" colspan="3" class="tsel">
+			<table id="companyGroupGridY" width="300px" height="200px">
+				<colgroup>
+					<col span="1" width="120px" />
+					<col span="1" width="2px" />
+					<col span="1" width="180px" />
+					<col span="1" width="2px" />
+					<col span="1" width="250px" />
+					<col span="1" width="2px" />
+					<col span="1" width="100px" />
+					<col span="1" width="2px" />
+					<col span="1" width="100px" />
+				</colgroup>
+				<thead class="theader">
+					<tr height="50px">
+						<th class="theader">
+							登録日
+							<input type="submit" id="doRegDateSortAsc" class="btn_sort" value="ascbtnLabel" disabled="dummy"/>
+							<input type="submit" id="doRegDateSortDesc" class="btn_sort" value="descbtnLabel" disabled="dummy"/>
+						</th><th></th>
+						<th class="theader">
+							社名
+							<input type="submit" id="doCoSyaMeiSortAsc" class="btn_sort" value="ascbtnLabel" disabled="dummy"/>
+							<input type="submit" id="doCoSyaMeiSortDesc" class="btn_sort" value="descbtnLabel" disabled="dummy"/>
+						</th><th></th>
+						<th class="theader">住所</th><th></th>
+						<th class="theader">電話番号</th><th></th>
+						<th class="theader">担当者</th>
+					</tr>
+				</thead>
+				<tbody id="companyGroupItems" >
+					<tr>
+						<td id="companyGrouprow_1" class="dummy" align="center"><span id="regDate" te:omittag="true"/></td><td></td>
+						<td id="companyGrouprow_2" class="dummy" align="center"><a href="#" id="coSyaMeiLink" onclick="dummy"><span id="coSyaMeiTp" title="dummy"><span id="coCutSyaMeiDsp" te:omittag="true"/></span></a></td><td></td>
+						<td id="companyGrouprow_3" class="dummy" align="left"><span id="coAddTp" title="dummy"><span id="coCutAddDsp" te:omittag="true"/></span></td><td></td>
+						<td id="companyGrouprow_4" class="dummy" align="center"><span id="coTel" te:omittag="true"/></td><td></td>
+						<td id="companyGrouprow_5" class="dummy" align="left">&nbsp;<span id="coTaNameTp" title="dummy"><span id="coCutTaNameDsp" te:omittag="true"/></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>-->
+	<tr>
+		<td width="15%" class="theader">ログイン履歴<br/>(最新10件)</td>
+		<td width="85%" colspan="3" class="tsel">
+			<table>
+				<thead class="theader">
+					<tr>
+						<th width="300px">
+							<p>ログイン日時</p>
+						</th>
+						<th>
+							<p>ログインユーザ名</p>
+						</th>
+						<!--<th>
+							<p>user agent</p>
+						</th>-->
+					</tr>
+				</thead>
+				<tbody id="userConnectionItems" >
+					<tr>
+						<td>
+							<span id="loginDate" te:omittag="true"/>
+						</td>
+						<td>
+							<span id="loginUserName" te:omittag="true"/>
+						</td>
+						<!--<td>
+							<span id="userAgent" te:omittag="true"/>
+						</td>-->
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>
+</table>
+<table width="100%">
+<tr>
+	<span id="isNotMainte" te:omittag="true">
+		<td><input type="submit" class="btn" id="doHmmn00103" value="editbtnLabel"/>&nbsp;</td>
+	</span>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00100" value="システム利用者一覧に戻る [Alt-c]"/></td>
+</tr>
+</table>
+</form>
+</body></html>

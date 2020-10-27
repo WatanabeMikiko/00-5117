@@ -1,0 +1,38 @@
+@charset "UTF-8";
+
+label.file_design input							{display:none;}
+
+
+
+#bncreate														{width:100%;}
+#bncreate .bannerimage											{width:50%; float:left; box-sizing: border-box; padding-right:10px;}
+#bncreate .bannerimage table									{width:100%;}
+#bncreate .bannerimage table tr td								{} 
+#bncreate .bannerimage table tr td .image						{max-width:640px;} 
+#bncreate .bannerimage table tr td .image img					{max-width:100%;} 
+#bncreate .bannerimage table tr td table.urlinput				{width:100%;}
+#bncreate .bannerimage table tr td table.urlinput tr td			{border:none; background:none; padding:2px 0;}
+#bncreate .bannerimage table tr td table.urlinput tr td input	{width:100%; box-sizing:border-box;}
+
+
+#bncreate .textbanner											{width:50%; float:left; box-sizing: border-box; padding-left:10px;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

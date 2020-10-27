@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+<title>カテゴリー変更・削除</title>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/colorpicker.css"/>
+<link rel="stylesheet" type="text/css" href="../../../js/yui/colorpicker/assets/skins/sam/colorpicker.css" />
+<script type="text/javascript" src="../../../js/yui/utilities/utilities.js"></script>
+<script type="text/javascript" src="../../../js/yui/slider/slider-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/colorpicker/colorpicker-min.js"></script>
+<!-- カラーピッカー表示用スクリプト -->
+<script type='text/javascript' src='../../../js/hmma/hmma052/hmma05205.js'></script>
+<!-- カラーピッカースタイル -->
+<style type="text/css">
+.cpick {
+  position: relative;
+  padding: 6px;
+  background-color: #eeeeee;
+  width: 320px;
+  height:200px;
+}
+</style>
+
+</head>
+<body>
+<form id="hmma05205Form" onSubmit="return doubleSubmitChk()">
+<!-- 戻る対策 -->
+<input type="hidden" id="schCategoryOpenKbnItemsSave"/>
+<!-- 前のページパラメータ -->
+<input type="hidden" id="eventStartDate"/>
+<input type="hidden" id="daysCnt"/>
+<!-- 選択中の日付 -->
+<input type="hidden" id="selDate" />
+<!-- 表示中の月日（カレンダー初期表示月） -->
+<input type="hidden" id="selMonth" />
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 基準日検索キー(カレンダーから変更) -->
+<input type="hidden" id="kijyunDate" />
+<input type="hidden" id="today"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+<h3>カテゴリー変更・削除</h3>
+<hr/>
+<table>
+	<tr><td>カテゴリー名</td><td><input type="text" id="scheduleCategoryName" title="カテゴリー名"/>
+			<br/><span id="scheduleCategoryNameMessage" class="valimes"/></td></tr>
+	<tr><td>表示色</td><td><div id="picker" class="cpick"/><input type="hidden" id="schCategoryColor"/></td></tr>
+	<tr><td>公開区分</td><td><select id="schCategoryOpenKbn"><option value="0"/></select></td></tr>
+</table>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a class="backSamePage" onclick="linkSubmit('doUpdate');">更新する</a>
+	<a class="backSamePage" onclick="linkSubmit('doDelete');">削除する</a>
+	<a class="backSamePage" onclick="linkSubmit('doHmma05200');">カレンダーに戻る</a>
+</div>
+
+<input type="button" id="doUpdate" style="display:none;" value="更新する"/>
+<input type="button" id="doDelete" style="display:none;" value="削除する"/>
+<input type="button" id="doHmma05200" style="display:none;" value="カレンダーに戻る"/>
+
+</form>
+</body>
+</html>
+
+

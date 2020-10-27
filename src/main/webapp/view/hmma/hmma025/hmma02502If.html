@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>RF値設定</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master_bk.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/over.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/jquery-1.4.2.js" ></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/hmma025/hmma02502If.js"></script>
+
+<!-- jqueryを別名指定 -->
+<script type="text/javascript">
+<!--
+	jQuery.noConflict();
+	var j$ = jQuery;
+-->
+</script>
+<style type="text/css">
+<!--
+	.tableRF1 td
+	{
+		text-align:right;
+		padding:3px 7px 3px 7px;
+	}
+	.borderBlack td
+	{
+		border-bottom:1px solid #2d2c2f;
+	}
+
+	.borderRight td
+	{
+		border-right:1px solid #bfc0bb;
+	}
+-->
+</style>
+</head>
+<body id="blankWindow">
+<form id="hmma02502Form" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="blankWindowSubTitle">
+		<span id="selectTenpoGroupName" te:omittag="true"/>のRF値設定
+	</div>
+
+	<div style="margin: 5px;">
+		<table>
+			<tr>
+				<th>理容、美容室推奨RF値</th>
+				<th>：&nbsp;&nbsp;6ヶ月</th>
+			</tr>
+			<tr>
+				<th>エステ、脱毛サロン推奨RF値</th>
+				<th>：&nbsp;&nbsp;3ヶ月または6ヶ月</th>
+			</tr>
+			<tr>
+				<th>ネイル推奨RF値</th>
+				<th>：&nbsp;&nbsp;3ヶ月または6ヶ月</th>
+			</tr>
+			<tr>
+				<th>マッサージ推奨RF値</th>
+				<th>：&nbsp;&nbsp;3ヶ月または6ヶ月</th>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10 centerAlign">
+		<span id="rfMonthly"><!-- ラジオボタン用 -->
+			<table class="centerAuto">
+				<thead>
+				<tr>
+					<td class="tableTitle1" width="110">
+					</td>
+					<td class="tableTitle1" width="110">
+						<input type="radio" id="rfMonthly1" name="rfMonthly" value="1"/>
+					</td>
+					<td class="tableTitle1" width="110">
+						<input type="radio" id="rfMonthly2" name="rfMonthly" value="3"/>
+					</td>
+					<td class="tableTitle1" width="110">
+						<input type="radio" id="rfMonthly3" name="rfMonthly" value="6"/>
+					</td>
+					<td class="tableTitle1" width="110">
+						<input type="radio" id="rfMonthly4" name="rfMonthly" value="12"/>
+					</td>
+					<td class="tableTitle1" width="110">
+						<input type="radio" id="rfMonthly5" name="rfMonthly" value="24"/>
+					</td>
+				</tr>
+				<tr class="borderBlack">
+					<td class="tableTitle2">
+						<p></p>
+					</td>
+					<td class="tableTitle2">
+						<p>1ヵ月</p>
+					</td>
+					<td class="tableTitle2">
+						<p>3ヵ月</p>
+					</td>
+					<td class="tableTitle2">
+						<p>6ヵ月</p>
+					</td>
+					<td class="tableTitle2">
+						<p>1年</p>
+					</td>
+					<td class="tableTitle2">
+						<p>2年</p>
+					</td>
+				</tr>
+				</thead>
+
+				<tr class="tableRF1 borderRight">
+					<td class="tableTitle2">
+						<p class="bold">R1</p>
+					</td>
+					<td>
+						<p>0～10日前</p>
+					</td>
+					<td>
+						<p>0～30日前</p>
+					</td>
+					<td>
+						<p>0～60日前</p>
+					</td>
+					<td>
+						<p>0～120日前</p>
+					</td>
+					<td>
+						<p>0～240日前</p>
+					</td>
+				</tr>
+
+				<tr class="tableRF1 borderRight">
+					<td class="tableTitle2">
+						<p class="bold">R2</p>
+					</td>
+					<td>
+						<p>11～20日前</p>
+					</td>
+					<td>
+						<p>31～60日前</p>
+					</td>
+					<td>
+						<p>61～120日前</p>
+					</td>
+					<td>
+						<p>121～240日前</p>
+					</td>
+					<td>
+						<p>241～480日前</p>
+					</td>
+				</tr>
+
+				<tr class="tableRF1 borderBlack borderRight">
+					<td class="tableTitle2">
+						<p class="bold">R3</p>
+					</td>
+					<td>
+						<p>21～30日前</p>
+					</td>
+					<td>
+						<p>61～90日前</p>
+					</td>
+					<td>
+						<p>121～180日前</p>
+					</td>
+					<td>
+						<p>241～360日前</p>
+					</td>
+					<td>
+						<p>481～720日前</p>
+					</td>
+				</tr>
+
+
+
+
+
+				<tr class="tableRF1 borderRight">
+					<td class="tableTitle2">
+						<p class="bold">F3</p>
+					</td>
+					<td>
+						<p>15回以上</p>
+					</td>
+					<td>
+						<p>15回以上</p>
+					</td>
+					<td>
+						<p>15回以上</p>
+					</td>
+					<td>
+						<p>15回以上</p>
+					</td>
+					<td>
+						<p>15回以上</p>
+					</td>
+				</tr>
+				<tr class="tableRF1 borderRight">
+					<td class="tableTitle2">
+						<p class="bold">F2</p>
+					</td>
+					<td>
+						<p>3～14回</p>
+					</td>
+					<td>
+						<p>3～14回</p>
+					</td>
+					<td>
+						<p>3～14回</p>
+					</td>
+					<td>
+						<p>3～14回</p>
+					</td>
+					<td>
+						<p>3～14回</p>
+					</td>
+				</tr>
+				<tr class="tableRF1 borderBlack borderRight">
+					<td class="tableTitle2">
+						<p class="bold">F1</p>
+					</td>
+					<td>
+						<p>1～2回</p>
+					</td>
+					<td>
+						<p>1～2回</p>
+					</td>
+					<td>
+						<p>1～2回</p>
+					</td>
+					<td>
+						<p>1～2回</p>
+					</td>
+					<td>
+						<p>1～2回</p>
+					</td>
+				</tr>
+			</table>
+		</span>
+		<a class="btn btn_4c centerAuto mt10" onclick="rfValuesYesNoDialog()">設定する</a>
+	</div>
+
+	<div class="tableBackTop centerAlign pt10">
+		<a class="btn btn_12c centerAuto mb15" onclick="closeModal();"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+	</div>
+
+<input type="submit" id="doRfValuesChange" style="display:none;"/>
+<input type="submit" id="doRfValuesTempChange" style="display:none;"/>
+<input type="hidden" id="closeFlg"/>
+<input type="hidden" id="rfValueSetFlg"/>
+<input type="hidden" id="rfvFDays"/>
+
+<!-- ダイアログ -->
+<div id="yesNoDialog" style="display:none;"><!--  style="display:none;" -->
+変更後のRF値を基準値に変更しますか？<br/>
+<font color="red" size="-1">
+	基準値を変更すると、ニュースレターの配信先に影響があります。<br/>
+	基準値を変更せずに一時的に値を利用する場合はいいえを選択してください。
+</font>
+</div>
+
+</form>
+</body></html>

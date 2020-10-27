@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ジョイントメール - アドレス選択</title>
+</head>
+<body>
+<form id="hmmb01604AddForm">
+
+<hr color="#ffffff" />
+検索条件
+<hr color="#c6c7be" />
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+顧客名：<br />
+<input type="text" id="kyaNameCond"/><br/>
+顧客ｱﾄﾞﾚｽ：<br />
+<input type="text" id="kyaMailAddressCond"/><br/>
+<input type="submit" id="doSearch" value="検索開始"/><br/>
+
+<hr color="#c6c7be" />
+
+<div id="addressItems">
+	<input type="hidden" id="addressIndex"/>
+	<input type="checkbox" class="checkBox" id="selectFlg"/>
+<!--	<span id="kyaName" te:omittag="true"/><br/>
+	<span id="kyaMailAddress" te:omittag="true"/>-->
+	<span id="kyaAddName" te:omittag="true"/><br/>
+</div>
+
+<br/>
+
+<div id="dispDoSelectTargetAddress" style="dummy">
+	<input type="submit" id="doSelectTargetAddress" value="対象を追加"/>
+</div>
+
+<br/><br/>
+
+<!--<span id="isdspPrevFlg" te:omittag="true"><a href="dummy" id="prevHmma01604Add">前</a></span>
+
+<span id="pageItems">
+	<span id="isNotnowPageFlg" te:omittag="true">
+		<span>
+			<a id="pageNumLinks" href="dummy" style="cursor:pointer;">
+				<span id="page" te:omittag="true"/>
+			</a>
+		</span>
+	</span>
+	<span id="isnowPageFlg" te:omittag="true">
+		<span class="stay">
+			<span id="page" te:omittag="true"/>
+		</span>
+	</span>
+</span>
+
+<span id="isdspNextFlg" te:omittag="true"><a href="dummy" id="nextHmma01604Add">次</a></span>-->
+
+<br/><br/>
+
+<!--<a href="dummy" id="goHmmb01604">メール作成に戻る</a><br/>-->
+<input type="submit" id="doHmmb01604" value="キャンセル"/><br/>
+<!--<a href="dummy" id="goHmmb00001">メニューに戻る</a>-->
+
+<!-- save data 01604Add -->
+<input type="hidden" id="sessionCompanyCd" />
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="insAdd"/>
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="mtToAddress"/>
+<input type="hidden" id="mtCcAddress"/>
+<input type="hidden" id="mtBccAddress"/>
+<input type="hidden" id="selfSendFlg"/>
+<input type="hidden" id="subject"/>
+<input type="hidden" id="smdBodyText"/>
+<input type="hidden" id="signatureText"/>
+
+<input type="hidden" id="addressItemsSave"/>
+
+</form>
+</body>
+</html>

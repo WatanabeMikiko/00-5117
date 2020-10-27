@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－アンケートレポートウインドウ</title>
+
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01356.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01356Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<span id="isdoHmma01301999AuthFlg-1">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+						</span>
+					</td>
+					<td class="off">
+						<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+						<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id="isdoHmma01301999AuthFlg-2">
+				<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+				<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+				<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+				<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	
+	
+	<h2><span id="enqName-1" te:omittag="true"/>のレポート作成</h2>
+	
+	<h3 class="mb0"><img src="../../../img/hmma/icon/note.gif" class="mr1" />表紙</h3>	
+	<div class="pl15 pr15 pb10 tableBackBottom">
+		<table width="100%" class="tableTypeB">
+			<tr>
+				<th>
+					表題
+				</th>
+				<td>
+					<input type="text" class="inputText" id="etoTitle" title="表題" style="width:400px;" onkeypress="enterCancel(event||window.event);"/>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					作成日
+				</th>
+				<td>
+					<input type="text" class="inputText" id="etoCreateDate" style="width:200px;" title="作成日" onkeypress="enterCancel(event||window.event);"/>
+					<span id="etoCreateDateMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					作成者
+				</th>
+				<td>
+					<input type="text" class="inputText" id="etoCreator" style="width:200px;" title="作成者" onkeypress="enterCancel(event||window.event);"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+	
+	<h3><img src="../../../img/hmma/icon/graph.gif" class="mr1" />出力するデータ</h3>
+		<div class="tableBackBottom pl15 pr15 pb10">
+			<span id="isSimpleEnqq" te:omittag="true">
+				<h4>単純集計</h4>
+				<div class="nowrap bunsekiCheck clearfix">
+					<table class="tableTypeB">
+						<tbody id="simpleEnqqItems">
+							<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+							<tr id="simpleEnqqrow">
+								<td width="5"><input type="checkbox" id="checkFlg" /></td>
+								<td><label><p><span id="enqqText" te:omittag="true"/></p></label></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</span>
+			<span id="isCrossEnqq" te:omittag="true">
+				<h4>クロス集計</h4>
+				<div class="nowrap bunsekiCheck clearfix">
+					<table class="tableTypeB">
+						<tbody id="crossEnqqItems">
+							<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+							<tr id="crossEnqqrow">
+								<td width="5"><input type="checkbox" id="checkFlg" /></td>
+								<td><label><p><span id="enqqText" te:omittag="true"/></p></label></td>
+								<td>
+						    	<!-- 基本設問フラグ（年齢）-->
+						    	<span id="isEnqQage" te:omittag="true">
+										<input type="checkbox" id="enqQageFlg" />年齢
+										<br/>	
+						     	</span>
+						    	<!-- 基本設問フラグ（性別）-->
+						    	<span id="isEnqQsex" te:omittag="true">
+										<input type="checkbox" id="enqQsexFlg" />性別
+										<br/>	
+						     	</span>
+						    	<!-- 基本設問フラグ（職業）-->
+						    	<span id="isEnqQjob" te:omittag="true">
+										<input type="checkbox" id="enqQjobFlg" />職業
+										<br/>	
+						     	</span>
+						    	<!-- 基本設問フラグ（都道府県コード）-->
+						    	<span id="isEnqQadd" te:omittag="true">
+										<input type="checkbox" id="enqQaddFlg" />都道府県
+										<br/>	
+						     	</span>
+						    	<!-- 基本設問フラグ（年収）-->
+						    	<span id="isEnqQincome" te:omittag="true">
+										<input type="checkbox" id="enqQincomeFlg" />年収
+										<br/>	
+						     	</span>
+						    	<!-- 基本設問フラグ（家族構成）-->
+						    	<span id="isEnqQfamily" te:omittag="true">
+										<input type="checkbox" id="enqQfamilyFlg" />家族構成
+										<br/>	
+						     	</span>							
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</span>
+			<span id="isFreeEnqq" te:omittag="true">
+				<h4 class="mt10">フリー回答</h4>
+				<div class="nowrap bunsekiCheck clearfix">
+					<table class="tableTypeB">
+						<tbody id="freeEnqqItems">
+							<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+							<tr>
+								<td width="5"><input type="checkbox" id="checkFlg" /></td>
+								<td><label><p><span id="enqqText" te:omittag="true"/></p></label></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</span>
+			
+			<table align="center">	
+				<tr>		
+					<td>
+						<a id="dohmma01331Link" onclick="linkSubmit('dohmma01331');" class="btn btn_8c centerAuto mt10 bold">集計結果に戻る</a>
+						<input type="submit" id="dohmma01331" value="アンケート分析へ戻る" style="display:none;" />
+					</td>
+					<td>
+						&nbsp;&nbsp;
+					</td>
+					<td>
+						<a onclick="linkSubmit('doPdfPrint');" class="btn btn_8c centerAuto mt10 bold"><img src="../../../img/hmma/icon/print.gif" />PDF出力</a>
+						<input type="submit" id="doPdfPrint" value="PDF印刷" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+
+
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="pdfDeleteFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="tmpFolder-30"/>
+<input type="hidden" id="etoTitle-30"/>
+<input type="hidden" id="etoCreateDate-30"/>
+<input type="hidden" id="etoCreator-30"/>
+<input type="hidden" id="simpleEnqqItemsSave-30"/>
+<input type="hidden" id="crossEnqqItemsSave-30"/>
+<input type="hidden" id="freeEnqqItemsSave-30"/>
+
+
+</form>
+</body></html>

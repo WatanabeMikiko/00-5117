@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客データのインポート</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma017/hmma017.css" />
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<!--<script type="text/javascript" src="../../../js/prototype/prototype.js"></script>
+<script type="text/javascript" src="../../../js/bramus/jsProgressBarHandler.js"></script>-->
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+</head>
+<body>
+<form id="hmma01784Form" enctype="multipart/form-data">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+});
+//-->
+</script>
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2><img src="../../../img/hmma/icon/import_book.png" />顧客データのインポート</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepEnd">
+			    	<a id="doHmma01783-1Link" onclick="linkSubmit('doHmma01783-1');" style="cursor:pointer;" title="1. 顧客項目の選択">ステップ1<br/>&nbsp;&nbsp;&nbsp;&nbsp;顧客項目の選択</a>
+    				<input type="submit" id="doHmma01783-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOn">
+			    	<a id="doHmma01784-1Link" onclick="linkSubmit('doHmma01784-1');" style="cursor:pointer;" title="2. CSVファイルのアップロード">ステップ2<br/>&nbsp;&nbsp;&nbsp;&nbsp;CSVファイルの<br/>&nbsp;&nbsp;&nbsp;&nbsp;アップロード</a>
+			    	<input type="submit" id="doHmma01784-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ3
+						<p>顧客項目と<br/>&nbsp;&nbsp;&nbsp;&nbsp;CSVデータの関連付け</p>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ4
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>CSVファイルを指定して［次のステップへ］ボタンをクリックしてください。
+
+		</td>
+		<td align="right" class="pr15">
+			<a onclick="linkSubmit('doHmma01785');" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doHmma01785" value="次へ" style="display:none;" src="../../../img/common/btn_next.gif"/>
+		</td>
+		</tr></table>
+	</div>
+	<h3>インポートタイプについて</h3>
+
+	<p class="tableBackBottom bold pt10 pb10 pl15">
+		<strong>
+		データ取込&nbsp;&nbsp;：&nbsp;&nbsp;会員登録されていない顧客を新たに登録します。<br/>
+		データ更新&nbsp;&nbsp;：&nbsp;&nbsp;既に登録されている顧客のデータを更新します。
+		</strong>
+	</p>
+
+	<div class="tableBack pt10 pb10 pl15">
+	<p class="bold pt10">■データ取込　重複チェックなし</p><br/>
+	 &nbsp;顧客を無条件で新規に登録します。<br/>
+	 &nbsp;ＣＳＶファイルは「ＣＳＶファイル作成用フォーマットのダウンロード」からダウンロードして下さい。<br/>
+	 &nbsp;ＣＳＶフォーマット内の顧客コードには何も記載しないでください。<br/><br/>
+	<p class="bold">■データ取込 重複チェックあり</p><br/>
+	 &nbsp;顧客を重複チェックした後に登録します。<br/>
+	 &nbsp;メールアドレスが重複していた場合データを取り込みません。<br/>
+	 &nbsp;ＣＳＶファイルは「ＣＳＶファイル作成用フォーマットのダウンロード」からダウンロードして下さい。<br/>
+	 &nbsp;ＣＳＶフォーマット内の顧客コードには何も記載しないでください。<br/><br/>
+	<p class="bold">■データ更新 重複チェックあり</p><br/>
+	&nbsp;登録済みの顧客データの更新を行います。<br/>
+	&nbsp;ＣＳＶファイルは、「顧客データのエクスポート」で出力したファイルを使用して下さい。<br/>
+	<br/>
+	<span class="fRed bold">重要：顧客コードは変更しないでください。</span><br/>
+	「顧客データのエクスポート」で出力した顧客コードを変更してしまった場合、万が一、重複した顧客コードのデータがございますと重複しているデータ側が更新されてしまいますのでご注意ください。<br/>
+	</div>
+	<div class="tableBack pt10 pb10 pl15">
+		【注意】フォーマットを使用してデータを作成する場合は以下の手順でcsvファイルを作成してください。<br/>
+		データの入力後、1行目（項目名の行）を削除して『名前を付けて保存』から[ ファイルの種類 ]でＣＳＶを選択してファイルを保存。<br/>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<h3>CSVファイルの指定</h3>
+				<div class="pl15 pr15">
+				<table width="100%" class="tableTypeB">
+					<tr>
+						<th>
+							<p>CSVファイル</p>
+						</th>
+						<td>
+							<input type="file" id="uploadedFile" class="inputText" title="CSVファイル" style="width:380px;" onkeypress="enterCancel(event||window.event);"/><br/>
+							<span id="uploadedFileMessage" class="valimes"></span>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<p>文字コード</p>
+						</th>
+						<td>
+							<select id="encode">
+								<option value="0"></option>
+							</select>&nbsp;
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<p>インポートタイプ</p>
+						</th>
+						<td>
+							<select id="importType">
+								<option value="0"></option>
+							</select>&nbsp;
+						</td>
+					</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack padding1015">
+				<a onclick="linkSubmit('doHmma01783');" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" /><strong>前のステップへ</strong></a>
+				<input type="submit" id="doHmma01783" value="一つ前" style="display:none;" src="../../../img/hmma/btn_back.gif"/>
+			</td>
+			<td align="right" class="tableBack padding1015">
+				<a onclick="linkSubmit('doHmma01785');" class="btn btn_large1"><strong>次のステップへ</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			</td>
+		</tr>
+	</table>
+
+  <div class="tableBack pt10 pb10 centerAlign clearfix">
+		<a href="./hmma01786.html" id="importResulte" target="_blank" class="btn btn_14c centerAuto">前回インポート結果を見る</a>
+	</div>
+
+
+<input type="hidden" id="impProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+
+<input type="hidden" id="kyaColumnItemsSave-30"/>
+<input type="hidden" id="salesImportAuth" />
+
+<!-- /mainContainer -->
+
+</form>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01764.js"></script>
+</body>
+</html>

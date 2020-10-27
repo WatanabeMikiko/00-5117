@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>通知メール配信除外顧客登録</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma013/hmma01359If.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01359IfForm" onSubmit="return doubleSubmitChk()">
+<!-- タイトル／ヘルプ -->
+<table class="c_subkinou">
+	<tr>
+		<td><font size="+1"><b>通知メール配信除外顧客登録</b></font></td>
+	</tr>
+</table>
+<!-- 標準メッセージ -->
+<hr/>
+<div id="messageDisp" style="dummy">
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td height="30" valign="top">
+		<span id="messages" class="stames" te:omittag="true"></span>
+	</td>
+</tr>
+</table>
+<hr/>
+</div>
+
+<!-- 配信除外顧客リスト -->
+<font size="+1"><b>配信除外顧客リスト</b></font>
+<input type="submit" id="doEditClear" value="編集前に戻す" class="btn"/>
+<table width="100%">
+	<thead class="theader">
+		<th width="5%">除外</th>
+		<th width="10%"><span title="アンケート通知メールフラグ">アンケート通知</span></th>
+		<th width="25%">メールアドレス</th>
+		<th width="20%">顧客名</th>
+		<th width="40%">住所</th>
+	</thead>
+</table>
+<div id="exceptTable">
+	<!-- 繰り返し -->
+  <table class="tbl1" id="selectedList">
+  	<tbody id="senqExceptKokyakuItems"></tbody>
+  </table>
+</div>
+<br/>
+<center>
+<input type="submit" id="doDecide" value="decidebtnLabel" class="btn"/>
+<input type="submit" id="doBackPage" value="戻る" class="btn"/>
+</center>
+
+<table class="tblMain">
+<tr>
+	<th width="15%">キーワード：</th>
+	<td colspan="5">
+    次の項目をキーワードとして検索できます。<br/>
+    「顧客名」、「フリガナ」、「郵便番号」、「住所」、「生年月日」、「メールアドレス」、「備考」<br/>
+    ※キーワードを複数入力する場合は単語をスペースで区切って入力してください。<br/>
+    <br/>	
+		<span id="schAndor">
+			<input type="radio" id="schAndor1" name="schAndor" value="AND" onkeypress="enterCancel(event||window.event);"/>　<label for="schAndor1"><B>すべて</B>のキーワードを含む</label>
+			<input type="radio" id="schAndor2" name="schAndor" value="OR" onkeypress="enterCancel(event||window.event);"/>　<label for="schAndor2"><B>いずれか</B>のキーワードを含む</label>
+		</span>
+		<br/>	
+		<input type="text" class="ipt" style="ime-mode: inactive;" id="schKyaKeyWord" title="キーワード" size="120" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+		<br/>
+		<br/>
+	</td>
+</tr>
+<tr>
+	<th width="15%">顧客区分：</th>
+	<td><select id="senqTargetKokbn" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+	<th width="15%">性別：</th>
+	<td><select id="senqTargetSex" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+	<th width="15%">都道府県：</th>
+	<td><select id="senqTargetArea" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+</tr>
+<tr>
+	<th width="15%">職業：</th>
+	<td><select id="senqTargetJob" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+	<th width="15%">年代：</th>
+	<td><select id="senqTargetGene" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+	<th width="15%">対象メール：</th>
+	<td><select id="senqTargetTadd" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+</tr>
+<tr>
+	<th width="15%">顧客グループ：</th>
+	<td colspan="5"><select id="senqTargetKyaKanriGrp" onkeypress="enterCancel(event||window.event,'doSerch');"/></td>
+</tr>
+<tr><td class="non"></td>
+	<td class="non" colspan="5">
+		<input type="submit" id="doSerch" value="serchbtnLabel" class="btn"/>
+		<input type="submit" id="doClear" value="検索結果クリア" class="btn"/>
+	</td>
+</tr>
+</table>
+<hr/>
+<!-- 顧客一覧 -->
+<table width="100%">
+	<thead class="theader">
+		<th width="5%">追加</th>
+		<th width="10%"><span title="アンケート通知メールフラグ">アンケート通知</span></th>
+		<th width="25%">メールアドレス</th>
+		<th width="20%">顧客名</th>
+		<th width="40%">住所</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="kokyakuItems">
+	<tr id="korow" class="dummy">
+		<td width="5%" align="center">
+			<!--<input type="submit" id="doAdd" value="追加" class="btn" te:renderJs="true"/>-->
+			<input type="button" id="addButton" name="dummy" value="追加" class="dummy" te:renderJs="true" onclick="dummy" disabled="dummy"/>
+		</td>
+		<td width="5%" align="center">
+			<span id="isenqFlg1" te:omittag="true"><span title="アンケート通知メールフラグ=ON">希望する</span></span>
+			<span id="isNotenqFlg1" te:omittag="true"><span title="アンケート通知メールフラグ=OFF">希望しない</span></span>
+		</td>
+  	<td width="30%">
+			<span id="kyaMailAddress" te:omittag="true"/>
+  	</td>
+		<td width="20%">
+			<span id="kyaName" te:omittag="true"/>
+		</td>
+  	<td width="40%">
+			<span id="kyaAddTp1" title="dummy"><span id="kyaCutAddressDsp" te:omittag="true"/></span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+<hr/>
+
+<!-- 09/09/04 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="windowRetPage-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSaveSave-30"/>
+<input type="hidden" id="backSenqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="selectedokyakuItemsSave-30"/>
+<input type="hidden" id="sabunKokyakuCnt-30"/>
+<input type="hidden" id="senqExceptKokyakuCnt-30"/>
+<input type="hidden" id="senqTargetTaddItemsSave-30"/>
+<input type="hidden" id="senqTargetKokbnItemsSave-30"/>
+<input type="hidden" id="senqTargetSexItemsSave-30"/>
+<input type="hidden" id="senqTargetAreaItemsSave-30"/>
+<input type="hidden" id="senqTargetJobItemsSave-30"/>
+<input type="hidden" id="senqTargetGeneItemsSave-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrpItemsSave-30"/>
+<input type="hidden" id="backSenqTargetTadd-30"/>
+<input type="hidden" id="backSenqTargetKokbn-30"/>
+<input type="hidden" id="backSenqTargetSex-30"/>
+<input type="hidden" id="backSenqTargetArea-30"/>
+<input type="hidden" id="backSenqTargetJob-30"/>
+<input type="hidden" id="backSenqTargetGene-30"/>
+<input type="hidden" id="backSenqTargetKyaKanriGrp-30"/>
+<input type="hidden" id="backSchAndor-30"/>
+<input type="hidden" id="backSchKyaKeyWord-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<!--<input type="hidden" id="senqSendTime"/>-->
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="senqTextText-30"/>
+<input type="hidden" id="senqTextHtml-30"/>
+<input type="hidden" id="senqFooterText-30"/>
+<input type="hidden" id="senqFooterHtml-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="senqTextFormat-30"/>
+
+<script LANGUAGE="javascript">
+<!-- 
+		initTableRow();
+ -->
+</script>
+</form>
+</body>
+</html>

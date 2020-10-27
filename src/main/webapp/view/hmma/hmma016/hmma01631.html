@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>フォルダの追加・編集・削除</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<!-- 016 js css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/jm_lefticon.css"/>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma016.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+
+<body>
+<form id="hmma01631Form" onSubmit="return doubleSubmitChk()">
+
+<div id="jointmail">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenuCenterJM">
+	<div class="allMpaClass" style="display:none;">
+		<div id="remakeMpaUi">
+			<table class="ml10">
+				<tr>
+					<td>
+						<div id="mainMpa"></div>
+					</td>
+					<td>
+						<ul class="mailTabDropdown" style="z-index:100000;">
+							<li>
+							<div id="etcMpaList" class="jmAllButton">
+								<div class="textBox">
+									<p id="allMpaTitle">すべてのメールアプリ</p>
+								</div>
+							</div>
+							<ul class="allMailBox"></ul>
+							</li>
+						</ul>
+						<div id="allMailBoxIe6" style="display:none;"><select id="allMailBoxIe6Select" class="allMailBoxIe6SelectClass" onchange="selectOtherMpa();" ></select></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<input type="submit" id="doSelMpa" style="display:none;"/>
+<input type="hidden" id="selListMpaNoIndex"/>
+<div id="subMenu" style="display:none;">
+<div id="selListMpaNoItems">
+	<div>
+		<span id="mpaName" class="mpaNameClass"/>
+		<span id="mpaMailAddress" class="mpaMailAddressClass"/>
+		<span id="mpaNo" class="mpaNoClass"/>
+		<span id="mpaDispOrder" class="mpaDispOrderClass"/>
+	</div>
+</div>
+</div>
+
+<input type="submit" id="doHmma01625" style="display:none;"/>
+
+<table width="100%">
+	<tr>
+		<td id="leftJointMail" class="tableBack">
+			<!-- メールフォルダ一覧 -->
+			<div class="leftTitleTop">メールフォルダ</div>
+			<div>
+				<ol class="leftMenuJM">
+					<div id="mpfRowItems">
+						<div id="mpfColItems">
+							<input type="submit" id="doSelMpf" style="display:none;"/>
+							<li id="mpfIcon" class="mbox">
+								<a id="mpfLinks" class="mr10" onclick="dummy">
+									<span id="mpfName" class="dummy"/><div id="noReadCntDisp" style="dummy"><span class="f10 ml2" style="font-size:10px;">(<span style="font-size:10px;" id="notReadedCnt"/>)</span></div>
+								</a>
+							</li>
+						</div>
+					</div>
+				</ol>
+			</div>
+		</td>
+		<td valign="top" class="vTop" width="90%">
+			<div class="subNavigation">
+				<ul>
+					<li><a id="doHmma01630Link" onclick="linkSubmit('doHmma01630');">状況の追加・編集</a></li>
+					<li><a id="doHmma01631Link" class="stay" onclick="linkSubmit('doHmma01631');">フォルダ設定</a></li>
+					<li><a id="doHmma01632Link" onclick="linkSubmit('doHmma01632');">振り分け設定</a></li>
+				</ul>
+				<input type="submit" id="doHmma01630" style="display:none;"/>
+				<input type="submit" id="doHmma01631" style="display:none;"/>
+				<input type="submit" id="doHmma01632" style="display:none;"/>
+			</div>
+
+			<h2>フォルダの追加・編集・削除</h2>
+
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="dummy">
+				<div class="warning tableBack fRed">
+					<span id="messages" class="stames"></span>
+				</div>
+			</div>
+
+			<div class="tableBack pl15 pr15 pt10 pb10">
+				<a id="doAddNewLink" onclick="linkSubmit('doAddNew');" class="btn btn_14c bold"><img src="../../../img/hmma/icon/plus2.gif" />フォルダ新規作成</a>
+				<input type="submit" id="doAddNew" style="display:none;"/>
+			</div>
+
+				<span id="isdispInputObjFlg" te:omittag="true">
+					<h3 class="mb0"><img src="../../../img/hmma/icon/plus2.gif" />新規作成</h3>
+					<div class="pl15 pr15 pb10">
+						<table class="tableTypeB">
+						<tr>
+							<th class="nowrap" style="width:10px;">
+								<p>フォルダ名<span class="hissu">(※)</span></p>
+							</th>
+							<td>
+								<input type="text" class="inputText" id="mpfNameInput" title="フォルダ名" size="50" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="mpfNameInputMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th class="nowrap" style="width:10px;">
+								<p>表示順序</p>
+							</th>
+							<td>
+								<input type="text" class="inputText" id="mpfDispOrderInput" title="表示順序" size="10" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="mpfDispOrderInputMessage" class="valimes"/>
+							</td>
+						</tr>
+						</table>
+						<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+						<div class="centerAlign">
+						<a id="doAddInsertLinks" onclick="linkSubmit('doAddInsert');" class="btn btn_15c centerAuto">編集した内容をフォルダ一覧に追加</a>
+						<input type="submit" id="doAddInsert" style="display:none;"/>
+						</div>
+					</div>
+				</span>
+
+			<h3 class="mb0">作成済みフォルダ一覧</h3>
+				<table width="100%" class="tableBackBottom maillist">
+					<thead>
+						<tr class="maillist_title">
+							<td class="">
+								フォルダ名
+							</td>
+							<td>
+								編集／削除
+							</td>
+							<td>
+								並び順
+							</td>
+						</tr>
+					</thead>
+					<tbody id="mpfItems">
+						<tr id="mpfrow" class="dummy">
+							<td width="60%">
+								<img src="../../../img/hmma/icon/folder_close.gif" class="vmiddle mr2" /><span id="mpfName" te:omittag="true"/>&nbsp;&nbsp;&nbsp;
+							</td>
+							<td width="30%">
+								<a id="doEditLinks" onclick="dummy" style="dummy"><img src="../../../img/hmma/icon/edit.png" />編集する</a>
+								<input type="submit" id="doEdit" style="display:none;"/>&nbsp;
+								<a id="doDeleteLinks" onclick="dummy" style="dummy"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+								<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none;"/>
+							</td>
+							<td width="10%">
+								<input type="text" id="mpfDispOrder" title="表示順序" size="3" class="listTextBox ipt" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="mpfDispOrderMessage" class="valimes"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="centerAlign clearfix tableBack pt10 pb10">
+				<a onclick="linkSubmit('doSetDispOrder');" class="btn btn_15c centerAuto">表示順序を設定する</a>
+				<input type="submit" id="doSetDispOrder" style="display:none;"/>
+				</div>
+
+			<div class="tableBack pl15 pr15 pt10 pb10">
+				<a onclick="linkSubmit('doBack');" class="backSamePage">一覧に戻る</a>
+				<input type="submit" id="doBack" style="display:none;"/>
+			</div>
+
+		</td>
+	</tr>
+</table>
+
+<!-- save data 01631 -->
+<input type="hidden" id="mpfItemsSave"/>
+<input type="hidden" id="selectedIdx"/>
+<!-- save data 01600 -->
+<input type="hidden" id="prevNoSideMenuFlg"/>
+<input type="hidden" id="mpsNo"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="mpfRowItemsSave"/>
+<input type="hidden" id="selListMpaNoItemsSave"/>
+<input type="hidden" id="selListMpaNo"/>
+<input type="hidden" id="selMpfRowIdx"/>
+<input type="hidden" id="selMpfColIdx"/>
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="selMpfName"/>
+<input type="hidden" id="pageNum01600"/>
+<input type="hidden" id="pageLimit01600"/>
+<input type="hidden" id="sortType01600"/>
+<input type="hidden" id="searchOpendFlg"/>
+<input type="hidden" id="searchFromInfo"/>
+<input type="hidden" id="searchToInfo"/>
+<input type="hidden" id="searchSubject"/>
+<input type="hidden" id="searchComment"/>
+<input type="hidden" id="searchBody"/>
+<input type="hidden" id="searchTermSta"/>
+<input type="hidden" id="searchTermEnd"/>
+<input type="hidden" id="searchAppend"/>
+<input type="hidden" id="searchAppendItemsSave"/>
+<input type="hidden" id="searchHanyouCond"/>
+<input type="hidden" id="searchHanyouText"/>
+
+</div><!-- /jointmail -->
+
+</form>
+</body>
+</html>

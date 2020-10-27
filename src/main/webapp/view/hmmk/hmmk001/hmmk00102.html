@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="shift-jis"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=shift-jis"/>
+<title id="hmmk00102title">会員メニュー</title>
+</head>
+<body>
+<form id="hmmk00102Form">
+
+	<div align="center">
+
+		<span id="isSyaLogoImageDisp" te:omittag="true">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+			<img id="syaLogoImage" src="dummy" alt="" /><br />
+		</span>
+		<font size="1" color="#404040">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="16" /><br />
+			<span id="syaMei-1" te:omittag="true"/><br />
+			<span id="isOfNameNotBlank-1" te:omittag="true"><span id="ofName" te:omittag="true"/> 会員ﾍﾟｰｼﾞ</span><br />
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		</font>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="16" /><br />
+	</div>
+
+	<table bgcolor="#eaeaea" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="4" /><br />
+		<center><font size="-1" color="#404040">
+				ようこそ!<br /><span id="kyaName-999" te:omittag="true"/>さん<br />
+				会員番号：<span id="kyaPublicKaiinNo-999" te:omittag="true"/>
+		</font></center>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="4" /><br />
+	</td></tr></table>
+
+	<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+		<font size="-1" color="#ffffff">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" />初回ログイン<br />
+		</font>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+	</td></tr></table>
+
+	<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+	<td width="8">
+	</td>
+	<td>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		<font size="1" color="#404040">
+			会員ページご利用には以下の入力が必要になります。お手数ですがご確認ください。<br />
+			<hr size="1" width="100%" align="center" color="#eaeaea" />
+		</font>
+			<font color="#ff0000" size="1"><span id="messages"/></font>
+	<!-- 		<font color="#faadbf">■</font>会員番号：<span id="kyaKaiinNo" te:omittag="true"/><br /> -->
+			<font color="#faadbf">■</font>性別：<br clear="none" />
+			<select id="kyaSex" size="1"/>
+			<font color="#ff0000" size="1"><span id="kyaSexMessage"/></font><br />
+			<font color="#faadbf">■</font>生年月日：<br />
+			<select id="kyaBirthdayYear" size="1"/>/<select id="kyaBirthdayMonth" size="1"/>/<select id="kyaBirthdayDay" size="1"/><br />
+			<font color="#ff0000" size="1"><span id="kyaBirthdayYearMessage"/></font><br />
+			<font color="#faadbf">■</font>電話番号：<br />
+			<input type="text" id="kyaTel1" name="kyaTel1" maxlength="30" title="電話番号" istyle="4" mode="numeric" /><br />
+			<font color="#ff0000" size="1"><span id="kyaTel1Message"/></font><br />
+			<font color="#faadbf">■</font>携帯番号：<br />
+			<input type="text" id="kyaMTel1" name="kyaMTel1" maxlength="30" title="携帯番号" istyle="4" mode="numeric" /><br />
+			<font color="#ff0000" size="1"><span id="kyaMTel1Message"/></font><br />
+
+			<font size="1" color="#404040">※電話番号か携帯番号のどちらかを必ず入力してください。</font>
+			<br/>
+			<br/>
+
+			<input type="submit" id="doUpdate" name="doUpdate" size="3" value="登録する" />
+
+			<br />
+			<br />
+	</td>
+	<td width="8">
+	</td>
+	</tr></table>
+
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td width="8">
+			</td>
+			<td>
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+				<img src="../../../img/hmma/icon/mobile/logout.gif" border="0" /><a id="goSimpleLogin" href="?sessionCompanyCd=dummy&sessionKokyakuCd=dummy&ts=dummy&fixed_logoutFlag=true"><font size="1">ﾛｸﾞｱｳﾄ</font></a><br /><br />
+			</td>
+		</tr>
+	</table>
+
+	<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+		<td width="8">
+		</td><td>
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+		<font size="1" color="#a2a2a2">
+			<a href="#pagetop" accesskey="9"><font color="#ffffff">↑ﾍﾟｰｼﾞの先頭へ[9]</font></a><br />
+		</font>
+		<hr size="1" width="100%" align="center" color="#454545" />
+		<font size="1" color="#a2a2a2">
+			<span id="syaMei-2" te:omittag="true"/><br />
+			<span id="isOfNameNotBlank-2" te:omittag="true"><span id="ofName" te:omittag="true"/> 会員ﾍﾟｰｼﾞ<br /></span>
+			<span id="isOfAddressDispNotBlank" te:omittag="true"><span id="ofAddressDisp" te:omittag="true"/><br /></span>
+			<span id="isOfTel1NotBlank-1" te:omittag="true">TEL:<a id="sendTell1" href="dummy"><font color="#ffffff"><span id="ofTel1" te:omittag="true"/></font></a><br /></span>
+		</font>
+		<br />
+		<br />
+	</td></tr></table>
+
+ <input type="hidden" id="sessionCompanyCd"/>
+ <input type="hidden" id="sessionKokyakuCd"/>
+
+<input type="hidden" id="kyaSexItemsSave"/>
+
+</form>
+</body>
+</html>

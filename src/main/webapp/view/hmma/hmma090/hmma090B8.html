@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 予約チャート画面設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090B8.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+<style>
+
+.Reservationscreen										{ padding:15px;}
+.Reservationscreen table								{ width:auto;}
+.Reservationscreen table .Description td				{ border-top:none; border-bottom:none;}
+.Reservationscreen table th,
+.Reservationscreen table td								{ width:280px; vertical-align:top !important; border-top:1px solid #babbb3; border-right:1px solid #babbb3; border-bottom:1px solid #babbb3; border-left:1px solid #babbb3;}
+.Reservationscreen table th								{ padding-right:0;}
+.Reservationscreen table th input						{ margin-right:5px;}
+.Reservationscreen table th label						{ background:#fff; padding:20px; display:block;}
+.Reservationscreen table td								{ background-color:#e9eae3; padding:15px 20px 0 20px;}
+.Reservationscreen table .Description .aLink			{ margin-top:10px; display:block;}
+.Reservationscreen table .Description .aLink a			{ text-decoration:underline;}
+.Reservationscreen table .Description .aLink a:hover	{ text-decoration:none;}
+.Reservationscreen table .Description .aLink span		{ margin:0 10px; display:inline-block;}
+.Reservationscreen table .Image td						{ border-top:none; padding:10px 20px 20px 20px;}
+
+
+</style>
+
+
+</head>
+<body>
+<form id="hmma090B8Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<!--<input type="hidden" id="officeName-1"/>-->
+
+<!--<input type="hidden" id="office-1"/>-->
+<!-- 画面パラメータ -->
+<input type="hidden" id="selectOffice-1"/>
+<!-- 戻る対応 -->
+<!--<input type="hidden" id="officeItemsSave"/>-->
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="tableBackBottom pl15 pt5">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma090B8Form');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<input type="submit" id="doChangeOffice" style="display:none;"/>
+
+	<h3>予約チャート画面設定</h3>
+
+	<div class="pt10 pl15 pr15">
+		<p>
+			予約チャートの表示方法を下記より1つお選び下さい
+		</p>
+	</div>
+
+	<span id="reservationViewKbn">
+	<div class="Reservationscreen">
+	<table>
+		<tbody>
+			<tr class="Select">
+				<th><label><input name="reservationViewKbn" value="0" type="radio"/>1日ずつスタッフ全員を表示</label></th>
+				<th><label><input name="reservationViewKbn" value="2" type="radio"/>スタッフ別に10日間ずつ表示</label></th>
+				<th><label><input name="reservationViewKbn" value="1" type="radio"/>部門別に1日ずつ表示</label></th>
+			</tr>
+			<tr class="Description">
+				<td><p>日付ベースでスタッフ全員を表示します。<br />スタッフ数が2名～多数の場合はこちらの表示をおすすめします。</p></td>
+				<td><p>スタッフ1名を10日間ずつ予約チャートに表示します。<br />在籍しているスタッフ数が1人～少数人の場合や10日間ずつ表示したい方はこちらをおすすめします。 </p></td>
+				<td><p>予めスタッフに部門を紐付け、その部門ごとに1日ずつ予約チャートに表示します。</p><span class="aLink"><a href="../hmma090/hmma090B7.html">部門設定へ</a><span>/</span><a href="../hmma090/hmma090B9.html?tenpoGroup=null">スタッフに部門を紐付けへ</a></span></td>
+			</tr>
+			<tr class="Image">
+				<td><img src="../../../img/hmma090/hmma090B8/himoduke_img01.jpg"/></td>
+				<td><img src="../../../img/hmma090/hmma090B8/himoduke_img02.jpg"/></td>
+				<td><img src="../../../img/hmma090/hmma090B8/himoduke_img03.jpg"/></td>
+			</tr>
+		</tbody>
+	</table>
+	</div>
+	</span>
+
+	<br/>
+
+	<h3>縮小表示方法設定</h3>
+
+	<div class="pt10 pl15 pr15">
+		<p>
+			縮小切替の表示方法を下記より1つお選び下さい
+		</p>
+	</div>
+
+	<span id="reserveViewRatioKbn">
+	<div class="Reservationscreen">
+	<table>
+		<tbody>
+			<tr class="Select">
+				<th><label><input name="reserveViewRatioKbn" value="0" type="radio"/>営業時間全てを1画面に縮小表示</label></th>
+				<th><label><input name="reserveViewRatioKbn" value="1" type="radio"/>予約枠を50％縮小表示</label></th>
+			</tr>
+			<tr class="Description">
+				<td><p>当日の予約状況をスワイプなしで確認頂けます。<br />こちらの縮小表示方法は閲覧専用となります。<br /><span class="f10 fRed">※予約バーをタップしても編集、会計は行えません。</span></p></td>
+				<td><p>予約バー、時間枠を50％に縮小表示します。<br />予約バーには施術名は表示されず、顧客名のみを表示します。</p></td>
+			</tr>
+			<tr class="Image">
+				<td><img src="../../../img/hmma090/hmma090B8/Reservationscreen_reduction_all.jpg"/></td>
+				<td><img src="../../../img/hmma090/hmma090B8/Reservationscreen_reduction_half.jpg"/></td>
+			</tr>
+		</tbody>
+	</table>
+	</div>
+	</span>
+
+	<div class="pt10 pb10 pl15 pr15 borderShadowBottom">
+		<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');"> 設定する</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+	</div>
+
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

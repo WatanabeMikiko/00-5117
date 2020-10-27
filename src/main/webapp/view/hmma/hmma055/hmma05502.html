@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メーリングリスト＞編集</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+
+<!-- ページスクリプト -->
+</head>
+<body>
+<form id="hmma05502Form" onSubmit="return doubleSubmitChk()">
+<h3>メーリングリスト</h3>
+<!-- 画面遷移用 -->
+<input type="hidden" id="mailListName"/>
+<input type="hidden" id="mlSummaryPara"/>
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="mailUserListSave"/>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td height="30" valign="top">
+			<span id="messages" class="stames"/>
+		</td>
+	</tr>
+</table>
+</div>
+<hr/>
+
+<table>
+	<tr>
+		<td><p>ML名：</p></td>
+		<td><span id="mlName" te:omittag="true"></span></td>
+	</tr>
+	<tr>
+		<td><p>概要</p></td>
+		<td><input type="text" id="mlSummary"/></td>
+	</tr>
+</table>
+
+<table border="3">
+	<thead>
+		<tr>
+			<th>追加するユーザチェック</th>
+			<th><p>販促ユーザ名</p></th>
+		</tr>
+	</thead>
+	<tbody id="haUserItems" align="center">
+		<tr id="haUserrow" class="dummy">
+			<td><input type="checkbox" id="haUserCheck"/></td>
+			<td><p><span id="haUserName" te:omittag="true"/><input type="hidden" id="haUserId"/></p></td>
+		</tr>
+	</tbody>
+</table>
+<input type="submit" id="doUpdate" value="メーリングリスト更新"/>
+<input type="submit" id="doDelete" value="メーリングリスト削除"/>
+<input type="submit" id="doHmma05500" value="TOPに戻る"/>
+
+<br/>
+<br/>
+</form>
+</body>
+</html>

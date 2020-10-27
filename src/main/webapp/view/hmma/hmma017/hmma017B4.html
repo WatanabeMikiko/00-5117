@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マイレージ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/hmma017/hmma017B4.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+<form id="hmma017B4Form">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModalMileageDetail();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="blankWindowSubTitle">
+		マイレージ
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td>
+					<p><nobr>優先度</nobr></p>
+				</td>
+				<td id="doTenpoGroupNameSortLink" onclick="linkSubmit('doTenpoGroupNameSort');" style="cursor:pointer;" title="店舗で並べ替え" class="sort">
+					<div  class="maillist_title_cell">
+						<a><nobr>店舗</nobr></a>
+						<input type="submit" id="doTenpoGroupNameSort" style="display:none;"/>
+						<div id="tenpoGroupNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+						<div id="tenpoGroupNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+					</div>
+				</td>
+				<td>
+					<p><nobr>マイレージ名</nobr></p>
+				</td>
+				<td>
+					<p><nobr>期間</nobr></p>
+				</td>
+				<td>
+					<p><nobr>施術・店販</nobr></p>
+				</td>
+				<td>
+					<p><nobr>売上高</nobr></p>
+				</td>
+				<td>
+					<p><nobr>来店数</nobr></p>
+				</td>
+				<td>
+					<p><nobr>割引</nobr></p>
+				</td>
+				<td>
+					<p><nobr>ポイント</nobr></p>
+				</td>
+			</tr>
+
+			<!-- 繰り返し-->
+			<tbody id="kmMileageItems">
+				<tr id="mileagerows" class="dummy">
+					<td class="tright pr10">
+						<p><span id="mileagePriority" te:omittag="true" /></p>
+						<input type="hidden" id="kmMileageIndex"/>
+					</td>
+					<td>
+						<span id="isTenpoGroupKbnOne" te:omittag="true">
+							<p class="icoShop2"><span id="tenpoGroupName" te:omittag="true"/></p>
+						</span>
+						<span id="isNotTenpoGroupKbnOne" te:omittag="true">
+							<p class="icoShopGroup2"><span id="tenpoGroupName" te:omittag="true"/></p>
+						</span>
+					</td>
+					<td>
+						<p><span id="kyaMileageName" te:omittag="true" /></p>
+					</td>
+					<td>
+						<p>当日から過去<span id="mileageTerm" te:omittag="true" />日まで</p>
+					</td>
+					<td>
+						<p>
+       						<span id="isSalesKbnSejyutu" te:omittag="true">施術</span>
+       						<span id="isSalesKbnTenpan" te:omittag="true">店販</span>
+       						<span id="isSalesKbnBoth" te:omittag="true">施術・店販</span>
+       					</p>
+					</td>
+					<td>
+						<p>
+							<span id="isNullKmSalesUriS" te:omittag="true">
+								<span id="isNullKmSalesUriE" te:omittag="true">-</span>
+								<span id="isNotNullKmSalesUriE" te:omittag="true"><span id="kmSalesUriEText" te:omittag="true" />円以下</span>
+							</span>
+							<span id="isNotNullKmSalesUriS" te:omittag="true">
+								<span id="isNotNullKmSalesUriE" te:omittag="true">
+									<span id="kmSalesUriSText" te:omittag="true" />円～<span id="kmSalesUriEText" te:omittag="true" />円
+								</span>
+								<span id="isNullKmSalesUriE" te:omittag="true"><span id="kmSalesUriSText" te:omittag="true" />円以上</span>
+							</span>
+						</p>
+					</td>
+					<td>
+						<p>
+							<span id="isNullKmComeCountS">
+								<span id="isNullKmComeCountE">-</span>
+								<span id="isNotNullKmComeCountE"><span id="kmComeCountE" te:omittag="true" />回以下</span>
+							</span>
+							<span id="isNotNullKmComeCountS">
+								<span id="isNotNullKmComeCountE">
+									<span id="kmComeCountS" te:omittag="true" />回～<span id="kmComeCountE" te:omittag="true" />回
+								</span>
+								<span id="isNullKmComeCountE"><span id="kmComeCountS" te:omittag="true" />回以上</span>
+							</span>
+						</p>
+					</td>
+					<td class="tright pr10">
+						<p>
+							<span id="isNotTrueKmDiscountFlg">-</span>
+							<span id="isTrueKmDiscountFlg">
+								<span id="isNullKmDiscountPrice">
+									<span id="isNullKmDiscountPercent">-</span>
+								</span>
+								<span id="isNotNullKmDiscountPrice">
+									<span id="kmDiscountPriceText" te:omittag="true" />円
+								</span>
+								<span id="isNotNullKmDiscountPercent">
+									<span id="kmDiscountPercent" te:omittag="true" />％
+								</span>
+							</span>
+						</p>
+					</td>
+					<td class="tright pr10">
+						<p>
+							<span id="isNotTrueKmPointFlg">-</span>
+							<span id="isTrueKmPointFlg" >
+								<span id="isNullKmPointMulti">
+									<span id="isNullKmPointFix">-</span>
+								</span>
+								<span id="isNotNullKmPointMulti">
+									<span id="kmPointMulti" te:omittag="true" />倍
+								</span>
+								<span id="isNotNullKmPointFix">
+									<span id="kmPointFix" te:omittag="true" />pt
+								</span>
+							</span>
+						</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</form>
+</body></html>

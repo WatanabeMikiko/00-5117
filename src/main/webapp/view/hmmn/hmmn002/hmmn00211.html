@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>システム利用者検索</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmmn/hmmn.css"/>
+<script LANGUAGE="javascript" src="../../../js/ajax.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmmn/hmmn002/hmmn002.js"></script>
+</head>
+
+<body>
+<!--<form id="hmmn00211Form" onSubmit="return doubleSubmitChk()">-->
+<form id="hmmn00211Form">
+
+<!-- 検索条件項目 -->
+<table>
+	<tr>
+		<td colspan="2">システム利用者名検索</td>
+	</tr>
+	<tr>
+		<td><input type="text" class="ipt" id="coSyaMeiCond" title="システム利用者名" size="50" onkeypress="enterCancel(event||window.event,'doSerchByCoSyaMei');"/></td>
+		<td><input type="submit" class="btn" id="doSerchByCoSyaMei" value="serchbtnLabel"/></td>
+	</tr>
+</table>
+<hr/>
+<table>
+	<tr>
+		<td colspan="6">■絞込検索</td>
+	</tr>
+	<tr>
+		<td colspan="6">
+			<input type="checkbox" id="keiyakuCompany" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>契約済み&nbsp;&nbsp;
+			<input type="checkbox" id="trialCompany" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>試用期間&nbsp;&nbsp;
+			<input type="checkbox" id="kaiyakuCompany" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>解約済み&nbsp;&nbsp;
+			<input type="checkbox" id="groonyCompany" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');"/>Groony社内用
+		</td>
+	</tr>
+	<tr>
+		<td>都道府県：</td>
+		<td>
+			<select id="coAddCdCond" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>業種：</td>
+		<td>
+			<select id="coGyousyuCdCond" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>担当：</td>
+		<td>
+			<select id="coTaEigyouCdCond" onkeypress="enterCancel(event||window.event,'doSerchByMultiple');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+	</tr>
+	<tr>
+		<td colspan="6"><input type="submit" class="btn" id="doSerchByMultiple" value="serchbtnLabel"/></td>
+	</tr>
+</table>
+<hr/>
+<table>
+	<tr>
+		<td colspan="10">■五十音検索</td>
+	</tr>
+	<tr>
+		<td><input type="submit" class="btn" value="あ" id="doSerchByKashiraMojiA"/></td>
+		<td><input type="submit" class="btn" value="か" id="doSerchByKashiraMojiKa"/></td>
+		<td><input type="submit" class="btn" value="さ" id="doSerchByKashiraMojiSa"/></td>
+		<td><input type="submit" class="btn" value="た" id="doSerchByKashiraMojiTa"/></td>
+		<td><input type="submit" class="btn" value="な" id="doSerchByKashiraMojiNa"/></td>
+		<td><input type="submit" class="btn" value="は" id="doSerchByKashiraMojiHa"/></td>
+		<td><input type="submit" class="btn" value="ま" id="doSerchByKashiraMojiMa"/></td>
+		<td><input type="submit" class="btn" value="や" id="doSerchByKashiraMojiYa"/></td>
+		<td><input type="submit" class="btn" value="ら" id="doSerchByKashiraMojiRa"/></td>
+		<td><input type="submit" class="btn" value="わ" id="doSerchByKashiraMojiWa"/></td>
+	</tr>
+</table>
+<hr/>
+
+<!-- ページ遷移（上部） -->
+<!--<center>
+<span id="isdspPrevBlockFlg-11"><a id="goHmmn00211-11" href="hmmn00211.html?fixed_page=1">1</a>&nbsp;</span>
+<span id="isdspPrevBlockFlg-12"><a id="goHmmn00211-12" href="hmmn00211.html?fixed_clkPrevBlockFlg=true"><span id="beforePbLink1Label"/><span id="pageBlockLimit" te:omittag="true"/><span id="beforePbLink2Label"/></a></span>
+<span id="isdspPrevFlg-11"><a id="goHmmn00211-13" href="hmmn00211.html?fixed_clkPrevFlg=true"><span id="beforeLinkLabel"/></a>&nbsp;</span>
+<span id="pageItems-11">
+	<span id="isNotnowPageFlg"><a id="goHmmn00211" href="hmmn00211.html?page=dummy"><span id="page" te:omittag="true"/></a></span>
+	<span id="isnowPageFlg"><span id="page" te:omittag="true"/></span>
+</span>
+<span id="isdspNextFlg-11"><a id="goHmmn00211-14" href="hmmn00211.html?fixed_clkNextFlg=true"><span id="nextLinkLabel"/></a>&nbsp;</span>
+<span id="isdspNextBlockFlg-11"><a id="goHmmn00211-15" href="hmmn00211.html?fixed_clkNextBlockFlg=true"><span id="nextPbLink1Label"/><span id="pageBlockLimit" te:omittag="true"/><span id="nextPbLink2Label"/></a>&nbsp;</span>
+<span id="isdspNextBlockFlg-12"><a id="goHmmn00211-11" href="hmmn00211.html?lastPageNum=dummy"><span id="lastPageNum" te:omittag="true"/></a></span>
+</center>-->
+
+<!-- 一覧表示 -->
+<table width="100%">
+	<thead class="theader">
+		<th width="25%">顧客名
+			<input type="submit" class="btn" id="doCoSyaMeiSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="doCoSyaMeiSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="35%">住所
+			<input type="submit" class="btn" id="doCoAddressSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="doCoAddressSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="15%">電話番号</th>
+		<th width="20%">担当
+			<input type="submit" class="btn" id="doCoTaNameSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="doCoTaNameSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="5%">選択</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="companyItems">
+	<tr id="companyrow" class="dummy">
+		<td width="25%"><!-- 顧客名 -->
+			<span id="coSyaMei" te:omittag="true"/>（<span id="companyCd" te:omittag="true"/>）
+		</td>
+		<td width="35%"><!-- 住所 -->
+			<span id="coAddressCut" te:omittag="true"/>
+		</td>
+  	<td width="15%"><!-- 電話番号 -->
+  		<span id="coTel" te:omittag="true"/>
+  	</td>
+  	<td width="20%"><!-- 担当 -->
+			<span id="coTaName" te:omittag="true"/>
+  	</td>
+  	<td width="5%"><!-- 選択 -->
+  		<input type="button" id="doSelectCompany" value="selectbtnLabel"/>
+  		<input type="hidden" id="companyIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+  	</td>
+	</tr>
+	</tbody>
+</table>
+
+<!-- ページ遷移（下部） -->
+<center>
+<!--<span id="isdspPrevBlockFlg-21"><a id="goHmmn00211-21" href="hmmn00211.html?fixed_page=1">1</a>&nbsp;</span>-->
+<!--<span id="isdspPrevBlockFlg-21"><a id="goHmmn00211-21" href="hmmn00211.html?fixed_page=1">最初のページ</a>&nbsp;</span>-->
+<!--<span id="isdspPrevBlockFlg-22"><a id="goHmmn00211-22" href="hmmn00211.html?fixed_clkPrevBlockFlg=true">前の<span id="pageBlockLimit" te:omittag="true"/>件へ</a></span>-->
+<span id="isdspPrevFlg-21"><a id="goHmmn00211-23" href="hmmn00211.html?fixed_clkPrevFlg=true">前へ</a>&nbsp;</span>
+<span id="pageItems-21">
+	<span id="isNotnowPageFlg"><a id="goHmmn00211" href="hmmn00211.html?page=dummy"><span id="page" te:omittag="true"/></a></span>
+	<span id="isnowPageFlg"><span id="page" te:omittag="true"/></span>
+</span>
+<span id="isdspNextFlg-21"><a id="goHmmn00211-24" href="hmmn00211.html?fixed_clkNextFlg=true">次へ</a>&nbsp;</span>
+<!--<span id="isdspNextBlockFlg-21"><a id="goHmmn00211-25" href="hmmn00211.html?fixed_clkNextBlockFlg=true">次の<span id="pageBlockLimit" te:omittag="true"/>件へ</a>&nbsp;</span>-->
+<!--<span id="isdspNextBlockFlg-22"><a id="goHmmn00211-21" href="hmmn00211.html?fixed_clkLastFlg=true&lastPageNum=dummy"><span id="lastPageNum" te:omittag="true"/></a></span>-->
+<!--<span id="isdspNextBlockFlg-22"><a id="goHmmn00211-21" href="hmmn00211.html?fixed_clkLastFlg=true&lastPageNum=dummy">最後のページ</a></span>-->
+</center>
+
+</form>
+</body>
+</html>

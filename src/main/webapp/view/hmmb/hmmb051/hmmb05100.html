@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ToDo</title>
+</head>
+<body>
+<form id="hmmb05100Form">
+
+<h3>ToDo</h3><br/>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="datePara"/>
+<input type="hidden" id="haUserId"/>
+
+日付選択<br/>
+<select id="year"><option value="0"></option></select>年
+<select id="month"><option value="0"></option></select>月
+<select id="day"><option value="0"></option></select>日<br/>
+
+<input type="submit" id="doTodoDisp" value="表示"/><br/><br/>
+
+<span id="haUserName" te:omittag="true"/><br/>
+<input type="submit" id="doLoginUserToDo" value="dummy"/><br/><br/>
+
+<span id="isHuDispFlg-1" te:omittag="true">
+	<input type="submit" id="doHmmb05101" value="ToDo登録" />
+</span>
+<hr/>
+<span id="isHuDispFlg-2" te:omittag="true">
+	<input type="submit" id="doDelTodo" value="削除"/><br/>
+	<input type="submit" id="doUpdDisposeYet" value="未処理に変更"/><br/>
+	<input type="submit" id="doUpdDisposeAlready" value="処理済みに変更"/><br/><br/>
+</span>
+<div id="toDoItems">
+	<input type="hidden" id="toDoIndex"/>
+	<span id="isHuDispFlg-1"><input type="checkbox" id="selectedFlg"/></span>
+	<span id="tiDisposeKbnStr"/>
+	<a href="dummy" id="goHmmb05102"><span id="tiTextLimitcut"/></a><br/>
+</div>
+<br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

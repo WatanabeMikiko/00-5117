@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=10.0, user-scalable=no"/>
+	<meta name="format-detection" content="telephone=yes"/>
+	<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?d=20180713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	lmappExitApplication();
+}
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml02003Form" onSubmit="return doubleSubmitChk()">
+
+<span id="allMessages" te:omittag="true"/>
+
+<span id="isNotLmappMultiLogin-3" te:omittag="true">
+
+<div class="header_home">
+	<div class="displaytable">
+		<div>
+			<div class="navi">
+				<div class="hamburger slidebar_navi">
+					<span id="isReservation-1" te:omittag="true"><span class="count"><span id="reservationCount-1" te:omittag="true"/></span></span>
+					<div class="menu-trigger">
+					  <span></span>
+					  <span></span>
+					  <span></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div>
+			<img src="../../../img/hmml/app_common/svg/lmapp_logomark_LM_B.svg"/>
+		</div>
+		<div>
+			<span id="isLogoutStatus-1" te:omittag="true">
+				<div>
+					<a onclick="linkSubmit('doHmml03090');">
+						<img src="../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+					</a>
+					<input type="submit" id="doHmml03090" style="display:none;"/>
+				</div>
+			</span>
+			<span id="isNotLogoutStatus-1" te:omittag="true">
+				<div class="clfx">
+					<a>
+						<p><b><span id="appCommonKyaNameSei-1" te:omittag="true"/></b>さん</p>
+						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+					</a>
+				</div>
+			</span>
+		</div>
+	</div>
+</div>
+
+<div class="slidebackground closearea">
+</div>
+
+<div canvas="container">
+
+	<div class="home">
+		<!--
+		<div class="master_message_important mgb20">
+			<div class="area_title">
+				<p>システムメンテナンスのお知らせ</p>
+			</div>
+			<div class="area_text">
+				<p>下記の日程にシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。<br/>ご不便をお掛けしますが、予めご了承ください。</p>
+				<p class="fb mgt15 mgb5">2018/7/25(水) am1:00～<span class="f12 mgl10">※2時間程度</span></p>
+			</div>
+		</div>
+		-->
+		<ul id="rtmSortable">
+			<span id="rtmItems" te:omittag="true">
+				<li>
+					<input type="hidden" id="rtmIndex"/>
+					<a id="rtmLink" onClick="dummy">
+						<input type="submit" id="doOfficeSelect" style="display:none;"/>
+						<h2><span id="ofName" te:omittag="true"/></h2>
+						<div>
+							<div class="imagebox">
+								<span id="isNotSyoukaiEyeCatchingImg" te:omittag="true">
+									<div class="thumbnail noimage">
+										<div class="centered">
+											<img src="../../../img/hmml/app_common/svg/lmapp_noimage_symbol_LM_W.svg"/>
+										</div>
+									</div>
+								</span>
+								<span id="isSyoukaiEyeCatchingImg" te:omittag="true">
+									<div class="thumbnail">
+										<div class="centered">
+											<img id="syoukaiEyeCatchingImg" src="dummy"/>
+										</div>
+									</div>
+								</span>
+							</div>
+							<div class="shopinfo">
+								<div class="displaytable">
+									<div>
+										<div>最寄り駅</div>
+										<div><p><span id="syoukaiMoyoriEkiText" te:omittag="true"/></p></div>
+									</div>
+									<span id="isLogoutStatus" te:omittag="true">
+										<div>
+											<div>ログイン</div>
+											<div><p>ログアウト</p></div>
+										</div>
+										<span id="isPointActiveFlg" te:omittag="true">
+											<div>
+												<div>ポイント</div>
+												<div><p>－</p></div>
+											</div>
+										</span>
+<!-- 										<div> -->
+<!-- 											<div>前回来店</div> -->
+<!-- 											<div><p>－</p></div> -->
+<!-- 										</div> -->
+									</span>
+									<span id="isNotLogoutStatus" te:omittag="true">
+										<div>
+											<div>ログイン</div>
+											<div><p><span id="appCommonKyaName" te:omittag="true"/>さん</p></div>
+										</div>
+										<span id="isPointActiveFlg" te:omittag="true">
+											<div>
+												<div>ポイント</div>
+												<div><p><span id="appCommonKyaPoint" te:omittag="true"/>pt</p></div>
+											</div>
+										</span>
+										<div>
+											<div>前回来店</div>
+											<div><p><span id="lastVisit" te:omittag="true"/></p></div>
+										</div>
+									</span>
+								</div>
+							</div>
+						</div>
+					</a>
+				</li>
+			</span>
+		</ul>
+	</div>
+
+</div>
+
+<div off-canvas="slidebar_navi top overlay" class="header_navi">
+	<div  class="slidetop">
+		<div class="naviarea">
+			<div class="displaytable">
+				<span id="isNotLogoutStatus-2" te:omittag="true">
+					<div>
+						<div class="navi_reservebox">
+							<div class="navi_reserve">
+								<span id="isReservation-2" te:omittag="true"><span class="count"><span id="reservationCount-2" te:omittag="true"/></span></span>
+								<span>
+									<a id="goHmml02500" class="" href="dummy" onclick="loadingDivDisplay();">
+										<img src="../../../img/hmml/app_common/svg/lmapp_navi_reserve_B.svg"/>
+										<p>予約確認</p>
+									</a>
+								</span>
+							</div>
+						</div>
+						<div class="navi_visitbox">
+							<div>
+								<a id="goHmml02800" class="navi_visit" href="dummy" onclick="loadingDivDisplay();">
+									<img src="../../../img/hmml/app_common/svg/lmapp_navi_visit_B.svg"/>
+									<p>来店履歴</p>
+								</a>
+							</div>
+						</div>
+					</div>
+				</span>
+				<div>
+					<div>
+						<a class="navi_shop" onClick="linkSubmit('doHmml02009');">
+							<img src="../../../img/hmml/app_common/svg/lmapp_shop_series.svg"/>
+							<p>店舗追加</p>
+						</a>
+					</div>
+					<div>
+						<a class="navi_lm" onClick="linkSubmit('doHmml02010');">
+							<img src="../../../img/hmml/app_common/svg/lmapp_navi_LM_B.svg"/>
+							<p class="">LiveMembers<span>とは</span></p>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+</span>
+
+<span id="isLmappMultiLogin-4" te:omittag="true">
+<div>
+
+	<div class="header">
+		<div class="displaytable">
+			<div>
+			</div>
+			<div>
+				<h2>アップデート</h2>
+			</div>
+			<div>
+			</div>
+		</div>
+	</div>
+
+	<div class="master_sendcontainer mgt45">
+		<div>
+			<div class="main_box">
+				<img class="lmlogoface" src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_B.svg" />
+				<h3>アップデートのお知らせ</h3>
+				<p>新しいバージョンをリリースしました</p>
+			</div>
+			<div class="sab_box">
+				<a id="storeLink" href="dummy"><button type="button" class="button" style="width:220px; display:inline-block;">アップデートはこちら</button></a>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+</span>
+
+<script>
+( function ( $ ) {
+	var controller = new slidebars();
+	controller.init();
+
+	$( '.slidebar_navi' ).on( 'click', function ( event ) {
+		$('.navi , .header_home').toggleClass("changed");
+		event.stopPropagation();
+		controller.toggle( 'slidebar_navi' );
+		$('.slidebackground').fadeToggle('slow');
+	} );
+	$( '.closearea' ).on( 'click', function ( event ) {
+		$('.navi , .header_home').removeClass("changed");
+		event.stopPropagation();
+		controller.close( 'slidebar_navi' );
+		$('.slidebackground').fadeOut('slow');
+	} );
+
+	$( controller.events ).on( 'opened', function () {
+		$( '[canvas="container"]' ).addClass( 'js-close-any-slidebar' );
+	} );
+	$( controller.events ).on( 'closed', function () {
+		$( '[canvas="container"]' ).removeClass( 'js-close-any-slidebar' );
+	} );
+	$( 'body' ).on( 'click', '.js-close-any-slidebar', function ( event ) {
+		event.stopPropagation();
+		controller.close();
+	} );
+
+} ) ( jQuery );
+</script>
+
+<input type="submit" id="doHmml02009" style="display:none;"/>
+<input type="submit" id="doHmml02010" style="display:none;"/>
+
+<input type="hidden" id="kokyakuCd"/>
+
+<input type="hidden" id="sCopmpanyCd"/>
+<input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="rtmItemsSave"/>
+
+</form>
+
+</body>
+</html>

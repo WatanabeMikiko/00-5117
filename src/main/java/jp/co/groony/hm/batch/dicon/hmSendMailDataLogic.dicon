@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  	<include path="j2ee.dicon"/>
+  	<include path="dao.dicon"/>
+
+	<!-- 契送信メールデータに関する共通ロジックdicon -->
+	
+	<!-- DAO -->
+	<!-- 送信メールテーブルDAO -->
+	<component name="SendMailDataDao" class="jp.co.groony.hm.dao.SendMailDataDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 未送信メールテーブルDAO -->
+	<component name="SaveSendMailDao" class="jp.co.groony.hm.dao.SaveSendMailDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+</components>

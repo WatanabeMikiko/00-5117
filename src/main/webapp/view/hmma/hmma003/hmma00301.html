@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="aaa">ユーザ情報の編集</title>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma003/hmma00301.js"></script>
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma00301Form" enctype="multipart/form-data">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma00300-999');">表示の設定</a>
+						<input type="submit" id="doHmma00300-999" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma00301-999');">ユーザ情報の編集</a>
+						<input type="submit" id="doHmma00301-999" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->	<!-- 標準メッセージ -->
+
+
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2>ユーザ情報の編集</h2>
+	<table width="100%">
+		<tr>
+			<td class="">
+				<div class="pl15 pr15 pt15">
+					<table width="100%" class="normalTable mb10">
+						<tr>
+							<th>
+								名前<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="text" class="inputText ipt" id="haUserName" title="名前" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+            			<span id="haUserNameMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								フリガナ
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="text" class="inputText ipt" id="haUserFurigana" title="フリガナ" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+            			<span id="haUserFuriganaMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								略称名
+		    				<p>(5文字以内で入力してください。)</p>
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="text" class="inputText ipt" id="haUserNameShort" title="略称名" size="10" onkeypress="enterCancel(event||window.event);"/><br/>
+									<p>※予約管理画面では略称名が表示されます。(何も記入されない場合は、名前の先頭5文字が表示されます。)</p>
+            			<span id="haUserNameShortMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								ログインID<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<!--<input type="text" class="inputText ipt_e" id="haUserId" title="ログインID" size="30" onkeypress="enterCancel(event||window.event);"/>-->
+            			<span id="haUserId" te:omittag="true"/><br/>
+            			<span id="haUserIdMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								パスワード<span class="hissu">(※)</span>
+							</th>
+							<td colspan="3" style="width:auto;">
+
+            			<input type="password" class="inputText ipt_e" id="haPass" te:redisplay="true" onkeypress="enterCancel(event||window.event);"/>　
+            			<!--
+            			再入力<input type="password" class="ipt_e" id="haPassConfirm" onkeypress="enterCancel(event||window.event);"/><br/>
+            			-->
+            			最後に変更したのは<span id="haPassUpdDate" te:omittag="true"/>です。
+            			<span id="isNotnoPeriodFlg">
+            				このパスワードは<span id="haPassValidDate" te:omittag="true"/>まで有効です。
+            			</span>
+            			<br/>
+            			<span id="haPassForUpdMessage" class="valimes"/><span id="haPassConfirmMessage" class="valimes"/>
+
+							</td>
+						</tr>
+						<tr>
+							<th>
+								メールアドレス
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="text" class="inputText ipt_e" id="haUserMail" title="メールアドレス" size="30" onkeypress="enterCancel(event||window.event);"/><br/>
+            			<span id="haUserMailMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								画像
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<input type="file" id="uploadedFile" class="inputText ipt" size="80" onkeypress="enterCancel(event||window.event);"/>
+            			<br/>
+
+            			<span id="ishaUserImgFlg" te:omittag="true">
+            				<input type="checkbox" id="haUserImgDel"/>削除する&nbsp;&nbsp;
+            				<a id="haUserImgUrl" href="dummy" target="_blank">現在登録されている画像を確認する</a>
+            			</span>
+            			<br/>
+            			<span id="uploadedFileMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								備考
+							</th>
+							<td colspan="3" style="width:auto;">
+            			<textarea id="haUserBikou" title="備考" class="inputText line15" rows="5" cols="80"/><br/>
+            			<span id="haUserBikouMessage" class="valimes"></span>
+							</td>
+						</tr>
+					</table>
+
+					<p class="mb10">※<span class="fRed">（※）</span>は必須入力です。</p>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a onclick="document.getElementById('haPassForUpd').value = document.getElementById('haPass').value;linkSubmit('doUpdate2');" class="btn btn_5c centerAuto">更新する</a>
+				<input type="submit" id="doUpdate2" style="display:none;" onclick="return updateConfirm();"/>
+			</td>
+		</tr>
+		<!--
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a onclick="linkSubmit('doCancel');" class="backSamePage">戻る</a>
+				<input type="submit" id="doCancel" style="display:none;" />
+			</td>
+		</tr>
+		-->
+
+	</table>
+
+<input type="hidden" id="haPassForUpd"/>
+
+</form>
+
+</body>
+</html>

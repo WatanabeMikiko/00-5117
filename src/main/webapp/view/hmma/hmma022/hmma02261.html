@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－継続率表－週別</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery.ui.ympicker.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02261.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+<script>
+	$(document).ready(function(){
+		stripeTableBasic();
+	});
+</script>
+</head>
+<body>
+<form id="hmma02261Form" onsubmit="return doubleSubmitChk()">
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+	
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+	
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+						<input type="submit" id="doHmma02219" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02500');">RF分析</a>
+						<input type="submit" id="doHmma02500" style="display:none;"/>
+					</td>	
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+						<input type="submit" id="doHmma02206" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+						<input type="submit" id="doHmma02230" style="display:none;"/>
+					</td>					
+					<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
+						<input type="submit" id="doHmma022J1" style="display:none;"/>
+					</td>
+					</span>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a><input type="submit" id="doHmma02200" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pt5">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+				<td class="vBottom pr15">
+					<div class="subNavigation subNavigationNoBorder fright">
+						<ul style="float:right;">
+							<li>
+								<a onclick="linkSubmit('doHmma02260');"><p>日別</p></a>
+								<input type="submit" id="doHmma02260" style="display:none;"/>
+							</li>
+							<li>
+								<a class="stay" onclick="linkSubmit('doHmma02261');"><p>週別</p></a>
+								<input type="submit" id="doHmma02261" style="display:none;"/>
+							</li>
+							<li>
+								<a onclick="linkSubmit('doHmma02262');"><p>月別</p></a>
+								<input type="submit" id="doHmma02262" style="display:none;"/>
+							</li>
+						</ul>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<table width="100%">
+			<tr>
+				<td class="tright">
+					<table align="right">
+						<tr>
+							<th>
+								<p>開始年月</p>
+							</th>
+							<td>
+								<input type="text" class="inputText inputTextTime" id="startDate02261" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" title="開始年月"/>
+								<p><span id="startDate02261Message" class="valimes"/></p>
+							</td>
+							<th>
+								<p>&nbsp;分析期間</p>
+							</th>
+							<td>
+								<p>3ヶ月</p>
+							</td>
+							<td>
+								<a class="btn_s btn_4c_s mr15 ml5" onclick="linkSubmit('doAnalysis');">分析</a>
+								<input type="submit" id="doAnalysis" style="display:none;"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<span class="fleft">
+ 			<span class="h3TextRightBorder">継続率表</span><span id="startDateDisp" te:omittag="true" /><span class="f10">（<span id="startDateWeekDisp" te:omittag="true" />）</span>～<span id="endDateDisp" te:omittag="true" /><span class="f10">（<span id="endDateWeekDisp" te:omittag="true" />）</span>
+		</span>
+		<div class="fright f12 light mr15">
+			<img src="../../../img/hmma/icon/pdf.png" /><a onclick="linkSubmit('doPdfPrint');">PDF出力</a><input type="submit" id="doPdfPrint" style="display:none;"/>
+			<img src="../../../img/hmma/icon/csv.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">CSV出力</a><input type="submit" id="doExport" style="display:none;"/>
+		</div>
+		<p class="fright f12 fLight">
+			<img src="../../../img/hmma/icon/shop.png" class="mt2" /><span id="selectTenpoGroupName" te:omittag="true" /> | 報告者:<span id="reportUserName" te:omittag="true"/> | 作成日:<span id="reportDate" te:omittag="true"/>
+		</p>
+	</h3>
+	<div class="tableBack clear" id="jissekiContainer" style="width:0px;height:0px;overflow:hidden;">
+		<table width="100%" class="maillist" id="jissekiTable">
+			<tr class="maillist_title">
+				<td class="pr10 nowrap"><p>期間</p></td>
+				<td class="pr10 nowrap"><p>初来店週</p></td>
+				<td class="pr10 nowrap"><p>初来店者</p></td>
+				<span id="continueVisitWeekItems" te:omittag="true">
+				<td class="pr10 nowrap"><p><span id="continueVisitWeekDisp" te:omittag="true" te:escape="false"/></p></td>
+				</span>
+			</tr>
+			<span id="continueRateTableItems" te:omittag="true">
+			<tr id="continueRateTableRow" class="dummy">
+				<th class="pr10 nowrap cellRight" style="text-align:right;"><p><span id="weekDisp" te:omittag="true" te:escape="false"/></p></th>
+				<th class="pr10 nowrap"><p><span id="firstVisitWeekDisp" te:omittag="true" te:escape="false"/></p></th>
+				<td class="pr10 nowrap cellRight"><p><span id="firstVisitorsDisp" te:omittag="true" te:escape="false"/></p></td>
+				<span id="continueRateItems" te:omittag="true">
+				<td class="pr10 nowrap cellRight"><p><span id="continueRateDisp" te:omittag="true" te:escape="false"/></p></td>
+				</span>
+			</tr>
+			</span>
+		</table>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+		<input type="submit" id="doHmma02200" style="display:none;"/>
+	</div>
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+<te:include id="firstVisitVisitorsModal" te:src="/layout/hmma/modal/firstVisitorsModal.html" />
+
+<te:include id="continueVisitorsModal" te:src="/layout/hmma/modal/continueVisitorsModal.html" />
+
+<script type="text/javascript">
+     <!--
+     	printPDF();
+     -->
+</script>
+
+</body></html>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>宛名シール一覧</title>
+</head>
+<body>
+<form id="hmmn00600Form">
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+  
+<!-- 一覧表示 -->
+<table width="100%">
+<tr>
+<td>
+		<input type="submit" class="btn" id="doAdd" value="追加" />
+		<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmmn00600Form','sheeruItems')"/><label for="allchk">すべてチェック</label>&nbsp;
+		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" />
+		<input type="submit" class="btn" id="doUpdate" value="updbtnLabel" onclick="return updateConfirm();" />
+</td>
+</tr>
+</table>
+
+<input type="hidden" id="delflgItemsSave" /><!-- 削除フラグ取得用 -->
+<table>
+	<thead class="theader">
+		<th>削除</th>
+		<th>宛名シール</th>
+		<th>枚数</th>
+		<th>用紙上余白</th>
+		<th>用紙左余白</th>
+		<th>シール横幅</th>
+		<th>シール縦幅</th>
+		<th>シール横間隔</th>
+		<th>シール上下間隔</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="sheeruItems">
+	<tr id="sheerurow" class="dummy">
+		<td width="5%">
+			<input type="checkbox" id="delflg" disabled="dummy"/>
+		</td>
+		<td width="15%">
+			<input type="text" class="ipt" size="30" id="prt2Name" title="宛名シール" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />
+			<br/>
+			<span id="prt2NameMessage">dummy</span>
+		</td>
+  	<td width="5%">
+			<select id="labelCntItems">
+				<option value="0"></option>
+			</select>
+  	</td>
+  	<td width="10%">
+			<input type="text" class="ipt" size="5" id="ueYohaku" title="用紙上余白" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);" />mm<br/>
+			<span id="ueYohakuMessage">dummy</span>
+  	</td>
+  	<td width="10%">
+			<input type="text" class="ipt" size="5" id="hidariYohaku" title="用紙左余白" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);" />mm<br/>
+			<span id="hidariYohakuMessage">dummy</span>
+  	</td>
+  	<td width="10%">
+			<input type="text" class="ipt" size="5" id="sheYoko" title="シール横幅" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);" />mm<br/>
+			<span id="sheYokoMessage">dummy</span>
+  	</td>
+  	<td width="10%">
+			<input type="text" class="ipt" size="5" id="sheTate" title="シール縦幅" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);" />mm<br/>
+			<span id="sheTateMessage">dummy</span>
+  	</td>
+  	<td width="10%">
+			<input type="text" class="ipt" size="5" id="horizonSP" title="シール横間隔" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);" />mm<br/>
+			<span id="horizonSPMessage">dummy</span>
+  	</td>
+  	<td width="10%">
+			<input type="text" class="ipt" size="5" id="verticalSP" title="シール上下間隔" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);" />mm<br/>
+			<span id="verticalSPMessage">dummy</span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+
+
+</form>
+</body></html>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:te="http://www.seasar.org/teeda/extension"
+      xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>掲示板 管理画面</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma056/hmma056.js"></script>
+</head>
+	<body>
+		<br/>
+		<hr/>
+		<form id="hmma05602Form" onSubmit="return doubleSubmitChk()">
+
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="dummy">
+			<table>
+				<tr>
+					<td class="c_message"><label id="message"/></td>
+					<td><span id="messages" class="stames"></span></td>
+				</tr>
+			</table>
+			<hr/>
+			</div>
+
+			<span id="messageId" class="stames"></span>
+
+			<div class="pl15 pr15 mb5">
+				<span id="pageInfo"></span>
+				<h2>カテゴリ管理</h2>				
+				<hr/>
+				<b>カテゴリの新規追加</b>
+			</div>
+
+			<div class="pl15 pr15 mb5">
+				<table width="100%">
+					<tr>
+						<td width="200">
+							<input type="text" id="newCategoryTitle" class="inputText" style="width:200px;" />&nbsp;
+						</td>
+						<td>	
+							<input type="button" id="doInsertLink" onclick="linkSubmit('doInsert');" class="btn btn_4c"  value="新規追加"/>
+							<input type="submit" id="doInsert" value="新規追加" style="display:none;"/>								
+						</td>
+					</tr>
+				</table>
+			</div>
+			<br/>
+			<span id="categoryInfo"></span>
+			<br/>
+
+			<table>
+				<tr>
+					<td>			
+						<div class="scrollBoxMG1">						
+							<div class="tableBackBottom">
+								<table style="width:620px;" class="maillist">
+									<tr class="maillist_title">
+										<td style="width:30px;">
+												No
+										</td>
+										<td style="width:510px;">
+												カテゴリ名
+										</td>
+									</tr>
+								</table>					
+							</div>					
+							<table style="width:620px;" class="maillist">
+								<!-- 繰り返し 板一覧 -->
+								<tbody id="categoryItems">
+									<tr id="categoryrow" class="dummy">
+										<td style="width:120px;">
+											<span id="bbsCategoryCd" align="center"></span>&nbsp;
+										</td>	
+										<td style="width:500px;">	
+											<input type="text" id="bbsCategoryName" class="inputText" style="width:380px;" />
+										</td>
+										<td>
+											<input type="button" id="doUpdateLink" value="編集" class="btn btn_2c" onclick="dummy" disabled="dummy" />
+											<input type="submit" id="doUpdate" value="編集" style="display:none;" />
+										</td>
+										<td>
+											<input type="button" id="doDeleteLink" value="削除" class="btn btn_2c" onclick="dummy" />
+											<input type="submit" id="doDelete" value="削除" onclick="return fncDeleteConfirm();" style="display:none;" />
+										</td>
+									</tr>
+								</tbody>
+								<!-- ここまで -->
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+			<br/>
+			<hr/>
+			<table width="100%">
+				<tr>
+					<td>
+						<input type="button" id="doHmma05600Link" onclick="linkSubmit('doHmma05600');" class="btn btn_3c" value="戻る"/>
+						<input type="submit" id="doHmma05600" value="戻る" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+			<input type="hidden" id="selectedCategoryCd"/>
+			<input type="hidden" id="loginUserId"/>
+			<input type="hidden" id="loginUserName"/>
+			<input type="hidden" id="selectedBbsCategoryName"/>
+			<input type="hidden" id="selectedBbsCategoryCd"/>
+			<input type="hidden" id="categoryItemsSave" />
+			 
+		</form>
+	</body>
+</html>

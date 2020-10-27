@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>タスクモニタ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmtl.css"/>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+</head>
+<body>
+<form id="hmtl00100Form">
+<!-- <a id="jumpHmtl00101" href="hmtl00101.html">バッチ処理追加</a><br/> -->
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<a href="hmmn09900.html">最新表示</a>：<span id="nowTime" te:omittag="true"/><br/>
+ホスト名：<span id="hostName"/>
+<hr style="border-width:5px 0 0 0;"/>
+<!-- スタティックタスクデーモン起動情報 -->
+<!--<span style="font-size:25px;"><b>スタティックタスクデーモン起動情報</b></span><br/>
+プロセス状態：<span id="mailLuceneTaskSts" te:omittag="true"/><br/>
+<span id="iswbootFileFlgMailLucene">
+	<font color="red">２重起動制御ファイル有り</font>
+	<input type="submit" class="btn" id="doDelWBootFileMailLucene" value="２重起動制御ファイル削除" onclick="return updateConfirm();"/>
+</span><br/>
+<hr/>
+タスク監視間隔　：　<input type="text" class="ipt" id="tskIntervalMailLucene" size="30"/>　　
+<label for="stopFlgMailLucene">タスク停止フラグ</label>　：　<input type="checkBox" id="stopFlgMailLucene"/>　　
+<input type="submit" class="btn" id="doUpdateMailLucene" value="updbtnLabel" onclick="return updateConfirm();"/>
+
+<hr style="border-width:5px 0 0 0;"/><br/>-->
+
+<!-- ジョイントメールLuceneインデックス更新タスク情報 -->
+<span style="font-size:25px;"><b>ジョイントメールLuceneインデックス更新タスク情報</b></span><br/>
+プロセス状態：<span id="mailLuceneTaskSts" te:omittag="true"/><br/>
+<span id="iswbootFileFlgMailLucene" te:omittag="true">
+	<font color="red">２重起動制御ファイル有り</font>
+	<input type="submit" class="btn" id="doDelWBootFileMailLucene" value="２重起動制御ファイル削除" onclick="return updateConfirm();"/>
+	<br/>
+</span>
+<hr/>
+タスク監視間隔：<input type="text" class="ipt" id="tskIntervalMailLucene" size="30"/>　　
+<label for="stopFlgMailLucene">タスク停止フラグ</label>：<input type="checkbox" id="stopFlgMailLucene"/>　　
+<input type="submit" class="btn" id="doUpdateMailLucene" value="updbtnLabel" onclick="return updateConfirm();"/>
+<hr style="border-width:5px 0 0 0;"/>
+
+<!-- ダイナミックタスクスケジューラ情報 -->
+<span style="font-size:25px;"><b>ダイナミックタスクスケジューラ情報</b></span><br/>
+
+<!--<a id="logWindow" href="dummy" target="_blank">ログウインドウ表示</a>-->
+
+<!-- タスクスケジューラ情報 -->
+プロセス状態：<span id="pactSts" te:omittag="true"/><br/>
+<span id="iserrFileFlg"  te:omittag="true">
+	<font color="red">エラーファイル有り</font>
+	<input type="submit" class="btn" id="doOnceDelErrFile" value="エラーファイル削除" onclick="return updateConfirm();"/>
+	<br/>
+</span>
+<span id="iswbootFileFlg"  te:omittag="true">
+	<font color="red">２重起動制御ファイル有り</font>
+	<input type="submit" class="btn" id="doOnceDelWBootFile" value="２重起動制御ファイル削除" onclick="return updateConfirm();"/>
+	<br/>
+</span>
+<hr/>
+タスク監視間隔：<input type="text" class="ipt" id="tskInterval" size="30"/>　　
+<label for="stopFlg">タスクスケジューラ停止フラグ</label>：<input type="checkbox" id="stopFlg"/>　　
+<input type="submit" class="btn" id="doOnceUpdateBsc" value="updbtnLabel" onclick="return updateConfirm();"/>
+<input type="submit" class="btn" id="doOnceSelectDelete" value="delbtnLabel" onclick="return deleteConfirm();"/>
+<hr/>
+<b>抽出条件</b><br/>
+<p style="font-size: 12px;margin: 0px">
+会社CD：
+<input type="text" class="ipt" id="filterCompanyCd" style="width: 80px;ime-mode: disabled;"/>　
+制御コード：
+<select id="filterControlCd">
+	<option value="0"></option>
+</select>
+ステータス：
+<select id="filterStatus">
+	<option value="0"></option>
+</select>
+<input type="submit" class="btn" id="doFilter" value="抽出"/>
+</p>
+<hr/>
+<!-- 一覧 -->
+<b>バッチ情報</b><br/>
+<input type="hidden" id="controlCdItemsSave" />
+<input type="hidden" id="expressionItemsSave" />
+<input type="hidden" id="specifiedTimeItemsSave" />
+<table width="100%">
+	<thead class="theader">
+		<th>削除<br/>選択</th>
+		<th>ID</th>
+		<th>会社CD</th>
+		<th>機能ID</th>
+		<th>制御コード</th>
+		<th>ステータス</th>
+		<th>指定日時</th>
+		<th>更新日時</th>
+		<th>更新</th>
+		<th>削除</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="dTaskItems">
+  <input type="hidden" id="dTaskIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+	<tr id="bcrow" class="dummy">
+		<td width="5%"><!-- 選択 -->
+			<div style="text-align: center;"><input type="checkbox" id="delFlg" /></div>
+		</td>
+  	<td align="center">
+  		<span id="dtaskId" te:omittag="true"/>
+  	</td>
+  	<td align="center">
+  		<span id="companyCd" te:omittag="true"/>
+  	</td>
+  	<td>
+  		<p style="font-size: 12px;">
+  		<span id="dtNote" te:omittag="true"/>(<span id="functionId" te:omittag="true"/>)
+  		</p>
+  	</td>
+  	<td align="center">
+  		<select id="dtControlCd">
+			<option value="0"></option>
+		</select>
+  	</td>
+  	<td id="statusCol" class="dummy" align="center">
+  		<select id="dtStatus">
+			<option value="0"></option>
+		</select>
+  	</td>
+  	<td align="center">
+  		<input type="text" class="ipt" id="dtSpecifiedTime"/>
+  	</td>
+  	<td align="center">
+  		<p style="font-size: 12px;">
+  		<span id="timestamp" te:omittag="true"/><br/>
+  		(<span id="updUser" te:omittag="true"/>)
+  		</p>
+  	</td>
+  	<td align="center">
+  		<input type="submit" class="btn" id="doOnceUpdate" value="updbtnLabel" onclick="return updateConfirm();"/>
+  	</td>
+  	<td align="center">
+  		<input type="submit" class="btn" id="doOnceDelete" value="delbtnLabel" onclick="return deleteConfirm();"/>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+<hr style="border-width:5px 0 0 0;"/>
+<!-- APIテストコード ここから-->
+<b>APIテスト用</b><br/>
+タスクID：<input type="text" class="ipt" id="tDtaskCId" size="5"/>&nbsp;
+機能ID：<input type="text" class="ipt" id="tFunctionId" size="10"/>&nbsp;
+会社CD：<input type="text" class="ipt" id="tCompanyCd" size="5"/>&nbsp;
+備考：<input type="text" class="ipt" id="tDxNote"/>&nbsp;
+指定日時：<input type="text" class="ipt" id="tSpecifiedTime"/>
+<hr/>
+<input type="submit" class="btn" id="doOnceRegistNonDelay" value="タスク登録（即時起動）" onclick="return updateConfirm();"/>※[必須]機能ID、会社CD [任意]備考<hr/>
+<input type="submit" class="btn" id="doOnceRegistTimerBoot" value="タスク登録（日時指定）" onclick="return updateConfirm();"/> ※[必須]機能ID、会社CD、指定日時 [任意]備考<hr/>
+<input type="submit" class="btn" id="doOnceChangeTimerBoot" value="日時指定変更" onclick="return updateConfirm();"/>※[必須]タスクID、指定日時<hr/>
+<input type="submit" class="btn" id="doOnceCancelTimerBoot" value="日時指定起動のキャンセル" onclick="return updateConfirm();"/>※[必須]タスクID<hr/>
+<input type="submit" class="btn" id="doOnceTaskStop" value="停止指示" onclick="return updateConfirm();"/>※[必須]タスクID<hr/>
+
+<!-- APIテストコード ここまで-->
+</form>
+</body></html>

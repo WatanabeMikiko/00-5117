@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>再来店分析</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/monthCalendar/monthCalendar.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/monthCalendar/monthCalendar.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02206.js"></script>
+
+</head>
+<body>
+<form id="hmma02206Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="haUserIdItemsSave"/>
+<input type="hidden" id="schTenpoGroup"/>
+<input type="hidden" id="schTenpoGroupItemsSave"/>
+
+<input type="hidden" id="revisitAnalyzeMonthItemsSave"/>
+
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02500Link" onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+					<a id="doHmma02206Link" onclick="linkSubmit('doHmma02206');">再来店分析</a>
+					<input type="submit" id="doHmma02206" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+				
+				<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
+						<input type="submit" id="doHmma022J1" style="display:none;"/>
+					</td>
+				</span>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<p><span id="messages" class="stames"/></p>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<div class="tableBackBottom pt5 pl15 pr15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName" te:omittag="true"/></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3 class="mb0">分析条件</h3>
+
+		<div class="pl15 pr15 pb10 tableBackBottom">
+		<table width="100%" class="tableTypeB">
+			<tr>
+				<th>
+					<p>分析年月</p>
+				</th>
+				<td>
+					<input id="selMonth" type="text" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+					<span id="monthSpan">
+						<label><input type="radio" name="monthSpan" value="3"/>3ヵ月</label>
+						<label><input type="radio" name="monthSpan" value="6"/>6ヵ月</label>
+						<label><input type="radio" name="monthSpan" value="9"/>9ヵ月</label>
+						<label><input type="radio" name="monthSpan" value="12"/>12ヵ月</label>
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p>施術担当</p>
+				</th>
+				<td>
+					<select id="haUserId-1"><option value="0"/></select>
+				</td>
+			</tr>
+		</table>
+		<div class="centerAlign">
+			<a id="doCalculateLink" onclick="linkSubmit('doCalculate');" class="btn btn_5c centerAuto">分析する</a>
+			<input type="submit" id="doCalculate" value="分析する" class="btn" style="display:none;" />
+		</div>
+	</div>
+
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">分析結果</div>
+	</h3>
+	<div class="tableBack clear">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td rowspan="2">
+					<p>来店月</p>
+				</td>
+				<td rowspan="2">
+					<p>区分</p>
+				</td>
+				<td rowspan="2">
+					<p>来店客</p>
+				</td>
+				<td id="revisitMonthTh" colspan="dummy">
+					<p>再来客</p>
+				</td>
+				<td rowspan="2">
+					<p>Total</p>
+				</td>
+				<td rowspan="2">
+					<p>失客</p>
+				</td>
+			</tr>
+			<tr class="maillist_title">
+				<span id="revisitMonthItems-1" te:omittag="true">
+					<td><p><span id="revisitMonth-1" te:omittag="true" te:escape="false"/></p></td>
+				</span>
+			</tr>
+			<tbody>
+				<span id="revisitAnalyzeMonthItems-1" te:omittag="true">
+					<!-- 繰り返し -->
+					<tr class="cellRight fNumber">
+						<th rowspan="6" class="bottomBorder nowrap centerAlign vmiddle">
+							<p><span id="month-1" te:omittag="true" te:escape="false"/></p>
+						</th>
+
+						<span id="firstRevisitAnalyzeItems-1" te:omittag="true">
+						<th class="rightBorder">
+							<p>新規</p>
+						</th>
+						<td class="rightBorder">
+							<p><span id="firstVisit-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p>
+						</td>
+						<span id="fillItems-1" te:omittag="true"><td><p><span id="fill-1" te:omittag="true" te:escape="false"/></p></td></span>
+						<span id="isrevisit01DispFlg-1" te:omittag="true"><td><p><span id="revisit01Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit02DispFlg-1" te:omittag="true"><td><p><span id="revisit02Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit03DispFlg-1" te:omittag="true"><td><p><span id="revisit03Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit04DispFlg-1" te:omittag="true"><td><p><span id="revisit04Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit05DispFlg-1" te:omittag="true"><td><p><span id="revisit05Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit06DispFlg-1" te:omittag="true"><td><p><span id="revisit06Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit07DispFlg-1" te:omittag="true"><td><p><span id="revisit07Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit08DispFlg-1" te:omittag="true"><td><p><span id="revisit08Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit09DispFlg-1" te:omittag="true"><td><p><span id="revisit09Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit10DispFlg-1" te:omittag="true"><td><p><span id="revisit10Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit11DispFlg-1" te:omittag="true"><td><p><span id="revisit11Count-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<td class="rightLeftBorder"><p><span id="revisitTotalCount-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td>
+							<div class="fleft"><span id="isfirstVisitNotRevisitDisp" te:omittag="true">
+								<a id="doFirstVisitNotRevisitLink" onclick="dummy" class="btn_s btn_7c_s rightAuto">失客顧客一覧</a>
+								<input type="submit" id="doFirstVisitNotRevisit" value="失客顧客一覧" style="width:70px;font-size:10px;display:none;"/></span>
+							</div>
+							<div class="fright"><p><span id="notRevisitCount-1" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></div>
+							<input type="hidden" id="notRevisitKaiinNoItemsSave"/>
+						</td>
+					</span>
+				</tr>
+
+				<tr class="table_alt cellRight fNumber">
+					<span id="secondRevisitAnalyzeItems-2" te:omittag="true">
+					<th class="rightBorder">
+						<p>2回目</p>
+					</th>
+					<td class="rightBorder">
+						<p><span id="firstVisit-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p>
+					</td>
+					<span id="fillItems-2" te:omittag="true"><td><span id="fill-2" te:omittag="true" te:escape="false"/></td></span>
+					<span id="isrevisit01DispFlg-2" te:omittag="true"><td><p><span id="revisit01Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit02DispFlg-2" te:omittag="true"><td><p><span id="revisit02Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit03DispFlg-2" te:omittag="true"><td><p><span id="revisit03Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit04DispFlg-2" te:omittag="true"><td><p><span id="revisit04Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit05DispFlg-2" te:omittag="true"><td><p><span id="revisit05Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit06DispFlg-2" te:omittag="true"><td><p><span id="revisit06Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit07DispFlg-2" te:omittag="true"><td><p><span id="revisit07Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit08DispFlg-2" te:omittag="true"><td><p><span id="revisit08Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit09DispFlg-2" te:omittag="true"><td><p><span id="revisit09Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit10DispFlg-2" te:omittag="true"><td><p><span id="revisit10Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<span id="isrevisit11DispFlg-2" te:omittag="true"><td><p><span id="revisit11Count-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+					<td class="rightLeftBorder"><p><span id="revisitTotalCount-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+					<td>
+						<div class="fleft"><span id="issecondVisitNotRevisitDisp" te:omittag="true">
+							<a id="doSecondVisitNotRevisitLink" onclick="linkSubmit('doSecondVisitNotRevisit');" class="btn_s btn_7c_s rightAuto">失客顧客一覧</a>
+							<input type="submit" id="doSecondVisitNotRevisit" value="失客顧客一覧" style="width:70px;font-size:10px;display:none;"/></span>
+							<input type="hidden" id="notRevisitKaiinNoItemsSave"/></div>
+						<div class="fright"><p><span id="notRevisitCount-2" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></div>
+					</td>
+					</span>
+				</tr>
+
+				<tr class="cellRight fNumber">
+					<span id="repeaterRevisitAnalyzeItems-3" te:omittag="true">
+						<th class="rightBorder">
+							<p>3回以上</p>
+						</th>
+						<td class="rightBorder">
+							<p><span id="firstVisit-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p>
+						</td>
+						<span id="fillItems-3" te:omittag="true"><td><span id="fill-3" te:omittag="true" te:escape="false"/></td></span>
+						<span id="isrevisit01DispFlg-3" te:omittag="true"><td><p><span id="revisit01Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit02DispFlg-3" te:omittag="true"><td><p><span id="revisit02Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit03DispFlg-3" te:omittag="true"><td><p><span id="revisit03Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit04DispFlg-3" te:omittag="true"><td><p><span id="revisit04Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit05DispFlg-3" te:omittag="true"><td><p><span id="revisit05Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit06DispFlg-3" te:omittag="true"><td><p><span id="revisit06Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit07DispFlg-3" te:omittag="true"><td><p><span id="revisit07Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit08DispFlg-3" te:omittag="true"><td><p><span id="revisit08Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit09DispFlg-3" te:omittag="true"><td><p><span id="revisit09Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit10DispFlg-3" te:omittag="true"><td><p><span id="revisit10Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<span id="isrevisit11DispFlg-3" te:omittag="true"><td><p><span id="revisit11Count-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td></span>
+						<td class="rightLeftBorder"><p><span id="revisitTotalCount-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></td>
+						<td>
+							<div class="fright"><p><span id="notRevisitCount-3" te:omittag="true" te:escape="false"/><span class="mTani">人</span></p></div>
+							<div class="fleft"><span id="isrepeaterVisitNotRevisitDisp" te:omittag="true">
+								<a id="doRepeaterVisitNotRevisitLink" onclick="linkSubmit('doRepeaterVisitNotRevisit');" class="btn_s btn_7c_s rightAuto">失客顧客一覧</a>
+								<input type="submit" id="doRepeaterVisitNotRevisit" value="失客顧客一覧" style="width:70px;font-size:10px;display:none;"/>
+							</span></div>
+							<input type="hidden" id="notRevisitKaiinNoItemsSave"/>
+						</td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal fNumber">
+						<span id="firstRevisitAnalyzeItems-4" te:omittag="true">
+							<th class="rightBorder">
+								<p>新規累計再来率</p>
+							</th>
+							<td class="rightBorder">
+							</td>
+								<span id="fillItems-4" te:omittag="true"><td><span id="fill-4" te:omittag="true" te:escape="false"/></td></span>
+								<span id="isrevisit01DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit01PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit02DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit02PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit03DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit03PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit04DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit04PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit05DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit05PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit06DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit06PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit07DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit07PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit08DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit08PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit09DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit09PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit10DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit10PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+								<span id="isrevisit11DispFlg-4" te:omittag="true"><td align="right"><p><span id="revisit11PercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<td class="rightLeftBorder"><p><span id="revisitTotalPercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td>
+							<td><p><span id="notRevisitPercentDisp-4" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td>
+						</span>
+					</tr>
+					<tr class="cellRight cellTotal fNumber">
+						<span id="secondRevisitAnalyzeItems-5" te:omittag="true">
+							<th class="rightBorder">
+								<p>2回目累計再来率</p>
+							</th>
+							<td class="rightBorder">
+							</td>
+							<span id="fillItems" te:omittag="true"><td><span id="fill-5" te:omittag="true" te:escape="false"/></td></span>
+							<span id="isrevisit01DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit01PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit02DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit02PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit03DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit03PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit04DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit04PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit05DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit05PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit06DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit06PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit07DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit07PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit08DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit08PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit09DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit09PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit10DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit10PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit11DispFlg-5" te:omittag="true"><td align="right"><p><span id="revisit11PercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<td class="rightLeftBorder"><p><span id="revisitTotalPercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td>
+							<td><p><span id="notRevisitPercentDisp-5" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td>
+						</span>
+					</tr>
+					<tr class="cellRight borderBottom cellTotal fNumber">
+						<span id="repeaterRevisitAnalyzeItems-6" te:omittag="true">
+							<th class="rightBorder">
+								<p>リピーター再来率</p>
+							</th>
+							<td class="rightBorder">
+							</td>
+							<span id="fillItems-6" te:omittag="true"><td><span id="fill-6" te:omittag="true" te:escape="false"/></td></span>
+							<span id="isrevisit01DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit01PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit02DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit02PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit03DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit03PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit04DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit04PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit05DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit05PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit06DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit06PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit07DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit07PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit08DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit08PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit09DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit09PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit10DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit10PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<span id="isrevisit11DispFlg-6" te:omittag="true"><td align="right"><p><span id="revisit11PercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td></span>
+							<td class="rightLeftBorder"><p><span id="revisitTotalPercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td>
+							<td><p><span id="notRevisitPercentDisp-6" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p></td>
+						</span>
+					</tr>
+				</span>
+			</tbody>
+		</table>
+	</div>
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doHmma02200Link" onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+	<input type="submit" id="doHmma02200" value="営業分析に戻る [Alt-c]" class="btn" style="display:none;" />
+</div>
+
+<input type="hidden" id="firstMonth"/>
+<input type="hidden" id="lastMonth"/>
+<input type="submit" id="doSelectTenpoGroup" style="display:none;" />
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+</html>

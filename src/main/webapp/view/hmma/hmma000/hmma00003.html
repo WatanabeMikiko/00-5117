@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>パワーナレッジ ログイン画面│Power Knowledge</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<!--
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/> -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma000/hmma000.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma000/hmma00000.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body><div id="login">
+
+	<form id="hmma00003Form">
+		<div class="loginLogo">
+			<img src="../../../img/hmma000/header_logo.png" alt="パワーナレッジ" />
+		</div>
+		<div class="hm000BgBlack">
+			<div class="hm000BgBlackContents clearfix">
+				<div class="hm000LeftBox">
+					<img src="../../../img/hmma000/logo_l.png" style="margin-bottom:40px; "/>
+
+					<!-- News Start -->
+					<div class="hm000News" style="display:none;">
+						<ul>
+							<li>
+								<h4>よく使う商品</h4>
+								<p>よく使う商品を登録でき、並び替えもドラッグ＆ドロップで可能です。</p>
+							</li>
+							<li>
+								<h4>商品グループを無制限に</h4>
+								<p>表示される商品グループを5個から無制限に変更しました。</p>
+							</li>
+							<li>
+								<h4>予約編集を使いやすく</h4>
+								<p>商品単位での予約を可能にし、インターフェースも改善しました。</p>
+							</li>
+						</ul>
+						<a id="newsList" href="hmma00020.html" onclick="dummy" class="hm000BtnNewsList"><p>すべての新機能</p></a>
+					</div>
+					<!-- News End -->
+				</div>
+
+				<div class="hm000RightBox" style="width:230px;">
+					<div class="commentBox" style="color:#333333;">
+						<div class="article">
+							<h5>会社名(URL)が存在しません</h5>
+							契約内容の確認ができませんでした。<br />
+							契約時に通知した<br />
+							<strong class="fRed"><span id="hmLoginRoot" te:omittag="true"/>会社名</strong><br />で再度アクセスしてください。
+						</div>
+						<div class="article">
+							<h5>URLの紛失</h5>
+							URLがわからない場合は、お手数ですが、弊社までお問い合わせください。
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<span id="stackTrace2" te:escape="false"></span>
+
+		<input type="hidden" id="companyCd" />
+		<input type="hidden" id="loginMissCnt"/>
+		<input type="hidden" id="companyKey" />
+	</form>
+
+
+	<div class="borderBottomShadowLight pt10 pb10 pl15 pr15">
+		<table>
+			<tbody>
+				<tr>
+					<th class="f10 vTop">
+						<span class="bold">推奨ブラウザ:</span>
+					</th>
+					<td class="f10">
+						<p>
+						 Google Chrome, Internet Explorer 8～, Firefoxなどのモダンブラウザを推奨します。<br /> ( Internet Explorer 7以下をご利用の場合、正しく表示されない可能性がございます。)
+						</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBackTop pt10 pb10 tright ">
+		<img src="../../../img/hmma000/footer_published.png" class="mb30 mr20" />
+	</div>
+
+</div>
+</body>
+</html>

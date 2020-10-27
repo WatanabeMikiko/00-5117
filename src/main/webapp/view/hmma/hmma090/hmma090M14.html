@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LiveMembers デジタル診察券</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M14.css" type="text/css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090M14.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+<script>
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+</script>
+
+
+</head>
+<body>
+
+<form id="hmma090M14Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+				<ul class="groupTabContainer">
+					<li>
+						<a onclick="linkSubmit('doFinishHmma090M6');">お知らせ管理</a>
+						<input type="submit" id="doFinishHmma090M6" style="display:none;"/>
+					</li>
+					<span id="isbanerBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+						<input type="submit" id="doHmma090M22" style="display:none;"/>
+					</li>
+					</span>
+					<span id="istextBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+						<input type="submit" id="doHmma090I0" style="display:none;"/>
+					</li>
+					</span>
+
+					<span id="istrackingBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+						<input type="submit" id="doHmma090I3" style="display:none;"/>
+					</li>
+					</span>
+
+					<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+						<li class="stay">
+							<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+							<input type="submit" id="doHmma090M14" style="display:none;"/>
+						</li>
+					</span>
+
+				</ul>
+
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M4');" shape="rect">&nbsp;</a>LiveMembers デジタル診察券</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+	<span id="isCustomizePatientRegistrationCardRankUp" te:omittag="true" >
+		<span id="isPatientRegistrationCardBtnFlg" te:omittag="true">
+				<div class="pb5 pt5 clearfix" style="margin-bottom: 10px;">
+					<a id="doHmma090M15Link" shape="rect" onclick="linkSubmit('doHmma090M15');" class="btn btn_10c fleft mr10 bold">
+					<img src="../../../img/hmma/icon/plus2.gif" alt="ランクアップ診察券" />ランクアップ診察券</a>
+					<input type="submit" id="doHmma090M15" style="display:none;"/>
+				</div>
+		</span>
+		<span id="isNotPatientRegistrationCardBtnFlg" te:omittag="true">
+		<div class="pb5 pt5 clearfix" style="margin-bottom: 10px;">
+			<a class="btn btn_10c_disabled bold">
+			<img src="../../../img/hmma/icon/plus2.gif" alt="ランクアップ診察券" />ランクアップ診察券</a>
+		</div>
+		</span>
+	</span>
+	<div class="commentBox">
+		<table>
+			<tr>
+				<th class="f12 vTop">デジタル診察券画像</th>
+				<td>推奨画像サイズは 横850px 縦540px になります。<br/>デジタル診察券画像のサンプル表示はSafariまたはChromeを推奨します。</td>
+			</tr>
+		</table>
+	</div>
+
+	<span id="islMServiceFuncEdit-1" te:omittag="true">
+	<span id="isIkkatuDispFlag" te:omittag="true">
+    	<div class="reflectionacc">
+    	<h4 class="dropDown">一括反映</h4>
+			<div class="accordionbox">
+    		<table width="100%" class="normalTable">
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>一括反映対象範囲</p>
+    				</th>
+    				<td>
+    					<select id="ikkatuTenpoGroup" class="mb5"/>
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>デジタル診察券</p>
+    				</th>
+    				<td>
+    					<label><input type="checkbox" id="ikkatuPatientRegistrationCardEnable"/>有効にする</label>
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>デジタル診察券画像</p>
+    				</th>
+    				<td>
+
+						<span id="isIkkatuAttachPatientRegistrationCardImgFlg-1" te:omittag="true">
+							<img id="ikkatuPatientRegistrationCardImg" src="dummy" style="vertical-align:middle;max-width:100px;max-height:100px;"/>
+							<a id="ikkatuPatientRegistrationCardSample" onclick="dummy">サンプル表示</a>
+							<label class="file_design" style="display:inline-block;">
+								<a href="#" onclick="linkSubmit('doIkkatuPatientRegistrationCardImgDelete');" class="btn_s btn_4c_s centerAuto">削除</a>
+								<input type="submit" id="doIkkatuPatientRegistrationCardImgDelete" style="display:none;"/>
+							</label>
+						</span>
+						<span id="isNotIkkatuAttachPatientRegistrationCardImgFlg-2" te:omittag="true">
+							<label class="file_design" style="display:inline-block;">
+								<div class="btn_s btn_10c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像アップロード</div>
+								<a><input type="file" id="ikkatuPatientRegistrationCardImgFile" onchange="linkSubmit('doIkkatuPatientRegistrationCardImgUpLoad');" /></a>
+								<input type="submit" id="doIkkatuPatientRegistrationCardImgUpLoad" style="display:none;"/>
+							</label>
+						</span>
+
+    				</td>
+    			</tr>
+    		</table>
+
+    		<div class="pt10 pb10">
+    				<a class="btn btn_6c centerAuto" onclick="linkSubmit('doIkkatuUpdate');">一括反映</a>
+    				<input type="submit" id="doIkkatuUpdate" style="display:none;"/>
+    				<p style="text-align:center; margin-top:10px;">※一括反映を行うと、現在設定されている設定がすべて上書きされます。</p>
+    		</div>
+
+    	</div>
+    	</div>
+  </span>
+  </span>
+
+</div>
+
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('090M14','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('090M14','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+		<td class="tableBack">
+		<div id="edit_div">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap">
+						<p>店舗名</p>
+					</td>
+					<td class="nowrap">
+						<p>デジタル診察券</p>
+					</td>
+					<td class="nowrap">
+						<p>デジタル診察券画像</p>
+					</td>
+				</tr>
+				<tbody id="reservationTextManagementItems">
+					<tr id="reservationTextManagementRow" class="dummy">
+						<td class="nowrap" width="10">
+							<p><span id="ofNameDisp" te:omittag="true"/></p>
+								<input type="hidden" id="officeCd" />
+						</td>
+						<td class="nowrap">
+							<label><input type="checkbox" id="patientRegistrationCardEnable"/>有効にする</label>
+						</td>
+						<td class="nowrap">
+
+							<span id="isAttachPatientRegistrationCardImgFlg-1" te:omittag="true">
+								<img id="patientRegistrationCardImg" src="dummy" style="vertical-align:middle;max-width:100px;max-height:100px;"/>
+								<a id="patientRegistrationCardSample" onclick="dummy">サンプル表示</a>
+								<label class="file_design" style="display:inline-block;">
+									<span id="islMServiceFuncEdit-2" te:omittag="true">
+										<a id="patientRegistrationCardImgDelete" href="#" onclick="dummy" class="btn_s btn_4c_s centerAuto">削除</a>
+										<input type="submit" id="doPatientRegistrationCardImgDelete" style="display:none;"/>
+									</span>
+									<span id="isNotlMServiceFuncEdit-3" te:omittag="true">
+										<a class="btn_s btn_4c_s_disabled centerAuto">削除</a>
+									</span>
+								</label>
+							</span>
+							<span id="isNotAttachPatientRegistrationCardImgFlg-2" te:omittag="true">
+								<label class="file_design" style="display:inline-block;">
+									<span id="islMServiceFuncEdit-4" te:omittag="true">
+										<div class="btn_s btn_10c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像アップロード</div>
+										<a><input type="file" id="patientRegistrationCardImgFile" onchange="dummy" /></a>
+										<input type="submit" id="doPatientRegistrationCardImgUpLoad" style="display:none;"/>
+									</span>
+									<span id="isNotlMServiceFuncEdit-5" te:omittag="true">
+										<div class="btn_s btn_10c_s_disabled"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像アップロード</div>
+									</span>
+								</label>
+							</span>
+
+						</td>
+
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+		<tr>
+			<td width="260">&nbsp;</td>
+			<td class="pagerBottom" align="center">&nbsp;
+				<span id="isdspPrevFlg-21" class="prev">
+		        	<a id="prevPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090M14','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+		        </span>
+
+		        <span id="pageItems-21">
+		        	<span id="isNotnowPageFlg">
+		        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		        			<span id="page" te:omittag="true"/>
+		        		</a>
+		        	</span>
+		        	<span id="isnowPageFlg" class="stay">
+		        		<span id="page" te:omittag="true"/>
+		        	</span>
+		        </span>
+				<span id="isdspNextFlg-21" class="next">
+	        		<a id="nextPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090M14','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+	        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+				</span>
+			</td>
+
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:
+				<div id="pageLimit090M14Items"><input type="hidden" id="pageLimit090M14Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<span id="islMServiceFuncEdit-6" te:omittag="true">
+	<div class="pt10 pb10 pl15 pr15 borderShadowBottom">
+   		<a id="doUpdateLink" class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">設定する</a>
+   		<input type="submit" id="doUpdate" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+	</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doHmma090M4');">戻る</a>
+	 <input type="submit" id="doHmma090M4" style="display:none;"/>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	<input type="hidden" id="pageLimit090M14ItemsSave" />
+	<input type="hidden" id="page090M14"/>
+	<input type="hidden" id="clkPrevFlg090M14"/>
+	<input type="hidden" id="clkNextFlg090M14"/>
+	<input type="hidden" id="clkLastFlg090M14"/>
+	<input type="hidden" id="lastPageNum090M14"/>
+
+	<input type="hidden" id="lMServiceFuncEdit"/>
+
+</form>
+</body>
+</html>

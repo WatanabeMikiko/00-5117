@@ -1,0 +1,174 @@
+.vSpace
+{
+	width:6px;
+	background:url(../../../img/hmma/border/vBorder.gif) repeat-y;
+	border-right:1px solid #9e9e9d;
+}
+
+.reserveContainer
+{
+	position:relative;
+}
+
+.reserveTable
+{
+	background:#ffffff;
+}
+.reserveTable thead
+{
+	margin:0;
+	padding:0;
+}
+
+.reserveTable thead th
+{
+	margin:0;
+	padding:0;
+	width:80px;
+	height:40px;
+	background:url(../../../img/hmma028/nameSpace.png) no-repeat;
+}
+
+
+.reserveTable thead td
+{
+	margin:0;
+	padding:0;
+	width:141px;
+	height:40px;
+	text-align:center;
+	vertical-align:middle;
+	color:#333;
+	font-weight:bold;
+	font-size:16px;
+	background:url(../../../img/hmma028/name.png) no-repeat;
+}
+
+.reserveTable thead td p
+{
+	margin:0;
+	padding:0;
+	width:141px;
+}
+
+.reserveTable tbody td
+{
+	margin:0;
+	padding:0;
+	text-align:left;
+	vertical-align:top;
+	width:141px;
+	height:32px;
+	background:url(../../../img/hmma028/frame.png) no-repeat;
+}
+
+.reserveTable tbody th
+{
+	margin:0;
+	padding:0;
+	font-weight:lighter;
+	width:80px;
+	height:32px;
+	text-align:right;
+	vertical-align:top;
+}
+
+.reserveTable tbody th p
+{
+	margin-right:4px;
+}
+
+.reserveTable tbody th.time1
+{
+	background:url(../../../img/hmma028/time1.png) no-repeat;
+}
+
+.reserveTable tbody th.time2
+{
+	background:url(../../../img/hmma028/time2.png) no-repeat;
+}
+
+.reserveTable tbody th.time3
+{
+	background:url(../../../img/hmma028/time3.png) no-repeat;
+}
+
+.reserveTable tbody th.time4
+{
+	background:url(../../../img/hmma028/time4.png) no-repeat;
+}
+
+.reserved
+{
+	cursor:pointer;
+	position:absolute;
+	display:block;
+	overflow:hidden;
+	border:1px solid #316ac5;
+	background:#7da3df;
+	width:139px;
+	border-radius: 4px;        /* CSS3���� */  
+	-webkit-border-radius: 4px;    /* Safari,Google Chrome�p */  
+	-moz-border-radius: 4px;   /* Firefox�p */ 
+}
+
+.reserved:hover{text-decoration:none;}
+
+.reserved p.time
+{
+	font-weight:bold;
+	-webkit-border-top-left-radius: 2px;  
+	-webkit-border-top-right-radius: 2px;  
+	-moz-border-radius-topleft: 2px;  
+	-moz-border-radius-topright: 2px;  
+	width:100%;
+	color:#fff;
+	background:#316ac5;
+	text-indent:3px;
+}
+
+.reserved p.name
+{
+	font-weight:bold;
+	width:135px;
+	text-indent:3px;
+	color:#fff;
+	margin:2px 2px 0 2px  ;
+	background:#5384d2;
+	border-radius: 2px;        /* CSS3���� */  
+	-webkit-border-radius: 2px;    /* Safari,Google Chrome�p */  
+	-moz-border-radius: 2px;   /* Firefox�p */ 
+}
+
+
+.reserved p.body
+{
+	padding:0 4px 0 4px;
+	color:#fff;
+	margin-bottom:4px;
+}
+
+.dialogTanto
+{
+	margin-bottom:4px;
+}
+
+.dialogUserName
+{
+	width:100%;
+	text-indent:10px;
+	padding:0 0 2px 0;
+	font-size:24px;
+	background:#a3df7d;
+}
+
+.dialogService
+{
+	width:100%;
+	text-indent:10px;
+	font-weight:bold;
+	padding:2px 0 2px 0;
+	font-size:16px;
+	background:#f0f1e7;
+	margin-bottom:5px;
+}

@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>小口精算-出納帳一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma031/hmma031.js"></script>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma031/datepicker.js"></script>
+<script type="text/javascript">
+
+	$(function() {
+		// 初期は日検索を表示
+		if ($(".schUsesLimitOverRadio:checked").val() == "true") {
+			$("#serchDayLink").css({'display' : 'none'});
+			$("#serchMonthLink").css({'display' : ''});
+			$("#serchDay").css({'display' : 'none'});
+			$("#serchMonth").css({'display' : ''});
+		} else {
+			$("#serchDayLink").css({'display' : ''});
+			$("#serchMonthLink").css({'display' : 'none'});
+			$("#serchDay").css({'display' : ''});
+			$("#serchMonth").css({'display' : 'none'});
+		}
+		// ラジオボタンがクリックされた場合
+		$(".schUsesLimitOverRadio").click(function() {
+
+			if ($(".schUsesLimitOverRadio:checked").val() == "true") {
+				$("#serchDayLink").css({'display' : 'none'});
+				$("#serchMonthLink").css({'display' : ''});
+				$("#serchDay").css({'display' : 'none'});
+				$("#serchMonth").css({'display' : ''});
+			} else {
+				$("#serchDayLink").css({'display' : ''});
+				$("#serchMonthLink").css({'display' : 'none'});
+				$("#serchDay").css({'display' : ''});
+				$("#serchMonth").css({'display' : 'none'});
+			}
+		});
+		// 初期は出納形式を表示
+		if ($(".outputFormatRadio:checked").val() == "true") {
+			document.title = "小口精算-出納帳一覧";
+			$("title").text("小口精算-出納帳一覧")
+		} else {
+			document.title = "小口精算-仕訳帳一覧";
+			$("title").text("小口精算-仕訳帳一覧")
+		}
+	});
+</script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma03100Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+
+		<ul class="groupTabContainer">
+			<li class="stay">
+				<a onclick="linkSubmit('doHmma03100');">一覧</a>
+				<input type="submit" id="doHmma03100" style="display:none;"/>
+			</li>
+<span id="isAuthCashbookEdit">
+			<li>
+				<a onclick="linkSubmit('doHmma03102');">設定</a>
+				<input type="submit" id="doHmma03102" style="display:none;"/>
+			</li>
+</span>
+			<li>
+				<a onclick="linkSubmit('doHmma03103');">仕訳科目</a>
+				<input type="submit" id="doHmma03103" style="display:none;"/>
+			</li>
+			<li>
+				<a onclick="linkSubmit('doHmma03104');">取引先名</a>
+				<input type="submit" id="doHmma03104" style="display:none;"/>
+			</li>
+			<li>
+				<a onclick="linkSubmit('doHmma03105');">摘要項目</a>
+				<input type="submit" id="doHmma03105" style="display:none;"/>
+			</li>
+		</ul>
+	</div><!-- subMenuCenter -->
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：<span id="syozokuTenpoGroupName" /></span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div id="serchDayLink" class="tableBackBottom pt10 pl15 pb10" style="overflow: hidden;">
+	<table>
+		<tr>
+			<td>
+				<div class="fright f12 light mr15">
+					<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExportDay'); submitcount=0;">エクスポート</a><input type="submit" id="doExportDay" style="display: none;" />
+				</div>
+			</td>
+			<td>
+				<div class="fright f12 light mr2">
+					<img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrintDay');">PDF印刷</a><input type="submit" id="doPdfPrintDay" style="display: none;" />
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div id="serchMonthLink" class="tableBackBottom pt10 pl15 pb10" style="overflow: hidden;">
+	<table>
+		<tr>
+			<td>
+				<div class="fright f12 light mr15">
+					<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExportMonth'); submitcount=0;">エクスポート</a><input type="submit" id="doExportMonth" style="display: none;" />
+				</div>
+			</td>
+			<td>
+				<div class="fright f12 light mr2">
+					<img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrintMonth');">PDF印刷</a><input type="submit" id="doPdfPrintMonth" style="display: none;" />
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<table width="100%">
+	<tr>
+		<td class="tableBackTop">
+			<h3><img src="../../../img/hmma/icon/search.gif" />検索</h3>
+
+			<div class="pl15 pr15 mb5">
+				<table width="100%" class="tableTypeB">
+					<span id="outputFormatFlg-0">
+						<tr>
+							<th>
+								<p>出力形式</p>
+							</th>
+							<td>
+								<label>
+									<input class="outputFormatRadio" title="出力形式" type="radio" id="outputFormatFlg-0" name="outputFormatFlg" value="true" onkeypress="enterCancel(event||window.event);"/>
+									<span class="f12 light">現金出納形式で出力</span>
+								</label>
+								&nbsp;&nbsp;／&nbsp;&nbsp;
+								<label>
+									<input class="outputFormatRadio" title="出力形式" type="radio" id="outputFormatFlg-1" name="outputFormatFlg" value="false" onkeypress="enterCancel(event||window.event);"/>
+									<span class="f12 light">仕訳帳形式で出力</span>
+								</label>
+								<span id="outputFormatFlgMessage" class="valimes"/>
+							</td>
+						</tr>
+					</span>
+					<span>
+						<tr>
+							<th >
+								<p>出力期間</p>
+							</th>
+							<td>
+								<input type="text" id="searchFromDate" title="表示開始年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+								～
+								<input type="text" id="searchToDate"   title="表示終了年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+								<span id="schUsesLimitOverFlgMessage" class="valimes"/>
+								<span id="searchFromDateMessage" class="valimes"/>
+								<span id="searchToDateMessage" class="valimes"/>
+							</td>
+						</tr>
+					</span>
+					<tr>
+						<th>
+							<p>店舗</p>
+						</th>
+						<td>
+							<select id="schOfficeCd" onkeypress="enterCancel(event||window.event,'doSerch');">
+								<option value="0"></option>
+							</select>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<td align="left" class="tableBackBottom centerAlign pb10">
+			<div id="serchDay">
+				<a id="doSerchLink" onclick="linkSubmit('doSerchDay');" class="btn btn_4c centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+				<input type="submit" id="doSerchDay" style="display:none;"/>
+			</div>
+			<div id="serchMonth" style="display:none">
+				<a id="doSerchLink" onclick="linkSubmit('doSerchMonth');" class="btn btn_4c centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+				<input type="submit" id="doSerchMonth" style="display:none;"/>
+			</div>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">
+				<span id="isOutputFormatFlg-1" te:omittag="true">
+					出納帳一覧
+				</span>
+				<span id="isNotOutputFormatFlg-1" te:omittag="true">
+					仕訳帳一覧
+				</span>
+			</h3>
+			<div class="tableBackBottom pl15 pr15 pt5 pb5">
+				<table width="100%">
+					<tr>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage031('03100','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage031('03100','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<span id="isNotOutputFormatFlg">
+		<tr>
+			<td>
+				<div class="tableBackBottom">
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<span id="isSchUsesLimitOverFlg-0" te:omittag="true">
+								<td width="10%">
+									<p>日時</p>
+								</td>
+							</span>
+							<td width="10%">
+								<p>店舗名</p>
+							</td>
+							<td width="10%">
+								<p>税率（％）</p>
+							</td>
+							<td width="15%">
+								<p>借方科目</p>
+							</td>
+							<td width="15%">
+								<p>貸方科目</p>
+							</td>
+							<td width="15%">
+								<p>取引先名</p>
+							</td>
+							<td width="15%">
+								<p>摘要項目</p>
+							</td>
+							<td width="10%">
+								<p>取引金額</p>
+							</td>
+						</tr>
+
+						<span id="cashbookDtoItems" te:omittag="true">
+							<tr id="sgrow" class="dummy">
+								<span id="isSchUsesLimitOverFlg-1" te:omittag="true">
+									<td class="nowrap" width="35px">
+										<p><span id="createDate" te:omittag="true"/></p>
+								  	</td>
+								</span>
+							  	<td>
+						  			<input type="hidden" id="cashbookDtoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+									<p><span id="officeName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="consumptionTaxRate" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="debitJournalName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="creditJournalName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="merchantName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="remarksName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p class="numberS tright"><span id="amount" te:omittag="true"/><span class="mTani">円</span></p>
+							  	</td>
+							</tr>
+						</span>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</span>
+	<span id="isOutputFormatFlg">
+		<tr>
+			<td>
+				<div class="tableBackBottom">
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<span id="isSchUsesLimitOverFlg-2" te:omittag="true">
+								<td width="8%">
+									<p>日時</p>
+								</td>
+							</span>
+							<td width="15%">
+								<p>店舗名</p>
+							</td>
+							<td width="8%">
+								<p>税率（％）</p>
+							</td>
+							<td width="15%">
+								<p>仕訳科目</p>
+							</td>
+							<td width="15%">
+								<p>取引先名</p>
+							</td>
+							<td width="15%">
+								<p>摘要項目</p>
+							</td>
+							<td width="8%">
+								<p>入金額</p>
+							</td>
+							<td width="8%">
+								<p>出金額</p>
+							</td>
+							<td width="8%">
+								<p>現金残高</p>
+							</td>
+						</tr>
+	
+						<span id="cashbookDtoItems" te:omittag="true">
+							<tr id="sgrow" class="dummy">
+								<span id="isSchUsesLimitOverFlg-3" te:omittag="true">
+									<td class="nowrap" width="35px">
+										<p><span id="createDate" te:omittag="true"/></p>
+								  	</td>
+								</span>
+							  	<td>
+						  			<input type="hidden" id="cashbookDtoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+									<p><span id="officeName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="consumptionTaxRate" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="journalName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="merchantName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p><span id="remarksName" te:omittag="true"/></p>
+							  	</td>
+							  	<td>
+									<p class="numberS tright"><span id="inputAmount" te:omittag="true"/><span class="mTani">円</span></p>
+							  	</td>
+							  	<td>
+									<p class="numberS tright"><span id="outputAmount" te:omittag="true"/><span class="mTani">円</span></p>
+							  	</td>
+							  	<td>
+									<p class="numberS tright"><span id="balanceAmount" te:omittag="true"/><span class="mTani">円</span></p>
+							  	</td>
+							</tr>
+						</span>
+
+						<tr class="cellTotal cellRight">
+							<span id="isSchUsesLimitOverFlg-4" te:omittag="true">
+								<th colspan="6">
+									<p>合計</p>
+								</th>
+							</span>
+							<span id="isNotSchUsesLimitOverFlg" te:omittag="true">
+								<th colspan="5">
+									<p>合計</p>
+								</th>
+							</span>
+						  	<td style="padding-right:0px;">
+								<p class="numberS tright" style="font-size:12px !important;"><span id="inputAmountSummary" te:omittag="true"/><span class="mTani">円</span></p>
+						  	</td>
+						  	<td style="padding-right:0px;">
+								<p class="numberS tright" style="font-size:12px !important;"><span id="outputAmountSummary" te:omittag="true"/><span class="mTani">円</span></p>
+						  	</td>
+						  	<td style="padding-right:0px;">
+						  	</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+	</span>
+</table>
+
+<div class="tableBack pt15 pb15">
+	<table width="100%">
+		<tr>
+			<td width="320">
+				&nbsp;
+			</td>
+			<td class="pagerBottom" align="center">&nbsp;
+				<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage031('03100','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage031('03100','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+			</td>
+			<td class="pagerBottom2" width="320" align="right">
+				表示件数:
+				<div id="pageLimit03100Items"><input type="hidden" id="pageLimit03100Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpPdfFolder" />
+
+<!-- ページング -->
+<input type="hidden" id="pageNum03100"/>
+<input type="hidden" id="sortType03100"/>
+<input type="hidden" id="page03100"/>
+<input type="hidden" id="clkPrevFlg03100"/>
+<input type="hidden" id="clkNextFlg03100"/>
+<input type="hidden" id="clkPrevBlockFlg03100"/>
+<input type="hidden" id="clkNextBlockFlg03100"/>
+<input type="hidden" id="clkLastFlg03100"/>
+<input type="hidden" id="lastPageNum03100"/>
+</form>
+<script type="text/javascript">
+<!--
+	window.onload = function() {
+		printEnqPDF();
+	}
+-->
+</script>
+</body></html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 仕入先一覧 > 仕入先詳細 > 仕入先編集</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma090/hmma090.css" />
+</head>
+<body>
+<form id="hmma09093Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" class="btn" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09090')" class="back">&nbsp;</a><img src="../../../img/hmma/icon/company.png" class="mb2" />仕入先編集 - <span id="supplierName-1" te:omittag="true"/></h2>
+<div class="tableBack pt10 pl15 pb10 pr15">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<table width="100%" class="normalTable mb15">
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>仕入先名<span class="hissu">(※)</span></p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="supplierName" title="仕入先名" style="height:30px; font-size:24px; width:600px;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="supplierNameMessage" class="valimes"></span>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>フリガナ</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="supplierNameKana" title="フリガナ" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="supplierNameKanaMessage" class="valimes"></span>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>電話番号</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="supplierTel" title="電話番号" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="supplierTelMessage" class="valimes"></span>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>FAX番号</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="supplierFax" title="FAX番号" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="supplierFaxMessage" class="valimes"></span>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>メールアドレス</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="supplierMailAddress" title="メールアドレス" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="supplierMailAddressMessage" class="valimes"></span>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>住所</p>
+			</th>
+			<td>
+				<input type="text" class="inputText" id="supplierAddress" title="住所" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="supplierAddressMessage" class="valimes"></span>
+			</td>
+		</tr>
+	</table>
+	<p>※<span class="fRed">（※）</span>は必須入力です。</p>
+
+	<div class="pb10">
+		<a onclick="linkSubmit('doUpdate');" class="btn btn_4c centerAuto">保存</a>
+		<input type="submit" id="doUpdate" value="insbtnLabel" class="btn" onclick="return updateConfirm();" style="display:none;" />
+	</div>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09090')" class="backSamePage">仕入先一覧に戻る</a>
+	<input type="submit" id="doHmma09090" value="仕入先一覧に戻る" class="btn" style="display:none;"/>
+</div>
+
+<input type="hidden" id="supplierDtoSave"/>
+
+</form>
+</body>
+</html>

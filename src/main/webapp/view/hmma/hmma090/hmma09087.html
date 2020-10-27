@@ -1,0 +1,608 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > スタッフ休日設定</title>
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/table.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09086lightbox.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" src="../../../js/jquery/tablednd/jquery.tablednd.0.7.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09087.js?var=20160317"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/fixed_midashi.js"></script>
+
+<style type="text/css">
+<!--
+/* 時間タイトル */
+.time_subject {
+    float: left;
+    margin-left:5px;
+}
+/* 時間期間 */
+.time_period {
+    text-align: right;
+}
+
+/* 時間期間 */
+.time_period p {
+    margin-right:5px;
+}
+-->
+</style>
+
+
+<style>
+
+#sclTbl tbody td > div												{ height:100%;}
+#sclTbl input[type=checkbox]											{ display:none;}
+#sclTbl label														{ height:100%; display:block; box-sizing: border-box;}
+#sclTbl label dt														{ font-weight:bold; padding:10px 15px 5px;}
+#sclTbl label dd ul 													{ font-size:10px; padding:5px 7px 10px;}
+#sclTbl label dd ul li span											{ margin-left:5px;}
+
+#sclTbl .HOLIDAY01													{ position:relative;}
+#sclTbl .HOLIDAY01 label												{ background:#ff9292; border:1px solid #e55353;}
+#sclTbl .HOLIDAY01 label:hover										{ opacity:0.5;}
+#sclTbl .HOLIDAY01 label p											{ font-weight:bold; line-height:123px; padding: 0 7px;}
+#sclTbl .HOLIDAY01 label .stay										{ display:none;}
+#sclTbl .HOLIDAY01 label input[type=checkbox]:checked + .stay		{ display:block; width:100%; height:100%; position:absolute; top:0; left:0; background-size:27px 20px; background:rgba(255, 255, 255, 0.7) url("../../../img/hmma/icon/check02_stay.png") no-repeat 50% 50%; box-shadow: 1px 1px 1px 1px rgba(0,0,0,0.3) inset;}
+
+#sclTbl .PASTHOLIDAY01												{ position:relative;}
+#sclTbl .PASTHOLIDAY01 label											{ background:#ff9292; border:1px solid #e55353; cursor:default;}
+#sclTbl .PASTHOLIDAY01 label .stay									{ display:none;}
+#sclTbl .PASTHOLIDAY01 label:hover .stay								{ display:block; width:100%; height:100%; position:absolute; top:0; left:0;opacity:0.9; background:rgba(0,0,0,0.7) url("pastmessage.png") no-repeat 50% 50%;}
+#sclTbl .PASTHOLIDAY01 label p										{ font-weight:bold; line-height:125px; padding: 0 15px;}
+
+#sclTbl .HOLIDAY02													{ background:#ffd0d0; border:1px solid #ffa1a1; box-sizing: border-box;}
+#sclTbl .HOLIDAY02 p													{ font-weight:bold; line-height:123px; padding: 0 15px;}
+
+#sclTbl .PAST01:hover												{ opacity:0.9; background:rgba(0,0,0,0.7) url("../../../img/hmma/other/pastmessage.png") no-repeat 50% 50%;}
+
+#sclTbl .PAST02														{ position:relative;}
+#sclTbl .PAST02 label												{ cursor:default;}
+#sclTbl .PAST02 label .stay											{ display:none;}
+#sclTbl .PAST02 label:hover .stay									{ display:block; width:100%; height:100%; position:absolute; top:0; left:0;opacity:0.9; background:rgba(0,0,0,0.7) url("../../../img/hmma/other/pastmessage.png") no-repeat 50% 50%;}
+
+#sclTbl .SELECT01 label:hover										{ background:rgba(166, 207, 251, 0.4);}
+#sclTbl .SELECT01 label input[type=checkbox]:checked + .stay 		{ display:block; width:100%; height:100%; background-size:27px 20px; background:rgba(166, 207, 251, 0.7) url("../../../img/hmma/icon/check02_stay.png") no-repeat 50% 50%; box-shadow: 1px 1px 1px 1px rgba(0,0,0,0.3) inset;}
+#sclTbl .SELECT01 label input[type=checkbox]:checked + .stay:hover	{ opacity:0.4;}
+
+#sclTbl .SELECT02													{ position:relative;}
+#sclTbl .SELECT02 label:hover										{ opacity:0.5;}
+#sclTbl .SELECT02 label .stay										{ display:none;}
+#sclTbl .SELECT02 label input[type=checkbox]:checked + .stay			{ display:block; width:100%; height:100%; position:absolute; top:0; left:0; background-size:27px 20px; background:rgba(255, 255, 255, 0.7) url("../../../img/hmma/icon/check02_stay.png") no-repeat 50% 50%; box-shadow: 1px 1px 1px 1px rgba(0,0,0,0.3) inset;}
+
+#sclTbl .sBlue														{ background:#a6cffb; border:1px solid #739cc8;}
+#sclTbl .sBlue dt													{ background:#83b8f9;}
+#sclTbl .sDeepBlue													{ background:#aabdfa; border:1px solid #7b92db;}
+#sclTbl .sDeepBlue dt												{ background:#88a0f7;}
+#sclTbl .sPurple														{ background:#e4a2f4; border:1px solid #c272d5;}
+#sclTbl .sPurple dt													{ background:#d67fed;}
+#sclTbl .sDeepPurple													{ background:#c2acf9; border:1px solid #967cd7;}
+#sclTbl .sDeepPurple dt												{ background:#a68af5;}
+#sclTbl .sOrange														{ background:#fbc2a6; border:1px solid #db9d7f;}
+#sclTbl .sOrange dt													{ background:#f9a683;}
+#sclTbl .sDeepYellow													{ background:#fae39e; border:1px solid #d6bf7b;}
+#sclTbl .sDeepYellow dt												{ background:#f7d47a;}
+#sclTbl .sYellow														{ background:#fffb9a; border:1px solid #dbd777;}
+#sclTbl .sYellow dt													{ background:#fff72f;}
+#sclTbl .sGreen														{ background:#dafba6; border:1px solid #b3d480;}
+#sclTbl .sGreen dt													{ background:#c7f983;}
+#sclTbl .sDeepGreen													{ background:#b9f8ac; border:1px solid #90d382;}
+#sclTbl .sDeepGreen dt												{ background:#9af48a;}
+#sclTbl .sGray														{ background:#f0f1e9; border:1px solid #cbccc2;}
+#sclTbl .sGray dt													{ background:#e8e9dd;}
+#sclTbl .sPattern													{ background:colorCd; border:1px solid #739cc8;}
+#sclTbl .sPattern dt													{ background:colorCd;}
+
+</style>
+
+<span id="iswindowCloseFlg" te:omittag="true">
+<script>
+<!--
+window.onload = function(){
+    confirm("追加処理が完了しました。");
+    window.parent.location.reload();
+    //parent.$('#closehmma09086').click();
+}
+-->
+</script>
+<script>
+<!--
+	$(function() {
+		//初期スクロール
+		if ($("#scrollTopVal").val() != "" && $("#scrollLeftVal").val() != "") {
+
+			//保持されたスクロール
+			$("#scrlDiv").scrollTop($("#scrollTopVal").val());
+			$("#scrlDiv").scrollLeft($("#scrollLeftVal").val());
+
+		} else {
+			//当日までスクロール
+    		if ($("#scrollDay").val() != "") {
+            $("#scrlDiv").scrollLeft(($("#scrollDay").val() * 141) - 140);
+        	}
+		}
+	});
+-->
+</script>
+</span>
+
+</head>
+<body>
+<form id="hmma09086Form" onSubmit="return doubleSubmitChk()">
+    <div id="subMenu">
+        <div id="subMenuRight" class="subMenuLinks">
+            <a onclick="saveScrollLinkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+            <input type="submit" id="doHmma09000" style="display:none;"/>
+        </div><!-- subMenuRight -->
+    </div><!-- subMenu -->
+    <span id="isTenpo">
+    <h2>
+        <div class="h2border">&nbsp;</div>
+        <a onclick="linkSubmit('doHmma09083');" class="back">&nbsp;</a>
+        <img src="../../../img/hmma/icon/rowChange.png" class="mb2" />
+        <span id="ofName" te:omittag="true"/>のスタッフ休日設定
+        <input type="submit" id="doHmma09083" style="display:none;"/>
+    </h2>
+    <!-- 標準メッセージ -->
+    <div id="messageDisp" style="dummy">
+        <div class="warning">
+            <p><span id="messages" class="stames"/></p>
+        </div>
+    </div>
+    <div class="tableBack pt10 pb10 pl15 pr15">
+            <table>
+            <tr>
+                <td style="vertical-align:top">
+                	<a style="text-align:left;" onclick="saveScrollLinkSubmit('doHmma090B4');" class="btn btn_12c mr2 fleft mb10" ><img src="../../../img/hmma/icon/clock.png" />シフトパターン設定</a>
+                	<input type="submit" id="doHmma090B4" style="display:none;"/>
+                </td>
+            		<td style="vertical-align:top">
+            			<div class="pl15 pr15 pt10 pb10">
+            				カレンダーをクリックして休日追加、シフトパターン追加、日付指定追加、特定曜日追加を設定して下さい。
+							<span id="isCustomizeESALON-1" te:omittag="true">
+								<br /><font color="red" font-weight="bold" size="3">【注意！】シフトパターンは全店舗共通の設定となります。内容の変更は本社へご連絡下さい。</font>
+							</span>
+            			</div>
+            		</td>
+            </tr>
+            </table>
+    </div>
+
+        <table id="btnArea" width="100%">
+		<tr>
+			<td class="tableBackBottom pt15 pl15 pb5">
+				<span>
+					<a id="doHmma09086HolidayCheckLink" onclick="saveScrollLinkSubmit('doHmma09086HolidayCheck');" class="btn btn_10c fleft mr10 bold disabled"><img src="../../../img/hmma/icon/plus2.gif" alt="" />休日追加</a>
+    				<input type="submit" id="doHmma09086HolidayCheck" disabled="disabled" style="display:none;" />
+    				<input type="submit" id="doHmma09086Holiday" style="display:none;" />
+    				<input type="hidden" id="holidayAddFlg"/>
+				</span>
+				<span>
+					<a id="doHmma090B0ShiftPatternCheckLink" onclick="saveScrollLinkSubmit('doHmma090B0ShiftPatternCheck');" class="btn btn_15c fleft bold mr10 disabled"><img src="../../../img/hmma/icon/plus2.gif" alt="" />シフトパターンを追加</a>
+					<input type="submit" id="doHmma090B0ShiftPatternCheck" disabled="disabled" style="display:none;" />
+    				<input type="submit" id="doHmma090B0" style="display:none;" />
+    				<input type="hidden" id="shiftPatternAddFlg"/>
+				</span>
+				<span>
+					<a id="doHmma090B11WorkDayCheckLink" onclick="saveScrollLinkSubmit('doHmma090B11WorkDayCheck');" class="btn btn_10c fleft mr10 bold disabled"><img src="../../../img/hmma/icon/plus2.gif" alt="" />日付指定追加</a>
+    				<input type="submit" id="doHmma090B11WorkDayCheck" disabled="disabled" style="display:none;" />
+    				<input type="submit" id="doHmma090B11" style="display:none;" />
+    				<input type="hidden" id="workDayAddFlg"/>
+				</span>
+				<span>
+					<a id="doHmma090B12TokuteiCheckLink" onclick="saveScrollLinkSubmit('doHmma090B12TokuteiCheck');" class="btn btn_10c fleft bold mr10 disabled"><img src="../../../img/hmma/icon/plus2.gif" alt="" />特定曜日追加</a>
+					<input type="submit" id="doHmma090B12TokuteiCheck" disabled="disabled" style="display:none;" />
+    				<input type="submit" id="doHmma090B12" style="display:none;" />
+    				<input type="hidden" id="tokuteiAddFlg"/>
+				</span>
+				<span>
+					<a id="doCheckEditLink" onclick="saveScrollLinkSubmit('doCheckEdit');" class="btn btn_5c fleft mr10 bold disabled"><img src="../../../img/hmma/icon/edit.gif" alt="" />編集</a>
+    				<input type="submit" class="btn1" id="doCheckEdit" value="編集" disabled="disabled" style="display:none;" />
+				</span>
+				<span>
+					<a id="doClearLink" onclick="saveScrollLinkSubmit('doClear');"  class="btn btn_5c fleft bold mr10 disabled"><img src="../../../img/hmma/icon/plus2.gif" alt="" />クリア</a>
+					<input type="submit" class="btn1" id="doClear" value="クリア" style="display:none;" />
+				</span>
+				<span><!--  id="isSiftChecked-8" te:omittag="true"> -->
+					<a id="doHmma09086DeleteLink" onclick="saveScrollLinkSubmit('doHmma09086Delete');" class="btn btn_5c fleft mr10 bold disabled"><img src="../../../img/hmma/icon/delete.gif" alt="" />削除</a>
+    				<input type="submit" class="btn1" id="doHmma09086Delete" value="削除" style="display:none;" />
+    				<input type="submit" id="doDelete" style="display:none;"/>
+    				<input type="submit" id="doTokuteiDelete" style="display:none;"/>
+    				<input type="hidden" id="weekDayFlg"/>
+				</span>
+			</td>
+		</tr>
+		</table>
+
+
+    <div class="tableBack">
+        <h3 class="mb0">
+            <img src="../../../img/hmma/icon/holiday.png" class="mb3" />&nbsp;シフト表
+
+    		    <!-- 年月コンボボックス -->
+    				&nbsp;
+    				<img src="../../../img/hmma/border/border01.gif" class="mr10" height="24" width="1" />
+            <select id="year" onChange="changeYearMonth();"></select>&nbsp;年
+            &nbsp;
+            <select id="month" onChange="changeYearMonth();"></select>&nbsp;月
+            &nbsp;
+            <div id="isPrevMonth" te:omittag="true">
+              <a name="top" onClick="prevMonth();">
+                  <img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; margin-top:4px; _margin-bottom:4px;" />前へ
+              </a>
+	            &nbsp;
+            </div>
+            <div id="isNextMonth" te:omittag="true">
+              <a name="top" onclick="nextMonth();">
+                  次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; margin-top:4px; _margin-bottom:4px;" />
+              </a>
+            </div>
+
+            <input type="submit" id="doChangeYearMonth" style="display:none;"></input>
+            <input type="hidden" id="beforeYear" ></input>
+            <input type="hidden" id="beforeMonth" ></input>
+
+            <span class="fright f12 light mr15">
+                <img src="../../../img/hmma/icon/print.gif" />
+                <a onclick="saveScrollLinkSubmit('doPdfPrint');">PDF出力</a>
+                <input type="submit" id="doPdfPrint" style="display:none;"/>
+            </span>
+            <span class="fright f12 light mr15">
+                <img src="../../../img/hmma/icon/export_book.png" />
+                <a onclick="saveScrollLinkSubmit('doHmma090C8'); submitcount=0;">シフト表のエクスポート</a>
+                <input type="submit" id="doHmma090C8" style="display:none;"/>
+            </span>
+
+            <span class="fright f12 light mr15">
+                <img src="../../../img/hmma/icon/import_book.png" />
+                <a onclick="saveScrollLinkSubmit('doHmma090C4'); submitcount=0;">シフトパターンのインポート</a>
+                <input type="submit" id="doHmma090C4" style="display:none;"/>
+            </span>
+        </h3>
+    </div>
+
+    <a name="top"/>
+
+	<!-- スクロールテーブル -->
+	<div id="scrlDiv" class="reserveContainer scroll_div" style="dummy">
+	<table id="sclTbl" class="sclTbl" style="dummy" _fixedhead="rows:1; cols:1; div-max-width:100%; div-max-height:70%;">
+		<!--<table id="SHIFT" class="SHIFT">  -->
+		<thead>
+			<tr>
+				<div id="shiftTableHeadItems">
+				<th><span id="headMonthName"></span></th>
+				<div id="headDayNameItems">
+				<th><span id="headDayName"></span></th>
+				</div>
+				</div>
+			</tr>
+		</thead>
+		<tbody id="shiftTableRowItems">
+			<input type="hidden" id="shiftTableRowIndex" />
+			<tr id="shiftTableRow" class="dummy">
+				<div id="daySetItems">
+					<th>
+						<span id="staffName">
+						</span>
+					</th>
+					<div id ="staffCellItems">
+						<input type="hidden" id="staffCellIndex" />
+						<span id="isNonDataEnable" te:omittag="true">
+						<td>
+							<div class="SELECT01">
+								<label>
+									<input type="checkbox" id="checkBoxFlg1" onclick="checkValue()">
+									</input>
+									<div class="stay">
+									</div>
+								</label>
+							</div>
+						</td>
+						</span>
+						<span id="isNonDataDisable" te:omittag="true">
+						<td><!--  style="font:12px;background: #ffffff;"> -->
+							<div class="PAST01">
+							</div>
+						</td>
+						</span>
+						<span id="isHolidayEnable" te:omittag="true">
+						<td>
+							<div class="HOLIDAY01">
+								<label>
+									<input type="checkbox" id="checkBoxFlg2" onclick="checkValue()"></input>
+									<div class="stay">
+									</div>
+									<p>休日</p>
+								</label>
+							</div>
+							<!--休み<input type="hidden" id="day"></input><span id="staffId" style="display:none;"></span>-->
+						</td>
+						</span>
+						<span id="isHolidayDisable" te:omittag="true">
+						<td style="font:12px; background: #ff9292; vertical-align: middle;">
+							<div class="PASTHOLIDAY01">
+								<label>
+									<div class="stay">
+									</div>
+									<p>休日</p>
+								</label>
+							</div>
+						</td>
+						</span>
+						<span id="isWorkEnable" te:omittag="true">
+						<td>
+							<!-- 勤怠管理有効時 -->
+							<span id="isHaUserAttendanceEnable" te:omittag="true">
+							<div class="SELECT02">
+								<!-- シフトパターン -->
+								<span id="isShiftPatternChecked-1" te:omittag="true">
+								<div id="work" style="font:12px; height: 100%; background: #a6cffb; padding:10px;">
+									<label>
+										<input type="checkbox" id="checkBoxFlg3-1" onclick="checkValue()"></input>
+										<div class="stay">
+										</div>
+										<span id="isShiftPatternChecked-2" te:omittag="true">
+										<dt><span id="shiftPatternNm" style="background: #8bc2fd;" te:omittag="true"></span></dt>
+										</span>
+										<dd>
+											<ul>
+												<li>出勤時間<span id="workStartTime1"></span>～<span id="workEndTime1" style="margin-left: 0px;"></span></li>
+												<div id="isRestEnable" te:omittag="true">
+												<li>休憩時間<span id="restStartTime"></span>～<span id="restEndTime" style="margin-left: 0px;"></span></li>
+												</div>
+												<div id="isOtherEnable" te:omittag="true">
+												<li>折衝・他<span id="otherStartTime"></span>～<span id="otherEndTime" style="margin-left: 0px;"></span></li>
+												</div>
+												<div id="isReservation11" te:omittag="true">
+												<li>予約不可<span id="reserveImpossibleStartTime11"></span>～<span id="reserveImpossibleEndTime11" style="margin-left: 0px;"></span></li>
+												</div>
+												<div id="isReservation12" te:omittag="true">
+												<li>予約不可<span id="reserveImpossibleStartTime12"></span>～<span id="reserveImpossibleEndTime12" style="margin-left: 0px;"></span></li>
+												</div>
+											</ul>
+										</dd>
+									</label>
+								</div>
+								</span>
+								<!-- シフトパターン以外 -->
+								<span id="isNotShiftPatternChecked-1" te:omittag="true">
+								<label class="sDeepYellow">
+									<input type="checkbox" id="checkBoxFlg3-2" onclick="checkValue()"></input>
+									<div class="stay">
+									</div>
+									<span id="isWorkChecked-1" te:omittag="true"><dt><span>日付指定</span></dt></span>
+									<span id="isWeekChecked-1" te:omittag="true"><dt><span>特定曜日</span></dt></span>
+									<dd>
+										<ul>
+											<li>出勤時間<span id="workStartTime1"></span>～<span id="workEndTime1" style="margin-left: 0px;"></span></li>
+											<div id="isRestEnable" te:omittag="true">
+												<li>休憩時間<span id="restStartTime"></span>～<span id="restEndTime" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isOtherEnable" te:omittag="true">
+												<li>折衝・他<span id="otherStartTime"></span>～<span id="otherEndTime" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isReservation11" te:omittag="true">
+												<li>予約不可<span id="reserveImpossibleStartTime11"></span>～<span id="reserveImpossibleEndTime11" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isReservation12" te:omittag="true">
+												<li>予約不可<span id="reserveImpossibleStartTime12"></span>～<span id="reserveImpossibleEndTime12" style="margin-left: 0px;"></span></li>
+											</div>
+										</ul>
+									</dd>
+								</label>
+								</span>
+							</div>
+							</span>
+							<span id="isNotHaUserAttendanceEnable" te:omittag="true">
+							<div class="SELECT02">
+								<!-- シフトパターン -->
+								<span id="isShiftPatternChecked-3" te:omittag="true">
+								<div id="work" style="font:12px; height: 100%; background: #a6cffb; padding:10px;">
+								<label>
+									<input type="checkbox" id="checkBoxFlg3-3" onclick="checkValue()"></input>
+									<div class="stay">
+									</div>
+									<dt>
+										<span id="isShiftPatternChecked-4" te:omittag="true"><span id="shiftPatternNm" te:omittag="true"></span></span>
+									</dt>
+									<dd>
+										<ul>
+											<li>出勤時間<span id="workStartTime1"></span>～<span id="workEndTime1" style="margin-left: 0px;"></span></li>
+											<div id="isReservation11">
+												<li>予約不可<span id="reserveImpossibleStartTime11"></span>～<span id="reserveImpossibleEndTime11" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isReservation12">
+												<li>予約不可<span id="reserveImpossibleStartTime12"></span>～<span id="reserveImpossibleEndTime12" style="margin-left: 0px;"></span></li>
+											</div>
+										</ul>
+									</dd>
+								</label>
+								</div>
+								</span>
+								<!-- シフトパターン以外 -->
+								<span id="isNotShiftPatternChecked-2" te:omittag="true">
+								<label class="sBlue">
+									<input type="checkbox" id="checkBoxFlg4" onclick="checkValue()"></input>
+									<div class="stay">
+									</div>
+									<dt>
+										<span id="isWorkChecked-2" te:omittag="true"><span>日付指定</span></span>
+										<span id="isWeekChecked-2" te:omittag="true"><span>特定曜日</span></span>
+									</dt>
+									<dd>
+										<ul>
+											<li>出勤時間<span id="workStartTime1"></span>～<span id="workEndTime1" style="margin-left: 0px;"></span></li>
+											<div id="isReservation11">
+											<li>予約不可<span id="reserveImpossibleStartTime11"></span>～<span id="reserveImpossibleEndTime11" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isReservation12">
+											<li>予約不可<span id="reserveImpossibleStartTime12"></span>～<span id="reserveImpossibleEndTime12" style="margin-left: 0px;"></span></li>
+											</div>
+										</ul>
+									</dd>
+								</label>
+								</span>
+							</div>
+							</span>
+						</td>
+						</span>
+						<!-- 過去営業日 -->
+						<span id="isWorkDisable" te:omittag="true">
+						<td>
+							<div class="PAST02">
+								<!-- シフトパターン -->
+								<span id="isShiftPatternChecked-5" te:omittag="true">
+								<div id="work" style="font:12px; height: 100%; background: #a6cffb; padding:10px;">
+									<label>
+										<input type="checkbox" disabled="disabled"></input>
+										<div class="stay">
+										</div>
+										<dt>
+											<span id="shiftPatternNm" style="background: #8bc2fd;" te:omittag="true"></span>
+										</dt>
+										<dd>
+											<ul>
+												<li>出勤時間<span id="workStartTime2"></span>～<span id="workEndTime2" style="margin-left: 0px;"></span></li>
+												<span id="isHaUserAttendanceEnable" te:omittag="true">
+													<div id="isRestEnable" te:omittag="true">
+														<li>休憩時間<span id="restStartTimePest"></span>～<span id="restEndTimePest" style="margin-left: 0px;"></span></li>
+													</div>
+													<div id="isOtherEnable" te:omittag="true">
+														<li>折衝・他<span id="otherStartTimePest"></span>～<span id="otherEndTimePest" style="margin-left: 0px;"></span></li>
+													</div>
+												</span>
+												<div id="isReservation21">
+													<li>予約不可<span id="reserveImpossibleStartTime21"></span>～<span id="reserveImpossibleEndTime21" style="margin-left: 0px;"></span></li>
+												</div>
+												<div id="isReservation22">
+													<li>予約不可<span id="reserveImpossibleStartTime22"></span>～<span id="reserveImpossibleEndTime22" style="margin-left: 0px;"></span></li>
+												</div>
+											</ul>
+										</dd>
+									</label>
+								</div>
+								</span>
+								<!-- シフトパターン以外 -->
+								<span id="isNotShiftPatternChecked-3" te:omittag="true">
+								<label class="sBlue">
+									<input type="checkbox" disabled="disabled"></input>
+									<div class="stay">
+									</div>
+									<dt>
+										<span id="isWorkChecked-3" te:omittag="true"><span>日付指定</span></span>
+										<span id="isWeekChecked-3" te:omittag="true"><span>特定曜日</span></span>
+									</dt>
+									<dd>
+										<ul>
+											<li>出勤時間<span id="workStartTime2"></span>～<span id="workEndTime2" style="margin-left: 0px;"></span></li>
+											<span id="isHaUserAttendanceEnable" te:omittag="true">
+											<div id="isRestEnable" te:omittag="true">
+												<li>休憩時間<span id="restStartTimePest"></span>～<span id="restEndTimePest" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isOtherEnable" te:omittag="true">
+												<li>折衝・他<span id="otherStartTimePest"></span>～<span id="otherEndTimePest" style="margin-left: 0px;"></span></li>
+											</div>
+											</span>
+											<div id="isReservation21">
+											<li>予約不可<span id="reserveImpossibleStartTime21"></span>～<span id="reserveImpossibleEndTime21" style="margin-left: 0px;"></span></li>
+											</div>
+											<div id="isReservation22">
+											<li>予約不可<span id="reserveImpossibleStartTime22"></span>～<span id="reserveImpossibleEndTime22" style="margin-left: 0px;"></span></li>
+											</div>
+										</ul>
+									</dd>
+								</label>
+								</span>
+							</div>
+						</td>
+						</span>
+						<td id="isTeikyubi" style="font:12px;background: #ffd0d0;border-right:0px;"><span id="teikyuTenkyuLbl"></span></td>
+						<td id="isTenkyubi" style="font:12px;background: #ffd0d0;border-right:0px;"><span id="teikyuTenkyuLbl"></span></td>
+					</div>
+				</div>
+			</tr>
+		</tbody>
+	</table>
+	</div>
+
+
+        <div class="tableBack pt15 pb15 pl15 pr15">
+		<table width="100%" style="border:1px solid #9cc97e; background: #b9d9a4;">
+			<tr>
+				<td style="width: 100px; padding-top: 10px;padding-bottom: 5px;"><p class="f12 fColor fbold pl10" style="width: 100%;">注意事項</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="width: 100px;padding-bottom: 5px;"><p class="f12 fColor pl10" style="width: 100%;"><img src="../../../img/hmma/icon/import_book.png" /><span class="pr5"></span>シフトパターンのインポート</p></td>
+			</tr>
+			<tr>
+				<td style="width: 100px; padding-bottom: 5px;"><p class="f12 fColor pl10" style="width: 100%;">・日付指定で登録されている休日や出退勤時間はシフトパターンのインポートによる上書が可能です。
+但し空欄にしたい場合はインポートでの上書きができませんので削除してください。</p></td>
+			</tr>
+			<tr>
+				<td style="width: 100px; padding-bottom: 5px;"><p class="f12 fColor pl10" style="width: 100%;">・特定曜日で登録されている休日や出退勤時間はシフトパターンのインポートによる上書ができません。
+いったん削除してからインポート処理を行ってください。</p></td>
+			</tr>
+			<tr>
+				<td style="width: 100px; padding-top: 10px; "><p class="f12 fColor pl10"><img src="../../../img/hmma/icon/print.png" /><span class="pr5"></span>PDF<span class="pr3"></span>出力</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="width: 100px; padding-bottom: 5px;"><p class="f12 fColor pl10" style="width: 100%;">PDF<span class="pr3"></span>出力で表示されるPDF<span class="pr3"></span>ファイルにはシフトパターンで登録されたシフト、休日、定休日を反映します。</p></td>
+			</tr>
+		</table>
+	</div>
+        <input type="hidden" id="targetRowIdx"/>
+        <input type="hidden" id="targetColIdx"/>
+        <input type="hidden" id="targetDay"/>
+        <input type="hidden" id="targetStaffId"/>
+
+        <input type="hidden" id="deleteFlg"/>
+        <div class="tableBack pt10 pl15 pr15 pb10">
+            <a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+        </div>
+        <input type="submit" id="doSetClickCell" style="display:none;"/>
+</span>
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="submit" id="doInsert" value="追加" style="display:none;"/>
+<input type="submit" id="doCheck" value="シフトチェック" style="display:none;"/>
+<input type="submit" id="doClear" value="クリア" style="display:none;"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+<input type="hidden" id="monthlySelected"/>
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+
+<input type="hidden" id="scrollDay" />
+<input type="hidden" id="scrollTopVal" />
+<input type="hidden" id="scrollLeftVal" />
+
+<input type="hidden" id="overwriteCheckFlg" />
+<input type="hidden" id="customizeESALON" />
+
+</form>
+<script type="text/javascript">
+<!--
+    window.onload = function() {
+        printEnqPDF();
+    }
+-->
+</script>
+<te:include id="shiftTableAddModal" te:src="/layout/hmma/modal/shiftTableAddModal.html" />
+<te:include id="shiftTableDelModal" te:src="/layout/hmma/modal/shiftTableDelModal.html" />
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/delModal.html" />
+<te:include id="authRequestModal" te:src="/layout/hmma/modal/delTokuteiModal.html" />
+</body></html>

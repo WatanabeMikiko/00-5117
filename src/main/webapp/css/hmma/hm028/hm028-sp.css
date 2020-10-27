@@ -1,0 +1,29 @@
+
+/*予約タイムチャート（スマホとiPadの時、横スライドスクロールをstaticに）
+------------------------------------------------------------------------------*/
+div.displaytop{
+	position: static !important;
+	top: auto !important;
+	width: auto !important;
+	border-bottom:none !important;
+}
+.timeBarActive {
+	position: static !important;
+	border-bottom:none !important;
+}
+
+
+
+
+/*━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━*/
+/*Responsive[SmartPhone]
+------------------------------------------------------------------------------*/
+@media screen and (max-width:667px),
+only screen and (max-width:480px) and (orientation:portrait) {
+
+
+
+
+
+
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>自動クーポンTOP > レコメンド分析用クーポン</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma02613.js"></script>
+
+</head>
+<body>
+<form id="hmma02613Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="psmAutoMarketingDisp-30" />
+<input type="hidden" id="mcDtoSave" />
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30" />
+<input type="hidden" id="psmAutoMarketingPFrom-30" />
+<input type="hidden" id="psmAutoMarketingPTo-30" />
+
+	<div id="subMenu">
+		<table width="100%">
+			<tr>
+				<td width="212">
+					<span class="btn btn_13c_disabled ml10"><img src="../../../img/hmma/icon/group.png" class="mr2" />店舗・店舗グループ切替</span>
+				</td>
+				<td>
+					<div id="subMenuCenter" class="pl10">
+						<table>
+							<tr>
+								<td class="stay">
+									<a><span id="selectTenpoGroupName" te:omittag="true"/></a>
+								</td>
+							</tr>
+						</table>
+					</div><!-- subMenuCenter -->
+				</td>
+				<td>
+					<div id="subMenuRight" class="subMenuLinks fright">
+						<a class="subMenuLink" onclick="linkSubmit('doHmma02200');"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a>
+						<input type="submit" id="doHmma02200" style="display:none;"/>
+					</div><!-- subMenuRight -->
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenu -->
+
+
+	<h3 class="mb0">自動クーポン設定&nbsp;<span id="psmAutoMarketingDisp" te:omittag="true"/></h3>
+
+<!--店舗グループ：<span id="selectTenpoGroupName" te:omittag="true"/>-->
+
+<!-- 自動マーケティング期間 -->
+<!--<span id="psmAutoMarketingDisp" te:omittag="true"/>-->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="tableBackBottom pb10 pl15 pr15 pt5">
+
+	<table class="tableTypeB mb10">
+	<tr>
+		<th><p>有効／無効</p></th>
+		<td>
+			<div id="mcActive"><!-- ラジオボタン用 -->
+				<input type="radio" id="mcActive1" name="mcActive" value="true"/>有効
+				<input type="radio" id="mcActive2" name="mcActive" value="false"/>無効
+			</div><!-- ラジオボタン用 -->
+		</td>
+	</tr>
+	<tr>
+		<th><p>適応期限</p></th>
+		<td>
+			<div id="mcLimitFlg"><!-- ラジオボタン用 -->
+				<input type="radio" id="mcLimitFlg1" name="mcLimitFlg" value="true" onclick="changeMcLimitDate()"/><label>期限あり</label>
+<!--				<span id="mcLimitDate" title="適応期限" class="T_popupCalendar ipt_e"/>&nbsp;-->
+				<input type="text" id="mcLimitDate" class="inputText" />　／
+
+				<input type="radio" id="mcLimitFlg2" name="mcLimitFlg" value="false" onclick="changeMcLimitDate()"/><label>期限なし</label><br/>
+				<span id="mcLimitDateMessage" class="valimes"/>
+			</div><!-- ラジオボタン用 -->
+		</td>
+	</tr>
+	<tr>
+		<th><p>割引</p></th>
+		<td>
+			<div id="mcDiscountKbn"><!-- ラジオボタン用 -->
+				<input type="radio" id="mcDiscountKbn1" name="mcDiscountKbn" value="1" onclick="changeMcDiscount()"/>
+				<input type="text" class="inputText mr2" style="ime-mode:inactive;" id="mcDiscountPrice" title="割引円" size="20"/>
+				円引き　／　
+				<input type="radio" id="mcDiscountKbn2" name="mcDiscountKbn" value="2" onclick="changeMcDiscount()"/>
+				<input type="text" class="inputText mr2" style="ime-mode:inactive;" id="mcDiscountPercent" title="割引％引き" size="20"/>
+				％引き<br/>
+				<span id="mcDiscountPriceMessage" class="valimes"/>
+				<span id="mcDiscountPercentMessage" class="valimes"/>
+			</div><!-- ラジオボタン用 -->
+		</td>
+	</tr>
+	<tr>
+		<th><p>レシートに印字する備考</p></th>
+		<td>
+			<textarea id="mcNote" class="inputText" style="width:400px;height:300px;" title="レシートに印字する備考"/>
+			<span id="mcNoteMessage" class="valimes"/>
+		</td>
+	</tr>
+	</table>
+
+	<a onclick="linkSubmit('doSetting');" class="btn btn_5c centerAuto">設定する</a>
+	<input type="submit" id="doSetting" style="display:none;"/>
+
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02600');" class="backSamePage">戻る</a>
+	<input type="submit" id="doHmma02600" style="display:none;"/>
+</div>
+
+</form>
+</body></html>

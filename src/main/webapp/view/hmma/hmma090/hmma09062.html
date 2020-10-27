@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >メール通知</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma09062Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10 clearfix">
+		<p>
+			購入手続き完了を通知するサイト管理者のメールアドレスを登録してください。30個まで追加できます。
+		</p>
+	</div>
+
+	<div class="tableBack pl15 pr15 pt5 pb5 clearfix">
+		<span id="isAddRowAble">
+			<a onclick="linkSubmit('doAddRow');" class="btn btn_6c"><img src="../../../img/hmma/icon/plus2.gif" alt="" />通知先追加</a>
+			<input type="submit" id="doAddRow" class="btn" style="display:none;"/>
+    		</span>
+	</div>
+
+			<table width="100%">
+			<tr>
+				<td class="tableBack" colspan="2">
+				<div>
+				<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap">
+								<p>通知メールアドレス</p>
+							</td>
+							<td width="100%" class="end nowrap">
+								<p>&nbsp;</p>
+							</td>
+						</tr>
+
+						<tbody id="ecPurchaseCompleteMailAddressDtoItems">
+								<tr id="ecPurchaseCompleteMailAddressRow" class="dummy">
+									<td class="nowrap">
+            					<input type="text" class="inputText" id="epcmMailAddress" title="メールアドレス" style="ime-mode: inactive; width:220px;" onkeypress="enterCancel(event||window.event,'');"/>
+            					<br/><span id="epcmMailAddressMessage" class="valimes"/>
+									</td>
+									<td width="60">
+										<a id="doDeleteRowLink" class="btn btn_3c mr10" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+										<input type="submit" class="btn" id="doDeleteRow" value="削除する" style="display:none;" onclick="return deleteConfirm();"/>
+									</td>
+								</tr>
+						</tbody>
+
+					</table>
+				</div>
+				</td>
+			</tr>
+			</table>
+
+		<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+			<a onclick="linkSubmit('doUpdate');" class="btn btn_4c">更新</a>
+			<input type="submit" id="doUpdate" style="display:none;" onclick="return updateConfirm();"/>
+		</div>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+
+</form>
+</body>
+</html>

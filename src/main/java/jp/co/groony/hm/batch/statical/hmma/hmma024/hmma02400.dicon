@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- 売上動向集計バッチ -->
+    <component name="hmma02400" class="jp.co.groony.hm.batch.statical.hmma.hmma024.Hmma02400STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="insGoodsRank">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 契約サービステーブルDAO -->
+	<component name="KounyuServiceDao" class="jp.co.groony.hm.dao.KounyuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 会社TBL DAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗TBL DAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- レコメンド分析お勧め商品DAO -->
+	<component name="GoodsRankByConsumerKbnDao" class="jp.co.groony.hm.dao.GoodsRankByConsumerKbnDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- RF分析お勧め商品DAO -->
+	<component name="GoodsRankByRfKbnDao" class="jp.co.groony.hm.dao.GoodsRankByRfKbnDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- RF分析お勧め商品DAO -->
+	<component name="AppFunctionCtrlDao" class="jp.co.groony.hm.dao.AppFunctionCtrlDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 年代種別テーブルDAO -->
+	<component name="consumerKbnDao" class="jp.co.groony.hm.dao.ConsumerKbnDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

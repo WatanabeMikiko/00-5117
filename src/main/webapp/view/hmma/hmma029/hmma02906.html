@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>明細出力条件入力ダイアログ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<!-- <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script> -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma029/hmma02906.js?dummy=20151208"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<script type="text/javascript">
+//カレンダー
+$(document).ready(function(){
+	$('.billTable > table > tbody > tr:odd > td.billStuff').css('background-color', '#f7f7f5');
+	// 日付入力Datepickerの設定
+	$('#targetYMD').datepicker({
+		showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin:['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+});
+</script>
+
+</head>
+<body>
+<div id="mainContainer">
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal02906(false);" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div>
+		<div class="tableBackBottom">
+			<table width="442">
+				<tr height="40" bgcolor="#cccccc">
+					<td colspan="3" class="pl15"><span id="csvTitle" te:omittag="true"/></td>
+				</tr>
+			</table>
+		</div>
+		<div class="pl15" ><p><br></br>全店分のデータが出力されます。</p></div>
+		<div class="tableBackBottom">
+			<table width="450">
+				<tr>
+					<td>
+						<div class="pl15 pr15">
+							<table width="430" class="normalTable mb10">
+								<tr>
+									<th>出力年月日</th>
+									<td>
+										<input type="text" class="inputText inputTextTime" id="targetYMD"  style="ime-mode: disabled;" ></input>
+										<!-- <p><span id="targetYMDMessage" class="valimes"/></p> -->
+									</td>
+								</tr>
+								<tr>
+									<th>１行目の通し番号</th>
+									<td><input type="text" class="inputText" id="startNo" size="10" maxlength="6"></input>&nbsp;<span class="pl15 pr15">※６桁を入力してください。</span></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="closeModal02906(true);" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/csv.png" />出力</a>
+		</div>
+	</div>
+</div>
+</body>
+</html>

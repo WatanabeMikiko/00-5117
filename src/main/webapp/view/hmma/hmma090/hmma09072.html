@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >決済手数料設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+<script>
+<!--
+window.onload = function(){
+
+	changeCsfMethodCd();
+
+}
+
+changeCsfMethodCd = function() {
+
+	var select = document.getElementById('csfMethodCdItems');
+  var options = document.getElementById('csfMethodCdItems').options;
+  var value = options.item(select.selectedIndex).value;
+
+  if (value == '1') {
+		document.getElementById('epsilonSetting').className = "";
+  } else {
+		document.getElementById('epsilonSetting').className = "kamehameha";
+	}
+
+}
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmma09072Form" onSubmit="return doubleSubmitChk()">
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2 class="mb10">支払方法別手数料　新規追加</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning mb15">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+
+	<div class="tableBackBottom pl15 pr15 pb10">
+		<h4>1.支払方法</h4>
+		<div class="mb15">
+			<select id="csfMethodCdItems" onchange="changeCsfMethodCd()"><option value="0"></option></select>
+		</div>
+
+		<h4>2.手数料</h4>
+		<div class="mb15">
+	  		<span id="csfFeeKbn">
+	  			<table class="normalTable">
+	  				<tr>
+	  					<th>
+		  					<label><input type="radio" name="csfFeeKbn" value="1"/>無料</label>
+	  					</th>
+	  					<td>
+							<p>サイト上の手数料には「無料」が表示されます。</p>
+	  					</td>
+	  				</tr>
+	  				<tr>
+	  					<th>
+		  					<label><input type="radio" name="csfFeeKbn" value="2"/>一律</label>
+	  					</th>
+	  					<td>
+							<input type = "text" title="一律金額" id="csfUniformlyFee" style="width:90px;" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+    							<br/><span id="csfUniformlyFeeMessage" class="valimes"/>
+	  					</td>
+	  				</tr>
+	  				<tr>
+	  					<th class="nowrap" style="width:10px;">
+		  					<label><p><input type="radio" name="csfFeeKbn" value="3"/>範囲指定</p></label>
+		  					<p>
+                金額と手数料はセットで入力してください。<br/>
+                使用しない行は[一行削除]ボタンで削除してください。
+                </p>
+	  					</th>
+	  					<td>
+    							<div class="pb10 mb10">
+    								<span id="isRowAddAble" te:omittag="true">
+    									<a class="btn btn_5c fleft mb10" onclick="linkSubmit('doAddRow');"><img src="../../../img/hmma/icon/plus2.png" />一行追加</a>
+    									<input type="submit" id="doAddRow" style="display:none;"/>
+    								</span>
+    		              <p class="f10 fleft pt10">（50行まで）</p>
+    							</div>
+
+    		  					<table class="normalTable mb10">
+	        		  				<tr>
+	        		  					<th>
+	        		  						<p>金額</p>
+	        		  					</th>
+	        		  					<th>
+	        		  						<p>手数料</p>
+	        		  					</th>
+	        		  					<th>
+	        		  						&nbsp;
+	        		  					</th>
+	        		  				</tr>
+	        		  				<tr>
+													<td style="width:250px;">
+	        		  						<span style="display:inline-block; width:80px;">0<span class="mTani">円</span>から</span>
+	        								<input type = "text" title="範囲指定金額" style="width:90px;" id="csfrToMoneyFirst" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円未満</span>
+				    							<span id="csfrToMoneyFirstMessage" class="valimes"/>
+	        		  					</td>
+	        		  					<td>
+	        								<input type = "text" title="範囲指定手数料" style="width:90px;" id="csfrFeeFirst" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+				    							<span id="csfrFeeFirstMessage" class="valimes"/>
+	        		  					</td>
+	        		  					<td>
+	        		  						&nbsp;
+	        		  					</td>
+	        		  				</tr>
+	        		  				<span id="creditSettleFeeRangeItems">
+	        		  				<tr>
+													<td style="width:250px;">
+	        		  						<span style="display:inline-block; width:80px;">上記金額から</span>
+	        								<input type = "text" title="範囲指定金額" style="width:90px;" id="csfrToMoney" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円未満</span>
+				    							<span id="csfrToMoneyMessage" class="valimes"/>
+	        		  					</td>
+	        		  					<td>
+	        								<input type = "text" title="範囲指定手数料" style="width:90px;" id="csfrFee" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+				    							<span id="csfrFeeMessage" class="valimes"/>
+	        		  					</td>
+													<td style="width:50px;">
+														<a id="doDelRowLink" class="btn btn_5c centerAuto" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />一行削除</a>
+														<input type="submit" id="doDelRow" style="display:none;"/>
+	        		  					</td>
+	        		  				</tr>
+	        		  				</span>
+												<tr>
+													<td style="width:250px;">
+														<span style="display:inline-block; width:80px;">上記金額以上</span>
+													</td>
+													<td colspan="2">
+														<input type = "text" title="範囲指定手数料" style="width:90px;" id="feeRangeOverMoney" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+					    							<span id="feeRangeOverMoneyMessage" class="valimes"/>
+													</td>
+												</tr>
+											</table>
+						</td>
+					</tr>
+				</table>
+			</span>
+		</div>
+
+		<h4>3.手数料計算方法</h4>
+  		<div class="mb5">
+		  	<span id="csfCalculationKbn">
+		  		<label><input type="radio" name="csfCalculationKbn" value="1"/>商品代金合計</label>&nbsp;／
+		  		<label><input type="radio" name="csfCalculationKbn" value="2"/>決済総額</label>
+			</span>
+		</div>
+		<p class="mb15">商品の代金のみで計算を行う場合「商品代金合計」、送料を含めた総額で計算する場合は「決済総額」を選択してください。</p>
+
+		<div id="epsilonSetting">
+		<h4>4.決済代行会社設定 &nbsp;&nbsp;※イプシロン決済代行会社から提供された情報を登録してください。</h4>
+		<table width="100%" class="normalTable mb10">
+			<tr>
+				<th width="10" class="nowrap">
+					<p>決済画面URL</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="csaiSettleUrl" title="決済画面URL" style="ime-mode: inactive; width:620px;" onkeypress="enterCancel(event||window.event,'');"/>
+					<br/><span id="csaiSettleUrlMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="10" class="nowrap">
+					<p>契約コード</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="csaiContractCode" title="契約コード" style="ime-mode: inactive; width:120px;" onkeypress="enterCancel(event||window.event,'');"/>
+					<br/><span id="csaiContractCodeMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<h4>備考</h4>
+		<div class="mb10">
+			<p class="mb5"><label><input type="checkbox" id="csfExceptionFlg" value="true"/>備考をサイト上に表示する</label></p>
+			<textarea id="csfExceptionText" title="備考" class="inputText" style="width:99%; height:100px;"></textarea><br/>
+			<span id="csfExceptionTextMessage" class="valimes"></span>
+		</div>
+
+		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doInsert');">登録</a>
+		<input type="submit" id="doInsert" style="display:none;" onclick="return insertConfirm();"/>
+	</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a class="backSamePage" onclick="linkSubmit('doHmma09071');">支払方法別手数料一覧画面</a>
+	<input type="submit" id="doHmma09071" style="display:none;"/>
+	<a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+
+</form>
+</body></html>

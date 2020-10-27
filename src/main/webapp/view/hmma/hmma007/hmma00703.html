@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガテンプレート管理－テンプレート編集</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma007/hmma007.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma007/hmma00703.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00703Form" enctype="multipart/form-data">
+
+<!-- mainContainer -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+			<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+			<!--
+    	<span id="isdoHmma00405999AuthFlg-1">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+			<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+			<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>テンプレート更新</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+		<div class="tableBack pt10 pr15 pl15 pb10">
+
+		<p>（送信可能な最大メールサイズは、本文と添付ファイルをあわせて約1メガバイトです。約1メガバイトを超えるメールは送信されません。）</p>
+		<br/>
+
+		<table width="100%">
+			<tr>
+				<th width="146">
+					<p>テンプレート名<span class="hissu">(※)</span></p>
+				</th>
+				<td class="pr10">
+					<input type="text" class="inputText" id="mgtName" title="テンプレート名" style="width:100%;" onblur="chkMgtName00703()" onkeypress="enterCancel(event||window.event);"/><font id="chkMgtNameMessage" class="valimes"/><br/>
+					<span id="mgtNameMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+		<div class="tableBack pt10 pr10 pl15 pb10">
+
+		<table width="100%">
+			<tr>
+				<th width="146">
+					<p>添付</p>
+				</th>
+				<td>
+					<input type="file" size="70" id="attachFile" class="kenmei inputText" onchange="document.getElementById( 'doAddAttachFile' ).click()" onkeypress="enterCancel(event||window.event);"/>
+					<input type="submit" id="doAddAttachFile" style="display:none;" value="添付ファイル追加" class="btn1"/>
+
+						<div id="attachFileNameItems">
+							<div class="bgGray pl10 pt6 pb5 clearfix">
+
+								<a id="openAttach" href="dummy">
+									<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+									<span id="attachFileName" te:omittag="true"/>
+								</a><input type="submit" id="doDelAttach" src="../../../img/hmma/buttons/btn_delete_off.png"/>
+							</div>
+						</div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+
+		<div class="tableBack pt10 pr10 pl15 pb10">
+		<table width="100%">
+			<tr>
+				<th width="146">
+					<p class="f16">メルマガタイトル<span class="hissu">(※)</span></p>
+				</th>
+				<td>
+					<input type="text" class="kenmei inputText" id="mgtTitle" title="メルマガタイトル" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="mgtTitleMessage" class="valimes"/>
+				</td>
+				<td width="202" class="pl10 pr10">
+					<a id="mgTxtFormatButton1" class="btn_open btn_open6Stay fleft" onclick="clickTextorHtml('mgTxtFormatButton1')">テキスト形式</a>
+					<a id="mgTxtFormatButton2" class="btn_open btn_open6 fleft" onclick="clickTextorHtml('mgTxtFormatButton2')">HTML形式</a>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<div class="tableBack pr15 pl15 pt10 pb10">
+			<span id="mgtTxtFormat">
+				<input type="radio" id="mgtTxtFormat1" name="mgtTxtFormat" value="1" style="display:none;" onclick="changeTextFormat()" onkeypress="enterCancel(event||window.event);"/>
+				<input type="radio" id="mgtTxtFormat2" name="mgtTxtFormat" value="2" style="display:none;" onclick="changeTextFormat()" onkeypress="enterCancel(event||window.event);"/>
+			</span>
+
+			<div>
+		    	<a class="btn_6c_s btn_s centerAuto fleft" onclick="setKokyakuNameTag();">顧客名挿入</a>
+		    	&nbsp;※顧客名を本文に埋め込む場合は顧客名挿入ボタンを押して下さい。顧客名は一行目に表示されます。
+			</div>
+			<br/>
+			<div>
+			<a class="btn_10c_s btn_s centerAuto fleft" onclick="setMlmUrlTag();">LiveMembers挿入</a>
+			&nbsp;※LiveMembers 携帯版 ログインURLを本文に埋め込む場合はLiveMembers挿入ボタンを押して下さい。LiveMembers 携帯版 ログインURLは一行目に表示されます。
+			</div>
+			<br/>
+
+			<input type="hidden" id="mgtText" title="メルマガ本文"/>
+ 			<span id="mgtTextMessage" class="valimes"></span>
+  			<div id="mgtTextTextDisp" style="display:none;">
+	   			<textarea id="mgtTextText" title="メルマガ本文" class="inputText sendBodyForm f14" />
+ 			</div>
+
+	   		<div id="mgtTextHtmlDisp" style="display:none;">
+	   			<div class="pl10 pt10"><textarea id="mgtTextHtml" title="メルマガ本文" /></div>
+   	  		</div>
+
+   	  		<p class="pl15 pt5 pb10">
+			<span class="hissu">(※)</span><br />
+
+			<div id="imgUpload-1" style="dumy">
+				※携帯の機種により受信したメールの文字修飾が無効になることがあります。<br/>
+			</div>
+			※本文に顧客名を埋込みたい場合は、<strong>{name}</strong>で埋め込むことができます。<br/>
+   			※本文にLiveMembers 携帯版 ログインURLを埋込みたい場合は、<strong>{mlm_url}</strong>で埋め込むことができます。
+			</p>
+		</div>
+
+
+		<div id="imgUpload" style="dumy" class="tableBack pb15">
+	    <a name="htmlImg"/>
+			<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+	    <span id="isattachFileHtmlImgFlg" te:omittag="true">
+	   	  <img id="attachFileHtmlImgUrl" src="dummy"/>
+			</span>
+			<div class="pl15">
+			<table>
+				<tr>
+					<td>
+						画像選択：
+					</td>
+					<td>
+				    <input type="file" size="70" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+						伸縮率<input type="text" class="inputText" id="expandRate" title="伸縮率" size="5" style="ime-mode:inactive;"/> %
+						<span id="expandRateMessage" class="valimes"></span>
+				    <input type="submit" id="doAddAttachFileHtmlImg" value="画像をアップロード" class="btn1" onclick="setRichText();"/><br/>
+				    <input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+					</td>
+				</tr>
+			</table>
+			<p class="pt5">画像を本文へドラックするとカーソル位置に画像が挿入されます。</p>
+			</div>
+		</div>
+
+		<div class="tableBack centerAlign pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doUpdate');" class="btn btn_5c bold centerAuto">更新する</a>
+			<input type="submit" id="doUpdate" value="updbtnLabel" class="btn" style="display:none;" onclick="return updateConfirm00703();"/>
+		</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doHmma00702');" class="backSamePage">テンプレート内容へ戻る</a>
+			<input type="submit" id="doHmma00702" style="display:none;"/>
+		</div>
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+	changeTextFormat();
+
+	if (document.getElementById("messages") == null) {
+    	if (document.getElementById("attachFileHtmlImgFlgOffsetTop").value == "true") {
+       	//location.href = "#htmlImg";
+    	}
+  }
+</script>
+
+<input type="hidden" id="mgtNo-30"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="mgtDtoForUpdItemsSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<!-- /mainContainer -->
+
+</form>
+</body></html>

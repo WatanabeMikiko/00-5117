@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00209title">全体　表示の設定</title>
+<!-- jquery -->
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<!-- 00300 -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma003/hmma003.css"/>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma003/hmma003.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma003/hmma00300.js"></script>
+</head>
+<body>
+<form id="hmma00300Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<span id="isAdminFlg" te:omittag="true">
+    					<td class="off">
+    						<a onclick="linkSubmit('doHmma00100-999');">ユーザの登録・編集</a>
+    						<input type="submit" id="doHmma00100-999" style="display:none;"/>
+    					</td>
+    					<td class="off">
+    						<a onclick="linkSubmit('doHmma00200-999');">各種設定</a>
+    						<input type="submit" id="doHmma00200-999" style="display:none;"/>
+    					</td>
+    					<td class="stay">
+    						<a onclick="linkSubmit('doHmma00300-999');">表示の設定</a>
+    						<input type="submit" id="doHmma00300-999" style="display:none;"/>
+    					</td>
+    					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+        					<td class="off">
+        						<a onclick="linkSubmit('doHmma00221-999');">自社情報の編集</a>
+        						<input type="submit" id="doHmma00221-999" style="display:none;"/>
+        					</td>
+    					</span>
+    			</span>
+
+					<span id="isNotAdminFlg" te:omittag="true">
+    					<td class="stay">
+    						<a onclick="linkSubmit('doHmma00300-999');">表示の設定</a>
+    						<input type="submit" id="doHmma00300-999" style="display:none;"/>
+    					</td>
+    					<td class="off">
+    						<a onclick="linkSubmit('doHmma00301-999');">ユーザ情報の編集</a>
+    						<input type="submit" id="doHmma00301-999" style="display:none;"/>
+    					</td>
+    			</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<div class="subNavigation">
+		<ul>
+			<li><a class="stay" id="goHmma00300" href="./hmma00300.html">全体</a></li>
+			<span id="isEnableJmFlg">
+				<li><a id="goHmma00302" href="../hmma003/hmma00302.html">ジョイントメール</a></li>
+			</span>
+			<span id="isEnableGwFlg">
+				<li><a id="goHmma00303" href="./hmma00303.html">グループウェア</a></li>
+			</span>
+		</ul>
+	</div>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+<h3>全体的な表示設定</h3>
+
+<div class="tableBackBottom pt5 pl15 pr15 pb15">
+	<table class="normalTable">
+		<tr>
+			<th width="300">１．最初に表示するアプリケーション</th>
+			<td>
+
+			<select id="initServiceCdItems" onchange="createPageList00300()">
+				<option value="0"></option>
+			</select>
+			</td>
+		</tr>
+		<tr class="alt">
+			<th width="300">２．１．で選んだアプリケーションで最初に表示する画面</th>
+			<td>
+			<select id="initPartIdItems">
+				<option value="0"></option>
+			</select>
+			</td>
+		</tr>
+		<tr style="display:none;">
+			<th width="300">顧客情報で最初に表示する情報</th>
+			<td>
+			<select id="initKokyakuYoutoKbn">
+				<option value="0"></option>
+			</select>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<h3 class="mb0" style="display:none;">ToDo機能に関する設定</h3>
+<div class="tableBackBottom pt10 pl15 pr15 pb15" style="display:none;">
+	<!-- ToDoInfo -->
+	<div id="isToDo">
+		<table class="normalTable">
+			<tr>
+				<th width="300">
+					ToDo繰越区分
+				</th>
+				<td>
+					<select id="takeoverKbn">
+						<option value="0"></option>
+					</select>
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>
+
+
+
+<h3 class="mb0">メニューの並び替え</h3>
+<div width="470" class="tableBack centerAuto pt10 pr15 pl15 pb10 clearfix">
+	<!-- 10/04/28 ootsubo　以下の<ul>内のhtmlは、必ず改行無しで記述してください。 -->
+	<div class="fleft mr10" style="width:220px;">
+		<p class="dragSelectTitle01">デフォルト表示メニュー(5つまで)</p>
+		<div class="dragSelectCell01">
+			<ul id="sortable1" class="droptrue"><div id="defaultAppMenuItems"><li id="defaultAppMenuRow" class="ui-state-default" value="dummy" title="dummy"><input type="hidden" id="defaultAppMenuIndex-x"/><input type="hidden" id="srvPageId"/><input type="hidden" id="serviceCd"/><span id="serviceName"/></li></div></ul>
+		</div>
+	</div>
+
+	<div class="fleft" style="width:220px;">
+		<p class="dragSelectTitle02">その他として表示するメニュー</p>
+		<div class="dragSelectCell02">
+		<ul id="sortable2" class="droptrue"><div id="etcAppMenuItems"><li id="etcAppMenuRow" class="ui-state-default" value="dummy" title="dummy"><input type="hidden" id="etcAppMenuIndex-x"/><input type="hidden" id="srvPageId"/><input type="hidden" id="serviceCd"/><span id="serviceName"/></li></div></ul>
+		</div>
+	</div>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto">更新する</a>
+	<input type="submit" id="doUpdate" style="display:none;" onclick="return updateConfirm();"/>
+</div>
+
+
+<input type="hidden" id="defaultAppMenuOrder"/>
+<input type="hidden" id="etcAppMenuOrder"/>
+<input type="hidden" id="userInfoDtoSave"/>
+<input type="hidden" id="initServiceCdItemsSave"/>
+<input type="hidden" id="initKokyakuYoutoKbnItemsSave"/>
+<input type="hidden" id="inittakeoverKbnItemsSave"/>
+
+</form>
+</body></html>

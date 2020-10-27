@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja" style="margin-bottom:0px !important;">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title><span id="authTitle-1" te:omittag="true"/>休日追加・更新ダイアログ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm028/hm028.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09086lightbox.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" src="../../../js/jquery/tablednd/jquery.tablednd.0.7.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09087.js?var=20160317"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<style>
+.overlay{position:absolute; left:0px; top:0px; width:100%; height:100%; background:#000 none repeat scroll 0% 0%; opacity:0.3; z-index:1010;}
+
+.modalwindow{position:fixed; background:#DFE0D8; color:#333333; text-align:left; z-index:1020;}
+.modalwindow .header{background:url('../../../img/hmma/header/navi_bg.gif') 0 -15px; height:37px;}
+.modalwindow .header img{float:left;}
+.modalwindow .header .close{float:right; display:block; width:52px; height:37px; background:url('../../../img/hmma/buttons/btn_blankclose_off.png') no-repeat;}
+.modalwindow .header .close:hover{background:url('../../../img/hmma/buttons/btn_blankclose_on.png') no-repeat;}
+.modalwindow .header span{display:none;}
+.modalwindow .header:after	{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
+.modalwindow h6{font-size:14px; font-weight:normal; padding:5px 0; text-indent:10px; background:#ccc; solid #babbb3; margin:0;}
+.modalwindow .box{border-top:1px solid #fff; padding:10px;}
+.modalwindow .btnarea{padding:10px 10px 20px 10px; text-align:center; margin:0 auto;}
+.modalwindow .btnarea a{display:inline-block;}
+.modalwindow hr{display:block; height:1px; border:0; margin:7px 0; padding:0; border-top:1px solid #BABBB3; box-shadow:0px 1px 0px rgba(255,255,255,0.9); -webkit-box-shadow:0px 1px 0px rgba(255,255,255,0.9); -moz-box-shadow:0px 1px 0px rgba(255,255,255,0.9);}</style>
+
+</head>
+<body>
+
+<form id="hmma09086Dialog07Form" onSubmit="return doubleSubmitChk()">
+
+<div class="modalwindow" style="left:50%; top:0%; width:400px; margin-left:-200px;">
+<table>
+	<div class="header">
+		<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+		<a onclick="closeTodoModal();" shape="rect" class="close"><span>閉じる</span></a>
+	</div>
+	<h6 class="bold">設定済みの日付が存在します</h6>
+	<span id="isHolidayAdd" >
+		<div class="box">
+			<p>すでに設定済みの日付が存在します。</p>
+			<p>設定済みの日付は削除され休日を上書きします。よろしいですか？</p>
+		</div>
+		<hr />
+		<div class="btnarea">
+			<a onclick="closeModalHoliday();" class="btn btn_5c mr10 bold">OK</a>
+
+			<a class="btn btn_4c" onclick="closeTodoModal();" shape="rect">キャンセル</a>
+		</div>
+	</span>
+</table>
+</div>
+    <input type="hidden" id="checkBoxFlg1"/>
+    <input type="hidden" id="checkBoxFlg2"/>
+    <input type="hidden" id="checkBoxFlg3"/>
+    <input type="hidden" id="checkBoxFlg4"/>
+    <input type="hidden" id="holidayAddFlg"/>
+
+</form>
+</body>
+</html>

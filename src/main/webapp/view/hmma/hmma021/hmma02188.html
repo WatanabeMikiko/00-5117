@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>販売チケット</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js?var=1"></script>
+<script language="Javascript">
+	<!--
+	function closeModal() {
+		parent.$('#close').click();
+	}
+	 -->
+</script>
+
+<script language="Javascript">
+<!--
+	//ページ遷移
+	function movePage021(
+		appId, btnId, page, clkPrevBlockFlg, clkPrevFlg,
+		clkNextFlg, clkNextBlockFlg, clkLastFlg, lastPageNum ){
+
+		document.getElementById( 'page' + appId ).value = page;
+		document.getElementById( 'clkPrevBlockFlg' + appId ).value = clkPrevBlockFlg;
+		document.getElementById( 'clkPrevFlg' + appId ).value = clkPrevFlg;
+		document.getElementById( 'clkNextFlg' + appId ).value = clkNextFlg;
+		document.getElementById( 'clkNextBlockFlg' + appId ).value = clkNextBlockFlg;
+		document.getElementById( 'clkLastFlg' + appId ).value = clkLastFlg;
+		document.getElementById( 'lastPageNum' + appId ).value = lastPageNum;
+		document.getElementById(btnId).click();
+	}
+	 -->
+</script>
+
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<base target="_self"/>
+</head>
+<body id="blankWindow">
+<form id="hmma02188Form" onSubmit="return doubleSubmitChk()">
+
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div id="skroll" class="skrollTicketsGoodsListModal">
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+
+		<h3 class="noBorder"><img src="../../../img/hmma/icon/search.png" />検索</h3>
+		<div class="tableBackBottom pt5 pl15 pr15 pb15">
+			<div class="pl10 pb10">
+				<table width="100%">
+					<tr>
+						<th style="width:auto;">
+							<div class="inlineBox">チケット名&nbsp;<input type="text" class="inputText" id="schSellTicketName02188" title="チケット名" style="ime-mode: active; width:234px;" onkeypress="enterCancel(event||window.event);"/></div>
+							<a onclick="linkSubmit('doSerchByMultiple');" class="btn btn_4c centerAuto"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+							<input type="submit" id="doSerchByMultiple" style="display:none;"/>
+						</th>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<h3>販売チケット一覧</h3>
+		<!-- Table -->
+		<div class="tableBackBottom pl15 pr15 pb5">
+			<table width="100%">
+				<tr>
+					<td align="right">
+					</td>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage021('02188','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="movePage021('02188','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<!--<div class="tableBack salesTable tableMargin">  -->
+		<div class="tableBack clear">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="sort" onclick="linkSubmit('doGoodsNameSort');">
+						<div  class="maillist_title_cell">
+							<a id="doGoodsNameSortLink" title="販売チケット">
+								<p>販売チケット</p>
+							</a>
+							<input type="submit" id="doGoodsNameSort" style="display:none;"/>
+							<div id="goodsNameSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsNameSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="sort" onclick="linkSubmit('doTotalSalesSort');" style="min-width:50px;">
+						<div  class="maillist_title_cell">
+							<a id="doKyaAddressSortLink" title="売上">
+								<p>売上</p>
+							</a>
+							<input type="submit" id="doTotalSalesSort" style="display:none;"/>
+							<div id="totalSalesSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="totalSalesSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap" style="min-width:50px;">
+						<p><nobr>内税</nobr></p>
+					</td>
+					<td class="sort" onclick="linkSubmit('doItemCdSort');" style="min-width:50px;">
+						<div  class="maillist_title_cell">
+							<a id="doKyaAddressSortLink" title="売上比率">
+								<p>売上比率</p>
+							</a>
+							<input type="submit" id="doItemCdSort" style="display:none;"/>
+							<div id="itemCdSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="itemCdSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="tickectItems">
+					<tr id="goodsrow" class="dummy">
+					  	<td class="nowrap" width="50%"><!-- チケット名 -->
+					  		<p><span id="sellTicketName" te:omittag="true"/></p>
+						</td>
+					  	<td class="nowrap" width="20%"><!-- 売上 -->
+					  		<p class="tright"><span id="sellTicketSales" te:omittag="true"/><span class="mTani">円</span></p>
+						</td>
+					  	<td class="nowrap" width="20%"><!-- 内税 -->
+					  		<p class="tright"><span id="sellTicketTax" te:omittag="true"/><span class="mTani">円</span></p>
+						</td>
+					  	<td class="nowrap" width="10%"><!-- 売上比率 -->
+					  		<p class="tright"><span id="sellTicketRate" te:omittag="true"/><span class="mTani">%</span></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+
+		<div class="tableBack pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage021('02188','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage021('02188','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit02188Items"><input type="hidden" id="pageLimit02188Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+
+		<div class="tableBackTop centerAlign pt10 pb10">
+			<a onclick="closeModal();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+
+		<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	</div>
+
+<!-- save data 02188 -->
+<input type="hidden" id="pageNum02188"/>
+<input type="hidden" id="sortType02188"/>
+<input type="hidden" id="pageLimit02188ItemsSave" />
+<input type="hidden" id="page02188"/>
+<input type="hidden" id="clkPrevFlg02188"/>
+<input type="hidden" id="clkNextFlg02188"/>
+<input type="hidden" id="clkPrevBlockFlg02188"/>
+<input type="hidden" id="clkNextBlockFlg02188"/>
+<input type="hidden" id="clkLastFlg02188"/>
+<input type="hidden" id="lastPageNum02188"/>
+
+
+<input type="hidden" id="schTenpoGroup2188"/>
+<input type="hidden" id="startTs2188"/>
+<input type="hidden" id="endTs2188"/>
+<input type="hidden" id="consumptionTaxRate2188"/>
+<input type="hidden" id="totalSales2188"/>
+
+
+
+</form>
+<!-- ダミーフォーム -->
+<form id="hmma02188DummyForm"></form>
+</body></html>

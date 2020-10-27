@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>顧客個人詳細</title>
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+<form id="hmma01794Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	<script type="text/javascript">
+	<!--
+	$(document).ready( function() {
+		$("#import_prompt").click( function() {
+			showPrompt();
+		});
+
+    // 日付入力Datepickerの設定
+    $(":input[id*=itemColumnDateValue]").datepicker({
+    	  	showOn: 'button',
+    			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+    			buttonImageOnly: true,
+    			buttonText:"開始日付",
+          dateFormat: 'yy/mm/dd',
+          showMonthAfterYear: true,
+          monthNames: ['年１月', '年２月', '年３月', '年４月', '年５月', '年６月', '年７月', '年８月', '年９月', '年１０月', '年１１月', '年１２月']
+    });
+
+	});
+
+  //チェックボックスの値が取れないのでhiddenに入れる
+  function checkClick(chkObj) {
+
+    var chkHidObjId = chkObj.id+"Value";
+		chkHidObjId = chkHidObjId.replace(/:/g, "\\:");
+
+		if (chkObj.checked) {
+    		$("#"+chkHidObjId).val("true");
+    } else {
+    		$("#"+chkHidObjId).val("false");
+   	}
+  }
+
+	//-->
+	</script>
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+    	<span id="isdoHmma017CstmImpAuthFlg">
+    	<span id="iscustomersDataImportEnableFlg-1">
+    			<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+    			<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="iscustomersDataImportEnableFlg-2">
+			<span id="isNotDataExportDisableFlg">
+    			<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+    			<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+    		</span>
+   		</span>
+   		</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+	<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2 class="mb5">顧客（個人）詳細</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	<div class="subNavigation">
+		<ul>
+			<li><a onclick="linkSubmit('doKokyakuInfo');">基本情報</a>
+			<input type="image" id="doKokyakuInfo" src="../../../img/hmma017/kihon.gif"  style="display:none;" align="基本情報" /></li>
+
+	    <span id="kokyakuKanriGroupDtoItems" te:omittag="true">
+				<li><a class="dummy" id="kokyakuGroupTub" onclick="dummy"><span id="kokyakuGroupName" te:omittag="true"/></a></li>
+				<input type="submit" id="doHmma01793" style="display:none;"/>
+			</span>
+
+
+		</ul>
+	</div><!-- subNavigation -->
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10">
+
+			<table class="normalTable" width="100%">
+				<tbody id="kokyakuGroupItemLayoutDtoItems">
+				<tr>
+					<span id="kokyakuGroupItemDtoItems">
+						<th style="width:250px;">
+							<span id="itemName" te:omittag="true"/>
+        		</th>
+            <td id="itemColumn" class="tsel" colspan="dummy" style="width:auto;">
+            		<!-- テキスト形式 -->
+    							<span id="isTextColumn" te:omittag="true">
+										<input type="text" id="itemColumnTextValue" class="inputText" size="dummy" style="ime-mode: active;"/>&nbsp;
+
+    								<span id="isValidateErr" te:omittag="true">
+    									<p><span class="valimes">[<span id="itemName-1" te:omittag="true"/>]入力できる文字数（500文字）を超えています。</span></p>
+
+    								</span>
+    							</span>
+            		<!-- 日付形式 -->
+    							<span id="isDateColumn" te:omittag="true">
+										<input type="text" id="itemColumnDateValue" class="inputText" style="ime-mode: disabled;"/>&nbsp;<span class="f10">(yyyy/MM/dd)</span>
+
+    								<span id="isValidateErr" te:omittag="true">
+    									<p><span class="valimes">[<span id="itemName-2" te:omittag="true"/>]日付の書式が正しくありません。</span></p>
+    								</span>
+    							</span>
+            		<!-- リスト形式 -->
+    							<span id="isSelectColumn" te:omittag="true">
+        						<select id="itemColumnSelectValue">
+        							<option value="0"></option>
+        						</select><br/>
+    							</span>
+            		<!-- チェック形式 -->
+    							<span id="isCheckColumn" te:omittag="true">
+										<input type="checkbox" id="itemColumnCheck" onclick="checkClick(this);"/>
+										<input type="hidden" id="itemColumnCheckValue"/>
+    							</span>
+            </td>
+        	</span>
+				</tr>
+			</tbody>
+			</table>
+	</div>
+
+	<div class="tableBack pl15 pr15 pt10 pb10 centerAlign">
+		<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto">更新</a>
+		<input type="submit" id="doUpdate" value="updbtnLabel" class="btn btn_5c centerAuto" style="display:none;" onclick="return updateConfirm();"/>
+	</div>
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<a onclick="linkSubmit('doBackHmma01793');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBackHmma01793" value="updbtnLabel" class="btn btn_5c centerAuto" style="display:none;"/>
+	</div>
+
+	<input type="hidden" id="kokyakuCd" />
+	<input type="hidden" id="kokyakuGroupCode" />
+	<input type="hidden" id="kyaKbn" />
+	<input type="hidden" id="kokyakuGroupItemLayoutDtoItemsSave" />
+	<input type="hidden" id="kokyakuKanriGroupDtoItemsSave" />
+	<input type="hidden" id="selKokyakuGroupCode-30" />
+
+
+</form>
+</body></html>

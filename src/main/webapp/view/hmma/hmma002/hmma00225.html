@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00225title">DMユーザ定義用紙選択</title>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma00225Form" enctype="multipart/form-data">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	
+
+	
+	<h3>ユーザ定義用紙新規作成</h3>
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+		<!-- 選択項目 -->
+		<div class="pt5 pb10" align="center">
+			<table>
+				<tr>
+					<td class="pb5">
+						<a onclick="linkSubmit('doHmma00209');" class="btn btn_14c fleft bold mr2">はがき・封筒</a>
+						<input type="submit" id="doHmma00209" style="display:none;"/>
+						<a onclick="linkSubmit('doHmma00226');" class="btn btn_14c fleft bold mr2">シール</a>
+						<input type="submit" id="doHmma00226" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	<!-- フッタ -->
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma00208');" class="backSamePage">一覧へ戻る</a>
+		<input type="submit" id="doHmma00208" value="DMユーザ定義用紙一覧" class="btn" style="display:none;" />
+	</div>
+</form>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 営業設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09025.js"></script>
+</head>
+<body>
+<form id="hmma09025Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="subNavigation subNavigationNoBorder tableBackBottom">
+	<ul>
+		<li>
+			<a onclick="linkSubmit('doHmma09030');"><p>座席数</p></a>
+			<input type="submit" id="doHmma09030" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09021');"><p>営業時間</p></a>
+			<input type="submit" id="doHmma09021" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09022');"><p>営業時間[日付指定]</p></a>
+			<input type="submit" id="doHmma09022" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09023');"><p>予約単位時間</p></a>
+			<input type="submit" id="doHmma09023" style="display:none;"/>
+		</li>
+		<li>
+			<a class="stay" onclick="linkSubmit('doHmma09025');"><p>休日</p></a>
+			<input type="submit" id="doHmma09025" style="display:none;"/>
+		</li>
+		<span id="isCustomizeExpand-999" te:omittag="true">
+		<li>
+			<a onclick="linkSubmit('doHmma09038');"><p>当月内予備日数</p></a>
+			<input type="submit" id="doHmma09038" style="display:none;"/>
+		</li>
+		</span>
+	</ul>
+</div>
+
+<h3>
+	<img src="../../../img/hmma/icon/holiday.png" style="margin-top:5px;" /><span id="officeName-4"/>の休日設定
+</h3>
+<div class="tableBackBottom pb10 pl15 pr15">
+	<table>
+		<tr>
+			<td class="pr10">
+				定休日設定期間
+			</td>
+			<td>
+				<select id="psmAvailableReserveTermItems" class="inputText"/>
+			</td>
+		</tr>
+		<tr>
+			<td class="pr10">
+				休日を追加
+			</td>
+			<td class="pr5">
+				<select id="year" class="inputText" onchange="changeMontjly();"/>年
+				<input type="submit" id="doChangeYear" style="display:none;"/>
+			</td>
+
+			<td>
+				<input type="text" class="inputText" id="holHolidayIns" title="休日選択" onkeypress="enterCancel(event||window.event);"/>
+				<span id="holHolidayInsMessage" class="valimes"/>
+			</td>
+
+			<td class="pl10">
+				<a class="btn btn_5c" onclick="linkSubmit('doInsert')"><img src="../../../img/hmma/icon/plus2.gif" />追加する</a>
+				<input type="submit" class="btn" id="doInsert" value="追加" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class="tableBack">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td>
+				<p>休日</p>
+			</td>
+			<td class="nowrap" width="130">
+				<p>削除</p>
+			</td>
+		</tr>
+	</table>
+
+	<div class="scrollBoxMG1">
+		<table width="100%" class="maillist">
+			<tr id="matrow" class="dummy">
+				<tbody title="休日" id="holHolidayItems">
+					<tr id="holHolidayrow" class="dummy">
+						<td width="150">
+							<span id="holHoliday" te:omittag="true"/>(<span id="weekText" te:omittag="true"/>)
+							<span id="isAutoRegFlg" te:omittag="true" >定休日</span>
+							<span id="isNotAutoRegFlg" te:omittag="true" >店休日</span>
+						</td>
+						<td>
+							<span id="isSalesFlg" te:omittag="true" >売上があります。</span>
+						</td>
+						<td class="nowrap pr15" width="10">
+							<a id="holDelLink" onclick="dummy" class="btn btn_5c mr10"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+							<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+						</td>
+					</tr>
+				</tbody>
+		 	</tr>
+		</table>
+	</div>
+</div>
+
+<div class="tableBack pl15 pr15 pt10 pb10">
+	<a class="btn btn_9c centerAuto" onclick="linkSubmit('doUpdateToHoliday')"><img src="../../../img/hmma/icon/holiday.png" />休日を設定する</a>
+	<input type="submit" id="doUpdateToHoliday" class="btn" value="休日を設定する" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<span id="isnotisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09033-1')" class="backSamePage">店舗選択に戻る</a>
+	<input type="submit" id="doHmma09033-1" style="display:none;"/>
+	</span>
+	<span id="isisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	</span>
+</div>
+
+
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="yearItemsSave"/>
+<!-- 戻る対応年(初期年) -->
+<input type="hidden" id="yearSelected"/>
+
+<!-- 一覧 -->
+<input type="hidden" id="selectOffice"/>
+<input type="hidden" id="officeName-2" />
+<input type="hidden" id="delHolidayListSave"/>
+<input type="hidden" id="changeDateTimeListSave"/>
+
+<input type="hidden" id="holidayListSave"/>
+
+
+</form>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－会計別売上－月別</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/period-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery.ui.ympicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/ympicker.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02107Form" onSubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+<input type="hidden" id="monthlySelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- save list -->
+	<input type="hidden" id="accountingPeriodItemsItemsSave"/>
+<!-- グラフパラメータ -->
+<input type="hidden" id="selApNo" />
+
+<input type="hidden" id="calendarDispIndex"/>
+
+<!-- 税抜フラグ引継ぎ用 -->
+<input type="hidden" id="dispZeinuki"/>
+
+<!-- 会計期間(基準会計期間) -->
+<input type="hidden" id="periodNo" />
+
+<!-- 出力期間指定フラグ -->
+<input type="hidden" id="outputRangeSelected"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma02103');">会計別売上</a>
+					<input type="submit" id="doHmma02103" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02113');">商品別売上</a>
+					<input type="submit" id="doHmma02113" style="display:none;"/>
+					</td>
+<!--
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02123');">担当別売上</a>
+					<input type="submit" id="doHmma02123" style="display:none;"/>
+					</td>
+-->
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02133');">客層別売上</a>
+					<input type="submit" id="doHmma02133" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021B0');">技術・店販別売上</a>
+					<input type="submit" id="doHmma021B0" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pt5">
+		<table class="tableTypeChangeTax">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02107Form');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+				<td align="right" class="pr15" >
+					消費税：
+					<div style="display: inline-block; _display: inline; font-weight: bold;">
+						<span id="isDispZeinuki-1" te:omittag="true">
+							<a onclick="linkSubmit('doDispInTax');">税込で表示</a>
+							<input type="submit" id="doDispInTax" style="display:none;"/>
+						</span>
+						<span id="isNotDispZeinuki-1" te:omittag="true">
+							<div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税込で表示</div>
+						</span>
+					</div>
+					|
+					<div style="display: inline-block; _display: inline; font-weight: bold;">
+						<span id="isNotDispZeinuki-2" te:omittag="true">
+							<a onclick="linkSubmit('doDispExTax');">税抜で表示</a>
+							<input type="submit" id="doDispExTax" style="display:none;"/>
+						</span>
+						<span id="isDispZeinuki-2" te:omittag="true">
+							<div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税抜で表示</div>
+						</span>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="tright vBottom pr15" colspan="dummy" id="changeTab">
+					<img src="../../../img/hmma021/tab_genre01.png" /><a onclick="linkSubmit('doHmma02103-999');"><img src="../../../img/hmma021/tab_jikan_off.png" alt="時間別" title="時間別" /></a><input type="submit" id="doHmma02103-999" style="display:none;"/><a onclick="linkSubmit('doHmma02105-999');"><img src="../../../img/hmma021/tab_day_off.png" alt="日別" title="日別" /></a><input type="submit" id="doHmma02105-999" style="display:none;"/><a onclick="linkSubmit('doHmma02107-999');"><img src="../../../img/hmma021/tab_month_stay.png" alt="月別" title="月別" /></a><input type="submit" id="doHmma02107-999" style="display:none;"/><img src="../../../img/hmma021/tab_genre02.png" /><a onclick="linkSubmit('doHmma02109-999');"><img src="../../../img/hmma021/tab_youbi_off.png" alt="曜日別" title="曜日別" /></a><input type="submit" id="doHmma02109-999" style="display:none;"/><a onclick="linkSubmit('doHmma02101-999');"><img src="../../../img/hmma021/tab_time_off.png" alt="時間帯別" title="時間帯別" /></a><input type="submit" id="doHmma02101-999" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack pt10 pb10">
+		<table width="100%">
+			<tr>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy" /><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true" /></p>
+				</td>
+				<td class="tright">
+					<table align="right">
+						<tr>
+							<th>
+								<p><img src="../../../img/hmma/icon/clock.png" />出力期間</p>
+							</th>
+							<td>
+								<input type="text" class="inputText inputTextTime" id="outputStartMonth" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								～
+								<input type="text" class="inputText inputTextTime" id="outputEndMonth" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+								<p><span id="outputStartMonthMessage" class="valimes"/></p>
+								<p><span id="outputEndMonthMessage" class="valimes"/></p>
+							</td>
+							<td>
+								<!-- <a class="btn_s btn_4c_s mr15 ml5" onclick="outputSubmit();">出力</a> -->
+								<a class="btn_s btn_4c_s mr15 ml5" onclick="linkSubmit('doRangeSearch');"><p>出力</p></a>
+								<input type="submit" id="doRangeSearch" style="display:none;" />
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="monthCalendarLeft">
+						<div><a onclick="prevPeriod();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png" /></a></div>
+					</td>
+					<td class="monthCalendarCenter" id="monthCalendarCenter">
+						<span id="accountingPeriodItemsItems" te:omittag="true">
+							<div style="display:none;">
+								<ul>
+									<span id="accountingPeriodItems" te:omittag="true">
+										<li id="calendarLi" class="dummy"><a id="calendarA" onclick="dummy"><p><span class="bold"><span id="period" te:omittag="true"/>期</span> (<span id="beginning" te:omittag="true"/>～<span id="ending" te:omittag="true"/>)</p></a></li>
+									</span>
+								</ul>
+							</div>
+						</span>
+					</td>
+					<td class="monthCalendarRight">
+						<a onclick="nextPeriod();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png" /></a>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div id="isNotOutputRangeSelected" te:omittag="true">
+		<div class="tableBack pr15 pl15 pb10 pt5">
+			<table width="100%">
+				<tr>
+					<td class="vTop">
+						<div style="border:1px solid #898985;">
+						<!-- 表 -->
+						<table width="100%" class="maillist">
+							<thead>
+								<tr class="maillist_title">
+									<td>
+										<p></p>
+									</td>
+									<td>
+										<p>比較会計期間</p>
+									</td>
+									<td>
+										<p>売上高合計</p>
+									</td>
+									<td>
+										<p>今期／比較会計期間</p>
+									</td>
+									<span id="isPosKbn-10"  te:omittag="true">
+										<td>
+											<p>組数合計</p>
+										</td>
+										<td>
+											<p>今期／比較会計期間</p>
+										</td>
+									</span>
+									<td>
+										<p>客数合計</p>
+									</td>
+									<td>
+										<p>今期／比較会計期間</p>
+									</td>
+									<td>
+										<p>新規</p>
+									</td>
+									<td>
+										<p>今期／比較会計期間</p>
+									</td>
+									<td>
+										<p>リピート</p>
+									</td>
+									<td>
+										<p>今期／比較会計期間</p>
+									</td>
+									<td>
+										<p>客単価</p>
+									</td>
+									<td>
+										<p>今期／比較会計期間</p>
+									</td>
+								</tr>
+							</thead>
+
+							<tr id="kijyunrow" class="dummy">
+								<th>
+									<p>今期</p>
+								</th>
+								<td class="rightBorder">
+									<span id="isKijyunFlg" te:omittag="true"><p><span id="kijyunnenDsp-1" te:omittag="true"/></p></span>
+									<span id="isNotKijyunFlg" te:omittag="true"><p><a id="goHmma02107-01" href="hmma02107.html?fixed_selYearKbn=1"><span id="kijyunnenDsp-2" te:omittag="true"/></a></p></span>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalTotalSum" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<span id="isPosKbn-11"  te:omittag="true">
+									<td align="right">
+										<p class="bold"><span id="kijyunSalGroupCountSum" te:omittag="true"/><span class="mTani">組</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p>－</p>
+									</td>
+								</span>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalFirstHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalRepeaterHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+							</tr>
+
+							<tr id="zennenrow" class="dummy">
+								<th>
+									<p>前期</p>
+								</th>
+								<td class="rightBorder">
+									<span id="isZennenFlg" te:omittag="true"><p><span id="zennenDsp-1" te:omittag="true"/></p></span>
+									<span id="isNotZennenFlg" te:omittag="true"><p><a id="goHmma02107-02" href="hmma02107.html?fixed_selYearKbn=2"><span id="zennenDsp-2" te:omittag="true"/></a></p></span>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalTotalSum" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalTotalPer" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<span id="isPosKbn-12"  te:omittag="true">
+									<td align="right">
+										<p class="bold"><span id="zennenSalGroupCountSum" te:omittag="true"/><span class="mTani">組</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenSalGroupCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+								</span>
+								<td align="right">
+									<p class="bold"><span id="zennenSalHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalHeadCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalFirstHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalFirstHeadCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalRepeaterHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalRepeaterHeadCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalTotalPerHeadCntPer" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+							</tr>
+
+							<span id="isDouzikiFlag-1" te:omittag="true">
+								<tr class="table_alt">
+									<th>
+										<p>前期同時期</p>
+									</th>
+									<td class="rightBorder">
+										<p><span id="zennenDouzikiDsp" te:omittag="true"/></p>
+									</td>
+									<td align="right">
+										<p class="bold"><span id="zennenDouzikiSalTotalSum" te:omittag="true"/><span class="mTani">円</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenDouzikiSalTotalPer" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+									<span id="isPosKbn-12"  te:omittag="true">
+										<td align="right">
+											<p class="bold"><span id="zennenDouzikiSalGroupCountSum" te:omittag="true"/><span class="mTani">組</span></p>
+										</td>
+										<td align="right" class="rightBorder">
+											<p><span id="zennenDouzikiSalGroupCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+										</td>
+									</span>
+									<td align="right">
+										<p class="bold"><span id="zennenDouzikiSalHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenDouzikiSalHeadCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+									<td align="right">
+										<p class="bold"><span id="zennenDouzikiSalFirstHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenDouzikiSalFirstHeadCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+									<td align="right">
+										<p class="bold"><span id="zennenDouzikiSalRepeaterHeadCountSum" te:omittag="true"/><span class="mTani">人</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenDouzikiSalRepeaterHeadCountPer" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+									<td align="right">
+										<p class="bold"><span id="zennenDouzikiSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenDouzikiSalTotalPerHeadCntPer" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+								</tr>
+							</span>
+
+						</table>
+						<!-- 表 -->
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div id="isOutputRangeSelected" te:omittag="true">
+		<div class="tableBack pr15 pl15 pb10 pt5">
+			<table width="100%">
+				<tr>
+					<td class="vTop">
+						<div style="border:1px solid #898985;">
+						<!-- 表 -->
+						<table width="100%" class="maillist">
+							<thead>
+								<tr class="maillist_title">
+									<td>
+										<p></p>
+									</td>
+									<td>
+										<p>比較会計期間</p>
+									</td>
+									<td>
+										<p>売上高合計</p>
+									</td>
+									<td>
+										<p>算出期間／前年同期間</p>
+									</td>
+									<span id="isPosKbn-101"  te:omittag="true">
+										<td>
+											<p>組数合計</p>
+										</td>
+										<td>
+											<p>算出期間／前年同期間</p>
+										</td>
+									</span>
+									<td>
+										<p>客数合計</p>
+									</td>
+									<td>
+										<p>算出期間／前年同期間</p>
+									</td>
+									<td>
+										<p>新規</p>
+									</td>
+									<td>
+										<p>算出期間／前年同期間</p>
+									</td>
+									<td>
+										<p>リピート</p>
+									</td>
+									<td>
+										<p>算出期間／前年同期間</p>
+									</td>
+									<td>
+										<p>客単価</p>
+									</td>
+									<td>
+										<p>算出期間／前年同期間</p>
+									</td>
+								</tr>
+							</thead>
+
+							<tr id="kijyunrow-1" class="dummy">
+								<th>
+									<p>算出期間</p>
+								</th>
+								<td class="rightBorder">
+									<p><span id="outputStartMonth-1" te:omittag="true"/>～<span id="outputEndMonth-1" te:omittag="true"/></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalTotalSum-1" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<span id="isPosKbn-111"  te:omittag="true">
+									<td align="right">
+										<p class="bold"><span id="kijyunSalGroupCountSum-1" te:omittag="true"/><span class="mTani">組</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p>－</p>
+									</td>
+								</span>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalHeadCountSum-1" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalFirstHeadCountSum-1" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalRepeaterHeadCountSum-1" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="kijyunSalTotalPerHeadCntDisp-1" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p>－</p>
+								</td>
+							</tr>
+
+							<tr id="zennenrow-1" class="dummy">
+								<th>
+									<p>前年同期間</p>
+								</th>
+								<td class="rightBorder">
+									<p><span id="zennenDsp-2" te:omittag="true"/></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalTotalSum-1" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalTotalPer-1" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<span id="isPosKbn-121"  te:omittag="true">
+									<td align="right">
+										<p class="bold"><span id="zennenSalGroupCountSum-1" te:omittag="true"/><span class="mTani">組</span></p>
+									</td>
+									<td align="right" class="rightBorder">
+										<p><span id="zennenSalGroupCountPer-1" te:omittag="true"/><span class="mTani">%</span></p>
+									</td>
+								</span>
+								<td align="right">
+									<p class="bold"><span id="zennenSalHeadCountSum-1" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalHeadCountPer-1" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalFirstHeadCountSum-1" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalFirstHeadCountPer-1" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalRepeaterHeadCountSum-1" te:omittag="true"/><span class="mTani">人</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalRepeaterHeadCountPer-1" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+								<td align="right">
+									<p class="bold"><span id="zennenSalTotalPerHeadCntDisp-1" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+								</td>
+								<td align="right" class="rightBorder">
+									<p><span id="zennenSalTotalPerHeadCntPer-1" te:omittag="true"/><span class="mTani">%</span></p>
+								</td>
+							</tr>
+
+						</table>
+						<!-- 表 -->
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<span id="isNotOutputRangeSelected-1" te:omittag="true">
+			<div class="fleft">
+				<span class="h3TextRightBorder">会計月別一覧</span>
+				<span class="prev">
+					<span id="isPrevDate" te:omittag="true">
+						<a id="prevDate-1" title="前へ" onclick="linkSubmit('doPrevDate');">前へ</a>
+					</span>
+					<span id="isNotPrevDate" te:omittag="true">
+						<a id="prevDate-2" title="前へ">前へ</a>
+					</span>
+				</span>
+				<span id="selAccountingPeriodDsp-1" te:omittag="true"/>
+				<span class="next">
+					<span id="isNextDate" te:omittag="true">
+						<a id="nextDate-1" title="次へ" onclick="linkSubmit('doNextDate');">次へ</a>
+					</span>
+					<span id="isNotNextDate" te:omittag="true">
+						<a id="nextDate-2" title="次へ">次へ</a>
+					</span>
+				</span>
+				<input type="submit" id="doPrevDate" style="display:none;"/>
+				<input type="submit" id="doNextDate" style="display:none;"/>
+			</div>
+		</span>
+		<span id="isOutputRangeSelected-1" te:omittag="true">
+			<div class="fleft">
+				<span class="h3TextRightBorder">会計月別一覧</span>
+				<span id="selAccountingPeriodDsp-2" te:omittag="true"/>
+			</div>
+		</span>
+		<div class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/></div>
+		<span id="isgraphLink" te:omittag="true"><div class="fright f12 light mr2"><img src="../../../img/hmma/icon/graph.gif" /><a onclick="callHmma02108();">グラフで表示</a></div></span>
+	</h3>
+	<div class="tableBack clear">
+	<!-- メールリスト -->
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" width="60">
+					<p>月</p>
+				</td>
+				<span id="isPosKbn-20"  te:omittag="true">
+					<td>
+						<p>組数</p>
+					</td>
+				</span>
+				<td>
+					<p>客数</p>
+				</td>
+				<td>
+					<p>新規</p>
+				</td>
+				<td>
+					<p>リピート</p>
+				</td>
+				<td>
+					<p>客単価</p>
+				</td>
+				<td>
+					<p>内訳</p>
+				</td>
+				<td>
+					<p>売上高</p>
+				</td>
+			</tr>
+
+			<!-- 繰り返し -->
+			<tbody class="fNumber">
+				<span id="saleMonthItems" te:omittag="true">
+					<tr id="saleMonthrow" class="dummy">
+						<th class="nowrap">
+							<p><span id="upSalesDate" te:omittag="true"/></p>
+						</th>
+						<span id="isPosKbn-21"  te:omittag="true">
+							<td>
+								<p><span id="sumSalGroupCount" te:omittag="true"/><span class="mTani">組</span></p>
+							</td>
+						</span>
+						<td>
+							<p><span id="sumSalHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+						</td>
+						<td>
+							<p><span id="sumSalFirstHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+						</td>
+						<td>
+							<p><span id="sumSalRepeaterHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+						</td>
+						<td>
+							<p><span id="sumSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+						</td>
+						<td>
+							<p><span id="isdoHmma02147Disp" te:omittag="true"><a id="doHmma02147" onclick="dummy"><img src="../../../img/hmma/icon/blankWindow.png" />詳細を見る</a></span></p>
+						</td>
+						<td>
+							<p><span id="sumSalTotal" te:omittag="true"/><span class="mTani">円</span></p>
+						</td>
+					</tr>
+				</span>
+				<tr class="cellTotal cellRight">
+					<th class="nowrap">
+						<p>合計</p>
+					</th>
+					<span id="isPosKbn-22"  te:omittag="true">
+						<td>
+							<p><span id="totalSalGroupCount" te:omittag="true"/><span class="mTani">組</span></p>
+						</td>
+					</span>
+					<td>
+						<p><span id="totalSalHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<td>
+						<p><span id="totalSalFirstHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<td>
+						<p><span id="totalSalRepeaterHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<td>
+						<p><span id="totalSalTotalPerHeadCntDisp" te:omittag="true" te:escape="false"/><span class="mTani">円</span></p>
+					</td>
+					<td>
+						<p></p>
+					</td>
+					<td>
+						<p><span id="totalSalTotal" te:omittag="true"/><span class="mTani">円</span></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pr15 pt5 pb10" align="right">
+		<p><span class="maxText">■</span>売上高が一番高い</p>
+	</div>
+
+	<div class="tableBackBottom pt5 pb5 pl15">
+		<p>※本帳票では社販利用スタッフ数が新規客に含まれます。</p>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+</form>
+<script type="text/javascript">
+	<!--
+		window.onload = function() {
+			printEnqPDF();
+		}
+	-->
+</script>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

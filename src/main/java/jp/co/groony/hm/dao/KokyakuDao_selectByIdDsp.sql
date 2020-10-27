@@ -1,0 +1,35 @@
+SELECT
+    GET_ADDRESS(ko.kya_kinmu_saki_add_cd, ko.kya_kinmu_saki_add1, ko.kya_kinmu_saki_add2, ko.kya_kinmu_saki_add3) AS kyaKinmuSakiAddDsp,
+    ko.kya_kinmu_saki_tel1 AS kyaKinmuSakiTelDsp,
+    ko.kya_kinmu_saki_post1 AS kyaKinmuSakiPostDsp,
+    ko.kya_post_no1 AS kyaPostNo,
+	ko.kya_tel1 AS kyaTelDsp,
+	ko.kya_m_tel1 AS kyaMTelDsp,
+	ko.kya_fax1 AS kyaFaxDsp,
+	ko.kya_tan_tel1 AS kyaTanTelDsp,
+	ko.kya_tan_m_tel1 AS kyaTanMTelDsp,
+	ko.kya_ket_tel1 AS kyaKetTelDsp,
+	ko.kya_ket_m_tel1 AS kyaKetMTelDsp,
+	ko.kya_dai_tel1 AS kyadaiTelDsp,
+	ko.kya_dai_m_tel1 AS kyaDaiMTelDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_AREA_CD*/'0000000001', ko.kya_add_cd ) AS kyaAddDsp,
+	GET_ADDRESS(null, ko.kya_address1, ko.kya_address2, ko.kya_address3) AS kyaAddressDsp,
+	( SELECT hu.ha_user_name FROM hansoku_user hu WHERE hu.company_cd = ko.company_cd AND hu.ha_user_id = ko.kya_tantou_cd )AS haUserName,
+	( SELECT mg.mail_grp_mai FROM mail_group mg WHERE mg.mail_grp_cd = ko.kya_mail_grp_cd ) AS mailGrpMaiDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_sex ) AS kyaSexDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_BTYPE_CD*/'0000000007', ko.kya_b_type ) AS kyaBtypeDsp,
+--	GET_CHANYOU_ITEM_NAME(ko.company_cd,/* HmConst.HCD_JOB_CD*/'0000000003', ko.kya_syokugyo_cd ) AS kyaSyokugyoDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_JOB_CD*/'0000000003', ko.kya_syokugyo_cd ) AS kyaSyokugyoDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_GYOUSYU_CD*/'0000000002', ko.kya_gyosyu_cd ) AS kyaGyosyuDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_TARGET_KBN*/'0000000009', ko.mak_kbn ) AS makKbnDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_tan_sex ) AS kyaTanSexDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_ket_sex ) AS kyaKetSexDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_dai_sex ) AS kyaDaiSexDsp,
+	GET_GENERATION_NAME(/*companyCd*/1, ko.kya_nendai ) AS kyaNendaiDsp,
+	GET_ITEM_NAME(/* HmConst.HCD_KOKYAKU_KBN*/'0000000008', ko.kya_kbn ) AS kyaKbnDsp,
+	CASE WHEN ko.kya_name = 'null　null' THEN '' ELSE ko.kya_name END AS kyaNameDsp,
+	ko.*
+FROM
+	kokyaku ko
+WHERE
+ko.company_cd = /*companyCd*/ and ko.kokyaku_cd = /*kokyakuCd*/62;

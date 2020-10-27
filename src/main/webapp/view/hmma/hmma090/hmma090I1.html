@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >予約ページテキスト編集</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090I1.js?var=201702"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma09070Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+	    	<span id="isoshiraseBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doHmma090M6" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+
+				<span id="istrackingBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doBack');" shape="rect">&nbsp;</a>LiveMembers テキスト設定</h2>
+
+
+
+
+
+
+    <h3 class="mb0"><p><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" /><span id="ofNameDisp"/></p></h3>
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+        <div class="subNavigation borderNone">
+            <ul>
+                <li>
+                    <a class="stay" href="#">編集</a>
+                </li>
+                <li>
+                    <a onclick="linkSubmit('doHmma090I2');">本文レビュー</a>
+                    <input type="submit" id="doHmma090I2" value="本文レビュー" class="btn" style="display:none;" />
+                </li>
+            </ul>
+        </div><!-- subMenuCenter -->
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+
+		<table class="normalTable mb15" width="100%">
+
+			<span id="iscalenderPageDispFlg" te:omittag="true">
+			<tr>
+				<th class="nowrap">
+					<p>予約カレンダー画面テキスト編集</p>
+				</th>
+				<td>
+
+					<!-- 編集権限有り -->
+		      <span id="islMServiceFuncEdit-1" te:omittag="true">
+    					<textarea class="inputText" id="reservationCalenderPageText" title="予約カレンダー画面テキスト編集"/>
+    					<br/>
+    					<span id="reservationCalenderPageTextMessage" class="valimes"></span>
+    			</span>
+					<!-- 編集権限無し -->
+		      <span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+		      	<span id="reservationCalenderPageText-1" te:escape="false"/>
+		      </span>
+				</td>
+			</tr>
+			</span>
+            <tr>
+                <th class="nowrap">
+                    <p>予約内容確認画面テキスト編集</p>
+                </th>
+                <td>
+            				<!-- 編集権限有り -->
+            		    <span id="islMServiceFuncEdit-2" te:omittag="true">
+                        <textarea class="inputText sendBodyForm" id="reservationConfirmationPageText" title="予約内容確認画面テキスト編集"/>
+                        <br/>
+                        <span id="reservationConfirmationPageTextMessage" class="valimes"></span>
+					    			</span>
+        						<!-- 編集権限無し -->
+        		      	<span id="isNotlMServiceFuncEdit-2" te:omittag="true">
+        		      		<span id="reservationConfirmationPageText-1" te:escape="false"/>
+        		      	</span>
+                </td>
+            </tr>
+
+            <tr>
+                <th class="nowrap">
+                    <p>予約完了画面テキスト編集</p>
+                </th>
+                <td>
+            				<!-- 編集権限有り -->
+            		    <span id="islMServiceFuncEdit-3" te:omittag="true">
+                        <textarea class="inputText sendBodyForm" id="reservationCompletePageText" title="予約完了画面テキスト編集"/>
+                        <br/>
+                        <span id="reservationCompletePageTextMessage" class="valimes"></span>
+					    			</span>
+        						<!-- 編集権限無し -->
+        		      	<span id="isNotlMServiceFuncEdit-3" te:omittag="true">
+        		      		<span id="reservationCompletePageText-1" te:escape="false"/>
+        		      	</span>
+                </td>
+            </tr>
+			<tr>
+				<th class="nowrap">
+					<p>予約完了メール(PC)テキスト編集</p>
+				</th>
+				<td>
+                    <textarea class="inputText" id="reservationCompleteMailTextForCustomer" title="予約完了メール(PC)テキスト編集" style="width:850px;height:400px;"/>
+                    <br/>
+                    <span id="reservationCompleteMailTextForCustomerMessage" class="valimes"></span>
+				</td>
+			</tr>
+            <tr>
+                <th class="nowrap">
+                    <p>予約完了メール(携帯)テキスト編集</p>
+                </th>
+                <td>
+                    <textarea class="inputText" id="reservationCompleteMailTextForStaff" title="予約完了メール(携帯)テキスト編集" style="width:850px;height:400px;"/>
+                    <br/>
+                    <span id="reservationCompleteMailTextForStaffMessage" class="valimes"></span>
+                </td>
+            </tr>
+
+		</table>
+
+		<a id="doUpdateLink" class="btn btn_4c centerAuto mb15" onclick="linkSubmit('doUpdate');">設定</a>
+		<input type="submit" id="doUpdate" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doBack');">戻る</a>
+	 <input type="submit" id="doBack" style="display:none;"/>
+	</div>
+
+<input type="hidden" id="calenderPageDispFlg"/>
+
+<input type="hidden" id="officeItemsSave" />
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+</form>
+</body>
+</html>

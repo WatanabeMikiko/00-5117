@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | サインアップ</title>
+</head>
+<body>
+
+<form id="hmml00101Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+<input type="hidden" id="tempRegistNum"/>
+<input type="hidden" id="outsideRezeptLinkFlg"/>
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+		<h2 class="step">サインアップ</h2>
+
+		<div id="baseContentsContainer">
+			<ul id="stepContainer">
+				<li>1</li>
+				<li>2</li>
+				<li>3</li>
+				<li class="on">4</li>
+				<li class="mr0">5</li>
+			</ul>
+			<h3>
+				入力されている項目にお間違いがなければ、パスワードを設定し次へを押してください。<br />
+   			<span class="txt-en">[If there is no mistake in the item you have entered,&nbsp;please set up a password and click next.]</span><br/>
+				(※)は必須項目です。<br/>
+    		<span class="txt-en">[(※) is a required field.]</span>
+
+
+			</h3>
+
+			<div id="contentsContainer">
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>お名前</p><span class="txt-en">[Name]</span></th>
+							<td>
+								<input id="kyaNameSei" placeholder="姓(山田)" class="inputText inputTextM wcolumn1" style="margin-right:5px;" type="text" title="お名前 姓" />
+								<input id="kyaNameMei" placeholder="名(太郎)" class="inputText inputTextM wcolumn1" type="text" title="お名前 名" />
+								<br/><span class="needM">(※)</span>
+								<span id="isKyaNameMeiRequired-1">
+									<span style="display: inline-block; width: 135px;"/><span class="needM">(※)</span>
+								</span>
+								<div id="kyaNameSeiError" class="errorS" style="dummy"><span id="kyaNameSeiMessage"/></div>
+								<div id="kyaNameMeiError" class="errorS" style="dummy"><span id="kyaNameMeiMessage"/></div>
+							</td>
+						</tr>
+						<span id="isKyaNameMeiRequired-2">
+							<tr>
+								<th><p>お名前フリガナ</p><span class="txt-en">[Name furigana]</span> </th>
+									<td>
+										<input id="kyaFurigana" maxlength="30" placeholder="姓名（ヤマダタロウ）" class="inputText inputTextM wcolumn2" type="text"  title="お名前フリガナ(フルネーム)"  te:redisplay="true" />
+										<br/><span class="needM">(※全角カタカナ)</span><br/><span class="txt-en">[※ full size katakana]</span>
+										<div id="kyaFuriganaError" class="errorS" style="dummy"><span id="kyaFuriganaMessage"/></div>
+									</td>
+							</tr>
+						</span>
+						<span id="isNotKyaNameMeiRequired">
+							<tr>
+								<th><p>お名前フリガナ</p><span class="txt-en">[Name furigana]</span> </th>
+									<td>
+										<input id="kyaFurigana" maxlength="30" placeholder="姓（ヤマダ）" class="inputText inputTextM wcolumn2" type="text"  title="お名前フリガナ"  te:redisplay="true" />
+										<br/><span class="needM">(※全角カタカナ)</span><br/><span class="txt-en">[※ full size katakana]</span>
+										<div id="kyaFuriganaError" class="errorS" style="dummy"><span id="kyaFuriganaMessage"/></div>
+									</td>
+							</tr>
+						</span>
+						<tr>
+							<th><p>パスワード</p><span class="txt-en">[Password]</span></th>
+							<td>
+								<input id="kyaPass" maxlength="30" placeholder="パスワード" class="inputText inputTextM wcolumn2" type="password" title="パスワード"  te:redisplay="true" />
+								<br/><span class="needM">(※半角英数6文字以上推奨)</span><br/><span class="txt-en">[※ 6 or more half size alphanumeric characters.]</span>
+								<div id="kyaPassError" class="errorS" style="dummy"><span id="kyaPassMessage"/></div>
+ 							</td>
+						</tr>
+						<tr>
+							<th><p>パスワード確認用</p><span class="txt-en">[Password confirmation]</span></th>
+							<td>
+								<input id="kyaPass2" maxlength="30" placeholder="パスワード確認用" class="inputText inputTextM wcolumn2" type="password"  title="パスワード確認用" />
+								<br/><span class="needM">(※半角英数6文字以上推奨)</span><br/><span class="txt-en">[※ 6 or more half size alphanumeric characters.]</span>
+								<div id="kyaPass2Error" class="errorS" style="dummy"><span id="kyaPass2Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p><span class="txt-en">[Sex]</span></th>
+							<td>
+								<select id="kyaSex" title="性別" />
+								<span id="isKyaSexRequired" te:omittag="true">
+									<span class="needM">(※)</span>
+								</span>
+								<div id="kyaSexError" class="errorS" style="dummy"><span id="kyaSexMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>年代</p><span class="txt-en">[Age]</span></th>
+							<td>
+								<select id="kyaNendai" title="年代" />
+<!-- 								<p class="contentsBottomMessage"> -->
+<!-- 								「指名なし」のお客様で「年代」をご入力していただくと、お客様に合ったスタイリストのご提案が可能となります。 -->
+<!-- 								</p> -->
+								<div id="kyaNendaiError" class="errorS" style="dummy"><span id="kyaNendaiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th class="bordernon"><p>電話番号</p><span class="txt-en">[Telephone number]</span></th>
+							<td class="bordernon">
+								<input id="kyaTel1" placeholder="000-0000-0000" class="inputText inputTextM wcolumn2" type="text"  title="電話番号" />
+								<div id="kyaTel1Error" class="errorS" style="dummy"><span id="kyaTel1Message"/></div>
+								<br/><span class="needM">(<span id="isKyaTel1Required" te:omittag="true">※</span>半角英数)</span><br/><span class="txt-en">[half size alphanumeric]</span>
+							</td>
+						</tr>
+						<tr>
+							<th class="bordernon"><p>携帯番号</p><span class="txt-en">[Mobile phone number]</span></th>
+							<td class="bordernon">
+								<input id="kyaMTel1" placeholder="000-0000-0000" class="inputText inputTextM wcolumn2" type="text"  title="携帯番号" />
+								<div id="kyaMTel1Error" class="errorS" style="dummy"><span id="kyaMTel1Message"/></div>
+								<br/><span class="needM">(<span id="isKyaMTel1Required" te:omittag="true">※</span>半角英数)</span><br/><span class="txt-en">[half size alphanumeric]</span>
+							</td>
+						</tr>
+<!-- 						<span id="isKyaTelRequired" te:omittag="true"> -->
+<!-- 							<tr> -->
+<!-- 								<th>&nbsp;</th> -->
+<!-- 								<td> -->
+<!-- 	                <div class="contentsBottomMessage mb28"> -->
+<!-- 	                <p> -->
+<!-- 	                <ul> -->
+<!-- 	                <li><p> -->
+<!-- 	                ※電話番号か携帯番号のどちらかを必ず入力してください。<br/> -->
+<!-- 	                <span class="txt-en">[Please be sure to enter either of the Telephone number or Mobile phone number.]</span><br/> -->
+<!-- 	                </p></li> -->
+<!-- 	                </ul> -->
+<!-- 	                </p> -->
+<!-- 	                </div> -->
+<!-- 								</td> -->
+<!-- 							</tr> -->
+<!-- 						</span> -->
+
+						<tr>
+							<th><p>生年月日</p><span class="txt-en">[Birthday]</span> </th>
+							<td>
+								<select id="kyaBirthdayYear"/>
+								<select id="kyaBirthdayMonth"/>
+								<select id="kyaBirthdayDay"/>
+								<input type="hidden" id="kyaBirthday" title="生年月日" />
+								<span id="isKyaBirthdayRequired" te:omittag="true">
+									<span class="needM">(※)</span>
+								</span>
+								<div id="kyaBirthdayError" class="errorS" style="dummy"><span id="kyaBirthdayMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>郵便番号</p><span class="txt-en">[Postal code]</span> </th>
+							<td>
+								<input id="kyaPostNo1" maxlength="30" class="inputText inputTextM wcolumn1" type="text"  title="郵便番号"  te:redisplay="true" />
+								<input type="submit" id="doSetAddressByZipCode"  style="display:none;"/>
+								<a onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+
+								<br/><span id="isKyaPostNo1Required" te:omittag="true"><span class="needM">(※)</span></span>
+								<div id="kyaPostNo1Error" class="errorS" style="dummy"><span id="kyaPostNo1Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>都道府県</p><span class="txt-en">[Prefectures]</span> </th>
+							<td>
+								<select id="kyaAddCd" title="都道府県"/>
+								<span id="isKyaAddCdRequired" te:omittag="true">
+									<span class="needM">(※)</span>
+								</span>
+								<div id="kyaAddCdError" class="errorS" style="dummy"><span id="kyaAddCdMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>市・区</p><span class="txt-en">[Address1]</span> </th>
+							<td>
+								<input id="kyaAddress1" class="inputText inputTextM wcolumn2" type="text" title="市・区" />
+								<br/><span id="isKyaAddress1Required" te:omittag="true"><span class="needM">(※)</span></span>
+								<div id="kyaAddress1Error" class="errorS" style="dummy"><span id="kyaAddress1Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>番地</p><span class="txt-en">[Address2]</span> </th>
+							<td>
+								<input id="kyaAddress2" class="inputText inputTextM wcolumn2" type="text" title="番地" />
+								<br/><span id="isKyaAddress2Required" te:omittag="true"><span class="needM">(※)</span></span>
+								<div id="kyaAddress2Error" class="errorS" style="dummy"><span id="kyaAddress2Message"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>アパート・マンション</p><span class="txt-en">[Address3]</span> </th>
+							<td>
+								<input id="kyaAddress3" class="inputText inputTextM wcolumn2" type="text" title="アパート・マンション" />
+								<br/><span id="isKyaAddress3Required" te:omittag="true"><span class="needM">(※)</span></span>
+								<div id="kyaAddress3Error" class="errorS" style="dummy"><span id="kyaAddress3Message"/></div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+<!-- 				<div class="contentsBottomMessage mb28"> -->
+<!-- 					<p> -->
+<!-- 						<ul> -->
+<!-- 							<li><p>※「指名なし」のお客様で「年代」をご入力していただくと、お客様に合ったスタイリストのご提案が可能となります。</p></li> -->
+<!-- 						</ul> -->
+<!-- 					</p> -->
+<!-- 				</div> -->
+				<div class="btnContainerS2 clearfix">
+					<input type="submit" id="doHmml00102"  style="display:none;"/><a class="btnWL btnNextW " onclick="linkSubmit('doHmml00102');">登録</a>
+					<input type="submit" id="doHmml00100"  style="display:none;"/><a class="btnWSL btnBack" onclick="linkSubmit('doHmml00100');">戻る</a>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+
+</form>
+
+</body>
+</html>
+

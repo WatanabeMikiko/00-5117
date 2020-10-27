@@ -1,0 +1,1015 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<meta http-equiv="imagetoolbar" content="no" />
+<title id="title"/>
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/kumu.js"></script>
+
+<!-- 2重サブミット防止制御 -->
+<script language="javascript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+
+</script>
+
+
+<!-- lightbox2-2.11.3 -->
+<link rel="stylesheet" href="../../../js/hmme/lightbox2-2.11.3/css/lightbox.min.css" type="text/css" />
+
+
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+
+
+</head>
+<body>
+<form id="hmme00104Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+	<div class="pankuzu">
+		<a id="gohmme00101-2" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a> &raquo;
+		<a id="gdsGoodsGroup" href="dummy"><span id="goodsGroupName" te:omittag="true"/></a> &raquo;
+		<span id="gdsGoodsName-1" te:omittag="true"/>
+ 		<span id="isNotNullGdsPublicGoodsCd-1" te:omittag="true">[<span id="gdsPublicGoodsCd-1" te:omittag="true"/>]</span>
+	</div>
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<div class="GoodsDetail">
+		<div class="GoodsDetailLeft">
+    	<img id="firstGoodsImage" src="dummy" class="large photo" />
+			<ul class="thumbs">
+				<span id="goodsImageItems" te:omittag="true">
+					<li><a id="goodsImageLink" href="dummy" data-lightbox="lightbox2-2.11.3"><img id="goodsImage" src="dummy" /></a></li>
+				</span>
+			</ul>
+		</div>
+		<div class="GoodsDetailRight">
+			<h2><span id="gdsGoodsName" te:omittag="true"/></h2>
+			<div class="GoodsDetailComment">
+				<span id="gdsGoodsText" te:omittag="true" te:escape="false"/>
+			</div>
+			<div class="dotline"></div>
+			<table class="GoodsDetailTbl">
+				<span id="isNotNullGdsPublicGoodsCd-2" te:omittag="true">
+				<tr>
+					<th>商品コード:</th>
+					<td><span id="gdsPublicGoodsCd-2" te:omittag="true"/></td>
+				</tr>
+				</span>
+				<tr>
+					<th>定価:</th>
+					<td>￥<span id="gddGoodsPrice" te:omittag="true"/> (税込)</td>
+				</tr>
+				<tr>
+					<th>販売価格:</th>
+					<td><p class="kakaku"><em>￥<span id="kgaGoodsPrice" te:omittag="true" te:escape="false"/></em> (税込)</p></td>
+				</tr>
+				<span id="iskgaPostageFreeFlg">
+				<tr>
+					<th>送料:</th>
+					<td><p class="kakaku">無料</p></td>
+				</tr>
+				</span>
+
+    		<!-- 在庫設定有り-->
+    		<span id="isNotNullStock" te:omittag="true">
+       			<span id="isNotOutOfStock" te:omittag="true">
+       					<!-- 在庫数が残り在庫表示数以下なら在庫数を表示 -->
+           			<span id="isUnderLimitStockDisplay" te:omittag="true">
+        				<tr>
+        					<th>在庫数:</th>
+        					<td>
+                   	残り<strong><span id="goodsStock" te:omittag="true"/></strong>点です。
+        					</td>
+        				</tr>
+        				</span>
+        		</span>
+       	</span>
+
+    		<!-- 在庫設定有り 在庫有り-->
+    		<span id="isNotNullStock-2" te:omittag="true">
+    			<span id="isNotOutOfStock-2" te:omittag="true">
+    				<tr>
+    					<th>数量:</th>
+    					<td><select id="amount" size="1" /></td>
+    				</tr>
+    			</span>
+    		</span>
+            <!-- チェックボックスorラジオ表示部分 START -->
+            <span id="isSelectBox1DispOn">
+              <tr>
+                  <th><div id="selectBox1Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox1DispOn">
+                        <select id="selectBox1Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox1DispOn" class="optionselect">
+                        <span id="selectBox1" te:layout="none">
+                            <input type="radio" name="selectBox1" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox2DispOn">
+              <tr>
+                  <th><div id="selectBox2Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox2DispOn">
+                        <select id="selectBox2Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox2DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox2ItemsSave" />
+                        <span id="selectBox2" te:layout="none">
+                            <input type="radio" name="selectBox2" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox3DispOn">
+              <tr>
+                  <th><div id="selectBox3Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox3DispOn">
+                        <select id="selectBox3Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox3DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox3ItemsSave" />
+                        <span id="selectBox3" te:layout="none">
+                        <input type="radio" name="selectBox3" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox4DispOn">
+              <tr>
+                  <th><div id="selectBox4Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox4DispOn">
+                        <select id="selectBox4Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox4DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox4ItemsSave" />
+                        <span id="selectBox4" te:layout="none">
+                            <input type="radio" name="selectBox4" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox5DispOn">
+              <tr>
+                  <th><div id="selectBox5Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox5DispOn">
+                        <select id="selectBox5Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox5DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox5ItemsSave" />
+                        <span id="selectBox5" te:layout="none">
+                            <input type="radio" name="selectBox5" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <!-- チェックボックスorラジオ表示部分 END -->
+    		<!-- 在庫設定無し -->
+    		<span id="isNullStock-2" te:omittag="true">
+					<tr>
+						<th>数量:</th>
+						<td><select id="amount" size="1" /></td>
+					</tr>
+    		</span>
+    		<!-- チェックボックスorラジオ表示部分 START -->
+    		<span id="isSelectBox1DispOn">
+    		  <tr>
+    		      <th><div id="selectBox1Title" te:omittag="true"/></th>
+    		      <td>
+                    <span id="isSelectListBox1DispOn">
+                        <select id="selectBox1Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox1DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox1ItemsSave" />
+                        <span id="selectBox1" te:layout="none">
+                            <input type="radio" name="selectBox1" />Option1
+                        </span>
+                    </span>
+    		      </td>
+    		  </tr>
+    		</span>
+    		<span id="isSelectBox2DispOn">
+    		  <tr>
+    		      <th><div id="selectBox2Title" te:omittag="true"/></th>
+    		      <td>
+		            <span id="isSelectListBox2DispOn">
+		                <select id="selectBox2Items">
+		                    <option value="0">dummy</option>
+		                </select>
+		            </span>
+		            <span id="isNotSelectListBox2DispOn" class="optionselect">
+		                <input type="hidden" id="selectBox2ItemsSave" />
+		                <span id="selectBox2" te:layout="none">
+		                    <input type="radio" name="selectBox2" />Option1
+		                </span>
+		            </span>
+    		      </td>
+    		  </tr>
+    		</span>
+    		<span id="isSelectBox3DispOn">
+    		  <tr>
+    		      <th><div id="selectBox3Title" te:omittag="true"/></th>
+    		      <td>
+	                <span id="isSelectListBox3DispOn">
+	                    <select id="selectBox3Items">
+	                        <option value="0">dummy</option>
+	                    </select>
+	                </span>
+	                <span id="isNotSelectListBox3DispOn" class="optionselect">
+	                    <input type="hidden" id="selectBox3ItemsSave" />
+	                    <span id="selectBox3" te:layout="none">
+	                    <input type="radio" name="selectBox3" />Option1
+	                    </span>
+	                </span>
+    		      </td>
+    		  </tr>
+    		</span>
+    		<span id="isSelectBox4DispOn">
+    		  <tr>
+    		      <th><div id="selectBox4Title" te:omittag="true"/></th>
+    		      <td>
+		            <span id="isSelectListBox4DispOn">
+		                <select id="selectBox4Items">
+		                    <option value="0">dummy</option>
+		                </select>
+		            </span>
+		            <span id="isNotSelectListBox4DispOn" class="optionselect">
+		                <input type="hidden" id="selectBox4ItemsSave" />
+		                <span id="selectBox4" te:layout="none">
+		                    <input type="radio" name="selectBox4" />Option1
+		                </span>
+		            </span>
+    		      </td>
+    		  </tr>
+    		</span>
+    		<span id="isSelectBox5DispOn">
+    		  <tr>
+    		      <th><div id="selectBox5Title" te:omittag="true"/></th>
+    		      <td>
+		            <span id="isSelectListBox5DispOn">
+		                <select id="selectBox5Items">
+		                    <option value="0">dummy</option>
+		                </select>
+		            </span>
+		            <span id="isNotSelectListBox5DispOn" class="optionselect">
+		                <input type="hidden" id="selectBox5ItemsSave" />
+		                <span id="selectBox5" te:layout="none">
+		                    <input type="radio" name="selectBox5" />Option1
+		                </span>
+		            </span>
+    		      </td>
+    		  </tr>
+    		</span>
+            <!-- チェックボックスorラジオ表示部分 END -->
+			</table>
+
+   		<!-- 在庫設定有り 在庫無し-->
+    	<span id="isNotNullStock-3" te:omittag="true">
+    		<span id="isOutOfStock-3" te:omittag="true">
+    			<p class="urikire">現在、在庫がありません。<br/>次の入荷までお待ちください。</p>
+    			<br/>
+    		</span>
+    	</span>
+
+
+			<!-- 在庫設定有り -->
+			<span id="isNotNullStock-1" te:omittag="true">
+				<!-- 在庫無し -->
+				<span id="isOutOfStock-1">
+					<div class="gotocartNo">在庫切れ</div>
+				</span>
+				<!-- 在庫有り -->
+				<span id="isNotOutOfStock-1" te:omittag="true">
+					<a href="javascript:void(0);" onclick="linkSubmit('doHmme00105');" class="gotocart">買い物かごへ入れる</a>
+				</span>
+			</span>
+			<!-- 在庫設定無し -->
+			<span id="isNullStock-1" te:omittag="true">
+				<a href="javascript:void(0);" onclick="linkSubmit('doHmme00105');" class="gotocart">買い物かごへ入れる</a>
+			</span>
+
+			<input type="submit" id="doHmme00105" style="display:none;"/>
+			<div class="GoodsDetailLinks">
+				<span id="isExistCoMailAddress">
+					<a id="aboutGoodsMailTo" href="dummy">・この商品について問い合わせる</a><br />
+				</span>
+			</div>
+			<div id="gdsFooterFreeSpace" class="freespace" te:escape="false">商品フッタフリーペース</div>
+		</div>
+	</div>
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+<div id="path">
+	<ul>
+		<li><a id="gohmme00101-2" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a></li>
+		<li><a id="gdsGoodsGroup" href="dummy"><span id="goodsGroupName" te:omittag="true"/></a></li>
+		<li><span id="gdsGoodsName-1" te:omittag="true"/>
+		<span id="isNotNullGdsPublicGoodsCd-1" te:omittag="true">[<span id="gdsPublicGoodsCd-1" te:omittag="true"/>]</span>
+		</li>
+	</ul>
+</div><!--/path-->
+
+
+<div id="allMessagesDisp" class="error">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+	<div class="itemdetail">
+		<h1><span id="gdsGoodsName" te:omittag="true"/></h1>
+		<span id="isNotNullGdsPublicGoodsCd-2" te:omittag="true"><p>商品コード : <span id="gdsPublicGoodsCd-2" te:omittag="true"/></p></span>
+<!-- 旧レイアウト
+		<table class="layout">
+		<tr>
+		<td>
+			<div class="photo"><img id="firstGoodsImage" src="dummy"/></div>
+			<div class="thumb">
+				<ul>
+					<span id="goodsImageItems" te:omittag="true">
+						<li><a id="goodsImageLink" href="dummy" rel="lightbox"><img id="goodsImage" src="dummy" /></a></li>
+					</span>
+				</ul>
+				<span id="isMultiImage"><p>※画像をクリックすると拡大します。</p></span>
+			</div>
+		</td>
+		<td>
+			<span id="gdsGoodsText" te:omittag="true" te:escape="false"/>
+		</td>
+		</tr>
+		</table>
+-->
+		<div class="layout">
+			<div class="area_photo">
+				<div class="photo"><img id="firstGoodsImage" src="dummy"/></div>
+				<div class="thumb">
+				 	<ul>
+						<span id="goodsImageItems" te:omittag="true">
+							<li><a id="goodsImageLink" href="dummy" data-lightbox="lightbox2-2.11.3"><img id="goodsImage" src="dummy" /></a></li>
+						</span>
+					</ul>
+					<span id="isMultiImage"><p>※画像をクリックすると拡大します。</p></span>
+				</div>
+			</div>
+			<div class="area_text">
+				<span id="gdsGoodsText" te:omittag="true" te:escape="false"/>
+			</div>
+		</div>
+	</div><!--/itemdetail-->
+
+	<div class="cartform">
+
+		<span id="iskgaPostageFreeFlg"><div class="freeship">送料無料</div></span>
+
+		<table>
+		<!-- 在庫設定有り -->
+		<span id="isNotNullStock" te:omittag="true">
+			<!-- 在庫有り -->
+    		<span id="isNotOutOfStock" te:omittag="true">
+        		<tr>
+     					<!-- 在庫数が残り在庫表示数以下なら在庫数を表示 -->
+           		<th>数量 : </th>
+            	<td>
+            		<select id="amount" size="1" />
+		          	<span id="isUnderLimitStockDisplay" te:omittag="true">
+            			&nbsp;残りあと <b><span id="goodsStock" te:omittag="true"/></b>点 です。
+            		</span>
+            	</td>
+        		</tr>
+	            <!-- チェックボックスorラジオ表示部分 START -->
+	            <span id="isSelectBox1DispOn">
+	              <tr>
+	                  <th><div id="selectBox1Title" te:omittag="true"/></th>
+	                  <td>
+	                    <span id="isSelectListBox1DispOn">
+	                        <select id="selectBox1Items">
+	                            <option value="0">dummy</option>
+	                        </select>
+	                    </span>
+	                    <span id="isNotSelectListBox1DispOn" class="optionselect">
+	                        <input type="hidden" id="selectBox1ItemsSave" />
+	                        <span id="selectBox1" te:layout="none">
+	                            <input type="radio" name="selectBox1" />Option1
+	                        </span>
+	                    </span>
+	                  </td>
+	              </tr>
+	            </span>
+	            <span id="isSelectBox2DispOn">
+	              <tr>
+	                  <th><div id="selectBox2Title" te:omittag="true"/></th>
+	                  <td>
+	                    <span id="isSelectListBox2DispOn">
+	                        <select id="selectBox2Items">
+	                            <option value="0">dummy</option>
+	                        </select>
+	                    </span>
+	                    <span id="isNotSelectListBox2DispOn" class="optionselect">
+	                        <input type="hidden" id="selectBox2ItemsSave" />
+	                        <span id="selectBox2" te:layout="none">
+	                            <input type="radio" name="selectBox2" />Option1
+	                        </span>
+	                    </span>
+	                  </td>
+	              </tr>
+	            </span>
+	            <span id="isSelectBox3DispOn">
+	              <tr>
+	                  <th><div id="selectBox3Title" te:omittag="true"/></th>
+	                  <td>
+	                    <span id="isSelectListBox3DispOn">
+	                        <select id="selectBox3Items">
+	                            <option value="0">dummy</option>
+	                        </select>
+	                    </span>
+	                    <span id="isNotSelectListBox3DispOn" class="optionselect">
+	                        <input type="hidden" id="selectBox3ItemsSave" />
+	                        <span id="selectBox3" te:layout="none">
+	                        <input type="radio" name="selectBox3" />Option1
+	                        </span>
+	                    </span>
+	                  </td>
+	              </tr>
+	            </span>
+	            <span id="isSelectBox4DispOn">
+	              <tr>
+	                  <th><div id="selectBox4Title" te:omittag="true"/></th>
+	                  <td>
+	                    <span id="isSelectListBox4DispOn">
+	                        <select id="selectBox4Items">
+	                            <option value="0">dummy</option>
+	                        </select>
+	                    </span>
+	                    <span id="isNotSelectListBox4DispOn" class="optionselect">
+	                        <input type="hidden" id="selectBox4ItemsSave" />
+	                        <span id="selectBox4" te:layout="none">
+	                            <input type="radio" name="selectBox4" />Option1
+	                        </span>
+	                    </span>
+	                  </td>
+	              </tr>
+	            </span>
+	            <span id="isSelectBox5DispOn">
+	              <tr>
+	                  <th><div id="selectBox5Title" te:omittag="true"/></th>
+	                  <td>
+	                    <span id="isSelectListBox5DispOn">
+	                        <select id="selectBox5Items">
+	                            <option value="0">dummy</option>
+	                        </select>
+	                    </span>
+	                    <span id="isNotSelectListBox5DispOn" class="optionselect">
+	                        <input type="hidden" id="selectBox5ItemsSave" />
+	                        <span id="selectBox5" te:layout="none">
+	                            <input type="radio" name="selectBox5" />Option1
+	                        </span>
+	                    </span>
+	                  </td>
+	              </tr>
+	            </span>
+	            <!-- チェックボックスorラジオ表示部分 END -->
+			</span>
+
+			<!-- 在庫無し -->
+    		<span id="isOutOfStock" te:omittag="true">
+        		<tr>
+        			<th></th>
+        			<td><span class="urikire">現在、在庫がありません。<br/>次の入荷までお待ちください。</span></td>
+        		</tr>
+			</span>
+		</span>
+
+		<!-- 在庫設定無し -->
+		<span id="isNullStock-2" te:omittag="true">
+			<tr>
+				<th>数量:</th>
+				<td><select id="amount" size="1" /></td>
+			</tr>
+            <!-- チェックボックスorラジオ表示部分 START -->
+            <span id="isSelectBox1DispOn">
+              <tr>
+                  <th><div id="selectBox1Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox1DispOn">
+                        <select id="selectBox1Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox1DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox1ItemsSave" />
+                        <span id="selectBox1" te:layout="none">
+                            <input type="radio" name="selectBox1" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox2DispOn">
+              <tr>
+                  <th><div id="selectBox2Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox2DispOn">
+                        <select id="selectBox2Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox2DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox2ItemsSave" />
+                        <span id="selectBox2" te:layout="none">
+                            <input type="radio" name="selectBox2" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox3DispOn">
+              <tr>
+                  <th><div id="selectBox3Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox3DispOn">
+                        <select id="selectBox3Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox3DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox3ItemsSave" />
+                        <span id="selectBox3" te:layout="none">
+                        <input type="radio" name="selectBox3" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox4DispOn">
+              <tr>
+                  <th><div id="selectBox4Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox4DispOn">
+                        <select id="selectBox4Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox4DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox4ItemsSave" />
+                        <span id="selectBox4" te:layout="none">
+                            <input type="radio" name="selectBox4" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox5DispOn">
+              <tr>
+                  <th><div id="selectBox5Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox5DispOn">
+                        <select id="selectBox5Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox5DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox5ItemsSave" />
+                        <span id="selectBox5" te:layout="none">
+                            <input type="radio" name="selectBox5" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <!-- チェックボックスorラジオ表示部分 END -->
+		</span>
+		</table>
+		<div class="cartright">
+			<div class="price">
+				<p class="list">定価: <em>￥<span id="gddGoodsPrice" te:omittag="true"/></em><small>(税込)</small></p>
+				<p class="sell">販売価格: <em>￥<span id="kgaGoodsPrice" te:omittag="true" te:escape="false"/></em><small>(税込)</small></p>
+			</div>
+			<div class="formbutton">
+				<!-- 在庫設定有り -->
+				<span id="isNotNullStock-1" te:omittag="true">
+					<!-- 在庫無し -->
+					<span id="isOutOfStock-1">
+						<div class="gotocartNo">在庫切れ</div>
+					</span>
+					<!-- 在庫有り -->
+					<span id="isNotOutOfStock-1" te:omittag="true">
+						<input type="button" value="カートに入れる" class="cartbutton" onclick="linkSubmit('doHmme00105');"/>
+					</span>
+				</span>
+				<!-- 在庫設定無し -->
+				<span id="isNullStock-1" te:omittag="true">
+					<input type="button" value="カートに入れる" class="cartbutton" onclick="linkSubmit('doHmme00105');"/>
+				</span>
+			</div>
+		</div>
+
+		<input type="submit" id="doHmme00105" style="display:none;"/>
+
+		<div class="clear"></div>
+	</div><!--/cartform-->
+
+	<span id="isExistCoMailAddress">
+		<div><a id="aboutGoodsMailTo" href="dummy">＞この商品について問い合わせをする</a></div>
+	</span>
+
+	<div id="gdsFooterFreeSpace" class="freespace" style="margin:10px 0 0 0;" te:escape="false">商品フッタフリーペース</div>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+
+<div id="path">
+	<ul>
+		<li><a id="gohmme00101-2" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a></li>
+		<li><a id="gdsGoodsGroup" href="dummy"><span id="goodsGroupName" te:omittag="true"/></a></li>
+		<li><span id="gdsGoodsName-1" te:omittag="true"/>
+		<span id="isNotNullGdsPublicGoodsCd-1" te:omittag="true">[<span id="gdsPublicGoodsCd-1" te:omittag="true"/>]</span>
+		</li>
+	</ul>
+</div><!--/path-->
+
+
+<div id="allMessagesDisp" class="error">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+
+		<div class="itemdetail">
+			<h1><span id="gdsGoodsName" te:omittag="true"/></h1>
+			<span id="isNotNullGdsPublicGoodsCd-2" te:omittag="true"><p>商品コード : <span id="gdsPublicGoodsCd-2" te:omittag="true"/></p></span>
+			<table class="layout">
+			<tr>
+			<td>
+				<div class="photo"><img id="firstGoodsImage" src="dummy"/></div>
+				<div><a id="aboutGoodsMailTo" href="dummy">＞この商品について問い合わせをする</a></div>
+			</td>
+			<td>
+    		<div class="thumb">
+    			<ul>
+    				<span id="goodsImageItems" te:omittag="true">
+    					<li><a id="goodsImageLink" href="dummy" data-lightbox="lightbox2-2.11.3"><img id="goodsImage" src="dummy" /></a></li>
+    				</span>
+    			</ul>
+    			<span id="isMultiImage"><p>※画像をクリックすると拡大します。</p></span>
+    		</div>
+
+				<span id="gdsGoodsText" te:omittag="true" te:escape="false"/>
+
+				<div class="cartform">
+					<table>
+					<tr>
+						<th>定価: </th>
+						<td><p class="list"><em>￥<span id="gddGoodsPrice" te:omittag="true"/></em><small>(税込)</small></p></td>
+					</tr>
+					<tr>
+						<th>販売価格: </th>
+						<td>
+							<p class="sell"><em>￥<span id="kgaGoodsPrice" te:omittag="true" te:escape="false"/></em><small>(税込)</small></p>
+							<span id="iskgaPostageFreeFlg"><div class="freeship">送料無料</div></span>
+						</td>
+					</tr>
+       		<!-- 在庫設定有り -->
+       		<span id="isNotNullStock" te:omittag="true">
+       				<!-- 在庫有り -->
+           		<span id="isNotOutOfStock" te:omittag="true">
+               		<tr>
+         						<!-- 在庫数が残り在庫表示数以下なら在庫数を表示 -->
+             				<th>数量 : </th>
+               			<td>
+             					<select id="amount" size="1" />
+		              		<span id="isUnderLimitStockDisplay" te:omittag="true">
+               					&nbsp;残りあと <b><span id="goodsStock" te:omittag="true"/></b>点 です。
+               				</span>
+               			</td>
+               		</tr>
+       			</span>
+            <!-- チェックボックスorラジオ表示部分 START -->
+            <span id="isSelectBox1DispOn">
+              <tr>
+                  <th><div id="selectBox1Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox1DispOn">
+                        <select id="selectBox1Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox1DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox1ItemsSave" />
+                        <span id="selectBox1" te:layout="none">
+                            <input type="radio" name="selectBox1" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox2DispOn">
+              <tr>
+                  <th><div id="selectBox2Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox2DispOn">
+                        <select id="selectBox2Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox2DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox2ItemsSave" />
+                        <span id="selectBox2" te:layout="none">
+                            <input type="radio" name="selectBox2" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox3DispOn">
+              <tr>
+                  <th><div id="selectBox3Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox3DispOn">
+                        <select id="selectBox3Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox3DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox3ItemsSave" />
+                        <span id="selectBox3" te:layout="none">
+                        <input type="radio" name="selectBox3" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox4DispOn">
+              <tr>
+                  <th><div id="selectBox4Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox4DispOn">
+                        <select id="selectBox4Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox4DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox4ItemsSave" />
+                        <span id="selectBox4" te:layout="none">
+                            <input type="radio" name="selectBox4" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox5DispOn">
+              <tr>
+                  <th><div id="selectBox5Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox5DispOn">
+                        <select id="selectBox5Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox5DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox5ItemsSave" />
+                        <span id="selectBox5" te:layout="none">
+                            <input type="radio" name="selectBox5" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <!-- チェックボックスorラジオ表示部分 END -->
+       		</span>
+
+       		<!-- 在庫設定無し -->
+       		<span id="isNullStock-2" te:omittag="true">
+       				<tr>
+       					<th>数量:</th>
+       					<td><select id="amount" size="1" /></td>
+       				</tr>
+            <!-- チェックボックスorラジオ表示部分 START -->
+            <span id="isSelectBox1DispOn">
+              <tr>
+                  <th><div id="selectBox1Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox1DispOn">
+                        <select id="selectBox1Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox1DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox1ItemsSave" />
+                        <span id="selectBox1" te:layout="none">
+                            <input type="radio" name="selectBox1" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox2DispOn">
+              <tr>
+                  <th><div id="selectBox2Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox2DispOn">
+                        <select id="selectBox2Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox2DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox2ItemsSave" />
+                        <span id="selectBox2" te:layout="none">
+                            <input type="radio" name="selectBox2" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox3DispOn">
+              <tr>
+                  <th><div id="selectBox3Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox3DispOn">
+                        <select id="selectBox3Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox3DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox3ItemsSave" />
+                        <span id="selectBox3" te:layout="none">
+                        <input type="radio" name="selectBox3" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox4DispOn">
+              <tr>
+                  <th><div id="selectBox4Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox4DispOn">
+                        <select id="selectBox4Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox4DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox4ItemsSave" />
+                        <span id="selectBox4" te:layout="none">
+                            <input type="radio" name="selectBox4" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <span id="isSelectBox5DispOn">
+              <tr>
+                  <th><div id="selectBox5Title" te:omittag="true"/></th>
+                  <td>
+                    <span id="isSelectListBox5DispOn">
+                        <select id="selectBox5Items">
+                            <option value="0">dummy</option>
+                        </select>
+                    </span>
+                    <span id="isNotSelectListBox5DispOn" class="optionselect">
+                        <input type="hidden" id="selectBox5ItemsSave" />
+                        <span id="selectBox5" te:layout="none">
+                            <input type="radio" name="selectBox5" />Option1
+                        </span>
+                    </span>
+                  </td>
+              </tr>
+            </span>
+            <!-- チェックボックスorラジオ表示部分 END -->
+       		</span>
+			</table>
+
+       		<!-- 在庫無し -->
+       		<span id="isOutOfStock" te:omittag="true">
+           		<p><span class="urikire">現在、在庫がありません。<br/>次の入荷までお待ちください。</span></p>
+   			</span>
+
+        	<div class="formbutton">
+        		<!-- 在庫設定有り -->
+        		<span id="isNotNullStock-1" te:omittag="true">
+        			<!-- 在庫無し -->
+        			<span id="isOutOfStock-1">
+        				<div class="gotocartNo">在庫切れ</div>
+        			</span>
+        			<!-- 在庫有り -->
+        			<span id="isNotOutOfStock-1" te:omittag="true">
+        				<input type="button" value="カートに入れる" class="cartbutton" onclick="linkSubmit('doHmme00105');"/>
+        			</span>
+        		</span>
+        		<!-- 在庫設定無し -->
+        		<span id="isNullStock-1" te:omittag="true">
+        			<input type="button" value="カートに入れる" class="cartbutton" onclick="linkSubmit('doHmme00105');"/>
+        		</span>
+        	</div>
+
+        	<input type="submit" id="doHmme00105" style="display:none;"/>
+
+				</div><!--/cartform-->
+			</td>
+			</tr>
+			</table>
+		</div><!--/itemdetail-->
+
+		<div id="gdsFooterFreeSpace" class="freespace" te:escape="false">商品フッタフリーペース</div>
+
+    <!-- チェックボックスorラジオ表示部分 未実装  -->
+
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kokyakuLoginDtoSave" />
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="gdsGoodsId-30" />
+<input type="hidden" id="kgaGoodsPrice-30" />
+<input type="hidden" id="gdsGoodsGroup-30" />
+<input type="hidden" id="kgaPostageFreeFlg-30" />
+<input type="hidden" id="goodsStock-30" />
+<input type="hidden" id="gdsPublicGoodsCd-30" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+
+<!-- lightbox2-2.11.3 -->
+<script type="text/javascript" language="javascript" src="../../../js/hmme/lightbox2-2.11.3/js/lightbox-plus-jquery.js"></script>
+<script>
+	lightbox.option({
+		'wrapAround': true
+	})
+</script>
+
+</body>
+</html>

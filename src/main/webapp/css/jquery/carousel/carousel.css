@@ -1,0 +1,103 @@
+.carousel.js .carousel-wrap{
+	height:57px;
+	float:left;
+	width:100%;
+	overflow:hidden;
+}
+
+.carousel ul
+{
+	overflow:hidden;
+}
+
+.carousel.js ul li{
+	background:url(../../../img/hmma/tab/tab_off.gif) no-repeat;
+	width:184px;
+	height:55px;
+	display:block;
+	float:left;
+}
+
+.carousel.js ul li a{
+	color:#efefef;
+	line-height:14px;
+	display:block;
+	padding-top:11px;
+	vertical-align:middle;
+	text-align:center;
+	width:184px;
+	height:55px;
+}
+
+.carousel.js ul li a span{
+	font-size:10px;
+}
+.carousel.js ul li a:link { color:#efefef; text-decoration:none; }
+.carousel.js ul li a:visited { color:#efefef; text-decoration:none; }
+.carousel.js ul li a:hover { color:#efefef; text-decoration:none; background:url(../../../img/hmma/tab/tab_on.gif) no-repeat;}
+
+.carousel.js ul li.stay a
+{
+	color:#333333;
+	font-weight:bold;
+	background:url(../../../img/hmma/tab/tab_stay.gif) no-repeat;
+}
+
+
+/* Prev Next Button
+---------------------------------------------------------- */
+.carousel .carousel-control{
+	margin-top:4px;
+	width:25px;
+	height:48px;
+	margin-top:4px;
+	background:url(../../../img/hmma/buttons/btn_left01_down.gif);
+	z-index:999;
+}
+
+/* Prev Next Button Disable
+---------------------------------------------------------- */
+.carousel .disabled{
+	margin-top:4px;
+	width:25px;
+	height:48px;
+	color:#ffffff;
+	cursor:default;
+	background:url(../../../img/hmma/buttons/btn_left01_down.gif);
+	z-index:999;
+}
+
+.carousel div{
+	margin:0;
+	padding:0;
+	border:0;
+}
+
+.news.js .carousel-wrap{
+	overflow:hidden;
+	width:100%;
+}
+
+
+.subMenuBtnPrev
+{
+	cursor:pointer;
+	margin-top:1px;
+	position:absolute;
+	z-index:999;
+	top:50px;
+	left:0px;
+	_top:0px;
+	
+}
+
+.subMenuBtnNext
+{
+	cursor:pointer;
+	margin-top:1px;
+	position:absolute;
+	top:50px;
+	right:0;
+	z-index:9;
+	_top:0px;
+}

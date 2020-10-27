@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+	<title>Live Members | ご予約</title>
+</head>
+<body>
+
+<form id="hmml01001Form"  onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2 class="step">ご予約</h2>
+
+		<div id="baseContentsContainer">
+			<ul id="stepContainer">
+				<li>1</li>
+				<li class="on">2</li>
+				<li>3</li>
+				<li>4</li>
+				<li class="mr0">5</li>
+			</ul>
+<span id="isNotCustomizeCompany-1" te:omittag="true">
+			<h3>
+				担当者をご指名ください。<span id="isScNotNominateCapacity-1" te:omittag="true">特にご希望がない場合は「指名なし」をクリックしてください。</span>
+				<br/>
+				<span class="txt-en">[
+				Appoint an incharge.<span id="isScNotNominateCapacity-3" te:omittag="true">If you don`t want to appoint one,then click (No requests).</span>
+				]</span>
+			</h3>
+</span>
+<span id="isCustomizeCompany-1" te:omittag="true">
+			<h3>マシンをお選び下さい。<span id="isScNotNominateCapacity-2" te:omittag="true">当日選択される方は｢希望なし｣をクリックして下さい。</span></h3>
+</span>
+			<div id="contentsContainer">
+				<table class="chooseStylist">
+					<tbody id="rowItems">
+						<tr id="colItems">
+							<td>
+<span id="isNullCompanyCd" te:omittag="true">&nbsp;</span>
+<span id="isNotNullCompanyCd" te:omittag="true">
+<span id="isNullHaUserId" te:omittag="true">
+								<a class="photo none" id="doHaUserImage" onclick="dummy"><span id="haUserName-1" te:omittag="true"/><div class="cover"></div></a>
+								<div class="photoText">
+									<h4><span id="haUserName-10" te:omittag="true"/>&nbsp;<span class="txt-en">[No name]</span></h4>
+									<p><span id="haUserProfile" te:omittag="true"/></p>
+<span id="isNotCustomizeCompany-2" te:omittag="true">
+									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2None2" id="doHmml01002Link" onclick="dummy">指名なし</a>
+</span>
+<span id="isCustomizeCompany-2" te:omittag="true">
+									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2None" id="doHmml01002Link" onclick="dummy">希望なし</a>
+</span>
+								</div>
+</span>
+<span id="isNotNullHaUserId" te:omittag="true">
+<span id="isNullHaUserImage" te:omittag="true">
+								<a class="photo nothing" id="doHaUserImage" onclick="dummy"><span id="haUserName-1" te:omittag="true"/><div class="cover"></div></a>
+								<div class="photoText">
+									<h4><span id="haUserName-10" te:omittag="true"/></h4>
+									<p><span id="haUserProfile" te:omittag="true"/></p>
+<span id="isNotCustomizeCompany-3" te:omittag="true">
+									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2" id="doHmml01002Link" onclick="dummy">指名して次へ</a>
+</span>
+<span id="isCustomizeCompany-3" te:omittag="true">
+									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2Select" id="doHmml01002Link" onclick="dummy">選択して次へ</a>
+</span>
+								</div>
+</span>
+<span id="isNotNullHaUserImage" te:omittag="true">
+								<a class="photo" id="doHaUserImage" style="dummy" onclick="dummy"><span id="haUserName-1" te:omittag="true"/><div class="cover"></div></a>
+								<div class="photoText">
+									<h4><span id="haUserName-10" te:omittag="true"/></h4>
+									<p><span id="haUserProfile" te:omittag="true"/></p>
+									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2" id="doHmml01002Link" onclick="dummy">指名して次へ</a>
+								</div>
+</span>
+</span>
+</span>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<!-- contentsContainer -->
+
+				<div class="clearfix">
+<input type="submit" id="doHmml01000"  style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01000');">戻る</a>
+				</div>
+
+		</div>
+		<!-- baseContentsContainer -->
+
+	<input type="hidden" id="customizeHotyogaFlg"/>
+	<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

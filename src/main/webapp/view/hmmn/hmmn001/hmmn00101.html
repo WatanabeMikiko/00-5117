@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>システム利用者新規登録</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="JavaScript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmmn/hmmn001/hmmn001.js"></script>
+</head>
+<body>
+<form id="hmmn00101Form" enctype="multipart/form-data">
+<!-- モーダルウインドウ制御用 -->
+<input type="hidden" id="windowCtrl"/>
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+<!-- <div><span id="allMessages"></span></div> 全メッセージ一括表示-->
+担当：<select id="coTaEigyouCd"><option value="0"></option></select>&nbsp;
+契約区分：<select id="coKeiyakuKbn"><option value="0"></option></select>
+<table width="100%">
+	<tr>
+		<td width="15%" class="theader">社名[<font color="red">必須</font>]</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="coSyaMei" title="社名" size="100" style="ime-mode: active;" onblur="chkSyaMai00101()" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coSyaMeiMessage" class="valimes"></span>
+			<font id="chkCoSyaMeiMessage" class="valimes"></font>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">フリガナ[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="coFurigana" title="フリガナ" size="50" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coFuriganaMessage" class="valimes"></span>
+		</td>
+		<td width="15%" class="theader">頭文字[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="coKashira" title="頭文字" size="5" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coKashiraMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">住所</td>
+		<td width="85%" colspan="3" class="tsel">
+			〒<input type="text" class="ipt" id="coPostNo1" title="郵便番号1" size="10" style="ime-mode: disabled;" maxlength="30" onkeypress="enterCancel(event||window.event);" />
+			<input type="submit" class="btn" id="doSetAddressByZipCode" value="住所に変換"/>
+			<br/>
+			<select id="coAddCd"><option value="0"></option></select>&nbsp;
+			<input type="text" class="ipt" id="coAddress1" title="住所1" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<input type="text" class="ipt" id="coAddress2" title="住所2" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" />&nbsp;
+			<input type="text" class="ipt" id="coAddress3" title="住所3" size="34" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coPostNo1Message" class="valimes"></span>
+			<span id="coAddress1Message" class="valimes"></span>
+			<span id="coAddress2Message" class="valimes"></span>
+			<span id="coAddress3Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">業種</td>
+		<td width="35%" class="tsel">
+			<select id="coGyousyuCd"><option value="0"></option></select>
+		</td>
+		<td width="15%" class="theader">電話番号</td>
+		<td width="35%" class="tsel">
+			<input type="text" class="ipt" id="coTel1" title="電話番号1" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+			<br/>
+			<span id="coTel1Message" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">メールアドレス[<font color="red">必須</font>]</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="coMailAddress" title="メールアドレス" style="ime-mode: inactive;" size="100" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="coMailAddressMessage" class="valimes"></span>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当者[<font color="red">必須</font>]</td>
+		<td width="35%" class="tsel">
+			<span id="haUserName" title="担当者" te:omittag="true"></span>&nbsp;<input type="submit" class="btn" id="doHmmn00104" value="editbtnLabel"/><br/>
+			<span id="haUserNameMessage" class="valimes"></span>
+		</td>
+		<td width="15%" class="theader">決裁者</td>
+		<td width="35%" class="tsel">
+			<span id="coKetName" te:omittag="true"></span>&nbsp;<input type="submit" class="btn" id="doHmmn00105" value="editbtnLabel"/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">担当者連絡先１</td>
+		<td width="35%" class="tsel">
+			<span id="coTanTel" te:omittag="true"/>
+		</td>
+		<td width="15%" class="theader">担当者連絡先２</td>
+		<td width="35%" class="tsel">
+			<span id="coTanMTel" te:omittag="true"/>
+		</td>
+	</tr>
+	<tr>
+		<td class="theader">
+			<p>通知メール送信先アドレス[<font color="red">一つは必須</font>]</p>
+		</td>
+		<td colspan="3" class="tsel">
+			<input type="text" id="keiyakuAnnounceMailTo1" size="50"/><br/>
+			<input type="text" id="keiyakuAnnounceMailTo2" size="50"/><br/>
+			<input type="text" id="keiyakuAnnounceMailTo3" size="50"/><br/>
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">ログイン画面ＵＲＬ<!-- <br/><input type="button" value="test" onClick="if(coLoginUrl.value)window.open(coLoginUrl.value)"/> --></td>
+		<td width="85%" colspan="3" class="tsel">
+			<span id="hmLoginRoot" te:omittag="true"/><input type="text" class="ipt" id="coLoginUrl" title="ログインＵＲＬ" size="40" style="ime-mode: inactive;" onblur="chkCoLoginUrl00101()" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="coLoginUrlMessage" class="valimes"></span>
+			<font id="chkCoLoginUrlMessage" class="valimes"></font>
+
+
+			<input type="text" class="ipt" id="coSyaMei" title="社名" size="100" style="ime-mode: active;" onblur="chkSyaMai00101()" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="coSyaMeiMessage" class="valimes"></span>
+			<font id="chkCoSyaMeiMessage" class="valimes"></font>
+
+
+		</td>
+	</tr>
+	<tr>
+		<td width="15%" class="theader">備考</td>
+		<td width="85%" colspan="3" class="tsel">
+			<input type="text" class="ipt" id="coBikou" title="備考" size="100" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="coBikouMessage" class="valimes"><br/></span>
+		</td>
+	</tr>
+	<!-- 10/11/05 ootsubo グループ企業という概念自体存在しないので削除 -->
+	<!--<tr>
+		<td width="15%" class="theader">グループ企業一覧<br/>
+			<input id="doComRef" type="submit" value="editbtnLabel"/>
+		</td>
+		<td width="85%" colspan="3" class="tsel">
+			<table id="companyGroupGridY" width="300px" height="200px">
+				<colgroup>
+					<col span="1" width="120px" />
+					<col span="1" width="2px" />
+					<col span="1" width="180px" />
+					<col span="1" width="2px" />
+					<col span="1" width="250px" />
+					<col span="1" width="2px" />
+					<col span="1" width="100px" />
+					<col span="1" width="2px" />
+					<col span="1" width="100px" />
+				</colgroup>
+				<thead class="theader">
+					<tr height="50px">
+						<th class="theader">
+							登録日
+							<input type="submit" id="doRegDateSortAsc" class="btn_sort" value="ascbtnLabel" disabled="dummy"/>
+							<input type="submit" id="doRegDateSortDesc" class="btn_sort" value="descbtnLabel" disabled="dummy"/>
+						</th><th></th>
+						<th class="theader">
+							社名
+							<input type="submit" id="doCoSyaMeiSortAsc" class="btn_sort" value="ascbtnLabel" disabled="dummy"/>
+							<input type="submit" id="doCoSyaMeiSortDesc" class="btn_sort" value="descbtnLabel" disabled="dummy"/>
+						</th><th></th>
+						<th class="theader">住所</th><th></th>
+						<th class="theader">電話番号</th><th></th>
+						<th class="theader">担当者</th>
+					</tr>
+				</thead>
+				<tbody id="companyGroupItems" >
+					<tr>
+						<td id="companyGrouprow_1" class="dummy" align="center"><span id="regDate" te:omittag="true"/></td><td></td>
+						<td id="companyGrouprow_2" class="dummy" align="center"><a href="#" id="coSyaMeiLink" onclick="dummy"><span id="coSyaMeiTp" title="dummy"><span id="coCutSyaMeiDsp" te:omittag="true"/></span></a></td><td></td>
+						<td id="companyGrouprow_3" class="dummy" align="left"><span id="coAddTp" title="dummy"><span id="coCutAddDsp" te:omittag="true"/></span></td><td></td>
+						<td id="companyGrouprow_4" class="dummy" align="center"><span id="coTel" te:omittag="true"/></td><td></td>
+						<td id="companyGrouprow_5" class="dummy" align="left">&nbsp;<span id="coTaNameTp" title="dummy"><span id="coCutTaNameDsp" te:omittag="true"/></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</td>
+	</tr>-->
+</table>
+<div id="companyGroupItems" />
+
+<table width="100%">
+<tr>
+	<td align="left"><input type="submit" class="btn" id="doOnceInsert" value="insbtnLabel" onclick="return reloadConfirm00101();"/></td>
+	<td align="right"><input type="submit" class="btn" id="doHmmn00100" value="システム利用者一覧に戻る [Alt-c]"/></td>
+</tr>
+</table>
+</form>
+</body></html>

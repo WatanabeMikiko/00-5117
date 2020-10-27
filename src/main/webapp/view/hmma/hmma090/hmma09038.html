@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 営業設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+</head>
+<body>
+<form id="hmma09038Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="subNavigation subNavigationNoBorder tableBackBottom">
+	<ul>
+		<li>
+			<a onclick="linkSubmit('doHmma09030');"><p>座席数</p></a>
+			<input type="submit" id="doHmma09030" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09021');"><p>営業時間</p></a>
+			<input type="submit" id="doHmma09021" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09022');"><p>営業時間[日付指定]</p></a>
+			<input type="submit" id="doHmma09022" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09023');"><p>予約単位時間</p></a>
+			<input type="submit" id="doHmma09023" style="display:none;"/>
+		</li>
+		<li>
+			<a onclick="linkSubmit('doHmma09025');"><p>休日</p></a>
+			<input type="submit" id="doHmma09025" style="display:none;"/>
+		</li>
+		<span id="isCustomizeExpand-999" te:omittag="true">
+		<li>
+			<a class="stay" onclick="linkSubmit('doHmma09038');"><p>当月内予備日数</p></a>
+			<input type="submit" id="doHmma09038" style="display:none;"/>
+		</li>
+		</span>
+	</ul>
+</div>
+
+<h3>
+	<img src="../../../img/hmma/icon/clock.png" style="margin-top:5px;" /><span id="officeName-6"/>の当月内予備日数設定
+</h3>
+<div class="tableBackBottom pl15 pr15 pb10 pt10">
+<p>数値管理シートで当月としている期間(当月内＋予備日数)の予備日数を設定します。</p>
+</div>
+<div class="tableBack pl15 pr15 pb10 pt10">
+	<p>
+		予備日数：<input type="text" id="preliminaryDays" class="inputText w15px" title="当月内予備日数" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>日
+		<span class="f10">（0～30日まで設定可能。それ以上は設定できません。）</span>
+		<span id="preliminaryDaysMessage" class="valimes"/>
+	</p>
+</div>
+<div class="tableBack pt10 pb10">
+	<a class="btn btn_13c centerAuto" onclick="linkSubmit('doUpdate')"><img src="../../../img/hmma/icon/clock.png" />当月内予備日数を設定する</a>
+	<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<span id="isnotisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09033-1')" class="backSamePage">店舗選択に戻る</a>
+	<input type="submit" id="doHmma09033-1" style="display:none;"/>
+	</span>
+	<span id="isisbackBtnFlg" >
+	<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	</span>
+</div>
+
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="yearItemsSave"/>
+<!-- 戻る対応年(初期年) -->
+<input type="hidden" id="yearSelected"/>
+
+<input type="hidden" id="scSeatCnt" />
+<!-- 一覧 -->
+<input type="hidden" id="selectOffice"/>
+<input type="hidden" id="officeName-2" />
+<input type="hidden" id="delHolidayListSave"/>
+<input type="hidden" id="changeDateTimeListSave"/>
+
+<input type="hidden" id="holidayListSave"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 店舗来店集計表CSVバッチ -->
+	<component name="hmma02105" class="jp.co.groony.hm.batch.statical.hmma.hmma021.Hmma02105STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="dummyProc">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- メール送信処理クラス(DI対象) -->
+	<component name="HmMailSender" class="jp.co.groony.hm.HmMailSender"/>
+
+	<!-- hm共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+
+	<!-- ロジック -->
+	<component name="Hmma021G1Logic" class="jp.co.groony.hm.batch.statical.hmma.hmma021.hmma021G1.Hmma021G1Logic"/>
+
+	<!-- 店舗来店集計表Dao -->
+	<component name="summaryGroupDao" class="jp.co.groony.hm.dao.RepHmma021g0SummaryGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- パラメータマスタ（会社単位）Dao -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗来店集計表Dao -->
+	<component name="TenpoRaitenDao" class="jp.co.groony.hm.batch.statical.hmma.hmma021.hmma021G1.TenpoRaitenDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗グループDao -->
+	<component name="TenpoGroupDao" class="jp.co.groony.hm.dao.TenpoGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗グループマッピングDao -->
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗Dao -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 汎用マスタテーブルDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 会社別汎用マスタテーブルDAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- パラメータマスタテーブルDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ユーザ別パラメータマスタテーブルDAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済コースチケット明細TBL DAO -->
+	<component name="salesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上明細TBL DAO -->
+	<component name="salesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上TBL DAO -->
+	<component name="salesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+
+
+</components>

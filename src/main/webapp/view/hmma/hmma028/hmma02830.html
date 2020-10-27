@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>概要書面・契約書</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02830.js"></script>
+
+</head>
+<body>
+<form id="hmma02830Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<span id="isTenpo">
+		<div class="tableBackBottom pt5 pl15 pr15">
+			<table width="100%">
+				<tr>
+					<span id="istenpoGroup" te:omittag="true">
+						<td width="126" class="pb5">
+							<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						</td>
+					</span>
+					<td class="pr15">
+						<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-2"/></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<span id="isContractSetting" te:omittag="true">
+			<h3><img src="../../../img/hmma/icon/search.png" />検索</h3>
+			<div class="pl10">
+				<table width="100%">
+					<tr>
+						<th style="width:auto;">
+							<div class="inlineBox">顧客名<input type="text" class="inputText ml5" id="schKyaName" title="顧客名" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event, 'doSerch');"/></div>
+							<div class="inlineBox">会員番号<input type="text" class="inputText ml5" id="schKyaPublicKaiinNo " title="会員番号" style="ime-mode: inactive; width:134px;" onkeypress="enterCancel(event||window.event,'doSerch');"/></div>
+							<div class="inlineBox">主担当者<select id="schTantouId" class=" ml5"/></div>
+						</th>
+					</tr>
+					<tr>
+						<th style="width:auto;">
+							<div class="inlineBox">予約日
+								<input type="text" id="schReservationDateStart" title="予約日（開始）" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/> ～
+								<input type="text" id="schReservationDateEnd" title="予約日（終了）" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+								<span id="schReservationDateStartMessage" class="valimes"/><span id="schReservationDateEndMessage" class="valimes"/>
+							</div>
+						</th>
+					</tr>
+					<tr>
+						<td align="left" class="tableBackBottom centerAlign pb15 pt10">
+							<a onclick="linkSubmit('doSerch');" class="btn btn_3c centerAuto"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+							<input type="submit" class="btn" id="doSerch" value="検索" style="display:none;" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<h3>対象一覧</h3>
+			<div class="tableBackBottom pl15 pr15 pt10 pb5">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+							<span id="isHmma02831AuthFlg-1" te:omittag="true">
+								<table style="margin-right:20px;">
+									<tr>
+										<td valign="top">
+											<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma02830Form','contractIssueItems')" />
+										</td>
+										<td valign="top">
+											<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+										</td>
+									</tr>
+								</table>
+							</span>
+						</td>
+						<td class="hackDelete vTop" width="100">
+							<span id="isHmma02831AuthFlg-2" te:omittag="true">
+								<input id="doDelete" value="削除" type="submit" src="../../../img/hmma/form/recycle.png" class="inputDelete" onclick="return deleteConfirm();"/>
+							</span>
+						</td>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage02830('02830','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage02830('02830','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="tableBack">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="maillist_check">
+						</td>
+						<td class="sort" onclick="linkSubmit('doReceiveDateSort');">
+							<div class="maillist_title_cell">
+								<a title="データ受信">
+									<p>データ受信</p>
+								</a>
+								<input type="submit" id="doReceiveDateSort" style="display:none;"/>
+								<div id="receiveDateAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="receiveDateDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<td class="sort" onclick="linkSubmit('doReservationStartTimeSort');">
+							<div class="maillist_title_cell">
+								<a title="予約日時（開始）">
+									<p>予約日時（開始）</p>
+								</a>
+								<input type="submit" id="doReservationStartTimeSort" style="display:none;"/>
+								<div id="reservationStartTimeAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="reservationStartTimeDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<td class="sort" onclick="linkSubmit('doTantouNameSort');">
+							<div class="maillist_title_cell">
+								<a title="主担当">
+									<p>主担当</p>
+								</a>
+								<input type="submit" id="doTantouNameSort" style="display:none;"/>
+								<div id="tantouNameAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="tantouNameDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<td class="sort" onclick="linkSubmit('doKyaPublicKaiinNoSort');">
+							<div class="maillist_title_cell">
+								<a title="会員番号">
+									<p>会員番号</p>
+								</a>
+								<input type="submit" id="doKyaPublicKaiinNoSort" style="display:none;"/>
+								<div id="kyaPublicKaiinNoAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="kyaPublicKaiinNoDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<td class="sort" onclick="linkSubmit('doKyaNameSort');">
+							<div class="maillist_title_cell">
+								<a title="顧客名">
+									<p>顧客名</p>
+								</a>
+								<input type="submit" id="doKyaNameSort" style="display:none;"/>
+								<div id="kyaNameAsc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_upper.gif" />
+								</div>
+								<div id="kyaNameDesc" class="sortCursor" style="dummy">
+									<img src="../../../img/hmma/buttons/btn_lower.gif" />
+								</div>
+							</div>
+						</td>
+						<td colspan="3" class="end nowrap">
+							<p>概要書面・契約書</p>
+						</td>
+					</tr>
+					<!-- 繰り返し-->
+					<tbody id="contractIssueItems">
+						<tr id="contractIssuerow" class="dummy">
+							<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+							<td class="maillist_check">
+								<span id="isHmma02831AuthFlg-3" te:omittag="true">
+									<input type="checkbox" id="delflg" name="delchk" onkeypress="enterCancel(event||window.event);" style="display:inline;"/>
+								</span>
+								<input type="hidden" id="officeCd"/>
+								<input type="hidden" id="termId"/>
+								<input type="hidden" id="reservationCd"/>
+							</td>
+							<td class="nowrap">
+								<span id="receiveDate" te:omittag="true"/>
+							</td>
+							<td class="nowrap">
+								<p><span id="reservationStartTime" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="tantouName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="kyaPublicKaiinNo" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><a id="kokyakuLink" href="dummy"><span id="kyaName" te:omittag="true"/></a></p>
+							</td>
+							<td class="nowrap" width="87">
+								<p>
+									<span id="isHmma02831AuthFlg-4" te:omittag="true">
+										<a id="doHmma02831Link" onclick="dummy" class="btn btn_4c">編集</a>
+										<input type="submit" id="doHmma02831" style="display:none;"/>
+									</span>
+									<span id="isNotHmma02831AuthFlg-5" te:omittag="true">
+										<a class="btn btn_4c_disabled">編集</a>
+									</span>
+								</p>
+							</td>
+							<td class="nowrap" width="101">
+								<p>
+									<span id="isContractIssueFlag-1" te:omittag="true"><a id="outlinePdfLink" href="dummy" class="btn btn_7c" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="概要書面PDF" class="mr5" />概要書面PDF</a></span>
+									<span id="isNotContractIssueFlag-2" te:omittag="true"><a class="btn btn_7c_disabled"><img src="../../../img/hmma/icon/pdf.gif" alt="概要書面PDF" class="mr5 disabled"  />概要書面PDF</a></span>
+								</p>
+							</td>
+							<td class="nowrap" width="97">
+								<p>
+									<span id="isContractIssueFlag-3" te:omittag="true"><a id="clausePdfLink" href="dummy" class="btn btn_6c mr10" target="_blank"><img src="../../../img/hmma/icon/pdf.gif" alt="契約書PDF" class="mr5"  />契約書PDF</a></span>
+									<span id="isNotContractIssueFlag-4" te:omittag="true"><a class="btn btn_6c_disabled mr10"><img src="../../../img/hmma/icon/pdf.gif" alt="契約書PDF" class="mr5 disabled"  />契約書PDF</a></span>
+								</p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="tableBackTop pt15 pb15">
+				<table width="100%">
+					<tr>
+						<td width="320">
+							&nbsp;
+						</td>
+						<td class="pagerBottom" align="center">&nbsp;
+							<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage02830('02830','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage02830('02830','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+						</td>
+						<td class="pagerBottom2" width="320" align="right">
+							表示件数:
+							<div id="pageLimit02830Items"><input type="hidden" id="pageLimit02830Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+		</span>
+
+		<input type="submit" id="doTenpoChange" style="display:none;"/>
+
+	</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02800')" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma02800" style="display:none;"/>
+	</div>
+
+<input type="hidden" id="openDate"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="selectTenpoGroupName" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<input type="hidden" id="pageNum02830"/>
+<input type="hidden" id="sortType02830"/>
+<input type="hidden" id="pageLimit02830ItemsSave" />
+<input type="hidden" id="page02830"/>
+<input type="hidden" id="clkPrevFlg02830"/>
+<input type="hidden" id="clkNextFlg02830"/>
+<input type="hidden" id="clkLastFlg02830"/>
+<input type="hidden" id="lastPageNum02830"/>
+
+<input type="hidden" id="sortType02830"/>
+
+<input type="hidden" id="schTantouIdItemsSave"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

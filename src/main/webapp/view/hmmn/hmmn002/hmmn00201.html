@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>契約作業進捗</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script LANGUAGE="javascript" src="../../../js/ajax.js"></script>
+<script LANGUAGE="javascript" src="../../../js/prototype.js"></script>
+<script LANGUAGE="javascript" src="../../../js/scriptaculous.js"></script>
+<script LANGUAGE="javascript" src="../../../js/litbox.js"></script>
+</head>
+
+<body>
+<form id="hmmn00201Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<hr/>
+<table>
+	<tr>
+		<td bgcolor="#DFDFDF"><label id="message"/></td>
+		<td height="50" valign="top">
+			<span id="messages" class="stames"></span>
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<!-- 検索条件項目 -->
+<table>
+	<tr>
+		<td>状態</td>
+		<td>
+			<select id="khStatCond" onkeypress="enterCancel(event||window.event,'doSerch');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>作業種別</td>
+		<td>
+			<select id="khSyubetuCond" onkeypress="enterCancel(event||window.event,'doSerch');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>担当者</td>
+		<td>
+			<select id="coTaEigyoCdCond" onkeypress="enterCancel(event||window.event,'doSerch');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+		<td>表示件数：</td>
+		<td>
+			<select id="pageLimit00201" onkeypress="enterCancel(event||window.event,'doSerch');">
+				<option value="0"></option>
+			</select>&nbsp;
+		</td>
+	</tr>
+</table>
+
+<input type="submit" class="btn" id="doSerch" value="serchbtnLabel"/>&nbsp;&nbsp;
+<hr/>
+
+<!-- 一覧表示 -->
+<table width="100%">
+	<tr>
+		<td align="left">
+			<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmmn00201Form','keiyakuItems')" onkeypress="enterCancel(event||window.event);"/><label for="allchk">すべてチェック</label>&nbsp;
+			<input type="submit" class="btn" id="doDelete" value="削除する" onclick="return deleteConfirm();"/>
+			<div style="font-size:12px">※色付きの行は、1回以上編集された事を示します。</div>
+		</td>
+		<td align="right">
+			<span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom" te:omittag="true"/>－<span id="dispCntTo" te:omittag="true"/>）
+		</td>
+	</tr>
+</table>
+
+<!-- ページ遷移（上部） -->
+<!--<center>-->
+<!--<span id="isdspPrevBlockFlg-11"><a id="goHmmn00201-11" href="hmmn00201.html?fixed_page=1">1</a>&nbsp;</span>-->
+<!--<span id="isdspPrevBlockFlg-11"><a id="goHmmn00201-11" href="hmmn00201.html?fixed_page=1">最初のページ</a>&nbsp;</span>-->
+<!--<span id="isdspPrevBlockFlg-12"><a id="goHmmn00201-12" href="hmmn00201.html?fixed_clkPrevBlockFlg=true"><span id="beforePbLink1Label"/><span id="pageBlockLimit" te:omittag="true"/><span id="beforePbLink2Label"/></a></span>-->
+<!--<span id="isdspPrevFlg-11"><a id="goHmmn00201-13" href="hmmn00201.html?fixed_clkPrevFlg=true"><span id="beforeLinkLabel"/></a>&nbsp;</span>
+<span id="pageItems-11">
+	<span id="isNotnowPageFlg"><a id="goHmmn00201-14" href="hmmn00201.html?page=dummy"><span id="page" te:omittag="true"/></a></span>
+	<span id="isnowPageFlg"><span id="page" te:omittag="true"/></span>
+</span>
+<span id="isdspNextFlg-11"><a id="goHmmn00201-15" href="hmmn00201.html?fixed_clkNextFlg=true"><span id="nextLinkLabel"/></a>&nbsp;</span>-->
+<!--<span id="isdspNextBlockFlg-11"><a id="goHmmn00201-16" href="hmmn00201.html?fixed_clkNextBlockFlg=true"><span id="nextPbLink1Label"/><span id="pageBlockLimit" te:omittag="true"/><span id="nextPbLink2Label"/></a>&nbsp;</span>-->
+<!--<span id="isdspNextBlockFlg-12"><a id="goHmmn00201-17" href="hmmn00201.html?fixed_clkLastFlg=true&lastPageNum=dummy"><span id="lastPageNum" te:omittag="true"/></a></span>-->
+<!--<span id="isdspNextBlockFlg-12"><a id="goHmmn00201-17" href="hmmn00201.html?fixed_clkLastFlg=true&lastPageNum=dummy">最後のページ</a></span>-->
+<!--</center>-->
+
+<input type="hidden" id="delflgItemsSave" /><!-- 削除フラグ取得用 -->
+<input type="hidden" id="khSagyoKakuninItemsSave" /><!-- 作業者確認フラグ取得用 -->
+<input type="hidden" id="khKeiriKakuninItemsSave" /><!-- 経理確認フラグ取得用 -->
+<table width="100%">
+	<thead class="theader">
+		<th width="5%">削除</th>
+		<th width="10%">契約報告日
+			<input type="submit" class="btn" id="dokhKeiyakuDateSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="dokhKeiyakuDateSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="10%">状態
+			<input type="submit" class="btn" id="dokhStatSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="dokhStatSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="35%">利用者名
+			<input type="submit" class="btn" id="doCoSyaMeiSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="doCoSyaMeiSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="10%">作業種別
+			<input type="submit" class="btn" id="dokhSyubetuSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="dokhSyubetuSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="5%">作業者確認
+			<input type="submit" class="btn" id="dokhSagyoKakuninSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="dokhSagyoKakuninSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="5%">経理確認
+			<input type="submit" class="btn" id="dokhKeiriKakuninSortAsc" value="ascbtnLabel" disabled="dummy"/>
+			<input type="submit" class="btn" id="dokhKeiriKakuninSortDesc" value="descbtnLabel" disabled="dummy"/>
+		</th>
+		<th width="10%">ステータス</th>
+		<th width="10%">処理状況</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="keiyakuItems">
+	<tr>
+		<td>
+			<tr id="keiyakurow" class="dummy">
+				<td width="5%"><!-- 選択 -->
+					<input type="checkbox" id="delflg" disabled="dummy" onkeypress="enterCancel(event||window.event);"/>
+				</td>
+				<td width="10%"><!-- 契約報告日 -->
+					<a id="goEditPage" href="dummy.html"><span id="regDate" te:omittag="true"/></a>
+				</td>
+		  	<td width="10%"><!-- 状態 -->
+		  		<span id="khStatName" te:omittag="true"/>
+		  	</td>
+		  	<td width="35%"><!-- 利用者名 -->
+					<span id="coSyaMei" te:omittag="true"/>
+		  	</td>
+		  	<td width="10%"><!-- 作業種別 -->
+					<span id="khSyubetuName" te:omittag="true"/>
+		  	</td>
+		  	<td width="5%"><!-- 作業者確認 -->
+					<input type="checkbox" id="khSagyoKakunin" disabled="dummy"/>
+				</td>
+				<td width="5%"><!-- 経理確認 -->
+					<input type="checkbox" id="khKeiriKakunin" disabled="dummy"/>
+				</td>
+				<td width="10%"><!-- ステータス -->
+					<input type="submit" class="btn" id="doUpdate" value="updStateLabel" onclick="return updateConfirm();" disabled="dummy"/>
+					<input type="hidden" id="keiyakuIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+				</td>
+				<td width="10%"><!-- 処理状況 -->
+					<span id="khBatchStatName" te:omittag="true"/>
+				</td>
+			</tr>
+			<tr id="keiyakuBikourow" class="dummy">
+				<td><span id="isDispBikou">備考</span></td>
+				<td colspan="8" style="font-size:12px"><!-- 備考 -->
+					<pre><span id="khBikouDisp" te:omittag="true" te:escape="false"/></pre>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="9">
+					<hr width="100%"/>
+				</td>
+			</tr>
+		</td>
+	</tr>
+	</tbody>
+</table>
+
+<!-- ページ遷移（下部） -->
+<center>
+<!--<span id="isdspPrevBlockFlg-21"><a id="goHmmn00201-21" href="hmmn00201.html?fixed_page=1">1</a>&nbsp;</span>-->
+<!--<span id="isdspPrevBlockFlg-21"><a id="goHmmn00201-21" href="hmmn00201.html?fixed_page=1">最初のページ</a>&nbsp;</span>-->
+<!--<span id="isdspPrevBlockFlg-22"><a id="goHmmn00201-22" href="hmmn00201.html?fixed_clkPrevBlockFlg=true">前の<span id="pageBlockLimit" te:omittag="true"/>件へ</a></span>-->
+<span id="isdspPrevFlg-21"><a id="goHmmn00201-23" href="hmmn00201.html?fixed_clkPrevFlg=true">前へ</a>&nbsp;</span>
+<span id="pageItems-21">
+	<span id="isNotnowPageFlg"><a id="goHmmn00201-24" href="hmmn00201.html?page=dummy"><span id="page" te:omittag="true"/></a></span>
+	<span id="isnowPageFlg"><span id="page" te:omittag="true"/></span>
+</span>
+<span id="isdspNextFlg-21"><a id="goHmmn00201-25" href="hmmn00201.html?fixed_clkNextFlg=true">次へ</a>&nbsp;</span>
+<!--<span id="isdspNextBlockFlg-21"><a id="goHmmn00201-26" href="hmmn00201.html?fixed_clkNextBlockFlg=true">次の<span id="pageBlockLimit" te:omittag="true"/>件へ</a>&nbsp;</span>-->
+<!--<span id="isdspNextBlockFlg-22"><a id="goHmmn00201-27" href="hmmn00201.html?fixed_clkLastFlg=true&lastPageNum=dummy"><span id="lastPageNum" te:omittag="true"/></a></span>-->
+<!--<span id="isdspNextBlockFlg-22"><a id="goHmmn00201-27" href="hmmn00201.html?fixed_clkLastFlg=true&lastPageNum=dummy">最後のページ</a></span>-->
+</center>
+<hr/>
+
+</form>
+</body></html>

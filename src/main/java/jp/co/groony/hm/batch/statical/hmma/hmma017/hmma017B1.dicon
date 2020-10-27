@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+	<include path="s2jdbc.dicon"/>
+
+	<!-- 顧客マイレージ紐付けバッチ  -->
+	<component name="hmma017B1" class="jp.co.groony.hm.batch.statical.hmma.hmma017.Hmma017B1STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="txMakeIndex">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- プロパティ処理共通DAO -->
+    <component name="hmProp" class="jp.co.groony.hm.util.HmProp"/>
+
+	<!-- 顧客マイレージマッピングDAO -->
+	<component name="KokyakuMileageMappingDao" class="jp.co.groony.hm.dao.KokyakuMileageMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客マイレージマッピングの一時テーブルDAO -->
+	<component name="KokyakuMileageMappingTempDao" class="jp.co.groony.hm.dao.KokyakuMileageMappingTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客マイレージマッピングの一時テーブルDAO -->
+	<component name="KokyakuMileageSalesStaffTempDao" class="jp.co.groony.hm.dao.KokyakuMileageSalesStaffTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

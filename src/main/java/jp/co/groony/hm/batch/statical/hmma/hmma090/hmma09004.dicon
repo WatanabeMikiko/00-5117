@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+    <component name="hmma09004" class="jp.co.groony.hm.batch.statical.hmma.hmma090.Hmma09004STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="deleteHistory">j2ee.requiredTx</aspect>
+        <aspect pointcut="rankDown">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- パラメータマスタ（会社単位）Dao -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 会員ランクと顧客の紐付けDao -->
+	<component name="KokyakuMemberRankDao" class="jp.co.groony.hm.dao.KokyakuMemberRankDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 会員ランクダウン履歴Dao -->
+	<component name="MemberRankDownHistoryDao" class="jp.co.groony.hm.dao.MemberRankDownHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+
+</components>

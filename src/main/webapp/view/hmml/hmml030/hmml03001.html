@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doHmml01000');
+}
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml03001Form" onSubmit="return doubleSubmitChk()">
+
+<div>
+
+	<div class="header reserve">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doHmml01000');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+				<input type="submit" id="doHmml01000"  style="display:none;"/>
+			</div>
+			<div>
+				<h2>スタッフ</h2>
+			</div>
+			<div>
+				<span id="isLogoutStatus-1" te:omittag="true">
+    				<div>
+    					<a onclick="linkSubmit('doHmml03090');">
+    						<img src="../../.../../../img/hmml/app_common/svg/lmapp_icon_key.svg"/>
+    					</a>
+    					<input type="submit" id="doHmml03090" style="display:none;"/>
+    				</div>
+    		</span>
+				<span id="isNotLogoutStatus-1" te:omittag="true">
+    				<div class="clfx">
+    					<a>
+    						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+    						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+    					</a>
+    				</div>
+    		</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="reserveprocess">
+		<div class="dottedline">
+			<hr class="dashed"/>
+		</div>
+		<div class="processbox">
+			<div class="displaytable">
+				<div>
+					<span>1</span>
+					<p>メニュー</p>
+				</div>
+				<div>
+					<span class="here">2</span>
+					<p>スタッフ</p>
+				</div>
+				<div>
+					<span>3</span>
+					<p>来店日時</p>
+				</div>
+				<div>
+					<span>4</span>
+					<p>予約内容</p>
+				</div>
+				<div>
+					<span>5</span>
+					<p>完了</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="reserve_staff mgt98">
+		<div>
+			<span id="rowItems-1" te:omittag="true">
+				<span id="colItems-1" te:omittag="true">
+					<span id="isSelectStaff" te:omittag="true">
+						<div class="title_normal">
+							<p>前回担当したスタッフ</p>
+						</div>
+						<ul class="stafflist">
+							<span id="isNotNullCompanyCd" te:omittag="true">
+									<span id="isNotNullHaUserId" te:omittag="true">
+				    				<li>
+				    					<div class="displaytable">
+				    						<div>
+				    							<div class="thumbnail">
+				    								<div class="centered">
+
+														<span id="isNullHaUserImage" te:omittag="true">
+					    									<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+				    									</span>
+															<span id="isNotNullHaUserImage" te:omittag="true">
+					    									<img id="haUserImage" src="dummy" />
+														</span>
+				    								</div>
+				    							</div>
+				    						</div>
+				    						<div>
+				    							<div>
+				    								<p class="staffname_kana"><span id="haUserFurigana-10" te:omittag="true"/></p>
+				    								<p class="staffname"><span id="haUserName-10" te:omittag="true"/></p>
+				    								<p class="staffcomment"><span id="haUserProfile" te:omittag="true"/></p>
+				    							</div>
+				    						</div>
+				    					</div>
+				    					<div class="mgt10">
+				    						<a class="button h44" id="doHmml01002SelStaffLink" onclick="dummy">指名して予約する</a>
+				    						<input type="submit" id="doHmml01002"  style="display:none;"/>
+				    					</div>
+				    				</li>
+				    			</span>
+
+							</span>
+						</ul>
+					</span>
+				</span>
+			</span>
+
+			<div class="title_normal">
+				<p>スタッフ一覧</p>
+			</div>
+			<ul class="stafflist">
+
+
+				<span id="rowItems" te:omittag="true">
+
+				<span id="colItems" te:omittag="true">
+				<span id="isNotSelectStaff" te:omittag="true">
+
+					<span id="isNotNullCompanyCd" te:omittag="true">
+
+						<span id="isNullHaUserId" te:omittag="true">
+	    				<li>
+	    					<div class="displaytable">
+	    						<div>
+	    							<div class="thumbnail noimage">
+	    								<div class="centered">
+	    									<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+	    								</div>
+	    							</div>
+	    						</div>
+	    						<div>
+	    							<div>
+	    								<p class="staffname"><span id="haUserName-10" te:omittag="true"/></p>
+	    								<p><span id="haUserProfile" te:omittag="true"/></p>
+	    							</div>
+	    						</div>
+	    					</div>
+	    					<div class="mgt10">
+	    						<a class="button h44" id="doHmml01002Link" onclick="dummy">指名なしで予約する</a>
+	    						<input type="submit" id="doHmml01002"  style="display:none;"/>
+	    					</div>
+	    				</li>
+						</span>
+
+						<span id="isNotNullHaUserId" te:omittag="true">
+	    				<li>
+	    					<div class="displaytable">
+	    						<div>
+	    							<div class="thumbnail">
+	    								<div class="centered">
+
+											<span id="isNullHaUserImage" te:omittag="true">
+		    									<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+	    									</span>
+												<span id="isNotNullHaUserImage" te:omittag="true">
+		    									<img id="haUserImage" src="dummy" />
+												</span>
+
+	    								</div>
+	    							</div>
+	    						</div>
+	    						<div>
+	    							<div>
+	    								<p class="staffname_kana"><span id="haUserFurigana-10" te:omittag="true"/></p>
+	    								<p class="staffname"><span id="haUserName-10" te:omittag="true"/></p>
+	    								<p class="staffcomment"><span id="haUserProfile" te:omittag="true"/></p>
+	    							</div>
+	    						</div>
+	    					</div>
+	    					<div class="mgt10">
+	    						<a class="button h44" id="doHmml01002Link" onclick="dummy">指名して予約する</a>
+	    						<input type="submit" id="doHmml01002"  style="display:none;"/>
+	    					</div>
+	    				</li>
+	    			</span>
+
+				</span>
+
+    		</span>
+    		</span>
+    		</span>
+
+			</ul>
+		</div>
+	</div>
+
+</div>
+
+	<input type="hidden" id="displayServiceTimeFlg-999"/>
+	<input type="hidden" id="displayServicePriceFlg-999"/>
+
+  <input type="hidden" id="sCompanyCd"/>
+  <input type="hidden" id="sOfficeCd"/>
+  <input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

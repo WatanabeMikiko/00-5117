@@ -1,0 +1,164 @@
+package jp.co.groony.hm.web.hmma.hmma017;
+
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.KokyakuMileageDao;
+import jp.co.groony.hm.dao.OfficeDao;
+import jp.co.groony.hm.dao.TenpoGroupDao;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.KokyakuMileageDto;
+import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
+import jp.co.groony.util.GrDate;
+
+import org.apache.commons.lang.StringUtils;
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+
+/**
+ * ヘルプ設定 ロジック
+ *
+ * @author kyoya
+ */
+public class Hmma017B2Logic extends Hmma017Logic {
+
+	// /*----------------------------------------------*/
+	// /* メンバ変数 */
+	// /*----------------------------------------------*/
+
+	/**
+	 * 店舗グループDAO
+	 */
+	public TenpoGroupDao tenpoGroupDao;
+
+	/**
+	 * オフィスDAO
+	 */
+	public OfficeDao officeDao;
+
+	/**
+	 * ユーザ職種DAO
+	 */
+	public KokyakuMileageDao kokyakuMileageDao;
+
+	/**
+	 * 店舗リストの取得
+	 */
+	public List<FormListDto> getTenpoGroupLis(final Hmma017B2Page page) {
+
+		List<TenpoGroupDto> tenpoGroupLis = tenpoGroupDao.selectAllAndOneTenpo(
+				page.getHansokuUserDto().getCompanyCd());
+
+		//フォームリスト生成
+		List <FormListDto> tgFormLis = new ArrayList<FormListDto>();
+		//店舗リストをフォームリスト型に変換
+		for( TenpoGroupDto dto : tenpoGroupLis ){
+			String tenpoName = dto.getTenpoGroupName();
+			if (HmConst.TENPO_GROUP_KBN_ONE.equals(dto.getTenpoGroupKbn())) {
+				// 単独店舗の場合は略称の取得を試みる。
+				List<OfficeDto> officeList = officeDao.selectByTenpoGroupNo(dto.getCompanyCd(), dto.getTenpoGroupNo());
+				if (!officeList.isEmpty()) {
+					if (!StringUtils.isEmpty(officeList.get(0).getOfNameShort())) {
+						tenpoName = officeList.get(0).getOfNameShort();
+					}
+				}
+			}
+			tgFormLis.add(new FormListDto(tenpoName, dto.getTenpoGroupNo().toString()));
+		}
+		//フォーム型店舗リストを返す。
+		return tgFormLis;
+
+	}
+
+	/**
+	 * 顧客マイレージの登録
+	 */
+	public int insKokyakuMileage(final Hmma017B2Page page) {
+
+		KokyakuMileageDto kokyakuMileageDto = new KokyakuMileageDto();
+
+		// 売上高・来店数未入力チェック
+		if (page.kmSalesUriS == null && page.kmSalesUriE == null &&
+				page.kmComeCountS == null && page.kmComeCountE == null) {
+			throw new SRuntimeException("Eapp117i");
+		}
+
+		// 売上高大小チェック
+		if (page.kmSalesUriS != null && page.kmSalesUriE != null) {
+			if (page.kmSalesUriS > page.kmSalesUriE) {
+				throw new SRuntimeException("Eapp117g");
+			}
+		}
+
+		// 来店数大小チェック
+		if (page.kmComeCountS != null && page.kmComeCountE != null) {
+			if (page.kmComeCountS > page.kmComeCountE) {
+				throw new SRuntimeException("Eapp117h");
+			}
+		}
+
+		// 同じ店舗、優先度のレコードがないかチェック
+		if (kokyakuMileageDao.selCntBySchKey(
+				page.getHansokuUserDto().getCompanyCd(),
+				page.tenpoGroupNo,
+				page.mileagePriority, null) > 0) {
+			throw new SRuntimeException("Eapp117f");
+		}
+
+		// 登録
+		kokyakuMileageDto.setKyaMileageNo(kokyakuMileageDao
+				.getNextvalKyaMileageNoSeq());
+		kokyakuMileageDto.setKyaMileageName(page.kyaMileageName);
+		kokyakuMileageDto.setMileageTerm(page.mileageTerm);
+		kokyakuMileageDto.setTenpoGroupNo(page.tenpoGroupNo);
+		kokyakuMileageDto.setMileagePriority(page.mileagePriority);
+		kokyakuMileageDto.setKmSalesKbn(page.kmSalesKbn);
+		kokyakuMileageDto.setKmSalesUriS(page.kmSalesUriS);
+		kokyakuMileageDto.setKmSalesUriE(page.kmSalesUriE);
+		kokyakuMileageDto.setKmComeCountS(page.kmComeCountS);
+		kokyakuMileageDto.setKmComeCountE(page.kmComeCountE);
+		kokyakuMileageDto.setKmDiscountFlg(page.kmDiscountFlg);
+		if (Boolean.TRUE.equals(page.kmDiscountFlg)) {
+			if (Hmma017B2Page.KM_DISCOUNT_SELECT_PRICE
+					.equals(page.kmDiscountSelect)) {
+				kokyakuMileageDto.setKmDiscountPrice(page.kmDiscountPrice == null ? 0 : page.kmDiscountPrice);
+			} else if (Hmma017B2Page.KM_DISCOUNT_SELECT_PERCENT
+					.equals(page.kmDiscountSelect)) {
+				kokyakuMileageDto
+						.setKmDiscountPercent(page.kmDiscountPercent == null ? 0 : page.kmDiscountPercent);
+			}
+		}
+		kokyakuMileageDto.setKmPointFlg(page.kmPointFlg);
+		if (Boolean.TRUE.equals(page.kmPointFlg)) {
+			if (Hmma017B2Page.KM_POINT_SELECT_MULTI.equals(page.kmPointSelect)) {
+				kokyakuMileageDto.setKmPointMulti(page.kmPointMulti == null ? 0 : page.kmPointMulti);
+			} else if (Hmma017B2Page.KM_POINT_SELECT_FIX
+					.equals(page.kmPointSelect)) {
+				kokyakuMileageDto.setKmPointFix(page.kmPointFix == null ? 0 : page.kmPointFix);
+			}
+		}
+		kokyakuMileageDto.setSyncKeyDate(new Timestamp(System
+				.currentTimeMillis()));
+		kokyakuMileageDto.setSyncKbn("0");
+		kokyakuMileageDto.setRegUser(page.getHansokuUserDto().getHaUserId());
+		kokyakuMileageDto.setRegDate(GrDate.getSysTimestamp());
+		kokyakuMileageDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+		kokyakuMileageDto.setUpdDate(GrDate.getSysTimestamp());
+		kokyakuMileageDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+
+		int cnt;
+
+		try {
+			cnt = kokyakuMileageDao.insert(kokyakuMileageDto);
+		} catch (NotSingleRowUpdatedRuntimeException e) {
+			// 排他エラー
+			throw new SRuntimeException("Wapp0001");
+		}
+
+		return cnt;
+	}
+
+}

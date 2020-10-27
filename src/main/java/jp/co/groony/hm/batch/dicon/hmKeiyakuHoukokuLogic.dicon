@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  	<include path="j2ee.dicon"/>
+  	<include path="dao.dicon"/>
+  	<include path="jp/co/groony/hm/batch/dicon/hmSendMailDataLogic.dicon"/>
+
+	<!-- 契約報告共通に関する共通ロジックdicon -->
+	
+	<!-- Logic -->
+	<!-- 送信メールデータに関する共通ロジック -->
+	<component name="HmSendMailDataLogic" class="jp.co.groony.hm.logic.HmSendMailDataLogic"/>
+	
+	<!-- メール送信共通ロジック -->
+	<component name="HmMailSender" class="jp.co.groony.hm.HmMailSender"/>
+	
+	<!-- hm共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	
+	<!-- DAO -->
+	<!-- サービステーブルDAO -->
+	<component name="ServiceDao" class="jp.co.groony.hm.dao.ServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 販促ユーザテーブルDAO -->
+	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 購入サービステーブルDAO -->
+	<component name="KounyuServiceDao" class="jp.co.groony.hm.dao.KounyuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- アプリサービス機能テーブル共通DAO -->
+	<component name="ServiceFuncMapDao" class="jp.co.groony.hm.dao.ServiceFuncMapDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- ユーザサービステーブル共通DAO -->
+	<component name="UserServiceDao" class="jp.co.groony.hm.dao.UserServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- ユーザサービスグループテーブル共通DAO -->
+	<component name="UserSrvGroupDao" class="jp.co.groony.hm.dao.UserSrvGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- ユーザサービスパートテーブル共通DAO -->
+	<component name="UserServicePartDao" class="jp.co.groony.hm.dao.UserServicePartDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- メルマガテーブルDAO -->
+	<component name="MailMagazineDao" class="jp.co.groony.hm.dao.MailMagazineDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- メルマガテンプレテーブルDAO -->
+	<component name="MgTemplateDao" class="jp.co.groony.hm.dao.MgTemplateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- DM送信テーブルDAO -->
+	<component name="DmSenderDao" class="jp.co.groony.hm.dao.DmSenderDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- アンケートテーブルDAO -->
+	<component name="EnqueteDao" class="jp.co.groony.hm.dao.EnqueteDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- ジョイントメールテンプレテーブルDAO -->
+	<component name="MailProTemplateDao" class="jp.co.groony.hm.dao.MailProTemplateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- ジョイントメールアプリテーブルDAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 契約情報受信者TBL DAO -->
+	<component name="ReceiptMailDao" class="jp.co.groony.hm.dao.ReceiptMailDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 汎用マスタテーブルDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 会社別汎用マスタテーブルDAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- パラメータマスタテーブルDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- 会社別パラメータマスタテーブルDAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+	<!-- ユーザ別パラメータマスタテーブルDAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	
+</components>

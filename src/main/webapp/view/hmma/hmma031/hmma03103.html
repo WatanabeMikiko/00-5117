@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>小口精算-仕訳科目メンテ</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma031/hmma031.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma03103Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+
+		<ul class="groupTabContainer">
+			<li>
+				<a onclick="linkSubmit('doHmma03100');">一覧</a>
+				<input type="submit" id="doHmma03100" style="display:none;"/>
+			</li>
+<span id="isAuthCashbookEdit-1" te:omittag="true">
+			<li>
+				<a onclick="linkSubmit('doHmma03102');">設定</a>
+				<input type="submit" id="doHmma03102" style="display:none;"/>
+			</li>
+</span>
+			<li class="stay">
+				<a onclick="linkSubmit('doHmma03103');">仕訳科目</a>
+				<input type="submit" id="doHmma03103" style="display:none;"/>
+			</li>
+			<li>
+				<a onclick="linkSubmit('doHmma03104');">取引先名</a>
+				<input type="submit" id="doHmma03104" style="display:none;"/>
+			</li>
+			<li>
+				<a onclick="linkSubmit('doHmma03105');">摘要項目</a>
+				<input type="submit" id="doHmma03105" style="display:none;"/>
+			</li>
+		</ul>
+	</div><!-- subMenuCenter -->
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：<span id="syozokuTenpoGroupName" /></span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<span id="isAuthCashbookEdit-2" te:omittag="true">
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>
+			POSレジの小口精算画面で表示する仕訳科目を設定します。
+		</p>
+	</div>
+</span>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+
+<table width="100%">
+<span id="isAuthCashbookEdit-3" te:omittag="true">
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />仕訳科目の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+					<tr>
+						<th class="nowrap" width="10">
+							<p>順序</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" maxlength="9" id="dispOrderForIns" title="順序" style="ime-mode: disabled; width:60px;" onkeypress="enterCancel(event||window.event,'');"/>
+							<span id="dispOrderForInsMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>仕訳科目名</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" maxlength="30" id="journalNameForIns" title="仕訳科目名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+							<span id="journalNameForInsMessage" class="valimes"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく仕訳科目を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+</span>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">仕訳科目一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap" width="65px">
+							<p>順序</p>
+						</td>
+						<td class="nowrap">
+							<p>仕訳科目名</p>
+						</td>
+<span id="isAuthCashbookEdit-4" te:omittag="true">
+						<td width="8%" class="end nowrap">
+							<p>	削除</p>
+						</td>
+</span>
+					</tr>
+
+					<span id="journalTypeDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td style="text-align: left;" class="nowrap" width="65px">
+				  			<input type="hidden" id="journalTypeDtoIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+<span id="isAuthCashbookEdit-5" te:omittag="true">
+					  		<input type="text" class="T_currency inputText" id="dispOrder" title="順序" maxlength="9" onkeypress="enterCancel(event||window.event);" style="width:60px; ime-mode: disabled;"/><br/>
+					  		<span id="dispOrderMessage" class="valimes"/>
+</span>
+<span id="isNotAuthCashbookEdit-5" te:omittag="true">
+							<span id="dispOrder" te:omittag="true"></span>
+</span>
+					  	</td>
+					  	<td style="text-align: left;">
+<span id="isAuthCashbookEdit-6" te:omittag="true">
+					  		<input type="text" class="inputText" maxlength="30" id="journalName" title="仕訳科目名" onkeypress="enterCancel(event||window.event);" style="width:99%;"/><br/>
+					  		<span id="journalNameMessage" class="valimes"/>
+</span>
+<span id="isNotAuthCashbookEdit-6" te:omittag="true">
+							<span id="journalName" te:omittag="true"></span>
+</span>
+					  	</td>
+<span id="isAuthCashbookEdit-7" te:omittag="true">
+					  	<td width="60">
+					  		<a id="journalTypeDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+							</td>
+</span>
+						</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<span id="isSaveDispFlg" te:omittag="true">
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a>
+		<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+	</div>
+</span>
+
+</form>
+</body></html>

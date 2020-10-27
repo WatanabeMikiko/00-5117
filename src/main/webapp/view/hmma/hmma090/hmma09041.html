@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 来店動機のメンテナンス</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09041.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09041Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+
+<div id="subMenu">
+    <!-- サブ機能メニュー -->
+        <div id="subMenuCenter" class="pl15">
+            <table><tr>
+                <td colspan="1" class="stay" rowspan="1">
+                    <a onclick="linkSubmit('doHmma09041');" shape="rect">来店動機一覧</a>
+                    <input type="submit" id="doHmma09041" style="display:none;"/>
+                </td>
+                <td colspan="1" class="off" rowspan="1">
+                    <a onclick="linkSubmit('doHmma090E1');" shape="rect">来店動機グループ</a>
+                    <input type="submit" id="doHmma090E1" style="display:none;"/>
+                </td>
+            </tr></table>
+        </div>
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		POSレジで選択する来店動機を設定します。
+	</p>
+</div>
+
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />来店動機の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10">
+						<p>順序</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="dspOrderForIns" title="順序" style="ime-mode: disabled; width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dspOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10">
+						<p>来店動機名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="raitenDokiNmForIns" title="来店動機名" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="raitenDokiNmForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+                <tr>
+                    <th class="nowrap" width="10">
+                        <p>来店動機グループ</p>
+                    </th>
+                    <td>
+                        <select id="raitenDokiGroupCdForIns" style="width:200px;"/>
+                        <span id="raitenDokiGroupCdForInsMessage" class="valimes"/>
+                    </td>
+                </tr>
+                <tr id="isCustomizeRinx-1" te:ommitag="true">
+                    <th class="nowrap" width="10">
+                        <p>分類</p>
+                    </th>
+                    <td>
+                        <select id="itemCategoryCdForIns" onchange="if (this.value=='2') document.getElementById('introductionOfficeCdForIns').disabled=false; else document.getElementById('introductionOfficeCdForIns').disabled=true;"/>
+                        <span id="itemCategoryCdForInsMessage" class="valimes"/>
+                    </td>
+                </tr>
+                <tr id="isCustomizeRinx-2" te:ommitag="true">
+                    <th class="nowrap" width="10">
+                        <p>紹介元店舗</p>
+                    </th>
+                    <td>
+                        <select id="introductionOfficeCdForIns" disabled="disabled"/>
+                        <span id="introductionOfficeCdForInsMessage" class="valimes"/>
+                    </td>
+                </tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく来店動機を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/users.png" />来店動機一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td id="isCustomizeRinx-7" te:ommitag="true" class="nowrap">
+                            <p>コード</p>
+						</td>
+						<td class="nowrap" width="22">
+							<p>順序</p>
+						</td>
+						<td class="nowrap">
+                            <p>来店動機グループ</p>
+                        </td>
+						<td class="nowrap">
+							<p>来店動機名</p>
+						</td>
+						<td id="isCustomizeRinx-3" te:ommitag="true" class="nowrap">
+							<p>分類</p>
+						</td>
+						<td id="isCustomizeRinx-4" te:ommitag="true" class="nowrap">
+							<p>紹介元店舗</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>	削除</p>
+						</td>
+					</tr>
+
+					<span id="raitenItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+					  	<td id="isCustomizeRinx-8" te:ommitag="true" class="nowrap" width="32">
+						  	<span id="itemCd" te:ommitag="true" />
+					  	</td>
+						<td class="nowrap" width="22">
+				  			<input type="hidden" id="raitenIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="dspOrder" title="順序" onkeypress="enterCancel(event||window.event);" style="width:30px; ime-mode: disabled;"/><br/>
+					  		<span id="dspOrderMessage" class="valimes"/>
+					  	</td>
+					  	<td class="nowrap" width="100">
+                            <select id="raitenDokiGroupCd" style="width:160px;"/>
+                            <span id="raitenDokiGroupCdMessage" class="valimes"/>
+                        </td>
+					  	<td>
+					  		<input type="text" class="inputText" id="raitenDokiNm" title="来店動機名" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="raitenDokiNmMessage" class="valimes"/>
+					  	</td>
+					  	<td id="isCustomizeRinx-5" te:ommitag="true" class="nowrap" width="100">
+                            <select id="itemCategoryCd" onchange="dummy"/>
+                            <span id="itemCategoryCdMessage" class="valimes"/>
+                        </td>
+					  	<td id="isCustomizeRinx-6" te:ommitag="true" class="nowrap" width="100">
+                            <select id="introductionOfficeCd" disabled="disabled"/>
+                            <span id="introductionOfficeCdMessage" class="valimes"/>
+                        </td>
+					  	<td width="60">
+					  		<a id="raitenDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+							</td>
+						</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">更新</a>
+	<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+</div>
+
+
+
+<span id="isNotCustomizeESALON" te:omittag="true">
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		初回来店動機入力が必須かどうかを設定します。
+	</p>
+</div>
+
+<h3 class="mb0"><p class="icoStar icoPositionH3">初回来店動機入力を一括設定</p></h3>
+<div class="tableBackBottom pl15 pr15 pt10 pb10 clearfix">
+	<a class="btn btn_6c fleft mr10" onclick="linkSubmit('doAllSelect');"><img src="../../../img/hmma/icon/config.gif" />一括設定</a>
+	<input type="submit" id="doAllSelect" style="display:none;"/>
+	<p class="fleft f10 pt10">
+	※一括設定を行うと、現在設定されている設定がすべて上書きされます。
+	</p>
+</div>
+
+<h3 class="mb0"><p class="icoStar icoPositionH3">初回来店動機入力を店舗ごとに設定</p></h3>
+<table width="100%">
+<!-- =======================一覧======================= -->
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('09041','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('09041','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+
+
+<!-- 一覧表示 -->
+
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<input type="hidden" id="officeItemsSave" />
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap sort" onclick="linkSubmit('doPosUserGrpNameSort');">
+						<div class="maillist_title_cell" title="店舗名で並べ替え">
+							<a>店舗名</a>
+							<input type="submit" id="doPosUserGrpNameSort" style="display:none;"/>
+							<div id="posUserGrpNameSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="posUserGrpNameSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td class="nowrap" width="30">
+						<p>入力設定</p>
+					</td>
+					<td class="nowrap" width="22">
+						<p>操作</p>
+					</td>
+				</tr>
+			<!-- 繰り返し-->
+					<tbody id="officeItems" te:omittag="true">
+						<tr id="posUserGrprow" class="dummy">
+							<td class="nowrap">
+								<p class="icoShop2"><span id="ofNameDisp" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap" width="30">
+								<span id="isPsmRaitenDouki" te:omittag="true">
+									<p class="icoAccept">必須にする</p>
+								</span>
+								<span id="isNotPsmRaitenDouki" te:omittag="true">
+									<p class="icoAcceptDown fGrayExLight">必須にしない</p>
+								</span>
+							</td>
+							<td class="nowrap" width="22">
+								<a class="btn btn_4c mr10" id="doHmma09042Link" onclick="dummy"><img src="../../../img/hmma/icon/edit.gif" />編集</a>
+								<input type="submit" id="doHmma09042" style="display:none;"/>
+								<input type="hidden" id="officeIndex-x"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+		<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="320">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">
+					<span id="isdspPrevFlg-21" class="prev">
+						<a onclick="movePage090('09041','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ
+						</a>
+					</span>
+					<span id="pageItems-21">
+						<span id="isNotnowPageFlg" te:omittag="true">
+							<span><a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+								<span id="page" te:omittag="true"/>
+							</a>
+							</span>
+						</span>
+						<span id="isnowPageFlg" class="stay">
+							<a><span id="page" te:omittag="true"/></a>
+						</span>
+					</span>
+					<span id="isdspNextFlg-21" class="next">
+						<a onclick="movePage090('09041','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+						</a>
+					</span>
+				</td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:<div id="pageLimit09041Items"><input type="hidden" id="pageLimit09041Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		</td>
+		</tr>
+</table>
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+<!-- save data 09041 -->
+<input type="hidden" id="pageNum09041"/>
+<input type="hidden" id="sortType09041"/>
+<input type="hidden" id="pageLimit09041ItemsSave" />
+<input type="hidden" id="page09041"/>
+<input type="hidden" id="clkPrevFlg09041"/>
+<input type="hidden" id="clkNextFlg09041"/>
+<input type="hidden" id="clkLastFlg09041"/>
+<input type="hidden" id="lastPageNum09041"/>
+
+<input type="hidden" id="customizeESALON"/>
+</form>
+</body></html>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<meta http-equiv="imagetoolbar" content="no" />
+<title>Live Members | チャージ・プリペイド・金券残高</title>
+
+<!-- jquery-ui -->
+
+<!-- CSS -->
+
+<!-- JS -->
+
+</head>
+
+<body>
+
+	<form id="hmml01081Form" onsubmit="return doubleSubmitChk()">
+
+		<div id="allMessagesDisp" class="error" style="dummy">
+			<span id="allMessages" te:omittag="true"/>
+		</div>
+		
+		<h2>チャージ・プリペイド・金券残高</h2>
+		
+		<span id="isExistSalesChargeTickets" te:omittag="true">
+			<div id="baseContentsContainer">
+			
+				<h3>チャージ・プリペイド・金券残高の情報です。</h3>
+			
+				<div id="contentsContainer">
+				
+					<table class="formTable" width="100%">
+						<tr>
+							<td width="70%">
+								<p>チケット名</p>
+							</td>
+							<td width="15%">
+								<p>残高</p>
+							</td>
+							<td width="15%">
+								<p>有効期限</p>
+							</td>
+						</tr>
+						<span id="salesChargeTicketsDtoItems" te:omittag="true">
+							<tr>
+								<td>
+									<p><span id="goodsName" te:omittag="true"/></p>
+								</td>
+								<td>
+									<p>\<span id="useablePrice" te:omittag="true"/></p>
+								</td>
+								<td>
+									<p><span id="limitDate" te:omittag="true"/></p>
+								</td>
+							</tr>
+						</span>
+					</table>
+				
+				</div>
+				
+			</div>
+		</span>
+		
+		<span id="isNotExistSalesChargeTickets" te:omittag="true">
+			<h3>チャージ・プリペイド・金券残高は存在しておりません。</h3>
+			<div id="contentsContainer">
+				<div class="thankyou clearfix">
+					<p class="f18 bold">チャージ・プリペイド・金券残高は存在しておりません。</p>
+					<p class="tCenter clearfix"><a class="linkCursor2" id="goReservTop" href="dummy">トップ</a></p>
+				</div>
+			</div>
+		</span>
+
+		<!-- save object -->
+		<input type="hidden" id="sCompanyCd" />
+		<input type="hidden" id="sOfficeCd" />
+
+	</form>
+
+</body>
+
+</html>

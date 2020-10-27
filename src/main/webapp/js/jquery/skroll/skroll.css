@@ -1,0 +1,55 @@
+@charset "utf-8";
+
+#skroll {
+	margin: 2em auto 0;
+	xposition: relative; /* これはJSで追加する */
+	overflow: scroll; /* これはJSで追加する */
+}
+
+.skrollTenpoModal {
+	height: 550px;
+}
+
+.skrollMailSenderModal {
+	height: 400px;
+}
+
+.skrollMailReciverModal {
+	height: 400px;
+}
+
+.skrollSigRefModal {
+	height: 500px;
+}
+
+.skrollKokyakuListModal {
+	height: 450px;
+}
+
+.skrollTicketsGoodsListModal {
+	height: 600px;
+}
+
+.skrollNewsLetterSenderModal {
+	height: 400px;
+}
+
+.skrollGoodsListModal {
+	height: 500px;
+}
+
+.skrollCourponTemplateModal {
+	height: 740px;
+}
+
+.skrollMailTemplateModal {
+	height: 600px;
+}
+
+.skrollSelAddressModal {
+	height: 600px;
+}
+
+.skrollRegMailMagazineModal {
+	height: 400px;
+}

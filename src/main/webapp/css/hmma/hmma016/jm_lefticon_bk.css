@@ -1,0 +1,311 @@
+
+/* 現在開いてるフォルダ
+________________________________________________________________________________ */
+.mbox_open
+{
+	color:#333;
+	overflow:hidden;
+	font-weight:bold;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:#cadeff url(../../../img/hmma/icon/folder_open.gif) no-repeat 15px 5px;
+}
+
+.mbox_open span
+{
+	color:#333;
+}
+
+/* フォルダ
+________________________________________________________________________________ */
+ol.leftMenuJM li.normal a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:14px;
+	line-height:28px;
+}
+ol.leftMenuJM li.normal a:link
+{
+	color:#333333;
+	text-decoration:none;
+	background:#ffffff;
+}
+ol.leftMenuJM li.normal a:hover
+{
+	color:#333333;
+	text-decoration:none;
+	background:#d7edf0;
+}
+ol.leftMenuJM li.normal a:visited
+{
+	color:#333333;
+	text-decoration:none;
+	background:#ffffff;
+}
+
+
+.mbox a
+{
+	color:#333333;
+	overflow:hidden;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/folder_close.gif) no-repeat 15px 5px;	
+}
+.mbox a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/folder_close.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+.mbox a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/folder_close.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+.mbox a:visited
+{
+	text-indent:34px;
+	background:#ded6ec url(../../../img/hmma/icon/folder_close.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+
+/* ゴミ箱
+________________________________________________________________________________ */
+
+.rbox_open
+{
+	color:#111111;
+	overflow:hidden;
+	font-weight:bold;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:#ffdf72 url(../../../img/hmma/icon/recycle.gif) no-repeat 15px 5px;	
+}
+
+.rbox_open span
+{
+}
+
+.rbox a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/recycle.gif) no-repeat 15px 5px;	
+}
+.rbox a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/recycle.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+.rbox a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/recycle.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+.rbox a:visited
+{
+	text-indent:34px;
+	background:#ffdf72 url(../../../img/hmma/icon/recycle.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+
+/* ゴミ箱
+________________________________________________________________________________ */
+ol.leftMenuJM li.address a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/addressbook.gif) no-repeat 15px 5px;	
+}
+ol.leftMenuJM li.address a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/addressbook.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.address a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/addressbook.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.address a:visited
+{
+	text-indent:34px;
+	background:#ffdf72 url(../../../img/hmma/icon/addressbook.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+
+
+ol.leftMenuJM li.template a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/template.gif) no-repeat 15px 5px;	
+}
+ol.leftMenuJM li.template a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/template.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.template a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/template.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.template a:visited
+{
+	text-indent:34px;
+	background:#ffdf72 url(../../../img/hmma/icon/template.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+
+
+ol.leftMenuJM li.dataimport a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/import_book.gif) no-repeat 15px 5px;	
+}
+ol.leftMenuJM li.dataimport_disabled a
+{
+	color:#909090;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/import_book.gif) no-repeat 15px 5px;	
+}
+ol.leftMenuJM li.dataimport a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/import_book.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.dataimport a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/import_book.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.dataimport a:visited
+{
+	text-indent:34px;
+	background:#ffdf72 url(../../../img/hmma/icon/import_book.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+
+ol.leftMenuJM li.dataexport a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/export_book.gif) no-repeat 15px 5px;	
+}
+ol.leftMenuJM li.dataexport a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/export_book.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.dataexport a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/export_book.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.dataexport a:visited
+{
+	text-indent:34px;
+	background:#ffdf72 url(../../../img/hmma/icon/export_book.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+
+
+ol.leftMenuJM li.setting a
+{
+	color:#333333;
+	display:block;
+	height:28px;
+	width:100%;
+	text-indent:34px;
+	line-height:28px;
+	background:url(../../../img/hmma/icon/config.gif) no-repeat 15px 5px;	
+}
+ol.leftMenuJM li.setting a:link
+{
+	text-indent:34px;
+	background:#ffffff url(../../../img/hmma/icon/config.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.setting a:hover
+{
+	text-indent:34px;
+	background:#d7edf0 url(../../../img/hmma/icon/config.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}
+ol.leftMenuJM li.setting a:visited
+{
+	text-indent:34px;
+	background:#ffdf72 url(../../../img/hmma/icon/config.gif) no-repeat 15px 5px;
+	color:#333333;
+	text-decoration:none;
+}

@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>LiveMembers 基本設定</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma090M5.css?var=201703" type="text/css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090M5.js?var=3"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+<script>
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+</script>
+
+
+</head>
+<body>
+
+<form id="hmma090M5Form" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+						<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<span id="isNewReservationFormFlg" te:omittag="true">
+				<span id="isnewReservationFormBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M4');" shape="rect">&nbsp;</a>LiveMembers 基本設定</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop">会員ページ予約受付</th>
+					<td>LiveMembersから予約受付を有効にするかの設定です。</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">金額</th>
+					<td>商品金額、合計金額が表示されます。</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">施術時間</th>
+					<td>商品施術時間、合計施術時間、予約終了時間が表示されます。</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">同一顧客予約可能数</th>
+					<td>同一顧客がLiveMembers予約(PC・携帯)から予約出来る件数を設定します。設定を行ってもPOS端末・WEB予約管理画面からは件数の制限はなく予約を入れる事が可能です。 ※LiveMembers予約(PC・携帯)からの予約可能数に制限が必要ない場合は「0｣に設定して下さい。</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">予約受付時間</th>
+					<td>LiveMembersからの予約をする際に、現在時刻から1時間単位で予約を受け付ける設定です。</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">予約キャンセル締切時間</th>
+					<td>予約時間から何時間前までLiveMembersからキャンセル可能か設定してください。<span class="f10">※設定が無い場合は、常にキャンセル可能になります。</span></td>
+				</tr>
+				<tr>
+					<th class="f12 vTop">メールに表示する店舗名</th>
+					<td>お客様宛て予約確認メールに店舗名として表示する項目を選択してください。</td>
+				</tr>
+				<span id="isNewformDisp-3" te:omittag="true">
+					<tr>
+						<th class="f12 vTop">新規予約フォーム</th>
+						<td>
+							LiveMembersとは別の予約フォームにより、新規顧客からの予約を受け付けます。（※予約を受付けるには[会員ページ予約受付]も有効にしてください)<br/>
+							新規予約フォームの作成はメニューの[新規予約フォーム]から行ってください。
+						</td>
+					</tr>
+					<tr>
+						<th class="f12 vTop">TOPログイン</th>
+						<td>LiveMembersのTOPをログイン画面にします。無効の場合はTOPは商品選択画面になります。</td>
+					</tr>
+				</span>
+				<span id="isAutoStaffAssignSettingFlg-1" te:omittag="true">
+					<tr>
+						<th class="f12 vTop">担当者自動振り分け</th>
+						<td>
+							予約管理画面の未設定に登録されるお客様のご予約を、LiveMembers予約優先順位に沿って担当者自動振分を行う機能になります。<br/>
+							※LiveMembers予約優先順位はマスタメンテ/スタッフ管理にて設定して下さい。
+						</td>
+					</tr>
+				</span>
+			</table>
+		</div>
+	</div>
+
+	<span id="isIkkatuAble">
+    	<div class="reflectionacc">
+    	<h4 class="dropDown">一括反映</h4>
+			<div class="accordionbox">
+    		<table width="100%" class="normalTable">
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>会員ページ予約受付</p>
+    				</th>
+    				<td>
+								<label><input type="checkbox" id="ikkatuKaiinPageReservationFlag"/>有効にする</label>
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>金額</p>
+    				</th>
+    				<td>
+								<label><input type="checkbox" id="ikkatuDisplayServicePriceFlg"/>表示する</label>
+                <span id="ikkatuLmGoodsDispTaxKbn_ope">
+                    <label><input type="radio" id="ikkatuLmGoodsDispTaxKbn1_ope" name="ikkatuLmGoodsDispTaxKbn_ope" value="0" disabled="disabled"/><span name="ikkatuLmGoodsDispTaxKbn_opeTitle" class="ml2 disabled">税込</span></label>
+                    <span name="ikkatuLmGoodsDispTaxKbn_opeTitle" class="disabled">／</span>
+                    <label><input type="radio" id="ikkatuLmGoodsDispTaxKbn2_ope" name="ikkatuLmGoodsDispTaxKbn_ope" value="1" disabled="disabled"/><span name="ikkatuLmGoodsDispTaxKbn_opeTitle" class="ml2 disabled">税抜</span></label>
+                </span>
+
+								<input type="hidden" id="ikkatuLmGoodsDispTaxKbn" />
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>施術時間</p>
+    				</th>
+    				<td>
+								<label><input type="checkbox" id="ikkatuDisplayServiceTimeFlg"/>表示する</label>
+    				</td>
+    			</tr>
+    			<!-- LiveMembersアプリ開発初期段階で追加されたと思われる。使用されていないのでコメントアウト。
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>電話番号登録</p>
+    				</th>
+    				<td>
+								<label><input type="checkbox" id="ikkatuRequiredKokyakuTel"/>必須にする</label>
+    				</td>
+    			</tr>
+    			-->
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>同一顧客予約可能数</p>
+    				</th>
+    				<td>
+    						<input type="text" class="inputText" id="ikkatuPossibleCount" title="同一顧客予約可能数" style="ime-mode: active; width:24px;" onkeypress="enterCancel(event||window.event,'');"/>
+    						件
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>予約受付時間</p>
+    				</th>
+    				<td>
+    						<input type="text" class="inputText" id="ikkatuPsmReservationImpossibleOnTime" title="予約受付時間" style="ime-mode: active; width:24px;" onkeypress="enterCancel(event||window.event,'');"/>
+    						時間後から予約受付
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>予約キャンセル締切時間</p>
+    				</th>
+    				<td>
+    						<input type="text" class="inputText" id="ikkatuCancelLimitTimeHour" title="キャンセル締切時間" style="ime-mode: active; width:24px;" onkeypress="enterCancel(event||window.event,'');"/>
+    						時間前までキャンセル可能
+    				</td>
+    			</tr>
+    			<tr>
+    				<th width="10" class="nowrap">
+    					<p>メールに表示する店舗名</p>
+    				</th>
+    				<td>
+						<select id="ikkatuMailTenpoNameKbn"></select>
+    				</td>
+    			</tr>
+
+				<span id="isNewformDisp" te:omittag="true">
+					<tr>
+						<th width="10" class="nowrap">
+							<p>新規予約フォーム</p>
+						</th>
+						<td>
+							<label><input type="checkbox" id="ikkatuNewReservationFormFlg"/>有効にする</label>
+						</td>
+					</tr>
+					<tr>
+						<th width="10" class="nowrap">
+							<p>TOPログイン</p>
+						</th>
+						<td>
+							<label><input type="checkbox" id="ikkatuTopLoginFlg"/>有効にする</label>
+						</td>
+					</tr>
+				</span>
+				<span id="isNotNewformDisp" te:omittag="true">
+					<input type="checkbox" id="ikkatuNewReservationFormFlg-1" style="display:none;"/>
+					<input type="checkbox" id="ikkatuTopLoginFlg-1" style="display:none;"/>
+				</span>
+
+
+				<span id="isAutoStaffAssignSettingFlg-2" te:omittag="true">
+					<tr>
+						<th width="10" class="nowrap">
+							<p>担当者自動振り分け</p>
+						</th>
+						<td>
+							<label><input type="checkbox" id="ikkatuAutoStaffAssignFlg"/>有効にする</label>
+						</td>
+					</tr>
+				</span>
+				<span id="isNotAutoStaffAssignSettingFlg-3" te:omittag="true">
+					<input type="checkbox" id="ikkatuAutoStaffAssignFlg" style="display:none;"/>
+				</span>
+
+    		</table>
+
+    		<div class="pt10 pb10">
+    				<a class="btn btn_6c centerAuto" id="ikkatuButton">一括反映</a>
+    				<p style="text-align:center; margin-top:10px;">※一括反映を行うと、現在設定されている設定がすべて上書きされます。 反映後、設定するボタンを押してください。</p>
+    		</div>
+
+
+    	</div>
+    	</div>
+  </span>
+
+</div>
+
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+				<table width="100%">
+					<tr>
+						<td class="vTop" width="102">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('090M5','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration: none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('090M5','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+		<td class="tableBack">
+		<div id="edit_div">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td class="nowrap" colspan="2" >
+						<p>店舗名</p>
+					</td>
+					<td class="nowrap">
+						<p>会員ページ予約受付</p>
+					</td>
+					<td class="nowrap">
+						<p>金額</p>
+					</td>
+					<td class="nowrap">
+						<p>施術時間</p>
+					</td>
+					<!-- LiveMembersアプリ開発初期段階で追加されたと思われる。使用されていないのでコメントアウト。
+					<td class="nowrap">
+						<p>電話番号</p>
+					</td>
+					-->
+					<td class="nowrap">
+						<p>同一顧客予約可能数</p>
+					</td>
+					<td class="nowrap">
+						<p>予約受付時間</p>
+					</td>
+					<td class="nowrap">
+						<p>予約キャンセル締切時間</p>
+					</td>
+					<td class="nowrap">
+						<p>メールに表示する店舗名</p>
+					</td>
+
+					<span id="isNewformDisp-1" te:omittag="true">
+						<td class="nowrap">
+							<p>新規予約フォーム</p>
+						</td>
+						<td class="nowrap">
+							<p>TOPログイン</p>
+						</td>
+					</span>
+
+					<span id="isAutoStaffAssignSettingFlg-4" te:omittag="true">
+						<td class="nowrap">
+							<p>担当者自動振り分け</p>
+						</td>
+					</span>
+
+				</tr>
+				<tbody id="reservationTextManagementItems">
+					<tr id="reservationTextManagementRow" class="dummy">
+						<td class="nowrap" width="10">
+							<p><span id="ofNameDisp" te:omittag="true"/></p>
+								<input type="hidden" id="officeCd" />
+						</td>
+						<td class="nowrap">
+							<p>&nbsp;&nbsp;&nbsp;</p>
+						</td>
+						<td class="nowrap" style="padding-left:0;">
+
+								<label><input type="checkbox" id="kaiinPageReservationFlag"/>有効にする</label>
+						</td>
+						<td class="nowrap" style="padding-left:0;">
+
+								<label><input type="checkbox" id="displayServicePriceFlg"/>表示する</label>
+                <span id="lmGoodsDispTaxKbn_ope">
+                    <label><input type="radio" id="lmGoodsDispTaxKbn1_ope" name="lmGoodsDispTaxKbn_ope" value="0" disabled="dummy"/><span id="lmGoodsDispTaxKbn1_opeTitle" name="dummy" class="dummy">税込</span></label>
+                   	<span id="lmGoodsDispTaxKbn_sl_opeTitle" name="dummy" class="dummy">／</span>
+                    <label><input type="radio" id="lmGoodsDispTaxKbn2_ope" name="lmGoodsDispTaxKbn_ope" value="1" disabled="dummy"/><span id="lmGoodsDispTaxKbn2_opeTitle" name="dummy" class="dummy">税抜</span></label>
+                </span>
+								<input type="hidden" id="lmGoodsDispTaxKbn" />
+
+						</td>
+						<td class="nowrap" style="padding-left:0;">
+
+								<label><input type="checkbox" id="displayServiceTimeFlg"/>表示する</label>
+						</td>
+						<!-- LiveMembersアプリ開発初期段階で追加されたと思われる。使用されていないのでコメントアウト。
+						<td class="nowrap" style="padding-left:0;">
+
+								<label><input type="checkbox" id="requiredKokyakuTel"/>必須にする</label>
+						</td>
+						-->
+
+						<td class="nowrap" style="padding-left:0;">
+
+    						<input type="text" class="inputText" id="possibleCount" title="同一顧客予約可能数" style="ime-mode: active; width:24px;" onkeypress="enterCancel(event||window.event,'');"/>
+    						件
+
+    						<span id="possibleCountMessage" class="valimes"/>
+						</td>
+
+
+						<td class="nowrap" style="padding-left:0;">
+
+    						<input type="text" class="inputText" id="psmReservationImpossibleOnTime" title="予約受付時間" style="ime-mode: active; width:24px;" onkeypress="enterCancel(event||window.event,'');"/>
+    						時間後から
+    						<span id="psmReservationImpossibleOnTimeMessage" class="valimes"/>
+						</td>
+
+						<td class="nowrap" style="padding-left:0;">
+
+    						<input type="text" class="inputText" id="cancelLimitTimeHour" title="キャンセル締切時間" style="ime-mode: active; width:24px;" onkeypress="enterCancel(event||window.event,'');"/>
+    						時間前まで
+    						<span id="cancelLimitTimeHourMessage" class="valimes"/>
+						</td>
+
+						<td class="nowrap" style="padding-left:0;">
+							<select id="mailTenpoNameKbn"></select>
+						</td>
+
+						<span id="isNewformDisp-2" te:omittag="true">
+							<td class="nowrap" style="padding-left:0;">
+									<label><input type="checkbox" id="newReservationFormFlgCol"/>有効にする</label>
+							</td>
+							<td class="nowrap" style="padding-left:0;">
+									<label><input type="checkbox" id="topLoginFlg"/>有効にする</label>
+							</td>
+						</span>
+						<span id="isNotNewformDisp-2" te:omittag="true">
+							<input type="checkbox" id="newReservationFormFlgCol-1" style="display:none;"/>
+							<input type="checkbox" id="topLoginFlg-1" style="display:none;"/>
+						</span>
+
+						<span id="isAutoStaffAssignSettingFlg-5" te:omittag="true">
+							<td class="nowrap" style="padding-left:0;">
+								<label><input type="checkbox" id="autoStaffAssignFlg"/>有効にする</label>
+							</td>
+						</span>
+
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+		<tr>
+			<td width="260">&nbsp;</td>
+			<td class="pagerBottom" align="center">&nbsp;
+				<span id="isdspPrevFlg-21" class="prev">
+		        	<a id="prevPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090M5','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+		        </span>
+
+		        <span id="pageItems-21">
+		        	<span id="isNotnowPageFlg">
+		        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		        			<span id="page" te:omittag="true"/>
+		        		</a>
+		        	</span>
+		        	<span id="isnowPageFlg" class="stay">
+		        		<span id="page" te:omittag="true"/>
+		        	</span>
+		        </span>
+				<span id="isdspNextFlg-21" class="next">
+	        		<a id="nextPageLinksBottom" href="javascript:void(0);" onclick="movePage090('090M5','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+	        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+				</span>
+			</td>
+
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:
+				<div id="pageLimit090M5Items"><input type="hidden" id="pageLimit090M5Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div class="pt10 pb10 pl15 pr15 borderShadowBottom">
+   		<a id="doUpdateLink" class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">設定する</a>
+   		<input type="submit" id="doUpdate" style="display:none;" onclick="return settingConfirm();"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+	 <a class="backSamePage" onclick="linkSubmit('doHmma090M4');">戻る</a>
+	 <input type="submit" id="doHmma090M4" style="display:none;"/>
+	</div>
+
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	<input type="hidden" id="pageLimit090M5ItemsSave" />
+	<input type="hidden" id="page090M5"/>
+	<input type="hidden" id="clkPrevFlg090M5"/>
+	<input type="hidden" id="clkNextFlg090M5"/>
+	<input type="hidden" id="clkLastFlg090M5"/>
+	<input type="hidden" id="lastPageNum090M5"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="newReservationFormFlg"/>
+
+<input type="hidden" id="hotyogaFlg"/>
+<input type="hidden" id="omgFlg"/>
+
+<input type="hidden" id="newformDisp"/>
+
+
+<input type="hidden" id="reload_h_flg"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガ個別指定配信顧客詳細ウインドウ</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+</head>
+<body>
+<form id="hmma00453Form">
+
+<!-- mainContainer -->
+<div id="mainContainer">
+<div id="mg">
+
+<div class="c_title">個別指定配信顧客リスト</div>
+
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td><span id="messages" class="stames" te:omittag="true"></span></td>
+</tr>
+</table>
+<hr/>
+</div>
+
+<input type="submit" id="doBackPage-1" value="backbtnLabel" src="../../../img/hmma/btn_back.gif"/>
+<br/>
+
+<!-- 個別指定顧客リスト -->
+<table class="tbl1">
+	<thead class="theader">
+		<th width="35%">メールアドレス</th>
+		<th width="20%">顧客名</th>
+		<th width="40%">住所</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="mgIndividualKokyakuItems">
+	<tr id="expkorow" class="dummy">
+  	<td width="35%" align="left">
+			
+			<a href="#" id="kyaMaddLink" onclick="dummy"><span id="kyaMailAddress" te:omittag="true"/></a>
+  	</td>
+		<td width="20%">
+			<span id="kyaName" te:omittag="true"/>
+		</td>
+  	<td width="40%">
+			<span id="kyaAddTp" title="dummy"><span id="kyaCutAddressDsp" te:omittag="true"/></span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+<hr/>
+<input type="submit" id="doBackPage" value="backbtnLabel" src="../../../img/hmma/btn_back.gif"/>
+
+<input type="hidden" id="mgTargetKbn-30"/>
+<input type="hidden" id="mgName-30"/>
+<input type="hidden" id="mgFromMadd-30"/>
+<input type="hidden" id="mgFromName-30"/>
+<input type="hidden" id="mgTargetTadd-30"/>
+<input type="hidden" id="mgPcwebUrl-30"/>
+<input type="hidden" id="mgMbwebUrl-30"/>
+<input type="hidden" id="mgTargetKokbn-30"/>
+<input type="hidden" id="mgTargetSex-30"/>
+<input type="hidden" id="mgTargetArea-30"/>
+<input type="hidden" id="mgTargetJob-30"/>
+<input type="hidden" id="mgTargetGene-30"/>
+<input type="hidden" id="mgNote-30"/>
+<input type="hidden" id="readerSetupFlg-30"/>
+<input type="hidden" id="mgSubscribeFlg-30"/>
+<input type="hidden" id="mgTargetTaddItemsSave-30"/>
+<input type="hidden" id="mgTargetKokbnItemsSave-30"/>
+<input type="hidden" id="mgTargetSexItemsSave-30"/>
+<input type="hidden" id="mgTargetAreaItemsSave-30"/>
+<input type="hidden" id="mgTargetJobItemsSave-30"/>
+<input type="hidden" id="mgTargetGeneItemsSave-30"/>
+<input type="hidden" id="mgExceptKokyakuCnt-30"/>
+<input type="hidden" id="mgIndividualKokyakuCnt-30"/>
+<input type="hidden" id="mgExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="mgIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="windowRetPageSave-30"/>
+<input type="hidden" id="kyaKanriGrpCd-30"/>
+<input type="hidden" id="kyaKanriGrpCdItemsSave-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="mgDtoForUpdItemsSave-30"/>
+
+</div>
+</div>
+<!-- /mainContainer -->
+
+</form>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+
+<!-- パワナレ共通js -->
+<script language="javascript" src="../../../js/hm.js"></script>
+<script language="javascript" src="../../../js/hmConst.js"></script>
+
+<title id="title"/>
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+<!--
+<div style="border:3px solid #D73232;"><div style="color:#fff;background:#D73232;padding:5px;"><b>システムメンテナンスのお知らせ</b></div><div style="padding:20px;">2013年6月4日にシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。お客様にはご不便をお掛けしますが、予めご了承ください。<br /><br />メンテナンス日時：<b>2013年6月4日（火）08:00～09:00</b><br />※本サービスのご利用停止については、上記時間帯の中で最大20分間となります。</div></div>
+-->
+<form id="hmme00116Form">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+<div id="cart">
+
+	<div class="header">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<a id="gohmme00101" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a>
+		</span>
+	</div><!--/header-->
+	<br />
+
+	<div id="allMessagesDisp" class="error">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<div>
+		<!--login-->
+		<div class="bg01">
+			<div class="bg01top"></div>
+			<div class="bg01main">
+				<img src="../../../img/hmme/ec_site_layout/1/member-registration.png" alt="新規会員登録" /><br />
+				<div class="loginform">
+
+					<div class="privacy_text">
+            <div align="left">
+            <br/>
+            <p>
+            プライバシーポリシー<br/>
+            <br/>
+            1.個人情報の開示<br/>
+            当サービスは、ユーザーの皆様から提供して頂いた個人情報を、<br/>
+            正当な理由のある場合を除き、その同意なくして第三者に開示若しくは提供することはありません。<br/>
+            <br/>
+            2.個人情報を開示する場合<br/>
+            行政機関または司法機関から、法令・命令その他に基づいてユーザーの個人情報を<br/>
+            開示する要求があった場合、適法に開示が要求されている部分に限り、<br/>
+            該当する個人情報を提供させていただきます。<br/>
+            <br/>
+            3.個人情報の保護<br/>
+            当サービスは、ユーザーの皆様から提供して頂いた個人情報を、適切な方法で管理し、<br/>
+            不正侵入及び漏洩などの危険が生じないよう、個人情報の適切な管理及び保護に努めます。<br/>
+            <br/>
+            4.個人情報の照会<br/>
+            当サービスは、ユーザーの皆様が提供された個人情報の照会、修正または削除等を<br/>
+            希望される場合には、合理的な範囲で確実に対応させていただきます。<br/>
+            <br/>
+            5.統計データの利用<br/>
+            当サービスは、提供を受けた個人情報をもとに、個人を特定できない形式による<br/>
+            統計データを作成し、利用することができるものとします。<br/>
+            </p>
+            <br/>
+            </div>
+					</div>
+
+					<br/>
+
+					<span id="isNoturlErrFlg" te:omittag="true">
+    					<div align="center">
+        			<div class="button_box_black">
+        				<a href="#"  onclick="linkSubmit('doHmme00117');"><span>同意する</span></a>
+        			</div>
+        			<input type="submit" id="doHmme00117" style="display:none;"/>
+    					</div>
+					</span>
+
+				</div>
+
+				<div class="clear"></div>
+			</div>
+			<div class="bg01bottom"></div>
+		</div>
+		<!--/login-->
+		<div class="clear"></div>
+	</div>
+
+<br clear="all" />
+</div>
+
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+<div id="header">
+	<div class="h_Container">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<div class="logo"><a href="#"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+		</span>
+
+		<div class="userinfo"><p></p></div>
+		<!--
+		<div class="search">
+			<form>
+				<input type="text" placeholder="商品検索" class="txt" />
+				<input type="submit" value="検索" class="button" />
+			</form>
+		</div>
+		<div class="navi">
+			<ul>
+				<li class="home"><a href="/"><span>ホーム</span></a></li>
+				<li class="cart"><a href="/"><span>カートを見る</span></a></li>
+			</ul>
+		</div>
+		-->
+	</div>
+</div><!--/header-->
+
+<!--
+<div id="path">
+	<ul>
+		<li><a href="/">HOME</a></li>
+		<li><a href="/">ログイン</a></li>
+	</ul>
+</div>
+-->
+<!--/path-->
+
+<div id="Container">
+
+	<h3>新規会員登録</h3>
+	<br />
+	<p>プライバシーポリシーをお読みの上、同意するボタンを押してください。</p>
+
+	<div id="login" class="fc">
+		<div class="privacy_text">
+
+            <p>
+            プライバシーポリシー<br/>
+            <br/>
+            1.個人情報の開示<br/>
+            当サービスは、ユーザーの皆様から提供して頂いた個人情報を、<br/>
+            正当な理由のある場合を除き、その同意なくして第三者に開示若しくは提供することはありません。<br/>
+            <br/>
+            2.個人情報を開示する場合<br/>
+            行政機関または司法機関から、法令・命令その他に基づいてユーザーの個人情報を<br/>
+            開示する要求があった場合、適法に開示が要求されている部分に限り、<br/>
+            該当する個人情報を提供させていただきます。<br/>
+            <br/>
+            3.個人情報の保護<br/>
+            当サービスは、ユーザーの皆様から提供して頂いた個人情報を、適切な方法で管理し、<br/>
+            不正侵入及び漏洩などの危険が生じないよう、個人情報の適切な管理及び保護に努めます。<br/>
+            <br/>
+            4.個人情報の照会<br/>
+            当サービスは、ユーザーの皆様が提供された個人情報の照会、修正または削除等を<br/>
+            希望される場合には、合理的な範囲で確実に対応させていただきます。<br/>
+            <br/>
+            5.統計データの利用<br/>
+            当サービスは、提供を受けた個人情報をもとに、個人を特定できない形式による<br/>
+            統計データを作成し、利用することができるものとします。<br/>
+            </p>
+
+		</div>
+
+		<span id="isNoturlErrFlg" te:omittag="true">
+			<div><input type="submit" value="同意する" class="button" id="doHmme00117"/></div>
+		</span>
+
+	</div><!--/login-->
+
+
+<div class="clear"></div>
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+<div id="header">
+	<div class="h_Container">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<div class="logo"><a href="#"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+		</span>
+
+		<div class="userinfo"><p></p></div>
+		<!--
+		<div class="search">
+			<form>
+				<input type="text" placeholder="商品検索" class="txt" />
+				<input type="submit" value="検索" class="button" />
+			</form>
+		</div>
+		<div class="navi">
+			<ul>
+				<li class="home"><a href="/"><span>ホーム</span></a></li>
+				<li class="cart"><a href="/"><span>カートを見る</span></a></li>
+			</ul>
+		</div>
+		-->
+	</div>
+</div><!--/header-->
+
+<!--
+<div id="path">
+	<ul>
+		<li><a href="/">HOME</a></li>
+		<li><a href="/">ログイン</a></li>
+	</ul>
+</div>
+-->
+<!--/path-->
+
+<div id="Container">
+
+	<h3>新規会員登録</h3>
+	<br />
+	<p>プライバシーポリシーをお読みの上、同意するボタンを押してください。</p>
+
+	<div id="login" class="fc">
+		<div class="privacy_text">
+
+            <p>
+            プライバシーポリシー<br/>
+            <br/>
+            1.個人情報の開示<br/>
+            当サービスは、ユーザーの皆様から提供して頂いた個人情報を、<br/>
+            正当な理由のある場合を除き、その同意なくして第三者に開示若しくは提供することはありません。<br/>
+            <br/>
+            2.個人情報を開示する場合<br/>
+            行政機関または司法機関から、法令・命令その他に基づいてユーザーの個人情報を<br/>
+            開示する要求があった場合、適法に開示が要求されている部分に限り、<br/>
+            該当する個人情報を提供させていただきます。<br/>
+            <br/>
+            3.個人情報の保護<br/>
+            当サービスは、ユーザーの皆様から提供して頂いた個人情報を、適切な方法で管理し、<br/>
+            不正侵入及び漏洩などの危険が生じないよう、個人情報の適切な管理及び保護に努めます。<br/>
+            <br/>
+            4.個人情報の照会<br/>
+            当サービスは、ユーザーの皆様が提供された個人情報の照会、修正または削除等を<br/>
+            希望される場合には、合理的な範囲で確実に対応させていただきます。<br/>
+            <br/>
+            5.統計データの利用<br/>
+            当サービスは、提供を受けた個人情報をもとに、個人を特定できない形式による<br/>
+            統計データを作成し、利用することができるものとします。<br/>
+            </p>
+
+		</div>
+
+		<span id="isNoturlErrFlg" te:omittag="true">
+			<div><input type="submit" value="同意する" class="button" id="doHmme00117"/></div>
+		</span>
+
+	</div><!--/login-->
+
+
+<div class="clear"></div>
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+
+<span id="stackTrace2" te:escape="false"></span>
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kyaMailAddress" />
+<input type="hidden" id="makKbn" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

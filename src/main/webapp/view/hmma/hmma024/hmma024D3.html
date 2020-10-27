@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－業務商品紐付</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma021/hmma02192.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script>
+<!--
+	$(document).ready(function(){
+		// 偶数行にのみクラスを指定
+		$('table#stripe-table tr:even').addClass('even-row');
+	});
+//-->
+</script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma024D3Form" onSubmit="return doubleSubmitChk()">
+
+	<input type="submit" id="doBack" style="display:none;"/>
+	<h2 style="margin-top:0px">
+		<div class="h2border">&nbsp;</div><a href="#" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>
+		業務商品紐付
+		<span id="isExistsGoodsName" te:omittag="true">&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="goodsName" te:omittag="true"/></span>
+		<span id="isExistsOfficeName" te:omittag="true">&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="officeName02471" te:omittag="true"/></span>
+	</h2>
+
+<div class="tableBack">
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<table width="100%">
+		<tr>
+			<td class="vTop" style="width:151px;">
+				<p class="tableTitle">業務商品グループ</p>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="vTop" style="width:203px;">
+					<p class="tableTitle">業務商品</p>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="vTop" >
+				<p class="tableTitle">業務商品紐付</p>
+			</td>
+		</tr>
+		<tr>
+			<td class="hm02192SelectList">
+				<div style="overflow-y:scroll; height:460px; background:#ffffff;">
+					<!-- 業務商品グループ一覧 -->
+					<table width="100%" class="reserveSelectGroup">
+						<tbody id="goodsGroupWorkItems">
+								<tr id="goodsGroupRow" class="dummy">
+									<td id="doSelectGoodsGroupLink" href="#" onclick="dummy">
+										<p>
+											<span id="goodsGroupWorkName" te:omittag="true"/>
+											<input type="submit" id="doSelectGoodsGroup" style="display:none;"/>
+										</p>
+									</td>
+								</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="hm02192SelectList">
+				<div style="overflow-y:scroll; height:460px; background:#ffffff url(../../../img/hmma/bg/td_dammy.png);">
+					<!-- 業務商品一覧 -->
+					<table width="100%" id="stripe-table" class="reserveSelectItem">
+						<tbody id="goodsWorkDtoItems">
+								<!-- 未選択の商品 -->
+								<span id="isNotSelectedGoods" te:omittag="true">
+									<tr>
+										<td id="doSelectGoodsLink" href="#" onclick="dummy">
+											<p class="icoItemUses">
+												<span id="gwGoodsWorkName" te:omittag="true"/>
+												<input type="submit" id="doSelectGoods" style="display:none;"/>
+											</p>
+										</td>
+									</tr>
+								</span>
+								<!-- 選択済みの商品 -->
+								<span id="isSelectedGoods" te:omittag="true">
+									<tr class="itemGoodsSelected">
+										<td>
+											<p class="icoItemUses">
+												<span id="gwGoodsWorkName" te:omittag="true"/>
+											</p>
+										</td>
+									</tr>
+								</span>
+						</tbody>
+					</table>
+				</div>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td width="70%" class="hm02192SelectedList">
+				<div style="overflow-y:scroll; height:460px;">
+					<span id="isExistsSelectedgoodsWorkListItems" te:omittag="true">
+					<!-- 選択商品 -->
+					<div id="goodsTableContainer" class="sortItemTable">
+						<table width="100%">
+							<tbody id="selectedGoodsWorkListItems" class="sortTable">
+								<tr class="noSort">
+									<td class="noSort"></td>
+									<td class="mainCell">
+										<p class="icoItemUses">
+											<span id="selectedGwGoodsWorkNameDsp" te:omittag="true"/>
+										</p>
+									</td>
+									<td class="end">
+										<a id="doDeleteGoodsLink" href="#" onclick="dummy" class="btnDelete"></a>
+										<input type="submit" id="doDeleteGoods" style="display:none;"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					</span>
+					<span id="isNotExistsSelectedGoodsWorkLinkItems" te:omittag="true">
+						<img src="../../../img/hmma024/bg_item_nothing01.png" />
+					</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBack pt10 pb15">
+	<a id="doSearchLink" onclick="linkSubmit('doSetUp');" class="btn btn_4c centerAuto">設定</a>
+	<input type="submit" id="doSetUp" style="display:none;" />
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a href="#" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+</div>
+
+<input type="hidden" id="gdsApproachFlg"/>
+<input type="hidden" id="tenpoGroup"/>
+<input type="hidden" id="editKbn"/>
+<input type="hidden" id="officeCd02471"/>
+<input type="hidden" id="officeName02471"/>
+<input type="hidden" id="editApproachGoods02471Index"/>
+<input type="hidden" id="selectedGoodsWorkListItemsSave" />
+<input type="hidden" id="selectGoodsGroup" />
+
+
+</form>
+</body></html>

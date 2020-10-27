@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>自社情報の編集</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+<!--
+<script LANGUAGE="javascript">
+	window.onload = function() {
+		onload00221(hmma00221Form);
+	};
+</script>
+ -->
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma00221Form" enctype="multipart/form-data">
+
+<!-- モーダルウインドウ制御用 -->
+<input type="hidden" id="windowCtrl"/>
+
+<!-- 店舗グループ削除ありフラグ -->
+<input type="hidden" id="tenpoGroupDelFlg"/>
+
+<input type="hidden" id="coLogoImageFileName"/>
+<input type="hidden" id="coLogoImageRate"/>
+<input type="hidden" id="orgImageFileName"/>
+<input type="hidden" id="uplImageFileFlg"/>
+<input type="hidden" id="havePosFlg"/>
+<input type="hidden" id="outsideRezeptLinkFlg"/>
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100-999');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100-999" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200-999');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200-999" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300-999');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300-999" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+    					<td class="stay">
+    						<a onclick="linkSubmit('doFinishHmma00221-999');">自社情報の編集</a>
+    						<input type="submit" id="doFinishHmma00221-999" style="display:none;"/>
+    					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10">
+		<table width="100%" class="normalTable" summary="">
+			<tr>
+				<th style="width:10%;">
+					<p>会社コード</p>
+				</th>
+				<td width="80%" class="tsel" colspan="3">
+					<p><span id="companyCd" te:omittag="true"/></p>
+				</td>
+			</tr>
+			<span id="ishavePosFlg-1">
+			<tr>
+				<th style="width:10%;">
+					<p>会社ロゴ</p>
+				</th>
+				<td width="80%" class="tsel" colspan="3">
+					<span id="iscoLogoImageDisp" te:omittag="true">
+					<div class="mb10">
+						<h4>現在の画像</h4>
+						<img id="coLogoImage" src="dummy"/>
+					</div>
+					</span>
+					<div>
+						<p>画像を選択してください</p>
+						<div class="commentBox">
+							<input type="file" id="coLogoImageFile" onchange="linkSubmit('doCoLogoImageUpLoad');"/>　伸縮率：<input type="text" class="inputText" style="width:30px;" id="coLogoImageRate"/>%<br/>
+						</div>
+						<p><span id="coLogoImageRateMessage" class="valimes"/></p>
+						<input type="submit" id="doCoLogoImageUpLoad" style="display:none;"/>
+					</div>
+				</td>
+			</tr>
+			</span>
+			<tr>
+				<span id="isnothavePosFlg">
+					<th><p>社名<span class="hissu">(※)</span></p></th>
+					<td width="30%" class="tsel" colspan="3">
+						<input type="text" class="inputText" id="coSyaMei" title="社名" onkeypress="enterCancel(event||window.event);" style="width:240px;"/>
+						<span id="coSyaMeiMessage" class="valimes"></span>
+					</td>
+				</span>
+
+				<span id="ishavePosFlg-2">
+					<th><p>社名<span class="hissu">(※)</span></p></th>
+						<td width="30%" class="tsel">
+						<input type="text" class="inputText" id="coSyaMei" title="社名" onkeypress="enterCancel(event||window.event);" style="width:240px;"/>
+						<span id="coSyaMeiMessage" class="valimes"></span>
+					</td>
+
+					<th><p>会員向け社名<span class="hissu">(※)</span></p></th>
+					<td width="30%" class="tsel">
+						<input type="text" class="inputText" id="coKaiinSyaMei" title="会員向け社名" onkeypress="enterCancel(event||window.event);" style="width:240px;"/>
+						<span id="coKaiinSyaMeiMessage" class="valimes"></span>
+					</td>
+				</span>
+
+			</tr>
+			<tr>
+				<th><p>フリガナ<span class="hissu">(※)</span></p></th>
+				<td width="30%" class="tsel">
+					<input type="text" class="inputText" id="coFurigana" title="フリガナ" style="width:240px;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="coFuriganaMessage" class="valimes"></span>
+				</td>
+				<th><p>メールアドレス<span class="hissu">(※)</span></p></th>
+				<td width="30%" class="tsel">
+					<input type="text" class="inputText" style="width:240px;" id="coMailAddress" title="メールアドレス" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="coMailAddressMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th><p>住所</p></th>
+					<td colspan="3" style="width:auto;">
+						<div class="mb5">
+							<p class="f10">郵便番号：</p>
+							<input type="text" class="inputText" id="coPostNo1" title="郵便番号1" size="10" style="ime-mode: disabled; width:100px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+
+    					<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+    					<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+    					&nbsp;
+							<select id="coAddCd"><option value="0"></option></select><br/>
+						</div>
+						<div class="fleft mr3"><p class="f10">市・区：</p><input type="text" class="inputText" id="coAddress1" title="住所1" size="34" style="ime-mode: active; width:180px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">番地：</p><input type="text" class="inputText" id="coAddress2" title="住所2" size="34" style="ime-mode: active; width:180px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<div class="fleft mr3"><p class="f10">アパート・マンション：</p><input type="text" class="inputText" id="coAddress3" title="住所3" size="34" style="ime-mode: active; width:180px;" onkeypress="enterCancel(event||window.event);" /></div>
+						<span id="coPostNo1Message" class="valimes"></span>
+						<span id="coAddress1Message" class="valimes"></span>
+						<span id="coAddress2Message" class="valimes"></span>
+						<span id="coAddress3Message" class="valimes"></span>
+					</td>
+			</tr>
+			<tr>
+				<th><p>電話番号</p></th>
+				<td width="30%" class="tsel">
+					<input type="text" class="inputText" id="coTel1" title="電話番号" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+					<br/>
+					<span id="coTel1Message" class="valimes"></span>
+				</td>
+				<th>FAX</th>
+				<td width="30%" class="tsel">
+					<input type="text" class="inputText" id="coFax1" title="FAX" size="30" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+					<br/>
+					<span id="coFax1Message" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<th><p>備考</p></th>
+				<td width="80%" class="tsel" colspan="3">
+					<textarea id="coBikou" title="備考" class="inputText line15" style="width:600px;"></textarea><br/>
+					<span id="coBikouMessage" class="valimes"></span>
+				</td>
+			</tr>
+		</table>
+
+		<h5 class="th mb0">店舗･営業所</h5>
+		<div class="td">
+			<div class="tableBackBottom pr15 pb10 pl15 pt10">
+	    		<a onclick="linkSubmit('doHmma00222If');" class="btn btn_10c">店舗･営業所を追加</a>
+	    		<input type="submit" id="doHmma00222If" style="display:none;"/>
+			</div>
+				<table class="maillist mb0" width="100%">
+						<tr class="maillist_title">
+							<td width="6%">店舗コード</td>
+							<!-- Add start n.shinki 日本ビューティ対応 -->
+							<td width="8%" id="isJapanBeauty">出力用店舗コード</td>
+							<!-- Add end n.shinki 日本ビューティ対応 -->
+							<td width="22%">店舗･営業所名</td>
+							<td width="40%">住所</td>
+							<td width="8%">電話番号</td>
+							<td colspan="2" width="16%">&nbsp;</td>
+						</tr>
+				</table>
+				<div class="scrollBox" style="height:120px; background-color:#ffffff;">
+				<table width="100%" class="maillist mb0">
+					<tbody id="officeItems" >
+						<tr id="officerow_2" class="dummy">
+							<td width="6%" align="left"><span id="officeCd" /></td>
+							<!-- Add start n.shinki 日本ビューティ対応 -->
+							<td width="8%" align="left" id="isJapanBeauty"><span id="outputOfficeCd" /></td>
+							<!-- Add end n.shinki 日本ビューティ対応 -->
+							<td width="22%" align="left"><span id="ofNameTp" title="dummy"><span id="ofNameSubstr" te:omittag="true"/></span></td>
+							<td width="40%" align="left"><span id="isNullAddress">&nbsp;</span><span id="isNotNullAddress"><span id="ofAddressTp" title="dummy"><span id="ofAddressShort" te:omittag="true"/></span></span></td>
+							<td width="8%" align="left"><span id="isNullTel">&nbsp;</span><span id="isNotNullTel"><span id="ofTel" te:omittag="true"/></span></td>
+							<td width="10%" align="center">
+				            	<a id="doHmma00224IfLink" onclick="dummy" class="btn_s btn_7c_s"><img style="width:12px; margin-right:2px; margin-top:-2px;" src="../../../img/hmma/icon/edit.gif" />詳細・編集</a>
+				            	<input type="submit" id="doHmma00224If"  style="display:none;"/>
+							</td>
+							<td width="6%" align="left">
+				            	<a id="doDeleteOfficeLink" onclick="dummy" class="btn_s btn_3c_s"><img style="width:10px; margin-right:2px; margin-top:-2px;" src="../../../img/hmma/icon/delete.png" />削除</a>
+								<input type="submit" id="doDeleteOffice"  style="display:none;"/>
+	    					<input type="hidden" id="officeIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				</div><!-- scrollBox -->
+			</div>
+
+			<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+		<div class="pt10 pr15 pb10 pl15 centerAlign">
+    		<a onclick="linkSubmit('doUpdate');" class="btn btn_10c centerAuto">更新する</a>
+    		<input type="submit" id="doUpdate" style="display:none;" onclick="if(document.getElementById('tenpoGroupDelFlg').value == 'true'){return confirm('所属している店舗グループに店舗がなくなる場合、店舗グループも削除されます。\n更新します、よろしいですか？');}else{return updateConfirm();}"/>
+		</div>
+
+	</div>
+
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+	<p class="bold"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />ヘルプ</p>
+    ※店舗・営業所の削除は[更新する]ボタンのクリックで保存されます。
+	</div>
+
+</form>
+
+<form id="hmma00221DummyForm">
+</form>
+
+</body>
+</html>

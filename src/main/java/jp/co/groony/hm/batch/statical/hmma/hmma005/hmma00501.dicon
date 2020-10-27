@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- 誕生月ステップメールバッチ処理タスク -->
+    <component name="hmma00501" class="jp.co.groony.hm.batch.statical.hmma.hmma005.Hmma00501STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="startStatus,endStatus,insertStepSendMgControl">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- メール送信クラス(S2コンポーネント) -->
+	<component name="hmMailSender" class="jp.co.groony.hm.HmMailSender"/>
+
+	<!-- システム共通ロジック -->
+	<component name="hmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 会社TBL DAO -->
+	<component name="companyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販売済コースチケット明細TBL DAO -->
+	<component name="salesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上明細TBL DAO -->
+	<component name="salesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上TBL DAO -->
+	<component name="salesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+
+	<!-- プロパティ処理共通DAO -->
+	<component name="hmProp" class="jp.co.groony.hm.util.HmProp"/>
+
+	<!-- ステップメールTBL DAO -->
+	<component name="StepSendMailMagazineDao" class="jp.co.groony.hm.dao.StepSendMailMagazineDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客TBL DAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ステップメール履歴TBL DAO -->
+	<component name="StepSendMailMagazineHistoryDao" class="jp.co.groony.hm.dao.StepSendMailMagazineHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ステップメール配信先履歴TBL DAO -->
+	<component name="StepSendMgControlHistoryDao" class="jp.co.groony.hm.dao.StepSendMgControlHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メール送信履歴DAO -->
+	<component name="SendMailHistoryDao" class="jp.co.groony.hm.dao.SendMailHistoryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

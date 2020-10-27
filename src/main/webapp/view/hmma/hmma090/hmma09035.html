@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 天候設定</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09035.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09035Form" onSubmit="return doubleSubmitChk()">
+<!--戻る対応-->
+<input type="hidden" id="officeItemsSave"/>
+<input type="hidden" id="weatherCdItemsSave"/>
+<!-- 画面遷移用パラメータ -->
+<input type="hidden" id="office"/>
+
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		天候別販売分析で使用します。
+	</p>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<h3 class="mb0">日付設定</h3>
+	<div class="tableBackBottom pb10 pl15 pr15">
+		<table width="100%" class="tableTypeB">
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>登録日付</p>
+				</th>
+				<td>
+					<input class="inputText" style="width:200px;" id="openDate" title="登録日付"/><br/>
+					<span id="analyzeStaMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+		<input type="submit" id="doChangeDay" style="display:none;"/>
+	</div>
+
+	<h3 class="mb0">天候設定</h3>
+
+	<div class="tableBackBottom pb10">
+		<!-- メールリスト -->
+		<table width="100%" class="maillist mb10">
+			<tr class="maillist_title">
+				<td class="nowrap">
+					<p>店舗名</p>
+				</td>
+				<td class="nowrap">
+					<p>天候</p>
+				</td>
+				<td class="end nowrap">
+					<p>詳細</p>
+				</td>
+			</tr>
+		<!-- 繰り返し-->
+			<tbody>
+				<span id="officeItems" te:omittag="true">
+					<tr id="officerow" class="dummy">
+						<td class="nowrap">
+							<p><span id="ofNameDisp"/></p><input type="hidden" id="officeCd"/>
+						</td>
+						<td width="20">
+							<select id="weatherCd" style="width:160px;">
+								<option>選択してください</option>
+							</select>
+						</td>
+						<td width="10">
+							<a id="showLink" onclick="dummy" class="btn btn_10c mr10">この店舗の天候を表示</a>
+							<input type="submit" style="display:none" id="doShowWeather" onclick="dispfff(0);"/>
+						</td>
+					</tr>
+				</span>
+			</tbody>
+		</table>
+
+		<a onclick="linkSubmit('doSetWether');" class="btn btn_8c centerAuto">設定を反映する</a>
+		<input type="submit" id="doSetWether" style="display:none" onclick="return settingConfirm();"/>
+	</div>
+</span>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	<input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+</form>
+</body></html>

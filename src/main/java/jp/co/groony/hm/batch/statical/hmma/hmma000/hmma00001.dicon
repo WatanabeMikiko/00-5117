@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- 顧客テンポラリ削除タスク -->
+    <component name="hmma00001" class="jp.co.groony.hm.batch.statical.hmma.hmma000.Hmma00001STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="userUnLock">j2ee.requiredTx</aspect>
+    </component>
+
+	<component name="mgBakIndividualDao" class="jp.co.groony.hm.dao.MgBakIndividualDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="mgTmpIndividualDao" class="jp.co.groony.hm.dao.MgTmpIndividualDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="sendEnqBakKokyakuDao" class="jp.co.groony.hm.dao.SendEnqBakKokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="sendEnqTmpKokyakuDao" class="jp.co.groony.hm.dao.SendEnqTmpKokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="letterTmpIndividualDao" class="jp.co.groony.hm.dao.LetterTmpIndividualDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="koAtoneceTmpIndividualDao" class="jp.co.groony.hm.dao.KoAtoneceTmpIndividualDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アフターフォローメール配信リストの一時テーブルDAO -->
+	<component name="afterFollowMailSendTempDao" class="jp.co.groony.hm.dao.AfterFollowMailSendTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="goodsInOutInputTempDao" class="jp.co.groony.hm.dao.GoodsInOutInputTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="goodsProperStockTempDao" class="jp.co.groony.hm.dao.GoodsProperStockTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="orderListInputTempDao" class="jp.co.groony.hm.dao.OrderListInputTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="ecSessionCartGoodsAmountDao" class="jp.co.groony.hm.dao.EcSessionCartGoodsAmountDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="salesGoodsProcessChargeTmpDao" class="jp.co.groony.hm.dao.SalesGoodsProcessChargeTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="salesCourseTicketsDetailsTmpDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="hirePurchaseDetailsTmpDao" class="jp.co.groony.hm.dao.HirePurchaseDetailsTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="hirePurchaseTmpDao" class="jp.co.groony.hm.dao.HirePurchaseTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="salesDetailsTmpDao" class="jp.co.groony.hm.dao.SalesDetailsTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="salesTmpDao" class="jp.co.groony.hm.dao.SalesTmpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="CtiReceivedHistoryDao" class="jp.co.groony.hm.dao.CtiReceivedHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 年度設定</title>
+
+
+</head>
+<body>
+<form id="hmma09052Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="apNoPara"/>
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h2>
+	<img src="../../../img/hmma/icon/shop.png" />
+	<span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="tableBackBottom pb10">
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">期末・備考変更</div>
+			<p><span id="period" te:omittag="true"/>期</p>
+	</h3>
+
+	<table class="maillist mb5" width="100%">
+		<tr class="maillist_title">
+			<td class="nowrap"><p>期首</p></td>
+			<td class="nowrap"><p>期末(決算月)</p></td>
+			<td class="nowrap" width="640"><p>備考</p></td>
+		</tr>
+		<tr>
+			<td class="nowrap" width="10">
+				<p><span id="beginning" te:omittag="true"/>　～</p>
+			</td>
+			<td class="nowrap">
+				<input type="text" id="endYear" class="inputText mr2" style="width:40px;" title="期末年"/>年
+				<!-- <input type="text" id="endMonth" class="inputText" title="期末月"/>-->
+				<select id="endMonth"><option/></select>月末日<br/>
+				<p><span id="endYearMessage" class="valimes" te:omittag="true"/></p>
+				<p><span id="endMonthMessage" class="valimes" te:omittag="true"/></p>
+			</td>
+			<td class="nowrap"><textarea id="note" title="備考" class="inputText" style="width:620px; height:16px; font-size:12px;" /><p><span id="noteMessage" class="valimes" te:omittag="true"/></p></td>
+		</tr>
+	</table>
+	<p class="ml15 mb5">※期末（決算月）を変更するとその期以降の期首・期末・備考も変更されます。</p>
+	<a onclick="linkSubmit('doUpdate')" class="btn btn_5c bold centerAuto">更新する</a>
+	<input type="submit" style="display:none" id="doUpdate"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09051')" class="backSamePage">年度設定に戻る</a>
+ <input type="submit" id="doHmma09051" style="display:none;"/>
+</div>
+
+</form>
+</body></html>

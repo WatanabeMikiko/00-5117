@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－Live Membersへの表示</title>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!-- パワナレ共通css -->
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" src="../../../js/hmma/common/over.js"></script>
+
+<script type="text/javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" src="../../../js/hmma/blankWindow.js"></script>
+</head>
+<body>
+<form id="hmma02428Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<div><span id="messages"></span></div>
+
+	<h2 style="margin-bottom:0;"><img src="../../../img/hmma/icon/item3.png" /><span id="goodsName" te:omittag="true"/></h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBack">
+		<table id="goodsTbl" width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap">
+					<p>店舗名</p>
+				</td>
+				<td class="end nowrap">
+					<p>表示設定</p>
+				</td>
+			</tr>
+		<!-- 繰り返し-->
+			<tbody id="goodsDetailsItems">
+				<tr id="goodsDetailsRows" class="dummy">
+					<td class="nowrap">
+						<p><img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp"/></p>
+					</td>
+					<td>
+						<span id="isGddLivemembersExcludeShop" ><label>表示</label></span>
+						<span id="isNotGddLivemembersExcludeShop" ><label>非表示</label></span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+		<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+	</div>
+
+</form>
+</body></html>

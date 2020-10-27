@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS"/>
+<title id="hmmk00300title">会員メニュー</title>
+</head>
+<body>
+<form id="hmmk00301Form">
+
+
+<table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+	<font size="-1" color="#ffffff">
+		<span id="isNotCustomizeCompany-1" te:omittag="true">
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" /><span id = "salSalesDate" te:omittag="true"/>の注文内容<br />
+		</span>
+		<span id="isCustomizeCompany-1" te:omittag="true">
+		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" /><span id = "salSalesDate" te:omittag="true"/>のご利用明細<br />
+		</span>
+	</font>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+</td></tr></table>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
+<td width="8">
+</td>
+<td>
+	<font size="1" color="#404040">
+
+	<!-- 繰り返し -->
+	<span id="salDataSubtotalItems" te:omittag="true">
+		<img src="../../../img/hmma/ktai/item.gif" /><font color="#ff0000"><span id="sadGoodsName" title="商品名" te:omittag="true"/></font><br/>
+		単価：<span id="salDataPrice" title="商品価格" te:omittag="true"/>&nbsp;×&nbsp;<span id="sadAmount" title="数量" te:omittag="true"/>個<br/>
+		合計：<span id="salDataSubtotal" title="合計金額" te:omittag="true"/><br clear="none"/>
+		<!-- span id="isSadDiscountDisp" te:omittag="true"><font color="#E73426">(割引&nbsp;&nbsp;&nbsp;<span id="sadDiscount" title="商品割引金額" te:omittag="true"/></font></span> -->
+		<hr size="1" width="100%" align="center" color="#eaeaea" />
+	</span>
+
+	<span id="isSalesGroupDisp" te:omittag="true">
+	<span id="salesGroupItems" te:omittag="true">
+		<span id="isSagDiscountDisp" te:omittag="true"><font color="#E73426">(<span id="sagGoodsGroupName" title="商品グループ名" te:omittag="true"/>割引&nbsp;&nbsp;&nbsp;<span id="sagDiscount" title="商品グループ割引金額" te:omittag="true"/></font><br/></span>
+	</span>
+	<hr size="1" width="100%" align="center" color="#eaeaea" />
+	</span>
+
+	小計：<span id="salSubTotal" title="小計" te:omittag="true"/><br clear="none"/>
+	<!--<span id="isSalDiscountDisp" te:omittag="true"><font color="#E73426">(割引&nbsp;&nbsp;&nbsp;<span id="salDiscount" title="合計割引金額" te:omittag="true"/></font></span>-->
+	<span id="isChargeDisp" te:omittag="true"><font color="#E73426">利用チャージ分:&nbsp;&nbsp;-<span id="chargeTotal" title="利用チャージ金額" te:omittag="true" /><br clear="none"/></font></span>
+	<span id="isUsePointDisp" te:omittag="true"><font color="#E73426">ポイント利用:&nbsp;&nbsp;-<span id="salUsePoint" title="ポイント利用" te:omittag="true" /><br clear="none"/></font></span>
+	<span id="isSalKmDiscountDisp" te:omittag="true"><font color="#E73426">マイレージ割引:&nbsp;&nbsp;<span id="salKmDiscount" title="マイレージ割引金額" te:omittag="true"/><br clear="none"/></font></span>
+	<span id="isSalesDiscountDisp" te:omittag="true"><font color="#E73426">割引合計:&nbsp;&nbsp;<span id="salesDiscount" title="割引合計" te:omittag="true" /><br clear="none"/></font></span>
+	<hr size="1" width="100%" align="center" color="#eaeaea" />
+
+	合計金額：<span id="salSaleProceeds" title="合計金額" te:omittag="true" /><br clear="none"/>
+	<!-- span id="isTtalDiscountDisp" te:omittag="true"><font color="#E73426">(割引合計&nbsp;&nbsp;<span id="totalDiscount" title="割引合計" te:omittag="true" /></font></span> -->
+	<hr size="1" width="100%" align="center" color="#eaeaea" />
+
+	<span id="isKarte-1" te:omittag="true">
+		<span id="isImage1LiveMembersDispFlag-1" te:omittag="true">
+			<a id="karteImage1" href="dummy">画像1</a>
+		</span>
+		<span id="isImage2LiveMembersDispFlag-1" te:omittag="true">
+			<a id="karteImage2" href="dummy">画像2</a>
+		</span>
+		<span id="isImage3LiveMembersDispFlag-1" te:omittag="true">
+			<a id="karteImage3" href="dummy">画像3</a>
+		</span>
+		<span id="isImage4LiveMembersDispFlag-1" te:omittag="true">
+			<a id="karteImage4" href="dummy">画像4</a>
+		</span>
+		<hr size="1" width="100%" align="center" color="#eaeaea" />
+	</span>
+
+	<img src="../../../img/hmma/ktai/money.gif" /><font color="#ff0000"><span style="padding-left: 5px;">支払い内容<br clear="none"/></span></font>
+	現金：<span id="cashTotal" title="現金金額" te:omittag="true" /><br clear="none"/>
+
+	クレジット:<span id="cregitTotal" title="クレジット金額" te:omittag="true" /><br clear="none"/>
+
+	商品券:<span id="ticketTotal" title="商品券金額" te:omittag="true" /><br clear="none"/>
+
+	売掛金:<span id="salSaleProceedsReceivable" title="売掛金" te:omittag="true" /><br clear="none"/>
+
+	<hr size="1" width="100%" align="center" color="#eaeaea" style="margin-bottom: 10px;" />
+
+	<input type="submit" class="btn" id="doHmmk00300" value="来店履歴に戻る"/>
+	<br />
+	<br />
+	</font>
+
+</td>
+<td width="8">
+</td>
+</tr></table>
+
+
+
+<input type="hidden" id="sessionCompanyCd"/>
+<input type="hidden" id="sessionKokyakuCd"/>
+
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="salTermId"/>
+<input type="hidden" id="salesNo"/>
+
+<input type="hidden" id="pageNum00300"/>
+
+</form>
+</body>
+</html>

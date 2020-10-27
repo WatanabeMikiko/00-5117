@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>シフトのインポート</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090.css" />
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+
+<!-- JS -->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+</head>
+<body>
+<form id="hmma090C7Form" enctype="multipart/form-data">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2>
+		<a class="back" onclick="linkSubmit('doHmma090C6');" shape="rect">&nbsp;</a>
+		<input type="submit" id="doHmma090C6" style="display:none;"/>
+		<img src="../../../img/hmma/icon/item2_import.png" />シフトパターンのインポート
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepEnd">
+						ステップ1<p>CSVファイルの<br/>アップロード</p>
+						<input type="submit" id="doHmma090C4-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepEnd">
+						ステップ2<p>シフト項目と<br/>CSVデータの関連付け</p>
+						<input type="submit" id="doHmma090C6-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOn">
+						ステップ3
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<div id="inportMsg" style="display:none;">
+				<span class="bold">≫ </span>インポート中です。しばらくお待ちください。
+			</div>
+		</td>
+		<td align="right" class="pr15">
+
+		</td>
+		</tr></table>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td colspan="2" class="tableBack">
+				<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+						<tr>
+							<th class="nowrap">
+								<p>最終インポートファイル</p>
+							</th>
+							<td>
+								<input type="text" id="importFile" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>ステータス／進捗</p>
+							</th>
+							<td>
+								<input type="text" id="importStatusName" class="tsb mb3" readonly="true" style="background:#EEEEEE;" size="25"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+								<span id="isimpProgressDspFlg" te:omittag="true">
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--<span class="progressBar" id="importProgressBar">0%</span>--><div id="progressBar"></div>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<th class="nowrap">
+								<p>処理結果</p>
+							</th>
+							<td>
+								<textarea id="importResult" title="処理結果" rows="20" class="textInput" readonly="true" style="width:600px;background:#EEEEEE;" /><br/>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+	<tr>
+			<td colspan="2" align="center" class="tableBack padding1015">
+				<span id="isNotPrevHmma09083Flg" te:omittag="true">
+				<a id="finishButton" onclick="linkSubmit('doHmma09086');" class="btn btn_large1">戻る</a>
+				<input type="submit" id="doHmma09086" style="display:none;" />
+				</span>
+				<span id="isPrevHmma09083Flg" te:omittag="true">
+				<a id="finishButton" onclick="linkSubmit('doHmma09083');" class="btn btn_large1">戻る</a>
+				<input type="submit" id="doHmma09083" style="display:none;" />
+				</span>
+			</td>
+	</tr>
+	</table>
+
+<input type="hidden" id="impProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+<input type="hidden" id="salesImportAuth" />
+<input type="hidden" id="prevHmma09083Flg"/>
+
+</form>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma090/hmma090C7.js"></script>
+</body>
+</html>

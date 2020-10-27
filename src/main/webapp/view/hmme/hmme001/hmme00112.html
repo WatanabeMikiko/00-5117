@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title id="title"/>
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/kumu.js"></script>
+
+<!-- 2重サブミット防止制御 -->
+<script language="javascript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+
+<form id="hmme00112Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+        <div class="pankuzu">
+        	<a id="gohmme00101" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a> &raquo;特定商取引法に基づく表記
+        </div>
+
+        <h2>特定商取引法に基づく表記</h2>
+
+        <span id="isRegTradeLawFlg" te:omittag="true">
+        <table class="FormTable">
+
+        	<span id="isRegEcpBusinessPerson" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">販売業者</th>
+        		<td>
+                <span id="ecpBusinessPerson" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPersonInCharge" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">販売責任者</th>
+        		<td>
+                <span id="ecpPersonInCharge" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpContactInformation" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お問い合わせ</th>
+        		<td>
+                <span id="ecpContactInformation" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPrice" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">料金説明</th>
+        		<td>
+                <span id="ecpPrice" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpDeliveryTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">引渡し時期</th>
+        		<td>
+                <span id="ecpDeliveryTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPaymentMethod" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お支払方法</th>
+        		<td>
+                <span id="ecpPaymentMethod" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPaymentTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お支払時期</th>
+        		<td>
+                <span id="ecpPaymentTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpValidityTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">申込有効期限</th>
+        		<td>
+                <span id="ecpValidityTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpReturnedGoods" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">返品・キャンセル</th>
+        		<td>
+                <span id="ecpReturnedGoods" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        </table>
+        <br />
+        </span>
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+
+        <h3>特定商取引法に基づく表記</h3>
+
+        <span id="isRegTradeLawFlg" te:omittag="true">
+				<div class="listtable">
+        <table class="FormTable">
+
+        	<span id="isRegEcpBusinessPerson" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">販売業者</th>
+        		<td>
+                <span id="ecpBusinessPerson" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPersonInCharge" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">販売責任者</th>
+        		<td>
+                <span id="ecpPersonInCharge" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpContactInformation" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お問い合わせ</th>
+        		<td>
+                <span id="ecpContactInformation" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPrice" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">料金説明</th>
+        		<td>
+                <span id="ecpPrice" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpDeliveryTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">引渡し時期</th>
+        		<td>
+                <span id="ecpDeliveryTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPaymentMethod" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お支払方法</th>
+        		<td>
+                <span id="ecpPaymentMethod" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPaymentTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お支払時期</th>
+        		<td>
+                <span id="ecpPaymentTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpValidityTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">申込有効期限</th>
+        		<td>
+                <span id="ecpValidityTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpReturnedGoods" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">返品・キャンセル</th>
+        		<td>
+                <span id="ecpReturnedGoods" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        </table>
+        </div>
+        </span>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+
+        <h3>特定商取引法に基づく表記</h3>
+
+        <span id="isRegTradeLawFlg" te:omittag="true">
+				<div class="listtable">
+        <table class="FormTable">
+
+        	<span id="isRegEcpBusinessPerson" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">販売業者</th>
+        		<td>
+                <span id="ecpBusinessPerson" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPersonInCharge" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">販売責任者</th>
+        		<td>
+                <span id="ecpPersonInCharge" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpContactInformation" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お問い合わせ</th>
+        		<td>
+                <span id="ecpContactInformation" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPrice" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">料金説明</th>
+        		<td>
+                <span id="ecpPrice" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpDeliveryTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">引渡し時期</th>
+        		<td>
+                <span id="ecpDeliveryTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPaymentMethod" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お支払方法</th>
+        		<td>
+                <span id="ecpPaymentMethod" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpPaymentTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">お支払時期</th>
+        		<td>
+                <span id="ecpPaymentTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpValidityTime" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">申込有効期限</th>
+        		<td>
+                <span id="ecpValidityTime" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        	<span id="isRegEcpReturnedGoods" te:omittag="true">
+        	<tr>
+        		<th style="width:180px;">返品・キャンセル</th>
+        		<td>
+                <span id="ecpReturnedGoods" te:omittag="true" te:escape="false"/>&nbsp;
+        		</td>
+        	</tr>
+        	</span>
+
+        </table>
+        </div>
+        </span>
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kokyakuLoginDtoSave" />
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+
+</body>
+</html>

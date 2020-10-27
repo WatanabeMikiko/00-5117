@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+
+<!-- パワナレ共通js -->
+<script language="javascript" src="../../../js/hm.js"></script>
+<script language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<title id="title"/>
+
+<!-- 2重サブミット防止制御 -->
+<script language="javascript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+<form id="hmme00105Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+<div id="cart">
+
+	<div class="header">
+
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<a id="gohmme00101" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a>
+		</span>
+
+	</div><!--/header-->
+
+	<ul class="cartflow">
+		<li class="current">買い物カゴ</li>
+		<li class="arrow"></li>
+		<li>お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li>注文完了</li>
+	</ul>
+	<br clear="all" /><br />
+	<div class="fr"><a id="gohmme00112" href="hmme00112.html?eCompanyCd=dummy&eOfficeCd=dummy">» 特定商取引法に基づく表記</a></div>
+
+	<span id="isNotEmptyBasket-1" te:omittag="true">
+		<h2>買い物カゴには以下の商品が入っています。</h2>
+	</span>
+	<span id="isEmptyBasket-1" te:omittag="true">
+		<h2>お客様の買い物カゴに商品はありません。</h2>
+	</span>
+
+
+	<span id="isNotEmptyBasket" te:omittag="true">
+	<table class="list">
+		<tr>
+			<th>商品写真</th>
+			<th>商品名</th>
+			<th>販売価格</th>
+			<th>数量</th>
+			<th>小計</th>
+		</tr>
+		<tbody id="buyGoodsDtoItems">
+			<tr>
+				<td class="fc">
+	    			<img id="thumbnailImage" src="dummy" class="thumb"/>
+				</td>
+				<td>
+	    			<strong><a id="goHmme00104" href="hmme00104.html?gdsGoodsId=dummy&eCompanyCd=dummy&eOfficeCd=dummy"><span id="gdsGoodsName" te:omittag="true"/></a></strong>
+	    			<ul id="noteItems" class="optionitem">
+					<li><b><span id="title">dummy</span></b><span id="element">dummy</span></li>
+					</ul>
+					<div class="delete"><a href="javascript:void(0);" id="doDelGoodsLink" onclick="dummy">削除</a><input type="submit" id="doDelGoods" style="display:none;"/></div>
+				</td>
+				<td class="fr">
+	    			￥<span id="kgaGoodsPrice" te:omittag="true"/>
+				</td>
+				<td class="fc">
+	    			<span id="amount" te:omittag="true"/>
+				</td>
+				<td class="fr">
+	    			￥<span id="amountPrice" te:omittag="true"/>
+				</td>
+			</tr>
+		</tbody>
+		<tr>
+			<th class="fr" colspan="4">商品合計</th>
+			<td class="goukei"><em>￥<span id="subtotal" te:omittag="true"/></em></td>
+		</tr>
+	</table>
+	</span>
+	<br />
+
+	<div class="fr">
+		<input type="submit" id="doHmme00101" value="買い物を続ける" class="btn" />
+		<span id="isNotEmptyBasket-2" te:omittag="true">
+		    <input type="submit" id="doHmme00106" value="レジへ進む" class="btn" />
+		</span>
+	</div>
+
+<br clear="all" />
+</div>
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+	<ul class="cartflow">
+		<li class="current">買い物カゴ</li>
+		<li class="arrow"></li>
+		<li>お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li>注文完了</li>
+		<div class="clear"></div>
+	</ul>
+
+	<span id="isEmptyBasket" te:omittag="true">
+		<div class="cartbox">
+    	<h3>買い物カゴ</h3>
+    	<table>
+    		<tbody>
+    			<tr>
+    				<td class="item">
+    					<p>現在買い物カゴには商品が入っていません。</p>
+    				</td>
+    			</tr>
+    		</tbody>
+    	</table>
+    </div><!--/cartbox-->
+	</span>
+
+	<span id="isNotEmptyBasket" te:omittag="true">
+	<div class="cartbox">
+		<h3>買い物カゴ</h3>
+		<table>
+			<thead>
+				<tr>
+					<th class="item">商品</th>
+					<th class="price">販売価格</th>
+					<th class="quantity">数量</th>
+					<th class="subtotal">小計</th>
+				</tr>
+			</thead>
+			<tbody>
+				<span id="buyGoodsDtoItems" te:omittag="true">
+				<tr>
+					<td class="item">
+						<div class="thumb"><img id="thumbnailImage" src="dummy" class="thumb"/></div>
+						<strong><a id="goHmme00104" href="hmme00104.html?gdsGoodsId=dummy&eCompanyCd=dummy&eOfficeCd=dummy"><span id="gdsGoodsName" te:omittag="true"/></a></strong>
+	                    <ul id="noteItems" class="optionitem">
+	                    <li><b><span id="title">dummy</span></b><span id="element">dummy</span></li>
+	                    </ul>
+					</td>
+					<td class="price">
+						<em>￥<span id="kgaGoodsPrice" te:omittag="true"/></em>
+					</td>
+					<td class="quantity">
+						<em><span id="amount" te:omittag="true"/></em>
+						<div><input type="button" value="削除" class="delete" id="doDelGoodsLink" onclick="dummy"/><input type="submit" id="doDelGoods" style="display:none;"/></div>
+					</td>
+					<td class="subtotal">
+						<em>￥<span id="amountPrice" te:omittag="true"/></em>
+					</td>
+				</tr>
+				</span>
+				<tr>
+					<th colspan="3">商品合計</th>
+					<th class="subtotal"><b>￥<span id="subtotal" te:omittag="true"/></b></th>
+				</tr>
+			</tbody>
+		</table>
+	</div><!--/cartbox-->
+	</span>
+
+	<div class="img-l"><input type="button" value="買い物を続ける" class="back" onclick="linkSubmit('doHmme00101');"/><input type="submit" id="doHmme00101" style="display:none;"/></div>
+	<span id="isNotEmptyBasket-2" te:omittag="true">
+		<div class="img-r"><input type="button" value="レジへ進む" class="fb" onclick="linkSubmit('doHmme00106');"/><input type="submit" id="doHmme00106" style="display:none;"/></div>
+	</span>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+	<ul class="cartflow">
+		<li class="current">買い物カゴ</li>
+		<li class="arrow"></li>
+		<li>お客様情報の入力</li>
+		<li class="arrow"></li>
+		<li>確認</li>
+		<li class="arrow"></li>
+		<li>注文完了</li>
+		<div class="clear"></div>
+	</ul>
+
+	<span id="isEmptyBasket" te:omittag="true">
+		<div class="cartbox">
+    	<h3>買い物カゴ</h3>
+    	<table>
+    		<tbody>
+    			<tr>
+    				<td class="item">
+    					<p>現在買い物カゴには商品が入っていません。</p>
+    				</td>
+    			</tr>
+    		</tbody>
+    	</table>
+    </div><!--/cartbox-->
+	</span>
+
+	<span id="isNotEmptyBasket" te:omittag="true">
+	<div class="cartbox">
+		<h3>買い物カゴ</h3>
+		<table>
+			<thead>
+				<tr>
+					<th class="item">商品</th>
+					<th class="price">販売価格</th>
+					<th class="quantity">数量</th>
+					<th class="subtotal">小計</th>
+				</tr>
+			</thead>
+			<tbody>
+				<span id="buyGoodsDtoItems" te:omittag="true">
+				<tr>
+					<td class="item">
+						<div class="thumb"><img id="thumbnailImage" src="dummy" class="thumb"/></div>
+						<strong><a id="goHmme00104" href="hmme00104.html?gdsGoodsId=dummy&eCompanyCd=dummy&eOfficeCd=dummy"><span id="gdsGoodsName" te:omittag="true"/></a></strong>
+	                    <ul id="noteItems" class="optionitem">
+	                    <li><b><span id="title">dummy</span></b><span id="element">dummy</span></li>
+	                    </ul>
+					</td>
+					<td class="price">
+						<em>￥<span id="kgaGoodsPrice" te:omittag="true"/></em>
+					</td>
+					<td class="quantity">
+						<em><span id="amount" te:omittag="true"/></em>
+						<div><input type="button" value="削除" class="delete" id="doDelGoodsLink" onclick="dummy"/><input type="submit" id="doDelGoods" style="display:none;"/></div>
+					</td>
+					<td class="subtotal">
+						<em>￥<span id="amountPrice" te:omittag="true"/></em>
+					</td>
+				</tr>
+				</span>
+				<tr>
+					<th colspan="3">商品合計</th>
+					<th class="subtotal"><b>￥<span id="subtotal" te:omittag="true"/></b></th>
+				</tr>
+			</tbody>
+		</table>
+	</div><!--/cartbox-->
+	</span>
+
+	<div class="img-l"><input type="button" value="買い物を続ける" class="back" onclick="linkSubmit('doHmme00101');"/><input type="submit" id="doHmme00101" style="display:none;"/></div>
+	<span id="isNotEmptyBasket-2" te:omittag="true">
+		<div class="img-r"><input type="button" value="レジへ進む" class="fb" onclick="linkSubmit('doHmme00106');"/><input type="submit" id="doHmme00106" style="display:none;"/></div>
+	</span>
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kokyakuLoginDtoSave" />
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="buyGoodsDtoItemsSave" />
+<input type="hidden" id="subtotal-30" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

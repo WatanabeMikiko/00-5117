@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+
+<title id="title">dummy</title>
+
+</head>
+
+<body>
+<form id="hmma06001Form" onSubmit="return doubleSubmitChk()">
+<h2>
+	<a class="back" onclick="linkSubmit('doHmma06000')" shape="rect">&nbsp;</a>
+	<img id="icoSexImg" src="dummy" align="absmiddle"></img>
+	<span id="haUserName-1" te:omittag="true" /><span id="haUserSex" style="display:none;"></span>
+</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft"><span id="year" />年<span id="month" />月：日別勤怠簿</div>
+				<div class="fright f12 light mr2"><img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/></div>
+	</h3>
+
+	<div class="tableBackBottom">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap" width="10">
+				<p>日にち</p>
+			</td>
+			<td>
+				<p>出勤時間</p>
+			</td>
+			<td>
+				<p>退勤時間</p>
+			</td>
+			<td>
+				<p>実働時間</p>
+			</td>
+			<td>
+				<p>休憩時間</p>
+			</td>
+			<td>
+				<p>残業時間</p>
+			</td>
+			<td>
+				<p>折衝・その他</p>
+			</td>
+		</tr>
+
+		<tbody>
+		<span id="objItems">
+		<tr id="srRow" class="dummy">
+			<th class="nowrap pr15" width="10">
+				<p><span id="openDateDisp" te:omittag="true"/></p>
+			</th>
+			<!-- 出勤時間 -->
+			<td align="right" class="nowrap pr15">
+				<p><span id="workStartTimeDisp" te:omittag="true" /></p>
+			</td>
+			<!-- 退勤時間 -->
+			<td align="right" class="nowrap pr15">
+				<p><span id="workEndTimeDisp" te:omittag="true" /></p>
+			</td>
+			<!-- 稼動時間 -->
+			<td align="right" class="nowrap pr15">
+				<span id="isWorkTimeExist" te:omittag="true">
+					<span id="isWorkTimeEnable" te:omittag="true">
+						<p><span id="workTimeDisp" te:omittag="true" /></p>
+					</span>
+					<span id="isNotWorkTimeEnable" te:omittag="true">
+						<p>-</p>
+					</span>
+				</span>
+			</td>
+			<!-- 休憩時間 -->
+			<td align="right" class="nowrap pr15">
+				<span id="isRestTimeExist" te:omittag="true">
+					<span id="isRestTimeEnable" te:omittag="true">
+						<p><span id="restTimeDisp" te:omittag="true" /></p>
+					</span>
+					<span id="isNotRestTimeEnable" te:omittag="true">
+						<p>-</p>
+					</span>
+				</span>
+			</td>
+			<!-- 残業時間 -->
+			<td align="right" class="nowrap pr15">
+				<span id="isOverworkTimeExist" te:omittag="true">
+					<span id="isOverworkTimeEnable" te:omittag="true">
+						<p><span id="srOverworkTimeEditFont" class="dummy"><span id="overworkTimeDisp" te:omittag="true"/></span></p>
+					</span>
+					<span id="isNotOverworkTimeEnable" te:omittag="true">
+						<p><span id="srOverworkTimeEditFont" class="dummy">-</span></p>
+					</span>
+				</span>
+			</td>
+
+			<!-- 折衝・その他時間 -->
+			<td align="right" class="nowrap pr15">
+				<span id="isOtherTimeExist" te:omittag="true">
+					<span id="isOtherTimeEnable" te:omittag="true">
+						<p><span id="otherTimeDisp" te:omittag="true" /></p>
+					</span>
+					<span id="isNotOtherTimeEnable" te:omittag="true">
+						<p>-</p>
+					</span>
+				</span>
+			</td>
+		</tr>
+		</span>
+		</tbody>
+	</table>
+	</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+			<a id="doHmma06002Link" onclick="linkSubmit('doHmma06002');" class="btn btn_8c mr2" style="dummy">編集する</a>
+			<input type="submit" id="doHmma06002" style="display:none"/>
+		</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doHmma006000Link" onclick="linkSubmit('doHmma06000');" class="backSamePage">勤怠管理ページに戻る</a>
+	<input type="submit" id="doHmma06000" style="display:none" />
+</div>
+
+<!--
+<input type="hidden" id="yearItemsSave" />
+<input type="hidden" id="monthItemsSave" />
+
+<input type="hidden" id="objItemsSave" />
+
+<input type="hidden" id="moveAlertFlg" />
+<input type="hidden" id="objSaveFlag" />
+<input type="hidden" id="updateSomFlag" />
+
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30" />
+<input type="hidden" id="schTenpoGroupItemsSave-30" />
+<input type="hidden" id="kengenTenpoGroupKbn-30"/>
+
+-->
+
+<input type="hidden" id="tenpoGroup-30"/>
+</form>
+</body>
+
+</html>

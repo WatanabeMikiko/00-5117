@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"	xmlns:f="http://java.sun.com/jsf/core" xmlns:te="http://www.seasar.org/teeda/extension"	xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>dummy</title>
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=7"/>
+<meta http-equiv="imagetoolbar" content="no" />
+<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0"/> 
+
+<!-- パワナレ共通css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmmh/hmmh.css"/>
+
+<!-- パワナレ共通js -->
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+	
+<!-- favicon -->
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!-- 2重サブミット防止制御 -->
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+</head>
+
+<body onload="window.scrollBy(0, -1);">
+
+<div style="font-size:28px;" >
+パワーナレッジ POS
+</div>
+<hr/>
+
+<div style="padding:0;">
+	<te:includeChildBody id="includeChildBody"/>
+</div>
+
+</body>
+</html>

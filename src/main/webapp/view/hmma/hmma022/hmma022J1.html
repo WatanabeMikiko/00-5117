@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>初診率・継続率分析 (月別)</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+<!-- <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script> -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/monthly-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+<script type="text/javascript" >
+<!--
+window.onload = function() {
+	var mySt = new superTable("jissekiTable", {
+		fixedCols : 1,
+		headerRows : 2,
+		onStart : function () {
+			//高さ設定
+			var height;
+			//画面の高さ取得
+			if(window.innerHeight){
+				height = window.innerHeight;
+			}else if(document.documentElement && document.documentElement.clientHeight){
+				height = document.documentElement.clientHeight;
+			}else if(document.body && document.body.clientHeight){
+				height = document.body.clientHeight;
+			}
+
+			//ヘッダーと表以外の高さを引く（表はデフォルトで高さ0となっているためmainContainerの高さを引けばよい）
+			height -= (document.getElementById("mainContainer").offsetHeight - document.getElementById("jissekiContainer").offsetHeight);
+
+			//500ピクセルを下回る場合、500ピクセルか表の高さ+20の小さい方を指定する
+			if(height < 500){
+				if(document.getElementById("jissekiTable").offsetHeight < 480){
+					height = document.getElementById("jissekiTable").offsetHeight + 20;
+				}else{
+					height = 500;
+				}
+			}
+
+			//containerの高さをピクセル指定で設定する
+			document.getElementById("jissekiContainer").style.height = height + "px";
+
+			//containerの幅をピクセル指定で設定する（mainContainerの幅を設定）
+			document.getElementById("jissekiContainer").style.width = document.getElementById("mainContainer").offsetWidth + "px";
+
+		}
+	});
+}
+-->
+</script>
+</head>
+<body>
+<form id="hmma022J1Form" onSubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+	<input type="hidden" id="monthlySelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+	<input type="hidden" id="listSelected"/>
+<!-- save list -->
+	<input type="hidden" id="yearItemsSave"/>
+	<input type="hidden" id="monthItemsSave"/>
+	<input type="hidden" id="thItemsSave"/>
+
+<input type="hidden" id="calendarDispIndex"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a id="doHmma02500Link" onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+				<span id="isnotposKbn" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+						<input type="submit" id="doHmma02206" style="display:none;"/>
+					</td>
+				</span>
+
+				<td class="off">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+					<a id="doHmma022J1Link" onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
+					<input type="submit" id="doHmma022J1" style="display:none;"/>
+				</td>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a><input type="submit" id="doHmma02200" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+	<div class="tableBackBottom pt5 pl15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(true,'hmma022J1Form');"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗・店舗グループ切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+				<td align="right">
+					<table>
+						<tr>
+							<td class="pr5">
+								<p><img src="../../../img/hmma/icon/clock.png" clasS="mr2" />「戻り」に含む期間: 翌月
+								<input type="text" class="inputText inputTextNumber" id="includeDays" maxlength="2" title="「戻り」に含む期間" style="ime-mode: disabled;width:24px;"/>
+								日迄</p>
+								<span id="includeDaysMessage" class="valimes"></span>
+							</td>
+							<td>
+								<a class="btn_s btn_5c_s mt2" onclick="linkSubmit('doUpdate');" style="margin-right:15px;">設定</a>
+								<input type="submit" id="doUpdate" style="display:none;"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+<!-- 				<td align="right" class="vBottom pr15"> -->
+<!-- 						<img src="../../../img/hmma021/tab_genre01.png" /> -->
+<!-- 						<a onclick="linkSubmit('doHmma022H0-1');"><img src="../../../img/hmma021/tab_day_off.png" alt="日別" title="日別" /></a><input type="submit" id="doHmma022H0-1" style="display:none;"/> -->
+<!-- 						<a onclick="linkSubmit('doHmma022H1-1');"><img src="../../../img/hmma021/tab_month_stay.png" alt="月別" title="月別" /></a><input type="submit" id="doHmma022H1-1" style="display:none;"/> -->
+<!-- 						<a onclick="linkSubmit('doHmma022J2-1');"><img src="../../../img/hmma021/tab_kaikei_off.png" alt="会計期間別" title="会計期間別" /></a><input type="submit" id="doHmma022J2-1" style="display:none;"/> -->
+<!-- 				</td> -->
+			</tr>
+		</table>
+	</div>
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="monthCalendarLeft">
+						<div><a onclick="prevYear();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png"/></a></div>
+					</td>
+					<td id="monthCalendarCenter" class="monthCalendarCenter">
+						<span id="yearItems" te:omittag="true">
+							<div style="display:none;">
+								<p id="calendarTitle" class="title"><span id="label" te:omittag="true"/><span class="mTani">年</span></p>
+								<ul>
+									<li id="calendarJanLi" class="dummy"><a id="calendarJanA" onclick="dummy"><p>1<span class="mTani">月</span></p></a></li>
+									<li id="calendarFebLi" class="dummy"><a id="calendarFebA" onclick="dummy"><p>2<span class="mTani">月</span></p></a></li>
+									<li id="calendarMarLi" class="dummy"><a id="calendarMarA" onclick="dummy"><p>3<span class="mTani">月</span></p></a></li>
+									<li id="calendarAprLi" class="dummy"><a id="calendarAprA" onclick="dummy"><p>4<span class="mTani">月</span></p></a></li>
+									<li id="calendarMayLi" class="dummy"><a id="calendarMayA" onclick="dummy"><p>5<span class="mTani">月</span></p></a></li>
+									<li id="calendarJunLi" class="dummy"><a id="calendarJunA" onclick="dummy"><p>6<span class="mTani">月</span></p></a></li>
+									<li id="calendarJulLi" class="dummy"><a id="calendarJulA" onclick="dummy"><p>7<span class="mTani">月</span></p></a></li>
+									<li id="calendarAugLi" class="dummy"><a id="calendarAugA" onclick="dummy"><p>8<span class="mTani">月</span></p></a></li>
+									<li id="calendarSepLi" class="dummy"><a id="calendarSepA" onclick="dummy"><p>9<span class="mTani">月</span></p></a></li>
+									<li id="calendarOctLi" class="dummy"><a id="calendarOctA" onclick="dummy"><p>10<span class="mTani">月</span></p></a></li>
+									<li id="calendarNovLi" class="dummy"><a id="calendarNovA" onclick="dummy"><p>11<span class="mTani">月</span></p></a></li>
+									<li id="calendarDecLi" class="dummy"><a id="calendarDecA" onclick="dummy"><p>12<span class="mTani">月</span></p></a></li>
+								</ul>
+							</div>
+						</span>
+					</td>
+					<td class="monthCalendarRight">
+						<a onclick="nextYear();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png"/></a>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb5"/>
+
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft"><span class="h3TextRightBorder">初診率・継続率分析</span><span id="year-2" te:omittag="true"/>/<span id="month-2" te:omittag="true"/></div>
+		<div class="fright mr15">
+			<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+		</div>
+	</h3>
+	<div class="tableBack clear" id="jissekiContainer" style="width:0px;height:0px;overflow:hidden;">
+		<table width="100%" class="maillist" id="jissekiTable">
+			<tr class="maillist_title">
+
+				<td class="nowrap" width="30" colspan="1" rowspan="2" >
+					<p align="center" style="margin-right:1px"></p>
+				</td>
+				<td class="nowrap" colspan="4" rowspan="1">
+					<p align="center" style="margin-right:10px"><span id="medicalDetailKbnLabel1" te:omittag="true"/></p>
+				</td>
+				<td class="nowrap" colspan="4" rowspan="1">
+					<p align="center" style="margin-right:10px"><span id="medicalDetailKbnLabel2" te:omittag="true"/></p>
+				</td>
+				<td class="nowrap" colspan="4" rowspan="1">
+					<p align="center" style="margin-right:10px"><span id="medicalDetailKbnLabel3" te:omittag="true"/></p>
+				</td>
+			</tr>
+			<tr class="maillist_title">
+				<!-- 新患 -->
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">対象</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">戻り</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">比率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">全体</p>
+				</td>
+
+				<!-- 再診 -->
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">対象</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">戻り</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">比率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">全体</p>
+				</td>
+
+				<!-- 再来 -->
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">対象</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">戻り</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">比率</p>
+				</td>
+				<td class="nowrap" >
+					<p align="center" style="margin-right:10px">全体</p>
+				</td>
+			</tr>
+
+			<!-- 繰り返し -->
+			<span id="tsItems" te:omittag="true">
+				<input type="hidden" id="tsIndex-1"/>
+				<tr id="tsRow" class="dummy">
+					<!-- ラベル -->
+					<th class="rightBorder">
+						<p class="nowrap" align="left"><span id="label" te:omittag="true"/></p>
+					</th>
+					<!-- 新患-対象 -->
+					<td>
+						<p class="nowrap" align="right"><span id="sinkanTaisho" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<!-- 新患-戻り -->
+					<td>
+						<p class="nowrap" align="right"><span id="sinkanModori" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<!-- 新患-比率 -->
+					<td>
+						<p class="nowrap" align="right"><span id="sinkanHirituDisp" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<!-- 新患-全体 -->
+					<td class="rightBorder">
+						<span id="isCompleteRecoveryFlg-1" te:omittag="true">
+							<p class="nowrap" align="center">-</p>
+						</span>
+						<span id="isNotCompleteRecoveryFlg-2" te:omittag="true">
+							<p class="nowrap" align="right"><span id="sinkanZentaiDisp" te:omittag="true" te:escape="false" /><span class="mTani">%</span></p>
+						</span>
+					</td>
+
+					<!-- 再診-対象 -->
+					<td class="leftBorder">
+						<p class="nowrap" align="right"><span id="saisinTaisho" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<!-- 再診-戻り -->
+					<td>
+						<p class="nowrap" align="right"><span id="saisinModori" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<!-- 再診-比率 -->
+					<td>
+						<p class="nowrap" align="right"><span id="saisinHirituDisp" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<!-- 再診-全体 -->
+					<td class="rightBorder">
+						<span id="isCompleteRecoveryFlg-3" te:omittag="true">
+							<p class="nowrap" align="center">-</p>
+						</span>
+						<span id="isNotCompleteRecoveryFlg-4" te:omittag="true">
+							<p class="nowrap" align="right"><span id="saisinZentaiDisp" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+						</span>
+					</td>
+
+					<!-- 再来-対象 -->
+					<td class="leftBorder">
+						<p class="nowrap" align="right"><span id="sairaiTaisho" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<!-- 再来-戻り -->
+					<td>
+						<p class="nowrap" align="right"><span id="sairaiModori" te:omittag="true"/><span class="mTani">人</span></p>
+					</td>
+					<!-- 再来-比率 -->
+					<td>
+						<p class="nowrap" align="right"><span id="sairaiHirituDisp" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+					</td>
+					<!-- 再来-全体 -->
+					<td class="rightBorder">
+						<span id="isCompleteRecoveryFlg-5" te:omittag="true">
+							<p class="nowrap" align="center">-</p>
+						</span>
+						<span id="isNotCompleteRecoveryFlg-6" te:omittag="true">
+							<p class="nowrap" align="right"><span id="sairaiZentaiDisp" te:omittag="true" te:escape="false"/><span class="mTani">%</span></p>
+						</span>
+					</td>
+				</tr>
+			</span>
+		</table>
+	</div>
+</span>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum022J1"/>
+<input type="hidden" id="pageLimit022J1ItemsSave" />
+
+<input type="hidden" id="page022J1"/>
+<input type="hidden" id="clkPrevFlg022J1"/>
+<input type="hidden" id="clkNextFlg022J1"/>
+<input type="hidden" id="clkLastFlg022J1"/>
+<input type="hidden" id="lastPageNum022J1"/>
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+<input type="hidden" id="tmpFolder" />
+<input type="hidden" id="ecSiteAble" />
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

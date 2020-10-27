@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 年度設定</title>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09051Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="apNoPara"/>
+<input type="hidden" id="beginPeriod"/>
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		売上管理や目標管理などで使用されている会計期間に反映されます。
+	</p>
+</div>
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<h3 class="mb0">設定</h3>
+<div class="tableBackBottom pl15 pr15 pb10">
+	<table class="tableTypeB">
+		<tr>
+			<th width="10" class="nowrap"><p>開始期</p></th>
+			<td>
+				<input type="text" id="insPeriod" title="開始期"  class="inputText"/>期
+				<p><span id="insPeriodMessage" class="valimes" te:omittag="true"/></p>
+			</td>
+		</tr>
+		<tr>
+			<th width="10" class="nowrap"><p>期首～期末(決算月)</p></th>
+			<td>
+				<table class="resetTable">
+					<tr>
+						<td>
+							<p class="f16 bold"><span id="isBeginFlg" te:omittag="true"><select id="insBeginning"><option/></select></span>
+							<span id="isNotBeginFlg" te:omittag="true"><span id="insBeginning-1" title="期首" te:omittag="true"/></span>月1日</p>
+						</td>
+						<td>
+							～
+						</td>
+						<td>
+							<p class="f16 bold"><select id="insEnding"><option/></select>月末</p>
+						</td>
+					</tr>
+				</table>
+				<p><span id="insBeginningMessage" class="valimes" te:omittag="true"/></p>
+				<p><span id="insEndingMessage" class="valimes" te:omittag="true"/></p>
+			</td>
+		</tr>
+	</table>
+	<p class="f10">
+		※期首は初回のみ設定できます。設定後変更できません。 ※期末は変更できます。
+	</p>
+	<a onclick="linkSubmit('doInsert')" class="btn btn_6c centerAuto">設定する</a>
+	<input type="submit" id="doInsert" style="display:none"/>
+</div>
+
+<h3 class="mb0">年度</h3>
+<div class="tableBackBottom">
+	<span id="isDispFlg" te:omittag="true">
+		<table class="maillist" width="100%">
+			<tr class="maillist_title">
+				<td class="nowrap" width="10"><p>期</p></td>
+				<td class="nowrap" width="10"><p>期首</p></td>
+				<td class="nowrap" width="10"><p>～</p></td>
+				<td class="nowrap rightBorder" width="10"><p>期末</p></td>
+				<td class="nowrap"><p>備考</p></td>
+				<td class="nowrap"><p>変更</p></td>
+			</tr>
+			<tbody>
+				<span id="periodItems" te:omittag="true">
+					<tr id="periodListrow" class="dummy">
+						<th class="nowrap"><p><span id="period" te:omittag="true"/></p></th>
+						<td class="nowrap"><p class="bold"><span id="dispBeginning" te:omittag="true"/></p></td>
+						<td class="nowrap"><p>～</p></td>
+						<td class="nowrap"><p class="bold"><span id="dispEnding" te:omittag="true"/></p></td>
+						<td class="nowrap"><p><span id="note" te:omittag="true"/></p></td>
+						<td width="50">
+							<a id="updateLink" onclick="dummy" class="btn btn_7c">期末・備考変更</a>
+							<input type="submit" id="doHmma09052" style="display:none"/>
+						</td>
+					</tr>
+				</span>
+			</tbody>
+		</table>
+	</span>
+	<span id="isNotDispFlg" te:omittag="true"><p>会計期が設定されていません。</p></span>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none"/>
+</div>
+
+</form>
+</body></html>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >自動送信メール内容</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma09070Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<h4>
+			<span id="isCreditCard">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[クレジットカード]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isConveni">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[コンビニ決済]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isBank">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[銀行振込]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isAct">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[代引き]&nbsp;購入時の自動送信メール
+			</span>
+			<span id="isDelivery">
+				<img src="../../../img/hmma/icon/cart.png" class="icon mr2" />[配送完了]&nbsp;時の自動送信メール
+			</span>
+		</h4>
+
+		<div class="subNavigation borderNone">
+			<ul>
+				<li>
+					<a onclick="linkSubmit('doHmma09064');">編集</a>
+					<input type="submit" id="doHmma09064" value="編集" class="btn" style="display:none;" />
+				</li>
+				<li>
+					<a class="stay" href="#">本文プレビュー</a>
+				</li>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+
+		<table width="100%" class="normalTable mb10">
+				<tr>
+					<th width="120" class="nowrap">
+						<p>プレビュー</p>
+					</th>
+					<td>
+						<textarea id="preViewecmBodyText" class="inputText line15" style="width:800px;height:600px;" readonly="true">dummy</textarea>
+					</td>
+				</tr>
+			</table>
+	</div>
+
+<input type="hidden" id="ecmMethodCd"/>
+<input type="hidden" id="ecCustomerMailBodyDtoSave"/>
+
+</form>
+</body>
+</html>

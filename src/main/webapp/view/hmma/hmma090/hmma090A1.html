@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 会員番号設定</title>
+
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
+
+<script type="text/javascript" src="../../../js/hmma/hmma090/hmma090A1.js"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090A1.css"/>
+</head>
+<body>
+<form id="hmma090A1Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+	<div class="tableBackBottom pt10 pb10 pl15 pr15">
+		<p>
+			会員番号の表記をより詳細に設定できます。<br/>
+			※最大半角20文字まで会員番号を設定できます。
+		</p>
+	</div>
+
+	<span id="isTenpo">
+		<h3>会員番号設定</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th class="nowrap" style="width:10px;">
+						<p>連番の桁数</p>
+					</th>
+					<td align="left">
+						<select id="numberDigit"/>&nbsp;桁
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:10px;">
+						<p>連番の現在値</p>
+					</th>
+					<td>
+						<p>
+							<div id="numberKbn">
+								<input id="numberKbnCompany" type="radio" name="numberKbn" value="1"/><label for="numberKbnCompany"><span class="f12 light">&nbsp;一括</span></label>
+								&nbsp;&nbsp;／&nbsp;&nbsp;
+								<input id="numberKbnOffice" type="radio" name="numberKbn" value="3"/><label for="numberKbnOffice"><span class="f12 light">&nbsp;店舗ごと</span></label>
+							</div>
+						</p>
+						<div id="numberKbnCompanyDiv">
+							現在値&nbsp;<input type="text" class="inputText" id="sequenceValue" title="連番の現在値" style="text-align:right;width:70px;" onkeypress="enterCancel(event||window.event,'');" maxlength="9"/>&nbsp;<span id="sequenceValueMessage" class="valimes"/><span id="sequenceValueError" class="valimes"/>
+						</div>
+						<div id="numberKbnOfficeDiv">
+							<table class="normalTablePlus mb5">
+								<span id="pknpdNumberItems" te:omittag="true">
+									<tr>
+										<td class="nowrap" style="width:10px;"><span id="ofNameDisp" te:omittag="true"/></td>
+										<td><input type="text" class="inputText" id="pknpdSequenceValue" title="連番の現在値" style="text-align:right;width:70px;" onkeypress="enterCancel(event||window.event,'');" maxlength="9"/>&nbsp;<span id="pknpdSequenceValueMessage" class="valimes"/><span id="pknpdSequenceValueError" class="valimes"/><input type="hidden" id="officeCd"/></td>
+									</tr>
+								</span>
+							</table>
+						</div>
+						<p>
+							※現在値を半角数字で指定すると、その値の連番から始まります。現在値の初期値は1となります。
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:10px;">
+						<p>店舗毎固定値</p>
+					</th>
+					<td>
+						<p>
+							<table class="normalTablePlus mb5">
+								<span id="pknpdOfficeFixedValueItems" te:omittag="true">
+									<tr>
+										<td class="nowrap" style="width:10px;"><span id="ofNameDisp" te:omittag="true"/></td>
+										<td><input type="hidden" id="officeCd"/><input type="text" class="inputText" id="pknpdFixedValue" title="店舗毎固定値" style="width:130px;" onkeypress="enterCancel(event||window.event,'');" maxlength="20"/><span id="pknpdFixedValueMessage" class="valimes"/><span id="pknpdFixedValueError" class="valimes"/><input type="hidden" id="officeCd"/></td>
+									</tr>
+								</span>
+							</table>
+						</p>
+						<p>
+							※例えば秋葉原店をAやAKBなどの略称にしておくと連番の桁数を多く設定できます。
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" style="width:10px;" rowspan="2">
+						<p>固定値</p>
+					</th>
+					<td>
+						<p>
+							<table>
+								<tr>
+									<td style="padding:0px;border:none;background-color:#e9eae3;">
+										<input type="text" class="inputText" id="insCompanyFixedValue" title="固定値" style="width:130px;" onkeypress="enterCancel(event||window.event,'');" maxlength="20"/>&nbsp;<span id="insCompanyFixedValueMessage" class="valimes"/>
+									</td>
+									<td style="padding:0px;border:none;background-color:#e9eae3;">
+										<a onclick="linkSubmit('doAddCompanyFixedValue');" class="btn btn_3c"><img src="../../../img/hmma/icon/plus2.gif" alt="追加" />追加</a>
+										<input type="submit" id="doAddCompanyFixedValue" style="display:none;"/>
+									</td>
+								</tr>
+							</table>
+						</p>
+						<p>
+							※独自の固定値や連番と店舗固定値を「－」ハイフンで区切りたいなど、より自由に設定したい方はフォームに固定値を入力し追加ボタンを押してください。<br/>
+							※文字数を出来るだけ少なく追加して頂くと連番の桁数を多く設定できます。
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="padding:0px;">
+						<table width="100%">
+							<tbody id="pknpCompanyFixedValueItems">
+								<tr>
+									<td class="nowrap" style="border:none;padding:12px;">
+										<p style="font-size:12px;">
+											<span id="pknpFixedValue" te:omittag="true"/>
+										</p>
+									</td>
+									<td class="nowrap" style="border:none;width: 50px;">
+										<a id="pknpCompanyFixedValueDelLink" onclick="dummy" class="btn btn_3c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+										<input type="submit" class="btn" id="doDelCompanyFixedValue" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+
+			</table>
+		</div>
+
+		<h3>項目並び替え</h3>
+		<div class="tableBackBottom pl15 pr15 pb10 clearfix">
+			<div class="mb10" style="width:100%;">
+				<p class="dragSelectTitle01">会員番号に使用する項目を下のボックスにドラッグ＆ドロップで移動してください。</p>
+				<div class="dragSelectCell01">
+					<ul id="sortable1" class="droptrue">
+						<span id="pknpUnusedItems" te:omittag="true">
+							<li id="pknpPartsNameDisp1" class="ui-state-default" style="white-space: nowrap;">
+								<span class="btn_front_left"/>
+								<span class="btn_front_center"><span id="pknpPartsDisp" te:omittag="true"/></span>
+								<span class="btn_front_right"/>
+								<span class="btn_dummy"/>
+								<input type="hidden" id="pknpPartsCd"/>
+								<input type="hidden" id="pknpPartsKbn"/>
+								<input type="hidden" id="pknpDigit"/>
+								<input type="hidden" id="pknpPartsPreview"/>
+							</li>
+						</span>
+					</ul>
+				</div>
+			</div>
+			<div style="width:100%;">
+				<p class="dragSelectTitle02">項目の順番を並び替えてください。</p>
+				<div class="dragSelectCell02">
+					<ul id="sortable2" class="droptrue">
+						<span id="pknpUsedItems" te:omittag="true">
+							<li id="pknpPartsNameDisp1" class="ui-state-default" style="white-space: nowrap;">
+								<span class="btn_front_left"/>
+								<span class="btn_front_center"><span id="pknpPartsDisp" te:omittag="true"/></span>
+								<span class="btn_front_right"/>
+								<span class="btn_dummy"/>
+								<input type="hidden" id="pknpPartsCd"/>
+								<input type="hidden" id="pknpPartsKbn"/>
+								<input type="hidden" id="pknpDigit"/>
+								<input type="hidden" id="pknpPartsPreview"/>
+							</li>
+						</span>
+					</ul>
+				</div>
+				<div class="pCell02">
+				<p class="mt10 ml15 mr15 mb3" style="min-height:24px;">
+					<span id="publicKaiinNoPreview" class="f16 bold"/>
+					<span id="publicKaiinNoPreviewError" class="valimes"/>
+				</p>
+				<p class="mt3 ml15 mr15 mb7">このように表示されます。よろしければ下記【設定】ボタンを押してください。</p>
+				</div>
+			</div>
+			<p class="ml15">※最大半角20文字まで会員番号を設定できます。</p>
+		</div>
+		<div class="tableBack pt10 pl15 pr15 pb5" align="center">
+			<a onclick="settingClick();" class="btn btn_4c mr2">設定</a>
+			<input type="submit" id="doSetting" style="display:none;"/>
+		</div>
+	</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+
+	<input type="submit" id="doUpdate" style="display:none;"/>
+
+	<input type="hidden" id="scrollWindowTopThis"/>
+	<input type="hidden" id="scrollWindowTopLast"/>
+	<input type="hidden" id="maxSequenceValue"/>
+
+	<input type="hidden" id="numberKbnHidden"/>
+	<input type="hidden" id="unusedPartsCdOrder"/>
+	<input type="hidden" id="usedPartsCdOrder"/>
+	<input type="hidden" id="tempPartsCd"/>
+
+	<input type="hidden" id="pknpNumberSave"/>
+	<input type="hidden" id="pknpdNumberItemsSave"/>
+	<input type="hidden" id="pknpOfficeFixedValueSave"/>
+	<input type="hidden" id="pknpdOfficeFixedValueItemsSave"/>
+	<input type="hidden" id="pknpCompanyFixedValueItemsSave"/>
+	<input type="hidden" id="pknpCompanyFixedValueDeleteItemsSave"/>
+
+</form>
+</body></html>

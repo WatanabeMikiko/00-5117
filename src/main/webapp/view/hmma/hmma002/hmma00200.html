@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>各種設定メニュー</title>
+<!-- 002 js -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma00200Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pt15">
+		<span id="isEnableMailPRO">
+		<div class="mb5">
+			<table>
+				<tr>
+					<td class="title">
+						<a class="btn btn_settingmenu" id="goHmma02000" href="../hmma020/hmma02000.html">ジョイントメールの設定・編集</a>
+					</td>
+					<td class="pl10">
+						<p>メールアカウント、メールサーバなどメールを送受信するための設定や<br />
+						受信したメールの振分ルールなどの設定を行います。</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+		</span>
+
+<!-- 		<span id="isEnableDM"> -->
+<!-- 		<div class="mb15"> -->
+<!-- 			<table> -->
+<!-- 				<tr> -->
+<!-- 					<td class="title"> -->
+<!-- 						<a class="btn btn_settingmenu" id="goHmma00208" href="./hmma00208.html">カンタン宛名ユーザ定義用紙</a> -->
+<!-- 					</td> -->
+<!-- 					<td class="pl10"> -->
+<!-- 						<p>カンタン宛名で利用する定形用紙以外の用紙サイズを登録します。<br /> -->
+<!-- 						カンタン宛名では「ユーザ定義用紙」を選択することで、ここで登録した用紙が利用可能になります。</p> -->
+<!-- 					</td> -->
+<!-- 				</tr> -->
+<!-- 			</table> -->
+<!-- 		</div> -->
+<!-- 		</span> -->
+	</div>
+
+	<h3>全体的な設定</h3>
+	<div class="tableBackBottom pl15 pb15">
+		<table>
+			<tr>
+				<td class="title">
+					<a class="btn btn_settingmenu" id="goHmma00111" href="../hmma001/hmma00111.html">パスワード有効期限の設定</a>
+				</td>
+				<td class="pl10">
+					<p>パスワードのセキュリティを高めるために有効期限を設定します。</p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3>パワーナレッジに関連する項目</h3>
+	<div class="tableBackBottom pl15 pb15">
+		<table class="mb5">
+			<tr>
+				<td class="title">
+				<a class="btn btn_settingmenu" id="goHmma00202" href="./hmma00202.html">アプリケーションの追加</a>
+				</td>
+				<td class="pl10">
+					<p>ご利用したいアプリケーションを選択して送信して下さい。<br />
+					後日、当社オペレータから連絡させて頂きます。<br/>
+					<span class="fGray">(※)追加したアプリケーションのご利用は契約後に可能となります。</span></p>
+				</td>
+			</tr>
+		</table>
+		<table>
+			<tr>
+				<td class="title">
+				<a class="btn btn_settingmenu" id="goHmma00218" href="./hmma00218.html">オプションの変更</a>
+				</td>
+				<td class="pl10">
+					<p>ご利用頂いているアプリケーションのオプション機能を変更する場合に
+					オプション内容を変更して送信してください。<br/>
+					後日、当社オペレータから連絡させて頂きます。<br/>
+					<span class="fGray">(※)変更したオプションのご利用は契約後に可能となります。</span></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3>アプリケーションのご解約</h3>
+	<div class="tableBackBottom pl15 pb15">
+		<table>
+			<tr>
+				<td class="title">
+				<a class="btn btn_settingmenu" id="goHmma00204" href="./hmma00204.html">アプリケーションの解約</a>
+				</td>
+				<td class="pl10">
+					<p>ご解約したいアプリケーションを選択し送信して下さい。<br />
+					後日、当社オペレータから連絡させて頂きます。<br />
+					<span class="fGray">(※)ご解約されたアプリケーションは解約当月までご利用頂けます。</span></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+</form>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>スケジュール編集</title>
+</head>
+<body>
+<form id="hmmb05203Form">
+<h4>スケジュール編集</h4><br/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="haUserIdPara"/>
+<input type="hidden" id="startYearPara"/>
+<input type="hidden" id="startMonthPara"/>
+<input type="hidden" id="startDayPara"/>
+<input type="hidden" id="endYearPara"/>
+<input type="hidden" id="endMonthPara"/>
+<input type="hidden" id="endDayPara"/>
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<input type="hidden" id="scheduleCd"/>
+開始日付<br/>
+<select id="startYear"><option value="0"/></select>年
+<select id="startMonth"><option value="0"/></select>月
+<select id="startDay"><option value="0"/></select>日<br/>
+終了日付<br/>
+<select id="endYear"><option value="0"/></select>年
+<select id="endMonth"><option value="0"/></select>月
+<select id="endDay"><option value="0"/></select>日<br/>
+全日指定&nbsp;<input type="checkbox" id="allDayFlg"/><br/>
+開始時間<br/>
+<select id="staHour"><option value="0"/></select>時
+<select id="staMinute"><option value="0"/></select>分<br/>
+終了時間<br/>
+<select id="endHour"><option value="0"/></select>時
+<select id="endMinute"><option value="0"/></select>分<br/>
+
+内容<br/><textarea id="schText" title="内容"/><br/>
+<span id="schTextMessage"/><br/>
+行動区分<br/><select id="schActionKbn"><option value="0"/></select><br/>
+繰り返し<br/><select id="loop"><option value="0"/></select><br/>
+カテゴリー<br/><select id="schCategoryCd"><option value="0"/></select><br/><br/>
+<!--<a href="dummy" id="doHmmb05204">会う人</a>-->
+<input type="submit" id="doHmmb05204" value="会う人"/>
+<input type="hidden" id="schMeetingKokyakuCd"/><br/><br/>
+アラート&nbsp;<input type="checkbox" id="schAlertKbn"/><br/>
+ToDo登録&nbsp;<input type="checkbox" id="todoInsFlg"/><br/>
+関連イベント変更&nbsp;<input type="checkbox" id="unityFlg"/><br/><br/>
+
+
+<input type="submit" id="doUpdate" value="変更"/><br/>
+<input type="submit" id="doDelete" value="削除"/><br/><br/>
+
+<a href="dummy" id="goHmmb05201">スケジュール一覧に戻る</a><br/>
+<a href="dummy" id="goHmmb05200">スケジュールTopに戻る</a><br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

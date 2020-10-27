@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－チケット詳細設定</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02470Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a id="doBackLink2" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>チケット詳細設定&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="goodsName" te:omittag="true"/></h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h3 class="noBorder"><p class="icoPlus icoPositionH3">チケット詳細の一括入力</p></h3>
+	<div class="pt10 pb10 ml15 nowrap"><p>下記項目を入力し、一括入力ボタンをクリックすると一括でチケット詳細一覧に入力されます。<br/>尚、空欄にされた項目は入力されません。</p></div>
+	<div class="pb5 pl15 pr15">
+		<table width="100%" class="normalTable">
+		<tr>
+			<th class="nowrap" width="10">
+				<p>施術名称</p>
+			</th>
+			<td>
+				<input type = "text" title="施術名称" style="width:300px;" id="ctdNameCopy" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/>
+				<span id="ctdNameCopyMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>施術略称</p>
+			</th>
+			<td>
+				<input type = "text" title="施術略称" style="width:75px;" id="abbreviateCtdNameCopy" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/>
+				<span id="abbreviateCtdNameCopyMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>施術時間</p>
+			</th>
+			<td>
+				<input type = "text" title="施術時間" style="width:90px;" id="inputWorkingMinsCopy" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">分</span>
+				<span id="inputWorkingMinsCopyMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>利用金額</p>
+			</th>
+			<td>
+				<input type = "text" title="利用金額" style="width:90px;" id="availablePriceCopy" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+				<span id="availablePriceCopyMessage" class="valimes"/>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>最低施術間隔（日数）</p>
+			</th>
+			<td>
+				<input type = "text" title="最低施術間隔（日数）" style="width:90px;" id="medicalIntervalDaysCopy" class="inputText inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">日</span>
+				<span id="medicalIntervalDaysCopyMessage" class="valimes"/>
+			</td>
+		</tr>
+		<span id="isCustomizeRinx-1" te:omittag="true">
+		<tr>
+			<th class="nowrap" width="10">
+				<p>部位アイコン</p>
+			</th>
+			<td>
+				<input type="file" id="uploadThumbnailFileCopy" onchange="linkSubmit('doThumbnailFileUpLoadCopy');" class="inputText" style="width:300px;" />
+				<input type="submit" id="doThumbnailFileUpLoadCopy" style="display:none;"/>
+				<span id="isUpedthumbnailImageCopy" te:omittag="true">
+					<div class="mb5"><img id="thumbnailImageCopy" src="dummy" width="100px" height="100px"/></div>
+					<a id="doThumbnaiFileDelLinkCopy" onclick="linkSubmit('doThumbnaiFileDelCopy');" class="btn_s btn_5c_s">削除</a>
+					<input type="submit" id="doThumbnaiFileDelCopy" value="insbtnLabel" class="btn" style="display:none;" />
+				</span>
+			</td>
+		</tr>
+		</span>
+		</table>
+	</div>
+
+	<div class="tableBackBottom pt10 pl15 pr15 pb10">
+		<a id="doSetValueLink" onclick="linkSubmit('doCopyAll');" class="btn btn_4c centerAuto">一括入力</a>
+		<input type="submit" id="doCopyAll" value="一括入力" class="btn" style="display:none;" />
+	</div>
+
+	<h3 class="noBorder"><p>チケット詳細一覧</p></h3>
+
+	<span id="isRowAddAble" te:omittag="true">
+		<table align="left" class="mt10 mb10">
+			<tr>
+				<td>
+					<p class="ml10"><input type="text" title="追加行数" style="width:12px;" maxlength="2" id="addRows" class="inputText" onkeypress="enterCancel(event||window.event);"/> 行</p>
+				</td>
+				<td>
+					<a class="btn btn_5c ml5" onclick="linkSubmit('doAddRow');"><img src="../../../img/hmma/icon/plus2.png" />追加</a>
+					<input type="submit" id="doAddRow" style="display:none;"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<p class="ml10"><span id="addRowsMessage" class="valimes"/></p>
+				</td>
+			</tr>
+		</table>
+	</span>
+	<p class="f10 fleft pt10">（1～99行まで追加可能。それ以上は追加できません。）</p>
+
+	<!-- Table -->
+	<div class="tableBackBottom pl15 pr15 pt10 pb5">
+		<table width="100%">
+			<tr>
+				<td class="vTop" width="102">
+					<span id="isAllchkDisplay-1" te:omittag="true" >
+					<table style="margin-right:20px;">
+						<tr>
+							<td valign="top">
+								<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma02470Form','courseTicketsDetailsDtoDispItems')" />
+							</td>
+							<td valign="top">
+								<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+							</td>
+						</tr>
+					</table>
+					</span>
+				</td>
+				<td class="hackDelete vTop" width="60">
+					<span id="isAllchkDisplay-2" te:omittag="true" >
+					<input id="doDelete" value="削除" type="image" src="../../../img/hmma/form/recycle.png" class="inputDelete" onclick="return deleteGoodsConfirm();" />
+					</span>
+				</td>
+				<td class="vTop" align="left">
+					<div class="f10 ml5 nowrap"><p>チェックボックスにチェックを入れ削除アイコンをクリックすると行の削除が行えます。</p></div>
+				</td>
+				<td class="vTop" align="right">
+					<div class="pager fright">
+						<span id="isdspPrevFlg-11" te:omittag="true">
+							<a onclick="movePage024('02470','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+							</a>
+						</span>
+						<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+							<a onclick="movePage024('02470','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+							</a>&nbsp;
+						</span>
+					</div>
+					<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<table class="normalTable">
+		<tr>
+			<th>
+			</th>
+			<th>
+				<p>施術回数</p>
+			</th>
+			<th>
+				<p>施術名称<span class="hissu">(※)</span></p>
+			</th>
+			<th>
+				<p>施術略称</p>
+			</th>
+			<th>
+				<p>施術時間（分）<span class="hissu">(※)</span></p>
+			</th>
+			<th>
+				<p>利用金額<span class="hissu">(※)</span></p>
+			</th>
+			<th>
+				<p>最低施術間隔（日数）</p>
+			</th>
+			<span id="isCustomizeRinx-2" te:omittag="true">
+			<th>
+				<p>部位アイコン</p>
+			</th>
+			</span>
+			<th>
+				&nbsp;
+			</th>
+		</tr>
+
+		<span id="courseTicketsDetailsDtoDispItems">
+		<tr>
+			<td class="maillist_check" style="width:15px;padding-left:15px;">
+				<input type="hidden" id="courseTicketsDetailsDtoDispIndex" />
+				<input type="checkbox" id="delflg" name="delchk" onkeypress="enterCancel(event||window.event);" style="display:inline;"/>
+			</td>
+			<td style="width:50px;">
+				<p><span id="roundNo"/>回目</p>
+			</td>
+			<td style="width:150px;">
+				<input type = "text" title="施術名称" style="width:150px;" id="ctdName" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/>
+				<span id="ctdNameMessage" class="valimes"/>
+			</td>
+			<td style="width:80px;">
+				<input type = "text" title="施術略称" style="width:80px;" id="abbreviateCtdName" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/>
+				<span id="abbreviateCtdNameMessage" class="valimes"/>
+			</td>
+			<td style="width:90px;">
+				<input type = "text" title="施術時間" style="width:90px;" id="inputWorkingMins" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">分</span>
+				<span id="inputWorkingMinsMessage" class="valimes"/>
+			</td>
+			<td style="width:90px;">
+				<input type = "text" title="利用金額" style="width:90px;" id="availablePrice" class="T_currency inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
+				<span id="availablePriceMessage" class="valimes"/>
+			</td>
+			<td style="width:90px;">
+				<input type = "text" title="最低施術間隔（日数）" style="width:90px;" id="medicalIntervalDays" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">日</span>
+				<span id="medicalIntervalDaysMessage" class="valimes"/>
+			</td>
+		<span id="isCustomizeRinx-3" te:omittag="true">
+			<td style="width:150px;">
+				<input type="file" id="uploadThumbnailFile" onchange="dummy" class="inputText" style="width:150px;" />
+				<input type="submit" id="doThumbnailFileUpLoad" style="display:none;"/>
+				<span id="isUpedthumbnailImage" te:omittag="true">
+					<div class="mb5"><img id="thumbnailImage" src="dummy" width="100px" height="100px"/></div>
+					<a id="doThumbnaiFileDelLink" onclick="dummy" class="btn_s btn_5c_s">削除</a>
+					<input type="submit" id="doThumbnaiFileDel" value="insbtnLabel" class="btn" style="display:none;" />
+				</span>
+			</td>
+		</span>
+			<td style="width:50px;">
+			<span id="isRowDelAble" te:omittag="true">
+				<a id="doDelRowLink" class="btn btn_5c centerAuto" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />一行削除</a>
+				<input type="submit" id="doDelRow" style="display:none;"/>
+			</span>
+			</td>
+		</tr>
+		</span>
+	</table>
+	<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="320">
+					<p class="ml15">※<span class="fRed">（※）</span>は必須入力です。</p>
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage024('02470','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage024('02470','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+				</td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:
+					<div id="pageLimit02470Items"><input type="hidden" id="pageLimit02470Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBackBottom pt10 pl15 pr15 pb10">
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定する" class="btn" style="display:none;" />
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="goodsText" />
+<input type="hidden" id="goodsImageItemsSave" />
+<input type="hidden" id="thumbnailImageUrl" />
+<input type="hidden" id="tempFolder" />
+
+<input type="hidden" id="pageNum02470"/>
+<input type="hidden" id="sortType02470"/>
+<input type="hidden" id="pageLimit02470ItemsSave" />
+<input type="hidden" id="page02470"/>
+<input type="hidden" id="clkPrevFlg02470"/>
+<input type="hidden" id="clkNextFlg02470"/>
+<input type="hidden" id="clkPrevBlockFlg02470"/>
+<input type="hidden" id="clkNextBlockFlg02470"/>
+<input type="hidden" id="clkLastFlg02470"/>
+<input type="hidden" id="lastPageNum02470"/>
+
+</form>
+</body></html>

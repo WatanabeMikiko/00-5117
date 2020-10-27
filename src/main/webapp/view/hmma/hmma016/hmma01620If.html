@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メールテンプレート参照</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" /> 
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" /> 
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma016.js"></script>
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body id="blankWindow">
+<form id="hmma01620IfForm" onSubmit="return doubleSubmitChk();">
+
+<input type="hidden" id="selectedFlg"/>
+<script language="javascript" type="text/javascript">
+	if( document.getElementById("selectedFlg").value == 'true' ) {
+		document.getElementById("selectedFlg").value = false;
+		//self.window.close();
+		parent.parent.callBackMailTemplateModal();
+	}
+</script>
+
+	<table class="blankWindowTitle"> 
+		<tr> 
+			<td width="180"> 
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" /> 
+			</td> 
+			<td> 
+				<a class="btn btn_bk_12c" onclick="linkSubmit('doCancel');"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a> 
+				<input type="button" id="doCancel" style="display:none;"/>
+			</td> 
+		</tr> 
+	</table> 
+	
+	<div class="blankWindowSubTitle"> 
+		テンプレート選択
+	</div> 
+	
+	<div id="skroll" class="skrollMailTemplateModal">
+	
+		<div class="tableBack"> 
+		
+			<h3>テンプレート検索</h3> 
+			<div class="mt10 ml15 mr15"> 
+				<table class="normalTable"> 
+					<tr> 
+						<th style="width:90px;"> 
+							テンプレート名
+						</th> 
+						<td style="width:auto;"> 
+							<input type="text" class="inputText" id="mptNameCond" style="width:200px;ime-mode: active;" onkeypress="enterCancel(event||window.event);"/>
+						</td> 
+						<th style="width:90px;"> 
+							カテゴリ
+						</th> 
+						<td style="width:auto;"> 
+							<select id="mptCatNoCondItems">
+								<option value="0"></option>
+							</select>
+						</td> 
+					</tr> 
+				</table> 
+				
+				<div class="centerAlign pt10"> 
+					<a class="btn btn_5c centerAuto mb10" onclick="linkSubmit('doSearch');"><img src="../../../img/hmma/icon/search.gif" />検索する</a> 
+					<input type="submit" id="doSearch" style="display:none;"/>
+				</div> 
+			</div><!-- mt10 ml15 mr15 -->
+		</div><!-- tableBack -->
+	 
+		<h3 style="margin:0;">テンプレート一覧</h3> 
+		<table width="100%"> 
+			<tr> 
+				<td class="tableBack pl15 pb10 pt10"> 
+					<input type="checkbox" id="saveAlreadyInputBody" onkeypress="enterCancel(event||window.event);"/><label for="saveAlreadyInputBody">入力済みの本文の内容を残す</label>
+				</td> 
+			</tr> 
+			<tr> 
+				<td class="tableBack"> 
+					<!-- メールリスト --> 
+					<table width="100%" class="maillist"> 
+						<tr class="maillist_title"> 
+							<td >
+								<p>テンプレート名</p> 
+							</td> 
+							<td width="120"> 
+								<p>カテゴリ</p> 
+							</td> 
+							<td width="90" class="end"> 
+								<p>選択</p> 
+							</td> 
+						</tr> 
+						<tbody id="mptRefItems">
+						<tr id="mptRefrow" class="dummy">
+							<td> 
+								<p><a id="mptNameLinks" onclick="dummy"><span id="mptNameCut"/></a></p> 
+								<input type="submit" id="doHmma01621" style="display:none;"/>
+								<input type="hidden" id="mptRefIndex-x"/>
+							</td> 
+							<td width="120" class="date end"> 
+								<p><span id="mptCategoryName" te:omittag="true"/></p> 
+							</td> 
+							<td> 
+								<a id="doSelMptLinks" class="btn btn_4c" onclick="dummy">選択する</a> 
+								<input type="hidden" id="mptNo"/>
+					  		<input type="button" id="doSelMpt" style="display:none;"/>
+							</td> 
+						</tr>
+						</tbody>
+					</table> 
+				</td> 
+			</tr> 
+			<tr> 
+				<td> 
+					<div class="tableBack pt15 pb15"> 
+					<table width="100%"> 
+						<tr> 
+							<td class="pagerBottom" align="center">&nbsp;
+								<span id="isdspPrevFlg-21" te:omittag="true"><span class="prev"><a id="prevPageLinksTop" onclick="movePage016('01620If','doMoveSelfPage',0,true,false,false,0)"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span></span>
+								<span id="pageItems-21">
+									<span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksTop" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span>
+									<span id="isnowPageFlg" te:omittag="true"><span class="stay"><span id="page" te:omittag="true"/></span></span>
+								</span>
+								<span id="isdspNextFlg-21" te:omittag="true"><span class="next"><a id="nextPageLinksTop" onclick="movePage016('01620If','doMoveSelfPage',0,false,true,false,0)">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" /></a></span></span>
+								<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+							</td> 
+						</tr> 
+					</table> 
+					</div> 
+				</td> 
+			</tr> 
+			<tr> 
+				<td class="tableBack centerAlign"> 
+					<a class="btn btn_bk_12c centerAuto mt10 mb15" onclick="linkSubmit('doCancel');"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a> 
+				</td> 
+			</tr> 
+		</table> 
+		
+	</div>
+
+<!-- save data 01620If -->
+<input type="hidden" id="mptRefItemsSave"/>
+<input type="hidden" id="saveAlreadyInputBody"/>
+<input type="hidden" id="page01620If"/>
+<input type="hidden" id="clkPrevFlg01620If"/>
+<input type="hidden" id="clkNextFlg01620If"/>
+<input type="hidden" id="clkLastFlg01620If"/>
+<input type="hidden" id="lastPageNum01620If"/>
+<input type="hidden" id="pageNum01620If"/>
+<input type="hidden" id="pageLimit01620IfItemsSave"/>
+<!-- save data 01606 -->
+<input type="hidden" id="smdText"/>
+<input type="hidden" id="signature"/>
+<input type="hidden" id="prevSendPageId"/>
+<input type="hidden" id="fwFlg"/>
+<input type="hidden" id="reFlg"/>
+<input type="hidden" id="reMailStatusChangeFlg"/>
+<input type="hidden" id="initSendMpaNo"/>
+<input type="hidden" id="mtToAddress"/>
+<input type="hidden" id="mtCcAddress"/>
+<input type="hidden" id="mtBccAddress"/>
+<input type="hidden" id="selfSendFlg"/>
+<input type="hidden" id="confirmOpenFlg"/>
+<input type="hidden" id="refMptNo"/>
+<input type="hidden" id="attachFileNameItemsSave"/>
+<input type="hidden" id="attachFileNameHtSave"/>
+<input type="hidden" id="attachIdx"/>
+<input type="hidden" id="subject"/>
+<input type="hidden" id="smdTxtFormat"/>
+<input type="hidden" id="smdTextSend"/>
+<input type="hidden" id="ssmMpaNo"/>
+<input type="hidden" id="ssmNo"/>
+<input type="hidden" id="attachFileHtmlImgUrl"/>
+<input type="hidden" id="attachFileHtmlImgFlg"/>
+<input type="hidden" id="smdBodyText"/>
+<input type="hidden" id="smdBodyHtml"/>
+<input type="hidden" id="signatureText"/>
+<input type="hidden" id="signatureHtml"/>
+<input type="hidden" id="smdHtmlTempDir"/>
+<input type="hidden" id="attachFileHtmlImgName"/>
+<!-- save data 01600 -->
+<input type="hidden" id="prevNoSideMenuFlg"/>
+<input type="hidden" id="mpsNo"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="mpfRowItemsSave"/>
+<input type="hidden" id="selListMpaNoItemsSave"/>
+<input type="hidden" id="selListMpaNo"/>
+<input type="hidden" id="selMpfRowIdx"/>
+<input type="hidden" id="selMpfColIdx"/>
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="selMpfName"/>
+<input type="hidden" id="pageNum01600"/>
+<input type="hidden" id="pageLimit01600"/>
+<input type="hidden" id="sortType01600"/>
+<input type="hidden" id="searchOpendFlg"/>
+<input type="hidden" id="searchFromInfo"/>
+<input type="hidden" id="searchToInfo"/>
+<input type="hidden" id="searchSubject"/>
+<input type="hidden" id="searchComment"/>
+<input type="hidden" id="searchBody"/>
+<input type="hidden" id="searchTermSta"/>
+<input type="hidden" id="searchTermEnd"/>
+<input type="hidden" id="searchAppend"/>
+<input type="hidden" id="searchAppendItemsSave"/>
+<input type="hidden" id="searchHanyouCond"/>
+<input type="hidden" id="searchHanyouText"/>
+<!-- save data 01604 -->
+<input type="hidden" id="pageNum01604"/>
+<input type="hidden" id="pageLimit01604"/>
+<input type="hidden" id="sortType01604"/>
+<!-- save data 01605 -->
+<input type="hidden" id="pageNum01605"/>
+<input type="hidden" id="pageLimit01605"/>
+<input type="hidden" id="sortType01605"/>
+<!-- save data 01602,07,08 -->
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="smdFlg"/>
+<input type="hidden" id="mailDataUpdDate"/>
+<input type="hidden" id="mailAddressDisp"/>
+<input type="hidden" id="mdNo"/>
+<input type="hidden" id="selMailDataIndex"/>
+<input type="hidden" id="mailDataAllCnt"/>
+<input type="hidden" id="rmdNo"/>
+<input type="hidden" id="selRmdHistIndex"/>
+<input type="hidden" id="rmdHistAllCnt"/>
+<input type="hidden" id="smdNo"/>
+<input type="hidden" id="selSmdHistIndex"/>
+<input type="hidden" id="smdHistAllCnt"/>
+<!-- save data 01625 -->
+<input type="hidden" id="pageNum01625"/>
+<input type="hidden" id="pageLimit01625"/>
+<input type="hidden" id="sortType01625"/>
+<input type="hidden" id="ssmNo"/>
+<input type="hidden" id="ssmMpaNo"/>
+<!-- save data 01615 -->
+<input type="hidden" id="pageNum01615"/>
+<input type="hidden" id="sortType01615"/>
+<!--<input type="hidden" id="prevMailGrpPageId"/>-->
+<!-- save data 01618 -->
+<input type="hidden" id="pageNum01618"/>
+<input type="hidden" id="sortType01618"/>
+<input type="hidden" id="kyaNameCond01618"/>
+<input type="hidden" id="kyaMailAddressCond01618"/>
+
+</form>
+</body>
+</html>

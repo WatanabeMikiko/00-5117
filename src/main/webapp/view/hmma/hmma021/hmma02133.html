@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－客層別売上－日別</title>
+
+<span id="isnotmainFlg-1" te:omittag="true">
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/over.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/common/jquery-1.4.2.js" ></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+</span>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/datepicker-single.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02133Form" onsubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma021*9 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- カレンダー選択(アクション呼出し用) -->
+<input type="hidden" id="calendarSelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 基準日検索キー(カレンダーから変更) -->
+<input type="hidden" id="hikakuDate1" />
+<!-- カレンダー選択可能最終日付(現在日) -->
+<input type="hidden" id="selMaxDate" />
+<!-- save data -->
+	<!-- 一覧絞込みキー（販促ユーザーグループコード） -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- グラフパラメータ -->
+	<input type="hidden" id="goodsFlg" />
+	<input type="hidden" id="tantouFlg" />
+	<input type="hidden" id="beforeKbnCd" />
+<!-- 比較グラフパラメータ -->
+	<input type="hidden" id="hikakuDate2" />
+	<input type="hidden" id="hikakuDate3" />
+	<input type="hidden" id="hikakuDate5" />
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+<!-- 税抜フラグ引継ぎ用 -->
+<input type="hidden" id="dispZeinuki"/>
+
+
+	<span id="ismainFlg-2" te:omittag="true">
+		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="subMenu">
+			<div id="subMenuCenter" class="pl15">
+				<table>
+					<tr>
+						<td class="off">
+						<a onclick="linkSubmit('doHmma02103');">会計別売上</a>
+						<input type="submit" id="doHmma02103" style="display:none;"/>
+						</td>
+
+						<td class="off">
+						<a onclick="linkSubmit('doHmma02113');">商品別売上</a>
+						<input type="submit" id="doHmma02113" style="display:none;"/>
+						</td>
+<!--
+						<td class="off">
+						<a onclick="linkSubmit('doHmma02123');">担当別売上</a>
+						<input type="submit" id="doHmma02123" style="display:none;"/>
+						</td>
+-->
+						<td class="stay">
+						<a onclick="linkSubmit('doHmma02133');">客層別売上</a>
+						<input type="submit" id="doHmma02133" style="display:none;"/>
+						</td>
+
+						<td class="off">
+						<a onclick="linkSubmit('doHmma021B0');">技術・店販別売上</a>
+						<input type="submit" id="doHmma021B0" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+			</div><!-- subMenuCenter -->
+			<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+			</div><!-- subMenuRight -->
+		</div><!-- subMenu -->
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+	</span>
+<span id="isTenpo">
+
+	<span id="isgoodsFlg" te:omittag="true">
+		<table class="blankWindowTitle">
+			<tr>
+				<td width="180">
+					<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+				</td>
+				<td>
+					<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+				</td>
+			</tr>
+		</table>
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+
+		<div class="blankWindowSubTitle">
+			商品別売上－日別&nbsp;＞ &nbsp;【<span id="selectTenpoGroupName" te:omittag="true"/>】<span id="beforeKbnName" te:omittag="true"/>
+			<span id="isnotmainFlg-5" te:omittag="true">
+				<span id="isNotDispZeinuki-1" te:omittag="true">税込で表示</span>
+				<span id="isDispZeinuki-2" te:omittag="true">税抜で表示</span>
+			</span>
+		</div>
+	</span>
+
+	<span id="istantouFlg" te:omittag="true">
+		<table class="blankWindowTitle">
+			<tr>
+				<td width="180">
+					<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+				</td>
+				<td>
+					<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+				</td>
+			</tr>
+		</table>
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"/>
+			</div>
+		</div>
+		<div class="blankWindowSubTitle">
+			担当別売上－日別&nbsp;＞ &nbsp;【<span id="selectTenpoGroupName" te:omittag="true"/>】<span id="beforeKbnName-1" te:omittag="true"/>
+		</div>
+	</span>
+
+	<div class="tableBackBottom pl15 pt5">
+		<table class="tableTypeChangeTax">
+			<tr id="customer">
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02133Form');"><img src="../../../img/hmma/icon/shop.png" class="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+				<span id="ismainFlg-4" te:omittag="true">
+				<td align="right" class="pr15" >
+					消費税：
+					<div style="display: inline-block; _display: inline; font-weight: bold;">
+						<span id="isDispZeinuki-1" te:omittag="true">
+							<a onclick="linkSubmit('doDispInTax');">税込で表示</a>
+							<input type="submit" id="doDispInTax" style="display:none;"/>
+						</span>
+						<span id="isNotDispZeinuki-1" te:omittag="true">
+							<div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税込で表示</div>
+						</span>
+					</div>
+					|
+					<div style="display: inline-block; _display: inline; font-weight: bold;">
+						<span id="isNotDispZeinuki-2" te:omittag="true">
+							<a onclick="linkSubmit('doDispExTax');">税抜で表示</a>
+							<input type="submit" id="doDispExTax" style="display:none;"/>
+						</span>
+						<span id="isDispZeinuki-2" te:omittag="true">
+							<div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税抜で表示</div>
+						</span>
+					</div>
+				</td>
+				</span>
+			</tr>
+			<span id="ismainFlg-3" te:omittag="true">
+			<tr>
+                <td align="right" class="vBottom pr15"  colspan="dummy" id="changeTab">
+                    <img src="../../../img/hmma021/tab_genre01.png" /><a onclick="linkSubmit('doHmma02133-999');"><img src="../../../img/hmma021/tab_day_stay.png" alt="日別" title="日別" /></a><input type="submit" id="doHmma02133-999" style="display:none;"/><a onclick="linkSubmit('doHmma02135-999');"><img src="../../../img/hmma021/tab_month_off.png" alt="月別" title="月別" /></a><input type="submit" id="doHmma02135-999" style="display:none;"/><a onclick="linkSubmit('doHmma02137-999');"><img src="../../../img/hmma021/tab_kaikei_off.png" alt="会計期間別" title="会計期間別" /></a><input type="submit" id="doHmma02137-999" style="display:none;"/><img src="../../../img/hmma021/tab_genre02.png" /><a onclick="linkSubmit('doHmma02139-999');"><img src="../../../img/hmma021/tab_youbi_off.png" alt="曜日別" title="曜日別" /></a><input type="submit" id="doHmma02139-999" style="display:none;"/><a onclick="linkSubmit('doHmma02131-999');"><img src="../../../img/hmma021/tab_time_off.png" alt="時間帯別" title="時間帯別" /></a><input type="submit" id="doHmma02131-999" style="display:none;"/>
+                </td>
+			</tr>
+			</span>
+		</table>
+	</div>
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="tableBackBottom pt5 pb5 centerAlign" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="calendarCell">
+						<!-- Calendar -->
+						<div id="calendarContainer"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<span class="fleft">
+			<span class="h3TextRightBorder">客層別一覧</span>
+			<span class="prev">
+				<span id="isPrevDate" te:omittag="true">
+					<a id="prevDate-1" title="前へ" onclick="linkSubmit('doPrevDate');">前へ</a>
+				</span>
+				<span id="isNotPrevDate" te:omittag="true">
+					<a id="prevDate-2" title="前へ">前へ</a>
+				</span>
+			</span>
+			<span id="hikakuDate1-1" te:omittag="true"/><span class="f10">（<span id="hikakuWeekText1-1" te:omittag="true"/>）</span>
+			<span class="next">
+				<span id="isNextDate" te:omittag="true">
+					<a id="nextDate-1" title="次へ" onclick="linkSubmit('doNextDate');">次へ</a>
+				</span>
+				<span id="isNotNextDate" te:omittag="true">
+					<a id="nextDate-2" title="次へ">次へ</a>
+				</span>
+			</span>
+			<input type="submit" id="doPrevDate" style="display:none;"/>
+			<input type="submit" id="doNextDate" style="display:none;"/>
+		</span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/></span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/></span>
+	</h3>
+
+	<div class="tableBack clear">
+		<!-- 比較表 -->
+		<table width="100%" class="maillist">
+			<thead>
+				<tr>
+					<td class="tableTitle1" colspan="2" rowspan="2">比較日</td>
+					<td id="hikakuTitle1" class="tableTitle1 bold" colspan="dummy">当日<span id="ishikakugraph1" te:omittag="true"><a onclick="callHmma02177( 'hikakuDate1' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+					<td id="hikakuTitle2" class="tableTitle1" colspan="dummy">前日<span id="ishikakugraph2" te:omittag="true"><a onclick="callHmma02177( 'hikakuDate2' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+					<td id="hikakuTitle3" class="tableTitle1" colspan="dummy">前週<span id="ishikakugraph3" te:omittag="true"><a onclick="callHmma02177( 'hikakuDate3' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+					<td id="hikakuTitle4" class="tableTitle1" colspan="dummy">前年<span id="ishikakugraph5" te:omittag="true"><a onclick="callHmma02177( 'hikakuDate5' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+				</tr>
+				<tr>
+					<td id="hikakuKikan1"  class="tableTitle2 bold" colspan="dummy"><span id="hikakuDate1-2" te:omittag="true"/>（<span id="hikakuWeekText1" te:omittag="true"/>）</td>
+					<td id="hikakuKikan2"  class="tableTitle2" colspan="dummy"><span id="hikakuDate2-1" te:omittag="true"/>（<span id="hikakuWeekText2" te:omittag="true"/>）</td>
+					<td id="hikakuKikan3"  class="tableTitle2" colspan="dummy"><span id="hikakuDate3-1" te:omittag="true"/>（<span id="hikakuWeekText3" te:omittag="true"/>）</td>
+					<td id="hikakuKikan4"  class="tableTitle2" colspan="dummy"><span id="hikakuDate5-1" te:omittag="true"/>（<span id="hikakuWeekText5" te:omittag="true"/>）</td>
+				</tr>
+				<tr class="maillist_title">
+					<td class="nowrap">客層種別</td>
+					<td class="nowrap"><img src="../../../img/hmma/other/txt_graph.png" /></td>
+					<span id="isnotgoodsFlg-3" te:omittag="true">
+						<span id="isPosKbn-20"  te:omittag="true"><td class="nowrap">組数</td></span>
+						<td class="nowrap">客数</td>
+						<span id="istantouFlg-10" te:omittag="true">
+						<td class="nowrap"><p>新規</p></td>
+						<td class="nowrap"><p>リピート</p></td>
+						</span>
+						<td class="nowrap">客単価</td>
+						<span id="istantouFlg-11" te:omittag="true">
+						<td class="nowrap"><p>指名数</p></td>
+						</span>
+						<td class="nowrap">売上高合計</td>
+						<span id="isPosKbn-21"  te:omittag="true"><td class="nowrap">組数</td></span>
+						<td class="nowrap">客数</td>
+						<span id="istantouFlg-12" te:omittag="true">
+						<td class="nowrap"><p>新規</p></td>
+						<td class="nowrap"><p>リピート</p></td>
+						</span>
+						<td class="nowrap">客単価</td>
+						<span id="istantouFlg-13" te:omittag="true">
+						<td class="nowrap"><p>指名数</p></td>
+						</span>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">当日／比較日</td>
+						<span id="isPosKbn-22"  te:omittag="true"><td class="nowrap">組数</td></span>
+						<td class="nowrap">客数</td>
+						<span id="istantouFlg-14" te:omittag="true">
+						<td class="nowrap"><p>新規</p></td>
+						<td class="nowrap"><p>リピート</p></td>
+						</span>
+						<td class="nowrap">客単価</td>
+						<span id="istantouFlg-15" te:omittag="true">
+						<td class="nowrap"><p>指名数</p></td>
+						</span>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">当日／比較日</td>
+						<span id="isPosKbn-23"  te:omittag="true"><td class="nowrap">組数</td></span>
+						<td class="nowrap">客数</td>
+						<span id="istantouFlg-16" te:omittag="true">
+						<td class="nowrap"><p>新規</p></td>
+						<td class="nowrap"><p>リピート</p></td>
+						</span>
+						<td class="nowrap">客単価</td>
+						<span id="istantouFlg-17" te:omittag="true">
+						<td class="nowrap"><p>指名数</p></td>
+						</span>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">当日／比較日</td>
+					</span>
+					<span id="isgoodsFlg-3" te:omittag="true">
+						<td class="nowrap">販売数</td>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">販売数</td>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">当日／比較日</td>
+						<td class="nowrap">販売数</td>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">当日／比較日</td>
+						<td class="nowrap">販売数</td>
+						<td class="nowrap">売上高合計</td>
+						<td class="nowrap">当日／比較日</td>
+					</span>
+				</tr>
+			</thead>
+
+			<tbody id="hikakuItems" class="fNumber">
+				<tr id="hikakurow" class="dummy">
+					<th><p class="nowrap"><span id="kbnName" te:omittag="true"/></p></th><!-- 比較区分名（購買層） -->
+					<th><p><span id="ischart" te:omittag="true"><a id="doHmma02134" onclick="dummy" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></p></th>
+					<span id="isnotgoodsFlg-4" te:omittag="true">
+						<span id="isPosKbn-24"  te:omittag="true">
+						<td id="hikaku1Max1" style="dummy"><p class="nowrap"><span id="groupCount1" te:omittag="true"/><span class="mTani">組</span></p></td><!-- 組数（当日） -->
+						</span>
+						<td id="hikaku1Max2" style="dummy"><p class="nowrap"><span id="headCount1" te:omittag="true"/><span class="mTani">人</span></p></td><!-- 人数（当日） -->
+						<span id="istantouFlg-20" te:omittag="true">
+						<td id="hikaku1Max5" style="dummy"><p><span id="firstHeadCount1" te:omittag="true"/><span class="mTani">人</span></p></td>
+						<td id="hikaku1Max6" style="dummy"><p><span id="repeaterHeadCount1" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku1Max4" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotalPerHeadCnt1Disp" te:omittag="true" te:escape="false" /></span><span class="mTani">円</span></p></td><!-- 客単価（当日） -->
+						<span id="istantouFlg-21" te:omittag="true">
+						<td id="hikaku1Max7" style="dummy"><p><span id="nominateCount1" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku1Max3" style="dummy" class="rightBorder"><p class="nowrap"><span class="bold"><span id="salTotal1" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前日） -->
+
+						<span id="isPosKbn-25"  te:omittag="true">
+						<td id="hikaku2Max1" style="dummy"><p class="nowrap"><span id="groupCount2" te:omittag="true"/><span class="mTani">組</span></p></td><!-- 組数（前日） -->
+						</span>
+						<td id="hikaku2Max2" style="dummy"><p class="nowrap"><span id="headCount2" te:omittag="true"/><span class="mTani">人</span></p></td><!-- 人数（前日） -->
+						<span id="istantouFlg-22" te:omittag="true">
+						<td id="hikaku2Max6" style="dummy"><p><span id="firstHeadCount2" te:omittag="true"/><span class="mTani">人</span></p></td>
+						<td id="hikaku2Max7" style="dummy"><p><span id="repeaterHeadCount2" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku2Max5" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotalPerHeadCnt2Disp" te:omittag="true" te:escape="false" /></span><span class="mTani">円</span></p></td><!-- 客単価（前日） -->
+						<td id="hikaku2Max3" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal2" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前日） -->
+						<span id="istantouFlg-23" te:omittag="true">
+						<td id="hikaku2Max8" style="dummy"><p><span id="nominateCount2" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku2Max4" class="rightBorder" style="dummy"><!-- 当日/比較日（前日） -->
+							<p class="nowrap">
+								<span id="ispercentDsp2" te:omittag="true"><span id="salPercent2" te:omittag="true"/><span class="mTani">％</span></span>
+								<span id="isnotpercentDsp2" te:omittag="true">－</span>
+							</p>
+						</td>
+
+						<span id="isPosKbn-26"  te:omittag="true">
+						<td id="hikaku3Max1" style="dummy"><p class="nowrap"><span id="groupCount3" te:omittag="true"/><span class="mTani">組</span></p></td><!-- 組数（前週） -->
+						</span>
+						<td id="hikaku3Max2" style="dummy"><p class="nowrap"><span id="headCount3" te:omittag="true"/><span class="mTani">人</span></p></td><!-- 人数（前週） -->
+						<span id="istantouFlg-24" te:omittag="true">
+						<td id="hikaku3Max6" style="dummy"><p><span id="firstHeadCount3" te:omittag="true"/><span class="mTani">人</span></p></td>
+						<td id="hikaku3Max7" style="dummy"><p><span id="repeaterHeadCount3" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku3Max5" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotalPerHeadCnt3Disp" te:omittag="true" te:escape="false" /></span><span class="mTani">円</span></p></td><!-- 客単価（前週） -->
+						<span id="istantouFlg-25" te:omittag="true">
+						<td id="hikaku3Max8" style="dummy"><p><span id="nominateCount3" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku3Max3" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal3" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前週） -->
+						<td id="hikaku3Max4" class="rightBorder" style="dummy"><!-- 当日/比較日（前週） -->
+							<p class="nowrap">
+								<span id="ispercentDsp3" te:omittag="true"><span id="salPercent3" te:omittag="true"/><span class="mTani">％</span></span>
+								<span id="isnotpercentDsp3" te:omittag="true">－</span>
+							</p>
+						</td>
+
+						<span id="isPosKbn-27"  te:omittag="true">
+						<td id="hikaku5Max1" style="dummy"><p class="nowrap"><span id="groupCount5" te:omittag="true"/><span class="mTani">組</span></p></td><!-- 組数（前年） -->
+						</span>
+						<td id="hikaku5Max2" style="dummy"><p class="nowrap"><span id="headCount5" te:omittag="true"/><span class="mTani">人</span></p></td><!-- 人数・販売数（前年） -->
+						<span id="istantouFlg-26" te:omittag="true">
+						<td id="hikaku5Max6" style="dummy"><p><span id="firstHeadCount5" te:omittag="true"/><span class="mTani">人</span></p></td>
+						<td id="hikaku5Max7" style="dummy"><p><span id="repeaterHeadCount5" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku5Max5" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotalPerHeadCnt5Disp" te:omittag="true" te:escape="false" /></span><span class="mTani">円</span></p></td><!-- 客単価（前年） -->
+						<span id="istantouFlg-27" te:omittag="true">
+						<td id="hikaku5Max8" style="dummy"><p><span id="nominateCount5" te:omittag="true"/><span class="mTani">人</span></p></td>
+						</span>
+						<td id="hikaku5Max3" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal5" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前年） -->
+						<td id="hikaku5Max4" style="dummy"><!-- 当日/比較日（前年） -->
+							<p class="nowrap">
+								<span id="ispercentDsp5" te:omittag="true"><span id="salPercent5" te:omittag="true"/><span class="mTani">％</span></span>
+								<span id="isnotpercentDsp5" te:omittag="true">－</span>
+							</p>
+						</td>
+
+					</span>
+
+					<span id="isgoodsFlg-4" te:omittag="true">
+						<td id="hikaku1Max1" style="dummy"><p class="nowrap"><span id="salCnt1" te:omittag="true"/><span class="mTani">個</span></p></td><!-- 販売数（当日） -->
+						<td id="hikaku1Max2" class="rightBorder" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal1" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（当日） -->
+
+						<td id="hikaku2Max1" style="dummy"><p class="nowrap"><span id="salCnt2" te:omittag="true"/><span class="mTani">個</span></p></td><!-- 販売数（前日） -->
+						<td id="hikaku2Max2" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal2" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前日） -->
+						<td id="hikaku2Max3" class="rightBorder" style="dummy"><!-- 当日/比較日（前日） -->
+							<p class="nowrap">
+								<span id="ispercentDsp2" te:omittag="true"><span id="salPercent2" te:omittag="true"/><span class="mTani">％</span></span>
+								<span id="isnotpercentDsp2" te:omittag="true">－</span>
+							</p>
+						</td>
+
+						<td id="hikaku3Max1" style="dummy"><p class="nowrap"><span id="salCnt3" te:omittag="true"/><span class="mTani">個</span></p></td><!-- 販売数（前週） -->
+						<td id="hikaku3Max2" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal3" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前週） -->
+						<td id="hikaku3Max3" class="rightBorder" style="dummy"><!-- 当日/比較日（前週） -->
+							<p class="nowrap">
+								<span id="ispercentDsp3" te:omittag="true"><span id="salPercent3" te:omittag="true"/><span class="mTani">％</span></span>
+								<span id="isnotpercentDsp3" te:omittag="true">－</span>
+							</p>
+						</td>
+
+						<td id="hikaku5Max1" style="dummy"><p class="nowrap"><span id="salCnt5" te:omittag="true"/><span class="mTani">個</span></p></td><!-- 販売数（前年） -->
+						<td id="hikaku5Max2" style="dummy"><p class="nowrap"><span class="bold"><span id="salTotal5" te:omittag="true"/></span><span class="mTani">円</span></p></td><!-- 売上高合計（前年） -->
+						<td id="hikaku5Max3" style="dummy"><!-- 当日/比較日（前年） -->
+							<p class="nowrap">
+								<span id="ispercentDsp5" te:omittag="true"><span id="salPercent5" te:omittag="true"/><span class="mTani">％</span></span>
+								<span id="isnotpercentDsp5" te:omittag="true">－</span>
+							</p>
+						</td>
+					</span>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBack pr15 pt5 pb10" align="right">
+		<p><span class="maxText">■</span>
+			<span id="isnotgoodsFlg-11" te:omittag="true">売上高</span><span id="isgoodsFlg-12" te:omittag="true">販売数</span>が一番高い
+		</p>
+	</div>
+
+	<span id="isnotmainFlg-4" te:omittag="true">
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+	</span>
+</span>
+<span id="ismainFlg-4" te:omittag="true">
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+</span>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+</form>
+<script type="text/javascript">
+<!--
+	window.onload = function() {
+		printEnqPDF();
+	}
+-->
+</script>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

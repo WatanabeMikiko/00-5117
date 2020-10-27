@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターTOP</title>
+
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+
+</head>
+<body>
+<form id="hmma02601Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<table>
+			<tr>
+				<td>
+					<span class="btn btn_13c_disabled ml10"><img src="../../../img/hmma/icon/group.png" class="mr2" />店舗・店舗グループ切替</span>
+				</td>
+				<td>
+					<div id="subMenuCenter" class="pl10">
+						<table>
+							<tr>
+								<td class="stay">
+								<a><span id="selectTenpoGroupName" te:omittag="true"/></a>
+								</td>
+							</tr>
+						</table>
+					</div><!-- subMenuCenter -->
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2 class="mb0"><span id="selectTenpoGroupName-1" te:omittag="true"/>の<span id="rfgKokyakuName-1" te:omittag="true"/>のニュースレター管理</h2>
+	<div class="tableBackBottom pb10 pl15 pr15 pt5">
+	配信先は配信時の<span id="rfgKokyakuName-2" te:omittag="true"/>になるため、<span class="fRed bold">表示されている顧客とは異なる場合</span>があります。<br />
+  	メールアドレスが設定されていない顧客には配信されません。
+	</div>
+
+
+
+	<h3 class="mb0">ニュースレター配信期間と配信顧客ランク</h3>
+	<div class="tableBackBottom pt10 pl15 pr15 pb15">
+		<table width="100%">
+			<tr>
+				<td class="pr10">
+					<table>
+						<tr>
+							<td class="pr15">
+								<p>現在の配信期間：<span class="f16"><span id="psmNewsLetterStart" te:omittag="true"/>～<span id="psmNewsLetterEnd" te:omittag="true"/></span></p>
+							</td>
+							<td class="pr10">
+								<p>配信顧客ランク：<span class="f16"><span id="rfgKokyakuName-4" te:omittag="true"/></span></p>
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td>
+					<a onclick="linkSubmit('doHmma02640');" class="btn btn_15c fright"><img src="../../../img/hmma/icon/calendar.png" />配信期間・配信顧客ランクの変更</a>
+					<input type="submit" id="doHmma02640" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<h3 class="mb0">登録済みニュースレター</h3>
+	<div class="tableBackBottom pl15 pt5 pb5">
+		<a class="btn btn_13c" onclick="linkSubmit('doHmma02602');"><img src="../../../img/hmma/icon/plus2.gif" />ニュースレターを追加する</a>
+		<input type="submit" id="doHmma02602" style="display:none;"/>
+	</div>
+
+	<div class="tableBack pt5 pb15">
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom pl15 pb5 pt5 pr15">
+					<table width="100%">
+						<tr>
+							<td class="vTop" width="102">
+								<table style="margin-right:20px;">
+									<tr>
+										<td valign="top">
+											<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma02601Form','nlItems')"/>
+										</td>
+										<td valign="top">
+											<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td class="hackDelete vTop" width="100">
+								<input id="doDelete" value="削除" type="image" src="../../../img/hmma/form/recycle.png" class="inputDelete" onclick="linkSubmit('doDelete');"/>
+								<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none;"/>
+							</td>
+							<td align="right">&nbsp;
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td align="left">
+					<div>
+						<input type="hidden" id="dummyChkItemsSave" /><!-- チェックボックスダミー -->
+						<input type="hidden" id="nlItemsSave" /><!-- 削除フラグ取得用 -->
+						<!-- メールリスト -->
+						<table width="100%" class="maillist">
+							<tr class="maillist_title">
+								<td class="nowrap" width="10">
+									<p>削除</p>
+								</td>
+								<td class="nowrap" width="10">
+									<p>有効／無効</p>
+								</td>
+								<td>
+									<p>タイトル</p>
+								</td>
+								<td>
+									<p>配信日</p>
+								</td>
+								<td class="nowrap" width="10">
+									<p>最終更新者</p>
+								</td>
+								<td class="nowrap" width="10">
+									<p>最終更新日時</p>
+								</td>
+							</tr>
+
+							<span id="nlItems" te:omittag="true">
+								<tr id="sgrow" class="dummy">
+									<td>
+										<input type="checkbox" id="delflg" />
+										<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+										<input type="hidden" id="nlIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+									</td>
+									<td class="nowrap">
+										<span id="isnlActive" te:omittag="true"><p class="onFlag">有効</p></span>
+										<span id="isnotnlActive" te:omittag="true"><p class="offFlag">無効</p></span>
+									</td>
+									<td>
+										<a id="hmma02611Link" onclick="dummy"><span id="nlTitle" te:omittag="true"/></a>
+										<input type="submit" id="doHmma02611" style="display:none;"/>
+									</td>
+									<td class="nowrap" width="10">
+										<p>
+										<span id="nlSendKbnDsp" te:omittag="true"/>／<span id="nlSendDay" te:omittag="true"/>日&nbsp;&nbsp;
+										<span id="nlSendHour" te:omittag="true"/>時<span id="nlSendMin" te:omittag="true"/>分
+										</p>
+									</td>
+									<td class="nowrap" width="10">
+										<p>
+										<span id="updUser" te:omittag="true"/></p>
+									</td>
+									<td class="nowrap" width="10">
+										<p>
+										<span id="timestamp" te:omittag="true"/></p>
+									</td>
+								</tr>
+							</span>
+						</table>
+					</div>
+
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+
+	<h3 class="mb0"><span id="selectTenpoGroupName-2" te:omittag="true"/>の<span id="rfgKokyakuName-3" te:omittag="true"/>の顧客一覧</h3>
+	<div class="tableBackBottom pt5">
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom pl15 pb5 pt5 pr15">
+					<table width="100%">
+						<tr>
+							<td align="right">
+							</td>
+							<td class="vTop" align="right">
+								<div class="pager fright">
+									<span id="isdspPrevFlg-11" te:omittag="true">
+										<span>
+											<a onclick="movePage026('02601','doMoveSelfPage',0,true,false,false,0)" class="ml30" style="text-decoration:none;">
+												<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+												前へ
+											</a>
+										</span>
+									</span>
+									<span id="isdspNextFlg-11" te:omittag="true">
+										<span>
+											|&nbsp;
+											<a onclick="movePage026('02601','doMoveSelfPage',0,false,true,false,0)" style="text-decoration: none;">
+												次へ
+												<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+											</a>
+											&nbsp;
+										</span>
+									</span>
+								</div>
+								<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td align="left">
+					<div class="tableBackBottom">
+						<!-- メールリスト -->
+						<table width="100%" class="maillist">
+							<tr class="maillist_title">
+								<td class="nowrap">
+									<p>顧客名</p>
+								</td>
+								<td class="nowrap">
+									<p>メールアドレス</p>
+								</td>
+								<td class="nowrap sort" onclick="linkSubmit('doKyaexrfmaLastSalOpenDateSort');">
+									<div class="maillist_title_cell" title="最新購入日で並べ替え">
+										<a>最新購入日</a>
+										<input type="submit" id="doKyaexrfmaLastSalOpenDateSort" style="display:none;"/>
+										<div id="kyaexrfmaLastSalOpenDateSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+										<div id="kyaexrfmaLastSalOpenDateSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+									</div>
+								</td>
+								<td class="nowrap sort" onclick="linkSubmit('doKyaexrfmaPurchaseFrequencyTotalSort');">
+									<div class="maillist_title_cell" title="購入回数（累計）で並べ替え">
+										<a>購入回数（累計）</a>
+										<input type="submit" id="doKyaexrfmaPurchaseFrequencyTotalSort" style="display:none;"/>
+										<div id="kyaexrfmaPurchaseFrequencyTotalSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+										<div id="kyaexrfmaPurchaseFrequencyTotalSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+									</div>
+								</td>
+								<td class="nowrap sort" onclick="linkSubmit('doKyaexrfmaPurchasingPriceTotalSort');">
+									<div class="maillist_title_cell" title="購入金額（累計）で並べ替え">
+										<a>購入金額（累計）</a>
+										<input type="submit" id="doKyaexrfmaPurchasingPriceTotalSort" style="display:none;"/>
+										<div id="kyaexrfmaPurchasingPriceTotalSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+										<div id="kyaexrfmaPurchasingPriceTotalSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+									</div>
+								</td>
+							</tr>
+							<span id="kokyakuExpRfmAnaItems" te:omittag="true">
+							<!-- <input type="hidden" id="kokyakuExpRfmAnaIndex-x"/>ボタン押したときにIndexが設定される -->
+								<tr id="kokyakuExpRfmAnaRow" class="dummy">
+
+									<td width="300"><p><img id="kyaKbnImg" src="dummy" class="mr2" /><span id="kyaName" te:omittag="true"/></p></td>
+
+<!--									<td><p><span id="kyaName" te:omittag="true"/></p></td>-->
+
+									<td><p><span id="kyaMailAddress" te:omittag="true"/></p></td>
+									<td class="nowrap" width="150"><p><span id="kyaexrfmaLastSalOpenDate" te:omittag="true"/></p></td>
+									<td class="nowrap tright" width="180"><p><span id="kyaexrfmaPurchaseFrequencyTotal" te:omittag="true"/><span class="mTani">回</span></p></td>
+									<td class="nowrap tright" width="180"><p><span id="kyaexrfmaPurchasingPriceTotal" te:omittag="true"/><span class="mTani">円</span></p></td>
+								</tr>
+							</span>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<div class="tableBackTop pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="280">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev">
+							<a onclick="movePage026('02601','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+								<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+								前へ
+							</a>
+						</span>
+						<span id="pageItems-21">
+							<span id="isNotnowPageFlg" te:omittag="true">
+								<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+									<span><span id="page" te:omittag="true"/></span>
+								</a>
+							</span>
+							<span id="isnowPageFlg" class="stay">
+								<span id="page" te:omittag="true"/>
+							</span>
+						</span>
+						<span id="isdspNextFlg-21" class="next">
+							<a onclick="movePage026('02601','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+							</a>
+						</span>
+					</td>
+					<td class="pagerBottom2" width="280" align="right">
+						表示件数:<div id="pageLimit02601Items"><input type="hidden" id="pageLimit02601Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+
+
+
+<!-- &nbsp;<input type="submit" class="btn" id="doSerch" value="絞込"/> -->
+
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+
+<input type="hidden" id="psmAutoMarketingDisp-30" />
+<input type="hidden" id="nlDtoListSave" />
+
+<input type="hidden" id="kokyakuExpRfmAnaItemsSave"/>
+
+<input type="hidden" id="rfgCd-30" />
+
+<input type="hidden" id="haUserGrpCdSerachItemsSave" />
+<input type="hidden" id="pageNum02601"/>
+<input type="hidden" id="sortType02601"/>
+<input type="hidden" id="pageLimit02601ItemsSave" />
+<input type="hidden" id="page02601"/>
+<input type="hidden" id="clkPrevFlg02601"/>
+<input type="hidden" id="clkNextFlg02601"/>
+<input type="hidden" id="clkLastFlg02601"/>
+<input type="hidden" id="lastPageNum02601"/>
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="selectTenpoGroupName-99"/>
+</form>
+</body></html>

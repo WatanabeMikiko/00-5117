@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 予約ページテキスト編集店舗選択</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09033.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+
+
+</head>
+<body>
+<form id="hmma09033Form" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+	    	<span id="isoshiraseBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M6');">お知らせ管理</a>
+					<input type="submit" id="doHmma090M6" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isbanerBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M22');">バナー設定</a>
+					<input type="submit" id="doHmma090M22" style="display:none;"/>
+				</li>
+				</span>
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma090I0');">テキスト設定</a>
+					<input type="submit" id="doHmma090I0" style="display:none;"/>
+				</li>
+				<li>
+					<a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a>
+					<input type="submit" id="doHmma090I3" style="display:none;"/>
+				</li>
+				<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+				<span id="ispatientRegistrationCardBtnFlg" te:omittag="true">
+					<li>
+						<a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+						<input type="submit" id="doHmma090M14" style="display:none;"/>
+					</li>
+				</span>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma090M4');" shape="rect">&nbsp;</a>LiveMembers テキスト設定</h2>
+
+
+
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="officeItemsSave"/>
+<!-- 戻る対応所属 -->
+<input type="hidden" id="attachName-1"/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="selectOffice"/>
+<!-- ヘルプメニュー -->
+
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+	<span id="isofficeFlg">
+			<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />店舗一覧</h3>
+			<table width="100%">
+				<tr>
+					<td class="tableBackBottom pl15 pb5 pt5 pr15" colspan="2">
+						<table width="100%"><tr>
+							<td class="vTop" width="102">
+							</td>
+							<td class="vTop" align="right">
+								<div class="pager fright">
+		    					<span id="isdspPrevFlg-11">
+	                	<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage090('09033','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a>
+	                </span>
+	                <span id="isdspNextFlg-11">&nbsp;
+	                	<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage090('09033','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+	                		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+	                	</a>&nbsp;
+	    						</span>
+								</div>
+								<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+							</td>
+						</tr>
+					</table>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack" colspan="2">
+				<div>
+				<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap">
+								<p>店舗名</p>
+							</td>
+							<td width="8%" class="end nowrap">
+								<p>設定</p>
+							</td>
+						</tr>
+
+						<tbody>
+
+							<div id="officeItems">
+								<tr id="officerow" class="dummy">
+								<input type="hidden" id="officeIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+								<input type="hidden" id="officeCd"/>
+									<td class="nowrap">
+										<p><span id="ofNameDisp"/></p>
+									</td>
+
+									<td width="60">
+										<a id="doConfigurationrow" class="btn btn_6c mr10" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+										<input type="submit" class="btn" id="doConfiguration" value="設定する" style="display:none;"/>
+									</td>
+								</tr>
+							</div>
+						</tbody>
+					</table>
+				</div>
+				</td>
+			</tr>
+			</table>
+
+		<div class="tableBack pt15 pb15">
+			<table width="100%">
+			<tr>
+				<td width="260">&nbsp;</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+			        	<a id="prevPageLinksBottom" href="javascript:void(0);" onclick="movePage090('09033','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+			        </span>
+
+			        <span id="pageItems-21">
+			        	<span id="isNotnowPageFlg">
+			        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+			        			<span id="page" te:omittag="true"/>
+			        		</a>
+			        	</span>
+			        	<span id="isnowPageFlg" class="stay">
+			        		<span id="page" te:omittag="true"/>
+			        	</span>
+			        </span>
+					<span id="isdspNextFlg-21" class="next">
+		        		<a id="nextPageLinksBottom" href="javascript:void(0);" onclick="movePage090('09033','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+		        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</span>
+				</td>
+
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:
+					<div id="pageLimit09033Items"><input type="hidden" id="pageLimit09033Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+	</span>
+	<span id="isNotofficeFlg"><h3>&nbsp;&nbsp;&nbsp;&nbsp;所属を設定してください。</h3><br/></span>
+
+</span>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma090M4')" class="backSamePage">戻る</a>
+	<input type="submit" id="doHmma090M4" style="display:none;"/>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageLimit09033ItemsSave" />
+<input type="hidden" id="page09033"/>
+<input type="hidden" id="clkPrevFlg09033"/>
+<input type="hidden" id="clkNextFlg09033"/>
+<input type="hidden" id="clkLastFlg09033"/>
+<input type="hidden" id="lastPageNum09033"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+</form>
+</body>
+</html>

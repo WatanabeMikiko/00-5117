@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma01102title">メルマガ登録クーポン券</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link rel="stylesheet" type="text/css" href="main.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/pop.css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma004/hmma00471.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma00470Form" enctype="multipart/form-data">
+
+<!-- mainContainer -->
+
+<input type="hidden" id="regMesFlg"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+         	<span id="isdoHmma00500999AuthFlg-2">
+					<td class="off">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+					</span>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+					</span>
+					</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="stay">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+    	<span id="isdoHmma00500999AuthFlg-3">
+				<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+				<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+    	</span>
+    	<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+    	<span id="isdoHmma00500999AuthFlg-4">
+				<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+				<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+    <h2 class="mb5"><span id="mgName" te:omittag="true"/>のメルマガ登録クーポン券の編集</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pb10 pt10">
+		<div class="mb10">
+			<span id="isregMesFlg-1">
+		    クーポン内容を確認して、[登録する]ボタンをクリックしてください。<br/>
+		  </span>
+			<span id="isNotregMesFlg-1">
+		    クーポン内容を確認して、[更新する]ボタンをクリックしてください。<br/>
+		  </span>
+		</div>
+
+		<table width="100%" class="normalTable">
+			<tr>
+				<th>クーポン券を<br/>読者へメール送信</th>
+				<td width="85%" class="tsel">
+					<span id="ismgCouponUse" te:omittag="true">
+						はい
+					</span>
+					<span id="isNotmgCouponUse" te:omittag="true">
+						いいえ
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th>既に顧客登録されている<br/>ユーザには送信しない</th>
+				<td width="85%" class="tsel">
+					<span id="ismgCostmCouponSend" te:omittag="true">
+						はい
+					</span>
+					<span id="isNotmgCostmCouponSend" te:omittag="true">
+						いいえ
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th>クーポン有効期間</th>
+				<td width="85%" class="tsel">
+					<span id="ismgCouponNoLimit" te:omittag="true">
+						無期限
+					</span>
+					<span id="isNotmgCouponNoLimit" te:omittag="true">
+						<span id="mgCouponLimitDateFrom"/>～<span id="mgCouponLimitDateTo"/>
+					</span>
+				</td>
+			</tr>
+			<tr>
+				<th>クーポン内容</th>
+				<td width="85%" class="bodyText" style="background:#ffffff;">
+					<iframe src="./hmma00471If.html" frameborder="0" scrolling="yes" width="100%" height="350"/>
+					<!--<pre>
+						<span name="mgCouponTextHtml" id="mgCouponTextHtml" te:escape="false" te:omittag="true"/>
+					</pre>-->
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="tableBack pl15 pr15 pb10 pt10">
+		<table width="100%">
+		<tr>
+			<td width="150">
+				<a onclick="linkSubmit('doHmma00470');" class="btn btn_3c">戻る</a>
+				<input type="submit" id="doHmma00470" value="一つ前に戻る" style="display:none;"  src="../../../img/hmma/btn_back.gif"/>
+			</td>
+			<td class="centerAlign">
+				<a onclick="linkSubmit('doUpdate');" class="centerAuto bold btn btn_5c">
+    			<span id="isregMesFlg-2">
+    		    登録する
+    		  </span>
+    			<span id="isNotregMesFlg-2">
+    		    更新する
+    		  </span>
+				</a>
+				<input type="submit" id="doUpdate" value="dumy" class="btn" style="display:none;" onclick="return confirm00471()"/>
+			</td>
+			<td width="150">
+			</td>
+		</tr>
+		</table>
+	</div>
+
+<input type="hidden" id="fromListFlg"/>
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="mgCouponUse-30"/>
+<input type="hidden" id="mgCostmCouponSend-30"/>
+<input type="hidden" id="mgCouponNoLimit-30"/>
+<input type="hidden" id="mgCouponLimitDateFrom-30"/>
+<input type="hidden" id="mgCouponLimitDateTo-30"/>
+<input type="hidden" id="mgCouponHtml-30"/>
+<input type="hidden" id="mgDtoItemsSave-30"/>
+<input type="hidden" id="mgTempDir-30"/>
+<input type="hidden" id="formNotExistFlg-30"/>
+<input type="text" id="mgCouponTextHtml-30" style="display:none;"/>
+
+<!-- /mainContainer -->
+
+</form>
+</body></html>

@@ -1,0 +1,54 @@
+#CP_hourcont {
+padding: 2px 2px 2px 2px;
+position:absolute;
+border:1px solid #9e9e9d;
+background-color:#dfe0d8;
+display:none;
+}
+
+#CP_minutecont {
+background-color:#dfe0d8;
+padding: 2px 2px 0 2px;
+position:absolute;
+width:45px;
+border: 1px solid #9e9e9d;
+display:none;
+}
+
+.floatleft {
+float:left;
+}
+
+.CP_hour {
+padding:0px 0px 0px 6px;
+font-family: Arial, Helvetica, sans-serif;
+outline:1px solid #9e9e9d;
+border-top:1px solid #f6f7f1;
+border-bottom:1px solid #dfe0d7;
+font-size:14px;
+font-weight:bold;
+white-space:nowrap;
+cursor:pointer;
+width:100px;
+margin:1px;
+background-color:#f0f1e7;
+}
+
+.CP_minute {
+padding:0px 8px 0px 6px;
+background-color:#f0f1e7;
+outline:1px solid #9e9e9d;
+border-top:1px solid #f6f7f1;
+border-bottom:1px solid #dfe0d7;
+font-family: Arial, Helvetica, sans-serif;
+font-size:14px;
+font-weight:bold;
+white-space:nowrap;
+cursor:pointer;
+width:auto;
+margin:1px;
+}
+
+.CP_over {
+background-color:#ffffff;
+}

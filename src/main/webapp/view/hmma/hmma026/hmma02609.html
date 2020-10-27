@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターTOP > ニュースレター編集</title>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma02609.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02609Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+	<h2>ニュースレター内容の編集</h2>
+		<div class="tableBack pt10 pr15 pl15 pb10">
+			<a id="doHmma02625-1Link" onclick="linkSubmit('doHmma02625-1');" class="btn btn_14c">テンプレートを使用して再作成</a>
+			<input type="submit" id="doHmma02625-1" style="display:none;"/>
+		</div>
+
+		<div class="tableBack pt10 pr15 pl15 pb10">
+		<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						有効／無効<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<div id="nlActiveRadio"><!-- ラジオボタン用 -->
+							<input type="radio" id="nlActiveRadio1" name="nlActiveRadio" value="有効"/>有効
+							<input type="radio" id="nlActiveRadio2" name="nlActiveRadio" value="無効"/>無効
+						</div><!-- ラジオボタン用 -->
+					</td>
+				</tr>
+				<tr>
+					<th>
+						送信元メールアドレス
+					</th>
+					<td>
+						<p><span id="nlFromMadd" te:omittag="true"/></p>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						送信者名<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<input type="text" id="nlFromName" title="送信者名" class="inputText fleft mb5 mr2" style="width:300px;" onkeypress="enterCancel(event||window.event);"/>
+						<a onclick="openSendHistory();" class="btn_s btn_6c_s fleft">履歴から選択</a>
+						<span id="nlFromNameMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						配信日<span class="hissu">(※)</span>
+					</th>
+					<td>
+						<select id="nlSendKbn"/>／<select id="nlSendDay"/>日&nbsp;&nbsp;
+						<select id="nlSendHour"/>時<select id="nlSendMin"/>分
+					</td>
+				</tr>
+				<tr>
+					<th width="117">
+						添付ファイル
+					</th>
+					<td>
+						<label class="cabinet">
+        				<input type="file" size="70" id="attachFile" class="file" onchange="document.getElementById( 'doAddAttachFile' ).click()" onkeypress="enterCancel(event||window.event);"/>
+        				<input type="submit" id="doAddAttachFile" value="添付ファイル追加" style="display:none;"/>
+    					</label>
+
+	    				<div id="attachFileNameItems">
+							<div class="bgGray pl10 pt6 pb5 clearfix">
+	    						<a id="openAttach" href="dummy">
+	    							<img src="../../../img/hmma/icon/clipfile.gif" class="mr2" />
+	    							<span id="attachFileName" te:omittag="true"/>
+	    							<input type="submit" id="doDelAttach" value="削除する" src="../../../img/hmma/buttons/btn_delete_off.png" width="32" height="19" />
+	    						</a>
+		    				</div>
+	    				</div>
+					</td>
+				</tr>
+
+		</table>
+		<p class="mb10 ml10">※<span class="fRed">（※）</span>は必須入力です。</p>
+
+		<p>（送信可能な最大メールサイズは、本文と添付ファイルをあわせて約1メガバイトです。約1メガバイトを超えるメールは送信されません。）</p>
+		</div>
+
+		<div class="tableBack pt5 pl6 pb5">
+		<table width="100%">
+			<tr>
+				<td width="130" class="pl6">
+					<p class="f16 bold mr3">タイトル:</p>
+				</td>
+				<td>
+					<input type="text" id="nlTitle" title="タイトル" class="kenmei inputText" style="width:96%;" onkeypress="enterCancel(event||window.event);"/>
+    			<span id="nlTitleMessage" class="valimes"/>
+				</td>
+				<td width="202" class="pl10 pr10">
+					<input type="hidden" id="nlTextFormat"/>
+					<a id="nlTextFormat1" class="btn_open btn_open6 fleft" onclick="changeTextFormat('1')">テキスト形式</a>
+					<a id="nlTextFormat2" class="btn_open btn_open6Stay fleft" onclick="changeTextFormat('2')">HTML形式</a>
+				</td>
+			</tr>
+		</table>
+		</div>
+
+		<div class="tableBack pt15 pl15 pr25">
+			<div>
+	        <a class="btn_6c_s btn_s centerAuto fleft" onclick="setKokyakuNameTag();">顧客名挿入</a>
+	        &nbsp;※顧客名を本文に埋め込む場合は顧客名挿入ボタンを押して下さい。顧客名は一行目に表示されます。
+			</div>
+			<br/>
+			<div>
+			<a class="btn_10c_s btn_s centerAuto fleft" onclick="setMlmUrlTag();">LiveMembers挿入</a>
+			&nbsp;※LiveMembers 携帯版 ログインURLを本文に埋め込む場合はLiveMembers挿入ボタンを押して下さい。LiveMembers 携帯版 ログインURLは一行目に表示されます。
+			</div>
+			<br/>
+    		<div id="nlTextTextDisp" style="display:none;">
+        		<textarea id="nlTextText" title="ニュースレター本文" class="inputText sendBodyForm line15" /><br/>
+        	</div>
+    		<div id="nlTextHtmlDisp" style="display:none;">
+        		<textarea id="nlTextHtml" title="ニュースレター本文" class="inputText sendBodyForm line15" /><br/>
+        	</div>
+
+			<input type="hidden" id="nlText" title="本文"/>
+	 		<span id="nlTextMessage" class="valimes"></span>
+			<div class="padding10">
+				<img src="../../../img/hmma/icon/pdf.png" /><a href="../../../../hm_data/manual/phrases_mail.pdf" class="subMenuLink" target="_blank">メール文例集(理美容)はこちら</a><br />
+				<img src="../../../img/hmma/icon/pdf.png" /><a href="../../../../hm_data/manual/phrases_mail_salon.pdf" class="subMenuLink" target="_blank">メール文例集(エステサロン)はこちら</a><br />
+         		<div id="imgUpload-1" style="dumy">
+    			※携帯の機種により受信したメールの文字修飾が無効になることがあります。 <br />
+    			</div>
+    			※本文に顧客名を埋込みたい場合は、<strong>{name}</strong>で埋め込むことができます。<br />
+    			※本文にLiveMembers 携帯版 ログインURLを埋込みたい場合は、<strong>{mlm_url}</strong>で埋め込むことができます。
+    		</div>
+		</div>
+
+
+
+		<div id="imgUpload" style="dumy">
+		<div class="tableBack pb15">
+		    <a name="htmlImg"/>
+			<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+			<div class="pl15">
+				<table>
+					<tr>
+						<td>
+							画像選択：
+						</td>
+						<td>
+							<div class="fleft">
+	                <input type="file" size="70" id="attachFileHtmlImg" class="ipt" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+	            		伸縮率<input type="text" class="ipt_e" id="expandRate" title="伸縮率" size="5" style="ime-mode:inactive;"/> %
+	            		<span id="expandRateMessage" class="valimes"></span>
+							</div>
+	        			<a id="doAddAttachFileHtmlImgLink" onclick="setRichText();linkSubmit('doAddAttachFileHtmlImg');" class="btn_s btn_9c_s fleft" style="cursor:pointer;">画像をアップロード</a>
+	        			<input type="submit" id="doAddAttachFileHtmlImg" style="display:none;"/>
+	              <input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+						</td>
+					</tr>
+				</table>
+		        <span id="isattachFileHtmlImgFlg" te:omittag="true">
+			        <img id="attachFileHtmlImgUrl" src="dummy"/>
+			        <br/>
+					<p>画像を本文、署名へドラックするとカーソル位置に画像が挿入されます。</p>
+		        </span>
+			</div>
+		</div>
+		</div>
+
+
+		<div class="tableBack pl15 pt15 pb15 pr25">
+			<table width="100%" class="mb5">
+				<tr>
+					<td width="36">
+						<p class="bold">署名：</p>
+					</td>
+
+					<td align="left">
+							<select id="nlSignCd" onchange="linkSubmit('doChangeSignature');" style="width:200px;" class="inputText" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+							<input type="submit" id="doChangeSignature" style="display:none;"/>
+					</td>
+					<td align="right">
+						<a onclick="openSigRef();" class="blankLink w4">署名一覧</a>
+					</td>
+				</tr>
+			</table>
+			<div id="nlSignTextDisp" style="display:none;">
+	        <textarea id="nlSignText" title="署名" class="inputText sendNameForm line15"/><br/>
+	    </div>
+			<div id="nlSignHtmlDisp" style="display:none;">
+	        <textarea id="nlSignHtml" title="署名" class="inputText sendNameForm line15"/><br/>
+	   	</div>
+			  <input type="hidden" id="nlSign"/>
+	 		<span id="nlSignMessage" class="valimes"></span>
+		</div>
+
+
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom centerAlign pl15 pr15 pb10 pt10">
+						<a id="doHmma02610-1Link" onclick="setRichText();linkSubmit('doHmma02610-1');" style="cursor:pointer;" class="btn btn_4c bold centerAuto">次へ</a>
+						<input type="submit" id="doHmma02610-1" style="display:none;"/>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack pt10 pl15 pr15 pb10">
+					<a id="doHmma02611-1Link" onclick="linkSubmit('doHmma02611-1');" style="cursor:pointer;" class="backSamePage">ニュースレター内容へ戻る</a>
+					<input type="submit" id="doHmma02611-1" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+
+
+<input type="hidden" id="nlDtoListSave-30" />
+<input type="hidden" id="rfgCd-30"/>
+<input type="hidden" id="nlNo-30"/>
+<input type="hidden" id="nlActive-30"/>
+<input type="hidden" id="nlTempDir-30"/>
+<input type="hidden" id="attachFileHtmlImgNameItemsSave-30"/>
+<input type="hidden" id="attachFileHtmlImgFlg-30"/>
+<input type="hidden" id="attachFileHtmlImgFlgOffsetTop-30"/>
+<input type="hidden" id="attachFileHtmlImgUrl-30"/>
+<input type="hidden" id="attachFileNameItemsSave-30"/>
+<input type="hidden" id="attachFileNameHtSave-30"/>
+<input type="hidden" id="attachIdx-30"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup-30" />
+<input type="hidden" id="selectTenpoGroupName-30"/>
+
+<input type="hidden" id="nlSendKbnItemsSave"/>
+<input type="hidden" id="nlSendDayItemsSave"/>
+<input type="hidden" id="nlSendHourItemsSave"/>
+<input type="hidden" id="nlSendMinItemsSave"/>
+
+<input type="hidden" id="nlFromMadd-30"/>
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+
+	changeTextFormat(document.getElementById("nlTextFormat").value);
+	if (document.getElementById("messages") == null) {
+    	if (document.getElementById("attachFileHtmlImgFlgOffsetTop").value == "true") {
+       	//location.href = "#htmlImg";
+    	}
+  }
+</script>
+
+</form>
+
+<te:include id="newsLetterSenderModal" te:src="/layout/hmma/modal/newsLetterSenderModal.html" />
+<te:include id="sigRefModal" te:src="/layout/hmma/modal/sigRefModal.html" />
+
+</body></html>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>掲示板 スレッド投稿一覧</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+
+<link rel="stylesheet" type="text/css" href="../../../css/hmma/hmma056/hmma05601.css"/>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma056/hmma05601.js"></script>
+
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<!-- jquery js -->
+
+</head>
+	<body>
+		<form id="hmma05601Form" enctype="multipart/form-data">
+			<script type="text/javascript"><!--
+				$(document).ready(function(){
+					setScrollPostion()
+				});
+			// -->
+			</script>
+	
+	
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="dummy">
+			<table>
+				<tr>
+					<td class="c_message"><label id="message"/></td>
+					<td><span id="messages" class="stames"></span></td>
+				</tr>
+			</table>
+			<hr/>
+			</div>
+
+			<span id="messageId" class="stames"></span>
+			<span id="messageOverLimit" class="stames"></span>
+	
+			<table width="100%">	
+				<tr>
+					<td colspan="2">
+						<h2>スレッドタイトル：<span id="threadTitle" te:omittag="true"></span>
+							<input type="submit" id="doDeleteThread" value="削除" onclick="return fncDeleteConfirm();"/>
+						</h2>
+					</td>
+				</tr>
+				<tr>			
+					<td>
+ 						<table style="width:800px;">
+							<tr>
+								<td>
+									<div id="resGrid" class="scrollBoxBbs">
+										<table width="100%" class="maillist">
+											<!-- 繰り返し レス内容 -->
+											<tbody id="resItems">
+												<tr id="resrow" class="dummy">
+													<td colspan="2" width="80%" id="resTdrow">
+														投稿者：<span id="haUserName" te:omittag="true"></span>&nbsp;&nbsp;<span id="timestamp" te:omittag="true"></span>
+														<br/>
+														<span id="bbsWriteDataCd"></span>
+														<div id="isableddisplayWriteTextFlg">
+															<pre><span id="bbsWriteText"></span></pre>
+															<div id="isableddisplayImgFlg">							
+																<img id="iFrmBbsImgPath" src="dummy"/>
+															</div>
+														</div>
+														<div id="isnotableddisplayWriteTextFlg">
+															この書き込みは削除されました。
+														</div>														
+														<div id="isableddownloadFileFlg">
+															<a id="doDownloadLink" onclick="linkSubmit('doDownload');" class="btn btn_6c">ダウンロード</a>
+															<input type="submit" id="doDownload" value="ダウンロード" class="btn" style="display:none;"/>
+														</div>
+													</td>
+													<div id="isabledautherFlg" >
+														<td style="width:5%;">	
+															<input type="button" id="doEditResLink" onclick="linkSubmit('doEditRes');" class="btn btn_3c" value="編集" />
+															<input type="submit" id="doEditRes" value="編集" style="display:none;" />
+														</td>
+													</div>
+													<div id="isabledResdeleteFlg" >
+														<td style="width:95%;">
+															<input type="button" id="doDelResLik" onclick="linkSubmit('doDelRes');" class="btn btn_3c" value="削除" />
+															<input type="submit" id="doDelRes" value="削除" style="display:none;" />	
+														</td>
+													</div>
+												</tr>
+											</tbody>
+											<!-- ここまで -->
+										</table>
+									</div>	
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td>
+						<table width="100%">
+							<tr>
+								<td>
+									<div>
+										<font size="4"><span id="editTargetDisplay" te:omittag="true" /></font>
+									</div>
+									<br/>					
+									<div id="isabledaddFlg">
+										<input type="button" id="doAddFavoriteLink" onclick="linkSubmit('doAddFavorite');" class="btn btn_15c" value="このスレッドをお気に入りに追加" />
+										<input type="submit" id="doAddFavorite" value="追加" style="display:none;" />
+									</div>
+									<div id="isableddeleteFlg">
+										<input type="button" id="doDeleteFavoriteLink" onclick="linkSubmit('doDeleteFavorite');" class="btn btn_10c" value="お気に入りからの削除" />
+										<input type="submit" id="doDeleteFavorite" value="削除" style="display:none;" />
+									</div>
+									<br/>
+									
+									<div>
+										<span id="userName" te:omittag="true" />
+									</div>
+									<div>
+										<textarea id="resText" cols="68" rows="10">
+										</textarea>
+									</div>
+									<div>				
+								    <input type="file" size="60" id="attachFileHtmlImg" class="inputText" onkeypress="enterCancel(event||window.event);" disabled="dummy"/>&nbsp;
+									</div>
+									<div>				
+										<span id="expandRateMessage" class="valimes"></span>
+									</div>
+									<div id="isattachFileFlg">
+										<input type="button" id="doDelAttachLink" onclick="linkSubmit('doDelAttach');" value="削除" src="../../../img/common/btn_delete2.gif"/>&nbsp;
+										<input type="submit" id="doDelAttach" value="削除" style="display:none;" />&nbsp;
+										<a id="openAttach" onclick="linkSubmit('doDownloadAttach');"><span id="attachFileName" te:omittag="true"/></a>
+										<input type="submit" id="doDownloadAttach" value="ダウンロード" class="btn" style="display:none;"/>
+									</div>
+									<br/>
+									<div>
+										<table width="100%">
+											<tr>
+												<td>
+													<input type="button" id="doWriteResLink" onclick="linkSubmit('doWriteRes');" value="新規書込" class="btn btn_3c" disabled="dummy" />
+													<input type="submit" id="doWriteRes" value="送信" style="display:none;" />
+												</td>
+												<td>
+													<input type="button" id="doWriteUpdateResLink" onclick="linkSubmit('doWriteUpdateRes');" value="更新" class="btn btn_3c" disabled="dummy" />
+													<input type="submit" id="doWriteUpdateRes" value="更新" style="display:none;" />
+												</td>
+												<td>
+													<input type="button" id="doClearResLink" onclick="linkSubmit('doClearRes');" value="クリア" class="btn btn_3c" />
+													<input type="submit" id="doClearRes" value="クリア" style="display:none;" />
+												</td>
+											</tr>
+										</table>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td height="200">
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>				
+			<br/>
+			<center>
+				<input type="button" id="doHmma05600Link" onclick="linkSubmit('doHmma05600');" class="btn btn_3c" value="戻る"/>
+			</center>
+			<input type="submit" id="doHmma05600" value="戻る" style="display:none;" />			
+			<input type="hidden" id="imagePath"/>
+			<input type="hidden" id="resItemsSave"/>
+			<input type="hidden" id="selectedResCd"/>
+			<input type="hidden" id="blnWriteFlg"/>
+			<input type="hidden" id="reportTable"/>
+		</form>
+	</body>
+</html>

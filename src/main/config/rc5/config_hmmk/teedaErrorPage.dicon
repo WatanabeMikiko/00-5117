@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components namespace="teedaErrorPage" >
+
+	<component class="org.seasar.teeda.extension.util.TeedaExtensionErrorPageManagerImpl">
+		<!-- 予期しない例外発生時のエラー画面定義 -->
+		<initMethod name="addErrorPage">
+			<arg>@java.lang.Throwable@class</arg>
+			<arg>"/view/hmmk/hmmk001/hmmk00100.html"</arg>
+		</initMethod>
+	</component>
+</components>

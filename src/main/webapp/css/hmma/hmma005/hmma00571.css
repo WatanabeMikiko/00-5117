@@ -1,0 +1,60 @@
+@charset "UTF-8";
+
+label.file_design input							{display:none;}
+
+
+.input100										{width:100%; box-sizing:border-box; font-family: 'メイリオ','ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic','メイリオ',Meiryo,osaka,Arial,sans-serif;}
+hr.line01										{margin:10px 0;}
+
+.container_table								{width:auto; margin:0 auto;}
+.container_table .box							{padding:10px; background:#e9eae3; border-radius: 3px; -webkit-border-radius: 3px; -moz-border-radius: 3px;}
+
+.container_table .container_left				{vertical-align:top;}
+.container_table .container_right				{width:325px; max-width:500px; padding-left:20px; vertical-align:top;}
+
+
+#noticecontent table.article																							{width:100%;}
+#noticecontent table.article td.wysiwyg																		{width:750px; vertical-align:top;}
+#noticecontent table.article td.photoupload																	{max-width:220px; min-width:220px; padding-top:10px; padding-left:10px; vertical-align:top;}
+#noticecontent table.article td.photoupload .photofile														{background:#fff; border:solid 1px #C6C7BE; margin-top:15px;}
+#noticecontent table.article td.photoupload .photofile .photofile_head										{background:#f0f0ee; padding:10px 5px 10px 10px; border-bottom:solid 1px #c6c7be;}
+#noticecontent table.article td.photoupload .photofile .photofile_head table tr td							{vertical-align:top;}
+#noticecontent table.article td.photoupload .photofile .photofile_head table tr td img						{margin: 2px 5px 0 0;}
+#noticecontent table.article td.photoupload .photofile .photofile_head table tr td p						{font-size: 11px; letter-spacing:-0.5px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body										{padding:9px 9px 5px 9px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box								{float:left; margin-bottom:6px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box:nth-of-type(even)			{margin-left:6px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box p.megabyte					{font-size:10px; color:#747474; text-align:right; margin-bottom:-2px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box p.megabyte span				{margin-left:3px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box .thumbnail					{width:95px; height:95px; overflow:hidden; position:relative; border:solid 1px #c6c7be;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box .thumbnail .centered		{width:100%; height:100%; position:absolute; top:0; left:0; transform: translate(50%,50%); -webkit-transform: translate(50%,50%); -ms-transform: translate(50%,50%);}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box .thumbnail .centered img	{max-height:100%; transform: translate(-50%,-50%); -webkit-transform: translate(-50%,-50%); -ms-transform: translate(-50%,-50%);}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box  label						{border:none; width:100%; display:block; box-sizing:border-box; margin-top:-1px; padding:2px; text-align:center; background:#fff;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box  label span	img				{opacity:0.7; filter: saturate(50%); -webkit-filter: saturate(50%); margin-right:2px;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box  label:hover				{background:#e2effa;}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box  label:hover span img		{opacity:1; filter: saturate(100%); -webkit-filter: saturate(100%);}
+#noticecontent table.article td.photoupload .photofile .photofile_body .img_box  label input				{display:none;}
+#noticecontent table.article td.photoupload .photofile .photofile_foot										{padding:0px 10px 10px 10px; font-size:10px;letter-spacing: -0.3px;}
+
+#contributor .box																{padding:5px 10px; margin-bottom:10px;}
+#contributor .box table															{width:100%;}
+#contributor .box table tr th,
+#contributor .box table tr td													{padding:5px 0;}
+#contributor .box table tr th													{width:70px;}
+#contributor .box table tr td select											{width:100%;}
+
+
+#category .box																	{padding:5px 10px; margin-bottom:10px;}
+#category .box table															{width:100%;}
+#category .box table tr th,
+#category .box table tr td														{padding:5px 0;}
+#category .box table tr th														{width:70px;}
+#category .box table tr td button												{width:100% !important;}
+
+#eyecatch .box																	{position:relative;}
+#eyecatch .box .eyeimage														{width:165px; height:200px; overflow:hidden; position:relative; margin:10px auto 0;}
+#eyecatch .box .eyeimage .imageposition											{width:100%; height:100%; position:absolute; top:0; left:0; transform: translate(50%,50%); -webkit-transform: translate(50%,50%); -ms-transform: translate(50%,50%);}
+#eyecatch .box .eyeimage .imageposition img										{max-height:100%; transform: translate(-50%,-50%); -webkit-transform: translate(-50%,-50%); -ms-transform: translate(-50%,-50%);}
+
+
+

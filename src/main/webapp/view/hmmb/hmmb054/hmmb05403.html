@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>日報タスク編集</title>
+</head>
+<body>
+<form id="hmmb05403Form">
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<input type="hidden" id="reportCd"/>
+<input type="hidden" id="datePara"/>
+
+日報タスク編集<br/><br/>
+
+時間：<br/>
+<select id="drtTimeHour"><option value="0"/></select>時間
+<select id="drtTimeMinute"><option value="0"/></select>分<br/>
+
+行動区分：<br/>
+<select id="drtActionKbn"><option value="0"/></select><br/><br/>
+
+<input type="submit" id="doHmmb05404" value="会った人"/><br/>
+<input type="hidden" id="drtMeetingKokyakuCd"/>
+<span id="drtMeetingKokyakuName"/><br/><br/>
+
+内容：<br/><textarea id="drtText" title="内容"/><br/>
+<span id="drtTextMessage"/><br/>
+
+
+<input type="submit" id="doUpdateDrt" value="更新"/><br/><br/>
+<a href="dummy" id="goHmmb05401">キャンセル</a><br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

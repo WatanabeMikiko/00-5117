@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+
+ 	<!-- 契約容量に収まるまで登録日付の古いファイルを別領域へ移動する。別領域が1Gに収まるまで別領域にある登録日付の古いファイルを削除する。 -->
+    <component name="hmma09000" class="jp.co.groony.hm.batch.statical.hmma.hmma090.Hmma09000STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="moveFileToStoreFolder">j2ee.requiredTx</aspect>
+        <aspect pointcut="deleteStoreFile">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 店舗DAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗ファイル容量制限（購入）テーブルDAO -->
+	<component name="KounyuOfficeFileSizeLimitDao" class="jp.co.groony.hm.dao.KounyuOfficeFileSizeLimitDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 容量制限の対象ファイルDAO -->
+	<component name="StorageLimitFilesDao" class="jp.co.groony.hm.dao.StorageLimitFilesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 容量制限の対象ファイルDAO -->
+	<component name="StorageLimitFilesDelTableDao" class="jp.co.groony.hm.dao.StorageLimitFilesDelTableDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+    <!-- 容量制限ロジック -->
+    <component name="StorageLimitLogic" class="jp.co.groony.hm.logic.StorageLimitLogic"/>
+
+    <!-- 容量制限ロジック -->
+    <component name="HmProp" class="jp.co.groony.hm.util.HmProp"/>
+
+
+</components>

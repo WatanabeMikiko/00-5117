@@ -1,0 +1,43 @@
+@charset "utf-8";
+
+
+/*OMG hmml03006.html メニュー選択画面
+------------------------------------------------*/
+.customizeproject_omg .customizeproject_hmml03006																		{}
+.customizeproject_omg .customizeproject_hmml03006 .content_search														{padding:15px; margin-bottom:15px;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search															{margin-bottom:15px; border:1px solid #c8c8c8;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li														{background:#fff;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li label												{padding:15px; border-bottom:1px solid #e1e1e1; box-sizing:border-box; display:block;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li.allcheck_false label								{font-size:12px;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li:nth-last-of-type(1) label							{border-bottom:0;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li label:active										{background:#e1ece7;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable										{width:100%; display:table;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable > div									{vertical-align:middle; display:table-cell;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable > div .inputdatetime					{width:135px; float:right; overflow:hidden;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable > div input[type="datetime-local"]	{width:auto; height:20px; text-align:right; letter-spacing:1px; white-space:nowrap; padding:0; margin:0; background:none; outline:none;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable > div input[type="checkbox"]			{display:none;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable > div select							{width:100%; text-align:left; background:none; border:none; padding-right:22px; outline:none; -webkit-appearance:none; -moz-appearance:none; appearance:none;}
+.customizeproject_omg .customizeproject_hmml03006 .box_search ul li .displaytable .th									{font-size:12px;}
+.goodsGroupAllUncheck.dnone			{display:none !important;}
+.goodsGroupAllCheck.dnone			{display:none !important;}
+
+
+/*OMG hmml03005.html 日付選択画面
+------------------------------------------------*/
+.customizeproject_omg .customizeproject_hmml03005																		{}
+.customizeproject_omg .customizeproject_hmml03005 .header.reserve														{height:45px;}
+.customizeproject_omg .customizeproject_hmml03005 .reserve_datetime.mgt98												{margin-top:45px;}
+
+/*OMG hmml03003.html 予約内容確認画面
+------------------------------------------------*/
+.customizeproject_omg .customizeproject_hmml03003																		{}
+.customizeproject_omg .customizeproject_hmml03003 .header.reserve														{height:45px;}
+.customizeproject_omg .customizeproject_hmml03003 .reserve_confirmation.mgt98											{margin-top:45px;}
+
+
+/*OMG hmml03004.html 予約完了画面
+------------------------------------------------*/
+.customizeproject_omg																									{height:100%;}
+.customizeproject_omg .customizeproject_hmml03004																		{}
+.customizeproject_omg .customizeproject_hmml03004 .header.reserve														{height:45px;}
+.customizeproject_omg .customizeproject_hmml03004 .reserve_datetime.mgt98												{margin-top:45px;}

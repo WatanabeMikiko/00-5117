@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>グループ企業追加ウインドウ（インライン）</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm005/hm005.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm017/hm017.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01750If.js"></script>
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+</head>
+<body>
+<form id="hmma01750IfForm" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+$(document).ready( function() {
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+});
+//-->
+</script>
+
+<input type="hidden" id="kigyouDataFlg"/>
+<input type="hidden" id="hmma00012kokyakuCd"/>
+<input type="hidden" id="companyCd"/>
+
+<!-- mainContainer -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma01700');">顧客</a>
+						<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+				    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+					</td>
+<!-- 					<td class="off"> -->
+<!-- 						<a onclick="linkSubmit('doHmma017A0');">売掛管理</a> -->
+<!-- 				    	<input type="submit" id="doHmma017A0" value="売掛管理" class="btn" style="display:none;" /> -->
+<!-- 					</td> -->
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+
+			<span id="isoutsideRezeptLinkFlg-1">
+				<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+				<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+				<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+			</span>
+
+			<span id="isdoHmma017CstmImpAuthFlg">
+				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+				<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+			</span>
+			<span id="isdoHmma017CstmExpAuthFlg">
+			<span id="isNotDataExportDisableFlg">
+				<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+				<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+			</span>
+			</span>
+
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2 style="margin-bottom:1px;"><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doEditClear');" class="back">&nbsp;</a>グループ企業の編集</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="tableBack">
+		<table width="100%"><tr>
+		<td width="356" class="vTop">
+			<table><tr>
+			<td width="356" class="stepTitle tableBack bold">
+				<img src="../../../img/hmma/other/num01.gif" class="mr3" alt="" />顧客を選んでください
+			</td>
+			</tr>
+			<tr>
+				<td class="tableBack pl10 pb10 pt10 pr10">
+
+				<div class="step1_other">
+				<table class="normalTable">
+					<tr>
+					<th>
+						社名
+					</th>
+					<td>
+ 						<input type="text" class="inputText" id="schKyaName" title="社名" size="20" style="width:200px;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+
+					</td>
+					</tr>
+
+					<tr>
+					<th>
+						都道府県
+					</th>
+					<td>
+						<label>
+						<select id="schKyaAddCd" style="width:200px;"><option value="0"></option></select>
+
+						</label>
+					</td>
+					</tr>
+
+					<tr>
+					<th>
+						当社担当
+					</th>
+					<td>
+						<label>
+						<select id="schKyaTantouCd" style="width:200px;"><option value="0"></option></select>
+						</label>
+					</td>
+					</tr>
+				</table>
+				</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBackTop pt10 centerAlign">
+					<a onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+					<input type="submit" id="doSerch" style="display:none;" value="serchbtnLabel" src="../../../img/common/btn_search.gif"/>
+				</td>
+			</tr>
+			</table>
+		</td>
+		<td class="stepBg">
+		</td>
+		<td class="vTop">
+
+		<!-- ::::::::::::::::: Step2 Off :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="isNotableKokyakuList" class="step1-2down">
+			<table width="100%">
+			<tr>
+				<td class="stepTitleDown tableBack bold">
+					<img src="../../../img/hmma/other/num02.gif" class="mr3" alt="" />顧客一覧
+				</td>
+				<td class="stepTitleNumberDown tableBack">
+					<span>件</span>
+				</td>
+			</tr>
+			</table>
+
+			<table width="100%" class="tableListTitleDown">
+				<tr>
+					<td width="51" style="text-indent:0px;">
+						<img src="../../../img/hmma/buttons/btn_add_all_down.jpg" />
+					</td>
+					<td width="130">
+						<p>社名</p>
+					</td>
+					<td>
+						<p>当社担当</p>
+					</td>
+				</tr>
+			</table>
+
+			<table width="100%" height="336">
+			<tr>
+				<td class="tableBackTop centerAlign vMiddle">
+					<img src="../../../img/hmma/other/mg_01.gif" alt="" />
+				</td>
+			</tr>
+			</table>
+		</div>
+		<!-- ::::::::::::::::: Step2 Off END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+		<!-- ::::::::::::::::: Step2 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="isableKokyakuList" class="step1-2on">
+			<table width="100%"><tr>
+			<td class="stepTitle tableBack bold">
+				<img src="../../../img/hmma/other/num02.gif" class="mr3" alt="" />顧客一覧
+			</td>
+			<td class="stepTitleNumber tableBack">
+				<span id="kigyouCnt"/><span>件</span>
+			</td>
+			</tr>
+			</table>
+
+			<table width="100%" class="tableListTitle">
+				<tr>
+					<td width="51" style="text-indent:0px;">
+						<input type="submit" id="doAllAddButton" value="すべて追加" disabled="dummy" src="../../../img/hmma/buttons/btn_add_all_off.jpg"/>
+					</td>
+					<td width="130">
+						<p>社名</p>
+					</td>
+					<td>
+						<p>当社担当</p>
+					</td>
+				</tr>
+			</table>
+
+
+			<div class="scrollBoxMG1">
+				<table width="100%" class="maillist">
+		      <!-- 繰り返し -->
+					<tbody id="kigyouItems">
+    				<tr id="kigyourow" class="dummy">
+							<td width="51" class="mgButtonTd">
+ 			       	<!--
+		        	<input type="submit" id="doAdd" value=" " class="btn5" disabled="dummy" te:renderJs="true"/>
+		        	-->
+		        	<input type="button" id="doAdd" name="dummy" class="dummy" onclick="dummy" disabled="dummy"/>
+
+	        		</td>
+	  	      	<td width="120">
+	  	  	    	<span id="kyaNameTp1" title="dummy"><span id="kyaCutNameDsp" te:omittag="true"/></span>
+  	  	  	  </td>
+    	  	  	<td>
+      	  			<span id="huNameTp" title="dummy"><span id="kyaCutHaUserNameDsp" te:omittag="true"/></span>
+	      	  	</td>
+	  		  	</tr>
+					</tbody>
+				</table>
+			</div><!-- ScrollBox -->
+
+			<table width="100%">
+			<tr>
+				<td class="tableBackTop centerAlign pb10 pt10">
+					<a onclick="linkSubmit('doClear');" class="btn_8c btn centerAuto mb10ie6">検索結果をクリア</a>
+					<input type="submit" id="doClear" value="検索結果クリア" style="display:none;" src="../../../img/common/btn_searchclear.gif"/>
+				</td>
+			</tr>
+			</table>
+		</div>
+		<!-- ::::::::::::::::: Step2 On END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+
+		</td>
+		<td class="stepBg">
+		</td>
+		<td class="vTop">
+
+
+		<!-- ::::::::::::::::: Step3 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="isNotableSelectedKokyakuList" class="step1-3down" style="display:none;">
+			<table width="100%">
+			<tr>
+				<td class="stepTitleDown tableBack bold">
+					<img src="../../../img/hmma/other/num03.gif" class="mr3" alt="" />グループ企業リスト
+				</td>
+				<td class="stepTitleNumberDown tableBack">
+					0<span>件</span>
+				</td>
+			</tr>
+			</table>
+
+			<table width="100%" class="tableListTitleDown">
+				<tr>
+					<td width="51" style="text-indent:0px;">
+						<img src="../../../img/hmma/buttons/btn_exclusion_all_down.jpg" />
+
+					</td>
+					<td width="130">
+						<p>社名</p>
+					</td>
+					<td>
+						<p>当社担当</p>
+					</td>
+				</tr>
+			</table>
+
+			<table width="100%" height="336">
+			<tr>
+				<td class="tableBackTop centerAlign vMiddle">
+					<img src="../../../img/hmma/other/mg_02.gif" alt="" />
+				</td>
+			</tr>
+			</table>
+		</div>
+		<!-- ::::::::::::::::: Step3 Off END :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+
+		<!-- ::::::::::::::::: Step3 On :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+		<div id="isableSelectedKokyakuList" class="step1-3on">
+
+			<table width="100%"><tr>
+			<td class="stepTitle tableBack bold">
+				<img src="../../../img/hmma/other/num03.gif" class="mr3" alt="" />グループ企業リスト
+			</td>
+			<td class="stepTitleNumber tableBack">
+				<span id="selectedKigyouCnt"/><span>件</span>
+			</td>
+			</tr>
+			</table>
+
+			<table width="100%" class="tableListTitle">
+				<tr>
+					<td width="51" style="text-indent:0px;">
+						<input type="submit" id="doAllDelButton" disabled="dummy" value="すべて取消" src="../../../img/hmma/buttons/btn_exclusion_all_off.jpg" te:renderJs="true"/>
+					</td>
+					<td width="130">
+						<p>社名</p>
+					</td>
+					<td>
+						<p>当社担当</p>
+					</td>
+				</tr>
+			</table>
+
+			<div class="scrollBoxMG1">
+			<table id="selectedList" width="100%" class="maillist">
+
+    	<!-- 繰り返し -->
+    	<tbody id="mgIndividualKokyakuItems" ></tbody></table>
+    	</div><!-- ScrollBox -->
+		</div>
+
+
+		</td>
+		</tr>
+		<tr>
+			<td align="center" colspan="5" class="tableBackPerfect padding1015">
+				<table>
+					<tr>
+						<td>
+		        				<a onclick="linkSubmit('doDecide');" class="btn_4c btn mb5">決定</a>
+		        				<input type="submit" id="doDecide" value="decidebtnLabel" style="display:none;" class="btn"/>
+						</td>
+					</tr>
+					<tr>
+						<td>
+		        				<a onclick="linkSubmit('doEditClear');" class="btn_4c btn">戻る</a>
+		        				<input type="submit" id="doEditClear" value="戻る" style="display:none;"  src="../../../img/hmma/btn_back.gif"/>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="5" class="tableBackTop padding1015">
+				<p class="bold"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />ヘルプ</p>
+				①&nbsp;顧客を検索してください。<br/>
+				②&nbsp;検索結果から顧客を追加してください。<br/>
+				③&nbsp;追加した顧客は「グループ企業リスト」に加わります。<br/>
+				④&nbsp;[ 決定 ]をクリック
+			</td>
+		</tr>
+		</table>
+	</div>
+
+<!-- mainContainer -->
+
+<script LANGUAGE="javascript">
+<!--
+		initTableRow();
+
+ -->
+</script>
+
+	<input type="hidden" id="companyCd-30" />
+	<input type="hidden" id="kokyakuCd-30" />
+	<input type="hidden" id="salesImportAuth" />
+	<input type="hidden" id="windowRetPageSave" />
+
+</form>
+</body>
+</html>

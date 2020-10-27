@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート回答参照</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+</head>
+<body>
+<form id="hmma01354Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<span id="isdoHmma01301999AuthFlg-1">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+						</span>
+					</td>
+					<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id="isdoHmma01301999AuthFlg-2">
+				<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+				<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+				<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+				<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="allMessages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<table width="100%">
+		<tr>
+			<td>
+
+				<h2>アンケート回答参照</h2>
+				<div class="pl15 pr15 pt10">
+				<table width="100%" class="normalTable mb10">
+					<tr>
+        		<th>
+        			質問
+        		</th>
+        		<th>
+        			回答
+        		</th>
+        		<th>
+        			質問備考
+        		</th>
+					</tr>
+        	<tbody id="enqqItems">
+        	<tr>
+        		<th>
+        			<span id="enqqText" te:omittag="true" te:escape="false"/>
+        		</th>
+        		<td>
+        			  <table>
+        					<tbody id="replyAnswerItems">
+        						<tr>
+        							<td>
+												<span id="isqkbnOne">
+        									<span id="repAitemText" te:omittag="true" te:escape="false"/>
+        								</span>
+												<span id="isMultiQuestion">
+        									<span id="repAitemText" te:omittag="true" te:escape="false"/>
+        								</span>
+                				<span id="isqkbnFree">
+                					<textarea id="repFreeqAns" rows="10" cols="75" readonly="true"/>
+                				</span>
+        							</td>
+        						</tr>
+        					</tbody>
+        			  </table>
+        		</td>
+        		<td>
+	   					<textarea id="ranNote" rows="10" cols="75" title="質問備考" style="ime-mode: active;"/>
+							<span id="ranNoteMessage" class="valimes"/>
+        		</td>
+        	</tr>
+        	</tbody>
+				</table>
+
+				<table width="100%" class="normalTable mb10">
+					<tr>
+    					<th>
+    						回答者への備考
+    					</th>
+					</tr>
+					<tr>
+						<td>
+							<textarea id="repNote" rows="10" cols="150" title="回答者への備考" style="ime-mode: active;"/>
+							<span id="repNoteMessage" class="valimes"/>
+						</td>
+					</tr>
+				</table>
+
+				<table width="100%" class="normalTable mb10">
+				<tr id="isnameflg">
+					<th>
+						<span id="nameLabel"/>
+					</th>
+					<td>
+						<span id="repName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="isnickflg">
+					<th>
+						<span id="nickLabel"/>
+					</th>
+					<td>
+						<span id="repNick" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="istelflg">
+					<th>
+						<span id="telLabel"/>
+					</th>
+					<td>
+						<span id="repTel" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="isgeneflg">
+					<th>
+						<span id="geneLabel"/>
+					</th>
+					<td>
+						<span id="repAgeName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="issexflg">
+					<th>
+						<span id="sexLabel"/>
+					</th>
+					<td class="bodyText">
+						<span id="repSexName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="isaddcdflg">
+					<th>
+						<span id="addcdLabel"/>
+					</th>
+					<td class="bodyText">
+						<span id="repAddCdName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="isaddflg">
+					<th>
+						<span id="addLabel"/>
+					</th>
+					<td class="bodyText">
+						<span id="repAddress" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="isincomeflg">
+					<th>
+						<span id="incomeLabel"/>
+					</th>
+					<td class="bodyText">
+						<span id="repNensyuName" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr id="isfamilyflg">
+					<th>
+						<span id="familyLabel"/>
+					</th>
+					<td class="bodyText">
+						<span id="repFamilyName" te:omittag="true"/>
+					</td>
+				</tr>
+
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+			</td>
+		</tr>
+		<tr>
+			<td align="center" class="tableBack pl15 pt10 pb10">
+				<a id="doUpdateLink" onclick="linkSubmit('doUpdate');" style="cursor:pointer;" class="btn btn_large1"><strong>備考を更新する</strong></a>
+        <input type="submit" id="doUpdate" style="display:none;"/>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBack pl15 pt10 pb10">
+				<a id="doBackPageLink" onclick="linkSubmit('doBackPage');" class="backSamePage">戻る</a>
+				<input type="submit" id="doBackPage" value="backbtnLabel" class="btn" style="display:none;" />
+			</td>
+		</tr>
+	</table>
+
+
+
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="pageLimit01330"/>
+<input type="hidden" id="replyNo"/>
+
+
+</form>
+</body>
+</html>

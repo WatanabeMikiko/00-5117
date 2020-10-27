@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>使用回数算出-表示順の並び替え</title>
+<link rel="stylesheet" type="text/css" href="../../../css/hmma/hm024/hm024.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma024D6Form" onSubmit="return doubleSubmitChk()">
+<!--<input type="hidden" id="tenpoGroupItemsSave" />
+<input type="hidden" id="anoTenpoGroupItemsSave" />
+<input type="hidden" id="syohinGItemsSave" />
+<input type="hidden" id="insTenpoGroup"/>-->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a id="doBackLink2" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>
+</h2>
+
+
+	<!-- =======================一覧======================= -->
+	<h3 class="mb0 bottomBorder"><p class="icoItemGroup icoPositionH3" style="background-position:14px 9px;">並び順</p></h3>
+
+	<!-- 商品グループがあるとき -->
+	<span>
+		<table width="100%">
+		<tr>
+			<td class="tableBack">
+				<div>
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+
+							<td style="text-align: center; vertical-align: middle; padding-right: 10px;" class="nowrap" width="5">
+								<p>順番</p>
+							</td>
+							<td class="nowrap" width="150">
+								<p>業務商品名</p>
+							</td>
+							<td class="nowrap" width="350">
+								<p>表示設定</p>
+							</td>
+						</tr>
+					<tbody id="sgtbody">
+						<!-- 繰り返し-->
+						<span id="goodsWorkDetailsDtoItems" te:omittag="true">
+							<tr id="sgrow" class="dummy">
+
+								<td style="text-align: center; vertical-align: middle; padding-right: 10px;" class="nowrap" width="5">
+							  		<input type="text" class="inputText" id="goodsWorkUsageCountDspOrder" title="順番" style="width:20px;" onkeypress="enterCancel(event||window.event);" maxlength="9" /><br/>
+							  		<span id="dspOrderMessage" class="valimes"/>
+								</td>
+								<td class="nowrap" width="150">
+							  		<p class="mr2"><span id="gwGoodsWorkName-1" style="width:200px;" title="業務商品名" ></span></p>
+								</td>
+								<td class="nowrap" width="350">
+									 <!-- 店舗設定の場合は表示、一括の場合は新規追加商品のみ表示  -->
+									<span id ="isNewGoodsWork" te:omittag="true">
+										<span id="goodsWorkUsageCountKbn">
+											<p>
+												<label><input type="radio" id="goodsWorkUsageCountKbn-1" name="goodsWorkUsageCountKbn" value="true" onkeypress="enterCancel(event||window.event);"/>&nbsp;表示</label>　／
+												<label><input type="radio" id="goodsWorkUsageCountKbn-2" name="goodsWorkUsageCountKbn" value="false" onkeypress="enterCancel(event||window.event);"/>&nbsp;非表示</label>
+											</p>
+										</span>
+									</span>
+								</td>
+							</tr>
+						</span>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+</table>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定する" class="btn" style="display:none;" />
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+</span>
+
+</span>
+
+<div>
+<!-- 一覧 -->
+<input type="hidden" id="goodsWorkDetailsDtoItemsSave" />
+<input type="hidden" id="schTenpoGroup"/>
+</div>
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

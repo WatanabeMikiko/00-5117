@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－回答フォーム作成ライブプレビュー(モバイル)</title>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body id="hmma01320IfMbBody" bgcolor="white" >
+<!-- <div style="border-style: solid; color: #ffffff"> --><font id="textfont" color="black">
+<form id="hmma01320IfForm" onSubmit="return doubleSubmitChk()">
+
+<div id="mbBorder" style="border:solid #000000 1px">
+		<div id="ansKeyDisp2" style="display:inline;">
+			<!--回答キーを入力し適用ボタンを押下して下さい。<br/>
+			※回答キーを入力しなくてもアンケートに回答することは可能です。<br/>-->
+			回答キー<input type="text" class="ipt" id="secRepKey" title="回答キー" size="15" readonly="true"/><button onclick="return false;">適用</button><br/>
+			※回答キーを適用することにより、基本項目の入力を自動で行う事が出来ます。<br/>
+			&nbsp;&nbsp;必要が無ければ、回答キーを適用しなくてもアンケートに回答する事が可能です。
+			<span id="secRepKeyMessage" class="valimes"/>
+		</div>
+
+		<hr/>
+
+		<b>■回答項目</b><br/><br/>
+		<div id="enqqItems">
+			<span id="enqqText" te:omittag="true"/><span id="isEnqqRequiredFlg" te:omittag="true">（必須入力）</span>
+			<span id="isMultiAnsq-1" te:omittag="true">（複数選択可）</span>
+			<br/>
+			<!-- 択一回答設問の場合　→ラジオボタン繰り返し -->
+			<span id="isOneAnsq" te:omittag="true">
+				<span id="enqOneAnsResult" te:layout="pageDirection">
+		　　		<input type="radio" name="enqOneAnsResult" value="dummy"/>
+				</span>
+			</span>
+			<!-- フリー回答設問の場合　→テキストエリア -->
+			<span id="isFreeq" te:omittag="true">
+				<textarea id="freeqAns" title="フリー回答欄" rows="3" cols="20"></textarea><br/>
+				&nbsp;(2000文字以内)<br/>
+			</span>
+			<!-- 複数選択回答設問の場合　→チェックボックス繰り返し -->
+			<span id="isMultiAnsq-2" te:omittag="true">
+				<div id="enqOneAnsItems">
+					<input type="checkbox" id="selFlg" onkeypress="enterCancel(event||window.event);"/>
+					<input type="hidden" id="chkDumHide"/>
+					<span id="aitemText"/><br/>
+				</div>
+				<br/>
+			</span>
+			<br/>
+		</div>
+		<br/>
+		<span id="isBaseItemflg-1">
+			<b>■基本項目</b>
+			<br/>
+			<br/>
+		</span>
+		<span id="isnameflg">
+			氏名<br/>
+			<input type="text" class="ipt" size="15" id="repName" title="氏名"/>
+			<span id="repNameMessage" class="valimes"/>
+			<br/>
+    	&nbsp;(全角文字 50文字以内)
+    	<br/>
+    	<br/>
+		</span>
+		<span id="isnickflg">
+			ニックネーム<br/>
+			<input type="text" class="ipt" size="15" id="repNick" title="ニックネーム"/>
+			<span id="repNickMessage" class="valimes"/>
+			<br/>
+    	&nbsp;(全角文字 50文字以内)
+    	<br/>
+    	<br/>
+		</span>
+		<span id="istelflg">
+			電話番号<br/>
+			<input type="text" class="ipt" size="1" id="repTel1" title="電話番号"/>
+			<span id="repTel1Message" class="valimes"/>
+			<br/>
+    	&nbsp;(半角数字 各30文字以内)
+    	<br/>
+    	<br/>
+		</span>
+		<span id="isgeneflg">
+			年代<br/>
+			<select id="kyaNendai"/>
+			<span id="kyaNendaiMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="issexflg">
+			性別<br/>
+			<select id="kyaSex"/>
+			<span id="kyaSexMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isjobflg">
+			職業<br/>
+			<select id="kyaSyokugyoCd" onkeypress="enterCancel(event||window.event);"/>
+			<span id="kyaSyokugyoCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="ismaddflg">
+			メールアドレス<br/>
+			<input type="text" class="ipt" size="15" id="repMail" title="メールアドレス"/>
+			<span id="repMailMessage" class="valimes"/>
+			<br/>
+			&nbsp;(半角英数字 100文字以内)
+			<br/>
+			<br/>
+		</span>
+		<span id="isaddcdflg">
+			都道府県<br/>
+			<select id="kyaAddCd"/>
+			<span id="kyaAddCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isaddflg">
+			住所<br/>
+			<input type="text" class="ipt" size="15" id="repAddress" title="住所"/>
+			<span id="repAddressMessage" class="valimes"/>
+			<br/>
+			&nbsp;(全角文字 100文字以内)
+			<br/>
+			<br/>
+		</span>
+		<span id="isincomeflg">
+			年収<br/>
+			<select id="incomeCd"/>
+			<span id="incomeCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isfamilyflg">
+			家族構成<br/>
+			<select id="familyCd"/>
+			<span id="familyCdMessage" class="valimes"/>
+			<br/>
+			<br/>
+		</span>
+		<span id="isBaseItemflg-2">
+			<br/>
+		</span>
+
+		<button onclick="return false;">回答する</button>
+
+		<br/>
+		<br/>
+		<br/>
+		<br/>
+</div>
+</form>
+</font>
+<!-- </div> -->
+</body></html>

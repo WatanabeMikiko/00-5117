@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ジョイントメール - メール内容</title>
+</head>
+<body>
+<form id="hmmb01603Form">
+
+<table height="16" bgcolor="#97bcde" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+<span id="mpaName" te:omittag="true"/>-メール内容
+</td></tr></table>
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<br/>
+<br/>
+		<table height="16" bgcolor="#dfe0d8" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+		<font size="2">
+		from: <span id="fromNameDisp" te:escape="false" te:omittag="true"/><br />
+		日付: <span id="mdDateDisp" te:escape="false" te:omittag="true"/><br />
+		件名: <span id="subjectDisp" te:escape="false" te:omittag="true"/><br />
+		<span id="isAttachFiles">
+			添付ﾌｧｲﾙ: <br />
+			<div id="attachFileNameItems">
+				<input id="doHmmb01607" type="submit" value="dummy"/><br/>
+				<input type="hidden" id="attachFileNameIndex-x"/>
+			</div>
+		</span>
+		</font>
+		</td></tr></table>
+		<span id="bodyDisp" te:escape="false" te:omittag="true"/><br />
+		<hr color="#c6c7be" />
+<span id="isdspPrevFlg" te:omittag="true">
+	<a href="dummy" id="prevMail" accesskey="*">[*]前のﾒｰﾙ</a> |
+</span>
+<span id="isdspNextFlg" te:omittag="true">
+	<a href="dummy" id="nextMail" accesskey="#">[#]次のﾒｰﾙ</a>
+</span>
+<br/>
+		<hr color="#ffffff" />
+
+		<table height="16" bgcolor="#dfe0d8" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+			<font size="3">
+				<br />
+				<span id="ico05" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01604" accesskey="5">返信する</a><br />
+				<hr color="#c6c7be" />
+				<span id="icoSituation" te:escape="false" te:omittag="true"/>状況設定<br />
+				<select id="mpsNoInput"/>
+				<input type="submit" value="更新" id="doUpdate"/><br />
+				<!--<span id="icoComment" te:escape="false" te:omittag="true"/>ｺﾒﾝﾄ<br />-->
+				<span id="icoMemo" te:escape="false" te:omittag="true"/>ｺﾒﾝﾄ<br />
+				<textarea id="commentInput" title="コメント" rows="2" cols="20"/><br />
+				<span id="commentInputMessage"/>
+				<br />
+			</font>
+		</td></tr></table>
+
+<hr/>
+<!--<a href="dummy" id="goHmmb00001">メニューに戻る</a>-->
+		<br />
+		<span id="ico09" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01602" accesskey="9">ﾒｰﾙ一覧に戻る</a><br />
+		<span id="ico07" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01601" accesskey="7">ﾌｫﾙﾀﾞ一覧へ</a><br />
+		<span id="ico00" te:escape="false" te:omittag="true"/><a href="dummy" id="goHmmb01600" accesskey="0">ｱｶｳﾝﾄ一覧へ</a><br />
+
+<!-- save data 01603 -->
+<input type="hidden" id="sessionCompanyCd" />
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="mailProItems"/>
+<input type="hidden" id="saveSendMailItems"/>
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="dispMailIndex"/>
+<input type="hidden" id="hmmb01602AllDataCnt"/>
+<input type="hidden" id="pageNumHmmb01602"/>
+<input type="hidden" id="pageLimHmmb01602"/>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザの一覧</title>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma001/hmma00100.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma00100Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div class="subNavigation">
+		<ul>
+			<li><a id="goHmma02000" href="../hmma020/hmma02000.html">ジョイントメールの設定・編集</a></li>
+<!-- 			<li><a id="goHmma00208" href="../hmma002/hmma00208.html">カンタン宛名ユーザ定義用紙</a></li> -->
+			<li><a class="stay" id="goHmma00111" href="./hmma00111.html">パスワード有効期限</a></li>
+			<li><a id="goHmma00202" href="../hmma002/hmma00202.html">アプリケーションの追加</a></li>
+			<li><a id="goHmma00218" href="../hmma002/hmma00218.html">オプションの変更</a></li>
+			<li><a id="goHmma00204" href="../hmma002/hmma00204.html">アプリケーションの解約</a></li>
+		</ul>
+	</div>
+
+	<h2>パスワード有効期限の設定</h2>
+
+	<div class="tableBack pl15 pr15 pb10 pt10">
+	<p>パスワードのセキュリティを高めるために有効期限を設定します。<br />
+	制限ありの場合、有効日数を過ぎると以下の動きをします。
+	（但し、管理者ユーザは適応外です。）<br />
+	<strong>[期限あり(警告)]</strong>： ログインは可能ですが、警告メッセージが画面上に表示されます。<br />
+	<strong>[期限あり(強制)]</strong>： ログインできません。管理者に頼んでパスワードを変えてください。</p>
+	</div>
+
+	<div class="tableBack">
+		<table width="100%">
+			<tr>
+				<td>
+					<div class="pl15 pr15">
+					<table width="100%" class="tableTypeB">
+					<tr>
+						<th>
+							<p>パスワード有効期限区分</p>
+						</th>
+						<td>
+							<select id="passValidPeriodKbn"/>
+						</td>
+					</tr>
+					<tr>
+						<th>
+							<p>有効日数</p>
+						</th>
+						<td>
+							<input type="text" id="passValidDays" class="inputText" style="width:60px;" />日<br/>
+							<span id="passValidDaysMessage" class="valimes"/>
+						</td>
+					</tr>
+					</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<div class="centerAlign pb10">
+			<a class="btn btn_3c centerAuto mb10ie6" onclick="linkSubmit('doUpdPassValid');">設定</a>
+			<input type="submit" id="doUpdPassValid" onclick="return updPassValidConfirm();" style="display:none;"/>
+		</div>
+	</div>
+</form>
+</body>
+</html>

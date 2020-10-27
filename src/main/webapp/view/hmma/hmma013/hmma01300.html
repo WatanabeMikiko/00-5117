@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－アンケートTOP</title>
+<script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01300.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma01300Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<!-- アンケート作成権限有り -->
+         	<span id="isdoHmma01301999AuthFlg-1">
+					<td class="off">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					</span>
+					<td class="stay">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<!-- アンケート作成権限有り -->
+     	<span id="isdoHmma01301999AuthFlg-2">
+    			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+    			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+    			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+    			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+    			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+    			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+    	</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td>
+				<h3 class="noBorder mb0"><img src="../../../img/hmma/icon/search.png" />アンケート検索</h3>
+
+				<div class="pl15 pr15">
+				<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						<p>アンケート名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText ipt" id="schEnqName" title="アンケート名" size="50" onkeypress="enterCancel(event||window.event,'doSerch');"/>　
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p style="line-height:12px;">公開終了日<br/><span class="light f10">(yyyy/MM/dd)</span></p>
+					</th>
+					<td>
+						<input type ="text" class="inputText" id="schEnqCloseDtFrom" title="公開開始日TO" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSearch');"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doSerchLink" onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/search.png" alt="" />検索する</a>
+				<input type="submit" id="doSerch" style="display:none;"/>
+			</td>
+		</tr>
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>作成したアンケート一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pr15 vTop">
+					<table width="100%"><tr>
+
+    				<!-- アンケート作成権限有り -->
+    		   	<span id="isdoHmma01301999AuthFlg-8">
+    						<td class="subeteSentaku vTop">
+    							<table style="margin-right:20px;"><tr>
+    								<td valign="top"><input type="checkbox" id="allchk" onclick="allcheckId(this,'enqDelflg','hmma01300Form','enqItems')" onkeypress="enterCancel(event||window.event);"/></td>
+    								<td valign="top"><label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label></td>
+    							</tr></table>
+    						</td>
+    						<td class="hackDelete vTop" width="100">
+    							<input type="image" src="../../../img/hmma/form/recycle.png" id="doUpdEnqDelflg" class="inputDelete" value="削除"  onclick="return deleteConfirm();"/>
+    						</td>
+    				</span>
+						<td align="right">
+						</td>
+						<td align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="prevPageLinksTop" class="ml30"
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage013('01300','doMoveSelfPage',0,true,false,false,0);return false;"
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+                    	<a id="nextPageLinksTop"
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage013('01300','doMoveSelfPage',0,false,true,false,0);return false;"
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr></table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<!-- メールリスト -->
+			<input type="hidden" id="enqItemsSave"/>
+			<table width="100%" class="maillist">
+
+				<tr class="maillist_title">
+					<!-- アンケート作成権限有り -->
+		     	<span id="isdoHmma01301999AuthFlg-6">
+    					<td class="maillist_check">
+    					</td>
+    			</span>
+					<td width="25%">
+						<p>アンケート名</p>
+					</td>
+					<td id="doEnqCloseDtSortLink" onclick="linkSubmit('doEnqCloseDtSort');" style="cursor:pointer;" title="公開終了日で並べ替え" class="sort" width="12%">
+						<div class="maillist_title_cell">
+    						<a>公開終了日</a>
+    						<input type="submit" id="doEnqCloseDtSort" style="display:none;"/>
+    						<div id="doEnqCloseDtSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+    						<div id="doEnqCloseDtSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+
+						</div>
+					</td>
+					<!-- アンケート作成権限有り -->
+		     	<span id="isdoHmma01301999AuthFlg-4">
+    					<td class="nowrap">
+    						<p>回答フォーム</p>
+    					</td>
+    					<td class="nowrap">
+    						<p>メール配信</p>
+    					</td>
+    					<td class="nowrap">
+    						<p>メール配信状況</p>
+    					</td>
+    					<td class="nowrap">
+    						<p>回答クーポン</p>
+    					</td>
+    			</span>
+					<!-- 結果分析権限有り -->
+         	<span id="isdoHmma01330999AuthFlg-1">
+    					<td width="12%">
+    						<p>集計結果</p>
+    					</td>
+    			</span>
+					<td id="doEnqRegDtSortLink" onclick="linkSubmit('doEnqRegDtSort');" style="cursor:pointer;" title="作成日時で並べ替え" class="sort" width="12%">
+						<div class="maillist_title_cell">
+    						<a>作成日時</a>
+    						<input type="submit" id="doEnqRegDtSort" style="display:none;"/>
+    						<div id="doEnqRegDtSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+    						<div id="doEnqRegDtSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+
+						</div>
+					</td>
+				</tr>
+
+        	<!-- 繰り返し -->
+        	<tbody id="enqItems">
+				  <input type="hidden" id="enqIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+        	<tr id="enqrow" class="dummy">
+    				<!-- アンケート作成権限有り -->
+    		   	<span id="isdoHmma01301999AuthFlg-7">
+           		<td class="maillist_check">
+    						<input type="hidden" id="enqNo"/>
+           			<input type="checkbox" id="enqDelflg" name="delchk" onkeypress="enterCancel(event||window.event);"/>
+           		</td>
+           	</span>
+          	<td>
+   						<!-- アンケート作成権限有り -->
+				     	<span id="isdoHmma01301999AuthFlg-3">
+								<a id="goHmma01302" href="hmma01302.html?enqNo=dummy"><span id="enqName" te:omittag="true"/></a>
+							</span>
+   						<!-- アンケート作成権限無し -->
+				     	<span id="isNotdoHmma01301999AuthFlg-3">
+								<span id="enqName" te:omittag="true"/>
+							</span>
+          	</td>
+          	<td class="nowrap">
+        			<span id="isNotEnqNoTerm" te:omittag="true">
+        	 			<p><span id="enqCloseDatetime" te:omittag="true"/></p>
+        			</span>
+        			<span id="isEnqNoTerm" te:omittag="true">
+        				<span class="fRed">無期限</span>
+        			</span>
+          	</td>
+						<!-- アンケート作成権限有り -->
+			     	<span id="isdoHmma01301999AuthFlg-5">
+        				<td class="nowrap">
+        					<p>
+    			  				<a id="goHmma01320-2" href="./hmma01320.html?enqNo=dummy"><img src="../../../img/hmma/icon/edit.gif" class="vmiddle" />編集する</a>
+    			  				&nbsp;
+    			  				<a id="goHmma013129-2" href="./hmma013129.html?enqNo=dummy"><img src="../../../img/hmma/icon/html.gif" class="vmiddle" />リンクHTML</a>
+        					</p>
+        				</td>
+            		<td>
+            			<!-- メール設定登録あり -->
+            			<span id="isRegMail" te:omittag="true">
+              			<a id="goHmma01312-1" href="./hmma01312.html?enqNo=dummy"><img src="../../../img/hmma/icon/edit.gif" class="vmiddle" />編集する</a>
+              		</span>
+            			<!-- メール設定登録なし -->
+            			<span id="isNotRegMail" te:omittag="true">
+              			<a id="goHmma0013110-2" href="./hmma013110.html?enqNo=dummy"><img src="../../../img/hmma/icon/newfile.gif" class="vmiddle" />作成する</a>
+              		</span>
+            		</td>
+            		<td>
+            	  	<span id="isSenqSendStsLink" te:omittag="true">
+            	  		<a id="goHmma01315" href="./hmma01315.html?enqNo=dummy"><span id="senqSendStatusName" te:omittag="true"/></a>
+            	  	</span>
+            			<span id="isNotSenqSendStsLink" te:omittag="true">
+            	  		<span id="senqSendStatusName" te:omittag="true"/>
+            	  	</span>
+            		</td>
+            		<td>
+            			<!-- クーポン登録あり -->
+            			<span id="isRegCoupon" te:omittag="true">
+               				<a id="goHmma01380-1" href="../hmma013/hmma01380.html?enqNo=dummy&firstFlg=true"><img src="../../../img/hmma/icon/edit.gif" class="vmiddle" />編集する</a>
+                	</span>
+                	<!-- クーポン登録なし -->
+            			<span id="isNotRegCoupon" te:omittag="true">
+               				<a id="goHmma01380" href="../hmma013/hmma01380.html?enqNo=dummy&firstFlg=true"><img src="../../../img/hmma/icon/newfile.gif" class="vmiddle" />作成する</a>
+            			</span>
+            		</td>
+            </span>
+						<!-- 結果分析権限有り -->
+	         	<span id="isdoHmma01330999AuthFlg-1">
+        		<td>
+    					<a id="doHmma01331Link" onclick="dummy" class="btn btn_7c fleft  ie6hackFloat">集計結果を見る</a>
+    					<input type="submit" id="doHmma01331" style="display:none;" />
+        		</td>
+        		</span>
+          	<td class="nowrap">
+							<p><span id="regDate" te:omittag="true"/></p>
+        		</td>
+        	</tr>
+        	</tbody>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+            	<a id="prevPageLinksBottom"
+            	   href="javascript:void(0);"
+            	   onclick="movePage013('01300','doMoveSelfPage',0,true,false,false,0);return false;"
+            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+
+            	<span id="isNotnowPageFlg">
+            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+            			<span id="page" te:omittag="true"/>
+            		</a>
+            	</span>
+            	<span id="isnowPageFlg" class="stay">
+            		<span id="page" te:omittag="true"/>
+            	</span>
+            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+            	<a id="nextPageLinksBottom"
+            	   href="javascript:void(0);"
+            	   onclick="movePage013('01300','doMoveSelfPage',0,false,true,false,0);return false;"
+            	   style="cursor:pointer;text-decoration: none;">
+            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+					</span>
+
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+
+					表示件数:
+					<div id="pageLimit01300Items">
+						<input type="hidden" id="pageLimit01300Index"/>
+						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<!-- save data 01300 -->
+<!--<input type="hidden" id="pageNum01300"/>
+<input type="hidden" id="sortType01300"/>
+<input type="hidden" id="pageLimit01300" />-->
+<input type="hidden" id="pageLimit01300ItemsSave" />
+<input type="hidden" id="page01300"/>
+<input type="hidden" id="clkPrevFlg01300"/>
+<input type="hidden" id="clkNextFlg01300"/>
+<input type="hidden" id="clkLastFlg01300"/>
+<input type="hidden" id="lastPageNum01300"/>
+
+</form>
+</body></html>

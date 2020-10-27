@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アイデア・要望の受付</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma014/hmma014.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+  margin-bottom:0px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma01401Form">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2><img src="../../../img/hmma/icon/youbou.png" alt="" />ご要望・アイデアの受付</h2>
+	<div class="tableBackBottom pt10 pb10">
+		<p class="ml15">この内容で送信します。よろしいですか？</p>
+		<table width="100%">
+			<tr>
+				<td class="">
+					<div class="pl15 pr15 pt10">
+					<table width="100%" class="normalTable mb10">
+					<tr>
+						<th style="width:120px;">
+							ご連絡先メールアドレス
+						</th>
+						<td colspan="3" style="width:auto;">
+							<span id="conMadd" te:omittag="true"/>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							アプリ名
+						</th>
+						<td colspan="3" style="width:auto;">
+							<span id="smgAppNameLabel" te:omittag="true"/>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							カテゴリ
+						</th>
+						<td colspan="3" style="width:auto;">
+							<span id="smgCategoryLabel" te:omittag="true"/>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							添付
+						</th>
+						<td colspan="3" style="width:auto;">
+							<div id="attachFileNameItems">
+								<li><a id="openAttach" href="dummy"><span id="attachFileName" te:omittag="true"/></a></li>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th style="width:120px;">
+							本文
+						</th>
+						<td colspan="3" style="width:auto;">
+							<span name="smgText" id="smgText" te:escape="false"/>
+							<br/>
+							<span name="smgFooter" id="smgFooter" te:escape="false"/>
+						</td>
+					</tr>
+					</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<div class="centerAuto clearfix" style="width:220px;">
+			<a id="doSmgSendLink" class="btn btn_6c fleft mr2" onclick="linkSubmit('doSmgSend');" >送信する</a>
+			<input type="submit" id="doSmgSend" value="送信する [Alt-x]" class="btn" onclick="return smgSendConfirm()" style="display:none;" />
+			<a id="doBackLink" class="btn btn_5c fleft" onclick="linkSubmit('doBack');" >戻る</a>
+			<input type="submit" id="doBack" value="戻る [Alt-c]" class="btn" style="display:none;" />
+		</div>
+	</div>
+
+
+</form>
+</body></html>

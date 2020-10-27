@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>送信先履歴参照</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" /> 
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" /> 
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script language="javascript" src="../../../js/hmma/hmma013/hmma013125.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+</script>
+<base target="_self"/>
+</head>
+
+<body id="blankWindow">
+<form id="hmma013125Form" onSubmit="return doubleSubmitChk();">
+
+<input type="hidden" id="selectedFlg"/>
+<script language="javascript" type="text/javascript">
+	if( document.getElementById("selectedFlg").value == 'true' ) {
+		document.getElementById("selectedFlg").value = false;
+		//self.window.close();
+		parent.close();
+	}
+</script>
+
+	<table class="blankWindowTitle"> 
+		<tr> 
+			<td width="180"> 
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" /> 
+			</td> 
+			<td> 
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a> 
+			</td> 
+		</tr> 
+	</table> 
+	
+	<div id="skroll" class="skrollMailReciverModal">
+	
+		<div class="blankWindowSubTitle"> 
+			送信先選択
+		</div> 
+	 
+		<table width="100%"> 
+			<tr> 
+				<td class="tableBack"> 
+					<!-- メールリスト --> 
+					<table width="100%" class="maillist"> 
+						<tr class="maillist_title"> 
+							<td >
+								<p>送信先メールアドレス</p> 
+							</td> 
+							<td colspan="2" width="30" class="end"> 
+								<p>選択</p> 
+							</td> 
+						</tr> 
+						<tbody id="enqTestReciverItems">
+						<tr id="expkorow" class="dummy">
+							<td> 
+								<a id="enqtrMailAddressLink" onclick="dummy">
+									<p><span id="enqtrMailAddress" te:omittag="true"/></p> 
+								</a>
+							</td> 
+							<td> 
+								<a id="enqtrMailAddressButton" onclick="dummy" class="btn btn_4c fleft  ie6hackFloat">選択する</a>
+							</td> 
+							<td> 
+					  		<a id="doDeleteLink" onclick="dummy" class="btn btn_3c fleft mr3" >削除</a>
+	        			<input type="submit" id="doDelete" style="display:none;"/>
+							</td> 
+						</tr>
+						</tbody>
+					</table> 
+				</td> 
+			</tr> 
+			<tr> 
+				<td class="tableBack centerAlign"> 
+					<a class="btn btn_bk_12c centerAuto mt10 mb15" onclick="closeModal();"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a> 
+				</td> 
+			</tr> 
+		</table> 
+	</div>
+
+<!-- 09/09/05 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="senqText-30"/>
+<input type="hidden" id="senqFooter-30"/>
+<input type="hidden" id="senqTextFormat-30"/>
+<input type="hidden" id="senqSubject-30"/>
+<input type="hidden" id="senqFromMadd-30"/>
+<input type="hidden" id="senqFromName-30"/>
+<input type="hidden" id="senqSendKbn-30"/>
+<input type="hidden" id="enqTempDir-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="senqTextText-30"/>
+<input type="text" id="senqTextHtml-30" style="display:none;"/>
+<input type="hidden" id="senqFooterText-30"/>
+<input type="text" id="senqFooterHtml-30" style="display:none;"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="senqTargetKbn-30"/>
+<input type="hidden" id="senqExceptKokyakuItemsSave-30"/>
+<input type="hidden" id="senqIndividualKokyakuItemsSave-30"/>
+<input type="hidden" id="schAndor-30"/>
+<input type="hidden" id="schKyaKeyWord-30"/>
+<input type="hidden" id="senqTargetKokbnName-30"/>
+<input type="hidden" id="senqTargetSexName-30"/>
+<input type="hidden" id="senqTargetAreaName-30"/>
+<input type="hidden" id="senqTargetJobName-30"/>
+<input type="hidden" id="senqTargetGeneName-30"/>
+<input type="hidden" id="senqTargetTaddName-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrpName-30"/>
+<input type="hidden" id="senqSendDate-30"/>
+<input type="hidden" id="senqSendTime-30"/>
+<input type="hidden" id="senqSendTimeStr-30"/>
+<input type="hidden" id="senqTargetkbnKokyakuFlg-30"/>
+<input type="hidden" id="senqSendDatetimeTimerFlg-30"/>
+<input type="hidden" id="senqTargetKokbn-30"/>
+<input type="hidden" id="senqTargetSex-30"/>
+<input type="hidden" id="senqTargetArea-30"/>
+<input type="hidden" id="senqTargetJob-30"/>
+<input type="hidden" id="senqTargetGene-30"/>
+<input type="hidden" id="senqTargetTadd-30"/>
+<input type="hidden" id="senqTargetKyaKanriGrp-30"/>
+
+</form>
+</body>
+</html>

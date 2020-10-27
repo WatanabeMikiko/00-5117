@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>概要書面・契約書</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02831.js?a=20200219"></script>
+
+<style type="text/css">
+	.borderRightNone {border-right: none !important;}
+ 	.borderRightNone + td {border-left: none !important;}
+</style>
+
+</head>
+<body>
+<form id="hmma02831Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack');" class="back">&nbsp;</a>概要書面・契約書</h2>
+
+	<span id="isTenpo">
+
+		<table width="100%">
+			<tr>
+				<td class="tableBackBottom">
+					<div class="pl15 pr15 pt15">
+						<h4>お客様欄</h4>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									契約書番号
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintContractNo" title="契約書番号" style="ime-mode: inactive; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintContractNoMessage" class="valimes"/>
+								</td>
+								<th style="width:120px;">
+									担当者
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintTantouName" title="担当者" style="ime-mode: active; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintTantouNameMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									会員番号
+								</th>
+								<td style="width:auto;">
+									<input type="text" class="inputText" id="ciPrintKyaPublicKaiinNo" title="会員番号" style="ime-mode: inactive; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintKyaPublicKaiinNoMessage" class="valimes"/>
+								</td>
+								<th style="width:120px;">
+									契約日
+								</th>
+								<td style="width:auto;">
+									<input type="text" id="ciPrintContractDate" title="契約日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+									<span id="ciPrintContractDateMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th rowspan="2" style="width:120px;">
+									名前
+								</th>
+								<td rowspan="2"  style="width:400px;">
+									<div class="mb5">
+									<input type="checkbox" id="ciPrintKyaNamePrintFlag"/><label for="ciPrintKyaNamePrintFlag">印字する</label><br/>
+									</div>
+									<p class="f10">名前：</p>
+									<input type="text" class="inputText" id="ciPrintKyaName" title="名前" style="ime-mode: active; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintKyaNameMessage" class="valimes"/>
+									<p class="f10">フリガナ：</p>
+									<input type="text" class="inputText" id="ciPrintKyaFurigana" title="フリガナ" style="ime-mode: active; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintKyaFuriganaMessage" class="valimes"/>
+								</td>
+								<th style="width:120px;">
+									生年月日
+								</th>
+								<td style="width:400px;">
+									<div class="mb5">
+										<input type="checkbox" id="ciPrintKyaBirthdayWarekiFlag"/><label for="ciPrintKyaBirthdayWarekiFlag">和暦印字する</label><br/>
+									</div>
+									<select id="ciPrintKyaBirthdayYear"  class="f12 mr5"/>年
+									<select id="ciPrintKyaBirthdayMonth" class="f12 mr5 ml5"/>月
+									<select id="ciPrintKyaBirthdayDay" class="f12 mr5 ml5"/>日
+									<input type="hidden" id="ciPrintKyaBirthday" title="生年月日"/>
+									<span id="ciPrintKyaBirthdayMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									電話番号
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintKyaTel" title="電話番号" style="ime-mode: inactive; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintKyaTelMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									住所
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p class="f10">郵便番号：</p><input type="text" class="inputText" id="ciPrintKyaPostNo" title="郵便番号" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+									<span id="ciPrintKyaPostNoMessage" class="valimes"/>
+									<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetKyaAddressByZipCode');">住所に変換</a>
+									<input type="submit" id="doSetKyaAddressByZipCode" style="display:none;"/>
+									<p class="f10">住所：</p>
+									<input type="text" class="inputText" id="ciPrintKyaAddress" title="住所" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" />
+									<span id="ciPrintKyaAddressMessage" class="valimes"/>
+								</td>
+							</tr>
+						</table>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									会社名・学校名
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintKyaKinmuSakiMei" title="会社名・学校名" style="ime-mode: active; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintKyaKinmuSakiMeiMessage" class="valimes"/>
+								</td>
+								<th style="width:120px;">
+									職業
+								</th>
+								<td style="width:400px;">
+									<select id="ciPrintKyaSyokugyoCd"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									所在地
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p class="f10">郵便番号：</p><input type="text" class="inputText" id="ciPrintKyaKinmuSakiPost" title="郵便番号" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+									<span id="ciPrintKyaKinmuSakiPostMessage" class="valimes"/>
+									<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetKyaKinmuSakiAddByZipCode');">住所に変換</a>
+									<input type="submit" id="doSetKyaKinmuSakiAddByZipCode" style="display:none;"/>
+									<p class="f10">住所：</p>
+									<input type="text" class="inputText" id="ciPrintKyaKinmuSakiAdd" title="住所" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" />
+									<span id="ciPrintKyaKinmuSakiAddMessage" class="valimes"/>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBackBottom">
+					<div class="pl15 pr15 pt15">
+						<h4>お支払内容</h4>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									入会
+								</th>
+								<td colspan="3" style="width:auto;">
+									<div class="fleft mr20">
+										<p class="f10">入会金：</p>
+										<p class="f12 mt5"><span id="entranceFeeTotal-1" te:omittag="true"/><span class="mTani">円</span></p>
+									</div>
+									<div class="fleft mr3 ml20">
+										<p class="f10">入会期間：</p>
+										<input type="text" id="ciPrintEntranceStartDate" title="入会期間（開始）" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/> ～
+										<input type="text" id="ciPrintEntranceEndDate" title="入会期間（終了）" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+										<span id="ciPrintEntranceStartDateMessage" class="valimes"/><span id="ciPrintEntranceEndDateMessage" class="valimes"/>
+									</div>
+								</td>
+							</tr>
+						</table>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									役務提供期間
+								</th>
+								<td colspan="3" style="width:auto;">
+									<input type="text" id="ciPrintServiceStartDate" title="役務提供期間（開始）" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/> ～
+									<input type="text" id="ciPrintServiceEndDate" title="役務提供期間（終了）" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+									<span id="ciPrintServiceStartDateMessage" class="valimes"/><span id="ciPrintServiceEndDateMessage" class="valimes"/>
+								</td>
+							</tr>
+							<span id="contractIssueCourseTicketsItems" te:omittag="true">
+								<tr>
+									<th style="width:120px;">
+										役務内容<span id="isContractIssueCourseTicketsNoDisp" te:omittag="true">(<span id="contractIssueCourseTicketsNo" te:omittag="true"/>)</span>
+									</th>
+									<td colspan="3" style="width:auto;">
+										<p class="f10">コース名：</p>
+										<p><span id="goodsName" te:omittag="true"/></p>
+										<table width="100%" class="normalTable mb10 mt5" style="width:500px;">
+											<tr>
+												<th>時間</th>
+												<th>単価</th>
+												<th>回数</th>
+												<th width="90px">総時間（分）</th>
+												<th>金額</th>
+											</tr>
+											<tr>
+												<td><p><span id="unitWorkingMinsDisp" te:omittag="true"/><span class="mTani">分</span></p></td>
+												<td><p><span id="unitCourseTicketsSaleProceeds" te:omittag="true"/><span class="mTani">円</span></p></td>
+												<td><p><span id="totalRound" te:omittag="true"/><span class="mTani">回</span></p></td>
+												<td><p><span id="totalWorkingMinsDisp" te:omittag="true"/><span class="mTani">分</span></p></td>
+												<td><p><span id="saleProceeds" te:omittag="true"/><span class="mTani">円</span></p></td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</span>
+							<tr>
+								<th style="width:120px;">
+									役務合計
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p><span id="courseTicketsSaleProceedsTotal-1" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+							</tr>
+						</table>
+						<table width="100%" class="normalTable mb10">
+							<span id="contractIssueGoodsSellItems" te:omittag="true">
+								<tr>
+									<th style="width:120px;">
+										関連商品<span id="isContractIssueGoodsSellNoDisp" te:omittag="true">(<span id="contractIssueGoodsSellNo" te:omittag="true"/>)</span>
+									</th>
+									<td colspan="3" style="width:auto;">
+										<p class="f10">商品名：</p>
+										<p><span id="goodsName" te:omittag="true"/></p>
+										<table width="100%" class="normalTable mb10 mt5" style="width:500px;">
+											<tr>
+												<th>種類</th>
+												<th>単価</th>
+												<th>数量</th>
+												<th>金額</th>
+											</tr>
+											<tr>
+												<td style="width:100px;">
+													<input type="text" class="inputText border-box" id="goodsSellKind" title="種類" style="ime-mode: active; width:100%;" onkeypress="enterCancel(event||window.event);" /><br/>
+													<span id="goodsSellKindMessage" class="valimes"/>
+												</td>
+												<td><p><span id="unitGoodsSellSaleProceeds" te:omittag="true"/><span class="mTani">円</span></p></td>
+												<td><p><span id="amount" te:omittag="true"/><span class="mTani">回</span></p></td>
+												<td><p><span id="saleProceeds" te:omittag="true"/><span class="mTani">円</span></p></td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</span>
+							<tr>
+								<th style="width:120px;">
+									関連商品合計
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p><span id="goodsSelSaleProceedsTotal-1" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+							</tr>
+						</table>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									お支払総額合計金額
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p><span id="saleProceedsTotal-1" te:omittag="true"/><span class="mTani">円</span></p>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBackBottom">
+					<div class="pl15 pr15 pt15">
+						<h4>お支払方法及びお支払時期</h4>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;white-space:nowrap;">
+									お支払方法<a id="paymentAddBtn" class="btn_3c_s bold btn_s" style="display:inline-block;float:right;" shape="rect" onclick="paymentAdd();"><img src="../../../img/hmma/icon/plus_mini.png" />追加</a>
+								</th>
+								<td style="white-space:nowrap;">
+									<select id="ciPrintPaymentKbn" style="width:200px;"/>
+									<span id="paymentOtherSpan">
+										<input type="text" class="inputText" id="ciPrintPaymentOther" title="その他" style="ime-mode: active; width:140px;" onkeypress="enterCancel(event||window.event);" />
+										<span id="ciPrintPaymentOtherMessage" class="valimes"/>
+									</span>
+								</td>
+								<td id="paymentDateTd" style="white-space:nowrap;">
+									<span id="paymentDate1Span">
+										お支払時期
+										<input type="text" id="ciPrintPaymentDate" title="お支払時期" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+										<span id="ciPrintPaymentDateMessage" class="valimes"/>
+									</span>
+									<span id="paymentDate2Span">
+										お支払時期&nbsp;各カード会社の規定による
+									</span>
+								</td>
+								<td id="paymentAmountTd" style="white-space:nowrap;">
+									<span id="paymentAmount1Span">
+										金額（分割手数料含む）
+										<input type="text" class="T_currency inputText mr2" id="ciPrintPaymentAmount" title="金額" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円
+										<span id="ciPrintPaymentAmountMessage" class="valimes"/>
+									</span>
+									<span id="paymentAmount2Span">
+										金額（分割手数料含む）&nbsp;各カード会社の規定による
+									</span>
+								</td>
+								<td id="paymentCountTd" style="white-space:nowrap;">
+									<span id="paymentCountSpan">
+										お支払回数
+										<select id="ciPrintPaymentCount"/>
+									</span>
+								</td>
+							</tr>
+							<tr id="paymentCountShoppingCreditTr">
+								<th style="width:120px;">
+									お支払回数
+								</th>
+								<td colspan="4" style="width:auto;">
+									<select id="ciPrintPaymentCountForSCInput"/>
+								</td>
+							</tr>
+							<tr id="paymentCreditCompanyNameShoppingCreditTr">
+								<th style="width:120px;">
+									クレジット会社名
+								</th>
+								<td colspan="4" style="width:auto;">
+									<input type="text" class="inputText" id="ciPrintPaymentCreditCompanyName" title="クレジット会社名" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" />
+									<span id="ciPrintPaymentCreditCompanyNameMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr id="paymentDateShoppingCreditTr">
+								<th style="width:120px;">
+									お支払時期
+								</th>
+								<td colspan="4" style="width:auto;">
+									<input type="text" id="ciPrintPaymentDateForSCInput" title="お支払時期" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+									<span id="ciPrintPaymentDateForSCInputMessage" class="valimes"/>
+									<span id="shoppingCredit">
+										より毎月
+										<input type="text" class="inputText" id="ciPrintPaymentDebitDay" title="引き落とし日" size="10" style="ime-mode: disabled; width:30px;" maxlength="2" onkeypress="enterCancel(event||window.event);"/>
+										日引き落とし
+										<span id="ciPrintPaymentDebitDayMessage" class="valimes"/>
+									</span>
+								</td>
+							</tr>
+							<tr id="paymentAmountShoppingCredit1Tr">
+								<th style="width:120px;">
+									金額（初回）
+								</th>
+								<td colspan="4" style="width:auto;">
+									<input type="text" class="T_currency inputText mr2" id="ciPrintPaymentAmountFirst" title="金額（初回）" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円
+									<span id="ciPrintPaymentAmountFirstMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr id="paymentAmountShoppingCredit2Tr">
+								<th style="width:120px;">
+									金額（最終回）
+								</th>
+								<td colspan="4" style="width:auto;">
+									<input type="text" class="T_currency inputText mr2" id="ciPrintPaymentAmountLast" title="金額（最終回）" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円
+									<span id="ciPrintPaymentAmountLastMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr id="paymentAmountShoppingCredit3Tr">
+								<th style="width:120px;">
+									金額（通常各回）
+								</th>
+								<td colspan="4" style="width:auto;">
+									<input type="text" class="T_currency inputText mr2" id="ciPrintPaymentAmountUsually" title="金額（通常各回）" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円
+									<span id="ciPrintPaymentAmountUsuallyMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr id="payment2Tr">
+								<th style="width:120px;white-space:nowrap;">
+									<a id="paymentRemoveBtn2" class="btn_3c_s bold btn_s" style="display:inline-block;float:right;" shape="rect" onclick="paymentRemove();"><img src="../../../img/hmma/icon/delete.png" />取消</a>
+									<input type="hidden" id="ciPrintPayment2Enable" />
+								</th>
+								<td style="white-space:nowrap;">
+									<select id="ciPrintPayment2Kbn" style="width:200px;"/>
+									<span id="payment2OtherSpan">
+										<input type="text" class="inputText" id="ciPrintPayment2Other" title="その他" style="ime-mode: active; width:140px;" onkeypress="enterCancel(event||window.event);" />
+										<span id="ciPrintPayment2OtherMessage" class="valimes"/>
+									</span>
+								</td>
+								<td style="white-space:nowrap;">
+									<span id="payment2Date1Span">
+										お支払時期
+										<input type="text" id="ciPrintPayment2Date" title="お支払時期" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+										<span id="ciPrintPayment2DateMessage" class="valimes"/>
+									</span>
+									<span id="payment2Date2Span">
+										お支払時期&nbsp;各カード会社の規定による
+									</span>
+								</td>
+								<td style="white-space:nowrap;">
+									<span id="payment2Amount1Span">
+										金額（分割手数料含む）
+										<input type="text" class="T_currency inputText mr2" id="ciPrintPayment2Amount" title="金額" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円
+										<span id="ciPrintPayment2AmountMessage" class="valimes"/>
+									</span>
+									<span id="payment2Amount2Span">
+										金額（分割手数料含む）&nbsp;各カード会社の規定による
+									</span>
+								</td>
+								<td id="payment2CountTd" style="white-space:nowrap;">
+									<span id="payment2CountSpan">
+										お支払回数
+										<select id="ciPrintPayment2Count"/>
+									</span>
+								</td>
+							</tr>
+							<tr id="payment3Tr">
+								<th style="width:120px;white-space:nowrap;">
+									<a id="paymentRemoveBtn3" class="btn_3c_s bold btn_s" style="display:inline-block;float:right;" shape="rect" onclick="paymentRemove();"><img src="../../../img/hmma/icon/delete.png" />取消</a>
+									<input type="hidden" id="ciPrintPayment3Enable" />
+								</th>
+								<td style="white-space:nowrap;">
+									<select id="ciPrintPayment3Kbn" style="width:200px;"/>
+									<span id="payment3OtherSpan">
+										<input type="text" class="inputText" id="ciPrintPayment3Other" title="その他" style="ime-mode: active; width:140px;" onkeypress="enterCancel(event||window.event);" />
+										<span id="ciPrintPayment3OtherMessage" class="valimes"/>
+									</span>
+								</td>
+								<td style="white-space:nowrap;">
+									<span id="payment3Date1Span">
+										お支払時期
+										<input type="text" id="ciPrintPayment3Date" title="お支払時期" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+										<span id="ciPrintPayment3DateMessage" class="valimes"/>
+									</span>
+									<span id="payment3Date2Span">
+										お支払時期&nbsp;各カード会社の規定による
+									</span>
+								</td>
+								<td style="white-space:nowrap;">
+									<span id="payment3Amount1Span">
+										金額（分割手数料含む）
+										<input type="text" class="T_currency inputText mr2" id="ciPrintPayment3Amount" title="金額" style="width:100px;" onkeypress="enterCancel(event||window.event);"/>円
+										<span id="ciPrintPayment3AmountMessage" class="valimes"/>
+									</span>
+									<span id="payment3Amount2Span">
+										金額（分割手数料含む）&nbsp;各カード会社の規定による
+									</span>
+								</td>
+								<td id="payment3CountTd" style="white-space:nowrap;">
+									<span id="payment3CountSpan">
+										お支払回数
+										<select id="ciPrintPayment3Count"/>
+									</span>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBackBottom">
+					<div class="pl15 pr15 pt15">
+						<h4>会社情報</h4>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									会社名
+								</th>
+								<td colspan="3" style="width:auto;">
+									<input type="text" class="inputText" id="ciPrintCorporateName" title="会社名" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateNameMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									代表者
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintCorporateRepresentativeName" title="代表者" style="ime-mode: active; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateRepresentativeNameMessage" class="valimes"/>
+								</td>
+								<th style="width:120px;">
+									電話番号
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintCorporateTel" title="電話番号" style="ime-mode: inactive; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateTelMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									所在地
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p class="f10">郵便番号：</p><input type="text" class="inputText" id="ciPrintCorporatePostNo" title="郵便番号" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+									<a class="btn_6c_s bold btn_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doSetCorporateAddressByZipCode');">住所に変換</a><br/>
+									<input type="submit" id="doSetCorporateAddressByZipCode" style="display:none;"/>
+									<span id="ciPrintCorporatePostNoMessage" class="valimes"/>
+									<p class="f10">住所：</p>
+									<input type="text" class="inputText" id="ciPrintCorporateAddress" title="住所" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateAddressMessage" class="valimes"/>
+								</td>
+							</tr>
+						</table>
+						<input type="checkbox" id="ciPrintCorporateSellerFlag"/><label for="ciPrintCorporateSellerFlag">関連商品の販売者が上記と異なる場合</label>
+						<table width="100%" class="normalTable mb10">
+							<tr>
+								<th style="width:120px;">
+									会社名
+								</th>
+								<td colspan="3" style="width:auto;">
+									<input type="text" class="inputText" id="ciPrintCorporateSellerName" title="会社名" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateSellerNameMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									代表者
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintCorporateSellerRepresentativeName" title="代表者" style="ime-mode: active; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateSellerRepresentativeNameMessage" class="valimes"/>
+								</td>
+								<th style="width:120px;">
+									電話番号
+								</th>
+								<td style="width:400px;">
+									<input type="text" class="inputText" id="ciPrintCorporateSellerTel" title="電話番号" style="ime-mode: inactive; width:96%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateSellerTelMessage" class="valimes"/>
+								</td>
+							</tr>
+							<tr>
+								<th style="width:120px;">
+									所在地
+								</th>
+								<td colspan="3" style="width:auto;">
+									<p class="f10">郵便番号：</p><input type="text" class="inputText" id="ciPrintCorporateSellerPostNo" title="郵便番号" size="10" style="ime-mode: disabled; width:120px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+									<a id="corporateSellerAddressByZipCodeBtn" class="btn_6c_s bold btn_s" shape="rect" onclick="linkSubmit('doSetCorporateSellerAddressByZipCode');">住所に変換</a><a id="corporateSellerAddressByZipCodeBtnDisabled" class="btn_6c_s_disabled bold btn_s" shape="rect">住所に変換</a><br/>
+									<input type="submit" id="doSetCorporateSellerAddressByZipCode" style="display:none;"/>
+									<span id="ciPrintCorporateSellerPostNoMessage" class="valimes"/>
+									<p class="f10">住所：</p>
+									<input type="text" class="inputText" id="ciPrintCorporateSellerAddress" title="住所" style="ime-mode: active; width:98%;" onkeypress="enterCancel(event||window.event);" /><br/>
+									<span id="ciPrintCorporateSellerAddressMessage" class="valimes"/>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBackBottom centerAlign pb10">
+					<div style="width:390px; margin:0 auto;">
+						<a onclick="linkSubmit('doUpdateAndPdfOutline');" class="btn btn_12c centerAuto mt10 mr5 fleft"><img src="../../../img/hmma/icon/pdf.gif" alt="概要書面" class="mr5" />概要書面を確認する</a>
+						<input type="submit" id="doUpdateAndPdfOutline" style="display:none;" onclick="return updateConfirmPdfOutline();"/>
+						<a onclick="linkSubmit('doUpdateAndPdfClause');" class="btn btn_12c centerAuto mt10 fleft"><img src="../../../img/hmma/icon/pdf.gif" alt="契約書" class="mr5"  />契約書を確認する</a>
+						<input type="submit" id="doUpdateAndPdfClause" style="display:none;" onclick="return updateConfirmPdfClause();"/>
+						<div class="clear"></div>
+					</div>
+
+					<a onclick="linkSubmit('doUpdateAndBack');" class="btn btn_15c centerAuto mt10">保存して戻る</a>
+					<input type="submit" id="doUpdateAndBack" style="display:none;" onclick="return updateConfirm();"/>
+				</td>
+			</tr>
+		</table>
+
+	</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doBack')" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" style="display:none;"/>
+	</div>
+
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="termId"/>
+<input type="hidden" id="reservationCd"/>
+
+<input type="hidden" id="pdfUrl"/>
+
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="selectTenpoGroupName" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<input type="hidden" id="contractIssueDtoSave"/>
+<input type="hidden" id="contractIssueCourseTicketsItemsSave"/>
+<input type="hidden" id="contractIssueGoodsSellItemsSave"/>
+
+<input type="hidden" id="ciPrintKyaBirthdayYearItemsSave"/>
+<input type="hidden" id="ciPrintKyaBirthdayMonthItemsSave"/>
+<input type="hidden" id="ciPrintKyaBirthdayDayItemsSave"/>
+<input type="hidden" id="ciPrintKyaSyokugyoCdItemsSave"/>
+<input type="hidden" id="ciPrintPaymentKbnItemsSave"/>
+<input type="hidden" id="ciPrintPaymentCountItemsSave"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+</form>
+
+</body></html>

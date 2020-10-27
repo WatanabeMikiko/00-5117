@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－商品金額詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body id="blankWindow">
+<form id="hmma02410Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="blankWindowSubTitle">
+		金額詳細
+	</div>
+
+<!--<font size="+1"><b>商品名：<span id="goodsName" te:omittag="true"/></b></font>-->
+<h6 style="margin-bottom:0;">商品名：<span id="goodsName" te:omittag="true"/></h6>
+
+<!-- メールリスト -->
+<div class="tableBackBottom">
+
+	<table id="goodsTbl" width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td width="120">
+				<p>店舗名</p>
+			</td>
+			<td class="end">
+				<span id="isNotDispGdsCostOnly"><p>金額</p></span>
+				<span id="isDispGdsCostOnly"><p>原価</p></span>
+
+			</td>
+		</tr>
+		<tbody id="goodsDetailsItems">
+		<tr id="goodsDetailsrow" class="dummy">
+			<td>
+				<span id="ofNameDisp"/>
+			</td>
+			<td>
+				<span id="isNotDispGdsCostOnly">
+					<span id="isNotGddPriceInputFlg" ><p><span id="gddGoodsPrice" te:omittag="true"/>円</p></span>
+					<span id="isGddPriceInputFlg" ><p>会計時に入力</p></span>
+				</span>
+				<span id="isDispGdsCostOnly">
+					<p><span id="gddGoodsCost" te:omittag="true"/>円</p>
+				</span>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+
+</div>
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+		<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+	</div>
+
+
+
+</form>
+</body></html>

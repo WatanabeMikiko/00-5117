@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 売上集計バッチ -->
+	<component name="hmma02102" class="jp.co.groony.hm.batch.statical.hmma.hmma021.Hmma02102STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="createSalesDailySummary">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 店舗TBL DAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上集計(パーティショニング)作成ロジック -->
+	<component name="SalesDailySummaryLogic" class="jp.co.groony.hm.logic.SalesDailySummaryLogic"/>
+
+	<!-- 以下、売上集計(パーティショニング)作成ロジックで使用する部分 -->
+
+	<!-- 売上集計バッチ制御DAO -->
+	<component name="SalesDailySummaryTaskDao" class="jp.co.groony.hm.dao.SalesDailySummaryTaskDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別売上集計DAO -->
+	<component name="SalesDailySummaryDao" class="jp.co.groony.hm.dao.SalesDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別商品グループ売上集計DAO -->
+	<component name="SalesGroupDailySummaryDao" class="jp.co.groony.hm.dao.SalesGroupDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別販売チケット集計DAO -->
+	<component name="SalesTicketDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別消化チケット集計DAO -->
+	<component name="SalesTicketUsedDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketUsedDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別商品グループ社販売上集計DAO -->
+	<component name="SalesCompanyGroupDailySummaryDao" class="jp.co.groony.hm.dao.SalesCompanyGroupDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別クレジット・電子マネー売上集計DAO -->
+	<component name="SalesCardTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesCardTypeDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 預り商品券集計DAO -->
+	<component name="SalesTicketTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketTypeDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別アプローチ集計DAO -->
+	<component name="SalesApproachTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesApproachTypeDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別チケット期限切れ集計DAO -->
+	<component name="SalesTicketExpirationDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketExpirationDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別特別割引集計DAO -->
+	<component name="SalesSpecialDiscountDailySummaryDao" class="jp.co.groony.hm.dao.SalesSpecialDiscountDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別割引券割引集計DAO -->
+	<component name="SalesDiscountTicketDailySummaryDao" class="jp.co.groony.hm.dao.SalesDiscountTicketDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別売上集計DAO -->
+	<component name="SalesStaffDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別商品グループ売上集計DAO -->
+	<component name="SalesStaffGroupDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffGroupDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別アプローチ集計DAO -->
+	<component name="SalesStaffApproachTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffApproachTypeDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別ヘルプ売上集計DAO -->
+	<component name="SalesStaffHelpDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffHelpDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別販売チケット集計DAO -->
+	<component name="SalesStaffTicketDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffTicketDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別消化チケット集計DAO -->
+	<component name="SalesStaffTicketUsedDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffTicketUsedDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗ごと帳票出力用Dao -->
+	<component name="SalesReportTenpoDao" class="jp.co.groony.hm.dao.SalesReportTenpoDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗、担当ごと金種別帳票 Dao -->
+	<component name="SalesReportMoneyTypesDao" class="jp.co.groony.hm.dao.SalesReportMoneyTypesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗、担当ごと割引帳票出力用 Dao -->
+	<component name="SalesReportDiscountDao" class="jp.co.groony.hm.dao.SalesReportDiscountDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 消費税率 -->
+	<component name="ConsumptionTaxRateDao" class="jp.co.groony.hm.dao.ConsumptionTaxRateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗、担当ごと利用チケット帳票 Dao -->
+	<component name="SalesReportUsedTicketDao" class="jp.co.groony.hm.dao.SalesReportUsedTicketDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販促ユーザーDAO -->
+	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 担当ごと帳票出力用Dao -->
+	<component name="SalesReportTantouDao" class="jp.co.groony.hm.dao.SalesReportTantouDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- スタッフ売上DAO -->
+	<component name="SalesStaffDao" class="jp.co.groony.hm.dao.SalesStaffDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 初回来店営業日DAO -->
+	<component name="FirstVisitOpenDateDao" class="jp.co.groony.hm.dao.FirstVisitOpenDateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- システム共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販促アプリの購入会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上テーブルDAO -->
+	<component name="SalesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上明細テーブルDAO -->
+	<component name="SalesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販売済コースチケット明細DAO -->
+	<component name="SalesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 月別 売上集計(パーティショニング)作成ロジック -->
+	<component name="SalesMonthlySummaryLogic" class="jp.co.groony.hm.logic.SalesMonthlySummaryLogic"/>
+
+	<!-- 日別売上集計2 DAO -->
+	<component name="SalesDailySummarySecondDao" class="jp.co.groony.hm.dao.SalesDailySummarySecondDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗来店動機DAO -->
+	<component name="OfficeRaitenDokiDao" class="jp.co.groony.hm.dao.OfficeRaitenDokiDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別売上集計バッチ制御DAO -->
+	<component name="SalesMonthlySummaryTaskDao" class="jp.co.groony.hm.dao.SalesMonthlySummaryTaskDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別初回来店動機集計DAO -->
+	<component name="RaitenDoukiMonthlySummaryDao" class="jp.co.groony.hm.dao.RaitenDoukiMonthlySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別売上集計DAO -->
+	<component name="SalesMonthlySummaryDao" class="jp.co.groony.hm.dao.SalesMonthlySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別売上集計2 DAO -->
+	<component name="SalesStaffDailySummarySecondDao" class="jp.co.groony.hm.dao.SalesStaffDailySummarySecondDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別初回来店動機集計DAO -->
+	<component name="RaitenDoukiDailySummaryDao" class="jp.co.groony.hm.dao.RaitenDoukiDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別実費・物販区分集計DAO -->
+	<component name="SalesCtualExpenseGoodsSaleKbnDailySummaryDao" class="jp.co.groony.hm.dao.SalesCtualExpenseGoodsSaleKbnDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別業務商品集計DAO -->
+	<component name="SalesGoodsWorkDailySummaryDao" class="jp.co.groony.hm.dao.SalesGoodsWorkDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 営業時間TBL DAO -->
+	<component name="ChangeDateTimeDao" class="jp.co.groony.hm.dao.ChangeDateTimeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 勤怠管理DAO -->
+	<component name="HaUserAttendanceDao" class="jp.co.groony.hm.dao.HaUserAttendanceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS管理DAO -->
+	<component name="PosSystemManageDao" class="jp.co.groony.hm.dao.PosSystemManageDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別税金グループ売上集計DAO -->
+	<component name="SalesTaxDailySummaryDao" class="jp.co.groony.hm.dao.SalesTaxDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

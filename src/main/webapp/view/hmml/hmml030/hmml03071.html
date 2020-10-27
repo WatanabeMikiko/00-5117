@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+<title>Live Members App</title>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css"/>
+
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+//戻るときに入力内容を比較し、差異があればウィンドウ表示。無ければ店舗TOPへ。
+function clickBackButton() {
+	var eFlg ="false";
+	var mFlg ="false";
+	if($("#enqFlg").prop('checked')){
+		 eFlg = "true";
+		}
+	if($("#mgFlg").prop('checked')){
+		 mFlg = "true";
+		}
+
+	if(
+ 		 ($("#kyaMailAddress").val()!== $("#hikakukyaMailAddress").val())||
+		 ($("#kyaPass").val()!== $("#hikakukyaPass").val())||
+		 ($("#kyaNameSei").val()!== $("#hikakukyaNameSei").val())||
+		 ($("#kyaNameMei").val()!== $("#hikakukyaNameMei").val())||
+		 ($("#kyaFurigana").val()!== $("#hikakukyaFurigana").val())||
+		 ($("#kyaSex").val()!== $("#hikakukyaSex").val())||
+		 ($("#kyaNendai").val()!== $("#hikakukyaNendai").val())||
+		 ($("#kyaBirthdayYear").val()!== $("#hikakukyaBirthdayYear").val())||
+		 ($("#kyaBirthdayMonth").val()!== $("#hikakukyaBirthdayMonth").val())||
+		 ($("#kyaBirthdayDay").val()!== $("#hikakukyaBirthdayDay").val())||
+		 ($("#kyaTel1").val()!== $("#hikakukyaTel1").val())||
+		 ($("#kyaMTel1").val()!== $("#hikakukyaMTel1").val())||
+		 ($("#kyaPostNo1").val()!== $("#hikakukyaPostNo1").val())||
+		 ($("#kyaAddCd").val()!== $("#hikakukyaAddCd").val())||
+		 ($("#kyaAddress1").val()!== $("#hikakukyaAddress1").val())||
+		 ($("#kyaAddress2").val()!== $("#hikakukyaAddress2").val())||
+		 ($("#kyaAddress3").val()!== $("#hikakukyaAddress3").val())||
+		 (eFlg != $("#hikakuenqFlg").val())||
+		 (mFlg != $("#hikakumgFlg").val())||
+		 ($("#kyaReservationMailDays").val()!== $("#hikakukyaReservationMailDays").val())
+		){
+		  showCancelDialog();
+	  }else{
+		  linkSubmit('doPrevious');
+	  }
+}
+
+var clickDialogLeftButton;
+var clickDialogRightButton;
+var noneFunction = function(){
+};
+var cancelFunction = function(){
+	linkSubmit('doPrevious');
+};
+function showCancelDialog(){
+	clickDialogLeftButton = noneFunction;
+	clickDialogRightButton = cancelFunction;
+	lmappShowDialog("キャンセル","内容を変更してます。変更内容をキャンセルして店舗トップへ戻ります。よろしいですか？","1","いいえ","1","店舗トップへ");
+}
+//-->
+</script>
+
+</head>
+<body>
+<form id="hmml03071Form" onSubmit="return doubleSubmitChk()">
+
+<span id="isNotLmappMultiLogin-1" te:omittag="true">
+<script type="text/javascript">
+<!--
+var logoutFunction = function(){
+	lmappLogout();
+};
+function showLogoutDialog(){
+	clickDialogLeftButton = noneFunction;
+	clickDialogRightButton = logoutFunction;
+	lmappShowDialog("ログアウト","ログアウトします。よろしいですか？","1","キャンセル","2","ログアウト");
+}
+function lmappDoneLogout(){
+	linkSubmit('doLogout');
+}
+//-->
+</script>
+</span>
+
+	<div class="header cancelver">
+		<div class="displaytable">
+			<div>
+<!-- 				<a href="" data-remodal-target="doPrevious"> -->
+				<a onclick="clickBackButton();">キャンセル</a>
+			</div>
+			<div>
+				<h2>MYプロフィール</h2>
+			</div>
+			<div>
+				<input type="submit" id="doUpdate" style="display:none;"/><a class="btnWSL btnEdited fleft BB1cl" onclick="linkSubmit('doUpdate');">完了</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="myprofile mgt45">
+
+	<span id="iscustomizeMemberRankFlg" te:omittag="true">
+	<span id="ismemberRankLimitNoticeFlg" te:omittag="true">
+		<div class="reservation_next">
+			<div class="reservation_box">
+				<p class="pd15 text14">
+				会員ランクの有効期間切れまであと<span class="text20b mgl2 mgr1 va-1"><span id="memberRankLimitDay" te:omittag="true"/></span>日です。
+				</p>
+			</div>
+		</div>
+	</span>
+	</span>
+
+<div id="allMessagesDisp" class="master_error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+
+		<p class="pd15">(※)は必須項目です。</p>
+
+		<div class="master_shoplogoname">
+			<div class="title_normal">
+				<p>店舗</p>
+			</div>
+		<div class="shop_name">
+			<span id="isAppCommonExistOfficeLogoImage" te:omittag="true"><img id="appCommonOfficeLogoImageImg" src="dummy" /></span>
+
+			<p class="shopname_kana"><span id="appCommonOfKname" te:omittag="true"/></p>
+			<p class="shopname"><span id="appCommonOfName" te:omittag="true"/></p>
+		</div>
+			<hr />
+			<div class="pd15 F1bg">
+
+				<span id="isNotLmappMultiLogin-2" te:omittag="true">
+					<span id="isExist_liveMembersId">
+						<p>Live Members ID<span class="colon">:</span><span id="liveMembersId" te:omittag="true"/></p>
+					</span>
+				</span>
+				<span id="isLmappMultiLogin-3" te:omittag="true">
+					<span id="isExist_tenpoId">
+						<p>店舗ID<span class="colon">:</span><span id="tenpoId" te:omittag="true"/></p>
+					</span>
+				</span>
+
+				<p>会員番号<span class="colon">:</span><span id="kyaPublicKaiinNo"  te:omittag="true"/></p>
+
+				<span id="iscustomizeMemberRankFlg-1" te:omittag="true">
+					<p>
+						会員ランク<span class="colon">:</span>
+						<span id="isNotNullMemberRankName" te:omittag="true">
+							<span id="memberRankName-1" te:omittag="true"/>
+						</span>
+
+						<!-- 有効期間 -->
+						<span id="ismemberRankLimitFlg" te:omittag="true">
+							<span id="isNotNullRankLimitEndDate" te:omittag="true">
+								&nbsp;[有効期間：<span id="rankLimitStartDate" te:omittag="true"/>&nbsp;～&nbsp;<span id="rankLimitEndDate" te:omittag="true"/>]
+							</span>
+						</span>
+
+					</p>
+				</span>
+
+				<span id="isPointActiveFlg-1" te:omittag="true">
+					<p>所持ポイント<span class="colon">:</span><span id="appCommonKyaPoint"  te:omittag="true"/></p>
+				</span>
+			</div>
+		</div>
+
+		<div class="profilecontainer">
+			<div class="title_normal">
+				<p>プロフィール編集</p>
+			</div>
+			<ul>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">(※)メールアドレス</p>
+								</div>
+								<div>
+									<input id="kyaMailAddress" type="text" title="メールアドレス" placeholder="入力してください" />
+									<div id="kyaMailAddressError" class="errorS" style="dummy"><span id="kyaMailAddressMessage"/></div>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="mgl0 pdl15">
+							<div class="displaytable">
+								<div>
+									<p class="th">(※)パスワード</p>
+								</div>
+								<div>
+									<input id="kyaPass" type="text" title="パスワード" placeholder="入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">※名前(姓)</p>
+								</div>
+								<div>
+									<input id="kyaNameSei" type="text" title="名前(姓)" placeholder="入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">※名前(名)</p>
+								</div>
+								<div>
+									<input id="kyaNameMei" type="text" title="名前(名)" placeholder="入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">※名前(フリガナ)</p>
+								</div>
+								<div>
+									<input id="kyaFurigana" type="text" title="名前(フリガナ)" placeholder="全角カタカナ" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">※性別</p>
+								</div>
+								<div>
+									<select id="kyaSex"  name="" dir="rtl">
+										<option value="">男</option>
+										<option value="">女</option>
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">年代</p>
+								</div>
+								<div>
+									<select id="kyaNendai" name="" dir="rtl">
+										<option value="">選択してください</option>
+										<option value="">14歳以下</option>
+										<option value="">15歳～19歳</option>
+										<option value="">20歳～29歳</option>
+										<option value="">30歳～39歳</option>
+										<option value="">40歳～49歳</option>
+										<option value="">50歳～59歳</option>
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">生年月日(年)</p>
+								</div>
+								<div>
+									<select id="kyaBirthdayYear" name="" dir="rtl">
+										<option value="">選択してください</option>
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">生年月日(月)</p>
+								</div>
+								<div>
+									<select id="kyaBirthdayMonth" name="" dir="rtl">
+										<option value="">選択してください</option>
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">生年月日(日)</p>
+								</div>
+								<div>
+									<select id="kyaBirthdayDay" name="" dir="rtl">
+										<option value="">選択してください</option>
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">※電話番号</p>
+								</div>
+								<div>
+									<input id="kyaTel1" type="text" title="電話番号"  placeholder="番号どちらか入力してください"/>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">※携帯番号</p>
+								</div>
+								<div>
+									<input id="kyaMTel1" type="text" title="携帯番号" placeholder="番号どちらか入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div class="postalcode">
+						<div class="displaytable">
+							<div>
+								<label>
+									<div class="displaytable">
+										<div>
+											<p class="th">※郵便番号</p>
+										</div>
+										<div class="pdr10">
+											<input id="kyaPostNo1" type="text" title="郵便番号" placeholder="入力してください" />
+<!-- 										<div class="button"><a onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a></div> -->
+										</div>
+										<div>
+											<div class="postalbtn">
+												<a onclick="linkSubmit('doSetAddressByZipCode');">住所に変換</a>
+											</div>
+										</div>
+									</div>
+								</label>
+							</div>
+						</div>
+						<hr />
+					</div>
+				</li>
+				<li>
+					<div>
+						<label class="pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">都道府県</p>
+								</div>
+								<div>
+									<select id="kyaAddCd" name="" dir="rtl">
+										<option value="">選択してください</option>
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">市町村区</p>
+								</div>
+								<div>
+									<input id="kyaAddress1" type="text" placeholder="入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">番地</p>
+								</div>
+								<div>
+									<input id="kyaAddress2" type="text" placeholder="入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">マンション・ビル名</p>
+								</div>
+								<div>
+									<input id="kyaAddress3" type="text" placeholder="入力してください" />
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">メルマガ受信</p>
+								</div>
+								<div class="w18">
+									<input type="checkbox" id="mgFlg" name="" value="" />
+									<span class="lmcheck"></span>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">アンケート受信</p>
+								</div>
+								<div class="w18">
+									<input type="checkbox" id="enqFlg"/>
+									<span class="lmcheck"></span>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+<!-- 				<li>
+					<div>
+						<label>
+							<div class="displaytable">
+								<div>
+									<p class="th">店舗からお知らせ通知</p>
+								</div>
+								<div class="w18">
+									<input type="checkbox" id="" name="" value="" />
+									<span class="lmcheck"></span>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li> -->
+				<li>
+					<div>
+						<label class="mgl0 pdl15 pdr0">
+							<div class="displaytable">
+								<div>
+									<p class="th">予約日前のお知らせ通知</p>
+								</div>
+								<div>
+									<select id="kyaReservationMailDays" name="" dir="rtl">
+									</select>
+								</div>
+							</div>
+						</label>
+					</div>
+				</li>
+			</ul>
+		</div>
+
+
+		<span id="isNotLmappMultiLogin-4" te:omittag="true">
+			<div class="buttonbox">
+				<div>
+					<button type="button" class="button h44 out lesp1" onclick="showLogoutDialog();">ログアウト</button>
+					<input type="submit" id="doLogout" style="display:none;"/>
+				</div>
+			</div>
+		</span>
+
+
+	</div>
+
+		<input type="button" id="doPrevious" style="display:none;"/>
+		<input type="submit" id="doSetAddressByZipCode" style="display:none;"/>
+
+		<input type="hidden" id="hikakukyaMailAddress"/>
+		<input type="hidden" id="hikakukyaPass"/>
+		<input type="hidden" id="hikakukyaNameSei"/>
+		<input type="hidden" id="hikakukyaNameMei"/>
+		<input type="hidden" id="hikakukyaFurigana"/>
+		<input type="hidden" id="hikakukyaSex"/>
+		<input type="hidden" id="hikakukyaNendai"/>
+		<input type="hidden" id="hikakukyaBirthdayYear"/>
+		<input type="hidden" id="hikakukyaBirthdayMonth"/>
+		<input type="hidden" id="hikakukyaBirthdayDay"/>
+		<input type="hidden" id="hikakukyaTel1"/>
+		<input type="hidden" id="hikakukyaMTel1"/>
+		<input type="hidden" id="hikakukyaPostNo1"/>
+		<input type="hidden" id="hikakukyaAddCd"/>
+		<input type="hidden" id="hikakukyaAddress1"/>
+		<input type="hidden" id="hikakukyaAddress2"/>
+		<input type="hidden" id="hikakukyaAddress3"/>
+		<input type="hidden" id="hikakuenqFlg"/>
+		<input type="hidden" id="hikakumgFlg"/>
+		<input type="hidden" id="hikakukyaReservationMailDays"/>
+		<input type="hidden" id="passChangeFlg"/>
+
+		<input type="hidden" id="sCopmpanyCd"/>
+		<input type="hidden" id="sOfficeCd"/>
+		<input type="hidden" id="sKokyakuCd"/>
+
+		<input type="hidden" id="customizeMemberRankFlg"/>
+		<input type="hidden" id="memberRankLimitNoticeFlg"/>
+		<input type="hidden" id="memberRankName-30"/>
+		<input type="hidden" id="memberRankLimitDay-30"/>
+		<input type="hidden" id="rankLimitEndDate-30"/>
+		<input type="hidden" id="memberRankLimitFlg"/>
+
+		<input type="hidden" id="outsideRezeptLinkFlg" />
+
+</form>
+</body>
+</html>

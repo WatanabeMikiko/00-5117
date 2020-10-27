@@ -1,0 +1,46 @@
+/*奇数行の色*/
+.even {
+	background-color: #D5F5FF;
+}
+/*偶数行の色*/
+.odd {
+	background-color: #EAFAFF;
+}
+/*白*/
+.white {
+	background-color: #FFFFFF;
+}
+/*一覧の中で選択された行の色*/
+.select {
+	background-color: #FFEBCD;
+}
+/*一覧の中で編集済みの行の色*/
+.edited {
+	background-color: #FFF8DC;
+}
+/*処理実行中の色*/
+.boot {
+	background-color: #C6E2FF;
+}
+/*処理エラーの色*/
+.error {
+	background-color: #FF0000;
+}
+/*テーブルヘッダのスタイル*/
+.theader {
+	background-color: #001B6A;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+/*セルのスタイル*/
+.tsel {
+	background-color: #EAFAFF;
+}
+/*バリデーションエラーメッセージ*/
+.valimes {
+	color: red;
+}
+/*標準メッセージ*/
+.stames {
+	color: blue;
+}

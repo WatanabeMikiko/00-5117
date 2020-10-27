@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>業種一覧</title>
+</head>
+<body>
+<form id="hmmn00400Form">
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+  
+<!-- 一覧表示 -->
+<table width="100%">
+<tr>
+<td>
+		<input type="submit" class="btn" id="doAdd" value="業種追加" />
+		<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmmn00400Form','gyousyuItems')"/><label for="allchk">すべてチェック</label>&nbsp;
+		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();"/>
+		<input type="submit" class="btn" id="doUpdate" value="updbtnLabel" onclick="return updateConfirm();"/>
+</td>
+</tr>
+</table>
+
+<input type="hidden" id="gyousyuItemsSave" /><!-- 削除フラグ取得用 -->
+<table>
+	<thead class="theader">
+		<th>削除</th>
+		<th>業種</th>
+		<th>表示順</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="gyousyuItems">
+	<tr id="gyousyurow" class="dummy">
+		<td width="10%">
+			<input type="checkbox" id="delflg"/>
+		</td>
+		<td>
+			<input type="text" class="ipt" size="60" id="itemName" title="業種" style="ime-mode: active;" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="itemNameMessage">dummy</span>
+		</td>
+  	<td>
+			<input type="text" class="ipt" size="5" id="dspOrder" title="表示順" style="ime-mode: disabled;" maxlength="9" onkeypress="enterCancel(event||window.event);"/><br/>
+			<span id="dspOrderMessage">dummy</span>
+  	</td>
+	</tr>
+	</tbody>
+</table>
+</form>
+</body></html>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>営業分析－曜日別一時間あたりの必要人数の算出</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma022/hmma022.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/datepicker.js"></script>
+
+</head>
+<body>
+<form id="hmma02224Form" onSubmit="return doubleSubmitChk()">
+
+<input type="hidden" id="wtItemsSave"/>
+<input type="hidden" id="windowRetPageSave"/>
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+
+<!-- グラフパラメータ-->
+<input type="hidden" id="analyzeStaPara" />
+<input type="hidden" id="analyzeEndPara" />
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a id="doHmma02202Link" onclick="linkSubmit('doHmma02202');">スタッフ必要人数の算出</a>
+						<input type="submit" id="doHmma02202" style="display:none;" />
+					</td>
+<!-- 売上高別高低比較、売上高別高低比較2 削除 2012/09/13
+					<td class="off">
+						<a id="doHmma02300Link" onclick="linkSubmit('doHmma02300');">売上高別高低比較</a>
+						<input type="submit" id="doHmma02300" style="display:none;" />
+					</td>
+					<td class="off">
+						<a id="doHmma02310Link" onclick="linkSubmit('doHmma02310');">売上高別高低比較2</a>
+						<input type="submit" id="doHmma02310" style="display:none;" />
+					</td>
+-->
+					<td class="off">
+						<a id="doHmma02204Link" onclick="linkSubmit('doHmma02204');">天候別販売分析</a>
+						<input type="submit" id="doHmma02204" style="display:none;" />
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<div class="tableBackBottom pt5 pl15 pr15">
+	<table width="100%">
+		<tr>
+			<span id="istenpoGroup" te:omittag="true">
+				<td width="126" class="pb5">
+					<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+					<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+				</td>
+			</span>
+			<td class="pr15">
+				<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+			</td>
+			<td class="tright">
+				<table align="right">
+					<tr>
+						<th>
+							<p><img src="../../../img/hmma/icon/clock.png" />分析期間</p>
+						</th>
+						<td>
+							<input type="text" class="inputText inputTextTime" id="analyzeSta" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+							～
+							<input type="text" class="inputText inputTextTime" id="analyzeEnd" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event);"/>
+							<p><span id="analyzeStaMessage" class="valimes"/></p>
+							<p><span id="analyzeEndMessage" class="valimes"/></p>
+						</td>
+						<td>
+							<a onclick="linkSubmit('doCreate');"><img src="../../../img/hmma/buttons/btn_bunseki.png" class="ml5" alt="分析する"/></a>
+							<input type="submit" id="doCreate" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<!-- バリデーションエラーメッセージ-->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack">
+		<p><span id="messages"></span></p>
+	</div>
+</div>
+<!--
+<div class="tableBack pb10 pl15 pr15 pt5">
+	<a class="btn btn_11c" onclick="linkSubmit('doHmma02225')"><img src="../../../img/hmma/icon/plus2.gif" />職種を追加・変更する</a>
+	<input type="submit" id="doHmma02225" style="display:none"/>
+</div>
+ -->
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">
+			<span class="h3TextRightBorder"><span id="weekText" te:omittag="true"/>曜日の分析結果</span>
+			<span id="analyzeStaPara-1" te:omittag="true"/>～<span id="analyzeEndPara-1" te:omittag="true"/>
+		</div>
+
+		<div class="fright f12 light mr10">
+			<span class="mr2">表示曜日:</span><select id="week" onchange="linkSubmit('doCreate');"><option value="0"/></select>曜日
+		</div>
+	</h3>
+
+	<div class="tableBackBottom">
+	<!-- メールリスト -->
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap" width="10">
+			</td>
+			<div id="timeItems">
+				<td class="nowrap"><span id="time"/>:00</td>
+			</div>
+		</tr>
+		<!-- 繰り返し-->
+		<tbody id="wtItems">
+			<tr id="wtrow" class="dummy">
+			  <input type="hidden" id="wtIndex-x"/>
+				<th>
+					<span id="wtTitle" te:omittag="true"/>
+				</th>
+				<div id="wtDataItems">
+					<td align="right"><span id="wtData" te:omittag="true" te:escape="false"/></td>
+				</div>
+			</tr>
+		</tbody>
+		</table>
+	</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doHmma02202Link" onclick="linkSubmit('doHmma02202');" class="backSamePage">営業設定に戻る</a>
+	<input type="submit" id="doHmma02202" value="戻る" class="btn" style="display:none;" />
+</div>
+<br/>
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+
+</html>

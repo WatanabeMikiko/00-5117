@@ -1,0 +1,27 @@
+/*アプリ一覧のボタン*/
+.termAnalyzebtn{
+	color:#4876FF;
+	background:#f1f1f1 url(../../img/common/termAnalyzebtn.gif) repeat-x;
+	border:1px solid #BAC3C9;
+	width:15em;
+	line-height:1.2em;
+}
+
+.analyzebtn{
+	color:#2E8B57;
+	background:#f1f1f1 url(../../img/common/analyzebtn.gif) repeat-x;
+	border:1px solid #BAC3C9;
+	width:18em;
+	line-height:2em;
+}
+/*休業日文字*/
+.holiday {
+	background-color: #c0c0c0;
+	/*background-color: #C0C0C0;*/
+}
+
+.graphCommentBox
+{
+	margin:10px;
+	padding:10px;
+}

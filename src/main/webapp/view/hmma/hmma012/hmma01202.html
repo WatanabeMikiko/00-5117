@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>業者一覧</title>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma012/hmma012.js"></script>
+</head>
+
+<body>
+<form id="hmma01202Form">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+         	<span id="isgoHmma00800999AuthFlg-1">
+    					<td class="off">
+    					<a id="doHmma00800-999" href="../hmma008/hmma00800.html">宛名面印刷</a>
+    					</td>
+    			</span>
+					<!-- 差出人面印刷権限有り -->
+         	<span id="isgoHmma00803999AuthFlg-1">
+    					<td class="off">
+    					<a id="doHmma00803-999" href="../hmma008/hmma00803.html">差出人面印刷</a>
+    					</td>
+    			</span>
+					<!-- 差出人登録権限有り -->
+         	<span id="isgoHmma00900999AuthFlg-1">
+    					<td class="off">
+    					<a id="doHmma00900-999" href="../hmma009/hmma00900.html">差出人の登録</a>
+    					</td>
+    			</span>
+					<td class="stay">
+					<a id="doHmma01202-999" href="../hmma012/hmma01202.html">業者検索</a>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>	
+	
+	
+	<table width="100%">
+		<tr>
+			<td class="tableBackTop">
+				<h3>業者検索</h3>
+				<div class="pl15 pr15 mb5">
+					<table width="100%">
+					<tr>
+						<th style="width:auto;">
+							<div class="inlineBox">業者名 <input type="text" id="gySyaMeiCond" title="業者名" class="inputText" style="width:234px;"  onkeypress="enterCancel(event||window.event);" />
+							</div>
+						</th>
+					</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doSerchByGySyaMeiLink" class="btn btn_5c centerAuto" onClick="linkSubmit('doSerchByGySyaMei');"><img src="../../../img/hmma/icon/search.png" alt="" />検索する</a>
+				<input type="submit" id="doSerchByGySyaMei" value="serchbtnLabel" class="btn" style="display:none;" />
+			</td>
+		</tr>
+		<!-- =======================５重オン======================= -->
+		<tr>
+			<td class="tableBackBottom pb10">
+				<h3>五十音順検索</h3>
+				<div class="pl15 pr15">
+					<a id="doSerchByKashiraMojiALink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiA');">あ</a>
+					<a id="doSerchByKashiraMojiKaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiKa');">か</a>
+					<a id="doSerchByKashiraMojiSaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiSa');">さ</a>
+					<a id="doSerchByKashiraMojiTaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiTa');">た</a>
+					<a id="doSerchByKashiraMojiNaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiNa');">な</a>
+					<a id="doSerchByKashiraMojiHaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiHa');">は</a>
+					<a id="doSerchByKashiraMojiMaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiMa');">ま</a>
+					<a id="doSerchByKashiraMojiYaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiYa');">や</a>
+					<a id="doSerchByKashiraMojiRaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiRa');">ら</a>
+					<a id="doSerchByKashiraMojiWaLink" class="btn btn_1c fleft mr2" onClick="linkSubmit('doSerchByKashiraMojiWa');">わ</a>
+					
+					<input type="submit" value="あ" class="btn" id="doSerchByKashiraMojiA" style="display:none;"/>
+					<input type="submit" value="か" class="btn" id="doSerchByKashiraMojiKa" style="display:none;"/>
+					<input type="submit" value="さ" class="btn" id="doSerchByKashiraMojiSa" style="display:none;"/>
+					<input type="submit" value="た" class="btn" id="doSerchByKashiraMojiTa" style="display:none;"/>
+					<input type="submit" value="な" class="btn" id="doSerchByKashiraMojiNa" style="display:none;"/>
+					<input type="submit" value="は" class="btn" id="doSerchByKashiraMojiHa" style="display:none;"/>
+					<input type="submit" value="ま" class="btn" id="doSerchByKashiraMojiMa" style="display:none;"/>
+					<input type="submit" value="や" class="btn" id="doSerchByKashiraMojiYa" style="display:none;"/>
+					<input type="submit" value="ら" class="btn" id="doSerchByKashiraMojiRa" style="display:none;"/>
+					<input type="submit" value="わ" class="btn" id="doSerchByKashiraMojiWa" style="display:none;"/>
+				</div>
+			</td>
+		</tr>	
+		<!-- =======================５重オン======================= -->
+		<tr>
+			<td>
+				<h3>全件絞込検索</h3>
+				<div class="pl15 pr15 mb5">
+					<table width="100%">
+						<tr>
+							<th style="width:auto;">
+								<div class="inlineBox">
+								業種： 
+									<select id="gyGyousyuCdCond">
+										<option value="0"></option>
+									</select>&nbsp;
+								</div>
+								
+								<div class="inlineBox">
+								住所： 
+									<select id="gyAddCdCond">
+										<option value="0"></option>
+									</select>&nbsp;
+									<input type="text" class="inputText" id="gyAddressCond" title="住所" size="50" />
+								</div>
+							</th>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doSerchByMultipleLink" class="btn btn_5c centerAuto" onClick="linkSubmit('doSerchByMultiple');"><img src="../../../img/hmma/icon/search.png" alt="" />絞込</a>
+				<input type="submit" id="doSerchByMultiple" value="絞込" class="btn" style="display:none;"/>
+			</td>
+		</tr>
+		
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>業者一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb10 pr15">
+				<table width="100%">
+					<tr>
+						<td width="102">
+						</td>
+						<td class="hackDelete" width="100">
+						</td>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="goHmma01202-13" class="ml30"
+                    	   href="javascript:void(0);"
+				            	   onclick="movePage012('01202','doMoveSelfPage',0,true,false,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前</a></span><span id="isdspNextFlg-11">&nbsp;|
+                    	<a id="goHmma01202-15" 
+                    	   href="javascript:void(0);"
+				            	   onclick="movePage012('01202','doMoveSelfPage',0,false,true,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright">
+								<span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span>
+							</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<div class="tableBackBottom">			
+		<input type="hidden" id="delflgItemsSave" /><!-- 削除フラグ取得用 -->
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td id="doGySyaMeiSortLink" onclick="linkSubmit('doGySyaMeiSort');" style="cursor:pointer;" title="業者名で並べ替え" class="sort">
+						<div class="maillist_title_cell">
+							<a>業者名</a>
+							<input type="submit" id="doGySyaMeiSort" style="display:none;"/>
+							<div id="doGySyaMeiSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="doGySyaMeiSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td id="doGyAddressSortLink" onclick="linkSubmit('doGyAddressSort');" style="cursor:pointer;" title="住所で並べ替え" class="sort">
+						<div  class="maillist_title_cell">
+							<a>住所</a>
+							<input type="submit" id="doGyAddressSort" style="display:none;"/>
+							<div id="doGyAddressSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+							<div id="doGyAddressSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td style="width:20%;">
+						<p>電話番号</p>
+					</td>
+					<td style="width:20%;">
+						<p>メールアドレス</p>
+					</td>
+				</tr>
+			<!-- 繰り返し-->
+			<tbody id="gyousyaItems">
+				<tr id="gyousyarow" class="dummy">
+					<td style="width:25%;">
+						<a id="gohmma01203" href="hmma01203.html?gyousyaCd=dummy"><span id="gySyaMei" te:omittag="true"></span></a>					
+					</td>
+					<td style="width:30%;">
+						<p><span id="gyAddress" te:omittag="true"/></p>
+					</td>
+					<td style="width:20%;">
+						<p><span id="gyTel" te:omittag="true"/></p>
+					</td>
+					<td style="width:20%;" class="mailAddress">
+						<p><span id="gyMailAddress" te:omittag="true"/></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>	
+	</div>
+		
+		
+	<div class="tableBack pt10 pb10">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;</td>
+				<td class="pagerBottom" align="center">
+					<span id="isdspPrevFlg-21" class="prev">
+		            	<a id="goHmma01202-23" 
+		            	   href="javascript:void(0);"
+		            	   onclick="movePage012('01202','doMoveSelfPage',0,true,false,false,0);return false;" 
+		            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+		            	<span id="isNotnowPageFlg">
+		            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		            			<span id="page" te:omittag="true"/>
+		            		</a>
+		            	</span>
+		            	<span id="isnowPageFlg" class="stay">
+		            		<span id="page" te:omittag="true"/>
+		            	</span>
+		            </span>
+					<span id="isdspNextFlg-21" class="next">
+	            	<a id="goHmma01202-25" 
+	            	   href="javascript:void(0);"
+	            	   onclick="movePage012('01202','doMoveSelfPage',0,false,true,false,0);return false;" 
+	            	   style="cursor:pointer;text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+	            	</a>&nbsp;
+					</span>
+					&nbsp;
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:<div id="pageLimit01202Items"><input type="hidden" id="pageLimit01202Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+		
+<input type="submit" id="doMoveSelfPage" style="display:none;" />
+
+<input type="hidden" id="pageNum01202"/>
+<input type="hidden" id="sortType01202"/>
+<input type="hidden" id="pageLimit01202ItemsSave" />
+<input type="hidden" id="page01202"/>
+<input type="hidden" id="clkPrevFlg01202"/>
+<input type="hidden" id="clkNextFlg01202"/>
+<input type="hidden" id="clkLastFlg01202"/>
+<input type="hidden" id="lastPageNum01202"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit01202"/>		
+
+
+</form>
+</body></html>

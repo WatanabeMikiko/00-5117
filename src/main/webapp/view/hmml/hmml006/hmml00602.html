@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+
+	<title>Live Members | ご意見ご要望</title>
+</head>
+
+<body>
+<form id="hmml00602Form"  onSubmit="return doubleSubmitChk()">
+	<input type="hidden" id="sCompanyCd" />
+	<input type="hidden" id="sOfficeCd" />
+
+	<div id="allMessagesDisp" class="error" style="dummy">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<h2>ご意見ご要望</h2>
+
+	<div id="baseContentsContainer">
+		<p>ご意見・ご要望ありがとうございました！</p>
+	</div>
+	<input type="hidden" id="sessionCompanyCd"/>
+	<input type="hidden" id="sessionKokyakuCd"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－商品別売上－会計期間別</title>
+<!-- 売上管理スタイルシート -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma02113.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/period-calendar.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02117Form" onsubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="schTenpoGroupItemsSave" />
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName-1"/>
+
+<!-- 月間リスト選択(アクション呼出し用) -->
+<input type="hidden" id="monthlySelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- save list -->
+<input type="hidden" id="schGoodsGroupItemsSave" />
+<input type="hidden" id="accountingPeriodItemsItemsSave"/>
+<!-- 比較グラフパラメータ -->
+<input type="hidden" id="hikakuDate1" />
+<input type="hidden" id="hikakuDate1Dsp" />
+<input type="hidden" id="hikakuDate2" />
+<input type="hidden" id="hikakuDate2Dsp" />
+<input type="hidden" id="hikakuDate3" />
+<input type="hidden" id="hikakuDate3Dsp" />
+
+<input type="hidden" id="calendarDispIndex"/>
+
+<!-- 税抜フラグ引継ぎ用 -->
+<input type="hidden" id="dispZeinuki"/>
+
+<!-- 会計期間(基準会計期間) -->
+<input type="hidden" id="periodNo" />
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02103');">会計別売上</a>
+				<input type="submit" id="doHmma02103" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+				<a onclick="linkSubmit('doHmma02113');">商品別売上</a>
+				<input type="submit" id="doHmma02113" style="display:none;"/>
+				</td>
+<!--
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02123');">担当別売上</a>
+				<input type="submit" id="doHmma02123" style="display:none;"/>
+				</td>
+-->
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02133');">客層別売上</a>
+				<input type="submit" id="doHmma02133" style="display:none;"/>
+				</td>
+
+				<td class="off">
+				<a onclick="linkSubmit('doHmma021B0');">技術・店販別売上</a>
+				<input type="submit" id="doHmma021B0" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+
+<span id="isTenpo">
+<div class="tableBackBottom pl15 pt5">
+	<table width="100%">
+		<tr>
+			<span id="istenpoGroup" te:omittag="true">
+				<td width="126" class="pb5">
+					<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02117Form');"><img src="../../../img/hmma/icon/shop.png" class="mr2" />店舗切替</a>
+				</td>
+			</span>
+			<td>
+				<p>
+					<div class="icoShop"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName" te:omittag="true"/></p>
+				</p>
+			</td>
+			<td align="right" class="pr15" >
+				消費税：
+				<div style="display: inline-block; _display: inline; font-weight: bold;">
+					<span id="isDispZeinuki-1" te:omittag="true">
+						<a onclick="linkSubmit('doDispInTax');">税込で表示</a>
+						<input type="submit" id="doDispInTax" style="display:none;"/>
+					</span>
+					<span id="isNotDispZeinuki-1" te:omittag="true">
+						<div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税込で表示</div>
+					</span>
+				</div>
+				|
+				<div style="display: inline-block; _display: inline; font-weight: bold;">
+					<span id="isNotDispZeinuki-2" te:omittag="true">
+						<a onclick="linkSubmit('doDispExTax');">税抜で表示</a>
+						<input type="submit" id="doDispExTax" style="display:none;"/>
+					</span>
+					<span id="isDispZeinuki-2" te:omittag="true">
+						<div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税抜で表示</div>
+					</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBackBottom pl15 pt5">
+	<table width="100%">
+		<tr class="hmma021TDWidth">
+			<td class="nowrap">
+				<p>
+					<img src="../../../img/hmma/icon/item2.png" class="vmiddle" /><span class="bold">商品グループ：</span><select id="schGoodsGroup-1" onchange="changeCondition('hmma02117Form');"><option value="0"></option></select>
+				</p>
+			</td>
+			<td class="hmma021TDWidth50"/>
+			<td align="right" class="vBottom pr15 hmma021TDMinWidth500px">
+				<img src="../../../img/hmma021/tab_genre01.png" /><a onclick="linkSubmit('doHmma02113-999');"><img src="../../../img/hmma021/tab_day_off.png" alt="日別" title="日別" /></a><input type="submit" id="doHmma02113-999" style="display:none;"/><a onclick="linkSubmit('doHmma02115-999');"><img src="../../../img/hmma021/tab_month_off.png" alt="月別" title="月別" /></a><input type="submit" id="doHmma02115-999" style="display:none;"/><a onclick="linkSubmit('doHmma02117-999');"><img src="../../../img/hmma021/tab_kaikei_stay.png" alt="会計期間別" title="会計期間別" /></a><input type="submit" id="doHmma02117-999" style="display:none;"/><img src="../../../img/hmma021/tab_genre02.png" /><a onclick="linkSubmit('doHmma02119-999');"><img src="../../../img/hmma021/tab_youbi_off.png" alt="曜日別" title="曜日別" /></a><input type="submit" id="doHmma02119-999" style="display:none;"/><a onclick="linkSubmit('doHmma02111-999');"><img src="../../../img/hmma021/tab_time_off.png" alt="時間帯別" title="時間帯別" /></a><input type="submit" id="doHmma02111-999" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<div>
+	<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+		<a onclick="calendarOpenClose();">
+			<p>
+				<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+			</p>
+		</a>
+	</div>
+	<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+		<table align="center">
+			<tr>
+				<td class="monthCalendarLeft">
+					<div><a onclick="prevPeriod();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png" /></a></div>
+				</td>
+				<td class="monthCalendarCenter" id="monthCalendarCenter">
+					<span id="accountingPeriodItemsItems" te:omittag="true">
+						<div style="display:none;">
+							<ul>
+								<span id="accountingPeriodItems" te:omittag="true">
+									<li id="calendarLi" class="dummy"><a id="calendarA" onclick="dummy"><p><span class="bold"><span id="period" te:omittag="true"/>期</span> (<span id="beginning" te:omittag="true"/>～<span id="ending" te:omittag="true"/>)</p></a></li>
+								</span>
+							</ul>
+						</div>
+					</span>
+				</td>
+				<td class="monthCalendarRight">
+					<a onclick="nextPeriod();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png" /></a>
+				</td>
+			</tr>
+		</table>
+
+	</div>
+</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<span class="fleft">
+			<span class="h3TextRightBorder">商品会計期間別一覧</span>
+			<span class="prev">
+				<span id="isPrevDate" te:omittag="true">
+					<a id="prevDate-1" title="前へ" onclick="linkSubmit('doPrevDate');">前へ</a>
+				</span>
+				<span id="isNotPrevDate" te:omittag="true">
+					<a id="prevDate-2" title="前へ">前へ</a>
+				</span>
+			</span>
+			<span id="hikakuDate1Dsp-2" te:omittag="true"/>
+			<span class="next">
+				<span id="isNextDate" te:omittag="true">
+					<a id="nextDate-1" title="次へ" onclick="linkSubmit('doNextDate');">次へ</a>
+				</span>
+				<span id="isNotNextDate" te:omittag="true">
+					<a id="nextDate-2" title="次へ">次へ</a>
+				</span>
+			</span>
+			<input type="submit" id="doPrevDate" style="display:none;"/>
+			<input type="submit" id="doNextDate" style="display:none;"/>
+		</span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/></span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/></span>
+	</h3>
+
+
+	<div class="tableBack">
+		<!-- 比較表 -->
+		<input type="submit" id="doSerchNormal" style="display:none;"/>
+		<div class="subNavigation">
+			<ul>
+				<li>
+					<a id="salesKbnTabAll" class="dummy" onclick="selectSalesKbnTabFunction('salesKbnTabAll');" style="width:105px;"><p class="icoItem">すべて</p></a>
+				</li>
+				<li>
+					<a id="salesKbnTabTech" class="dummy" onclick="selectSalesKbnTabFunction('salesKbnTabTech');" style="width:105px;"><p class="icoItemTeq">技術</p></a>
+				<!-- 	<a id="salesKbnTabTech" class="dummy"  onclick="changeCondition('hmma02113Form');" style="width:105px;"><p class="icoItemTeq">技術</p></a> -->
+				</li>
+				<li>
+					<a id="salesKbnTabSell" class="dummy" onclick="selectSalesKbnTabFunction('salesKbnTabSell');" style="width:105px;"><p class="icoItemGoods">店販</p></a>
+				</li>
+			</ul>
+		</div>
+		<input type="hidden" id="selectSalesKbnTab02113" />
+
+		<!-- if (item) -->
+		<span id="isNotGoodsItemsZero-1" te:omittag="true">
+			<!-- Table -->
+			<!-- 比較表 -->
+			<table width="100%" class="maillist">
+				<thead>
+					<tr>
+						<td class="tableTitle1" colspan="2" rowspan="2">比較会計期間</td>
+						<td class="tableTitle1 bold" colspan="2">今期</td>
+						<td class="tableTitle1" colspan="3">前期</td>
+						<span id="isDouzikiFlag-1" te:omittag="true"><td class="tableTitle1" colspan="3">前期同時期</td></span>
+						<td class="tableTitle1" colspan="3">前々期</td>
+						<span id="isDouzikiFlag-2" te:omittag="true"><td class="tableTitle1" colspan="3">前々期同時期</td></span>
+					</tr>
+					<tr>
+						<td class="tableTitle2 bold" colspan="2"><span id="hikakuDate1Dsp-1" te:omittag="true"/><span id="hikakugraph1" style="display:none" ><a href="#" onclick="callHmma02159( 'hikakuDate1' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+						<td class="tableTitle2" colspan="3"><span id="hikakuDate2Dsp-1" te:omittag="true"/><span id="hikakugraph2" style="display:none" ><a href="#" onclick="callHmma02159( 'hikakuDate2' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+						<span id="isDouzikiFlag-3" te:omittag="true"><td class="tableTitle2" colspan="3"><span id="hikakuDate4Dsp-1" te:omittag="true"/></td></span>
+						<td class="tableTitle2" colspan="3"><span id="hikakuDate3Dsp-1" te:omittag="true"/><span id="hikakugraph3" style="display:none" ><a href="#" onclick="callHmma02159( 'hikakuDate3' )" ><img src="../../../img/hmma/icon/btn_graph.png"/></a></span></td>
+						<span id="isDouzikiFlag-4" te:omittag="true"><td class="tableTitle2" colspan="3"><span id="hikakuDate5Dsp-1" te:omittag="true"/></td></span>
+					</tr>
+					<!-- <tr class="maillist_title">
+						<td class="nowrap"><p>商品名</p></td>
+						<td class="nowrap"><p>グラフ</p></td>
+						<td class="nowrap"><p>販売数</p></td>
+						<td class="nowrap"><p>売上高合計</p></td>
+						<td class="nowrap"><p>販売数</p></td>
+						<td class="nowrap"><p>売上高合計</p></td>
+						<td class="nowrap"><p>今期/比較期</p></td>
+						<td class="nowrap"><p>販売数</p></td>
+						<td class="nowrap"><p>売上高合計</p></td>
+						<td class="nowrap"><p>今期/比較期</p></td>
+					</tr> -->
+				</thead>
+				<!-- メールリスト -->
+				<tr class="maillist_title">
+					<td class="sort" onclick="linkSubmit('doGoodsKbnNameSort');">
+						<div  class="maillist_title_cell">
+							<a id="doGoodsKbnNameSortLink" title="商品名" class="icoItem">
+								<nobr>商品名</nobr>
+							</a>
+							<input type="submit" id="doGoodsKbnNameSort" style="display:none;"/>
+							<div id="goodsKbnNameSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsKbnNameSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap"><p>グラフ</p></td>
+					<td class="sort" onclick="linkSubmit('doGoodsSalCnt1Sort');">
+						<div class="maillist_title_cell">
+							<a id="doGoodsSalCnt1SortLink" title="販売数">
+								<nobr>販売数</nobr>
+							</a>
+							<input type="submit" id="doGoodsSalCnt1Sort" style="display:none;"/>
+							<div id="goodsSalCnt1SortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsSalCnt1SortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="sort" onclick="linkSubmit('doGoodsSalTotal1Sort');">
+						<div class="maillist_title_cell">
+							<a id="doGoodsSalTotal1SortLink" title="売上高合計">
+								<nobr>売上高合計</nobr>
+							</a>
+							<input type="submit" id="doGoodsSalTotal1Sort" style="display:none;"/>
+							<div id="goodsSalTotal1SortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsSalTotal1SortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="sort" onclick="linkSubmit('doGoodsSalCnt2Sort');">
+						<div class="maillist_title_cell">
+							<a id="doGoodsSalCnt2SortLink" title="販売数">
+								<nobr>販売数</nobr>
+							</a>
+							<input type="submit" id="doGoodsSalCnt2Sort" style="display:none;"/>
+							<div id="goodsSalCnt2SortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsSalCnt2SortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="sort" onclick="linkSubmit('doGoodsSalTotal2Sort');">
+						<div class="maillist_title_cell">
+							<a id="doGoodsSalTotal2SortLink" title="売上高合計">
+								<nobr>売上高合計</nobr>
+							</a>
+							<input type="submit" id="doGoodsSalTotal2Sort" style="display:none;"/>
+							<div id="goodsSalTotal2SortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsSalTotal2SortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap"><p>今期/比較期</p></td>
+					<span id="isDouzikiFlag-5" te:omittag="true">
+						<td class="nowrap"><p>販売数</p></td>
+						<td class="nowrap"><p>売上高合計</p></td>
+						<td class="nowrap"><p>今期/比較期</p></td>
+					</span>
+					<td class="sort" onclick="linkSubmit('doGoodsSalCnt3Sort');">
+						<div class="maillist_title_cell">
+							<a id="doGoodsSalCnt3SortLink" title="販売数">
+								<nobr>販売数</nobr>
+							</a>
+							<input type="submit" id="doGoodsSalCnt3Sort" style="display:none;"/>
+							<div id="goodsSalCnt3SortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsSalCnt3SortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="sort" onclick="linkSubmit('doGoodsSalTotal3Sort');">
+						<div class="maillist_title_cell">
+							<a id="doGoodsSalTotal3SortLink" title="売上高合計">
+								<nobr>売上高合計</nobr>
+							</a>
+							<input type="submit" id="doGoodsSalTotal3Sort" style="display:none;"/>
+							<div id="goodsSalTotal3SortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsSalTotal3SortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap"><p>今期/比較期</p></td>
+					<span id="isDouzikiFlag-6" te:omittag="true">
+						<td class="nowrap"><p>販売数</p></td>
+						<td class="nowrap"><p>売上高合計</p></td>
+						<td class="nowrap"><p>今期/比較期</p></td>
+					</span>
+				</tr>
+
+				<!-- 繰り返し-->
+				<tbody class="fNumber">
+					<span id="hikakuItems" te:escape="true">
+						<tr id="hikakurow" class="dummy">
+							<th class="rightBorder" style="text-align:left;"><!-- 比較区分名（商品名） -->
+								<p>
+									<div id="link" style="display:none" ><a id="goHmma02137" href="#" onclick="dummy" ><span id="kbnNameTp" title="dummy" ><span id="kbnCutNameDsp" te:omittag="true"/></span></a></div>
+									<div id="linkout" style="display:inline;" ><span id="kbnNameTp" title="dummy"><span id="kbnCutNameDsp" te:omittag="true"/></span></div>
+								</p>
+							</th>
+							<th class="rightBorder w10" style="text-align:center;"><!-- グラフ -->
+							  <div id="chart" style="display:none" ><a id="goHmma02118" href="#" onclick="dummy" ><img src="../../../img/hmma/icon/btn_graph.png" /></a></div>
+							</th>
+							<td id="hikakusalCnt1" style="dummy"><!-- 販売数（当日） -->
+								<p>
+									<span id="salCnt1" te:omittag="true"/><span class="mTani">個</span>
+								</p>
+							</td>
+							<td id="hikakusalTotal1" class="rightBorder" style="dummy"><!-- 売上高合計（当日） -->
+								<p class="nowrap">
+									<span class="bold"><span id="salTotal1" te:omittag="true"/></span><span class="mTani">円</span>
+								</p>
+							</td>
+							<td id="hikakusalCnt2" style="dummy"><!-- 販売数（前日） -->
+								<p>
+									<span id="salCnt2" te:omittag="true"/><span class="mTani">個</span>
+								</p>
+							</td>
+							<td id="hikakusalTotal2" style="dummy"><!-- 売上高合計（前日） -->
+								<p class="nowrap">
+									<span class="bold"><span id="salTotal2" te:omittag="true"/></span><span class="mTani">円</span>
+								</p>
+							</td>
+							<td id="hikakusalPercent2" class="rightBorder" style="dummy"><!-- 当日/比較日（前日） -->
+								<p>
+									<span id="salPercent2" te:omittag="true"/>
+									<span id="percentDsp2" style="display:none">％</span>
+									<span id="hyphenDsp2" style="display:none">－</span>
+								</p>
+							</td>
+							<span id="isDouzikiFlag-7" te:omittag="true">
+								<td id="hikakusalCnt4" style="dummy"><!-- 販売数（前期同時期） -->
+									<p>
+										<span id="salCnt4" te:omittag="true"/><span class="mTani">個</span>
+									</p>
+								</td>
+								<td id="hikakusalTotal4" style="dummy"><!-- 売上高合計（前期同時期） -->
+									<p class="nowrap">
+										<span class="bold"><span id="salTotal4" te:omittag="true"/></span><span class="mTani">円</span>
+									</p>
+								</td>
+								<td id="hikakusalPercent4" class="rightBorder" style="dummy"><!-- 当日/比較日（前期同時期） -->
+									<p>
+										<span id="salPercent4" te:omittag="true"/>
+										<span id="percentDsp4" style="display:none">％</span>
+										<span id="hyphenDsp4" style="display:none">－</span>
+									</p>
+								</td>
+							</span>
+							<td id="hikakusalCnt3" style="dummy"><!-- 販売数（前週） -->
+								<p>
+									<span id="salCnt3" te:omittag="true"/><span class="mTani">個</span>
+								</p>
+							</td>
+							<td id="hikakusalTotal3" style="dummy"><!-- 売上高合計（前週） -->
+								<p class="nowrap">
+									<span class="bold"><span id="salTotal3" te:omittag="true"/></span><span class="mTani">円</span>
+								</p>
+							</td>
+							<td id="hikakusalPercent3" class="rightBorder" style="dummy"><!-- 当日/比較日（前週） -->
+								<p>
+									<span id="salPercent3" te:omittag="true"/>
+									<span id="percentDsp3" style="display:none">％</span>
+									<span id="hyphenDsp3" style="display:none">－</span>
+								</p>
+							</td>
+							<span id="isDouzikiFlag-8" te:omittag="true">
+								<td id="hikakusalCnt5" style="dummy"><!-- 販売数（前々期同時期） -->
+									<p>
+										<span id="salCnt5" te:omittag="true"/><span class="mTani">個</span>
+									</p>
+								</td>
+								<td id="hikakusalTotal5" style="dummy"><!-- 売上高合計（前々期同時期） -->
+									<p class="nowrap">
+										<span class="bold"><span id="salTotal5" te:omittag="true"/></span><span class="mTani">円</span>
+									</p>
+								</td>
+								<td id="hikakusalPercent5" class="rightBorder" style="dummy"><!-- 当日/比較日（前々期同時期） -->
+									<p>
+										<span id="salPercent5" te:omittag="true"/>
+										<span id="percentDsp5" style="display:none">％</span>
+										<span id="hyphenDsp5" style="display:none">－</span>
+									</p>
+								</td>
+							</span>
+						</tr>
+					</span>
+				</tbody>
+			</table>
+		</span><!-- if (item) end -->
+
+		<!-- else if ( !item ) -->
+		<span id="isGoodsItemsZero-2" te:omittag="true">
+			<div class="pt10 pl15 pr15 pb10">
+				<p class="commentBox">
+					<!-- switch (tab)-->
+					<!-- 商品無しで技術タブ選択中 -->
+					<span id="isSalesKbnTabTechFlg-3" te:omittag="true">「<img src="../../../img/hmma/icon/item_teq.png" />技術」</span>
+
+					<!-- 商品無しで店販タブ選択中 -->
+					<span id="isSalesKbnTabSellFlg-3" te:omittag="true">「<img src="../../../img/hmma/icon/item_goods.png" />店販」</span>
+				</p>
+				<div class="commentBox clearfix">
+					<div class="mb15 clearfix">
+						<!-- switch (tab)-->
+						<!-- 商品無しですべてタブ選択中 -->
+						<span id="isSalesKbnTabAllFlg-2" te:omittag="true">
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_teq_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">技術商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_teq.png" />技術」に設定した商品は、予約、自動予約、会計時に使用されます。カットやトリートメントなどの技術サービスになります。
+								</p>
+							</div>
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_goods_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">店販商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_goods.png" />店販」に設定した商品は、物販商品です。顧客に販売する物販商品になります。
+								</p>
+							</div>
+						</span>
+
+						<!-- 商品無しで技術タブ選択中 -->
+						<span id="isSalesKbnTabTechFlg-2" te:omittag="true">
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_teq_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">技術商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_teq.png" />技術」に設定した商品は、予約、自動予約、会計時に使用されます。カットやトリートメントなどの技術サービスになります。
+								</p>
+							</div>
+						</span>
+
+						<!-- 商品無しで店販タブ選択中 -->
+						<span id="isSalesKbnTabSellFlg-2" te:omittag="true">
+							<div class="article">
+								<div class="fleft mr7" style="height:60px;"><img src="../../../img/hmma/icon/item_goods_l.png" /></div>
+								<h5 class="mb0" style="line-height:30px;">店販商品とは</h5>
+								<p>
+								商品区分を「<img src="../../../img/hmma/icon/item_goods.png" />店販」に設定した商品は、物販商品です。顧客に販売する物販商品になります。
+								</p>
+							</div>
+						</span>
+
+					</div>
+				</div>
+			</div>
+		</span>
+		<!-- else if ( !item ) End -->
+
+		<div class="tableBackBottom pr15 pt5 pb10" align="right">
+			<p><span class="maxText">■</span>売上個数が一番多い</p>
+		</div>
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+		</div>
+	</div>
+</span>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+</form>
+<script type="text/javascript">
+	<!--
+		window.onload = function() {
+			printEnqPDF();
+		}
+	-->
+</script>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+</html>

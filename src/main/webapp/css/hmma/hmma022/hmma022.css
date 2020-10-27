@@ -1,0 +1,124 @@
+
+.termAnalyzebtn{
+	color:#4876FF;
+	background:#f1f1f1 url(../../img/common/termAnalyzebtn.gif) repeat-x;
+	border:1px solid #BAC3C9;
+	width:15em;
+	line-height:1.2em;
+}
+
+.analyzebtn{
+	color:#2E8B57;
+	background:#f1f1f1 url(../../img/common/analyzebtn.gif) repeat-x;
+	border:1px solid #BAC3C9;
+	width:18em;
+	line-height:2em;
+}
+.holiday {
+	background-color: #c0c0c0;
+	/*background-color: #C0C0C0;*/
+}
+
+tr td.time01
+{
+	background:#c3d0ec;
+}
+
+tr td.time01RightBorder
+{
+	background:#c3d0ec;
+	border-right:1px solid #a8b8da;
+}
+
+tr td.time02
+{
+	background:#c3e5ec;
+}
+
+tr td.time02RightBorder
+{
+	background:#c3e5ec;
+	border-right:1px solid #a8c9d0;
+}
+
+tr td.time03
+{
+	background:#eccac3;
+}
+
+tr td.time03RightBorder
+{
+	background:#eccac3;
+	border-right:1px solid #deb2a9;
+}
+
+tr td.time04
+{
+	background:#ecdfc3;
+}
+
+tr td.time04RightBorder
+{
+	background:#ecdfc3;
+	border-right:1px solid #d1c1a0;
+}
+
+
+
+tr.table_alt td.time01
+{
+	background:#b7c6e6;
+}
+
+tr.table_alt td.time01RightBorder
+{
+	background:#b7c6e6;
+	border-right:1px solid #99aad0;
+}
+
+tr.table_alt td.time02
+{
+	background:#b7dde6;
+}
+
+tr.table_alt td.time02RightBorder
+{
+	background:#b7dde6;
+	border-right:1px solid #98bbc4;
+}
+
+tr.table_alt td.time03
+{
+	background:#e6bfb7;
+}
+
+tr.table_alt td.time03RightBorder
+{
+	background:#e6bfb7;
+	border-right:1px solid #d4a39a;
+}
+
+tr.table_alt td.time04
+{
+	background:#e6d7b7;
+}
+
+tr.table_alt td.time04RightBorder
+{
+	background:#e6d7b7;
+	border-right:1px solid #c5b390;
+}
+
+/* supertableÇ…êîó ã‡äzí«â¡ */
+.maillist .maillist_title td.area_sort_quantity					{padding-right:50px !important; white-space:nowrap;}
+.maillist .maillist_title td.area_sort_price					{padding-right:100px; white-space:nowrap;}
+.maillist tr td.agegroup_quantity								{}
+.maillist tr td.agegroup_quantity p .mTani						{margin-left:0; margin-right:3px;}
+td.cellTotal.agegroup_quantity + .cellTotal						{border-left:none !important; border-right:1px solid #a5a59c !important;}
+.maillist tr td.goodsgrouptotal_quantity p						{font-size:12px !important; font-weight:bold;}
+.maillist tr td.goodsgrouptotal_quantity p .mTani				{margin-left:0; margin-right:3px;}
+
+
+
+
+

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ユーザデータのインポート</title>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma001/hmma00119.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma001/hmma001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma00119Form">
+
+<!-- mainContainer -->
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<h2>ユーザデータのインポート</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pl15 pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td style="width:150px;" class="stepEnd">
+			    	<a id="doHmma00117-1Link" onclick="linkSubmit('doHmma00117-1');" style="cursor:pointer;" title="1. ユーザ項目の選択">ステップ1<br/>&nbsp;&nbsp;&nbsp;&nbsp;ユーザ項目の選択</a>
+    				<input type="submit" id="doHmma00117-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepEnd">
+			    	<a id="doHmma00118-1Link" onclick="linkSubmit('doHmma00118-1');" style="cursor:pointer;" title="2. CSVファイルのアップロード">ステップ2<br/>&nbsp;&nbsp;&nbsp;&nbsp;CSVファイルの<br/>&nbsp;&nbsp;&nbsp;&nbsp;アップロード</a>
+			    	<input type="submit" id="doHmma00118-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOn">
+			    	<a id="doHmma00119-1Link" onclick="linkSubmit('doHmma00119-1');" style="cursor:pointer;" title="3. ユーザ項目とCSVデータの関連付け">ステップ3<br/>&nbsp;&nbsp;&nbsp;&nbsp;ユーザ項目と<br/>&nbsp;&nbsp;&nbsp;&nbsp;CSVデータの関連付け</a>
+    				<input type="submit" id="doHmma00119-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+					</td>
+					<td style="width:150px;" class="stepOff">
+						ステップ4
+						<p>インポート</p>
+					</td>
+				</tr>
+			</table>
+			<span class="bold">≫ </span>下記の指示に従いユーザ情報の項目をCSVデータと関連付けてください。関連付け完了後[インポート開始]ボタンのクリックでインポートが開始されます。
+		</td>
+		<td align="right" class="pr15">
+			<a onclick="linkSubmit('doHmma00109');" class="btn btn_large1"><strong>インポート開始</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			<input type="submit" id="doHmma00109" value="次へ" style="display:none;" src="../../../img/common/btn_next.gif"/>
+		</td>
+		</tr></table>
+	</div>
+
+
+		<h3>ユーザ情報の項目とCSVデータとの関連付け</h3>
+
+			<div class="pl15 pr15 pb10" style="border-right:1px solid #b3b3a9">
+			<table>
+				<tr>
+					<td class="pr10">
+						<a onclick="linkSubmit('doAutoSet');" class="btn btn_12c">CSVの並び順で自動設定</a>
+						<input type="submit" id="doAutoSet" value="CSVの並び順で自動設定" style="display:none;" class="btn" />
+					    <input type="hidden" id="usrSelColumnItemsSave"/>
+			    </td>
+		    </tr>
+			</table>
+			</div>
+
+			<table width="100%">
+			<tr>
+				<td  class="solidBox" style="width:15px; border-left:0;">
+				</td>
+
+				<td class="vTop">
+					<table width="100%">
+						<tr>
+							<td class="stepTitle tableBack bold">
+								<img src="../../../img/hmma/icon/users.png" class="mr2 mb2" />ユーザ項目
+							</td>
+						</tr>
+					</table>
+
+		  		<div class="pl15 pt10 pr15 pb10">ユーザ項目を一つ選択してください。<br/>データとの関連付けを取り消す場合は取消ボタンをクリックしてください。</div>
+
+					<table width="100%" class="tableListTitle" >
+						<tr>
+							<td width="154" height="24">
+							</td>
+							<td width="154" class="nowrap">
+								<p>ユーザ情報の項目</p>
+							</td>
+							<td width="80">
+								<p>	項目番号</p>
+							</td>
+							<td class="nowrap">
+								<p>データ</p>
+							</td>
+						</tr>
+					</table>
+
+					<div class="scrollBoxMG1" style="height:216px;">
+
+          <div id="colTbl">
+    					<table width="100%" class="maillist">
+      	    	<!-- 繰り返し -->
+      		      <tbody id="usrSelColumnItems">
+    						<tr id="usrColrow" name="usrColrow" class="dummy">
+    							<td width="150">
+    									<a id="doDelUsrCol" name="doDelUsrCol" onclick="dummy" class="btn btn_3c mr2 fleft">取消</a>
+    									<a id="doAddUsrCol" name="doAddUsrCol" onclick="dummy" class="btn btn_3c fleft bold ie6hackFloat">選択</a>
+    							</td>
+    							<td width="148">
+    							  	 <strong><span id="itemName" te:omittag="true"/></strong>
+    							</td>
+    							<td width="70">
+    								<span id="colNum"/>
+    							</td>
+    							<td>
+    								<span id="colLab"/>
+    							</td>
+    						</tr>
+    					</tbody>
+    					</table>
+    			</div>
+					</div><!-- ScrollBox -->
+				</td>
+
+				<td  class="solidBox" style="width:20px;">
+				</td>
+
+				<td class="tableBack vTop">
+					<table width="100%"><tr>
+					<td class="bold vmiddle pt5 pb5 pl10" style="background:#2c6fad;">
+						<p class="f12 vmiddle" style="color:#fff;"><span id="colName"/></p>
+					</td>
+					</tr>
+					</table>
+					<table width="100%" class="tableListTitle" >
+						<tr>
+							<td width="88" height="24">
+							</td>
+							<td width="80">
+								<p>項目番号</p>
+							</td>
+							<td class="nowrap">
+								<p>データ</p>
+							</td>
+						</tr>
+					</table>
+
+					<div class="scrollBoxMG1" style="height:216px;">
+
+          <div id="dataTbl">
+    					<table width="100%" class="maillist">
+
+              	<!-- 繰り返し -->
+                <tbody id="usrDataItems">
+    						<tr id="usrDatrow" class="dummy">
+    							<td width="79">
+    									<a id="doAddData" name="doAddData" onclick="dummy" class="btn btn_3c fleft bold ie6hackFloat">選択</a>
+    							</td>
+    							<td width="70">
+    								<span id="value" te:omittag="true"/>
+    							</td>
+    							<td>
+    								<span id="label" te:omittag="true"/>
+    							</td>
+    						</tr>
+    						</tbody>
+    					</table>
+					</div>
+					</div><!-- ScrollBox -->
+				</td>
+
+				<td  class="solidBox" style="width:15px; border-right:0;">
+				</td>
+			</tr>
+		</table>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBack padding1015">
+    			<a onclick="linkSubmit('doHmma00118');" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" /><strong>前のステップへ</strong></a>
+    			<input type="submit" id="doHmma00118" value="一つ前に戻る" style="display:none;" src="../../../img/hmma/btn_back.gif"/>
+			</td>
+			<td align="right" class="tableBack padding1015">
+    			<a onclick="linkSubmit('doHmma00109');" class="btn btn_large1"><strong>インポート開始</strong><img src="../../../img/hmma/icon/cursor_next.gif" alt="" /></a>
+			</td>
+		</tr>
+	</table>
+
+  <div class="tableBack pt10 pb10 centerAlign clearfix">
+   	<div class="centerAuto" style="width:390px;">
+		<a href="./hmma00120.html" id="importResulte" target="_blank" class="btn btn_14c fleft mr2">前回インポート結果を見る</a>
+		</div>
+	</div>
+
+
+
+<!-- /mainContainer -->
+
+<input type="hidden" id="encode-30"/>
+<input type="hidden" id="importType-30"/>
+<input type="hidden" id="usrColumnItemsSave-30"/>
+<input type="hidden" id="usrDataItemsSave-30"/>
+
+</form>
+</body>
+
+</html>

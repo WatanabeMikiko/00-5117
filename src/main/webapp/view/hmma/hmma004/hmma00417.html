@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>クーポンテンプレート詳細</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma004/hmma004.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<base target="_self"/>
+</head>
+<body>
+<!--<form id="hmma01621Form" onSubmit="return doubleSubmitChk()">-->
+<form id="hmma00417Form">
+
+<table class="normalTable mb10" width="100%">
+	<tr>
+		<th>テンプレート名</th>
+		<td width="80%" class="tsel">
+			<span id="ctName" te:omittag="true"></span>
+		</td>
+	</tr>
+	<tr>
+		<th>クーポン内容</th>
+		<td width="80%" class="bodyText" style="background:#ffffff;">
+			<!--iframeに変更 2011/03/08 shimajiri-->
+			<iframe src="./hmma00417If.html" frameborder="0" scrolling="yes" width="100%" height="650"/>
+			<!--<span id="ctText" te:escape="false"/>-->
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<a onclick="linkSubmit('goHmma00416');" class="btn btn_5c centerAuto mb10ie6">戻る</a>
+<input type="submit" id="goHmma00416" style="display:none;"/>
+
+<input type="hidden" id="mgCouponUse-30"/>
+<input type="hidden" id="mgCostmCouponSend-30"/>
+<input type="hidden" id="mgCouponLimitDateFrom-30"/>
+<input type="hidden" id="mgCouponLimitDateTo-30"/>
+<input type="hidden" id="mgCouponNoLimit-30"/>
+<input type="hidden" id="mgCouponHtml-30"/>
+
+<input type="hidden" id="mgNo-30"/>
+<input type="hidden" id="formNotExistFlg-30"/>
+<input type="hidden" id="mgDtoItemsSave-30"/>
+<input type="hidden" id="mgTempDir-30"/>
+<input type="hidden" id="attachFileUrl-30"/>
+<input type="hidden" id="attachFileFlg-30"/>
+
+
+</form>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>カルテ確認・編集ダイアログ</title>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/hmma017/hmma01799.js"></script>
+
+
+</head>
+<body id="blankWindow">
+<form id="hmma01799Form" onSubmit="return doubleSubmitChk();">
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+	<div id="messageDisp" style="dummy">
+		<!-- 標準メッセージ -->
+		<table summary="">
+		<tr>
+			<td class="c_message"><label id="message"/></td>
+			<td><span id="messages" class="stames"></span></td>
+		</tr>
+		</table>
+	</div>
+	<h2 id="reservationTitle">カルテ</h2>
+<div id="bwMainContainer" class="tableBackBottom" style="padding:0;">
+	<table width="100%">
+		<tr>
+			<td id="karteEditArea" class="vTop pd0">
+				<textarea id="kyaKarte" readonly="dummy" class="inputText inputKarute" title="カルテ" wrap="soft" style="width:430px; resize:none;overflow:auto;"/><!-- <textarea cols="40" rows="100" wrap="soft" style="width:400px;height:200px;resize:none;overflow:auto;"/> -->
+				<span id="kyaKarteMessage" class="valimes"/>
+			</td>
+			<td class="wspaceBg" style="background-position:0 -80px;">
+			</td>
+			<td id="karteHistoryArea" class="vTop tleft " width="235">
+				<h3>施術履歴</h3>
+				<div class="history">
+
+					<span id="salesItems" te:omittag="true">
+						<div id="historyBoxDiv" class="dummy">
+							<table width="100%">
+								<tr>
+									<td colspan="2"><span id="ofName" te:omittag="true"/></td>
+								</tr>
+								<tr>
+									<td>
+										<p><span class="f16 arial binline mr2"><span id="salOpenDateYear" te:omittag="true"/></span><span class="f10 binline mr2">年</span><span class="f16 arial binline mr2"><span id="salOpenDateMonth" te:omittag="true"/></span><span class="f10 binline mr2">月</span><span class="f16 arial binline mr2"><span id="salOpenDateDay" te:omittag="true"/></span><span class="f10">日</span></p>
+									</td>
+									<td>
+										<p class="tright"><span class="f10">施術：</span><span><span id="cutSalHaUserName" te:omittag="true"/></span></p>
+									</td>
+								</tr>
+								<tr>
+									<td colspan="2" class="pt10 pb10">
+										<p>
+											<span id="salesDetailsItems" te:omittag="true"><span class="bold"><span id="sadGoodsName" te:omittag="true"/></span><span id="issadGoodsNameSlash" te:omittag="true"> ／ </span></span>
+										</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="borderBottomBlack">
+										<p>合計</p>
+									</td>
+									<td class="borderBottomBlack">
+										<p class="tright"><span class="f16 arial"><span id="salTotal" te:omittag="true"/></span><span class="f10"> 円</span></p>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBackTop">
+	<table align="center">
+		<tr>
+			<td colspan="3" class="pt10">
+				<table id="karteButtonArea" align="center" width="100%">
+					<tr>
+						<td align="center">
+							<table>
+								<tr>
+									<td width="160">
+										<a class="btn btn_large1 bold" onclick="linkSubmit('doKarteUpdate');">保存して閉じる</a>
+										<input type="submit" id="doKarteUpdate" style="display:none;"/>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<input type="hidden" id="kokyakuCd-100" />
+<input type="hidden" id="originalKyaKarte" />
+<input type="hidden" id="salesItemsSave" />
+
+<span id="iswindowCloseFlg" te:omittag="true">
+	<input type="hidden" id="closeFlg" value="true"/>
+</span>
+<span id="isnotwindowCloseFlg" te:omittag="true">
+	<input type="hidden" id="closeFlg" value="false"/>
+</span>
+
+</form>
+</body></html>

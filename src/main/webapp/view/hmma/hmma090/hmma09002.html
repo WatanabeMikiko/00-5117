@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 会計データ移行</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma090/hmma090.css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/common/common_h.js"></script>
+
+</head>
+<body>
+<form id="hmma09002Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" class="btn" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom">
+
+		<div class="commentBox ml15 mr15 mt10 mb10">
+			<div class="accordion_header"><i></i><p>会計データ移行について</p></div>
+			<div class="accordion_body">
+				<div class="article">
+					<h5>「未登録施術履歴の統合」について</h5>
+					<p>
+						POSレジ側でのみ精算された顧客情報に紐付いていない会計データを、顧客管理に登録された顧客に移行（統合）させます。<br />
+						※新規顧客等で顧客管理に登録されておらず、POSレジのみに会計データがある場合、予め顧客管理で顧客登録を行ってから操作して下さい。<br />
+					</p>
+				</div>
+				<div class="article noBorder">
+					<h5>「重複顧客の統合」について</h5>
+					<p>
+						顧客管理で重複した顧客の会計データ（施術履歴と予約情報）を一方に移行（統合）させます。<br />
+						<img src="../../../img/hmma/icon/warning.png" />【ご注意】以下の情報は移行されない為、もし、情報がある場合は下記内容で対応して下さい。<br /><br />
+						・ポイント　　　　　→顧客管理/顧客詳細のポイント残高で顧客変更<br />
+						・コースチケット　　→商品管理/チケット管理のコースチケットで顧客変更<br />
+						・チャージチケット　→商品管理/チケット管理のチャージチケット顧客変更<br />
+						・売掛金　　　　　　→移行元の顧客で精算して下さい。<br />
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="dataarea">
+			<div class="databox">
+				<b>移行元</b>
+				<div class="data left">
+					<span id="isFromSelectNone-1" te:omittag="true">
+						<p class="firsttxt">移行元を選択してください</p>
+					</span>
+					<span id="isFromSelectSales-1" te:omittag="true">
+						<span id="isNotSalesDataMigrationDtaskEnd-2" te:omittag="true">
+							<div class="cancel"><a class="btn_s btn_2c_s" onclick="linkSubmit('doSelectFromCancel');">解除</a></div>
+							<input type="submit" id="doSelectFromCancel" style="display:none;"/>
+						</span>
+						<em><span id="selectFromSalesSalKyaName" te:omittag="true"/></em>
+						<table>
+							<tr><th>会計日時：</th><td><span id="selectFromSalesSalSalesDate" te:omittag="true"/></td></tr>
+							<tr><th>レシート番号：</th><td><span id="selectFromSalesResheetNo" te:omittag="true"/></td></tr>
+							<tr><th>売上合計：</th><td><span id="selectFromSalesSalSaleProceeds" te:omittag="true"/><span class="mTani">円</span></td></tr>
+							<tr><th>電話番号：</th><td></td></tr>
+							<tr><th>レジ担当：</th><td><span id="selectFromSalesSalRegUserName" te:omittag="true"/></td></tr>
+							<tr><th>施術担当：</th><td><span id="selectFromSalesSalHaUserName" te:omittag="true"/></td></tr>
+						</table>
+					</span>
+					<span id="isFromSelectKokyaku-1" te:omittag="true">
+						<span id="isNotSalesDataMigrationDtaskEnd-2" te:omittag="true">
+							<div class="cancel"><a class="btn_s btn_2c_s" onclick="linkSubmit('doSelectFromCancel');">解除</a></div>
+							<input type="submit" id="doSelectFromCancel" style="display:none;"/>
+						</span>
+						<em><span id="selectFromKokyakuKyaName" te:omittag="true"/></em>
+						<table>
+							<tr><th>登録日付：</th><td><span id="selectFromKokyakuRegDate" te:omittag="true"/></td></tr>
+							<tr><th>最終来店日：</th><td><span id="selectFromKyaLastPurchaseDate" te:omittag="true"/></td></tr>
+							<tr><th>メールアドレス：</th><td><span id="selectFromKokyakuKyaMailAddress" te:omittag="true"/></td></tr>
+							<tr><th>電話番号：</th><td><span id="selectFromKokyakuKyaTel" te:omittag="true"/></td></tr>
+							<tr><th>担当：</th><td><span id="selectFromKokyakuHaUserName" te:omittag="true"/></td></tr>
+							<tr><th>会員番号：</th><td><span id="selectFromKokyakuKyaPublicKaiinNo" te:omittag="true"/></td></tr>
+						</table>
+					</span>
+				</div>
+			</div>
+			<div class="arrow"><img src="../../../img/hmma/arrow01.png" /></div>
+			<div class="databox">
+				<b>移行先</b>
+				<div class="data right">
+					<span id="isToSelectNone" te:omittag="true">
+						<p class="firsttxt">移行先を選択してください</p>
+					</span>
+					<span id="isToSelectKokyaku" te:omittag="true">
+						<span id="isNotSalesDataMigrationDtaskEnd-3" te:omittag="true">
+							<div class="cancel"><a class="btn_s btn_2c_s" onclick="linkSubmit('doSelectToCancel');">解除</a></div>
+							<input type="submit" id="doSelectToCancel" style="display:none;"/>
+						</span>
+						<em><span id="selectToKokyakuKyaName" te:omittag="true"/></em>
+						<table>
+							<tr><th>登録日付：</th><td><span id="selectToKokyakuRegDate" te:omittag="true"/></td></tr>
+							<tr><th>最終来店日：</th><td><span id="selectToKyaLastPurchaseDate" te:omittag="true"/></td></tr>
+							<tr><th>メールアドレス：</th><td><span id="selectToKokyakuKyaMailAddress" te:omittag="true"/></td></tr>
+							<tr><th>電話番号：</th><td><span id="selectToKokyakuKyaTel" te:omittag="true"/></td></tr>
+							<tr><th>担当：</th><td><span id="selectToKokyakuHaUserName" te:omittag="true"/></td></tr>
+							<tr><th>会員番号：</th><td><span id="selectToKokyakuKyaPublicKaiinNo" te:omittag="true"/></td></tr>
+						</table>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<span id="isSalesMigration-1" te:omittag="true">
+			<a onclick="linkSubmit('doSalesMigration');" class="btn btn_10c centerAuto">会計データを移行する</a>
+			<input type="submit" id="doSalesMigration" onclick="return window.confirm('データを移行します。移行後、元に戻すことはできません。\nよろしいですか？');" style="display:none;" />
+		</span>
+		<span id="isNotSalesMigration-2" te:omittag="true">
+			<a class="btn btn_10c_disabled centerAuto">会計データを移行する</a>
+		</span>
+
+		<div class="subNavigation">
+			<ul>
+				<li>
+					<a id="tabSales" class="dummy" onclick="linkSubmit('doTabSales');" style="width:150px;"><p>未登録施術履歴の統合<em class="unnum"><span id="salesCount-1" te:omittag="true"/></em></p></a>
+					<input type="submit" id="doTabSales" class="btn" style="display:none;"/>
+				</li>
+				<li>
+					<a id="tabKokyaku" class="dummy" onclick="linkSubmit('doTabKokyaku');" style="width:150px;"><p>重複顧客の統合</p></a>
+					<input type="submit" id="doTabKokyaku" class="btn" style="display:none;"/>
+				</li>
+			</ul>
+		</div>
+
+		<span id="isTabSales-1" te:omittag="true">
+
+			<p class="pd10"><img src="../../../img/hmma/icon/warning.png"/>顧客登録時の通信状況により、POSレジ側でのみ会計処理され、顧客情報に紐付いていない会計データが <strong class="fbold"><span id="salesCount-2" te:omittag="true"/>件</strong> あります。</p>
+
+			<h3 class="mb0 clearfix">
+				<div class="fleft"><img src="../../../img/hmma/icon/users.png" />顧客未登録データ一覧</div>
+			</h3>
+
+			<div class="tableBackBottom pl15 pr15 pt10 pb5">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('09002','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('09002','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="tableBack">
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap">
+							<p>移行顧客選択</p>
+						</td>
+						<td id="doSalOpenDateSortLink" onclick="linkSubmit('doSalOpenDateSort');" style="cursor:pointer;" title="営業日で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>営業日</nobr></a></p>
+							</div>
+							<input type="submit" id="doSalOpenDateSort" style="display:none;"/>
+						</td>
+						<td id="doSalSalesDateSortLink" onclick="linkSubmit('doSalSalesDateSort');" style="cursor:pointer;" title="会計日時で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>会計日時</nobr></a></p>
+							</div>
+							<input type="submit" id="doSalSalesDateSort" style="display:none;"/>
+						</td>
+						<td id="doSalesNoSortLink" onclick="linkSubmit('doSalesNoSort');" style="cursor:pointer;" title="レシート番号で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>レシート番号</nobr></a></p>
+							</div>
+							<input type="submit" id="doSalesNoSort" style="display:none;"/>
+						</td>
+						<td class="nowrap">
+							<p>売上合計</p>
+						</td>
+						<td id="doSalKyaNameSortLink" onclick="linkSubmit('doSalKyaNameSort');" style="cursor:pointer;" title="顧客名で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>顧客名</nobr></a></p>
+							</div>
+							<input type="submit" id="doSalKyaNameSort" style="display:none;"/>
+						</td>
+						<td class="nowrap">
+							<p>店舗名</p>
+						</td>
+						<td class="nowrap">
+							<p>レジ担当</p>
+						</td>
+						<td class="nowrap">
+							<p>施術担当</p>
+						</td>
+						<td class="nowrap">
+							<p>フリー／指名</p>
+						</td>
+						<td class="nowrap">
+							<p>施術時間</p>
+						</td>
+					</tr>
+					<!-- 繰り返し-->
+					<tbody id="salesItems">
+						<tr id="salesRow" class="dummy">
+							<td class="nowrap">
+								<span id="isSelectFromSalesButtonEnable-10" te:omittag="true">
+									<p><a id="selectFromSalesButton" class="btn_moto" onclick="dummy">移行元</a></p>
+									<input type="submit" id="doSelectFromSales" style="display:none;"/>
+								</span>
+								<span id="isNotSelectFromSalesButtonEnable-11" te:omittag="true">
+									<span id="isSelectedSelectFromSales-10" te:omittag="true">
+										<p><a class="btn_moto choice">選択中</a></p>
+									</span>
+									<span id="isNotSelectedSelectFromSales-11" te:omittag="true">
+										<p><a class="btn_moto disable">移行元</a></p>
+									</span>
+								</span>
+							</td>
+							<td class="nowrap">
+								<p><span id="salOpenDate" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="salSalesDate" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="officeCd" te:omittag="true"/>-<span id="salTermId" te:omittag="true"/>-<span id="salesNo" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap tright">
+								<p><span id="salSaleProceeds" te:omittag="true"/><span class="mTani">円</span></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="salKyaName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="ofName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="salRegUserName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="salHaUserName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="salNominateFlgName" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap tright">
+								<p><span id="workingMins" te:omittag="true"/><span class="mTani">分</span></p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="tableBackTop pt15 pb15">
+				<table width="100%">
+					<tr>
+						<td width="320">
+							&nbsp;
+						</td>
+						<td class="pagerBottom" align="center">&nbsp;
+							<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage090('09002','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage090('09002','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+						</td>
+						<td class="pagerBottom2" width="320" align="right">
+							表示件数:
+							<div id="pageLimit09002Items"><input type="hidden" id="pageLimit09002Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+		</span>
+
+		<span id="isTabKokyaku-1" te:omittag="true">
+
+			<p class="pd10"><img src="../../../img/hmma/icon/warning.png"/>該当の顧客を検索して、会計データを移行して下さい。</p>
+
+			<h3 class="mb0 clearfix">
+				<div class="fleft"><img src="../../../img/hmma/icon/search.png" />顧客検索</div>
+			</h3>
+
+			<div class="pt10 pl30">
+				<table>
+					<tr>
+						<th class="pr15">
+							顧客名
+							<input type="text" class="inputText KyaName" id="searchKyaName" title="顧客名" onkeypress="enterCancel(event||window.event);"/>
+						</th>
+						<th class="pr15">
+							会員番号
+							<input type="text" class="inputText KaiinNo" id="searchKaiinNo" title="会員番号" onkeypress="enterCancel(event||window.event);"/>
+						</th>
+						<th class="pr15">
+							電話番号
+							<input type="text" class="inputText Tel" id="searchKaiinNoKyaTel" title="電話番号" onkeypress="enterCancel(event||window.event);"/>
+						</th>
+					</tr>
+				</table>
+			</div>
+
+
+			<hr class="line01" />
+			<div class="mb10">
+				<a onclick="linkSubmit('doKokyakuSerch');" class="btn btn_5c centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />検索する</a>
+				<input type="submit" id="doKokyakuSerch" value="serchbtnLabel" class="btn" style="display:none;" />
+			</div>
+
+			<h3 class="mb0 clearfix">
+				<div class="fleft"><img src="../../../img/hmma/icon/users.png" />顧客一覧</div>
+			</h3>
+
+			<div class="tableBackBottom pl15 pr15 pt10 pb5">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage090('09002','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage090('09002','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="tableBack">
+				<table width="100%" class="maillist">
+					<tr class="maillist_title">
+						<td class="nowrap">
+							<p>移行顧客選択</p>
+						</td>
+						<td id="doKokyakuRegDateSortLink" onclick="linkSubmit('doKokyakuRegDateSort');" style="cursor:pointer;" title="登録日付で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>登録日付</nobr></a></p>
+							</div>
+							<input type="submit" id="doKokyakuRegDateSort" style="display:none;"/>
+						</td>
+						<td id="doKyaLastPurchaseDateSortLink" onclick="linkSubmit('doKyaLastPurchaseDateSort');" style="cursor:pointer;" title="最新来店日・購入日で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>最新来店日・購入日</nobr></a></p>
+							</div>
+							<input type="submit" id="doKyaLastPurchaseDateSort" style="display:none;"/>
+						</td>
+						<td class="nowrap">
+							<p>会員番号</p>
+						</td>
+						<td id="doKyaNameSortLink" onclick="linkSubmit('doKyaNameSort');" style="cursor:pointer;" title="顧客名で並べ替え" class="dummy">
+							<div  class="maillist_title_cell">
+								<p><a><nobr>顧客名</nobr></a></p>
+							</div>
+							<input type="submit" id="doKyaNameSort" style="display:none;"/>
+						</td>
+						<td class="nowrap">
+							<p>電話番号</p>
+						</td>
+						<td class="nowrap">
+							<p>メールアドレス</p>
+						</td>
+						<td class="nowrap">
+							<p>住所</p>
+						</td>
+						<td class="nowrap">
+							<p>所属店舗</p>
+						</td>
+					</tr>
+					<!-- 繰り返し-->
+					<tbody id="kokyakuItems">
+						<tr id="kokyakuRow" class="dummy">
+							<td class="nowrap">
+								<p>
+									<span id="isSelectFromKokyakuButtonEnable-20" te:omittag="true">
+										<a id="selectFromKokyakuButton" class="btn_moto" onclick="dummy">移行元</a>
+										<input type="submit" id="doSelectFromKokyaku" style="display:none;"/>
+									</span>
+									<span id="isNotSelectFromKokyakuButtonEnable-21" te:omittag="true">
+										<span id="isSelectedSelectFromKokyaku-20" te:omittag="true">
+											<a class="btn_moto choice">選択中</a>
+										</span>
+										<span id="isNotSelectedSelectFromKokyaku-21" te:omittag="true">
+											<a class="btn_moto disable">移行元</a>
+										</span>
+									</span>
+									<span id="isSelectToKokyakuButtonEnable-20" te:omittag="true">
+										<a id="selectToKokyakuButton" class="btn_saki" onclick="dummy">移行先</a>
+										<input type="submit" id="doSelectToKokyaku" style="display:none;"/>
+									</span>
+									<span id="isNotSelectToKokyakuButtonEnable-21" te:omittag="true">
+										<span id="isSelectedSelectToKokyaku-20" te:omittag="true">
+											<a class="btn_saki choice">選択中</a>
+										</span>
+										<span id="isNotSelectedSelectToKokyaku-21" te:omittag="true">
+											<a class="btn_saki disable">移行先</a>
+										</span>
+									</span>
+								</p>
+							</td>
+							<td class="nowrap">
+								<p><span id="regDate" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="kyaLastPurchaseDate" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<p><span id="kyaPublicKaiinNo" te:omittag="true"/></p>
+							</td>
+							<td class="nowrap">
+								<span id="isKojinFlg">
+									<a id="goHmma01703" href="../hmma017/hmma01703.html?newwindow=true&kokyakuCd=dummy" target="_blank">
+										<img src="../../../img/hmma/icon/personal.png" class="mr2" />
+										<span id="isKyaNameEmpty-1" te:omittag="true">[未登録]</span>
+										<span id="isNotKyaNameEmpty-1" te:omittag="true">
+											<span id="kyaNameDsp-1" te:omittag="true"></span>
+										</span>
+									</a>
+								</span>
+								<span id="isNotKojinFlg">
+									<a id="goHmma01704" href="../hmma017/hmma01704.html?newwindow=true&kokyakuCd=dummy" target="_blank">
+										<img src="../../../img/hmma/icon/company.png" />
+										<span id="isKyaNameEmpty-2" te:omittag="true">[未登録]</span>
+										<span id="isNotKyaNameEmpty-2" te:omittag="true">
+											<span id="kyaNameDsp-2" te:omittag="true"></span>
+										</span>
+									</a>
+								</span>
+							</td>
+							<td class="nowrap">
+								<p><span id="kyaTelDsp" te:omittag="true"/></p>
+							</td>
+							<td class="mailAddress nowrap">
+								<p>
+									<span id="kyaMailTp" title="dummy">
+										<span id="iskyaMailKbnImg"><img id="kyaMailKbnImg" src="dummy" alt="dummy" /></span><span class="arial"><span id="kyaCutMailAddressDsp" te:omittag="true" /></span>
+									</span>
+								</p>
+							</td>
+							<td class="nowrap">
+								<p><span id="kyaAddTp" title="dummy"><span id="kyaCutAddressDsp" te:omittag="true"/></span></p>
+							</td>
+							<td class="date">
+								<p><span id="kokyakuOfficeStrDispCut" title="dummy"/></p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="tableBackTop pt15 pb15">
+				<table width="100%">
+					<tr>
+						<td width="320">
+							&nbsp;
+						</td>
+						<td class="pagerBottom" align="center">&nbsp;
+							<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage090('09002','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage090('09002','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+						</td>
+						<td class="pagerBottom2" width="320" align="right">
+							表示件数:
+							<div id="pageLimit09002Items"><input type="hidden" id="pageLimit09002Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+		</span>
+
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000')" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+
+
+<span id="isSalesDataMigrationDTaskWait-1" te:omittag="true">
+<div id="loading">
+	<div class="area">
+		<div><img src="../../../img/hmma/loading.gif" /></div>
+		<p>データ移行中です...<br />少々お待ちください</p>
+	</div>
+</div>
+<input type="submit" id="doEndSalesDataMigrationDTask" style="display:none;"/>
+<script type="text/javascript">
+<!--
+var timeout;
+var endSalesDataMigrationDTaskStatus = function(){
+	function hmma_hmma090_hmma09002Page_ajaxIsEndSalesDataMigrationDTaskStatus(res){
+		if(res || res == "true"){
+			clearTimeout(timeout);
+			linkSubmit("doEndSalesDataMigrationDTask");
+		}else{
+			clearTimeout(timeout);
+			timeout = setTimeout("endSalesDataMigrationDTaskStatus()", 5000);
+		}
+	}
+	Kumu.Ajax.executeTeedaAjax(hmma_hmma090_hmma09002Page_ajaxIsEndSalesDataMigrationDTaskStatus, {"ajaxSalesDataMigrationDtaskId":$("#salesDataMigrationDtaskId").val()});
+}
+$(document).ready(function(){
+	$('#loading').lightbox_me({
+	    centered : true,
+	    overlaySpeed : 0,
+	    lightboxSpeed : 0,
+	    closeSelector : "#close",
+	    closeClick : false
+	});
+	endSalesDataMigrationDTaskStatus();
+});
+-->
+</script>
+</span>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="salesCount"/>
+<input type="hidden" id="salesItemsSave"/>
+<input type="hidden" id="kokyakuItemsSave"/>
+<input type="hidden" id="selectTabKbn"/>
+<input type="hidden" id="selectFromSalesSave"/>
+<input type="hidden" id="selectFromKokyakuSave"/>
+<input type="hidden" id="selectToKokyakuSave"/>
+<input type="hidden" id="kokyakuSearchFlag"/>
+
+<span id="isTabSales-2" te:omittag="true">
+<input type="hidden" id="searchKyaName"/>
+<input type="hidden" id="searchKaiinNo"/>
+<input type="hidden" id="searchKaiinNoKyaTel"/>
+</span>
+
+<input type="hidden" id="pageNum09002Sales"/>
+<input type="hidden" id="sortType09002Sales"/>
+<input type="hidden" id="pageNum09002Kokyaku"/>
+<input type="hidden" id="sortType09002Kokyaku"/>
+
+<input type="hidden" id="pageLimit09002ItemsSave" />
+<input type="hidden" id="page09002"/>
+<input type="hidden" id="clkPrevFlg09002"/>
+<input type="hidden" id="clkNextFlg09002"/>
+<input type="hidden" id="clkLastFlg09002"/>
+<input type="hidden" id="lastPageNum09002"/>
+
+<input type="hidden" id="salesDataMigrationDTaskWait" />
+<input type="hidden" id="salesDataMigrationDtaskEnd" />
+<input type="hidden" id="salesDataMigrationDtaskId" />
+
+</form>
+</body>
+</html>

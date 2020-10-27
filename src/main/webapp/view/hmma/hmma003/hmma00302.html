@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ジョイントメール　表示の設定</title>
+<!-- jquery -->
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script LANGUAGE="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
+<!-- 00302 -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma003/hmma003.css"/>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma003/hmma003.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma003/hmma00302.js"></script>
+</head>
+<body>
+<form id="hmma00300Form" enctype="multipart/form-data">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<span id="isAdminFlg" te:omittag="true">
+    					<td class="off">
+    						<a onclick="linkSubmit('doHmma00100-999');">ユーザの登録・編集</a>
+    						<input type="submit" id="doHmma00100-999" style="display:none;"/>
+    					</td>
+    					<td class="off">
+    						<a onclick="linkSubmit('doHmma00200-999');">各種設定</a>
+    						<input type="submit" id="doHmma00200-999" style="display:none;"/>
+    					</td>
+    					<td class="stay">
+    						<a onclick="linkSubmit('doHmma00300-999');">表示の設定</a>
+    						<input type="submit" id="doHmma00300-999" style="display:none;"/>
+    					</td>
+    					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+        					<td class="off">
+        						<a onclick="linkSubmit('doHmma00221-999');">自社情報の編集</a>
+        						<input type="submit" id="doHmma00221-999" style="display:none;"/>
+        					</td>
+    					</span>
+    			</span>
+    			
+					<span id="isNotAdminFlg" te:omittag="true">
+    					<td class="stay">
+    						<a onclick="linkSubmit('doHmma00300-999');">表示の設定</a>
+    						<input type="submit" id="doHmma00300-999" style="display:none;"/>
+    					</td>
+    					<td class="off">
+    						<a onclick="linkSubmit('doHmma00301-999');">ユーザ情報の編集</a>
+    						<input type="submit" id="doHmma00301-999" style="display:none;"/>
+    					</td>
+    			</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+	
+	<div class="subNavigation">
+		<ul>
+			<li><a id="goHmma00300" href="./hmma00300.html">全体</a></li>
+			<li><a class="stay" id="goHmma00302" href="../hmma003/hmma00302.html">ジョイントメール</a></li>
+			<span id="isEnableGwFlg">
+				<li><a id="goHmma00303" href="./hmma00303.html">グループウェア</a></li>
+			</span>
+		</ul>
+	</div>
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+<h3 class="mb0">ジョイントメールアカウントの並び替え</h3>
+<div width="470" class="tableBack centerAuto pt10 pr15 pl15 pb10 clearfix">
+	<div class="fleft mr10" style="width:220px;">
+		<p class="dragSelectTitle01">デフォルト表示アカウント(4つまで)</p>
+		<div class="dragSelectCell01">
+			<ul id="sortableMpa1" class="droptrue"><div id="defaultMpaItems"><li id="defaultMpaRow" class="ui-state-default" value="dummy" title="dummy"><input type="hidden" id="defaultMpaIndex-x"/><input type="hidden" id="mpaNo"/><span id="mpaNameLengthCut"/></li></div></ul>
+		</div>
+	</div>
+	
+	<div class="fleft" style="width:220px;">
+		<p class="dragSelectTitle02">その他として表示するアカウント</p>
+		<div class="dragSelectCell02">
+		<ul id="sortableMpa2" class="droptrue"><div id="etcMpaItems"><li id="etcMpaRow" class="ui-state-default" value="dummy" title="dummy"><input type="hidden" id="etcMpaIndex-x"/><input type="hidden" id="mpaNo"/><span id="mpaNameLengthCut"/></li></div></ul>
+		</div>
+	</div>
+</div>
+
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doUpdate');" class="btn btn_5c centerAuto">更新する</a>
+	<input type="submit" id="doUpdate" style="display:none;" onclick="return updateConfirm();"/>
+</div>
+
+<input type="hidden" id="defaultMpaOrder"/>
+<input type="hidden" id="etcMpaOrder"/>
+
+</form>
+</body></html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>使用回数算出設定画面</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+</head>
+<body>
+<form id="hmma024D5Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack');" class="back">&nbsp;</a>使用回数算出設定&nbsp;&nbsp;<span class="light"></span></h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />一括編集</h3>
+	<div class="tableBack pt10 pb10 pl15 pr15 clearfix">
+		<a class="btn btn_6c fleft mr10" onclick="linkSubmit('doHmma024D6_1');"><img src="../../../img/hmma/icon/config.gif" />一括設定</a>
+		<input type="submit" id="doHmma024D6_1" value="使用回数算出設定" class="btn" style="display:none;"/>
+		<p class="fleft pt8">※一括設定を行うと、現在設定されている設定がすべて上書きされます。</p>
+	</div>
+	<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />設定店舗一覧</h3>
+	<!-- ページ移動  -->
+		<tr>
+			<td class="tableBackBottom pl15 pb10 pt10 pr15">
+				<table width="100%">
+					<tr>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+								<span id="isdspPrevFlg-11" te:omittag="true">
+									<a onclick="movePage024('024D5','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+										<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+									</a>
+								</span>
+								<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+									<a onclick="movePage024('024D5','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+										次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+									</a>&nbsp;
+								</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	<div class="tableBack">
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap">
+					<p>店舗名</p>
+				</td>
+				<td width="100" class="nowrap">
+					<p>設定</p>
+				</td>
+			</tr>
+		<!-- 繰り返し-->
+			<tbody id="goodsWorkDetailsTempDtoItems">
+				<tr id="goodsDetailsRows" class="dummy">
+					<input type="hidden" id="goodsWorkDetailsTempDtoIndex" />
+					<td class="nowrap">
+						<p><img src="../../../img/hmma/icon/shop.png" class="mr2" /><span id="ofNameDisp"/></p>
+					</td>
+					<td>
+						<a class="btn btn_6c mr10" id="doTempoLink" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />設定する</a>
+							<input type="submit" id="doTempo" style="display:none;"/>
+							<input type="hidden" id="goodsWorkDetailsTempDtoIndex-2"/>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<!-- ページ移動  -->
+	<div class="tableBackTop pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="320">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+							<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage024('024D5','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage024('024D5','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+						</td>
+						<td class="pagerBottom2" width="320" align="right">
+							表示件数:
+							<div id="pageLimit024D5Items"><input type="hidden" id="pageLimit024D5Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+						</td>
+			</tr>
+		</table>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定" class="btn" style="display:none;" />
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+<input type="hidden" id="goodsText" />
+<input type="hidden" id="goodsImageItemsSave" />
+<input type="hidden" id="thumbnailImageUrl" />
+<input type="hidden" id="tempFolder" />
+<input type="hidden" id="goodsWorkDetailsTempDtoItemsSave" />
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<!-- save data 024D5 -->
+<input type="hidden" id="pageNum024D5"/>
+<input type="hidden" id="sortType024D5"/>
+<input type="hidden" id="pageLimit024D5ItemsSave" />
+<input type="hidden" id="page024D5"/>
+<input type="hidden" id="clkPrevFlg024D5"/>
+<input type="hidden" id="clkNextFlg024D5"/>
+<input type="hidden" id="clkPrevBlockFlg024D5"/>
+<input type="hidden" id="clkNextBlockFlg024D5"/>
+<input type="hidden" id="clkLastFlg024D5"/>
+<input type="hidden" id="lastPageNum024D5"/>
+
+</form>
+</body></html>

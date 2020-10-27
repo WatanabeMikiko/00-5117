@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ログイン</title>
+</head>
+<body>
+
+<form id="hmml01090Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2>ログイン</h2>
+
+		<div id="baseContentsContainer">
+			<h3>Live Membersへログインします。<br/>店舗をご利用されたことがありLive Membersに未登録のお客様は店舗までご連絡ください。</h3>
+
+			<div id="contentsContainer">
+				<div class="textBlock2" style="padding-bottom:16px;">
+						<table class="simpleFormTable" width="100%" style="margin-bottom:5px;">
+							<tr>
+								<td style="padding-right:10px;">
+									<p class="tright">ご登録メールアドレス<br/><span class="txt-en">[mail address]</span></p>
+								</td>
+								<td>
+									<input class="inputText inputTextM" style="width:210px;" type="text"  id="kyaMailAddress" title="メールアドレス"/>
+									<div id="kyaMailAddressError" class="errorS" style="dummy"><span id="kyaMailAddressMessage"/></div>
+								</td>
+							</tr>
+							<tr>
+								<td style="padding-right:10px;">
+									<p class="tright">パスワード<br/><span class="txt-en">[password]</span></p>
+								</td>
+								<td>
+									<input class="inputText inputTextM" style="width:210px;" type="password" id="kyaPassword"  title="パスワード"/>
+									<div id="kyaPasswordError" class="errorS" style="dummy"><span id="kyaPasswordMessage"/></div>
+								</td>
+							</tr>
+						</table>
+						<div class="btnContainerS2 clearfix">
+							<input type="submit" id="doLogin" style="display:none;"/><a class="btnWL btnLoginW" onclick="linkSubmit('doLogin');">ログイン</a>
+
+							<!-- ログイン不要なら表示 -->
+							<span id="isNotRequiredLogin" te:omittag="true">
+								<input type="submit" id="doPrevious" style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doPrevious');">戻る</a>
+							</span>
+
+						</div>
+						<div class="borderTop section">
+							<a class="linkCursor" id="goPasswd" href="dummy">パスワードをお忘れの方・ご不明の方はこちら<br/><span class="txt-en" style="padding:0 0 0 10px;">[Forgot your password?&nbsp;Click here.]</span></a>
+						</div>
+						<font size="2" color="#404040">
+							メルマガの配信停止は、ログイン後会員情報／プロフィール編集で行えます。<br />
+						</font>
+				</div>
+			</div>
+			<!-- contentsContainer -->
+
+		</div>
+		<!-- baseContentsContainer -->
+
+<input type="hidden" id="customizeMemberRankFlg" />
+<input type="hidden" id="topLoginFlg" />
+
+</form>
+
+
+</body>
+</html>

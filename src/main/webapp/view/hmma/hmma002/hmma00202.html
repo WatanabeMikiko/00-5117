@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00202title">アプリケーションの追加</title>
+<!-- 002 js -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma002/hmma002.js"></script>
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma00202Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00100');">ユーザの登録・編集</a>
+						<input type="submit" id="doFinishHmma00100" style="display:none;"/>
+					</td>
+					<td class="stay">
+						<a onclick="linkSubmit('doFinishHmma00200');">各種設定</a>
+						<input type="submit" id="doFinishHmma00200" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00300');">表示の設定</a>
+						<input type="submit" id="doFinishHmma00300" style="display:none;"/>
+					</td>
+					<span id="isHaAdminUserFlgMenu" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doFinishHmma00221');">自社情報の編集</a>
+						<input type="submit" id="doFinishHmma00221" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+	<div class="subNavigation">
+		<ul>
+			<li><a id="goHmma02000" href="../hmma020/hmma02000.html">ジョイントメールの設定・編集</a></li>
+<!-- 			<li><a id="goHmma00208" href="./hmma00208.html">カンタン宛名ユーザ定義用紙</a></li> -->
+			<li><a id="goHmma00111" href="../hmma001/hmma00111.html">パスワード有効期限</a></li>
+			<li><a class="stay" id="goHmma00202" href="./hmma00202.html">アプリケーションの追加</a></li>
+			<li><a id="goHmma00218" href="./hmma00218.html">オプションの変更</a></li>
+			<li><a id="goHmma00204" href="./hmma00204.html">アプリケーションの解約</a></li>
+		</ul>
+	</div>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+   		<div class="warning tableBack">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+
+<h2>アプリケーションの追加</h2>
+	<h3>現在契約済みのアプリケーション </h3>
+
+	<div class="tableBackBottom pl15 pr15 pb15 fleft" width="100%">
+		<table class="normalTable">
+			<thead>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>契約単位</p>
+				</th>
+				<td>
+					<p>アプリケーション</p>
+				</td>
+			</tr>
+			</thead>
+			<tbody id="addRequestConSrvItems">
+			<tr>
+				<th id="isConCategory" rowspan="2" class="nowrap" style="width:10px;">
+	  			<p><span id="serviceCatName" te:omittag="true"></span></p>
+		    </th>
+		    <td>
+	  			<span id="serviceName" te:omittag="true"></span>
+		    </td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+
+
+	<!-- :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<h3>追加するアプリケーション </h3>
+
+	<div class="pl15 pr15 pb15 tableBackBottom">
+		<table class="normalTable mb10" style="width:800px;">
+			<thead>
+			<tr>
+				<th class="nowrap" style="width:10px;">
+					<p>契約単位</p>
+				</th>
+				<td>
+					アプリケーション
+				</td>
+				<td>
+					オプション
+				</td>
+			</tr>
+			</thead>
+			<tbody id="addRequestUnConSrvItems">
+			<span id="isNotCRM" te:omittag="true">
+			<tr id="addRequestUnConSrvRow" style="display:'';">
+				<th id="isUnConCategory" rowspan="2" class="nowrap" style="width:10px;">
+					<p><!-- サービス開始までPOSは使用不可 -->
+	    			<span id="isPos" te:omittag="true">
+						<input type="checkbox" disabled="true" id="checked" value="dummy"/>
+					</span>
+	    			<span id="isNotPos" te:omittag="true">
+						<input type="checkbox" id="checked" value="dummy"/>
+					</span>
+	  				<span id="serviceCatName" te:omittag="true"></span></p>
+	  			<input type="hidden" id="serviceCatCd" value="dummy" />
+	  			<input type="hidden" id="serviceCatName-2" value="dummy" />
+				</th>
+				<td>
+					<span id="serviceName" te:omittag="true"/>
+				</td>
+				<td id="isUnConCategory2" rowspan="2">
+					<span id="isMailPRO">
+	      	  メールBOXサイズ：
+	    			<select id="coMailBoxSize">
+	    				<option value="0"></option>
+	    			</select><br/>
+	    			メールアプリケーション数:
+	    			<select id="coMailAppCnt">
+	    				<option value="0"></option>
+	    			</select><br/>
+	    			メールフォルダ数：
+	    			<select id="coMailFolderCnt">
+	    				<option value="0"></option>
+	    			</select><br/>
+			  	</span>
+			  	<span id="isMailMagazine">
+						<!-- 2009/09/25 ikemoto 追加購入をやめ2000通/月に変更
+	    			メルマガ配信数：
+	        	<span id="mgInitPurchaseCnt" te:omittag="true"/>件＋
+	        	<span id="mgAddaPurchaseCnt" te:omittag="true"/>×
+	    			<input type="text" class="ipt" id="coMgKounyuCnt" title="メルマガサービス購入数" size="10" nkeypress="enterCancel(event||window.event);"/>件<br/>
+	    			<span id="coMgKounyuCntMessage" class="valimes"></span>
+	    			-->
+	    			メルマガ配信数：
+	        	毎月&nbsp;<span id="mgInitPurchaseCnt" te:omittag="true"/>通<br/>
+	        	<br/>
+	        	追加配信数：<select id="coMgAddMonthlyCnt"/>&nbsp;&nbsp;&nbsp;&nbsp;※1契約当たり毎月<span id="mgAddMonthlyPurchaseCnt"/>通追加
+			  	</span>
+			  	<span id="isNoOption">
+			  		&nbsp;
+			  	</span>
+				</td>
+			</tr>
+			</span>
+			</tbody>
+		</table>
+
+		<div>
+			<a class="btn btn_5c centerAuto mb10ie6" onclick="linkSubmit('doNext');">次へ</a>
+			<td><input type="submit" id="doNext" style="display:none;"/>&nbsp;</td>
+		</div>
+	</div>
+
+</form>
+</body></html>

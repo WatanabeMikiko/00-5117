@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>択一回答項目設定</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01301.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01350If.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma013106Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<div id="mainContents" class="pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7"><tr>
+				<td class="stepEnd">
+					ステップ1
+        	<a id="doHmma013100-2Link" onclick="linkSubmit('doHmma013100-2');" style="cursor:pointer;" title="アンケート名の入力"><p>アンケート名の入力</p></a>
+        	<input type="submit" id="doHmma013100-2" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img id="step1to2Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+				</td>
+				<td id="step2Pan" class="stepEnd">
+					ステップ2
+            <a id="doHmma013101-1Link" onclick="linkSubmit('doHmma013101-1');" style="cursor:pointer;" title="公開終了日時の入力"><p>公開終了日時の入力</p></a>
+            <input type="submit" id="doHmma013101-1" style="display:none;"/>
+				</td>
+				<td width="20">
+					<img id="step2to3Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+				</td>
+				<td id="step3Pan" class="stepEnd">
+					ステップ3
+        	<span id="isNotpan3Flg">
+        		<p>基本設問の選択</p>
+        	</span>
+        	<span id="ispan3Flg">
+            <a id="doHmma013103-1Link" onclick="linkSubmit('doHmma013103-1');" style="cursor:pointer;" title="基本設問の選択"><p>基本設問の選択</p></a>
+            <input type="submit" id="doHmma013103-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step3to4Img" src="../../../img/hmma/step/step_end_on.gif" alt="" />
+				</td>
+				<td id="step4Pan" class="stepOn">
+					ステップ4
+        	<span id="isNotpan4Flg">
+        		<p>設問の追加</p>
+        	</span>
+        	<span id="ispan4Flg">
+            <a id="doHmma013107-1Link" onclick="linkSubmit('doHmma013107-1');" style="cursor:pointer;" title="設問の追加"><p>設問の追加</p></a>
+            <input type="submit" id="doHmma013107-1" style="display:none;"/>
+        	</span>
+				</td>
+				<td width="20">
+					<img id="step4to5Img" src="../../../img/hmma/step/step_on_off_.gif" alt="" />
+				</td>
+				<td id="step5Pan" class="stepOff">
+					ステップ5
+        	<span id="isNotpan5Flg">
+        		<p>レイアウトの設定</p>
+        	</span>
+        	<span id="ispan5Flg">
+            <a id="doHmma013108-1Link" onclick="linkSubmit('doHmma013108-1');" style="cursor:pointer;" title="登録内容の確認"><p>レイアウトの設定</p></a>
+            <input type="submit" id="doHmma013108-1" style="display:none;"/>
+        	</span>
+				</td>
+			</tr></table>
+			<span class="bold">≫ </span>設問を入力して、[次へ]ボタンをクリックしてください。
+		</td>
+		<td align="right" class="pr15">
+			&nbsp;
+		</td>
+		</tr></table>
+	</div>
+
+	<h3 class="mb0">設問の追加</h3>
+
+	<div class="pl15 pt10 pr15 pb10 tableBackBottom">
+
+			<table width="100%">
+				<tr class="answerHead">
+					<td width="109" style="padding-right:0;">
+						<a onclick="linkSubmit('doAdd');" class="btn btn_6c bold">
+							<img src="../../../img/hmma/icon/answers/aplus.gif" alt="" />回答追加
+						</a>
+						<input type="submit" id="doAdd" style="display:none;"/>
+					</td>
+					<td style="padding:0;" width="2">
+							<img src="../../../img/hmma/border/answerHeadBorder.gif" alt="" />
+					</td>
+					<td style="text-align:left;" class="nowrap" width="5%">
+						<p class="textGray"><img src="../../../img/hmma/icon/hukidasi_mini.gif" class="vmiddle mr2" alt="" /><span id="enqqKbnName" te:omittag="true"/></p>
+					</td>
+					<td style="padding:0;" width="2">
+							<img src="../../../img/hmma/border/answerHeadBorder.gif" alt="" />
+					</td>
+					<td align="left" style="padding-right:0;">
+						<table>
+							<tr>
+								<td style="width:24px; padding:0;" align="right">
+									<img src="../../../img/hmma/icon/answers/q.gif" class="mr2" alt="" />
+								</td>
+								<td style="padding:0 15px 0 0;" align="left">
+									<span class="f16"><span id="enqqText" te:omittag="true"/></span>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td style="padding:0 15px 0 0;" width="2">
+						&nbsp;
+					</td>
+					<td class="nowrap" style="padding:0 15px 0 0;" width="2">
+						&nbsp;
+					</td>
+				</tr>
+			</table>
+
+		<div class="answerAdd">
+			<table width="100%" class="maillist">
+				<tr class="answerAddTr">
+					<td width="5%" class="nowrap">
+						<p>順序<span class="hissu">(※)</span></p>
+					</td>
+					<td>
+						<p>回答テキスト<span class="hissu">(※)</span></p>
+					</td>
+					<td width="5%" class="nowrap">
+						<p>削除</p>
+					</td>
+				</tr>
+				<!-- ここからループ -->
+				<tbody id="tmpEnqOneAnsItems">
+				<tr id="enqoarow" class="dummy">
+					<td>
+						<select id="aitemDispOrder"/>
+					</td>
+					<td>
+						<img src="../../../img/hmma/icon/answers/a.gif" class="vmiddle mr2" alt="" /><input class="inputText" title="回答" id="aitemText" style="width:92%;" onkeypress="enterCancel(event||window.event);"/>
+						<br/>
+        		<span id="aitemTextMessage" class="valimes"></span>
+					</td>
+					<td>
+						<a id="doDeleteLink" onclick="linkSubmit('doDelete');" style="cursor:pointer;" class="btn btn_3c bold mr10"><img src="../../../img/hmma/icon/delete.png" alt="" />削除</a>
+						<input type="submit" id="doDelete" style="display:none;"/>
+					</td>
+				</tr>
+				</tbody>
+
+			</table>
+		</div>
+				<p class="mb10">※<span class="fRed">（※）</span>は必須入力です。</p>
+	</div>
+
+
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<table width="100%">
+			<tr>
+				<td width="200" align="left">
+					<a onclick="linkSubmit('doHmma013105');" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />戻る</a>
+					<input type="submit" id="doHmma013105" style="display:none;"/>
+				</td>
+				<td align="center">
+					<a onclick="linkSubmit('doHmma013107');" class="btn btn_large1 bold">決定</a>
+					<input type="submit" id="doHmma013107" style="display:none;"/>
+				</td>
+				<td width="200">
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="enqNo4Param-30"/>
+<input type="hidden" id="enqName-30"/>
+<input type="hidden" id="enqOpenDate-30"/>
+<input type="hidden" id="enqOpenTime-30"/>
+<input type="hidden" id="enqOpenTimeHour-30"/>
+<input type="hidden" id="enqOpenTimeMin-30"/>
+<input type="hidden" id="enqCloseDate-30"/>
+<input type="hidden" id="enqCloseTime-30"/>
+<input type="hidden" id="enqCloseTimeHour-30"/>
+<input type="hidden" id="enqCloseTimeMin-30"/>
+<input type="hidden" id="enqNoTermLimit-30"/>
+<input type="hidden" id="enqNote-30"/>
+<input type="hidden" id="nameflg-30"/>
+<input type="hidden" id="nickflg-30"/>
+<input type="hidden" id="telflg-30"/>
+<input type="hidden" id="ageflg-30"/>
+<input type="hidden" id="sexflg-30"/>
+<input type="hidden" id="jobflg-30"/>
+<input type="hidden" id="maddflg-30"/>
+<input type="hidden" id="addcdflg-30"/>
+<input type="hidden" id="addflg-30"/>
+<input type="hidden" id="incomeflg-30"/>
+<input type="hidden" id="familyflg-30"/>
+<input type="hidden" id="enqqKbn-30"/>
+<input type="hidden" id="enqQuestionIndex-30"/>
+<input type="hidden" id="enqQuestionItemsSave-30"/>
+<input type="hidden" id="enqqDispOrder-30"/>
+<input type="hidden" id="enqqText-30"/>
+<input type="hidden" id="enqqRequiredFlg-30"/>
+<input type="hidden" id="enqOpenType-30"/>
+<input type="hidden" id="enqSendClient-30"/>
+<input type="hidden" id="linktext-30"/>
+<input type="hidden" id="bgcolfield-30"/>
+<input type="hidden" id="fontcolfield-30"/>
+<input type="hidden" id="bdcolfield-30"/>
+<input type="hidden" id="htmlCode-30"/>
+<input type="hidden" id="prePreviousViewId"/>
+
+
+
+</form>
+</body>
+</html>

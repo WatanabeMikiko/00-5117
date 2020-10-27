@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > マイレージ管理－マイレージ編集</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<style type="text/css">
+<!--
+.text-disabled {
+     background-color : transparent;
+}
+.label-disabled {
+     color : silver;
+}
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma017B3Form" onSubmit="return doubleSubmitChk()">
+
+<script type="text/javascript">
+<!--
+
+function checkDiscount() {
+
+	if ($("#kmDiscountFlg").is(":checked")) {
+		$("#kmDiscountSelectArea").removeClass("label-disabled");
+		$("#kmDiscountSelect1").get(0).disabled = false;
+		$("#kmDiscountSelect2").get(0).disabled = false;
+		$("#kmDiscountPrice").removeClass("text-disabled");
+		$("#kmDiscountPercent").removeClass("text-disabled");
+		if ($("#kmDiscountSelect1").is(":checked")) {
+			$("#kmDiscountPrice").get(0).disabled = false;
+			$("#kmDiscountPercent").get(0).disabled = true;
+			$("#kmDiscountPrice").focus();
+			$("#kmDiscountPercent").val("");
+		}
+		else if ($("#kmDiscountSelect2").is(":checked")) {
+			$("#kmDiscountPrice").get(0).disabled = true;
+			$("#kmDiscountPercent").get(0).disabled = false;
+			$("#kmDiscountPrice").val("");
+			$("#kmDiscountPercent").focus();
+		}
+	}
+	else {
+		$("#kmDiscountSelectArea").addClass("label-disabled");
+		$("#kmDiscountSelect1").get(0).disabled = true;
+		$("#kmDiscountSelect2").get(0).disabled = true;
+		$("#kmDiscountPrice").get(0).disabled = true;
+		$("#kmDiscountPercent").get(0).disabled = true;
+		$("#kmDiscountPrice").addClass("text-disabled");
+		$("#kmDiscountPercent").addClass("text-disabled");
+		$("#kmDiscountPrice").val("");
+		$("#kmDiscountPercent").val("");
+	}
+}
+
+function checkPoint() {
+
+	if ($("#kmPointFlg").is(":checked")) {
+		$("#kmPointSelectArea").removeClass("label-disabled");
+		$("#kmPointSelect1").get(0).disabled = false;
+		$("#kmPointSelect2").get(0).disabled = false;
+		$("#kmPointMulti").removeClass("text-disabled");
+		$("#kmPointFix").removeClass("text-disabled");
+		if ($("#kmPointSelect1").is(":checked")) {
+			$("#kmPointMulti").get(0).disabled = false;
+			$("#kmPointFix").get(0).disabled = true;
+			$("#kmPointMulti").focus();
+			$("#kmPointFix").val("");
+		}
+		else if ($("#kmPointSelect2").is(":checked")) {
+			$("#kmPointMulti").get(0).disabled = true;
+			$("#kmPointFix").get(0).disabled = false;
+			$("#kmPointMulti").val("");
+			$("#kmPointFix").focus();
+		}
+	}
+	else {
+		$("#kmPointSelectArea").addClass("label-disabled");
+		$("#kmPointSelect1").get(0).disabled = true;
+		$("#kmPointSelect2").get(0).disabled = true;
+		$("#kmPointMulti").get(0).disabled = true;
+		$("#kmPointFix").get(0).disabled = true;
+		$("#kmPointMulti").addClass("text-disabled");
+		$("#kmPointFix").addClass("text-disabled");
+		$("#kmPointMulti").val("");
+		$("#kmPointFix").val("");
+	}
+}
+
+$(document).ready( function() {
+
+	$("#import_prompt").click( function() {
+		showPrompt();
+	});
+
+	$("#kmDiscountFlg").click(checkDiscount);
+
+	$("#kmPointFlg").click(checkPoint);
+
+	$("#kmDiscountSelect1, #kmDiscountSelect2").click(checkDiscount);
+
+	$("#kmPointSelect1, #kmPointSelect2").click(checkPoint);
+
+	checkDiscount();
+	checkPoint();
+
+	$("#kyaMileageName").focus();
+});
+//-->
+</script>
+
+	<div id="subMenu">
+        <div id="subMenuRight" class="subMenuLinks">
+            <a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+            <input type="submit" id="doHmma09000" style="display:none;"/>
+        </div><!-- subMenuRight -->
+    </div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma017B1');" class="back">&nbsp;</a>マイレージ管理
+	</h2>
+
+    <div class="tableBack pt10 pb10 pl15 pr15">
+        <p>
+            売上高か来店数のどちらか、或いは両方を登録してください。
+        </p>
+    </div>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+
+				<div class="pl15 pr15 pt15 mb0">
+					<table class="normalTable" width="100%">
+					<tr>
+						<th class="nowrap" width="10">
+							<p>名称</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="kyaMileageName" title="名称" maxlength="100" onkeypress="enterCancel(event||window.event);" style="width:300px;"/>
+							<span id="kyaMileageNameMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>期間</p>
+						</th>
+						<td>
+							<span>当日から過去&nbsp;<input type="text" class="T_currency inputText" id="mileageTerm" title="期間" maxlength="4" onkeypress="enterCancel(event||window.event);" style="width:50px;"/>&nbsp;日まで</span>
+							<span id="mileageTermMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>店舗</p>
+						</th>
+						<td>
+							<select id="tenpoGroupNo" title="店舗" onkeypress="enterCancel(event||window.event,'doSerch');">
+								<option value="0"></option>
+							</select>
+							<span id="tenpoGroupNoMessage" class="valimes"/>
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;優先度&nbsp;
+							<input type="text" class="T_currency inputText" id="mileagePriority" title="優先度" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:50px;"/>
+							<span id="mileagePriorityMessage" class="valimes"/>
+							<span class="f10">
+								&nbsp;※数値が低いほど優先度が高くなります。
+								&nbsp;&nbsp;&nbsp;※同一店舗で優先度が同じ場合、登録出来ません。
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>施術・店販</p>
+						</th>
+						<td>
+							<div id="kmSalesKbn"><!-- ラジオボタン用 -->
+								<input type="radio" id="kmSalesKbn1" name="kmSalesKbn" value="3" onkeypress="enterCancel(event||window.event);"/><label for="kmSalesKbn1">施術・店販</label>
+								&nbsp;&nbsp;／&nbsp;&nbsp;
+								<input type="radio" id="kmSalesKbn2" name="kmSalesKbn" value="1" onkeypress="enterCancel(event||window.event);"/><label for="kmSalesKbn2">施術</label>
+								&nbsp;&nbsp;／&nbsp;&nbsp;
+								<input type="radio" id="kmSalesKbn3" name="kmSalesKbn" value="2" onkeypress="enterCancel(event||window.event);"/><label for="kmSalesKbn3">店販</label>
+							</div>
+							<span id="kmSalesKbnMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>売上高</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="kmSalesUriS" title="売上高開始" maxlength="9" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+							<span id="kmSalesUriSMessage" class="valimes"/>円&nbsp;～&nbsp;
+							<input type="text" class="T_currency inputText" id="kmSalesUriE" title="売上高終了" maxlength="9" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+							<span id="kmSalesUriEMessage" class="valimes"/>円
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>来店数</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="kmComeCountS" title="来店数開始" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+							<span id="kmComeCountSMessage" class="valimes"/>回&nbsp;～&nbsp;
+							<input type="text" class="T_currency inputText" id="kmComeCountE" title="来店数終了" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+							<span id="kmComeCountEMessage" class="valimes"/>回
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>付加割引</p>
+						</th>
+						<td>
+							<input type="checkbox" id="kmDiscountFlg" name="kmDiscountFlg"/><label for="kmDiscountFlg">&nbsp;付加割引を使用する</label><br/>
+
+							<div id="kmDiscountSelect"><!-- ラジオボタン用 -->
+								<span id="kmDiscountSelectArea">
+									<input type="radio" id="kmDiscountSelect1" name="kmDiscountSelect" value="1" />
+									<label for="kmDiscountSelect1">
+									円割引
+									<input type="text" class="T_currency inputText" id="kmDiscountPrice" title="円割引" maxlength="9" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+									</label>
+									<span id="kmDiscountPriceMessage" class="valimes"/>円&nbsp;
+
+									&nbsp;&nbsp;／&nbsp;&nbsp;
+									<input type="radio" id="kmDiscountSelect2" name="kmDiscountSelect" value="2" />
+									<label for="kmDiscountSelect2">
+									％割引
+									<input type="text" class="T_currency inputText" id="kmDiscountPercent" title="％割引" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+									</label>
+									<span id="kmDiscountPercentMessage" class="valimes"/>％
+								</span>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>付加ポイント</p>
+						</th>
+						<td>
+							<input type="checkbox" id="kmPointFlg" name="kmPointFlg"/><label for="kmPointFlg">&nbsp;付加ポイントを使用する</label>
+							<span class="f10">
+								&nbsp;&nbsp;&nbsp;※ポイントシステムの利用設定がされていないと反映されません。
+							</span>
+							<br/>
+
+							<div id="kmPointSelect"><!-- ラジオボタン用 -->
+								<span id="kmPointSelectArea">
+									<input type="radio" id="kmPointSelect1" name="kmPointSelect" value="1" />
+									<label for="kmPointSelect1">
+									倍ポイント
+									<input type="text" class="T_currency inputText" id="kmPointMulti" title="倍ポイント" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+									</label>
+									<span id="kmPointMultiMessage" class="valimes"/>倍
+
+									&nbsp;&nbsp;／&nbsp;&nbsp;
+									<input type="radio" id="kmPointSelect2" name="kmPointSelect" value="2" />
+									<label for="kmPointSelect2">
+									固定ポイント
+									<input type="text" class="T_currency inputText" id="kmPointFix" title="固定ポイント" maxlength="6" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
+									</label>
+									<span id="kmPointFixMessage" class="valimes"/>ポイント
+								</span>
+							</div>
+						</td>
+					</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doUpdate');" shape="rect">編集</a>
+			<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none" />
+		</td></tr>
+	</table>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma017B1');" class="backSamePage">マイレージ一覧</a>
+		<input type="submit" id="doHmma017B1" style="display:none"/>
+	</div>
+
+<input type="hidden" id="salesImportAuth" />
+
+</form>
+</body>
+
+</html>

@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00808title">カンタン宛名（表面用）</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/event/event-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop-min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script LANGUAGE="javascript">
+<!--
+	window.onload = function() {
+
+		if (document.getElementById("pRegType1") != null && document.getElementById("pRegType1").value == "3") {
+
+			var yoko = 21000;
+			var hidariYohaku = parseFloat($("#hidariYohaku").val());
+			yoko -= (hidariYohaku * 100);
+			yoko -= (parseFloat($("#sheYoko").val()) * 100 * parseInt($("#columns").val()));
+			yoko -= (parseFloat($("#horizonSP").val()) * 100 * (parseInt($("#columns").val()) - 1));
+			var migiYohaku = Math.round(yoko) / 100;
+
+			var ueYohaku = parseFloat($("#ueYohaku").val());
+			var tate = 29700;
+			tate -= (ueYohaku * 100);
+			tate -= (parseFloat($("#sheTate").val()) * 100 * parseInt($("#rows").val()));
+			tate -= (parseFloat($("#verticalSP").val()) * 100 * (parseInt($("#rows").val()) - 1));
+			var shitaYohaku = Math.round(tate) / 100;
+
+			$("#hidariAdjust").val(0);
+			$("#migiAdjust").val(0);
+			$("#ueAdjust").val(0);
+			$("#shitaAdjust").val(0);
+
+			if(hidariYohaku < 5){
+				$("#hidariAdjust").val(5 - hidariYohaku);
+			}
+			if(migiYohaku < 5){
+				$("#migiAdjust").val(5 - migiYohaku);
+			}
+			if(ueYohaku < 5){
+				$("#ueAdjust").val(5 - ueYohaku);
+			}
+			if(shitaYohaku < 5){
+				$("#shitaAdjust").val(5 - shitaYohaku);
+			}
+
+		}
+
+		setPaperSize();
+		//この中でプレビュー画像を作成
+		setPrintForm(true);
+	};
+ -->
+</script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+
+<form id="hmma00808Form">
+
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+					<span id="isgoHmma00800999AuthFlg-1">
+						<td class="stay">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true">宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<!-- 差出人面印刷権限有り -->
+					<span id="isgoHmma00803999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true" onclick="return warningDialog(false)" >差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<!-- 差出人登録権限有り -->
+					<span id="isgoHmma00900999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(false)" >差出人の登録</a>
+						</td>
+					</span>
+					<!-- ユーザ定義用紙権限有り -->
+					<span id="isgoHmma00820999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(false)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+
+	<div id="mainContents" class="pt10 pb10 tableBack">
+		<table width="100%"><tr>
+		<td class="pl15">
+			<table class="mb7">
+				<tr>
+					<td class="stepEnd">
+						ステップ1
+	        	<a id="doHmma00800-1Link" onclick="linkSubmit('doHmma00800-1');" style="cursor:pointer;" title="用紙の選択"><p>用紙の選択</p></a>
+	        	<input type="submit" id="doHmma00800-1" style="display:none;"/>
+					</td>
+					<td width="20">
+						<img id="step1to2Img" src="../../../img/hmma/step/step_end_end.gif" alt="" />
+					</td>
+					<td class="stepEnd">
+						ステップ2
+	        	<span id="isNotpan2Flg">
+	        		<p>宛先の選択</p>
+	        	</span>
+	        	<span id="ispan2Flg">
+	            <a id="doHmma00851-1Link" onclick="linkSubmit('doHmma00851-1');" style="cursor:pointer;" title="宛先の選択"><p>宛先の選択</p></a>
+	            <input type="submit" id="doHmma00851-1" style="display:none;"/>
+	        	</span>
+					</td>
+					<td width="20">
+						<img id="step2to3Img" src="../../../img/hmma/step/step_end_on.gif" alt="" />
+					</td>
+					<td class="stepOn">
+						ステップ3
+	        	<span id="isNotpan3Flg">
+	        		<p>印刷</p>
+	        	</span>
+	        	<span id="ispan3Flg">
+	            <a id="doHmma00808-1Link" onclick="linkSubmit('doHmma00808-1');" style="cursor:pointer;" title="DMの印刷"><p>印刷</p></a>
+	            <input type="submit" id="doHmma00808-1" style="display:none;"/>
+	        	</span>
+					</td>
+					<td width="20">
+						<img id="step2to3Img" src="../../../img/hmma/step/step_off_off_.gif" alt="" />
+					</td>
+				</tr>
+			</table>
+
+				<div class="mb10"><a onclick="dispDetail();"><img src="../../../img/hmma/icon/help_w.png"/>フォントが小さくなる場合</a></div>
+				<div id="helpMessage" style="dummy" class="c_title">
+            顧客名、住所が長くなるとフォントが小さくなります。
+            顧客管理から以下のようにデータを更新すると改行が入りフォントが大きくなります。<br/>
+            ・顧客名のフォントが小さい場合→氏名（社名）に空白を２つ入れることで改行されフォントが大きくなります。<br/>
+            ・住所のフォントが小さい場合→市・区、番地、アパート・マンションの項目に分けて入力すると、それぞれの項目で改行されフォントが大きくなります。<br/>
+				</div>
+
+		</td>
+		</tr></table>
+	</div>
+
+	<!-- ココカラ -->
+	<div class="tableBack pt5 pb5 pl15 clearfix">
+		<select id="pdfKokyakuFromto"/><br/>
+		<a id="doPrintPdfLink" href="javascript:void(0)" onclick="javascript:printPDF('hmma00806.html', true)" class="dummy"><img src="../../../img/hmma/icon/pdf.gif" />印刷用PDFを出力する</a>
+
+		<a id="doOperationOpenSelTempWindowLink" class="dummy" onclick="linkSubmit('doOperationOpenSelTempWindow');">デザインの編集</a>
+		<input type="button" id="doOperationOpenSelTempWindow" style="display:none;" disabled="dummy"/>
+
+		<a id="doSenderEditLink" class="dummy" onclick="linkSubmit('doSenderEdit');">差出人の編集</a>
+		<input type="button" id="doSenderEdit" style="display:none;" disabled="dummy"/>
+
+		<select id="putFont" style="visibility:hidden;">
+			<option value="0"></option>
+		</select>
+
+
+	</div>
+
+	<div id="layoutView">
+		<!--
+		<font class="c_title">＜レイアウト＞</font><br/>
+		<img src="../../../img/dm/layout_color.gif" /><br/>
+		-->
+		<!--枠-->
+		<!--
+		<div id="waku" class="dm_waku">
+	  </div>
+		-->
+	</div>
+
+
+	<div class="tableBack pt15 pb15" style="background:#edd8b7;">
+		<table width="100%">
+			<tr>
+				<td colspan="3" align="center">
+					<span id="pdfToImageInfo" style="dummy">
+						処理中です、しばらくお待ちください。
+					</span>
+        	<span id="displayIndex" style="dummy">
+	        	<span id="displayPageNo" />ページ目を表示しています。
+        	</span>
+				</td>
+			</tr>
+			<tr>
+				<td align="right">
+					<a id="doPrevImageLink" disabled="dummy" onclick="setPdfToImagePrev();"><img id="doPrevImageButton" src="../../../img/hmma/buttons/btn_prev_atena_off.png" class="mr10" /></a>
+					<input type="submit" id="doPrevImage" value=" ＜ " style="display:none;" />
+				</td>
+				<td align="center" width="10%">
+					<br/>
+					<img id="pdfToImage" src="dummy" style="dummy"/>
+				</td>
+				<td align="left">
+					<a id="doNextImageLink" disabled="dummy" onclick="setPdfToImageNext();"><img id="doNextImageButton" src="../../../img/hmma/buttons/btn_next_atena_off.png" class="ml10" /></a>
+					<input type="submit" id="doNextImage" value=" ＞ " style="display:none;" />
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+	<h3 class="mb0">印刷対象一覧</h3>
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<span id="isPreview-1" te:omittag="true">
+				<td style="min-width:80px;" >
+					<p><nobr>プレビュー</nobr></p>
+				</td>
+			</span>
+
+			<td id="doSelectionOrderSortLink" onclick="linkSubmit('doSelectionOrderSort');" style="cursor:pointer;" title="選択順で並べ替え" class="dummy">
+				<div  class="maillist_title_cell">
+					<p><a><nobr>選択順</nobr></a></p>
+					<input type="submit" id="doSelectionOrderSort" style="display:none;"/>
+				</div>
+			</td>
+
+			<td style="min-width:80px;" >
+				<p><nobr>登録日付</nobr></p>
+			</td>
+
+			<td id="doKyaNameSortLink" onclick="linkSubmit('doKyaNameSort');" style="cursor:pointer;min-width:80px;" title="顧客名で並べ替え" class="dummy">
+				<a><nobr>顧客名</nobr></a>
+				<input type="submit" id="doKyaNameSort" style="display:none;"/>
+			</td>
+
+
+			<td style="min-width:280px;" >
+				<p><nobr>住所</nobr></p>
+			</td>
+			<td style="min-width:80px;" >
+				<p><nobr>電話番号</nobr></p>
+			</td>
+
+			<td id="doKyakaiinNoSortLink" onclick="linkSubmit('doKyakaiinNoSort');" style="cursor:pointer;min-width:80px;" title="会員番号で並べ替え" width="8%" class="dummy">
+				<div  class="maillist_title_cell">
+					<p><a><nobr>会員番号</nobr></a></p>
+					<input type="submit" id="doKyakaiinNoSort" style="display:none;"/>
+				</div>
+			</td>
+
+			<td width="8%" class="nowrap" style="min-width:80px;" >
+				<p>初回来店動機</p>
+			</td>
+
+			<td id="doTotalSortLink" onclick="linkSubmit('doTotalSort');" style="cursor:pointer;min-width:80px;" title="累計売上高で並べ替え" class="dummy">
+				<div class="maillist_title_cell nowrap">
+					<a>累計売上高</a>
+					<input type="submit" id="doTotalSort" style="display:none;"/>
+				</div>
+			</td>
+
+			<td id="doVisitCountSortLink" onclick="linkSubmit('doVisitCountSort');" style="cursor:pointer;min-width:80px;" title="累計来店回数で並べ替え" class="dummy">
+				<div class="maillist_title_cell nowrap">
+					<a>累計来店回数</a>
+					<input type="submit" id="doVisitCountSort" style="display:none;"/>
+				</div>
+			</td>
+
+		</tr>
+		<tr>
+			<tbody id="displayKokyakuItems">
+				<tr id="mgIndividualKokyakurow" class="dummy">
+					<span id="isPreview-2" te:omittag="true">
+						<td class="nowrap">
+							<p>
+								<a id="doselectedDetailLink" onclick="dummy" ><img src="../../../img/hmma/icon/note.gif" />プレビュー</a>
+								<input type="submit" id="doSelectedDetail" value="プレビュー" style="display:none;" />
+							</p>
+						</td>
+					</span>
+					<td class="nowrap">
+						<p>
+							<span id="selectionOrder" te:omittag="true"/>
+						</p>
+					</td>
+					<td class="nowrap">
+						<p>
+							<span id="regDate" te:omittag="true"></span>
+						</p>
+					</td>
+					<td class="nowrap">
+						<p>
+							<span id="kyaName" te:omittag="true"></span>
+						</p>
+					</td>
+					<td>
+						<p>
+						<span id="kyaAddTp" title="dummy"><span id="kyaAddressDsp" te:omittag="true"/></span>
+						</p>
+					</td>
+					<td class="nowrap">
+						<p><span id="kyaTel1" te:omittag="true"/></p>
+					</td>
+					<td class="end">
+						<p><span id="kyaPublicKaiinNo" te:omittag="true"/></p>
+					</td>
+					<td class="nowrap">
+	  					<p><span id="kyaDoukiDisp" te:omittag="true"/></p>
+					</td>
+					<td class="nowrap">
+	  					<p><span id="total" te:omittag="true"/></p>
+					</td>
+					<td class="nowrap">
+	  					<p><span id="kviVisitCount" te:omittag="true"/></p>
+					</td>
+				</tr>
+			</tbody>
+		</tr>
+	</table>
+	<!-- ココマデ -->
+
+    	<div class="tableBack pt15 pb15">
+    		<table width="100%">
+    			<tr>
+    				<td width="260">&nbsp;
+
+    				</td>
+    				<td class="pagerBottom" align="center">&nbsp;
+
+    					<span id="isdspPrevFlg-21" class="prev">
+                	<a id="goHmma00808-23"
+                	   href="javascript:void(0);"
+                	   onclick="movePage008('00808','doMoveSelfPage',0,true,false);return false;"
+                	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+                	<span id="isNotnowPageFlg">
+                		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+                			<span id="page" te:omittag="true"/>
+                		</a>
+                	</span>
+                	<span id="isnowPageFlg" class="stay">
+                		<span id="page" te:omittag="true"/>
+                	</span>
+                </span>
+
+    					<span id="isdspNextFlg-21" class="next">
+                	<a id="goHmma00808-25"
+                	   href="javascript:void(0);"
+                	   onclick="movePage008('00808','doMoveSelfPage',0,false,true);return false;"
+                	   style="cursor:pointer;text-decoration: none;">
+                		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+    					</span>
+
+    				</td>
+    				<td class="pagerBottom2" width="260" align="right">
+
+    					表示件数:
+    					<div id="pageLimit00808Items">
+    						<input type="hidden" id="pageLimit00808Index"/>
+    						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+    						</span>
+    					</div>
+    				</td>
+    			</tr>
+    		</table>
+    	</div>
+
+    	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+
+
+
+
+	<div class="tableBackPerfect padding1015">
+		<a onclick="linkSubmit('doHmma00851-1');" style="cursor:pointer;" class="btn btn_large1 bold"><img src="../../../img/hmma/icon/cursor_prev.gif" alt="" />前のステップへ</a>
+   				<input type="submit" id="doHmma00851-1" style="display:none;"/>
+	</div>
+
+<input type="submit" id="submit" style="display:none;"/>
+<input type="submit" id="doMakePdf" value="pdf作成" style="display:none;" class="btn"/>
+
+<div id="postCardStr" style="display:none;"/>
+
+<input type="hidden" class="ipt" id="ueYohaku" title="用紙上余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="hidariYohaku" title="用紙左余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="shitaYohaku" title="用紙下余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="migiYohaku" title="用紙右余白" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="sheYoko" title="シール横幅" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="sheTate" title="用シール縦幅" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="horizonSP" title="シール横間隔" style="ime-mode: disabled;" size="10"/>
+<input type="hidden" class="ipt" id="verticalSP" title="シール上下間隔" style="ime-mode: disabled;" size="10"/>
+
+
+<input type="hidden" id="putAteAddTP" />
+<input type="hidden" id="putAteTP" />
+<input type="hidden" id="putSashiAddTP" />
+<input type="hidden" id="putSashiTP" />
+
+
+<input type="hidden" id="pRegType1" />
+<input type="hidden" id="pRegType2" />
+<input type="hidden" id="dmLblCount" />
+
+<input type="hidden" id="putFormY" />
+<input type="hidden" id="putFormX" />
+<input type="hidden" id="putPrintDest" />
+<input type="hidden" id="putTextDest" />
+<input type="hidden" id="putAddWaku" />
+<input type="hidden" id="putPostCardStr" />
+<input type="hidden" id="putPostSp" />
+<input type="hidden" id="putAtesaki" />
+<input type="hidden" id="putSashi" />
+
+<input type="hidden" id="putKouY"/>
+<input type="hidden" id="putKouX"/>
+<input type="hidden" id="putAddNoY" />
+<input type="hidden" id="putAddNoX" />
+<input type="hidden" id="putAtesakiY" />
+<input type="hidden" id="putAtesakiX" />
+<input type="hidden" id="putAtesakiAddY" />
+<input type="hidden" id="putAtesakiAddX" />
+<input type="hidden" id="putSashiY" />
+<input type="hidden" id="putSashiX" />
+<input type="hidden" id="putSashiAddY" />
+<input type="hidden" id="putSashiAddX" />
+<input type="hidden" id="putSashiAddNoY" />
+<input type="hidden" id="putSashiAddNoX" />
+
+<input type="hidden" id="setXYFlg" />
+<input type="hidden" id="paperPosX" />
+<input type="hidden" id="paperPosY" />
+
+<input type="hidden" id="sideMenuOpenflg"/>
+<input type="hidden" id="wFilePath"/>
+<input type="hidden" id="wFilePath2"/>
+<input type="hidden" id="wFilePath3"/>
+
+
+<input type="hidden" id="putKouWidth"/>
+<input type="hidden" id="putKouHeight"/>
+<input type="hidden" id="putPostWidth"/>
+<input type="hidden" id="putPostHeight"/>
+<input type="hidden" id="putAteWidth"/>
+<input type="hidden" id="putAteHeight"/>
+<input type="hidden" id="putAteAddWidth"/>
+<input type="hidden" id="putAteAddHeight"/>
+<input type="hidden" id="putSashiWidth"/>
+<input type="hidden" id="putSashiHeight"/>
+<input type="hidden" id="putSashiAddWidth"/>
+<input type="hidden" id="putSashiAddHeight"/>
+<input type="hidden" id="putSashiPostWidth"/>
+<input type="hidden" id="putSashiPostHeight"/>
+
+<input type="hidden" id="fputKouY"/>
+<input type="hidden" id="fputKouX"/>
+<input type="hidden" id="fputAddNoY" />
+<input type="hidden" id="fputAddNoX" />
+<input type="hidden" id="fputAtesakiY" />
+<input type="hidden" id="fputAtesakiX" />
+<input type="hidden" id="fputAtesakiAddY" />
+<input type="hidden" id="fputAtesakiAddX" />
+<input type="hidden" id="fputSashiY" />
+<input type="hidden" id="fputSashiX" />
+<input type="hidden" id="fputSashiAddY" />
+<input type="hidden" id="fputSashiAddX" />
+<input type="hidden" id="fputSashiAddNoY" />
+<input type="hidden" id="fputSashiAddNoX" />
+<input type="hidden" id="fputFormY" />
+<input type="hidden" id="fputFormX" />
+
+<input type="hidden" id="initFlg"/>
+
+<input type="hidden" id="intIndex" />
+<input type="hidden" id="intMaxIndex" />
+<input type="hidden" id="omoteUra" />
+
+<input type="hidden" id="openSelTempWindowFlg" />
+<input type="hidden" id="blnConf"/>
+<input type="text" id="putFontSave" style="display:none;" />
+
+<input type="hidden" id="fontStyle" />
+<input type="hidden" id="putSheeruKyaku" />
+
+<input type="hidden" id="putKojinSyo" />
+<input type="hidden" id="putKigyoSyo" />
+
+<input type="hidden" id="mgIndividualKokyakuItemsSave"/>
+
+<input type="hidden" id="dmsCoName" />
+<input type="hidden" id="dmsBusyo" />
+<input type="hidden" id="dmsBuka" />
+<input type="hidden" id="dmsName" />
+<input type="hidden" id="dmsPostNo1" />
+<input type="hidden" id="dmsAddcd" />
+<input type="hidden" id="dmsAddress1" />
+<input type="hidden" id="dmsAddress2" />
+<input type="hidden" id="dmsAddress3" />
+<input type="hidden" id="dmsTel1" />
+
+<input type="hidden" id="pageNum00808"/>
+<input type="hidden" id="pageLimit00808ItemsSave" />
+<input type="hidden" id="page00808"/>
+<input type="hidden" id="clkPrevFlg00808"/>
+<input type="hidden" id="clkNextFlg00808"/>
+<input type="hidden" id="clkLastFlg00808"/>
+<input type="hidden" id="lastPageNum00808"/>
+<input type="hidden" id="pageLimit00808"/>
+<input type="hidden" id="dispCntFrom"/>
+<input type="hidden" id="imageTmpFolder"/>
+<input type="hidden" id="pdfKokyakuFromtoItemsSave"/>
+<input type="hidden" id="sortType008"/>
+
+<input type="hidden" id="columns" />
+<input type="hidden" id="rows" />
+
+<input type="hidden" id="dummyWakuFlag"/>
+
+<input type="hidden" id="hidariAdjust" />
+<input type="hidden" id="migiAdjust" />
+<input type="hidden" id="ueAdjust" />
+<input type="hidden" id="shitaAdjust" />
+
+</form>
+</body></html>

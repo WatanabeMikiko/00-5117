@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:te="http://www.seasar.org/teeda/extension"
+	xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>dummy</title>
+<!-- hmmn共通css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmmn/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmmn/hmmn.css"/>
+<!-- パワナレ共通js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmConst.js"></script>
+<script language="JavaScript">
+var submitcount = 0;
+
+function doubleSubmitChk() {
+if (submitcount > 0) {
+alert("処理中です。しばらくお待ちください。");
+return false;
+} else {
+submitcount++;
+return true;
+}
+}
+
+
+
+window.onunload=function(){
+  submitcount = 0;
+}
+</script>
+</head>
+<!-- HTMLがUTF-8なのでフォントを明示的に指定 -->
+<body style='font-family: "ＭＳ Ｐゴシック" ,sans-serif;'>
+<div id="mainContainer">
+<table width="1200" height="750" border="1">
+<tr>
+	<!-- ヘッダー -->
+	<td width="1200" height="50" colspan="2" bgcolor="#DFDFDF">
+		<te:include id="includeHeader" te:src="/layout/hmmn/hmmnHeader.html" />
+	</td>
+</tr>
+<tr>
+	<!-- サイドメニュー -->
+	<td width="150" height="700" valign="top" bgcolor="#AABFFF">
+		<te:include id="includeSideMenu" te:src="/layout/hmmn/hmmnSideMenu.html" />
+	</td>
+	<!-- 各画面（※te:includeChildBodyは1つだけ） -->
+	<td width="1050" height="700" valign="top">
+		<te:includeChildBody id="includeChildBody"/>
+	</td>
+</tr>
+</table>
+</div><!-- mainContainer -->
+</body></html>

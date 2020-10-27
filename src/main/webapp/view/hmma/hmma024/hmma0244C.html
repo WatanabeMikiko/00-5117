@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－商品一覧</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma0244C.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<base target="_self"/>
+
+<style type="text/css">
+<!--
+.selectGoods {
+	font-weight:bold;
+	padding: 8px 12px 7px 12px;
+	background:#ffffff;
+	margin-bottom:4px;
+	margin-right:8px;
+
+	}
+.btnDelete			{ margin-top:2px; float:right; display:block; width:15px; height:16px; background: url(../../../img/hmma/buttons/btn_sort_delete_off.png) no-repeat 1px 1px;}
+.btnDelete:hover	{ background: url(../../../img/hmma/icon/delete_sort.png) no-repeat;}
+-->
+</style>
+</head>
+<body id="blankWindow">
+<form id="hmma0244CForm" onSubmit="return doubleSubmitChk()">
+
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div id="skroll" class="skrollGoodsListModal">
+
+	<table width="100%">
+
+			<tr>
+			<td class="tableBackTop">
+				<h3><img src="../../../img/hmma/icon/search.gif" />検索</h3>
+				<div class="pl15 pr15">
+					<h4>通常検索</h4>
+					<div class="pl10">
+						<table width="100%">
+							<tr>
+								<th style="width:auto;">
+									<div class="inlineBox">商品コード<input type="text" class="inputText" id="schGoodsId" title="商品コード" style="ime-mode: active; width:134px;" onkeypress="enterCancel(event||window.event);"/></div>
+									<div class="inlineBox">商品グループ <select id="schGoodsGroup"/></div>
+									<div class="inlineBox">商品名 <input type="text" class="inputText" id="schGoodsName" title="商品名" style="ime-mode: active; width:250px;" onkeypress="enterCancel(event||window.event);"/></div>
+								</th>
+
+							</tr>
+						</table>
+					</div>
+				</div>
+				<!--
+					<div id="isNotsearchOpendFlg-2" class="switchMenu_hm024_on">
+
+	    			<p class="mb10"><span class="bold"><img src="../../../img/hmma/icon/search.gif" class="mr2" />絞込検索</span>　絞込条件を入力して「検索する」ボタンをクリックして下さい。</p>
+	 					<table class="switchTable">
+							<tr>
+								<th width="5%" class="nowrap">
+									<p><img src="../../../img/hmma/icon/circle.gif" class="mr2" />商品グループ</p>
+								</th>
+								<td>
+									<select id="schGoodsGroup"/>
+								</td>
+							</tr>
+						</table>
+					</div>-->
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a onclick="goodsSerch();" class="btn btn_5c centerAuto"><img src="../../../img/hmma/icon/search.gif" alt="" />検索する</a>
+				<input type="submit" id="doSerchByMultiple" style="display:none;"/>
+				<input type="submit" id="doOpenSearch" style="display:none;"/>
+			</td>
+		</tr>
+		<!-- =======================五十音======================= -->
+<!--
+		<tr>
+			<td class="tableBackBottom pb15">
+				<div class="pl15 pr15">
+				<h4>五十音順検索</h4>
+				<div class="pl10">
+					<a onclick="linkSubmit('doSerchByKashiraMojiA');" class="btn btn_1c fleft mr2">あ</a>
+					<input type="submit" class="btn" value="あ" id="doSerchByKashiraMojiA" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiKa');" class="btn btn_1c fleft mr2">か</a>
+					<input type="submit" class="btn" value="か" id="doSerchByKashiraMojiKa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiSa');" class="btn btn_1c fleft mr2">さ</a>
+					<input type="submit" class="btn" value="さ" id="doSerchByKashiraMojiSa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiTa');" class="btn btn_1c fleft mr2">た</a>
+					<input type="submit" class="btn" value="た" id="doSerchByKashiraMojiTa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiNa');" class="btn btn_1c fleft mr2">な</a>
+					<input type="submit" class="btn" value="な" id="doSerchByKashiraMojiNa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiHa');" class="btn btn_1c fleft mr2">は</a>
+					<input type="submit" class="btn" value="は" id="doSerchByKashiraMojiHa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiMa');" class="btn btn_1c fleft mr2">ま</a>
+					<input type="submit" class="btn" value="ま" id="doSerchByKashiraMojiMa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiYa');" class="btn btn_1c fleft mr2">や</a>
+					<input type="submit" class="btn" value="や" id="doSerchByKashiraMojiYa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiRa');" class="btn btn_1c fleft mr2">ら</a>
+					<input type="submit" class="btn" value="ら" id="doSerchByKashiraMojiRa" style="display:none;"/>
+					<a onclick="linkSubmit('doSerchByKashiraMojiWa');" class="btn btn_1c fleft mr2">わ</a>
+					<input type="submit" class="btn" value="わ" id="doSerchByKashiraMojiWa" style="display:none;"/>
+				</div>
+				</div>
+			</td>
+		</tr>
+-->
+		<!-- =======================五十音======================= -->
+
+	</table>
+
+
+<div class="tableBack clear">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap"></td>
+			<td class="nowrap"><p>商品コード</p></td>
+			<td class="nowrap" width="10"><p>商品グループ</p></td>
+			<td class="sort" onclick="linkSubmit('doGoodsNameSort');">
+				<div  class="maillist_title_cell">
+					<a id="doGoodsNameSortLink" title="商品名">
+						<p>商品名</p>
+					</a>
+					<input type="submit" id="doGoodsNameSort" style="display:none;"/>
+					<div id="goodsNameSortAsc" class="sortCursor" style="dummy">
+						<img src="../../../img/hmma/buttons/btn_upper.gif" />
+					</div>
+					<div id="goodsNameSortDesc" class="sortCursor" style="dummy">
+						<img src="../../../img/hmma/buttons/btn_lower.gif" />
+					</div>
+				</div>
+<!--				<input type="submit" id="doGoodsNameSortAsc" class="btn_sort" value="ascbtnLabel" disabled="dummy"/>
+				<input type="submit" id="doGoodsNameSortDesc" class="btn_sort" value="descbtnLabel" disabled="dummy"/>-->
+			</td>
+			<span id="isAuthBrowseCost-2">
+				<td class="sort" onclick="linkSubmit('doGoodsPriceSort');">
+					<div  class="maillist_title_cell">
+						<a id="doKyaAddressSortLink" title="商品原価">
+							<p>商品原価</p>
+						</a>
+						<input type="submit" id="doGoodsPriceSort" style="display:none;"/>
+						<div id="goodsPriceSortAsc" class="sortCursor" style="dummy">
+							<img src="../../../img/hmma/buttons/btn_upper.gif" />
+						</div>
+						<div id="goodsPriceSortDesc" class="sortCursor" style="dummy">
+							<img src="../../../img/hmma/buttons/btn_lower.gif" />
+						</div>
+					</div>
+	<!--				<input type="submit" id="doGoodsPriceSortAsc" class="btn_sort" value="ascbtnLabel" disabled="dummy"/>
+					<input type="submit" id="doGoodsPriceSortDesc" class="btn_sort" value="descbtnLabel" disabled="dummy"/>-->
+				</td>
+			</span>
+		</tr>
+
+		<!-- 繰り返し-->
+		<tbody id="goodsItems">
+			<tr id="goodsrow" class="dummy">
+				<td class="nowrap">
+					<a href="#" id="goodsLink1" onclick="dummy" class="btn_s btn_2c_s fleft" style="cursor:hand;">選択</a>
+				</td>
+			  	<td class="nowrap" width="5"><!-- 商品コード -->
+			  		<p><span id="gdsPublicGoodsCd" te:omittag="true"/></p>
+				</td>
+				<td class="nowrap" width="15"><!-- 商品グループ -->
+				  	<p><span id="gdsGoodsGroupName" te:escape="false" te:omittag="true"/></p>
+			  	</td>
+				<td><!-- 商品名 -->
+				  	<p id="goodsSalesKbnIcon" class="dummy"><span id="gdsGoodsName" te:omittag="true"/></p>
+			  	</td>
+			  	<span id="isAuthBrowseCost-3">
+					<td class="nowrap" width="10"><!-- 金額 -->
+						<p><span id="isGoodsPriceAll" >
+							<span id="gddGoodsCost" te:omittag="true"/>円
+						</span>
+						<span id="isGoodsPriceUnit">
+							<a id="doHmma02416" onclick="linkSubmit('doHmma02416')" class="btn_s btn_6c_s fleft">詳細を見る</a>
+							<!--<input type="button" id="doHmma02416" value="詳細を見る" class="btn" onclick="dummy" style="display:none;"/>-->
+						</span></p>
+					</td>
+				</span>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+
+
+<!-- ページ遷移（下部） -->
+<div class="tableBack pt15 pb15">
+	<table width="100%">
+		<tr>
+			<td width="260">
+				&nbsp;
+			</td>
+			<td class="pagerBottom" align="center">
+				<span id="isdspPrevFlg-21" class="prev">
+						<a onclick="movePage024('0244C','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ
+						</a>
+				</span>
+				<span id="pageItems-21">
+					<input type="hidden" id="pageIndex-x"/>
+					<span id="isNotnowPageFlg">
+							<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+								<span id="page" te:omittag="true"/>
+							</a>
+					</span>
+
+					<span id="isnowPageFlg">
+						<span id="page" te:omittag="true"/>&nbsp;
+					</span>
+				</span>
+				<span id="isdspNextFlg-21" class="next">
+						<a onclick="movePage024('0244C','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />
+						</a>&nbsp;
+				</span>
+			</td>
+			<td class="pagerBottom2" width="260" align="right">
+				表示件数:
+				<div id="pageLimit0244CItems">
+					<input type="hidden" id="pageLimit0244CIndex"/>
+					<span id="pageLimitList" class="dummy">
+						<a id="selectPageLimitLinks" onclick="dummy">
+							<span id="value" te:omittag="true"/>
+						</a>
+						<input type="submit" id="doSelectPageLimit" style="display:none;"/>
+					</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+					<h3>選択商品</h3>
+					<ul id="selectedGoodsBody" class="pl10">
+					</ul>
+
+
+
+	<div class="tableBackTop centerAlign pt10 pb10">
+		<a onclick="multiplSelectGoods();" class="btn btn_7c centerAuto mb15">選択商品を確定</a>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	</div>
+
+<!-- save data 0244C -->
+<input type="hidden" id="schGoodsGroupItemsSave" />
+<input type="hidden" id="schMaterialGroupItemsSave" />
+<input type="hidden" id="goodsItemsSave" />
+<input type="hidden" id="pageNum0244C"/>
+<input type="hidden" id="sortType0244C"/>
+<input type="hidden" id="pageLimit0244CItemsSave" />
+<input type="hidden" id="page0244C"/>
+<input type="hidden" id="clkPrevFlg0244C"/>
+<input type="hidden" id="clkNextFlg0244C"/>
+<input type="hidden" id="clkPrevBlockFlg0244C"/>
+<input type="hidden" id="clkNextBlockFlg0244C"/>
+<input type="hidden" id="clkLastFlg0244C"/>
+<input type="hidden" id="lastPageNum0244C"/>
+<input type="submit" id="deldel"  style="display:none;"/>
+
+</form>
+<!-- ダミーフォーム -->
+<form id="hmma0244CDummyForm"></form>
+</body></html>

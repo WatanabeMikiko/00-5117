@@ -1,0 +1,31 @@
+a.selected       {color:#333; cursor:default; text-decoration:none;}
+.reservation-change-history																{}
+.reservation-change-history .unit														{font-size:10px; margin-left:3px;}
+.reservation-change-history ul li														{margin-top:15px;}
+.reservation-change-history ul li:nth-of-type(1)										{margin-top:0px;}
+
+.reservation-change-history ul li > table												{width:100%; table-layout:auto; box-sizing:border-box; box-shadow:1px 1px 4px 0px rgba(0,0,0,0.1); -moz-box-shadow:1px 1px 4px 0px rgba(0,0,0,0.1); -webkit-box-shadow:1px 1px 4px 0px rgba(0,0,0,0.1);}
+.reservation-change-history ul li > table tr th,
+.reservation-change-history ul li > table tr td											{font-weight:normal; border:1px solid #c6c7be;}
+.reservation-change-history ul li > table tr th											{background:#f7f7f5; padding:4px 8px;}
+.reservation-change-history ul li > table tr td											{vertical-align:top; background:#fff; padding:8px;}
+.reservation-change-history ul li > table thead tr th									{background:#e8e8e8; padding:10px;}
+.reservation-change-history ul li > table thead tr th .category							{font-size:10px; font-weight:normal; color:#fff; background:#5fc35d; padding:4px 8px; border-radius:3px; display:online-block;}
+.reservation-change-history ul li > table thead tr th .change							{background:#565656;}
+.reservation-change-history ul li > table thead tr th .delete							{background:#dc0c0c;}
+.reservation-change-history ul li > table thead tr th p									{font-weight:normal; margin-left:10px; vertical-align:middle; display:inline-block;}
+.reservation-change-history ul li > table thead tr th p .colon							{padding:0 2px;}
+.reservation-change-history ul li > table thead tr th p span img						{margin:0 1px 0 2px; display:inline-block;}
+.reservation-change-history ul li > table tbody	tr:nth-of-type(1) th:nth-of-type(1)		{width:80px;}
+.reservation-change-history ul li > table tbody	tr:nth-of-type(1) th:nth-of-type(2)		{width:75px;}
+.reservation-change-history ul li > table tbody	tr:nth-of-type(1) th:nth-of-type(3)		{width:125px;}
+.reservation-change-history ul li > table tbody	tr:nth-of-type(1) th:nth-of-type(4)		{width:70px;}
+.reservation-change-history ul li > table tbody	tr:nth-of-type(1) th:nth-of-type(5)		{width:70px;}
+.reservation-change-history table.menu													{width:100%;}
+.reservation-change-history table.menu tr td											{padding:2px 0; border:0;}
+.reservation-change-history table.menu tr td:nth-of-type(2)								{text-align:right; padding-left:4px;}
+.reservation-change-history table.menu tr td:nth-of-type(3)								{width:40px; text-align:right; padding-left:4px;}
+.reservation-change-history ul li > table tfoot tr th									{font-weight:bold; text-align:center;}
+.reservation-change-history ul li > table tfoot tr th img								{margin-bottom:3px; margin-right:2px;}
+.reservation-change-history ul li > table tfoot tr td .type								{margin-top:15px;}
+.reservation-change-history ul li > table tfoot tr td .type:nth-of-type(1)				{margin-top:0px;}

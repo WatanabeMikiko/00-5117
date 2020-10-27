@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 年代設定</title>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+
+<style type="text/css">
+
+</style>
+
+</head>
+<body>
+<form id="hmma090C2Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>
+		<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/>
+		<input type="hidden" id="syozokuTenpoGroupName" />
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pr15 pt10 pb10 clearfix">
+		<p>
+			※年齢幅の間があかないように登録してください。<br/>
+			※年代を削除すると年代種別も同時に削除されます。
+		</p>
+	</div>
+
+	<table width="100%">
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3><img src="../../../img/hmma/icon/plus2.gif" />年代の新規追加</h3>
+
+				<div class="pl15 pr15 mb0">
+					<table class="normalTable" width="100%">
+					<tr>
+						<th class="nowrap" width="10">
+							<p>名称</p>
+						</th>
+						<td>
+							<input type="text" class="inputText" id="insGenName" title="名称" style="width:450px;" maxlength="30" onkeypress="enterCancel(event||window.event);"/>
+							<span id="insGenNameMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>年齢幅</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="insGenHaba" title="年齢幅" style="width:60px;" maxlength="3" onkeypress="enterCancel(event||window.event);"/>
+							以上
+							<span id="insGenHabaMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>並び順</p>
+						</th>
+						<td>
+							<input type="text" class="T_currency inputText" id="insDspOrder" title="並び順" style="width:60px;" maxlength="3" onkeypress="enterCancel(event||window.event);"/>
+							<span id="insDspOrderMessage" class="valimes"/>
+						</td>
+					</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doInsert');" shape="rect"><img src="../../../img/hmma/icon/plus2.gif" />追加</a>
+			<input type="submit" id="doInsert" onclick="return saveConfirm();" style="display:none" />
+		</td></tr>
+
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3 class="mb0 bottomBorder">年代一覧</h3>
+			</td>
+		</tr>
+
+		<tr>
+			<td class="tableBack">
+
+			<div class="tableBackBottom">
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td>
+						<p><nobr>コード</nobr></p>
+					</td>
+					<td>
+						<p><nobr>名称</nobr></p>
+					</td>
+					<td>
+						<p><nobr>年齢幅</nobr></p>
+					</td>
+					<td>
+						<p><nobr>並び順</nobr></p>
+					</td>
+					<td class="nowrap" style="width:80px;">
+						<p><nobr>削除</nobr></p>
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="generationItems">
+					<tr id="generationrows" class="dummy">
+						<td width="60px" class="tright">
+							<p><span id="generationCd" te:omittag="true" /></p>
+							<input type="hidden" id="generationIndex"/>
+						</td>
+						<td>
+							<p>
+								<input type="text" class="inputText" id="genName" title="名称" style="width:450px;" onkeypress="enterCancel(event||window.event,'');" maxlength="30"/>
+								<span id="genNameMessage" class="valimes"/>
+							</p>
+						</td>
+						<td width="120px">
+							<p>
+								<input type="text" class="T_currency inputText" id="genHaba" title="年齢幅" style="width:60px;" onkeypress="enterCancel(event||window.event,'');" maxlength="3"/>
+								<span id="genHabaMessage" class="valimes"/>
+								<span id="isOperatorKbnLess-1">未満</span>
+								<span id="isNotOperatorKbnLess-1">以上</span>
+							</p>
+						</td>
+						<td width="80px">
+							<p>
+								<input type="text" class="T_currency inputText" id="dspOrder" title="並び順" style="width:60px;" onkeypress="enterCancel(event||window.event,'');" maxlength="3"/>
+								<span id="dspOrderMessage" class="valimes"/>
+							</p>
+						</td>
+						<td width="120px">
+							<span id="isNotOperatorKbnLess-2">
+								<a id="doDeleteLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+								<input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display:none;"/>
+							</span>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			</td>
+		</tr>
+
+		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doUpdate');" shape="rect">更新する</a>
+			<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none" />
+		</td></tr>
+	</table>
+
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+	</div>
+
+
+</form>
+</body>
+
+</html>

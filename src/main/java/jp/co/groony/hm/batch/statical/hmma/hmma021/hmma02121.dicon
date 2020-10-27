@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 売上レポートメール登録タスク -->
+	<component name="hmma02121" class="jp.co.groony.hm.batch.statical.hmma.hmma021.Hmma02121STask" instance="prototype">
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="dtaskRegist">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- ダイナミックタスク制御用共通ロジック（API） -->
+	<component name="HmDynamicTaskLogic" class="jp.co.groony.hm.logic.HmDynamicTaskLogic"/>
+	<!-- ダイナミックタスクDAO -->
+	<component name="DynamicTaskDao" class="jp.co.groony.hm.dao.DynamicTaskDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- ダイナミックタスクコントローラ 共通DAO -->
+	<component name="DtaskCtrlInfoDao" class="jp.co.groony.hm.dao.DtaskCtrlInfoDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上レポートメールアドレスDAO -->
+	<component name="SalesCompleteEmailAddressDao" class="jp.co.groony.hm.dao.SalesCompleteEmailAddressDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

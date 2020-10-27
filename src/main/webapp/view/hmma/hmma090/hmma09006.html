@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規予約フォーム 作成</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09006.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09006.js?var=3"></script>
+
+<script>
+<!--
+
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+-->
+</script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma09006Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+					<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+<h2><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09005');" class="back"></a>新規予約フォーム 作成 商品選択</h2>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<div class="pt10 pl15 pr15">
+	<p>
+		予約対象の商品を選択してください。
+		<span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+			<span class="fRed">※設定を変更するには[作成、商品選択]の権限が必要です。</span>
+		</span>
+	</p>
+	<p><span class="fRed">※新規予約フォームで予約可能な商品は技術商品（チケット以外）のみです。</span></p>
+</div>
+
+<div class="tableBackBottom pt10 pl15 pr15">
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop"><br/>予約商品<br/><br/></th>
+					<td>
+						予約対象の商品を選択してください。（複数選択可。Live Members非表示の商品でも対象に出来ます。）<br/>
+						※必須入力です。<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>フォームタイトル<br/><br/></th>
+					<td>
+						予約フォームのタイトルとして表示されます。（最初に選択した商品名がデフォルトで挿入されます。）<br/>
+						※必須入力です。<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>タイトル画像<br/><br/></th>
+					<td>
+						予約フォームのタイトル画像として表示されます。<br/>
+						※未入力の場合は表示されません。
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>同意書の設定<br/><br/></th>
+					<td>
+						同意書の設定が必要な場合は、こちらから登録してください。<br/>
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>[保存して予約受付時間の設定へ進む]ボタン<br/><br/></th>
+					<td>
+						予約フォームを登録して予約受付時間の設定（店舗ごと）へ遷移します。<br/>
+					</td>
+				</tr>
+				<span id="isNotNullFormNo" te:omittag="true">
+				<tr>
+					<th class="f12 vTop"><br/>[保存して終了]ボタン<br/><br/></th>
+					<td>
+						予約フォームを登録して一覧へ戻ります。<br/>
+					</td>
+				</tr>
+				</span>
+			</table>
+		</div>
+	</div>
+</div>
+
+<h3 class="mb0">予約商品</h3>
+<div class="tableBack">
+	<table width="100%">
+		<tr>
+			<td class="vTop" style="width:170px;">
+				<p class="tableTitle">商品グループ</p>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="vTop" style="width:250px;">
+				<p class="tableTitle">
+					商品
+					<a class="btn_s btn_6c_s fright delete_func" style="line-height:18px;text-indent:0px;margin-top:3px;margin-right:5px;" shape="rect" onclick="linkSubmit('doAllSelectGoods');">すべて選択</a>
+					<input type="submit" id="doAllSelectGoods" style="display:none"/>
+				</p>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td class="vTop" >
+				<p class="tableTitle">
+					登録商品
+					<a class="btn_s btn_6c_s fright delete_func" style="line-height:18px;text-indent:0px;margin-top:3px;margin-right:5px;" shape="rect" onclick="linkSubmit('doAllDeleteGoods');">すべて解除</a>
+					<input type="submit" id="doAllDeleteGoods" style="display:none"/>
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<div style="overflow-y:scroll; height:250px; background:#ffffff;" id="goodsGroupScrollDiv">
+					<!-- 商品グループ一覧 -->
+					<table width="100%" class="goodsGroup">
+						<tbody id="goodsGroupItems">
+								<tr id="goodsGroupRow" class="dummy">
+									<td id="doSelectGoodsGroupLink" href="#" onclick="dummy">
+										<p>
+											<span id="goodsGroupName" te:omittag="true"/>
+											<input type="submit" id="doSelectGoodsGroup" style="display:none;"/>
+										</p>
+									</td>
+								</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td>
+				<div style="overflow-y:scroll; height:250px; background:#ffffff;" id="goodsScrollDiv">
+					<!-- 商品一覧 -->
+					<table width="100%" id="stripe-table" class="goods">
+						<tbody id="goodsItems">
+							<!-- 未選択の商品 -->
+							<tr id="goodsRow" class="dummy">
+								<td id="doSelectGoodsLink" href="#" onclick="dummy">
+									<p id="goodsSalesKbnIcon" class="dummy">
+										<span id="gdsGoodsName" te:omittag="true"/>
+										<input type="submit" id="doSelectGoods" style="display:none;"/>
+									</p>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+			<td class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
+			</td>
+			<td>
+				<div style="overflow-y:scroll; height:250px;" class="selectedGoodsBackgroundColor" id="selectedGoodsScrollDiv">
+					<span id="isExistsSelectedGoods" te:omittag="true">
+						<!-- 選択商品 -->
+						<div class="sortItemTable">
+							<table width="100%">
+								<tbody id="selectedGoodsItems" class="sortTable">
+									<tr class="noSort">
+										<td class="noSort"></td>
+										<td class="mainCell">
+											<p id="selectedGoodsSalesKbnIcon" class="dummy">
+												<span id="gdsGoodsName" te:omittag="true"/>
+											</p>
+										</td>
+										<td class="end">
+											<a id="doDeleteGoodsLink" href="#" onclick="dummy" class="btnDelete delete_func"></a>
+											<input type="submit" id="doDeleteGoods" style="display:none;"/>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</span>
+					<span id="isNotExistsSelectedGoods" te:omittag="true">
+						<img src="../../../img/hmma024/bg_item_nothing01.png" />
+					</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<h3 class="mb0">予約ページ設定</h3>
+<div class="tableBackBottom pt10 pr10 pl10 pb10">
+	<table class="normalTable mb5" width="100%">
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>フォームタイトル</p>
+			</th>
+			<td>
+				<textarea class="inputText" id="formTitle" title="フォームタイトル" style="height:40px; font-size:16px; line-height:1.2; width:300px;"/>
+			</td>
+		</tr>
+		<tr>
+			<th>
+				<p>タイトル画像</p>
+			</th>
+			<td>
+				<div class="box">
+					<div style="margin:5px 0;">
+						<label class="file_design" style="display:inline-block;">
+							<div id="upload_img" class="btn_s btn_6c_s"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/pic.gif"/>画像挿入</div>
+							<input type="file" id="titleImageFile" onchange="linkSubmit('doTitleImageFileUpload');" style="display:none;"/>
+							<input type="submit" id="doTitleImageFileUpload" style="display:none;"/>
+						</label>
+						<label class="file_design" style="display:inline-block;">
+							<span id="isattachFileTitleImg-1" te:omittag="true">
+							<div id="delete_img">
+								<a href="javascript:void(0);" class="btn_s btn_6c_s" style="color:#000;" onclick="linkSubmit('doDeleteTitleImageFile');"><img style="margin:-1px 4px 0 0;" src="../../../img/hmma090/delete.png"/>削除</a>
+							</div>
+							<input type="submit" id="doDeleteTitleImageFile" style="display:none;"/>
+							</span>
+						</label>
+					</div>
+					<div class="imageposition">
+						<span id="isattachFileTitleImg" te:omittag="true">
+						<img id="titleImage" src="dummy"  style="height:auto; width:300px;"/>
+						</span>
+					</div>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th class="nowrap" style="width:150px;">
+				<p>同意書の設定</p>
+			</th>
+			<td>
+				<div class="pt5 pb5">
+					<a class="btn_s btn_6c_s" onclick="linkSubmit('doHmma09009');">同意書の設定</a>
+				</div>
+				<input type="submit" id="doHmma09009" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+	<div>
+		<div class="pt10 pb5 pl15 pr15">
+			<a onclick="linkSubmit('doHmma09007');" class="btn btn_15c centerAuto">保存して予約受付時間の設定へ進む</a>
+			<input type="submit" id="doHmma09007" style="display:none;"/>
+		</div>
+	
+		<span id="isNotNullFormNo-1" te:omittag="true">
+			<div class="pt10 pb5 pl15 pr15">
+				<a onclick="linkSubmit('doUpdateHmma09005');" class="btn btn_15c centerAuto">保存して終了</a>
+				<input type="submit" id="doUpdateHmma09005" style="display:none;"/>
+			</div>
+		</span>
+	</div>
+</div>
+
+
+
+<input type="hidden" id="selectedGoodsGroup" />
+<input type="hidden" id="goodsGroupItemsSave"/>
+<input type="hidden" id="goodsItemsSave"/>
+<input type="hidden" id="selectedGoodsItemsSave"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="goodsGroupScroll"/>
+<input type="hidden" id="goodsScroll"/>
+<input type="hidden" id="selectedGoodsScroll"/>
+<input type="hidden" id="selectedGoodsAddFlg"/>
+<input type="hidden" id="formNo"/>
+<input type="hidden" id="tempDir"/>
+
+<input type="hidden" id="agreementTitle"/>
+<input type="hidden" id="agreementText"/>
+<input type="hidden" id="agreementUrl"/>
+
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09005');" class="backSamePage">戻る</a>
+	<input type="submit" id="doHmma09005" style="display:none"/>
+</div>
+</form>
+</body></html>

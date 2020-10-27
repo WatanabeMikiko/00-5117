@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>同意書の設定</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09008.css" type="text/css" />
+<script src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09008.js?var=2"></script>
+
+
+<script>
+<!--
+
+    $(function(){
+        $(".accordion p.OPCL").on("click", function() {
+            $(this).next().slideToggle();
+            $(".accordion table").css('display','block');
+        });
+    });
+    $(function(){
+        $(".reflectionacc h4").on("click", function() {
+            $(this).next().slideToggle();
+            $(".reflectionacc .accordionbox").css('display','block');
+			$(this).toggleClass('minus');
+        });
+    });
+-->
+</script>
+
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+</head>
+<body>
+
+<form id="hmma09009Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+					<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doBack');" shape="rect">&nbsp;</a>同意書の設定【<span id="formTitle" te:omittag="true"/>】 <span id="ofNameDisp"/></h2>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<div class="pt10 pl15 pr15">
+	<p>
+		<span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+			<span class="fRed">※設定を変更するには[作成]の権限が必要です。</span>
+		</span>
+	</p>
+</div>
+
+<div class="tableBackBottom pt10 pb10 pl15 pr15">
+
+	<div class="commentBox">
+		<div class="accordion">
+			<p style="display:inline-block; cursor:pointer; width: 100%;" class="fBlue OPCL"><img src="../../../img/hmma/icon/help_w.png" style="margin-right:1px;" />各項目の説明</p>
+
+			<table style="margin-top:10px; display:none;">
+				<tr>
+					<th class="f12 vTop"><br/>同意文 タイトル<br/><br/></th>
+					<td>
+						予約フォームの最初の画面に表示されます。<br/>
+						※未入力の場合は表示されません。
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>同意文<br/><br/></th>
+					<td>
+						予約フォームの最初の画面に表示されます。<br/>
+						※未入力の場合は表示されません。
+					</td>
+				</tr>
+				<tr>
+					<th class="f12 vTop"><br/>同意書URL<br/><br/></th>
+					<td>
+						同意書のファイルをダウンロードさせる場合に使用します。<br/>
+						リンクは[同意文]の下に「同意書はこちら」と表示されます。<br/>
+						※未入力の場合は表示されません。
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<h3 class="mb0">同意書の設定</h3>
+
+<div class="tableBackBottom pt10 pr10 pl10 pb10">
+
+	<table class="normalTable mb5" width="100%">
+        <tr>
+            <th class="nowrap">
+                <p>同意文タイトル</p>
+            </th>
+            <td>
+				<input type="text" class="inputText" id="agreementTitle09" title="同意文 タイトル" style="width:600px; height:30px; font-size:24px;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="agreementTitle09Message" class="valimes"></span>
+            </td>
+        </tr>
+        <tr>
+            <th class="nowrap">
+                <p>同意文</p>
+            </th>
+            <td>
+                <textarea class="inputText" id="agreementText09" title="同意文" style="width:730px; height:200px; font-size:15px; line-height:1.2;"/>
+                <br/>
+                <span id="agreementText09Message" class="valimes"></span>
+            </td>
+        </tr>
+        <tr>
+            <th class="nowrap">
+                <p>同意書ファイルのURL</p>
+            </th>
+            <td>
+				<input type="text" class="inputText" id="agreementUrl09" title="同意書ファイルのURL" style="width:600px;" onkeypress="enterCancel(event||window.event);"/><br/>
+				<span id="agreementUrl09Message" class="valimes"></span>
+            </td>
+        </tr>
+	</table>
+
+	<a id="doUpdateLink" class="btn btn_4c centerAuto mb15" onclick="linkSubmit('doHmma09006');">設定</a>
+	<input type="submit" id="doHmma09006" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a class="backSamePage" onclick="linkSubmit('doBack');">戻る</a>
+	<input type="submit" id="doBack" style="display:none;"/>
+</div>
+
+<input type="hidden" id="officeItemsSave" />
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="formNo"/>
+<input type="hidden" id="formTitle-30"/>
+
+
+<input type="hidden" id="titleImageUrl"/>
+<input type="hidden" id="selectedGoodsItems_backSave"/>
+<input type="hidden" id="tempDir"/>
+<input type="hidden" id="selectedGoodsGroup_back"/>
+<input type="hidden" id="goodsGroupScroll_back"/>
+<input type="hidden" id="goodsScroll_back"/>
+<input type="hidden" id="selectedGoodsScroll_back"/>
+<input type="hidden" id="selectedGoodsAddFlg_back"/>
+
+<input type="hidden" id="agreementTitle"/>
+<input type="hidden" id="agreementText"/>
+<input type="hidden" id="agreementUrl"/>
+
+
+</form>
+</body>
+</html>

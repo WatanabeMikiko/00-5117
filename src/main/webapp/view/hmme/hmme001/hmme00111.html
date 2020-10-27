@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<meta http-equiv="imagetoolbar" content="no" />
+<title id="title"/>
+
+<!-- パワナレ共通js -->
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmConst.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmme/hmme.js"></script>
+
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="javascript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/kumu.js"></script>
+
+<!-- 2重サブミット防止制御 -->
+<script language="javascript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+window.onunload=function(e){
+  submitcount = 0;
+}
+</script>
+
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+
+</head>
+<body>
+<form id="hmme00111Form" onSubmit="return doubleSubmitChk()">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+
+    	<div class="pankuzu">
+    		<a id="gohmme00101-1" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a> &raquo;
+    		<span id="isSelectedGoodsGroup-1" te:omittag="true">
+    			<span id="selGoodsGroupName-1" te:omittag="true"/>
+    		</span>
+    		<span id="isNotNullSearchKeyWord" te:omittag="true">
+    			<span id="searchKeyWord-1" te:omittag="true"/>
+    		</span>
+    		<span id="isNotSelectedGoodsGroup-1" te:omittag="true">
+    	    	<span id="isNullSearchKeyWord" te:omittag="true">全商品を見る</span>
+    		</span>
+    	</div>
+
+    	<span id="isNotExistGoodsList">
+    		<span id="isNotNullSearchKeyWord-1" te:omittag="true">
+    			<p class="f16 fb">「<span id="searchKeyWord-2" te:omittag="true"/>」の検索に一致する商品は見つかりません。</p>
+    		</span>
+    	</span>
+
+    	<span id="isSelectedGoodsGroup" te:omittag="true">
+    		<h2><span id="selGoodsGroupName" te:omittag="true"/></h2>
+    	</span>
+
+    	<div class="GoodsList">
+    		<span id="goodsDtoItems" te:omittag="true">
+    			<div class="GoodsContainer">
+    				<a id="goHmme00104" href="hmme00104.html?gdsGoodsId=dummy&eCompanyCd=dummy&eOfficeCd=dummy"><img id="thumbnailImage" src="dummy" class="photo"/><strong><span id="gdsGoodsName" te:omittag="true"/></strong></a>
+    				<i>定価:￥<span id="gddGoodsPrice"/>(税込)</i><br /><em>販売価格:￥<span id="kgaGoodsPrice"/>(税込)</em>
+    			</div>
+    		</span>
+    		<div class="clear"></div>
+    	</div>
+
+    	<!-- ページ遷移 start-->
+    	<div class="pagestring">
+    		<span id="isdspPrevFlg-21"><a id="goHmma00101-23" href="javascript:void(0);" onclick="movePage001('00101','doMoveSelfPage',0,true,false);return false;">&laquo; 前へ</a></span>
+    		<span id="pageItems-21">
+    		    <span id="isNotnowPageFlg"><a href="javascript:void(0);" id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span>
+    		    <span id="isnowPageFlg" class="stay"><span id="page" te:omittag="true"/></span>
+    		</span>
+    		<span id="isdspNextFlg-21"><a id="goHmma00101-25" href="javascript:void(0);" onclick="movePage001('00101','doMoveSelfPage',0,false,true);return false;">次へ &raquo;</a></span>
+    	</div>
+    	<!-- ページ遷移 end-->
+
+    	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+
+<div id="path">
+	<ul>
+		<li><a id="gohmme00101-2" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a></li>
+		<span id="isSelectedGoodsGroup-1" te:omittag="true">
+			<li><span id="selGoodsGroupName-1" te:omittag="true"/></li>
+		</span>
+		<span id="isNotNullSearchKeyWord" te:omittag="true">
+			<li><span id="searchKeyWord-1" te:omittag="true"/></li>
+		</span>
+		<span id="isNotSelectedGoodsGroup-1" te:omittag="true">
+	    	<span id="isNullSearchKeyWord" te:omittag="true">
+	    		<li>全商品を見る</li>
+	    	</span>
+		</span>
+	</ul>
+</div><!--/path-->
+
+	<span id="isNotExistGoodsList">
+		<span id="isNotNullSearchKeyWord-1" te:omittag="true">
+			<p class="f16 fb">「<span id="searchKeyWord-2" te:omittag="true"/>」の検索に一致する商品は見つかりません。</p>
+		</span>
+	</span>
+
+	<span id="isSelectedGoodsGroup" te:omittag="true">
+		<h3><span id="selGoodsGroupName" te:omittag="true"/></h3>
+	</span>
+
+	<div class="itemlist">
+		<ul>
+			<span id="goodsDtoItems" te:omittag="true">
+    			<li><a id="goHmme00104" href="hmme00104.html?gdsGoodsId=dummy&eCompanyCd=dummy&eOfficeCd=dummy" title="dummy"><img id="thumbnailImage" src="dummy"/><p><span id="gdsGoodsName" te:omittag="true"/></p></a><em>￥<span id="kgaGoodsPrice"/></em><small>(税込)</small></li>
+    	</span>
+			<div class="clear"></div>
+		</ul>
+	</div><!--/itemlist-->
+
+	<div class="pagestring">
+		<span id="isdspPrevFlg-21"><a id="goHmma00101-23" href="javascript:void(0);" onclick="movePage001('00101','doMoveSelfPage',0,true,false);return false;">&laquo; 前へ</a></span>
+		<span id="pageItems-21">
+		    <span id="isNotnowPageFlg"><a href="javascript:void(0);" id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span>
+		    <span id="isnowPageFlg" class="stay"><span id="page" te:omittag="true"/></span>
+		</span>
+		<span id="isdspNextFlg-21"><a id="goHmma00101-25" href="javascript:void(0);" onclick="movePage001('00101','doMoveSelfPage',0,false,true);return false;">次へ &raquo;</a></span>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+<div id="path">
+	<ul>
+		<li><a id="gohmme00101-2" href="hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy">HOME</a></li>
+		<span id="isSelectedGoodsGroup-1" te:omittag="true">
+			<li><span id="selGoodsGroupName-1" te:omittag="true"/></li>
+		</span>
+		<span id="isNotNullSearchKeyWord" te:omittag="true">
+			<li><span id="searchKeyWord-1" te:omittag="true"/></li>
+		</span>
+		<span id="isNotSelectedGoodsGroup-1" te:omittag="true">
+	    	<span id="isNullSearchKeyWord" te:omittag="true">
+	    		<li>全商品を見る</li>
+	    	</span>
+		</span>
+	</ul>
+</div><!--/path-->
+
+	<span id="isNotExistGoodsList">
+		<span id="isNotNullSearchKeyWord-1" te:omittag="true">
+			<p class="f16 fb">「<span id="searchKeyWord-2" te:omittag="true"/>」の検索に一致する商品は見つかりません。</p>
+		</span>
+	</span>
+
+	<span id="isSelectedGoodsGroup" te:omittag="true">
+		<h3><span id="selGoodsGroupName" te:omittag="true"/></h3>
+	</span>
+
+	<div class="itemlist">
+		<ul>
+			<span id="goodsDtoItems" te:omittag="true">
+    			<li><a id="goHmme00104" href="hmme00104.html?gdsGoodsId=dummy&eCompanyCd=dummy&eOfficeCd=dummy" title="dummy"><img id="thumbnailImage" src="dummy"/><p><span id="gdsGoodsName" te:omittag="true"/></p></a><em>￥<span id="kgaGoodsPrice"/></em><small>(税込)</small></li>
+    	</span>
+			<div class="clear"></div>
+		</ul>
+	</div><!--/itemlist-->
+
+	<div class="pagestring">
+		<span id="isdspPrevFlg-21"><a id="goHmma00101-23" href="javascript:void(0);" onclick="movePage001('00101','doMoveSelfPage',0,true,false);return false;">&laquo; 前へ</a></span>
+		<span id="pageItems-21">
+		    <span id="isNotnowPageFlg"><a href="javascript:void(0);" id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span>
+		    <span id="isnowPageFlg" class="stay"><span id="page" te:omittag="true"/></span>
+		</span>
+		<span id="isdspNextFlg-21"><a id="goHmma00101-25" href="javascript:void(0);" onclick="movePage001('00101','doMoveSelfPage',0,false,true);return false;">次へ &raquo;</a></span>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+<input type="hidden" id="kokyakuLoginDtoSave" />
+
+<input type="hidden" id="pageNum00101"/>
+<input type="hidden" id="sortType00101"/>
+<input type="hidden" id="page00101"/>
+<input type="hidden" id="clkPrevFlg00101"/>
+<input type="hidden" id="clkNextFlg00101"/>
+<input type="hidden" id="clkLastFlg00101"/>
+<input type="hidden" id="lastPageNum00101"/>
+
+<input type="hidden" id="selCspPostageCd" />
+<input type="hidden" id="selCsfMethodCd" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

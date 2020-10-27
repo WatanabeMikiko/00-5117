@@ -1,0 +1,349 @@
+.items
+{
+	margin-right:10px;
+	margin-bottom:5px;
+	float:left;
+	white-space: nowrap;
+	width:130px;
+}
+
+
+.icoChildren
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoChildren
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoMale
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoFemale
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+.icoOldPeople
+{
+	margin-right:4px;
+	float:left;
+	width:16px;
+	height:18px;
+	vertical-align:middle;
+	background:url(../../../img/hmma/icon/personal.png) no-repeat 0 3px;
+	/background:url(../../../img/hmma/icon/personal.png) no-repeat 0 2px;
+}
+
+/*-------陜�ｿｽ蛻�叉�ｽ�ｦ�ｧSTART-------*/
+#kbnLis ul.example {
+margin: 0;
+padding: 0;
+list-style-type: none;
+overflow:auto;
+height:130px;
+}
+
+#kbnLis ul.example li {
+float: left;
+width: 8em;
+margin:0 5px 2px 0;
+padding: 2px;
+border: 1px #ffb366 solid;
+background-color: #fffdee;
+text-align: center;
+}
+
+#kbnLis .clearLeft {
+clear: left;
+}
+/*-------陜�ｿｽ蛻�叉�ｽ�ｦ�ｧEND-------*/
+
+/*髫ｧ�ｳ驍擾ｽｰ騾包ｽｻ鬮ｱ�｢鬩包ｽｷ驕假ｽｻ郢晄�縺｡郢晢ｽｳ*/
+.nextPage{
+    border:1px solid #085ad5;
+    /*background:#fff;*/
+    cursor:pointer;
+    color:#085ad5;
+}
+
+/*郢ｧ�ｰ郢晢ｽｩ郢晁ｼ費ｿｽ郢ｧ�ｿ郢晢ｽｳ*/
+.graph_btn{
+    border:1px solid #085ad5;
+    background:#fff;
+    cursor:pointer;
+    color:#085ad5;
+}
+
+/*郢ｧ�ｵ郢晏戟�ｩ貅ｯ�ｽ郢晄�縺｡郢晢ｽｳ*/
+.subfunction_btn{
+		margin-right: 2px;
+		margin-left: 2px;
+		padding: 2px 5px;
+    border:1px solid #5BA4C2;
+    cursor:pointer;
+    color:#5BA4C2;
+    width: 9em;
+}
+
+/*陞｢�ｲ闕ｳ鄙ｫﾎ鍋ｹｧ�､郢晢ｽｳ郢晄�縺｡郢晢ｽｳ*/
+ul.mainfunction{
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	width: 20em;
+}
+
+ul.mainfunction li{
+	float: left;
+	width: 9em;
+	height:25px;
+	margin-right: 5px;
+	/*padding: 2px;*/
+	/*border: 1px #ffb366 solid;*/
+	/*background-color: #fffdee;*/
+	text-align: center;
+}
+
+/*---------雎育｢托ｽｼ�ｽ�｡�ｨ-------*/
+/*雎育｢托ｽｼ�ｽ�｡�ｨ郢晏�繝｣郢晢ｿｽ�ｽ*/
+.hikakut_theader {
+	background:#E5E5E5;
+	font-weight: normal;
+	padding:5px 10px;
+	white-space:nowrap;
+	text-align: center;
+}
+/*雎育｢托ｽｼ�ｽ�｡�ｨ郢ｧ�ｻ郢晢ｽｫ邵ｺ�ｮ郢ｧ�ｹ郢ｧ�ｿ郢ｧ�､郢晢ｽｫ*/
+#hikaku .tsel {
+	background: #EEEEEE;
+	padding:5px;
+	text-align: right;
+}
+/*闕ｳ�ｽ�ｦ�ｧ郢晁ｼ斐Ε郢ｧ�ｿ郢晢ｽｼ*/
+#total td{
+	background:#E5E5E5;
+	font-weight: normal;
+	/*padding:5px 10px;*/
+	white-space:nowrap;
+}
+
+/*隶灘綜�ｺ髢�価陝�ｿｽ笳�td*/
+#salesAddItems td, #hikakuItems td, #timelyItems td, #weeklyItems td, #saleDayItems td, #saleTimeItems td, #saleMonthItems td, #total td{
+	text-align: right;
+}
+
+/*--------闕ｳ�ｽ�ｦ�ｧ髯ｦ�ｨ--------*/
+table.list{
+	border-collapse:collapse;
+	width:100%;
+}
+table.list th{
+	font-weight:normal;
+	color:#fff;
+	background:#333333;
+	border:1px solid #6F7980;
+	padding:5px;
+	white-space:nowrap;
+	text-align:center;
+}
+table.list td{
+	padding:7px;
+	white-space:nowrap;
+}
+
+/*闔ｨ隨ｬ�･�ｭ隴鯉ｽ･隴�ｿｽ�ｭ�ｽ/
+.holiday {
+	color: #808080;
+	background-color: #C0C0C0;
+}
+/*陜ｨ貊灘ｱ�ｭ鯉ｽ･隴�ｿｽ�ｭ�ｽ/
+.saturday {
+	color: #085ad5;
+}
+/*隴鯉ｽ･隴匁�蠕玖ｭ�ｿｽ�ｭ�ｽ/
+.sunday {
+	color: #FF0000;
+}
+/*陝ｷ�ｳ隴鯉ｽ･隴�ｿｽ�ｭ�ｽ/
+.weekday {
+	color: #000000;
+}
+
+/*陷茨ｽｨ陟手挙�ｽ闔ｨ隨ｬ蠕区ｿｶ�ｲ*/
+.allHoliday {
+	background:#FF6666;
+}
+
+/*闕ｳ�ｽﾎ夊�闍難ｿｽ闔ｨ隨ｬ蠕区ｿｶ�ｲ*/
+.someHoliday {
+	background:#FFCCCC;
+}
+
+.calendarCell
+{
+	width:220px;
+}
+
+
+.subNavigationRight
+{
+	overflow:auto;
+	width:100%;
+	border-bottom:1px solid #9e9e9d;
+	list-style:none;
+}
+
+.subNavigationRight ul
+{
+	padding-top:4px;
+	padding-left:10px;
+}
+.subNavigationRight li
+{
+	width:80px;
+	text-decoration:none;
+	margin-right:2px;
+	display:block;
+	float:right;
+	border-top:1px solid #333;
+	border-left:1px solid #333;
+	border-right:1px solid #333;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+}
+.subNavigationRight li a
+{
+	text-decoration:none;
+	white-space: nowrap;
+	display:block;
+	text-align:center;
+	padding:5px 10px 6px 10px;
+	width:58px;
+	background:url(../../../img/hmma/tab/tabSecond_off.png) repeat-x;
+	border-top:1px solid #dedfda;
+	border-left:1px solid #dedfda;
+	border-right:1px solid #9fa098;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+	color:#333;
+}
+.subNavigationRight li a.stay
+{
+	text-decoration:none;
+	color:#fff;
+	font-weight:bold;
+
+	background:url(../../../img/hmma/tab/tabSecond_stay.png) repeat-x;
+	border-top:1px solid #e66b5b;
+	border-left:1px solid #e66b5b;
+	border-right:1px solid #b5301f;
+	border-top:1px solid #f9faf2;
+	border-left:1px solid #f9faf2;
+	border-right:1px solid #c8c9c3;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+	color:#333;
+}
+.subNavigationRight li a:hover
+{
+	text-decoration:none;
+	color:#fff;
+	background:#2f6ea9;
+	border-top:1px solid #4f84b6;
+	border-left:1px solid #4f84b6;
+	border-right:1px solid #296093;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+}
+.subNavigationRight li a.stay:hover
+{
+	cursor:default;
+	text-decoration:none;
+	color:#fff;
+	font-weight:bold;
+	background:url(../../../img/hmma/tab/tabSecond_stay.png) repeat-x;
+	border-top:1px solid #e66b5b;
+	border-left:1px solid #e66b5b;
+	border-right:1px solid #b5301f;
+	border-top:1px solid #f9faf2;
+	border-left:1px solid #f9faf2;
+	border-right:1px solid #c8c9c3;
+	border-top-left-radius:4px;
+	border-top-right-radius:4px;
+	-webkit-border-top-left-radius: 4px;
+	-webkit-border-top-right-radius: 4px;
+	-moz-border-radius-topleft: 4px;
+	-moz-border-radius-topright: 4px;
+	color:#333;
+}
+
+.hmma021TDWidth th,.hmma021TDWidth td		{ width:25%; }
+.hmma021TDWidth th.hmma021TDWidth50,
+.hmma021TDWidth td.hmma021TDWidth50		{ width:50%; }
+.hmma021TDWidth td.hmma021TDMinWidth500px		{ min-width:500px; }
+
+.always_cr{
+	background:#607bc8;
+}
+
+table.tableTypeChangeTax {
+	width:100%;
+}
+
+table.tableTypeChangeTax tr td {
+	virtical-align:middle;
+	padding-top:5px;
+	padding-left:5px;
+	padding-right:5px;
+	border-bottom:1px solid #c6c7be;
+}
+
+th.cellTotal_alt_021
+{
+    background-color:#bfc0b0 !important;
+}

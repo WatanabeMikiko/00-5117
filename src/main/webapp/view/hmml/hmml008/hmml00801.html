@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<script type="text/javascript" language="javascript" src="../../../js/hmml/hmml008/hmml00801.js"/>
+
+	<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml008/hmml008.css"/>
+
+	<link  type="text/css" rel="stylesheet" href="../../../js/jquery/chocolat/css/chocolat.css"/>
+	<script type="text/javascript" src="../../../js/jquery/chocolat/js/jquery.chocolat.js"/>
+
+	<title>Live Members | ご来店履歴</title>
+</head>
+
+<body>
+	<form id="hmml00600Form"  onSubmit="return doubleSubmitChk()">
+		<input type="hidden" id="sCompanyCd" />
+		<input type="hidden" id="sOfficeCd" />
+<h2>ご来店履歴</h2>
+<!-- <table bgcolor="#303030" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td> -->
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+
+		<span id="isNotCustomizeCompany-1" te:omittag="true">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" /><span id = "salSalesDate" te:omittag="true"/>の注文内容<br />
+		</span>
+		<span id="isCustomizeCompany-1" te:omittag="true">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" /><span id = "salSalesDate" te:omittag="true"/>のご利用明細<br />
+		</span>
+	<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+</td></tr></table>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5">
+	<tr>
+	<!-- 繰り返し -->
+		<td>
+			<span id="salDataSubtotalItems" te:omittag="true">
+				<table width ="100%">
+				<tr>
+					<td width="2%">
+					</td>
+					<td width="35%">
+<!-- 							//アイコンは非表示に変更 -->
+						<p id="goodsSalesKbnIcon" class="dummy" style="width: 400px;">
+						<span id="sadGoodsName" title="商品名" te:omittag="true"/><br/>
+						</p>
+					</td>
+					<td width="30%">
+					単価：<span id="salDataPrice" title="商品価格" te:omittag="true"/>&nbsp;×&nbsp;<span class="tright"><span id="sadAmount" title="数量" te:omittag="true"/>個</span>
+					</td>
+					<td width="33%">
+						合計：<span id="salDataSubtotal" title="合計金額" te:omittag="true"/><br clear="none"/>
+						<!-- span id="isGoodsDiscountDisp" te:omittag="true"><font color="#E73426">(割引&nbsp;&nbsp;&nbsp;<span id="goodsDiscount" title="商品割引金額" te:omittag="true"/></font></span> -->
+						<!-- span id="isSadDiscountDisp" te:omittag="true"><font color="#E73426">(割引&nbsp;&nbsp;&nbsp;<span id="sadDiscount" title="商品割引金額" te:omittag="true"/></font></span> -->
+					</td>
+				</tr>
+				</table>
+			</span>
+		</td>
+		<td>
+			<span id="isSalesGroupDisp" te:omittag="true">
+				<span id="salesGroupItems" te:omittag="true">
+					<span id="isSagDiscountDisp" te:omittag="true"><font color="#E73426">(<span id="sagGoodsGroupName" title="商品グループ名" te:omittag="true"/>割引&nbsp;&nbsp;&nbsp;<span id="sagDiscount" title="商品グループ割引金額" te:omittag="true"/></font><br/></span>
+				</span>
+			</span>
+		</td>
+	<!-- 繰り返し -->
+	</tr>
+
+	<tr>
+		<td class="pt10">
+		<hr style="border-style: solid;background:#eaeaea;border-width: 0px 0px 0px 0px;height: 1px; margin-bottom: 10px;" align="center" color="#eaeaea"  />
+			<table width ="100%">
+
+				<tr>
+					<td width="2%">
+					</td>
+					<td width="41%">
+					</td>
+					<td width="30%">
+					</td>
+					<td width="33%" style="padding-left: 5px;">
+					小計：<span id="salSubTotal" title="小計" te:omittag="true"/><br clear="none"/>
+					<!-- span id="isSalDiscountDisp" te:omittag="true">
+						<font color="#E73426">(割引&nbsp;&nbsp;&nbsp;
+							<span id="salDiscount" title="合計割引金額" te:omittag="true"/>
+						</font>
+					</span>-->
+					<span id="isChargeDisp" te:omittag="true"><font color="#E73426">利用チャージ分:&nbsp;&nbsp;-<span id="chargeTotal" title="利用チャージ金額" te:omittag="true" /><br clear="none"/></font></span>
+					<span id="isUsePointDisp" te:omittag="true"><font color="#E73426">ポイント利用:&nbsp;&nbsp;-<span id="salUsePoint" title="ポイント利用" te:omittag="true" /><br clear="none"/></font></span>
+					<span id="isSalKmDiscountDisp" te:omittag="true"><font color="#E73426">マイレージ割引:&nbsp;&nbsp;<span id="salKmDiscount" title="マイレージ割引金額" te:omittag="true"/><br clear="none"/></font></span>
+					<span id="isSalesDiscountDisp" te:omittag="true"><font color="#E73426">割引合計:&nbsp;&nbsp;<span id="salesDiscount" title="割引合計" te:omittag="true" /><br clear="none"/></font></span>
+					<hr style="border-style: solid;background:#eaeaea;border-width: 0px 0px 0px 0px;height: 1px;" align="center" color="#eaeaea"  />
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<table width ="100%">
+				<tr>
+					<td width="2%">
+					</td>
+					<td width="41%">
+					</td>
+					<td width="30%">
+					</td>
+					<td width="33%" style="padding-left: 5px;">
+						合計金額：<span id="salSaleProceeds" title="合計金額" te:omittag="true" /><br clear="none"/>
+					<!-- span id="isSalesDiscountDisp" te:omittag="true"><font color="#E73426">(割引合計&nbsp;&nbsp;<span id="salesDiscount" title="割引合計" te:omittag="true" /></font></span> -->
+					<hr style="border-style: solid;background:#eaeaea;border-width: 0px 0px 0px 0px;height: 1px;" align="center" color="#eaeaea"  />
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<table>
+				<span id="isKarte-1" te:omittag="true">
+					<div id="container">
+						<div class="karte">
+							<ul class="clfx" id="demo">
+								<span id="isImage1LiveMembersDispFlag-1" te:omittag="true">
+									<li><a id="karteImage1Link" class="large" rel="group" href="dummy"><img id="karteImage1" src="dummy"/></a></li>
+								</span>
+								<span id="isImage2LiveMembersDispFlag-1" te:omittag="true">
+									<li><a id="karteImage2Link" class="large" rel="group" href="dummy"><img id="karteImage2" src="dummy"/></a></li>
+								</span>
+								<span id="isImage3LiveMembersDispFlag-1" te:omittag="true">
+									<li><a id="karteImage3Link" class="large" rel="group" href="dummy"><img id="karteImage3" src="dummy"/></a></li>
+								</span>
+								<span id="isImage4LiveMembersDispFlag-1" te:omittag="true">
+									<li><a id="karteImage4Link" class="large" rel="group" href="dummy"><img id="karteImage4" src="dummy"/></a></li>
+								</span>
+							</ul>
+						</div>
+					</div><!--- #container -->
+				</span>
+				<!-- 	→<input type="submit" class="btn" id="doHmml00800" value="来店履歴に戻る"/> -->
+
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<table width ="100%">
+				<td>
+					現金：<span id="cashTotal" title="現金金額" te:omittag="true" /><br clear="none"/>
+				</td>
+				<td>
+					クレジット:<span id="cregitTotal" title="クレジット金額" te:omittag="true" /><br clear="none"/>
+				</td>
+				<td>
+					商品券:<span id="ticketTotal" title="商品券金額" te:omittag="true" /><br clear="none"/>
+				</td>
+				<td>
+					売掛金:<span id="salSaleProceedsReceivable" title="売掛金" te:omittag="true" /><br clear="none"/>
+				</td>
+
+			<hr style="border-style: solid;background:#eaeaea;border-width: 0px 0px 0px 0px;height: 1px; margin-bottom: 10px;" align="center" color="#eaeaea"  />
+
+			</table>
+		</td>
+	</tr>
+<tr>
+	<td>
+		<br />
+		→&nbsp;<input type="submit" id="doHmml00800" style="display:none;"/><a Class="" onclick="linkSubmit('doHmml00800');"><font color="#07bb8f">来店履歴に戻る</font></a>
+		<br />
+		<br />
+	</td>
+</tr>
+
+</table>
+
+
+
+<input type="hidden" id="sessionCompanyCd"/>
+<!-- <input type="hidden" id="sessionKokyakuCd"/> -->
+
+<input type="hidden" id="officeCd"/>
+<input type="hidden" id="salTermId"/>
+<input type="hidden" id="salesNo"/>
+
+<input type="hidden" id="pageNum00800"/>
+
+</form>
+
+</body>
+</html>

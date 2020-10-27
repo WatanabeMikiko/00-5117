@@ -1,0 +1,14 @@
+
+ul.ectemplate:after					{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
+ul.ectemplate						{margin:10px auto; width:1150px;}
+ul.ectemplate li					{display:block; float:left; width:360px; border:1px solid #C6C7BE; background:#fff; padding:10px; margin-right:-1px; text-align:center;}
+ul.ectemplate li strong				{display:block;}
+ul.ectemplate li img				{width:250px; border:1px solid #eee; margin:5px 0;}
+ul.ectemplate li label				{font-weight:bold;}
+ul.ectemplate li table				{border-collapse:collapse; border:1px solid #BABBB3; width:100%; margin:15px 0 5px 0;}
+ul.ectemplate li table th,
+ul.ectemplate li table td           {padding:5px; border:1px solid #BABBB3; background:#E9EAE3; text-align:center;}
+ul.ectemplate li table tbody th     {background:#CECFC7; font-weight:normal;}
+ul.ectemplate li table thead th     {background:#C5C5BA;}
+ul.ectemplate li input:checked+span	{background:#C8E2F0;}
+

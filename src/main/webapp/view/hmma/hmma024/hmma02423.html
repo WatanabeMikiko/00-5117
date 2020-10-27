@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－商品金額設定</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02423Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+
+
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack');" class="back">&nbsp;</a>EC商品金額を顧客グループごとに設定&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="goodsName" te:omittag="true"/></h2>
+
+	<div class="tableBackBottom pt10 pb10 pl15">
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+		<p>「設定する」がチェックされている商品金額のみ反映されます。</p>
+	</div>
+	<div class="tableBack">
+	<!-- メールリスト -->
+
+	<table id="goodsTbl" width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap">
+				<p>設定する</p>
+			</td>
+			<td class="nowrap">
+				<p>顧客グループ名</p>
+			</td>
+			<td class="nowrap">
+				<p>商品金額</p>
+			</td>
+			<td class="end nowrap">
+				<p>送料無料</p>
+			</td>
+		</tr>
+	<!-- 繰り返し-->
+		<tbody id="editKokyakuGroupGoodsAmountItems">
+			<tr id="kokyakuGroupRows" class="dummy">
+				<td width="50">
+					<input type="checkbox" id="selected" name="selected" />
+				</td>
+				<td class="nowrap">
+					<p><img src="../../../img/hmma/icon/users.png" class="mr2" /><span id="kokyakuGroupName"/></p>
+
+					<span id="iserrSelectedAmountNull" te:omittag="true">
+						<p><span class="valimes">「設定する」がチェックされている場合、商品金額は必須です。</span></p>
+					</span>
+				</td>
+				<td width="180">
+					<input type="text" class="T_currency ipt_e inputText mr2 tright numberM" style="width:140px;" id="kgaGoodsPrice" title="商品金額" size="10" onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span><br/>
+					<span id="kgaGoodsPriceMessage" class="valimes"></span>
+				</td>
+				<td width="50" >
+					<input type="checkbox" id="kgaPostageFreeFlg" name="kgaPostageFreeFlg" />
+				</td>
+			</tr>
+		</tbody>
+		</table>
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+		<input type="submit" id="doSetValue" value="設定する" class="btn" style="display:none;" />
+	</div>
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+	</div>
+
+
+<input type="hidden" id="goodsText" />
+<input type="hidden" id="goodsImageItemsSave" />
+<input type="hidden" id="thumbnailImageUrl" />
+<input type="hidden" id="tempFolder" />
+
+</form>
+</body></html>

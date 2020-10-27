@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>店舗選択ウィンドウ</title>
+
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma029/hmma02900.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button_bk.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/blankWindow.css"/>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+</head>
+<body id="blankWindow">
+<form id="hmma02900Form" onSubmit="return doubleSubmitChk();">
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table summary="">
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td><span id="messages" class="stames"></span></td>
+</tr>
+</table>
+<hr/>
+</div>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div id="skroll" class="skrollTenpoModal">
+		<div class="tableBackBottom pb10 pl15 pt10 pr15">
+			<table>
+				<span id="tgelItems" te:omittag="true">
+					<tr>
+						<span id="isnottgelBorderModeFlg" te:omittag="true">
+							<span id="tgeItems" te:omittag="true">
+								<span id="istenpoGroupKbnOne" te:omittag="true">
+									<td class="folderSpace">&nbsp;</td>
+									<td>
+										<a id="tenpoBtn" class="btn_store" title="dummy" onclick="dummy"><span id="tenpoGroupCutNameDsp" te:omittag="true"/></a>
+									</td>
+								</span>
+								<span id="isnottenpoGroupKbnOne" te:omittag="true">
+									<td id="tgeItemsRow1" rowspan="dummy" class="folderSpace">&nbsp;</td>
+									<span id="isgroupFlg" te:omittag="true">
+										<span id="isgroup2Flg" te:omittag="true">
+											<td id="tgeItemsRow2" rowspan="dummy" class="dummy">
+												<a id="groupBtn" class="dummy" style="dummy" title="dummy" onclick="dummy"><span id="tenpoGroupCutNameDsp" te:omittag="true"/></a>
+											</td>
+										</span>
+										<span id="isnotgroup2Flg" te:omittag="true">
+											<span id="istenpoGroupKbnZero" te:omittag="true">
+												<td id="tgeItemsRow2" rowspan="dummy" class="dummy">
+													<a id="groupBtn" class="dummy" style="dummy" title="dummy" onclick="dummy"><span id="tenpoGroupCutNameDsp" te:omittag="true"/></a>
+												</td>
+											</span>
+											<span id="isnottenpoGroupKbnZero" te:omittag="true">
+												<td id="tgeItemsRow2" rowspan="dummy" class="dummy">
+													<a id="groupBtn" class="dummy" style="dummy" title="dummy"><span id="tenpoGroupCutNameDsp" te:omittag="true"/></a>
+												</td>
+											</span>
+										</span>
+									</span>
+									<span id="isnotgroupFlg" te:omittag="true">
+										<td id="tgeItemsRow2" rowspan="dummy" class="dummy">
+											<a id="groupBtn" class="dummy" style="dummy" title="dummy"><span id="tenpoGroupCutNameDsp" te:omittag="true"/></a>
+										</td>
+									</span>
+								</span>
+							</span>
+						</span>
+						<span id="istgelBorderModeFlg" te:omittag="true">
+							<span id="tgeItems" te:omittag="true">
+								<td class="folderSpace">&nbsp;</td>
+								<td class="folderBorder">&nbsp;</td>
+							</span>
+						</span>
+					</tr>
+				</span>
+			</table>
+		</div>
+
+		<div class="tableBackTop centerAlign pt10">
+			<a onclick="closeModal();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+		</div>
+	</div>
+
+</form>
+</body></html>

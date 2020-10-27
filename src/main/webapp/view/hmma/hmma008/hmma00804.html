@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title id="hmma00804title">カンタン宛名（裏面用）</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/dm.js?var=20170109"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma008/hmma008.js?var=20170109"></script>
+<script type="text/javascript" src="../../../js/yui/yahoo/yahoo-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dom/dom-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/event/event-min.js"></script>
+<script type="text/javascript" src="../../../js/yui/dragdrop/dragdrop-min.js"></script>
+
+<!-- パワナレ共通css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<!-- パワナレ共通js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmConst.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaValidator/hmmaValidator.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+
+<!-- jquery js -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma008/jquery-ui.min.css" />
+<script type="text/javascript" src="../../../js/jquery/jquery.js"></script>
+<script type="text/javascript" src="../../../js/hmma/hmma008/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="../../../js/hmma/hmma008/jquery-ui.min.js"></script>
+<!-- jquery js -->
+
+
+<!--
+<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_hm.js"></script>
+　　<script type="text/javascript" language="javascript"
+src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+
+<form id="hmma00804Form" enctype="multipart/form-data">
+
+	<script type="text/javascript"><!--
+		$(document).ready(function(){
+			setPaperSize();
+			setPrintForm(false);
+			getPaperAdjust();
+			setXY();
+			setMoveLimit();
+			//setFontSetting();
+		});
+	// -->
+	</script>
+
+	<script type="text/javascript"><!--
+		$(function() {
+		  $('.fontSize').spinner({max: 99.5, min: 0, step: 0.5, icons: {up: "ui-icon-plus", down: "ui-icon-minus"}});
+		});
+
+	//-->
+	</script>
+
+<input type="hidden" id="selectedFlg"/>
+<script language="javascript" type="text/javascript">
+	//if( document.getElementById("selectedFlg").value == 'true' ) {
+		//document.getElementById("selectedFlg").value = false;
+		//self.window.close();
+		//parent.close();
+	//}
+</script>
+
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<!-- 宛名面印刷権限有り -->
+					<span id="isgoHmma00800999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00800-999" href="../hmma008/hmma00800.html?firstFlg=true" onclick="return warningDialog(false)" >宛名面印刷（表面用）</a>
+						</td>
+					</span>
+					<!-- 差出人面印刷権限有り -->
+					<span id="isgoHmma00803999AuthFlg-1">
+						<td class="stay">
+							<a id="doHmma00803-999" href="../hmma008/hmma00803.html?firstFlg=true" onclick="return warningDialog(false)" >差出人面印刷（裏面用）</a>
+						</td>
+					</span>
+					<!-- 差出人登録権限有り -->
+					<span id="isgoHmma00900999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00900-999" href="../hmma009/hmma00900.html" onclick="return warningDialog(false)" >差出人の登録</a>
+						</td>
+					</span>
+					<!-- ユーザ定義用紙権限有り -->
+					<span id="isgoHmma00820999AuthFlg-1">
+						<td class="off">
+							<a id="doHmma00820-999" href="../hmma008/hmma00820.html" onclick="return warningDialog(false)" >ユーザ定義用紙</a>
+						</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+
+
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table>
+<tr>
+	<td class="c_message"><label id="message"/></td>	<td><span id="messages" class="stames"></span></td></tr></table>
+<hr/>
+</div>
+
+<!-- <div class="tableBack pl15 pr15 pt5 pb5"> -->
+<!-- 	フォント設定範囲： -->
+<!-- 	<span id="fontSettingScope"> -->
+<!-- 		<input type="radio" name="fontSettingScope" value="0" onclick="setFontAll()" />全体 -->
+<!-- 		<input type="radio" name="fontSettingScope" value="1" onclick="setFontOne()" />個別 -->
+<!-- 	</span> -->
+<!-- </div> -->
+
+
+	<!-- ■■■■■■■■■■■ここからDTPメーカー■■■■■■■■■■ -->
+	<div class="tableBack pt5 pb5 pl15 pr15">
+		<table>
+			<tr>
+				<td>
+					<table>
+						<span id="isSheeruFlg" te:omittag="true">
+							<tr>
+								<td width="20%" class="theader">用紙上余白</td>
+								<td width="70%" class="tsel">
+						    	<input type="text" class="ipt" id="ueYohaku" title="用紙上余白" style="ime-mode: disabled;" size="10"/>mm
+						    	<span id="ueYohakuMessage" class="valimes"></span>
+								</td>
+							</tr>
+							<tr>
+								<td width="20%" class="theader">用紙左余白</td>
+								<td width="70%" class="tsel">
+						    	<input type="text" class="ipt" id="hidariYohaku" title="用紙左余白" style="ime-mode: disabled;" size="10"/>mm
+						    	<span id="hidariYohakuMessage" class="valimes"></span>
+								</td>
+							</tr>
+							<tr>
+								<td width="20%" class="theader">シール横幅</td>
+								<td width="70%" class="tsel">
+						    	<input type="text" class="ipt" id="sheYoko" title="シール横幅" style="ime-mode: disabled;" size="10"/>mm
+						    	<span id="sheYokoMessage" class="valimes"></span>
+								</td>
+							</tr>
+							<tr>
+								<td width="20%" class="theader">シール縦幅</td>
+								<td width="70%" class="tsel">
+						    	<input type="text" class="ipt" id="sheTate" title="用シール縦幅" style="ime-mode: disabled;" size="10"/>mm
+						    	<span id="sheTateMessage" class="valimes"></span>
+								</td>
+							</tr>
+
+							<tr>
+								<td width="20%" class="theader">シール横間隔</td>
+								<td width="70%" class="tsel">
+						    	<input type="text" class="ipt" id="horizonSP" title="シール横間隔" style="ime-mode: disabled;" size="10"/>mm
+						    	<span id="horizonSPMessage" class="valimes"></span>
+								</td>
+							</tr>
+							<tr>
+								<td width="20%" class="theader">シール上下間隔</td>
+								<td width="70%" class="tsel">
+						    	<input type="text" class="ipt" id="verticalSP" title="シール上下間隔" style="ime-mode: disabled;" size="10"/>mm
+						    	<span id="verticalSPMessage" class="valimes"></span>
+								</td>
+							</tr>
+							<tr></tr>
+							<tr></tr>
+						 </span>
+
+						  <!-- テキスト縦 -->
+					   	<span id="isPutTextDest">
+								<span id="isPutAtesaki" te:omittag="true">
+									<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #1b78e0; padding-left:3px;">宛名住所 テキスト縦位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putAteAddTP">
+							      		<input type="radio" name="putAteAddTP" value="0" checked="checked"/>上詰め
+							      		<input type="radio" name="putAteAddTP" value="1" />中央揃え
+							      		<input type="radio" name="putAteAddTP" value="2" />下詰め
+											</span>
+										</td>
+									</tr>
+									<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #ee8c18; padding-left:3px;">宛名氏名 テキスト縦位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putAteTP">
+							      		<input type="radio" name="putAteTP" value="0" checked="checked"/>上詰め
+							      		<input type="radio" name="putAteTP" value="1" />中央揃え
+							      		<input type="radio" name="putAteTP" value="2" />下詰め
+											</span>
+										</td>
+									</tr>
+								</span>
+
+								<span id="isPutSashi" te:omittag="true">
+						    	<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #006600; padding-left:3px;">差出人住所 テキスト縦位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putSashiAddTP">
+							        	<input type="radio" name="putSashiAddTP" value="0" checked="checked"/>上詰め
+							        	<input type="radio" name="putSashiAddTP" value="1" />中央揃え
+							        	<input type="radio" name="putSashiAddTP" value="2" />下詰め
+											</span>
+										</td>
+						    	</tr>
+						    	<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #92E30C; padding-left:3px;">差出人氏名 テキスト縦位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putSashiTP">
+							        	<input type="radio" name="putSashiTP" value="0" checked="checked"/>上詰め
+							        	<input type="radio" name="putSashiTP" value="1" />中央揃え
+							        	<input type="radio" name="putSashiTP" value="2" />下詰め
+											</span>
+						    		</td>
+						    	</tr>
+					  		</span>
+							</span>
+
+						  <!-- テキスト横 -->
+							<span id="isNotPutTextDest">
+								<span id="isPutAtesaki" te:omittag="true">
+						    	<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #1b78e0; padding-left:3px;">宛名住所 テキスト横位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putAteAddTP">
+						      	  	<input type="radio" name="putAteAddTP" value="0" checked="checked"/>左詰め
+						        		<input type="radio" name="putAteAddTP" value="1" />中央揃え
+						        		<input type="radio" name="putAteAddTP" value="2" />右詰め
+											</span>
+						    		</td>
+					  	  	</tr>
+					    		<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #ee8c18; padding-left:3px;">宛名氏名 テキスト横位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putAteTP">
+						        		<input type="radio" name="putAteTP" value="0" checked="checked"/>左詰め
+							        	<input type="radio" name="putAteTP" value="1" />中央揃え
+						  	      	<input type="radio" name="putAteTP" value="2" />右詰め
+											</span>
+					    			</td>
+					    		</tr>
+						    </span>
+								<span id="isPutSashi" te:omittag="true">
+						    	<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #006600; padding-left:3px;">差出人住所 テキスト横位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putSashiAddTP">
+						        		<input type="radio" name="putSashiAddTP" value="0" checked="checked"/>左詰め
+						        		<input type="radio" name="putSashiAddTP" value="1" />中央揃え
+						  	      	<input type="radio" name="putSashiAddTP" value="2" />右詰め
+											</span>
+					    			</td>
+					    		</tr>
+					    		<tr>
+										<td width="20%" class="theader"><span style="border-left:3px solid #92E30C; padding-left:3px;">差出人氏名 テキスト横位置:</span></td>
+										<td width="70%" class="tsel">
+											<span id="putSashiTP">
+						    	    	<input type="radio" name="putSashiTP" value="0" checked="checked"/>左詰め
+						      	  	<input type="radio" name="putSashiTP" value="1" />中央揃え
+						        		<input type="radio" name="putSashiTP" value="2" />右詰め
+											</span>
+						    		</td>
+					  	  	</tr>
+					      </span>
+						  </span>
+						</table>
+					</td>
+					<td>
+						<table>
+							<tr>
+								<td rowspan="2" align="right">
+									<img src="../../../img/hmma/border/vBorder.gif" width="2" height="48" class="ml10 mr10" />
+								</td>
+								<td rowspan="2" align="left">
+									<img src="../../../img/hmma008/txt_font.gif" style="margin-bottom:2px;" /><br />
+					  			<select id="putFont" title="フォント">
+						  			<option value="0"></option>
+							  	</select>
+							  	<label>&nbsp;<input type="checkbox" id="fontStyle" value="太字" />&nbsp;太字</label>
+								<span id="putFontMessage" class="valimes"></span>
+								</td>
+							</tr>
+						</table>
+					</td>
+			<td>
+				<table>
+					<span id="isPutSashi" te:omittag="true">
+						<tr>
+							<td width="20%" class="theader" style="vertical-align:top;" ><span style="border-left:3px solid #006600; padding-left:3px;">差出人住所 フォントサイズ:</span></td>
+
+							<td align="left" style="vertical-align:top;" >
+							  	<label>&nbsp;<input class="fontSize" title="差出人住所 フォントサイズ" size="2" type="text" id="putFontSizeSashiAddress" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label>
+								<label>&nbsp;<textarea class="textAreaNewLine" id="putTextSashiAddress" rows="1" cols="50" onfocus="fitTextArea(event);" onblur="closeTextArea(event);" onkeyup="resizeTextarea(event);"/></label>
+								<span id="putFontSizeSashiAddressMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<td width="20%" class="theader" style="vertical-align:top;" ><span style="border-left:3px solid #92E30C; padding-left:3px;">差出人氏名 フォントサイズ:</span></td>
+
+							<td align="left" style="vertical-align:top;" >
+							  	<label>&nbsp;<input class="fontSize" title="差出人氏名 フォントサイズ" size="2" type="text" id="putFontSizeSashi" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label>
+								<label>&nbsp;<textarea class="textAreaNewLine" id="putTextSashi" rows="1" cols="50" onfocus="fitTextArea(event);" onblur="closeTextArea(event);" onkeyup="resizeTextarea(event);"/></label>
+								<span id="putFontSizeSashiMessage" class="valimes"></span>
+							</td>
+						</tr>
+						<tr>
+							<td width="20%" class="theader" style="vertical-align:top;" ><span style="border-left:3px solid #FF0000; padding-left:3px;">差出人郵便番号 フォントサイズ:</span></td>
+
+							<td align="left" style="vertical-align:top;" >
+							  	<label>&nbsp;<input class="fontSize" title="差出人郵便番号 フォントサイズ" size="2" type="text" id="putFontSizeSashiPost" onkeydown="return numOnly();" onblur="deleteEndingComma(event);" /></label>
+								<span id="putFontSizeSashiPostMessage" class="valimes"></span>
+							</td>
+						</tr>
+					</span>
+				</table>
+			</td>
+				</tr>
+			</table>
+	</div>
+
+	<span id="isNotsheeruFlg" te:omittag="true">
+	<center>
+	<div class="tableBack pt10 pb10" style="background:#c0c0c0; position:relative;">
+		<div id="layoutView">
+			<div style="position:absolute; top:10px; right:50px; z-index:9999;">
+				<img src="../../../img/hmma008/description1.gif" />
+			</div>
+
+	    <!--枠-->
+  	  <div id="waku" class="dm_waku">
+    	</div>
+	  </div>
+	</div>
+	</center>
+	</span>
+
+	<table width="100%">
+		<tr>
+			<td width="260" align="left" class="tableBack padding1015">
+				<a id="doHmma00809Link" onclick="linkSubmit('doHmma00809');" class="btn btn_large1"><img src="../../../img/hmma/icon/cursor_prev.gif" class="vmiddle" alt="" />戻る</a>
+				<input type="submit" id="doHmma00809" style="display:none;" />
+			</td>
+			<td align="center" class="tableBack padding1015">
+				<a id="doConfirmLink" class="btn btn_large2 centerAuto" onClick="linkSubmit('doConfirm');">変更を反映</a>
+				<input type="button" id="doConfirm" onclick="setPosValue();" value="設定" class="btn" style="display:none;"/>
+			</td>
+			<td width="260" align="right" class="tableBack padding1015">&nbsp;
+			</td>
+		</tr>
+	</table>
+
+
+<input type="hidden" id="pRegType1" />
+<input type="hidden" id="pRegType2" />
+<input type="hidden" id="putFormY" />
+<input type="hidden" id="putFormX" />
+<input type="hidden" id="putPrintDest" />
+<input type="hidden" id="putTextDest" />
+<input type="hidden" id="putAddWaku" />
+<input type="hidden" id="putPostSp" />
+<input type="hidden" id="putAtesaki" />
+<input type="hidden" id="putSashi" />
+
+<input type="hidden" id="putKouY"/>
+<input type="hidden" id="putKouX"/>
+<input type="hidden" id="putAddNoY" />
+<input type="hidden" id="putAddNoX" />
+<input type="hidden" id="putAtesakiY" />
+<input type="hidden" id="putAtesakiX" />
+<input type="hidden" id="putAtesakiAddY" />
+<input type="hidden" id="putAtesakiAddX" />
+<input type="hidden" id="putSashiY" />
+<input type="hidden" id="putSashiX" />
+<input type="hidden" id="putSashiAddY" />
+<input type="hidden" id="putSashiAddX" />
+<input type="hidden" id="putSashiAddNoY" />
+<input type="hidden" id="putSashiAddNoX" />
+
+<input type="hidden" id="paperPosX" />
+<input type="hidden" id="paperPosY" />
+
+<input type="hidden" id="setXYFlg" />
+
+<input type="hidden" id="dmLblCount" />
+
+<input type="hidden" id="putKouWidth"/>
+<input type="hidden" id="putKouHeight"/>
+<input type="hidden" id="putPostWidth"/>
+<input type="hidden" id="putPostHeight"/>
+<input type="hidden" id="putAteWidth"/>
+<input type="hidden" id="putAteHeight"/>
+<input type="hidden" id="putAteAddWidth"/>
+<input type="hidden" id="putAteAddHeight"/>
+<input type="hidden" id="putSashiWidth"/>
+<input type="hidden" id="putSashiHeight"/>
+<input type="hidden" id="putSashiAddWidth"/>
+<input type="hidden" id="putSashiAddHeight"/>
+<input type="hidden" id="putSashiPostWidth"/>
+<input type="hidden" id="putSashiPostHeight"/>
+
+<input type="hidden" id="fputKouY"/>
+<input type="hidden" id="fputKouX"/>
+<input type="hidden" id="fputAddNoY" />
+<input type="hidden" id="fputAddNoX" />
+<input type="hidden" id="fputAtesakiY" />
+<input type="hidden" id="fputAtesakiX" />
+<input type="hidden" id="fputAtesakiAddY" />
+<input type="hidden" id="fputAtesakiAddX" />
+<input type="hidden" id="fputSashiY" />
+<input type="hidden" id="fputSashiX" />
+<input type="hidden" id="fputSashiAddY" />
+<input type="hidden" id="fputSashiAddX" />
+<input type="hidden" id="fputSashiAddNoY" />
+<input type="hidden" id="fputSashiAddNoX" />
+<input type="hidden" id="fputFormY" />
+<input type="hidden" id="fputFormX" />
+<input type="hidden" id="omoteUra" />
+<input type="hidden" id="initFlg"/>
+<input type="hidden" id="blnConf"/>
+<input type="hidden" id="intIndex" />
+
+<input type="hidden" id="dummyWakuFlag"/>
+
+</form>
+</body></html>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>ガジェット追加</title>
+<!-- hm common js css -->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+</head>
+
+<body>
+<form id="hmma05001Form" onSubmit="return doubleSubmitChk()">
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+<table>
+	<tr>
+		<td class="c_message"><label id="message"/></td>
+		<td><span id="messages" class="stames"></span></td>
+	</tr>
+</table>
+<hr/>
+</div>
+
+<table width="100%">
+	<tbody id="gadgetItems">
+		<tr>
+			<td align="center">
+				<br/>
+				<p><span id="gadgetName" te:omittag='true'/></p><br/><br/>
+				<p><span id="gadgetNote" te:omittag='true'/></p><br/><br/>
+				<div id="isAdded">
+					追加済み<br/><br/>
+					<div id="isNewMailGadget-1">
+						<input type="button" id="openNewMailSetting" value="設定変更" onclick="openModalDialog('hmma05002.html', '', '840px', '1040px');" class="btn"/><br/><br/>
+					</div>
+					<div id="isRssGadget">
+						<input type="button" id="openRssSetting" value="設定変更" onclick="openModalDialog('hmma05003.html', '', '840px', '1040px');" class="btn"/><br/><br/>
+					</div>
+				</div>
+				<div id="isnotAdded">
+					<div id="isNotNewMailGadget">
+						<input type="submit" id="doAddGadget-1" value="追加" class="btn"/><br/><br/>
+					</div>
+					<div id="isNewMailGadget-2">
+						<div id="isAddedMailAccount">
+							<input type="submit" id="doAddGadget-2" value="追加" class="btn"/><br/><br/>
+						</div>
+						<div id="isNotAddedMailAccount">
+							<p>アカウント登録がないため追加できません</p>
+						</div>
+					</div>
+				</div>
+				<hr width="350px"/>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<input type="submit" id="doHmma05000" value="戻る" class="btn"/>
+
+<!-- save data 05001 -->
+<input type="hidden" id="gadgetItemsSave"/>
+
+</form>
+</body>
+
+</html>

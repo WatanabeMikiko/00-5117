@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>署名登録</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!--<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />-->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/skroll/skroll.css"/>
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" src="../../../js/hmma/hmma026/hmma02618.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+<base target="_self"/>
+</head>
+
+<body id="blankWindow">
+<form id="hmma02618Form" onSubmit="return doubleSubmitChk()" >
+<!-- タイトル -->
+
+<input type="hidden" id="selectedFlg"/>
+<script language="javascript" type="text/javascript">
+	if( document.getElementById("selectedFlg").value == 'true' ) {
+		document.getElementById("selectedFlg").value = false;
+		//self.window.close();
+		parent.close();
+	}
+</script>
+
+	<table class="blankWindowTitle">
+		<tr>
+			<td width="180">
+				<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+			</td>
+			<td>
+				<a onclick="closeModal();" class="btnBlankClose">閉じる</a>
+			</td>
+		</tr>
+	</table>
+
+	<div class="blankWindowSubTitle">
+		署名選択
+	</div>
+	
+	<div id="skroll" class="skrollSigRefModal">
+		<table width="100%">
+			<tr>
+				<td class="tableBack">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td width="30%">
+								<p>署名名称</p>
+							</td>
+							<td width="60%">
+								<p>署名内容</p>
+							</td>
+							<td width="10%" class="end">
+								<p>選択</p>
+							</td>
+						</tr>
+						<tbody id="nlsItems">
+						<tr id="expkorow" class="dummy">
+							<td>
+								<a id="nlsNameLink" onclick="dummy">
+									<p><span id="nlsName" te:omittag="true"/></p>
+								</a>
+							</td>
+							<td>
+								<textarea id="nlsText" onclick="dummy" title="署名内容" class="inputText line15" rows="15" cols="80" readonly="true"/>
+							</td>
+							<td>
+								<a id="nlsNameButton" onclick="dummy" class="btn btn_4c fleft  ie6hackFloat">選択する</a>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack centerAlign">
+					<a class="btn btn_bk_12c centerAuto mt10 mb15" onclick="closeModal();"><img src="../../../img/hmma/icon/window_close.gif" />このウインドウを閉じる</a>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+
+
+<input type="hidden" id="selectedNlsNo-30"/>
+<input type="hidden" id="updDate-30"/>
+
+</form>
+</body>
+</html>

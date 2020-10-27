@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>掲示板ガジェット</title> 
+
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+
+<!-- pk共通 css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<!-- pk共通 js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma056/hmma056.js"></script>
+
+</head>
+
+<body>
+<form id="hmma05804Form" onSubmit="return doubleSubmitChk()">
+
+掲示板ガジェット
+<br/>
+<br/>
+■お気に入り一覧
+<table width="100%" border="1px">
+	<tbody id="favoriteItems">
+		<tr id="favoriterow" class="dummy">
+			<td>
+				<a id="dofavoriteNameLink" href="dummy" target="_parent">
+					<span id="favoriteNameDisplay" te:omittag="true"></span>
+				</a>			
+			</td>
+		</tr>
+	</tbody>
+</table>
+<br/>
+■新着投稿順一覧
+<table width="100%" border="1px">
+	<tbody id="newPostThreadItems">
+		<tr id="newPostThreadrow" class="dummy">	
+			<td>
+				<a id="doLastedThreadLink" href="dummy" target="_parent">
+					<span id="lastedBbsThreadNameDisplay" te:omittag="true"></span>
+				</a>			
+			</td>
+		</tr>
+	</tbody>
+</table>
+<input type="hidden" id="selectedThreadCd" />
+<input type="hidden" id="selectedCateogryCd" />
+</form>
+</body>
+
+</html>

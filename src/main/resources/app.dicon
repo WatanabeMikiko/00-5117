@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="convention.dicon"/>
+  <include path="aop.dicon"/>
+  <include path="app_aop.dicon"/>
+  <include path="teedaCustomize.dicon"/>
+  <include path="teedaExtension.dicon"/>
+  <include path="dao.dicon"/>
+  <include path="dxo.dicon"/>
+  <include path="j2ee.dicon"/>
+  <include path="s2jdbc.dicon"/>
+  <component name="hmMailSender" class="jp.co.groony.hm.HmMailSender" instance="prototype"/>
+  <component name="hmMailReceiver" class="jp.co.groony.hm.HmMailReceiver" instance="prototype"/>
+  <component name="hmMailLuceneUtil" class="jp.co.groony.hm.HmMailLuceneUtil" instance="prototype"/>
+
+  <!-- sessionスコープのコンポーネントをメンバとして持つ独自インターセプター -->
+  <!-- <component name="hmmaLoginInterceptor" class="jp.co.groony.hm.interceptor.HmmaLoginInterceptor" instance="prototype"/>
+  <component name="hmmnLoginInterceptor" class="jp.co.groony.hm.interceptor.HmmnLoginInterceptor" instance="prototype"/>-->
+
+</components>

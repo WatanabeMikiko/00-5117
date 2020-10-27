@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP > 来店動機のメンテナンス</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09042.js"></script>
+<style type="text/css">
+<!--
+.labelWidth		{ display:inline-block; }
+
+-->
+</style>
+
+</head>
+<body>
+<form id="hmma09042Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：</span><span id="syozokuTenpoGroupName-1" te:omittag="true"/> &rsaquo; <span id="ofName-1" te:omittag="true"/>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+	<input type="hidden" id="ofName" />
+</h2>
+
+<span id="isAllSetSW" te:omittag="true">
+	<div class="tableBack pt10 pl15 pb5 pr15">
+		<div class="commentBox">
+			一括設定を行うと、現在設定されている店舗ごとの設定がすべて上書きされます。
+		</div>
+	</div>
+</span>
+<span id="isNotAllSetSW"  te:omittag="true">
+</span>
+
+
+<h3><p class="icoStar icoPositionH3">初回来店動機の入力</p></h3>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="dspOrderForInsMessage" class="valimes"/>
+<span id="itemNameForInsMessage" class="valimes"/>
+
+<div class="tableBackBottom pt5 pl15 pr15 pb15">
+	<table width="100%" class="normalTable">
+		<tr>
+			<th style="width:180px;">
+				<p class="icoStar">初回来店動機</p>
+			</th>
+			<td>
+				<span id="psmRaitenDouki">
+				<label class="labelWidth"><input type="radio" name="psmRaitenDouki" value="true"/><img src="../../../img/hmma/icon/accept.png" class="mr2" />必須にする</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+				<label class="labelWidth"><input type="radio" name="psmRaitenDouki" value="false"/><img src="../../../img/hmma/icon/accept_down.png" class="mr2" />必須にしない</label><span class="fGrayExLight">&nbsp;&nbsp;／</span>
+				</span>
+		  	</td>
+		</tr>
+	</table>
+	<p style="height:10px"/>
+			<a class="btn btn_4c centerAuto" onclick="linkSubmit('doUpdate');">保存</a>
+			<input type="submit" id="doUpdate" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+    <p>
+        来店動機の並び順と表示・非表示を設定します。
+    </p>
+</div>
+
+<table width="100%">
+
+    <tr>
+        <td align="left" class="tableBackTop">
+            <h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/users.png" />来店動機一覧</h3>
+        </td>
+    </tr>
+    <tr>
+        <td>
+
+            <div class="tableBackBottom">
+                <!-- リスト -->
+                <table width="100%" class="maillist">
+                    <tr class="maillist_title">
+                        <td class="nowrap pr10" width="22">
+                            <p>順序</p>
+                        </td>
+                        <td class="nowrap pr10">
+                            <p>来店動機名</p>
+                        </td>
+                        <span id="isCustomizeExpand-1" te:omittag="true">
+	                        <td width="35" class="nowrap pr10">
+	                            <p>紹介</p>
+	                        </td>
+                        </span>
+                        <span id="isCustomizeExpand-2" te:omittag="true">
+	                        <td width="35" class="nowrap pr10">
+	                            <p>新患数</p>
+	                        </td>
+                        </span>
+                        <span id="isCustomizeExpand-3" te:omittag="true">
+	                        <td width="35" class="nowrap pr10">
+	                            <p>自賠責新規</p>
+	                        </td>
+                        </span>
+                        <span id="isCustomizeExpand-4" te:omittag="true">
+	                        <td width="35" class="nowrap pr10">
+	                            <p>保険来院経路</p>
+                        	</td>
+                        </span>
+                        <span id="isCustomizeExpand-5" te:omittag="true">
+	                        <td width="35" class="nowrap pr10">
+	                            <p>自賠責来院経路</p>
+	                        </td>
+                        </span>
+                        <span id="isCustomizeRinx-1" te:omittag="true">
+	                        <td width="35" class="nowrap pr10">
+	                            <p>紹介</p>
+	                        </td>
+                        </span>
+                        <td width="10%" class="end nowrap pr10">
+                            <p>表示</p>
+                        </td>
+                    </tr>
+
+                    <span id="officeRaitenDokiItems" te:omittag="true">
+	                    <tr id="sgrow" class="dummy">
+	                        <td class="nowrap" width="22">
+	                            <input type="hidden" id="officeRaitenDokiIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+	                            <input type="text" class="inputText" id="dspOrder" title="順序" onkeypress="enterCancel(event||window.event);" style="width:30px; ime-mode: disabled;"/><br/>
+	                            <span id="dspOrderMessage" class="valimes"/>
+	                        </td>
+	                        <td style="text-align:left">
+	                            <span id="raitenDokiNm" te:omittag="true"></span>
+	                        </td>
+	                        <span id="isCustomizeExpand-6" te:omittag="true">
+		                        <td style="text-align:center; width:35">
+									<input type="checkbox" id="introductionFlag" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+		                        </td>
+	                        </span>
+	                        <span id="isCustomizeExpand-7" te:omittag="true">
+		                        <td style="text-align:center; width:35">
+									<input type="checkbox" id="newPatientDispFlag" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+		                        </td>
+	                        </span>
+	                        <span id="isCustomizeExpand-8" te:omittag="true">
+		                        <td style="text-align:center; width:35">
+									<input type="checkbox" id="carInsuranceNewDispFlag" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+		                        </td>
+	                        </span>
+	                        <span id="isCustomizeExpand-9" te:omittag="true">
+		                        <td style="text-align:center; width:35">
+									<input type="checkbox" id="insuranceRouteDispFlag" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+		                        </td>
+	                        </span>
+	                        <span id="isCustomizeExpand-10" te:omittag="true">
+		                        <td style="text-align:center; width:35">
+									<input type="checkbox" id="carInsuranceRouteDispFlag" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+		                        </td>
+	                        </span>
+	                        <span id="isCustomizeRinx-2" te:omittag="true">
+		                        <td style="text-align:center; width:35">
+									<input type="checkbox" id="introductionFlag-2" onkeypress="enterCancel(event||window.event);" style="display:inline;margin-left: 6px"/>
+		                        </td>
+	                        </span>
+	                        <td width="200">
+	                            <select id="dspKbn" style="width:200px;"/>
+	                            <span id="dspKbnMessage" class="valimes"/>
+	                        </td>
+                        </tr>
+                    </span>
+                </table>
+            </div>
+        </td>
+    </tr>
+</table>
+<div class="tableBack pt10 pb10 pl15 pr15">
+    <a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdateRaitenDoki');">更新</a>
+    <input type="submit" id="doUpdateRaitenDoki" onclick="return updateConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a class="backSamePage" onclick="linkSubmit('doHmma09041');">店舗一覧に戻る</a>
+ <input type="submit" id="doHmma09041" style="display:none;"/>
+ <a class="backSamePage" onclick="linkSubmit('doHmma09000');">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none;"/>
+</div>
+<!-- 一覧 -->
+<input type="hidden" id="allSetSW" />
+<input type="hidden" id="psmDtoSave" />
+
+</form>
+</body></html>

@@ -1,0 +1,25 @@
+.submenu_sel{
+    border:1px solid #5BA4C2;
+    background:#4191B2;
+    cursor:hand;
+    color:#fff;
+}
+.submenu_nonsel{
+    border:1px solid #5BA4C2;
+    background:#fff;
+    cursor:hand;
+    color:#5BA4C2;
+}
+
+/*HTMLがUTF-8なのでフォントを明示的に指定*/
+textarea{
+	font-family: "ＭＳ Ｐゴシック" ,sans-serif;	
+}
+
+input{
+	font-family: "ＭＳ Ｐゴシック" ,sans-serif;	
+}
+
+pre{
+	font-family: "ＭＳ Ｐゴシック" ,sans-serif;	
+}

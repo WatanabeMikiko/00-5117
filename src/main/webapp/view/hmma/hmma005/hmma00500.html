@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メルマガ配信－配信メルマガ一覧</title>
+
+<script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/hm005/hm005.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma005/datepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma005/hmma005.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+</head>
+<body>
+<form id="hmma00500Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+    					<a id="doFinishHmma00500Link" onclick="linkSubmit('doFinishHmma00500');" style="cursor:pointer;">メルマガ管理</a>
+    					<input type="submit" id="doFinishHmma00500" style="display:none;"/>
+					</td>
+         	<span id="isContractPos">
+         	<span id="isdoHmma00557999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00557Link" onclick="linkSubmit('doFinishHmma00557');" style="cursor:pointer;">ステップメール管理</a>
+    					<input type="submit" id="doFinishHmma00557" style="display:none;"/>
+					</td>
+         	</span>
+         	</span>
+					<span id="isdoHmma00400999AuthFlg-1">
+					<td class="off">
+    					<a id="doFinishHmma00400Link" onclick="linkSubmit('doFinishHmma00400');" class="subMenuLink" style="cursor:pointer;">読者登録フォーム管理</a>
+    					<input type="submit" id="doFinishHmma00400" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma00700Link" onclick="linkSubmit('doFinishHmma00700');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレート管理</a>
+			<input type="submit" id="doFinishHmma00700" style="display:none;"/>
+			<!--
+    	<span id="isdoHmma00400999AuthFlg-2">
+				<a id="doFinishHmma00412Link" onclick="linkSubmit('doFinishHmma00412');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma00412" style="display:none;"/>
+    	</span>
+    	-->
+			<a id="doFinishHmma00523Link" onclick="linkSubmit('doFinishHmma00523');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />メルマガ署名一覧</a>
+			<input type="submit" id="doFinishHmma00523" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<table width="100%">
+
+		<tr>
+			<td>
+				<h3 class="noBorder">メルマガ作成</h3>
+				<table>
+    		<tr>
+    			<td class="pt6 pl15 pb10">
+     				<a id="doFinishHmma00554IfLink" onclick="linkSubmit('doFinishHmma00554If');" class="btn btn_11c fleft mr10">メルマガ新規作成</a>
+    				<input type="submit" id="doFinishHmma00554If" style="display:none;"/>
+    			</td>
+    		</tr>
+				</table>
+			</td>
+		</tr>
+
+		<tr>
+			<td>
+				<h3 class="noBorder"><img src="../../../img/hmma/icon/search.png" />メルマガ検索</h3>
+
+				<div class="pl15 pr15">
+				<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						<p>メルマガタイトル</p>
+					</th>
+					<td>
+						<input type="text" class="inputText ipt" id="schSmgTitle" title="メルマガタイトル" size="50" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>配信日(yyyy/MM/dd)</p>
+					</th>
+					<td>
+						<input type ="text" class="inputText" id="schSmgSendDatetimeFrom" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+						～
+						<input type ="text" class="inputText" id="schSmgSendDatetimeTo" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>状況</p>
+					</th>
+					<td>
+						<select id="schSmgSendStatus" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doSerchLink" onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/search.png" alt="" />検索する</a>
+				<input type="submit" id="doSerch" style="display:none;"/>
+			</td>
+		</tr>
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>作成したメルマガ一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pt5 pr15">
+					<table width="100%"><tr>
+						<td class="subeteSentaku vTop">
+							<table style="margin-right:20px;"><tr>
+								<td valign="top"><input type="checkbox" id="allchk" onclick="allcheckId(this,'smgDelflg','hmma00500Form','smgItems')" onkeypress="enterCancel(event||window.event);"/></td>
+								<td valign="top"><label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label></td>
+							</tr></table>
+						</td>
+						<td class="hackDelete vTop" width="100">
+							<input type="image" src="../../../img/hmma/form/recycle.png" id="doUpdSmgDelflg" class="inputDelete" value="削除"  onclick="return deleteConfirm();"/>
+						</td>
+						<td align="right">
+						</td>
+						<td class="vTop" align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="goHmma00500-13" class="ml30"
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage005('00500','doMoveSelfPage',0,true,false);return false;"
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+                    	<a id="goHmma00500-15"
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage005('00500','doMoveSelfPage',0,false,true);return false;"
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+						</td>
+					</tr></table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<!-- メールリスト -->
+			<input type="hidden" id="smgItemsSave"/>
+			<table width="100%" class="maillist">
+
+
+				<tr class="maillist_title">
+					<td class="maillist_check">
+						<input type="checkbox" />
+					</td>
+					<td width="120">
+						<p>状況</p>
+					</td>
+					<td id="doSmgTitleSortLink" onclick="linkSubmit('doSmgTitleSort');" style="cursor:pointer;" title="件名で並べ替え" class="sort">
+						<div class="maillist_title_cell">
+    						<a>メルマガタイトル</a>
+    						<input type="submit" id="doSmgTitleSort" style="display:none;"/>
+    						<div id="smgTitleSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+    						<div id="smgTitleSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td>
+						<p>送信者名</p>
+					</td>
+					<td id="doSmgSendDatetimeSortLink" onclick="linkSubmit('doSmgSendDatetimeSort');" style="cursor:pointer;" title="配信日時で並べ替え" width="5%" class="sort nowrap">
+						<div class="maillist_title_cell">
+    						<a>配信日時</a>
+    						<input type="submit" id="doSmgSendDatetimeSort" style="display:none;"/>
+    						<div id="smgSendDatetimeSortAsc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_upper.gif" /></div>
+    						<div id="smgSendDatetimeSortDesc" class="sortCursor" style="dummy"><img src="../../../img/hmma/buttons/btn_lower.gif" /></div>
+						</div>
+					</td>
+					<td width="5%" class="end nowrap">
+						<p>担当</p>
+					</td>
+				</tr>
+
+        	<!-- 繰り返し -->
+        	<tbody id="smgItems">
+        	<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+        	<tr id="smgrow" class="dummy">
+        		<td class="maillist_check">
+        			<input type="checkbox" id="smgDelflg" name="delchk" onkeypress="enterCancel(event||window.event);"/>
+        		</td>
+          	<td class="nowrap">
+          		<p>
+	          		<img id="smgSendStatusImg" src="dummy" align="absmiddle"/>
+	        			<span id="isSmgSendStatusPlan">
+	          			<span id="smgSendStatusName" te:omittag="true"/>
+	          		</span>
+	        			<span id="isNotSmgSendStatusPlan">
+	          			<a id="goHmma00506" href="hmma00506.html?smgNo=dummy"><span id="smgSendStatusName" te:omittag="true"/></a>
+	          		</span>
+				</p>
+          	</td>
+          	<td>
+          		<p>
+          			<a id="goHmma00503" href="hmma00503.html?smgNo=dummy"><span id="smgTitle" te:omittag="true"/></a>
+          		</p>
+          	</td>
+    				<td>
+    					<p><span id="mgFromName" te:omittag="true"/></p>
+    				</td>
+        		<td class="date nowrap">
+        			<p><span id="smgSendDatetime" te:omittag="true"/></p>
+        		</td>
+        		<td class="nowrap end">
+         			<p><span id="updUserName" te:omittag="true"/></p>
+        		</td>
+        	</tr>
+        	</tbody>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="260">&nbsp;
+
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+
+					<span id="isdspPrevFlg-21" class="prev">
+            	<a id="goHmma00500-23"
+            	   href="javascript:void(0);"
+            	   onclick="movePage005('00500','doMoveSelfPage',0,true,false);return false;"
+            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+            	<span id="isNotnowPageFlg">
+            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+            			<span id="page" te:omittag="true"/>
+            		</a>
+            	</span>
+            	<span id="isnowPageFlg" class="stay">
+            		<span id="page" te:omittag="true"/>
+            	</span>
+            </span>
+
+					<span id="isdspNextFlg-21" class="next">
+            	<a id="goHmma00500-25"
+            	   href="javascript:void(0);"
+            	   onclick="movePage005('00500','doMoveSelfPage',0,false,true);return false;"
+            	   style="cursor:pointer;text-decoration: none;">
+            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+
+					</span>
+
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+
+					表示件数:
+					<div id="pageLimit00500Items">
+						<input type="hidden" id="pageLimit00500Index"/>
+						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+					<!--
+					表示件数:
+					<span id="selDispLimit50" class="stay">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit00500').value = 50; linkSubmit('doSerch');">50</a>
+					</span>
+					<span id="selDispLimit75" class="dummy">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit00500').value = 75; linkSubmit('doSerch');">75</a>
+					</span>
+					<span id="selDispLimit100" class="dummy">
+						<a href="javascript:void(0);" onclick="document.getElementById('pageLimit00500').value = 100; linkSubmit('doSerch');">100</a>
+					</span>
+					-->
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="tableBack pl15 pr15 pt10 pb10">
+		<div class="commentBox">
+			<p>※ 配信後、2ヶ月経過したメルマガは自動削除されます。&nbsp;但し、配信エラー（状態が<img src="../../../img/hmma005/smgSendStatus_5.gif" />）になったメルマガは自動削除されません。</p>
+		</div>
+	</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageNum00500"/>
+<input type="hidden" id="sortType00500"/>
+<input type="hidden" id="pageLimit00500ItemsSave" />
+<input type="hidden" id="page00500"/>
+<input type="hidden" id="clkPrevFlg00500"/>
+<input type="hidden" id="clkNextFlg00500"/>
+<input type="hidden" id="clkLastFlg00500"/>
+<input type="hidden" id="lastPageNum00500"/>
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit00500"/>
+
+</form>
+</body></html>

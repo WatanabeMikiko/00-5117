@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components  namespace="dTaskDao">
+	<include path="dao.dicon"/>
+
+	<!-- マルチスレッドアプリなので、instance="prototype"にしておく -->
+
+	<!-- ダイナミックタスク情報DAO -->
+	<component name="DynamicTaskDao" class="jp.co.groony.hm.dao.DynamicTaskDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ダイナミックタスクコントローラ情報DAO -->
+	<component name="DtaskCtrlInfoDao" class="jp.co.groony.hm.dao.DtaskCtrlInfoDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+
+
+	<!-- 会社DAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- サービスDAO -->
+	<component name="ServiceDao" class="jp.co.groony.hm.dao.ServiceDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- サービスマッピングDAO -->
+	<component name="ServiceMappingDao" class="jp.co.groony.hm.dao.ServiceMappingDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 契約報告DAO -->
+	<component name="KeiyakuHoukokuDao" class="jp.co.groony.hm.dao.KeiyakuHoukokuDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 契約サービスDAO -->
+	<component name="KeiyakuServiceDao" class="jp.co.groony.hm.dao.KeiyakuServiceDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 購入サービスDAO -->
+	<component name="KounyuServiceDao" class="jp.co.groony.hm.dao.KounyuServiceDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 購入サービス履歴DAO -->
+	<component name="KounyuServiceHistoryDao" class="jp.co.groony.hm.dao.KounyuServiceHistoryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- サービス権限DAO -->
+	<component name="ServiceFuncMapDao" class="jp.co.groony.hm.dao.ServiceFuncMapDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ユーザサービスDAO -->
+	<component name="UserServiceDao" class="jp.co.groony.hm.dao.UserServiceDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ユーザサービスグループDAO -->
+	<component name="UserSrvGroupDao" class="jp.co.groony.hm.dao.UserSrvGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ユーザサービス権限DAO -->
+	<component name="UserServicePartDao" class="jp.co.groony.hm.dao.UserServicePartDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販促ユーザDAO -->
+	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- ジョイントメールアプリ DAO -->
+	<component name="MailProAppDao" class="jp.co.groony.hm.dao.MailProAppDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- ジョイントメール状況 DAO -->
+	<component name="MailProStatDao" class="jp.co.groony.hm.dao.MailProStatDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- ジョイントメールテンプレート DAO -->
+	<component name="MailProTemplateDao" class="jp.co.groony.hm.dao.MailProTemplateDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 受信メールデータ DAO -->
+	<component name="ReceiptMailDataDao" class="jp.co.groony.hm.dao.ReceiptMailDataDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 送信メールデータ DAO -->
+	<component name="SendMailDataDao" class="jp.co.groony.hm.dao.SendMailDataDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 未送信メールテーブルDAO -->
+	<component name="SaveSendMailDao" class="jp.co.groony.hm.dao.SaveSendMailDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 宛先(TO)メールデータ DAO -->
+	<component name="MailToDao" class="jp.co.groony.hm.dao.MailToDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 宛先(CC)メールデータ DAO -->
+	<component name="MailCcDao" class="jp.co.groony.hm.dao.MailCcDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 宛先(BCC)メールデータ DAO -->
+	<component name="MailBccDao" class="jp.co.groony.hm.dao.MailBccDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メールフォルダDAO -->
+	<component name="MailProFolderDao" class="jp.co.groony.hm.dao.MailProFolderDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メールグループDAO -->
+	<component name="MailGroupDao" class="jp.co.groony.hm.dao.MailGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 受信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="RmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.RmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 送信メールluceneインデックス更新予定データTBL DAO -->
+	<component name="SmdLuceneIndexAddDao" class="jp.co.groony.hm.dao.SmdLuceneIndexAddDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガDAO -->
+	<component name="MailMagazineDao" class="jp.co.groony.hm.dao.MailMagazineDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 配信メルマガDAO -->
+	<component name="SendMailMagazineDao" class="jp.co.groony.hm.dao.SendMailMagazineDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガ配信除外顧客TBL DAO -->
+	<component name="MgExceptionDao" class="jp.co.groony.hm.dao.MgExceptionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガ購読顧客TBL DAO -->
+	<component name="MgReaderByformDao" class="jp.co.groony.hm.dao.MgReaderByformDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガ購読フォーム仮顧客TBL DAO -->
+	<component name="MgKariKokyakuDao" class="jp.co.groony.hm.dao.MgKariKokyakuDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 配信メルマガ送信管理DAO -->
+	<component name="SendMgControlDao" class="jp.co.groony.hm.dao.SendMgControlDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 配信メルマガ送信管理拡張DAO -->
+	<component name="SendMgControlExpDao" class="jp.co.groony.hm.dao.SendMgControlExpDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- メルマガテンプレートDAO -->
+	<component name="MgTemplateDao" class="jp.co.groony.hm.dao.MgTemplateDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- DM差出人DAO -->
+	<component name="DmSenderDao" class="jp.co.groony.hm.dao.DmSenderDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 商品グループDAO -->
+	<component name="GoodsGroupDao" class="jp.co.groony.hm.dao.GoodsGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 商品DAO -->
+	<component name="GoodsDao" class="jp.co.groony.hm.dao.GoodsDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 商品明細DAO -->
+	<component name="GoodsDetailsDao" class="jp.co.groony.hm.dao.GoodsDetailsDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 顧客DAO -->
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケートTBL DAO -->
+	<component name="EnqueteDao" class="jp.co.groony.hm.dao.EnqueteDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケートTBL 拡張DAO -->
+	<component name="EnqueteExpDao" class="jp.co.groony.hm.dao.EnqueteExpDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート設問TBL DAO -->
+	<component name="EnqQuestionDao" class="jp.co.groony.hm.dao.EnqQuestionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート設問TBL 拡張DAO -->
+	<component name="EnqQuestionExpDao" class="jp.co.groony.hm.dao.EnqQuestionExpDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート通知メール配信TBL DAO -->
+	<component name="SendEnqueteDao" class="jp.co.groony.hm.dao.SendEnqueteDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート通知メール送信管理TBL DAO -->
+	<component name="SendEnqControlDao" class="jp.co.groony.hm.dao.SendEnqControlDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート通知メール送信管理TBL拡張 DAO -->
+	<component name="SendEnqControlExpDao" class="jp.co.groony.hm.dao.SendEnqControlExpDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート回答項目TBL DAO -->
+	<component name="EnqOneqAnsitemDao" class="jp.co.groony.hm.dao.EnqOneqAnsitemDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート返答TBL DAO -->
+	<component name="ReplyEnqueteDao" class="jp.co.groony.hm.dao.ReplyEnqueteDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- アンケート返答内容TBL DAO -->
+	<component name="ReplyAnswerDao" class="jp.co.groony.hm.dao.ReplyAnswerDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 単純集計TBL DAO -->
+	<component name="EnqSimpleTotalDao" class="jp.co.groony.hm.dao.EnqSimpleTotalDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- クロス集計TBL DAO -->
+	<component name="EnqCrossTotalDao" class="jp.co.groony.hm.dao.EnqCrossTotalDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 原材料TBL 拡張DAO -->
+	<component name="MaterialExpDao" class="jp.co.groony.hm.dao.MaterialExpDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 商品情報移行管理TBL DAO -->
+	<component name="GoodsDataTransitionDao" class="jp.co.groony.hm.dao.GoodsDataTransitionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- シフトパターン移行管理TBL DAO -->
+	<component name="ShiftPatternTransitionDao" class="jp.co.groony.hm.dao.ShiftPatternTransitionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販促ユーザ情報移行管理TBL DAO -->
+	<component name="HaUserDataTransitionDao" class="jp.co.groony.hm.dao.HaUserDataTransitionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メルマガ月別配信数TBL DAO -->
+	<component name="MgsmSendCountDao" class="jp.co.groony.hm.dao.MgsmSendCountDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メールデータ移行管理TBL DAO -->
+	<component name="MailDataTransitionDao" class="jp.co.groony.hm.dao.MailDataTransitionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メールテンプレートデータ移行管理TBL DAO -->
+	<component name="MailTemplateDataTransitionDao" class="jp.co.groony.hm.dao.MailTemplateDataTransitionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客インポート履歴TBL DAO -->
+	<component name="KyaImportRirekiDao" class="jp.co.groony.hm.dao.KyaImportRirekiDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上テーブル拡張DAO -->
+	<component name="SalesExpDao" class="jp.co.groony.hm.dao.SalesExpDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客管理グループDAO -->
+	<component name="KokyakuKanriGroupDao" class="jp.co.groony.hm.dao.KokyakuKanriGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客管理グループリンクDAO -->
+	<component name="KokyakuKanriGroupLinkDao" class="jp.co.groony.hm.dao.KokyakuKanriGroupLinkDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ＰＯＳシステム管理 -->
+	<component name="PosSystemManageDao" class="jp.co.groony.hm.dao.PosSystemManageDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メルマガ解除顧客 -->
+	<component name="MailRejectionKokyakuDao" class="jp.co.groony.hm.dao.MailRejectionKokyakuDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ニュースレター -->
+	<component name="NewsLetterDao" class="jp.co.groony.hm.dao.NewsLetterDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- RFMグループ -->
+	<component name="RfmGroupDao" class="jp.co.groony.hm.dao.RfmGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗グループマッピング -->
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 自動マーケティング -->
+	<component name="AutoMarketingDao" class="jp.co.groony.hm.dao.AutoMarketingDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗グループ -->
+	<component name="TenpoGroupDao" class="jp.co.groony.hm.dao.TenpoGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客マスタ拡張DAO(RFM分析用) -->
+	<component name="KokyakuExpRfmAnalyzeDao" class="jp.co.groony.hm.dao.KokyakuExpRfmAnalyzeDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS端末テーブルDAO -->
+	<component name="PosTermDao" class="jp.co.groony.hm.dao.PosTermDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上データ移行管理TBL DAO -->
+	<component name="SalesDataTransitionDao" class="jp.co.groony.hm.dao.SalesDataTransitionDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上データDAO -->
+	<component name="SalesDao" class="jp.co.groony.hm.dao.SalesDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上消費税データDAO -->
+    <component name="SalesTaxDao" class="jp.co.groony.hm.dao.SalesTaxDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- 売上明細データDAO -->
+	<component name="SalesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上明細消費税データDAO -->
+    <component name="SalesDetailsTaxDao" class="jp.co.groony.hm.dao.SalesDetailsTaxDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- 売上商品グループデータDAO -->
+	<component name="SalesGroupDao" class="jp.co.groony.hm.dao.SalesGroupDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗テーブルDAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- メルマガ配信顧客テンポラリテーブルDAO -->
+	<component name="MgTmpIndividualDao" class="jp.co.groony.hm.dao.MgTmpIndividualDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- アフターフォローメールDAO -->
+	<component name="AfterFollowMailDao" class="jp.co.groony.hm.dao.AfterFollowMailDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- アフターフォローメール送信リストDAO -->
+	<component name="AfterFollowMailSendDao" class="jp.co.groony.hm.dao.AfterFollowMailSendDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 除外サービステーブルDAO -->
+	<component name="ExcludeKounyuServiceDao" class="jp.co.groony.hm.dao.ExcludeKounyuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 有効機能テーブルDAO -->
+	<component name="AppFunctionCtrlDao" class="jp.co.groony.hm.dao.AppFunctionCtrlDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- テンポラリ配信リストのDAO -->
+	<component name="SendEnqTmpKokyakuDao" class="jp.co.groony.hm.dao.SendEnqTmpKokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- コースチケットTBL DAO -->
+	<component name="CourseTicketsDao" class="jp.co.groony.hm.dao.CourseTicketsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- コースチケット詳細TBL DAO -->
+	<component name="CourseTicketsDetailsDao" class="jp.co.groony.hm.dao.CourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- チャージチケットTBL DAO -->
+	<component name="ChargeTicketsDao" class="jp.co.groony.hm.dao.ChargeTicketsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ステップメールDAO -->
+	<component name="StepSendMailMagazineDao" class="jp.co.groony.hm.dao.StepSendMailMagazineDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ステップメール履歴DAO -->
+	<component name="StepSendMailMagazineHistoryDao" class="jp.co.groony.hm.dao.StepSendMailMagazineHistoryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- ステップメール配信先履歴DAO -->
+	<component name="StepSendMgControlHistoryDao" class="jp.co.groony.hm.dao.StepSendMgControlHistoryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS同期（下り）制御テーブルDAO -->
+	<component name="PosSyncDownManagementDao" class="jp.co.groony.hm.dao.PosSyncDownManagementDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS同期対象テーブル情報DAO -->
+	<component name="PosSyncTableDao" class="jp.co.groony.hm.dao.PosSyncTableDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS同期対象外項目テーブルDAO -->
+	<component name="PosNotSyncColumnDao" class="jp.co.groony.hm.dao.PosNotSyncColumnDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- POS同期（下り）一時テーブルDAO -->
+	<component name="PosSyncDownTempDao" class="jp.co.groony.hm.dao.PosSyncDownTempDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+    <!-- ECサイト仮売上DAO -->
+    <component name="ecSalesTemporaryDao" class="jp.co.groony.hm.dao.EcSalesTemporaryDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- ECサイト仮売上明細DAO -->
+    <component name="ecSalesTemporaryDetailDao" class="jp.co.groony.hm.dao.EcSalesTemporaryDetailDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- ECサイト購入者一覧情報移行管理TBL DAO -->
+    <component name="ecSalesTemporaryDataTransitionDao" class="jp.co.groony.hm.dao.EcSalesTemporaryDataTransitionDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- 業務商品DAO -->
+	<component name="GoodsWorkDao" class="jp.co.groony.hm.dao.GoodsWorkDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 年代マスタDAO -->
+	<component name="GenerationDao" class="jp.co.groony.hm.dao.GenerationDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販売済みチケットインポート情報移行管理DAO -->
+    <component name="salesTicketsImportDataTransitionDao" class="jp.co.groony.hm.dao.SalesTicketsImportDataTransitionDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- 販売済コースチケットTBL DAO -->
+    <component name="salesCourseTicketsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- 販売済コースチケット明細TBL DAO -->
+    <component name="salesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- 販売済チャージチケットTBL DAO -->
+    <component name="salesChargeTicketsDao" class="jp.co.groony.hm.dao.SalesChargeTicketsDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- 販売済チャージチケット履歴TBL DAO -->
+    <component name="salesChargeTicketsHistoryDao" class="jp.co.groony.hm.dao.SalesChargeTicketsHistoryDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- インポート売掛金DAO -->
+    <component name="hirePurchaseImportDao" class="jp.co.groony.hm.dao.HirePurchaseImportDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+     <!-- インポート売掛金支払履歴DAO -->
+    <component name="hirePurchaseImportDetailsDao" class="jp.co.groony.hm.dao.HirePurchaseImportDetailsDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- 売掛金データ移行管理DAO -->
+    <component name="hirePurchaseImportDataTransitionDao" class="jp.co.groony.hm.dao.HirePurchaseImportDataTransitionDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- 商品個別消費税テーブルDAO -->
+    <component name="GoodsTaxDao" class="jp.co.groony.hm.dao.GoodsTaxDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- 休日DAO -->
+	<component name="HolidayDao" class="jp.co.groony.hm.dao.HolidayDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 定員休日時間DAO -->
+    <component name="HaUserHolidayTimeDao" class="jp.co.groony.hm.dao.HaUserHolidayTimeDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- シフトパターンDAO -->
+    <component name="shiftPatternDao" class="jp.co.groony.hm.dao.ShiftPatternDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+    <!-- シフトパターンタスクDAO -->
+    <component name="shiftPatternTransitionDao" class="jp.co.groony.hm.dao.ShiftPatternTransitionDao" instance="prototype">
+        <aspect>dao.interceptor</aspect>
+    </component>
+
+	<!-- メール送信履歴DAO -->
+	<component name="SendMailHistoryDao" class="jp.co.groony.hm.dao.SendMailHistoryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上集計バッチ制御DAO -->
+	<component name="SalesDailySummaryTaskDao" class="jp.co.groony.hm.dao.SalesDailySummaryTaskDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別売上集計DAO -->
+	<component name="SalesDailySummaryDao" class="jp.co.groony.hm.dao.SalesDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別商品グループ売上集計DAO -->
+	<component name="SalesGroupDailySummaryDao" class="jp.co.groony.hm.dao.SalesGroupDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別販売チケット集計DAO -->
+	<component name="SalesTicketDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別消化チケット集計DAO -->
+	<component name="SalesTicketUsedDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketUsedDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別商品グループ社販売上集計DAO -->
+	<component name="SalesCompanyGroupDailySummaryDao" class="jp.co.groony.hm.dao.SalesCompanyGroupDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別クレジット・電子マネー売上集計DAO -->
+	<component name="SalesCardTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesCardTypeDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 預り商品券集計DAO -->
+	<component name="SalesTicketTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketTypeDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別アプローチ集計DAO -->
+	<component name="SalesApproachTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesApproachTypeDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別チケット期限切れ集計DAO -->
+	<component name="SalesTicketExpirationDailySummaryDao" class="jp.co.groony.hm.dao.SalesTicketExpirationDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別特別割引集計DAO -->
+	<component name="SalesSpecialDiscountDailySummaryDao" class="jp.co.groony.hm.dao.SalesSpecialDiscountDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別割引券割引集計DAO -->
+	<component name="SalesDiscountTicketDailySummaryDao" class="jp.co.groony.hm.dao.SalesDiscountTicketDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別担当別売上集計DAO -->
+	<component name="SalesStaffDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別担当別商品グループ売上集計DAO -->
+	<component name="SalesStaffGroupDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffGroupDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別担当別アプローチ集計DAO -->
+	<component name="SalesStaffApproachTypeDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffApproachTypeDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別担当別ヘルプ売上集計DAO -->
+	<component name="SalesStaffHelpDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffHelpDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別担当別販売チケット集計DAO -->
+	<component name="SalesStaffTicketDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffTicketDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別担当別消化チケット集計DAO -->
+	<component name="SalesStaffTicketUsedDailySummaryDao" class="jp.co.groony.hm.dao.SalesStaffTicketUsedDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別税金グループ集計DAO -->
+	<component name="SalesTaxDailySummaryDao" class="jp.co.groony.hm.dao.SalesTaxDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗ごと帳票出力用Dao -->
+	<component name="SalesReportTenpoDao" class="jp.co.groony.hm.dao.SalesReportTenpoDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗、担当ごと金種別帳票 Dao -->
+	<component name="SalesReportMoneyTypesDao" class="jp.co.groony.hm.dao.SalesReportMoneyTypesDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗、担当ごと割引帳票出力用 Dao -->
+	<component name="SalesReportDiscountDao" class="jp.co.groony.hm.dao.SalesReportDiscountDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 消費税率 -->
+	<component name="ConsumptionTaxRateDao" class="jp.co.groony.hm.dao.ConsumptionTaxRateDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗、担当ごと利用チケット帳票 Dao -->
+	<component name="SalesReportUsedTicketDao" class="jp.co.groony.hm.dao.SalesReportUsedTicketDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 担当ごと帳票出力用Dao -->
+	<component name="SalesReportTantouDao" class="jp.co.groony.hm.dao.SalesReportTantouDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- スタッフ売上Dao -->
+	<component name="SalesStaffDao" class="jp.co.groony.hm.dao.SalesStaffDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 初回来店営業日DAO -->
+	<component name="FirstVisitOpenDateDao" class="jp.co.groony.hm.dao.FirstVisitOpenDateDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 会計データ移行DAO -->
+	<component name="SalesDataMigrationDao" class="jp.co.groony.hm.dao.SalesDataMigrationDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 予約Dao -->
+	<component name="ReservationDao" class="jp.co.groony.hm.dao.ReservationDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- ポイント付与２ -->
+	<component name="PointAddAddDao" class="jp.co.groony.hm.dao.PointAddAddDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 来店回数 -->
+	<component name="KokyakuVisitInfoDao" class="jp.co.groony.hm.dao.KokyakuVisitInfoDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販促ユーザ勤怠管理 -->
+	<component name="HaUserAttendanceDao" class="jp.co.groony.hm.dao.HaUserAttendanceDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別売上集計2 DAO -->
+	<component name="SalesDailySummarySecondDao" class="jp.co.groony.hm.dao.SalesDailySummarySecondDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗来店動機DAO -->
+	<component name="OfficeRaitenDokiDao" class="jp.co.groony.hm.dao.OfficeRaitenDokiDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別売上集計バッチ制御DAO -->
+	<component name="SalesMonthlySummaryTaskDao" class="jp.co.groony.hm.dao.SalesMonthlySummaryTaskDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別初回来店動機集計DAO -->
+	<component name="RaitenDoukiMonthlySummaryDao" class="jp.co.groony.hm.dao.RaitenDoukiMonthlySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 月別売上集計DAO -->
+	<component name="SalesMonthlySummaryDao" class="jp.co.groony.hm.dao.SalesMonthlySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 日別担当別売上集計2 DAO -->
+	<component name="SalesStaffDailySummarySecondDao" class="jp.co.groony.hm.dao.SalesStaffDailySummarySecondDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別初回来店動機集計DAO -->
+	<component name="RaitenDoukiDailySummaryDao" class="jp.co.groony.hm.dao.RaitenDoukiDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別実費・物販区分集計DAO -->
+	<component name="SalesCtualExpenseGoodsSaleKbnDailySummaryDao" class="jp.co.groony.hm.dao.SalesCtualExpenseGoodsSaleKbnDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 日別業務商品集計DAO -->
+	<component name="SalesGoodsWorkDailySummaryDao" class="jp.co.groony.hm.dao.SalesGoodsWorkDailySummaryDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 営業時間TBL DAO -->
+	<component name="ChangeDateTimeDao" class="jp.co.groony.hm.dao.ChangeDateTimeDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客所属店舗マッピングテーブルDAO -->
+	<component name="KokyakuOfficeMappingDao" class="jp.co.groony.hm.dao.KokyakuOfficeMappingDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- LiveMembers お知らせ 公開顧客DAO -->
+	<component name="ReservationOshiraseKokyakuDao" class="jp.co.groony.hm.dao.ReservationOshiraseKokyakuDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客LiveMembersアプリ登録店舗DAO -->
+	<component name="KokyakuLmappOfficeDao" class="jp.co.groony.hm.dao.KokyakuLmappOfficeDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- LiveMembers お知らせ -->
+	<component name="ReservationOshiraseDao" class="jp.co.groony.hm.dao.ReservationOshiraseDao" instance="prototype">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 予約ページ設定Dao -->
+	<component name="reservationTextManagementDao" class="jp.co.groony.hm.dao.ReservationTextManagementDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!--顧客 他社レセコン連携DAO -->
+	<component name="KokyakuRezeptDao" class="jp.co.groony.hm.dao.KokyakuRezeptDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 他社レセコン連携 顧客 CSVファイル取り込みDAO -->
+	<component name="RezeptImportKokyakuCsvDao" class="jp.co.groony.hm.dao.RezeptImportKokyakuCsvDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!--他社レセコン連携 CSV連携エラーDAO -->
+	<component name="RezeptLinkCsvErrDao" class="jp.co.groony.hm.dao.RezeptLinkCsvErrDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客LiveMembersアプリ登録情報DAO -->
+	<component name="KokyakuLmappRegistrationDao" class="jp.co.groony.hm.dao.KokyakuLmappRegistrationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 顧客LiveMembersアプリプッシュ通知処理結果DAO -->
+	<component name="KokyakuLmappPushResultsDao" class="jp.co.groony.hm.dao.KokyakuLmappPushResultsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- LiveMembers お知らせ 公開店舗DAO -->
+	<component name="ReservationOshiraseOfficeDao" class="jp.co.groony.hm.dao.ReservationOshiraseOfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上レポートメールアドレスDAO -->
+	<component name="SalesCompleteEmailAddressDao" class="jp.co.groony.hm.dao.SalesCompleteEmailAddressDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上レポートメールDAO -->
+	<component name="SalesMailDao" class="jp.co.groony.hm.dao.SalesMailDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+</components>

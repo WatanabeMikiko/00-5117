@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>他人スケジュール表示</title>
+</head>
+<body>
+<form id="hmmb05206Form">
+<span id="haUserName"/>さんのスケジュール<br/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="haUserIdPara"/>
+<input type="hidden" id="startYearPara"/>
+<input type="hidden" id="startMonthPara"/>
+<input type="hidden" id="startDayPara"/>
+<input type="hidden" id="endYearPara"/>
+<input type="hidden" id="endMonthPara"/>
+<input type="hidden" id="endDayPara"/>
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+<!-- 標準メッセージ -->
+<span id="messages"/>
+<!-- 表示内容 -->
+<input type="hidden" id="scheduleCd"/>
+開始日付:
+<span id="startYear"/>年
+<span id="startMonth"/>月
+<span id="startDay"/>日<br/><br/>
+終了日付:
+<span id="endYear"/>年
+<span id="endMonth"/>月
+<span id="endDay"/>日<br/><br/>
+開始時間:
+<span id="staHour"/>時
+<span id="staMinute"/>分<br/><br/>
+終了時間:
+<span id="endHour"/>時
+<span id="endMinute"/>分<br/><br/>
+
+内容:<span id="schText" /><br/><br/>
+行動区分:<span id="schActionKbn"/><br/><br/>
+カテゴリー:<span id="schCategoryCd"/><br/><br/>
+<input type="hidden" id="schMeetingKokyakuCd"/><br/>
+
+<a href="dummy" id="goHmmb05201">スケジュール一覧に戻る</a><br/>
+<a href="dummy" id="goHmmb05200">スケジュールTopに戻る</a><br/>
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

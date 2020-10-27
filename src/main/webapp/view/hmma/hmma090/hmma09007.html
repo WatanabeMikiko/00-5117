@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規予約 受付時間</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09007.js?var=2"></script>
+
+
+</head>
+<body>
+<form id="hmma09007Form" onSubmit="return doubleSubmitChk()">
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li>
+					<a onclick="linkSubmit('doHmma090M5');">基本設定</a>
+					<input type="submit" id="doHmma090M5" style="display:none;"/>
+				</li>
+				<span id ="istenpoBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma090M20');">店舗情報設定</a>
+					<input type="submit" id="doHmma090M20" style="display:none;"/>
+				</li>
+				</span>
+				<span id="iskaiinBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09049');">会員募集設定</a>
+					<input type="submit" id="doHmma09049" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="iszasekiBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09032');">座席数設定</a>
+					<input type="submit" id="doHmma09032" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isjizenMailBtnFlg" te:omittag="true">
+				<li>
+						<a onclick="linkSubmit('doHmma090M1');">予約メール事前通知日数初期値</a>
+						<input type="submit" id="doHmma090M1" style="display:none;"/>
+				</li>
+				</span>
+
+				<span id="isCustomizeMemberRank" te:omittag="true">
+				<span id="ismemberRankBtnFlg" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma09004');">会員ランクマスタ</a>
+					<input type="submit" id="doHmma09004" style="display:none;"/>
+				</li>
+				</span>
+				</span>
+
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma09005');">新規予約フォーム</a>
+					<input type="submit" id="doHmma09005" style="display:none;"/>
+				</li>
+
+			</ul>
+		</div><!-- subMenuCenter -->
+
+	</div><!-- subMenu -->
+
+
+<h2><div class="h2border">&nbsp;</div><a class="back" onclick="linkSubmit('doHmma09006');" shape="rect">&nbsp;</a>新規予約 受付時間【<span id="formTitle" te:omittag="true"/>】</h2>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<!-- 戻る対応年リスト -->
+<input type="hidden" id="officeItemsSave"/>
+<!-- 戻る対応所属 -->
+<input type="hidden" id="attachName-1"/>
+<!-- 画面遷移パラメータ -->
+<input type="hidden" id="selectOffice"/>
+<!-- ヘルプメニュー -->
+
+<div class="tableBackBottom pt10 pl15 pr15 pb10">
+	<p>
+		店舗ごとに予約受付時間を設定します。
+		<span id="isNotlMServiceFuncEdit-1" te:omittag="true">
+			<span class="fRed">※設定を変更するには[予約受付時間編集]の権限が必要です。</span>
+		</span>
+	</p>
+</div>
+
+<span id="islMServiceFuncEdit-1" te:omittag="true">
+	<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />予約受付時間を一括設定</h3>
+
+	<div class="tableBackBottom pt10 pl15 pr15 pb10 clearfix">
+		<a onclick="linkSubmit('doHmma09011');" class="btn btn_6c fleft mr10" shape="rect"><img src="../../../img/hmma/icon/config.gif" />一括設定</a>
+		<input type="submit" id="doHmma09011" style="display:none;"/>
+
+		<p class="fleft f10 pt10">※一括設定を行うと、現在設定されている設定がすべて上書きされます。</p>
+	</div>
+
+	<h3 class="mb0"><img src="../../../img/hmma/icon/shop.png" style="/margin-top:3px;" />予約受付時間を店舗ごとに設定</h3>
+</span>
+
+<span id="isTenpo">
+
+	<span id="isofficeFlg">
+
+			<table width="100%">
+				<tr>
+					<td class="tableBackBottom pl15 pb5 pt5 pr15" colspan="2">
+						<table width="100%"><tr>
+							<td class="vTop" width="102">
+							</td>
+							<td class="vTop" align="right">
+								<div class="pager fright">
+		    					<span id="isdspPrevFlg-11">
+	                	<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage090('09007','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a>
+	                </span>
+	                <span id="isdspNextFlg-11">&nbsp;
+	                	<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage090('09007','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+	                		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+	                	</a>&nbsp;
+	    						</span>
+								</div>
+								<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+							</td>
+						</tr>
+					</table>
+
+				</td>
+			</tr>
+			<tr>
+				<td class="tableBack" colspan="2">
+				<div>
+				<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap">
+								<p>新規予約</p>
+							</td>
+							<td class="nowrap">
+								<p>店舗名</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>月曜</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>火曜</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>水曜</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>木曜</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>金曜</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>土曜</p>
+							</td>
+							<td width="100px" class="nowrap" style="box-sizing:border-box;">
+								<p>日曜</p>
+							</td>
+							<td width="8%" class="end nowrap">
+								<p>設定</p>
+							</td>
+						</tr>
+
+						<tbody>
+
+							<div id="officeItems">
+								<tr id="officerow" class="dummy">
+								<input type="hidden" id="officeIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+								<input type="hidden" id="officeCd"/>
+									<td class="nowrap">
+										<span id="isnewReservationFormFlg" te:omittag="true"><p>有効</p></span>
+										<span id="isNotnewReservationFormFlg" te:omittag="true"><p>－</p></span>
+									</td>
+									<td class="nowrap">
+										<p><span id="ofNameDisp"/></p>
+									</td>
+									<td class="nowrap" style="padding-left:0;" colspan="7">
+										<span id="isExists-1" te:omittag="true">
+										<table width="100%">
+											<span id="weekTimeDtoItems" te:omittag="true">
+											<tr>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isMonTime" te:omittag="true"><span id="monStartTime" te:omittag="true"/>-<span id="monEndTime" te:omittag="true"/></span>
+												</td>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isTueTime" te:omittag="true"><span id="tueStartTime" te:omittag="true"/>-<span id="tueEndTime" te:omittag="true"/></span>
+												</td>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isWedTime" te:omittag="true"><span id="wedStartTime" te:omittag="true"/>-<span id="wedEndTime" te:omittag="true"/></span>
+												</td>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isThursTime" te:omittag="true"><span id="thursStartTime" te:omittag="true"/>-<span id="thursEndTime" te:omittag="true"/></span>
+												</td>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isFriTime" te:omittag="true"><span id="friStartTime" te:omittag="true"/>-<span id="friEndTime" te:omittag="true"/></span>
+												</td>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isSatTime" te:omittag="true"><span id="satStartTime" te:omittag="true"/>-<span id="satEndTime" te:omittag="true"/></span>
+												</td>
+												<td width="100px" style="box-sizing:border-box;">
+													<span id="isSunTime" te:omittag="true"><span id="sunStartTime" te:omittag="true"/>-<span id="sunEndTime" te:omittag="true"/></span>
+												</td>
+											</tr>
+											</span>
+										</table>
+										</span>
+										<span id="isNotExists-1" te:omittag="true">
+											&nbsp;<!--未設定-->
+										</span>
+									</td>
+
+									<td width="200px" class="end nowrap">
+										<table>
+											<tr>
+												<td>
+													<a id="doConfigurationrow" class="btn btn_6c mr10" onclick="dummy"><img src="../../../img/hmma/icon/config.gif" />設定</a>
+													<input type="submit" class="btn" id="doConfiguration" value="設定する" style="display:none;"/>
+												</td>
+												<td>
+													<span id="isExists" te:omittag="true">
+														<a class="btn btn_5c mr5 delete_func" id="doDeleteLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />設定を削除</a>
+														<input type="submit" id="doDelete" style="display:none;" onclick="return deleteConfirm();"/>
+													</span>
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</div>
+						</tbody>
+					</table>
+				</div>
+				</td>
+			</tr>
+			</table>
+
+		<div class="tableBack pt15 pb15">
+			<table width="100%">
+			<tr>
+				<td width="260">&nbsp;</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev">
+			        	<a id="prevPageLinksBottom" href="javascript:void(0);" onclick="movePage090('09007','doMoveSelfPage',0,true,false,false,0);return false;"  style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a>
+			        </span>
+
+			        <span id="pageItems-21">
+			        	<span id="isNotnowPageFlg">
+			        		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+			        			<span id="page" te:omittag="true"/>
+			        		</a>
+			        	</span>
+			        	<span id="isnowPageFlg" class="stay">
+			        		<span id="page" te:omittag="true"/>
+			        	</span>
+			        </span>
+					<span id="isdspNextFlg-21" class="next">
+		        		<a id="nextPageLinksBottom" href="javascript:void(0);" onclick="movePage090('09007','doMoveSelfPage',0,false,true,false,0);return false;"  style="cursor:pointer;text-decoration: none;">
+		        		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+					</span>
+				</td>
+
+				<td class="pagerBottom2" width="260" align="right">
+					表示件数:
+					<div id="pageLimit09007Items"><input type="hidden" id="pageLimit09007Index"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+		</div>
+	</span>
+
+</span>
+
+<div class="tableBack pt15 pb15">
+	<a onclick="linkSubmit('doHmma09005');" class="btn btn_15c centerAuto">新規予約フォーム一覧へ戻る</a>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma09006')" class="backSamePage">戻る</a>
+	<input type="submit" id="doHmma09006" style="display:none;"/>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+<input type="hidden" id="pageLimit09007ItemsSave" />
+<input type="hidden" id="page09007"/>
+<input type="hidden" id="clkPrevFlg09007"/>
+<input type="hidden" id="clkNextFlg09007"/>
+<input type="hidden" id="clkLastFlg09007"/>
+<input type="hidden" id="lastPageNum09007"/>
+
+<input type="hidden" id="lMServiceFuncEdit"/>
+
+<input type="hidden" id="kihonBtnFlg"/>
+<input type="hidden" id="tenpoBtnFlg"/>
+<input type="hidden" id="kaiinBtnFlg"/>
+<input type="hidden" id="zasekiBtnFlg"/>
+<input type="hidden" id="oshiraseBtnFlg"/>
+<input type="hidden" id="banerBtnFlg"/>
+<input type="hidden" id="textBtnFlg"/>
+<input type="hidden" id="jizenMailBtnFlg"/>
+<input type="hidden" id="memberRankBtnFlg"/>
+<input type="hidden" id="trackingBtnFlg"/>
+<input type="hidden" id="newReservationFormBtnFlg"/>
+
+<input type="hidden" id="formNo"/>
+<input type="hidden" id="formTitle-30"/>
+
+</form>
+</body>
+</html>

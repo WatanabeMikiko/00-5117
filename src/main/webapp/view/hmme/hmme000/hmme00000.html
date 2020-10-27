@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+
+<!-- パワナレ共通js -->
+<script language="javascript" src="../../../js/hm.js"></script>
+<script language="javascript" src="../../../js/hmConst.js"></script>
+
+<script language="javascript" src="../../../js/hmme/html5.js"></script>
+
+<title id="title"/>
+<link id="masterCss" rel="stylesheet" href="dummy" type="text/css" />
+</head>
+<body>
+<!--
+<div style="border:3px solid #D73232;"><div style="color:#fff;background:#D73232;padding:5px;"><b>システムメンテナンスのお知らせ</b></div><div style="padding:20px;">2013年8月13日にシステムメンテナンスを実施致します。メンテナンス作業中は、本サービスがご利用頂けません。お客様にはご不便をお掛けしますが、予めご了承ください。<br /><br />メンテナンス日時：<b>2013年8月13日（火）03:00～07:00</b><br />※本サービスのご利用停止については、上記時間帯の中で最大10分間となります。</div></div>
+-->
+<form id="hmme00000Form">
+
+<!-- ##########################################テンプレート1 ここから##########################################-->
+<span id="isLayoutTemplate1" te:omittag="true">
+<div id="cart">
+
+	<div class="header">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<a id="gohmme00101" href="../hmme001/hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a>
+		</span>
+	</div><!--/header-->
+	<br />
+
+	<div id="allMessagesDisp" class="error" style="dummy">
+		<span id="allMessages" te:omittag="true"/>
+	</div>
+
+	<div>
+		<!--login-->
+		<div class="bg01">
+			<div class="bg01top"></div>
+			<div class="bg01main">
+				<img src="../../../img/hmme/ec_site_layout/1/login.png" alt="ログイン" /><br />
+				<div class="loginform">
+					<label>会員ID(メールアドレス)</label><input type="text" id="kyaMailAddress" title="メールアドレス" class="id" /><br /><!--<div id="kyaMailAddressError" class="errorMes" style="dummy"><span id="kyaMailAddressMessage"/></div>-->
+					<label>パスワード</label><input type="password" id="kyaPassword" title="パスワード" class="passwd" /><br /><!--<div id="kyaPasswordError" class="errorMes" style="dummy"><span id="kyaPasswordMessage"/></div>-->
+					<input type="submit" value="ログイン" id="doLogin" class="LoginBtn" />
+				</div>
+				<div class="loginetc">
+					<p><a href="#" onclick="linkSubmit('doHmme00100');">・ パスワードをお忘れの方</a><input type="submit" id="doHmme00100" style="display:none;"/></p>
+
+					<span id="isecpUserRegAbleFlg" te:omittag="true">
+						<br/>
+						<div class="button_box_black">
+							<a href="#"  onclick="linkSubmit('doHmme00114');"><span>新規登録はこちら</span></a>
+						</div>
+						<div align="center">会員IDをお持ちでない方は<br />こちらから新規登録を<br />行ってください。</div>
+						<input type="submit" id="doHmme00114" style="display:none;"/>
+					</span>
+
+				</div>
+				<div class="clear"></div>
+			</div>
+			<div class="bg01bottom"></div>
+		</div>
+		<!--/login-->
+		<div class="clear"></div>
+	</div>
+	<br clear="all" />
+</div>
+</span>
+<!-- ##########################################テンプレート1 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート2 ここから##########################################-->
+<span id="isLayoutTemplate2" te:omittag="true">
+<div id="header">
+	<div class="h_Container">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<div class="logo"><a id="gohmme00101" href="../hmme001/hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+		</span>
+
+		<div class="userinfo"><p></p></div>
+		<!--
+		<div class="search">
+			<form>
+				<input type="text" placeholder="商品検索" class="txt" />
+				<input type="submit" value="検索" class="button" />
+			</form>
+		</div>
+		<div class="navi">
+			<ul>
+				<li class="home"><a href="/"><span>ホーム</span></a></li>
+				<li class="cart"><a href="/"><span>カートを見る</span></a></li>
+			</ul>
+		</div>
+		-->
+	</div>
+</div><!--/header-->
+
+<!--
+<div id="path">
+	<ul>
+		<li><a href="/">HOME</a></li>
+		<li><a href="/">ログイン</a></li>
+	</ul>
+</div>
+-->
+<!--/path-->
+
+<div id="Container">
+
+	<h3>ログイン</h3>
+	<div id="login">
+
+    <div id="allMessagesDisp" class="error" style="dummy">
+    	<span id="allMessages" te:omittag="true"/>
+    </div>
+<!--旧レイアウト
+		<table>
+		<tr>
+			<th>メールアドレス(ID) : </th>
+			<td><input type="text" id="kyaMailAddress" title="メールアドレス" placeholder="メールアドレス" /></td>
+		</tr>
+		<tr>
+			<th>パスワード : </th>
+			<td><input type="password" id="kyaPassword" title="パスワード" placeholder="パスワード" /></td>
+		</tr>
+		<tr>
+			<th></th>
+			<td><input type="submit" value="ログイン" id="doLogin" class="button" /></td>
+		</tr>
+		<tr>
+			<th></th>
+			<td><br /><a href="#" onclick="linkSubmit('doHmme00100');">＞パスワードをお忘れの方はこちら</a><input type="submit" id="doHmme00100" style="display:none;"/></td>
+		</tr>
+		</table>
+-->
+		<div class="box_form">
+			<div class="area_mail">
+				<div>メールアドレス(ID) : </div>
+				<div><input type="text" id="kyaMailAddress" title="メールアドレス" placeholder="メールアドレス" /></div>
+			</div>
+			<div class="area_pass">
+				<div>パスワード :</div>
+				<div><input type="password" id="kyaPassword" title="パスワード" placeholder="パスワード" /></div>
+			</div>
+			<div class="area_login">
+				<div><input type="submit" value="ログイン" id="doLogin" class="button" /></div>
+			</div>
+			<div class="area_forpass">
+				<div><a href="#" onclick="linkSubmit('doHmme00100');">＞パスワードをお忘れの方はこちら</a><input type="submit" id="doHmme00100" style="display:none;"/></div>
+			</div>
+		</div>
+		<span id="isecpUserRegAbleFlg" te:omittag="true">
+    		<div class="regist">
+    			<hr />
+    			<input type="button" onclick="linkSubmit('doHmme00114');" value="新規登録はこちら" class="button" />
+					<input type="submit" id="doHmme00114" style="display:none;"/>
+    			<p>※会員IDをお持ちでない方はこちら</p>
+    		</div><!--/regist-->
+		</span>
+
+	</div><!--/login-->
+
+<div class="clear"></div>
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+</span>
+<!-- ##########################################テンプレート2 ここまで##########################################-->
+
+
+<!-- ##########################################テンプレート3 ここから##########################################-->
+<span id="isLayoutTemplate3" te:omittag="true">
+
+<div id="header">
+	<div class="h_Container">
+		<span id="isUpedEcpLogoFileImage" te:omittag="true">
+			<div class="logo"><a id="gohmme00101" href="../hmme001/hmme00101.html?fixed_layoutSearchFlg=false&fixed_allGoodsGroup=true&eCompanyCd=dummy&eOfficeCd=dummy"><img id="ecpLogoFileImage" src="dummy" alt="dummy" /></a></div>
+		</span>
+
+		<div class="userinfo"><p></p></div>
+		<!--
+		<div class="navi">
+			<ul>
+				<li class="home"><a href="/"><span>ホーム</span></a></li>
+				<li class="cart"><a href="/"><span>カートを見る</span></a></li>
+			</ul>
+		</div>
+		-->
+	</div>
+</div><!--/header-->
+
+<!--
+<div id="path">
+	<ul>
+		<li><a href="/">HOME</a></li>
+		<li><a href="/">ログイン</a></li>
+	</ul>
+</div>
+-->
+<!--/path-->
+
+<div id="Container">
+
+	<h3>ログイン</h3>
+	<div id="login">
+
+    <div id="allMessagesDisp" class="error" style="dummy">
+    	<span id="allMessages" te:omittag="true"/>
+    </div>
+
+		<table>
+		<tr>
+			<th>メールアドレス(ID) : </th>
+			<td><input type="text" id="kyaMailAddress" title="メールアドレス" placeholder="メールアドレス" /></td>
+		</tr>
+		<tr>
+			<th>パスワード : </th>
+			<td><input type="password" id="kyaPassword" title="パスワード" placeholder="パスワード" /></td>
+		</tr>
+		<tr>
+			<th></th>
+			<td><input type="submit" value="ログイン" id="doLogin" class="button" /></td>
+		</tr>
+		<tr>
+			<th></th>
+			<td><br /><a href="#" onclick="linkSubmit('doHmme00100');">＞パスワードをお忘れの方はこちら</a><input type="submit" id="doHmme00100" style="display:none;"/></td>
+		</tr>
+		</table>
+
+		<span id="isecpUserRegAbleFlg" te:omittag="true">
+    		<div class="regist">
+    			<hr />
+    			<input type="button" onclick="linkSubmit('doHmme00114');" value="新規登録はこちら" class="button" />
+					<input type="submit" id="doHmme00114" style="display:none;"/>
+    			<p>※会員IDをお持ちでない方はこちら</p>
+    		</div><!--/regist-->
+		</span>
+
+	</div><!--/login-->
+
+<div class="clear"></div>
+</div><!--/Container-->
+
+<div id="footer">
+	<div class="f_Container">
+		<p class="copyright">Copyright &copy; <span id="officeName" te:omittag="true"/> All Rights Reserved.</p>
+	</div>
+</div><!--/footer-->
+</span>
+<!-- ##########################################テンプレート3 ここまで##########################################-->
+
+<span id="stackTrace2" te:escape="false"></span>
+
+<input type="hidden" id="eCompanyCd" />
+<input type="hidden" id="eOfficeCd" />
+
+<input type="hidden" id="previewLayoutFlg" />
+<input type="hidden" id="previewLayoutNo" />
+<input type="hidden" id="previewLayoutTmpDir" />
+<input type="hidden" id="previewLayoutCssFile" />
+<input type="hidden" id="previewLayoutUserCssFlg" />
+<input type="hidden" id="previewImageTmpDir" />
+
+<input type="hidden" id="ecpLayoutNo" />
+<input type="hidden" id="layoutUserCssFile" />
+
+</form>
+</body>
+</html>

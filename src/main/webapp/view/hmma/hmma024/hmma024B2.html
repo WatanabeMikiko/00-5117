@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－課税種別一括設定</title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+
+</head>
+<body>
+<form id="hmma024B2Form" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+			<ul class="groupTabContainer">
+				<li class="stay">
+					<a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+					<input type="submit" id="doHmma02400" style="display:none;"/>
+				</li>
+				<span id ="isHmma02420AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+					<input type="submit" id="doHmma02420" style="display:none;"/>
+				</li>
+				</span>
+				<span id ="isHmma02440AuthFlg">
+				<li>
+					<a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+					<input type="submit" id="doHmma02440" style="display:none;"/>
+				</li>
+				</span>
+				<span id="isPosKbn" te:omittag="true">
+					<span id ="isHmma02420AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+						<input type="submit" id="doHmma02421" style="display:none;"/>
+					</li>
+					</span>
+
+					<span id ="isHmma02420AuthFlg">
+					<li>
+							<a onclick="linkSubmit('doHmma02422');">原材料名</a>
+							<input type="submit" id="doHmma02422" style="display:none;"/>
+					</li>
+					</span>
+				</span>
+				<li>
+					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+					<input type="submit" id="doHmma02474" style="display:none;"/>
+				</li>
+				<li>
+					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+					<input type="submit" id="doHmma02495" style="display:none;"/>
+				</li>
+				<span id ="isHmma090A3AuthFlg">
+					<li>
+						<a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+						<input type="submit" id="doHmma090A3" style="display:none;"/>
+					</li>
+				</span>
+			</ul>
+		</div><!-- subMenuCenter -->
+
+
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id ="isHmma02404AuthFlg">
+			<a onclick="linkSubmit('doHmma02404');" class="subMenuLink"><img src="../../../img/hmma/icon/item2_import.png" />商品のインポート</a>
+			<input type="submit" id="doHmma02404" style="display:none;" />
+			</span>
+			<span id ="isHmma02405AuthFlg">
+			<a onclick="linkSubmit('doHmma02405');" class="subMenuLink" ><img src="../../../img/hmma/icon/item2_export.png" />商品のエクスポート</a>
+			<input type="submit" id="doHmma02405" style="display:none;" />
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2><div class="h2border">&nbsp;</div><a id="doHmma02400Link2" onclick="linkSubmit('doHmma02400');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/item2.png" class="mr2" style="/margin-top:4px;" />課税種別一括設定</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>商品の課税種別を一括で設定します</p>
+	</div>
+
+	<span id="isTenpo">
+
+		<h3><img src="../../../img/hmma/icon/search.png" />検索</h3>
+
+		<div class="pl15 pr15 mb5">
+			<div class="pl10">
+				<table>
+					<tr>
+						<th style="width:auto; padding-top:4px;">
+							<div class="inlineBox" style="padding-top: 3px;"><input type="checkbox" id="schTeq"/><img src="../../../img/hmma/icon/item_teq.png" alt="" />技術</div>
+							<div class="inlineBox" style="padding-top: 3px;"><input type="checkbox" id="schGoods"/><img src="../../../img/hmma/icon/item_goods.png" alt="" />店販</div>
+							<div class="inlineBox">所属店舗グループ <select id="tenpoGroup"/></div>
+							<div class="inlineBox">商品グループ <select id="schGoodsGroup"/></div>
+							<div class="inlineBox">部門 <select id="schSectionCd"/></div>
+							<div class="inlineBox">商品名 <input type="text" class="inputText" id="schGoodsName" title="商品名" style="ime-mode: active; width:160px;" onkeypress="enterCancel(event||window.event);"/></div>
+						</th>
+						<td>
+							<a onclick="linkSubmit('doSerchNormal');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
+							<input type="submit" id="doSerchNormal" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<!-- =======================一覧======================= -->
+		<div class="tableBackBottom">
+
+			<h3><img src="../../../img/hmma/icon/item2.png" />商品一覧</h3>
+
+			<!-- if (item) -->
+			<span id="isNotGoodsItemsZero-1" te:omittag="true">
+				<!-- Table -->
+				<div class="tableBackBottom pl15 pr15 pt10 pb5">
+					<table width="100%">
+						<tr>
+							<td class="vTop" width="102">
+								<table style="margin-right:20px;">
+									<tr>
+										<td valign="top">
+											<input type="checkbox" id="allchk" onclick="allcheckId(this,'delflg','hmma024B2Form','goodsItems')" />
+										</td>
+										<td valign="top">
+											<label for="allchk"><img src="../../../img/hmma/form/allselect.gif" /></label>
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td align="right">
+							</td>
+							<td class="vTop" align="right">
+								<div class="pager fright">
+									<span id="isdspPrevFlg-11" te:omittag="true">
+										<a onclick="movePage024('024B2','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;">
+											<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+										</a>
+									</span>
+									<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+										<a onclick="movePage024('024B2','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">
+											次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+										</a>&nbsp;
+									</span>
+								</div>
+								<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+				<div class="tableBack">
+				<!-- メールリスト -->
+				<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="maillist_check">
+
+							</td>
+							<td class="sort" onclick="linkSubmit('doGoodsIdSort');" width="90">
+								<div class="maillist_title_cell">
+									<a id="doGoodsIdSortLink" title="商品コード">
+										<p style="margin-right:10px">商品コード</p>
+									</a>
+									<input type="submit" id="doGoodsIdSort" style="display:none;"/>
+									<div id="goodsIdSortAsc" class="sortCursor" style="dummy">
+										<img src="../../../img/hmma/buttons/btn_upper.gif" />
+									</div>
+									<div id="goodsIdSortDesc" class="sortCursor" style="dummy">
+										<img src="../../../img/hmma/buttons/btn_lower.gif" />
+									</div>
+								</div>
+							</td>
+							<td class="sort" onclick="linkSubmit('doGoodsNameSort');">
+								<div  class="maillist_title_cell">
+									<a id="doGoodsNameSortLink" title="商品名" class="icoItem">
+										<nobr>商品名</nobr>
+									</a>
+									<input type="submit" id="doGoodsNameSort" style="display:none;"/>
+									<div id="goodsNameSortAsc" class="sortCursor" style="dummy">
+										<img src="../../../img/hmma/buttons/btn_upper.gif" />
+									</div>
+									<div id="goodsNameSortDesc" class="sortCursor" style="dummy">
+										<img src="../../../img/hmma/buttons/btn_lower.gif" />
+									</div>
+								</div>
+							</td>
+							<td class="nowrap" width="100">
+								<p style="margin-right:10px">商品グループ</p>
+							</td>
+    					<td class="nowrap" width="100">
+    						<p style="margin-right:10px">部門</p>
+    					</td>
+							<td class="nowrap" width="60">
+								<p style="margin-right:10px">特定機材</p>
+							</td>
+							<td class="sort" onclick="linkSubmit('doGoodsPriceSort');">
+								<div class="maillist_title_cell">
+									<a id="doKyaAddressSortLink" title="金額">
+										<nobr>金額</nobr>
+									</a>
+									<input type="submit" id="doGoodsPriceSort" style="display:none;"/>
+									<div id="goodsPriceSortAsc" class="sortCursor" style="dummy">
+										<img src="../../../img/hmma/buttons/btn_upper.gif" />
+									</div>
+									<div id="goodsPriceSortDesc" class="sortCursor" style="dummy">
+										<img src="../../../img/hmma/buttons/btn_lower.gif" />
+									</div>
+								</div>
+							</td>
+							<td class="nowrap" width="80">
+                                <p style="margin-right:10px">課税種別</p>
+                            </td>
+							<span id="isecSiteAble-1" te:omittag="true">
+							<td class="nowrap">
+								<p style="margin-right:10px">金額<span class="f10">(ECサイト)</span></p>
+							</td>
+							</span>
+							<span id="isPointSystem-1" te:omittag="true">
+							<td class="nowrap">
+								<p style="margin-right:10px">ポイント</p>
+							</td>
+							</span>
+							<td class="nowrap" width="10">
+								<p style="margin-right:10px">所属</p>
+							</td>
+							<span id="isSalesAble" te:omittag="true">
+							<td width="8%" class="end nowrap kamehameha">
+								<p style="margin-right:10px">セール設定</p>
+							</td>
+							</span>
+						</tr>
+						<!-- 繰り返し-->
+						<tbody id="goodsItems">
+							<tr id="goodsrow" class="dummy">
+								<input type="hidden" id="dummyChk"/><!-- チェックボックスダミー -->
+								<td class="maillist_check">
+									<input type="checkbox" id="delflg" name="delchk" onkeypress="enterCancel(event||window.event);" style="display:inline;"/>
+								</td>
+								<td class="nowrap" width="60">
+									<p class="price"><span id="gdsPublicGoodsCd" te:omittag="true"/></p>
+								</td>
+								<td id="goodsNameTd" class="dummy">
+									<span id="isNotGoodsSalesKbnWork-1" te:omittag="true">
+										<p id="goodsSalesKbnIcon" class="dummy">
+											<a id="doHmma02402Link" onclick="dummy"><span id="gdsGoodsName" te:omittag="true"/></a>
+										</p>
+										<input type="submit" id="doHmma02402" style="display:none;"/>
+									</span>
+									<span id="isBarCodeValidFlg-1" te:omittag="true" style="height: 10px">
+										&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ＪＡＮ&nbsp;&nbsp;<span id="gdsManufacturerPartNumber-1" te:omittag="true"></span>
+									</span>
+								</td>
+								<td class="nowrap" width="10">
+									<span id="isNotGoodsSalesKbnWork-5" te:omittag="true">
+										<p class="icoItemGroup"><span id="gdsGoodsGroupName" te:omittag="true"/></p>
+									</span>
+									<span id="isGoodsSalesKbnWork-5" te:omittag="true">
+										<p class="icoItemGroupUses"><span id="gdsGoodsGroupName" te:omittag="true"/></p>
+									</span>
+								</td>
+								<td class="nowrap" width="10">
+									<p><span id="sectionName" te:omittag="true"/></p>
+								</td>
+								<td>
+									<span id="isExistsEquipment" te:omittag="true">
+										<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;○</p>
+									</span>
+									<span id="isNotExistsEquipment" te:omittag="true">
+										<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;－</p>
+									</span>
+								</td>
+							<td class="nowrap tright" width="150">
+								<span id="isNotGoodsSalesKbnWork-2" te:omittag="true">
+									<span id="isGoodsPriceAll" te:omittag="true" >
+						  				<span id="isNotGddPriceInputFlg" ><p><span class="price"><span id="gddGoodsPrice" te:omittag="true"/></span><span class="mTani">円</span></p></span>
+										<span id="isGddPriceInputFlg" ><p>会計時に入力</p></span>
+									</span>
+									<span id="isGoodsPriceUnit" te:omittag="true" >
+										<a id="doHmma02410" onclick="dummy" class="btn_s btn_8c_s fright mr10"><img src="../../../img/hmma/icon/blankWindow.png" class="mr2 mb2" />金額(店舗別)</a>
+									</span>
+								</span>
+							</td>
+							<td class="nowrap tright">
+                                <span id="isExistsGoodsTaxCd" te:omittag="true">
+                                    <p><span id="goodsTaxName" te:omittag="true"/></p>
+                                </span>
+                                <span id="isNotExistsGoodsTaxCd" te:omittag="true">
+                                    <p>消費税</p>
+                                </span>
+                            </td>
+							<span id="isecSiteAble" te:omittag="true">
+							<td class="nowrap tright" width="80">
+								<span id="isNotGoodsSalesKbnWork-3" te:omittag="true">
+									<span id="isgdsKokyakuGrpAmountFlg" te:omittag="true" >
+										<a id="doHmma02424" onclick="dummy" class="btn_s btn_6c_s"><img src="../../../img/hmma/icon/blankWindow.png" class="mr2 mb2" />金額(EC)</a>
+									</span>
+								</span>
+							</td>
+							</span>
+							<span id="isPointSystem-2" te:omittag="true">
+							<td width="66" class="nowrap">
+								<span id="isNotGoodsSalesKbnWork-4" te:omittag="true">
+									<span id="isPointSystemGoods" te:omittag="true">
+										<span id="isPointAll" te:omittag="true" >
+											<span id="isTargetPoint" te:omittag="true" >
+											<img src="../../../img/hmma/icon/point.png" />
+											</span>
+											<span id="isNotTargetPoint" te:omittag="true" >
+											<img src="../../../img/hmma/icon/point_down.png" />
+											</span>
+										</span>
+										<span id="isPointUnit" te:omittag="true" >
+											<a id="doHmma02411" onclick="dummy" class="btn_s btn_3c_s"><img src="../../../img/hmma/icon/blankWindow.png" class="mr2" />詳細</a>
+										</span>
+									</span>
+									<span id="isNotPointSystemGoods" te:omittag="true">
+										<!-- 合計支払い金額 --><p class="fGrayExLight2">店舗で設定</p>
+									</span>
+								</span>
+							</td>
+							</span>
+							<td class="nowrap" width="10">
+								<span id="isTenpoGroupKbnOne" te:omittag="true">
+									<p class="icoShop2"><span id="tenpoGroupNameDisp" te:omittag="true"/></p>
+								</span>
+								<span id="isNotTenpoGroupKbnOne" te:omittag="true">
+									<p class="icoShopGroup2"><span id="tenpoGroupNameDisp" te:omittag="true"/></p>
+								</span>
+							</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="tableBackTop pt15 pb15">
+					<table width="100%">
+						<tr>
+							<td width="320">
+								&nbsp;
+							</td>
+							<td class="pagerBottom" align="center">&nbsp;
+								<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage024('024B2','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage024('024B2','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+							</td>
+							<td class="pagerBottom2" width="320" align="right">
+								表示件数:
+								<div id="pageLimit024B2Items"><input type="hidden" id="pageLimit024B2Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</span><!-- if (item) end -->
+
+			<!-- else if ( !item ) -->
+			<span id="isGoodsItemsZero-2" te:omittag="true">
+				<div class="pt10 pl15 pr15 pb10">
+					<p class="commentBox">
+						商品は見つかりませんでした。
+					</p>
+				</div>
+			</span><!-- else if ( !item ) End -->
+		</div>
+	</span><!-- isTenpo End -->
+
+	<!-- 税率設定 -->
+	<div class="tableBack pt10 pl15 pr15">
+		<table width="100%" height="120px">
+			<tr><td style="text-align:center">課税種別を設定する商品をチェックボックスで選択し適用ボタンを押してください。</td></tr>
+			<tr><td style="text-align:center"><div>課税種別<select id="schTaxGroup"/></div></td></tr>
+			<tr>
+				<td style="text-align:center">
+					<a id="doUpdateTaxLink" onclick="linkSubmit('doUpdateTax');" class="btn btn_4c centerAuto"><img src="../../../img/hmma/icon/config.gif" alt="適用" />適用</a>
+					<input type="submit" id="doUpdateTax" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+	<!-- save data 024B2 -->
+	<input type="hidden" id="schGoodsGroupItemsSave" />
+	<input type="hidden" id="schMaterialGroupItemsSave" />
+	<input type="hidden" id="goodsItemsSave" />
+	<input type="hidden" id="pageNum024B2"/>
+	<input type="hidden" id="sortType024B2"/>
+	<input type="hidden" id="pageLimit024B2ItemsSave" />
+	<input type="hidden" id="page024B2"/>
+	<input type="hidden" id="clkPrevFlg024B2"/>
+	<input type="hidden" id="clkNextFlg024B2"/>
+	<input type="hidden" id="clkPrevBlockFlg024B2"/>
+	<input type="hidden" id="clkNextBlockFlg024B2"/>
+	<input type="hidden" id="clkLastFlg024B2"/>
+	<input type="hidden" id="lastPageNum024B2"/>
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="schTaxGroup"/>
+</form>
+
+<!-- ダミーフォーム -->
+<form id="hmma0240B2ummyForm"></form>
+
+</body>
+</html>

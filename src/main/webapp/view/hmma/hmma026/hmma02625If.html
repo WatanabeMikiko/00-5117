@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ニュースレターTOP > ニュースレターテンプレート選択</title>
+
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma026.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma026/hmma02625If.js"></script>
+<!--
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+</head>
+<body>
+<form id="hmma02625IfForm" onSubmit="return doubleSubmitChk()">
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	
+	<table width="100%">
+		<tr>
+			<td class="tableBackTop">
+				<h3><img src="../../../img/hmma/icon/search.gif" />検索</h3>
+				
+				<div class="pl15 pr15">
+				<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						テンプレート名
+					</th>
+					<td>
+						<input type="text" class="inputText ipt" id="schNltName" title="テンプレート名" size="50" onkeypress="enterCancel(event||window.event,'doSerch');"/>
+					</td>
+				</tr>
+				</table>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td align="left" class="tableBackBottom centerAlign pb10">
+				<a id="doSerchLink" onclick="linkSubmit('doSerch');" class="btn btn_5c centerAuto mb10ie6"><img src="../../../img/hmma/icon/search.gif" alt="" />検索する</a>
+				<input type="submit" id="doSerch" style="display:none;"/>
+			</td>
+		</tr>
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td align="left" class="tableBackTop">
+				<h3>一覧</h3>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pr15 vTop">
+					<table width="100%"><tr>
+						<td class="subeteSentaku vTop">&nbsp;
+						
+						</td>
+						<td class="hackDelete" width="100">&nbsp;
+							
+						</td>
+						<td align="right">
+						</td>
+						<td align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="goHmma02625-13" class="ml30"
+                    	   href="javascript:void(0);"
+												 onclick="movePage026('02625','doMoveSelfPage',0,true,false,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;|
+                    	<a id="goHmma00526-15" 
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage026('02625','doMoveSelfPage',0,false,true,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+						</td>
+					</tr></table>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<!-- テンプレートリスト -->
+			<input type="hidden" id="smgItemsSave"/>
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td width="10%">
+						<p>選択</p>
+					</td>
+					<td width="80%">
+						<p>テンプレート名</p>
+					</td>
+				</tr>
+					<input type="hidden" id="nlTemplateItemsSave" /><!-- 削除フラグ取得用 -->
+        	<!-- 繰り返し -->
+        	<tbody id="nlTemplateItems">
+        	<tr id="nltrow" class="dummy">
+          	<td>
+          		<p>
+    						<a id="selectNlt" onclick="dummy" class="btn btn_4c">選択する</a>
+          		</p>
+          	</td>
+          	<td>
+          		<p>
+								<a id="doHmma02629Link" onclick="dummy"><span id="nltName" te:omittag="true"></span></a>
+								<input type="submit" id="doHmma02629" style="display:none;"/>
+          		</p>
+          	</td>
+        	</tr>
+        	</tbody>
+				</table>
+			</td>
+		</tr>
+	</table>
+		
+	<div class="tableBack pt10 pb10">
+		<table width="100%">
+			<tr>
+				<td width="260">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+				
+					<span id="isdspPrevFlg-21" class="prev">
+            	<a id="goHmma02625-23" 
+            	   href="javascript:void(0);"
+								 onclick="movePage026('02625','doMoveSelfPage',0,true,false,false,0);return false;"             	   
+            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span>
+					
+		            <span id="pageItems-21">
+		            	<span id="isNotnowPageFlg">
+		            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+		            			<span id="page" te:omittag="true"/>
+		            		</a>
+		            	</span>
+		            	<span id="isnowPageFlg" class="stay">
+		            		<span id="page" te:omittag="true"/>
+		            	</span>
+		            </span>
+					
+					<span id="isdspNextFlg-21" class="next">
+            	<a id="goHmma02625-25" 
+            	   href="javascript:void(0);"
+            	   onclick="movePage026('02625','doMoveSelfPage',0,false,true,false,0);return false;" 
+            	   style="cursor:pointer;text-decoration: none;">
+            		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+            	</a>&nbsp;
+					</span>
+					
+				</td>
+				<td class="pagerBottom2" width="260" align="right">
+				
+					表示件数:
+					<div id="pageLimit02625Items">
+						<input type="hidden" id="pageLimit02625Index"/>
+						<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+						</span>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+		
+	<div class="tableBack pt10 pl15 pl15 pb10">
+			<a id="doHmma02609Link" onclick="linkSubmit('doHmma02609');" class="backSamePage">戻る</a>
+			<input type="submit" id="doHmma02609" value="戻る" style="display:none;" />
+	</div>
+
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="nltNo"/>
+
+<!-- Hmma02625If save -->
+<input type="hidden" id="page02625"/>
+<input type="hidden" id="clkPrevFlg02625"/>
+<input type="hidden" id="clkNextFlg02625"/>
+<input type="hidden" id="clkLastFlg02625"/>
+<input type="hidden" id="lastPageNum02625"/>
+<input type="hidden" id="pageLimit02625ItemsSave"/>
+<input type="hidden" id="nlTemplateItemsSave"/>
+
+<input type="hidden" id="pageNum02625"/>
+<input type="hidden" id="sortType02625" />
+<input type="hidden" id="searchType"/>
+<input type="hidden" id="pageLimit02625"/>
+<input type="hidden" id="nltNo-30" />
+
+</form>
+</body></html>

@@ -1,0 +1,48 @@
+.printtitle												{background:#c0c0c0; padding:20px 0 10px;}
+.printtitle table										{margin:0 auto;}
+.printtitle table tr th									{font-size:11px; font-weight:normal; color:#7b7b7b;}
+.printtitle table tr th:nth-of-type(1),
+.printtitle table tr td:nth-of-type(1)					{padding-right:10px;}
+.printtitle table tr td									{font-weight:bold; font-size:13px;}
+.margincustom											{background:#c0c0c0; padding:20px 0 0;}
+.margincustom table										{width:443px; margin:0 auto; border-top:1px solid #dadada; box-shadow:0px -1px 0px 0px #959595;}
+.margincustom table tr th								{width:72px; padding:10px 6px 10px 3px; background:none; border-bottom: 1px solid #a9a9a9; font-weight:bold;}
+.margincustom table tr td								{padding:10px 13px 10px 10px; border-bottom: 1px solid #a9a9a9;}
+.margincustom table tr td input							{padding:2px 4px 2px 2px; width:30px; text-align:right; margin-right:3px;}
+.margincustom table tr:nth-last-of-type(1) th,
+.margincustom table tr:nth-last-of-type(1) td			{border-bottom:none;}
+.textcustom												{background:#c0c0c0; padding:20px 0 40px;}
+.textcustom table										{margin:0 auto; border-top:1px solid #dadada; box-shadow:0px -1px 0px 0px #959595;}
+.textcustom table tr:nth-of-type(1) th 					{padding-top:12px;}
+.textcustom table tr:nth-of-type(1) td 					{padding-top:21px;}
+.textcustom table tr th									{padding-left:10px; border-bottom:1px solid #a9a9a9;}
+.textcustom table tr:nth-last-of-type(1) th				{border-bottom:none;}
+.textcustom table tr th:nth-of-type(2)					{border-left:1px solid #a9a9a9;}
+.textcustom table tr th span							{padding-left:3px;}
+.textcustom table tr th span.fonticon 					{width:18px; height:15px; display:inline-block; overflow:hidden;}
+.textcustom table tr td									{padding:10px 13px 10px 10px; border-bottom:1px solid #a9a9a9;}
+.textcustom table tr:nth-last-of-type(1) td				{border-bottom:none;}
+.textcustom table tr td span.tsize						{font-size:12px; margin-right:5px; vertical-align:middle;}
+.pdfconf												{margin-top:15px;}
+.pdfconf a												{font-size:12px;}
+.btntable												{padding:10px 15px; position:relative; overflow:hidden;}
+.btntable div											{float:left;}
+.btntable div.savetable									{position:relative; left:50%;}
+.btntable table											{width:auto; position:relative; left:-70%;}
+.btntable table tr th									{font-weight:normal; padding-right:10px; vertical-align:middle;}
+.btntable table tr th label input						{margin-right:3px;}
+.btntable table tr th,
+.btntable table tr td									{padding:15px 5px 0;}
+.btntable table tr:nth-last-of-type(1) td				{padding:3px 5px;}
+.btntable.clfx											{display:block;}
+.btntable.clfx:after									{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
+
+.fontSize												{width: 30px;}
+
+
+
+
+td.nengatemplate										{border-left:1px solid #bdbeb9;  padding-left:20px;}
+td.nengatemplate a										{color:#333;}
+td.nengatemplate a:hover								{text-decoration:none;}
+td.nengatemplate a img									{margin-right:2px;}

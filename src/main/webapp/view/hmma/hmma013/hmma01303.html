@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－アンケート編集</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- jquery datepicker -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<link rel="stylesheet" href="../../../css/hmma/master.css" type="text/css" />
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/prototype.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/scriptaculous.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/litbox.js"></script>
+-->
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma01303.js"></script>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+<style type="text/css">
+<!--
+ #mainContainer
+ {
+	/margin-bottom:-36px;
+ }
+-->
+</style>
+</head>
+<body>
+<form id="hmma01303Form" onSubmit="return doubleSubmitChk()">
+
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+    					<a id="doFinishHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+					</td>
+					<td class="off">
+    					<a id="doFinishHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+			<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+			<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+			<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+			<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+	
+	<h2>
+		<span id="iscopyFlg">
+		アンケート内容の複製
+		</span>
+		<span id="isNotcopyFlg">
+		アンケート内容の編集
+		</span>
+	</h2>
+	
+	<div class="tableBack pl15 pr15 pb5 clearfix">
+		<table width="100%" class="tableTypeB">
+				<tr>
+					<th>
+						<p>アンケート名<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+        			<input type="text" class="inputText fleft mr2" id="enqName" title="アンケート名" style="ime-mode: inactive; width:318px;" onkeypress="enterCancel(event||window.event);"/><br/>
+        			<span id="enqNameMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th>
+						<p>アンケート公開期間<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+        			終了日(yyyy/MM/dd)
+        			<!--<span id="enqCloseDate" title="公開終了日" class="T_popupCalendar ipt_e" onkeypress="enterCancel(event||window.event);"/>　-->
+							<input type ="text" class="inputText" id="enqCloseDate" title="公開終了日" onkeypress="enterCancel(event||window.event,'doSearch');"/>
+        			<span id="enqCloseDateMessage" class="valimes"></span>
+        			　終了時間
+        			<!-- 	
+        	　	終了時間（HH[0-23]:mm）<input type="text" class="ipt" id="enqCloseTime" title="公開終了時間" size="10" style="ime-mode: inactive;" onkeypress="enterCancel(event||window.event);"/>
+        			-->	
+        			<select id="enqCloseTimeHour" disabled="dummy"/>時
+        			<select id="enqCloseTimeMin" disabled="dummy"/>分
+        			<br/>
+        			無期限<input type="checkbox" id="enqNoTermLimit" onclick="clickNoTermLimit();" onkeypress="enterCancel(event||window.event);"/>
+					</td>
+				</tr>
+		</table>
+	</div>
+	
+	<h3 class="mb0">基本設問</h3>
+	<div class="tableBackBottom pl15 pr15 pb10 pt10 clearfix">
+		<table width="100%">
+			<tr>
+				<td>
+					<p><input type="checkbox" id="nameflg" onkeypress="enterCancel(event||window.event);"/><label for="nameflg"><span class="f14 ml2"><span id="nameLabel"/></span></label></p>
+					<p><input type="checkbox" id="nickflg" onkeypress="enterCancel(event||window.event);"/><label for="nickflg"><span class="f14 ml2"><span id="nickLabel"/></span></label></p>
+					<p><input type="checkbox" id="telflg" onkeypress="enterCancel(event||window.event);"/><label for="telflg"><span class="f14 ml2"><span id="telLabel"/></span></label></p>
+					<p><input type="checkbox" id="ageflg" onkeypress="enterCancel(event||window.event);"/><label for="ageflg"><span class="f14 ml2"><span id="geneLabel"/></span>(※)</label></p>
+					<p><input type="checkbox" id="sexflg" onkeypress="enterCancel(event||window.event);"/><label for="sexflg"><span class="f14 ml2"><span id="sexLabel"/></span>(※)</label></p>
+					<p><input type="checkbox" id="jobflg" onkeypress="enterCancel(event||window.event);"/><label for="jobflg"><span class="f14 ml2"><span id="jobLabel"/></span>(※)</label></p>
+					<p><input type="checkbox" id="maddflg" onkeypress="enterCancel(event||window.event);"/><label for="maddflg"><span class="f14 ml2"><span id="maddLabel"/></span></label></p>
+					<p><input type="checkbox" id="addcdflg" onkeypress="enterCancel(event||window.event);"/><label for="addcdflg"><span class="f14 ml2"><span id="addcdLabel"/></span>(※)</label></p>
+					<p><input type="checkbox" id="addflg" onkeypress="enterCancel(event||window.event);"/><label for="addflg"><span class="f14 ml2"><span id="addLabel"/></span></label></p>
+					<p><input type="checkbox" id="incomeflg" onkeypress="enterCancel(event||window.event);"/><label for="incomeflg"><span class="f14 ml2"><span id="incomeLabel"/></span>(※)</label></p>
+					<p class="mb10"><input type="checkbox" id="familyflg" onkeypress="enterCancel(event||window.event);"/><label for="familyflg"><span class="f14 ml2"><span id="familyLabel"/></span>(※)</label></p>
+					<p>(※)クロス集計で使用可能な項目です。</p>
+				</td>
+			</tr>
+		</table>
+	</div>
+	
+	<h3 class="mb0">設問の追加・編集</h3>
+	<div class="answerAdd">
+		<table width="100%">
+			<tr class="answerAddTr">
+				<td>
+					<a onclick="linkSubmit('doAddSimpleQuestion');" style="cursor:pointer;" class="btn btn_11c mr2 bold fleft"><img src="../../../img/hmma/icon/answers/qplus.gif" alt="" />択一回答設問追加</a>
+					<input type="submit" id="doAddSimpleQuestion" style="display:none;"/>
+					<a onclick="linkSubmit('doAddMultiQuestion');" style="cursor:pointer;" class="btn btn_13c mr2 bold fleft"><img src="../../../img/hmma/icon/answers/qplus.gif" alt="" />複数選択回答設問追加</a>
+					<input type="submit" id="doAddMultiQuestion" style="display:none;"/>
+					<a onclick="linkSubmit('doAddFreeQuestion');" style="cursor:pointer;" class="btn btn_12c mr2 bold fleft"><img src="../../../img/hmma/icon/answers/qplus.gif" alt="" />フリー回答設問追加</a>
+					<input type="submit" id="doAddFreeQuestion" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+			
+		<input type="hidden" id="enqQuestionItemsSave" />
+			
+		<table width="100%" class="maillist">
+			<tr class="answerAddTr">
+				<td width="5%" class="nowrap">
+					<p>順序<span class="hissu">(※)</span></p>
+				</td>
+				<td>
+					<p>設問の種類</p>
+				</td>
+				<td class="nowrap">
+					<p>設問<span class="hissu">(※)</span></p>
+				</td>
+				<td width="5%" class="nowrap">
+					<p>編集</p>
+				</td>
+				<td width="5%" class="nowrap">
+					<p>削除</p>
+				</td>
+			</tr>
+			
+			<!-- ここからループ -->
+		<tbody id="enqQuestionItems">
+ 	 	<input type="hidden" id="enqQuestionIndex-x"/><!-- ボタン押したときにIndexが設定される -->
+			<tr id="enqqrow" class="dummy">
+				<td>
+					<select id="enqqDispOrder"/>
+				</td>
+				<td class="nowrap" width="200">
+					<div class="fleft mr2">
+						<img src="../../../img/hmma/icon/hukidasi.gif" alt="" class="fleft" />
+            <select id="enqqKbn" title="設問区分" onchange="enqqKbnButtonEnable(this)"/>
+					</div>
+        <input type="hidden" id="enqqKbn-1" value="dummy"/>
+        <!-- 
+					<a id="doUpdateEnqqKbnLink" name="doUpdateEnqqKbnLink" onclick="dummy" style="cursor:pointer;" class="btn_s btn_4c_s fleft mt2" disabled="true">種類変更</a>
+				-->
+        <input type="submit" id="doUpdateSimpleEnqqKbn" style="display:none;"/>
+        <input type="submit" id="doUpdateMultiEnqqKbn" style="display:none;"/>
+        <input type="submit" id="doUpdateFreeEnqqKbn" style="display:none;"/>
+				</td>
+				<td class="nowrap">
+					<p><img src="../../../img/hmma/icon/answers/q.gif" alt="" class="fleft mr2" />
+    		<input type="text" class="inputText" id="enqqText" title="設問内容" style="width:80%;" onkeypress="enterCancel(event||window.event);"/>&nbsp;
+    		<span id="dispFreeQuestion" style="dummy">
+    			<input type="checkbox" id="enqqRequiredFlg" onkeypress="enterCancel(event||window.event);"/>必須回答とする
+    		</span>
+    		</p>
+    		<span id="enqqTextMessage" class="valimes"></span>
+				</td>
+				<td>
+					<div id="dispOneQuestion" style="dummy">
+						<a id="doHmma013126LinkOne" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/write.gif" alt="" />編集</a>
+				</div>
+					<div id="dispMultiQuestion" style="dummy">
+						<a id="doHmma013126LinkMulti" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/write.gif" alt="" />編集</a>
+				</div>
+				<input type="submit" id="doHmma013126" style="display:none;"/>
+				</td>
+				<td>
+					<a id="doDelQuestionLink" onclick="dummy" class="btn btn_3c mr10"><img src="../../../img/hmma/icon/delete.png" alt="" />削除</a>
+					<input type="submit" id="doDelQuestion" style="display:none;"/>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="pl15 pt5">
+		<p>※<span class="hissu">(※)</span>は必須入力です。</p>
+	</div>
+	<table width="100%">
+		<tr>
+			<td class="tableBackBottom centerAlign pl15 pr15 pb10">
+				<a id="doUpdateLink" onclick="linkSubmit('doUpdate');" style="cursor:pointer;" class="btn btn_4c bold centerAuto">
+					<span id="iscopyFlg-2">
+					登録する
+					</span>	
+					<span id="isNotcopyFlg-2">
+					更新する
+					</span>
+				</a>
+				<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableBack pt10 pl15 pr15 pb10">
+				<a id="doHmma01302Link" onclick="linkSubmit('doHmma01302');" style="cursor:pointer;" class="backSamePage">アンケート内容へ戻る</a>
+				<input type="submit" id="doHmma01302" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+
+<input type="hidden" id="enqqKbn-30" value="dummy"/>
+<!-- 09/09/02 ootsubo  save data -->
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="copyFlg-30"/>
+<input type="hidden" id="enqCloseDateBuff"/>
+
+<script language="javascript" type="text/javascript">
+
+//無期限ならば日付の入力不可。ダイナミックプロパティーで実装するとカレンダーアイコンが出なくなるのでここでやる
+if (document.getElementById("enqNoTermLimit").checked == true) {
+		document.getElementById("enqCloseDate").disabled = true;
+		document.getElementById("enqCloseDate").value = "";
+}
+
+</script>
+
+
+
+</form>
+<!-- ダミーフォーム -->
+<form id="hmma01303DummyForm"></form>
+</body></html>

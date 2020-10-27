@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－担当別売上集計表－日別</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/datepicker-single.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02185Form" onSubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<!-- <input type="hidden" id="kijyunDate" /> -->
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+<!-- カレンダー選択(アクション呼出し用) -->
+<input type="hidden" id="calendarSelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- 基準日検索キー(カレンダーから変更) -->
+<input type="hidden" id="kijyunDate" />
+<!-- カレンダー選択可能最終日付(現在日) -->
+<input type="hidden" id="selMaxDate" />
+<input type="hidden" id="selMinDate" />
+<!-- save list -->
+<input type="hidden" id="kijyunWeekDsp-30"/>
+<input type="hidden" id="openTenpoCnt-30"/>
+<input type="hidden" id="tenpoCnt-30"/>
+<input type="hidden" id="cutHaUserNameSize-30"/>
+<input type="hidden" id="yearlyFlg-30"/>
+<input type="hidden" id="year-30"/>
+<input type="hidden" id="month-30"/>
+<input type="hidden" id="schHaUserGrpCdItemsSave"/>
+<!-- <input type="hidden" id="srtItemsSave"/> -->
+<!-- <input type="hidden" id="srthItemsSave"/> -->
+<input type="hidden" id="dispFlg"/>
+<input type="hidden" id="salesResultsTantouTableDispFlg"/>
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenu">
+	<div id="subMenuCenter" class="pl15">
+		<table>
+			<tr>
+				<td class="off">
+				<a onclick="linkSubmit('doHmma02181');">会計別予算実績</a>
+				<input type="submit" id="doHmma02181" style="display:none;"/>
+				</td>
+
+				<td class="stay">
+				<a onclick="linkSubmit('doHmma02183');">担当別売上集計表</a>
+				<input type="submit" id="doHmma02183" style="display:none;"/>
+				</td>
+
+				<td class="off">
+				<a onclick="linkSubmit('doHmma021A0');">店舗売上集計表</a>
+				<input type="submit" id="doHmma021A0" style="display:none;"/>
+				</td>
+				<td class="off">
+					<a onclick="linkSubmit('doHmma021F1');">商品別売上集計表</a>
+					<input type="submit" id="doHmma021F1" style="display:none;"/>
+				</td>
+				<span id="isCustomizeMock" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma021L0');">担当別売上集計表Ⅱ</a>
+						<input type="submit" id="doHmma021L0" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma021K0');">店舗売上集計表Ⅱ</a>
+						<input type="submit" id="doHmma021K0" style="display:none;"/>
+					</td>
+				</span>
+				<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma021G0');">店舗来店集計表</a>
+						<input type="submit" id="doHmma021G0" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma021H0');">店舗売上推計表</a>
+						<input type="submit" id="doHmma021H0" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma021J0');">店舗売上来店総括表</a>
+						<input type="submit" id="doHmma021J0" style="display:none;"/>
+					</td>
+				</span>
+
+				<span id="isCustomizeBeautySupport" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02187');">スタッフ別入金ランキング</a>
+						<input type="submit" id="doHmma02187" style="display:none;"/>
+					</td>
+				</span>
+
+			</tr>
+		</table>
+	</div><!-- subMenuCenter -->
+	<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isTenpo">
+
+<div class="tableBackBottom pl15 pt5">
+	<table class="tableTypeChangeTax">
+		<tr>
+			<span id="istenpoGroup" te:omittag="true">
+				<td width="126" class="pb5">
+					<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02185Form');"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗切替</a>
+				</td>
+			</span>
+			<td class="pr15">
+				<div id="tenpoGroupIcon" class="dummy"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+			</td>
+			<td>
+				<img src="../../../img/hmma/border/border01.gif" class="mr10" height="24" width="1" />
+			</td>
+			<td class="nowrap">
+				<p>
+					<img src="../../../img/hmma/icon/employGroup.png" class="vmiddle" /><span class="bold">ユーザグループ:</span><select id="schHaUserGrpCd-1" onchange="changeCondition('hmma02185Form');"><option value="0"/></select>
+
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<img src="../../../img/hmma/border/border01.gif" class="mr10" height="24" width="1" />
+					<input type="checkbox" id="capacity0NonDisplayFlg" onclick="linkSubmit('doCapacity0NonDisplay');"/><label for="capacity0NonDisplayFlg">&nbsp;対応可能人数0のスタッフは非表示&nbsp;</label>&nbsp;
+					<input type="submit" id="doCapacity0NonDisplay" style="display:none;"/>
+				</p>
+			</td>
+			<td align="right" class="pr15" >
+                                        消費税：<div style="display: inline-block; _display: inline; font-weight: bold;">
+                        <span id="isDispZeinuki-1" te:omittag="true">
+                            <a onclick="linkSubmit('doDispInTax');">税込で表示</a>
+                            <input type="submit" id="doDispInTax" style="display:none;"/>
+                        </span>
+                        <span id="isNotDispZeinuki-1" te:omittag="true">
+                            <div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税込で表示</div>
+                        </span>
+                     </div>
+                     |
+                     <div style="display: inline-block; _display: inline; font-weight: bold;">
+                        <span id="isNotDispZeinuki-2" te:omittag="true">
+                            <a onclick="linkSubmit('doDispExTax');">税抜で表示</a>
+                            <input type="submit" id="doDispExTax" style="display:none;"/>
+                        </span>
+                        <span id="isDispZeinuki-2" te:omittag="true">
+                            <div style="background-color:#ffffff; padding-left:5px; padding-right:5px;">税抜で表示</div>
+                        </span>
+                     </div>
+			</td>
+		</tr>
+		<tr>
+			<td align="right" class="vBottom pr15 nowrap" colspan="dummy" id="changeTab">
+				<img src="../../../img/hmma021/tab_genre01.png" /><a onclick="linkSubmit('doHmma02183-999');"><img src="../../../img/hmma021/tab_day_stay.png" alt="日別" title="日別" /></a><input type="submit" id="doHmma02183-999" style="display:none;"/><a onclick="linkSubmit('doHmma02186-999');"><img src="../../../img/hmma021/tab_month_off.png" alt="月別" title="月別" /></a><input type="submit" id="doHmma02186-999" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+<div>
+	<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+		<a onclick="calendarOpenClose();">
+			<p>
+				<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+			</p>
+		</a>
+	</div>
+	<div class="tableBackBottom pt5 pb5 centerAlign" id="calendarOpenCloseContainer" style="display:none;">
+		<table align="center">
+			<tr>
+				<td class="calendarCell">
+					<!-- Calendar -->
+					<div id="calendarContainer"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>
+
+<div class="tableBackBottom pl15 pr15 pt10 pb5">
+	<table width="100%">
+		<tr>
+			<td class="vTop" align="right">
+				<div class="pager fright">
+					<span id="isdspPrevFlg-11" te:omittag="true">
+						<a onclick="movePage021('02185','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+						</a>
+					</span>
+					<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+						<a onclick="movePage021('02185','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+							次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+						</a>&nbsp;
+					</span>
+				</div>
+				<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+	<div class="fleft"><span class="h3TextRightBorder">担当別売上集計表</span><span id="kijyunDate-1" te:omittag="true"/><span class="f10">（<span id="kijyunWeekDsp" te:omittag="true"/>）</span></div>
+	<div class="fright mr15">
+		<p class="f12 light"><span class="bold">営業店舗数</span>／店舗数:<span class="bold"><span id="openTenpoCnt" te:omittag="true"/></span>／<span id="tenpoCnt" te:omittag="true"/></p>
+	</div>
+	<div class="fright mr15">
+		<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+	</div>
+</h3>
+
+	<div class="tableBack clear" id="jissekiContainer" style="width:0px;height:0px;overflow:hidden;">
+        <table width="100%" class="maillist" id="jissekiTable">
+            <tr class="maillist_title">
+                <td class="nowrap" width="30" rowspan="2">
+                    <p align="center" style="margin-right:10px">順位</p>
+                </td>
+                <td class="nowrap" rowspan="2">
+                    <p align="center" style="margin-right:10px">店舗名</p>
+                </td>
+                <td class="nowrap" rowspan="2">
+                    <p align="center" style="margin-right:10px">スタッフ名</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">総売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">技術売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">店販売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">指名売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">フリー売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">男性客売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">女性客売上</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">性別不明売上</p>
+                </td>
+                <td class="nowrap" rowspan="2">
+                    <p align="center" style="margin-right:10px">チャージチケット利用</p>
+                </td>
+                <td class="nowrap" rowspan="2">
+                    <p align="center" style="margin-right:10px">コースチケット利用</p>
+                </td>
+                <span id="goodsGroupItems-1" te:omittag="true">
+                <td class="nowrap" colspan="5">
+                    <p align="center" style="margin-right:10px"><span id="goodsGroupName-1" te:omittag="true"></span></p>
+                </td>
+                </span>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">新規客</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">再来客</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">固定客</p>
+                </td>
+                <td class="nowrap" colspan="3">
+                    <p align="center" style="margin-right:10px">ごぶさた客</p>
+                </td>
+            </tr>
+            <tr class="maillist_title">
+                <td class="nowrap" ><!-- 総売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 技術売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 店販売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 指名売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- フリー売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 男性客売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 女性客売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 性別不明売上 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <span id="goodsGroupItems-2" te:omittag="true">
+                <td class="nowrap" ><!-- 商品グループ -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">チャージチケット利用</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">コースチケット利用</p>
+                </td>
+                </span>
+                <td class="nowrap" ><!-- 新規客 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 再来客 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- 固定客 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+                <td class="nowrap" ><!-- ごぶさた客 -->
+                    <p align="center" style="margin-right:10px">売上</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客数</p>
+                </td>
+                <td class="nowrap" >
+                    <p align="center" style="margin-right:10px">客単価</p>
+                </td>
+            </tr>
+            <span id="srthItems" te:omittag="true">
+            <tr id="srthRow" class="dummy">
+                <th class="nowrap"><!-- 順位 -->
+                    <p align="right" ><span id="rankingNo" te:omittag="true"></span></p>
+                </th>
+                <th><!-- 店舗名 -->
+                    <p class="nowrap"><span id="tenpoGroupNameDisp" te:omittag="true"/></p>
+                </th>
+                <th><!-- スタッフ名 -->
+                    <p id="srthHaUserCutNameDsp" class="nowrap"><span id="srthHaUserName" te:omittag="true"/></p>
+                </th>
+                <td><!-- 総売上 -->
+                    <p class="nowrap" align="right"><span id="thSalTotal" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="thHeadCount" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="thSalUnitPrice" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 技術売上 -->
+                    <p class="nowrap" align="right"><span id="gijutsuUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="gijutsuKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="gijutsuTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 店販売上 -->
+                    <p class="nowrap" align="right"><span id="tenpanUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="tenpanKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="tenpanTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 指名売上 -->
+                    <p class="nowrap" align="right"><span id="shimeiGijutsuUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="shimeiGijutsuKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="shimeiGijutsuTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- フリー売上 -->
+                    <p class="nowrap" align="right"><span id="freeGijutsuUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="freeGijutsuKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="freeGijutsuTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 男性客売上 -->
+                    <p class="nowrap" align="right"><span id="manUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="manKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="manTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 女性客売上 -->
+                    <p class="nowrap" align="right"><span id="womanUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="womanKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="womanTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 性別不明売上 -->
+                    <p class="nowrap" align="right"><span id="otherManUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="otherManKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="otherManTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="chargeTicketsUsed" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="courseTicketsUsed" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <span id="goodsGroupJissekiItems" te:omittag="true">
+                <td><!-- 商品グループ -->
+                    <p class="nowrap" align="right"><span id="goodsGroupUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="goodsGroupKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="goodsGroupTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="goodsGroupChargeTicketsUsed" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="goodsGroupCourseTicketsUsed" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                </span>
+                <td><!-- 新規客 -->
+                    <p class="nowrap" align="right"><span id="visitFirstUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitFirstKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitFirstTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 再来客 -->
+                    <p class="nowrap" align="right"><span id="visitSecondUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitSecondKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitSecondTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td><!-- 固定客 -->
+                    <p class="nowrap" align="right"><span id="visitKoteiUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitKoteiKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitKoteiTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitSilenceUriage" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitSilenceKyakusu" te:omittag="true"/><span class="mTani">人</span></p>
+                </td>
+                <td>
+                    <p class="nowrap" align="right"><span id="visitSilenceTanka" te:omittag="true"/><span class="mTani">円</span></p>
+                </td>
+            </tr>
+            </span>
+        </table>
+     </div>
+
+	<div class="tableBack pt15 pb15">
+		<table width="100%">
+			<tr>
+				<td width="320">
+					&nbsp;
+				</td>
+				<td class="pagerBottom" align="center">&nbsp;
+					<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage021('02185','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage021('02185','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+				</td>
+				<td class="pagerBottom2" width="320" align="right">
+					表示件数:
+					<div id="pageLimit02185Items"><input type="hidden" id="pageLimit02185Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<input type="submit" id="doSelectOpenDate" style="display:none"/>
+<input type="submit" id="doCreate" style="display:none"/>
+
+</span>
+
+<div class="tableBack pt10 pb10 pl15">
+	<p>※主担当顧客数はチケット消化顧客数を含みます。</p>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+</div>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="pageNum02185"/>
+<input type="hidden" id="pageLimit02185ItemsSave" />
+<input type="hidden" id="page02185"/>
+<input type="hidden" id="clkPrevFlg02185"/>
+<input type="hidden" id="clkNextFlg02185"/>
+<input type="hidden" id="clkLastFlg02185"/>
+<input type="hidden" id="lastPageNum02185"/>
+
+<input type="hidden" id="tmpFolder" />
+</form>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma02185.js"></script>
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

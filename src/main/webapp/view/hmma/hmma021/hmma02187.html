@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>スタッフ別入金ランキング</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/supertables/superTables.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/supertables/superTables.js"></script>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/monthly-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+
+
+</head>
+<body>
+<form id="hmma02182Form" onSubmit="return doubleSubmitChk()">
+<!-- save data hmma021*3 -->
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+<input type="hidden" id="monthlySelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- save list -->
+<input type="hidden" id="cutHaUserNameSize-30"/>
+<input type="hidden" id="yearItemsSave"/>
+<input type="hidden" id="monthItemsSave"/>
+<input type="hidden" id="schHaUserGrpCdItemsSave"/>
+<input type="hidden" id="srtItemsSave"/>
+<input type="hidden" id="srthItemsSave"/>
+<input type="hidden" id="dispFlg"/>
+
+<input type="hidden" id="tmpFolder"/>
+
+
+<input type="hidden" id="calendarDispIndex"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02181');">会計別予算実績</a>
+					<input type="submit" id="doHmma02181" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02183');">担当別売上集計表</a>
+					<input type="submit" id="doHmma02183" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021A0');">店舗売上集計表</a>
+					<input type="submit" id="doHmma021A0" style="display:none;"/>
+					</td>
+					<td class="off">
+						<a onclick="linkSubmit('doHmma021F1');">商品別売上集計表</a>
+						<input type="submit" id="doHmma021F1" style="display:none;"/>
+					</td>
+					<span id="isCustomizeMock" te:omittag="true">
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021L0');">担当別売上集計表Ⅱ</a>
+							<input type="submit" id="doHmma021L0" style="display:none;"/>
+						</td>
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021K0');">店舗売上集計表Ⅱ</a>
+							<input type="submit" id="doHmma021K0" style="display:none;"/>
+						</td>
+					</span>
+					<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021G0');">店舗来店集計表</a>
+							<input type="submit" id="doHmma021G0" style="display:none;"/>
+						</td>
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021H0');">店舗売上推計表</a>
+							<input type="submit" id="doHmma021H0" style="display:none;"/>
+						</td>
+						<td class="off">
+							<a onclick="linkSubmit('doHmma021J0');">店舗売上来店総括表</a>
+							<input type="submit" id="doHmma021J0" style="display:none;"/>
+						</td>
+					</span>
+
+					<td class="stay">
+						<a onclick="linkSubmit('doHmma02187');">スタッフ別入金ランキング</a>
+						<input type="submit" id="doHmma02187" style="display:none;"/>
+					</td>
+
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+		<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<div class="tableBackBottom pl15 pt5">
+		<table class="tableTypeChangeTax">
+			<tr>
+			<!--
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma02182Form');"><img src="../../../img/hmma/icon/group.png" clasS="mr2" />店舗切替</a>
+					</td>
+				</span>
+				<td class="pr15">
+					<div id="tenpoGroupIcon" class="dummy"/><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+				</td>
+			-->
+				<td width="126" class="pb5">
+          店舗：<select id="tenpoGroupNo" disabled="dummy" onchange="linkSubmit('doCreate');"><option value="0"/></select>
+
+   				<input type="submit" id="doCreate" style="display:none;"/>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="monthCalendarLeft">
+						<div><a onclick="prevYear();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png"/></a></div>
+					</td>
+					<td id="monthCalendarCenter" class="monthCalendarCenter">
+						<span id="yearItems" te:omittag="true">
+							<div style="display:none;">
+								<p id="calendarTitle" class="title"><span id="label" te:omittag="true"/><span class="mTani">年</span></p>
+								<ul>
+									<li id="calendarJanLi" class="dummy"><a id="calendarJanA" onclick="dummy"><p>1<span class="mTani">月</span></p></a></li>
+									<li id="calendarFebLi" class="dummy"><a id="calendarFebA" onclick="dummy"><p>2<span class="mTani">月</span></p></a></li>
+									<li id="calendarMarLi" class="dummy"><a id="calendarMarA" onclick="dummy"><p>3<span class="mTani">月</span></p></a></li>
+									<li id="calendarAprLi" class="dummy"><a id="calendarAprA" onclick="dummy"><p>4<span class="mTani">月</span></p></a></li>
+									<li id="calendarMayLi" class="dummy"><a id="calendarMayA" onclick="dummy"><p>5<span class="mTani">月</span></p></a></li>
+									<li id="calendarJunLi" class="dummy"><a id="calendarJunA" onclick="dummy"><p>6<span class="mTani">月</span></p></a></li>
+									<li id="calendarJulLi" class="dummy"><a id="calendarJulA" onclick="dummy"><p>7<span class="mTani">月</span></p></a></li>
+									<li id="calendarAugLi" class="dummy"><a id="calendarAugA" onclick="dummy"><p>8<span class="mTani">月</span></p></a></li>
+									<li id="calendarSepLi" class="dummy"><a id="calendarSepA" onclick="dummy"><p>9<span class="mTani">月</span></p></a></li>
+									<li id="calendarOctLi" class="dummy"><a id="calendarOctA" onclick="dummy"><p>10<span class="mTani">月</span></p></a></li>
+									<li id="calendarNovLi" class="dummy"><a id="calendarNovA" onclick="dummy"><p>11<span class="mTani">月</span></p></a></li>
+									<li id="calendarDecLi" class="dummy"><a id="calendarDecA" onclick="dummy"><p>12<span class="mTani">月</span></p></a></li>
+								</ul>
+							</div>
+						</span>
+					</td>
+					<td class="monthCalendarRight">
+						<a onclick="nextYear();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png"/></a>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft">
+			<span class="h3TextRightBorder">スタッフ別入金ランキング</span>
+			<span class="prev">
+				<span id="isPrevDate" te:omittag="true">
+					<a id="prevDate-1" title="前へ" onclick="linkSubmit('doPrevDate');">前へ</a>
+				</span>
+				<span id="isNotPrevDate" te:omittag="true">
+					<a id="prevDate-2" title="前へ">前へ</a>
+				</span>
+			</span>
+			<span id="year-2" te:omittag="true"/>/<span id="month-21" te:omittag="true"/><span id="isThisMonth-1" te:omittag="true">(<span id="year-10" te:omittag="true"/>/<span id="month-10" te:omittag="true"/>/01～<span id="yesterdayStr-1" te:omittag="true" />)</span>
+			<span class="next">
+				<span id="isNextDate" te:omittag="true">
+					<a id="nextDate-1" title="次へ" onclick="linkSubmit('doNextDate');">次へ</a>
+				</span>
+				<span id="isNotNextDate" te:omittag="true">
+					<a id="nextDate-2" title="次へ">次へ</a>
+				</span>
+			</span>
+			<input type="submit" id="doPrevDate" style="display:none;"/>
+			<input type="submit" id="doNextDate" style="display:none;"/>
+		</div>
+		<div class="fright mr15">
+			<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+		</div>
+	</h3>
+
+		<table width="100%" class="maillist" id="jissekiTable">
+
+			<tr class="maillist_title nowrap">
+				<td id="uTitle1" rowspan="dummy">
+					<p style="margin-right:10px" align="center">店舗</p>
+				</td>
+				<td id="uTitle2" rowspan="dummy">
+					<p style="margin-right:10px" align="center">名前</p>
+				</td>
+				<td id="uTitle3" rowspan="dummy">
+					<p style="margin-right:10px" align="center">入金</p>
+				</td>
+				<td id="uTitle4" rowspan="dummy">
+					<p style="margin-right:10px" align="center">入金順位</p>
+				</td>
+				<td id="uTitle5" rowspan="dummy">
+					<p style="margin-right:10px" align="center">当月入金</p>
+				</td>
+				<td id="uTitle6" rowspan="dummy">
+					<p style="margin-right:10px" align="center">当月入金率</p>
+				</td>
+				<td id="uTitle7" rowspan="dummy">
+					<p style="margin-right:10px" align="center">当月契約</p>
+				</td>
+				<td id="uTitle8" rowspan="dummy">
+					<p style="margin-right:10px" align="center">当月施術</p>
+				</td>
+
+				<span id="isExsistsGoodsSection-1" te:omittag="true">
+				<td id="goodsSectionContractTitle" colspan="dummy" rowspan="dummy">
+					<p style="margin-right:10px" align="center">商品別契約高</p>
+				</td>
+				</span>
+
+				<span id="isExsistsSectionUsedCourseTickets-1" te:omittag="true">
+				<td id="titleOperation" colspan="dummy">
+					<p style="margin-right:10px" align="center">施術</p>
+				</td>
+				</span>
+
+				<span id="isExsistsGoodsGroupHeadCount-1" te:omittag="true">
+				<td id="titleGoodsGroup" colspan="dummy" rowspan="dummy">
+					<p style="margin-right:10px" align="center">商品グループ人数</p>
+				</td>
+				</span>
+
+			</tr>
+
+			<span id="isExsistsSectionUsedCourseTickets-2" te:omittag="true">
+			<tr class="maillist_title nowrap">
+				<td colspan="3">
+					<p style="margin-right:10px" align="center">施術合計</p>
+				</td>
+
+				<td id="sectionWorkingMins" colspan="dummy">
+					<p style="margin-right:10px" align="center">施術時間</p>
+				</td>
+
+				<td id="sectionSaleProceeds" colspan="dummy">
+					<p style="margin-right:10px" align="center">施術金額</p>
+				</td>
+
+				<td id="sectionHeadCount" colspan="dummy">
+					<p style="margin-right:10px" align="center">施術人数</p>
+				</td>
+
+			</tr>
+			</span>
+
+			<span id="isExsistsGoodsSection-2" te:omittag="true">
+			<tr class="maillist_title nowrap">
+				<span id="goodsSectionItems" te:omittag="true">
+				<td>
+					<p style="margin-right:10px" align="center"><span id="sectionName" te:omittag="true"/></p>
+				</td>
+    		</span>
+
+				<span id="isExsistsSectionUsedCourseTickets-3" te:omittag="true">
+    				<td>
+    					<p style="margin-right:10px" align="center">時間</p>
+    				</td>
+    				<td>
+    					<p style="margin-right:10px" align="center">金額</p>
+    				</td>
+    				<td>
+    					<p style="margin-right:10px" align="center">人数</p>
+    				</td>
+
+    				<span id="titleSectionUsedCourseTicketsDtoItems-1" te:omittag="true">
+    				<td>
+    					<p style="margin-right:10px" align="center"><span id="sectionName" te:omittag="true"/></p>
+    				</td>
+        		</span>
+    				<span id="titleSectionUsedCourseTicketsDtoItems-2" te:omittag="true">
+    				<td>
+    					<p style="margin-right:10px" align="center"><span id="sectionName" te:omittag="true"/></p>
+    				</td>
+        		</span>
+    				<span id="titleSectionUsedCourseTicketsDtoItems-3" te:omittag="true">
+    				<td>
+    					<p style="margin-right:10px" align="center"><span id="sectionName" te:omittag="true"/></p>
+    				</td>
+        		</span>
+        </span>
+
+				<!-- 商品グループ -->
+				<span id="isExsistsGoodsGroupHeadCount-2" te:omittag="true">
+				<span id="titleGoodsGroupHeadCountItems" te:omittag="true">
+				<td>
+					<p style="margin-right:10px" align="center"><span id="goodsGroupName" te:omittag="true"/></p>
+				</td>
+    		</span>
+				</span>
+
+			</tr>
+			</span>
+
+			<span id="isNotExsistsGoodsSection-2" te:omittag="true">
+			<tr class="maillist_title nowrap">
+				<!-- 商品グループ -->
+				<span id="isExsistsGoodsGroupHeadCount-4" te:omittag="true">
+				<span id="titleGoodsGroupHeadCountItems-1" te:omittag="true">
+				<td>
+					<p style="margin-right:10px" align="center"><span id="goodsGroupName" te:omittag="true"/></p>
+				</td>
+    		</span>
+				</span>
+			</tr>
+			</span>
+
+			<span id="srthItems" te:omittag="true">
+				<tr id="srthRow" class="dummy">
+					<td>
+						<p><span id="tenpoGroupName" te:omittag="true"></span></p>
+					</td>
+					<td>
+						<p><span id="haUserName" te:omittag="true"/></p>
+					</td>
+					<td>
+						<p align="right"><span id="totalSaleProceedsReceiveSummary" te:omittag="true"/>円</p>
+					</td>
+					<td>
+						<p align="right"><span id="saleProceedsRanking" te:omittag="true"/></p>
+					</td>
+					<td>
+						<p align="right"><span id="totalSaleProceedsReceive" te:omittag="true"/>円</p>
+					</td>
+					<td>
+						<p align="right"><span id="saleProceedsRatio" te:omittag="true"/>%</p>
+					</td>
+					<td>
+						<p align="right"><span id="totalSaleProceeds" te:omittag="true"/>円</p>
+					</td>
+					<td>
+						<p align="right"><span id="usedCourseTicketsSales" te:omittag="true"/>円</p>
+					</td>
+
+					<!-- 商品別契約高 -->
+					<span id="isExsistsGoodsSection-3" te:omittag="true">
+        			<span id="sellGroupSalesItems" te:omittag="true">
+           				<td>
+           					<p align="right"><span id="sellGroupSales" te:omittag="true"/>円</p>
+           				</td>
+           		</span>
+					</span>
+
+					<!-- 施術 -->
+					<span id="isExsistsSectionUsedCourseTickets-4" te:omittag="true">
+							<!-- 施術合計 時間 -->
+    					<td>
+    						<p align="right"><span id="sectionWorkingMinsSumally" te:omittag="true"/>分</p>
+    					</td>
+							<!-- 施術合計 金額 -->
+    					<td>
+    						<p align="right"><span id="sectionSaleProceedsSumally" te:omittag="true"/>円</p>
+    					</td>
+							<!-- 施術合計 人数 -->
+    					<td>
+    						<p align="right"><span id="sectionHeadCountSumally" te:omittag="true"/>人</p>
+    					</td>
+
+							<!-- 施術時間 -->
+        			<span id="sectionUsedCourseTicketsItems-1" te:omittag="true">
+           				<td>
+           					<p align="right"><span id="workingMins" te:omittag="true"/>分</p>
+           				</td>
+           		</span>
+							<!-- 施術金額 -->
+        			<span id="sectionUsedCourseTicketsItems-2" te:omittag="true">
+           				<td>
+           					<p align="right"><span id="saleProceeds" te:omittag="true"/>円</p>
+           				</td>
+           		</span>
+							<!-- 施術人数 -->
+        			<span id="sectionUsedCourseTicketsItems-3" te:omittag="true">
+           				<td>
+           					<p align="right"><span id="headCount" te:omittag="true"/>人</p>
+           				</td>
+           		</span>
+					</span>
+
+    			<!-- 商品グループ人数 -->
+    			<span id="isExsistsGoodsGroupHeadCount-3" te:omittag="true">
+    			<span id="goodsGroupHeadCountItems" te:omittag="true">
+    			<td>
+          	<p align="right"><span id="headCount" te:omittag="true"/>人</p>
+    			</td>
+       		</span>
+    			</span>
+
+				</tr>
+			</span>
+		</table>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<p>
+			※[施術]欄の部門、[商品グループ人数]欄の商品グループは売上が登録されているもののみ出力されます。
+		</p>
+		<br/>
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+
+</form>
+
+</body></html>

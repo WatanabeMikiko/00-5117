@@ -1,0 +1,32 @@
+#deliverBlock										{ position:relative; height:22px; width:300px;}
+
+.btnSwitch											{ background:#ffffff; }
+.btnSwitch_now										{ background:#ff0000; }
+.btnSwitch_disabled									{ background:#999999; }
+
+#deliverBlock .step01 a								{ width:92px; height:22px; display:block; position:absolute; top:0; left:0; z-index:10; text-indent:23px; line-height:22px; color:#333333; }
+#deliverBlock .step02 a								{ width:102px; height:22px; display:block; position:absolute; top:0; left:80px; z-index:8; text-indent:33px; line-height:22px; color:#333333;   }
+#deliverBlock .step03 a								{ width:91px; height:22px; display:block; position:absolute; top:0; left:170px; z-index:11; text-indent:30px; line-height:22px; color:#333333;   }
+#deliverBlock .step04 a								{ width:91px; height:22px; display:block; position:absolute; top:0; left:252px; z-index:50; text-indent:30px; line-height:22px; color:#333333;   }
+
+#deliverBlock .step01 a.btnSwitch					{ background:url( ../../../img/hmma040/btn_hm040_step01_off.png ) no-repeat; }
+#deliverBlock .step02 a.btnSwitch					{ background:url( ../../../img/hmma040/btn_hm040_step02_off.png ) no-repeat; }
+#deliverBlock .step03 a.btnSwitch					{ background:url( ../../../img/hmma040/btn_hm040_step03_off.png ) no-repeat; }
+#deliverBlock .step04 a.btnSwitch					{ background:url( ../../../img/hmma040/btn_hm040_step03_off.png ) no-repeat; }
+#deliverBlock .step01 a.btnSwitch:hover				{ background:url( ../../../img/hmma040/btn_hm040_step01_on.png ) no-repeat; text-decoration:none; }
+#deliverBlock .step02 a.btnSwitch:hover				{ background:url( ../../../img/hmma040/btn_hm040_step02_on.png ) no-repeat; text-decoration:none; }
+#deliverBlock .step03 a.btnSwitch:hover				{ background:url( ../../../img/hmma040/btn_hm040_step03_on.png ) no-repeat; text-decoration:none; }
+#deliverBlock .step04 a.btnSwitch:hover				{ background:url( ../../../img/hmma040/btn_hm040_step03_on.png ) no-repeat; text-decoration:none; }
+
+#deliverBlock .step01 a.btnSwitch_now				{ background:url( ../../../img/hmma040/btn_hm040_step01_stay.png ) no-repeat; cursor:default; text-decoration:none; line-height:24px; color:#ffffff; }
+#deliverBlock .step02 a.btnSwitch_now				{ background:url( ../../../img/hmma040/btn_hm040_step02_stay.png ) no-repeat; cursor:default; text-decoration:none; line-height:24px; color:#ffffff; }
+#deliverBlock .step03 a.btnSwitch_now				{ background:url( ../../../img/hmma040/btn_hm040_step03_stay.png ) no-repeat; cursor:default; text-decoration:none; line-height:24px; color:#ffffff; }
+#deliverBlock .step04 a.btnSwitch_now				{ background:url( ../../../img/hmma040/btn_hm040_step03_stay.png ) no-repeat; cursor:default; text-decoration:none; line-height:24px; color:#ffffff; }
+
+#deliverBlock .step01 a.btnSwitch_disabled			{ background:url( ../../../img/hmma040/btn_hm040_step01_disabled.png ) no-repeat; cursor:default; color:#b9c4a6; text-decoration:none; }
+#deliverBlock .step02 a.btnSwitch_disabled			{ background:url( ../../../img/hmma040/btn_hm040_step02_disabled.png ) no-repeat; cursor:default; color:#b9c4a6; text-decoration:none; }
+#deliverBlock .step03 a.btnSwitch_disabled			{ background:url( ../../../img/hmma040/btn_hm040_step03_disabled.png ) no-repeat; cursor:default; color:#b9c4a6; text-decoration:none; }
+#deliverBlock .step04 a.btnSwitch_disabled			{ background:url( ../../../img/hmma040/btn_hm040_step03_disabled.png ) no-repeat; cursor:default; color:#b9c4a6; text-decoration:none; }
+
+.deliverRowOK td									{ background-color:#dde9cd; }
+.deliverRowOK_alt td									{ background-color:#d3e1be; }

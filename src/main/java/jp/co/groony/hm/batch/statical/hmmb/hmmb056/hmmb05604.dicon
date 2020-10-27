@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN" 
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <include path="j2ee.dicon"/>
+  <include path="dao.dicon"/>
+  
+ 	<!-- スケジュールメール受信タスク -->
+    <component name="hmmb05604" class="jp.co.groony.hm.batch.statical.hmmb.hmmb056.Hmmb05604STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="dummyProc">j2ee.requiredTx</aspect>
+    </component>
+ 	<!-- スケジュールメール受信タスク -->
+    <component name="hmmb056MailReceiver" class="jp.co.groony.hm.batch.statical.hmmb.hmmb056.Hmmb056MailReceiver" instance="prototype"/>
+	<!-- メール送信クラス(S2コンポーネント) -->
+	<component name="hmMailSender" class="jp.co.groony.hm.HmMailSender"/>
+	
+   	<!-- プロパティ処理共通DAO -->
+	<component name="HmProp" class="jp.co.groony.hm.util.HmProp"/>
+	
+	
+    <!-- 掲示板書き込みDAO -->
+    <component name="BbsWriteDataDao" class="jp.co.groony.hm.dao.BbsWriteDataDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>	
+	</component>
+	<!-- システム共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+	
+</components>

@@ -1,0 +1,404 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>売上管理－店舗営業報告－割引</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma021/monthly-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<script>
+	$(document).ready(function(){
+		stripeTableBasic();
+	});
+</script>
+</head>
+<body>
+<form id="hmma021C4Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save data hmma021 -->
+<input type="hidden" id="year" />
+<input type="hidden" id="month" />
+<input type="hidden" id="calendarDispIndex"/>
+<!-- save data hmma021 (店舗グループ)-->
+<input type="hidden" id="schTenpoGroup" />
+<input type="hidden" id="listSelected"/>
+<!-- save (店舗グループ) -->
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+<!-- save list 年リスト -->
+<input type="hidden" id="yearItemsSave"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+<input type="hidden" id="monthlySelected"/>
+
+<!-- 割引データ -->
+<input type="hidden" id="salesDiscountItemsSave"/>
+<input type="hidden" id="spGoodsNameItemsSave"/>
+<input type="hidden" id="spTotalNameItemsSave"/>
+<input type="hidden" id="totalDiscountDtoSave"/>
+<input type="hidden" id="totalSpecialGoodsItemsSave"/>
+<input type="hidden" id="totalSpecialTotalItemsSave"/>
+<input type="hidden" id="dtGoodsTitleItemsSave"/>
+<input type="hidden" id="dtTotalTitleItemsSave"/>
+<input type="hidden" id="totalDiscountTicketGoodsItemsSave"/>
+<input type="hidden" id="totalDiscountTicketTotalItemsSave"/>
+
+<!-- Hmma021Page定義 SubapplicationScope (未使用分) -->
+	<input type="hidden" id="kijyunDate" />
+	<input type="hidden" id="selDateKbn" />
+<!-- <input type="hidden" id="year" /> -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- <input type="hidden" id="month" /> -->
+	<input type="hidden" id="selYearKbn" />
+	<input type="hidden" id="accountingPeriod" />
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+	<input type="hidden" id="week" />
+	<input type="hidden" id="schGoodsGroup" />
+	<input type="hidden" id="selectGoodsId" />
+	<input type="hidden" id="schHaUserGrpCd" />
+	<input type="hidden" id="selectHaUserId" />
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- <input type="hidden" id="schTenpoGroup" /> -->
+<!--  Hmma021Page定義 END -->
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma021C1');">店舗営業報告</a>
+					<input type="submit" id="doHmma021C1" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma021D1');">担当別営業報告</a>
+					<input type="submit" id="doHmma021D1" style="display:none;"/>
+					</td>
+
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02191');">売上分配</a>
+					<input type="submit" id="doHmma02191" style="display:none;"/>
+					</td>
+
+					<span id="isReservationChangeLogFlg" te:omittag="true">
+					<td class="off">
+					<a onclick="linkSubmit('doHmma02148');">予約変更履歴</a>
+					<input type="submit" id="doHmma02148" style="display:none;"/>
+					</td>
+					</span>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma02100');"><img src="../../../img/hmma/icon/coin.png" alt="" />売上管理トップ</a><input type="submit" id="doHmma02100" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+	<span id="isTenpo">
+		<div class="tableBackBottom pl15 pt5">
+			<table width="100%">
+				<tr>
+					<span id="istenpoGroup" te:omittag="true">
+						<td width="126" class="pb5">
+							<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false,'hmma021C4Form');"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						</td>
+					</span>
+					<td class="pr15">
+						<div class="icoShop"></div><p class="fleft f16 bold"><span id="selectTenpoGroupName-1" te:omittag="true"/></p>
+					</td>
+					<td class="vBottom pr15">
+						<div class="subNavigation subNavigationNoBorder fright">
+							<ul style="float:right;">
+								<li>
+									<a onclick="linkSubmit('doHmma021C1');"><p>営業日報</p></a>
+									<input type="submit" id="doHmma021C1-2" style="display:none;"/>
+								</li>
+								<li>
+									<a onclick="linkSubmit('doHmma021C2');"><p>営業月報</p></a>
+									<input type="submit" id="doHmma021C2" style="display:none;"/>
+								</li>
+								<li>
+									<a onclick="linkSubmit('doHmma021C9');"><p>会計詳細</p></a>
+									<input type="submit" id="doHmma021C9" style="display:none;"/>
+								</li>
+								<li>
+									<a onclick="linkSubmit('doHmma021C3');"><p>金種別売上</p></a>
+									<input type="submit" id="doHmma021C3" style="display:none;"/>
+								</li>
+								<li>
+									<a class="stay" onclick="linkSubmit('doHmma021C4');"><p>割引</p></a>
+									<input type="submit" id="doHmma021C4" style="display:none;"/>
+								</li>
+								<li>
+									<a onclick="linkSubmit('doHmma021C5');"><p>チケット利用</p></a>
+									<input type="submit" id="doHmma021C5" style="display:none;"/>
+								</li>
+								<li>
+									<a onclick="linkSubmit('doHmma021C6');"><p>期限切れ</p></a>
+									<input type="submit" id="doHmma021C6" style="display:none;"/>
+								</li>
+							</ul>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+
+		<div>
+			<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+				<a onclick="calendarOpenClose();">
+					<p>
+						<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+					</p>
+				</a>
+			</div>
+			<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+				<table align="center">
+					<tr>
+						<td class="monthCalendarLeftFixed">
+							<div><a onclick="prevYear();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png"/></a></div>
+						</td>
+						<td id="monthCalendarCenter" class="monthCalendarCenter">
+							<span id="yearItems" te:omittag="true">
+								<div style="display:none;">
+									<p id="calendarTitle" class="title"><span id="label" te:omittag="true"/><span class="mTani">年</span></p>
+									<ul>
+										<li id="calendarJanLi" class="dummy"><a id="calendarJanA" onclick="dummy"><p>1<span class="mTani">月</span></p></a></li>
+										<li id="calendarFebLi" class="dummy"><a id="calendarFebA" onclick="dummy"><p>2<span class="mTani">月</span></p></a></li>
+										<li id="calendarMarLi" class="dummy"><a id="calendarMarA" onclick="dummy"><p>3<span class="mTani">月</span></p></a></li>
+										<li id="calendarAprLi" class="dummy"><a id="calendarAprA" onclick="dummy"><p>4<span class="mTani">月</span></p></a></li>
+										<li id="calendarMayLi" class="dummy"><a id="calendarMayA" onclick="dummy"><p>5<span class="mTani">月</span></p></a></li>
+										<li id="calendarJunLi" class="dummy"><a id="calendarJunA" onclick="dummy"><p>6<span class="mTani">月</span></p></a></li>
+										<li id="calendarJulLi" class="dummy"><a id="calendarJulA" onclick="dummy"><p>7<span class="mTani">月</span></p></a></li>
+										<li id="calendarAugLi" class="dummy"><a id="calendarAugA" onclick="dummy"><p>8<span class="mTani">月</span></p></a></li>
+										<li id="calendarSepLi" class="dummy"><a id="calendarSepA" onclick="dummy"><p>9<span class="mTani">月</span></p></a></li>
+										<li id="calendarOctLi" class="dummy"><a id="calendarOctA" onclick="dummy"><p>10<span class="mTani">月</span></p></a></li>
+										<li id="calendarNovLi" class="dummy"><a id="calendarNovA" onclick="dummy"><p>11<span class="mTani">月</span></p></a></li>
+										<li id="calendarDecLi" class="dummy"><a id="calendarDecA" onclick="dummy"><p>12<span class="mTani">月</span></p></a></li>
+									</ul>
+								</div>
+							</span>
+						</td>
+						<td class="monthCalendarRight">
+							<a onclick="nextYear();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png"/></a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+<span id="issalesUnattended" te:ommittag="true">
+<div class="padding10">
+	<div class="messageBox">
+		<p>集計処理後に登録された売上が存在します。これらの売上は数値に反映されていませんので翌日の集計処理までお待ち下さい。</p>
+	</div>
+</div>
+</span>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<span class="fleft">
+			<span class="h3TextRightBorder">割引</span>
+			<span class="prev">
+				<span id="isPrevDate" te:omittag="true">
+					<a id="prevDate-1" title="前へ" onclick="linkSubmit('doPrevDate');">前へ</a>
+				</span>
+				<span id="isNotPrevDate" te:omittag="true">
+					<a id="prevDate-2" title="前へ">前へ</a>
+				</span>
+			</span>
+			<span id="outputMonth-1" te:omittag="true"/><span id="isThisMonth-1" te:omittag="true">(<span id="outputMonth-10" te:omittag="true" />/01～<span id="yesterdayStr-1" te:omittag="true" />)</span>
+			<span class="next">
+				<span id="isNextDate" te:omittag="true">
+					<a id="nextDate-1" title="次へ" onclick="linkSubmit('doNextDate');">次へ</a>
+				</span>
+				<span id="isNotNextDate" te:omittag="true">
+					<a id="nextDate-2" title="次へ">次へ</a>
+				</span>
+			</span>
+			<input type="submit" id="doPrevDate" style="display:none;"/>
+			<input type="submit" id="doNextDate" style="display:none;"/>
+		</span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/></span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/></span>
+		<p class="fright f12 fLight">
+			<img src="../../../img/hmma/icon/shop.png" class="mt2" /><span id="selectTenpoGroupName-2" te:omittag="true" /> | 報告者:<span id="reportUserName-1" te:omittag="true"/> | 作成日:<span id="reportDate-1" te:omittag="true"/>
+			<span>(<span id="reportWeekDsp-1" te:omittag="true"/>)</span>
+		</p>
+	</h3>
+	<div class="table salesTable daysTable">
+		<table>
+			<thead class="header1 nowrap">
+				<tr>
+					<th rowspan="3"><p>&nbsp;</p></th>
+					<th rowspan="3" class="totalHeader"><p>総割引額</p></th>
+					<th rowspan="3" class="totalHeader"><p>総割引客数</p></th>
+
+					<th colspan="4"><p>一般割引</p></th>
+					<th colspan="4"><p>POSクーポン割引</p></th>
+					<th colspan="1"><p>ポイント割引</p></th>
+					<th colspan="1"><p>社販割引</p></th>
+					<th colspan="1"><p>マイレージ割引</p></th>
+					<span id="spGoodsNameItems-1" te:omittag="true">
+						<th colspan="3"><p><span id="specialDiscountName-1" te:omittag="true" /></p></th>
+					</span>
+					<span id="spTotalNameItems-1" te:omittag="true">
+						<th colspan="1"><p><span id="specialDiscountName-2" te:omittag="true" /></p></th>
+					</span>
+					<span id="dtGoodsTitleItems-1" te:omittag="true">
+						<th colspan="3"><p><span id="discountTicketTitle-1" te:omittag="true" /></p></th>
+					</span>
+					<span id="dtTotalTitleItems-1" te:omittag="true">
+						<th colspan="1"><p><span id="discountTicketTitle-2" te:omittag="true" /></p></th>
+					</span>
+				</tr>
+				<tr>
+					<td colspan="3"><p>商品割引</p></td>
+					<td rowspan="2"><p>合計割引</p></td>
+					<td colspan="3"><p>商品割引</p></td>
+					<td rowspan="2"><p>合計割引</p></td>
+					<td rowspan="2"><p>合計割引</p></td>
+					<td rowspan="2"><p>割引</p></td>
+					<td rowspan="2"><p>割引</p></td>
+					<span id="spGoodsNameItems-2" te:omittag="true">
+						<td rowspan="2"><p>技術割引</p></td>
+						<td rowspan="2"><p>店販割引</p></td>
+						<td rowspan="2"><p>チケット割引</p></td>
+					</span>
+					<span id="spTotalNameItems-2" te:omittag="true">
+						<td rowspan="2"><p>合計割引</p></td>
+					</span>
+					<span id="dtGoodsTitleItems-2" te:omittag="true">
+						<td rowspan="2"><p>技術割引</p></td>
+						<td rowspan="2"><p>店販割引</p></td>
+						<td rowspan="2"><p>チケット割引</p></td>
+					</span>
+					<span id="dtTotalTitleItems-2" te:omittag="true">
+						<td rowspan="2"><p>合計割引</p></td>
+					</span>
+				</tr>
+				<tr>
+					<td><p>技術割引</p></td>
+					<td><p>店販割引</p></td>
+					<td><p>チケット割引</p></td>
+					<td><p>技術割引</p></td>
+					<td><p>店販割引</p></td>
+					<td><p>チケット割引</p></td>
+				</tr>
+			</thead>
+			<tbody id="salesDiscountItems-1">
+				<tr>
+					<th class="nowrap"><p><span id="salOpenDate-1" te:omittag="true"/><span class="mTani">日</span></p></th>
+					<td class="totalBody"><p><span id="discount_all-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td class="totalBody"><p><span id="total_head-1" te:omittag="true"/><span class="mTani">人</span></p></td>
+					<td><p><span id="discount_tech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_sell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_ticket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_total-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_coupon_tech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_coupon_sell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_coupon_ticket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="coupon_total-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="use_point-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_company-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discount_kokyaku_mileage-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<span id="specialGoodsItems-1" te:omittag="true">
+					<td><p><span id="spDiscountTech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="spDiscountSell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="spDiscountTicket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+					<span id="specialTotalItems-1" te:omittag="true">
+					<td><p><span id="spDiscount-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+					<span id="discountTicketGoodsItems-1" te:omittag="true">
+					<td><p><span id="discountTicketTech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discountTicketSell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discountTicketTicket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+					<span id="discountTicketTotalItems-1" te:omittag="true">
+					<td><p><span id="discountTicketAll-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+				</tr>
+			</tbody>
+			<tfoot>
+				<tr>
+					<th><p>合計</p></th>
+					<td><p><span id="totalDiscountAll-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalHead-1" te:omittag="true"/><span class="mTani">人</span></p></td>
+					<td><p><span id="totalDiscountTech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountSell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountTicket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountTotal-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountCouponTech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountCouponSell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountCouponTicket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalCouponTotal-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalUsePoint-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountCompany-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="totalDiscountKm-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<span id="totalSpecialGoodsItems-1" te:omittag="true">
+					<td><p><span id="spDiscountTech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="spDiscountSell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="spDiscountTicket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+					<span id="totalSpecialTotalItems-1" te:omittag="true">
+					<td><p><span id="spDiscount-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+					<span id="totalDiscountTicketGoodsItems-1" te:omittag="true">
+					<td><p><span id="discountTicketTech-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discountTicketSell-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					<td><p><span id="discountTicketTicket-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+					<span id="totalDiscountTicketTotalItems-1" te:omittag="true">
+					<td><p><span id="discountTicketAll-1" te:omittag="true"/><span class="mTani">円</span></p></td>
+					</span>
+				</tr>
+			</tfoot>
+		</table>
+	</div>
+	</span>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma02100');" class="backSamePage">売上管理トップへ戻る</a>
+	</div>
+
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
+<input type="hidden" id="tmpFolder" />
+
+<input type="hidden" id="reservationChangeLogFlg"/>
+</form>
+
+<!-- カレンダー開閉フラグ -->
+<input type="hidden" id="calendarOpenFlag" />
+
+<script type="text/javascript">
+<!--
+	window.onload = function() {
+		printEnqPDF();
+	}
+-->
+</script>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body>
+</html>

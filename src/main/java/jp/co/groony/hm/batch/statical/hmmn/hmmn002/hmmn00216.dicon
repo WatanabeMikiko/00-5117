@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+	<include path="jp/co/groony/hm/batch/dicon/hmKeiyakuHoukokuLogic.dicon"/>
+
+ 	<!-- 契約サービス解約処理タスク -->
+    <component name="hmmn00216" class="jp.co.groony.hm.batch.statical.hmmn.hmmn002.Hmmn00216STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="txUpdKeiyaku">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- DAO -->
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 契約報告テーブルDAO -->
+	<component name="KeiyakuHoukokuDao" class="jp.co.groony.hm.dao.KeiyakuHoukokuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 契約サービステーブルDAO -->
+	<component name="KeiyakuServiceDao" class="jp.co.groony.hm.dao.KeiyakuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 購入サービス履歴テーブルDAO -->
+	<component name="KounyuServiceHistoryDao" class="jp.co.groony.hm.dao.KounyuServiceHistoryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 商品テーブルDAO -->
+	<component name="GoodsDao" class="jp.co.groony.hm.dao.GoodsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 契約情報通知メール送信先TBL DAO -->
+	<component name="KeiyakuAnnounceMailAddressDao" class="jp.co.groony.hm.dao.KeiyakuAnnounceMailAddressDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- Logic -->
+	<!-- 契約報告共通に関する共通ロジック -->
+	<component name="HmKeiyakuHoukokuLogic" class="jp.co.groony.hm.logic.HmKeiyakuHoukokuLogic"/>
+
+	<!-- 除外サービステーブルDAO -->
+	<component name="ExcludeKounyuServiceDao" class="jp.co.groony.hm.dao.ExcludeKounyuServiceDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 有効機能テーブルDAO -->
+	<component name="AppFunctionCtrlDao" class="jp.co.groony.hm.dao.AppFunctionCtrlDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗ファイル容量制限（購入）テーブルDAO -->
+	<component name="KounyuOfficeFileSizeLimitDao" class="jp.co.groony.hm.dao.KounyuOfficeFileSizeLimitDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗テーブルDAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<component name="KokyakuOfficeMappingDao" class="jp.co.groony.hm.dao.KokyakuOfficeMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="RezeptLinkCsvErrDao" class="jp.co.groony.hm.dao.RezeptLinkCsvErrDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="KokyakuRezeptDao" class="jp.co.groony.hm.dao.KokyakuRezeptDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="RezeptImportKokyakuCsvDao" class="jp.co.groony.hm.dao.RezeptImportKokyakuCsvDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="KokyakuDao" class="jp.co.groony.hm.dao.KokyakuDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<component name="KokyakuLogic" class="jp.co.groony.hm.logic.KokyakuLogic" instance="prototype"/>
+	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="GenerationDao" class="jp.co.groony.hm.dao.GenerationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+
+	<component name="OcrTmpCdToKokyakuCdDao" class="jp.co.groony.hm.dao.OcrTmpCdToKokyakuCdDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="OcrKokyakuEditTermDao" class="jp.co.groony.hm.dao.OcrKokyakuEditTermDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- CSV出力共通ロジック  -->
+	<component name="OutsideKokyakuRezeptLinkLogic" class="jp.co.groony.hm.logic.OutsideKokyakuRezeptLinkLogic" instance="prototype"/>
+
+</components>

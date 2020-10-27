@@ -1,0 +1,4 @@
+#Thu May 15 14:15:22 JST 2008
+baseDir=/hm/src/main/webapp/WEB-INF/classes/data
+eclipse.preferences.version=1
+initDB=/hm/src/main/resources/data

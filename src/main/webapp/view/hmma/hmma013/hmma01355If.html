@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+ xmlns:te="http://www.seasar.org/teeda/extension" 
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>アンケート－フリー回答参照ウインドウ</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<!-- 
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/keynavi_ja_utf8.js"></script>
+-->
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma013/hmma013.js"></script>
+
+</head>
+<body>
+<form id="hmma01355IfForm" onSubmit="return doubleSubmitChk()">
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" style="width:auto;" class="pl15">
+			<table>
+				<tr>
+					<td class="off">
+						<span id="isdoHmma01301999AuthFlg-1">
+    					<a id="doHmma013100-1Link" onclick="linkSubmit('doFinishHmma013100-1');" style="cursor:pointer;">アンケート作成</a>
+    					<input type="submit" id="doFinishHmma013100-1" style="display:none;"/>
+						</span>
+					</td>
+					<td class="off">
+    					<a id="doHmma01300-1Link" onclick="linkSubmit('doFinishHmma01300-1');" style="cursor:pointer;">アンケート一覧</a>
+    					<input type="submit" id="doFinishHmma01300-1" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<span id="isdoHmma01301999AuthFlg-2">
+				<a id="doFinishHmma01390-1Link" onclick="linkSubmit('doFinishHmma01390-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/template.png" alt="" />通知メールテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01390-1" style="display:none;"/>
+				<a id="doFinishHmma01382-1Link" onclick="linkSubmit('doFinishHmma01382-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/coopon.png" alt="" />クーポンテンプレート管理</a>
+				<input type="submit" id="doFinishHmma01382-1" style="display:none;"/>
+				<a id="doFinishHmma01370-1Link" onclick="linkSubmit('doFinishHmma01370-1');" class="subMenuLink" style="cursor:pointer;"><img src="../../../img/hmma/icon/sine.png" alt="" />アンケート署名一覧</a>
+				<input type="submit" id="doFinishHmma01370-1" style="display:none;"/>
+			</span>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+	
+	<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	
+	<h2>フリー回答参照ウインドウ</h2>
+	
+	<table width="100%">
+		<tr>
+			<td class="tableBackTop">
+				<h3><span id="enqqText" te:omittag="true"/>の回答内容一覧</h3>
+
+			</td>
+		</tr>
+		<!-- =======================一覧======================= -->
+		<tr>
+			<td class="tableBackBottom pl15 pb5 pr15 vTop">
+				<table width="100%">
+					<tr>
+						<td class="subeteSentaku vTop">
+							<table style="margin-right:20px;"><tr>
+							</tr></table>
+						</td>
+						<td class="hackDelete vTop" width="100">
+						</td>
+						<td align="right">
+						</td>
+						<td align="right">
+							<div class="pager fright">
+        					<span id="isdspPrevFlg-11">
+                    	<a id="prevPageLinksTop" class="ml30"
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage013('01355','doMoveSelfPage',0,true,false,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ</a></span><span id="isdspNextFlg-11">&nbsp;| 
+                    	<a id="nextPageLinksTop" 
+                    	   href="javascript:void(0);"
+                    	   onclick="movePage013('01355','doMoveSelfPage',0,false,true,false,0);return false;" 
+                    	   style="cursor:pointer;text-decoration: none;">
+                    		次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+                    	</a>&nbsp;
+        					</span>
+							</div>
+							<p class="f10 fright">
+								<span id="isEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt-1" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span>
+							</p>
+						</td>
+					</tr>
+				</table>
+			</td>		
+		</tr>
+		<tr>
+			<td class="tableBack">
+			<div class="tableBackBottom">
+			<!-- メールリスト -->
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td width="15%">
+						<p>回答日時</p>
+					</td>
+					<td width="30%">
+						<p>回答内容</p>
+					</td>
+				</tr>
+		
+				<!-- 繰り返し -->		
+				<tbody id="replyAnswerItems">
+					<tr id="replyAnsRow" class="dummy">
+						<td width="15%">
+							<p class="case1">
+								<span id="regDate" te:omittag="true"/>
+							</p>
+						</td>
+						<td width="30%">
+							<p><span id="repFreeqAns" te:escape="false"/></p>
+						</td>
+					</tr>
+				</tbody>				
+		</table>
+		</div>
+		
+		<div class="tableBackTop pt10 pb10">
+			<table width="100%">
+				<tr>
+					<td width="260">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev">
+	            	<a id="prevPageLinksBottom" 
+	            	   href="javascript:void(0);"
+	            	   onclick="movePage013('01355','doMoveSelfPage',0,true,false,false,0);return false;" 
+	            	   style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
+	            	   
+	            	<span id="isNotnowPageFlg">
+	            		<a id="pageNumLinksBottom" onclick="dummy" style="cursor:pointer;">
+	            			<span id="page" te:omittag="true"/>
+	            		</a>
+	            	</span>
+	            	<span id="isnowPageFlg" class="stay">
+	            		<span id="page" te:omittag="true"/>
+	            	</span>
+	            </span>
+						
+						<span id="isdspNextFlg-21" class="next">
+	            	<a id="nextPageLinksBottom" 
+	            	   href="javascript:void(0);"
+	            	   onclick="movePage013('01355','doMoveSelfPage',0,false,true,false,0);return false;" 
+	            	   style="cursor:pointer;text-decoration: none;">
+	            		次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
+	            	
+						</span>
+						
+					</td>
+					<td class="pagerBottom2" width="260" align="right">
+					
+						表示件数:
+						<div id="pageLimit01355Items">
+							<input type="hidden" id="pageLimit01355Index"/>
+							<span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/>
+							</span>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		</td>
+		</tr>
+		</table>
+
+	<div class="pl15 pt10 pb10 pr15 tableBack">
+		<a id="doBackPageLink" onclick="linkSubmit('doBackPage');" class="backSamePage">戻る</a>
+		<input type="submit" id="doBackPage" value="backbtnLabel" class="btn" style="display:none;" />
+		<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+	</div>
+	
+<input type="hidden" id="pageNum01355"/>
+<input type="hidden" id="sortType01355"/>
+<input type="hidden" id="page01355"/>
+<input type="hidden" id="clkPrevFlg01355"/>
+<input type="hidden" id="clkNextFlg01355"/>
+<input type="hidden" id="clkLastFlg01355"/>
+<input type="hidden" id="lastPageNum01355"/>
+
+<!-- 09/09/06 ootsubo  save data -->
+<input type="hidden" id="enqNo-30"/>
+<input type="hidden" id="enqqNo4Param-30"/>
+
+</form>
+</body></html>

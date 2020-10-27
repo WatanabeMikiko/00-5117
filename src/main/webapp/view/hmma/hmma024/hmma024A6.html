@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>商品管理－特定機材を選択する</title>
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css"/>
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hmma021/hmma02192.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+<script type="text/javascript" src="../../../js/jquery/tablednd/jquery.tablednd.0.7.min.js"></script>
+
+<script type="text/javascript">
+<!--
+// 初期化
+$(document).ready(function() {
+	// Drag スタイルは customDragClass
+	$("#staffDspTable").tableDnD({onDragClass:"customDragClass"});
+});
+
+function dataSetLinkSubmit(methodName) {
+
+	var maxRowLength = $("#goodsSpecificEquipmentItems tr").length + 1;
+
+	for(var i = 1;i < maxRowLength;i++) {
+		$('#goodsSpecificEquipmentItems tr:nth-child('+i+') td:nth-child(2) input').val(i);
+	}
+
+	linkSubmit(methodName);
+
+	return true;
+}
+
+// -->
+</script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma024A6Form" onSubmit="return doubleSubmitChk()">
+
+<!-- save data hmma021 (店舗グループ)-->
+	<input type="hidden" id="schTenpoGroup" />
+<!-- save (店舗グループ) -->
+<input type="hidden" id="kengenTenpoGroupKbn"/>
+<input type="hidden" id="selectTenpoGroupName"/>
+
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"></span>
+		</div>
+	</div>
+
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a id="doBackLink2" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>特定機材を選択する&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="targetGoodsName" te:omittag="true"/></h2>
+
+<div class="tableBack">
+	<table width="100%">
+		<tr>
+			<td class="vTop">
+				<p class="tableTitle">特定機材</p>
+			</td>
+			<td class="vTop">
+				<p class="tableTitle">選んだ特定機材</p>
+			</td>
+		</tr>
+		<tr>
+			<td class="hm02192SelectList">
+				<!-- 特定機材一覧 -->
+				<table width="100%" class="reserveSelectItem">
+
+					<tbody id="specificEquipmentItems">
+							<tr>
+								<td id="doSelectEquipmentLink" href="#" onclick="dummy">
+										<img src="../../../img/hmma/icon/ico_goods_teq_pink.png" />&nbsp;<span id="seEquipmentName" te:omittag="true"/>
+										<input type="submit" id="doSelectEquipment" style="display:none;"/>
+								</td>
+							</tr>
+					</tbody>
+
+				</table>
+			</td>
+			<td width="70%" class="hm02192SelectedList">
+				<!-- 選択特定機材 -->
+				<div id="goodsTableContainer" class="sortItemTable">
+					<table id="staffDspTable" width="100%">
+						<!-- 選択有り -->
+						<span id ="isSelectedEquipment" te:omittag="true">
+    						<tbody id="goodsSpecificEquipmentItems" class="sortTable">
+    							<tr onselectstart="return false">
+    								<td ></td>
+    								<td class="mainCell">
+											<input type="hidden" id="dspOrder" />
+    									<img src="../../../img/hmma/icon/ico_goods_teq_pink.png" />&nbsp;<span id="seEquipmentName" te:omittag="true"/>
+    								</td>
+    								<td class="end">
+    									<a id="doDeleteEquipmentLink" href="#" onclick="dummy" class="btnDelete"></a>
+    									<input type="submit" id="doDeleteEquipment" style="display:none;"/>
+    								</td>
+    							</tr>
+    						</tbody>
+						</span>
+						<!-- 選択無し -->
+    				<span id ="isNotSelectedEquipment" te:omittag="true">
+    					<img src="../../../img/hmma024/bg_item_nothing_tokuteikizai.png" />
+        		</span>
+
+					</table>
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBack pt10 pb15">
+	<a onclick="dataSetLinkSubmit('doSetValueHmma024A6');" class="btn btn_4c centerAuto">設定</a>
+	<input type="submit" id="doSetValueHmma024A6" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a href="#" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+	<input type="submit" id="doBack" style="display:none;" />
+</div>
+
+
+
+</form>
+</body></html>

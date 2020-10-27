@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP &gt; 端末設定</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma09061.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hm.js"></script>
+
+</head>
+<body>
+<form id="hmma09061Form" onSubmit="return doubleSubmitChk()">
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a class="subMenuLink" onclick="linkSubmit('doHmma09000');"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<span id="isLimitTermCount" te:omittag="true">
+	<div class="warning tableBack">
+		既に登録上限数のPOS端末が登録されています。新たにPOS端末を追加登録する場合は、利用POS端末数を追加購入して下さい。
+	</div>
+</span>
+
+<h2>
+	<img src="../../../img/hmma/icon/group.png" /><span class="light">所属グループ：<span id="syozokuTenpoGroupName-1" te:omittag="true"/> &rsaquo; <span id="ofName" te:omittag="true"/></span>
+	<input type="hidden" id="syozokuTenpoGroupName" />
+</h2>
+
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		POSレジ端末を設定します。
+	</p>
+	<br />
+	<p class="commentBox">POSレジ端末の「削除」、ならびに[端末ID]・[シリーズ]の「変更」を行った場合にはPOSレジ端末の動作に重大な悪影響を及ぼす可能性がありますので取扱には十分注意してください。</p>
+</div>
+
+
+<table width="100%">
+
+	<tr>
+		<td>
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />POSレジ端末の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+					<tr>
+						<th class="nowrap" width="10">
+							<p>端末ID</p>
+						</th>
+						<td class="nowrap">
+							<input type="text" class="inputText" id="termIdIns" title="端末ID" onkeypress="enterCancel(event||window.event,'');"/>
+							<span id="termIdInsMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>シリーズ</p>
+						</th>
+						<td class="nowrap">
+							<select id="potModelKbnIns" title="機種区分"/>
+							<span id="potModelKbnInsMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>端末名</p>
+						</th>
+						<td class="nowrap">
+							<input type="text" class="inputText" id="termNameIns" title="端末名" onkeypress="enterCancel(event||window.event,'');" style="width:50%;"/>
+							<span id="termNameInsMessage" class="valimes"/>
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>WEB管理ページからの売掛入金取消</p>
+						</th>
+						<td class="nowrap">
+								<span id="cancelReceivableApplyFlagIns">
+								<label class="labelWidth"><input type="radio" name="cancelReceivableApplyFlagIns" value="true"/>反映する</label>
+								<span class="fGrayExLight">&nbsp;&nbsp;／</span>
+								<label class="labelWidth"><input type="radio" name="cancelReceivableApplyFlagIns" value="false"/>反映しない。</label>
+								</span>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a id="insBtn" onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto">新しく端末を追加する</a>
+			<input type="submit" id="doInsert" style="display:none" onclick="return insertConfirm();"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder"><img src="../../../img/hmma/icon/users.png" />端末一覧</h3>
+		</td>
+	</tr>
+
+	<!--<span id="isposTermListFlg" te:omittag="true">-->
+		<tr>
+			<td>
+				<div class="tableBackBottom">
+					<!-- メールリスト -->
+					<table width="100%" class="maillist">
+						<tr class="maillist_title">
+							<td class="nowrap" width="22">
+								<p>端末ID</p>
+							</td>
+							<td class="nowrap">
+								<p>シリーズ</p>
+							</td>
+							<td class="nowrap">
+								<p>端末名</p>
+							</td>
+							<td class="nowrap">
+								<p>WEB管理ページからの売掛入金取消</p>
+							</td>
+							<td class="nowrap">
+								<p>バージョン</p>
+							</td>
+							<td width="60" class="end nowrap">
+								<p>	削除</p>
+							</td>
+						</tr>
+
+						<span id="posTermNewItems" te:omittag="true">
+							<tr id="sgrow" class="dummy" align="left">
+								<th class="nowrap" width="22">
+						  		<input type="hidden" id="posTermNewIndex"/>
+					  			<p><input type="text" class="inputText" id="potTermId" title="端末ID" onkeypress="enterCancel(event||window.event);"/><br/>
+					  			<span id="potTermIdMessage" class="valimes"/></p>
+					  			<input type="hidden" id="potTermIdPara"/>
+						  	</th>
+								<td width="60" class="nowrap">
+									<select id="potModelKbn" title="機種区分"/>
+									<span id="potModelKbnMessage" class="valimes"/>
+								</td>
+						  	<td class="nowrap">
+						  		<p><input type="text" class="inputText" id="termName" title="端末名" onkeypress="enterCancel(event||window.event);" style="width:96%;"/><br/>
+						  		<span id="termNameMessage" class="valimes"/></p>
+						  	</td>
+						  	<td class="nowrap">
+								<span id="cancelReceivableApplyFlag">
+								<label class="labelWidth"><input type="radio" name="cancelReceivableApplyFlag" value="true"/>反映する</label>
+								<span class="fGrayExLight">&nbsp;&nbsp;／</span>
+								<label class="labelWidth"><input type="radio" name="cancelReceivableApplyFlag" value="false"/>反映しない。</label>
+								</span>
+						  	</td>
+						  	<td class="nowrap">
+					  			<p><span id="termVersion"/></p>
+						  	</td>
+						  	<td width="60">
+						  		<a id="posTermDelLink" onclick="dummy" class="btn btn_5c mr10"><img src="../../../img/hmma/icon/delete.png" />削除する</a>
+						  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+								</td>
+							</tr>
+						</span>
+					</table>
+				</div>
+			</td>
+		</tr>
+	<!--</span>-->
+<!--	<span id="isNotposTermListFlg" te:omittag="true">
+		<tr>
+			<td><p>端末がありません。</p>
+			</td>
+		</tr>
+	</span>-->
+</table>
+<!--<span id="isposTermListFlg-2" te:omittag="true">-->
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">更新する</a>
+		<input type="submit" id="doUpdate" onclick="return updateConfirm();" style="display:none;"/>
+	</div>
+<!--</span>-->
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="backBtn" onclick="linkSubmit('doHmma09060')" class="backSamePage">店舗選択に戻る</a>
+</div>
+<input type="submit" id="doHmma09060" value="店舗選択に戻る" class="btn" style="display:none;"/>
+
+<!--画面遷移パラメータ-->
+<input type="hidden" id="selectOffice"/>
+<!-- 更新元リスト -->
+<input type="hidden" id="posTermListSave"/>
+
+<input type="hidden" id="ptAllCnt"/>
+<input type="hidden" id="cPosTermCnt"/>
+
+</form>
+</body>
+</html>

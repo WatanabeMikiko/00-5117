@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>メールの送信</title>
+<!-- jquery js -->
+<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<!-- 016 js css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/hmma016.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/inputfile.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma016/jm_lefticon.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma016.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma016/hmma01606.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+<script language="javascript" type="text/javascript" src="../../../js/tiny_mce/tiny_mce.js"></script>
+</head>
+<body>
+<form id="hmma01606Form" enctype="multipart/form-data">
+<!--<form id="hmma01606Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk();">-->
+
+<div id="allDisp" style="display:none;">
+
+<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+<div id="subMenuCenterJM">
+	<div class="allMpaClass" style="display:none;">
+		<div id="remakeMpaUi">
+			<table class="ml10">
+				<tr>
+					<td>
+						<div id="mainMpa"></div>
+					</td>
+					<td>
+						<ul class="mailTabDropdown" style="z-index:100000;">
+							<li>
+							<div id="etcMpaList" class="jmAllButton">
+								<div class="textBox">
+									<p id="allMpaTitle">すべてのメールアプリ</p>
+								</div>
+							</div>
+							<ul class="allMailBox"></ul>
+							</li>
+						</ul>
+						<div id="allMailBoxIe6" style="display:none;"><select id="allMailBoxIe6Select" class="allMailBoxIe6SelectClass" onchange="selectOtherMpa();" ></select></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<input type="submit" id="doSelMpa" style="display:none;"/>
+<input type="hidden" id="selListMpaNoIndex"/>
+<div id="subMenu" style="display:none;">
+<div id="selListMpaNoItems">
+	<div>
+		<span id="mpaName" class="mpaNameClass"/>
+		<span id="mpaMailAddress" class="mpaMailAddressClass"/>
+		<span id="mpaNo" class="mpaNoClass"/>
+		<span id="mpaDispOrder" class="mpaDispOrderClass"/>
+	</div>
+</div>
+</div>
+
+<div id="mainContents">
+	<table width="100%"><tr>
+	<!-- Left Column -->
+	<td id="leftJointMail" class="tableBackBottom">
+		<div class="leftTitle">メールフォルダ</div>
+			<div>
+				<ol class="leftMenuJM">
+					<div id="mpfRowItems">
+						<div id="mpfColItems">
+							<input type="submit" id="doSelMpf" style="display:none;"/>
+							<li id="mpfIcon" class="mbox">
+								<a id="mpfLinks" class="mr10" onclick="dummy">
+								<span id="mpfName" class="dummy"/><div id="noReadCntDisp" style="dummy"><nobr><span class="f10 ml2" style="font-size:10px;">（<span style="font-size:10px;" id="notReadedCnt"/>）</span></nobr></div>
+								</a>
+							</li>
+						</div>
+					</div>
+				</ol>
+			</div>
+			<input type="submit" id="doHmma01625" style="display:none;"/>
+	</td>
+	<!-- Right Column -->
+	<td valign="top" class="mailRight tableBackBottom vTop">
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+		<table width="100%" class="mailMenu"><tr>
+			<td class="mailChooseMenu pl10 pr10">
+				<table width="100%">
+					<tr>
+						<td class="writeTDwidth" style="width:420px;">
+							<input type="image" id="doHmma01624" style="display:none;"/>
+							<a class="btn btn_5c fleft bold mr3" onclick="setRichText();linkSubmit('doHmma01624');"><img src="../../../img/hmma/icon/send.png" alt="" />送信する</a>
+							<input type="image" id="doSaveMail" onclick="return saveMailConfirm();" style="display:none;"/>
+							<a class="btn btn_8c fleft mr3" onclick="setRichText();linkSubmit('doSaveMail');"><img src="../../../img/hmma/icon/msave.png" alt="" />下書きを保存</a>
+							<a class="btn btn_11c fleft mr10" onclick="openSelTempWindow();"><img src="../../../img/hmma/icon/template.png" alt="" />テンプレートから作成</a>
+							<input type="submit" id="doAddAttachFile" style="display:none;"/>
+						</td>
+						<td align="right">
+							<!--<li class="upload">
+							<label class="fileinput" for="realupload">Upload Image: </label>
+							<input type="file" name="upload" id="attachFile" class="realupload" onchange="selectedAttachFile('doAddAttachFile'); " onkeypress="enterCancel(event||window.event);"/>
+							</li>-->
+							<table>
+								<tr>
+									<td><img src="../../../img/hmma/icon/clip.gif" class="mr2" />ファイルを添付:</td>
+									<td><input type="file" name="upload" style="height:26px;" id="attachFile" onchange="selectedAttachFile('doAddAttachFile'); " onkeypress="enterCancel(event||window.event);"/></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr id="attachFileListDispTr" style="dummy">
+						<td class="pt5" colspan="2">
+							<div class="bgGray pl10 pt6 pb5 clearfix">
+								<div id="attachFileNameItems">
+									<input type="hidden" id="attachFileNameIndex-x"/>
+									<input type="submit" id="doAttachProc" style="display:none;"/>
+									<div class="attach">
+										<p>
+										<a id="attachProcLinks" onclick="dummy" class="mr3"><img src="../../../img/hmma/icon/clipfile.png" /><span id="attachFileName" te:omittag="true"/></a><a id="doDelAttachLinks" onclick="dummy"><img src="../../../img/hmma/buttons/btn_delete_off.png" width="32" height="19" /></a>
+										<input type="submit" id="doDelAttach" value="削除する" style="display:none;"/>
+										</p>
+									</div>
+								</div>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr></table>
+		<div class="tableBack pt5 pl6">
+		<table width="100%">
+			<tr>
+				<td width="44">
+					<a class="btn_2c_s btn_s bold mr1" onclick="openSelAddWindow();">To:</a>
+				</td>
+				<td>
+					<input type="text" class="inputText mb3" style="width:96%;ime-mode:inactive;" id="mtToAddress" onblur="setMailAddress('mtToAddress');" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="mtToAddressMessage" class="valimes"></span>
+				</td>
+			</tr>
+			<tr>
+				<td width="44">
+					<a class="btn_2c_s btn_s bold" onclick="openSelAddWindow();">Cc:</a>
+				</td>
+				<td>
+					<table width="100%">
+						<tr>
+							<td>
+								<input type="text" class="inputText mb3 mr10" id="mtCcAddress" onblur="setMailAddress('mtCcAddress');" style="width:96%; ime-mode:inactive;" onkeypress="enterCancel(event||window.event);"/><br/>
+								<span id="mtCcAddressMessage" class="valimes"></span>
+							</td>
+							<td width="220">
+								<input type="checkbox" id="selfSendFlg" onkeypress="enterCancel(event||window.event);"/><label for="selfSendFlg" class="mr10">CCで自分にもメールを送信する</label>
+							</td>
+							<td width="95" class="pr10">
+								<div id="addBcc" style="dummy"><a class="plusSection" onclick="changeDisplayStatus('bccInputRow,addBcc');">BCCを追加</a></div>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr id="bccInputRow" style="dummy">
+				<td width="44">
+					<a class="btn_2c_s btn_s bold mr1" onclick="openSelAddWindow();">Bcc:</a>
+				</td>
+				<td class="pr15">
+					<input type="text" class="inputText" id="mtBccAddress" onblur="setMailAddress('mtBccAddress');" style="width:100%;ime-mode:inactive;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="mtBccAddressMessage" class="valimes"></span>
+				</td>
+			</tr>
+		</table>
+		</div>
+		<div class="tableBack pt5 pl6 pb5">
+			<table width="100%">
+				<tr>
+					<td width="46">
+						<p class="f16 bold">件名:</p>
+					</td>
+					<td>
+						<input type="text" class="kenmei inputText" id="subject" style="width:98%; _height:34px;" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="subjectMessage" class="valimes"></span>
+					</td>
+					<td width="205" class="pl10 pr10">
+						<input type="hidden" id="smdTxtFormat"/>
+						<a id="textFormat" tabindex="dummy" class="dummy" onclick="changeTextFormat(1)" onkeypress="enterCancel(event||window.event);">テキスト形式</a>
+						<a id="htmlFormat" tabindex="dummy" class="dummy" onclick="changeTextFormat(2)" onkeypress="enterCancel(event||window.event);">HTML形式</a>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBack">
+			<div id="smdBodyTextDisp" style="display:none;">
+				<textarea id="smdBodyText" class="inputText sendBodyForm f14"/><br/>
+			</div>
+			<div id="smdBodyHtmlDisp" style="display:none;">
+				<div class="ml15 pt10">
+	    		<textarea id="smdBodyHtml" class="inputText sendBodyForm"/><br/>
+	    		</div>
+			</div>
+		  <span id="smdTextMessage" class="valimes"/>
+		</div>
+
+		<div class="tableBack pl15 pt15 pb15">
+			<table class="mb5 mr15">
+				<tr>
+					<td width="36">
+						<p class="bold">署名：</p>
+					</td>
+					<td align="left">
+						<select id="selSignature" onchange="selectSignature();"><option value="0"></option></select>
+					</td>
+					<td align="right">
+						<a class="blankLink w4" onclick="openSelSigWindow();">署名一覧</a>
+					</td>
+				</tr>
+			</table>
+			<div id="signatureTextDisp" style="display:none;">
+				<textarea id="signatureText" class="inputText sendNameForm"/><br/>
+			</div>
+			<div id="signatureHtmlDisp" style="display:none;">
+				<textarea id="signatureHtml" class="inputText sendNameForm"/><br/>
+			</div>
+			<span id="signatureMessage" class="valimes"/>
+		</div>
+
+		<div id="attachFileHtmlImgDisp-1" style="display:none;">
+		<div  class="tableBack pb15">
+			<h5><img src="../../../img/hmma/icon/pic.gif" alt="" />画像挿入</h5>
+			<div class="pl15">
+			<table>
+				<tr>
+					<td>
+						画像選択：
+					</td>
+					<td>
+						<input type="file" id="attachFileHtmlImg" onchange="selectedHtmlImgFileUpload();" onkeypress="enterCancel(event||window.event);"/>
+						<input type="submit" id="doAddAttachFileHtmlImg" onclick="setRichText();" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+			<p>画像を本文、署名へドラックするとカーソル位置に画像が挿入されます。</p>
+			<span id="isattachFileHtmlImgFlg" te:omittag="true">
+				<a name="htmlImg"/><img id="attachFileHtmlImgUrl" src="dummy"/>
+			</span>
+			</div>
+		</div>
+		</div>
+
+		<table width="100%">
+			<tr>
+				<td class="tableBack centerAlign pt10 pl15 pr15 pb10">
+					<div class="centerAuto" style="width:228px;">
+						<a class="btn btn_large1 mb5 centerAuto" onclick="setRichText();linkSubmit('doHmma01624');"><p style="_margin-top:15px;">送信確認画面へ</p></a>
+						<a class="btn btn_8c centerAuto" onclick="setRichText();linkSubmit('doSaveMail');"><img src="../../../img/hmma/icon/msave.png" alt="" />下書きを保存</a>
+					</div>
+					<div class="clear pt10">
+					<span id="isreFlg" te:omittag="true">
+						<span id="isnotsmdFlg" te:omittag="true">
+							<input type="checkbox" id="reMailStatusChangeFlg" onkeypress="enterCancel(event||window.event);"/><label for="reMailStatusChangeFlg">返信対象の受信メールを<strong class="fRed">[処理済み]</strong>に設定する</label>　　
+						</span>
+					</span>
+					<br />
+					<input type="checkbox" id="confirmOpenFlg" onkeypress="enterCancel(event||window.event);"/><label  for="confirmOpenFlg">開封確認を要求する</label>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<div class="tableBackTop pt10 pl15 pr15 pb10">
+ 			<a  onclick="linkSubmit('doHmma01600');" class="backSamePage">戻る</a>
+			<input type="submit" id="doHmma01600" style="display:none;"/>
+		</div>
+
+	</td>
+	</tr>
+	</table>
+</div><!-- mainContents -->
+
+</div><!-- allDisp -->
+
+<input type="hidden" id="selMptNo"/>
+<!-- save data 01606 -->
+<input type="hidden" id="attachFileNameItemsSave"/>
+<input type="hidden" id="attachIdx"/>
+<input type="hidden" id="attachFileNameHtSave"/>
+<input type="hidden" id="smdHtmlTempDir"/>
+<input type="hidden" id="attachFileHtmlImgUrl"/>
+<input type="hidden" id="attachFileHtmlImgFlg"/>
+<input type="hidden" id="attachFileHtmlImgFlgOffsetTop"/>
+<input type="hidden" id="attachFileHtmlImgName"/>
+<input type="hidden" id="smdText"/>
+<input type="hidden" id="signature"/>
+<input type="hidden" id="prevSendPageId"/>
+<!-- save data 01600 -->
+<input type="hidden" id="prevNoSideMenuFlg"/>
+<input type="hidden" id="mpsNo"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="mpfRowItemsSave"/>
+<input type="hidden" id="selListMpaNoItemsSave"/>
+<input type="hidden" id="selMpfRowIdx"/>
+<input type="hidden" id="selMpfColIdx"/>
+<input type="hidden" id="selMpaNo"/>
+<input type="hidden" id="selMpfNo"/>
+<input type="hidden" id="selMpfName"/>
+<input type="hidden" id="pageNum01600"/>
+<input type="hidden" id="pageLimit01600"/>
+<input type="hidden" id="sortType01600"/>
+<input type="hidden" id="searchOpendFlg"/>
+<input type="hidden" id="searchFromInfo"/>
+<input type="hidden" id="searchToInfo"/>
+<input type="hidden" id="searchSubject"/>
+<input type="hidden" id="searchComment"/>
+<input type="hidden" id="searchBody"/>
+<input type="hidden" id="searchTermSta"/>
+<input type="hidden" id="searchTermEnd"/>
+<input type="hidden" id="searchAppend"/>
+<input type="hidden" id="searchAppendItemsSave"/>
+<input type="hidden" id="searchHanyouCond"/>
+<input type="hidden" id="searchHanyouText"/>
+<!-- save data 01604 -->
+<input type="hidden" id="pageNum01604"/>
+<input type="hidden" id="pageLimit01604"/>
+<input type="hidden" id="sortType01604"/>
+<!-- save data 01605 -->
+<input type="hidden" id="pageNum01605"/>
+<input type="hidden" id="pageLimit01605"/>
+<input type="hidden" id="sortType01605"/>
+<!-- save data 01602,07,08 -->
+<input type="hidden" id="mailNo"/>
+<input type="hidden" id="smdFlg"/>
+<input type="hidden" id="mailDataUpdDate"/>
+<input type="hidden" id="mailAddressDisp"/>
+<input type="hidden" id="mdNo"/>
+<input type="hidden" id="selMailDataIndex"/>
+<input type="hidden" id="mailDataAllCnt"/>
+<input type="hidden" id="rmdNo"/>
+<input type="hidden" id="selRmdHistIndex"/>
+<input type="hidden" id="rmdHistAllCnt"/>
+<input type="hidden" id="smdNo"/>
+<input type="hidden" id="selSmdHistIndex"/>
+<input type="hidden" id="smdHistAllCnt"/>
+<!-- save data 01625 -->
+<input type="hidden" id="pageNum01625"/>
+<input type="hidden" id="pageLimit01625"/>
+<input type="hidden" id="sortType01625"/>
+<input type="hidden" id="ssmNo"/>
+<input type="hidden" id="ssmMpaNo"/>
+<!-- save data 01615 -->
+<input type="hidden" id="pageNum01615"/>
+<input type="hidden" id="sortType01615"/>
+<!--<input type="hidden" id="prevMailGrpPageId"/>-->
+<!-- save data 01618 -->
+<input type="hidden" id="pageNum01618"/>
+<input type="hidden" id="sortType01618"/>
+<input type="hidden" id="kyaNameCond01618"/>
+<input type="hidden" id="kyaMailAddressCond01618"/>
+
+<input type="submit" id="doEmptySubmit" style="display:none;"/>
+
+<script language="javascript" type="text/javascript">
+	initTextArea();
+	changeTextFormat( document.getElementById("smdTxtFormat").value );
+	document.getElementById( 'allDisp' ).style.display = '';
+</script>
+
+</form>
+
+<te:include id="sigRefModal" te:src="/layout/hmma/modal/sigRefModal.html" />
+<te:include id="mailTemplateModal" te:src="/layout/hmma/modal/mailTemplateModal.html" />
+<te:include id="selAddressModal" te:src="/layout/hmma/modal/selAddressModal.html" />
+
+</body>
+</html>

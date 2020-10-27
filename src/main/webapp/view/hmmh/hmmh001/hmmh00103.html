@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>注文情報入力</title>
+
+<script  src="../../../js/jquery/jquery-1.3.2.min.js"></script>
+
+<!-- jquery datepicker -->
+<link rel="stylesheet" type="text/css" href="../../../css/jquery/datepicker/jquery-ui-1.7.2.custom.css"/>
+<script  src="../../../js/jquery/datepicker/jquery-ui-1.7.2.custom.min.js"></script>
+
+<!-- jqueryを別名指定 -->
+<script type="text/javascript">
+<!--
+	jQuery.noConflict();
+	var j$ = jQuery;
+-->
+</script>
+<script type="text/javascript" language="javascript" src="../../../js/hmmh/hmmh001/hmmh001.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmmh/hmmh001/hmmh00103.js"></script>
+</head>
+<body>
+<form id="hmmh00103Form" >
+<!-- 標準メッセージ -->
+<span id="allMessages" class="stames"></span>
+<hr/>
+<div style="top:120px;left:30px;position:absolute;" >■注文情報を入力してください。</div>
+<div style="top:160px;left:10px;position:absolute;" >商品グループ</div>
+<div style="top:180px; left:10px; position:absolute;" >
+<table >
+<tbody id="goodsGroupRowItems" >
+	<tr id="goodsGroupColItems" >
+		<td>
+			<div id="goodsGroupItem" style="width:120px;height:50px;border:1px solid gray;" onclick="dummy">
+				<img id="goodsGroupImg" /><br/>
+				<span id="goodsGroupName-1" />
+				<input id="goodsGroup" type="text" style="visibility:hidden;" />
+				<input id="goodsGroupName" type="text" style="visibility:hidden;" />
+			</div>
+		</td>
+	</tr>
+</tbody>
+</table>
+</div>
+<div style="top:180px; left:400px; position:absolute;" >
+	<span id="isDspPrevFlg00103" te:omittag="true">
+	<input id="doGoodsGroupScrollUp" type="button" onclick="movePage001('00103','doMoveSelfPage',true,false)" style="width:50px;height:55px;visibility:visible" value="▲" /><br/>
+	</span>
+	<span id="isNotDspPrevFlg00103" te:omittag="true">
+	<input id="doGoodsGroupScrollUp" type="button" disabled="true" style="width:50px;height:55px;visibility:visible" value="▲" /><br/>
+	</span>
+	<span id="isDspNextFlg00103" te:omittag="true">
+	<input id="doGoodsGroupScrollDown" type="button" onclick="movePage001('00103','doMoveSelfPage',false,true)" style="width:50px;height:55px;visibility:visible" value="▼" />
+	</span>
+	<span id="isNotDspNextFlg00103" te:omittag="true">
+	<input id="doGoodsGroupScrollDown" type="button" disabled="true" style="width:50px;height:55px;visibility:visible" value="▼" />
+	</span>
+</div>
+<input id="targetGoodsGroup" type="text" style="visibility:hidden;" />
+<input id="targetGoodsGroupName" type="text" style="visibility:hidden;" />
+<input id="doGoodsGroupClick" type="submit" style="visibility:hidden;" />
+
+<div style="top:310px;left:10px;position:absolute;" ><span id="goodsGroupNameDisp" /></div>
+<div style="top:330px; left:10px; position:absolute;" >
+<table >
+<tbody id="goodsRowItems" >
+	<tr id="goodsColItems" >
+		<td>
+			<div id="goodsItem" style="width:120px;height:50px;border:1px solid gray;" onclick="dummy">
+				<img id="goodsImg" /><br/>
+				<span id="gdsGoodsName-1" />
+				<input id="gdsGoodsId" type="text" style="visibility:hidden;" />
+				<input id="gdsGoodsName" type="text" style="visibility:hidden;" />
+			</div>
+		</td>
+	</tr>
+</tbody>
+</table>
+</div>
+<div style="top:330px;left:400px;position:absolute;" >
+	<span id="isDspPrevFlg00103B" te:omittag="true">
+	<input id="doGoodsScrollUp" type="button" onclick="movePage001('00103B','doMoveSelfPage',true,false)" style="width:50px;height:110px;visibility:visible" value="▲" /><br/>
+	</span>
+	<span id="isNotDspPrevFlg00103B" te:omittag="true">
+	<input id="doGoodsScrollUp" type="button" disabled="true" style="width:50px;height:110px;visibility:visible" value="▲" /><br/>
+	</span>
+	<span id="isDspNextFlg00103B" te:omittag="true">
+	<input id="doGoodsScrollDown" type="button" onclick="movePage001('00103B','doMoveSelfPage',false,true)" style="width:50px;height:110px;visibility:visible" value="▼" />
+	</span>
+	<span id="isNotDspNextFlg00103B" te:omittag="true">
+	<input id="doGoodsScrollDown" type="button" disabled="true" style="width:50px;height:110px;visibility:visible" value="▼" />
+	</span>
+</div>
+<input id="targetGoodsId" type="text" style="visibility:hidden;" />
+
+<div style="top:580px;left:160px;position:absolute;" >
+	<input id="doHmmh00105" type="submit" style="width:150px;height:60px;visibility:visible" value="注文確認" /><br/>
+</div>
+<input id="orderFormString" type="text" style="visibility:hidden;" />
+<input id="dlgGoodsId" type="text" style="visibility:hidden;" />
+<input id="dlgGoodsName" type="text" style="visibility:hidden;" />
+
+<!-- ダイアログ -->
+<div id="goods_edit" style="display:none;">
+<div style="height:60px;visibility:visible" >
+	<table >
+	<tbody>
+	<tr>
+		<td style="width:180px;"><label for="dlgAmount"><span id="dlgGoodsNameDisp"></span></label></td>
+		<td> × </td>
+		<td><input id="dlgAmount" type="text" style="width:80px;height:50px;font-size:38px;"/></td>
+	</tr>
+	</tbody>
+	</table >
+</div>
+</div>
+<input id="doMoveSelfPage" type="submit" style="visibility:hidden;" />
+<!-- save data 00103 -->
+<input type="hidden" id="pageNum00103"/>
+<input type="hidden" id="page00103"/>
+<input type="hidden" id="clkPrevFlg00103"/>
+<input type="hidden" id="clkNextFlg00103"/>
+<!-- save data 00103B -->
+<input type="hidden" id="pageNum00103B"/>
+<input type="hidden" id="page00103B"/>
+<input type="hidden" id="clkPrevFlg00103B"/>
+<input type="hidden" id="clkNextFlg00103B"/>
+</form>
+</body>
+
+</html>

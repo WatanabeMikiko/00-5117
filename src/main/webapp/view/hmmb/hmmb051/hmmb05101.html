@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<title>ToDo登録</title>
+</head>
+<body>
+<form id="hmmb05101Form">
+
+<!-- 標準メッセージ -->
+<span id="messages"/>
+
+<!-- LoginInterSepter用 -->
+<input type="hidden" id="sessionCompanyCd" />
+
+<!-- 画面遷移用 -->
+<input type="hidden" id="datePara"/>
+<input type="hidden" id="haUserId"/>
+<input type="hidden" id="tiImportantKbnPara"/>
+<input type="hidden" id="tiTextPara"/>
+<input type="hidden" id="tiActionKbnPara"/>
+<input type="hidden" id="tiMeetingKokyakuCdPara"/>
+<input type="hidden" id="tiOpenKbnPara"/>
+
+<h3>ToDo登録</h3><br/>
+
+重要度：<br/><select id="tiImportantKbn"><option value="0"></option></select><br/>
+内容：<br/><textarea id="tiText" title="内容"></textarea><br/>
+<span id="tiTextMessage"></span><br/>
+行動区分：<br/>
+<select id="tiActionKbn"><option value="0"></option></select><br/><br/>
+
+<input type="submit" id="doHmmb05103" value="会う人"/>
+<input type="hidden" id="tiMeetingKokyakuCd"/><br/>
+<span id="tiMeetingKokyakuName"></span><br/><br/>
+公開区分：<br/><select id="tiOpenKbn"><option value="0"></option></select><br/><br/>
+
+<input type="submit" id="doInsert" value="登録"/><br/><br/>
+
+<a href="dummy" id="goHmmb05100">ToDo一覧画面へ</a><br/>
+
+<a href="dummy" id="goHmmb00001">メニューに戻る</a>
+
+</form>
+</body>
+</html>

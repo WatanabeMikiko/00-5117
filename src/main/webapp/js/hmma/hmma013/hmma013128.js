@@ -1,0 +1,51 @@
+/**
+ * ready
+ */
+$(document).ready(function(){
+
+    // 日付時刻の入力オブジェクトの設定
+    settingJqueryDatePicker();
+    
+
+});
+
+
+
+/**
+ * 日付時刻の入力オブジェクトの設定
+ */
+function settingJqueryDatePicker() {
+	
+	// 日付入力Datepickerの設定
+  $('#enqCloseDate').datepicker({
+	  	showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"公開終了日",
+      dateFormat: 'yy/mm/dd', 
+      showMonthAfterYear: true,
+      monthNames: ['年１月', '年２月', '年３月', '年４月', '年５月', '年６月', '年７月', '年８月', '年９月', '年１０月', '年１１月', '年１２月']
+  });
+}
+
+/**
+ * 公開期間無期限チェックボックスクリック時
+ */
+function clickNoTermLimit() {
+	
+	if( document.getElementById("enqNoTermLimit").checked == false ) {
+		document.getElementById("enqCloseDate").disabled = false;
+		document.getElementById("enqCloseDate").value = "";
+		document.getElementById("enqCloseTimeHour").disabled = false;
+		document.getElementById("enqCloseTimeHour").selectedIndex = 0;
+		document.getElementById("enqCloseTimeMin").disabled = false;
+		document.getElementById("enqCloseTimeMin").selectedIndex = 0;
+	} else {
+		document.getElementById("enqCloseDate").disabled = true;
+		document.getElementById("enqCloseDate").value = "";
+		document.getElementById("enqCloseTimeHour").disabled = true;
+		document.getElementById("enqCloseTimeHour").selectedIndex = 0;
+		document.getElementById("enqCloseTimeMin").disabled = true;
+		document.getElementById("enqCloseTimeMin").selectedIndex = 0;
+	}
+}

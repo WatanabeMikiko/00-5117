@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"	xmlns:f="http://java.sun.com/jsf/core" xmlns:te="http://www.seasar.org/teeda/extension"	xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>dummy</title>
+<!--<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Cache-Control" content="no-cache"/>
+<meta http-equiv="expires" content="0"/>-->
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+<meta http-equiv="imagetoolbar" content="no" />
+<meta name="format-detection" content="telephone=no"/>
+<!-- パワナレ共通css -->
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/master.css?var=20190718"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/button.css"/>
+<!-- パワナレ共通js -->
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmConst.js?var=20180924"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaValidator/hmmaValidator.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmmaKeyControl/hmmaKeyControl.js"></script>
+<!-- teeda ajax ライブラリ -->
+<script type="text/javascript" language="JavaScript" src="../../../js/ajax.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/kumu.js"></script>
+<!-- ダイアログ表示ライブラリ -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<!-- menu other dropdown -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/dropdown/jquery_dropdown_style.css"/>
+<!-- favicon -->
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+<!-- 2重サブミット防止制御 -->
+<script language="JavaScript">
+var submitcount = 0;
+function doubleSubmitChk() {
+	if (submitcount > 0) {
+		alert("処理中です。しばらくお待ちください。");
+		return false;
+	} else {
+		submitcount++;
+		return true;
+	}
+}
+
+window.onunload=function(e){
+	submitcount = 0;
+}
+
+var $jq1_4_2 = $;
+
+function openToDoListDialog(){
+
+	// 初期レンダリング時のパフォーマンスを考慮して、モーダルオープンが操作されてからiframeにてhmma02900を参照する。
+	html = '<a id="close" style="display:none;">close</a><iframe width="300px" height="300px" src="../hmma029/hmma02901.html?newwindow=true" frameborder="0" />';
+	$jq1_4_2("#toDoListModal").html( html );
+
+	// 店舗グループ選択モーダル設定
+	$jq1_4_2('#toDoListModal').lightbox_me({
+		centered		: true,
+		overlaySpeed	: 0,
+		lightboxSpeed	: 0,
+		closeSelector	: "#close",
+		closeClick		: false
+	});
+
+}
+
+function closeToDoListDialog(){
+	$jq1_4_2('#close').click();
+}
+
+</script>
+<span id="customHeadTag" te:omittag="true" te:escape="false"/>
+</head>
+
+<body>
+
+<div class="headermessage">
+	<dl>
+<!-- 		<dt>重要</dt> -->
+<!-- 		<dd><a href="https://support.power-k.jp/power/669" target="_blank"><p>サポートデスク時短営業に関するお知らせ</p></a></dd> -->
+		<dd class="service"><a href="https://www.power-k.jp/lp/service/index.html" target="_blank">導入店向けお役立ちサービス</a></dd>
+	</dl>
+</div>
+
+<div id="mainContainer">
+
+	<span id="isLimitSizeOver" te:omittag="true">
+	<div class="warning tableBack fRed">
+	<span class="stames">
+		<table>
+			<tr>
+				<td width="15%"><img id="haUserIcon" src="dummy"/>&nbsp;<span style="font-size:16px;"><span id="haUserName-1"/>&nbsp;さん</span></td>
+				<td width="85%">
+					<span style="font-size:11px;">
+					(
+					<span id="haUserName-2"/>&nbsp;さんの所属店舗：
+					<span id="userOfficeDtoItems" te:omittag="true">
+						<span id="ofName-1"/><span id="isNotEndUserOfficeDtoItems" te:omittag="true">、</span>
+					</span>
+					)
+					</span>
+				</td>
+			</tr>
+			<tr><td>&nbsp;</td></tr>
+			<tr>
+				<td colspan="2">
+					<span id="limitSizeOverUserOfficeDtoItems" te:omittag="true">
+						<img src="../../../img/hmma/icon/shop.png" /><span style="font-size:14px;"><span id="ofName-2"/>&nbsp;のデータ保存容量が残り500MB以下です！</span><br/>
+					</span>
+				</td>
+			</tr>
+			<tr><td>&nbsp;</td></tr>
+			<tr>
+				<td colspan="2">
+					<span style="font-size:11px;">
+					データ保存容量が残り僅かとなっています。不必要なメディアファイルを削除するか、新たに容量を追加して下さい。<br/>
+					ご契約の容量を超えてしまうと、登録の古い順から自動的に画像ファイルなどが削除され、元に戻すことが出来なくなりますのでお気を付け下さい。<br/>
+					※メディアファイルには、契約書などのPDFやカルテに使用しているJPG/PNG画像が含まれます。メディアファイルをパソコンに保存する場合はダウンロードを押して下さい。
+					</span>
+				</td>
+			</tr>
+			<tr><td>&nbsp;</td></tr>
+			<tr>
+				<td colspan="2">
+					<a href="../../hmma/hmma090/hmma090B2.html"><span style="font-size:11px; color:#ffff00;">メディアファイルを削除される方はこちら</span></a>
+				</td>
+			</tr>
+
+			<span id="isAdminFlg-1">
+			<tr>
+				<td colspan="2">
+					<a href="../../hmma/hmma002/hmma00218.html"><span style="font-size:11px; color:#ffff00;">容量を追加される方はこちら</span></a>
+				</td>
+			</tr>
+			</span>
+			<tr><td>&nbsp;</td></tr>
+		</table>
+	</span>
+	</div>
+	</span>
+
+	<!-- main table 3row header・app・footer -->
+	<table width="100%">
+		<!-- 参照専用サイト -->
+		<span id="isReadOnlySite" te:omittag="true">
+			<div class="headermessage">
+				<dl>
+					<dt>参照専用</dt>
+					<dd><p>このページは参照専用です。編集を行う場合は編集環境からログインしてください。</p></dd>
+				</dl>
+			</div>
+		</span><!-- /参照専用サイト -->
+		<!-- ヘッダ -->
+		<tr>
+			<td>
+				<form id="hmmaLayoutForm">
+				<div id="headContainer">
+					<table width="100%">
+						<tr>
+							<!-- IE6以外 -->
+							<span id="isNotIE6" te:omittag="true">
+							<td class="headerNavi"><p class="nowrap"><img src="../../../img/hmma/header/logo.png" width="84" height="52" alt="PowerKnowledge" /><div id="defaultAppMenuItems"><input type="hidden" style="display:none;" id="defaultAppMenuIndex-x"/><input type="hidden" style="display:none;" id="srvPageId"/><input type="hidden" style="display:none;" id="serviceCd"/><input type="image" id="doFinishDefaultAppMenu" width="96" height="52" src="dummy" onmouseover="dummy" onmouseout="dummy"/></div></p></td>
+							<td width="113" style="margin:0; padding:0;">
+								<span id="isEtcAppMenu">
+								<ul class="dropdown" style="z-index:1001;">
+									<li><img width="113" height="52" id="otherApp" src="dummy" onmouseover="dummy" onmouseout="dummy"/>
+									<ul class="sub_menu">
+									<li>
+										<table style="border:1px solid #000;">
+											<tr>
+												<!-- セールスウェア -->
+												<td class="vTop">
+													<img src="../../../img/hmma/menu/pulldown/pullDownTitle01.png" width="96" height="22" />
+													<span id="isDispSalesAppMenu">
+														<div id="salesAppMenuItems">
+															<input type="hidden" id="salesAppMenuIndex"/>
+															<input type="hidden" id="srvPageId"/>
+															<input type="hidden" id="serviceCd"/>
+															<input type="image" id="doFinishSalesAppMenu" src="dummy" onmouseover="dummy" onmouseout="dummy"/>
+														</div>
+													</span>
+												</td>
+
+												<!-- グループウェア -->
+												<!--
+												<td class="vTop">
+												<img src="../../../img/hmma/menu/pulldown/pullDownTitle02.png" width="96" height="22" />
+												<span id="isDispGroupAppMenu"><div id="groupAppMenuItems">
+												<input type="hidden" id="groupAppMenuIndex-x"/>
+												<input type="hidden" id="srvPageId"/>
+												<input type="hidden" id="serviceCd"/>
+												<input type="image" id="doFinishGroupAppMenu" src="dummy" onmouseover="dummy" onmouseout="dummy"/>
+												</div></span></td>
+												-->
+												<!-- POS関連 -->
+												<td class="vTop">
+												<span id="isDispPosAppMenu">
+												<img src="../../../img/hmma/menu/pulldown/pullDownTitle03.png" width="96" height="22" />
+												<div id="posAppMenuItems">
+												<input type="hidden" id="posAppMenuIndex-x"/>
+												<input type="hidden" id="srvPageId"/>
+												<input type="hidden" id="serviceCd"/>
+												<input type="image" id="doFinishPosAppMenu" src="dummy" onmouseover="dummy" onmouseout="dummy"/>
+												</div></span></td>
+											</tr>
+										</table>
+									</li>
+									</ul>
+									</li>
+								</ul>
+								</span>
+							</td>
+							</span>
+							<!-- /IE6以外 -->
+							<!-- IE6 -->
+							<span id="isIE6" te:omittag="true">
+							<td>
+								<img src="../../../img/hmma/header/logo.png" width="97" height="52" alt="PowerKnowledge" />
+								<div id="defaultAppMenuItems"><input type="hidden" style="display:none;" id="defaultAppMenuIndex-x"/><input type="hidden" style="display:none;" id="srvPageId"/><input type="hidden" style="display:none;" id="serviceCd"/><input type="image" id="doFinishDefaultAppMenu" width="96" height="52" src="dummy" onmouseover="dummy" onmouseout="dummy"/></div>
+								<select id="ie6EtcAppMenu" onchange="linkSubmit('doFinishEtcAppMenu');"><option value="0"></option></select>
+								<input type="button" id="doFinishEtcAppMenu" style="display:none;"/>
+								<input type="hidden" id="nowDispEtcAppMenu"/>
+								<script language="JavaScript">
+									document.getElementById("ie6EtcAppMenu").selectedIndex = document.getElementById("nowDispEtcAppMenu").value;
+								</script>
+							</td>
+							</span><!-- /IE6 -->
+
+							<td class="headerUserName">
+								<div class="clearfix mt10">
+									<!--<div class="headerProfileImage">
+										<img id="haUserImg" src="../../../img/hmma/other/space.gif" />
+									</div>-->
+									<div style="padding-top:1px;">
+										<!--<span class="headerUserCompany"><span id="coSyaMei" te:omittag="true"/></span><br />
+										<span class="headerUserPersonal"><span id="haUserName" te:omittag="true"/></span>-->
+										<input type="text" class="companyInputText" id="coSyaMei" readonly="true"/><br/>
+										<input type="text" class="personalInputText" id="haUserName" readonly="true"/>
+									</div>
+								</div>
+							</td>
+							<!-- <span id="isEcSiteAble" te:omittag="true">
+								<td width="10" style="background:#ffff00;">
+									<a href="../../hmma/hmma040/hmma04000.html" style="width:10px;"><img src="../../../img/hmma/menu/menu_ec_portal_2_off.png" /></a>
+								</td>
+							</span> -->
+							<td style="width:48px; padding-left:6px; padding-right:6px;">
+								<a id="" href="#" class="headerRightSetting btn_s icon_notice" onclick="openToDoListDialog()"><span class="ml-56 f8" style="position: relative; top: 0.5em"><span id="toDoListCnt" te:omittag="true"/></span></a>
+							</td>
+							<td style="width:39px; padding-right:5px;">
+								<span id="isAdminFlg">
+									<a id="" href="../../hmma/hmma002/hmma00200.html" class="headerRightSetting"><img src="../../../img/hmma/buttons/ico_setting_off.png" width="39" height="24" /></a>
+								</span>
+								<span id="isNotAdminFlg">
+									<a id="" href="../../hmma/hmma003/hmma00300.html" class="headerRightSetting"><img src="../../../img/hmma/buttons/ico_setting_off.png" width="39" height="24" /></a>
+								</span>
+							</td>
+							<td style="width:61px; padding-right:15px;">
+								<a id="jumpHmma00000" href="dummy" class="headerRightLogout"><img src="../../../img/hmma/buttons/ico_logout_off.gif" width="61" height="24" /></a>
+								<!--<a id="goHmma00018" href="../../help/page_0_serviceManual/index.html" class="headerRightHelp" target="_blank">ヘルプ</a>-->
+							</td>
+						</tr>
+					</table>
+				</div><!-- headContainer -->
+				</form><!-- hmmaLayoutForm -->
+			</td>
+		</tr>
+		<!-- 各アプリケーション -->
+		<tr valign="top">
+			<td style="padding:0;">
+				<te:includeChildBody id="includeChildBody"/>
+			</td>
+		</tr>
+	</table>
+</div><!-- mainContainer -->
+
+<div id="footer">
+	<div class="support">
+		<div class="contents">
+			<div class="title"><img src="../../../img/hmma/footer/supportdesk.png" /></div>
+			<ul>
+				<li class="site">
+					<small><img src="../../../img/hmma/footer/ico_arrow.png" />サポートページ</small>
+					<p><a href="http://support.power-k.jp/power/" target="_blank">リリース情報やFAQはこちら</a></p>
+				</li>
+				<li class="tel">
+					<div class="icon"><img src="../../../img/hmma/footer/ico_freedial.png" /></div>
+					<div class="txt">
+						<small>受付時間 10:00～19:00</small>
+						<p><a href="tel:0120-892-808">0120-892-808</a></p>
+					</div>
+				</li>
+				<li class="mail">
+					<div class="icon"><img src="../../../img/hmma/footer/ico_mail.png" /></div>
+					<div class="txt">
+						<small>メールお問い合わせ</small>
+						<p><a href="mailto:support@power-k.jp">support@power-k.jp</a></p>
+					</div>
+				</li>
+				<li class="line">
+					<div class="icon"><img src="../../../img/hmma/footer/ico_line.png" /></div>
+					<div class="txt">
+						<small>Lineお問い合わせ</small>
+						<p><a href="https://line.me/R/ti/p/%40cvm3158g" target="_blank">@cvm3158g</a></p>
+						<div class="button"><a href="https://line.me/R/ti/p/%40cvm3158g" target="_blank"><img src="../../../img/hmma/footer/line_addbutton.png" /></a></div>
+					</div>
+					<div class="qr"><img src="../../../img/hmma/footer/line_qr.png" /></div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+<input type="hidden" id="pageId"/>
+<input type="hidden" id="layoutCompanyCd"/>
+<input type="hidden" id="layoutHaUserId"/>
+
+<te:include id="toDoListModal" te:src="/layout/hmma/modal/toDoListModal.html" />
+
+<!-- 出力メッセージ表示制御 -->
+<script language="JavaScript">
+	try {
+		if( document.getElementById("messageDisp") != null ) {
+			if( -1 != document.getElementById("messageDisp").innerHTML.indexOf("messages") ) {
+				document.getElementById("messageDisp").style.display = 'inline';
+				document.getElementById("messageDisp").style.position = 'relative';
+				document.getElementById("messageDisp").style.zIndex = '999';
+			}
+			if( -1 != document.getElementById("messageDisp").innerHTML.indexOf("allMessages") ) {
+				document.getElementById("messageDisp").style.display = 'inline';
+				document.getElementById("messageDisp").style.position = 'relative';
+				document.getElementById("messageDisp").style.zIndex = '999';
+			}
+		}
+	} catch( e ) {
+	}
+</script>
+
+<!--ホスト名：<span id="hostName"/>&nbsp;&nbsp;&nbsp;&nbsp;IP：<span id="hostAddress"/>-->
+
+</body>
+</html>

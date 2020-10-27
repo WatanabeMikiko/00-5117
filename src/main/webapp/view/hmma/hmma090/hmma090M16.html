@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja"
+	lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ランクアップ対応チケット</title>
+
+<link rel="stylesheet" href="../../../css/hmma/hmma090/hmma09085.css"
+	type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css"
+	type="text/css" />
+
+<script type="text/javascript" language="javascript"
+	src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+
+<script type="text/javascript" language="javascript"
+	src="../../../js/hmma/hmma090/hmma09085.js"></script>
+
+<style type="text/css">
+<!--
+#mainContainer { /
+	margin-bottom: 0px;
+}
+-->
+</style>
+</head>
+<body>
+	<form id="hmma090M16Form" onSubmit="return doubleSubmitChk()">
+
+		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="subMenu">
+			<div id="subMenuCenter" class="pl15">
+
+				<ul class="groupTabContainer">
+					<span id="isoshiraseBtnFlg" te:omittag="true">
+						<li><a onclick="linkSubmit('doHmma090M6');">お知らせ管理</a> <input
+							type="submit" id="doHmma090M6" style="display: none;" /></li>
+					</span>
+
+					<span id="isbanerBtnFlg" te:omittag="true">
+						<li><a onclick="linkSubmit('doHmma090M22');">バナー設定</a> <input
+							type="submit" id="doHmma090M22" style="display: none;" /></li>
+					</span>
+					<li><a onclick="linkSubmit('doHmma090I0');">テキスト設定</a> <input
+						type="submit" id="doHmma090I0" style="display: none;" /></li>
+					<li><a onclick="linkSubmit('doHmma090I3');">トラッキングタグ</a> <input
+						type="submit" id="doHmma090I3" style="display: none;" /></li>
+					<span id="isCustomizePatientRegistrationCard" te:omittag="true">
+						<li class="stay"><a onclick="linkSubmit('doHmma090M14');">デジタル診察券</a>
+							<input type="submit" id="doHmma090M14" style="display: none;" />
+					</li>
+					</span>
+				</ul>
+			</div>
+			<!-- subMenuCenter -->
+
+		</div>
+		<!-- subMenu -->
+
+		<h2>
+			<div class="h2border">&nbsp;</div>
+			<a class="back" onclick="linkSubmit('doBack');" shape="rect">&nbsp;</a>LiveMembersデジタル診察券
+			ランクアップ診察券 対象チケット選択
+		</h2>
+		<input type="submit" id="doBack" style="display: none;" /> <input
+			type="hidden" id="officeItemsSave" /> <input type="hidden"
+			id="attachName-1" />
+		<!-- 画面遷移パラメータ -->
+		<input type="hidden" id="selectOffice" />
+
+		<div class="tableBack">
+			<!-- 標準メッセージ -->
+			<div id="messageDisp" style="">
+				<div class="warning tableBack fRed">
+					<span id="messages" class="stames" />
+				</div>
+			</div>
+
+			<table width="100%">
+				<tr>
+					<td class="vTop" style="width: 170px;">
+						<p class="tableTitle">商品グループ</p>
+					</td>
+					<td class="fontZero" style="width: 1px; background: #babbb3;"><img
+						src="../../../img/hmma/other/space.gif" width="1" /></td>
+					<td class="vTop" style="width: 250px;">
+						<p class="tableTitle">
+							商品 <a class="btn_s btn_6c_s fright"
+								style="line-height: 18px; text-indent: 0px; margin-top: 3px; margin-right: 5px;"
+								shape="rect" onclick="linkSubmit('doAllSelectGoods');">すべて選択</a>
+							<input type="submit" id="doAllSelectGoods" style="display: none" />
+						</p>
+					</td>
+					<td class="fontZero" style="width: 1px; background: #babbb3;"><img
+						src="../../../img/hmma/other/space.gif" width="1" /></td>
+					<td class="vTop">
+						<p class="tableTitle">
+							ランクアップ診察券対象チケット <a class="btn_s btn_6c_s fright"
+								style="line-height: 18px; text-indent: 0px; margin-top: 3px; margin-right: 5px;"
+								shape="rect" onclick="linkSubmit('doAllDeleteGoods');">すべて解除</a>
+							<input type="submit" id="doAllDeleteGoods" style="display: none" />
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div
+							style="overflow-y: scroll; height: 460px; background: #ffffff;"
+							id="goodsGroupScrollDiv">
+							<!-- 商品グループ一覧 -->
+							<table width="100%" class="goodsGroup">
+								<tbody id="goodsGroupItems">
+									<tr id="goodsGroupRow" class="dummy">
+										<td id="doSelectGoodsGroupLink" href="#" onclick="dummy">
+											<p>
+												<span id="goodsGroupName" te:omittag="true" /> <input
+													type="submit" id="doSelectGoodsGroup"
+													style="display: none;" />
+											</p>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</td>
+					<td class="fontZero" style="width: 1px; background: #babbb3;"><img
+						src="../../../img/hmma/other/space.gif" width="1" /></td>
+					<td>
+						<div
+							style="overflow-y: scroll; height: 460px; background: #ffffff;"
+							id="goodsScrollDiv">
+							<!-- 商品一覧 -->
+							<table width="100%" id="stripe-table" class="goods">
+								<tbody id="goodsItems">
+									<!-- 未選択の商品 -->
+									<tr id="goodsRow" class="dummy">
+										<td id="doSelectGoodsLink" href="#" onclick="dummy">
+											<p id="goodsSalesKbnIcon" class="dummy">
+												<span id="gdsGoodsName" te:omittag="true" /> <input
+													type="submit" id="doSelectGoods" style="display: none;" />
+											</p>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</td>
+					<td class="fontZero" style="width: 1px; background: #babbb3;"><img
+						src="../../../img/hmma/other/space.gif" width="1" /></td>
+					<td>
+						<div style="overflow-y: scroll; height: 460px;"
+							class="selectedGoodsBackgroundColor" id="selectedGoodsScrollDiv">
+							<span id="isExistsSelectedGoods" te:omittag="true"> <!-- 選択商品 -->
+								<div class="sortItemTable">
+									<table width="100%">
+										<tbody id="selectedGoodsItems" class="sortTable">
+											<tr class="noSort">
+												<td class="noSort"></td>
+												<td class="mainCell">
+													<p id="selectedGoodsSalesKbnIcon" class="dummy">
+														<span id="gdsGoodsName" te:omittag="true" />
+													</p>
+												</td>
+												<td class="end"><a id="doDeleteGoodsLink" href="#"
+													onclick="dummy" class="btnDelete"></a> <input type="submit"
+													id="doDeleteGoods" style="display: none;" /></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</span> <span id="isNotExistsSelectedGoods" te:omittag="true"> <img
+								src="../../../img/hmma024/bg_item_nothing01.png" />
+							</span>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBack pt10 pb15">
+			<a id="doSearchLink" onclick="linkSubmit('doUpdate');"
+				class="btn btn_4c centerAuto">保存</a> <input type="submit"
+				id="doUpdate" style="display: none;"
+				onclick="return updateConfirm();" />
+		</div>
+
+		<div class="tableBack pt10 pl15 pb10">
+			<a onclick="linkSubmit('doBack');" class="backSamePage">ランクアップ診察券設定に戻る</a>
+
+		</div>
+
+		<input type="hidden" id="targetHansokuUserDtoSave" /> <input
+			type="hidden" id="staffName" /> <input type="hidden"
+			id="selectedGoodsGroup" /> <input type="hidden"
+			id="goodsGroupItemsSave" /> <input type="hidden" id="goodsItemsSave" />
+		<input type="hidden" id="selectedGoodsItemsSave" /> <input
+			type="hidden" id="targetHansokuUserDtoSave" /> <input type="hidden"
+			id="goodsGroupScroll" /> <input type="hidden" id="goodsScroll" /> <input
+			type="hidden" id="selectedGoodsScroll" /> <input type="hidden"
+			id="selectedGoodsAddFlg" /> <input type="hidden" id="ruprcNo" /> <span
+			id="goodsIdItems" te:omittag="true" style="display: none" /> <span
+			id="goodsNameItems" te:omittag="true" style="display: none" /> <span
+			id="rankUpPatientCardItems" te:omittag="true" style="display: none" />
+		<input type="hidden" id="rankUpPatientCardIndex" te:omittag="true"
+			style="display: none" />
+
+	</form>
+</body>
+</html>

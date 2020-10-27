@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="ja" lang="ja" xmlns:f="http://java.sun.com/jsf/core" xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xmlns:h="http://java.sun.com/jsf/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>メモ編集</title>
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=8" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+<!-- jquery-ui -->
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+
+	<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/jm_lefticon.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+ 	<link rel="stylesheet" href="../../../css/hmma/hm028/hm02804.css" type="text/css" />
+
+	<script src="../../../js/hmma/common/jquery-1.4.2.js" type="text/javascript"></script>
+
+  <script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+  <script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+</head>
+<body>
+
+<form id="hmma02805Form" onSubmit="return doubleSubmitChk();">
+
+	<div id="bwTitleContainer" class="clearfix">
+		<p class="bwH1">ご予約</p>
+	</div>
+	<div class="tableBack bgH3 clearfix">
+		<p class="bgRed arial f14 bold miniBox24 binline mr5" style="width:56px;"><span id="reservationStartTime-1" te:omittag="true"/> ~</p>
+		<p class="lh24 rightBorderH3 binline mr5 pr10"><span class="f14 bold "><span id="kyaName-1" te:omittag="true"/></span><span class="f10"> 様 </span>のご予約</p>
+		<p class="binline"><span class="f10">施術：</span><span id="haUserName" te:omittag="true"/></p>
+
+	</div>
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doBack')" class="back">&nbsp;</a>
+	</h2>
+
+	<div  class="tableBackBottom">
+		<h3>施術履歴</h3>
+		<div class="history">
+			<table width="100%">
+				<span id="salesItems" te:omittag="true">
+					<tr id="historyTr" style="dummy">
+						<td style="width:334px;height:115px;" class="pl15 pr15 pt15 pb15">
+							<table style="width:334px;height:115px;">
+								<tr>
+									<td style="vertical-align:top;">
+										<p><span class="numberM binline mr2"><span id="salOpenDateYear" te:omittag="true"/></span><span class="f10 binline mr2">年</span><span class="numberM binline mr2"><span id="salOpenDateMonth" te:omittag="true"/></span><span class="f10 binline mr2">月</span><span class="numberM binline mr2"><span id="salOpenDateDay" te:omittag="true"/></span><span class="f10">日</span></p>
+									</td>
+									<td style="vertical-align:top;">
+										<span id="isSales-10" te:omittag="true">
+											<p class="tright"><span class="f10">施術：</span><span><span id="cutSalHaUserName" te:omittag="true"/></span></p>
+										</span>
+									</td>
+								</tr>
+								<span id="isSales-11" te:omittag="true">
+									<tr>
+										<td colspan="2" class="pt5 pb10" style="vertical-align:top;">
+											<p style="width:334px;height:54px;overflow:hidden;">
+												<span id="salesDetailsItems" te:omittag="true"><span class="bold"><span id="sadGoodsName" te:omittag="true"/></span><span id="issadGoodsNameSlash" te:omittag="true"> ／ </span></span>
+												<span id="isSadCourseTicketsGoodsNameSlash" te:omittag="true"> ／ </span>
+												<!-- 利用コースチケット -->
+												<span id="salesCourseTicketsDetailsDtoItems" te:omittag="true">
+													<span class="bold">
+														<span id="goodsName" te:omittag="true"/>
+													</span>
+													<span id="isCourseTicketsGoodsNameSlash" te:omittag="true"> ／ </span>
+												</span>
+											</p>
+										</td>
+									</tr>
+									<tr>
+										<td class="borderBottomBlack">
+											<p style="vertical-align:top;">合計</p>
+										</td>
+										<td class="borderBottomBlack">
+											<p class="tright" style="vertical-align:top;"><span class="f16 arial"><span id="salTotal" te:omittag="true"/></span><span class="f10"> 円</span></p>
+										</td>
+									</tr>
+								</span>
+							</table>
+						</td>
+						<td class="pl15 pr15 pt15 pb15" style="width:515px;height:115px;">
+							<table style="width:514px;height:50px;" class="normalTable mb15">
+								<tr>
+									<th class="nowrap" style="width:70px;height:36px;">
+										<p>
+											予約メモ
+											<span id="isReservation-20" te:omittag="true">
+												<a id="doHmma02806ReservationLink" onclick="dummy"><img src="../../../img/hmma/icon/newfile.png" title="予約メモの編集" alt="予約メモの編集" /></a>
+												<input type="submit" id="doHmma02806Reservation" style="display:none;"/>
+											</span>
+											<span id="isNotReservation-20" te:omittag="true">
+												<img src="../../../img/hmma/icon/newfile_disable.png" title="予約メモの編集" alt="予約メモの編集" />
+											</span>
+										</p>
+									</th>
+									<td style="width:423px;height:48px;background-color:rgba(255,255,255,0);padding:0px;">
+										<p style="width:405px;height:36px;overflow-y:scroll;padding:6px 9px;">
+											<span id="isReservation-21" te:omittag="true">
+												<span id="reservationKarteMemo" te:omittag="true" te:escape="false"/>
+											</span>
+										</p>
+									</td>
+								</tr>
+							</table>
+							<table style="width:514px;height:50px;" class="normalTable">
+								<tr>
+									<th class="nowrap" style="width:70px;height:36px;">
+										<p>
+											施術メモ
+											<span id="isSales-20" te:omittag="true">
+												<a id="doHmma02806SalesLink" onclick="dummy"><img src="../../../img/hmma/icon/newfile.png" title="施術メモの編集" alt="施術メモの編集" /></a>
+												<input type="submit" id="doHmma02806Sales" style="display:none;"/>
+											</span>
+											<span id="isNotSales-20" te:omittag="true">
+												<img src="../../../img/hmma/icon/newfile_disable.png" title="施術メモの編集" alt="施術メモの編集" />
+											</span>
+										</p>
+									</th>
+									<td style="width:423px;height:48px;background-color:rgba(255,255,255,0);padding:0px;">
+										<p style="width:405px;height:36px;overflow-y:scroll;padding:6px 9px;">
+											<span id="isSales-21" te:omittag="true">
+												<span id="salMemo" te:omittag="true" te:escape="false"/>
+											</span>
+										</p>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</span>
+			</table>
+		</div>
+	</div>
+
+
+
+
+	<!-- ボタン部分 -->
+	<div  class="tableBack pt10 pb15">
+		<a id="karteButton" class="btn btn_9c centerAuto" onclick="linkSubmit('doBack')">戻る</a>
+		<input type="submit" id="doBack" style="display:none;"/>
+	</div>
+
+	<input type="hidden" id="officeCd-33"/>
+	<input type="hidden" id="termId-33"/>
+	<input type="hidden" id="reservationCd-33"/>
+
+	<input type="hidden" id="kaiinNo-33"/>
+	<input type="hidden" id="kyaName-33"/>
+	<input type="hidden" id="kyaSexDisp-33"/>
+	<input type="hidden" id="kyaTel-33"/>
+	<input type="hidden" id="kyaSex-33"/>
+	<input type="hidden" id="haUserSex-33"/>
+	<input type="hidden" id="nominateFlg-33"/>
+
+	<input type="hidden" id="goodsIdItemsSave"/>
+	<input type="hidden" id="goodsIdItemsCnt-33"/>
+	<input type="hidden" id="groupIdItemsSave"/>
+	<input type="hidden" id="goodsNameItemsSave"/>
+	<input type="hidden" id="completedFlag-33"/>
+	<input type="hidden" id="reservationDate-33"/>
+	<input type="hidden" id="reservationStartTime-33"/>
+	<input type="hidden" id="reservationEndTime-33"/>
+	<input type="hidden" id="tantouIdItemsSave"/>
+
+	<input type="hidden" id="schTicketsNoRemarks-33"/>
+
+	<input type="hidden" id="reservationFrameKbn-100"/>
+
+	<input type="hidden" id="salesItemsSave"/>
+
+	<input type="hidden" id="viewKbn" />
+	<input type="hidden" id="staffViewStartDate"/>
+	<input type="hidden" id="todayReservationFlg"/>
+
+	</form>
+</body>
+
+</html>
