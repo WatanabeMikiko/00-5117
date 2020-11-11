@@ -17,6 +17,7 @@ import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterC
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.validator.LongRange;
+import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
@@ -76,6 +77,7 @@ public class Hmma00113Page extends Hmma001Page {
 	 * 表示順
 	 */
 	@PageScope
+	@Required(target="doUpdate")
 	@LongRange(minimum = 0, maximum = 999, target="doUpdate")
 	public Integer dspOrder;
 
