@@ -133,6 +133,20 @@ public class Hmma0244APage extends Hmma024Page{
     public String supplierCd;
 
     /**
+     * 原価(注文時)
+     */
+    @PageScope
+    @NumberConverter(pattern="#,###.##")
+    public Double orderGoodsCost;
+
+    /**
+     * 原価合計(注文時)
+     */
+    @PageScope
+    @NumberConverter(pattern="#,###.##")
+    public Double totalOrderGoodsCost;
+
+    /**
      * 仕入先名 リスト
      */
     @SubapplicationScope
@@ -365,30 +379,32 @@ public class Hmma0244APage extends Hmma024Page{
 	/**
 	 * Inventory cost (total)
 	 */
-	@NumberConverter(pattern="#,##0")
+	@NumberConverter(pattern="#,##0.00")
 	@PageScope
 	public Integer goodsFinalPrice;
 
 	/**
 	 * Inventory cost (total)
 	 */
-	@NumberConverter(pattern="#,##0")
+	@NumberConverter(pattern="#,##0.00")
 	@PageScope
 	public Long goodsFinalRate;
 
 	/**
 	 * Inventory cost per unit
 	 */
-	@NumberConverter(pattern="#,##0")
+	@NumberConverter(pattern="#,##0.00")
 	@PageScope
 	public Integer goodsRate;
 
 	/**
 	 * Inventory cost per unit total
 	 */
-	@NumberConverter(pattern="#,##0")
+	@NumberConverter(pattern="#,##0.00")
 	@PageScope
 	public Integer goodsPrice;
+
+
 
 	/**
 	 * goods out count from shop
@@ -1475,5 +1491,17 @@ public class Hmma0244APage extends Hmma024Page{
 	 */
 	private void setAuthority(){
 		this.authBrowseCost = this.hmmaCommonLogic.isUserServicePart(this.hansokuUserDto.getHaUserId(), this.hansokuUserDto.getCompanyCd(), HmConst.SERVICE_CD_GOODS, HmConst.FUNC_CD_GOODS_BROWSE_COST);
+	}
+
+	/**
+	 * 注文原価の有無
+	 * @return
+	 */
+	public boolean isDispGoodsCost(){
+		if(this.goodsInOutHistoryItems.get(this.goodsInOutHistoryIndex).getOrderGoodsCost() == null){
+			return true;
+		}else{
+			return false;
+		}
 	}
 }

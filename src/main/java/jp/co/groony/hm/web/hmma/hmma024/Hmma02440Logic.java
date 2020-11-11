@@ -365,6 +365,9 @@ public class Hmma02440Logic extends Hmma024Logic {
 					}
 					gioDto.setGoodsInCnt(goods_cnt);					//(13)入庫数（正式設定）
 					gioDto.setGoodsInOutOpe(goodsInOutOpe) ;			//(6)入出庫事象
+					String orderGoodsCostSt = addGoods.get("orderGoodsCost");
+					Double orderGoodsCost = (orderGoodsCostSt != null) ? Double.parseDouble(orderGoodsCostSt) : null;
+					gioDto.setOrderGoodsCost(orderGoodsCost);			//注文商品原価
 					//入出庫1件追加
 					cnt += this.goodsInOutDao.insert(gioDto);
 					gioDto = this.goodsInOutDao.select(gioDto);

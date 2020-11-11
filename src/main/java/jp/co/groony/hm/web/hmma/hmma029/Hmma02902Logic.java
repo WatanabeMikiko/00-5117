@@ -75,7 +75,7 @@ public class Hmma02902Logic extends HmmaLogic {
 
 	/**
 	 * 移動先店舗ﾘｽﾄ取得
-	 * 
+	 *
 	 * @param companyCd	会社ｺｰﾄﾞ
 	 * @param huTenpoGroupNo	ﾕｰｻﾞ所属店舗ｸﾞﾙｰﾌﾟNo
 	 * @param gTenpoGroupNo		商品所属店舗ｸﾞﾙｰﾌﾟNo
@@ -89,7 +89,7 @@ public class Hmma02902Logic extends HmmaLogic {
 		List<TenpoGroupDto> gTgmList= this.tenpoGroupDao.selectTenpoGroupKbnOne(companyCd, gTenpoGroupNo);
 
 		if (huTgmList == null || gTgmList == null) {
-			return formWorkList;			
+			return formWorkList;
 		}
 
 		FormListDto fldto = null;

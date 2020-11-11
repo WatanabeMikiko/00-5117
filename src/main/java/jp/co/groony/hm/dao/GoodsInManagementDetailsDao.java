@@ -36,15 +36,15 @@ public interface GoodsInManagementDetailsDao {
 		"INSERT INTO goods_in_management_details " +
 			"(company_cd, office_cd, term_id, goods_id, goods_name, goods_group, goods_group_name, goods_sales_kbn, " +
 			"goods_in_ope, goods_in_date, goods_in_plan_cnt, " +
-			"reg_user, reg_date, upd_user, upd_date, supplier_cd) " +
+			"reg_user, reg_date, upd_user, upd_date, supplier_cd, order_goods_cost) " +
 		"VALUES " +
 			"(/*companyCd*/, /*officeCd*/, /*termId*/, /*goodsId*/, /*goodsName*/, /*goodsGroup*/, /*goodsGroupName*/, /*goodsSalesKbn*/, " +
 			"/*goodsInOpe*/, CURRENT_TIMESTAMP, /*goodsInPlanCnt*/, " +
-			"/*UserId*/, CURRENT_TIMESTAMP, /*UserId*/, CURRENT_TIMESTAMP, /*supplierCd*/ ) "
+			"/*UserId*/, CURRENT_TIMESTAMP, /*UserId*/, CURRENT_TIMESTAMP, /*supplierCd*/, /*orderGoodsCost*/ ) "
 	)
 	@Arguments({ "companyCd", "officeCd", "termId", "goodsId", "goodsName", "goodsGroup", "goodsGroupName", "goodsSalesKbn", "goodsInOpe", "goodsInPlanCnt", "UserId", "supplierCd"})
 	public int insertGoodsInfo(	Integer companyCd, Integer officeCd, String termId, String goodsId, String goodsName, String goodsGroup, String goodsGroupName, String goodsSalesKbn,
-								Integer goodsInOpe, Integer goodsInPlanCnt, String UserId, Integer supplierCd);
+								Integer goodsInOpe, Integer goodsInPlanCnt, String UserId, Integer supplierCd, Double orderGoodsCost);
 
 	/**
 	 * 商品情報の追加

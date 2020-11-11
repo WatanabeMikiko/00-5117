@@ -282,6 +282,7 @@ public class Hmma02448Logic extends Hmma024Logic {
 			String goodsGroupName	= orderListDetailsItem.getGoodsGroupName() ;
 			Integer goodsInOpe		= HmConst.GOODS_IN_OUT_OPERATION_IN_ORDER ;
 			Integer supplierCd = orderListDetailsItem.getSupplierCd();
+			Double orderGoodsCost = orderListDetailsItem.getOrderGoodsCost();
 
 			// 入庫管理対象商品有無の判定
 //			int goodsCount = this.goodsInManagementDetailsDao.getCountByGoods(companyCd, officeCd, goodsSalesKbn, goodsId) ;
@@ -292,7 +293,7 @@ public class Hmma02448Logic extends Hmma024Logic {
 //			} else {
 				// 管理対象外商品の場合
 				Integer goodsInPlanCnt		= orderListDetailsItem.getOrderCnt() ;
-				this.goodsInManagementDetailsDao.insertGoodsInfo(companyCd, officeCd, termId, goodsId, goodsName, goodsGroup, goodsGroupName, goodsSalesKbn, goodsInOpe, goodsInPlanCnt, authUserId, supplierCd);
+				this.goodsInManagementDetailsDao.insertGoodsInfo(companyCd, officeCd, termId, goodsId, goodsName, goodsGroup, goodsGroupName, goodsSalesKbn, goodsInOpe, goodsInPlanCnt, authUserId, supplierCd, orderGoodsCost);
 //			}
 
 			Integer goodsInNo = this.goodsInManagementDetailsDao.getCurrvalGoodsInNoSeq();

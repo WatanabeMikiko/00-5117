@@ -137,6 +137,16 @@ public class GoodsInOutHistoryDto implements Serializable {
 	 */
 	private String supplierName;
 
+	/**
+	 * 注文商品原価
+	 */
+	private Double orderGoodsCost;
+
+	/**
+	 * 注文商品原価合計
+	 */
+	private Double totalOrderGoodsCost;
+
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -473,6 +483,7 @@ public class GoodsInOutHistoryDto implements Serializable {
 		this.updDate			= goodsInOutDto.getTimestamp() ;
 		this.publicGoodsCd = publicGoodsCd;
 		this.supplierCd = goodsInOutDto.getSupplierCd();
+		this.orderGoodsCost = goodsInOutDto.getOrderGoodsCost();
 
 	}
 
@@ -550,8 +561,29 @@ public class GoodsInOutHistoryDto implements Serializable {
 		this.supplierName = supplierName;
 	}
 
+	@Column("order_goods_cost")
+	public Double getOrderGoodsCost() {
+		return orderGoodsCost;
+	}
 
+	/**
+	 * @param orderGoodsCost セットする orderGoodsCost
+	 */
+	public void setOrderGoodsCost(Double orderGoodsCost) {
+		this.orderGoodsCost = orderGoodsCost;
+	}
 
+	@Column("total_order_goods_cost")
+	public Double getTotalOrderGoodsCost() {
+		return totalOrderGoodsCost;
+	}
+
+	/**
+	 * @param totalOrderGoodsCost セットする totalOrderGoodsCost
+	 */
+	public void setTotalOrderGoodsCost(Double totalOrderGoodsCost) {
+		this.totalOrderGoodsCost = totalOrderGoodsCost;
+	}
 
 
 

@@ -144,6 +144,11 @@ public class GoodsInManagementDetailsDto implements Serializable {
 	 */
 	private Integer supplierCd;
 
+	/**
+	 * 注文商品原価
+	 */
+	private Double orderGoodsCost;
+
 	/*----------------------------------------------*/
 	/* 表示項目等									*/
 	/*----------------------------------------------*/
@@ -643,5 +648,18 @@ public class GoodsInManagementDetailsDto implements Serializable {
 	public void setSupplierCd(Integer supplierCd) {
 		this.supplierCd = supplierCd;
 	}
+
+	@Column("order_goods_cost")
+	public Double getOrderGoodsCost() {
+		return orderGoodsCost;
+	}
+
+	/**
+	 * @param orderGoodsCost セットする orderGoodsCost
+	 */
+	public void setOrderGoodsCost(Double orderGoodsCost) {
+		this.orderGoodsCost = orderGoodsCost;
+	}
+
 
 }

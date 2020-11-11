@@ -106,6 +106,11 @@ public class GoodsInOutDto implements Serializable {
 	private Integer supplierCd;
 
 	/**
+	 * 注文商品原価
+	 */
+	private Double orderGoodsCost;
+
+	/**
 	 * @return companyCd
 	 */
 	@Column("company_cd")
@@ -402,5 +407,17 @@ public class GoodsInOutDto implements Serializable {
 	 */
 	public void setSupplierCd(Integer supplierCd) {
 		this.supplierCd = supplierCd;
+	}
+
+	@Column("order_goods_cost")
+	public Double getOrderGoodsCost() {
+		return orderGoodsCost;
+	}
+
+	/**
+	 * @param orderGoodsCost セットする orderGoodsCost
+	 */
+	public void setOrderGoodsCost(Double orderGoodsCost) {
+		this.orderGoodsCost = orderGoodsCost;
 	}
 }

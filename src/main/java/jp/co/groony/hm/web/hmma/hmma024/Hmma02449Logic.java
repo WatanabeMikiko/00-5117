@@ -449,9 +449,12 @@ public class Hmma02449Logic extends Hmma024Logic {
 			if( 0 < gioitDto.getGoodsInResultCnt() ) {
 				Integer supplierCd = gioitDto.getSupplierCd();
 				String supplierCdSt = (supplierCd != null) ? Integer.toString(supplierCd): null;
+				Double orderGoodsCost = gioitDto.getOrderGoodsCost();
+				String orderGoodsCostSt = (orderGoodsCost != null) ? String.valueOf(orderGoodsCost): null;
 				addGoods.put("goodsInOutOpe",	Integer.toString(gioitDto.getGoodsInOpe()));
 				addGoods.put("goodsInCnt",		Integer.toString(gioitDto.getGoodsInResultCnt()));
 				addGoods.put("supplierCd", 	supplierCdSt);
+				addGoods.put("orderGoodsCost", orderGoodsCostSt);
 				addGoodsList.put(cnt, addGoods) ;
 				cnt++ ;
 			}
