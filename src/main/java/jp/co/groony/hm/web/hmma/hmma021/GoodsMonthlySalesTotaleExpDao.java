@@ -246,7 +246,6 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"/*IF selTabNo != null && 0 != selTabNo*/" +
         "and gds_sales_kbn = /*selTabNo*/ " +
         "/*END*/" +
-        ") as slt " +
 		"/*IF sortType02115 != null*/" +
 		"/*IF sortType02115==@jp.co.groony.hm.HmConst@SORT_KBN_NAME_ASC*/ " +
 			"order by gds_goods_name_kana asc ,  kbnCd asc " +
@@ -308,7 +307,8 @@ public interface GoodsMonthlySalesTotaleExpDao {
 	"-- ELSE " +
     	"order by  gds_goods_name_kana asc , kbnCd asc " +
     	"OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/100 " +
-	"/*END*/"
+	    "/*END*/" +
+        ") as slt "
 	)
 	@Arguments( { "companyCd", "officeCd", "schGoodsGroup", "cutGdsGoodsNameSize", "targetMonth1", "targetMonth2", "targetMonth3",
 		"startOpenDate4", "endOpenDate4", "startOpenDate5", "endOpenDate5",
@@ -935,15 +935,23 @@ public interface GoodsMonthlySalesTotaleExpDao {
 	public void createGoodsDailySalesTotaleTemp2();
 
 	/**
+	 * 売上テンポラリ主キー作成
+	 */
+	@Sql(	"ALTER TABLE goods_daily_sales_totale_temp2 " +
+			"ADD CONSTRAINT pk_goods_daily_sales_totale_temp2 " +
+			"PRIMARY KEY(office_cd, gdt_date, gdt_goods_id) ")
+	public void createGoodsDailySalesTotaleTemp2Pkey();
+
+	/**
 	 * 商品別売上テンポラリ削除
 	 */
-	@Sql("DROP TABLE goods_daily_sales_totale_temp1 ")
+	@Sql("DROP TABLE IF EXISTS goods_daily_sales_totale_temp1 ")
 	public void deleteGoodsDailySalesTotaleTemp1();
 
 	/**
 	 * 商品別売上テンポラリ削除
 	 */
-	@Sql("DROP TABLE goods_daily_sales_totale_temp2 ")
+	@Sql("DROP TABLE IF EXISTS goods_daily_sales_totale_temp2 ")
 	public void deleteGoodsDailySalesTotaleTemp2();
 
 	/**

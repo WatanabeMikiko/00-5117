@@ -116,17 +116,22 @@ public class Hmma02115Logic extends Hmma021PdfLogic {
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
+		List<HikakuDto> hikakuLis = null;
+		try {
 		// 月初～月末のデータを取得する際のFUNCTIONの引数で日付にたいしては「YYYYMMDD」形式の為、ここで変換
 		skey1.setOpenMonth2Day();
 		goodsMonthlySalesTotaleExpDao.createGoodsDailySalesTotaleTemp1(companyCd, officeCd, skey1.getStartOpenDate(), skey1.getEndOpenDate());
 		goodsMonthlySalesTotaleExpDao.createGoodsDailySalesTotaleTemp2();
+			goodsMonthlySalesTotaleExpDao.createGoodsDailySalesTotaleTemp2Pkey();
 		daysOfMonthVo.convertDaysToyyyyMMdd();
-		List<HikakuDto> hikakuLis = goodsMonthlySalesTotaleExpDao.selectTotal2(companyCd, officeCd, schGoodsGroup, cutGdsGoodsNameSize,
+			hikakuLis = goodsMonthlySalesTotaleExpDao.selectTotal2(companyCd, officeCd, schGoodsGroup, cutGdsGoodsNameSize,
 				openMonth1, openMonth2, openMonth3,
 				startOpenDate4, endOpenDate4, startOpenDate5, endOpenDate5
 				,sortType02115, selTabNo, daysOfMonthVo, isZeinuki, dispCntFrom, dispCnt);
+		} finally {
 		goodsMonthlySalesTotaleExpDao.deleteGoodsDailySalesTotaleTemp1();
 		goodsMonthlySalesTotaleExpDao.deleteGoodsDailySalesTotaleTemp2();
+		}
 
 		//日付ごとの販売数合計
 		this.totalCount1 = goodsMonthlySalesTotaleExpDao.getSumAmountByOpenDate(companyCd, officeCd, schGoodsGroup, openMonth1);
@@ -201,17 +206,22 @@ public class Hmma02115Logic extends Hmma021PdfLogic {
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
+		List<HikakuDto> hikakuLis = null;
+		try {
 		// 月初～月末のデータを取得する際のFUNCTIONの引数で日付にたいしては「YYYYMMDD」形式の為、ここで変換
 		skey1.setOpenMonth2Day();
 		goodsMonthlySalesTotaleExpDao.createGoodsDailySalesTotaleTemp1(companyCd, officeCd, skey1.getStartOpenDate(), skey1.getEndOpenDate());
 		goodsMonthlySalesTotaleExpDao.createGoodsDailySalesTotaleTemp2();
+			goodsMonthlySalesTotaleExpDao.createGoodsDailySalesTotaleTemp2Pkey();
 		daysOfMonthVo.convertDaysToyyyyMMdd();
-		List<HikakuDto> hikakuLis = goodsMonthlySalesTotaleExpDao.selectTotalExport2(companyCd, officeCd, schGoodsGroup, cutGdsGoodsNameSize,
+			hikakuLis = goodsMonthlySalesTotaleExpDao.selectTotalExport2(companyCd, officeCd, schGoodsGroup, cutGdsGoodsNameSize,
 				openMonth1, openMonth2, openMonth3,
 				startOpenDate4, endOpenDate4, startOpenDate5, endOpenDate5
 				,sortType02115, selTabNo, daysOfMonthVo, isZeinuki);
+		} finally {
 		goodsMonthlySalesTotaleExpDao.deleteGoodsDailySalesTotaleTemp1();
 		goodsMonthlySalesTotaleExpDao.deleteGoodsDailySalesTotaleTemp2();
+		}
 
 		//日付ごとの販売数合計
 		this.totalCount1 = goodsMonthlySalesTotaleExpDao.getSumAmountByOpenDate(companyCd, officeCd, schGoodsGroup, openMonth1);
