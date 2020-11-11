@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tomcatProjectProperties>
     <rootDir>src/main/webapp/</rootDir>
+    <workDir>/work</workDir>
     <exportSource>false</exportSource>
     <reloadable>false</reloadable>
     <redirectLogger>true</redirectLogger>
     <updateXml>true</updateXml>
-    <warLocation>C:\hanmas\hm_temp\hm.war</warLocation>
+    <warLocation></warLocation>
     <extraInfo></extraInfo>
+    <mavenClasspath>false</mavenClasspath>
     <webPath>/hm</webPath>
 </tomcatProjectProperties>

@@ -89,17 +89,56 @@
 	-->
 
 	<!-- for PostgreSQL -->
+	<!--
+	<component name="xaDataSource"
+		class="org.seasar.extension.dbcp.impl.XADataSourceImpl">
+		<property name="driverClassName">
+			"org.postgresql.Driver"
+		</property>
+		<property name="URL">
+			"jdbc:postgresql://localhost/hmdb_t?protocolVersion=2"
+		</property>
+		<property name="user">"postgres"</property>
+		<property name="password">"postgres"</property>
+	</component>
+	-->
+	<component name="xaDataSource"
+		class="org.seasar.extension.dbcp.impl.XADataSourceImpl">
+		<property name="driverClassName">
+			"org.postgresql.Driver"
+		</property>
+		<property name="URL">
+			"jdbc:postgresql://localhost:10048/hmdb_t?protocolVersion=2"
+		</property>
+		<property name="user">"postgres"</property>
+		<property name="password">""</property>
+	</component>
+	<!--
 	<component name="xaDataSource"
 		class="org.seasar.extension.dbcp.impl.XADataSourceImpl">
 		<property name="driverClassName">
 			"org.postgresql.Driver"
         </property>
         <property name="URL">
-          "jdbc:postgresql://192.168.2.222/hmdb_t?protocolVersion=2"
+          "jdbc:postgresql://localhost/hmdb_ag4_20170207?protocolVersion=2"
         </property>
         <property name="user">"postgres"</property>
-        <property name="password">""</property>
+        <property name="password">"postgres"</property>
     </component>
+	-->
+	<!--
+	<component name="xaDataSource"
+		class="org.seasar.extension.dbcp.impl.XADataSourceImpl">
+		<property name="driverClassName">
+			"org.postgresql.Driver"
+		</property>
+		<property name="URL">
+			"jdbc:postgresql://localhost/hmdb?protocolVersion=2"
+		</property>
+		<property name="user">"postgres"</property>
+		<property name="password">"postgres"</property>
+	</component>
+	-->
 
 	<!-- MySQL
 	- MySQL4.0以下でマルチバイト文字を扱う場合には，URL指定の後に，
