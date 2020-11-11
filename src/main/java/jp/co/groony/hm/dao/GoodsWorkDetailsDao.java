@@ -330,4 +330,65 @@ public interface GoodsWorkDetailsDao {
 	@Arguments( { "companyCd", "gwdGoodsWorkId", "officeCd"})
 	public GoodsWorkDetailsDto selectSupplierNameById(Integer companyCd, String gwdGoodsWorkId, Integer officeCd);
 
+	/**
+	 * 店舗コードを条件に商品リスト取得
+	 * @param companyCd 			[必須] 会社コード
+	 * @param officeCd 			[必須] 店舗コード
+	 * @param regUser				[必須] 登録ユーザ
+	 * @return 商品明細リスト
+	 */
+	@Sql(
+		"SELECT gwd.*, " +
+			"/*officeCd*/ as office_cd, " +
+			"/*regUser*/ as  reg_user, " +
+			"current_timestamp as  reg_date, " +
+			"/*regUser*/ as  upd_user, " +
+			"current_timestamp as  upd_date, " +
+			"0 as usage_count_dsp_order " +
+		"FROM ( " +
+			"SELECT gwd1.* " +
+			"FROM ( " +
+				"SELECT company_cd, gwd_goods_work_id, " +
+					"CASE WHEN gw_supplier_flg = '0' THEN gwd_supplier_cd ELSE null END as gwd_supplier_cd, " +	//仕入先コード
+					"CASE WHEN gw_goods_cost_flg = '0' THEN COALESCE(gwd_goods_cost, 0) ELSE 0 END as gwd_goods_cost, " +		//商品原価
+					"gwd_same_goods_sell_id " +	//同一店販用商品ID
+				"FROM (" +
+					"SELECT gwd.*, " +
+						"gw.gw_supplier_flg, " +
+						"gw.gw_goods_cost_flg " +
+					"FROM goods_work_details gwd " +
+					"INNER JOIN ( " +
+						"SELECT gw.* " +
+						"FROM goods_work gw " +
+						"INNER JOIN tenpo_group_mapping tgm " +
+						"ON gw.company_cd = tgm.company_cd " +
+						"AND gw.tenpo_group_no = tgm.tenpo_group_no " +
+						"AND tgm.company_cd = /*companyCd*/ " +
+						"AND tgm.office_cd = /*officeCd*/ " +
+					") gw " +
+					"ON gw.company_cd = gwd.company_cd " +
+					"AND gw.gw_goods_work_id = gwd.gwd_goods_work_id " +
+				") gwd " +
+			") gwd1 " +
+			"LEFT JOIN ( " +
+				"SELECT company_cd, gwd_goods_work_id " +
+				"FROM goods_work_details " +
+				"WHERE  company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ " +
+			") gwd2 " +
+			"ON gwd1.company_cd = gwd2.company_cd " +
+			"AND gwd1.gwd_goods_work_id = gwd2.gwd_goods_work_id " +
+			"WHERE gwd2.gwd_goods_work_id is null " +
+		") gwd " +
+		"GROUP BY gwd.company_cd, gwd.gwd_goods_work_id, gwd.gwd_supplier_cd, gwd.gwd_goods_cost, gwd_same_goods_sell_id " +
+		"ORDER BY gwd.company_cd, gwd.gwd_goods_work_id "
+		)
+	@Arguments({ "companyCd", "officeCd", "regUser" })
+	public List<GoodsWorkDetailsDto> selectAddGoodsWorkDetails(Integer companyCd, Integer officeCd, String regUser);
+
+	/**
+	 * @param 業務商品明細DTOリスト
+	 * @return 件数
+	 */
+	public int insertList(List<GoodsWorkDetailsDto> list);
 }

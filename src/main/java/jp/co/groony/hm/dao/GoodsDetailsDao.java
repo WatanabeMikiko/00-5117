@@ -540,12 +540,19 @@ public interface GoodsDetailsDao {
                               "CASE WHEN gds_timesale_flg = '0' THEN gdd_timesale_ope_term_from ELSE null END as gdd_timesale_ope_term_from, " +
                               "CASE WHEN gds_timesale_flg = '0' THEN gdd_timesale_ope_term_to ELSE null END as gdd_timesale_ope_term_to " +
                               ",CASE WHEN total_time_flg = '0' THEN total_time_kbn ELSE false END as total_time_kbn " +
+                              ",CASE WHEN gds_service_disp_flg = '0' THEN gdd_livemembers_exclude_shop ELSE false END as gdd_livemembers_exclude_shop " +	//全店商品登録時LiveMembers非表示店舗フラグ
+                              ",CASE WHEN COUNT(1) OVER (PARTITION BY gdd_goods_id, working_hours) = (SELECT COUNT(1)-1 FROM office WHERE company_cd = /*companyCd*/) THEN working_hours ELSE null END as working_hours " +	//作業時間
+                              ",CASE WHEN COUNT(1) OVER (PARTITION BY gdd_goods_id, gdd_last_reservation_time) = (SELECT COUNT(1)-1 FROM office WHERE company_cd = /*companyCd*/) THEN gdd_last_reservation_time ELSE null END as gdd_last_reservation_time " +	//最終予約時間
+                              ",CASE WHEN COUNT(1) OVER (PARTITION BY gdd_goods_id, gdd_goods_cost) = (SELECT COUNT(1)-1 FROM office WHERE company_cd = /*companyCd*/) THEN COALESCE(gdd_goods_cost, 0) ELSE 0 END as gdd_goods_cost " +	//商品原価
+                              ",CASE WHEN gds_supplier_flg = '0' THEN gdd_supplier_cd ELSE null END as gdd_supplier_cd " +	//仕入先コード
                          "FROM (SELECT gd.*, " +
                                       "g.gds_goods_price_flg, " +
                                       "g.gds_point_flg, " +
                                       "g.gds_sale_flg, " +
                                       "g.gds_timesale_flg " +
                                       ",g.total_time_flg " +
+                                      ",g.gds_service_disp_flg " +
+                                      ",g.gds_supplier_flg " +
                                  "FROM goods_details gd " +
                            "INNER JOIN ( SELECT g.* " +
                                           "FROM goods g " +
@@ -578,6 +585,7 @@ public interface GoodsDetailsDao {
                   "gdd_timesale_week_mon, gdd_timesale_week_tue, gdd_timesale_week_wed, gdd_timesale_week_thu, " +
                   "gdd_timesale_week_fri, gdd_timesale_week_sat, gdd_timesale_week_sun, " +
                   "gdd_timesale_ope_term_from, gdd_timesale_ope_term_to, total_time_kbn " +
+                  ",gdd_livemembers_exclude_shop, working_hours, gdd_last_reservation_time, gdd_goods_cost, gdd_supplier_cd " +
          "ORDER BY gd.company_cd, gd.gdd_goods_id ")
 	@Arguments({ "companyCd", "officeCd", "regUser" })
 	public List<GoodsDetailsDto> selectAddGoodsDetails(Integer companyCd, Integer officeCd, String regUser);

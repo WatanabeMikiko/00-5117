@@ -18,6 +18,7 @@ import jp.co.groony.hm.dao.CHanyouMastDao;
 import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.EcPropertyDao;
 import jp.co.groony.hm.dao.GoodsDetailsDao;
+import jp.co.groony.hm.dao.GoodsWorkDetailsDao;
 import jp.co.groony.hm.dao.KeiyakuHoukokuDao;
 import jp.co.groony.hm.dao.KeiyakuOfficeFileSizeLimitDao;
 import jp.co.groony.hm.dao.KounyuOfficeFileSizeLimitDao;
@@ -33,6 +34,7 @@ import jp.co.groony.hm.dto.CHanyouMastDto;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.EcPropertyDto;
 import jp.co.groony.hm.dto.GoodsDetailsDto;
+import jp.co.groony.hm.dto.GoodsWorkDetailsDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.KeiyakuOfficeFileSizeLimitDto;
 import jp.co.groony.hm.dto.KounyuOfficeFileSizeLimitDto;
@@ -80,6 +82,11 @@ public class Hmma00222IfLogic extends Hmma002Logic {
 	 * 商品明細DAO
 	 */
 	public GoodsDetailsDao goodsDetailsDao;
+
+	/**
+	 * 業務商品明細DAO
+	 */
+	public GoodsWorkDetailsDao goodsWorkDetailsDao;
 
 	/**
 	 * ECサイト用属性データDAO
@@ -243,6 +250,10 @@ public class Hmma00222IfLogic extends Hmma002Logic {
 		if( this.addGoodsDetails(officeCd, tenpoGroupDto.getTenpoGroupNo(), page.getHansokuUserDto()) > 0 ) {
 			page.addTenpoFlag = true;
 		}
+		//一括設定されている業務商品を登録
+		if( this.addGoodsWorkDetails(officeCd, tenpoGroupDto.getTenpoGroupNo(), page.getHansokuUserDto()) > 0 ) {
+			page.addTenpoFlag = true;
+		}
 		//一括設定されている工程を登録
 		this.addProcess(officeCd, page.getHansokuUserDto());
 		//一括設定されている工程を登録
@@ -373,6 +384,26 @@ public class Hmma00222IfLogic extends Hmma002Logic {
 
 		return 0;
 
+	}
+
+	/**
+	 * 一括設定されている業務商品を登録する
+	 * @param officeCd			店舗コード
+	 * @param tenpoGroupNo		店舗グループNO
+	 * @param hansokuUserDto	販売促進ユーザDTO
+	 * @return
+	 * @author kakuta
+	 */
+	private int addGoodsWorkDetails(Integer officeCd, Integer tenpoGroupNo, HansokuUserDto hansokuUserDto) {
+
+		List<GoodsWorkDetailsDto> gdList =
+			this.goodsWorkDetailsDao.selectAddGoodsWorkDetails(hansokuUserDto.getCompanyCd(), officeCd, hansokuUserDto.getHaUserId());
+
+		if (gdList != null && gdList.size() > 0) {
+			return this.goodsWorkDetailsDao.insertList(gdList);
+		}
+
+		return 0;
 	}
 
 	/**
