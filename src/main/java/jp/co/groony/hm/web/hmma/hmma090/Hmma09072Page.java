@@ -152,6 +152,27 @@ public class Hmma09072Page extends Hmma090Page {
 	@PageScope
 	@Length(maximum=100, target="doInsert")
 	public String csaiContractCode;
+
+	/**
+	 * 決済画面URL（ベリトランス）
+	 */
+	@PageScope
+	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doInsert")
+	@Length(maximum=500, target="doInsert")
+	public String csaivSettleUrl;
+	/**
+	 * ベリトランス社から指定されたPOP SERVER KEY
+	 */
+	@PageScope
+	@Length(maximum=100, target="doInsert")
+	public String csaivPopServerKey;
+	/**
+	 * ベリトランス社から指定されたPOP CLIENT KEY
+	 */
+	@PageScope
+	@Length(maximum=100, target="doInsert")
+	public String csaivPopClientKey;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/

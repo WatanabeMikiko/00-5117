@@ -6,8 +6,6 @@ import java.security.KeyManagementException;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,8 +13,25 @@ import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
 
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.ContentType;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.DefaultHttpClient;
+import org.apache.http.message.BasicNameValuePair;
+import org.apache.http.params.HttpConnectionParams;
+import org.apache.http.params.HttpParams;
+import org.apache.http.util.EntityUtils;
+import org.jdom.JDOMException;
+import org.seasar.framework.exception.SRuntimeException;
+import org.xml.sax.SAXException;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.CreditSettleFeeRangeDao;
 import jp.co.groony.hm.dao.CreditSettlePostageAreaDao;
@@ -30,6 +45,7 @@ import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupLinkDao;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettlePostageDto;
 import jp.co.groony.hm.dto.CreditSettlePostageRangeDto;
@@ -47,28 +63,6 @@ import jp.co.groony.hm.web.hmme.HmmeLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 import net.arnx.jsonic.JSON;
-
-import org.apache.http.HttpEntity;
-import org.apache.http.HttpResponse;
-import org.apache.http.NameValuePair;
-import org.apache.http.client.entity.UrlEncodedFormEntity;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.conn.ClientConnectionManager;
-import org.apache.http.conn.scheme.Scheme;
-import org.apache.http.conn.scheme.SchemeRegistry;
-import org.apache.http.conn.ssl.AllowAllHostnameVerifier;
-import org.apache.http.conn.ssl.SSLSocketFactory;
-import org.apache.http.conn.ssl.TrustStrategy;
-import org.apache.http.conn.ssl.X509HostnameVerifier;
-import org.apache.http.impl.client.DefaultHttpClient;
-import org.apache.http.impl.conn.tsccm.ThreadSafeClientConnManager;
-import org.apache.http.message.BasicNameValuePair;
-import org.apache.http.params.HttpConnectionParams;
-import org.apache.http.params.HttpParams;
-import org.apache.http.util.EntityUtils;
-import org.jdom.JDOMException;
-import org.seasar.framework.exception.SRuntimeException;
-import org.xml.sax.SAXException;
 
 
 /**
@@ -153,6 +147,11 @@ public class Hmme00109Logic extends HmmeLogic {
 	 */
 	public transient PublicKaiinNoLogic publicKaiinNoLogic;
 
+	/**
+	 * クレジット決済画面への遷移情報(ベリトランス)
+	 */
+	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -162,6 +161,13 @@ public class Hmme00109Logic extends HmmeLogic {
 	 */
 	public CreditSettleActingInfoDto getCreditSettleActingInfoDto(Integer companyCd) {
 		return creditSettleActingInfoDao.selectById(companyCd);
+	}
+
+	/**
+	 * 決済代行会社情報（ベリトランス）
+	 */
+	public CreditSettleActingInfoVeritransDto getCreditSettleActingInfoVeritransDto(Integer companyCd) {
+		return creditSettleActingInfoVeritransDao.selectById(companyCd);
 	}
 
 	/**
@@ -621,6 +627,240 @@ public class Hmme00109Logic extends HmmeLogic {
 
         return resultEpsilonDto;
 	}
+
+	/**
+	 * ベリトランスからpayment_keyを取得する
+	 * @throws IOException
+	 * @return ベリトランスのpayment key取得戻り値Dto
+	 */
+	public ResultVeritransDto goJava8VeritransServer(Hmme00109Page page, BigDecimal orderNo) throws IOException {
+
+        DefaultHttpClient httpclient = null;
+        HttpPost post = null;
+        HttpEntity entity = null;
+
+        String resultStr = "";
+
+        CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = creditSettleActingInfoVeritransDao.selectById(page.eCompanyCd);
+		ResultVeritransDto resultVeritransDto = new ResultVeritransDto();
+
+        try {
+
+	    	httpclient = new DefaultHttpClient();
+
+			HttpParams httpParams = httpclient.getParams();
+			//接続確立のタイムアウトを設定（単位：ms）
+			HttpConnectionParams.setConnectionTimeout(httpParams, 500*1000);
+			//接続後のタイムアウトを設定（単位：ms）
+			HttpConnectionParams.setSoTimeout(httpParams, 500*1000);
+
+			// java8サーバ
+			ParamMastDto paramMastDto = this.hmCommonLogic.getParam("ec.veritrans.pk.url");
+			post = new HttpPost(paramMastDto.getParamValue());
+			post.setHeader("Content-Type", "application/json; charset=UTF-8");
+
+			HashMap<String, String> params = new HashMap<String, String>();
+
+	    	// ベリトランスURL
+	        params.put("csaiv_settle_url", creditSettleActingInfoVeritransDto.getCsaivSettleUrl());
+	        // ベリトランスPOP_SERVER_KEY
+	        params.put("pop_server_key", creditSettleActingInfoVeritransDto.getCsaivPopServerKey());
+	        // POP_CLIENT_KEYはpayment_key取得後に使うのでここでは渡さない
+
+	        // ダミーフラグ（hmmnから設定可能にするためc_param_mastに持つ）
+	        String dummyFlag = this.hmCommonLogic.getStrParam(page.eCompanyCd, null, HmConst.POWEREC_VERITRANS_DUMMY_PAYMENT_ONLY);
+	        if (null != dummyFlag && 0 != dummyFlag.length()) {
+	        	params.put("dummy", "true");
+	        } else {
+	        	params.put("dummy", "false");
+	        }
+
+	        // 取引ID ("会社コード-店舗コード-顧客コード-yymmddhhmissSSSddd") 取引毎に一意とする
+	        // （決済画面から戻った時にセッションが切れ、これらの情報が取れなくなるので、ここに入れて決済画面の戻りで受け取る）
+	        String kokyakuCd;
+	        if (null == page.getEcKokyakuLoginDto().getKokyakuCd()) {
+	        	kokyakuCd = "guestcustomer";
+	        }
+	        else {
+	        	kokyakuCd = page.getEcKokyakuLoginDto().getKokyakuCd().toString();
+	        }
+	        params.put("order_id",
+	        		page.eCompanyCd.toString() + "-" +
+	        		page.eOfficeCd.toString() + "-" +
+	        		kokyakuCd + "-" +
+	        		orderNo.toString());
+
+	        // 消費者様名
+	        String userName = "";
+			if (HmConst.KYA_KBN_KOJIN.equals(page.getEcKokyakuLoginDto().getKyaKbn())) {
+				// 個人
+				userName = page.getEcKokyakuLoginDto().getKyaNameSei() + " " + page.getEcKokyakuLoginDto().getKyaNameMei();
+			} else {
+				// 企業
+				userName = page.getEcKokyakuLoginDto().getKyaName();
+			}
+			if (userName.length() > 256) {
+				params.put("customer_name", userName.substring(0, 256));
+			} else {
+				params.put("customer_name", userName);
+			}
+
+			// 消費者様メールアドレス
+			String emailAddress = page.getEcKokyakuLoginDto().getKyaMailAddress();
+			if (emailAddress.length() > 256) {
+				params.put("customer_email_address", emailAddress.substring(0, 256));
+			} else {
+				params.put("customer_email_address", emailAddress);
+			}
+
+	        // 商品情報
+			// ベリトランスは、総額と、単価ｘ個数＋送料を比較している（不一致だとエラーが返る）
+			// 手数料がかかる場合品目の一つとして入れておかなければならない
+	        List<BuyGoodsDto> buyGoodsDtoForRequest = new ArrayList<BuyGoodsDto>();
+	        buyGoodsDtoForRequest.addAll(page.buyGoodsDtoItems);
+	        if (false == page.isNullCsfFee() && false == page.csfFeeFreeFlg && page.csfFee > 0) {
+	        	// 手数料が発生する場合、手数料を1品目として商品一覧に追加する
+	        	BuyGoodsDto csfFee = new BuyGoodsDto();
+	        	csfFee.setGdsGoodsId("csfFee");
+	        	csfFee.setGdsGoodsName("手数料");
+	        	csfFee.setKgaGoodsPrice(page.csfFee);
+	        	csfFee.setAmount(1);
+	        	buyGoodsDtoForRequest.add(csfFee);
+	        }
+	        StringBuilder items = new StringBuilder();
+	        items.append("[ ");
+	        String comma = "";	// 1要素目は付加しない
+	        for (BuyGoodsDto buyGoodsDto : buyGoodsDtoForRequest) {
+	        	// items: [ {id: , name: , price: , quantity: }, ... ] のJSONイメージを作成する
+	        	String item =
+	        			"{ \"id\": \"" + buyGoodsDto.getGdsGoodsId() + "\"" +
+	        			", \"name\": \"" + buyGoodsDto.getGdsGoodsName() + "\"" +
+	        			", \"price\": \"" + buyGoodsDto.getKgaGoodsPrice().toString() + "\"" +
+	        			", \"quantity\": \"" + buyGoodsDto.getAmount().toString() + "\" }";
+	        	items.append(comma + item);
+	        	comma = ", ";	// 2要素目からコンマを付加する
+			}
+	        items.append(" ]");
+	    	params.put("items", items.toString());
+
+	        // 利用可能な決済方法
+	        params.put("enabled_payment_types", "[\"" + "card" + "\"]");
+
+	        // 送料を含む合計金額
+	        params.put("gross_amount", page.total.toString());
+
+	        // 送料
+	        if (false == page.cspPostageFreeFlg && null != page.cspPostage) {
+	        	params.put("shipping_amount", page.cspPostage.toString());
+	        } else {
+	        	params.put("shipping_amount", "0");
+	        }
+
+	        String strRequestJson = JSON.encode(params);
+	        post.setEntity(new StringEntity(strRequestJson, ContentType.APPLICATION_JSON));
+
+	    	HttpResponse response = null;
+	    	try {
+	    		response = httpclient.execute(post);
+	    	} catch (Exception e) {
+	    		//java8サーバ接続エラー
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("PK");
+				throw new SRuntimeException("Eapp6023", olist.toArray());
+			}
+
+	        if(response.getStatusLine().getStatusCode() != 200 ){
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("PK");
+				throw new SRuntimeException("Eapp6022", olist.toArray());
+	        }
+
+	        entity = response.getEntity();
+	        if (entity != null) {
+
+	        	resultStr = EntityUtils.toString(entity);
+
+	            EntityUtils.consume(entity);
+	            post.abort();
+	        }
+
+	    } finally {
+	        httpclient.getConnectionManager().shutdown();
+	    }
+
+	    //結果の戻り無し
+	    if (GrStr.isBlank(resultStr)) {
+			throw new SRuntimeException("Eapp6045");
+	    }
+
+		//java8サーバからの戻り
+		HashMap<String, Object> map = JSON.decode( resultStr );
+		if (map == null) {
+			throw new SRuntimeException("Eapp6045");
+		}
+
+		if (map.get("local-err-goVeritrans") != null) {
+
+			String localErrGoVeritrans = (String)map.get("local-err-goVeritrans");
+
+			if ("1".equals(localErrGoVeritrans)) {
+
+				//代行会社への接続エラー
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("veritrans");
+				throw new SRuntimeException("Eapp6023", olist.toArray());
+
+			} else if ("2".equals(localErrGoVeritrans)) {
+				//status != 200
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("veritrans");
+				throw new SRuntimeException("Eapp6022", olist.toArray());
+			}
+		}
+
+		//java8サーバでエラー有り
+		if (map.get("local-err-prerender") != null) {
+
+			//処理中にException発生
+			String localErrPrerender = (String)map.get("local-err-prerender");
+			Hmme00109Page.logger.error(localErrPrerender);
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("PK-prerender");
+			throw new SRuntimeException("Eapp6023", olist.toArray());
+		}
+
+	    //ベリトランスからの戻り
+		if (map.get("payment_key") != null) {
+			resultVeritransDto.setPaymentKey((String)map.get("payment_key"));
+		}
+		if (map.get("result_code") != null) {
+			resultVeritransDto.setResultCode((String)map.get("result_code"));
+		}
+		if (map.get("status") != null) {
+			resultVeritransDto.setStatus((String)map.get("status"));
+		}
+		if (map.get("message") != null) {
+			resultVeritransDto.setMessage((String)map.get("message"));
+		}
+		if (map.get("payment_key_expiry_time") != null) {
+			resultVeritransDto.setPaymentKeyExpiryTime((String)map.get("payment_key_expiry_time"));
+		}
+		if (map.get("http_response_code") != null) {
+			resultVeritransDto.setHttpResponceCode(Integer.valueOf((String)map.get("http_response_code")));
+		}
+
+	    //ベリトランスからの戻りがエラー
+	    if (GrStr.isBlank(resultVeritransDto.getStatus()) || "failure".equals(resultVeritransDto.getStatus())) {
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("result_code=" + resultVeritransDto.getResultCode() + ":message=" + resultVeritransDto.getMessage());
+			throw new SRuntimeException("Eapp6046", olist.toArray());
+	    }
+
+		return resultVeritransDto;
+	}
+
 
 	/**
 	 * イプシロンに問い合わせて、決済画面のURLを取得

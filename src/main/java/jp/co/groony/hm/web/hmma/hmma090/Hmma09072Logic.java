@@ -11,8 +11,11 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.CreditSettleFeeRangeDao;
+import jp.co.groony.hm.dao.EcCustomerMailBodyDao;
 import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -56,6 +59,18 @@ public class Hmma09072Logic extends Hmma090Logic {
 	 *
 	 */
 	public CreditSettleActingInfoDao creditSettleActingInfoDao;
+
+	/**
+	 * クレジット決済画面への遷移情報DAO（ベリトランス）
+	 *
+	 */
+	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
+
+	/**
+	 * ECサイト購入者宛て手続き完了メールDAO
+	 *
+	 */
+	public EcCustomerMailBodyDao ecCustomerMailBodyDao;
 
 
 /*----------------------------------------------*/
@@ -179,8 +194,54 @@ public class Hmma09072Logic extends Hmma090Logic {
 
     			creditSettleActingInfoDao.update(creditSettleActingInfoDto);
     		}
+    		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
+    		deleteCreditSettleActingVeritransInfo(page.getHansokuUserDto().getCompanyCd());
 		}
 
+		// クレジットカード（ベリトランス）の場合
+		else if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd) && !GrStr.isBlank(page.csaivSettleUrl) && !GrStr.isBlank(page.csaivPopServerKey) && !GrStr.isBlank(page.csaivPopClientKey)) {
+    		CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = new CreditSettleActingInfoVeritransDto();
+    		creditSettleActingInfoVeritransDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+    		creditSettleActingInfoVeritransDto.setCsaivSettleUrl(page.csaivSettleUrl);
+    		creditSettleActingInfoVeritransDto.setCsaivPopServerKey(page.csaivPopServerKey);
+    		creditSettleActingInfoVeritransDto.setCsaivPopClientKey(page.csaivPopClientKey);
+    		if (null == creditSettleActingInfoVeritransDao.selectById(page.getHansokuUserDto().getCompanyCd())) {
+    			creditSettleActingInfoVeritransDao.insert(creditSettleActingInfoVeritransDto);
+    		} else {
+    			creditSettleActingInfoVeritransDao.update(creditSettleActingInfoVeritransDto);
+    		}
+    		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
+    		deleteCreditSettleActingInfo(page.getHansokuUserDto().getCompanyCd());
+		}
+
+	}
+
+	/**
+	 * 指定されたクレジットカード決済情報を削除する
+	 * @param companyCd
+	 */
+	private void deleteCreditSettleActingInfo(Integer companyCd) {
+		CreditSettleFeeDto csfDto = creditSettleFeeDao.selectByCompanyCdMethod(companyCd, HmConst.SETTLEMENT_CREDIT);
+		if (null != csfDto) {
+			creditSettleFeeDao.delete(csfDto);
+		}
+		creditSettleActingInfoDao.deleteByCompanyCd(companyCd);
+		//削除するときにec_customer_mail_bodyも削除（配送完了があるので外部キー貼れなかった）
+		ecCustomerMailBodyDao.deleteByEcmMethodCd(companyCd, HmConst.SETTLEMENT_CREDIT);
+	}
+
+	/**
+	 * 指定されたクレジットカード決済情報を削除する（ベリトランス）
+	 * @param companyCd
+	 */
+	private void deleteCreditSettleActingVeritransInfo(Integer companyCd) {
+		CreditSettleFeeDto csfDto = creditSettleFeeDao.selectByCompanyCdMethod(companyCd, HmConst.SETTLEMENT_CREDIT_VERITRANS);
+		if (null != csfDto) {
+			creditSettleFeeDao.delete(csfDto);
+		}
+		creditSettleActingInfoVeritransDao.deleteByCompanyCd(companyCd);
+		//削除するときにec_customer_mail_bodyも削除（配送完了があるので外部キー貼れなかった）
+		ecCustomerMailBodyDao.deleteByEcmMethodCd(companyCd, HmConst.SETTLEMENT_CREDIT_VERITRANS);
 	}
 
 	/**
@@ -261,6 +322,17 @@ public class Hmma09072Logic extends Hmma090Logic {
 			}
 			if (GrStr.isBlank(page.csaiContractCode)) {
 				throw new SRuntimeException("Eapp1926");
+			}
+		}
+		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd)) {
+			if (GrStr.isBlank(page.csaivSettleUrl)) {
+				throw new SRuntimeException("Eapp1988");
+			}
+			if (GrStr.isBlank(page.csaivPopServerKey)) {
+				throw new SRuntimeException("Eapp1989");
+			}
+			if (GrStr.isBlank(page.csaivPopClientKey)) {
+				throw new SRuntimeException("Eapp1990");
 			}
 		}
 

@@ -8,6 +8,7 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.EcCustomerMailBodyDao;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
@@ -42,6 +43,12 @@ public class Hmma09071Logic extends Hmma090Logic {
 	 */
 	public CreditSettleActingInfoDao creditSettleActingInfoDao;
 
+	/**
+	 * ベリトランス クレジット決済画面への遷移情報DAO
+	 *
+	 */
+	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
+
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -73,6 +80,9 @@ public class Hmma09071Logic extends Hmma090Logic {
 		//クレジットカードの場合は決済代行会社も削除
 		if (HmConst.SETTLEMENT_CREDIT.equals(csfMethodCd)) {
 			creditSettleActingInfoDao.deleteByCompanyCd(companyCd);
+		}
+		else if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(csfMethodCd)) {
+			creditSettleActingInfoVeritransDao.deleteByCompanyCd(companyCd);
 		}
 
 	}

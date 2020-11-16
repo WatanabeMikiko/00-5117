@@ -12,6 +12,7 @@ import javax.xml.parsers.ParserConfigurationException;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettlePostageDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -315,6 +316,18 @@ public class Hmme00109Page extends HmmePage {
 	@TextareaSeparatorCharacterConverter
 	public String ecstNotesEscape;
 
+	/**
+	 * 決済処理中画面へのpayment_key
+	 */
+	@SubapplicationScope
+	public String paymentKey;
+
+	/**
+	 * ベリトランス pop.js読み込みタグ文字列
+	 */
+	@SubapplicationScope
+	public String veritransScriptTag;
+
 	/*----------------------------------------------*/
 	/* 画面入力パラメータ							*/
 	/*----------------------------------------------*/
@@ -501,6 +514,17 @@ public class Hmme00109Page extends HmmePage {
     	//備考を表示用に保存
     	ecstNotesEscape = ecstNotes;
 
+    	// pop server keyを取得
+    	CreditSettleActingInfoVeritransDto csaivDto = hmme00109Logic.getCreditSettleActingInfoVeritransDto(eCompanyCd);
+    	String veritransDataClientKey = "";
+    	if (null != csaivDto) {
+    		veritransDataClientKey = csaivDto.getCsaivPopClientKey();
+    	}
+    	else {
+    		veritransDataClientKey = "none";
+    	}
+    	veritransScriptTag = "<script type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"" + veritransDataClientKey + "\"></script>";
+
 		return null;
 	}
 
@@ -590,6 +614,33 @@ public class Hmme00109Page extends HmmePage {
         //注文番号を保持
         ecKokyakuLoginDto.setOrderNo(orderNo);
 
+        //決済代行会社情報（ベリトランス）が登録されている
+        CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmme00109Logic.getCreditSettleActingInfoVeritransDto(eCompanyCd);
+        if (null != creditSettleActingInfoVeritransDto && !GrStr.isBlank(creditSettleActingInfoVeritransDto.getCsaivSettleUrl())) {
+      	  	// クレジット（ベリトランス）決済
+    		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(creditSettleFeeDto.getCsfMethodCd())) {
+    			// 価格の上限
+    			if (total >= 99999999) {
+    				throw new SRuntimeException("Eapp6021");
+    			}
+
+    			ResultVeritransDto resultVeritransDto = hmme00109Logic.goJava8VeritransServer(this, orderNo);
+    			if (null != resultVeritransDto && "success".equals(resultVeritransDto.getStatus())) {
+    				paymentKey = resultVeritransDto.getPaymentKey();
+    		    	String veritransDataClientKey = "";
+		    		veritransDataClientKey = creditSettleActingInfoVeritransDto.getCsaivPopClientKey();
+    		    	veritransScriptTag = "<script id=\"veritrans\" type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"" + veritransDataClientKey + "\"></script>";
+    				return Hmme00119Page.class;
+    			}
+    			else {
+    				paymentKey = "none";
+    				veritransScriptTag = "<script id=\"veritrans\" type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"none\"></script>";
+    				return Hmme00109Page.class;
+    			}
+    			// goJava8VeritransServer() コール後はこのブロック内でreturnし、下には行かない（二重決済防止）
+    		}
+        }
+
         //決済代行会社情報が登録されている
         CreditSettleActingInfoDto creditSettleActingInfoDto = hmme00109Logic.getCreditSettleActingInfoDto(eCompanyCd);
         if (creditSettleActingInfoDto != null && !GrStr.isBlank(creditSettleActingInfoDto.getCsaiSettleUrl())) {
@@ -612,6 +663,14 @@ public class Hmme00109Page extends HmmePage {
         }
 
 		return Hmme00110Page.class;
+	}
+
+	/**
+	 * 決済手段がベリトランスのクレジット払いか
+	 * @return ベリトランスのクレジット払いならtrue
+	 */
+	public Boolean isCsfMethodTypeVeritrans() {
+		return HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(creditSettleFeeDto.getCsfMethodCd());
 	}
 
 	/**

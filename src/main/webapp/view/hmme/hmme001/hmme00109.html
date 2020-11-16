@@ -35,6 +35,7 @@ window.onunload=function(e){
 </head>
 <body>
 <form id="hmme00109Form" onSubmit="return doubleSubmitChk()">
+<span id="veritransScriptTag" te:omittag="true" te:escape="false" />
 
 
 <!-- ##########################################テンプレート1 ここから##########################################-->
@@ -260,7 +261,12 @@ window.onunload=function(e){
 
 	<div class="fr">
 		<input type="submit" id="doHmme00106" value="前に戻る" class="btn" />
+		<span id="isCsfMethodTypeVeritrans" te:omittag="true">
+		<input type="button" id="doDecision" onClick="pop.show();" value="注文を確定する" class="BtnOder" />
+		</span>
+		<span id="isNotCsfMethodTypeVeritrans" te:omittag="true">
 		<input type="submit" id="doDecision" value="注文を確定する" class="BtnOder" />
+		</span>
 		<br clear="all" />
 	</div>
 
@@ -454,7 +460,12 @@ window.onunload=function(e){
 
 	<div class="img-l"><input type="button" value="前に戻る" class="back" onclick="linkSubmit('doHmme00106');"/><input type="submit" id="doHmme00106" style="display:none;" /></div>
 	<div class="img-r">
+		<span id="isCsfMethodTypeVeritrans" te:omittag="true">
+		<input type="button" value="この内容で注文を確定" class="buy" onclick="pop.show();linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
+		</span>
+		<span id="isNotCsfMethodTypeVeritrans" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
+		</span>
 		<br clear="all" />
 	</div>
 
@@ -642,7 +653,12 @@ window.onunload=function(e){
 
 	<div class="img-l"><input type="button" value="前に戻る" class="back" onclick="linkSubmit('doHmme00106');"/><input type="submit" id="doHmme00106" style="display:none;" /></div>
 	<div class="img-r">
+		<span id="isCsfMethodTypeVeritrans" te:omittag="true">
+		<input type="button" value="この内容で注文を確定" class="buy" onclick="pop.show();linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
+		</span>
+		<span id="isNotCsfMethodTypeVeritrans" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
+		</span>
 		<br clear="all" />
 	</div>
 

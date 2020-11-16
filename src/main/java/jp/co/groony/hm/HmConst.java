@@ -6589,6 +6589,10 @@ public class HmConst {
 	 * 代引き
 	 */
 	public static final String SETTLEMENT_ACT = "5";
+	/**
+	 * クレジットカード（ベリトランス）
+	 */
+	public static final String SETTLEMENT_CREDIT_VERITRANS = "4";
 
 
 /*----------------------------------------------*/
@@ -8683,6 +8687,7 @@ public class HmConst {
 /*----------------------------------------------*/
 	/**
 	 * パラメータ 顧客管理 ダミー顧客フラグ表示
+	 *  ※当初バックエンド顧客管理でのみ使用する予定だったが、POSに必要になったためPOSでも使用しています。
 	 */
 	public static final String HMMA017_DUMMYFLAG_DISP = "hmma017.dummyflag.disp";
 
@@ -8709,4 +8714,21 @@ public class HmConst {
 	 * ランクアップ診察券
 	 */
 	public static final String LM_RANK_UP_FOLDER_NAME = "rank_up";
+
+	/**
+	 * ソートタイプ－商品グループ名（昇順）
+	 */
+	public static final String SORT_GOODS_GROUP_NAME_ASC = "GOODS_GROUP_NAME_ASC";
+	/**
+	 * ソートタイプ－商品グループ名（降順）
+	 */
+	public static final String SORT_GOODS_GROUP_NAME_DESC = "GOODS_GROUP_NAME_DESC";
+
+/*----------------------------------------------*/
+/* ベリトランス								*/
+/*----------------------------------------------*/
+	/**
+	 * ダミー取引フラグ（何か値が設定されると全ての取引がダミーになる）
+	 */
+	public static final String POWEREC_VERITRANS_DUMMY_PAYMENT_ONLY = "veritrans.dummy.payment.only";
 }

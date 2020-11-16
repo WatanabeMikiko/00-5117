@@ -8,9 +8,11 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.CreditSettleFeeRangeDao;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 import jp.co.groony.util.GrStr;
@@ -49,6 +51,11 @@ public class Hmma09073Logic extends Hmma090Logic {
 	 */
 	public CreditSettleActingInfoDao creditSettleActingInfoDao;
 
+	/**
+	 * クレジット決済画面への遷移情報DAO（ベリトランス）
+	 *
+	 */
+	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -167,6 +174,20 @@ public class Hmma09073Logic extends Hmma090Logic {
     		}
 		}
 
+		//クレジットカード（ベリトランス）の場合のみ
+		else if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd) && !GrStr.isBlank(page.csaivSettleUrl) && !GrStr.isBlank(page.csaivPopServerKey) && !GrStr.isBlank(page.csaivPopClientKey)) {
+    		CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = new CreditSettleActingInfoVeritransDto();
+    		creditSettleActingInfoVeritransDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+    		creditSettleActingInfoVeritransDto.setCsaivSettleUrl(page.csaivSettleUrl);
+    		creditSettleActingInfoVeritransDto.setCsaivPopServerKey(page.csaivPopServerKey);
+    		creditSettleActingInfoVeritransDto.setCsaivPopClientKey(page.csaivPopClientKey);
+    		if (null == creditSettleActingInfoVeritransDao.selectById(page.getHansokuUserDto().getCompanyCd())) {
+    			creditSettleActingInfoVeritransDao.insert(creditSettleActingInfoVeritransDto);
+    		} else {
+    			creditSettleActingInfoVeritransDao.update(creditSettleActingInfoVeritransDto);
+    		}
+		}
+
 	}
 
 	/**
@@ -251,6 +272,13 @@ public class Hmma09073Logic extends Hmma090Logic {
 	 */
 	public CreditSettleActingInfoDto getCreditSettleActingInfoDto(Integer companyCd) {
 		return creditSettleActingInfoDao.selectById(companyCd);
+	}
+
+	/**
+	 * クレジット決済画面への遷移情報の取得（ベリトランス）
+	 */
+	public CreditSettleActingInfoVeritransDto getCreditSettleActingInfoVeritransDto(Integer companyCd) {
+		return creditSettleActingInfoVeritransDao.selectById(companyCd);
 	}
 
 }

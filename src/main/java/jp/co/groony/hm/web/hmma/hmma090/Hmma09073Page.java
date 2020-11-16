@@ -8,6 +8,7 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 
@@ -159,6 +160,26 @@ public class Hmma09073Page extends Hmma090Page {
 	@Length(maximum=100, target="doUpdate")
 	public String csaiContractCode;
 
+	/**
+	 * 決済画面URL（ベリトランス）
+	 */
+	@PageScope
+	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doUpdate")
+	@Length(maximum=500, target="doInsert")
+	public String csaivSettleUrl;
+	/**
+	 * ベリトランス社から指定されたPOP SERVER KEY
+	 */
+	@PageScope
+	@Length(maximum=100, target="doUpdate")
+	public String csaivPopServerKey;
+	/**
+	 * ベリトランス社から指定されたPOP CLIENT KEY
+	 */
+	@PageScope
+	@Length(maximum=100, target="doUpdate")
+	public String csaivPopClientKey;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -245,6 +266,13 @@ public class Hmma09073Page extends Hmma090Page {
         	csaiSettleUrl = CreditSettleActingInfoDto.getCsaiSettleUrl();
         	//契約コード
         	csaiContractCode = CreditSettleActingInfoDto.getCsaiContractCode();
+		}
+
+		CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmma09073Logic.getCreditSettleActingInfoVeritransDto(this.getHansokuUserDto().getCompanyCd());
+		if (null != creditSettleActingInfoVeritransDto) {
+			csaivSettleUrl = creditSettleActingInfoVeritransDto.getCsaivSettleUrl();
+			csaivPopServerKey = creditSettleActingInfoVeritransDto.getCsaivPopServerKey();
+			csaivPopClientKey = creditSettleActingInfoVeritransDto.getCsaivPopClientKey();
 		}
 
 		return null;
@@ -351,6 +379,15 @@ public class Hmma09073Page extends Hmma090Page {
 	public boolean isCreditCard() {
 
 		return HmConst.SETTLEMENT_CREDIT.equals(csfMethodCd);
+	}
+
+	/**
+	 * クレジットカード（ベリトランス）
+	 * @return
+	 */
+	public boolean isCreditCardVeritrans() {
+
+		return HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(csfMethodCd);
 	}
 
 }
