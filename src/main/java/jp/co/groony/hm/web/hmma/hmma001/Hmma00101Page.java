@@ -188,6 +188,12 @@ public class Hmma00101Page extends Hmma001Page {
 	@SubapplicationScope
 	public boolean gentleDispFlg;
 
+	/**
+	 * 葉山一色様カスタマイズ リピート率集計 担当者として非優先とするフラグ
+	 */
+	@SubapplicationScope
+	public boolean tantouNonPriorityFlag;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/

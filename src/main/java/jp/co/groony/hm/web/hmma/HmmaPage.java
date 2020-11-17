@@ -21,6 +21,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPage;
 import jp.co.groony.hm.dao.HansokuUserDao;
@@ -33,9 +36,6 @@ import jp.co.groony.hm.web.hmma.logic.HmmaCommonLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * ページクラスのサブシステム階層スーパークラス
@@ -1141,7 +1141,7 @@ public abstract class HmmaPage extends HmPage {
 		}
 		return this.measureTimeModeFlg;
 	}
-	
+
 	/**
 	 * デジタル診察券カスタマイズ判定
 	 *  true:デジタル診察券カスタマイズ有効
@@ -1151,7 +1151,7 @@ public abstract class HmmaPage extends HmPage {
 	public boolean isCustomizePatientRegistrationCard() {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_PATIENT_REGISTRATION_CARD));
 	}
-	
+
 	/**
 	 * デジタル診察券ランクアップカスタマイズ判定
 	 *  true:デジタル診察券ランクアップカスタマイズ有効
@@ -1160,6 +1160,16 @@ public abstract class HmmaPage extends HmPage {
 	 */
 	public boolean isCustomizePatientRegistrationCardRankUp() {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_PATIENT_REGISTRATION_CARD_RANK_UP));
+	}
+
+	/**
+	 * 葉山一色様カスタマイズ判定
+	 *  true:葉山一色様カスタマイズ有効
+	 *  false:葉山一色様カスタマイズ無効
+	 * @return
+	 */
+	public boolean isCustomizeHayamaissiki() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_HAYAMAISSIK));
 	}
 
 }

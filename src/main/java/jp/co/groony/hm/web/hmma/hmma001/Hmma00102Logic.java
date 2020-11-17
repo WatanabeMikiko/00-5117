@@ -181,6 +181,8 @@ public class Hmma00102Logic extends Hmma001Logic {
 
 		hansokuUserDto.setHaUserNameShort( page.haUserNameShort );
 
+		hansokuUserDto.setTantouNonPriorityFlag( page.tantouNonPriorityFlag );
+
 		return hansokuUserDto;
 	}
 

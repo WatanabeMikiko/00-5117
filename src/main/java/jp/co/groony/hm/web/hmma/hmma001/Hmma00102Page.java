@@ -9,17 +9,17 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.CompanyDto;
-import jp.co.groony.hm.dto.ServiceFuncMapDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.ServiceFuncMapDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * ユーザ権限設定
@@ -230,6 +230,13 @@ public class Hmma00102Page extends Hmma001Page {
 	 */
 	@PageScope
 	public boolean contractPosFlg;
+
+	/**
+	 * 葉山一色様カスタマイズ リピート率集計 担当者として非優先とするフラグ
+	 */
+	@SubapplicationScope
+	public boolean tantouNonPriorityFlag;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/

@@ -321,6 +321,12 @@ public class Hmma00104Page extends Hmma001Page {
 	public String  haJmlistDispKbn;
 
 	/**
+	 * 葉山一色様カスタマイズ リピート率集計 担当者として非優先とするフラグ
+	 */
+	@SubapplicationScope
+	public boolean tantouNonPriorityFlag;
+
+	/**
 	 * 共通DAO
 	 */
 	public UserConnectionDao userConnectionDao;
@@ -463,6 +469,9 @@ public class Hmma00104Page extends Hmma001Page {
 		this.haUserProfile = dto.getHaUserProfile();
 
 		this.haUserNameShort = dto.getHaUserNameShort();
+
+		this.tantouNonPriorityFlag = dto.isTantouNonPriorityFlag();
+
 	}
 
 	/**

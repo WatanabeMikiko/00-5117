@@ -5,12 +5,6 @@ package jp.co.groony.hm.web.hmma.hmma022;
 
 import java.sql.Timestamp;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.web.hmma.hmma023.Hmma02300Page;
-import jp.co.groony.hm.web.hmma.hmma023.Hmma02310Page;
-import jp.co.groony.hm.web.hmma.hmma025.Hmma02500Page;
-import jp.co.groony.util.GrDate;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.RedirectScope;
@@ -18,6 +12,12 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.web.hmma.hmma023.Hmma02300Page;
+import jp.co.groony.hm.web.hmma.hmma023.Hmma02310Page;
+import jp.co.groony.hm.web.hmma.hmma025.Hmma02500Page;
+import jp.co.groony.util.GrDate;
 
 /**
  * 営業分析メニュー
@@ -436,7 +436,6 @@ public class Hmma02200Page extends Hmma022Page {
 
 		return Hmma02270Page.class;
 	}
-
 
 /*----------------------------------------------*/
 /* ダイナミックプロパティ						*/

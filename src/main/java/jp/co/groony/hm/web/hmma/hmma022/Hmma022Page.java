@@ -10,16 +10,6 @@ import java.util.Calendar;
 import java.util.Hashtable;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.AfterFollowMailTemplateDao;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.TenpoGroupDto;
-import jp.co.groony.hm.logic.TenpoGroupLogic;
-import jp.co.groony.hm.web.hmma.HmmaPage;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -30,6 +20,16 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Email;
 import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.AfterFollowMailTemplateDao;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
+import jp.co.groony.hm.logic.TenpoGroupLogic;
+import jp.co.groony.hm.web.hmma.HmmaPage;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 /**
  * 営業分析　スーパークラス
@@ -693,6 +693,15 @@ public abstract class Hmma022Page extends HmmaPage{
 	public Class<Hmma022J1Page> doHmma022J1() {
 
 		return Hmma022J1Page.class;
+	}
+
+	/**
+	 * リピート率集計へ遷移
+	 * 葉山一色様カスタマイズ
+	 */
+	public Class<Hmma02271Page> doHmma02271() {
+
+		return Hmma02271Page.class;
 	}
 
 	/*----------------------------------------------*/

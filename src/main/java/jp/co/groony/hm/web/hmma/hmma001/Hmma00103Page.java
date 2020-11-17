@@ -369,6 +369,12 @@ public class Hmma00103Page extends Hmma001Page {
 	@PageScope
 	public boolean haUserHolidayTimeExistsFlag;
 
+	/**
+	 * 葉山一色様カスタマイズ リピート率集計 担当者として非優先とするフラグ
+	 */
+	@SubapplicationScope
+	public boolean tantouNonPriorityFlag;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/

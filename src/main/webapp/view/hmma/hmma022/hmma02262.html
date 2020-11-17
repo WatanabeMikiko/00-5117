@@ -43,12 +43,12 @@
 
 <input type="hidden" id="analyzeSta"/>
 <input type="hidden" id="analyzeEnd"/>
-	
+
 <!-- PDF印刷 -->
 <input type="hidden" id="pdfPrintFlg" />
 <input type="hidden" id="hmDataUrl" />
 <input type="hidden" id="tmpFolder" />
-	
+
 	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
 	<div id="subMenu">
 		<div id="subMenuCenter" class="pl15">
@@ -61,7 +61,7 @@
 					<td class="off">
 						<a onclick="linkSubmit('doHmma02500');">RF分析</a>
 						<input type="submit" id="doHmma02500" style="display:none;"/>
-					</td>	
+					</td>
 					<td class="off">
 						<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
 						<input type="submit" id="doHmma02206" style="display:none;"/>
@@ -69,7 +69,7 @@
 					<td class="off">
 						<a onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
 						<input type="submit" id="doHmma02230" style="display:none;"/>
-					</td>					
+					</td>
 					<span id="isCustomizeKeizOrJyusei" te:omittag="true">
 					<td class="off">
 						<a onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
@@ -79,6 +79,12 @@
 					<td class="stay">
 						<a onclick="linkSubmit('doHmma02260');">継続率表</a>
 					</td>
+					<span id="isCustomizeHayamaissiki" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02271');">リピート率集計</a>
+						<input type="submit" id="doHmma02271" style="display:none;"/>
+					</td>
+					</span>
 				</tr>
 			</table>
 		</div><!-- subMenuCenter -->

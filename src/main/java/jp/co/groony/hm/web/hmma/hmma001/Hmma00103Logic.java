@@ -125,16 +125,16 @@ public class Hmma00103Logic extends Hmma001Logic {
 			//対応不可商品を削除する
 			this.haUserNotGoodsDao.deleteByHaUserId(loginHaUserDto.getCompanyCd(), page.haUserIdReg);
 		}
-		
+
 		//RINXの場合
-		if (page.isCustomizeRinx()) { 
+		if (page.isCustomizeRinx()) {
 			//Gentle表示フラグがfalseの場合
 			if(!page.gentleDispFlg){
 				//デバイス情報を削除する
 				this.deviceInfoDao.deleteByHaUserId(loginHaUserDto.getCompanyCd(), page.haUserIdReg);
 			}
 		}
-		
+
 		return cnt;
 	}
 
@@ -222,6 +222,8 @@ public class Hmma00103Logic extends Hmma001Logic {
 		dto.setHaUserProfile( page.haUserProfile );
 
 		dto.setHaUserNameShort( page.haUserNameShort );
+
+		dto.setTantouNonPriorityFlag( page.tantouNonPriorityFlag );
 
 		return dto;
 	}

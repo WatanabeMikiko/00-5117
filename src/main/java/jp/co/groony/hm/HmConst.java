@@ -8390,6 +8390,11 @@ public class HmConst {
 	 */
 	public static final String HMML_CUSTOMIZE_SUPPRESS_ASK_BY_TEL = "hmml.customize.suppress.ask.by.tel";
 
+	/**
+	 * 葉山一色様カスタマイズ
+	 */
+	public static final String CUSTOMIZE_HAYAMAISSIK = "customize.hayamaissiki";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

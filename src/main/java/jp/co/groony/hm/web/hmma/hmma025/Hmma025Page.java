@@ -24,6 +24,7 @@ import jp.co.groony.hm.web.hmma.hmma022.Hmma02206Page;
 import jp.co.groony.hm.web.hmma.hmma022.Hmma02219Page;
 import jp.co.groony.hm.web.hmma.hmma022.Hmma02230Page;
 import jp.co.groony.hm.web.hmma.hmma022.Hmma02260Page;
+import jp.co.groony.hm.web.hmma.hmma022.Hmma02271Page;
 import jp.co.groony.hm.web.hmma.hmma022.Hmma022J1Page;
 import jp.co.groony.hm.web.hmma.logic.RfmAnalyzeLogic;
 import jp.co.groony.util.GrStr;
@@ -401,6 +402,21 @@ public class Hmma025Page extends HmmaPage {
 		this.analyzeEndRedirect = this.analyzeEnd;
 
 		return Hmma022J1Page.class;
+
+	}
+
+	/**
+	 * [リピート率集計]ページ遷移
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.INCLUDE,properties = "analyzeStaRedirect,analyzeEndRedirect")
+	public Class doHmma02271() {
+
+		//分析開始・終了年月日を引き継ぐためリダイレクトスコープに入れてから遷移する
+		this.analyzeStaRedirect = this.analyzeSta;
+		this.analyzeEndRedirect = this.analyzeEnd;
+
+		return Hmma02271Page.class;
 
 	}
 

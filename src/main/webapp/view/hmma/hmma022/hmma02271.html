@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>リピート率集計</title>
+
+<!-- jquery-ui -->
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma022.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/hmma02271.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma022/monthly-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+<form id="hmma02271Form" onSubmit="return doubleSubmitChk()">
+
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+
+	<input type="hidden" id="yearItemsSave"/>
+	<input type="hidden" id="year" />
+	<input type="hidden" id="month" />
+
+	<input type="hidden" id="calendarDispIndex"/>
+
+
+
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+				<td class="off">
+					<a id="doHmma02219Link" onclick="linkSubmit('doHmma02219');">売上動向分析</a>
+					<input type="submit" id="doHmma02219" style="display:none;"/>
+				</td>
+
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02500');">RF分析</a>
+					<input type="submit" id="doHmma02500" style="display:none;"/>
+				</td>
+
+				<span id="isnotposKbn" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma02206');">再来店分析</a>
+						<input type="submit" id="doHmma02206" style="display:none;"/>
+					</td>
+				</span>
+
+				<td class="off">
+					<a id="doHmma02230Link" onclick="linkSubmit('doHmma02230');">アフターフォローメール</a>
+					<input type="submit" id="doHmma02230" style="display:none;"/>
+				</td>
+
+				<span id="isCustomizeKeizOrJyusei" te:omittag="true">
+					<td class="off">
+						<a onclick="linkSubmit('doHmma022J1');">初診率・継続率分析</a>
+						<input type="submit" id="doHmma022J1" style="display:none;"/>
+					</td>
+				</span>
+				<span id="isCustomizeDaiki" te:omittag="true">
+				<td class="off">
+					<a onclick="linkSubmit('doHmma02260');">継続率表</a>
+					<input type="submit" id="doHmma02260" style="display:none;"/>
+				</td>
+				</span>
+				<td class="stay">
+					<a onclick="linkSubmit('doHmma02271');">リピート率集計</a>
+					<input type="submit" id="doHmma02271" style="display:none;"/>
+				</td>
+				</tr>
+			</table>
+		</div><!-- subMenuCenter -->
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma02200');" class="subMenuLink"><img src="../../../img/hmma/icon/eigyoubunseki.png" alt="" />営業分析トップ</a><input type="submit" id="doHmma02200" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<span id="isTenpo">
+	<div class="tableBackBottom pt5 pl15">
+		<table width="100%">
+			<tr>
+				<span id="istenpoGroup" te:omittag="true">
+					<td width="126" class="pb5">
+						<a class="btn btn_13c mr10" onclick="openTenpoGroupDialog(false);"><img src="../../../img/hmma/icon/shop.png" clasS="mr2" />店舗切替</a>
+						<input type="submit" id="doSelectTenpoGroup" style="display:none;"/>
+					</td>
+				</span>
+				<td class="pr15">
+					<div class="icoShop"/><p class="fleft f16 bold"><span id="selectTenpoGroupName"/></p>
+				</td>
+
+			</tr>
+		</table>
+	</div>
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="monthCalendarLeft">
+						<div><a onclick="prevYear();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png"/></a></div>
+					</td>
+					<td id="monthCalendarCenter" class="monthCalendarCenter">
+						<span id="yearItems" te:omittag="true">
+							<div style="display:none;">
+								<p id="calendarTitle" class="title"><span id="label" te:omittag="true"/><span class="mTani">年</span></p>
+								<ul>
+									<li id="calendarJanLi" class="dummy"><a id="calendarJanA" onclick="dummy"><p>1<span class="mTani">月</span></p></a></li>
+									<li id="calendarFebLi" class="dummy"><a id="calendarFebA" onclick="dummy"><p>2<span class="mTani">月</span></p></a></li>
+									<li id="calendarMarLi" class="dummy"><a id="calendarMarA" onclick="dummy"><p>3<span class="mTani">月</span></p></a></li>
+									<li id="calendarAprLi" class="dummy"><a id="calendarAprA" onclick="dummy"><p>4<span class="mTani">月</span></p></a></li>
+									<li id="calendarMayLi" class="dummy"><a id="calendarMayA" onclick="dummy"><p>5<span class="mTani">月</span></p></a></li>
+									<li id="calendarJunLi" class="dummy"><a id="calendarJunA" onclick="dummy"><p>6<span class="mTani">月</span></p></a></li>
+									<li id="calendarJulLi" class="dummy"><a id="calendarJulA" onclick="dummy"><p>7<span class="mTani">月</span></p></a></li>
+									<li id="calendarAugLi" class="dummy"><a id="calendarAugA" onclick="dummy"><p>8<span class="mTani">月</span></p></a></li>
+									<li id="calendarSepLi" class="dummy"><a id="calendarSepA" onclick="dummy"><p>9<span class="mTani">月</span></p></a></li>
+									<li id="calendarOctLi" class="dummy"><a id="calendarOctA" onclick="dummy"><p>10<span class="mTani">月</span></p></a></li>
+									<li id="calendarNovLi" class="dummy"><a id="calendarNovA" onclick="dummy"><p>11<span class="mTani">月</span></p></a></li>
+									<li id="calendarDecLi" class="dummy"><a id="calendarDecA" onclick="dummy"><p>12<span class="mTani">月</span></p></a></li>
+								</ul>
+							</div>
+						</span>
+					</td>
+					<td class="monthCalendarRight">
+						<a onclick="nextYear();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png"/></a>
+					</td>
+				</tr>
+			</table>
+			<input type="submit" id="doSelectMonthlyCalendar" style="display:none;"/>
+		</div>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft"><span class="h3TextRightBorder">リピート率集計</span><span id="year-2" te:omittag="true"/>/<span id="month-2" te:omittag="true"/></div>
+	</h3>
+
+	<div class="tableBack clear">
+		<table width="100%" class="maillist" id="tablefix">
+			<thead>
+				<tr class="maillist_title">
+					<td class="nowrap">
+						<p>新患名</p>
+					</td>
+					<td class="nowrap">
+						<p>日付</p>
+					</td>
+					<td class="nowrap">
+						<p>担当</p>
+					</td>
+					<td class="nowrap">
+						<p>1回目</p>
+					</td>
+					<td class="nowrap">
+						<p>2回目</p>
+					</td>
+					<td class="nowrap">
+						<p>3回目</p>
+					</td>
+					<td class="nowrap">
+						<p>4回目</p>
+					</td>
+					<td class="nowrap">
+						<p>5回目</p>
+					</td>
+					<td class="nowrap">
+						<p>6回目</p>
+					</td>
+					<td class="nowrap">
+						<p>7回目</p>
+					</td>
+					<td class="nowrap">
+						<p>8回目</p>
+					</td>
+					<td class="nowrap">
+						<p>9回目</p>
+					</td>
+					<td class="nowrap">
+						<p>10回目</p>
+					</td>
+				</tr>
+			</thead>
+			<tbody>
+				<span id="repeatRateItems" te:omittag="true">
+					<tr  id="repeatRateRow" class="dummy">
+						<td class="rightBorder">
+							<span id="kyaName" te:omittag="true"/>
+						</td>
+						<td class="rightBorder">
+							<span id="reservationDate" te:omittag="true"/>
+						</td>
+						<td class="rightBorder">
+							<span id="tantouName" te:omittag="true"/>
+						</td>
+						<td id="count1td" class="dummy">
+							<span id="count1" te:omittag="true"/>
+						</td>
+						<td id="count2td" class="dummy">
+							<span id="count2" te:omittag="true"/>
+						</td>
+						<td id="count3td" class="dummy">
+							<span id="count3" te:omittag="true"/>
+						</td>
+						<td id="count4td" class="dummy">
+							<span id="count4" te:omittag="true"/>
+						</td>
+						<td id="count5td" class="dummy">
+							<span id="count5" te:omittag="true"/>
+						</td>
+						<td id="count6td" class="dummy">
+							<span id="count6" te:omittag="true"/>
+						</td>
+						<td id="count7td" class="dummy">
+							<span id="count7" te:omittag="true"/>
+						</td>
+						<td id="count8td" class="dummy">
+							<span id="count8" te:omittag="true"/>
+						</td>
+						<td id="count9td" class="dummy">
+							<span id="count9" te:omittag="true"/>
+						</td>
+						<td id="count10td" class="dummy">
+							<span id="count10" te:omittag="true"/>
+						</td>
+					</tr>
+				</span>
+				<tr class="cellTotal_alt fNumber nowrap">
+					<td colspan="3" class="rightBorder" style="text-align:center;">
+						来院回数
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt1" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt2" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt3" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt4" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt5" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt6" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt7" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt8" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt9" te:omittag="true"/>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="sumCnt10" te:omittag="true"/>
+					</td>
+				</tr>
+				<tr class="cellTotal fNumber nowrap">
+					<td colspan="3" class="rightBorder" style="text-align:center;">
+						リピート率
+					</td>
+					<td class="rightBorder">
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate2" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate3" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate4" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate5" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate6" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate7" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate8" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate9" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+					<td class="cellRight rightBorder">
+						<span id="repeatRate10" te:omittag="true"/><span class="mTani">%</span>
+					</td>
+				</tr>
+
+			</tbody>
+		</table>
+	</div>
+
+</span>
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a onclick="linkSubmit('doHmma02200');" class="backSamePage">営業分析トップへ戻る</a>
+</div>
+
+
+
+
+
+
+<input type="hidden" id="analyzeSta"/>
+<input type="hidden" id="analyzeEnd"/>
+
+
+
+</form>
+
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

@@ -335,6 +335,11 @@ public class HansokuUserDto implements Serializable {
 	 */
 	private String reservationWebPriorityErMsg;
 
+	/**
+	 * 担当者として非優先とするフラグ
+	 */
+	private boolean tantouNonPriorityFlag;
+
 /*----------------------------------------------*/
 /* 表示項目等									*/
 /*----------------------------------------------*/
@@ -1473,6 +1478,21 @@ public class HansokuUserDto implements Serializable {
 	 */
 	public void setReservationWebPriorityErMsg(String reservationWebPriorityErMsg) {
 		this.reservationWebPriorityErMsg = reservationWebPriorityErMsg;
+	}
+
+	/**
+	 * @return tantouNonPriorityFlag
+	 */
+	@Column("tantou_non_priority_flag")
+	public boolean isTantouNonPriorityFlag() {
+		return tantouNonPriorityFlag;
+	}
+
+	/**
+	 * @param tantouNonPriorityFlag セットする tantouNonPriorityFlag
+	 */
+	public void setTantouNonPriorityFlag(boolean tantouNonPriorityFlag) {
+		this.tantouNonPriorityFlag = tantouNonPriorityFlag;
 	}
 
 }
