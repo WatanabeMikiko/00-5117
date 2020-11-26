@@ -6,11 +6,11 @@ package jp.co.groony.hm.web.hmml.hmml001;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01003Page;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * PC用会員ページ － 会員登録完了画面
@@ -82,7 +82,7 @@ public class Hmml00102Page extends Hmml001Page {
 	 */
 	public Class<? extends HmmlPage> doHmml01003() {
 
-		System.out.println("tempRegistNum=" + this.tempRegistNum.toString());
+//		System.out.println("tempRegistNum=" + this.tempRegistNum.toString());
 
 		return Hmml01003Page.class;
 	}
