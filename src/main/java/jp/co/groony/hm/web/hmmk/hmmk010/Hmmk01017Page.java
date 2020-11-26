@@ -310,7 +310,6 @@ public class Hmmk01017Page extends Hmmk010Page {
 	 * LiveMembers予約不可能の表示タイプ取得（TEL Or -）
 	*/
 	public boolean isTelDispKbn() {
-		System.out.print("is reserveTelDispKbn" + ":" + hmmk01017Logic.saveReserveTelDispKbn);
 		return  !(HmConst.RESERVE_TEL_DISP_KBN_NO.equals(hmmk01017Logic.saveReserveTelDispKbn)) ? true:false;
 	}
 
@@ -318,7 +317,6 @@ public class Hmmk01017Page extends Hmmk010Page {
 	 * LiveMembers予約不可能の表示タイプ取得
 	*/
 	public boolean isNotTelDispKbn() {
-		System.out.print("is not reserveTelDispKbn" + ":" + hmmk01017Logic.saveReserveTelDispKbn);
 		return  (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(hmmk01017Logic.saveReserveTelDispKbn)) ? true:false;
 
 	}
