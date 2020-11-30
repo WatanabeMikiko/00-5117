@@ -1300,6 +1300,15 @@ public class HmConst {
 	 */
 	public static final String SORT_PATIENT_REG_NUM_DESC = "PATIENT_REG_NUM_DESC";
 
+	/**
+	 * ソートタイプ－商品グループ名（昇順）
+	 */
+	public static final String SORT_GOODS_GROUP_NAME_ASC = "GOODS_GROUP_NAME_ASC";
+	/**
+	 * ソートタイプ－商品グループ名（降順）
+	 */
+	public static final String SORT_GOODS_GROUP_NAME_DESC = "GOODS_GROUP_NAME_DESC";
+
 /*----------------------------------------------*/
 /* プロパティファイル関連						*/
 /*----------------------------------------------*/
@@ -8714,15 +8723,6 @@ public class HmConst {
 	 * ランクアップ診察券
 	 */
 	public static final String LM_RANK_UP_FOLDER_NAME = "rank_up";
-
-	/**
-	 * ソートタイプ－商品グループ名（昇順）
-	 */
-	public static final String SORT_GOODS_GROUP_NAME_ASC = "GOODS_GROUP_NAME_ASC";
-	/**
-	 * ソートタイプ－商品グループ名（降順）
-	 */
-	public static final String SORT_GOODS_GROUP_NAME_DESC = "GOODS_GROUP_NAME_DESC";
 
 /*----------------------------------------------*/
 /* ベリトランス								*/

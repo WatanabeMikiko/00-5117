@@ -263,6 +263,11 @@ xml:lang="ja" lang="ja">
 						</div>
 					</td>
 				</span>
+				<th style="width:auto; padding-top:4px;">
+					<div class="inlineBox" style="margin-right:2 !important;">
+						商品グループ名 <select id="schGoodsGroupName"/>
+					</div>
+				</th>
 				<td>
 					<!-- 入出庫期間  -->
 					<div class="pr15 pt10 pb10">
@@ -492,6 +497,12 @@ xml:lang="ja" lang="ja">
 							<input type="submit" id="doSupplierNameSort" style="display:none;"/>
 						</td>
 					</span>
+					<td id="doGoodsGroupNameSortLink" class="dummy" onclick="linkSubmit('doGoodsGroupNameSort');" style="cursor:pointer;" title="商品グループ名で並べ替え" width="300">
+						<div  class="maillist_title_cell">
+							<p><a><nobr>商品グループ名</nobr></a></p>
+						</div>
+						<input type="submit" id="doGoodsGroupNameSort" style="display:none;"/>
+					</td>
 					<td class="nowrap" width="70">
 						<p>繰越数</p>
 					</td>
@@ -563,6 +574,14 @@ xml:lang="ja" lang="ja">
 								<span id="supplierName" te:omittag="true"/>
 							</td>
 						</span>
+						<!-- 商品グループ名 -->
+						<td id="goodsGroupNameTd" class="dummy">
+							<p id="goodsGroupIcon" class="dummy" style="white-space:normal;">
+							<span id="goodsGropNameTp" title="dummy">
+								<span id="goodsGroupName" te:omittag="true"/>
+							</span>
+							</p>
+						</td>
 						<!-- 繰越数 -->
 						<td class="nowrap">
 							<p class="numberM tright"><span id="gsdGoodsStockCnt" te:omittag="true"/></p>
@@ -660,18 +679,18 @@ xml:lang="ja" lang="ja">
 				</tbody>
 					<tr class="cellTotal">
 						<span id="isAllTenpo-12" te:omittag="true">
-							<th class="nowrap tright w10" colspan="10">
+							<th class="nowrap tright w10" colspan="11">
 								<p class="f16" style="font-weight:bold">合計</p>
 							</th>
 						</span>
 						<span id="isNotAllTenpo-13" te:omittag="true">
 							<span id="isAllTenpoSyozokuUser-3" te:omittag="true">
-								<th class="nowrap tright w10" colspan="12">
+								<th class="nowrap tright w10" colspan="14">
 									<p class="f16" style="font-weight:bold">合計</p>
 								</th>
 							</span>
 							<span id="isNotAllTenpoSyozokuUser-3" te:omittag="true">
-								<th class="nowrap tright w10" colspan="11">
+								<th class="nowrap tright w10" colspan="12">
 									<p class="f16" style="font-weight:bold">合計</p>
 								</th>
 							</span>

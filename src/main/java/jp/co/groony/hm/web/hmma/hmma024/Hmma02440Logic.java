@@ -192,7 +192,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * @param officeCd
 	 * @return
 	 */
-	public int selectCntInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, Integer schSupplierCd){
+	public int selectCntInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd){
 
 		String goodsSalesKbn = "";
 
@@ -206,7 +206,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 			goodsSalesKbn = HmConst.GOODS_SALES_KBN_WORK;
 		}
 
-		return this.goodsInOutInputTempDao.selectCountBySessionIdOfficeCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schSupplierCd);
+		return this.goodsInOutInputTempDao.selectCountBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName,  schGoodsGroupName, schSupplierCd);
 	}
 
 	/**
@@ -218,7 +218,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * @param dispCnt
 	 * @return
 	 */
-	public List<GoodsInOutInputTempDto> selectInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, Integer schSupplierCd, String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget){
+	public List<GoodsInOutInputTempDto> selectInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd, String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget){
 
 		String goodsSalesKbn = "";
 
@@ -233,7 +233,8 @@ public class Hmma02440Logic extends Hmma024Logic {
 		}
 
 		//リスト取得
-		List<GoodsInOutInputTempDto> gioitList = this.goodsInOutInputTempDao.selectBySessionIdOfficeCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schSupplierCd, sortType, dispCntFrom, dispCnt, goodsOrderTarget);
+		List<GoodsInOutInputTempDto> gioitList = this.goodsInOutInputTempDao.selectBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schGoodsGroupName, schSupplierCd, sortType, dispCntFrom, dispCnt, goodsOrderTarget);
+
 
 		//今回入庫、今回出庫の変更前の値を保持しておく
 		for(GoodsInOutInputTempDto gioitDto : gioitList){
@@ -937,5 +938,16 @@ public class Hmma02440Logic extends Hmma024Logic {
 		}
 
 		return selectedGdsOutInputList;
+	}
+
+	/**
+	 * 店舗単位の検索用商品グループリスト作成
+	 *
+	 * @param companyCd		会社ｺｰﾄﾞ
+	 * @param schTenpoGroup	店舗ｸﾞﾙｰﾌﾟNo
+	 * @return
+	 */
+	public List<Map<String, String>> selectGroupName(String sessionId, Integer companyCd, Integer officeCd){
+		return this.goodsInOutInputTempDao.selectBySessionIdOfficeGroupName(sessionId, companyCd, officeCd);
 	}
 }

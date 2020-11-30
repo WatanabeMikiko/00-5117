@@ -253,6 +253,36 @@ public class Hmma02440Page extends Hmma024Page{
 	 */
 	public boolean moveGoodsFlag;
 
+	/**
+	 * (26)商品グループコード
+	 */
+	@PageScope
+	public String goodsGroup;
+
+	/**
+	 * (27)商品グループ名
+	 */
+	@PageScope
+	public String goodsGroupName;
+
+	/**
+	 * 一覧画面の検索　商品グループ名
+	 */
+	@PageScope
+	public String schGoodsGroupName;
+
+	/**
+	 * 検索用　商品グループ名
+	 */
+	@PageScope
+	public List<FormListDto> schGoodsGroupNameItems;
+
+	/**
+	 * 検索用　商品グループ名
+	 */
+	@PageScope
+	public Integer schGoodsGroupNameIndexs;
+
 /*----------------------------------------------*/
 /* 画面表示項目									*/
 /*----------------------------------------------*/
@@ -986,7 +1016,8 @@ public class Hmma02440Page extends Hmma024Page{
 			//ｾｯｼｮﾝID取得
 			String sessionId = this.request.getRequestedSessionId();
 			//全ﾃﾞｰﾀ取得
-			List<GoodsInOutInputTempDto> goodsInOutInputTempAllItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schSupplierCd, this.sortType02440, 0, this.allDataCnt, null);
+
+			List<GoodsInOutInputTempDto> goodsInOutInputTempAllItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.goodsGroupName,this.schSupplierCd, this.sortType02440, 0, this.allDataCnt, null);
 			for (int i = 0 ; i < goodsInOutInputTempAllItems.size() ; i++) {
 				GoodsInOutInputTempDto data = goodsInOutInputTempAllItems.get(i) ;
 //				array = new String[columnInfoList.size()];
@@ -1080,7 +1111,7 @@ public class Hmma02440Page extends Hmma024Page{
 		//セッションID取得
 		String sessionId = this.request.getRequestedSessionId();
 
-		List<GoodsInOutInputTempDto> goodsInOutInputTempAllItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schSupplierCd, this.sortType02440, 0, this.allDataCnt, null);
+		List<GoodsInOutInputTempDto> goodsInOutInputTempAllItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName, this.goodsGroupName, this.schSupplierCd, this.sortType02440, 0, this.allDataCnt, null);
 
 		// 原価閲覧権限
 		this.authBrowseCost = this.hmmaCommonLogic.isUserServicePart(this.hansokuUserDto.getHaUserId(), this.hansokuUserDto.getCompanyCd(), HmConst.SERVICE_CD_GOODS, HmConst.FUNC_CD_GOODS_BROWSE_COST);
@@ -1387,13 +1418,23 @@ public class Hmma02440Page extends Hmma024Page{
 		this.settingPageNumInfo();
 
 		// 全件数取得
-		this.allDataCnt = this.hmma02440Logic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schSupplierCd);
+		this.allDataCnt = this.hmma02440Logic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440,this.schGoodsGroupName, this.schSupplierCd);
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
 
+		// 商品グループ名の取得
+		this.schGoodsGroupNameItems = new ArrayList<FormListDto>();
+		List<Map<String, String>> columnInfoList = this.hmma02440Logic.selectGroupName(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd());
+		for (int i = 0 ; i < columnInfoList.size() ; i++) {
+			Map<String, String> columnInfo	= columnInfoList.get(i) ;
+			String columnName	= columnInfo.get("groupname");
+			String columnComment	= columnInfo.get("groupname");
+			this.schGoodsGroupNameItems.add(new FormListDto(columnComment, columnName));
+		}
+
 		// 商品一覧の取得（ページ単位）
-		this.goodsInOutInputTempItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schSupplierCd, this.sortType02440, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1, null);
+		this.goodsInOutInputTempItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schGoodsGroupName,this.schSupplierCd, this.sortType02440, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1, null);
 
 		// 在庫金額計、在庫原価計のクリア
 		this.goodsStockMoneyTotal = 0;
@@ -2225,5 +2266,16 @@ public class Hmma02440Page extends Hmma024Page{
 		} else {
 			return false;
 		}
+	}
+	/**
+	 * 商品グループ名ソート（昇順・降順）ボタン処理
+	 */
+	public Class<?> doGoodsGroupNameSort() {
+		//変更されているデータを保存する
+		this.hmma02440Logic.updateInputList(this.goodsInOutInputTempItems, this.getHansokuUserDto().getHaUserId());
+		//データ検索
+		this.sortType02440 = HmConst.SORT_GOODS_GROUP_NAME_ASC.equals(this.sortType02440) ? HmConst.SORT_GOODS_GROUP_NAME_DESC : HmConst.SORT_GOODS_GROUP_NAME_ASC;
+		this.serch(true);
+		return null;
 	}
 }

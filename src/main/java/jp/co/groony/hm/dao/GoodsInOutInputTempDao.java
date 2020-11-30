@@ -66,6 +66,29 @@ public interface GoodsInOutInputTempDao {
 	public int selectCountBySessionIdOfficeCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, Integer schSupplierCd);
 
 	/**
+	 * 店舗ごとの件数取得
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"COUNT(1) " +
+			"FROM " +
+				"goods_in_out_input_temp " +
+			"WHERE " +
+				"session_id = /*sessionId*/ " +
+				"AND company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ " +
+				"/*IF goodsSalesKbn != null*/AND goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
+				"/*IF schGoodsName != null*/AND (goods_name LIKE '%' || /*schGoodsName*/ || '%' OR goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
+				"/*IF schGoodsGroupName != null*/AND goods_group_name = /*schGoodsGroupName*/ /*END*/ " +
+				"/*IF schSupplierCd != null*/AND supplier_cd = /*schSupplierCd*/ /*END*/ ")
+	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn" , "schGoodsName", "schGoodsGroupName", "schSupplierCd" })
+	public int selectCountBySessionIdOfficeGroupCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd);
+
+
+	/**
 	 * 店舗ごとのデータ取得
 	 * @param sessionId
 	 * @param companyCd
@@ -141,6 +164,87 @@ public interface GoodsInOutInputTempDao {
 	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn", "schGoodsName", "schSupplierCd", "sortType", "dispCntFrom", "dispCnt", "goodsOrderTarget" })
 	public List<GoodsInOutInputTempDto> selectBySessionIdOfficeCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, Integer schSupplierCd,
 			String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget);
+
+	/**
+	 * 店舗ごとのデータ取得（商品グループ追加）
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	@Sql("SELECT " +
+			"gt.session_id, " +
+			"gt.company_cd, " +
+			"gt.office_cd, " +
+			"gt.goods_id, " +
+			"gt.goods_sales_kbn, " +
+			"gt.goods_name, " +
+			"gt.goods_group, " +
+			"gt.goods_group_name, " +
+			"gt.goods_stock_cnt, " +
+			"gt.now_goods_in_cnt, " +
+			"gt.now_goods_out_cnt, " +
+			"gt.today_goods_in_cnt, " +
+			"gt.today_goods_out_cnt, " +
+			"gt.goods_proper_stock_cnt, " +
+			"gt.goods_name_kana, " +
+			"gt.goods_in_order_cnt, " +
+			"gt.goods_in_return_cnt, " +
+			"gt.goods_in_move_office_cnt, " +
+			"gt.goods_in_move_sales_cnt, " +
+			"gt.goods_out_sales_cnt, " +
+			"gt.goods_out_disposal_cnt, " +
+			"gt.goods_out_move_office_cnt, " +
+			"gt.goods_out_move_sales_cnt, " +
+			"gt.goods_in_cnt, " +
+			"gt.goods_out_cnt, " +
+			"goods_order_target, " +
+			"gt.public_goods_cd, " +
+			"gt.gsd_goods_stock_cnt, " +
+			"gt.goods_stock_money, " +
+			"gt.goods_stock_cost, " +
+			"CASE WHEN gt.goods_stock_cnt = null OR gt.goods_proper_stock_cnt = null THEN " +
+				"0 " +
+			"ELSE " +
+				"CASE WHEN gt.goods_proper_stock_cnt > gt.goods_stock_cnt THEN " +
+					"gt.goods_proper_stock_cnt - gt.goods_stock_cnt " +
+				"ELSE " +
+					"0 " +
+				"END " +
+			"END AS goods_stock_short_cnt, " +
+			"gt.supplier_cd, " +
+			"gt.supplier_name, " +
+			"gt.supplier_name_kana " +
+		"FROM " +
+			"goods_in_out_input_temp gt " +
+		"WHERE " +
+			"gt.session_id = /*sessionId*/ " +
+			"AND gt.company_cd = /*companyCd*/ " +
+			"AND gt.office_cd = /*officeCd*/ " +
+			"/*IF goodsSalesKbn != null*/AND gt.goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
+			"/*IF schGoodsName != null*/AND (gt.goods_name LIKE '%' || /*schGoodsName*/ || '%' OR gt.goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
+			"/*IF schGoodsGroupName != null*/AND gt.goods_group_name = /*schGoodsGroupName*/ /*END*/ " +
+			"/*IF schSupplierCd != null*/AND gt.supplier_cd = /*schSupplierCd*/ /*END*/ " +
+			"/*IF goodsOrderTarget != null*/AND gt.goods_order_target = /*goodsOrderTarget*/ /*END*/ " +
+		"ORDER BY " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSID_ASC*/gt.public_goods_cd ASC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSID_DESC*/gt.public_goods_cd DESC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_ASC*/gt.goods_name_kana ASC, goods_name ASC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_DESC*/gt.goods_name_kana DESC, goods_name DESC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODS_GROUP_NAME_ASC*/gt.goods_group_name ASC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODS_GROUP_NAME_DESC*/gt.goods_group_name DESC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODS_STOCK_SHORT_CNT_ASC*/goods_stock_short_cnt ASC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODS_STOCK_SHORT_CNT_DESC*/goods_stock_short_cnt DESC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SUPPLIERNAME_ASC*/gt.supplier_name_kana ASC, gt.supplier_name ASC, /*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SUPPLIERNAME_DESC*/gt.supplier_name_kana DESC, gt.supplier_name DESC, /*END*/ " +
+			"gt.goods_sales_kbn ASC, " +
+			"gt.goods_group ASC, " +
+			"gt.goods_id ASC " +
+		"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
+	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn", "schGoodsName", "schGoodsGroupName", "schSupplierCd", "sortType", "dispCntFrom", "dispCnt", "goodsOrderTarget" })
+	public List<GoodsInOutInputTempDto> selectBySessionIdOfficeGroupCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd,
+			String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget);
+
 
 	/**
 	 * @param goodsInOutInputTempDto
@@ -692,4 +796,26 @@ public interface GoodsInOutInputTempDao {
 			"pd.objsubid "
 		)
 	public List<Map<String, String>> getColumnInfo();
+
+	/**
+	 * 店舗毎の商品グループ名のデータ取得
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	@Sql("SELECT " +
+			"goods_group as GROUP_CD," +
+			"goods_group_name as GROUP_NAME " +
+		"FROM " +
+			"goods_in_out_input_temp " +
+		"WHERE " +
+			"session_id = /*sessionId*/ " +
+			"AND company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+		"GROUP BY goods_group, goods_group_name " +
+		"ORDER BY goods_group ASC, goods_group_name ASC"
+		)
+	@Arguments({ "sessionId", "companyCd", "officeCd" })
+	public List<Map<String, String>> selectBySessionIdOfficeGroupName(String sessionId,Integer companyCd, Integer officeCd );
 }
