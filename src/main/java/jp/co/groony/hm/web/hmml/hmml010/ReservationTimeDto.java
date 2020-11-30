@@ -550,6 +550,8 @@ public class ReservationTimeDto implements Serializable {
 		} else if(ReservStatus.NG_OVER_SEAT == this.reservStatus) {			// お店 座席数超過
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveOverSeat2";
+			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
+				retStyle = "reservePassed";
 			} else {
 				retStyle = "reserveOverSeat";
 			}
@@ -562,6 +564,8 @@ public class ReservationTimeDto implements Serializable {
 		} else if(ReservStatus.NG_OVER_LIMIT_ALL == this.reservStatus) {	// スタッフ未定 予約数超過
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveOverLimitAll2";
+			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
+				retStyle = "reservePassed";
 			} else {
 				retStyle = "reserveOverLimitAll";
 			}
