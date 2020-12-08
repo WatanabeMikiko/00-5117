@@ -177,7 +177,8 @@ public class Hmma02440Logic extends Hmma024Logic {
 				Integer	oldOfficeCd				= gioitDto.getOfficeCd() ;
 				String	oldGoodsId				= gioitDto.getGoodsId() ;
 				String	oldGoodsSalesKbn		= gioitDto.getGoodsSalesKbn() ;
-				this.goodsInOutInputTempDao.updateSetWhere(oldSessionId, oldCompanyCd, oldOfficeCd, oldGoodsId, oldGoodsSalesKbn, null, null, null, null, null, oldGoodsOrderTarget, null);
+				Boolean saveMoveGoodsFlag		= gioitDto.getSaveMoveGoodsFlag();
+				this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(oldSessionId, oldCompanyCd, oldOfficeCd, oldGoodsId, oldGoodsSalesKbn, null, null, null, null, null, oldGoodsOrderTarget, null, saveMoveGoodsFlag);
 			}
 		}
 
@@ -293,7 +294,8 @@ public class Hmma02440Logic extends Hmma024Logic {
 				Integer goodsInMoveSalesCnt		= gioitDto.getGoodsInMoveSalesCnt() ;
 				Boolean goodsOrderTarget		= gioitDto.getGoodsOrderTarget() ;
 				String updUser					= haUserId ;
-				cnt += this.goodsInOutInputTempDao.updateSetWhere(sessionId, companyCd, officeCd, goodsId, goodsSalesKbn, goodsOutDisposalCnt, goodsOutMoveOfficeCnt, goodsOutMoveSalesCnt, goodsInMoveOfficeCnt, goodsInMoveSalesCnt, goodsOrderTarget, updUser);
+				Boolean saveMoveGoodsFlag		= gioitDto.getSaveMoveGoodsFlag();
+				cnt += this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(sessionId, companyCd, officeCd, goodsId, goodsSalesKbn, goodsOutDisposalCnt, goodsOutMoveOfficeCnt, goodsOutMoveSalesCnt, goodsInMoveOfficeCnt, goodsInMoveSalesCnt, goodsOrderTarget, updUser, saveMoveGoodsFlag);
 //			}
 		}
 
@@ -950,4 +952,18 @@ public class Hmma02440Logic extends Hmma024Logic {
 	public List<Map<String, String>> selectGroupName(String sessionId, Integer companyCd, Integer officeCd){
 		return this.goodsInOutInputTempDao.selectBySessionIdOfficeGroupName(sessionId, companyCd, officeCd);
 	}
+
+//	/**
+//	 * 商品選択チェックのページ遷移前の状態保存
+//	 */
+//	public List<GoodsInOutInputTempDto> saveMoveGoodsFlag(List<GoodsInOutInputTempDto> goodsInOutInputTempItems) {
+//		for( int i = 0; i <= goodsInOutInputTempItems.size(); i++ ) {
+//			if( goodsInOutInputTempItems.get(i).isMoveGoodsFlag() != goodsInOutInputTempItems.get(i).getSaveMoveGoodsFlag() ) {
+//				goodsInOutInputTempItems.get(i).setSaveMoveGoodsFlag(goodsInOutInputTempItems.get(i).isMoveGoodsFlag());
+//			}
+//		}
+//
+//		return goodsInOutInputTempItems;
+//	}
+
 }

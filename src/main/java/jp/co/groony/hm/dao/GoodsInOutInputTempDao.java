@@ -736,6 +736,33 @@ public interface GoodsInOutInputTempDao {
 			"UPDATE " +
 				"goods_in_out_input_temp " +
 			"SET " +
+			"/*IF goodsOutDisposalCnt	!= null*/goods_out_disposal_cnt		= /*goodsOutDisposalCnt*/,		/*END*/ " +
+			"/*IF goodsOutMoveOfficeCnt	!= null*/goods_out_move_office_cnt	= /*goodsOutMoveOfficeCnt*/,	/*END*/ " +
+			"/*IF goodsOutMoveSalesCnt	!= null*/goods_out_move_sales_cnt	= /*goodsOutMoveSalesCnt*/,		/*END*/ " +
+			"/*IF goodsInMoveOfficeCnt	!= null*/goods_in_move_office_cnt	= /*goodsInMoveOfficeCnt*/,		/*END*/ " +
+			"/*IF goodsInMoveSalesCnt	!= null*/goods_in_move_sales_cnt	= /*goodsInMoveSalesCnt*/,		/*END*/ " +
+			"/*IF goodsOrderTarget		!= null*/goods_order_target			= /*goodsOrderTarget*/,			/*END*/ " +
+			"/*IF updUser				!= null*/upd_user					= /*updUser*/,					/*END*/ " +
+			"/*IF saveMoveGoodsFlag == false OR saveMoveGoodsFlag == ture */save_move_goods_flag					= /*saveMoveGoodsFlag*/,	/*END*/ " +
+			"session_id = session_id " +
+		"WHERE " +
+			"session_id				= /*sessionId*/ " +
+			"AND company_cd			= /*companyCd*/ " +
+			"AND office_cd			= /*officeCd*/ " +
+			"AND goods_id			= /*goodsId*/ " +
+			"AND goods_sales_kbn	= /*goodsSalesKbn*/ "
+)
+@Arguments( {					"sessionId",       "companyCd",       "officeCd",      "goodsId",      "goodsSalesKbn",       "goodsOutDisposalCnt",       "goodsOutMoveOfficeCnt",       "goodsOutMoveSalesCnt",       "goodsInMoveOfficeCnt",       "goodsInMoveSalesCnt",       "goodsOrderTarget",      "updUser", "saveMoveGoodsFlag" })
+public int updateSetWhereMoveGoodsFlag(String sessionId, Integer companyCd, Integer officeCd, String goodsId, String goodsSalesKbn, Integer goodsOutDisposalCnt, Integer goodsOutMoveOfficeCnt, Integer goodsOutMoveSalesCnt, Integer goodsInMoveOfficeCnt, Integer goodsInMoveSalesCnt, Boolean goodsOrderTarget, String updUser, boolean saveMoveGoodsFlag );
+
+/**
+ * @param goodsInOutInputTempDto
+ * @return
+ */
+@Sql(
+		"UPDATE " +
+			"goods_in_out_input_temp " +
+		"SET " +
 				"goods_order_target = FALSE " +
 			"WHERE " +
 				"session_id				= /*sessionId*/ " +

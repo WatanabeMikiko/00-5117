@@ -207,6 +207,12 @@ public class GoodsInOutInputTempDto implements Serializable {
 	private boolean moveGoodsDeleteFlag;
 
 	/**
+	 * 商品出庫選択保存フラグ
+	 */
+	private boolean saveMoveGoodsFlag;
+
+
+	/**
 	 * @return sessionId
 	 */
 	@Column("session_id")
@@ -863,6 +869,20 @@ public class GoodsInOutInputTempDto implements Serializable {
 	 */
 	public void setMoveGoodsDeleteFlag(boolean moveGoodsDeleteFlag) {
 		this.moveGoodsDeleteFlag = moveGoodsDeleteFlag;
+	}
+
+	/**
+	 * @return saveMoveGoodsFlag
+	 */
+	public boolean getSaveMoveGoodsFlag() {
+		return saveMoveGoodsFlag;
+	}
+
+	/**
+	 * @param saveMoveGoodsFlag セットする saveMoveGoodsFlag
+	 */
+	public void setSaveMoveGoodsFlag(boolean saveMoveGoodsFlag) {
+		this.saveMoveGoodsFlag = saveMoveGoodsFlag;
 	}
 
 }

@@ -1435,6 +1435,10 @@ public class Hmma02440Page extends Hmma024Page{
 
 		// 商品一覧の取得（ページ単位）
 		this.goodsInOutInputTempItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schGoodsGroupName,this.schSupplierCd, this.sortType02440, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1, null);
+		for( int n = 0; n <= this.goodsInOutInputTempItems.size(); n++ ) {
+			if( this.goodsInOutInputTempItems.get(n).isMoveGoodsFlag() != this.goodsInOutInputTempItems.get(n).getSaveMoveGoodsFlag() ) {
+				this.goodsInOutInputTempItems.get(n).setMoveGoodsFlag(this.goodsInOutInputTempItems.get(n).getSaveMoveGoodsFlag());			}
+		}
 
 		// 在庫金額計、在庫原価計のクリア
 		this.goodsStockMoneyTotal = 0;
