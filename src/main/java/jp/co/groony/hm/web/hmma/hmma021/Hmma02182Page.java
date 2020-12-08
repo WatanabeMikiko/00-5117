@@ -957,6 +957,30 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	@SubapplicationScope
 	public int pageNum02182;
 
+	/**
+	 １ページのデータ表示件数
+	 */
+	@SubapplicationScope
+	public String pageLimit02182;
+
+	/**
+	 * １ページのデータ件数リスト
+	 */
+	@PageScope
+	public List<FormListDto> pageLimit02182Items;
+
+	/**
+	 * １ページのデータ件数リスト インデックス
+	 */
+	@PageScope
+	public int pageLimit02182Index;
+
+	/**
+	 * １ページのデータ件数リスト value
+	 */
+	@PageScope
+	public String value;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -976,6 +1000,11 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	 * 販促ユーザグループに関する共通ロジック
 	 */
 	public transient HmHaUserGroupLogic hmHaUserGroupLogic;
+
+	/**
+	 * 施術時間測定タイマー機能の有無の保持
+	 */
+	private String measureTimeModeValue = null;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -1013,7 +1042,7 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 		}
 
 		//店舗グループセット
-		this.initTenpoGroup(false);
+		this.initTenpoGroup(true);
 
 		//販促ユーザグループリストを取得
 		this.schHaUserGrpCdItems = this.hmHaUserGroupLogic.getHaUserGrpList( this.hansokuUserDto.getCompanyCd() );
@@ -1042,6 +1071,10 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 
 		// レイアウト情報設定
 		this.setInfoForLayout();
+
+		//１ページのデータ件数リストの設定
+		if(null == this.pageLimit02182Items)
+			this.pageLimit02182Items = this.hmCommonLogic.getFormList(null, HmConst.HCD_LISTNUM_CD);
 
 		//カレンダー日付選択時処理
 		if( true == this.monthlySelected ) {
@@ -1284,9 +1317,7 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	 */
 	@Override
 	public String getPageLimit() {
-//		return this.pageLimit02182;
-		//10件固定
-		return "10";
+		return this.pageLimit02182;
 	}
 
 	/**
@@ -1295,7 +1326,7 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	 */
 	@Override
 	public void setPageLimit(String pageLimit) {
-		//this.pageLimit02182 = pageLimit;
+		this.pageLimit02182 = pageLimit;
 	}
 
 /*----------------------------------------------*/
@@ -1750,51 +1781,51 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 		return "movePage021('02182','doMoveSelfPage',0,false,false,true," + this.lastPageNum + ");";
 	}
 
-//	/**
-//	 * 表示件数選択項目オンクリックイベント
-//	 * @return
-//	 */
-//	public String getDoSelectPageLimitLinksOnclick() {
-//
-//		return 	"linkSubmit('includeChildBody:hmma02182Form:pageLimit02182Items:" + this.pageLimit02182Index + ":doSelectPageLimit');";
-//	}
-//
-//	/**
-//	 * 表示件数選択時処理
-//	 *
-//	 */
-//	public Class<?> doSelectPageLimit() throws IOException, ParseException {
-//
-//		FormListDto formListDto =
-//			this.pageLimit02182Items.get( this.pageLimit02182Index );
-//
-//		this.pageLimit02182 = formListDto.getValue();
-//
-//		//再検索
-//		this.createHikaku(true);
-//
-//		return null;
-//	}
-//
-//	/**
-//	 * 表示件数選択項目 表示設定
-//	 * @return
-//	 */
-//	public String getPageLimitListClass() {
-//
-//		FormListDto formListDto =
-//			this.pageLimit02182Items.get( this.pageLimit02182Index );
-//
-//		if( null == this.pageLimit02182 ) {
-//			return "";
-//		}
-//
-//		if( Integer.parseInt( this.pageLimit02182 ) == Integer.parseInt( formListDto.getValue() ) ) {
-//			return "stay";
-//		} else {
-//			return "";
-//		}
-//	}
+	/**
+	 * 表示件数選択項目オンクリックイベント
+	 * @return
+	 */
+	public String getDoSelectPageLimitLinksOnclick() {
+
+		return 	"linkSubmit('includeChildBody:hmma02182Form:pageLimit02182Items:" + this.pageLimit02182Index + ":doSelectPageLimit');";
+	}
+
+	/**
+	 * 表示件数選択時処理
+	 *
+	 */
+	public Class<?> doSelectPageLimit() throws IOException, ParseException {
+
+		FormListDto formListDto =
+			this.pageLimit02182Items.get( this.pageLimit02182Index );
+
+		this.pageLimit02182 = formListDto.getValue();
+
+		//再検索
+		this.createHikaku(true);
+
+		return null;
+	}
+
+	/**
+	 * 表示件数選択項目 表示設定
+	 * @return
+	 */
+	public String getPageLimitListClass() {
+
+		FormListDto formListDto =
+			this.pageLimit02182Items.get( this.pageLimit02182Index );
+
+		if( null == this.pageLimit02182 ) {
+			return "";
+		}
+
+		if( Integer.parseInt( this.pageLimit02182 ) == Integer.parseInt( formListDto.getValue() ) ) {
+			return "stay";
+		} else {
+			return "";
+		}
+	}
 
 	/**
 	 * エクスポートの表示文字列
@@ -1909,8 +1940,10 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	 * @return 表示切替
 	 */
 	public boolean isMeasureTimeMode() {
-		 String measureTimeMode = this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, "measure.time.mode");
-		 if(measureTimeMode != null &&  HmConst.PARAM_ON.equals(measureTimeMode)){
+		if (null == measureTimeModeValue) {
+			measureTimeModeValue = this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, "measure.time.mode");
+		}
+		 if(measureTimeModeValue != null &&  HmConst.PARAM_ON.equals(measureTimeModeValue)){
 			 return true;
 		 }else{
 			 return false;

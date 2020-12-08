@@ -123,7 +123,7 @@ public class Hmma02182Logic extends Hmma021Logic {
 
 		this.salesResultsTantouHikakuDao.createSalBetweenTemp(companyCd, startDate, endDate);
 		this.salesResultsTantouHikakuDao.createSalBetweenTempPkey();
-		this.salesResultsTantouHikakuDao.createVacuumAnalyzeTempSalBetween();
+		//this.salesResultsTantouHikakuDao.createVacuumAnalyzeTempSalBetween();
 
 		int cnt = this.salesResultsTantouHikakuDao.selectSalesResultsTantouCntTemp(companyCd, tenpoGroupNo, null,
 			true, startDate, endDate, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn());
@@ -281,7 +281,7 @@ public class Hmma02182Logic extends Hmma021Logic {
 		if (haUserIdList != null && haUserIdList.size() > 0) {
 			this.salesResultsTantouHikakuDao.createTableSalesStaffTempRivisitMonths2(companyCd, haUserIdList);
 			this.salesResultsTantouHikakuDao.createIndexSalesStaffTempRivisitMonths2();
-			this.salesResultsTantouHikakuDao.createVacuumAnalyzeSalesStaffTempRivisitMonths2();
+			//this.salesResultsTantouHikakuDao.createVacuumAnalyzeSalesStaffTempRivisitMonths2();
 
 			rivisitList = this.salesResultsTantouHikakuDao.selectRivisitMonths2(companyCd, startMonths, endMonths, haUserIdList);
 			this.salesResultsTantouHikakuDao.deleteTableSalesStaffTempRivisitMonths2();

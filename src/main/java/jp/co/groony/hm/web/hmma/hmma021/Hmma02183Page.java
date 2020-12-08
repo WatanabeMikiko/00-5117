@@ -924,6 +924,12 @@ public class Hmma02183Page extends Hmma21ComScissorsPage {
 	 */
 	public transient HmHaUserGroupLogic hmHaUserGroupLogic;
 
+	/**
+	 * 施術時間測定タイマー機能の有無の保持
+	 */
+	@PageScope
+	private String measureTimeModeValue = null;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -952,7 +958,7 @@ public class Hmma02183Page extends Hmma21ComScissorsPage {
 		}
 
 		//店舗グループセット
-		this.initTenpoGroup(false);
+		this.initTenpoGroup(true);
 
 		//日付が設定されていない場合設定
 		if(this.kijyunDate == null){
@@ -1474,8 +1480,11 @@ public class Hmma02183Page extends Hmma21ComScissorsPage {
 	 * @return 表示切替
 	 */
 	public boolean isMeasureTimeMode() {
-		 String measureTimeMode = this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, "measure.time.mode");
-		 if(measureTimeMode != null &&  HmConst.PARAM_ON.equals(measureTimeMode)){
+		if (null == this.measureTimeModeValue) {
+			String mtmValue = this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, "measure.time.mode");
+			this.measureTimeModeValue = mtmValue != null ? mtmValue : HmConst.PARAM_OFF;
+		}
+		 if(this.measureTimeModeValue != null &&  HmConst.PARAM_ON.equals(this.measureTimeModeValue)){
 			 return true;
 		 }else{
 			 return false;

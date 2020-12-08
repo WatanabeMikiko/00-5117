@@ -10,7 +10,7 @@ import java.util.Map;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.DiscountTicketDto;
-import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsDto;
+import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsExpDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketTotalDto;
 import jp.co.groony.hm.dto.SalesReportTantouDto;
 
@@ -3089,7 +3089,8 @@ public interface SalesResultsTantouHikakuDao {
 			"      sd.sales_no, " +
 			"      sd.sales_details_no, " +
 			"      ss.allotment_rate, " +
-			"      s.sal_head_count " +
+			"      s.sal_head_count, " +
+			"      ss.ha_user_id " +
 			"    FROM " +
 			"      sales s " +
 
@@ -3117,7 +3118,11 @@ public interface SalesResultsTantouHikakuDao {
 			"    AND " +
 			"      sd.sales_details_no = ss.sales_details_no " +
 			"    AND " +
-			"      ss.ha_user_id       = /*haUserId*/ " +
+			"    /*IF haUserIdList != null && haUserIdList.size() > 0*/  " +
+			"      ss.ha_user_id       IN /*haUserIdList*/('user1', 'user2') " +
+			"    --ELSE " +
+			"      ss.ha_user_id       IN ('user1') " +
+			"    /*END*/ " +
 
 			"    WHERE " +
 			"      s.company_cd             = /*companyCd*/ " +
@@ -3132,6 +3137,7 @@ public interface SalesResultsTantouHikakuDao {
 			") " +
 
 			"SELECT " +
+			"  b.ha_user_id AS srdtg_ha_user_id, " +
 			"  pdt.discount_ticket_id, " +
 			"  MAX(c.sal_head_count) AS discount_ticket_goods_sum_cnt, " +
 			"  SUM(ROUND(CAST(pdt.discount_ticket_all * b.allotment_rate AS decimal), 0)) AS discount_ticket_goods_sum_price " +
@@ -3171,13 +3177,17 @@ public interface SalesResultsTantouHikakuDao {
 			"AND " +
 			"  pdt.discount_ticket_syu = '" + HmConst.DISCOUNT_TICKET_SYU_BY_GOODS + "' " +  // 割引種別：商品
 			"AND " +
-			"  pdt.discount_ticket_id  = /*discountTicketId*/ " +
+			"/*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
+			"  pdt.discount_ticket_id  IN /*discountTicketIdList*/(0, 1) " +
+			"--ELSE " +
+			"  pdt.discount_ticket_id  IN ( 0 ) " +
+			"/*END*/ " +
 
 			"GROUP BY " +
-			"  pdt.discount_ticket_id "
+			"  srdtg_ha_user_id, pdt.discount_ticket_id "
 		)
-	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserId", "discountTicketId" })
-	public SalesReportDiscountTicketGoodsDto selectDiscountTicketGoodsCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate, String haUserId, Integer discountTicketId);
+	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" })
+	public List<SalesReportDiscountTicketGoodsExpDto> selectDiscountTicketGoodsCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate, List<String> haUserIdList, List<Integer> discountTicketIdList);
 
 	/**
 	 * 指定期間で使用された割引券(合計)の件数・金額(集計)

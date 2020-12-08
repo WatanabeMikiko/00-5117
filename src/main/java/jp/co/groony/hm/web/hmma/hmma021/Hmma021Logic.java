@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.apache.log4j.Logger;
 
@@ -55,6 +57,7 @@ import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.KounyuServiceDto;
 import jp.co.groony.hm.dto.SalesExpDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsDto;
+import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsExpDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketTotalDto;
 import jp.co.groony.hm.dto.SalesTechSellDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
@@ -1095,7 +1098,7 @@ public class Hmma021Logic extends HmmaLogic {
 		AccountingPeriodDto apDto = this.accountingPeriodDao.selectByDateAndCompanyCd(companyCd, GrDate.getSysDate());
 		//年度の追加は毎月2日にバッチで行っているので年度替りの1日に取得できない。その場合は前日で取得する。2日行っているのは1日がサーバ負荷が高い為。
 		if (apDto==null) {
-			apDto = this.accountingPeriodDao.selectByDateAndCompanyCd(companyCd, GrDate.addDate(GrDate.getSysDate(), -1));			
+			apDto = this.accountingPeriodDao.selectByDateAndCompanyCd(companyCd, GrDate.addDate(GrDate.getSysDate(), -1));
 		}
 		return apDto!=null ? apDto.getApNo() : null;
 	}
@@ -3619,23 +3622,48 @@ public class Hmma021Logic extends HmmaLogic {
 				e.printStackTrace();
 			}
 			srth.createIndexDiscountTicketTotalCountAndPrice();
-	
-			for (SalesResultsTantouHikakuDto dto : srthItems) {
-				//取得した使用割引券IDより件数・金額を取得
-				List<SalesReportDiscountTicketGoodsDto> tmpGoodsList = new ArrayList<SalesReportDiscountTicketGoodsDto>();
-				for (DiscountTicketDto dtdList : dtGoodsTitleItems) {
-					SalesReportDiscountTicketGoodsDto dtG = srth.selectDiscountTicketGoodsCountAndPrice(companyCd, kijyunDateFrom, kijyunDateTo, dto.getSrthHaUserId(), dtdList.getDiscountTicketId());
-					if (dtG == null) {
-						SalesReportDiscountTicketGoodsDto tmpItem = new SalesReportDiscountTicketGoodsDto();
-						tmpItem.setDiscountTicketGoodsSumCnt(0);
-						tmpItem.setDiscountTicketGoodsSumPrice(0L);
-						tmpGoodsList.add(tmpItem);
-					} else {
-						tmpGoodsList.add(dtG);
-					}
+
+			// 使用割引券IDをListに詰める
+			List<Integer> discountTicketIds = new ArrayList<Integer>();
+			for (DiscountTicketDto dtdList : dtGoodsTitleItems) {
+				discountTicketIds.add(dtdList.getDiscountTicketId());
+			}
+			// クエリ用のスタッフ名Listを詰める & Mapの枠を作る
+			List<String> srthHaUserIds = new ArrayList<String>();
+			Map<String, ArrayList<SalesReportDiscountTicketGoodsDto>> srdtgGoodsListMap = new HashMap<String, ArrayList<SalesReportDiscountTicketGoodsDto>>();
+			for (SalesResultsTantouHikakuDto srthItem : srthItems) {
+				srthHaUserIds.add(srthItem.getSrthHaUserId());
+				srdtgGoodsListMap.put(srthItem.getSrthHaUserId(), new ArrayList<SalesReportDiscountTicketGoodsDto>());
+			}
+
+			//取得した使用割引券IDより件数・金額を取得
+			List<SalesReportDiscountTicketGoodsExpDto> tmpGoodsList = srth.selectDiscountTicketGoodsCountAndPrice(companyCd, kijyunDateFrom, kijyunDateTo, srthHaUserIds, discountTicketIds);
+			if (null == tmpGoodsList) {
+				tmpGoodsList = new ArrayList<SalesReportDiscountTicketGoodsExpDto>();
+			}
+
+			// スタッフ名別の割引券ID一覧を作成する
+
+			// MapのValueに割引券IDを詰める
+			for (SalesReportDiscountTicketGoodsExpDto srdtgItem : tmpGoodsList) {
+				List<SalesReportDiscountTicketGoodsDto> l = srdtgGoodsListMap.get(srdtgItem.getSrdtgHaUserId());
+				if (null != l) {
+					l.add(srdtgItem.getSalesReportDiscountTicketGoodsDto());
 				}
-				dto.setDiscountTicketGoodsItems(tmpGoodsList);
-	
+			}
+			// スタッフが使用しなかった割引券ID分の空値をListに追加する
+			for (String haUserId : srthHaUserIds) {
+				List<SalesReportDiscountTicketGoodsDto> l = srdtgGoodsListMap.get(haUserId);
+				Integer lSize = l.size();
+				for (Integer addCnt = 0; addCnt < discountTicketIds.size() - lSize; addCnt++) {
+					SalesReportDiscountTicketGoodsDto tmpItem = new SalesReportDiscountTicketGoodsDto();
+					tmpItem.setDiscountTicketGoodsSumCnt(0);
+					tmpItem.setDiscountTicketGoodsSumPrice(0L);
+					l.add(tmpItem);
+				}
+			}
+
+			for (SalesResultsTantouHikakuDto dto : srthItems) {
 				//取得した使用割引券IDより件数・金額を取得
 				List<SalesReportDiscountTicketTotalDto> tmpTotalList = new ArrayList<SalesReportDiscountTicketTotalDto>();
 				for (DiscountTicketDto dtdList : dtTotalTitleItems) {
@@ -3650,6 +3678,8 @@ public class Hmma021Logic extends HmmaLogic {
 						tmpTotalList.add(dtT);
 					}
 				}
+
+				dto.setDiscountTicketGoodsItems(srdtgGoodsListMap.get(dto.getSrthHaUserId()));
 				dto.setDiscountTicketTotalItems(tmpTotalList);
 			}
     	} finally {
