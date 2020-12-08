@@ -1430,6 +1430,7 @@ public class Hmma02440Page extends Hmma024Page{
 			Map<String, String> columnInfo	= columnInfoList.get(i) ;
 			String columnName	= columnInfo.get("groupname");
 			String columnComment	= columnInfo.get("groupname");
+			if( columnName == null || columnComment == null ) continue;
 			this.schGoodsGroupNameItems.add(new FormListDto(columnComment, columnName));
 		}
 
