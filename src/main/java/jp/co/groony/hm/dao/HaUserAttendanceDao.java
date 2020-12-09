@@ -238,12 +238,22 @@ public interface HaUserAttendanceDao {
 			"ON  " +
 			"     hua.company_cd = hnsk1.company_cd " +
 			"AND  hua.ha_user_id = hnsk1.ha_user_id " +
-			"ORDER BY hnsk1.ha_user_name ASC " +
+			"LEFT JOIN ha_user_all_dsp_order huado " +
+				"ON hnsk1.company_cd = huado.company_cd " +
+				"AND hnsk1.ha_user_id = huado.ha_user_id " +
+			"LEFT JOIN ha_user_tenpo_group_dsp_order hutgd " +
+				"ON hnsk1.company_cd = hutgd.company_cd " +
+				"AND hnsk1.tenpo_group_no = hutgd.tenpo_group_no " +
+				"AND hnsk1.ha_user_id = hutgd.ha_user_id " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_ASC*/ORDER BY huado.dsp_order ASC, hnsk1.ha_user_name ASC/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_DESC*/ORDER BY huado.dsp_order DESC, hnsk1.ha_user_name ASC/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC*/ORDER BY hutgd.dsp_order ASC, hnsk1.ha_user_name ASC/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_DESC*/ORDER BY hutgd.dsp_order DESC, hnsk1.ha_user_name ASC/*END*/ " +
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +
 			"/*IF dispCnt != null*/ LIMIT /*dispCnt*/10 /*END*/"
 	)
-	@Arguments( { "companyCd", "startDate", "endDate", "tenpoGroupNo", "dispCntFrom", "dispCnt" })
-	public List<HaUserAttendanceDto> selectHaUserAttendanceMonth( Integer companyCd, Timestamp startDate, Timestamp endDate, Integer tenpoGroupNo, Integer dispCntFrom, Integer dispCnt );
+	@Arguments( { "companyCd", "startDate", "endDate", "tenpoGroupNo", "dispCntFrom", "dispCnt", "sortType" })
+	public List<HaUserAttendanceDto> selectHaUserAttendanceMonth( Integer companyCd, Timestamp startDate, Timestamp endDate, Integer tenpoGroupNo, Integer dispCntFrom, Integer dispCnt, String sortType );
 	/**
 	 * 月別の勤怠管理一覧件数
 	 * @param 会社コード、集計開始日、集計終了日

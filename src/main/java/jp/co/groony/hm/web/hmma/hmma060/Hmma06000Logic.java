@@ -15,8 +15,10 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.HaUserAttendanceDao;
+import jp.co.groony.hm.dao.TenpoGroupDao;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HaUserAttendanceLogic;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
@@ -36,6 +38,8 @@ public class Hmma06000Logic extends Hmma060Logic {
 	 * 勤怠管理TBL DAO
 	 */
 	public HaUserAttendanceDao haUserAttendanceDao;
+
+	public TenpoGroupDao tenpoGroupDao;
 
 	/**
 	 * 当年から前後param[tickets.limit.date.year]の年リスト
@@ -93,7 +97,7 @@ public class Hmma06000Logic extends Hmma060Logic {
 	 * @throws ParseException
 	 */
 	public List<HaUserAttendanceDto> getHaUserAttendanceDtoList(Integer companyCd, Integer year,Integer month, Integer tenpoGroupNo,
-			Integer dispCntFrom, Integer dispCntTo) throws ParseException {
+			Integer dispCntFrom, Integer dispCntTo, String sortType) throws ParseException {
 
 		//集計月作成
 		Timestamp startDate = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
@@ -109,7 +113,7 @@ public class Hmma06000Logic extends Hmma060Logic {
 		//勤怠管理DAOより指定月のユーザー毎の勤怠情報を取得する
 		List<HaUserAttendanceDto> haUserAttendanceItems = this.haUserAttendanceDao.selectHaUserAttendanceMonth(companyCd, startDate, endDate, tenpoGroupNo,
 															(dispCntFrom-1),
-															(dispCntTo-dispCntFrom+1));
+															(dispCntTo-dispCntFrom+1), sortType);
 		for (HaUserAttendanceDto dto : haUserAttendanceItems) {
 
 			// 月間実働時間を時間/分へ変換する
@@ -156,7 +160,7 @@ public class Hmma06000Logic extends Hmma060Logic {
 		List<HaUserAttendanceDto> haUserAttendanceExportItems = this.haUserAttendanceDao.selectHaUserAttendanceMonth(
 				page.getHansokuUserDto().getCompanyCd(), startDate, endDate, page.tenpoGroup,
 				0,
-				ALL_ITEMS);
+				ALL_ITEMS,null);
 
 		// エクスポートファイルパスの作成
 		//ファイル削除(exportdataを利用する)
@@ -259,6 +263,20 @@ public class Hmma06000Logic extends Hmma060Logic {
 			HmConst.HAUSER_EXPORT_FOLDER_NAME;
 
 		return ret;
+	}
+
+	/**
+	 * 店舗グループか単独店舗か判定する
+	 * @param groupTenpoNo
+	 * @return
+	 */
+	public boolean isTenpoGroupCheck(Integer groupTenpoNo) {
+		TenpoGroupDto tenpoGroupDto = tenpoGroupDao.selectById(groupTenpoNo);
+		if(HmConst.TENPO_GROUP_KBN_ONE.equals(tenpoGroupDto.getTenpoGroupKbn())){
+			return false;
+		}else{
+			return true;
+		}
 	}
 
 }

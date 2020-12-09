@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテ > スタッフ表示順設定</title>
+<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+<script type="text/javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="../../../js/jquery/tablednd/jquery.tablednd.0.7.min.js"></script>
+<span id="isTenpo-1" te:omittag="true">
+<script type="text/javascript">
+<!--
+// 初期化
+$(document).ready(function() {
+	// Drag スタイルは customDragClass
+	$("#staffDspTable").tableDnD({onDragClass:"customDragClass"});
+});
+
+function dataSetLinkSubmit() {
+
+	var maxRowLength = $("#haUserAllDspOrderItems tr").length + 1;
+
+	for(var i = 1;i < maxRowLength;i++) {
+		$('#haUserAllDspOrderItems tr:nth-child('+i+') td:nth-child(4) input').val(i);
+	}
+
+	linkSubmit('doUpdate');
+
+	return true;
+}
+
+// -->
+</script>
+</span>
+</head>
+<body>
+<form id="hmma090N0Form" onSubmit="return doubleSubmitChk()">
+	<div id="subMenu">
+		<div id="subMenuRight" class="subMenuLinks">
+			<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテに戻る</a>
+			<input type="submit" id="doHmma09000" style="display:none;"/>
+		</div><!-- subMenuRight -->
+	</div><!-- subMenu -->
+
+	<h2>
+		<div class="h2border">&nbsp;</div><a onclick="linkSubmit('doHmma09083');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/rowChange.png" class="mb2" />全店舗のスタッフ並び替え
+		<input type="submit" id="doHmma09083" style="display:none;"/>
+	</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning">
+			<p><span id="messages" class="stames"/></p>
+		</div>
+	</div>
+
+<span id="isTenpo-10">
+	<div class="tableBack pt10 pb10 pl15 pr15">
+		<p>スタッフの表示順をドラッグ・アンド・ドロップにて指定します。</p>
+	</div>
+
+	<div class="tableBack">
+		<input type="hidden" id="haUserAllDspOrderItemsSave" />
+		<table width="100%" class="maillist">
+			<thead>
+			<tr class="maillist_title">
+				<td  width="36">
+				</td>
+				<td class="nowrap">
+					<p>スタッフ名</p>
+				</td>
+				<td width="186">
+					<p>職種</p>
+				</td>
+				<td width="186">
+					<p>対応可能人数</p>
+				</td>
+			</tr>
+			</thead>
+		</table>
+		<div class="sortItemTable">
+			<table id="staffDspTable" width="100%">
+				<!-- 繰り返し-->
+				<tbody id="haUserAllDspOrderItems" class="sortTable">
+					<tr onselectstart="return false">
+						<td>
+						</td>
+						<td class="mainCell">
+							<input type="hidden" id="haUserId" />
+							<img id="kyaSexImg" src="dummy"  class="mb2 mr1" />
+							<span id="haUserName" te:omittag="true" />
+						</td>
+						<td style="width:186px;">
+							<span id="haUserRoleName" te:omittag="true" />
+						</td>
+						<td class="end" style="width:186px;">
+							<span class="numberM"><span id="reservationCapacity" te:omittag="true" /></span><span class="mTani">人</span>
+							<input type="hidden" id="dspOrder" size="5"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+		<a onclick="dataSetLinkSubmit();" class="btn btn_8c">保存</a>
+		<input type="submit" id="doUpdate" style="display:none;"/>
+	</div>
+
+	<div class="tableBack pt10 pl15 pr15 pb10">
+		<a onclick="linkSubmit('doHmma09083');" class="backSamePage">戻る</a>
+		<input type="submit" id="doHmma09083" style="display:none;" />
+	</div>
+
+</span>
+
+</form>
+
+
+</body></html>

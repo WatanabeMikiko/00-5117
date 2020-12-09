@@ -20,6 +20,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrStr;
 
 /**
@@ -135,7 +136,7 @@ public class Hmma00100Page extends Hmma001Page {
 	 */
 	@SubapplicationScope
 	public String rinxFeedTenpoGroupName;
-	
+
 	/**
 	 * 幹部フラグ
 	 */
@@ -186,7 +187,7 @@ public class Hmma00100Page extends Hmma001Page {
 	 */
 	@SubapplicationScope
 	public List<FormListDto> rinxFeedRenpoGroupNoSearchItems;
-	
+
 	/**
 	 * 幹部フラグ（検索条件）リスト
 	 */
@@ -225,7 +226,7 @@ public class Hmma00100Page extends Hmma001Page {
 	 */
 	@SubapplicationScope
 	public Boolean clkNextFlg00100;
-	
+
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -290,7 +291,7 @@ public class Hmma00100Page extends Hmma001Page {
 			this.tenpoGroupLogic.getTenpoGroupLis(
 					this.hansokuUserDto.getCompanyCd(),
 					this.hansokuUserDto.getHaUserId(), true, true, true);
-		
+
 		//フィード投稿閲覧範囲（検索条件）リスト設定
 		this.rinxFeedRenpoGroupNoSearchItems = this.tenpoGroupNoSearchItems;
 		//幹部フラグ（検索条件）リスト設定
@@ -328,8 +329,8 @@ public class Hmma00100Page extends Hmma001Page {
 
 		//初期検索
 		if(GrStr.isBlank(this.sortType00100)){
-			//デフォルトソートはユーザ名の昇順
-			this.sortType00100 = HmConst.SORT_HA_USERNAME_ASC;
+			//デフォルトソートはスタッフ表示順及びユーザ名の昇順
+			this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
 		}
 
 		Integer grpCd = null == this.haUserGrpCdSerach ? null : Integer.valueOf( this.haUserGrpCdSerach );
@@ -340,6 +341,17 @@ public class Hmma00100Page extends Hmma001Page {
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
+
+		//店舗グループでの検索でソート適用
+		if(tenpoGroupNoSearch != null){
+			boolean isTenpoGroup = this.hmma00100Logic.isTenpoGroupCheck(tenpoGroupNoSearch);
+			if(isTenpoGroup == true){
+				this.sortType00100 = HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC;
+			}
+		}else if(tenpoGroupNoSearch == null){
+			//店舗グループが未選択になった場合ソート設定
+			this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+		}
 
 		// ユーザ一覧の取得（ページ単位）
 		this.haUserItems = this.hmma00100Logic.selectHaUser(this, grpCd);

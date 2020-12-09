@@ -13,6 +13,7 @@ import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.UserRoleDao;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.dto.UserRoleDto;
 
 /**
@@ -64,11 +65,25 @@ public class Hmma09081Logic extends Hmma090Logic {
 
 		if (companyCd == null) throw new SRuntimeException("Eapp0003");
 
+		//店舗グループ判定
+		boolean isTenpoGroup = false;
+		if(tenpoGroupNo != null){
+			isTenpoGroup = isTenpoGroupCheck(tenpoGroupNo);
+		}
+
 		List<HansokuUserDto> hansokuUserList;
 		if (dispCntFrom == null || dispCntTo == null) {
-			hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USERNAME_ASC, null, null, null, null, null);
+			if(isTenpoGroup == true){
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC, null, null, null, null, null);
+			}else{
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, null, null, null, null, null);
+			}
 		} else {
-			hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USERNAME_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
+			if(isTenpoGroup == true){
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
+			}else{
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
+			}
 		}
 		if (hansokuUserList == null) hansokuUserList = new  ArrayList<HansokuUserDto>();
 
@@ -154,6 +169,20 @@ public class Hmma09081Logic extends Hmma090Logic {
         }
 
         return formList;
+	}
+
+	/**
+	 * 店舗グループか単独店舗か判定する
+	 * @param groupTenpoNo
+	 * @return
+	 */
+	public boolean isTenpoGroupCheck(Integer groupTenpoNo) {
+		TenpoGroupDto tenpoGroupDto = tenpoGroupDao.selectById(groupTenpoNo);
+		if(HmConst.TENPO_GROUP_KBN_ONE.equals(tenpoGroupDto.getTenpoGroupKbn())){
+			return false;
+		}else{
+			return true;
+		}
 	}
 
 

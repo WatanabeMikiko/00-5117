@@ -17,6 +17,7 @@ import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.HanyouMastDto;
 import jp.co.groony.hm.dto.ServiceDto;
 import jp.co.groony.hm.dto.ServiceFuncMapDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.dto.UserServiceDto;
 import jp.co.groony.hm.dto.UserServicePartDto;
 import jp.co.groony.hm.dto.UserSrvGroupDto;
@@ -437,5 +438,19 @@ public class Hmma00100Logic extends Hmma001Logic {
 		}
 
 		return strHaUserName;
+	}
+
+	/**
+	 * 店舗グループか単独店舗か判定する
+	 * @param groupTenpoNo
+	 * @return
+	 */
+	public boolean isTenpoGroupCheck(Integer groupTenpoNo) {
+		TenpoGroupDto tenpoGroupDto = tenpoGroupDao.selectById(groupTenpoNo);
+		if(HmConst.TENPO_GROUP_KBN_ONE.equals(tenpoGroupDto.getTenpoGroupKbn())){
+			return false;
+		}else{
+			return true;
+		}
 	}
 }

@@ -229,6 +229,13 @@ public interface HansokuUserDao {
 				",(SELECT tenpo_group_name FROM tenpo_group WHERE tenpo_group_no = hu.rinx_feed_tenpo_group_no) as rinx_feed_tenpo_group_name " +
 			"FROM " +
 				"hansoku_user hu " +
+			"LEFT JOIN ha_user_all_dsp_order hua " +
+				"ON hu.company_cd = hua.company_cd " +
+				"AND hu.ha_user_id = hua.ha_user_id " +
+			"LEFT JOIN ha_user_tenpo_group_dsp_order hug " +
+				"ON hu.company_cd = hug.company_cd " +
+				"AND hu.tenpo_group_no = hug.tenpo_group_no " +
+				"AND hu.ha_user_id = hug.ha_user_id " +
 			"WHERE " +
 				"hu.company_cd = /*companyCd*/ " +
 
@@ -241,13 +248,17 @@ public interface HansokuUserDao {
 
 				"/*IF haUserGrpCd != null */AND ha_user_grp_cd = /*haUserGrpCd*//*END*/ " +
 				"/*IF roleKbn != null*/AND role_Kbn = /*roleKbn*//*END*/ " +
-				"/*IF tenpoGroupNo != null*/AND tenpo_group_no = /*tenpoGroupNo*//*END*/ " +
+				"/*IF tenpoGroupNo != null*/AND hu.tenpo_group_no = /*tenpoGroupNo*//*END*/ " +
 				"/*IF rinxFeedRenpoGroupNo != null*/AND rinx_feed_tenpo_group_no = /*rinxFeedRenpoGroupNo*//*END*/ " +
 				"/*IF executiveFlg != null*/AND executive_flg = /*executiveFlg*//*END*/ "+
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERNAME_ASC*/ORDER BY hu.ha_user_furigana ASC, hu.ha_user_name ASC/*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERNAME_DESC*/ORDER BY hu.ha_user_furigana DESC, hu.ha_user_name DESC/*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERGRP_ASC*/ORDER BY haUserGrpName ASC, hu.ha_user_name ASC/*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERGRP_DESC*/ORDER BY haUserGrpName DESC, hu.ha_user_name ASC/*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_ASC*/ORDER BY hua.dsp_order ASC, hu.ha_user_name ASC/*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_DESC*/ORDER BY hua.dsp_order DESC, hu.ha_user_name ASC/*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC*/ORDER BY hug.dsp_order ASC, hu.ha_user_name ASC/*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_DESC*/ORDER BY hug.dsp_order DESC, hu.ha_user_name ASC/*END*/ " +
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +
 			"/*IF dispCnt != null*/ LIMIT /*dispCnt*/10 /*END*/"
 		)
@@ -1534,14 +1545,18 @@ public interface HansokuUserDao {
 	 */
 	@Sql(
 		"SELECT " +
-			"* " +
+			"hu.* " +
+			",hua.dsp_order " +
 		"FROM " +
-			"hansoku_user " +
+			"hansoku_user hu " +
+		"LEFT JOIN ha_user_all_dsp_order hua " +
+			"ON hu.company_cd = hua.company_cd " +
+			"AND hu.ha_user_id = hua.ha_user_id " +
 		"WHERE " +
-			"company_cd = /*companyCd*/ " +
+			"hu.company_cd = /*companyCd*/ " +
 			"AND " +
 			"( " +
-				"ha_user_id IN ( " +
+				"hu.ha_user_id IN ( " +
 					"SELECT " +
 						"ha_user_id " +
 					"FROM " +
@@ -1551,7 +1566,7 @@ public interface HansokuUserDao {
 						"AND func_cd	= /*funcCd*/ " +
 				") " +
 				"OR " +
-				"ha_user_grp_cd IN ( " +
+				"hu.ha_user_grp_cd IN ( " +
 					"SELECT " +
 						"ha_user_grp_cd " +
 					"FROM " +
@@ -1562,7 +1577,7 @@ public interface HansokuUserDao {
 				") " +
 			") " +
 		"ORDER BY " +
-			"ha_user_id"
+			"hua.dsp_order, hu.ha_user_id"
 	)
 	@Arguments( { "companyCd", "funcCd" })
 	public List<HansokuUserDto> getAuthUser(Integer companyCd, String funcCd);
@@ -1880,6 +1895,7 @@ public interface HansokuUserDao {
 			"  ,hu.ha_user_name ha_user_name " +
 			"  ,hu.tenpo_group_no tenpo_group_no " +
 			"  ,hu.ha_user_grp_cd  " +
+			"  ,hud.dsp_order AS dsp_order " +
 			" FROM " +
 			"  hansoku_user hu " +
 			" INNER JOIN tenpo_group_mapping tgm " +
@@ -1887,6 +1903,10 @@ public interface HansokuUserDao {
 			" AND hu.tenpo_group_no = tgm.tenpo_group_no " +
 			" AND hu.company_cd = /*companyCd*/ " +
 			" AND tgm.office_cd = /*officeCd*/ " +
+			"LEFT JOIN ha_user_dsp_order hud " +
+			"  ON hu.company_cd = hud.company_cd " +
+			"  AND hu.ha_user_id = hud.ha_user_id " +
+			"  AND tgm.office_cd = hud.office_cd " +
 			" UNION " +
 // ▽主担当者(sales.sal_ha_user_id)のみでなく全担当者(sales_staff.ha_user_id)を参照する▽
 //			" SELECT " +
@@ -1904,6 +1924,7 @@ public interface HansokuUserDao {
 			"  ,hu.ha_user_name   AS ha_user_name " +
 			"  ,hu.tenpo_group_no AS tenpo_group_no " +
 			"  ,hu.ha_user_grp_cd AS ha_user_grp_cd " +
+			"  ,null AS dsp_order " +
 			" FROM ( SELECT DISTINCT ha_user_id FROM ( SELECT company_cd, office_cd, sal_term_id AS term_id, sales_no " +
 // △主担当者(sales.sal_ha_user_id)のみでなく全担当者(sales_staff.ha_user_id)を参照する△
 			"  FROM " +
@@ -1926,7 +1947,7 @@ public interface HansokuUserDao {
 //			" AND s.sal_ha_user_id = hu.ha_user_id " +
 			" AND s.ha_user_id = hu.ha_user_id " +
 // △主担当者(sales.sal_ha_user_id)のみでなく全担当者(sales_staff.ha_user_id)を参照する△
-			" ORDER BY ha_user_id ASC " +
+			" ORDER BY dsp_order ASC, ha_user_id ASC " +
 			"/*IF dispCntFrom != null && dispCnt != null*/ " +
 			" OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/9 " +
 			"/*END*/ "

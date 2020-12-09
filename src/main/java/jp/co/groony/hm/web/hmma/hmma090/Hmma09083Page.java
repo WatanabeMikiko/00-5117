@@ -400,6 +400,22 @@ public class Hmma09083Page extends Hmma090Page {
 		return Hmma090C8Page.class;
 	}
 
+	/**
+	 * 全店スタッフ表示順 スタッフ一覧
+	 * @return Class
+	 */
+	public Class<?> doHmma090N0() {
+		return Hmma090N0Page.class;
+	}
+
+	/**
+	 * 全店スタッフ表示順 スタッフ一覧
+	 * @return Class
+	 */
+	public Class<?> doHmma090N1() {
+		return Hmma090N1Page.class;
+	}
+
 	/*----------------------------------------------*/
 	/* ダイナミックプロパティ						*/
 	/*----------------------------------------------*/

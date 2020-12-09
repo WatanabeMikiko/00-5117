@@ -91,4 +91,10 @@ public abstract class Hmma060Page extends HmmaPage{
 	@SubapplicationScope
 	public Integer tenpoGroup;
 
+	/**
+	 * 勤怠管理画面のソートタイプ
+	 */
+	@SubapplicationScope
+	public String sortType06000;
+
 }

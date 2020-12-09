@@ -1309,6 +1309,27 @@ public class HmConst {
 	 */
 	public static final String SORT_GOODS_GROUP_NAME_DESC = "GOODS_GROUP_NAME_DESC";
 
+	/**
+	 * ソートタイプ－スタッフ表示順（昇順）
+	 */
+	public static final String SORT_HA_USER_DSP_ORDER_ASC = "SORT_HA_USER_DSP_ORDER_ASC";
+
+	/**
+	 * ソートタイプ－スタッフ表示順（降順）
+	 */
+	public static final String SORT_HA_USER_DSP_ORDER_DESC = "SORT_HA_USER_DSP_ORDER_DESC";
+
+	/**
+	 * ソートタイプ－スタッフ表示順－店舗グループ（昇順）
+	 */
+	public static final String SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC = "SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC";
+
+	/**
+	 * ソートタイプ－スタッフ表示順－店舗グループ（降順）
+	 */
+	public static final String SORT_HA_USER_TENPO_GROUP_DSP_ORDER_DESC = "SORT_HA_USER_TENPO_GROUP_DSP_ORDER_DESC";
+
+
 /*----------------------------------------------*/
 /* プロパティファイル関連						*/
 /*----------------------------------------------*/

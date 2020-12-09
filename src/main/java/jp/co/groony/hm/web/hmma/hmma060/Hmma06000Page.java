@@ -464,6 +464,22 @@ public class Hmma06000Page extends Hmma060Page{
 	 * @throws ParseException
 	 */
 	public void search( final boolean initPageFlg) throws NumberFormatException, ParseException {
+		//初期検索
+		if(GrStr.isBlank(this.sortType06000)){
+			//デフォルトソートはスタッフ表示順及びユーザ名の昇順
+			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+		}
+
+		//店舗グループでの検索でソート適用
+		if(this.tenpoGroup != null){
+			boolean isTenpoGroup = this.Hmma06000Logic.isTenpoGroupCheck(this.tenpoGroup);
+			if(isTenpoGroup == true){
+				this.sortType06000 = HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC;
+			}
+		}else if(this.tenpoGroup == null){
+			//店舗グループが未選択になった場合ソート設定
+			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+		}
 
 		// ページ遷移操作情報セット
 		this.settingPageNumInfo();
@@ -484,7 +500,8 @@ public class Hmma06000Page extends Hmma060Page{
 				this.year,
 				this.month, this.tenpoGroup,
 				this.dispCntFrom,
-				this.dispCntTo);
+				this.dispCntTo,
+				this.sortType06000);
 	}
 
 	/**
