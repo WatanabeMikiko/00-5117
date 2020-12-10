@@ -64,7 +64,7 @@ public class Hmma0244ALogic extends Hmma024Logic {
 	 * @return
 	 */
 	public int getCntGoodsInOutHistory(Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName,
-			String productId,Timestamp workStartTime, Timestamp workEndTime,String shopName,Integer[] workCategory,String salesFlg,Integer[] goodsSalesAndReturnCategory
+			String productId,Timestamp workStartTime, Timestamp workEndTime,String[] shopName,Integer[] workCategory,String salesFlg,Integer[] goodsSalesAndReturnCategory
 			,String supplierCd,String[] schGoodsNameMulti){
 		String goodsSalesKbn = "";
 
@@ -79,8 +79,18 @@ public class Hmma0244ALogic extends Hmma024Logic {
 		}
 
 		Integer totalCount = 0;
-		String isSameShop = officeCd.toString().equalsIgnoreCase(shopName) ? shopName: null;
-		shopName = officeCd.toString().equalsIgnoreCase(shopName) ? null:shopName;
+		String isSameShop = null;
+		if(shopName != null && shopName.length == 1){
+			String shopname = shopName[0];
+			isSameShop = officeCd.toString().equalsIgnoreCase(shopname) ? shopname: null;
+			if(officeCd.toString().equalsIgnoreCase(shopname)){
+				shopName = null;
+			}else{
+				shopName[0] = shopname;
+			}
+		}else if(shopName != null && shopName.length == 0){
+			shopName = null;
+		}
 
 		Integer supplierCdInt = supplierCd != null ? Integer.parseInt(supplierCd) : null;
 
@@ -103,7 +113,7 @@ public class Hmma0244ALogic extends Hmma024Logic {
 	 * @return
 	 */
 	public Integer getCntGoodsInOutHistorPrice(Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName,
-			String productId,Timestamp workStartTime, Timestamp workEndTime,String shopName,Integer[] workCategory,String salesFlg,Integer[] goodsSalesAndReturnCategory,
+			String productId,Timestamp workStartTime, Timestamp workEndTime,String[] shopName,Integer[] workCategory,String salesFlg,Integer[] goodsSalesAndReturnCategory,
 			String supplierCd, String[] schGoodsNameMulti){
 		String goodsSalesKbn = "";
 
@@ -118,8 +128,18 @@ public class Hmma0244ALogic extends Hmma024Logic {
 		}
 
 		Integer totalPrice = 0;
-		String isSameShop = officeCd.toString().equalsIgnoreCase(shopName) ? shopName: null;
-		shopName = officeCd.toString().equalsIgnoreCase(shopName) ? null:shopName;
+		String isSameShop = null;
+		if(shopName != null && shopName.length == 1){
+			String shopname = shopName[0];
+			isSameShop = officeCd.toString().equalsIgnoreCase(shopname) ? shopname: null;
+			if(officeCd.toString().equalsIgnoreCase(shopname)){
+				shopName = null;
+			}else{
+				shopName[0] = shopname;
+			}
+		}else if(shopName != null && shopName.length == 0){
+			shopName = null;
+		}
 
 		Integer supplierCdInt = supplierCd != null ? Integer.parseInt(supplierCd) : null;
 
@@ -155,7 +175,7 @@ public class Hmma0244ALogic extends Hmma024Logic {
 	 * @return
 	 */
 	public List<GoodsInOutHistoryDto> getItemsGoodsInOutHistory(Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, int dispCntFrom, int dispCnt
-			,String productId,Timestamp workStartTime, Timestamp workEndTime,String shopName,Integer[] workCategory,String sortType02440,String salesFlg,Integer[] goodsSalesAndReturnCategory
+			,String productId,Timestamp workStartTime, Timestamp workEndTime,String[] shopName,Integer[] workCategory,String sortType02440,String salesFlg,Integer[] goodsSalesAndReturnCategory
 			,String supplierCd, String[] schGoodsNameMulti){
 		String goodsSalesKbn = "";
 
@@ -169,8 +189,18 @@ public class Hmma0244ALogic extends Hmma024Logic {
 			goodsSalesKbn = HmConst.GOODS_SALES_KBN_WORK;
 		}
 
-		String isSameShop = officeCd.toString().equalsIgnoreCase(shopName) ? shopName: null;
-		shopName = officeCd.toString().equalsIgnoreCase(shopName) ? null:shopName;
+		String isSameShop = null;
+		if(shopName != null && shopName.length == 1){
+			String shopname = shopName[0];
+			isSameShop = officeCd.toString().equalsIgnoreCase(shopname) ? shopname: null;
+			if(officeCd.toString().equalsIgnoreCase(shopname)){
+				shopName = null;
+			}else{
+				shopName[0] = shopname;
+			}
+		}else if(shopName != null && shopName.length == 0){
+			shopName = null;
+		}
 
 		Integer supplierCdInt = supplierCd != null ? Integer.parseInt(supplierCd) : null;
 		//リスト取得

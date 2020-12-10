@@ -131,8 +131,8 @@ public interface GoodsInOutHistoryDao {
 			"/*IF goodsSalesAndReturnCategory == null*/AND gh.goods_in_out_ope not in (12,21) /*END*/ " +
 			"/*IF shopName == null  && officeCd != 0*/AND (gh.office_cd = /*officeCd*/ OR gh.from_shop_name = /*strOfficeCd*/ OR gh.to_shop_name = /*strOfficeCd*/) /*END*/ "+
 			"/*IF isSameShop != null && officeCd != 0*/AND (gh.office_cd = /*officeCd*/ OR (gh.office_cd = /*officeCd*/ AND (gh.from_shop_name = /*strOfficeCd*/ OR gh.to_shop_name = /*strOfficeCd*/ ))) /*END*/"+
-			"/*IF shopName != null && isSameShop == null */ AND ( gh.office_cd::text =  /*shopName*/ /*IF officeCd != 0*/AND ((gh.from_shop_name = /*strOfficeCd*/ OR gh.to_shop_name = /*strOfficeCd*/ )) " +
-			"OR gh.office_cd =  /*officeCd*/ /*END*/ AND ((gh.from_shop_name = /*shopName*/ OR gh.to_shop_name = /*shopName*/ ))) /*END*/ " +
+			"/*IF shopName != null && isSameShop == null */ AND ( gh.office_cd::text in  /*shopName*/('123') /*IF officeCd != 0*/AND ((gh.from_shop_name = /*strOfficeCd*/ OR gh.to_shop_name = /*strOfficeCd*/ )) " +
+			"OR gh.office_cd =  /*officeCd*/ /*END*/ AND ((gh.from_shop_name in /*shopName*/('123') OR gh.to_shop_name in /*shopName*/('123') ))) /*END*/ " +
 			"/*IF goodsSalesKbn != null*/AND gh.goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
 			"/*IF schGoodsNameMulti != null*/AND (gh.goods_name IN /*schGoodsNameMulti*/('1'))  " +
 			"-- ELSE /*IF schGoodsName != null*/AND (gh.goods_name LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
@@ -230,7 +230,7 @@ public interface GoodsInOutHistoryDao {
 			"WHERE gin.company_cd = /*companyCd*/ " +
 			"/*IF officeCd != 0*/ AND gin.office_cd=/*officeCd*/ /*END*/ " +
 			"/*IF goodsSalesAndReturnCategory != null && goodsSalesAndReturnCategory.length>0 */ AND gin.goods_in_out_ope in /*goodsSalesAndReturnCategory*/('1')/*END*/ "+
-			"/*IF shopName != null*/ AND gin.office_cd::text = /*shopName*/ /*END*/ "+
+			"/*IF shopName != null*/ AND gin.office_cd::text in /*shopName*/('123') /*END*/ "+
 			"/*IF goodsSalesKbn != null*/AND gin.goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
 			"/*IF schGoodsNameMulti != null*/AND (gin.goods_name IN /*schGoodsNameMulti*/('1'))  " +
 			"-- ELSE /*IF schGoodsName != null*/AND (gin.goods_name LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
@@ -261,7 +261,7 @@ public interface GoodsInOutHistoryDao {
 		"workStartTime","workEndTime","shopName","workCategory","sortType","salesFlg","goodsSalesAndReturnCategory","strOfficeCd","isSameShop","supplierCd","schGoodsNameMulti"})
 	public List<GoodsInOutHistoryDto> selectItemsByOfficeCd(Integer companyCd, Integer officeCd, String goodsSalesKbn,
 			String schGoodsName, int dispCntFrom, int dispCnt,String productId,Timestamp workStartTime,
-			Timestamp workEndTime,String shopName,Integer[] workCategory,String sortType,String salesFlg,
+			Timestamp workEndTime,String[] shopName,Integer[] workCategory,String sortType,String salesFlg,
 			Integer[] goodsSalesAndReturnCategory,String strOfficeCd,String isSameShop,Integer supplierCd, String[] schGoodsNameMulti);
 
 	/**

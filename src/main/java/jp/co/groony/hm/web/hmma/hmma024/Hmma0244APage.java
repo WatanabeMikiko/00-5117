@@ -287,7 +287,7 @@ public class Hmma0244APage extends Hmma024Page{
 	 * Shop Name
 	 */
 	@PageScope
-	public String shopName;
+	public String[] shopName;
 
 	/**
 	 * VIEW by Shop list for selecting shop
