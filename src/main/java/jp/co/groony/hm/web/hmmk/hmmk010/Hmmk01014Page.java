@@ -282,6 +282,7 @@ public class Hmmk01014Page extends Hmmk010Page {
 			if (this.hmml01001SkipFlg) {
 
 				// 担当者と次画面の設定
+				this.tantouId = null;
 				this.tantouName = "指名なし";
 				return Hmmk01020Page.class;
 			}

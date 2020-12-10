@@ -686,6 +686,7 @@ public class Hmml01000Page extends Hmml010Page {
 			}
 
 			// 担当者と次画面の設定
+			this.tantouId = null;
 			this.tantouName = "指名なし";
 			return Hmml01002Page.class;
 		}
