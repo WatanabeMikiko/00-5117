@@ -214,7 +214,8 @@ public interface GoodsInOutInputTempDao {
 			"END AS goods_stock_short_cnt, " +
 			"gt.supplier_cd, " +
 			"gt.supplier_name, " +
-			"gt.supplier_name_kana " +
+			"gt.supplier_name_kana, " +
+			"gt.save_move_goods_flag " +
 		"FROM " +
 			"goods_in_out_input_temp gt " +
 		"WHERE " +
@@ -743,7 +744,7 @@ public interface GoodsInOutInputTempDao {
 			"/*IF goodsInMoveSalesCnt	!= null*/goods_in_move_sales_cnt	= /*goodsInMoveSalesCnt*/,		/*END*/ " +
 			"/*IF goodsOrderTarget		!= null*/goods_order_target			= /*goodsOrderTarget*/,			/*END*/ " +
 			"/*IF updUser				!= null*/upd_user					= /*updUser*/,					/*END*/ " +
-			"/*IF saveMoveGoodsFlag == false || saveMoveGoodsFlag == ture */save_move_goods_flag					= /*saveMoveGoodsFlag*/,	/*END*/ " +
+			"save_move_goods_flag		= /*saveMoveGoodsFlag*/,  " +
 			"session_id = session_id " +
 		"WHERE " +
 			"session_id				= /*sessionId*/ " +
