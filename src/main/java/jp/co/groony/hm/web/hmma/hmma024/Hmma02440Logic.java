@@ -177,7 +177,8 @@ public class Hmma02440Logic extends Hmma024Logic {
 				Integer	oldOfficeCd				= gioitDto.getOfficeCd() ;
 				String	oldGoodsId				= gioitDto.getGoodsId() ;
 				String	oldGoodsSalesKbn		= gioitDto.getGoodsSalesKbn() ;
-				Boolean saveMoveGoodsFlag		= gioitDto.getSaveMoveGoodsFlag();
+				Boolean saveMoveGoodsFlag =	gioitDto.isMoveGoodsFlag();
+				if ( saveMoveGoodsFlag == null ) saveMoveGoodsFlag = false;
 				this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(oldSessionId, oldCompanyCd, oldOfficeCd, oldGoodsId, oldGoodsSalesKbn, null, null, null, null, null, oldGoodsOrderTarget, null, saveMoveGoodsFlag);
 			}
 		}
@@ -294,7 +295,8 @@ public class Hmma02440Logic extends Hmma024Logic {
 				Integer goodsInMoveSalesCnt		= gioitDto.getGoodsInMoveSalesCnt() ;
 				Boolean goodsOrderTarget		= gioitDto.getGoodsOrderTarget() ;
 				String updUser					= haUserId ;
-				Boolean saveMoveGoodsFlag		= gioitDto.getSaveMoveGoodsFlag();
+				Boolean saveMoveGoodsFlag =	gioitDto.isMoveGoodsFlag();
+				if ( saveMoveGoodsFlag == null ) saveMoveGoodsFlag = false;
 				cnt += this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(sessionId, companyCd, officeCd, goodsId, goodsSalesKbn, goodsOutDisposalCnt, goodsOutMoveOfficeCnt, goodsOutMoveSalesCnt, goodsInMoveOfficeCnt, goodsInMoveSalesCnt, goodsOrderTarget, updUser, saveMoveGoodsFlag);
 //			}
 		}

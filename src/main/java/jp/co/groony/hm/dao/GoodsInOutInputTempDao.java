@@ -743,7 +743,7 @@ public interface GoodsInOutInputTempDao {
 			"/*IF goodsInMoveSalesCnt	!= null*/goods_in_move_sales_cnt	= /*goodsInMoveSalesCnt*/,		/*END*/ " +
 			"/*IF goodsOrderTarget		!= null*/goods_order_target			= /*goodsOrderTarget*/,			/*END*/ " +
 			"/*IF updUser				!= null*/upd_user					= /*updUser*/,					/*END*/ " +
-			"/*IF saveMoveGoodsFlag == false OR saveMoveGoodsFlag == ture */save_move_goods_flag					= /*saveMoveGoodsFlag*/,	/*END*/ " +
+			"/*IF saveMoveGoodsFlag == false || saveMoveGoodsFlag == ture */save_move_goods_flag					= /*saveMoveGoodsFlag*/,	/*END*/ " +
 			"session_id = session_id " +
 		"WHERE " +
 			"session_id				= /*sessionId*/ " +
