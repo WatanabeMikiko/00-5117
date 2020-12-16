@@ -18,6 +18,9 @@ import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.util.UploadedFile;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CHanyouMastDao;
 import jp.co.groony.hm.dao.DisKojinKokyakuItemDao;
@@ -46,9 +49,6 @@ import jp.co.groony.util.GrCipher;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.util.UploadedFile;
 
 /**
  * 顧客詳細画面（個人）
@@ -365,249 +365,393 @@ public class Hmma01703Logic extends Hmma017Logic {
 			  final Hmma01703Page page
 			, String tempFolderPath
 			, String imageFolderPath) throws Exception {
-		KokyakuKarteImagesDto dtoImage = null;
-		Integer kokyakuCd = page.kokyakuCd;
+//		KokyakuKarteImagesDto dtoImage = null;
+//		Integer kokyakuCd = page.kokyakuCd;
+
+//		// 1枚目 ///////////////////////////////////////////////////
+//		if(null != page.krtImageNo1) {
+//			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, page.krtImageNo1);
+//			// ファイルの削除
+//			if(page.delKarteImageFileFlg1) {
+//				try {
+//					GrFile.del(imageFolderPath + dtoImage.getFileName());
+//				} catch (IOException e) {}
+//
+//				//容量制限ファイルから削除
+//				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + dtoImage.getFileName(), page.getHansokuUserDto());
+//			}
+//			if(!dtoImage.getImageName().equals(page.karteImageName1)
+//					|| page.uplKarteImageFileFlg1) {
+//
+//				String preFileName = dtoImage.getFileName();
+//
+//				// カルテ名称が変わっている場合
+//				if(!dtoImage.getImageName().equals(page.karteImageName1)) {
+//					dtoImage.setImageName(null != page.karteImageName1 ? page.karteImageName1:"001");
+//				}
+//				// カルテ画像が変わっている場合
+//				if(page.uplKarteImageFileFlg1) {
+//					dtoImage.setFileName(page.karteImageFileName1);
+//				}
+//				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+//				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+//				kokyakuKarteImagesDao.update(dtoImage);
+//				page.karteImageName1 = dtoImage.getImageName();
+//
+//				//更新前のファイル削除
+//				GrFile.del(imageFolderPath + preFileName);
+//
+//				if (!GrStr.isBlank(page.karteImageFileName1)) {
+//    				//更新前のファイルを容量制限ファイルから削除
+//    				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + preFileName, page.getHansokuUserDto());
+//
+//    				//容量制限ファイルに追加
+//    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+//    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
+//    						tempFolderPath, imageFolderPath, page.karteImageFileName1, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+//				}
+//			} else {
+//				// データの削除
+//				if(page.delKarteImageFileFlg1) {
+//					kokyakuKarteImagesDao.delete(dtoImage);
+//				}
+//			}
+//		} else {
+//			if(page.uplKarteImageFileFlg1) {
+//				// 挿入
+//				dtoImage = new KokyakuKarteImagesDto();
+//				dtoImage.setKokyakuCd(kokyakuCd);
+//				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 1);
+//				dtoImage.setImageName(null != page.karteImageName1 ? page.karteImageName1:"001");
+//				dtoImage.setFileName(page.karteImageFileName1);
+//				dtoImage.setSortNo(1);
+//				dtoImage.setRegDate(GrDate.getSysTimestamp());
+//				dtoImage.setRegUser(page.getHansokuUserDto().getHaUserId());
+//				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+//				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+//				dtoImage.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+//				kokyakuKarteImagesDao.insert(dtoImage);
+//				page.karteImageName1 = dtoImage.getImageName();
+//
+//				if (!GrStr.isBlank(page.karteImageFileName1)) {
+//
+//    				//容量制限ファイルに追加
+//    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+//    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
+//    						tempFolderPath, imageFolderPath, page.karteImageFileName1, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+//				}
+//
+//			}
+//		}
+//		if(page.uplKarteImageFileFlg1) {
+//			try {
+//				GrFile.moveFile(tempFolderPath + page.karteImageFileName1, imageFolderPath + page.karteImageFileName1);
+//			} catch (IOException e) {}
+//		}
+//
+//		// 2枚目 ///////////////////////////////////////////////////
+//		if(null != page.krtImageNo2) {
+//			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, page.krtImageNo2);
+//			// ファイルの削除
+//			if(page.delKarteImageFileFlg2) {
+//				try {
+//					GrFile.del(imageFolderPath + dtoImage.getFileName());
+//				} catch (IOException e) {}
+//
+//				//容量制限ファイルから削除
+//				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + dtoImage.getFileName(), page.getHansokuUserDto());
+//			}
+//			if(!dtoImage.getImageName().equals(page.karteImageName2)
+//					|| page.uplKarteImageFileFlg2) {
+//
+//				String preFileName = dtoImage.getFileName();
+//
+//				// カルテ名称が変わっている場合
+//				if(!dtoImage.getImageName().equals(page.karteImageName2)) {
+//					dtoImage.setImageName(null != page.karteImageName2 ? page.karteImageName2:"002");
+//				}
+//				// カルテ画像が変わっている場合
+//				if(page.uplKarteImageFileFlg2) {
+//					dtoImage.setFileName(page.karteImageFileName2);
+//				}
+//				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+//				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+//				kokyakuKarteImagesDao.update(dtoImage);
+//				page.karteImageName2 = dtoImage.getImageName();
+//
+//				//更新前のファイル削除
+//				GrFile.del(imageFolderPath + preFileName);
+//
+//				if (!GrStr.isBlank(page.karteImageFileName2)) {
+//    				//更新前のファイルを容量制限ファイルから削除
+//    				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + preFileName, page.getHansokuUserDto());
+//
+//    				//容量制限ファイルに追加
+//    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+//    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
+//    						tempFolderPath, imageFolderPath, page.karteImageFileName2, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+//				}
+//			} else {
+//				// データの削除
+//				if(page.delKarteImageFileFlg2) {
+//					kokyakuKarteImagesDao.delete(dtoImage);
+//				}
+//			}
+//		} else {
+//			if(page.uplKarteImageFileFlg2) {
+//				// 挿入
+//				dtoImage = new KokyakuKarteImagesDto();
+//				dtoImage.setKokyakuCd(kokyakuCd);
+//				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 2);
+//				dtoImage.setImageName(null != page.karteImageName2 ? page.karteImageName2:"002");
+//				dtoImage.setFileName(page.karteImageFileName2);
+//				dtoImage.setSortNo(2);
+//				dtoImage.setRegDate(GrDate.getSysTimestamp());
+//				dtoImage.setRegUser(page.getHansokuUserDto().getHaUserId());
+//				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+//				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+//				dtoImage.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+//				kokyakuKarteImagesDao.insert(dtoImage);
+//				page.karteImageName2 = dtoImage.getImageName();
+//
+//				if (!GrStr.isBlank(page.karteImageFileName2)) {
+//
+//    				//容量制限ファイルに追加
+//    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+//    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
+//    						tempFolderPath, imageFolderPath, page.karteImageFileName2, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+//				}
+//			}
+//		}
+//		if(page.uplKarteImageFileFlg2) {
+//			try {
+//				GrFile.moveFile(tempFolderPath + page.karteImageFileName2, imageFolderPath + page.karteImageFileName2);
+//			} catch (IOException e) {}
+//		}
+//
+//		// 3枚目 ///////////////////////////////////////////////////
+//		if(null != page.krtImageNo3) {
+//			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, page.krtImageNo3);
+//			// ファイルの削除
+//			if(page.delKarteImageFileFlg3) {
+//				try {
+//					GrFile.del(imageFolderPath + dtoImage.getFileName());
+//				} catch (IOException e) {}
+//
+//				//容量制限ファイルから削除
+//				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + dtoImage.getFileName(), page.getHansokuUserDto());
+//			}
+//			if(!dtoImage.getImageName().equals(page.karteImageName3)
+//					|| page.uplKarteImageFileFlg3) {
+//
+//				String preFileName = dtoImage.getFileName();
+//
+//				// カルテ名称が変わっている場合
+//				if(!dtoImage.getImageName().equals(page.karteImageName3)) {
+//					dtoImage.setImageName(null != page.karteImageName3 ? page.karteImageName3:"003");
+//				}
+//				// カルテ画像が変わっている場合
+//				if(page.uplKarteImageFileFlg3) {
+//					dtoImage.setFileName(page.karteImageFileName3);
+//				}
+//				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+//				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+//				kokyakuKarteImagesDao.update(dtoImage);
+//				page.karteImageName3 = dtoImage.getImageName();
+//
+//				//更新前のファイル削除
+//				GrFile.del(imageFolderPath + preFileName);
+//
+//				if (!GrStr.isBlank(page.karteImageFileName3)) {
+//    				//更新前のファイルを容量制限ファイルから削除
+//    				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + preFileName, page.getHansokuUserDto());
+//
+//    				//容量制限ファイルに追加
+//    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+//    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
+//    						tempFolderPath, imageFolderPath, page.karteImageFileName3, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+//				}
+//			} else {
+//				// データの削除
+//				if(page.delKarteImageFileFlg3) {
+//					kokyakuKarteImagesDao.delete(dtoImage);
+//				}
+//			}
+//		} else {
+//			if(page.uplKarteImageFileFlg3) {
+//				// 挿入
+//				dtoImage = new KokyakuKarteImagesDto();
+//				dtoImage.setKokyakuCd(kokyakuCd);
+//				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 3);
+//				dtoImage.setImageName(null != page.karteImageName3 ? page.karteImageName3:"003");
+//				dtoImage.setFileName(page.karteImageFileName3);
+//				dtoImage.setSortNo(3);
+//				dtoImage.setRegDate(GrDate.getSysTimestamp());
+//				dtoImage.setRegUser(page.getHansokuUserDto().getHaUserId());
+//				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+//				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+//				dtoImage.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+//				kokyakuKarteImagesDao.insert(dtoImage);
+//				page.karteImageName3 = dtoImage.getImageName();
+//
+//				if (!GrStr.isBlank(page.karteImageFileName3)) {
+//
+//    				//容量制限ファイルに追加
+//    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+//    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
+//    						tempFolderPath, imageFolderPath, page.karteImageFileName3, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+//				}
+//			}
+//		}
+//		if(page.uplKarteImageFileFlg3) {
+//			try {
+//				GrFile.moveFile(tempFolderPath + page.karteImageFileName3, imageFolderPath + page.karteImageFileName3);
+//			} catch (IOException e) {}
+//		}
 
 		// 1枚目 ///////////////////////////////////////////////////
-		if(null != page.krtImageNo1) {
-			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, page.krtImageNo1);
-			// ファイルの削除
-			if(page.delKarteImageFileFlg1) {
-				try {
-					GrFile.del(imageFolderPath + dtoImage.getFileName());
-				} catch (IOException e) {}
+		page.karteImageName1 = setKokyakuKarteImages(page.kokyakuCd, imageFolderPath, tempFolderPath,
+				page.krtImageNo1, 1, page.karteImageName1, "001", page.karteImageFileName1,
+				page.uplKarteImageFileFlg1, page.delKarteImageFileFlg1, page.getHansokuUserDto());
 
-				//容量制限ファイルから削除
-				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + dtoImage.getFileName(), page.getHansokuUserDto());
-			}
-			if(!dtoImage.getImageName().equals(page.karteImageName1)
-					|| page.uplKarteImageFileFlg1) {
-
-				String preFileName = dtoImage.getFileName();
-
-				// カルテ名称が変わっている場合
-				if(!dtoImage.getImageName().equals(page.karteImageName1)) {
-					dtoImage.setImageName(null != page.karteImageName1 ? page.karteImageName1:"001");
-				}
-				// カルテ画像が変わっている場合
-				if(page.uplKarteImageFileFlg1) {
-					dtoImage.setFileName(page.karteImageFileName1);
-				}
-				dtoImage.setUpdDate(GrDate.getSysTimestamp());
-				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
-				kokyakuKarteImagesDao.update(dtoImage);
-				page.karteImageName1 = dtoImage.getImageName();
-
-				//更新前のファイル削除
-				GrFile.del(imageFolderPath + preFileName);
-
-				if (!GrStr.isBlank(page.karteImageFileName1)) {
-    				//更新前のファイルを容量制限ファイルから削除
-    				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + preFileName, page.getHansokuUserDto());
-
-    				//容量制限ファイルに追加
-    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
-    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
-    						tempFolderPath, imageFolderPath, page.karteImageFileName1, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
-				}
-			} else {
-				// データの削除
-				if(page.delKarteImageFileFlg1) {
-					kokyakuKarteImagesDao.delete(dtoImage);
-				}
-			}
-		} else {
-			if(page.uplKarteImageFileFlg1) {
-				// 挿入
-				dtoImage = new KokyakuKarteImagesDto();
-				dtoImage.setKokyakuCd(kokyakuCd);
-				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 1);
-				dtoImage.setImageName(null != page.karteImageName1 ? page.karteImageName1:"001");
-				dtoImage.setFileName(page.karteImageFileName1);
-				dtoImage.setSortNo(1);
-				dtoImage.setRegDate(GrDate.getSysTimestamp());
-				dtoImage.setRegUser(page.getHansokuUserDto().getHaUserId());
-				dtoImage.setUpdDate(GrDate.getSysTimestamp());
-				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
-				dtoImage.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
-				kokyakuKarteImagesDao.insert(dtoImage);
-				page.karteImageName1 = dtoImage.getImageName();
-
-				if (!GrStr.isBlank(page.karteImageFileName1)) {
-
-    				//容量制限ファイルに追加
-    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
-    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
-    						tempFolderPath, imageFolderPath, page.karteImageFileName1, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
-				}
-
-			}
-		}
-		if(page.uplKarteImageFileFlg1) {
-			try {
-				GrFile.moveFile(tempFolderPath + page.karteImageFileName1, imageFolderPath + page.karteImageFileName1);
-			} catch (IOException e) {}
-		}
-
-		// 2枚目 ///////////////////////////////////////////////////
-		if(null != page.krtImageNo2) {
-			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, page.krtImageNo2);
-			// ファイルの削除
-			if(page.delKarteImageFileFlg2) {
-				try {
-					GrFile.del(imageFolderPath + dtoImage.getFileName());
-				} catch (IOException e) {}
-
-				//容量制限ファイルから削除
-				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + dtoImage.getFileName(), page.getHansokuUserDto());
-			}
-			if(!dtoImage.getImageName().equals(page.karteImageName2)
-					|| page.uplKarteImageFileFlg2) {
-
-				String preFileName = dtoImage.getFileName();
-
-				// カルテ名称が変わっている場合
-				if(!dtoImage.getImageName().equals(page.karteImageName2)) {
-					dtoImage.setImageName(null != page.karteImageName2 ? page.karteImageName2:"002");
-				}
-				// カルテ画像が変わっている場合
-				if(page.uplKarteImageFileFlg2) {
-					dtoImage.setFileName(page.karteImageFileName2);
-				}
-				dtoImage.setUpdDate(GrDate.getSysTimestamp());
-				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
-				kokyakuKarteImagesDao.update(dtoImage);
-				page.karteImageName2 = dtoImage.getImageName();
-
-				//更新前のファイル削除
-				GrFile.del(imageFolderPath + preFileName);
-
-				if (!GrStr.isBlank(page.karteImageFileName2)) {
-    				//更新前のファイルを容量制限ファイルから削除
-    				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + preFileName, page.getHansokuUserDto());
-
-    				//容量制限ファイルに追加
-    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
-    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
-    						tempFolderPath, imageFolderPath, page.karteImageFileName2, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
-				}
-			} else {
-				// データの削除
-				if(page.delKarteImageFileFlg2) {
-					kokyakuKarteImagesDao.delete(dtoImage);
-				}
-			}
-		} else {
-			if(page.uplKarteImageFileFlg2) {
-				// 挿入
-				dtoImage = new KokyakuKarteImagesDto();
-				dtoImage.setKokyakuCd(kokyakuCd);
-				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 2);
-				dtoImage.setImageName(null != page.karteImageName2 ? page.karteImageName2:"002");
-				dtoImage.setFileName(page.karteImageFileName2);
-				dtoImage.setSortNo(2);
-				dtoImage.setRegDate(GrDate.getSysTimestamp());
-				dtoImage.setRegUser(page.getHansokuUserDto().getHaUserId());
-				dtoImage.setUpdDate(GrDate.getSysTimestamp());
-				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
-				dtoImage.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
-				kokyakuKarteImagesDao.insert(dtoImage);
-				page.karteImageName2 = dtoImage.getImageName();
-
-				if (!GrStr.isBlank(page.karteImageFileName2)) {
-
-    				//容量制限ファイルに追加
-    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
-    						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
-    						tempFolderPath, imageFolderPath, page.karteImageFileName2, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
-				}
-			}
-		}
-		if(page.uplKarteImageFileFlg2) {
-			try {
-				GrFile.moveFile(tempFolderPath + page.karteImageFileName2, imageFolderPath + page.karteImageFileName2);
-			} catch (IOException e) {}
-		}
+		// 2枚目 ////////////////////////////////////////page.kokyakuCd//////////
+		page.karteImageName2 = setKokyakuKarteImages(page.kokyakuCd, imageFolderPath, tempFolderPath,
+				page.krtImageNo2, 2, page.karteImageName2, "002", page.karteImageFileName2,
+				page.uplKarteImageFileFlg2, page.delKarteImageFileFlg2, page.getHansokuUserDto());
 
 		// 3枚目 ///////////////////////////////////////////////////
-		if(null != page.krtImageNo3) {
-			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, page.krtImageNo3);
+		page.karteImageName3 = setKokyakuKarteImages(page.kokyakuCd, imageFolderPath, tempFolderPath,
+				page.krtImageNo3, 3, page.karteImageName3, "003", page.karteImageFileName3,
+				page.uplKarteImageFileFlg3, page.delKarteImageFileFlg3, page.getHansokuUserDto());
+
+		// 4枚目 ///////////////////////////////////////////////////
+		page.karteImageName4 = setKokyakuKarteImages(page.kokyakuCd, imageFolderPath, tempFolderPath,
+				page.krtImageNo4, 4, page.karteImageName4, "004", page.karteImageFileName4,
+				page.uplKarteImageFileFlg4, page.delKarteImageFileFlg4, page.getHansokuUserDto());
+
+		// 5枚目 ///////////////////////////////////////////////////
+		page.karteImageName5 = setKokyakuKarteImages(page.kokyakuCd, imageFolderPath, tempFolderPath,
+				page.krtImageNo5, 5, page.karteImageName5, "005", page.karteImageFileName5,
+				page.uplKarteImageFileFlg5, page.delKarteImageFileFlg5, page.getHansokuUserDto());
+
+		// 6枚目 ///////////////////////////////////////////////////
+		page.karteImageName6 = setKokyakuKarteImages(page.kokyakuCd, imageFolderPath, tempFolderPath,
+				page.krtImageNo6, 6, page.karteImageName6, "006", page.karteImageFileName6,
+				page.uplKarteImageFileFlg6, page.delKarteImageFileFlg6, page.getHansokuUserDto());
+	}
+
+	/***
+	 * カルテ画像登録
+	 *
+	 * @param kokyakuCd			顧客コード
+	 * @param imageFolderPath		カルテ画像フォルダのパス
+	 * @param tempFolderPath		カルテ画像フォルダの作業パス
+	 * @param krtImageNo			顧客カルテ画像番号
+	 * @param krtImageNoBlank		顧客カルテ画像番号ダミー
+	 * @param karteImageName		顧客カルテ画像名
+	 * @param karteImageNameBlank	顧客カルテ画像名ダミー
+	 * @param karteImageFileName	顧客カルテ画像ファイル名
+	 * @param uplKarteImageFileFlg	顧客カルテ画像アップロードフラグ
+	 * @param delKarteImageFileFlg	顧客カルテ画像削除フラグ6
+	 * @param hansokuUserDto		販売促進ユーザDTO
+	 *
+	 * @return 顧客カルテ画像名
+	 * @throws Exception
+	 */
+	private String setKokyakuKarteImages(
+			Integer kokyakuCd,
+			String imageFolderPath,
+			String tempFolderPath,
+			Integer krtImageNo,
+			Integer krtImageNoBlank,
+			String karteImageName,
+			String karteImageNameBlank,
+			String karteImageFileName,
+			boolean uplKarteImageFileFlg,
+			boolean delKarteImageFileFlg,
+			HansokuUserDto hansokuUserDto
+		) throws Exception {
+
+		KokyakuKarteImagesDto dtoImage = null;
+		if(null != krtImageNo) {
+			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, krtImageNo);
 			// ファイルの削除
-			if(page.delKarteImageFileFlg3) {
+			if(delKarteImageFileFlg) {
 				try {
 					GrFile.del(imageFolderPath + dtoImage.getFileName());
 				} catch (IOException e) {}
 
 				//容量制限ファイルから削除
-				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + dtoImage.getFileName(), page.getHansokuUserDto());
+				this.delStorageLimit(hansokuUserDto.getCompanyCd(), imageFolderPath + dtoImage.getFileName(), hansokuUserDto);
 			}
-			if(!dtoImage.getImageName().equals(page.karteImageName3)
-					|| page.uplKarteImageFileFlg3) {
+			if(!dtoImage.getImageName().equals(karteImageName)
+					|| uplKarteImageFileFlg) {
 
 				String preFileName = dtoImage.getFileName();
 
 				// カルテ名称が変わっている場合
-				if(!dtoImage.getImageName().equals(page.karteImageName3)) {
-					dtoImage.setImageName(null != page.karteImageName3 ? page.karteImageName3:"003");
+				if(!dtoImage.getImageName().equals(karteImageName)) {
+					dtoImage.setImageName(null != karteImageName ? karteImageName:karteImageNameBlank);
 				}
 				// カルテ画像が変わっている場合
-				if(page.uplKarteImageFileFlg3) {
-					dtoImage.setFileName(page.karteImageFileName3);
+				if(uplKarteImageFileFlg) {
+					dtoImage.setFileName(karteImageFileName);
 				}
 				dtoImage.setUpdDate(GrDate.getSysTimestamp());
-				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
+				dtoImage.setUpdUser(hansokuUserDto.getHaUserId());
 				kokyakuKarteImagesDao.update(dtoImage);
-				page.karteImageName3 = dtoImage.getImageName();
+				karteImageName = dtoImage.getImageName();
 
 				//更新前のファイル削除
 				GrFile.del(imageFolderPath + preFileName);
 
-				if (!GrStr.isBlank(page.karteImageFileName3)) {
+				if (!GrStr.isBlank(karteImageFileName)) {
     				//更新前のファイルを容量制限ファイルから削除
-    				this.delStorageLimit(page.getHansokuUserDto().getCompanyCd(), imageFolderPath + preFileName, page.getHansokuUserDto());
+    				this.delStorageLimit(hansokuUserDto.getCompanyCd(), imageFolderPath + preFileName, hansokuUserDto);
 
     				//容量制限ファイルに追加
-    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+    				this.regStorageLimit(hansokuUserDto.getCompanyCd(),
     						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
-    						tempFolderPath, imageFolderPath, page.karteImageFileName3, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+    						tempFolderPath, imageFolderPath, karteImageFileName, hansokuUserDto.getHaUserId(), hansokuUserDto);
 				}
 			} else {
 				// データの削除
-				if(page.delKarteImageFileFlg3) {
+				if(delKarteImageFileFlg) {
 					kokyakuKarteImagesDao.delete(dtoImage);
 				}
 			}
 		} else {
-			if(page.uplKarteImageFileFlg3) {
+			if(uplKarteImageFileFlg) {
 				// 挿入
 				dtoImage = new KokyakuKarteImagesDto();
 				dtoImage.setKokyakuCd(kokyakuCd);
-				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 3);
-				dtoImage.setImageName(null != page.karteImageName3 ? page.karteImageName3:"003");
-				dtoImage.setFileName(page.karteImageFileName3);
-				dtoImage.setSortNo(3);
+				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + krtImageNoBlank);
+				dtoImage.setImageName(null != karteImageName ? karteImageName:karteImageNameBlank);
+				dtoImage.setFileName(karteImageFileName);
+				dtoImage.setSortNo(krtImageNoBlank);
 				dtoImage.setRegDate(GrDate.getSysTimestamp());
-				dtoImage.setRegUser(page.getHansokuUserDto().getHaUserId());
+				dtoImage.setRegUser(hansokuUserDto.getHaUserId());
 				dtoImage.setUpdDate(GrDate.getSysTimestamp());
-				dtoImage.setUpdUser(page.getHansokuUserDto().getHaUserId());
-				dtoImage.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+				dtoImage.setUpdUser(hansokuUserDto.getHaUserId());
+				dtoImage.setCompanyCd(hansokuUserDto.getCompanyCd());
 				kokyakuKarteImagesDao.insert(dtoImage);
-				page.karteImageName3 = dtoImage.getImageName();
+				karteImageName = dtoImage.getImageName();
 
-				if (!GrStr.isBlank(page.karteImageFileName3)) {
+				if (!GrStr.isBlank(karteImageFileName)) {
 
     				//容量制限ファイルに追加
-    				this.regStorageLimit(page.getHansokuUserDto().getCompanyCd(),
+    				this.regStorageLimit(hansokuUserDto.getCompanyCd(),
     						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
-    						tempFolderPath, imageFolderPath, page.karteImageFileName3, page.getHansokuUserDto().getHaUserId(), page.getHansokuUserDto());
+    						tempFolderPath, imageFolderPath, karteImageFileName, hansokuUserDto.getHaUserId(), hansokuUserDto);
 				}
 			}
 		}
-		if(page.uplKarteImageFileFlg3) {
+		if(uplKarteImageFileFlg) {
 			try {
-				GrFile.moveFile(tempFolderPath + page.karteImageFileName3, imageFolderPath + page.karteImageFileName3);
+				GrFile.moveFile(tempFolderPath + karteImageFileName, imageFolderPath + karteImageFileName);
 			} catch (IOException e) {}
 		}
+		return karteImageName;
 	}
 
 	/**

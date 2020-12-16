@@ -7200,7 +7200,7 @@ public class HmConst {
 	/**
 	 * カルテ画像登録数
 	 */
-	public static final Integer KARTE_IMAGE_MAX_SIZE = 3;
+	public static final Integer KARTE_IMAGE_MAX_SIZE = 6;
 	/**
      * 顧客カルテフォルダ分割サイズ
      */
