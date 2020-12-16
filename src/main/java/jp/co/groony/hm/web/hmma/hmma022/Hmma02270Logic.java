@@ -5,22 +5,13 @@ package jp.co.groony.hm.web.hmma.hmma022;
 
 
 import java.math.BigDecimal;
-import java.sql.Timestamp;
 import java.text.DecimalFormat;
 import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CHanyouMastDao;
-import jp.co.groony.hm.dto.CHanyouMastDto;
-import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.web.hmma.hmma021.Hmma021Logic;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
 
 
 /**
@@ -102,7 +93,7 @@ public class Hmma02270Logic extends Hmma021Logic {
 	public void calcVisitRate(VisitCustomerAnalyzeDto visitCustomerAnalyzeDto){
 		DecimalFormat decimalFormat = new DecimalFormat("##0.00");
 		Integer visitCountMounth = visitCustomerAnalyzeDto.getVisitCountMounth();
-		if(visitCountMounth != 0){
+		if(visitCountMounth != 0 && visitCountMounth != null){
 			if(visitCustomerAnalyzeDto.getVisitCount7days() != 0)visitCustomerAnalyzeDto.setVisitRate7days(decimalFormat.format(caltRate(visitCustomerAnalyzeDto.getVisitCount7days(),visitCountMounth)));
 			if(visitCustomerAnalyzeDto.getVisitCount14days() != 0)visitCustomerAnalyzeDto.setVisitRate14days(decimalFormat.format(caltRate(visitCustomerAnalyzeDto.getVisitCount14days(),visitCountMounth)));
 			if(visitCustomerAnalyzeDto.getVisitCount21days() != 0)visitCustomerAnalyzeDto.setVisitRate21days(decimalFormat.format(caltRate(visitCustomerAnalyzeDto.getVisitCount21days(),visitCountMounth)));

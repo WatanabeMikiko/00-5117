@@ -287,7 +287,7 @@ public interface VisitCustomerAnalyzeDao {
 		"SELECT  " +
 			"s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, s.sal_ha_user_id as tantou_id " +
 			" ,fv.kaiin_no, s.sal_sales_date, fv.fv_open_date " +
-			",ROW_NUMBER() OVER(PARTITION BY sal_kaiin_no ORDER BY s.sal_open_date ,s.sal_sales_date) as today_round_no " +
+			",ROW_NUMBER() OVER(PARTITION BY s.sal_kaiin_no ORDER BY s.sal_open_date ,s.sal_sales_date) as today_round_no " +
 		"FROM " +
 			"(SELECT company_cd, kaiin_no, MIN(fv_open_date) as fv_open_date " +
 			" FROM first_visit_open_date	" +
@@ -299,9 +299,17 @@ public interface VisitCustomerAnalyzeDao {
 		"ON s.company_cd = fv.company_cd   " +
 		"AND s.sal_kaiin_no = fv.kaiin_no   " +
 		"AND s.sal_open_date = fv.fv_open_date " +
+		"LEFT JOIN sales return_sales " +
+		"ON " +
+			"s.company_cd = return_sales.company_cd " +
+			"AND s.office_cd = return_sales.sal_returned_office_cd " +
+			"AND s.sal_term_id = return_sales.sal_returned_term_id " +
+			"AND s.sales_no = return_sales.sal_returned_resheet_no " +
+			"AND s.sal_kaiin_no = return_sales.sal_kaiin_no " +
 		"WHERE " +
 		"fv.company_cd = /*companyCd*/  " +
 		"AND fv.fv_open_date  BETWEEN to_date(/*startOpenDate*/, 'yyyymmdd') and to_date(/*endOpenDate*/, 'yyyymmdd') " +
+		"AND return_sales.sal_returned_resheet_no is NULL " +
 		"AND s.sal_returned_resheet_no = 0  " +
 		"AND s.minus_sales_flg = false " +
 		") fv " +
