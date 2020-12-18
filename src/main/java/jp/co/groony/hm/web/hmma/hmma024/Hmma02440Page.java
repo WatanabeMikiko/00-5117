@@ -1439,7 +1439,8 @@ public class Hmma02440Page extends Hmma024Page{
 		for( int n = 0; n < this.goodsInOutInputTempItems.size(); n++ ) {
 			if( this.goodsInOutInputTempItems.get(n) == null ) continue;
 			if( this.goodsInOutInputTempItems.get(n).isMoveGoodsFlag() != this.goodsInOutInputTempItems.get(n).getSaveMoveGoodsFlag() ) {
-				this.goodsInOutInputTempItems.get(n).setMoveGoodsFlag(this.goodsInOutInputTempItems.get(n).getSaveMoveGoodsFlag());			}
+				this.goodsInOutInputTempItems.get(n).setMoveGoodsFlag(this.goodsInOutInputTempItems.get(n).getSaveMoveGoodsFlag());
+			}
 		}
 
 		// 在庫金額計、在庫原価計のクリア

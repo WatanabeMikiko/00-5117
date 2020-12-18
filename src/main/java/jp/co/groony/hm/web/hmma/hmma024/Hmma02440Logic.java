@@ -932,14 +932,20 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * 一括出庫対象の選択商品を抽出
 	 */
 	public List<GoodsInOutInputTempDto> selectedMoveOutGoods(List<GoodsInOutInputTempDto> goodsInOutInputTempList){
-		List<GoodsInOutInputTempDto> selectedGdsOutInputList = new ArrayList<GoodsInOutInputTempDto>();
-		for(GoodsInOutInputTempDto gioitDto : goodsInOutInputTempList){
-			if(gioitDto.isMoveGoodsFlag()){
-				selectedGdsOutInputList.add(gioitDto);
-			}
+		for(GoodsInOutInputTempDto gioitDto : goodsInOutInputTempList) {
+			// 商品オブジェクトの識別情報
+			String	oldSessionId			= gioitDto.getSessionId() ;
+			Integer	oldCompanyCd			= gioitDto.getCompanyCd() ;
+			Integer	oldOfficeCd				= gioitDto.getOfficeCd() ;
+			Boolean saveMoveGoodsFlag =	gioitDto.isMoveGoodsFlag();
+			this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(oldSessionId, oldCompanyCd, oldOfficeCd, null,null, null, null, null, null, null, null, null, saveMoveGoodsFlag);
 		}
 
-		return selectedGdsOutInputList;
+		// 選択された情報を抽出
+		String	sessionId				= goodsInOutInputTempList.get(0).getSessionId() ;
+		Integer	companyCd				= goodsInOutInputTempList.get(0).getCompanyCd() ;
+		Integer	officeCd				= goodsInOutInputTempList.get(0).getOfficeCd() ;
+		return this.goodsInOutInputTempDao.selectBySessionIdOfficeBulkOutput(sessionId, companyCd, officeCd);
 	}
 
 	/**
