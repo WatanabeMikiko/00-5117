@@ -198,8 +198,7 @@ public interface VisitCustomerAnalyzeDao {
 								"past_s.company_cd = /*companyCd*/ " +
 								"AND s.company_cd = past_s.company_cd " +
 								"AND s.sal_kaiin_no = past_s.sal_kaiin_no " +
-								"AND s.sal_open_date >= past_s.sal_open_date " +
-								"AND s.sal_sales_date > past_s.sal_sales_date " +
+								"AND (s.sal_open_date > past_s.sal_open_date OR s.sal_sales_date > past_s.sal_sales_date AND s.sal_open_date = past_s.sal_open_date) " +
 							//売掛入金
 							"LEFT JOIN " +
 								"(SELECT DISTINCT " +
@@ -233,8 +232,7 @@ public interface VisitCustomerAnalyzeDao {
 							"s2.company_cd = /*companyCd*/ "+
 							"AND s1.company_cd = s2.company_cd " +
 							"AND s1.sal_kaiin_no = s2.sal_kaiin_no " +
-							"AND s1.sal_open_date <= s2.sal_open_date " +
-							"AND s1.sal_sales_date < s2.sal_sales_date " +
+							"AND (s1.sal_open_date < s2.sal_open_date OR s1.sal_open_date = s2.sal_open_date AND s1.sal_sales_date < s2.sal_sales_date) " +
 						"LEFT JOIN " +
 							"(SELECT DISTINCT " +
 							"receivable_office_cd " +

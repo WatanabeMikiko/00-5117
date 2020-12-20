@@ -46,7 +46,9 @@ public interface FirstAndRepeatCustomerDao {
 				"join hansoku_user hu " +
 				"ON " +
 				"tenpo.company_cd = hu.company_cd " +
-				"AND tenpo.tenpo_group_no = hu.tenpo_group_no "
+				"AND tenpo.tenpo_group_no = hu.tenpo_group_no " +
+				"WHERE " +
+					"hu.reservation_capacity >= 1 "
 			)
 	@Arguments({ "companyCd", "tenpoGroupNo"})
 	public List<FirstAndRepeatCustomerDto> selectHansokuUser(Integer companyCd, Integer tenpoGroupNo);
