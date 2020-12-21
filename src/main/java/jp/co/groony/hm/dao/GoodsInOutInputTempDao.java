@@ -304,6 +304,7 @@ public interface GoodsInOutInputTempDao {
 			"AND gt.company_cd = /*companyCd*/ " +
 			"AND gt.office_cd = /*officeCd*/ " +
 			"AND gt.save_move_goods_flag = true " +
+			"/*IF goodsSalesKbn != null*/AND gt.goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
 		"ORDER BY " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSID_ASC*/gt.public_goods_cd ASC, /*END*/ " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSID_DESC*/gt.public_goods_cd DESC, /*END*/ " +
@@ -318,8 +319,8 @@ public interface GoodsInOutInputTempDao {
 			"gt.goods_sales_kbn ASC, " +
 			"gt.goods_group ASC, " +
 			"gt.goods_id ASC " )
-	@Arguments({ "sessionId", "companyCd", "officeCd" })
-	public List<GoodsInOutInputTempDto> selectBySessionIdOfficeBulkOutput(String sessionId,Integer companyCd, Integer officeCd );
+	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn" })
+	public List<GoodsInOutInputTempDto> selectBySessionIdOfficeBulkOutput(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn );
 
 	/**
 	 * @param goodsInOutInputTempDto

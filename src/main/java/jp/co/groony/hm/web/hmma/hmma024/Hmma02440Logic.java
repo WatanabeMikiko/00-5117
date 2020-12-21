@@ -118,6 +118,11 @@ public class Hmma02440Logic extends Hmma024Logic {
 	public transient ConsumptionTaxRateDao consumptionTaxRateDao;
 	/* Add end n.shinki 日本ビューティ対応 */
 
+	/**
+	 * 選択タブの保存
+	 */
+	private String saveGoodsSalesKbn;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -207,6 +212,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 			goodsSalesKbn = HmConst.GOODS_SALES_KBN_WORK;
 		}
 
+		saveGoodsSalesKbn = goodsSalesKbn;
 		return this.goodsInOutInputTempDao.selectCountBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName,  schGoodsGroupName, schSupplierCd);
 	}
 
@@ -937,15 +943,17 @@ public class Hmma02440Logic extends Hmma024Logic {
 			String	oldSessionId			= gioitDto.getSessionId() ;
 			Integer	oldCompanyCd			= gioitDto.getCompanyCd() ;
 			Integer	oldOfficeCd				= gioitDto.getOfficeCd() ;
+			String	oldGoodsId				= gioitDto.getGoodsId() ;
+			String  oldGoodsSalesKbn		= gioitDto.getGoodsSalesKbn() ;
 			Boolean saveMoveGoodsFlag =	gioitDto.isMoveGoodsFlag();
-			this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(oldSessionId, oldCompanyCd, oldOfficeCd, null,null, null, null, null, null, null, null, null, saveMoveGoodsFlag);
+			this.goodsInOutInputTempDao.updateSetWhereMoveGoodsFlag(oldSessionId, oldCompanyCd, oldOfficeCd, oldGoodsId,oldGoodsSalesKbn, null, null, null, null, null, null, null, saveMoveGoodsFlag);
 		}
 
 		// 選択された情報を抽出
 		String	sessionId				= goodsInOutInputTempList.get(0).getSessionId() ;
 		Integer	companyCd				= goodsInOutInputTempList.get(0).getCompanyCd() ;
 		Integer	officeCd				= goodsInOutInputTempList.get(0).getOfficeCd() ;
-		return this.goodsInOutInputTempDao.selectBySessionIdOfficeBulkOutput(sessionId, companyCd, officeCd);
+		return this.goodsInOutInputTempDao.selectBySessionIdOfficeBulkOutput(sessionId, companyCd, officeCd, saveGoodsSalesKbn);
 	}
 
 	/**
