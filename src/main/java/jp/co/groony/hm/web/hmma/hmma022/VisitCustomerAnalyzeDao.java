@@ -132,14 +132,14 @@ public interface VisitCustomerAnalyzeDao {
 	 * リピート
 	 */
 	@Sql(
-			"SELECT t.company_cd, t.office_cd, t.tantou_id, count(t.tantou_id) as visit_count_mounth, " +
+			"SELECT t.company_cd, t.office_cd, t.tantou_id, t.visit_count_mounth, " +
 				"SUM(t.visit_pireod_7) as visit_count_7days , SUM(t.visit_pireod_14) as visit_count_14days, " +
 				"SUM(t.visit_pireod_21) as visit_count_21days, SUM(t.visit_pireod_30) as visit_count_30days, " +
 				"SUM(t.visit_pireod_60) as visit_count_60days, SUM(t.visit_pireod_180) as visit_count_180days " +
 			"FROM ( " +
 				//2回目以降の来店
 				"SELECT sal.company_cd, sal.office_cd, sal.sal_kaiin_no, sal.tantou_id, " +
-					"sal.as_of_month_open_date, sal.future_open_date, " +
+					"sal.as_of_month_open_date, sal.future_open_date, sal.visit_count_mounth," +
 					"(sal.future_open_date - sal.as_of_month_open_date) as visit_pireod, " +
 					"CASE WHEN (sal.future_open_date - sal.as_of_month_open_date) <= 7 THEN 1 ELSE 0 END as visit_pireod_7, " +
 					"CASE WHEN (sal.future_open_date - sal.as_of_month_open_date) <= 14 THEN 1 ELSE 0 END as visit_pireod_14, " +
@@ -150,14 +150,14 @@ public interface VisitCustomerAnalyzeDao {
 				"FROM ( " +
 					//open_dateから前回来店取得
 					"SELECT sal.company_cd, sal.office_cd, sal.sales_no, sal.sal_kaiin_no, sal.tantou_id, " +
-					"sal.as_of_month_open_date, MIN(sal.future_open_date) as future_open_date " +
+					"sal.as_of_month_open_date, MIN(sal.future_open_date) as future_open_date ,sal.visit_count_mounth " +
 					"FROM ( " +
 						//その月の売上をもとに過去来店取得
 						"SELECT s1.company_cd, s1.office_cd, s1.sales_no, s1.sal_kaiin_no, s1.tantou_id, " +
-						"s1.sal_open_date as as_of_month_open_date,s2.sal_open_date as future_open_date " +
+						"s1.sal_open_date as as_of_month_open_date,s2.sal_open_date as future_open_date, s1.visit_count_mounth " +
 						"FROM ( " +
 							//その月の売上
-							"SELECT s.company_cd, s.office_cd, s.sales_no, s.sal_kaiin_no, s.tantou_id, s.sal_open_date, s.sal_sales_date " +
+							"SELECT s.company_cd, s.office_cd, s.sales_no, s.sal_kaiin_no, s.tantou_id, s.sal_open_date, s.sal_sales_date,COUNT(s.tantou_id) OVER (PARTITION BY s.tantou_id) AS visit_count_mounth " +
 							"FROM ( " +
 								"SELECT s.company_cd, s.office_cd, s.sales_no, s.sal_kaiin_no, s.sal_ha_user_id as tantou_id, s.sal_open_date, s.sal_sales_date " +
 								"FROM sales s " +
@@ -266,10 +266,10 @@ public interface VisitCustomerAnalyzeDao {
 							"AND return_sales.sal_returned_resheet_no is null " +
 					") sal " +
 					"GROUP BY sal.company_cd, sal.office_cd, sal.sales_no, sal.sal_kaiin_no, sal.tantou_id, " +
-						"sal.as_of_month_open_date " +
+						"sal.as_of_month_open_date ,sal.visit_count_mounth " +
 				") sal " +
 			") t " +
-			"GROUP BY t.company_cd, t.office_cd,t.tantou_id "
+			"GROUP BY t.company_cd, t.office_cd,t.tantou_id ,t.visit_count_mounth "
 			)
 	@Arguments({ "companyCd", "officeCd", "startOpenDate", "endOpenDate" })
 	public List<VisitCustomerAnalyzeDto> selectRepeatVisitAnalyze(Integer companyCd, Integer officeCd, String startOpenDate, String endOpenDate);
