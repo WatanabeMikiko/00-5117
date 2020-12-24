@@ -8429,6 +8429,11 @@ public class HmConst {
 	 */
 	public static final String CUSTOMIZE_HAYAMAISSIK = "customize.hayamaissiki";
 
+	/**
+	 * スプレッド様カスタマイズ セルフ属性登録時の会員番号自動採番
+	 */
+	public static final String HMML01109_AUTO_PUBLIC_KAIINNO = "hmml01109.auto.public.kaiinno";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

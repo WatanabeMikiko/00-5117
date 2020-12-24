@@ -8,6 +8,7 @@ import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.logic.PublicKaiinNoLogic;
 import jp.co.groony.util.GrStr;
 
 /**
@@ -94,6 +95,12 @@ public class Hmml01109Page extends Hmml011Page {
 /* 画面保持項目									*/
 /*----------------------------------------------*/
 
+	/**
+	 * 公開会員番号自動採番有無
+	 */
+	@PageScope
+	public boolean autoPublicKaiinNo;
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
@@ -106,6 +113,11 @@ public class Hmml01109Page extends Hmml011Page {
 	 * 画面ロジック
 	 */
 	public transient Hmml01109Logic hmml01109Logic;
+
+	/**
+	 * 公開会員番号ロジック
+	 */
+	public transient PublicKaiinNoLogic publicKaiinNoLogic;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -147,6 +159,9 @@ public class Hmml01109Page extends Hmml011Page {
 
 		this.kyaPass = this.kokyakuDto.getKyaPass();
 
+		String hmml01109AutoPublicKaiinNo = this.hmCommonLogic.getStrParam(this.kokyakuDto.getCompanyCd(), null, HmConst.HMML01109_AUTO_PUBLIC_KAIINNO);
+		this.autoPublicKaiinNo = (null == hmml01109AutoPublicKaiinNo || ! hmml01109AutoPublicKaiinNo.equals(HmConst.PARAM_ON)) ? false : true;
+
 		return null;
 	}
 
@@ -160,6 +175,29 @@ public class Hmml01109Page extends Hmml011Page {
 	}
 
 	/**
+	 * 公開会員番号を返す
+	 * @return 公開会員番号
+	 */
+	public String getKyaPublicKaiinNo() {
+		return this.kokyakuDto.getKyaPublicKaiinNo();
+	}
+
+	/**
+	 * 公開会員番号を設定する
+	 * @param kyaPublicKaiinNo
+	 */
+	public void setKyaPublicKaiinNo(String kyaPublicKaiinNo) {
+		this.kokyakuDto.setKyaPublicKaiinNo(kyaPublicKaiinNo);
+	}
+
+	/**
+	 * 公開会員番号自動採番を行うかどうかを返す
+	 */
+	public boolean isAutoPublicKaiinNo() {
+		return this.autoPublicKaiinNo;
+	}
+
+	/**
 	 * 登録完了
 	 * @return
 	 * @throws IOException
@@ -169,6 +207,19 @@ public class Hmml01109Page extends Hmml011Page {
 		if(!GrStr.isBlank(this.kokyakuDto.getKyaMailAddress())
 				&& this.hmml01109Logic.isExistsKyaMailAddress(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKyaMailAddress(), this.kokyakuDto.getKokyakuCd())){
 			throw new SRuntimeException("Wapp5016");
+		}
+
+		// 公開会員番号について、自動採番カスタマイズあり会社、かつ公開会員番号未登録時は自動採番を行う
+		if (this.autoPublicKaiinNo) {
+			String kyaPublicKaiinNo = this.getKyaPublicKaiinNo();
+			if (null == kyaPublicKaiinNo || kyaPublicKaiinNo.isEmpty()) {
+				try {
+					kyaPublicKaiinNo = this.publicKaiinNoLogic.getNewPublicKaiinNo(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKyaRegOfficeCd(), this.kokyakuDto.getHaUserName());
+					this.kokyakuDto.setKyaPublicKaiinNo(kyaPublicKaiinNo);
+				} catch(PublicKaiinNoLogic.PublicKaiinNoLogicException e) {
+					throw new SRuntimeException("Wapp0001");
+				}
+			}
 		}
 
 		try{

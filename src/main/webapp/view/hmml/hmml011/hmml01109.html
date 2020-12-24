@@ -14,6 +14,7 @@
 <script LANGUAGE="javascript" src="../../../js/hm.js"></script>
 <script LANGUAGE="javascript" src="../../../js/hmml/hmml011/master_Tablet.js"></script>
 <script LANGUAGE="javascript" src="../../../js/hmml/hmml011/hmml011_Tablet.js"></script>
+<script LANGUAGE="javascript" src="../../../js/hmml/hmml011/hmml01109.js"></script>
 
 <title>会員登録</title>
 </head>
@@ -96,8 +97,14 @@
 					<input type="submit" id="doBack" style="display:none;"/>
 				</li>
 				<li class="po_Cw230">
+				<span id="isAutoPublicKaiinNo-1" te:omittag="true">
+					<a onclick="linkSubmitAutoPublicKaiinNo('doUpdate');" class="btn btn_Blue btn_w230 btn_h53"><span class="btn_text_white">登録完了</span></a>
+					<input type="submit" id="doUpdate" style="display:none;"/>
+				</span>
+				<span id="isNotAutoPublicKaiinNo-1" te:omittag="true">
 					<a onclick="linkSubmit('doUpdate');" class="btn btn_Blue btn_w230 btn_h53"><span class="btn_text_white">登録完了</span></a>
 					<input type="submit" id="doUpdate" style="display:none;"/>
+				</span>
 				</li>
 			</ul>
 		</div>
@@ -109,6 +116,7 @@
 	<input type="hidden" id="kokyakuSelfRegistrationSettingDtoSave" />
 	<input type="hidden" id="liveMembersFlag" />
 	<input type="hidden" id="kaiinRecruitFlag" />
+	<input type="hidden" id="kyaPublicKaiinNo" />
 
 </form>
 </body></html>
