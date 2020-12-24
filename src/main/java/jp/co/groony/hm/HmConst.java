@@ -7978,6 +7978,10 @@ public class HmConst {
 	 * [RINX] 顧客の参照範囲を店舗グループに限定
 	 */
 	public static final String LIMITED_DISPLAY_KOKYAKU1 = "limited.display.kokyaku1";
+	/**
+	 * スプレッド様専用帳票出力機能
+	 */
+	public static final String HMMA021_CUSTOMIZE_SPREAD = "hmma021.customize.spread";
 /*----------------------------------------------*/
 /* 売掛管理機能									*/
 /*----------------------------------------------*/

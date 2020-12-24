@@ -4,16 +4,16 @@
 package jp.co.groony.hm.web.hmma.hmma021;
 
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
 import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.web.hmma.HmmaPage;
 import jp.co.groony.hm.web.hmma.hmma017.Hmma017A0Page;
-
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * 売上集計メニュー
@@ -338,6 +338,15 @@ public class Hmma02100Page extends HmmaPage {
 	@TakeOver(type=TakeOverType.NEVER)
 	public Class<?> doHmma02187() {
 		return Hmma02187Page.class;
+	}
+
+	/**
+	 * 割引集計表
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.NEVER)
+	public Class<?> doHmma021N0() {
+		return Hmma021N0Page.class;
 	}
 
 	/**

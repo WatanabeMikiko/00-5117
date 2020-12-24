@@ -1172,4 +1172,19 @@ public abstract class HmmaPage extends HmPage {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_HAYAMAISSIK));
 	}
 
+	/**
+	 * 	スプレッドカスタマイズ判定
+	 * @return
+	 */
+	public boolean isCustomizeSpread() {
+
+		String customizeSonia =
+			this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA021_CUSTOMIZE_SPREAD);
+
+		if (HmConst.HM_CUSTOMIZE_ON.equals(customizeSonia)) {
+			return true;
+		}
+
+		return false;
+	}
 }

@@ -17,6 +17,20 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 
+import org.seasar.framework.beans.util.Beans;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.FileUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.core.util.CancelUtil;
+import org.seasar.teeda.extension.annotation.convert.DateTimeConverter;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
+import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CardReconciliationDao;
 import jp.co.groony.hm.dto.CardReconciliationDto;
@@ -43,21 +57,6 @@ import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrNumeric;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.beans.util.Beans;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.framework.util.FileUtil;
-import org.seasar.teeda.core.exception.AppFacesException;
-import org.seasar.teeda.core.util.CancelUtil;
-import org.seasar.teeda.extension.annotation.convert.DateTimeConverter;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
-
-import au.com.bytecode.opencsv.CSVWriter;
 
 /**
  * 売上集計の機能階層スーパークラス
@@ -4720,5 +4719,13 @@ public abstract class Hmma021Page extends HmmaPage{
 
 		return HmConst.HM_CUSTOMIZE_ON.equals(hmma021RestartRateDisable);
 
+	}
+
+	/**
+	 * 割引集計表
+	 * @return
+	 */
+	public Class<?> doHmma021N0() {
+		return Hmma021N0Page.class;
 	}
 }
