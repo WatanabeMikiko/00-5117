@@ -8,13 +8,13 @@ import java.sql.Timestamp;
 import java.util.Date;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.HansokuUserDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.Query;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HansokuUserDto;
 
 /**
  * 販促ユーザDAO
@@ -232,10 +232,6 @@ public interface HansokuUserDao {
 			"LEFT JOIN ha_user_all_dsp_order hua " +
 				"ON hu.company_cd = hua.company_cd " +
 				"AND hu.ha_user_id = hua.ha_user_id " +
-			"LEFT JOIN ha_user_tenpo_group_dsp_order hug " +
-				"ON hu.company_cd = hug.company_cd " +
-				"AND hu.tenpo_group_no = hug.tenpo_group_no " +
-				"AND hu.ha_user_id = hug.ha_user_id " +
 			"WHERE " +
 				"hu.company_cd = /*companyCd*/ " +
 
@@ -257,8 +253,6 @@ public interface HansokuUserDao {
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERGRP_DESC*/ORDER BY haUserGrpName DESC, hu.ha_user_name ASC/*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_ASC*/ORDER BY hua.dsp_order ASC, hu.ha_user_name ASC/*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_DESC*/ORDER BY hua.dsp_order DESC, hu.ha_user_name ASC/*END*/ " +
-				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC*/ORDER BY hug.dsp_order ASC, hu.ha_user_name ASC/*END*/ " +
-				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_DESC*/ORDER BY hug.dsp_order DESC, hu.ha_user_name ASC/*END*/ " +
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +
 			"/*IF dispCnt != null*/ LIMIT /*dispCnt*/10 /*END*/"
 		)

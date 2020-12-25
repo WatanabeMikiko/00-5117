@@ -6,12 +6,12 @@ package jp.co.groony.hm.dao;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.HaUserAttendanceDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HaUserAttendanceDto;
 
 /**
  * @author m.kayahara
@@ -241,14 +241,8 @@ public interface HaUserAttendanceDao {
 			"LEFT JOIN ha_user_all_dsp_order huado " +
 				"ON hnsk1.company_cd = huado.company_cd " +
 				"AND hnsk1.ha_user_id = huado.ha_user_id " +
-			"LEFT JOIN ha_user_tenpo_group_dsp_order hutgd " +
-				"ON hnsk1.company_cd = hutgd.company_cd " +
-				"AND hnsk1.tenpo_group_no = hutgd.tenpo_group_no " +
-				"AND hnsk1.ha_user_id = hutgd.ha_user_id " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_ASC*/ORDER BY huado.dsp_order ASC, hnsk1.ha_user_name ASC/*END*/ " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_DESC*/ORDER BY huado.dsp_order DESC, hnsk1.ha_user_name ASC/*END*/ " +
-			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC*/ORDER BY hutgd.dsp_order ASC, hnsk1.ha_user_name ASC/*END*/ " +
-			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_TENPO_GROUP_DSP_ORDER_DESC*/ORDER BY hutgd.dsp_order DESC, hnsk1.ha_user_name ASC/*END*/ " +
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +
 			"/*IF dispCnt != null*/ LIMIT /*dispCnt*/10 /*END*/"
 	)

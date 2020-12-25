@@ -342,13 +342,7 @@ public class Hmma00100Page extends Hmma001Page {
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
 
-		//店舗グループでの検索でソート適用
-		if(tenpoGroupNoSearch != null){
-			boolean isTenpoGroup = this.hmma00100Logic.isTenpoGroupCheck(tenpoGroupNoSearch);
-			if(isTenpoGroup == true){
-				this.sortType00100 = HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC;
-			}
-		}else if(tenpoGroupNoSearch == null){
+		if(tenpoGroupNoSearch == null){
 			//店舗グループが未選択になった場合ソート設定
 			this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
 		}

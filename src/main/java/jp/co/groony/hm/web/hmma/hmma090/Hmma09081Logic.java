@@ -65,26 +65,12 @@ public class Hmma09081Logic extends Hmma090Logic {
 
 		if (companyCd == null) throw new SRuntimeException("Eapp0003");
 
-		//店舗グループ判定
-		boolean isTenpoGroup = false;
-		if(tenpoGroupNo != null){
-			isTenpoGroup = isTenpoGroupCheck(tenpoGroupNo);
-		}
-
 		List<HansokuUserDto> hansokuUserList;
 		if (dispCntFrom == null || dispCntTo == null) {
-			if(isTenpoGroup == true){
-				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC, null, null, null, null, null);
-			}else{
 				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, null, null, null, null, null);
-			}
 		} else {
-			if(isTenpoGroup == true){
-				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
-			}else{
 				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
 			}
-		}
 		if (hansokuUserList == null) hansokuUserList = new  ArrayList<HansokuUserDto>();
 
 		return hansokuUserList;

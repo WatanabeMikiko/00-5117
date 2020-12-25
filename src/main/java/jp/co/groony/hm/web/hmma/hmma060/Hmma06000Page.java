@@ -10,13 +10,6 @@ import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HaUserAttendanceDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.framework.util.FileUtil;
 import org.seasar.teeda.core.exception.AppFacesException;
@@ -28,6 +21,13 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HaUserAttendanceDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 勤怠管理一覧
@@ -470,13 +470,7 @@ public class Hmma06000Page extends Hmma060Page{
 			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
 		}
 
-		//店舗グループでの検索でソート適用
-		if(this.tenpoGroup != null){
-			boolean isTenpoGroup = this.Hmma06000Logic.isTenpoGroupCheck(this.tenpoGroup);
-			if(isTenpoGroup == true){
-				this.sortType06000 = HmConst.SORT_HA_USER_TENPO_GROUP_DSP_ORDER_ASC;
-			}
-		}else if(this.tenpoGroup == null){
+		if(this.tenpoGroup == null){
 			//店舗グループが未選択になった場合ソート設定
 			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
 		}
