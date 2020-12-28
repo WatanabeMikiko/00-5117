@@ -862,7 +862,11 @@ public class Hmma02440Page extends Hmma024Page{
 				} else if (0 == ret) {
 					//商品入出庫入力用の一時データを作成する
 					this.hmma02440Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, null, null);
-					this.serch(true);
+					if (HmConst.PARAM_ON.equals(hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02440_KEEP_PAGE_NUM))) {
+						this.serch(false);
+					} else {
+						this.serch(true);
+					}
 					FacesMessageUtil.addInfoMessage("Iapp1242");
 				}
 			} else if ( this.moveFromPlace.equals(HmConst.GOODS_SALES_KBN_WORK) ) {
@@ -880,7 +884,11 @@ public class Hmma02440Page extends Hmma024Page{
 					FacesMessageUtil.addErrorMessage("Eapp1298");
 				} else if (0 == ret) {
 					this.hmma02440Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, null, null);
-					this.serch(true);
+					if (HmConst.PARAM_ON.equals(hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02440_KEEP_PAGE_NUM))) {
+						this.serch(false);
+					} else {
+						this.serch(true);
+					}
 					FacesMessageUtil.addInfoMessage("Iapp1242");
 				}
 			}
@@ -901,7 +909,11 @@ public class Hmma02440Page extends Hmma024Page{
 					FacesMessageUtil.addErrorMessage("Eapp1289");
 				} else if (0 == ret) {
 					this.hmma02440Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, null, null);
-					this.serch(true);
+					if (HmConst.PARAM_ON.equals(hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02440_KEEP_PAGE_NUM))) {
+						this.serch(false);
+					} else {
+						this.serch(true);
+					}
 					FacesMessageUtil.addInfoMessage("Iapp1242");
 				}
 			} else if ( this.movingDirection.equals("in") ) {
@@ -921,7 +933,11 @@ public class Hmma02440Page extends Hmma024Page{
 					FacesMessageUtil.addErrorMessage("Eapp1291");
 				} else if (0 == ret) {
 					this.hmma02440Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, null, null);
-					this.serch(true);
+					if (HmConst.PARAM_ON.equals(hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02440_KEEP_PAGE_NUM))) {
+						this.serch(false);
+					} else {
+						this.serch(true);
+					}
 					FacesMessageUtil.addInfoMessage("Iapp1243");
 				}
 			} else if ( this.movingDirection.equals("in") ) {

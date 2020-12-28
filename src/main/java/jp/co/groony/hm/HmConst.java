@@ -8438,6 +8438,11 @@ public class HmConst {
 	 */
 	public static final String HMML01109_AUTO_PUBLIC_KAIINNO = "hmml01109.auto.public.kaiinno";
 
+	/**
+	 * スプレッド様カスタマイズ 在庫管理商品一覧 ページ番号保持
+	 */
+	public static final String HMMA02440_KEEP_PAGE_NUM = "hmma02440.keep.page.num";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/
