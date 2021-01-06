@@ -29,7 +29,7 @@ public interface DiscountSummaryDao {
 		"  ,k.kya_name " +
 		"  ,CASE WHEN is_first_visit(s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, s.sal_kaiin_no, s.sal_open_date) THEN '○' ELSE '' END AS first " +
 		"  ,pdt.discount_ticket_title " +
-		"  ,s.sal_total " +
+		"  ,s.sal_subtotal AS sal_total " +
 		"  ,pdt.discount_ticket_all " +
 		"  ,s.sal_sale_proceeds " +
 		"  ,r.tantou_id " +
@@ -88,7 +88,7 @@ public interface DiscountSummaryDao {
 		"  ,k.kya_name " +
 		"  ,CASE WHEN is_first_visit(s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, s.sal_kaiin_no, s.sal_open_date) THEN '○' ELSE '' END AS first " +
 		"  ,pdt.discount_ticket_title " +
-		"  ,sd.sad_goods_price " +
+		"  ,sd.sad_goods_price AS sal_total " +
 		"  ,pdt.discount_ticket_all " +
 		"  ,sd.sad_sale_proceeds " +
 		"  ,r.tantou_id " +
@@ -148,7 +148,7 @@ public interface DiscountSummaryDao {
 	 * @return
 	 */
 	@Sql(
-		SEL_DISCOUNT_SUMMARY +
+		"SELECT * FROM ( " + SEL_DISCOUNT_SUMMARY + ") tbl ORDER BY sal_open_date " +
 		"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 	)
 	@Arguments( {"companyCd", "openDateSt", "openDateEd", "officeCdList", "dispCntFrom", "dispCnt"})
