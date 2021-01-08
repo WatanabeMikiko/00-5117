@@ -615,6 +615,9 @@ public class Hmma02440Page extends Hmma024Page{
 			this.visibleCommentBox = true;
 		}
 
+		//店舗グループセット
+		this.initTenpoGroup(true);
+
 		if(this.isTenpo()){
 			//１ページのデータ件数リストの設定
 			if(null == this.pageLimit02440Items){
@@ -2273,9 +2276,12 @@ public class Hmma02440Page extends Hmma024Page{
 	 * 一括出庫画面遷移
 	 * @return
 	 */
-	public Class<?> doMultiMoveGoods() {
+	public Class<?> doMultiMoveGoods() throws SRuntimeException {
 
 		this.selectedGdsInOutInputItems = this.hmma02440Logic.selectedMoveOutGoods(this.goodsInOutInputTempItems);
+		if (true == this.selectedGdsInOutInputItems.isEmpty()) {
+			throw new SRuntimeException( "Wapp0027" );
+		}
 		return Hmma0244DPage.class;
 	}
 

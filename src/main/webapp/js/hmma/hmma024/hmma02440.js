@@ -425,35 +425,3 @@ function confirmCancelDate(){
 
 	return false;
 }
-/**
- * 一括出庫ボタン活性/非活性チェック
- * @returns
- */
-function moveGoodsSelectCheck() {
-	var moveGoodsFlagList = document.getElementsByClassName("moveGoodsFlag");
-	for(var i=0, len=moveGoodsFlagList.length;i<len;i++){
-		if(moveGoodsFlagList[i].checked){
-			document.getElementById("doMultiMoveGoods").disabled = false;
-			disabledLinkButton("doMultiMoveGoodsLink", false);
-			return;
-		}
-	}
-	document.getElementById("doMultiMoveGoods").disabled = true;
-	disabledLinkButton("doMultiMoveGoodsLink", true);
-}
-
-/**
- * リンクボタンの無効、有効
- */
-var disabledLinkButton = function(id, flg) {
-
-	//無効
-	if (flg) {
-		$("#" + id).attr("disabled", "disabled");
-		$("#" + id).addClass("disabled");
-	} else {
-	//有効
-		$("#" + id).removeAttr("disabled");
-		$("#" + id).removeClass("disabled");
-	}
-}
