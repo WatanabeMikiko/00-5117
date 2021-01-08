@@ -204,7 +204,7 @@
 								</div>
 							</td>
 							<th style="width: 60px;">対象店舗</th>
-							<td><select style="width: 200px;" id="shopName" multiple="multiple" size="3" /></td>
+							<td><select style="width: 200px;" id="shopName" multiple="multiple" size="3" onclick="workCategoryDisabled()" /></td>
 						</tr>
 						<tr>
 							<th>商品名</th>
@@ -232,14 +232,16 @@
 						<tr>
 							<th>作業分類</th>
 							<td>
-							<label><input type="checkbox" id="isOrder"	value="11" />注文 </label>
-							<label><input type="checkbox" id="isGoodsReceiptBetweenStores" value="13" />店舗間入庫 </label>
-							<label><input	type="checkbox" id="isGoodsReceiptBetweenCompartments" value="14" />区分間入庫 </label>
-							<label><input type="checkbox" id="isSale" value="21" />販売/消費 </label>
-							<label><input type="checkbox" id="isGoodsReturn" value="24" />返品 </label>
-							<label><input type="checkbox" id="isAdjustment" value="22" />調整 </label>
-							<label><input	type="checkbox" id="isIssueBetweenStores" value="23" />店舗間出庫 </label>
-							<label><input type="checkbox" id="isGoodsIssueBetweenCompartments" value="24" />区分間出庫 </label>
+							<label><input type="checkbox" id="isOrder"	value="11" class="workCategory" onclick="betweenStoresDisabled()" />注文 </label>
+							<label><input type="checkbox" id="isSale" value="21" class="workCategory" onclick="betweenStoresDisabled()" />販売/消費 </label>
+							<label><input type="checkbox" id="isGoodsReturn" value="24" class="workCategory" onclick="betweenStoresDisabled()" />返品 </label>
+							<label><input type="checkbox" id="isAdjustment" value="22" class="workCategory" onclick="betweenStoresDisabled()" />調整 </label>
+							<label><input type="checkbox" id="isGoodsReceiptBetweenCompartments" value="14" class="workCategory" onclick="betweenStoresDisabled()" />区分間入庫 </label>
+							<label><input type="checkbox" id="isGoodsIssueBetweenCompartments" value="24" class="workCategory" onclick="betweenStoresDisabled()" />区分間出庫 </label>
+							<label><input type="checkbox" id="isGoodsReceiptBetweenStores" value="13" class="betweenStores" onclick="workCategoryDisabled()" />店舗間入庫 </label>
+							<label><input type="checkbox" id="isIssueBetweenStores" value="23" class="betweenStores"  onclick="workCategoryDisabled()" />店舗間出庫 </label>
+							<p class ="f10">作業分類「店舗間入庫」「店舗間出庫」を選択時に「対象店舗」で複数選択できるようになります。</p>
+							<p class ="f10">上記2項目以外は対象店舗を複数選択できません。</p>
 							</td>
 							<th>仕入先名</th>
 							<td>

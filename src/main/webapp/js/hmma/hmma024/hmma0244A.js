@@ -8,6 +8,10 @@
 //		window.open(hmDataUrl + "goods_list/" + tmpFolder + "/stock_table.pdf?t=" + getStrHHMMSS());
 //	}
 //}
+window.onload = function() {
+	betweenStoresDisabled();
+	workCategoryDisabled();
+}
 
 function openTenpoGroupDialog(groupFlg,formName){
 
@@ -219,4 +223,63 @@ function callBackGoodsListSerchDialog(goodsNameSt) {
 	$("#schGoodsName0244A").val(goodsNameSt);
 	$("#close").click();
 
+}
+
+/**
+ * 店舗間入出庫を非活性
+ */
+function betweenStoresDisabled() {
+	var workCategoryList = document.getElementsByClassName("workCategory");
+	var betweenStoresList = document.getElementsByClassName("betweenStores");
+	for(var i=0, len=workCategoryList.length;i<len;i++){
+		if(workCategoryList[i].checked){
+			for(var j=0, len=betweenStoresList.length;j<len;j++){
+				betweenStoresList[j].disabled = true;
+	            var oya = betweenStoresList[j].parentNode;
+	            oya.style.color = "#bbb";
+			}
+		document.getElementById("shopName").disabled = true;
+		return;
+		}
+	}
+	for(var j=0, len=betweenStoresList.length;j<len;j++){
+		betweenStoresList[j].disabled = false;
+		 var oya = betweenStoresList[j].parentNode;
+         oya.style.color = "#333333";
+	}
+	document.getElementById("shopName").disabled = false;
+}
+
+/**
+ * 作業分類を非活性(店舗間入出庫を除く)
+ */
+function workCategoryDisabled() {
+	var workCategoryList = document.getElementsByClassName("workCategory");
+	var betweenStoresList = document.getElementsByClassName("betweenStores");
+	var shopNameList = document.getElementById("shopName").options;
+	for(var i=0, len=betweenStoresList.length;i<len;i++){
+		if(betweenStoresList[i].checked){
+			for(var j=0, len=workCategoryList.length;j<len;j++){
+				workCategoryList[j].disabled = true;
+	            var oya = workCategoryList[j].parentNode;
+	            oya.style.color = "#bbb";
+			}
+		return;
+		}
+	}
+	for(var i=0, len=workCategoryList.length;i<len;i++){
+		if ( shopNameList[i].selected ) {
+			for(var j=0, len=workCategoryList.length;j<len;j++){
+				workCategoryList[j].disabled = true;
+	            var oya = workCategoryList[j].parentNode;
+	            oya.style.color = "#bbb";
+			}
+		return;
+		}
+	}
+	for(var j=0, len=workCategoryList.length;j<len;j++){
+		workCategoryList[j].disabled = false;
+		 var oya = workCategoryList[j].parentNode;
+         oya.style.color = "#333333";
+	}
 }
