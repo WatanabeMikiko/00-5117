@@ -675,6 +675,8 @@ public class Hmma01703Logic extends Hmma017Logic {
 		KokyakuKarteImagesDto dtoImage = null;
 		if(null != krtImageNo) {
 			dtoImage = kokyakuKarteImagesDao.selectByPrimaryKey(kokyakuCd, krtImageNo);
+		}
+		if(null != dtoImage) {
 			// ファイルの削除
 			if(delKarteImageFileFlg) {
 				try {
@@ -683,10 +685,11 @@ public class Hmma01703Logic extends Hmma017Logic {
 
 				//容量制限ファイルから削除
 				this.delStorageLimit(hansokuUserDto.getCompanyCd(), imageFolderPath + dtoImage.getFileName(), hansokuUserDto);
-			}
-			if(!dtoImage.getImageName().equals(karteImageName)
-					|| uplKarteImageFileFlg) {
 
+				// データの削除
+				kokyakuKarteImagesDao.delete(dtoImage);
+
+			} else if(uplKarteImageFileFlg) {
 				String preFileName = dtoImage.getFileName();
 
 				// カルテ名称が変わっている場合
@@ -714,11 +717,12 @@ public class Hmma01703Logic extends Hmma017Logic {
     						dtoImage.getKokyakuCd(), dtoImage.getKrtImageNo(),
     						tempFolderPath, imageFolderPath, karteImageFileName, hansokuUserDto.getHaUserId(), hansokuUserDto);
 				}
-			} else {
-				// データの削除
-				if(delKarteImageFileFlg) {
-					kokyakuKarteImagesDao.delete(dtoImage);
-				}
+			} else if(!dtoImage.getImageName().equals(karteImageName)) {
+				// カルテ名称が変わっている場合
+				dtoImage.setImageName(null != karteImageName ? karteImageName:karteImageNameBlank);
+				dtoImage.setUpdDate(GrDate.getSysTimestamp());
+				dtoImage.setUpdUser(hansokuUserDto.getHaUserId());
+				kokyakuKarteImagesDao.update(dtoImage);
 			}
 		} else {
 			if(uplKarteImageFileFlg) {
