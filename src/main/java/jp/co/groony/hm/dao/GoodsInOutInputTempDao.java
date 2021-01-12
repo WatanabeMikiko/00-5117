@@ -417,7 +417,7 @@ public interface GoodsInOutInputTempDao {
 				",SUM(COALESCE(gsd.goods_stock_cnt,0)) AS gsd_goods_stock_cnt "					+	/* (30)繰越数 */
 				",SUM((COALESCE(gsd.goods_stock_cnt,0) + COALESCE(gio.goods_in_cnt,0) - COALESCE(gio.goods_out_cnt,0)) * COALESCE(goods.goods_price,0)) " +
 				"											AS goods_stock_money "			+	/* 在庫金額 */
-				",SUM((COALESCE(gsd.goods_stock_cnt,0) + COALESCE(gio.goods_in_cnt,0) - COALESCE(gio.goods_out_cnt,0)) * COALESCE(goods.goods_cost,0)) " +
+				",SUM((COALESCE(gsd.goods_stock_cnt,0) + COALESCE(gio.goods_in_cnt,0) - COALESCE(gio.goods_out_cnt,0) - COALESCE(gsc.gsc_goods_stock_cnt,0)) * COALESCE(goods.goods_cost,0) + COALESCE(gsc.gsc_order_goods_cost,0)) " +
 				"											AS goods_stock_cost "			+	/* 在庫原価 */
 				",goods.supplier_cd "														+	/* 仕入先コード */
 				",goods.supplier_name "														+	/* 仕入先名 */
@@ -658,6 +658,28 @@ public interface GoodsInOutInputTempDao {
 					"AND goods.office_cd 		= gps.office_cd "						+
 					"AND goods.goods_id			= gps.goods_id "						+
 					"AND goods.goods_sales_kbn	= gps.goods_sales_kbn "					+
+			/* （８）商品在庫原価の追加 */
+			"LEFT JOIN " +
+			"( " +
+				"SELECT " +
+					"company_cd, " +
+					"office_cd, " +
+					"goods_id, " +
+					"SUM(goods_in_cnt - goods_out_cnt) AS gsc_goods_stock_cnt, " +
+					"SUM((goods_in_cnt - goods_out_cnt) * order_goods_cost) AS gsc_order_goods_cost " +
+				"FROM goods_stock_cost " +
+				"WHERE " +
+					"company_cd		= /*companyCd*/ "																+	// 会社コードで絞込み
+					"/*IF officeCd != 0*/AND office_cd	= /*officeCd*/ /*END*/ "									+	// 店舗コードで絞込み
+					"AND stock_out_flag = false " +
+					"AND delete_flag = false " +
+				"GROUP BY " +
+					"company_cd, office_cd, goods_id " +
+			") gsc " +
+				"ON " +
+					"	 goods.company_cd 		= gsc.company_cd " 	+
+					"AND goods.office_cd 		= gsc.office_cd " 	+
+					"AND goods.goods_id			= gsc.goods_id "	+
 			"WHERE " +
 				"goods.company_cd		= /*companyCd*/ "																+	// 会社コードで絞込み
 				"/*IF officeCd != 0*/AND goods.office_cd	= /*officeCd*/ /*END*/ "									+	// 店舗コードで絞込み

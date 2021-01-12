@@ -42,7 +42,7 @@ public interface GoodsInManagementDetailsDao {
 			"/*goodsInOpe*/, CURRENT_TIMESTAMP, /*goodsInPlanCnt*/, " +
 			"/*UserId*/, CURRENT_TIMESTAMP, /*UserId*/, CURRENT_TIMESTAMP, /*supplierCd*/, /*orderGoodsCost*/ ) "
 	)
-	@Arguments({ "companyCd", "officeCd", "termId", "goodsId", "goodsName", "goodsGroup", "goodsGroupName", "goodsSalesKbn", "goodsInOpe", "goodsInPlanCnt", "UserId", "supplierCd"})
+	@Arguments({ "companyCd", "officeCd", "termId", "goodsId", "goodsName", "goodsGroup", "goodsGroupName", "goodsSalesKbn", "goodsInOpe", "goodsInPlanCnt", "UserId", "supplierCd", "orderGoodsCost"})
 	public int insertGoodsInfo(	Integer companyCd, Integer officeCd, String termId, String goodsId, String goodsName, String goodsGroup, String goodsGroupName, String goodsSalesKbn,
 								Integer goodsInOpe, Integer goodsInPlanCnt, String UserId, Integer supplierCd, Double orderGoodsCost);
 
