@@ -72,6 +72,18 @@ function openKaruteImageDialog(idx){
 		filename = $("#karteImageFileName3").val();
 		if("true" == $("#uplKarteImageFileFlg3").val()) upl = "1";
 		break;
+	case 4:
+		filename = $("#karteImageFileName4").val();
+		if("true" == $("#uplKarteImageFileFlg4").val()) upl = "1";
+		break;
+	case 5:
+		filename = $("#karteImageFileName5").val();
+		if("true" == $("#uplKarteImageFileFlg5").val()) upl = "1";
+		break;
+	case 6:
+		filename = $("#karteImageFileName6").val();
+		if("true" == $("#uplKarteImageFileFlg6").val()) upl = "1";
+		break;
 	default:
 		return;
 	}
