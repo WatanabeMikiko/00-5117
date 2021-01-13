@@ -93,10 +93,10 @@ public interface GoodsInOutHistoryDao {
 				"ELSE gh.from_shop_name " +
 				"END as from_shop_name, " +
 				"sup.supplier_name, " +
-				"gh.*  " +
+				"gh.*,  " +
 				"CASE WHEN gh.order_goods_cost IS NOT NULL THEN gh.goods_in_out_cnt * gh.order_goods_cost  "+
 				"ELSE null " +
-				"END AS total_order_goods_cost, " +
+				"END AS total_order_goods_cost " +
 			"FROM goods_in_out_history AS gh  " +
 
 			"LEFT JOIN goods AS g " +
@@ -206,11 +206,15 @@ public interface GoodsInOutHistoryDao {
 			"null as from_shop_name, " +
 			"null as to_shop_name, " +
 			"null as public_goods_cd, " +
-			"gin.supplier_cd " +
+			"gin.supplier_cd, " +
 			"gin.order_goods_cost, "+
-			"CASE WHEN gin.order_goods_cost IS NOT NULL THEN gin.goods_in_out_cnt * gin.order_goods_cost  "+
+			"CASE WHEN (gin.order_goods_cost IS NOT NULL) THEN   "+
+				"CASE WHEN (gin.goods_in_cnt IS NULL OR gin.goods_in_cnt=0 ) THEN " +
+					"gin.goods_out_cnt * gin.order_goods_cost " +
+				"ELSE gin.goods_in_cnt * gin.order_goods_cost " +
+				"END "+
 			"ELSE null " +
-			"END AS total_order_goods_cost, " +
+			"END AS total_order_goods_cost " +
 			"FROM goods_in_out AS gin " +
 
 			"LEFT OUTER JOIN goods AS g1 " +
