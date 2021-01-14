@@ -8,15 +8,15 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
+import org.seasar.dao.annotation.tiger.Arguments;
+import org.seasar.dao.annotation.tiger.S2Dao;
+import org.seasar.dao.annotation.tiger.Sql;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.DiscountTicketDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsExpDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketTotalDto;
 import jp.co.groony.hm.dto.SalesReportTantouDto;
-
-import org.seasar.dao.annotation.tiger.Arguments;
-import org.seasar.dao.annotation.tiger.S2Dao;
-import org.seasar.dao.annotation.tiger.Sql;
 
 /**
  * 担当別売上実績比較表DAO
@@ -3135,11 +3135,25 @@ public interface SalesResultsTantouHikakuDao {
 		//	"    AND " +
 		//	"      ss.sale_proceeds        <> 0 " +										// 商品金額全て割り引かれていたら対象外になってしまうので削除
 			") " +
-
 			"SELECT " +
+			"  hu.ha_user_id AS srdtg_ha_user_id, " +
+			"  dt.discount_ticket_id, " +
+			"  COALESCE(tbl.discount_ticket_goods_sum_cnt, 0) AS discount_ticket_goods_sum_cnt, " +
+			"  COALESCE(tbl.discount_ticket_goods_sum_price, 0) AS discount_ticket_goods_sum_price " +
+			"FROM hansoku_user hu " +
+			"LEFT JOIN discount_ticket dt " +
+			"ON hu.company_cd = dt.company_cd " +
+			"/*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
+			"AND dt.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
+			"--ELSE " +
+			"AND dt.discount_ticket_id IN ( 0 ) " +
+			"/*END*/ " +
+			"LEFT JOIN ( " +
+			"SELECT " +
+			"  b.company_cd, " +
 			"  b.ha_user_id AS srdtg_ha_user_id, " +
 			"  pdt.discount_ticket_id, " +
-			"  MAX(c.sal_head_count) AS discount_ticket_goods_sum_cnt, " +
+			"  SUM(c.sal_head_count) AS discount_ticket_goods_sum_cnt, " +
 			"  SUM(ROUND(CAST(pdt.discount_ticket_all * b.allotment_rate AS decimal), 0)) AS discount_ticket_goods_sum_price " +
 			"FROM " +
 			"  Base b " +
@@ -3184,7 +3198,14 @@ public interface SalesResultsTantouHikakuDao {
 			"/*END*/ " +
 
 			"GROUP BY " +
-			"  srdtg_ha_user_id, pdt.discount_ticket_id "
+			"  b.company_cd, srdtg_ha_user_id, pdt.discount_ticket_id " +
+			") tbl " +
+			"ON tbl.company_cd = hu.company_cd " +
+			"AND tbl.srdtg_ha_user_id = hu.ha_user_id " +
+			"AND tbl.discount_ticket_id = dt.discount_ticket_id " +
+			"WHERE hu.company_cd = /*companyCd*/ " +
+			"AND hu.ha_user_id IN /*haUserIdList*/('user1', 'user2') " +
+			"ORDER BY  srdtg_ha_user_id, discount_ticket_id "
 		)
 	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" })
 	public List<SalesReportDiscountTicketGoodsExpDto> selectDiscountTicketGoodsCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate, List<String> haUserIdList, List<Integer> discountTicketIdList);
