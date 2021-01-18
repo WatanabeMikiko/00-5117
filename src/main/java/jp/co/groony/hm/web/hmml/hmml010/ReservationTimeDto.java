@@ -551,7 +551,7 @@ public class ReservationTimeDto implements Serializable {
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveOverSeat2";
 			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
-				retStyle = "reservePassed";
+				retStyle = "reserveOverSeat2";
 			} else {
 				retStyle = "reserveOverSeat";
 			}
@@ -565,7 +565,7 @@ public class ReservationTimeDto implements Serializable {
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveOverLimitAll2";
 			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
-				retStyle = "reservePassed";
+				retStyle = "reserveOverLimitAll2";
 			} else {
 				retStyle = "reserveOverLimitAll";
 			}
@@ -577,7 +577,7 @@ public class ReservationTimeDto implements Serializable {
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveOverLimit2";
 			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
-				retStyle = "reservePassed";
+				retStyle = "reserveOverLimit2";
 			} else {
 				retStyle = "reserveOverLimit";
 			}
@@ -585,7 +585,7 @@ public class ReservationTimeDto implements Serializable {
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveOverTime2";
 			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
-				retStyle = "reservePassed";
+				retStyle = "reserveOverTime2";
 			} else {
 				retStyle = "reserveOverTime";
 			}
