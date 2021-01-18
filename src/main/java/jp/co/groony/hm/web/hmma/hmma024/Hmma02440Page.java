@@ -2307,4 +2307,18 @@ public class Hmma02440Page extends Hmma024Page{
 		this.serch(true);
 		return null;
 	}
+
+	/**
+	 * 一括出庫画面遷移（保存データ読み込み）
+	 * @return
+	 */
+	public Class<?> doMultiMoveGoodsLoad() throws SRuntimeException {
+
+		Integer officeCd = this.getOfficeCd();
+		this.selectedGdsInOutInputItems = this.hmma02440Logic.loadMoveOutGoods(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(),officeCd);
+		if (true == this.selectedGdsInOutInputItems.isEmpty()) {
+			throw new SRuntimeException( "Wapp0028" );
+		}
+		return Hmma0244DPage.class;
+	}
 }

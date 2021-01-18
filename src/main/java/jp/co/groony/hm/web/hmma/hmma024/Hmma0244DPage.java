@@ -6,25 +6,21 @@ package jp.co.groony.hm.web.hmma.hmma024;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import javax.faces.internal.FacesMessageUtil;
+
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.GoodsInOutInputTempDto;
-import jp.co.groony.hm.dto.OfficeDto;
-import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HmServiceLogic;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * 商品一覧
@@ -1029,6 +1025,20 @@ public class Hmma0244DPage extends Hmma024Page{
 		} else {
 			return false;
 		}
+	}
+
+	/**
+	 * 商品出庫リスト保存処理
+	 * @return
+	 * @throws Exception
+	 */
+	public Class<?> doMoveGoodsSave() {
+		//オフィスコード取得
+		Integer officeCd = this.getOfficeCd();
+		//保存処理
+		this.hmma0244DLogic.moveGoodsSave(this.getHansokuUserDto().getCompanyCd(), officeCd, this.getHansokuUserDto().getHaUserId(), selectedGdsInOutInputItems);
+		//
+		return Hmma02440Page.class;
 	}
 
 }

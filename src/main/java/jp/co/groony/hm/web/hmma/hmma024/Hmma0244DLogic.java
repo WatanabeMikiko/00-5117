@@ -20,6 +20,7 @@ import jp.co.groony.hm.dao.GoodsInManagementDetailsDao;
 import jp.co.groony.hm.dao.GoodsInOutDao;
 import jp.co.groony.hm.dao.GoodsInOutHistoryDao;
 import jp.co.groony.hm.dao.GoodsInOutInputTempDao;
+import jp.co.groony.hm.dao.GoodsOutListDataDao;
 import jp.co.groony.hm.dao.GoodsSKey;
 import jp.co.groony.hm.dao.GoodsStocktakingDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
@@ -35,6 +36,7 @@ import jp.co.groony.hm.dto.GoodsInManagementDetailsDto;
 import jp.co.groony.hm.dto.GoodsInOutDto;
 import jp.co.groony.hm.dto.GoodsInOutHistoryDto;
 import jp.co.groony.hm.dto.GoodsInOutInputTempDto;
+import jp.co.groony.hm.dto.GoodsOutListDataDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDetailsDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDto;
 import jp.co.groony.hm.dto.GoodsWorkDetailsDto;
@@ -42,7 +44,6 @@ import jp.co.groony.hm.dto.GoodsWorkDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
-import jp.co.groony.hm.web.hmma.HmmaLogic;
 import jp.co.groony.util.GrDate;
 
 
@@ -124,6 +125,11 @@ public class Hmma0244DLogic extends Hmma024Logic {
 
 
 	public transient OfficeDao officeDao;
+
+	/**
+	 * 商品出庫
+	 */
+	public transient GoodsOutListDataDao goodsOutListDataDao;
 
 	/**
 	 * 全件数取得
@@ -1071,6 +1077,41 @@ public class Hmma0244DLogic extends Hmma024Logic {
 		List<TenpoGroupDto> TenpoGroupList = this.tenpoGroupDao.selectTenpoGroupList(companyCd, tenpoGroupNoListInt);
 
 		return TenpoGroupList;
+	}
+
+
+	/**
+	 * 一括出庫選択商品を保存する
+	 * @param companyCd
+	 * @param officeCd
+	 * @param selectedGdsInOutInputItems
+	 * @return
+	 */
+	public int moveGoodsSave(Integer companyCd, Integer officeCd, String haUserId, List<GoodsInOutInputTempDto> selectedGdsInOutInputItems) {
+
+		int cnt = 0;
+
+		// 商品出庫保存データを全削除
+		this.goodsOutListDataDao.deleteByOfficeCd(companyCd, officeCd);
+
+		for(GoodsInOutInputTempDto goodsInOutInputTempDto : selectedGdsInOutInputItems) {
+			GoodsOutListDataDto gdsOutListDataDto = new GoodsOutListDataDto();
+
+			gdsOutListDataDto.setCompanyCd(companyCd);
+			gdsOutListDataDto.setOfficeCd(officeCd);
+			gdsOutListDataDto.setGoodsId(goodsInOutInputTempDto.getGoodsId());
+			gdsOutListDataDto.setGoodsSalesKbn(goodsInOutInputTempDto.getGoodsSalesKbn());
+			gdsOutListDataDto.setMoveGoodsCnt(goodsInOutInputTempDto.getMoveGoodsCnt());
+			gdsOutListDataDto.setRegUser(haUserId);
+			gdsOutListDataDto.setUpdUser(haUserId);
+			Timestamp current = GrDate.getSysTimestamp();
+			gdsOutListDataDto.setRegDate(current);
+			gdsOutListDataDto.setTimestamp(current);
+			this.goodsOutListDataDao.insert(gdsOutListDataDto);
+			cnt++;
+		}
+
+		return cnt;
 	}
 
 }

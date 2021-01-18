@@ -20,6 +20,7 @@ import jp.co.groony.hm.dao.GoodsInManagementDetailsDao;
 import jp.co.groony.hm.dao.GoodsInOutDao;
 import jp.co.groony.hm.dao.GoodsInOutHistoryDao;
 import jp.co.groony.hm.dao.GoodsInOutInputTempDao;
+import jp.co.groony.hm.dao.GoodsOutListDataDao;
 import jp.co.groony.hm.dao.GoodsStocktakingDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
 import jp.co.groony.hm.dao.GoodsWorkDetailsDao;
@@ -32,6 +33,7 @@ import jp.co.groony.hm.dto.GoodsInManagementDetailsDto;
 import jp.co.groony.hm.dto.GoodsInOutDto;
 import jp.co.groony.hm.dto.GoodsInOutHistoryDto;
 import jp.co.groony.hm.dto.GoodsInOutInputTempDto;
+import jp.co.groony.hm.dto.GoodsOutListDataDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDetailsDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDto;
 import jp.co.groony.hm.dto.GoodsWorkDetailsDto;
@@ -117,6 +119,11 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 */
 	public transient ConsumptionTaxRateDao consumptionTaxRateDao;
 	/* Add end n.shinki 日本ビューティ対応 */
+
+	/**
+	 * 商品出庫
+	 */
+	public transient GoodsOutListDataDao goodsOutListDataDao;
 
 	/**
 	 * 選択タブの保存
@@ -982,5 +989,26 @@ public class Hmma02440Logic extends Hmma024Logic {
 //
 //		return goodsInOutInputTempItems;
 //	}
+
+	/**
+	 * 一括出庫保存データ読み込み
+	 * @param goodsInOutInputTempList
+	 * @return
+	 */
+	public List<GoodsInOutInputTempDto> loadMoveOutGoods(String sessionId, Integer companyCd, Integer officeCd){
+		List<GoodsInOutInputTempDto> selectedGdsOutInputList = new ArrayList<GoodsInOutInputTempDto>();
+		List<GoodsOutListDataDto> gdsOutListDataList = new ArrayList<GoodsOutListDataDto>();
+		gdsOutListDataList = this.goodsOutListDataDao.selectByOfficeCd(companyCd, officeCd);
+
+		if(false == gdsOutListDataList.isEmpty()) {
+			for (GoodsOutListDataDto gdsOutListDataDto : gdsOutListDataList) {
+				GoodsInOutInputTempDto gdsOutInputTmpDto = new GoodsInOutInputTempDto();
+				gdsOutInputTmpDto = this.goodsInOutInputTempDao.selectById(sessionId, companyCd, officeCd, gdsOutListDataDto.getGoodsId(), gdsOutListDataDto.getGoodsSalesKbn());
+				selectedGdsOutInputList.add(gdsOutInputTmpDto);
+			}
+		}
+
+		return selectedGdsOutInputList;
+	}
 
 }
