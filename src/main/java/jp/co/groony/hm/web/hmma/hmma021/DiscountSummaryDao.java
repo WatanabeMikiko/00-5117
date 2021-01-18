@@ -22,7 +22,9 @@ public interface DiscountSummaryDao {
 		"SELECT " +
 		"  s.office_cd " +
 		"  ,o.of_name " +
+		"  ,o.of_sort_no " +
 		"  ,s.sal_open_date " +
+		"  ,s.sal_sales_date " +
 		"  ,k.kokyaku_cd " +
 		"  ,k.kya_kaiin_no " +
 		"  ,k.kya_public_kaiin_no " +
@@ -81,7 +83,9 @@ public interface DiscountSummaryDao {
 		"SELECT " +
 		"  s.office_cd " +
 		"  ,o.of_name " +
+		"  ,o.of_sort_no " +
 		"  ,s.sal_open_date " +
+		"  ,s.sal_sales_date " +
 		"  ,k.kokyaku_cd " +
 		"  ,k.kya_kaiin_no " +
 		"  ,k.kya_public_kaiin_no " +
@@ -148,7 +152,7 @@ public interface DiscountSummaryDao {
 	 * @return
 	 */
 	@Sql(
-		"SELECT * FROM ( " + SEL_DISCOUNT_SUMMARY + ") tbl ORDER BY sal_open_date " +
+		"SELECT * FROM ( " + SEL_DISCOUNT_SUMMARY + ") tbl ORDER BY of_sort_no, sal_open_date, sal_sales_date " +
 		"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 	)
 	@Arguments( {"companyCd", "openDateSt", "openDateEd", "officeCdList", "dispCntFrom", "dispCnt"})

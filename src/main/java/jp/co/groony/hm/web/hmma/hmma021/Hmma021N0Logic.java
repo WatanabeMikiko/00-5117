@@ -44,6 +44,23 @@ public class Hmma021N0Logic extends Hmma021Logic {
 		return tjItems;
 	}
 
+	/**
+	 * 割引集計表取得
+	 *
+	 * @param companyCd
+	 * @param openDateSt
+	 * @param openDateEd
+	 * @param officeCdList
+	 * @return
+	 */
+	public List<DiscountSummaryDto> getDiscountList(Integer companyCd, Date openDateSt, Date openDateEd, List<Integer> officeCdList){
+
+		//月別売上実績取得
+		List<DiscountSummaryDto> tjItems = this.discountSummaryDto.selOpenDate(companyCd, openDateSt, openDateEd, officeCdList, null, null);
+
+		return tjItems;
+	}
+
 	/***
 	 * 割引集計表件数取得
 	 *

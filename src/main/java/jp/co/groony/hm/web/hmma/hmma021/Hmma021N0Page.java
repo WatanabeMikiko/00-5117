@@ -3,7 +3,11 @@
  */
 package jp.co.groony.hm.web.hmma.hmma021;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -11,17 +15,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.FileUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.core.util.CancelUtil;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
+import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrNumeric;
+import jp.co.groony.util.GrStr;
 
 /**
  * 割引集計表
@@ -297,6 +308,9 @@ public class Hmma021N0Page extends Hmma021Page {
 		//店舗グループセット
 		this.initTenpoGroup(true);
 
+		//テンポラリフォルダ(tmpFolder)にパスを設定
+		this.setTmpFolder();
+
 		return null;
 	}
 
@@ -354,7 +368,8 @@ public class Hmma021N0Page extends Hmma021Page {
 		this.outputWeekDspEnd = GrDate.getDayOfWeek( this.outputDateEnd );
 
 		List<Integer> officeCdList = new ArrayList<Integer>();
-		List<OfficeDto> OfficeDtoList = this.officeDao.selectByTenpoGroupNo(this.hansokuUserDto.getCompanyCd(), Integer.valueOf(this.schTenpoGroup));
+		List<OfficeDto> OfficeDtoList = this.officeDao.selectByTenpoGroupNo(this.hansokuUserDto.getCompanyCd(),
+				Integer.valueOf(this.schTenpoGroup));
 		if (OfficeDtoList != null) {
 			for (OfficeDto officeDto : OfficeDtoList) {
 				officeCdList.add(officeDto.getOfficeCd());
@@ -365,13 +380,15 @@ public class Hmma021N0Page extends Hmma021Page {
 		this.settingPageNumInfo();
 
 		// 全件数取得
-		this.allDataCnt = this.hmma021N0Logic.getDiscountCount(this.hansokuUserDto.getCompanyCd(), this.outputDateStart, this.outputDateEnd, officeCdList);
+		this.allDataCnt = this.hmma021N0Logic.getDiscountCount(this.hansokuUserDto.getCompanyCd(),
+				this.outputDateStart, this.outputDateEnd, officeCdList);
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
 
 		//日別店舗実績取得
-		this.tjItems = this.hmma021N0Logic.getDiscountList(this.hansokuUserDto.getCompanyCd(), this.outputDateStart, this.outputDateEnd, officeCdList, this.dispCntFrom, this.dispCntTo);
+		this.tjItems = this.hmma021N0Logic.getDiscountList(this.hansokuUserDto.getCompanyCd(), this.outputDateStart,
+				this.outputDateEnd, officeCdList, this.dispCntFrom, this.dispCntTo);
 	}
 
 	/**
@@ -387,6 +404,159 @@ public class Hmma021N0Page extends Hmma021Page {
 		this.page021N0 = null;
 		this.clkPrevFlg021N0 = null;
 		this.clkNextFlg021N0 = null;
+	}
+
+	/**
+	 * CSVエクスポート
+	 * @throws IOException
+	 */
+	public void doExport() throws IOException {
+		List<Integer> officeCdList = new ArrayList<Integer>();
+		List<OfficeDto> OfficeDtoList = this.officeDao.selectByTenpoGroupNo(this.hansokuUserDto.getCompanyCd(),
+				Integer.valueOf(this.schTenpoGroup));
+		if (OfficeDtoList != null) {
+			for (OfficeDto officeDto : OfficeDtoList) {
+				officeCdList.add(officeDto.getOfficeCd());
+			}
+		}
+		//日別店舗実績取得
+		List<DiscountSummaryDto> tjItem = this.hmma021N0Logic.getDiscountList(this.hansokuUserDto.getCompanyCd(),
+				this.outputDateStart, this.outputDateEnd, officeCdList);
+		this.exportCSV(this.tmpFolder, tjItem);
+	}
+
+	/**
+	 * CSVエクスポート
+	 * @author t.yasojima
+	 *
+	 * @param tmpFolder テンポラリフォルダ
+	 * @param tjItem エクスポートするデータ
+	 * @return
+	 * @throws IOException
+	 */
+	protected void exportCSV(String tmpFolder, List<DiscountSummaryDto> tjItem) throws IOException {
+
+
+		if (tjItem == null || tjItem.size() <= 0) {
+			return;
+		}
+
+		this.createExportFile(tmpFolder, tjItem);
+
+		String filename = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+			HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + tmpFolder +
+			File.separator + HmConst.EXPDATA_CSV_PATH;
+
+		final File file = new File(filename);
+		this.response.setContentType( "binary/octet-stream" );
+
+		String disHeader = "Attachment;Filename=\"" + file.getName();
+		String ret = this.getEncodedStringByBrowser( file.getName() );
+		if( false == GrStr.isBlank( ret ) ) {
+			disHeader = "Attachment;Filename=\"" + ret + "\"";
+		}
+		this.response.setHeader( "Content-Disposition", disHeader );
+		OutputStream os = null;
+		try {
+			os = response.getOutputStream();
+			os.write(FileUtil.getBytes(file));
+		} catch (IOException e) {
+			Throwable cause = e.getCause();
+			if (!CancelUtil.isCancelled(cause)) {
+				throw new AppFacesException("E0000002");
+			}
+		} finally {
+			try {
+				os.close();
+			} catch (final IOException e) {
+			}
+		}
+		this.facesContext.responseComplete();
+	}
+
+	/**
+	 * エクスポートするデータのCSVファイルを作成
+	 * @author t.yasojima
+	 *
+	 * @param tmpFolder テンポラリフォルダ
+	 * @param tjItem エクスポートするデータ
+	 * @throws IOException
+	 */
+	private void createExportFile(String tmpFolder,  List<DiscountSummaryDto> tjItem) throws IOException {
+
+		//ファイル削除
+		String dir = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+		HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + tmpFolder;
+		String filename = dir + File.separator + HmConst.EXPDATA_CSV_PATH;
+		GrFile.del(filename);
+
+		//ディレクトリの作成
+		GrFile.makeDirectory(dir);
+
+		//エクスポートCSVファイルライターの生成
+		CSVWriter csvWriter =
+			new CSVWriter(new OutputStreamWriter(new FileOutputStream(filename), "windows-31J" ), ',');
+
+		//////////////////////////////////////////////////////////////
+		// エクスポートループ
+		//////////////////////////////////////////////////////////////
+
+		List<String> ttmpLine = new ArrayList<String>();	//1行
+		ttmpLine.add("来店店舗");
+		ttmpLine.add("来店日");
+		ttmpLine.add("会員番号");
+		ttmpLine.add("顧客名");
+		ttmpLine.add("新規");
+		ttmpLine.add("特定クーポン");
+		ttmpLine.add("数量");
+		ttmpLine.add("金額");
+		ttmpLine.add("割引");
+		ttmpLine.add("計");
+		ttmpLine.add("担当者");
+		ttmpLine.add("指名");
+
+		// CSV出力
+		csvWriter.writeNext( (String[])ttmpLine.toArray( new String[0] ) );
+
+		List<String> tmpLine = null;
+
+		for( DiscountSummaryDto dto : tjItem ) {
+
+			// CSVに出力する1行を作成（順番はエクスポートファイル仕様書に従う）
+			tmpLine = new ArrayList<String>();	//1行
+
+			// 来店店舗
+			tmpLine.add(String.valueOf(dto.getOfName()));
+			// 来店日
+			tmpLine.add(GrDate.dateToStr(dto.getSalOpenDate(), "yyyy/MM/dd"));
+			// 会員番号
+			tmpLine.add(GrStr.nullChanged(dto.getKyaPublicKaiinNo(), ""));
+			// 顧客名
+			tmpLine.add(GrStr.nullChanged(dto.getKyaName(), ""));
+			// 新規
+			tmpLine.add(GrStr.nullChanged(dto.getFirst(), ""));
+			// 特定クーポン
+			tmpLine.add(GrStr.nullChanged(dto.getDiscountTicketTitle(), ""));
+			// 数量
+			tmpLine.add("1");
+			// 金額
+			tmpLine.add(GrNumeric.n2z(dto.getSalTotal()).toString());
+			// 割引
+			tmpLine.add(GrNumeric.n2z(dto.getDiscountTicketAll()).toString());
+			// 計
+			tmpLine.add(GrNumeric.n2z(dto.getSalSaleProceeds()).toString());
+			// 担当者
+			tmpLine.add(GrStr.nullChanged(dto.getHaUserName(), ""));
+			// 指名
+			tmpLine.add(GrStr.nullChanged(dto.getNominate(), ""));
+
+			// CSV出力
+			csvWriter.writeNext( (String[])tmpLine.toArray( new String[0] ) );
+		}
+
+		if( null != csvWriter ) {
+			csvWriter.close();	//エクスポートCSVファイルのクローズ
+		}
 	}
 
 	/**
