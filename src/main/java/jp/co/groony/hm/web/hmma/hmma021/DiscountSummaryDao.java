@@ -148,11 +148,16 @@ public interface DiscountSummaryDao {
 
 	/**
 	 * 参照期間内会計日別一覧取得
-	 * @param skey　:会社コード　集計開始時間　集計終了時間、時間帯、販促ユーザＩＤ（顧客担当ＩＤ）、消費者種別、曜日コード
+	 * @param companyCd
+	 * @param openDateSt
+	 * @param openDateEd
+	 * @param officeCdList
+	 * @param dispCntFrom
+	 * @param dispCnt
 	 * @return
 	 */
 	@Sql(
-		"SELECT * FROM ( " + SEL_DISCOUNT_SUMMARY + ") tbl ORDER BY of_sort_no, sal_open_date, sal_sales_date " +
+		"SELECT * FROM ( " + SEL_DISCOUNT_SUMMARY + ") tbl ORDER BY of_sort_no, office_cd, sal_open_date, sal_sales_date " +
 		"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 	)
 	@Arguments( {"companyCd", "openDateSt", "openDateEd", "officeCdList", "dispCntFrom", "dispCnt"})
@@ -160,7 +165,10 @@ public interface DiscountSummaryDao {
 
 	/**
 	 * 参照期間内会計日別一覧取得
-	 * @param skey　:会社コード　集計開始時間　集計終了時間、時間帯、販促ユーザＩＤ（顧客担当ＩＤ）、消費者種別、曜日コード
+	 * @param companyCd
+	 * @param openDateSt
+	 * @param openDateEd
+	 * @param officeCdList
 	 * @return
 	 */
 	@Sql(
