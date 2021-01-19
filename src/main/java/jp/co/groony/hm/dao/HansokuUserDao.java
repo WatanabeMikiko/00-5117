@@ -1574,6 +1574,48 @@ public interface HansokuUserDao {
 			"hua.dsp_order, hu.ha_user_id"
 	)
 	@Arguments( { "companyCd", "funcCd" })
+	public List<HansokuUserDto> getAuthUserCst(Integer companyCd, String funcCd);
+
+	/**
+	 * 取得サービス権限からのユーザ取得
+	 *
+	 * @param companyCd
+	 * @param funcCd
+	 * @return
+	 */
+	@Sql(
+		"SELECT " +
+			"* " +
+		"FROM " +
+			"hansoku_user " +
+		"WHERE " +
+			"company_cd = /*companyCd*/ " +
+			"AND " +
+			"( " +
+				"ha_user_id IN ( " +
+					"SELECT " +
+						"ha_user_id " +
+					"FROM " +
+						"user_service_part " +
+					"WHERE " +
+						"company_cd		= /*companyCd*/ " +
+						"AND func_cd	= /*funcCd*/ " +
+				") " +
+				"OR " +
+				"ha_user_grp_cd IN ( " +
+					"SELECT " +
+						"ha_user_grp_cd " +
+					"FROM " +
+						"user_grp_service_part " +
+					"WHERE " +
+						"company_cd		= /*companyCd*/ " +
+						"AND func_cd	= /*funcCd*/ " +
+				") " +
+			") " +
+		"ORDER BY " +
+			"ha_user_id"
+	)
+	@Arguments( { "companyCd", "funcCd" })
 	public List<HansokuUserDto> getAuthUser(Integer companyCd, String funcCd);
 
 	/**

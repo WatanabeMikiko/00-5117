@@ -466,13 +466,21 @@ public class Hmma06000Page extends Hmma060Page{
 	public void search( final boolean initPageFlg) throws NumberFormatException, ParseException {
 		//初期検索
 		if(GrStr.isBlank(this.sortType06000)){
-			//デフォルトソートはスタッフ表示順及びユーザ名の昇順
-			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			//デフォルトソートはユーザ名の昇順
+			if(isSpredUserDispOrder()){
+				this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			}else {
+				this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
+			}
 		}
 
 		if(this.tenpoGroup == null){
 			//店舗グループが未選択になった場合ソート設定
-			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			if(isSpredUserDispOrder()){
+				this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			}else {
+				this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
+			}
 		}
 
 		// ページ遷移操作情報セット
@@ -1124,6 +1132,14 @@ public class Hmma06000Page extends Hmma060Page{
 			int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
 			if(calMonth > nowMonth) return "";
 			return "selectMonthlyCalendar('hmma06000Form'," + this.label + ",12)";
+		}
+
+		/**
+		 * スタッフ表示順カスタマイズ
+		 * @return
+		 */
+		public boolean isSpredUserDispOrder() {
+			return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
 		}
 
 }

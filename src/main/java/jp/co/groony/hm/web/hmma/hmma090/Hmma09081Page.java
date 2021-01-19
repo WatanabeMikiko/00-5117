@@ -319,8 +319,13 @@ public class Hmma09081Page extends Hmma090Page {
 
 		//保持データ取得
 		if (this.hansokuUserFullItems == null) {
-			this.hansokuUserFullItems =
-				this.hmma09081Logic.getHansokuUserList(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, null, null);
+			if(isSpredUserDispOrder()) {
+				this.hansokuUserFullItems =
+					this.hmma09081Logic.getHansokuUserListCst(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, null, null);
+			}else {
+				this.hansokuUserFullItems =
+					this.hmma09081Logic.getHansokuUserList(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, null, null);
+			}
 
 		}
 
@@ -388,8 +393,13 @@ public class Hmma09081Page extends Hmma090Page {
 		this.setPageMoveInfo(initPageFlg);
 
 		// 表示データ取得
+		if(isSpredUserDispOrder()) {
 			this.hansokuUserItems =
-				this.hmma09081Logic.getHansokuUserList(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, this.dispCntFrom, this.dispCntTo);
+				this.hmma09081Logic.getHansokuUserListCst(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, this.dispCntFrom, this.dispCntTo);
+		}else {
+			this.hansokuUserItems =
+					this.hmma09081Logic.getHansokuUserList(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, this.dispCntFrom, this.dispCntTo);
+		}
 
 		// 入力内容の取得
 		this.loadInputValue();
@@ -469,8 +479,13 @@ public class Hmma09081Page extends Hmma090Page {
 		this.setPageMoveInfo(false);
 
 		// 表示データ取得
+		if(isSpredUserDispOrder()) {
+			this.hansokuUserItems =
+				this.hmma09081Logic.getHansokuUserListCst(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, this.dispCntFrom, this.dispCntTo);
+		}else {
 			this.hansokuUserItems =
 				this.hmma09081Logic.getHansokuUserList(this.getHansokuUserDto().getCompanyCd(), this.tenpoGroup, this.dispCntFrom, this.dispCntTo);
+		}
 
 		// 入力内容の取得
 		this.loadInputValue();
@@ -985,6 +1000,13 @@ public class Hmma09081Page extends Hmma090Page {
 		}
 
 		return false;
+	}
+	/**
+	 * スタッフ表示順カスタマイズ
+	 * @return
+	 */
+	public boolean isSpredUserDispOrder() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
 	}
 
 }

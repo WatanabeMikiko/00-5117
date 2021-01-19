@@ -7,15 +7,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDetailsDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.web.hmma.HmmaPage;
 import jp.co.groony.util.GrFile;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * 承認依頼ウィンドウ
@@ -140,7 +140,12 @@ public class Hmma02449Dialog01Page extends HmmaPage {
 		}
 
 		// 承認権限保有ユーザーの追加
-		List<HansokuUserDto> authUserList = this.hmma02449Dialog01Logic.selectHaAuthUser(this.getHansokuUserDto().getCompanyCd(), this.funcCd);
+		List<HansokuUserDto> authUserList = new ArrayList<HansokuUserDto>();
+		if(isSpredUserDispOrder()) {
+			authUserList = this.hmma02449Dialog01Logic.selectHaAuthUserCst(this.getHansokuUserDto().getCompanyCd(), this.funcCd);
+		}else {
+			authUserList = this.hmma02449Dialog01Logic.selectHaAuthUser(this.getHansokuUserDto().getCompanyCd(), this.funcCd);
+		}
 		for(HansokuUserDto authUserInfo : authUserList) {
 			if (null != authUserInfo) {
 				// 責任者ユーザーとして既に登録済みか確認する
@@ -185,6 +190,14 @@ public class Hmma02449Dialog01Page extends HmmaPage {
 		this.setInfoForLayout();
 
 		return null;
+	}
+
+	/**
+	 * スタッフ表示順カスタマイズ
+	 * @return
+	 */
+	public boolean isSpredUserDispOrder() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
 	}
 
 /*----------------------------------------------*/

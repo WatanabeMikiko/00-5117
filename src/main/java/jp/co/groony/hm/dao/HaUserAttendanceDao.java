@@ -241,6 +241,8 @@ public interface HaUserAttendanceDao {
 			"LEFT JOIN ha_user_all_dsp_order huado " +
 				"ON hnsk1.company_cd = huado.company_cd " +
 				"AND hnsk1.ha_user_id = huado.ha_user_id " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERNAME_ASC*/ORDER BY hnsk1.ha_user_furigana ASC, hnsk1.ha_user_name ASC/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USERNAME_DESC*/ORDER BY hnsk1.ha_user_furigana DESC, hnsk1.ha_user_name DESC/*END*/ " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_ASC*/ORDER BY huado.dsp_order ASC, hnsk1.ha_user_name ASC/*END*/ " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_DSP_ORDER_DESC*/ORDER BY huado.dsp_order DESC, hnsk1.ha_user_name ASC/*END*/ " +
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +

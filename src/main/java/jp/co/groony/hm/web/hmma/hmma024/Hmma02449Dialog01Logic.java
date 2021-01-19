@@ -48,4 +48,16 @@ public class Hmma02449Dialog01Logic extends HmmaLogic {
 		return data ;
 	}
 
+	/**
+	 * 承認権限ユーザ一覧取得
+	 * @param
+	 * @return
+	 */
+	public List<HansokuUserDto> selectHaAuthUserCst(Integer companyCd, String funcCd) {
+
+		List<HansokuUserDto> data = this.hansokuUserDao.getAuthUserCst(companyCd, funcCd) ;
+
+		return data ;
+	}
+
 }

@@ -8443,6 +8443,12 @@ public class HmConst {
 	 */
 	public static final String HMMA02440_KEEP_PAGE_NUM = "hmma02440.keep.page.num";
 
+	/**
+	 * スプレッド様カスタマイズ 在庫管理商品一覧 ページ番号保持
+	 */
+	public static final String SPREAD_USER_DISP_ORDER = "spread.user.disp.order";
+
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

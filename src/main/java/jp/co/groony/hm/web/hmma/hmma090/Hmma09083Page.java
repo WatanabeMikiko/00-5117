@@ -588,6 +588,14 @@ public class Hmma09083Page extends Hmma090Page {
 		return true;
 	}
 
+	/**
+	 * スタッフ表示順カスタマイズ
+	 * @return
+	 */
+	public boolean isSpredUserDispOrder() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
+	}
+
 	/*----------------------------------------------*/
 	/* レイアウト									*/
 	/*----------------------------------------------*/

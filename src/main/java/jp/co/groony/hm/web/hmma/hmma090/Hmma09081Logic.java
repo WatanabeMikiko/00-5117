@@ -67,9 +67,9 @@ public class Hmma09081Logic extends Hmma090Logic {
 
 		List<HansokuUserDto> hansokuUserList;
 		if (dispCntFrom == null || dispCntTo == null) {
-				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, null, null, null, null, null);
-		} else {
-				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
+					hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USERNAME_ASC, null, null, null, null, null);
+			} else {
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USERNAME_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
 			}
 		if (hansokuUserList == null) hansokuUserList = new  ArrayList<HansokuUserDto>();
 
@@ -169,6 +169,29 @@ public class Hmma09081Logic extends Hmma090Logic {
 		}else{
 			return true;
 		}
+	}
+
+	/**
+	 * 販促ユーザの一覧を取得（スプレッドカスタマイズ）
+	 *
+	 * @param companyCd   会社コード
+	 * @param dispCntFrom 開始数
+	 * @param dispCntTo   終了数
+	 * @return
+	 */
+	public List<HansokuUserDto> getHansokuUserListCst(Integer companyCd, Integer tenpoGroupNo, Integer dispCntFrom, Integer dispCntTo) {
+
+		if (companyCd == null) throw new SRuntimeException("Eapp0003");
+
+		List<HansokuUserDto> hansokuUserList;
+		if (dispCntFrom == null || dispCntTo == null) {
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, null, null, null, null, null);
+			} else {
+				hansokuUserList = this.hansokuUserDao.selectOnCompany(companyCd, null,null,null,tenpoGroupNo, HmConst.SORT_HA_USER_DSP_ORDER_ASC, (dispCntFrom-1), (dispCntTo-dispCntFrom+1), null, null, null);
+			}
+		if (hansokuUserList == null) hansokuUserList = new  ArrayList<HansokuUserDto>();
+
+		return hansokuUserList;
 	}
 
 

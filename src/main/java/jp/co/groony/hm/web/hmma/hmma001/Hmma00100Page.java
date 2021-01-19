@@ -20,7 +20,6 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrStr;
 
 /**
@@ -330,7 +329,11 @@ public class Hmma00100Page extends Hmma001Page {
 		//初期検索
 		if(GrStr.isBlank(this.sortType00100)){
 			//デフォルトソートはスタッフ表示順及びユーザ名の昇順
-			this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			if(isSpredUserDispOrder()){
+				this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			}else {
+				this.sortType00100 = HmConst.SORT_HA_USERNAME_ASC;
+			}
 		}
 
 		Integer grpCd = null == this.haUserGrpCdSerach ? null : Integer.valueOf( this.haUserGrpCdSerach );
@@ -344,7 +347,11 @@ public class Hmma00100Page extends Hmma001Page {
 
 		if(tenpoGroupNoSearch == null){
 			//店舗グループが未選択になった場合ソート設定
-			this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			if(isSpredUserDispOrder()){
+				this.sortType00100 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+			}else {
+				this.sortType00100 = HmConst.SORT_HA_USERNAME_ASC;
+			}
 		}
 
 		// ユーザ一覧の取得（ページ単位）
@@ -1041,5 +1048,12 @@ public class Hmma00100Page extends Hmma001Page {
 	 */
 	public boolean isRinxFeedTenpoGroupFlag() {
 		return !GrStr.isBlank(this.haUserItems.get(haUserIndex).getRinxFeedTenpoGroupName());
+	}
+	/**
+	 * スタッフ表示順カスタマイズ
+	 * @return
+	 */
+	public boolean isSpredUserDispOrder() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
 	}
 }
