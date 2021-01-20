@@ -5,7 +5,7 @@ function linkSubmitAutoPublicKaiinNo(btnId) {
 	var kyaPublicKaiinNo = $("#kyaPublicKaiinNo").val();
 	if (!kyaPublicKaiinNo) {
 		if (!window.confirm("会員番号が設定されていません。自動で設定しますか？")) {
-			alert("セルフ属性登録を中止します。");
+			alert("入力内容を確認し登録完了をして下さい。");
 			return;
 		}
 	}

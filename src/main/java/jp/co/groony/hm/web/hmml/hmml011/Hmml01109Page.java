@@ -214,7 +214,12 @@ public class Hmml01109Page extends Hmml011Page {
 			String kyaPublicKaiinNo = this.getKyaPublicKaiinNo();
 			if (null == kyaPublicKaiinNo || kyaPublicKaiinNo.isEmpty()) {
 				try {
-					kyaPublicKaiinNo = this.publicKaiinNoLogic.getNewPublicKaiinNo(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKyaRegOfficeCd(), this.kokyakuDto.getHaUserName());
+					Integer kyaOfficeCd = this.kokyakuDto.getKyaRegOfficeCd();
+					if (null == kyaOfficeCd) {
+						// 所属店舗未指定の場合は販促ユーザが所属する店舗のコード＝URL内の店舗コードを使用する
+						kyaOfficeCd = this.officeCd;
+					}
+					kyaPublicKaiinNo = this.publicKaiinNoLogic.getNewPublicKaiinNo(this.kokyakuDto.getCompanyCd(), kyaOfficeCd, this.kokyakuDto.getHaUserName());
 					this.kokyakuDto.setKyaPublicKaiinNo(kyaPublicKaiinNo);
 				} catch(PublicKaiinNoLogic.PublicKaiinNoLogicException e) {
 					throw new SRuntimeException("Wapp0001");
