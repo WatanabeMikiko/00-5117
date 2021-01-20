@@ -267,7 +267,7 @@ function workCategoryDisabled() {
 		return;
 		}
 	}
-	for(var i=0, len=workCategoryList.length;i<len;i++){
+	for(var i=0, len=shopNameList.length;i<len;i++){
 		if ( shopNameList[i].selected ) {
 			for(var j=0, len=workCategoryList.length;j<len;j++){
 				workCategoryList[j].disabled = true;
