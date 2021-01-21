@@ -1114,4 +1114,35 @@ public class Hmma0244DLogic extends Hmma024Logic {
 		return cnt;
 	}
 
+	/**
+	 * 保存した一括出庫選択商品を削除する
+	 * @param companyCd
+	 * @param officeCd
+	 * @param selectedGdsInOutInputItems
+	 * @return
+	 */
+	public int moveGoodsSaveDelete(Integer companyCd, Integer officeCd, String haUserId) {
+		int cnt = 0;
+
+		// 商品出庫保存データを全削除
+		this.goodsOutListDataDao.deleteByOfficeCd(companyCd, officeCd);
+
+		return cnt;
+	}
+	/**
+	 * 保存した一括出庫選択商品の有無
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	public boolean moveGoodsSaveExsist(Integer companyCd, Integer officeCd) {
+		Integer goodsOutCount = goodsOutListDataDao.selectCounByOfficeCd(companyCd, officeCd);
+		if(goodsOutCount != 0) {
+			return true;
+		}else {
+			return false;
+		}
+
+	}
+
 }

@@ -27,7 +27,7 @@ public interface GoodsOutListDataDao {
 	public int delete(GoodsOutListDataDto goodsOutListDataDto);
 
 	/**
-	 * 保存した出庫データの検索
+	 * 店舗ごとに保存した出庫データの検索
 	 * @param sessionId
 	 * @param companyCd
 	 * @param officeCd
@@ -45,7 +45,7 @@ public interface GoodsOutListDataDao {
 	public List<GoodsOutListDataDto> selectByOfficeCd(Integer companyCd, Integer officeCd);
 
 	/**
-	 * 保存した出庫データの削除
+	 * 店舗ごとに保存した出庫データの削除
 	 * @param sessionId
 	 * @param companyCd
 	 * @param officeCd
@@ -60,5 +60,23 @@ public interface GoodsOutListDataDao {
 	 )
 	@Arguments({"companyCd", "officeCd" })
 	public int deleteByOfficeCd(Integer companyCd, Integer officeCd);
+
+	/**
+	 * 店舗ごとに保存した出庫データの件数
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	@Sql(
+		"SELECT COUNT(*) " +
+		"FROM " +
+			"goods_out_list_data " +
+		"WHERE " +
+			"company_cd		= /*companyCd*/ " +
+			"AND office_cd	= /*officeCd*/ "
+		)
+	@Arguments({"companyCd", "officeCd" })
+	public Integer selectCounByOfficeCd(Integer companyCd, Integer officeCd);
 
 }

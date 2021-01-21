@@ -414,6 +414,13 @@ public class Hmma02440Page extends Hmma024Page{
 	 */
 	@SubapplicationScope
 	public List<GoodsInOutInputTempDto> selectedGdsInOutInputItems;
+
+	/**
+	 * 一括出庫の途中保存データ読み込み判別フラグ
+	 * （true:途中保存を読み込んだ false;途中保存を読み込んでない）
+	 */
+	@SubapplicationScope
+	public boolean hasGoodsOutListLoaded;
 /*----------------------------------------------*/
 /* ページ遷移操作情報							*/
 /*----------------------------------------------*/
@@ -2266,6 +2273,9 @@ public class Hmma02440Page extends Hmma024Page{
 		if (true == this.selectedGdsInOutInputItems.isEmpty()) {
 			throw new SRuntimeException( "Wapp0027" );
 		}
+		//途中保存データ読み込みでない
+		hasGoodsOutListLoaded = false;
+
 		return Hmma0244DPage.class;
 	}
 
@@ -2303,6 +2313,11 @@ public class Hmma02440Page extends Hmma024Page{
 		if (true == this.selectedGdsInOutInputItems.isEmpty()) {
 			throw new SRuntimeException( "Wapp0028" );
 		}
+		//途中保存データを読み込み
+		hasGoodsOutListLoaded = true;
+
 		return Hmma0244DPage.class;
 	}
+
+
 }

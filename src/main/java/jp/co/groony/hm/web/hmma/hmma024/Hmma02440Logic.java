@@ -1004,6 +1004,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 			for (GoodsOutListDataDto gdsOutListDataDto : gdsOutListDataList) {
 				GoodsInOutInputTempDto gdsOutInputTmpDto = new GoodsInOutInputTempDto();
 				gdsOutInputTmpDto = this.goodsInOutInputTempDao.selectById(sessionId, companyCd, officeCd, gdsOutListDataDto.getGoodsId(), gdsOutListDataDto.getGoodsSalesKbn());
+				gdsOutInputTmpDto.setMoveGoodsCnt(gdsOutListDataDto.getMoveGoodsCnt());
 				selectedGdsOutInputList.add(gdsOutInputTmpDto);
 			}
 		}

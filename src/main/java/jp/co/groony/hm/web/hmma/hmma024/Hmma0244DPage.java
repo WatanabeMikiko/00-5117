@@ -270,6 +270,18 @@ public class Hmma0244DPage extends Hmma024Page{
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
+	/**
+	 * 一括出庫の途中保存データ読み込み判別フラグ
+	 * （true:途中保存を読み込んだ false;途中保存を読み込んでない）
+	 */
+	@SubapplicationScope
+	public boolean hasGoodsOutListLoaded;
+
+	/**
+	 * 途中保存の削除機能を利用可能
+	 */
+	@SubapplicationScope
+	public boolean deleteAvailable;
 
 
 	/*----------------------------------------------*/
@@ -358,6 +370,13 @@ public class Hmma0244DPage extends Hmma024Page{
 		goodsKbnItems.add(new FormListDto("業務", "3"));
 		if(this.goodsMoveKind ==null){
 			this.goodsMoveKind = "goodsKbn";
+		}
+
+		//途中保存読み込みを判別
+		if(this.hasGoodsOutListLoaded == true) {
+			deleteAvailable = true;
+			//リセット
+			this.hasGoodsOutListLoaded = false;
 		}
 
 		return null;
@@ -891,6 +910,10 @@ public class Hmma0244DPage extends Hmma024Page{
 				this.hmma0244DLogic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, null, null);
 			}
 		}
+		//途中保存読み込みから出庫操作で途中保存データを削除
+		if(deleteAvailable == true) {
+			this.hmma0244DLogic.moveGoodsSaveDelete(this.getHansokuUserDto().getCompanyCd(), officeCd, this.getHansokuUserDto().getHaUserId());
+		}
 
 		//遷移ページ先描画時に表示する
 		this.infoMessageId = "Iapp1254";
@@ -1037,8 +1060,35 @@ public class Hmma0244DPage extends Hmma024Page{
 		Integer officeCd = this.getOfficeCd();
 		//保存処理
 		this.hmma0244DLogic.moveGoodsSave(this.getHansokuUserDto().getCompanyCd(), officeCd, this.getHansokuUserDto().getHaUserId(), selectedGdsInOutInputItems);
-		//
+		this.infoMessageId = "Iapp1256";
 		return Hmma02440Page.class;
+	}
+
+	/**
+	 * 商品出庫リストの途中保存データの削除
+	 * @return
+	 */
+	public Class<?> doMoveGoodsSaveDelete() {
+		//オフィスコード取得
+		Integer officeCd = this.getOfficeCd();
+		//削除処理
+		this.hmma0244DLogic.moveGoodsSaveDelete(this.getHansokuUserDto().getCompanyCd(), officeCd, this.getHansokuUserDto().getHaUserId());
+		this.infoMessageId = "Iapp1257";
+		return Hmma02440Page.class;
+	}
+
+	/**
+	 * 商品出庫リストの途中保存データの存在の有無
+	 * @return
+	 */
+	public boolean isMoveGoodsSaveExsist(){
+		//オフィスコード取得
+		Integer officeCd = this.getOfficeCd();
+		if(hmma0244DLogic.moveGoodsSaveExsist(this.getHansokuUserDto().getCompanyCd(), officeCd) == true) {
+			return true;
+		}else {
+			return false;
+		}
 	}
 
 }

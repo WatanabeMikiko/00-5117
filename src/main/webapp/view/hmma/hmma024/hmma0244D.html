@@ -233,11 +233,18 @@ input[type="radio"][disabled] + span{
 <!-- ページ遷移（下部） -->
 
 	<div class="tableBackTop centerAlign" style="height:60px">
-		<div class="centerAuto pb15 pt15"  style="width:261px;">
+		<div class="centerAuto pb15 pt15"  style="width:400px;">
 			<a onclick="linkSubmit('doMoveGoods');" class="btn btn_7c mr5 fleft">実行</a>
 			<input type="submit" id="doMoveGoods" style="display:none;"/>
-					<a onclick="linkSubmit('doMoveGoodsSave');" class="btn btn_7c  fleft">途中保存</a>
+			<a onclick="linkSubmit('doMoveGoodsSave');" class="btn btn_7c mr5 fleft">途中保存</a>
 			<input type="submit" id="doMoveGoodsSave" style="display:none;"/>
+			<span id="isMoveGoodsSaveExsist">
+				<a onclick="linkSubmit('doMoveGoodsSaveDelete');" class="btn btn_9c fleft"><img src="../../../img/hmma/icon/delete.png" />保存データの削除</a>
+			</span>
+			<span id="isNotMoveGoodsSaveExsist">
+				<a class="btn btn_9c_disabled fleft"><img src="../../../img/hmma/icon/delete.png" />保存データの削除</a>
+			</span>
+			<input type="submit" id="doMoveGoodsSaveDelete" style="display:none;" onclick="return deleteConfirm();"/>
 		</div>
 	</div>
 
