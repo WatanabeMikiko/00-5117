@@ -513,6 +513,12 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 	@PageScope
 	public Integer dragAreaWidth;
 
+	/**
+	 * カルテ帯表示カスタマイズフラグ
+	 */
+	@PageScope
+	public boolean customizeOpkartedispFlag;
+
 	/*----------------------------------------------*/
 	/* メンバ変数 */
 	/*----------------------------------------------*/
@@ -561,6 +567,11 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		}
 		// Eサロン
 		this.isCustomizeESALON = hmCommonLogic.isCustomizeESALON(this.getHansokuUserDto().getCompanyCd());
+
+		//カルテ帯表示カスタマイズフラグ設定
+		String reservationCustomizeOpkartedisp =
+				this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.RESERVATION_CUSTOMIZE_OPKARTEDISP);
+		this.customizeOpkartedispFlag = HmConst.PARAM_ON.equals(reservationCustomizeOpkartedisp);
 
 		// 店舗グループセット
 		this.initTenpoGroup(false);
@@ -1019,12 +1030,12 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		// 販促ユーザリストとその予約を取得
 		this.tantouReservationItems = this.hmma02800Logic.selectTantouReservation(
 				this.getHansokuUserDto().getCompanyCd(), schOfficeCd, this.openDate,
-				this.timelyItems.get(0).getTimely(), this.viewKbn, schSectionCd, refDiscountFlg);
+				this.timelyItems.get(0).getTimely(), this.viewKbn, schSectionCd, refDiscountFlg, this.customizeOpkartedispFlag);
 
 		// 未設定予約を取得
 		this.notSetReservationItems = this.hmma02800Logic.selectNotSetReservation(
 				this.getHansokuUserDto().getCompanyCd(), schOfficeCd, this.openDate,
-				this.timelyItems.get(0).getTimely(), schSectionCd, refDiscountFlg);
+				this.timelyItems.get(0).getTimely(), schSectionCd, refDiscountFlg, this.customizeOpkartedispFlag);
 
 		// 指名無し枠数を取得
 		this.scNotNominateCapacity = this.hmma02800Logic
@@ -2222,6 +2233,23 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 	}
 
 	/**
+	 * カルテ帯の表示可否
+	 * @return
+	 */
+	public boolean isOpKarteDisp() {
+		if(!this.customizeOpkartedispFlag) return false;
+		if (this.notSetReservationIndex == null) {
+			// 該当予約を取得
+			ReservationDto rDto = this.reservationItems.get(this.reservationIndex);
+			return rDto.isKarteMemoFlag();
+		} else {
+			// 該当予約を取得
+			ReservationDto rDto = this.notSetReservationItems.get(this.notSetReservationIndex);
+			return rDto.isKarteMemoFlag();
+		}
+	}
+
+	/**
 	 * 未設定予約枠スタイルクラス
 	 *
 	 * @return
@@ -2230,6 +2258,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		// 該当予約を取得
 		ReservationDto rDto = this.notSetReservationItems.get(this.notSetReservationIndex);
 		if (rDto.isSettingDiscountFlg()) {
+			return "ml20";
+		} else if(this.customizeOpkartedispFlag && rDto.isKarteMemoFlag()) {
 			return "ml20";
 		} else {
 			return null;
@@ -2245,6 +2275,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		// 該当予約を取得
 		ReservationDto rDto = this.reservationItems.get(this.reservationIndex);
 		if (rDto.isSettingDiscountFlg()) {
+			return "ml20";
+		} else if(this.customizeOpkartedispFlag && rDto.isKarteMemoFlag()) {
 			return "ml20";
 		} else {
 			return null;

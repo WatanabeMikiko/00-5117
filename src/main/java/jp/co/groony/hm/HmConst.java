@@ -7194,6 +7194,11 @@ public class HmConst {
 	 */
 	public static final Integer HMMA_RESERVATION_MULTI_LIST_MONTH_DEF = 3;
 
+	/**
+	 * パラメータ 予約管理(hmma/POS)カルテ帯表示カスタマイズ(表示:on、非表示:on以外)
+	 */
+	public static final String RESERVATION_CUSTOMIZE_OPKARTEDISP = "reservation.customize.opkartedisp";
+
 	/*----------------------------------------------*/
 	/* カルテ画像
 	/*----------------------------------------------*/

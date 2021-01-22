@@ -826,11 +826,12 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	 * @param startTime
 	 * @param refDiscountFlg
 	 *            true 売上で登録された割引を参照する（Eサロン用）
+	 * @param opKarteDispFlag カルテ帯表示フラグ
 	 * @return
 	 * @throws Exception
 	 */
 	public List<HansokuUserExpReservationDto> selectTantouReservation(Integer companyCd, Integer officeCd,
-			Timestamp reservationDate, Timestamp startTime, String viewKbn, Integer sectionCd, boolean refDiscountFlg)
+			Timestamp reservationDate, Timestamp startTime, String viewKbn, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag)
 			throws Exception {
 
 		// 担当者一覧
@@ -839,7 +840,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 
 		// 予約一覧取得
 		List<ReservationDto> rList = this.reservationDao.selectReservation(companyCd, officeCd, reservationDate,
-				startTime, false, sectionCd, refDiscountFlg);
+				startTime, false, sectionCd, refDiscountFlg, opKarteDispFlag);
 
 		// 仮予約を取得する
 		List<ReservationDto> rTentativeList = this.reservationDao.selectTentativeReservation(companyCd, officeCd,
@@ -864,15 +865,16 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	 * @param sectionCd
 	 * @param refDiscountFlg
 	 *            true 売上で登録された割引を参照する（Eサロン用）
+	 * @param opKarteDispFlag カルテ帯表示フラグ
 	 * @return
 	 * @throws Exception
 	 */
 	public List<ReservationDto> selectNotSetReservation(Integer companyCd, Integer officeCd, Timestamp reservationDate,
-			Timestamp startTime, Integer sectionCd, boolean refDiscountFlg) throws Exception {
+			Timestamp startTime, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag) throws Exception {
 
 		// 予約一覧取得
 		List<ReservationDto> rList = this.reservationDao.selectReservation(companyCd, officeCd, reservationDate,
-				startTime, true, sectionCd, refDiscountFlg);
+				startTime, true, sectionCd, refDiscountFlg, opKarteDispFlag);
 
 		// 仮予約を取得する
 		List<ReservationDto> rTentativeList = this.reservationDao.selectTentativeReservation(companyCd, officeCd,
@@ -1693,7 +1695,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	/**
 	 * 祝日一覧取得
 	 * @author kakuta
-	 * 
+	 *
 	 * @param year
 	 * @param month
 	 * @return
@@ -1705,7 +1707,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	/**
 	 * 定休日・店休日一覧取得
 	 * @author kakuta
-	 * 
+	 *
 	 * @param companyCd
 	 * @param officeCd
 	 * @param year

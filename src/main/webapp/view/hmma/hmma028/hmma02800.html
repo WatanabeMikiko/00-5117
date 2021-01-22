@@ -39,6 +39,12 @@ xml:lang="ja" lang="ja">
 #OP_discountnone.discountdisable						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_discountnone_disable.png") no-repeat; text-indent:-9999px;}
 .cuted:hover #OP_discountnone.discountdisable			{ background:url("../../../img/hmma028/op_discountnone_disable_hover.png") no-repeat; }
 
+#op_karte						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_karte_on.png") no-repeat; text-indent:-9999px;}
+.normal:hover #op_karte,
+.newcustomer:hover #op_karte		{ background:url("../../../img/hmma028/op_karte_on_hover.png") no-repeat; }
+
+#op_karte.op_karte_disable						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_karte_disable.png") no-repeat; text-indent:-9999px;}
+.cuted:hover #op_karte.op_karte_disable			{ background:url("../../../img/hmma028/op_karte_disable_hover.png") no-repeat; }
 
 #SHIFT								{ border-collapse: separate; border: 1px solid #babbb3; }
 #SHIFT .holiday						{ width:28px; height:16px; background:url(../../../img/hmma/icon/ico_fukidashi.png); no-repeat; text-align: center; text-indent: 5px;}
@@ -366,6 +372,16 @@ xml:lang="ja" lang="ja">
 																			<span id="isNonDiscountFlg-2" te:omittag="true"><div id="OP_discountnone">割引なし</div></span>
 																		</span>
 																	</span>
+																<span id="isCustomizeOpkartedispFlag-1" te:omittag="true">
+																	<span id="isOpKarteDisp-1" te:omittag="true">
+																		<span id="isCompletedFlag-10" te:omittag="true">
+																			<div id="op_karte" class="op_karte_disable">カルテ</div>
+																		</span>
+																		<span id="isNonCompletedFlag-11" te:omittag="true">
+																			<div id="op_karte">カルテ</div>
+																		</span>
+																	</span>
+																</span>
 															</div>
 														</a>
 													</span>
@@ -415,6 +431,16 @@ xml:lang="ja" lang="ja">
     																			<span id="isNonDiscountFlg-4" te:omittag="true"><div id="OP_discountnone">割引なし</div></span>
     																		</span>
     																	</span>
+    																	<span id="isCustomizeOpkartedispFlag-2" te:omittag="true">
+    																		<span id="isOpKarteDisp-2" te:omittag="true">
+																				<span id="isCompletedFlag-12" te:omittag="true">
+																					<div id="op_karte" class="op_karte_disable">カルテ</div>
+																				</span>
+																				<span id="isNonCompletedFlag-13" te:omittag="true">
+																					<div id="op_karte">カルテ</div>
+																				</span>
+																			</span>
+																		</span>
     																</div>
     															</a>
     														</span>
@@ -621,6 +647,8 @@ xml:lang="ja" lang="ja">
 
 <!-- 予約詳細で更新された予約開始時間(hh:mm) -->
 <input type="hidden" id="update_reservationStartTime"/>
+
+<input type="hidden" id="customizeOpkartedispFlag" />
 
 </form>
 
