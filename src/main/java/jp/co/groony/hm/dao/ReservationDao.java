@@ -307,6 +307,7 @@ public interface ReservationDao {
 	 * @param notSetFlg
 	 * @param sectionCd
 	 * @param refDiscountFlg true 売上で登録された割引を参照する（Eサロン用）
+	 * @param opKarteDispFlag カルテ帯表示フラグ
 	 * @return
 	 */
 	@Sql(
@@ -337,6 +338,8 @@ public interface ReservationDao {
 					", false as p_discount_ticket_exists_flg " +
 				"/*END*/" +
 
+				" , /*IF opKarteDispFlag*/ COALESCE(length(karte.memo_text),0) > 0 -- ELSE false /*END*/ AS karte_memo_flag " +
+
 			FROM_RESERVATION_KOKYAKU +
 			"LEFT OUTER JOIN tentative_reservation tr ON " +
 			" r.company_cd = tr.company_cd " +
@@ -348,6 +351,17 @@ public interface ReservationDao {
 
 			//売上で登録された割引総額を参照
 			"/*IF refDiscountFlg*/" + LEFT_JOIN_SALES_SQL + "/*END*/ " +
+
+			"/*IF opKarteDispFlag*/ " +
+				"LEFT JOIN " +
+					"karte " +
+				"ON " +
+					"karte.company_cd = /*companyCd*/ " +
+					"AND r.company_cd = karte.company_cd " +
+					"AND r.office_cd = karte.office_cd " +
+					"AND r.term_id = karte.term_id " +
+					"AND r.reservation_cd = karte.reservation_cd " +
+			"/*END*/ " +
 
 			"WHERE " +
 				"r.company_cd = /*companyCd*/ " +
@@ -371,8 +385,8 @@ public interface ReservationDao {
 				"t1.term_id ASC, " +
 				"t1.reservation_cd ASC "
 			)
-	@Arguments( { "companyCd", "officeCd", "reservationDate" , "startTime" , "notSetFlg", "sectionCd", "refDiscountFlg" })
-	public List<ReservationDto> selectReservation(Integer companyCd, Integer officeCd, Timestamp reservationDate,Timestamp startTime,boolean notSetFlg, Integer sectionCd, boolean refDiscountFlg);
+	@Arguments( { "companyCd", "officeCd", "reservationDate" , "startTime" , "notSetFlg", "sectionCd", "refDiscountFlg", "opKarteDispFlag" })
+	public List<ReservationDto> selectReservation(Integer companyCd, Integer officeCd, Timestamp reservationDate,Timestamp startTime,boolean notSetFlg, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag);
 
 	/**
 	 * 主キーで取得（予約確認・編集用HMMA02803）
@@ -705,12 +719,12 @@ public interface ReservationDao {
 
 			"WHERE (r.reservation_date - CAST(k.kya_reservation_mail_days || ' days' AS INTERVAL)) = current_date " +
 			"AND NOT r.delete_flag " +
-			"AND EXISTS ( \r\n" + 
-			"	SELECT 1 \r\n" + 
-			"	FROM reservation_text_management rtm \r\n" + 
-			"	WHERE rtm.company_cd = r.company_cd \r\n" + 
-			"	AND rtm.office_cd = r.office_cd \r\n" + 
-			"	AND rtm.push_jizen_tuuchi_flg = true \r\n" + 
+			"AND EXISTS ( \r\n" +
+			"	SELECT 1 \r\n" +
+			"	FROM reservation_text_management rtm \r\n" +
+			"	WHERE rtm.company_cd = r.company_cd \r\n" +
+			"	AND rtm.office_cd = r.office_cd \r\n" +
+			"	AND rtm.push_jizen_tuuchi_flg = true \r\n" +
 			") " +
 
 			"/*IF lmappMultiLogin*/AND EXISTS(SELECT 1 FROM kokyaku_lmapp_registration klr WHERE r.company_cd = klr.company_cd AND r.office_cd = klr.office_cd AND k.kokyaku_cd = klr.kokyaku_cd AND NOT klr.delete_flag AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "')/*END*/ " +
@@ -865,6 +879,7 @@ public interface ReservationDao {
 		"  , EXTRACT(EPOCH FROM date_trunc('minute',r.reservation_start_time - to_timestamp(/*startTime*/,'YYYY-MM-DD HH24:MI:SS') ) ) / 60 AS relative_start_minute " +
 		"  , trd.goods_name AS abbreviate_name " +
 		"  , r.cancel_flag AS cancel_flag " +
+		"  , false AS karte_memo_flag" +
 		" FROM " +
 		"  tentative_reservation r " +
 		" LEFT OUTER JOIN ( " +
