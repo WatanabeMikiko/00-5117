@@ -17,6 +17,7 @@ import jp.co.groony.hm.dao.GoodsDetailsDao;
 import jp.co.groony.hm.dao.GoodsGroupDao;
 import jp.co.groony.hm.dao.GoodsGroupWorkDao;
 import jp.co.groony.hm.dao.GoodsInManagementDetailsDao;
+import jp.co.groony.hm.dao.GoodsInOutCostDao;
 import jp.co.groony.hm.dao.GoodsInOutDao;
 import jp.co.groony.hm.dao.GoodsInOutHistoryDao;
 import jp.co.groony.hm.dao.GoodsInOutInputTempDao;
@@ -30,6 +31,7 @@ import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.GoodsGroupDto;
 import jp.co.groony.hm.dto.GoodsGroupWorkDto;
 import jp.co.groony.hm.dto.GoodsInManagementDetailsDto;
+import jp.co.groony.hm.dto.GoodsInOutCostDto;
 import jp.co.groony.hm.dto.GoodsInOutDto;
 import jp.co.groony.hm.dto.GoodsInOutHistoryDto;
 import jp.co.groony.hm.dto.GoodsInOutInputTempDto;
@@ -124,6 +126,11 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * 商品出庫
 	 */
 	public transient GoodsOutListDataDao goodsOutListDataDao;
+
+	/**
+	 * 商品出庫
+	 */
+	public transient GoodsInOutCostDao goodsInOutCostDao;
 
 	/**
 	 * 選択タブの保存
@@ -532,19 +539,52 @@ public class Hmma02440Logic extends Hmma024Logic {
 			addGoodsList.put(0, addGoods) ;
 			this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
 
-			// 移動元商品より商品数を加算する
-//			this.goodsInOutInputTempDao.updateGoodsInMoveSalesCnt( sessionId, companyCd, officeCd, toMoveGoodsCode,  HmConst.GOODS_SALES_KBN_WORK, moveGoodsCnt) ;
-			addGoodsList	= new HashMap<Integer,Map<String, String>>();
-			addGoods		= new HashMap<String, String>();
-			addGoods.put("goodsId",			toMoveGoodsCode);
-			addGoods.put("goodsSalesKbn",	HmConst.GOODS_SALES_KBN_WORK);
-			addGoods.put("goodsName",		toMoveGoodsName);
-			addGoods.put("goodsGroup",		toMoveGoodsGroup);
-			addGoods.put("goodsGroupName",	toMoveGoodsGroupName);
-			addGoods.put("goodsInOutOpe",	Integer.toString(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_SALES));
-			addGoods.put("goodsInCnt",		Integer.toString(moveGoodsCnt));
-			addGoodsList.put(0, addGoods) ;
-			this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
+			//今回出庫の入出庫Noを取得
+			Integer goodsInOutNo = goodsInOutDao.getCurrvalgoodsInOutNoSeq();
+			//今回出庫の入出庫原価を取得
+			List<GoodsInOutCostDto> goodsInOutCostList = goodsInOutCostDao.selectByGoodsInOutNo(companyCd, officeCd, HmConst.POS_SERVER_TERM_ID, goodsInOutNo);
+			//出庫済み商品数
+			Integer outCnt = 0;
+			if(goodsInOutCostList.isEmpty() == false) {
+				for(GoodsInOutCostDto goodsInOutCostDto : goodsInOutCostList) {
+					//商品原価
+					Double orderGoodsCost = goodsInOutCostDto.getGoodsCost();
+					//商品出庫数
+					Integer goodsOutCnt = goodsInOutCostDto.getGoodsOutCnt();
+					// 移動元商品より商品数を加算する
+		//			this.goodsInOutInputTempDao.updateGoodsInMoveSalesCnt( sessionId, companyCd, officeCd, toMoveGoodsCode,  HmConst.GOODS_SALES_KBN_WORK, moveGoodsCnt) ;
+					addGoodsList	= new HashMap<Integer,Map<String, String>>();
+					addGoods		= new HashMap<String, String>();
+					addGoods.put("goodsId",			toMoveGoodsCode);
+					addGoods.put("goodsSalesKbn",	HmConst.GOODS_SALES_KBN_WORK);
+					addGoods.put("goodsName",		toMoveGoodsName);
+					addGoods.put("goodsGroup",		toMoveGoodsGroup);
+					addGoods.put("goodsGroupName",	toMoveGoodsGroupName);
+					addGoods.put("goodsInOutOpe",	Integer.toString(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_SALES));
+					addGoods.put("goodsInCnt",		Integer.toString(goodsOutCnt));
+					addGoods.put("orderGoodsCost",	Double.toString(orderGoodsCost));
+					addGoodsList.put(0, addGoods) ;
+					this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
+					outCnt += goodsOutCnt;
+				}
+			}
+			if(moveGoodsCnt > outCnt) {
+				//残り出庫数
+				Integer remainingCnt = moveGoodsCnt - outCnt;
+				// 移動元商品より商品数を加算する
+	//			this.goodsInOutInputTempDao.updateGoodsInMoveSalesCnt( sessionId, companyCd, officeCd, toMoveGoodsCode,  HmConst.GOODS_SALES_KBN_WORK, moveGoodsCnt) ;
+				addGoodsList	= new HashMap<Integer,Map<String, String>>();
+				addGoods		= new HashMap<String, String>();
+				addGoods.put("goodsId",			toMoveGoodsCode);
+				addGoods.put("goodsSalesKbn",	HmConst.GOODS_SALES_KBN_WORK);
+				addGoods.put("goodsName",		toMoveGoodsName);
+				addGoods.put("goodsGroup",		toMoveGoodsGroup);
+				addGoods.put("goodsGroupName",	toMoveGoodsGroupName);
+				addGoods.put("goodsInOutOpe",	Integer.toString(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_SALES));
+				addGoods.put("goodsInCnt",		Integer.toString(remainingCnt));
+				addGoodsList.put(0, addGoods) ;
+				this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
+			}
 
 			ret = 0 ;
 		}
@@ -659,19 +699,53 @@ public class Hmma02440Logic extends Hmma024Logic {
 			addGoods.put("goodsOutCnt",		Integer.toString(moveGoodsCnt));
 			addGoodsList.put(0, addGoods) ;
 			this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
-			// 移動元商品より商品数を加算する
-//			this.goodsInOutInputTempDao.updateGoodsInMoveSalesCnt( sessionId, companyCd, officeCd, toMoveGoodsCode,  HmConst.GOODS_SALES_KBN_SELL, moveGoodsCnt) ;
-			addGoodsList	= new HashMap<Integer,Map<String, String>>();
-			addGoods		= new HashMap<String, String>();
-			addGoods.put("goodsId",			toMoveGoodsCode);
-			addGoods.put("goodsSalesKbn",	HmConst.GOODS_SALES_KBN_SELL);
-			addGoods.put("goodsName",		toMoveGoodsName);
-			addGoods.put("goodsGroup",		toMoveGoodsGroup);
-			addGoods.put("goodsGroupName",	toMoveGoodsGroupName);
-			addGoods.put("goodsInOutOpe",	Integer.toString(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_SALES));
-			addGoods.put("goodsInCnt",		Integer.toString(moveGoodsCnt));
-			addGoodsList.put(0, addGoods) ;
-			this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
+
+			//今回出庫の入出庫Noを取得
+			Integer goodsInOutNo = goodsInOutDao.getCurrvalgoodsInOutNoSeq();
+			//今回出庫の入出庫原価を取得
+			List<GoodsInOutCostDto> goodsInOutCostList = goodsInOutCostDao.selectByGoodsInOutNo(companyCd, officeCd, HmConst.POS_SERVER_TERM_ID, goodsInOutNo);
+			//出庫済み商品数
+			Integer outCnt = 0;
+			if(goodsInOutCostList.isEmpty() == false) {
+				for(GoodsInOutCostDto goodsInOutCostDto : goodsInOutCostList) {
+				//商品原価
+				Double orderGoodsCost = goodsInOutCostDto.getGoodsCost();
+				//商品出庫数
+				Integer goodsOutCnt = goodsInOutCostDto.getGoodsOutCnt();
+				// 移動元商品より商品数を加算する
+	//			this.goodsInOutInputTempDao.updateGoodsInMoveSalesCnt( sessionId, companyCd, officeCd, toMoveGoodsCode,  HmConst.GOODS_SALES_KBN_SELL, moveGoodsCnt) ;
+				addGoodsList	= new HashMap<Integer,Map<String, String>>();
+				addGoods		= new HashMap<String, String>();
+				addGoods.put("goodsId",			toMoveGoodsCode);
+				addGoods.put("goodsSalesKbn",	HmConst.GOODS_SALES_KBN_SELL);
+				addGoods.put("goodsName",		toMoveGoodsName);
+				addGoods.put("goodsGroup",		toMoveGoodsGroup);
+				addGoods.put("goodsGroupName",	toMoveGoodsGroupName);
+				addGoods.put("goodsInOutOpe",	Integer.toString(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_SALES));
+				addGoods.put("goodsInCnt",		Integer.toString(goodsOutCnt));
+				addGoods.put("orderGoodsCost",	Double.toString(orderGoodsCost));
+				addGoodsList.put(0, addGoods) ;
+				this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
+				outCnt += goodsOutCnt;
+				}
+			}
+			if(moveGoodsCnt > outCnt) {
+				//残り出庫数
+				Integer remainingCnt = moveGoodsCnt - outCnt;
+				// 移動元商品より商品数を加算する
+	//			this.goodsInOutInputTempDao.updateGoodsInMoveSalesCnt( sessionId, companyCd, officeCd, toMoveGoodsCode,  HmConst.GOODS_SALES_KBN_SELL, moveGoodsCnt) ;
+				addGoodsList	= new HashMap<Integer,Map<String, String>>();
+				addGoods		= new HashMap<String, String>();
+				addGoods.put("goodsId",			toMoveGoodsCode);
+				addGoods.put("goodsSalesKbn",	HmConst.GOODS_SALES_KBN_SELL);
+				addGoods.put("goodsName",		toMoveGoodsName);
+				addGoods.put("goodsGroup",		toMoveGoodsGroup);
+				addGoods.put("goodsGroupName",	toMoveGoodsGroupName);
+				addGoods.put("goodsInOutOpe",	Integer.toString(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_SALES));
+				addGoods.put("goodsInCnt",		Integer.toString(remainingCnt));
+				addGoodsList.put(0, addGoods) ;
+				this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
+			}
 
 			ret = 0 ;
 		}
@@ -779,42 +853,98 @@ public class Hmma02440Logic extends Hmma024Logic {
 			addGoodsList.put(0, addGoods) ;
 			this.insertGoodsInOut(companyCd, officeCd, haUserId, addGoodsList) ;
 
-			// 移動先店舗の入庫管理表へ移動商品情報を追加する
-			Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE) ;
-			if (null == goodsInNo) {
-				// 入庫管理表に対象商品（識別子として入庫事象も含む）がない場合
+			//今回出庫の入出庫Noを取得
+			Integer goodsInOutNo = goodsInOutDao.getCurrvalgoodsInOutNoSeq();
+			List<GoodsInOutCostDto> goodsInOutCostList = goodsInOutCostDao.selectByGoodsInOutNo(companyCd, officeCd, HmConst.POS_SERVER_TERM_ID, goodsInOutNo);
+			//出庫済み商品数
+			Integer outCnt = 0;
+			if(goodsInOutCostList.isEmpty() == false) {
+				for(GoodsInOutCostDto goodsInOutCostDto : goodsInOutCostList) {
+					//商品原価
+					Double orderGoodsCost = goodsInOutCostDto.getGoodsCost();
+					//商品出庫数
+					Integer goodsOutCnt = goodsInOutCostDto.getGoodsOutCnt();
+					// 移動先店舗の入庫管理表へ移動商品情報を追加する
+					Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, orderGoodsCost) ;
+					if (null == goodsInNo) {
+						// 入庫管理表に対象商品（識別子として入庫事象も含む）がない場合
 
-				GoodsInManagementDetailsDto goodsData = new GoodsInManagementDetailsDto() ;
-				// 商品識別情報
-				goodsData.setCompanyCd(companyCd) ;
-				goodsData.setOfficeCd(moveToOfficeCd) ;
-				goodsData.setTermId(HmConst.POS_SERVER_TERM_ID) ;
-				goodsData.setGoodsId(moveGoodsCode) ;
-				goodsData.setGoodsSalesKbn(moveGoodsKbn) ;
-				// 商品付加情報
-				goodsData.setGoodsName(fromMoveGoodsName) ;
-				goodsData.setGoodsGroup(fromMoveGoodsGroup) ;
-				goodsData.setGoodsGroupName(fromMoveGoodsGroupName) ;
-				// 商品入庫情報
-				goodsData.setGoodsInOpe(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE) ;
-				goodsData.setGoodsInDate(GrDate.getSysTimestamp()) ;
-				goodsData.setGoodsInPlanCnt(moveGoodsCnt) ;
-				// データ管理情報
-				goodsData.setRegUser(haUserId) ;
-				goodsData.setRegDate(GrDate.getSysTimestamp());
-				goodsData.setUpdUser(haUserId) ;
-				goodsData.setUpdDate(GrDate.getSysTimestamp());
+						GoodsInManagementDetailsDto goodsData = new GoodsInManagementDetailsDto() ;
+						// 商品識別情報
+						goodsData.setCompanyCd(companyCd) ;
+						goodsData.setOfficeCd(moveToOfficeCd) ;
+						goodsData.setTermId(HmConst.POS_SERVER_TERM_ID) ;
+						goodsData.setGoodsId(moveGoodsCode) ;
+						goodsData.setGoodsSalesKbn(moveGoodsKbn) ;
+						// 商品付加情報
+						goodsData.setGoodsName(fromMoveGoodsName) ;
+						goodsData.setGoodsGroup(fromMoveGoodsGroup) ;
+						goodsData.setGoodsGroupName(fromMoveGoodsGroupName) ;
+						// 商品入庫情報
+						goodsData.setGoodsInOpe(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE) ;
+						goodsData.setGoodsInDate(GrDate.getSysTimestamp()) ;
+						goodsData.setGoodsInPlanCnt(goodsOutCnt) ;
+						goodsData.setOrderGoodsCost(orderGoodsCost);
+						// データ管理情報
+						goodsData.setRegUser(haUserId) ;
+						goodsData.setRegDate(GrDate.getSysTimestamp());
+						goodsData.setUpdUser(haUserId) ;
+						goodsData.setUpdDate(GrDate.getSysTimestamp());
 
-				// 新規追加する
-				this.goodsInManagementDetailsDao.insert(goodsData) ;
-			} else {
-				// 入庫管理表に対象商品（識別子として入庫事象も含む）がある場合
+						// 新規追加する
+						this.goodsInManagementDetailsDao.insert(goodsData) ;
+						outCnt += goodsOutCnt;
 
-				// 既存管理商品に対して入庫数を加算する
-				this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, moveGoodsCnt) ;
+					} else {
+						// 入庫管理表に対象商品（識別子として入庫事象も含む）がある場合
+
+						// 既存管理商品に対して入庫数を加算する
+						this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, moveGoodsCnt, orderGoodsCost) ;
+						outCnt += goodsOutCnt;
+					}
+				}
 			}
-			ret = 0 ;
+			if(moveGoodsCnt > outCnt) {
+				//残り出庫数
+				Integer remainingCnt = moveGoodsCnt - outCnt;
+				// 移動先店舗の入庫管理表へ移動商品情報を追加する
+				Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, null) ;
+				if (null == goodsInNo) {
+					// 入庫管理表に対象商品（識別子として入庫事象も含む）がない場合
+
+					GoodsInManagementDetailsDto goodsData = new GoodsInManagementDetailsDto() ;
+					// 商品識別情報
+					goodsData.setCompanyCd(companyCd) ;
+					goodsData.setOfficeCd(moveToOfficeCd) ;
+					goodsData.setTermId(HmConst.POS_SERVER_TERM_ID) ;
+					goodsData.setGoodsId(moveGoodsCode) ;
+					goodsData.setGoodsSalesKbn(moveGoodsKbn) ;
+					// 商品付加情報
+					goodsData.setGoodsName(fromMoveGoodsName) ;
+					goodsData.setGoodsGroup(fromMoveGoodsGroup) ;
+					goodsData.setGoodsGroupName(fromMoveGoodsGroupName) ;
+					// 商品入庫情報
+					goodsData.setGoodsInOpe(HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE) ;
+					goodsData.setGoodsInDate(GrDate.getSysTimestamp()) ;
+					goodsData.setGoodsInPlanCnt(remainingCnt) ;
+					// データ管理情報
+					goodsData.setRegUser(haUserId) ;
+					goodsData.setRegDate(GrDate.getSysTimestamp());
+					goodsData.setUpdUser(haUserId) ;
+					goodsData.setUpdDate(GrDate.getSysTimestamp());
+
+					// 新規追加する
+					this.goodsInManagementDetailsDao.insert(goodsData) ;
+
+				} else {
+					// 入庫管理表に対象商品（識別子として入庫事象も含む）がある場合
+
+					// 既存管理商品に対して入庫数を加算する
+					this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, remainingCnt, null) ;
+				}
+			}
 		}
+		ret = 0 ;
 
 		return ret ;
 	}

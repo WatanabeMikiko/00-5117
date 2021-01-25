@@ -167,9 +167,10 @@ public interface GoodsInManagementDetailsDao {
 				"AND office_cd			= /*officeCd*/ " +
 				"AND goods_sales_kbn	= /*goodsSalesKbn*/ " +
 				"AND goods_id 			= /*goodsId*/ " +
-				"AND goods_in_ope		= /*goodsInOpe*/ ")
-	@Arguments({ "companyCd", "officeCd", "goodsSalesKbn" , "goodsId", "goodsInOpe"})
-	public Integer getGoodsInNoByGoodsIndex(Integer companyCd, Integer officeCd, String goodsSalesKbn, String goodsId, Integer goodsInOpe);
+				"AND goods_in_ope		= /*goodsInOpe*/ " +
+				"AND order_goods_cost		= /*orderGoodsCost*/ ")
+	@Arguments({ "companyCd", "officeCd", "goodsSalesKbn" , "goodsId", "goodsInOpe", "orderGoodsCost"})
+	public Integer getGoodsInNoByGoodsIndex(Integer companyCd, Integer officeCd, String goodsSalesKbn, String goodsId, Integer goodsInOpe, Double orderGoodsCost);
 
 	/**
 	 * 入庫数（予定）の加算
@@ -217,9 +218,10 @@ public interface GoodsInManagementDetailsDao {
 				"AND office_cd			= /*officeCd*/ " +
 				"AND goods_sales_kbn	= /*goodsSalesKbn*/ " +
 				"AND goods_id 			= /*goodsId*/ " +
-				"AND goods_in_ope		= /*goodsInOpe*/ ")
-	@Arguments( {						   "companyCd",       "officeCd",      "goodsSalesKbn",      "goodsId",       "goodsInOpe",       "goodsInPlanCntDelta"})
-	public int updateGoodsInPlanCnt(Integer companyCd, Integer officeCd, String goodsSalesKbn, String goodsId, Integer goodsInOpe, Integer goodsInPlanCntDelta);
+				"AND goods_in_ope		= /*goodsInOpe*/ " +
+				"AND order_goods_cost	= /*orderGoodsCost*/ ")
+	@Arguments( {						   "companyCd",       "officeCd",      "goodsSalesKbn",      "goodsId",       "goodsInOpe",       "goodsInPlanCntDelta", 		"orderGoodsCost"})
+	public int updateGoodsInPlanCnt(Integer companyCd, Integer officeCd, String goodsSalesKbn, String goodsId, Integer goodsInOpe, Integer goodsInPlanCntDelta, Double orderGoodsCost);
 
 	/**
 	 * 承認モードの設定

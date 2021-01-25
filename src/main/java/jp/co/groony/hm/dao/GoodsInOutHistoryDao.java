@@ -93,9 +93,33 @@ public interface GoodsInOutHistoryDao {
 				"ELSE gh.from_shop_name " +
 				"END as from_shop_name, " +
 				"sup.supplier_name, " +
-				"gh.*,  " +
-				"CASE WHEN gh.order_goods_cost IS NOT NULL THEN gh.goods_in_out_cnt * gh.order_goods_cost  "+
-				"ELSE null " +
+
+				"gh.company_cd, " +
+				"gh.office_cd, " +
+				"gh.term_id, " +
+				"gh.goods_in_out_no, " +
+				"gh.goods_in_out_kbn, " +
+				"gh.goods_id, " +
+				"gh.goods_name, " +
+				"gh.goods_group, " +
+				"gh.goods_group_name, " +
+				"gh.goods_sales_kbn , " +
+				"gh.goods_in_out_ope , " +
+				"gh.goods_in_out_date, " +
+				"gh.goods_in_out_cnt, " +
+				"gh.reg_user, " +
+				"gh.reg_date, " +
+				"gh.upd_user, " +
+				"gh.upd_date, " +
+				"gh.from_shop_name, " +
+				"gh.to_shop_name, " +
+				"gh.public_goods_cd, " +
+				"gh.supplier_cd, " +
+				"gioc.gioc_order_goods_cost AS order_goods_cost, " +
+				"CASE "+
+					"WHEN gioc.gioc_in_goods_cost != 0 THEN gioc.gioc_in_goods_cost " +
+					"WHEN gioc.gioc_out_goods_cost != 0  THEN gioc.gioc_out_goods_cost " +
+					"ELSE null " +
 				"END AS total_order_goods_cost " +
 			"FROM goods_in_out_history AS gh  " +
 
@@ -129,6 +153,21 @@ public interface GoodsInOutHistoryDao {
 			"LEFT JOIN supplier sup " +
 			"ON gh.company_cd = sup.company_cd " +
 			"AND gh.supplier_cd = sup.supplier_cd " +
+
+			"LEFT JOIN ( " +
+			"SELECT " +
+				"company_cd, office_cd, term_id, goods_in_out_no, MAX(goods_cost) AS gioc_order_goods_cost " +
+				",SUM(goods_in_cnt * goods_cost) AS gioc_in_goods_cost " +
+				",SUM(goods_out_cnt * goods_cost) AS gioc_out_goods_cost " +
+			"FROM goods_in_out_cost " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+			"GROUP BY company_cd, office_cd, term_id, goods_in_out_no " +
+			" ) gioc " +
+			"ON gh.company_cd = gioc.company_cd " +
+			"AND gh.office_cd = gioc.office_cd " +
+			"AND gh.term_id = gioc.term_id " +
+			"AND gh.goods_in_out_no = gioc.goods_in_out_no " +
 
 			"WHERE gh.company_cd = /*companyCd*/ " +
 			"/*IF goodsSalesAndReturnCategory == null*/AND gh.goods_in_out_ope not in (12,21) /*END*/ " +
@@ -207,13 +246,11 @@ public interface GoodsInOutHistoryDao {
 			"null as to_shop_name, " +
 			"null as public_goods_cd, " +
 			"gin.supplier_cd, " +
-			"gin.order_goods_cost, "+
-			"CASE WHEN (gin.order_goods_cost IS NOT NULL) THEN   "+
-				"CASE WHEN (gin.goods_in_cnt IS NULL OR gin.goods_in_cnt=0 ) THEN " +
-					"gin.goods_out_cnt * gin.order_goods_cost " +
-				"ELSE gin.goods_in_cnt * gin.order_goods_cost " +
-				"END "+
-			"ELSE null " +
+			"gioc.gioc_order_goods_cost AS order_goods_cost, "+
+			"CASE "+
+				"WHEN gioc.gioc_in_goods_cost != 0 THEN gioc.gioc_in_goods_cost " +
+				"WHEN gioc.gioc_out_goods_cost != 0  THEN gioc.gioc_out_goods_cost " +
+				"ELSE null " +
 			"END AS total_order_goods_cost " +
 			"FROM goods_in_out AS gin " +
 
@@ -238,6 +275,21 @@ public interface GoodsInOutHistoryDao {
 			"LEFT JOIN supplier sup " +
 			"ON gin.company_cd = sup.company_cd " +
 			"AND gin.supplier_cd = sup.supplier_cd " +
+
+			"LEFT JOIN ( " +
+				"SELECT " +
+					"company_cd, office_cd, term_id, goods_in_out_no, MAX(goods_cost) AS gioc_order_goods_cost " +
+					",SUM(goods_in_cnt * goods_cost) AS gioc_in_goods_cost " +
+					",SUM(goods_out_cnt * goods_cost) AS gioc_out_goods_cost " +
+				"FROM goods_in_out_cost " +
+				"WHERE " +
+					"company_cd = /*companyCd*/ " +
+				"GROUP BY company_cd, office_cd, term_id, goods_in_out_no " +
+			" ) gioc " +
+			"ON gin.company_cd = gioc.company_cd " +
+			"AND gin.office_cd = gioc.office_cd " +
+			"AND gin.term_id = gioc.term_id " +
+			"AND gin.goods_in_out_no = gioc.goods_in_out_no " +
 
 			"WHERE gin.company_cd = /*companyCd*/ " +
 			"/*IF officeCd != 0*/ AND gin.office_cd=/*officeCd*/ /*END*/ " +
