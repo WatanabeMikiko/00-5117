@@ -3212,6 +3212,7 @@ public interface SalesResultsTantouHikakuDao {
 			"AND tbl.discount_ticket_id = dt.discount_ticket_id " +
 			"WHERE hu.company_cd = /*companyCd*/ " +
 			"AND hu.ha_user_id IN /*haUserIdList*/('user1', 'user2') " +
+			"AND dt.discount_ticket_id IS NOT NULL " +
 			"ORDER BY  srdtg_ha_user_id, discount_ticket_id "
 		)
 	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" ,"dispZeinuki"})
