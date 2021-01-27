@@ -291,6 +291,10 @@ public class SalesReportTotalUpDto implements Serializable {
 	 */
 	private Boolean vat_relief_flag;
 
+	private String discountTicketTitle;
+
+	private Integer discountTicketAll;
+
 	/**
 	 * @return company_cd
 	 */
@@ -1142,4 +1146,17 @@ public class SalesReportTotalUpDto implements Serializable {
 	public void setVatReliefFlag(Boolean vat_relief_flag) {
 		this.vat_relief_flag = vat_relief_flag;
 	}
+	public String getDiscountTicketTitle() {
+		return discountTicketTitle;
+	}
+	public void setDiscountTicketTitle(String discountTicketTitle) {
+		this.discountTicketTitle = discountTicketTitle;
+	}
+	public Integer getDiscountTicketAll() {
+		return discountTicketAll;
+	}
+	public void setDiscountTicketAll(Integer discountTicketAll) {
+		this.discountTicketAll = discountTicketAll;
+	}
+
 }

@@ -101,7 +101,12 @@ public interface SalesResultsDao {
 // sal_total は 利用ポイント が減算されていない金額であるため sal_sale_proceeds を使用する。
 //					"SUM(sal.sal_total) - SUM(sal.sal_goods_subtotal) AS srDiscount, " +
 //					"SUM(sal.sal_total) AS srSalTotal, " +
+					"/*IF isZeinuki != null && isZeinuki*/" +
+					" SUM(ROUND(CAST(sal.sal_discount_all - (sal.sal_discount_all/(1 + sal_consumption_tax_rate)) AS decimal), 0)) AS srDiscount," +
+					"/*END*/" +
+					"/*IF isZeinuki == null || !isZeinuki*/" +
 					"SUM(sal.sal_discount_all) AS srDiscount, " +
+					"/*END*/" +
 					"/*IF isZeinuki != null && isZeinuki*/" +
 						"COALESCE(SUM(sal.sal_sale_proceeds), 0) - COALESCE(SUM(sal.sal_consumption_tax), 0) AS srSalTotal, " +
 					"/*END*/" +
@@ -338,7 +343,13 @@ public interface SalesResultsDao {
 // sal_total は 利用ポイント が減算されていない金額であるため sal_sale_proceeds を使用する。
 //					"SUM(sal.sal_total) - SUM(sal.sal_goods_subtotal) AS srDiscount, " +
 //					"SUM(sal.sal_total) AS srSalTotal, " +
+					//"SUM(sal.sal_discount_all) AS srDiscount, " +
+					"/*IF isZeinuki != null && isZeinuki*/" +
+					" SUM(ROUND(CAST(sal.sal_discount_all - (sal.sal_discount_all/(1 + sal_consumption_tax_rate)) AS decimal), 0)) AS srDiscount," +
+					"/*END*/" +
+					"/*IF isZeinuki == null || !isZeinuki*/" +
 					"SUM(sal.sal_discount_all) AS srDiscount, " +
+					"/*END*/" +
 					"/*IF isZeinuki != null && isZeinuki*/" +
 						"SUM(sal.sal_sale_proceeds) - SUM(sal.sal_consumption_tax) AS srSalTotal, " +
 					"/*END*/" +
@@ -538,8 +549,12 @@ public interface SalesResultsDao {
 				"SELECT " +
 					"SUBSTRING(t1.open_date,1,4) || '/' || SUBSTRING(t1.open_date,5,2) AS open_date, " +
 					"COALESCE(SUM(t1.total_sales), 0) - COALESCE(SUM(t1.discount_all), 0) AS srSalGoodsSubtotal, " +
+					"/*IF isZeinuki != null && isZeinuki*/" +
+					" SUM(ROUND(CAST(t1.discount_all - (t1.discount_all/(1 + in_consumption_tax)) AS decimal), 0)) AS srDiscount," +
+					"/*END*/" +
+					"/*IF isZeinuki == null || !isZeinuki*/" +
 					"COALESCE(SUM(t1.discount_all), 0) AS srDiscount, " +
-
+					"/*END*/" +
 					"/*IF isZeinuki != null && isZeinuki*/" +
 					"COALESCE(SUM(t1.total_sales), 0) - COALESCE(SUM(t1.in_consumption_tax), 0) AS srSalTotal, " +
 					"/*END*/" +
@@ -702,7 +717,12 @@ public interface SalesResultsDao {
 // sal_total は 利用ポイント が減算されていない金額であるため sal_sale_proceeds を使用する。
 //					"SUM(sal.sal_total) - SUM(sal.sal_goods_subtotal) AS srDiscount, " +
 //					"SUM(sal.sal_total) AS srSalTotal, " +
+					"/*IF isZeinuki != null && isZeinuki*/" +
+					" SUM(ROUND(CAST(sal.sal_discount_all - (sal.sal_discount_all/(1 + sal_consumption_tax_rate)) AS decimal), 0)) AS srDiscount," +
+					"/*END*/" +
+					"/*IF isZeinuki == null || !isZeinuki*/" +
 					"SUM(sal.sal_discount_all) AS srDiscount, " +
+					"/*END*/" +
 					"/*IF isZeinuki != null && isZeinuki*/" +
 						"COALESCE( SUM(sal.sal_sale_proceeds), 0 ) - COALESCE( SUM(sal.sal_consumption_tax), 0 ) AS srSalTotal, " +
 					"/*END*/" +

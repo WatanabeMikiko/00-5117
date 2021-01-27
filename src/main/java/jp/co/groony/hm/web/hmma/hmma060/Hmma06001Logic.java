@@ -14,6 +14,7 @@ import java.util.List;
 
 import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.hm.logic.HaUserAttendanceLogic;
 import jp.co.groony.hm.util.HmProp;
@@ -34,7 +35,7 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @param year  年
 	 * @param month 月
 	 */
-	public List<HaUserAttendanceDto> selectDailyUserAttendanceDtoExp( Integer companyCd, String haUserId ,Integer year, Integer month ) throws Exception {
+	public List<HaUserAttendanceByDayDto> selectDailyUserAttendanceDtoExp( Integer companyCd, String haUserId ,Integer year, Integer month ) throws Exception {
 		return selectDailyUserAttendanceDtoExpInternal(companyCd  , haUserId , year , month);
 	}
 	
@@ -45,11 +46,11 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @param companyCd 会社コード
 	 * @param haUserId 販促ユーザＩＤ
 	 * @param year 年
-	 * @throws Exception 
+	 * @throws Exception
 	 * @parma month 月
 	 */
 	public void createExportFile(String tmpFolder, Integer companyCd, String haUserId , String haUserName , Integer year, Integer month ) throws Exception {
-		List<HaUserAttendanceDto> attendanceDtoList = null;
+		List<HaUserAttendanceByDayDto> attendanceDtoList = null;
 		attendanceDtoList = this.selectDailyUserAttendanceDtoExpInternal(companyCd  , haUserId , year , month );
 		
 		// エクスポートファイルパスの作成
@@ -95,7 +96,7 @@ public class Hmma06001Logic extends Hmma060Logic {
 		
 		final String DISABLE_TEXT = "-";
 		List<String> tmpLine = null;
-		for( HaUserAttendanceDto dto : attendanceDtoList ) {
+		for( HaUserAttendanceByDayDto dto : attendanceDtoList ) {
 			tmpLine = new ArrayList<String>();	//1行
 			// 日付
 			tmpLine.add( GrDate.dateToStr( dto.getOpenDate() , "dd") );
@@ -104,11 +105,15 @@ public class Hmma06001Logic extends Hmma060Logic {
 			tmpLine.add( dto.getWeekText() );
 			
 			// 出勤時間
-			tmpLine.add( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkStartTime() , dto.getWorkDay() ) );
-			
-			// 退勤時間		
-			tmpLine.add( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkEndTime() , dto.getWorkDay() ) );
-			
+			tmpLine.add( ""+dto.getWorkStartTimeStamping() );
+
+			// 退勤時間
+			tmpLine.add(""+dto.getWorkEndTimeStamping() );
+
+			tmpLine.add( ""+dto.getWorkStartTimeRound() );
+
+			tmpLine.add(""+dto.getWorkEndTimeRound() );
+
 			// 実働時間
 			if( !isWorkTimeExist(dto) ) {
 				tmpLine.add("");
@@ -119,13 +124,13 @@ public class Hmma06001Logic extends Hmma060Logic {
 					tmpLine.add(DISABLE_TEXT);
 				}
 			}
-			
+
 			// 休憩時間
-			if( !isRestTimeExist(dto) ) {
+			if( !isRestTime1Exist(dto) ) {
 				tmpLine.add("");
 			} else {
-				if( isRestTimeEnable( dto ) ) {
-					tmpLine.add( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime() ) );
+				if( isRestTime1Enable( dto ) ) {
+					tmpLine.add( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime1() ) );
 				} else {
 					tmpLine.add(DISABLE_TEXT);
 				}
@@ -178,15 +183,15 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @param dto
 	 * @return isTimeExist() 参照のこと
 	 * @throws IOException
-	 */	
-	public boolean isWorkTimeExist(HaUserAttendanceDto dto) throws IOException {
+	 */
+	public boolean isWorkTimeExist(HaUserAttendanceByDayDto dto) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
 		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
 			return false;
 		}
-		return isTimeExist( dto.getWorkStartTime(), dto.getWorkEndTime() );
+		return true;
 	}
 	
 	/**
@@ -194,29 +199,29 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @param dto
 	 * @return isTimeEnable 参照のこと
 	 * @throws IOException
-	 */		
-	public boolean isWorkTimeEnable(HaUserAttendanceDto dto) throws IOException {
+	 */
+	public boolean isWorkTimeEnable(HaUserAttendanceByDayDto dto) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
 
-		return isTimeEnable(dto.getWorkStartTime() , dto.getWorkEndTime() );
-	}	
-	
+		return isTimeEnable(dto.getWorkStartTimeRound() , dto.getWorkEndTimeRound() );
+	}
+
 	/**
 	 * 休憩時間が入力されているかチェックする
 	 * @param dto
 	 * @return isTimeExist() 参照のこと
 	 * @throws IOException
-	 */	
-	public boolean isRestTimeExist(HaUserAttendanceDto dto) throws IOException {
+	 */
+	public boolean isRestTime1Exist(HaUserAttendanceByDayDto dto) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
 		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
 			return false;
 		}
-		return isTimeExist( dto.getRestStartTime(), dto.getRestEndTime() );
+		return dto.getRestTime1() != null;
 	}
 	
 	/**
@@ -224,28 +229,28 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @param dto
 	 * @return isTimeEnable() 参照のこと
 	 * @throws IOException
-	 */	
-	public boolean isRestTimeEnable(HaUserAttendanceDto dto) throws IOException {
+	 */
+	public boolean isRestTime1Enable(HaUserAttendanceByDayDto dto) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
-		return isTimeEnable(dto.getRestStartTime() , dto.getRestEndTime() );
-	}		
-	
+		return dto.getRestTime1() != null;
+	}
+
 	/**
 	 * 折衝・その他時間が入力されているかチェックする
 	 * @param dto
 	 * @return isTimeExist() 参照のこと
 	 * @throws IOException
 	 */
-	public boolean isOtherTimeExist(HaUserAttendanceDto dto) throws IOException {
+	public boolean isOtherTimeExist(HaUserAttendanceByDayDto dto) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
 		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
 			return false;
 		}
-		return isTimeExist( dto.getOtherStartTime(), dto.getOtherEndTime() );
+		return dto.getOtherTime() != null;
 	}
 	
 	/**
@@ -254,11 +259,11 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @return isTimeEnable 参照のこと
 	 * @throws IOException
 	 */
-	public boolean isOtherTimeEnable(HaUserAttendanceDto dto) throws IOException {
+	public boolean isOtherTimeEnable(HaUserAttendanceByDayDto dto) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
-		return isTimeEnable(dto.getOtherStartTime() , dto.getOtherEndTime() );
+		return dto.getOtherTime() != null;
 	}
 	
 	/**
@@ -268,7 +273,7 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @return isTimeExist() 参照のこと
 	 * @throws IOException
 	 */
-	public boolean isOverworkTimeExist(HaUserAttendanceDto dto ) throws IOException {
+	public boolean isOverworkTimeExist(HaUserAttendanceByDayDto dto ) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
@@ -277,11 +282,7 @@ public class Hmma06001Logic extends Hmma060Logic {
 		}
 
 		// 残業編集が行われた場合(無条件で表示)
-		if( dto.isOvertimeWorkEditFlg() ) {
-			return true;
-		} else {
-			return isTimeExist( dto.getWorkStartTime(), dto.getWorkEndTime() );
-		}
+		return dto.getOvertimeWork() != null;
 	}
 	/**
 	 * 残業時間の編集が行われたどうかチェックする
@@ -307,7 +308,7 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @return isTimeEnable 参照のこと
 	 * @throws IOException
 	 */
-	public boolean isOverworkTimeEnable( HaUserAttendanceDto dto ) throws IOException {
+	public boolean isOverworkTimeEnable( HaUserAttendanceByDayDto dto ) throws IOException {
 		if( null == dto ) {
 			return false;
 		}
@@ -315,9 +316,9 @@ public class Hmma06001Logic extends Hmma060Logic {
 		if( ( null == dto.getOvertimeWork() ) || ( 0 == dto.getOvertimeWork() ) ) {
 			return false;
 		}
-		
+
 		// 残業編集されていない場合は開始時間、終了時間が入力されているかチェックする
-		return isTimeEnable(dto.getWorkStartTime(), dto.getWorkEndTime() );
+		return dto.getOvertimeWork() != null;
 	}
 	
 	/**
@@ -362,24 +363,37 @@ public class Hmma06001Logic extends Hmma060Logic {
 	 * @return
 	 * @throws Exception
 	 */
-	private List<HaUserAttendanceDto> selectDailyUserAttendanceDtoExpInternal( Integer companyCd, String haUserId ,Integer year, Integer month ) throws Exception {
+	private List<HaUserAttendanceByDayDto> selectDailyUserAttendanceDtoExpInternal( Integer companyCd, String haUserId ,Integer year, Integer month ) throws Exception {
 
-		List<HaUserAttendanceDto> retList = null;
-		retList = this.selectDailyUserAttendanceDto(companyCd  , haUserId , year , month );
-		
+		List<HaUserAttendanceByDayDto> retList = null;
+		//retList = this.selectDailyUserAttendanceDto(companyCd  , haUserId , year , month );
+
 		// 表示用にDTOに値を設定する
-		for(HaUserAttendanceDto dto : retList) {
+		for(HaUserAttendanceByDayDto dto : retList) {
 			if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
 				continue;
 			}
-			dto.setWorkStartTimeDisp( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkStartTime() , dto.getWorkDay() ) );
-			dto.setWorkEndTimeDisp( HaUserAttendanceLogic.convertTimeToStrOverDay( dto.getWorkEndTime() , dto.getWorkDay() ) );
-			dto.setWorkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getWorkTime() ) );
-			dto.setRestTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime() ) );
-			dto.setOverworkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOvertimeWork() ) );
-			dto.setOtherTimeDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOtherTime() ) );
-		}
-		return retList;		
+
+				dto.setWorkStartTimeStampingDisp(GrDate.timestampToStr( dto.getWorkStartTimeStamping(), "HH:mm"));
+				dto.setWorkEndTimeStampingDisp(GrDate.timestampToStr( dto.getWorkEndTimeStamping(), "HH:mm"));
+				dto.setWorkStartTimeRoundDisp(GrDate.timestampToStr( dto.getWorkEndTimeRound(), "HH:mm"));
+				dto.setWorkEndTimeRoundDisp(GrDate.timestampToStr( dto.getWorkEndTimeRound(), "HH:mm"));
+				dto.setWorkStartTimeShiftDisp(GrDate.timestampToStr( dto.getWorkStartTimeShift(), "HH:mm"));
+				dto.setWorkEndTimeShiftDisp(GrDate.timestampToStr( dto.getWorkEndTimeShift(), "HH:mm"));
+				dto.setActualLaborWithoutDeemingDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getActualLaborWithoutDeeming() ));
+				dto.setDeemedActualLaborDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getDeemedActualLabor() ));
+				dto.setDeemedOvertimeHoursDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getDeemedOvertimeHours()));
+				dto.setOvertimeHoursWithoutDeemedDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOvertimeHoursWithoutDeemed()));
+				dto.setRemainingDeemedOvertimeHoursDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRemainingDeemedOvertimeHours()));
+				dto.setWorkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getWorkTime() ) );
+				dto.setRestTime1Disp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime1() ) );
+				dto.setRestTime2Disp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime2() ) );
+				dto.setRestTime3Disp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getRestTime3() ) );
+				dto.setOvertimeWorkDisp( HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOvertimeWork() ) );
+				dto.setOtherTimeDisp(HaUserAttendanceLogic.convertMinutesToTimeStr( dto.getOtherTime() ) );
+
+			}
+		return retList;
 	}
 	
 	/**
@@ -420,6 +434,137 @@ public class Hmma06001Logic extends Hmma060Logic {
 		sb.append( String.format( "%1$02d" , month ) );
 		sb.append( "月" );
 		return sb.toString();
-		
+
+	}
+
+	public boolean isRestTime2Exist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getRestTime2() != null;
+	}
+
+	/**
+	 * 休憩時間が有効かチェックする
+	 * @param dto
+	 * @return isTimeEnable() 参照のこと
+	 * @throws IOException
+	 */
+	public boolean isRestTime2Enable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getRestTime2() != null;
+	}
+
+	public boolean isRestTime3Exist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getRestTime3() != null;
+	}
+
+	/**
+	 * 休憩時間が有効かチェックする
+	 * @param dto
+	 * @return isTimeEnable() 参照のこと
+	 * @throws IOException
+	 */
+	public boolean isRestTime3Enable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getRestTime3() != null;
+	}
+
+	public boolean isActualLaborWithoutDeemingExist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getActualLaborWithoutDeeming() != null;
+	}
+
+	public boolean isActualLaborWithoutDeemingEnable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getActualLaborWithoutDeeming() != null;
+	}
+
+	public boolean isDeemedActualLaborExist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getDeemedActualLabor() != null;
+	}
+
+	public boolean isDeemedActualLaborEnable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getDeemedActualLabor() != null;
+	}
+
+	public boolean isDeemedOvertimeHoursExist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getDeemedOvertimeHours() != null;
+	}
+
+	public boolean isDeemedOvertimeHoursEnable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getDeemedOvertimeHours() != null;
+	}
+
+	public boolean isOvertimeHoursWithoutDeemedExist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getOvertimeHoursWithoutDeemed() != null;
+	}
+
+	public boolean isOvertimeHoursWithoutDeemedEnable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getOvertimeHoursWithoutDeemed() != null;
+	}
+
+	public boolean isRemainingDeemedOvertimeHoursExist(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		if( null == dto.getCompanyCd() || null == dto.getHaUserId() ) {
+			return false;
+		}
+		return dto.getRemainingDeemedOvertimeHours() != null;
+	}
+
+	public boolean isRemainingDeemedOvertimeHoursEnable(HaUserAttendanceByDayDto dto) {
+		if( null == dto ) {
+			return false;
+		}
+		return dto.getRemainingDeemedOvertimeHours() != null;
 	}
 }

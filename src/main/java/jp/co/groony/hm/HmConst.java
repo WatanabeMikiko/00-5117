@@ -8771,4 +8771,17 @@ public class HmConst {
 	 * ダミー取引フラグ（何か値が設定されると全ての取引がダミーになる）
 	 */
 	public static final String POWEREC_VERITRANS_DUMMY_PAYMENT_ONLY = "veritrans.dummy.payment.only";
+
+	//スプレッド add 20210118 start
+	/**
+	 * Customize break time flag
+	 */
+	public static final String HMMA_BREAK_TIME = "breaktime";
+
+	/**
+	 * Discount coupon at sales point flag
+	 */
+	public static final String HMMA_TOTAL_DISCOUNT = "total_discount";
+
+	public static final String DISCOUNT_TICKET_KBN_AT_SALES = "3";
 }

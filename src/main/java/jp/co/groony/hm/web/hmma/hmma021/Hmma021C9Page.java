@@ -15,6 +15,7 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.KounyuServiceDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
@@ -1531,5 +1532,16 @@ public class Hmma021C9Page extends Hmma021Page {
 			return true;
 		}
 		return false;
+	}
+
+	/**
+	 * 商品金額詳細にonclickイベントを設定
+	 * @return
+	 */
+	public String getDoHmma021C10Onclick() {
+
+		SalesReportTotalUpDataDto rdto  =  salReportTotalUpDtoItems.get(this.salReportTotalUpDtoIndex);
+
+		return "callHmma021C10('" + rdto.getSales_no()+ "'," + rdto.getCompany_cd() + " ," + rdto.getOffice_cd() + "," + rdto.getSal_term_id() + ");";
 	}
 }

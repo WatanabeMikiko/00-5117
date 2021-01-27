@@ -39,6 +39,7 @@ $("#discountTicketDtoItems").ready(function(){
 	 $.each($("#discountTicketDtoItems [id$=sgrow]"),function(){
 		  var discountTicketKbn1 = $(this).find("[id$=discountTicketKbn1]");
 		  var discountTicketKbn2 = $(this).find("[id$=discountTicketKbn2]");
+		  var discountTicketKbn3 = $(this).find("[id$=discountTicketKbn3]");
 		  var discountTicketPrice = $(this).find("[id$=discountTicketPrice]");
 		  var discountTicketPercent = $(this).find("[id$=discountTicketPercent]");
 		  var discountTicketUsePoint = $(this).find("[id$=discountTicketUsePoint]");
@@ -49,12 +50,18 @@ $("#discountTicketDtoItems").ready(function(){
 			  discountTicketPrice[0].disabled = false;
 			  discountTicketPercent[0].disabled = true;
 			  discountTicketPercent[0].value = null;
-		  }else{
+		  }else if(discountTicketKbn2[0].checked){
 			  discountTicketPrice[0].disabled = true;
 			  discountTicketPercent[0].disabled = false;
 			  discountTicketPrice[0].value = null;
+
+		  }else{
+			  discountTicketPrice[0].disabled = true;
+			  discountTicketPercent[0].disabled = true;
+			  discountTicketPrice[0].value = null;
+			  discountTicketPercent[0].value = null;
 		  }
-		if (discountTicketKbn2[0].checked || discountTicketSyu[0].value == "2") {
+		if (discountTicketKbn2[0].checked || discountTicketSyu[0].value == "2" || discountTicketKbn3[0].checked) {
 			discountTicketUsePoint[0].disabled = true;
 			discountTicketUsePoint[0].value = null;
 		} else {
@@ -81,11 +88,21 @@ $("#discountTicketDtoItems").ready(function(){
 			discountTicketPrice[0].value = null;
 			discountTicketUsePoint[0].disabled = true;
 			discountTicketUsePoint[0].value = null;
+
+		});
+
+		discountTicketKbn3.bind("click",function(){
+			discountTicketPrice[0].disabled = true;
+			discountTicketPercent[0].disabled = true;
+			discountTicketPrice[0].value = null;
+			discountTicketUsePoint[0].disabled = true;
+			discountTicketUsePoint[0].value = null;
+			discountTicketPercent[0].value = null;
 		});
 
 		// 「割引率」クリック時の「割引額」・「割引率」項目の制御
 		discountTicketSyu.bind("change",function(){
-			if (discountTicketKbn2[0].checked || discountTicketSyu[0].value == "2") {
+			if (discountTicketKbn2[0].checked || discountTicketSyu[0].value == "2" || discountTicketKbn3[0].checked) {
 				discountTicketUsePoint[0].disabled = true;
 				discountTicketUsePoint[0].value = null;
 			} else {
@@ -167,7 +184,16 @@ $("#discountTicketDtoItems").ready(function(){
 							円引き　／　
 							<input type="radio" id="discountTicketKbn2ForIns" name="discountTicketKbnForIns" value="2" onclick="changeDiscountTicketKbn()"/>
 							<input type="text" class="inputText" style="ime-mode:inactive;" id="discountTicketPercentForIns" title="割引％引き" size="5"/>
-							％引き<br/>
+							％引き
+
+							<span id="isDiscountAtSalesDisp" >
+								／　
+								<input type="radio" id="discountTicketKbn3ForIns" name="discountTicketKbnForIns" value="3" onclick="changeDiscountTicketKbn()"/>
+
+								会計時に入力
+							</span>
+
+							<br/>
 							<span id="discountTicketPriceForInsMessage" class="valimes"/>
 							<span id="discountTicketPercentForInsMessage" class="valimes"/>
 						</div>
@@ -248,14 +274,23 @@ $("#discountTicketDtoItems").ready(function(){
 						  		<input type="text" class="inputText" id="discountTicketTitle" title="特定クーポン" onkeypress="enterCancel(event||window.event);" style="width:98%;"/><br/>
 						  		<span id="discountTicketTitleMessage" class="valimes"/>
 						  	</td>
-						  	<td width="275">
+						  	<td width="400">
 								<Div id="discountTicketKbn">
 									<input type="radio" id="discountTicketKbn1" name="discountTicketKbn" value="1"/>
 									<input type="text" class="inputText" style="ime-mode:inactive;" id="discountTicketPrice" title="割引円" size="10"/>
 									円引き　／　
 									<input type="radio" id="discountTicketKbn2" name="discountTicketKbn" value="2"/>
 									<input type="text" class="inputText" style="ime-mode:inactive;" id="discountTicketPercent" title="割引％引き" size="5"/>
-									％引き<br/>
+									％引き
+
+									<span id="isDiscountAtSalesDisp-1" >
+										／　
+										<input type="radio" id="discountTicketKbn3" name="discountTicketKbn" value="3"/>
+
+										会計時に入力
+									</span>
+
+									<br/>
 									<span id="discountTicketPriceMessage" class="valimes" te:omittag="true"/>
 									<span id="discountTicketPercentMessage" class="valimes" te:omittag="true"/>
 								</Div>

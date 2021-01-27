@@ -1,0 +1,1 @@
+package jp.co.groony.hm.batch.statical.hmma.hmma060;

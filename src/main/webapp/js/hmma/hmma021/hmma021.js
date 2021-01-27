@@ -2094,3 +2094,28 @@ function callBackSetCVSConditionDialog(targetYMD,startNo) {
 	linkSubmit( "doExportBeauty" );
 	submitcount=0;
 }
+
+ function callHmma021C10(salesNo, companyCd,officeCd,termId) {
+
+	// 初期レンダリング時のパフォーマンスを考慮して、モーダルオープンが操作されてからi frameにてhmma02900を参照する。
+     html = '<a id="close021C10" style="display:none;">close021C10</a><iframe width="450px" height="410px" src="../hmma021/hmma021C10.html?'+
+	'&salesNo=' + salesNo +
+	'&companyCd=' + companyCd +
+	'&officeCd=' + officeCd +
+	'&termId=' + termId + '&newwindow=true" frameborder="0" />';
+	$("#salesDiscountModal").html( html );
+
+	// 店舗グループ選択モーダル設定
+	$('#salesDiscountModal').lightbox_me({
+		centered		: true,
+		overlaySpeed	: 0,
+		lightboxSpeed	: 0,
+		closeSelector	: "#close021C10",
+		closeClick		: false
+	});
+}
+
+ function closeIframe() {
+	   parent.$("#close021C10").click();
+	}
+

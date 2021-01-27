@@ -45,6 +45,7 @@ import jp.co.groony.hm.dto.SalesDataSummaryDto;
 import jp.co.groony.hm.dto.SalesGoodsWorkDailySummaryDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketTotalDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
 import jp.co.groony.hm.dto.SalesResultsSummaryDto;
 import jp.co.groony.hm.dto.SalesStaffDailySummarySecondDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
@@ -125,6 +126,22 @@ public abstract class Hmma021Page extends HmmaPage{
 	 */
 	@PageScope
 	public boolean reservationChangeLogFlg;
+
+	@SubapplicationScope
+	public SalesReportTotalUpDataDto salesReportTotalUpDataDto;
+
+	@SubapplicationScope
+	public Integer companyCd;
+
+	@SubapplicationScope
+	public Integer officeCd;
+
+	@SubapplicationScope
+	public Integer salesNo;
+
+	@SubapplicationScope
+	public String salTermId;
+
 
 	/**
 	 * 消込DAO

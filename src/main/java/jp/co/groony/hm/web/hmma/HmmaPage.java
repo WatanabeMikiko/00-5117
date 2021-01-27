@@ -1187,4 +1187,14 @@ public abstract class HmmaPage extends HmPage {
 
 		return false;
 	}
+
+	//スプレッド add 20201128 start
+	/**
+	 * 勤怠管理丸め設定カスタマイズ判定を設定
+	 * @return
+	 */
+	public boolean isHmmaOvertimeCustomize() {
+		return HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_OVERTIME));
+	}
+	//スプレッド add 20201128 end
 }

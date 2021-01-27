@@ -3090,7 +3090,8 @@ public interface SalesResultsTantouHikakuDao {
 			"      sd.sales_details_no, " +
 			"      ss.allotment_rate, " +
 			"      s.sal_head_count, " +
-			"      ss.ha_user_id " +
+			"      ss.ha_user_id, " +
+			"	   s.sal_consumption_tax_rate "+
 			"    FROM " +
 			"      sales s " +
 
@@ -3154,7 +3155,13 @@ public interface SalesResultsTantouHikakuDao {
 			"  b.ha_user_id AS srdtg_ha_user_id, " +
 			"  pdt.discount_ticket_id, " +
 			"  SUM(c.sal_head_count) AS discount_ticket_goods_sum_cnt, " +
+			"/*IF dispZeinuki == null || !dispZeinuki*/" +
 			"  SUM(ROUND(CAST(pdt.discount_ticket_all * b.allotment_rate AS decimal), 0)) AS discount_ticket_goods_sum_price " +
+			"/*END*/ " +
+			"/*IF dispZeinuki != null && dispZeinuki*/" +
+			"SUM(ROUND(CAST(pdt.discount_ticket_all - (pdt.discount_ticket_all/(1 + b.sal_consumption_tax_rate)) AS decimal), 0)) " +
+			"AS discount_ticket_goods_sum_price " +
+			"/*END*/" +
 			"FROM " +
 			"  Base b " +
 
@@ -3207,8 +3214,8 @@ public interface SalesResultsTantouHikakuDao {
 			"AND hu.ha_user_id IN /*haUserIdList*/('user1', 'user2') " +
 			"ORDER BY  srdtg_ha_user_id, discount_ticket_id "
 		)
-	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" })
-	public List<SalesReportDiscountTicketGoodsExpDto> selectDiscountTicketGoodsCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate, List<String> haUserIdList, List<Integer> discountTicketIdList);
+	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" ,"dispZeinuki"})
+	public List<SalesReportDiscountTicketGoodsExpDto> selectDiscountTicketGoodsCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate, List<String> haUserIdList, List<Integer> discountTicketIdList,boolean dispZeinuki);
 
 	/**
 	 * 指定期間で使用された割引券(合計)の件数・金額(集計)
@@ -3455,7 +3462,8 @@ public interface SalesResultsTantouHikakuDao {
 			"       sal_term_id, " +
 			"       sales_no, " +
 			"       sal_group_no, " +
-			"       sal_head_count " +
+			"       sal_head_count, " +
+			" 		sal_consumption_tax_rate "+
 			"   FROM sales sal " +
 			"   WHERE sal.company_cd = /*companyCd*/ " +
 			"   AND tochar(sal.sal_open_date, 'yyyy/MM/dd') >= /*startOpenDate*/ " +
@@ -3525,8 +3533,14 @@ public interface SalesResultsTantouHikakuDao {
 			"   CASE WHEN ROUND(SUM(dt.discount_ticket_all * (CAST(SumGrpUsr.sum_grp_usr AS " +
 			"                   DECIMAL) / CAST(SumGrp.sum_grp AS DECIMAL))), 0) <> 0 THEN SUM(c.sal_head_count) " +
 			"   ELSE 0 END AS discount_ticket_total_sum_cnt, " +
+			"/*IF dispZeinuki == null || !dispZeinuki*/" +
 			"   ROUND(SUM(dt.discount_ticket_all * (CAST(SumGrpUsr.sum_grp_usr AS DECIMAL) / " +
 			"               CAST(SumGrp.sum_grp AS DECIMAL))), 0) AS discount_ticket_total_sum_price " +
+			"/*END*/" +
+			"/*IF dispZeinuki != null && dispZeinuki*/" +
+			" SUM(ROUND(CAST(dt.discount_ticket_all - (dt.discount_ticket_all/(1 + c.sal_consumption_tax_rate)) AS decimal), 0))" +
+			" AS discount_ticket_total_sum_price " +
+			"/*END*/" +
 			"FROM SumGrpUsr " +
 			"LEFT JOIN SumGrp " +
 			"ON SumGrpUsr.company_cd = SumGrp.company_cd " +
@@ -3544,7 +3558,8 @@ public interface SalesResultsTantouHikakuDao {
 			"       office_cd, " +
 			"       sal_term_id, " +
 			"       sal_group_no, " +
-			"       sal_head_count " +
+			"       sal_head_count, " +
+			"		sal_consumption_tax_rate " +
 			"   FROM Base " +
 			") c ON SumGrpUsr.company_cd = c.company_cd " +
 			"AND SumGrpUsr.office_cd = c.office_cd " +
@@ -3553,8 +3568,8 @@ public interface SalesResultsTantouHikakuDao {
 			"WHERE COALESCE(SumGrp.sum_grp, 0) <> 0 " +
 			"GROUP BY SumGrpUsr.ha_user_id, dt.discount_ticket_id; "
 		)
-	@Arguments( { "companyCd", "startOpenDate", "endOpenDate" })
-	public void createTableDiscountTicketTotalCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate);
+	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "dispZeinuki" })
+	public void createTableDiscountTicketTotalCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate,boolean dispZeinuki);
 
 	/**
 	 * 指定期間で使用された割引券(合計)の件数・金額(集計)：永続化テーブル→一時テーブルを生成

@@ -5,23 +5,26 @@ function linkDiscountTicketDelRow( discountTicketDtoIndex ){
  	document.getElementById(str1+index+":doDelete").click();
 }
 
-//@V‹K’Ç‰Á•” Š„ˆø“à—e(Š„ˆø‹æ•ª)ƒ‰ƒWƒIƒ{ƒ^ƒ“Ø‚è‘Ö‚¦Žž‚Ì€–Ú§Œä
+//ã€€æ–°è¦è¿½åŠ éƒ¨ å‰²å¼•å†…å®¹(å‰²å¼•åŒºåˆ†)ãƒ©ã‚¸ã‚ªãƒœã‚¿ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã®é …ç›®åˆ¶å¾¡
 function changeDiscountTicketKbn(){
 	if(document.getElementById("discountTicketKbn1ForIns").checked){
 		document.getElementById("discountTicketPriceForIns").disabled = false;
 		document.getElementById("discountTicketPercentForIns").disabled = true;
 		document.getElementById("discountTicketPercentForIns").value = null;
-		document.getElementById("discountTicketUsePointForIns").disabled = false;
-		document.getElementById("discountTicketUsePointForIns").value = null;
-	}else{
+
+	}else if(document.getElementById("discountTicketKbn2ForIns").checked){
 		document.getElementById("discountTicketPriceForIns").disabled = true;
 		document.getElementById("discountTicketPriceForIns").value = null;
 		document.getElementById("discountTicketPercentForIns").disabled = false;
-		document.getElementById("discountTicketUsePointForIns").disabled = true;
+	}else{
+		document.getElementById("discountTicketPriceForIns").disabled = true;
+		document.getElementById("discountTicketPriceForIns").value = null;
+		document.getElementById("discountTicketPercentForIns").disabled = true;
+		document.getElementById("discountTicketPercentForIns").value = null;
 	}
 }
 
-//@V‹K’Ç‰Á•” Š„ˆø“à—e(Š„ˆø”ÍˆÍ)ƒZƒŒƒNƒgƒ{ƒ^ƒ“Ø‚è‘Ö‚¦Žž‚Ì€–Ú§Œä
+//ã€€æ–°è¦è¿½åŠ éƒ¨ å‰²å¼•å†…å®¹(å‰²å¼•ç¯„å›²)ã‚»ãƒ¬ã‚¯ãƒˆãƒœã‚¿ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã®é …ç›®åˆ¶å¾¡
 function changeDiscountTicketSyu(){
 	if (document.getElementById("discountTicketSyuForIns").value == "2") {
 		document.getElementById("discountTicketUsePointForIns").disabled = true;

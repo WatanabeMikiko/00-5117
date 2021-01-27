@@ -6,11 +6,12 @@ package jp.co.groony.hm.dto;
 import java.io.Serializable;
 import java.sql.Timestamp;
 import java.text.DecimalFormat;
-
-import jp.co.groony.util.GrDate;
+import java.util.List;
 
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
+
+import jp.co.groony.util.GrDate;
 
 /**
  * @author m.kayahara
@@ -275,7 +276,45 @@ public class HaUserAttendanceDto implements Serializable {
 	/**
 	 * 折衝・その他終了時間(分)
 	 */
-	private Integer otherEndTimeMinitus;	
+	private Integer otherEndTimeMinitus;
+
+	//スプレッド add 20210106 start
+	/**
+	 * Attendance list to hold monthly sets
+	 */
+	private List<HaUserAttendanceDto> haUserAttendanceList;
+
+	/**
+	 * roundOffWorkStartTime
+	 */
+	private Timestamp roundOffWorkStartTime;
+
+	/**
+	 * roundOffWorkEndTime
+	 */
+	private Timestamp roundOffWorkEndTime;
+
+	/**
+	 * rest Time2
+	 */
+	private Integer restTime2;
+
+	/**
+	 * rest Time3
+	 */
+	private Integer restTime3;
+
+	/**
+	 * shiftWorkStartTime
+	 */
+	private Timestamp shiftWorkStartTime;
+
+	/**
+	 * shiftWorkEndTime
+	 */
+	private Timestamp shiftWorkEndTime;
+
+	//スプレッド add 20210106 end
 
 	/**
 	 * @return companyCd
@@ -1016,4 +1055,123 @@ public class HaUserAttendanceDto implements Serializable {
 	public Integer getOverTimeWorkMinitus() {
 		return overTimeWorkMinitus;
 	}
-}
+
+	//スプレッド add 20210106 start
+		/**
+		 * Set user attendance list
+		 * @return
+		 */
+		public List<HaUserAttendanceDto> getHaUserAttendanceList() {
+			return haUserAttendanceList;
+		}
+
+		/**
+		 * Get user attendance list
+		 * @param haUserAttendanceList
+		 */
+		public void setHaUserAttendanceList(List<HaUserAttendanceDto> haUserAttendanceList) {
+			this.haUserAttendanceList = haUserAttendanceList;
+		}
+
+		/**
+		 *
+		 * @return
+		 */
+		@Column("round_off_work_start_time")
+		public Timestamp getRoundOffWorkStartTime() {
+			return roundOffWorkStartTime;
+		}
+
+		/**
+		 *
+		 * @param roundOffWorkStartTime
+		 */
+		public void setRoundOffWorkStartTime(Timestamp roundOffWorkStartTime) {
+			this.roundOffWorkStartTime = roundOffWorkStartTime;
+		}
+
+		/**
+		 *
+		 * @return
+		 */
+		@Column("round_off_work_end_time")
+		public Timestamp getRoundOffWorkEndTime() {
+			return roundOffWorkEndTime;
+		}
+
+		/**
+		 *
+		 * @param roundOffWorkEndTime
+		 */
+		public void setRoundOffWorkEndTime(Timestamp roundOffWorkEndTime) {
+			this.roundOffWorkEndTime = roundOffWorkEndTime;
+		}
+
+		/**
+		 *
+		 * @return restTime2
+		 */
+		@Column("rest_time2")
+		public Integer getRestTime2() {
+			return restTime2;
+		}
+
+		/**
+		 *
+		 * @param restTime2 set restTime2
+		 */
+		public void setRestTime2(Integer restTime2) {
+			this.restTime2 = restTime2;
+		}
+
+		/**
+		 *
+		 * @return restTime3
+		 */
+		@Column("rest_time3")
+		public Integer getRestTime3() {
+			return restTime3;
+		}
+
+		/**
+		 *
+		 * @param restTime3 set restTime3
+		 */
+		public void setRestTime3(Integer restTime3) {
+			this.restTime3 = restTime3;
+		}
+
+		/**
+		 *
+		 * @return shiftWorkStartTime
+		 */
+		public Timestamp getShiftWorkStartTime() {
+			return shiftWorkStartTime;
+		}
+
+		/**
+		 *
+		 * @param shiftWorkStartTime set shiftWorkStartTime
+		 */
+		public void setShiftWorkStartTime(Timestamp shiftWorkStartTime) {
+			this.shiftWorkStartTime = shiftWorkStartTime;
+		}
+
+		/**
+		 *
+		 * @return shiftWorkEndTime
+		 */
+		public Timestamp getShiftWorkEndTime() {
+			return shiftWorkEndTime;
+		}
+
+		/**
+		 *
+		 * @param shiftWorkEndTime set shiftWorkEndTime
+		 */
+		public void setShiftWorkEndTime(Timestamp shiftWorkEndTime) {
+			this.shiftWorkEndTime = shiftWorkEndTime;
+		}
+
+		//スプレッド add 20210106 end
+	}

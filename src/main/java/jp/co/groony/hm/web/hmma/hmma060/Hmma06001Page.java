@@ -16,7 +16,7 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.HaUserAttendanceDto;
+import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
@@ -38,7 +38,7 @@ public class Hmma06001Page extends Hmma060Page {
 	 * 日別勤怠データリスト
 	 */
 	@SubapplicationScope
-	public List<HaUserAttendanceDto> objItems;
+	public List<HaUserAttendanceByDayDto> objItems;
 	/**
 	 * 日付リストインデックス
 	 */
@@ -124,17 +124,29 @@ public class Hmma06001Page extends Hmma060Page {
 /* 一覧表示項目 								*/
 /*----------------------------------------------*/
 	/**
-	 * 出勤時間(表示用)
+	 * workStartTimeStampingDisp
 	 */
-	@PageScope
-	public String workStartTimeDisp;
-
+	public String workStartTimeStampingDisp;
 	/**
-	 * 退勤時間(表示用)
+	 * workEndTimeStampingDisp
 	 */
-	@PageScope
-	public String workEndTimeDisp;
-
+	public String workEndTimeStampingDisp;
+	/**
+	 * workStartTimeShiftDisp
+	 */
+	public String workStartTimeShiftDisp;
+	/**
+	 * workEndTimeShiftDisp
+	 */
+	public String workEndTimeShiftDisp;
+	/**
+	 * workStartTimeRoundDisp
+	 */
+	public String workStartTimeRoundDisp;
+	/**
+	 * workEndTimeRoundDisp
+	 */
+	public String workEndTimeRoundDisp;
 	/**
 	 * 実働時間(表示用)
 	 */
@@ -142,23 +154,53 @@ public class Hmma06001Page extends Hmma060Page {
 	public String workTimeDisp;
 
 	/**
-	 * 休憩時間(表示用)
+	 * actualLaborWithoutDeemingDisp
 	 */
-	@PageScope
-	public String restTimeDisp;
-
+	public String actualLaborWithoutDeemingDisp;
 	/**
-	 * 残業時間(表示用)
+	 * deemedActualLaborDisp
 	 */
-	@PageScope
-	public String overworkTimeDisp;
-
+	public String deemedActualLaborDisp;
 	/**
-	 * 折衝・その他時間(表示用)
+	 * restTime1Disp
+	 */
+	public String restTime1Disp;
+	/**
+	 * restTime2Disp
+	 */
+	public String restTime2Disp;
+	/**
+	 * restTime3Disp
+	 */
+	public String restTime3Disp;
+	/**
+	 * overtimeWorkDisp
+	 */
+	public String overtimeWorkDisp;
+	/**
+	 * deemedOvertimeHoursDisp
+	 */
+	public String deemedOvertimeHoursDisp;
+	/**
+	 * overtimeHoursWithoutDeemedDisp
+	 */
+	public String overtimeHoursWithoutDeemedDisp;
+	/**
+	 * remainingDeemedOvertimeHoursDisp
+	 */
+	public String remainingDeemedOvertimeHoursDisp;
+	/**
+	 * otherTimeDisp
 	 */
 	@PageScope
 	public String otherTimeDisp;
 
+	//スプレッド add 20210118 start
+	/**
+	 * isDisplayBreakTimeFlg
+	 */
+	public boolean isDisplayBreakTimeFlg;
+	//スプレッド add 20210118 end
 
 /*----------------------------------------------*/
 /* 制御項目 									*/
@@ -233,6 +275,10 @@ public class Hmma06001Page extends Hmma060Page {
 
 		// レイアウト情報設定
 		this.setInfoForLayout();
+
+		//スプレッド add 20210118 start
+		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+		//スプレッド add 20210118 end
 
 		// 検索
 		search();
@@ -340,12 +386,11 @@ public class Hmma06001Page extends Hmma060Page {
 	/**
 	 * 達成率の文字色
 	 */
-	public String getsrOverworkTimeEditFontStyleClass(){
-		if ( objItems.get(objIndex).isOvertimeWorkEditFlg() ) {
-			return HmConst.CLASS_F_RED;
-		}
-		return "";
-	}
+	/*
+	 * public String getsrOverworkTimeEditFontStyleClass(){ if (
+	 * objItems.get(objIndex).isOvertimeWorkEditFlg() ) { return
+	 * HmConst.CLASS_F_RED; } return ""; }
+	 */
 
 	/**
 	 * 性別 ICON 切替 ダイナミックプロパティ
@@ -387,8 +432,8 @@ public class Hmma06001Page extends Hmma060Page {
 	 * 休憩時間が存在するかチェックする
 	 * @return cssクラス名
 	 */
-	public boolean isRestTimeExist() throws IOException {
-		return hmma06001Logic.isRestTimeExist(objItems.get(objIndex));
+	public boolean isRestTime1Exist() throws IOException {
+		return hmma06001Logic.isRestTime1Exist(objItems.get(objIndex));
 	}
 
 	/**
@@ -396,8 +441,8 @@ public class Hmma06001Page extends Hmma060Page {
 	 * @return
 	 * @throws IOException
 	 */
-	public boolean isRestTimeEnable() throws IOException {
-		return hmma06001Logic.isRestTimeEnable( objItems.get(objIndex));
+	public boolean isRestTime1Enable() throws IOException {
+		return hmma06001Logic.isRestTime1Enable( objItems.get(objIndex));
 	}
 
 	/**
@@ -463,4 +508,88 @@ public class Hmma06001Page extends Hmma060Page {
 
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
+
+	/**
+	 * 休憩時間が存在するかチェックする
+	 * @return cssクラス名
+	 */
+	public boolean isRestTime2Exist() {
+		return hmma06001Logic.isRestTime2Exist(objItems.get(objIndex));
+	}
+
+	/**
+	 * 休憩時間が無効かチェックする
+	 * @return
+	 * @throws IOException
+	 */
+	public boolean isRestTime2Enable() {
+		return hmma06001Logic.isRestTime2Enable( objItems.get(objIndex));
+	}
+
+	/**
+	 * 休憩時間が存在するかチェックする
+	 * @return cssクラス名
+	 */
+	public boolean isRestTime3Exist() throws IOException {
+		return hmma06001Logic.isRestTime3Exist(objItems.get(objIndex));
+	}
+
+	/**
+	 * 休憩時間が無効かチェックする
+	 * @return
+	 *
+	 */
+	public boolean isRestTime3Enable() {
+		return hmma06001Logic.isRestTime3Enable( objItems.get(objIndex));
+	}
+
+	public boolean isActualLaborWithoutDeemingExist() {
+		return hmma06001Logic.isActualLaborWithoutDeemingExist( objItems.get(objIndex));
+	}
+
+	public boolean isActualLaborWithoutDeemingEnable() {
+		return hmma06001Logic.isActualLaborWithoutDeemingEnable( objItems.get(objIndex));
+	}
+
+	public boolean isDeemedActualLaborExist() {
+		return hmma06001Logic.isDeemedActualLaborExist( objItems.get(objIndex));
+	}
+
+	public boolean isDeemedActualLaborEnable() {
+		return hmma06001Logic.isDeemedActualLaborEnable( objItems.get(objIndex));
+	}
+
+	public boolean isDeemedOvertimeHoursExist() {
+		return hmma06001Logic.isDeemedOvertimeHoursExist( objItems.get(objIndex));
+	}
+
+	public boolean isDeemedOvertimeHoursEnable() {
+		return hmma06001Logic.isDeemedOvertimeHoursEnable( objItems.get(objIndex));
+	}
+
+	public boolean isOvertimeHoursWithoutDeemedExist() {
+		return hmma06001Logic.isOvertimeHoursWithoutDeemedExist( objItems.get(objIndex));
+	}
+
+	public boolean isOvertimeHoursWithoutDeemedEnable() {
+		return hmma06001Logic.isOvertimeHoursWithoutDeemedEnable( objItems.get(objIndex));
+	}
+
+	public boolean isRemainingDeemedOvertimeHoursExist() {
+		return hmma06001Logic.isRemainingDeemedOvertimeHoursExist( objItems.get(objIndex));
+	}
+
+	public boolean isRemainingDeemedOvertimeHoursEnable() {
+		return hmma06001Logic.isRemainingDeemedOvertimeHoursEnable( objItems.get(objIndex));
+	}
+
+	//スプレッド add 20210118 start
+	/**
+	 *
+	 * @return
+	 */
+	public boolean isDisplayBreakTime() {
+		return this.isDisplayBreakTimeFlg;
+	}
+	//スプレッド add 20210118 end
 }

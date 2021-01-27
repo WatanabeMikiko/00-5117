@@ -456,5 +456,18 @@ public class HaUserAttendanceLogic {
 
 	}
 
+	//スプレッド add 20210118 start
+	/**
+	 *
+	 * @param time
+	 * @return
+	 */
+	public static Integer getDisplayTime(Integer time) {
+		if(time == null) {
+			return 0;
+		}
 
+		return time;
+	}
+	//スプレッド add 20210118 end
 }

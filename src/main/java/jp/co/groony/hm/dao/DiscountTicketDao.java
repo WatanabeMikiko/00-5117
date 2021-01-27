@@ -34,15 +34,20 @@ public interface DiscountTicketDao {
 	public DiscountTicketDto selectById(Integer companyCd,
 			Integer discountTicketId);
 
+	//スプレッド add 20210118 start
 	/**
+	 *
 	 * @param companyCd
+	 * @param isDiscountAtSales
 	 * @return
 	 */
 	@Sql(
-		"select * from discount_ticket where company_cd = /*companyCd*/ order by disp_order"
+		"SELECT * FROM discount_ticket WHERE company_cd = /*companyCd*/ " +
+		"/*IF !isDiscountAtSales*/ AND discount_ticket_kbn !='3' /*END*/ ORDER BY disp_order"
 			)
-	@Arguments({ "companyCd" })
-	public List<DiscountTicketDto> selectByCompanyCd(Integer companyCd);
+	@Arguments({ "companyCd","isDiscountAtSales" })
+	public List<DiscountTicketDto> selectByCompanyCdAndType(Integer companyCd,boolean isDiscountAtSales);
+	//スプレッド add 20210118 end
 
 	/**
 	 * @param discountTicketDto

@@ -93,4 +93,6 @@ public abstract class HmSTask{
 		}
 		return false;
 	}
+
+	public void executeTask(String companyCd,String haUserId,String fromDate,String toDate) throws Exception{}
 }

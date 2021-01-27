@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.HaUserAttendanceByDayDao;
 import jp.co.groony.hm.dao.HaUserAttendanceDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.SalesExpDao;
@@ -38,8 +39,10 @@ public class Hmma060Logic extends HmmaLogic {
 	/**
 	 * 販促ユーザ勤怠管理DAO
 	 */
-	public HaUserAttendanceDao haUserAttendanceDao;	
-	
+	public HaUserAttendanceDao haUserAttendanceDao;
+
+	public HaUserAttendanceByDayDao haUserAttendanceByDayDao;
+
 	/**
 	 * 販促ユーザが存在するかチェックする
 	 * @param companyCd
@@ -89,8 +92,8 @@ public class Hmma060Logic extends HmmaLogic {
 		Timestamp date = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
 		
 		//月間売上実績取得
-		List<HaUserAttendanceDto> objItems = this.haUserAttendanceDao.selectHaUserAttendanceDay(companyCd, haUserId , date);
-		
+		List<HaUserAttendanceDto> objItems = this.haUserAttendanceByDayDao.selectDailyAttendance(companyCd, haUserId , date);
+
 		return objItems;
 	}
 

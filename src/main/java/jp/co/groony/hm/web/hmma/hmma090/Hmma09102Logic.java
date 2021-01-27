@@ -20,16 +20,19 @@ public class Hmma09102Logic extends Hmma090Logic {
 	 */
 	public DiscountTicketDao discountTicketDao;
 
+	//スプレッド add 20210118 start
 	/**
 	 * 割引マスタリストの取得
 	 *
 	 * @param companyCd
+	 * @param isDiscountAtSales
 	 * @return
 	 */
-	public List<DiscountTicketDto> getDiscountTicketDtoList(Integer companyCd) {
+	public List<DiscountTicketDto> getDiscountTicketDtoList(Integer companyCd,boolean isDiscountAtSales) {
 
-		return discountTicketDao.selectByCompanyCd(companyCd);
+		return discountTicketDao.selectByCompanyCdAndType(companyCd,isDiscountAtSales);
 	}
+	//スプレッド add 20210118 end
 
 	/**
 	 * 割引マスタの登録

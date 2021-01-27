@@ -148,6 +148,10 @@ public class Hmma09102Page extends Hmma090Page {
 	@PageScope
 	public boolean allChk;
 
+	//スプレッド add 20210118 start
+	public boolean isDiscountAtSales;
+	//スプレッド add 20210118 end
+
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
 	/*----------------------------------------------*/
@@ -220,8 +224,11 @@ public class Hmma09102Page extends Hmma090Page {
 		//権限設定
 		this.setAuthority();
 
+		//スプレッド add 20210118 start
+		this.isDiscountAtSales = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_TOTAL_DISCOUNT));
 		//割引マスタリストの取得
-		this.discountTicketDtoItems = this.hmma09102Logic.getDiscountTicketDtoList(this.getHansokuUserDto().getCompanyCd());
+		this.discountTicketDtoItems = this.hmma09102Logic.getDiscountTicketDtoList(this.getHansokuUserDto().getCompanyCd(),isDiscountAtSales);
+		//スプレッド add 20210118 end
 
 		return null;
 	}
@@ -232,7 +239,13 @@ public class Hmma09102Page extends Hmma090Page {
 	public Class doInsert(){
 
 		//割引内容(割引区分)で設定されなかった方の値を消す
-		if(HmConst.DISCOUNT_TICKET_KBN_BY_PRICE.equals(this.discountTicketKbnForIns)){
+		if (HmConst.DISCOUNT_TICKET_KBN_AT_SALES.equals(this.discountTicketKbnForIns)){
+			this.discountTicketPriceForIns = null;
+			this.discountTicketPercentForIns = null;
+			this.discountTicketUsePointForIns = null;
+
+			//割引内容(割引区分)で設定されなかった方の値を消す
+		}else if(HmConst.DISCOUNT_TICKET_KBN_BY_PRICE.equals(this.discountTicketKbnForIns)){
 			//割引内容(割引区分)が「割引額」の場合、割引率の値を消す
 			this.discountTicketPercentForIns = null;
 		} else if (HmConst.DISCOUNT_TICKET_KBN_BY_PERCENT.equals(this.discountTicketKbnForIns)) {
@@ -267,7 +280,7 @@ public class Hmma09102Page extends Hmma090Page {
 	public Class doUpdate() {
 
 		//割引マスタリストの取得
-		List<DiscountTicketDto> tempDiscountTicketDtoItems = this.hmma09102Logic.getDiscountTicketDtoList(this.getHansokuUserDto().getCompanyCd());
+		List<DiscountTicketDto> tempDiscountTicketDtoItems = this.hmma09102Logic.getDiscountTicketDtoList(this.getHansokuUserDto().getCompanyCd(),isDiscountAtSales);
 
 		//変更されている場合のみ更新
 		for(DiscountTicketDto discountTicketDto : this.discountTicketDtoItems){
@@ -374,5 +387,15 @@ public class Hmma09102Page extends Hmma090Page {
 
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
+
+	//スプレッド add 20210118 start
+	/**
+	 *
+	 * @return
+	 */
+	public boolean isDiscountAtSalesDisp() {
+		return isDiscountAtSales;
+	}
+	//スプレッド add 20210118 end
 
 }

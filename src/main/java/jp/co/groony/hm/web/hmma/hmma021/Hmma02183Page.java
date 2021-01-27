@@ -1080,7 +1080,7 @@ public class Hmma02183Page extends Hmma21ComScissorsPage {
 			// 使用割引券(合計)
 			this.dtTotalTitleItems = this.hmma02183Logic.salesResultsTantouHikakuDao.selectDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), HmConst.DISCOUNT_TICKET_SYU_BY_TOTAL);
 			// 割引券 商品割引名称リスト
-			this.hmma02183Logic.getDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), this.srthItems, this.dtGoodsTitleItems, this.dtTotalTitleItems, this.hmma02183Logic.salesResultsTantouHikakuDao);
+			this.hmma02183Logic.getDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), this.srthItems, this.dtGoodsTitleItems, this.dtTotalTitleItems, this.hmma02183Logic.salesResultsTantouHikakuDao,this.dispZeinuki);
 		}
 	}
 
@@ -1124,7 +1124,7 @@ public class Hmma02183Page extends Hmma21ComScissorsPage {
 			// 使用割引券(合計)
 			totalTitleItems = this.hmma02183Logic.salesResultsTantouHikakuDao.selectDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), HmConst.DISCOUNT_TICKET_SYU_BY_TOTAL);
 			// 割引券 商品割引名称リスト
-			this.hmma02183Logic.getDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), exList, this.dtGoodsTitleItems, this.dtTotalTitleItems, this.hmma02183Logic.salesResultsTantouHikakuDao);
+			this.hmma02183Logic.getDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"), exList, this.dtGoodsTitleItems, this.dtTotalTitleItems, this.hmma02183Logic.salesResultsTantouHikakuDao,this.dispZeinuki);
 		}
 
 		this.exportTantouSalesCSV(this.tmpFolder, exList, false, goodsTitleItems, totalTitleItems, this.goodsGroupItems);

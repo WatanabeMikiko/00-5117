@@ -3602,7 +3602,7 @@ public class Hmma021Logic extends HmmaLogic {
 	 * @param srth
 	 * @return
 	 */
-    public void getDiscountTicketList(Integer companyCd, String kijyunDateFrom, String kijyunDateTo, List<SalesResultsTantouHikakuDto> srthItems, List<DiscountTicketDto> dtGoodsTitleItems, List<DiscountTicketDto> dtTotalTitleItems, SalesResultsTantouHikakuDao srth) {
+    public void getDiscountTicketList(Integer companyCd, String kijyunDateFrom, String kijyunDateTo, List<SalesResultsTantouHikakuDto> srthItems, List<DiscountTicketDto> dtGoodsTitleItems, List<DiscountTicketDto> dtTotalTitleItems, SalesResultsTantouHikakuDao srth,boolean dispZeinuki) {
     	try {
 	    	try {
 	    		//一時テーブルが存在する場合消す
@@ -3616,7 +3616,7 @@ public class Hmma021Logic extends HmmaLogic {
 				} else {
 					srth.createTableDiscountTicketTotalCountAndPrice(companyCd,
 							GrDate.dateToStr(GrDate.strToDate3(kijyunDateFrom, "yyyyMMdd"), "yyyy/MM/dd"),
-							GrDate.dateToStr(GrDate.strToDate3(kijyunDateTo, "yyyyMMdd"), "yyyy/MM/dd"));
+							GrDate.dateToStr(GrDate.strToDate3(kijyunDateTo, "yyyyMMdd"), "yyyy/MM/dd"),dispZeinuki);
 				}
 			} catch (ParseException e) {	// 自動生成された catch ブロック
 				e.printStackTrace();
@@ -3637,7 +3637,7 @@ public class Hmma021Logic extends HmmaLogic {
 			}
 
 			//取得した使用割引券IDより件数・金額を取得
-			List<SalesReportDiscountTicketGoodsExpDto> tmpGoodsList = srth.selectDiscountTicketGoodsCountAndPrice(companyCd, kijyunDateFrom, kijyunDateTo, srthHaUserIds, discountTicketIds);
+			List<SalesReportDiscountTicketGoodsExpDto> tmpGoodsList = srth.selectDiscountTicketGoodsCountAndPrice(companyCd, kijyunDateFrom, kijyunDateTo, srthHaUserIds, discountTicketIds,dispZeinuki);
 			if (null == tmpGoodsList) {
 				tmpGoodsList = new ArrayList<SalesReportDiscountTicketGoodsExpDto>();
 			}

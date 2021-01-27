@@ -1193,7 +1193,7 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 			// 使用割引券(合計)
 			this.dtTotalTitleItems = this.hmma02182Logic.salesResultsTantouHikakuDao.selectDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"), HmConst.DISCOUNT_TICKET_SYU_BY_TOTAL);
 			// 割引券 商品割引名称リスト
-			this.hmma02182Logic.getDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"), this.srthItems, this.dtGoodsTitleItems, this.dtTotalTitleItems, this.hmma02182Logic.salesResultsTantouHikakuDao);
+			this.hmma02182Logic.getDiscountTicketList(this.hansokuUserDto.getCompanyCd(), GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"), this.srthItems, this.dtGoodsTitleItems, this.dtTotalTitleItems, this.hmma02182Logic.salesResultsTantouHikakuDao,this.dispZeinuki);
 		}
 	}
 
