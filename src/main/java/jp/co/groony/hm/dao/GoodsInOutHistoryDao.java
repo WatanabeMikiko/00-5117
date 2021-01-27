@@ -106,7 +106,8 @@ public interface GoodsInOutHistoryDao {
 				"gh.goods_sales_kbn , " +
 				"gh.goods_in_out_ope , " +
 				"gh.goods_in_out_date, " +
-				"gh.goods_in_out_cnt, " +
+				"CASE WHEN ginc.goods_in_cnt IS NULL OR ginc.goods_in_cnt=0 THEN ginc.goods_out_cnt " +
+				"ELSE ginc.goods_in_cnt END AS goods_in_out_cnt, " +
 				"gh.reg_user, " +
 				"gh.reg_date, " +
 				"gh.upd_user, " +
@@ -115,10 +116,10 @@ public interface GoodsInOutHistoryDao {
 				"gh.to_shop_name, " +
 				"gh.public_goods_cd, " +
 				"gh.supplier_cd, " +
-				"gioc.gioc_order_goods_cost AS order_goods_cost, " +
+				"ginc.goods_cost AS order_goods_cost, " +
 				"CASE "+
-					"WHEN gioc.gioc_in_goods_cost != 0 THEN gioc.gioc_in_goods_cost " +
-					"WHEN gioc.gioc_out_goods_cost != 0  THEN gioc.gioc_out_goods_cost " +
+						"WHEN ginc.goods_in_cnt != 0 THEN ginc.goods_in_cnt * ginc.goods_cost " +
+						"WHEN ginc.goods_out_cnt != 0  THEN ginc.goods_out_cnt * ginc.goods_cost " +
 					"ELSE null " +
 				"END AS total_order_goods_cost " +
 			"FROM goods_in_out_history AS gh  " +
@@ -156,18 +157,43 @@ public interface GoodsInOutHistoryDao {
 
 			"LEFT JOIN ( " +
 			"SELECT " +
-				"company_cd, office_cd, term_id, goods_in_out_no, MAX(goods_cost) AS gioc_order_goods_cost " +
-				",SUM(goods_in_cnt * goods_cost) AS gioc_in_goods_cost " +
-				",SUM(goods_out_cnt * goods_cost) AS gioc_out_goods_cost " +
-			"FROM goods_in_out_cost " +
-			"WHERE " +
-				"company_cd = /*companyCd*/ " +
-			"GROUP BY company_cd, office_cd, term_id, goods_in_out_no " +
-			" ) gioc " +
-			"ON gh.company_cd = gioc.company_cd " +
-			"AND gh.office_cd = gioc.office_cd " +
-			"AND gh.term_id = gioc.term_id " +
-			"AND gh.goods_in_out_no = gioc.goods_in_out_no " +
+				"ginc.company_cd, ginc.office_cd, ginc.term_id, ginc.goods_in_out_no, SUM(goods_in_cnt)  AS goods_in_cnt, SUM(goods_out_cnt)  AS goods_out_cnt, ginc.goods_cost " +
+			"FROM ( "+
+				"SELECT "+
+					"company_cd, office_cd, term_id, goods_in_out_no,goods_in_cnt, goods_out_cnt, goods_cost from goods_in_out_cost " +
+				"WHERE " +
+					"company_cd = /*companyCd*/ " +
+				"UNION ALL " +
+				"SELECT " +
+					"gin.company_cd, gin.office_cd, gin.term_id,gin.goods_in_out_no,(gin.goods_in_cnt - COALESCE(gc.gc_goods_in_cnt,0)) AS goods_in_cnt, (gin.goods_out_cnt -  COALESCE(gc.gc_goods_out_cnt,0)) AS goods_out_cnt , COALESCE(gdd.gdd_goods_cost,gwd.gwd_goods_cost) AS goods_cost " +
+				"FROM " +
+					"goods_in_out gin " +
+				"LEFT JOIN ( " +
+					"SELECT " +
+						"company_cd, office_cd,term_id, goods_in_out_no, goods_id, SUM(goods_in_cnt) AS gc_goods_in_cnt,sum(goods_out_cnt) AS gc_goods_out_cnt from goods_in_out_cost " +
+					"WHERE " +
+					"company_cd = /*companyCd*/ " +
+					"GROUP BY company_cd, office_cd,term_id, goods_in_out_no, goods_id " +
+				") gc " +
+				"ON  gc.company_cd = gin.company_cd " +
+					"and gc.office_cd = gin.office_cd " +
+					"and gc.goods_in_out_no = gin.goods_in_out_no " +
+				"LEFT JOIN (SELECT gdd_goods_cost, gdd_goods_id,company_cd,office_cd FROM goods_details WHERE company_cd = /*companyCd*/) AS gdd " +
+				"ON  gin.company_cd = gdd.company_cd " +
+					"and gin.office_cd = gdd.office_cd " +
+					"and gin.goods_id = gdd.gdd_goods_id " +
+				"LEFT JOIN goods_work_details gwd " +
+				"ON  gin.company_cd = gwd.company_cd " +
+					"and gin.office_cd = gwd.office_cd " +
+					"AND gin.goods_id = gwd.gwd_goods_work_id " +
+				") ginc " +
+			"GROUP BY ginc.company_cd, ginc.office_cd, ginc.term_id, ginc.goods_in_out_no, ginc.goods_cost " +
+			" ) ginc " +
+			"ON gh.company_cd = ginc.company_cd " +
+			"AND gh.office_cd = ginc.office_cd " +
+			"AND gh.term_id = ginc.term_id " +
+			"AND gh.goods_in_out_no = ginc.goods_in_out_no " +
+			"AND (ginc.goods_in_cnt <> 0 OR ginc.goods_out_cnt <> 0) " +
 
 			"WHERE gh.company_cd = /*companyCd*/ " +
 			"/*IF goodsSalesAndReturnCategory == null*/AND gh.goods_in_out_ope not in (12,21) /*END*/ " +
@@ -199,7 +225,7 @@ public interface GoodsInOutHistoryDao {
 					"ELSE COALESCE(gds1.gdd_goods_price, 0) " +
 					"END " +
 				"END AS gdd_goods_price, "+
-				"((CASE WHEN gin.goods_in_cnt IS NULL OR gin.goods_in_cnt = 0 THEN gin.goods_out_cnt ELSE goods_in_cnt END) * (" +
+				"((CASE WHEN gin.goods_in_cnt IS NULL OR gin.goods_in_cnt = 0 THEN gin.goods_out_cnt ELSE gin.goods_in_cnt END) * (" +
 					"CASE WHEN (gin.goods_sales_kbn='3' ) THEN " +
 						"CASE WHEN (gwd1.gwd_goods_cost IS NULL OR gwd1.gwd_goods_cost=0) THEN COALESCE(gds1.gdd_goods_cost,0) "+
 						"ELSE COALESCE(gwd1.gwd_goods_cost,0) " +
@@ -236,8 +262,8 @@ public interface GoodsInOutHistoryDao {
 			"gin.goods_sales_kbn , " +
 			"gin.goods_in_out_ope , " +
 			"gin.goods_in_out_date, " +
-			"CASE WHEN gin.goods_in_cnt IS NULL OR gin.goods_in_cnt=0 THEN gin.goods_out_cnt " +
-			"ELSE goods_in_cnt END AS goods_in_out_count, " +
+			"CASE WHEN ginc.goods_in_cnt IS NULL OR ginc.goods_in_cnt=0 THEN ginc.goods_out_cnt  " +
+			"ELSE ginc.goods_in_cnt END AS goods_in_out_cnt, " +
 			"gin.reg_user, " +
 			"gin.reg_date, " +
 			"gin.upd_user, " +
@@ -246,10 +272,10 @@ public interface GoodsInOutHistoryDao {
 			"null as to_shop_name, " +
 			"null as public_goods_cd, " +
 			"gin.supplier_cd, " +
-			"gioc.gioc_order_goods_cost AS order_goods_cost, "+
+			"ginc.goods_cost AS order_goods_cost, "+
 			"CASE "+
-				"WHEN gioc.gioc_in_goods_cost != 0 THEN gioc.gioc_in_goods_cost " +
-				"WHEN gioc.gioc_out_goods_cost != 0  THEN gioc.gioc_out_goods_cost " +
+				"WHEN ginc.goods_in_cnt != 0 THEN ginc.goods_in_cnt * ginc.goods_cost " +
+				"WHEN ginc.goods_out_cnt != 0  THEN ginc.goods_out_cnt * ginc.goods_cost " +
 				"ELSE null " +
 			"END AS total_order_goods_cost " +
 			"FROM goods_in_out AS gin " +
@@ -278,18 +304,43 @@ public interface GoodsInOutHistoryDao {
 
 			"LEFT JOIN ( " +
 				"SELECT " +
-					"company_cd, office_cd, term_id, goods_in_out_no, MAX(goods_cost) AS gioc_order_goods_cost " +
-					",SUM(goods_in_cnt * goods_cost) AS gioc_in_goods_cost " +
-					",SUM(goods_out_cnt * goods_cost) AS gioc_out_goods_cost " +
-				"FROM goods_in_out_cost " +
-				"WHERE " +
-					"company_cd = /*companyCd*/ " +
-				"GROUP BY company_cd, office_cd, term_id, goods_in_out_no " +
-			" ) gioc " +
-			"ON gin.company_cd = gioc.company_cd " +
-			"AND gin.office_cd = gioc.office_cd " +
-			"AND gin.term_id = gioc.term_id " +
-			"AND gin.goods_in_out_no = gioc.goods_in_out_no " +
+					"ginc.company_cd, ginc.office_cd, ginc.term_id, ginc.goods_in_out_no, SUM(goods_in_cnt) AS goods_in_cnt,SUM(goods_out_cnt) AS goods_out_cnt, ginc.goods_cost " +
+				"FROM ( "+
+					"SELECT "+
+						"company_cd, office_cd, term_id, goods_in_out_no,goods_in_cnt, goods_out_cnt, goods_cost from goods_in_out_cost " +
+					"WHERE " +
+						"company_cd = /*companyCd*/ " +
+					"UNION ALL " +
+					"SELECT " +
+						"gin.company_cd, gin.office_cd, gin.term_id,gin.goods_in_out_no,(gin.goods_in_cnt - COALESCE(gc.gc_goods_in_cnt,0)) AS goods_in_cnt, (gin.goods_out_cnt -  COALESCE(gc.gc_goods_out_cnt,0)) AS goods_out_cnt , COALESCE(gdd.gdd_goods_cost,gwd.gwd_goods_cost) AS goods_cost " +
+					"FROM " +
+						"goods_in_out gin " +
+					"LEFT JOIN ( " +
+						"SELECT " +
+							"company_cd, office_cd,term_id, goods_in_out_no, goods_id, SUM(goods_in_cnt) AS gc_goods_in_cnt,sum(goods_out_cnt) AS gc_goods_out_cnt from goods_in_out_cost " +
+						"WHERE " +
+						"company_cd = /*companyCd*/ " +
+						"GROUP BY company_cd, office_cd,term_id, goods_in_out_no, goods_id " +
+					") gc " +
+					"ON  gc.company_cd = gin.company_cd " +
+						"and gc.office_cd = gin.office_cd " +
+						"and gc.goods_in_out_no = gin.goods_in_out_no " +
+					"LEFT JOIN (SELECT gdd_goods_cost, gdd_goods_id,company_cd,office_cd FROM goods_details WHERE company_cd = /*companyCd*/) AS gdd " +
+					"ON  gin.company_cd = gdd.company_cd " +
+						"and gin.office_cd = gdd.office_cd " +
+						"and gin.goods_id = gdd.gdd_goods_id " +
+					"LEFT JOIN goods_work_details gwd " +
+					"ON  gin.company_cd = gwd.company_cd " +
+						"and gin.office_cd = gwd.office_cd " +
+						"AND gin.goods_id = gwd.gwd_goods_work_id " +
+				") ginc " +
+				"GROUP BY ginc.company_cd, ginc.office_cd, ginc.term_id, ginc.goods_in_out_no, ginc.goods_cost " +
+			" ) ginc " +
+			"ON gin.company_cd = ginc.company_cd " +
+			"AND gin.office_cd = ginc.office_cd " +
+			"AND gin.term_id = ginc.term_id " +
+			"AND gin.goods_in_out_no = ginc.goods_in_out_no " +
+			"AND (ginc.goods_in_cnt <> 0 OR ginc.goods_out_cnt <> 0) " +
 
 			"WHERE gin.company_cd = /*companyCd*/ " +
 			"/*IF officeCd != 0*/ AND gin.office_cd=/*officeCd*/ /*END*/ " +
