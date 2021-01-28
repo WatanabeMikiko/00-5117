@@ -27,7 +27,7 @@ import jp.co.groony.util.GrDate;
  */
 public class Hmma060Logic extends HmmaLogic {
 
-	
+
 	/**
 	 * 売上テーブル拡張DAO
 	 */
@@ -36,12 +36,15 @@ public class Hmma060Logic extends HmmaLogic {
 	 * 販促ユーザDAO
 	 */
 	public HansokuUserDao hansokuUserDao;
-	
+
 	/**
 	 * 販促ユーザ勤怠管理DAO
 	 */
 	public HaUserAttendanceDao haUserAttendanceDao;
 
+	/**
+	 *
+	 */
 	public HaUserAttendanceByDayDao haUserAttendanceByDayDao;
 
 	/**
@@ -57,30 +60,30 @@ public class Hmma060Logic extends HmmaLogic {
 		}
 		return false;
 	}
-	
+
 	/**
 	 * 販促ユーザを取得する
 	 * @param companyCd 会社コード
 	 * @param haUserId 販促ユーザID
 	 * @return
-	 * @throws Exception 
+	 * @throws Exception
 	 */
 	public HansokuUserDto selectHansokuUserDto( Integer companyCd, String haUserId , int year , int month ) throws Exception {
 		HansokuUserDto dto = hansokuUserDao.selectById(companyCd, haUserId);
 		if( null !=  dto ) {
 			return dto;
 		}
-		
+
 		// ユーザが削除されている場合、指定月の１日から末日の最新の販促ユーザDTOを取得する。
 		Timestamp startTime  = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd") );
 		Timestamp endTime = GrDate.endMonth(startTime);
 		dto = hansokuUserDao.selectByPeriodLatestUser(companyCd, haUserId, startTime , endTime );
 		return dto;
 	}
-	
+
 	/**
 	 * 日別に合計値をもとめたリストを取得
-	 * 
+	 *
 	 * @param companyCd	会社コード
 	 * @param officeCd	オフィスコード
 	 * @param year		年
@@ -88,10 +91,10 @@ public class Hmma060Logic extends HmmaLogic {
 	 */
 	public List<HaUserAttendanceDto> selectDailyUserAttendanceDto(
 			Integer companyCd, String haUserId ,Integer year, Integer month) throws Exception{
-		
+
 		//集計月作成（1日）
 		Timestamp date = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
-		
+
 		//月間売上実績取得
 		List<HaUserAttendanceDto> objItems = this.haUserAttendanceDao.selectHaUserAttendanceDay(companyCd, haUserId , date);
 

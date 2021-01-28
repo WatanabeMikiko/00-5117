@@ -383,6 +383,24 @@ public class HaUserHolidayLogic {
 			retList.add(dto.getHuhOtherEndTime());
 		}
 
+		// RestTime2(10,11)
+		if (dto.getHuhRestStartTime2() == null) {
+			retList.add(null);
+			retList.add(null);
+		} else {
+			retList.add(dto.getHuhRestStartTime2());
+			retList.add(dto.getHuhRestEndTime2());
+		}
+
+		// RestTime3(12,13)
+		if (dto.getHuhRestStartTime3() == null) {
+			retList.add(null);
+			retList.add(null);
+		} else {
+			retList.add(dto.getHuhRestStartTime3());
+			retList.add(dto.getHuhRestEndTime3());
+		}
+
 		// 結果の返却
 		return retList;
 	}

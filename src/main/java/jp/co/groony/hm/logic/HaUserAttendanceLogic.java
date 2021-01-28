@@ -6,6 +6,7 @@ package jp.co.groony.hm.logic;
 import java.sql.Timestamp;
 import java.util.Calendar;
 
+import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.util.GrDate;
 
@@ -381,7 +382,7 @@ public class HaUserAttendanceLogic {
 	 *     null : 差分がない／比較結果がマイナス値
 	 *     not null : 分
 	 */
-	private static Integer getDifferenceTime( Timestamp srcTime , Timestamp destTime )
+	public static Integer getDifferenceTime( Timestamp srcTime , Timestamp destTime )
 	{
 		if( (  null == srcTime  ) || ( null == destTime ) ) {
 			return null;
@@ -470,4 +471,235 @@ public class HaUserAttendanceLogic {
 		return time;
 	}
 	//スプレッド add 20210118 end
+
+	//スプレッド add 20210127 start
+	/**
+	 * 稼動時間を算出する(分)
+	 * @param dto
+	 * @return
+	 */
+	public static Integer calcWorkTime( HaUserAttendanceByDayDto dto )
+	{
+		return calcWorkTimeInternal(dto);
+	}
+
+	/**
+	 * 休憩時間を算出する(分)
+	 * @param dto
+	 * @return
+	 */
+	public static Integer calcRestTime1( HaUserAttendanceByDayDto dto ) {
+		return calcRestTime1HourAndMinitusInternal(dto);
+	}
+
+	/**
+	 * 休憩時間を算出する(分)
+	 * @param dto
+	 * @return
+	 */
+	public static Integer calcRestTime2( HaUserAttendanceByDayDto dto ) {
+		return calcRestTime2HourAndMinitusInternal(dto);
+	}
+
+	/**
+	 * 休憩時間を算出する(分)
+	 * @param dto
+	 * @return
+	 */
+	public static Integer calcRestTime3( HaUserAttendanceByDayDto dto ) {
+		return calcRestTime3HourAndMinitusInternal(dto);
+	}
+
+	/**
+	 * 折衝・その他時間を算出する(分)
+	 * @param dto
+	 * @return
+	 */
+	public static Integer calcOtherTime( HaUserAttendanceByDayDto dto ) {
+		if( null == dto ) {
+			return null;
+		}
+		if( null == dto.getOtherTimeStartTime() ||
+			null == dto.getOtherTimeEndTime() ) {
+				return null;
+		}
+		// 桁落ちする場合があったためTimestampeで処理させないように修正
+		//return getDifferenceTime( dto.getOtherEndTime() , dto.getOtherStartTime() );
+		return getDifferenceTime( dto.getOtherTimeEndHours() , dto.getOtherTimeEndMinutes() , dto.getOtherTimeStartHours() , dto.getOtherTimeStartMinutes() );
+
+	}
+
+	private static Integer calcWorkTimeInternal( HaUserAttendanceByDayDto dto ) {
+		if( null == dto ) {
+			return null;
+		}
+
+		Integer workTmpTime = calcWorkStartTimeToEndTimeHourAndMinitusInternal(dto);
+		Integer restTime1    = calcRestTime1HourAndMinitusInternal(dto);
+		Integer restTime2    = calcRestTime2HourAndMinitusInternal(dto);
+		Integer restTime3    = calcRestTime3HourAndMinitusInternal(dto);
+
+		if( null == workTmpTime )  {
+			return null;
+		}
+
+		// 休憩時間が打刻されていない場合、休憩時間を0として扱う
+		if( null == restTime1 ) {
+			restTime1 = 0;
+		}
+
+		if( null == restTime2 ) {
+			restTime2 = 0;
+		}
+
+		if( null == restTime3 ) {
+			restTime3 = 0;
+		}
+		if( ( workTmpTime - (restTime1 + restTime2 + restTime3) ) < 0 ) {
+			return null;
+		}
+		return workTmpTime - (restTime1 + restTime2 + restTime3) ;
+	}
+
+	/**
+	 * 勤怠開始時間から勤怠終了時間の差分を取得する
+	 * Integer版
+	 * @param dto
+	 * @return
+	 */
+	private static Integer calcWorkStartTimeToEndTimeHourAndMinitusInternal( HaUserAttendanceByDayDto dto ) {
+		if( null == dto ) {
+			return null;
+		}
+		if( null == dto.getWorkStartTimeStampingHours() ||
+			null == dto.getWorkStartTimeStampingMinutes() ||
+			null == dto.getWorkEndTimeStampingHours() ||
+			null == dto.getWorkEndTimeStampingMinutes() ) {
+					return null;
+		}
+		return getDifferenceTime( dto.getWorkEndTimeStampingHours() , dto.getWorkEndTimeStampingMinutes() , dto.getWorkStartTimeStampingHours() , dto.getWorkStartTimeStampingMinutes()  );
+	}
+
+	/**
+	 * Internal
+	 * 休憩時間を算出する
+	 * Integer版
+	 * @param dto
+	 * @return
+	 */
+	private static Integer calcRestTime1HourAndMinitusInternal( HaUserAttendanceByDayDto dto ) {
+		if( null == dto ) {
+			return null;
+		}
+		if( null == dto.getRestTime1StartHours() ||
+			null == dto.getRestTime1StartMinutes() ||
+			null == dto.getRestTime1EndHours() ||
+			null == dto.getRestTime1EndMinutes() ) {
+					return null;
+		}
+		return getDifferenceTime(  dto.getRestTime1EndHours() , dto.getRestTime1EndMinutes() , dto.getRestTime1StartHours() , dto.getRestTime1StartMinutes()  );
+	}
+
+	/**
+	 * Internal
+	 * 休憩時間を算出する
+	 * Integer版
+	 * @param dto
+	 * @return
+	 */
+	private static Integer calcRestTime2HourAndMinitusInternal( HaUserAttendanceByDayDto dto ) {
+		if( null == dto ) {
+			return null;
+		}
+		if( null == dto.getRestTime2StartHours() ||
+			null == dto.getRestTime2StartMinutes() ||
+			null == dto.getRestTime2EndHours() ||
+			null == dto.getRestTime2EndMinutes() ) {
+					return null;
+		}
+		return getDifferenceTime(  dto.getRestTime2EndHours() , dto.getRestTime2EndMinutes() , dto.getRestTime2StartHours() , dto.getRestTime2StartMinutes()  );
+	}
+
+	/**
+	 * Internal
+	 * 休憩時間を算出する
+	 * Integer版
+	 * @param dto
+	 * @return
+	 */
+	private static Integer calcRestTime3HourAndMinitusInternal( HaUserAttendanceByDayDto dto ) {
+		if( null == dto ) {
+			return null;
+		}
+		if( null == dto.getRestTime3StartHours() ||
+			null == dto.getRestTime3StartMinutes() ||
+			null == dto.getRestTime3EndHours() ||
+			null == dto.getRestTime3EndMinutes() ) {
+					return null;
+		}
+		return getDifferenceTime(  dto.getRestTime3EndHours() , dto.getRestTime3EndMinutes() , dto.getRestTime3StartHours() , dto.getRestTime3StartMinutes()  );
+	}
+
+	/**
+	 * 残業時間を算出する(分)
+	 * shiftStartTime(00:00)～shiftEndTime(00:00)は<br>
+	 * シフト時間未設定として残業時間を算出しないを返す<br>
+	 * 実働時間 - シフト時間(実働時間が休憩時間を含めているためシフト表の休憩時間を2重で減算させない)で算出する<br>
+	 * @param attendanceDto 勤務表の稼動時間算出
+	 * @param shiftStartTime シフト表の開始時間
+	 * @param shiftEndTime   シフト表の終了時間
+	 *
+	 * @return
+	 */
+	public static Integer calcOverWorkTime( HaUserAttendanceByDayDto attendanceDto , Timestamp shiftStartTime , Timestamp shiftEndTime,
+			Integer totalRestTime){
+
+		if( null == attendanceDto  ) {
+			return null;
+		}
+		if(  null == shiftStartTime || null == shiftEndTime ) {
+			return null;
+		}
+
+		final String unsetTimeStr = "00:00";
+		if( unsetTimeStr.equals(GrDate.timestampToStr(shiftStartTime, "HH:mm") ) &&
+			unsetTimeStr.equals(GrDate.timestampToStr(shiftEndTime, "HH:mm") ) ) {
+			return null;
+		}
+		Integer workTime  = calcWorkTimeInternal( attendanceDto );
+		Integer shiftWorkTime = getDifferenceTime( shiftEndTime, shiftStartTime );
+
+
+		if(null == workTime || null == shiftWorkTime) {
+			return null;
+		}
+		if( null == totalRestTime ) {
+			totalRestTime = 0;
+		}
+
+		// 残業時間がシフト時間未満の場合は残業無しとする。
+		if( ( workTime - (shiftWorkTime - totalRestTime) ) < 0) {
+			return 0;
+		}
+		return workTime - (shiftWorkTime - totalRestTime);
+	}
+
+	/**
+	 * 分をHH:mmの文字列へ変換する
+	 * ※HHは24時間を超えて表示可能
+	 * @param minutes
+	 * @return
+	 */
+	public static String convertToTimeStr(Integer hours, Integer minutes ) {
+		if( null == minutes || null == hours) {
+			return null;
+		}
+
+		StringBuilder sb = new StringBuilder();
+		sb.append(hours);
+		sb.append(":");
+		sb.append(String.format("%1$02d", minutes));
+		return sb.toString();
+	}
+	//スプレッド add 20210127 end
 }

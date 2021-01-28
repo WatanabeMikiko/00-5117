@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title id="title">日別日勤簿編集</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma060/hmma060.css" />
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/hmma06002.js"></script>
+
+</head>
+
+<body>
+<form id="hmma06006Form" onSubmit="return doubleSubmitChk()">
+<h2>
+	<a class="back" onclick="linkSubmit('doHmma06005')" shape="rect">&nbsp;</a>
+	<img id="icoSexImg" src="dummy" align="absmiddle"></img>
+	<span id="haUserName-1" te:omittag="true" /><span id="haUserSex" style="display:none;"></span>
+</h2>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="allMessages" class="stames" />
+		</div>
+	</div>
+
+	<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+		<div class="fleft"><span id="year" />年<span id="month" />月：日別勤怠簿</div>
+	</h3>
+	<div class="pb5 pl15 pr15 pt5">
+		<p>勤怠簿の編集を行います。<br/><span class="fRed">※残業時間を入力・編集するとシフト表の出退勤時間から残業時間の算出を行わなくなります。編集済み残業時間は赤字で表示します。</span></p>
+	</div>
+	<div class="tableBackBottom">
+	<table width="100%" class="maillist">
+		<tr class="maillist_title">
+			<td class="nowrap" width="10">
+				<p>日にち</p>
+			</td>
+			<td>
+				<p>出勤時間</p>
+			</td>
+			<td>
+				<p>退勤時間</p>
+			</td>
+			<td>
+				<p>休憩開始時間1</p>
+			</td>
+			<td>
+				<p>休憩終了時間1</p>
+			</td>
+			<td>
+				<p>休憩開始時間2</p>
+			</td>
+			<td>
+				<p>休憩終了時間2</p>
+			</td>
+			<td>
+				<p>休憩開始時間3</p>
+			</td>
+			<td>
+				<p>休憩終了時間3</p>
+			</td>
+			<td>
+				<p>残業時間</p>
+			</td>
+			<td>
+				<p>折衝・その他開始時間</p>
+			</td>
+			<td>
+				<p>折衝・その他終了時間</p>
+			</td>
+		</tr>
+
+		<tbody>
+		<span id="objItems">
+		<tr id="srRow" class="dummy">
+			<th class="nowrap pr15" width="10">
+				<p><span id="openDateDisp" te:omittag="true"/></p>
+			</th>
+			<!-- 出勤時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-1" te:omittag="true">
+					<p>
+						<input type="text" id="workStartTimeStampingHours" title="出勤時間(時)" class="T_currency inputText mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="workStartTimeStampingMinutes" title="出勤時間(分)" class="T_currency inputText mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-1" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+			<!-- 退勤時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-2" te:omittag="true">
+					<p>
+						<input type="text" id="workEndTimeStampingHours" class="T_currency inputText mr2 timeInputText" title="退勤時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="workEndTimeStampingMinutes" class="T_currency inputText mr2 timeInputText" title="退勤時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-2" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+
+			</td>
+			<!-- 休憩開始時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-3" te:omittag="true">
+					<p>
+						<input type="text" id="restTime1StartHours" class="T_currency inputText mr2 timeInputText" title="休憩開始時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="restTime1StartMinutes" class="T_currency inputText mr2 timeInputText" title="休憩開始時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-3" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+			<!-- 休憩終了時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-4" te:omittag="true">
+					<p>
+						<input type="text" id="restTime1EndHours" class="T_currency inputText  mr2 timeInputText" title="休憩終了時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="restTime1EndMinutes" class="T_currency inputText  mr2 timeInputText" title="休憩終了時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-4" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-8" te:omittag="true">
+					<p>
+						<input type="text" id="restTime2StartHours" class="T_currency inputText mr2 timeInputText" title="休憩開始時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="restTime2StartMinutes" class="T_currency inputText mr2 timeInputText" title="休憩開始時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-8" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+			<!-- 休憩終了時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-9" te:omittag="true">
+					<p>
+						<input type="text" id="restTime2EndHours" class="T_currency inputText  mr2 timeInputText" title="休憩終了時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="restTime2EndMinutes" class="T_currency inputText  mr2 timeInputText" title="休憩終了時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-9" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-10" te:omittag="true">
+					<p>
+						<input type="text" id="restTime3StartHours" class="T_currency inputText mr2 timeInputText" title="休憩開始時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="restTime3StartMinutes" class="T_currency inputText mr2 timeInputText" title="休憩開始時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-10" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+			<!-- 休憩終了時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-11" te:omittag="true">
+					<p>
+						<input type="text" id="restTime3EndHours" class="T_currency inputText  mr2 timeInputText" title="休憩終了時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="restTime3EndMinutes" class="T_currency inputText  mr2 timeInputText" title="休憩終了時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-11" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+			<!-- 残業時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-5" te:omittag="true">
+					<span id="isNotOverTimeWorkEdited-1" te:omittag="true">
+						<p>
+							<input type="text" id="overtimeWorkHours-1" class="T_currency inputText  mr2 timeInputText" title="残業時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+							：
+							<input type="text" id="overtimeWorkMinutes-1" class="T_currency inputText  mr2 timeInputText" title="残業時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						</p>
+					</span>
+					<span id="isOverTimeWorkEdited-1" te:omittag="true">
+						<p>
+							<input type="text" id="overtimeWorkHours-2" class="T_currency inputText  mr2 timeInputText fRed bgEdited" title="残業時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+							：
+							<input type="text" id="overtimeWorkMinutes-2" class="T_currency inputText  mr2 timeInputText fRed bgEdited" title="残業時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						</p>
+					</span>
+				</span>
+				<span id="isNotRowEditable-5" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+
+			</td>
+			<!-- 折衝・その他開始時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-6" te:omittag="true">
+					<p>
+						<input type="text" id="otherTimeStartHours" class="T_currency inputText  mr2 timeInputText" title="折衝・その他開始時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="otherTimeStartMinutes" class="T_currency inputText  mr2 timeInputText" title="折衝・その他開始時間(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-6" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+
+			<!-- 折衝・その他終了時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-7" te:omittag="true">
+					<p>
+						<input type="text" id="otherTimeEndHours" class="T_currency inputText  mr2 timeInputText" title="折衝・その他終了時間(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="otherTimeEndMinutes" class="T_currency inputText  mr2 timeInputText" title="折衝・その他終了時間(分)"  maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+					</p>
+				</span>
+				<span id="isNotRowEditable-7" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+		</tr>
+		</span>
+		</tbody>
+	</table>
+	</div>
+
+		<div class="tableBack pt10 pl15 pr15 pb10" align="center">
+			<a id="doSaveLink" onclick="linkSubmit('doSave');" class="btn btn_8c mr2">保存</a>
+			<input type="submit" id="doSave" style="display:none" onclick="return settingConfirm();"/>
+		</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+	<a id="doHmma006001Link" onclick="linkSubmit('doHmma06005');" class="backSamePage">日別勤怠簿一覧ページに戻る</a>
+	<input type="submit" id="doHmma06005" style="display:none" />
+</div>
+
+<input type="hidden" id="tenpoGroup-30"/>
+
+</form>
+</body>
+
+</html>

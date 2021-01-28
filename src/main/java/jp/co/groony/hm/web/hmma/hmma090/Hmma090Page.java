@@ -7,6 +7,7 @@ package jp.co.groony.hm.web.hmma.hmma090;
 
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.util.Calendar;
 import java.util.List;
 
 import org.apache.commons.lang.ArrayUtils;
@@ -1527,6 +1528,89 @@ public abstract class Hmma090Page extends HmmaPage{
 			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_SHIFT);
 
 		if (HmConst.HM_CUSTOMIZE_SHIFT_ON.equals(hmmaCustomizeShift) || hmmaCustomizeShift == null) {
+			return true;
+		}
+		return false;
+	}
+
+	protected boolean isShiftAvailableTime(Timestamp tsStart, Timestamp tsEnd) {
+		if(tsStart == null || tsEnd == null ) return false;
+
+		Integer startTimeHour = getHourOfTheDay(tsStart);
+		Integer startTimeMinitus = getMinutes(tsStart);
+
+		Integer endTimeHour = getHourOfTheDay(tsEnd);
+		Integer endTimeMinitus = getMinutes(tsEnd);
+
+		return isTimeReverse(startTimeHour,startTimeMinitus,endTimeHour,endTimeMinitus);
+
+
+	}
+
+	private boolean isTimeReverse( Integer startTimeHour , Integer startTimeMinitus  , Integer endTimeHour , Integer endTimeMinitus ) {
+		// 開始日と終了日が入力されている
+		if( isTimeInput(startTimeHour, startTimeMinitus) && isTimeInput(endTimeHour, endTimeMinitus) ) {
+			if( endTimeHour < startTimeHour ) {
+				return false;
+			} else {
+				if( endTimeHour == startTimeHour ) {
+					// 分でチェックする
+					if( endTimeMinitus >= startTimeMinitus ) {
+						return true;
+					} else {
+						return false;
+					}
+				}
+			}
+		} else {
+			// 片方でも入力されていない場合チェックしない
+			return true;
+		}
+		return true;
+	}
+
+	private boolean isTimeInput( Integer hour , Integer minitus ) {
+		if( ( null == hour ) && ( null == minitus ) ) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * getHourOfTheDay
+	 * @param time
+	 * @return
+	 */
+	public static Integer getHourOfTheDay(Timestamp time) {
+		if(time == null) {
+			return null;
+		}
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(time);
+		return cal.get(Calendar.HOUR_OF_DAY);
+
+	}
+
+	/**
+	 * getMinutes
+	 * @param time
+	 * @return
+	 */
+	public static Integer getMinutes(Timestamp time) {
+		if(time == null) {
+			return null;
+		}
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(time);
+		return cal.get(Calendar.MINUTE);
+
+	}
+
+	public boolean isDiscountAtSales() {
+		String hmmaCustomizeShift =
+			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HM_DISCOUNT_AT_SALES);
+
+		if (hmmaCustomizeShift != null && HmConst.HM_CUSTOMIZE_SHIFT_ON.equals(hmmaCustomizeShift)) {
 			return true;
 		}
 		return false;

@@ -36,53 +36,19 @@
 				<p>日にち</p>
 			</td>
 			<td>
-				<p>出勤</p>
-			</td>
-			<td>
-				<p>退勤</p>
-			</td>
-			<td>
 				<p>出勤時間</p>
 			</td>
 			<td>
 				<p>退勤時間</p>
 			</td>
 			<td>
-				<p>出勤時間（丸め）</p>
-			</td>
-			<td>
-				<p>退勤時間（丸め）</p>
-			</td>
-			<td>
 				<p>実働時間</p>
 			</td>
 			<td>
-				<p>みなし残業なし実働時間</p>
+				<p>休憩時間</p>
 			</td>
-			<td>
-				<p>みなし残業あり業実働時間</p>
-			</td>
-			<!-- スプレッド add 20210118 start -->
-			<span id="isDisplayBreakTime">
-				<td>
-					<p>休憩時間1</p>
-				</td>
-				<td>
-					<p>休憩時間2</p>
-				</td>
-				<td>
-					<p>休憩時間3</p>
-				</td>
-			</span>
-			<!-- スプレッド add 20210118 end -->
 			<td>
 				<p>残業時間</p>
-			</td>
-			<td>
-				<p>みなし込み残業時</p>
-			</td>
-			<td>
-				<p>みなし込み残業時</p>
 			</td>
 			<td>
 				<p>折衝・その他</p>
@@ -95,28 +61,14 @@
 			<th class="nowrap pr15" width="10">
 				<p><span id="openDateDisp" te:omittag="true"/></p>
 			</th>
-			<td align="right" class="nowrap pr15">
-				<p><span id="workStartTimeShiftDisp" te:omittag="true" /></p>
-			</td>
-			<td align="right" class="nowrap pr15">
-				<p><span id="workEndTimeShiftDisp" te:omittag="true" /></p>
-			</td>
 			<!-- 出勤時間 -->
 			<td align="right" class="nowrap pr15">
-				<p><span id="workStartTimeStampingDisp" te:omittag="true" /></p>
+				<p><span id="workStartTimeDisp" te:omittag="true" /></p>
 			</td>
 			<!-- 退勤時間 -->
 			<td align="right" class="nowrap pr15">
-				<p><span id="workEndTimeStampingDisp" te:omittag="true" /></p>
+				<p><span id="workEndTimeDisp" te:omittag="true" /></p>
 			</td>
-
-			<td align="right" class="nowrap pr15">
-				<p><span id="workStartTimeRoundDisp" te:omittag="true" /></p>
-			</td>
-			<td align="right" class="nowrap pr15">
-				<p><span id="workEndTimeRoundDisp" te:omittag="true" /></p>
-			</td>
-
 			<!-- 稼動時間 -->
 			<td align="right" class="nowrap pr15">
 				<span id="isWorkTimeExist" te:omittag="true">
@@ -128,108 +80,25 @@
 					</span>
 				</span>
 			</td>
-
-			<td align="right" class="nowrap pr15">
-				<span id="isActualLaborWithoutDeemingExist" te:omittag="true">
-					<span id="isActualLaborWithoutDeemingEnable" te:omittag="true">
-						<p><span id="actualLaborWithoutDeemingDisp" te:omittag="true"/></p>
-					</span>
-					<span id="isNotActualLaborWithoutDeemingEnable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-
-
-
-			<td align="right" class="nowrap pr15">
-				<span id="isDeemedActualLaborExist" te:omittag="true">
-					<span id="isDeemedActualLaborEnable" te:omittag="true">
-						<p><span id="deemedActualLaborDisp" te:omittag="true"/></p>
-					</span>
-					<span id="isNotDeemedActualLaborEnable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-			<!-- スプレッド add 20210118 start -->
-			<span id="isDisplayBreakTime-1">
 			<!-- 休憩時間 -->
 			<td align="right" class="nowrap pr15">
-				<span id="isRestTime1Exist" te:omittag="true">
-					<span id="isRestTime1Enable" te:omittag="true">
-						<p><span id="restTime1" te:omittag="true" /></p>
+				<span id="isRestTimeExist" te:omittag="true">
+					<span id="isRestTimeEnable" te:omittag="true">
+						<p><span id="restTimeDisp" te:omittag="true" /></p>
 					</span>
-					<span id="isNotRestTime1Enable" te:omittag="true">
+					<span id="isNotRestTimeEnable" te:omittag="true">
 						<p>-</p>
 					</span>
 				</span>
 			</td>
-
-			<td align="right" class="nowrap pr15">
-				<span id="isRestTime2Exist" te:omittag="true">
-					<span id="isRestTime2Enable" te:omittag="true">
-						<p><span id="restTime2" te:omittag="true" /></p>
-					</span>
-					<span id="isNotRestTime2Enable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-			<td align="right" class="nowrap pr15">
-				<span id="isRestTime3Exist" te:omittag="true">
-					<span id="isRestTime3Enable" te:omittag="true">
-						<p><span id="restTime3" te:omittag="true" /></p>
-					</span>
-					<span id="isNotRestTime3Enable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-			</span>
-			<!-- スプレッド add 20210118 end -->
-
 			<!-- 残業時間 -->
 			<td align="right" class="nowrap pr15">
 				<span id="isOverworkTimeExist" te:omittag="true">
 					<span id="isOverworkTimeEnable" te:omittag="true">
-						<p><span id="overworkTimeDisp" te:omittag="true"/></p>
+						<p><span id="srOverworkTimeEditFont" class="dummy"><span id="overworkTimeDisp" te:omittag="true"/></span></p>
 					</span>
 					<span id="isNotOverworkTimeEnable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-
-			<td align="right" class="nowrap pr15">
-				<span id="isDeemedOvertimeHoursExist" te:omittag="true">
-					<span id="isDeemedOvertimeHoursEnable" te:omittag="true">
-						<p><span id="deemedOvertimeHoursDisp" te:omittag="true"/></p>
-					</span>
-					<span id="isNotDeemedOvertimeHoursEnable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-
-			<td align="right" class="nowrap pr15">
-				<span id="isOvertimeHoursWithoutDeemedExist" te:omittag="true">
-					<span id="isOvertimeHoursWithoutDeemedEnable" te:omittag="true">
-						<p><span id="overtimeHoursWithoutDeemedDisp" te:omittag="true"/></p>
-					</span>
-					<span id="isNotOvertimeHoursWithoutDeemedEnable" te:omittag="true">
-						<p>-</p>
-					</span>
-				</span>
-			</td>
-
-			<td align="right" class="nowrap pr15">
-				<span id="isRemainingDeemedOvertimeHoursExist" te:omittag="true">
-					<span id="isRemainingDeemedOvertimeHoursEnable" te:omittag="true">
-						<p><span id="remainingDeemedOvertimeHoursDisp" te:omittag="true"/></p>
-					</span>
-					<span id="isNotRemainingDeemedOvertimeHoursEnable" te:omittag="true">
-						<p>-</p>
+						<p><span id="srOverworkTimeEditFont" class="dummy">-</span></p>
 					</span>
 				</span>
 			</td>
@@ -238,7 +107,7 @@
 			<td align="right" class="nowrap pr15">
 				<span id="isOtherTimeExist" te:omittag="true">
 					<span id="isOtherTimeEnable" te:omittag="true">
-						<p><span id="otherTime" te:omittag="true" /></p>
+						<p><span id="otherTimeDisp" te:omittag="true" /></p>
 					</span>
 					<span id="isNotOtherTimeEnable" te:omittag="true">
 						<p>-</p>

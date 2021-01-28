@@ -209,6 +209,161 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	//スプレッド add 20210113 end
 
 	/**
+	 * workStartTimeStampingHours
+	 */
+	private Integer workStartTimeStampingHours;
+	/**
+	 * workStartTimeStampingMinutes
+	 */
+	private Integer workStartTimeStampingMinutes;
+
+	/**
+	 * workEndTimeStampingHours
+	 */
+	private Integer workEndTimeStampingHours;
+
+	/**
+	 * workEndTimeStampingMinutes
+	 */
+	private Integer workEndTimeStampingMinutes;
+
+
+	/**
+	 * restTime1
+	 */
+	private Integer restTime1StartHours;
+
+	/**
+	 * restTime1
+	 */
+	private Integer restTime1StartMinutes;
+
+	/**
+	 * restTime1
+	 */
+	private Integer restTime1EndHours;
+
+	/**
+	 * restTime1
+	 */
+	private Integer restTime1EndMinutes;
+
+	/**
+	 * restTime2
+	 */
+	private Integer restTime2StartHours;
+
+	/**
+	 * restTime2
+	 */
+	private Integer restTime2StartMinutes;
+
+	/**
+	 * restTime2
+	 */
+	private Integer restTime2EndHours;
+
+	/**
+	 * restTime2
+	 */
+	private Integer restTime2EndMinutes;
+	/**
+	 * restTime3
+	 */
+	private Integer restTime3StartHours;
+
+	/**
+	 * restTime3
+	 */
+	private Integer restTime3StartMinutes;
+
+	/**
+	 * restTime3
+	 */
+	private Integer restTime3EndHours;
+
+	/**
+	 * restTime3
+	 */
+	private Integer restTime3EndMinutes;
+
+	/**
+	 *
+	 */
+	private Timestamp restTime1StartTime;
+
+	/**
+	 *
+	 */
+	private Timestamp restTime1EndTime;
+
+	/**
+	 *
+	 */
+	private Timestamp restTime2StartTime;
+
+	/**
+	 *
+	 */
+	private Timestamp restTime2EndTime;
+
+	/**
+	 *
+	 */
+	private Timestamp restTime3StartTime;
+
+	/**
+	 *
+	 */
+	private Timestamp restTime3EndTime;
+
+	/**
+	 *
+	 */
+	private Integer overtimeWorkHours;
+
+	/**
+	 *
+	 */
+	private Integer overtimeWorkMinutes;
+
+	/**
+	 *
+	 */
+	private Timestamp otherTimeStartTime;
+
+	/**
+	 *
+	 */
+	private Timestamp otherTimeEndTime;
+
+	/**
+	 *
+	 */
+	private Integer otherTimeStartHours;
+
+	/**
+	 *
+	 */
+	private Integer otherTimeStartMinutes;
+
+	/**
+	 *
+	 */
+	private Integer otherTimeEndHours;
+
+	/**
+	 *
+	 */
+	private Integer otherTimeEndMinutes;
+
+	/**
+	 * 残業時間編集フラグ
+	 */
+	private boolean overtimeWorkEditFlg;
+
+
+	/**
 	 *
 	 * @return
 	 */
@@ -825,4 +980,262 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	}
 
 	//スプレッド add 20210113 end
+
+	public Integer getWorkStartTimeStampingHours() {
+		return workStartTimeStampingHours;
+	}
+
+	public void setWorkStartTimeStampingHours(Integer workStartTimeStampingHours) {
+		this.workStartTimeStampingHours = workStartTimeStampingHours;
+	}
+
+	public Integer getWorkStartTimeStampingMinutes() {
+		return workStartTimeStampingMinutes;
+	}
+
+	public void setWorkStartTimeStampingMinutes(Integer workStartTimeStampingMinutes) {
+		this.workStartTimeStampingMinutes = workStartTimeStampingMinutes;
+	}
+
+	public Integer getWorkEndTimeStampingHours() {
+		return workEndTimeStampingHours;
+	}
+
+	public void setWorkEndTimeStampingHours(Integer workEndTimeStampingHours) {
+		this.workEndTimeStampingHours = workEndTimeStampingHours;
+	}
+
+	public Integer getWorkEndTimeStampingMinutes() {
+		return workEndTimeStampingMinutes;
+	}
+
+	public void setWorkEndTimeStampingMinutes(Integer workEndTimeStampingMinutes) {
+		this.workEndTimeStampingMinutes = workEndTimeStampingMinutes;
+	}
+
+	public Integer getRestTime1StartHours() {
+		return restTime1StartHours;
+	}
+
+	public void setRestTime1StartHours(Integer restTime1StartHours) {
+		this.restTime1StartHours = restTime1StartHours;
+	}
+
+	public Integer getRestTime1StartMinutes() {
+		return restTime1StartMinutes;
+	}
+
+	public void setRestTime1StartMinutes(Integer restTime1StartMinutes) {
+		this.restTime1StartMinutes = restTime1StartMinutes;
+	}
+
+	public Integer getRestTime1EndHours() {
+		return restTime1EndHours;
+	}
+
+	public void setRestTime1EndHours(Integer restTime1EndHours) {
+		this.restTime1EndHours = restTime1EndHours;
+	}
+
+	public Integer getRestTime1EndMinutes() {
+		return restTime1EndMinutes;
+	}
+
+	public void setRestTime1EndMinutes(Integer restTime1EndMinutes) {
+		this.restTime1EndMinutes = restTime1EndMinutes;
+	}
+
+	public Integer getRestTime2StartHours() {
+		return restTime2StartHours;
+	}
+
+	public void setRestTime2StartHours(Integer restTime2StartHours) {
+		this.restTime2StartHours = restTime2StartHours;
+	}
+
+	public Integer getRestTime2StartMinutes() {
+		return restTime2StartMinutes;
+	}
+
+	public void setRestTime2StartMinutes(Integer restTime2StartMinutes) {
+		this.restTime2StartMinutes = restTime2StartMinutes;
+	}
+
+	public Integer getRestTime2EndHours() {
+		return restTime2EndHours;
+	}
+
+	public void setRestTime2EndHours(Integer restTime2EndHours) {
+		this.restTime2EndHours = restTime2EndHours;
+	}
+
+	public Integer getRestTime2EndMinutes() {
+		return restTime2EndMinutes;
+	}
+
+	public void setRestTime2EndMinutes(Integer restTime2EndMinutes) {
+		this.restTime2EndMinutes = restTime2EndMinutes;
+	}
+
+	public Integer getRestTime3StartHours() {
+		return restTime3StartHours;
+	}
+
+	public void setRestTime3StartHours(Integer restTime3StartHours) {
+		this.restTime3StartHours = restTime3StartHours;
+	}
+
+	public Integer getRestTime3StartMinutes() {
+		return restTime3StartMinutes;
+	}
+
+	public void setRestTime3StartMinutes(Integer restTime3StartMinutes) {
+		this.restTime3StartMinutes = restTime3StartMinutes;
+	}
+
+	public Integer getRestTime3EndHours() {
+		return restTime3EndHours;
+	}
+
+	public void setRestTime3EndHours(Integer restTime3EndHours) {
+		this.restTime3EndHours = restTime3EndHours;
+	}
+
+	public Integer getRestTime3EndMinutes() {
+		return restTime3EndMinutes;
+	}
+
+	public void setRestTime3EndMinutes(Integer restTime3EndMinutes) {
+		this.restTime3EndMinutes = restTime3EndMinutes;
+	}
+
+	@Column("rest_time1_start_time")
+	public Timestamp getRestTime1StartTime() {
+		return restTime1StartTime;
+	}
+
+	public void setRestTime1StartTime(Timestamp restTime1StartTime) {
+		this.restTime1StartTime = restTime1StartTime;
+	}
+
+	@Column("rest_time1_end_time")
+	public Timestamp getRestTime1EndTime() {
+		return restTime1EndTime;
+	}
+
+	public void setRestTime1EndTime(Timestamp restTime1EndTime) {
+		this.restTime1EndTime = restTime1EndTime;
+	}
+
+	@Column("rest_time2_start_time")
+	public Timestamp getRestTime2StartTime() {
+		return restTime2StartTime;
+	}
+
+	public void setRestTime2StartTime(Timestamp restTime2StartTime) {
+		this.restTime2StartTime = restTime2StartTime;
+	}
+
+	@Column("rest_time2_end_time")
+	public Timestamp getRestTime2EndTime() {
+		return restTime2EndTime;
+	}
+
+	public void setRestTime2EndTime(Timestamp restTime2EndTime) {
+		this.restTime2EndTime = restTime2EndTime;
+	}
+
+	@Column("rest_time3_start_time")
+	public Timestamp getRestTime3StartTime() {
+		return restTime3StartTime;
+	}
+
+	public void setRestTime3StartTime(Timestamp restTime3StartTime) {
+		this.restTime3StartTime = restTime3StartTime;
+	}
+
+	@Column("rest_time3_end_time")
+	public Timestamp getRestTime3EndTime() {
+		return restTime3EndTime;
+	}
+
+	public void setRestTime3EndTime(Timestamp restTime3EndTime) {
+		this.restTime3EndTime = restTime3EndTime;
+	}
+
+	@Column("other_time_start_time")
+	public Timestamp getOtherTimeStartTime() {
+		return otherTimeStartTime;
+	}
+
+	public void setOtherTimeStartTime(Timestamp otherTimeStartTime) {
+		this.otherTimeStartTime = otherTimeStartTime;
+	}
+
+	@Column("other_time_end_time")
+	public Timestamp getOtherTimeEndTime() {
+		return otherTimeEndTime;
+	}
+
+	public void setOtherTimeEndTime(Timestamp otherTimeEndTime) {
+		this.otherTimeEndTime = otherTimeEndTime;
+	}
+
+	public Integer getOtherTimeStartHours() {
+		return otherTimeStartHours;
+	}
+
+	public void setOtherTimeStartHours(Integer otherTimeStartHours) {
+		this.otherTimeStartHours = otherTimeStartHours;
+	}
+
+	public Integer getOtherTimeStartMinutes() {
+		return otherTimeStartMinutes;
+	}
+
+	public void setOtherTimeStartMinutes(Integer otherTimeStartMinutes) {
+		this.otherTimeStartMinutes = otherTimeStartMinutes;
+	}
+
+	public Integer getOtherTimeEndHours() {
+		return otherTimeEndHours;
+	}
+
+	public void setOtherTimeEndHours(Integer otherTimeEndHours) {
+		this.otherTimeEndHours = otherTimeEndHours;
+	}
+
+	public Integer getOtherTimeEndMinutes() {
+		return otherTimeEndMinutes;
+	}
+
+	public void setOtherTimeEndMinutes(Integer otherTimeEndMinutes) {
+		this.otherTimeEndMinutes = otherTimeEndMinutes;
+	}
+
+	public Integer getOvertimeWorkHours() {
+		return overtimeWorkHours;
+	}
+
+	public void setOvertimeWorkHours(Integer overtimeWorkHours) {
+		this.overtimeWorkHours = overtimeWorkHours;
+	}
+
+	public Integer getOvertimeWorkMinutes() {
+		return overtimeWorkMinutes;
+	}
+
+	public void setOvertimeWorkMinutes(Integer overtimeWorkMinutes) {
+		this.overtimeWorkMinutes = overtimeWorkMinutes;
+	}
+
+	public boolean isOvertimeWorkEditFlg() {
+		return overtimeWorkEditFlg;
+	}
+
+	public void setOvertimeWorkEditFlg(boolean overtimeWorkEditFlg) {
+		this.overtimeWorkEditFlg = overtimeWorkEditFlg;
+	}
+
+
 }

@@ -585,7 +585,17 @@ public class HmmaLayoutPage extends HmmaPage{
 		} else {
 			UserServiceExpDto userServiceExpDto =
 				this.posAppMenuItems.get(this.posAppMenuIndex);
-			return userServiceExpDto.getSrvPageId();
+
+			if(userServiceExpDto.getSrvPageId().equals("hmma_hmma060_hmma06000")) {
+				if(HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME))) {
+					pageId = "hmma_hmma060_hmma06004";
+				}else {
+					pageId = userServiceExpDto.getSrvPageId();
+				}
+			}else {
+				pageId = userServiceExpDto.getSrvPageId();
+			}
+			return pageId;
 		}
 	}
 

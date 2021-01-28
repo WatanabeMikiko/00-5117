@@ -7,6 +7,7 @@ import java.io.Serializable;
 import java.sql.Timestamp;
 
 import org.seasar.dao.annotation.tiger.Bean;
+import org.seasar.dao.annotation.tiger.Column;
 
 /**
  * シフトパターンテーブルDTO
@@ -165,6 +166,61 @@ public class ShiftPatternDto implements Serializable {
 	 * 退勤時刻(分)
 	 */
 //	private Integer work_end_time_minute;
+
+	/**
+	 * 休憩開始時間2
+	 */
+	private Timestamp rest_start_time2;
+
+	/**
+	 * 休憩終了時間2
+	 */
+	private Timestamp rest_end_time2;
+
+
+	/**
+	 * 休憩開始時間3
+	 */
+	private Timestamp rest_start_time3;
+
+	/**
+	 * 休憩終了時間3
+	 */
+	private Timestamp rest_end_time3;
+
+	/**
+	 * Rest time in minutes
+	 */
+	private Integer break_minutes;
+
+	/**
+	 * Rest time2 in minutes
+	 */
+	private Integer break_minutes2;
+
+	/**
+	 * Rest time3 in minutes
+	 */
+	private Integer break_minutes3;
+
+	/**
+	 * Consider evening overtime
+	 */
+	private Boolean evening_overtime;
+
+	/**
+	 * Consider morining overtime
+	 */
+	private Boolean morning_overtime;
+
+	/**
+	 * Default over time set as buffer overtime
+	 */
+	private Integer buffer_overtime;
+
+	private Timestamp syncKeyDate;
+
+	private String syncKbn;
 
 
 	/*-------------------------------------------*/
@@ -444,6 +500,7 @@ public class ShiftPatternDto implements Serializable {
 	/**
 	 * @param rest_start_time セットする rest_start_time
 	 */
+	@Column("rest_start_time")
 	public void setRest_start_time(Timestamp rest_start_time) {
 		this.rest_start_time = rest_start_time;
 	}
@@ -451,6 +508,7 @@ public class ShiftPatternDto implements Serializable {
 	/**
 	 * @return rest_end_time
 	 */
+	@Column("rest_end_time")
 	public Timestamp getRest_end_time() {
 		return rest_end_time;
 	}
@@ -503,6 +561,195 @@ public class ShiftPatternDto implements Serializable {
 	public void setDelete_flag(Boolean delete_flag) {
 		this.delete_flag = delete_flag;
 	}
+
+	/**
+	 *
+	 * @return second rest start time
+	 */
+	@Column("rest_start_time2")
+	public Timestamp getRest_start_time2() {
+		return rest_start_time2;
+	}
+
+	/**
+	 *
+	 * @param second rest start time
+	 */
+	public void setRest_start_time2(Timestamp rest_start_time2) {
+		this.rest_start_time2 = rest_start_time2;
+	}
+
+	/**
+	 *
+	 * @return second rest end time
+	 */
+	@Column("rest_end_time2")
+	public Timestamp getRest_end_time2() {
+		return rest_end_time2;
+	}
+
+	/**
+	 *
+	 * @param rest_end_time2
+	 */
+	public void setRest_end_time2(Timestamp rest_end_time2) {
+		this.rest_end_time2 = rest_end_time2;
+	}
+
+	/**
+	 *
+	 * @return third rest start time
+	 */
+	@Column("rest_start_time3")
+	public Timestamp getRest_start_time3() {
+		return rest_start_time3;
+	}
+
+	/**
+	 *
+	 * @param rest_start_time3
+	 */
+	public void setRest_start_time3(Timestamp rest_start_time3) {
+		this.rest_start_time3 = rest_start_time3;
+	}
+
+	/**
+	 *
+	 * @return third rest end time
+	 */
+	@Column("rest_end_time3")
+	public Timestamp getRest_end_time3() {
+		return rest_end_time3;
+	}
+
+	/**
+	 *
+	 * @param rest_end_time3
+	 */
+	public void setRest_end_time3(Timestamp rest_end_time3) {
+		this.rest_end_time3 = rest_end_time3;
+	}
+
+	/**
+	 *
+	 * @return Rest time in minutes
+	 */
+	@Column("break_minutes")
+	public Integer getBreak_minutes() {
+		return break_minutes;
+	}
+
+	/**
+	 *
+	 * @param break_minutes
+	 */
+	public void setBreak_minutes(Integer break_minutes) {
+		this.break_minutes = break_minutes;
+	}
+
+	/**
+	 *
+	 * @return Second rest time in minutes
+	 */
+	@Column("break_minutes2")
+	public Integer getBreak_minutes2() {
+		return break_minutes2;
+	}
+
+	/**
+	 *
+	 * @param break_minutes2
+	 */
+	public void setBreak_minutes2(Integer break_minutes2) {
+		this.break_minutes2 = break_minutes2;
+	}
+
+	/**
+	 *
+	 * @return Third rest time in minutes
+	 */
+	@Column("break_minutes3")
+	public Integer getBreak_minutes3() {
+		return break_minutes3;
+	}
+
+	/**
+	 *
+	 * @param break_minutes3
+	 */
+	public void setBreak_minutes3(Integer break_minutes3) {
+		this.break_minutes3 = break_minutes3;
+	}
+
+	/**
+	 *
+	 * @return Consider evening overtime
+	 */
+	@Column("evening_overtime")
+	public Boolean isEvening_overtime() {
+		return evening_overtime;
+	}
+
+	/**
+	 *
+	 * @param evening_overtime
+	 */
+	public void setEvening_overtime(Boolean evening_overtime) {
+		this.evening_overtime = evening_overtime;
+	}
+
+	/**
+	 *
+	 * @return Consider morning overtime
+	 */
+	@Column("morning_overtime")
+	public Boolean isMorning_overtime() {
+		return morning_overtime;
+	}
+
+	/**
+	 *
+	 * @param morning_overtime
+	 */
+	public void setMorning_overtime(Boolean morning_overtime) {
+		this.morning_overtime = morning_overtime;
+	}
+
+	/**
+	 *
+	 * @return Deemed over time included into shift
+	 */
+	@Column("buffer_overtime")
+	public Integer getBuffer_overtime() {
+		return buffer_overtime;
+	}
+
+	/**
+	 *
+	 * @param buffer_overtime
+	 */
+	public void setBuffer_overtime(Integer buffer_overtime) {
+		this.buffer_overtime = buffer_overtime;
+	}
+
+	@Column("sync_key_date")
+	public Timestamp getSyncKeyDate() {
+		return syncKeyDate;
+	}
+
+	public void setSyncKeyDate(Timestamp syncKeyDate) {
+		this.syncKeyDate = syncKeyDate;
+	}
+
+	@Column("sync_kbn")
+	public String getSyncKbn() {
+		return syncKbn;
+	}
+
+	public void setSyncKbn(String syncKbn) {
+		this.syncKbn = syncKbn;
+	}
+
 
 
 }

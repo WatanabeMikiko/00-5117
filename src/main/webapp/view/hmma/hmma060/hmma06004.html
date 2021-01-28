@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>勤怠管理－月別出勤簿一覧</title>
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/hmma060.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/monthly-calendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma06004Form" onSubmit="return doubleSubmitChk()">
+	<input type="hidden" id="kijyunDate" />
+<!-- save data hmma02103 -->
+	<input type="hidden" id="selDateKbn" />
+<!-- save data hmma021*6 -->
+	<input type="hidden" id="year" />
+<!-- save data hmma02105 -->
+	<input type="hidden" id="selMonthlyKbn" />
+<!-- save data hmma021*5&hmma02107 -->
+	<input type="hidden" id="month" />
+<!-- save data hmma02107 -->
+	<input type="hidden" id="selYearKbn" />
+<!-- save data hmma021*7 -->
+	<input type="hidden" id="accountingPeriod" />
+<!-- save data hmma021*1&hmma021*9 -->
+	<input type="hidden" id="kijyunDateStart" />
+	<input type="hidden" id="kijyunDateEnd" />
+<!-- save data hmma02109 -->
+	<input type="hidden" id="week" />
+<!-- save data hmma0211* -->
+	<input type="hidden" id="schGoodsGroup" />
+<!-- save data hmma02111&hmma02119 -->
+	<input type="hidden" id="selectGoodsId" />
+<!-- save data hmma0212* -->
+	<input type="hidden" id="schHaUserGrpCd" />
+<!-- save data hmma02121&hmma02129 -->
+	<input type="hidden" id="selectHaUserId" />
+<!-- save data hmma02131&hmma02139 -->
+	<input type="hidden" id="selectSalConsumerKbn" />
+<!-- save (店舗グループ) -->
+	<input type="hidden" id="schTenpoGroup"/>
+	<input type="hidden" id="kengenTenpoGroupKbn"/>
+	<input type="hidden" id="selectTenpoGroupName"/>
+<!-- 月間リスト選択(アクション呼出し用) -->
+<input type="hidden" id="monthlySelected"/>
+<!-- 検索リスト選択(アクション呼出し用) -->
+<input type="hidden" id="listSelected"/>
+<!-- save list -->
+<input type="hidden" id="cutHaUserNameSize-30"/>
+<input type="hidden" id="yearItemsSave"/>
+<input type="hidden" id="monthItemsSave"/>
+<input type="hidden" id="schHaUserGrpCdItemsSave"/>
+<input type="hidden" id="srtItemsSave"/>
+<input type="hidden" id="srthItemsSave"/>
+<input type="hidden" id="dispFlg"/>
+
+<input type="hidden" id="calendarDispIndex"/>
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+			<table>
+				<tr>
+					<td class="stay">
+					<a onclick="linkSubmit('doHmma06004');">勤怠管理</a>
+					<input type="submit" id="doHmma06004" style="display:none;"/>
+					</td>
+				</tr>
+			</table>
+	</div><!-- subMenuCenter -->	</div><!-- subMenu -->
+
+	<!-- 標準メッセージ -->
+
+
+
+	<div class="tableBack pt10 pb10 pl15 pr15 clearfix">
+	<table>
+		<tr height="50px">
+			<th style="width:auto; padding-top:4px;">&nbsp;&nbsp;&nbsp;&nbsp;所属店舗</th>
+			<td align="left">
+				<select id="tenpoGroup" style="display:inline;"></select>&nbsp;&nbsp;
+			</td>
+			<td align="left">
+				<a onclick="linkSubmit('doSerchTenpo');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+				<input type="submit" id="doSerchTenpo" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+	<div>
+		<div id="calendarDropdown" class="dropdownNormal dropdownNormal_close"><!-- dropdownNormal dropdownNormal_openで切替 -->
+			<a onclick="calendarOpenClose();">
+				<p>
+					<img src="../../../img/hmma/icon/calendar_mini.png" /><span id="calendarOpenClose">カレンダーを開く</span>
+				</p>
+			</a>
+		</div>
+		<div class="monthCalendarContainer" id="calendarOpenCloseContainer" style="display:none;">
+			<table align="center">
+				<tr>
+					<td class="monthCalendarLeft">
+						<div><a onclick="prevYear();"><img src="../../../img/hmma/buttons/btn_prev_calendar_off.png"/></a></div>
+					</td>
+					<td id="monthCalendarCenter" class="monthCalendarCenter">
+						<span id="yearItems" te:omittag="true">
+							<div style="display:none;">
+								<p id="calendarTitle" class="title"><span id="label" te:omittag="true"/><span class="mTani">年</span></p>
+								<ul>
+									<li id="calendarJanLi" class="dummy"><a id="calendarJanA" onclick="dummy"><p>1<span class="mTani">月</span></p></a></li>
+									<li id="calendarFebLi" class="dummy"><a id="calendarFebA" onclick="dummy"><p>2<span class="mTani">月</span></p></a></li>
+									<li id="calendarMarLi" class="dummy"><a id="calendarMarA" onclick="dummy"><p>3<span class="mTani">月</span></p></a></li>
+									<li id="calendarAprLi" class="dummy"><a id="calendarAprA" onclick="dummy"><p>4<span class="mTani">月</span></p></a></li>
+									<li id="calendarMayLi" class="dummy"><a id="calendarMayA" onclick="dummy"><p>5<span class="mTani">月</span></p></a></li>
+									<li id="calendarJunLi" class="dummy"><a id="calendarJunA" onclick="dummy"><p>6<span class="mTani">月</span></p></a></li>
+									<li id="calendarJulLi" class="dummy"><a id="calendarJulA" onclick="dummy"><p>7<span class="mTani">月</span></p></a></li>
+									<li id="calendarAugLi" class="dummy"><a id="calendarAugA" onclick="dummy"><p>8<span class="mTani">月</span></p></a></li>
+									<li id="calendarSepLi" class="dummy"><a id="calendarSepA" onclick="dummy"><p>9<span class="mTani">月</span></p></a></li>
+									<li id="calendarOctLi" class="dummy"><a id="calendarOctA" onclick="dummy"><p>10<span class="mTani">月</span></p></a></li>
+									<li id="calendarNovLi" class="dummy"><a id="calendarNovA" onclick="dummy"><p>11<span class="mTani">月</span></p></a></li>
+									<li id="calendarDecLi" class="dummy"><a id="calendarDecA" onclick="dummy"><p>12<span class="mTani">月</span></p></a></li>
+								</ul>
+							</div>
+						</span>
+					</td>
+					<td class="monthCalendarRight">
+						<a onclick="nextYear();"><img src="../../../img/hmma/buttons/btn_next_calendar_off.png"/></a>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<!-- =======================一覧======================= -->
+	<div class="tableBack">
+		<div class="tableBackBottom pl15 pr15 pt5 pb5">
+			<table width="100%">
+				<tr>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage060('06004','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="movePage060('06004','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<!-- Table -->
+		<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+			<div class="fleft">
+				<span class="h3TextRightBorder">月別出勤簿一覧</span><span id="year-2" te:omittag="true"/>/<span id="month-21" te:omittag="true"/>
+			</div>
+			<div class="fright mr15">
+				<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;"><span id="exportDisp" te:omittag="true"/>エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
+			</div>
+		</h3>
+
+		<div class="tableBack">
+		<table width="100%" class="maillist" id="jissekiTable">
+				<tr class="maillist_title">
+					<td class="nowrap">
+    					<p>スタッフ名</p>
+					</td>
+					<td class="nowrap">
+   						<p>みなし残業時間</p>
+					</td>
+					<td class="nowrap">
+    					<p>出勤日数</p>
+					</td>
+					<td class="nowrap">
+   						<p>月間実働時間</p>
+					</td>
+
+						<span id="isActualWorkWithoutDeemedCustomizeShiftAttendence">
+							<td class="nowrap">
+								<p>月間みなし無しの実労働</p>
+						</td>
+						</span>
+
+						<span id="isMonthlyDeemedActualWorkCustomizeShiftAttendence">
+					<td class="nowrap">
+   						<p>月間みなし込みの実労働</p>
+					</td>
+					</span>
+
+
+
+					<td class="nowrap">
+    					<p>月間残業時間</p>
+					</td>
+
+                    <span id="ismonthlyOverTimeHourCustomizeShiftAttendence">
+					<td class="nowrap">
+    					<p>月間みなし込みの残業時間</p>
+					</td>
+				     </span>
+
+                    <span id="isNoOvertimeWithoutMonthCustomizeShiftAttendence">
+					<td class="nowrap">
+    					<p>月間みなし無しの残業時間</p>
+					</td>
+					 </span>
+
+					<td class="nowrap">
+   						<p>月間折衝・その他時間</p>
+					</td>
+					<td class="end nowrap">
+						&nbsp;
+					</td>
+				</tr>
+				<!-- 繰り返し-->
+				<tbody id="haUserAttendanceItems">
+					<tr id="haUserAttendanceRow" class="dummy">
+						<td class="nowrap" >
+							<p id="icoSex" class="dummy"><span id="haUserName" te:omittag="true" /><span id="haUserSex" style="display:none;"></span></p>
+							<input type="hidden" id="haUserAttendanceIndex"/>
+						</td>
+
+						<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="deemedOvertimeHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="deemedOvertimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+
+
+						<td class="nowrap" width="60">
+							<p class="nowrap pr10" align="right"><span id="attendanceDays" te:omittag="true"/><span class="mTani">日</span></p>
+						</td>
+						<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="workTimeHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="workTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+
+    					<!-- New added column -->
+    					 <span id="isMonthlyDeemedActualWorkCustomizeShiftAttendence" te:omittag="true">
+    					<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="monthlyDeemedActualWorkHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="monthlyDeemedActualWorkMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+    					</span>
+
+                         <span id="isActualWorkWithoutDeemedCustomizeShiftAttendence">
+    					<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="actualWorkWithoutDeemedMonthlyHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="actualWorkWithoutDeemedMonthlyMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+    					</span>
+
+    					<!-- New added column end-->
+
+						<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="overworkTimeHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="overworkTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+
+    					<!-- New added column -->
+    					<span id="ismonthlyOverTimeHourCustomizeShiftAttendence">
+    					<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="customDeemedOvertimeHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="customDeemedOvertimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+    					</span>
+
+                        <span id="isNoOvertimeWithoutMonthCustomizeShiftAttendence">
+    					<td width="90">
+							<p class="nowrap pr10" align="right">
+								<span id="noOvertimeWithoutMonthHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="noOvertimeWithoutMonthMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+    					</span>
+    					<!-- New added column end-->
+
+						<td width="140">
+							<p class="nowrap pr10" align="right">
+								<span id="otherTimeHours" te:omittag="true" /><span class="mTani">時間</span>
+								<span id="otherTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+							</p>
+    					</td>
+
+						<td class="nowrap"  width="110">
+            				<a id="doHmma06005Link" onclick="dummy" class="btn btn_5c">日別出勤簿</a>
+            				<input type="submit" id="doHmma06005" style="display:none;"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="tableBackTop pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage060('06004','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage060('06004','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit06004Items"><input type="hidden" id="pageLimit06004Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+				</td>
+				</tr>
+			</table>
+		</div>
+
+	</div>
+
+<input type="submit" id="doCreate" style="display:none"/>
+
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="pageNum06004"/>
+<input type="hidden" id="pageLimit06004ItemsSave" />
+<input type="hidden" id="page06004"/>
+<input type="hidden" id="clkPrevFlg06004"/>
+<input type="hidden" id="clkNextFlg06004"/>
+<input type="hidden" id="clkLastFlg06004"/>
+<input type="hidden" id="lastPageNum06004"/>
+
+</form>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/hmma06000.js"></script>
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

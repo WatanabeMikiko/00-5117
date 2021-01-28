@@ -8448,6 +8448,11 @@ public class HmConst {
 	 */
 	public static final String SPREAD_USER_DISP_ORDER = "spread.user.disp.order";
 
+	/**
+	 * スプレッド様カスタマイズ 在庫管理商品一覧 ページ番号保持
+	 */
+	public static final String HMMA02440_KEEP_PAGE_NUM = "hmma02440.keep.page.num";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/
@@ -8784,4 +8789,11 @@ public class HmConst {
 	public static final String HMMA_TOTAL_DISCOUNT = "total_discount";
 
 	public static final String DISCOUNT_TICKET_KBN_AT_SALES = "3";
+	//スプレッド add 2021120 start
+
+	public static final String HMMA_DISPLAY_DISCOUNT_DIALOG = "display_discount_dialog";
+	//スプレッド add 2021120 end
+
+
+	public static final String HM_DISCOUNT_AT_SALES = "hmma09102.display.discount.at.sales";
 }

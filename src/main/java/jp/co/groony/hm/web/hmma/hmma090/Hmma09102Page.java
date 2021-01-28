@@ -242,7 +242,6 @@ public class Hmma09102Page extends Hmma090Page {
 		if (HmConst.DISCOUNT_TICKET_KBN_AT_SALES.equals(this.discountTicketKbnForIns)){
 			this.discountTicketPriceForIns = null;
 			this.discountTicketPercentForIns = null;
-			this.discountTicketUsePointForIns = null;
 
 			//割引内容(割引区分)で設定されなかった方の値を消す
 		}else if(HmConst.DISCOUNT_TICKET_KBN_BY_PRICE.equals(this.discountTicketKbnForIns)){
@@ -251,10 +250,8 @@ public class Hmma09102Page extends Hmma090Page {
 		} else if (HmConst.DISCOUNT_TICKET_KBN_BY_PERCENT.equals(this.discountTicketKbnForIns)) {
 			//割引内容(割引区分)が「割引率」の場合、割引額の値を消す
 			this.discountTicketPriceForIns = null;
-			this.discountTicketUsePointForIns = null;
 		}
-		if(HmConst.DISCOUNT_TICKET_KBN_BY_PERCENT.equals(this.discountTicketKbnForIns) ||
-				HmConst.DISCOUNT_TICKET_SYU_BY_GOODS.equals(this.discountTicketSyuForIns)){
+		if(HmConst.DISCOUNT_TICKET_SYU_BY_GOODS.equals(this.discountTicketSyuForIns)){
 			this.discountTicketUsePointForIns = null;
 		}
 
@@ -295,10 +292,8 @@ public class Hmma09102Page extends Hmma090Page {
 						discountTicketDto.setDiscountTicketPercent(null);
 					} else if (HmConst.DISCOUNT_TICKET_KBN_BY_PERCENT.equals(discountTicketDto.getDiscountTicketKbn())) {
 						discountTicketDto.setDiscountTicketPrice(null);
-						discountTicketDto.setDiscountTicketUsePoint(null);
 					}
-					if(HmConst.DISCOUNT_TICKET_KBN_BY_PERCENT.equals(discountTicketDto.getDiscountTicketKbn()) ||
-							HmConst.DISCOUNT_TICKET_SYU_BY_GOODS.equals(discountTicketDto.getDiscountTicketSyu())){
+					if(HmConst.DISCOUNT_TICKET_SYU_BY_GOODS.equals(discountTicketDto.getDiscountTicketSyu())){
 						discountTicketDto.setDiscountTicketUsePoint(null);
 					}
 					//変更されている場合更新する

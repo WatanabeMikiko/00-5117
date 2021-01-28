@@ -391,6 +391,46 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 
 	private boolean holidayDisable;
 
+	/**
+	 * huh Rest Start Time2
+	 */
+	private Timestamp huhRestStartTime2;
+
+	/**
+	 * huhRest StartTime2 nextDay Flag
+	 */
+	private boolean huhRestStartTime2nextDayFlag;
+
+	/**
+	 * huhRest EndTime2
+	 */
+	private Timestamp huhRestEndTime2;
+
+	/**
+	 * huhRest EndTime2 nextDay Flag
+	 */
+	private boolean huhRestEndTime2nextDayFlag;
+
+	/**
+	 * huh Rest StartTime3
+	 */
+    private Timestamp huhRestStartTime3;
+
+    /**
+     * huhRest StartTime3 nextDay Flag
+     */
+	private boolean huhRestStartTime3nextDayFlag;
+
+	/**
+	 * huhRest EndTime3
+	 */
+	private Timestamp huhRestEndTime3;
+
+	/**
+	 * huh RestEnd Time3 nextDay Flag
+	 */
+	private boolean huhRestEndTime3nextDayFlag;
+
 	@Override
 	public HaUserHolidayTimeDto clone() {
 
@@ -1423,5 +1463,70 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 	public void setStaffNameFurigana(String staffNameFurigana) {
 		this.staffNameFurigana = staffNameFurigana;
 	}
+
+	public Timestamp getHuhRestStartTime2() {
+		return huhRestStartTime2;
+	}
+
+	public void setHuhRestStartTime2(Timestamp huhRestStartTime2) {
+		this.huhRestStartTime2 = huhRestStartTime2;
+	}
+
+	public boolean isHuhRestStartTime2nextDayFlag() {
+		return huhRestStartTime2nextDayFlag;
+	}
+
+	public void setHuhRestStartTime2nextDayFlag(boolean huhRestStartTime2nextDayFlag) {
+		this.huhRestStartTime2nextDayFlag = huhRestStartTime2nextDayFlag;
+	}
+
+	public Timestamp getHuhRestEndTime2() {
+		return huhRestEndTime2;
+	}
+
+	public void setHuhRestEndTime2(Timestamp huhRestEndTime2) {
+		this.huhRestEndTime2 = huhRestEndTime2;
+	}
+
+	public boolean isHuhRestEndTime2nextDayFlag() {
+		return huhRestEndTime2nextDayFlag;
+	}
+
+	public void setHuhRestEndTime2nextDayFlag(boolean huhRestEndTime2nextDayFlag) {
+		this.huhRestEndTime2nextDayFlag = huhRestEndTime2nextDayFlag;
+	}
+
+	public Timestamp getHuhRestStartTime3() {
+		return huhRestStartTime3;
+	}
+
+	public void setHuhRestStartTime3(Timestamp huhRestStartTime3) {
+		this.huhRestStartTime3 = huhRestStartTime3;
+	}
+
+	public boolean isHuhRestStartTime3nextDayFlag() {
+		return huhRestStartTime3nextDayFlag;
+	}
+
+	public void setHuhRestStartTime3nextDayFlag(boolean huhRestStartTime3nextDayFlag) {
+		this.huhRestStartTime3nextDayFlag = huhRestStartTime3nextDayFlag;
+	}
+
+	public Timestamp getHuhRestEndTime3() {
+		return huhRestEndTime3;
+	}
+
+	public void setHuhRestEndTime3(Timestamp huhRestEndTime3) {
+		this.huhRestEndTime3 = huhRestEndTime3;
+	}
+
+	public boolean isHuhRestEndTime3nextDayFlag() {
+		return huhRestEndTime3nextDayFlag;
+	}
+
+	public void setHuhRestEndTime3nextDayFlag(boolean huhRestEndTime3nextDayFlag) {
+		this.huhRestEndTime3nextDayFlag = huhRestEndTime3nextDayFlag;
+	}
+
 
 }

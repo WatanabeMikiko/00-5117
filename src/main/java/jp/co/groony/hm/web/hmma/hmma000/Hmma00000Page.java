@@ -646,6 +646,14 @@ public class Hmma00000Page extends HmmaPage{
 				initPage = serviceDto.getSrvPageId();
 			}
 		}
+
+		if(!GrStr.isBlank(initPage) ) {
+			if(initPage.equals("hmma_hmma060_hmma06000")
+					&& HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME))) {
+
+				initPage = "hmma_hmma060_hmma06004";
+			}
+		}
 		return initPage;
 	}
 

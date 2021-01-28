@@ -315,7 +315,7 @@ public class Hmma06001Logic extends Hmma060Logic {
 		if( ( null == dto.getOvertimeWork() ) || ( 0 == dto.getOvertimeWork() ) ) {
 			return false;
 		}
-
+		
 		// 残業編集されていない場合は開始時間、終了時間が入力されているかチェックする
 		return isTimeEnable(dto.getWorkStartTime(), dto.getWorkEndTime() );
 	}

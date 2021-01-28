@@ -143,6 +143,76 @@ public class Hmma090B5Page extends Hmma090Page {
 	@TimestampConverter(pattern="HH:mm", target = "doInsert")
 	public Timestamp impossible_second_end_time;
 
+	/**
+	 * rest start time 2
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert")
+	public Timestamp rest_start_time2;
+
+	/**
+	 *  rest end time 2
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert")
+	public Timestamp rest_end_time2;
+
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert")
+	public Timestamp rest_start_time3;
+
+	/**
+	 * rest start time 3
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert")
+	public Timestamp rest_end_time3;
+
+	/**
+	 * difference time in rest
+	 */
+	@PageScope
+	public Integer breakTime;
+
+	/**
+	 * difference time in rest2
+	 */
+	@PageScope
+	public Integer breakTime2;
+
+	/**
+	 * difference time in rest3
+	 */
+	@PageScope
+	public Integer breakTime3;
+
+	/**
+	 * Consider evening overtime
+	 */
+	@PageScope
+	public Integer isOverTimeAfterLeavingWork;
+
+	/**
+	 * Consider morning overtime
+	 */
+	@PageScope
+	public Integer isOverTimeBeforeAttendingWork;
+
+	/**
+	 * Buffer overtime
+	 */
+	@PageScope
+	public Integer deemed_overTime;
+
+	/**
+	 * To differentiate shift edit and shift addition pages
+	 */
+	@PageScope
+	public String isEditPage="false";
 	/*----------------------------------------------*/
 	/* 画面表示項目 */
 	/*----------------------------------------------*/
@@ -263,10 +333,10 @@ public class Hmma090B5Page extends Hmma090Page {
 	 *
 	 * @return
 	 */
-	public Class doInsert() {
+	public Class<?> doInsert() {
 
 		//出勤時間
-		if (!this.isAvailableTime(this.work_start_time, this.work_end_time)) {
+		if (!this.isShiftAvailableTime(this.work_start_time, this.work_end_time)) {
 			final String[] args = {"出勤時間"};
 			throw new SRuntimeException("Eapp1953", args);
 		}
@@ -306,6 +376,28 @@ public class Hmma090B5Page extends Hmma090Page {
 				}
 			}
 
+			if (this.rest_start_time2 != null || this.rest_end_time2 != null) {
+				if( !this.isAvailableTime(this.rest_start_time2, this.rest_end_time2 ) ) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time2, this.rest_end_time2)) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1969", args);
+				}
+			}
+
+			if (this.rest_start_time3 != null || this.rest_end_time3 != null) {
+				if( !this.isAvailableTime(this.rest_start_time3, this.rest_end_time3 ) ) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time3, this.rest_end_time3)) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1969", args);
+				}
+			}
+
 			// 折衝・その他時間
 			if (this.other_start_time != null || this.other_end_time != null) {
 				if( !this.isAvailableTime(this.other_start_time, this.other_end_time ) ) {
@@ -338,5 +430,19 @@ public class Hmma090B5Page extends Hmma090Page {
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
 
+	/**
+	 * Customized rendering of deemed overtime field
+	 * @return
+	 */
+	public boolean isDeemedCustomizeShift() {
+		return this.isCustomizeShift();
+	}
 
+	/**
+	 * Cutomized rendering of morinig overtime fields
+	 * @return
+	 */
+	public boolean isMorningOvertimeCustomizeShift() {
+		return this.isCustomizeShift();
+	}
 }

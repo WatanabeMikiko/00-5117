@@ -72,7 +72,9 @@ public interface HaUserAttendanceByDayDao {
 				"SELECT " +
 					"to_char(to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count),'YYYY-MM-DD') AS open_date, " +
 					"EXTRACT(DOW FROM to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count)) + 1 AS week_cd," +
-					"(ARRAY['日','月','火','水','木','金','土'])[EXTRACT(DOW FROM to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count)) + 1 ] AS week_text " +
+					"(ARRAY['日','月','火','水','木','金','土'])[EXTRACT(DOW FROM to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count)) + 1 ] AS week_text," +
+					"To_char(To_date(/*date*/, 'YYYY-MM-DD') + (Cast('1 days' AS INTERVAL) * days_count),'DD') as tarDate," +
+					"To_char(To_date(/*date*/, 'YYYY-MM-DD')        ,'YYYYMM') AS yearMonth " +
 				"FROM " +
 					"days " +
 				"WHERE " +
@@ -101,7 +103,8 @@ public interface HaUserAttendanceByDayDao {
 			"ON " +
 				"haad.company_cd = /*companyCd*/ " +
 				"AND haad.ha_user_id = /*haUserId*/ " +
-				"AND haad.target_day::date = day.open_date::date " +
+				"AND 	  haad.target_year_month = day.yearMonth " +
+				"AND       haad.target_day = day.tarDate " +
 			"ORDER BY " +
 				"day.open_date ASC "
 			)
