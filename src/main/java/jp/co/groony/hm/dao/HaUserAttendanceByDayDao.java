@@ -8,7 +8,6 @@ import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
-import jp.co.groony.hm.dto.HaUserAttendanceDto;
 
 @S2Dao(bean=HaUserAttendanceByDayDto.class)
 public interface HaUserAttendanceByDayDao {
@@ -107,5 +106,5 @@ public interface HaUserAttendanceByDayDao {
 				"day.open_date ASC "
 			)
 	@Arguments( { "companyCd", "haUserId", "date"})
-	public List<HaUserAttendanceDto> selectDailyAttendance( Integer companyCd, String haUserId, Timestamp date );
+	public List<HaUserAttendanceByDayDto> selectDailyAttendance( Integer companyCd, String haUserId, Timestamp date );
 }

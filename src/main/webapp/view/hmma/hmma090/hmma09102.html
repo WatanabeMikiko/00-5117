@@ -61,24 +61,13 @@ $("#discountTicketDtoItems").ready(function(){
 			  discountTicketPrice[0].value = null;
 			  discountTicketPercent[0].value = null;
 		  }
-		if (discountTicketKbn2[0].checked || discountTicketSyu[0].value == "2" || discountTicketKbn3[0].checked) {
-			discountTicketUsePoint[0].disabled = true;
-			discountTicketUsePoint[0].value = null;
-		} else {
-			discountTicketUsePoint[0].disabled = false;
-		}
 
 		// 「割引額」クリック時の「割引額」・「割引率」項目の制御
 		discountTicketKbn1.bind("click",function(){
 			discountTicketPrice[0].disabled = false;
 			discountTicketPercent[0].disabled = true;
 			discountTicketPercent[0].value = null;
-			if (discountTicketSyu[0].value == "2") {
-				discountTicketUsePoint[0].disabled = true;
-				discountTicketUsePoint[0].value = null;
-			} else {
-				discountTicketUsePoint[0].disabled = false;
-			}
+
 		});
 
 		  // 「割引率」クリック時の「割引額」・「割引率」項目の制御
@@ -86,8 +75,6 @@ $("#discountTicketDtoItems").ready(function(){
 			discountTicketPrice[0].disabled = true;
 			discountTicketPercent[0].disabled = false;
 			discountTicketPrice[0].value = null;
-			discountTicketUsePoint[0].disabled = true;
-			discountTicketUsePoint[0].value = null;
 
 		});
 
@@ -95,14 +82,11 @@ $("#discountTicketDtoItems").ready(function(){
 			discountTicketPrice[0].disabled = true;
 			discountTicketPercent[0].disabled = true;
 			discountTicketPrice[0].value = null;
-			discountTicketUsePoint[0].disabled = true;
-			discountTicketUsePoint[0].value = null;
-			discountTicketPercent[0].value = null;
 		});
 
 		// 「割引率」クリック時の「割引額」・「割引率」項目の制御
 		discountTicketSyu.bind("change",function(){
-			if (discountTicketKbn2[0].checked || discountTicketSyu[0].value == "2" || discountTicketKbn3[0].checked) {
+			if (discountTicketSyu[0].value == "2") {
 				discountTicketUsePoint[0].disabled = true;
 				discountTicketUsePoint[0].value = null;
 			} else {

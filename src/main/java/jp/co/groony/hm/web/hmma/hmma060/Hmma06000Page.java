@@ -24,7 +24,6 @@ import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HaUserAttendanceAggregateDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.util.GrDate;
@@ -118,7 +117,7 @@ public class Hmma06000Page extends Hmma060Page{
 	 * 勤怠管理一覧
 	 */
 	@PageScope
-	public List<HaUserAttendanceAggregateDto> haUserAttendanceItems;
+	public List<HaUserAttendanceDto> haUserAttendanceItems;
 
 	/**
 	 * 一覧項目（スタッフ名)
@@ -130,7 +129,7 @@ public class Hmma06000Page extends Hmma060Page{
 	 * 一覧項目（出勤日数）
 	 */
 	@PageScope
-	public Integer attendanceDays;
+	public String attendanceDays;
 
 	/**
 	 * 一覧項目（月間実働時間）
@@ -143,14 +142,14 @@ public class Hmma06000Page extends Hmma060Page{
 	 * 一覧項目（月間実働時間：時）
 	 */
 	@PageScope
-	public Integer workTimeHours;
+	public Integer workTimeHourDisp;
 
 	/**
 	 * 一覧項目（月間実働時間：分）
 	 */
 	@PageScope
 	@NumberConverter(pattern="00")
-	public Integer workTimeMinutes;
+	public Integer workTimeMinitusDisp;
 
 	// TODO ：置き換え
 	/**
@@ -163,14 +162,14 @@ public class Hmma06000Page extends Hmma060Page{
 	 * 一覧項目（月間残業時間：時）
 	 */
 	@PageScope
-	public Integer overworkTimeHours;
+	public Integer overworkTimeHourDisp;
 
 	/**
 	 * 一覧項目（月間残業時間：時）
 	 */
 	@PageScope
 	@NumberConverter(pattern="00")
-	public Integer overworkTimeMinutes;
+	public Integer overworkTimeMinitusDisp;
 
 	/**
 	 * 一覧項目（月間折衝・その他時間）
@@ -182,49 +181,14 @@ public class Hmma06000Page extends Hmma060Page{
 	 * 一覧項目（月間折衝・その他時間：時）
 	 */
 	@PageScope
-	public Integer otherTimeHours;
+	public Integer otherTimeHourDisp;
 
 	/**
 	 * 一覧項目（月間折衝・その他時間：分）
 	 */
 	@PageScope
 	@NumberConverter(pattern="00")
-	public Integer otherTimeMinutes;
-
-	@PageScope
-	public Integer monthlyDeemedActualWorkHours;
-
-	@PageScope
-	@NumberConverter(pattern="00")
-	public Integer monthlyDeemedActualWorkMinutes;
-
-	@PageScope
-	public Integer actualWorkWithoutDeemedMonthlyHours;
-
-	@PageScope
-	@NumberConverter(pattern="00")
-	public Integer actualWorkWithoutDeemedMonthlyMinutes;
-
-	@PageScope
-	public Integer noOvertimeWithoutMonthHours;
-
-	@PageScope
-	@NumberConverter(pattern="00")
-	public Integer noOvertimeWithoutMonthMinutes;
-
-	@PageScope
-	public Integer customDeemedOvertimeHours;
-
-	@PageScope
-	@NumberConverter(pattern="00")
-	public Integer customDeemedOvertimeMinutes;
-
-	@PageScope
-	public Integer deemedOvertimeHours;
-
-	@PageScope
-	@NumberConverter(pattern="00")
-	public Integer deemedOvertimeMinutes;
+	public Integer otherTimeMinitusDisp;
 
 	/**
 	 * 性別
@@ -505,20 +469,18 @@ public class Hmma06000Page extends Hmma060Page{
 			//デフォルトソートはユーザ名の昇順
 			if(isSpredUserDispOrder()){
 				this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
-			}else {
-				this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
+				}else {
+					this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
 			}
-
 		}
 
 		if(this.tenpoGroup == null){
 			//店舗グループが未選択になった場合ソート設定
 			if(isSpredUserDispOrder()){
-				this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
-			}else {
-				this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
+					this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
+					}else {
+						this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
 			}
-
 		}
 
 		// ページ遷移操作情報セット
@@ -1171,12 +1133,14 @@ public class Hmma06000Page extends Hmma060Page{
 			if(calMonth > nowMonth) return "";
 			return "selectMonthlyCalendar('hmma06000Form'," + this.label + ",12)";
 		}
+
 		/**
-		 * スタッフ表示順カスタマイズ
-		 * @return
-		 */
+		* スタッフ表示順カスタマイズ
+		* @return
+		*/
 		public boolean isSpredUserDispOrder() {
 			return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
 		}
+
 }
 

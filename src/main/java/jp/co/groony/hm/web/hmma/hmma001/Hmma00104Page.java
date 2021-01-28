@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.util.List;
 
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -17,6 +18,7 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.UserConnectionDao;
 import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.HaUserDeemedOvertimeDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.dto.UserConnectionDto;
@@ -341,6 +343,44 @@ public class Hmma00104Page extends Hmma001Page {
 	@PageScope
 	public boolean noPeriodFlg;
 
+	/**
+	 *deemedOverTimeHours
+	 */
+	@SubapplicationScope
+	public Integer deemedOverTimeHours;
+
+	/**
+	 * deemedOverTimeMinutes
+	 */
+	@SubapplicationScope
+	public Integer deemedOverTimeMinutes;
+
+	/**
+	 * yearOfApplication
+	 */
+	@SubapplicationScope
+	public Integer yearOfApplication;
+
+	/**
+	 * monthOfApplication
+	 */
+	@SubapplicationScope
+	public Integer monthOfApplication;
+
+	/**
+	 * haUserDeemedItems
+	 */
+	@SubapplicationScope
+	public List<HaUserDeemedOvertimeDto> haUserDeemedItems;
+
+	//スプレッド add 20210118 start
+	/**
+	* isDisplayBreakTimeFlg
+	*/
+	public boolean isDisplayBreakTimeFlg;
+	//スプレッド add 20210118 end
+
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -357,8 +397,17 @@ public class Hmma00104Page extends Hmma001Page {
 		HansokuUserDto dto =
 			this.hmma00104Logic.selectHaUser( this.hansokuUserDto.getCompanyCd(), this.haUserIdReg );
 
+		this.haUserDeemedItems =	this.hmma00104Logic.selectHaUserDeemed(this.hansokuUserDto.getCompanyCd(), this.haUserIdReg);
+
+		int size = haUserDeemedItems.size();
+
+		HaUserDeemedOvertimeDto haUserDeemedOvertimeDto = new HaUserDeemedOvertimeDto();
+		if(haUserDeemedItems != null && haUserDeemedItems.size() >= 1) {
+			haUserDeemedOvertimeDto =	haUserDeemedItems.get(size-1);
+		}
+
 		// ページにセット
-		this.setPageInfo(dto);
+		this.setPageInfo(dto,haUserDeemedOvertimeDto);
 
 		return null;
 	}
@@ -375,13 +424,18 @@ public class Hmma00104Page extends Hmma001Page {
 		// レイアウト情報設定
 		this.setInfoForLayout();
 
+		//スプレッド add 20210118 start
+		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
+		this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+		//スプレッド add 20210118 end
+
 		return null;
 	}
 
 	/**
 	 * テーブルDTOからページ情報を設定する
 	 */
-	public void setPageInfo( final HansokuUserDto dto ) throws IOException {
+	public void setPageInfo( final HansokuUserDto dto,final HaUserDeemedOvertimeDto deemedDto) throws IOException {
 
 		CompanyDto coDto = this.hmma00104Logic.selCompanyById(this.hansokuUserDto.getCompanyCd());
 		TenpoGroupDto tgDto = null;
@@ -472,6 +526,20 @@ public class Hmma00104Page extends Hmma001Page {
 
 		this.tantouNonPriorityFlag = dto.isTantouNonPriorityFlag();
 
+          //  Set minutes,hours,month,year
+		  if(deemedDto != null) { this.deemedOverTimeHours =
+		  deemedDto.getDeemedOvertimeHours();
+
+		  this.deemedOverTimeMinutes = deemedDto.getDeemedOvertimeMinutes();
+
+		  this.yearOfApplication = deemedDto.getYearOfApplication();
+
+		  this.monthOfApplication = deemedDto.getMonthOfApplication();
+
+		  }
+
+
+
 	}
 
 	/**
@@ -561,4 +629,14 @@ public class Hmma00104Page extends Hmma001Page {
 
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
+
+
+	//スプレッド add 20210118 start
+			/**
+			 *
+			 * @return
+			 */
+			public boolean isDisplayBreakTime() {
+				return this.isDisplayBreakTimeFlg;
+			}
 }

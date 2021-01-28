@@ -229,6 +229,31 @@
 								</td>
 							</tr>
 						</span>
+ 					<span id="isDisplayBreakTime">
+					 <tr class="alt">
+							<th class="nowrap" style="width: 30px; padding-right: 0;">
+							<p>
+								<span class="bold">みなし残業時間</span>
+							</p>
+						</th>
+						<td>
+											みなし残業時間数:<input type="text" maxlength="2" class="nowrap inputText mr2" id="deemedOverTimeHours" title="みなし残業時間数"  style="width:20px; text-align:center;" onkeyup="deemedTimeMinutesInputValidate('deemedOverTimeHours',99);"/> 時間
+											<span id="errorMsgdeemedHours" class="errorMsg" style="display: none; color: red;">1から99の間で入力してください</span>
+
+											:<input type="text" maxlength="2" class="nowrap inputText mr2" id="deemedOverTimeMinutes" title="時間"  style="width:20px; text-align:center;" onkeyup="deemedTimeMinutesInputValidate('deemedOverTimeMinutes',59);"/> 分
+											<span id="errorMsgdeemedOverTimeMinutes" class="errorMsg" style="display: none; color: red;">0から59の間で入力してください</span>
+											<br/>
+											<span id="deemedOverTimeHoursMessage" class="valimes"></span>
+											<span id="deemedOverTimeMinutesMessage" class="valimes"></span>
+
+											<br/>
+
+											運用開始年月:<select id="yearOfApplication" class="mb5" style="max-width:80px;" /> 年
+											:<select id="monthOfApplication" class="mb5" style="max-width:80px;" /> 月
+
+									</td>
+						</tr>
+						</span>
 					</table>
 
 					<p class="mb10">※<span class="fRed">（※）</span>は必須入力です。</p>

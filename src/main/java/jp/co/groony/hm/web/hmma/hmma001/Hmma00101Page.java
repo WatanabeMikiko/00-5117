@@ -12,6 +12,7 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Email;
 import org.seasar.teeda.extension.annotation.validator.Length;
+import org.seasar.teeda.extension.annotation.validator.LongRange;
 import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.util.UploadedFile;
@@ -194,7 +195,54 @@ public class Hmma00101Page extends Hmma001Page {
 	@SubapplicationScope
 	public boolean tantouNonPriorityFlag;
 
-/*----------------------------------------------*/
+	/**
+	 * deemedOverTimeHours
+	 */
+	@SubapplicationScope
+	@LongRange(minimum = 00,maximum = 99,target = "doHmma00102")
+	public Integer deemedOverTimeHours;
+
+	/**
+	 * deemedOverTimeHours
+	 */
+	@SubapplicationScope
+	@LongRange(minimum = 00,maximum = 59,target = "doHmma00102")
+	public Integer deemedOverTimeMinutes;
+
+	/**
+	 * deemedYear
+	 */
+	@SubapplicationScope
+	public Integer yearOfApplication;
+
+    /**
+     * deemedMonth
+     */
+	@SubapplicationScope
+	public Integer monthOfApplication;
+
+	/**
+	 * deemedYearItems
+	 */
+	@SubapplicationScope
+	public List<FormListDto> yearOfApplicationItems;
+
+	/**
+	 * deemedMonthItems
+	 */
+	@SubapplicationScope
+	public List<FormListDto> monthOfApplicationItems;
+
+	//スプレッド add 20210118 start
+		/**
+		* isDisplayBreakTimeFlg
+		*/
+		public boolean isDisplayBreakTimeFlg;
+		//スプレッド add 20210118 end
+
+
+
+	/*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
 	/**
@@ -235,6 +283,15 @@ public class Hmma00101Page extends Hmma001Page {
 		this.haUserIdReg = "";
 		this.haPassReg = "";
 
+		//Added Month and year
+		this.monthOfApplicationItems =hmma00101Logic.getDeemedMonths();
+		this.yearOfApplicationItems = hmma00101Logic.getDeemedYears();
+
+		//スプレッド add 20210118 start
+				this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
+				this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+				//スプレッド add 20210118 end
+
 		return null;
 	}
 
@@ -261,6 +318,9 @@ public class Hmma00101Page extends Hmma001Page {
 
 		// 入力値チェック
 		this.hmma00101Logic.validateHaUserId( this.hansokuUserDto.getCompanyCd(), this.haUserIdReg );
+
+		//Validate method for year and month
+		this.hmma00101Logic.validateHauserDeemed(this.yearOfApplication,this.monthOfApplication,this.deemedOverTimeHours,this.deemedOverTimeMinutes);
 
 		// 画像処理
 		if( null != this.uploadedFile ) {
@@ -299,6 +359,16 @@ public class Hmma00101Page extends Hmma001Page {
 	public String getLayout(){
 
 		return HmConst.HMMA_LAYOUT_HTML;
+	}
+
+
+	//スプレッド add 20210118 start
+	/**
+	 *
+	 * @return
+	 */
+	public boolean isDisplayBreakTime() {
+		return this.isDisplayBreakTimeFlg;
 	}
 
 }

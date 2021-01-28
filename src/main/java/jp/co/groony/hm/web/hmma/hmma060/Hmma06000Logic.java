@@ -15,11 +15,9 @@ import java.util.List;
 
 import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.HaUserAttendanceAggregateDao;
 import jp.co.groony.hm.dao.HaUserAttendanceDao;
 import jp.co.groony.hm.dao.TenpoGroupDao;
 import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HaUserAttendanceAggregateDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HaUserAttendanceLogic;
@@ -41,11 +39,6 @@ public class Hmma06000Logic extends Hmma060Logic {
 	public HaUserAttendanceDao haUserAttendanceDao;
 
 	public TenpoGroupDao tenpoGroupDao;
-
-	/**
-	 * haUserAttendanceAggregateDao
-	 */
-	public HaUserAttendanceAggregateDao haUserAttendanceAggregateDao;
 
 	/**
 	 * 当年から前後param[tickets.limit.date.year]の年リスト
@@ -102,7 +95,7 @@ public class Hmma06000Logic extends Hmma060Logic {
 	 * @return 勤怠管理一覧情報
 	 * @throws ParseException
 	 */
-	public List<HaUserAttendanceAggregateDto> getHaUserAttendanceDtoList(Integer companyCd, Integer year,Integer month, Integer tenpoGroupNo,
+	public List<HaUserAttendanceDto> getHaUserAttendanceDtoList(Integer companyCd, Integer year,Integer month, Integer tenpoGroupNo,
 			Integer dispCntFrom, Integer dispCntTo, String sortType) throws ParseException {
 
 		//集計月作成
@@ -116,30 +109,28 @@ public class Hmma06000Logic extends Hmma060Logic {
 		startDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 		endDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
 
-		List<HaUserAttendanceAggregateDto> haUserAggregateList = this.haUserAttendanceAggregateDao.selectList();
+		//勤怠管理DAOより指定月のユーザー毎の勤怠情報を取得する
+		List<HaUserAttendanceDto> haUserAttendanceItems = this.haUserAttendanceDao.selectHaUserAttendanceMonth(companyCd, startDate, endDate, tenpoGroupNo,
+															(dispCntFrom-1),
+															(dispCntTo-dispCntFrom+1), sortType);
+		for (HaUserAttendanceDto dto : haUserAttendanceItems) {
 
-		for(HaUserAttendanceAggregateDto aggregateDto : haUserAggregateList) {
+			// 月間実働時間を時間/分へ変換する
+			dto.setWorkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getWorkTime() ) );
+			dto.setWorkTimeHourDisp( HaUserAttendanceLogic.getMinutesToHour(dto.getWorkTime() ) );
+			dto.setWorkTimeMinitusDisp( HaUserAttendanceLogic.getMinutes(dto.getWorkTime() ) );
 
-			aggregateDto.setDeemedOvertimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getDeemedOvertimeHours()));
-			aggregateDto.setDeemedOvertimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getDeemedOvertimeMinutes()));
-			aggregateDto.setAttendanceDays(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getAttendanceDays()));
-			aggregateDto.setWorkTimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getWorkTimeHours()));
-			aggregateDto.setWorkTimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getWorkTimeMinutes()));
-			aggregateDto.setMonthlyDeemedActualWorkHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getMonthlyDeemedActualWorkHours()));
-			aggregateDto.setMonthlyDeemedActualWorkMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getMonthlyDeemedActualWorkMinutes()));
-			aggregateDto.setActualWorkWithoutDeemedMonthlyHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getActualWorkWithoutDeemedMonthlyHours()));
-			aggregateDto.setActualWorkWithoutDeemedMonthlyMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getActualWorkWithoutDeemedMonthlyMinutes()));
-			aggregateDto.setOverworkTimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOverworkTimeHours()));
-			aggregateDto.setOverworkTimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOverworkTimeMinutes()));
-			aggregateDto.setCustomDeemedOvertimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getCustomDeemedOvertimeHours()));
-			aggregateDto.setCustomDeemedOvertimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getCustomDeemedOvertimeMinutes()));
-			aggregateDto.setNoOvertimeWithoutMonthHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getNoOvertimeWithoutMonthHours()));
-			aggregateDto.setNoOvertimeWithoutMonthMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getNoOvertimeWithoutMonthMinutes()));
-			aggregateDto.setOtherTimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOtherTimeHours()));
-			aggregateDto.setOtherTimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOtherTimeMinutes()));
+			// 月間残業時間編集（分からhh時mm分に変換）
+			dto.setOverworkTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeWork() ) );
+			dto.setOverworkTimeHourDisp(HaUserAttendanceLogic.getMinutesToHour(dto.getOvertimeWork() ) );
+			dto.setOverworkTimeMinitusDisp(HaUserAttendanceLogic.getMinutes(dto.getOvertimeWork() ) );
+
+			// 月間折衝・その他時間編集（分からhh時mm分に変換）
+			dto.setOtherTimeDisp( HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOtherTime() ) );
+			dto.setOtherTimeHourDisp( HaUserAttendanceLogic.getMinutesToHour(dto.getOtherTime() ) );
+			dto.setOtherTimeMinitusDisp(HaUserAttendanceLogic.getMinutes(dto.getOtherTime() ) );
 		}
-
-		return haUserAggregateList;
+		return haUserAttendanceItems;
 	}
 
 	/**

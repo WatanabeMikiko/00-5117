@@ -162,7 +162,7 @@ public class Hmma06000STask extends HmSTask {
 			clog.debug("[processAttendance] latest deemed overtime settings fetched for user = "+this.haUserId);
 			this.targetYearMonth = haUserDeemedOvertimeDto.getYearOfApplication() + "" + haUserDeemedOvertimeDto.getMonthOfApplication();
 
-			List<HaUserAttendanceDto> hauserAttendanceList = haUserAttendanceDao.selectHaUserAttendanceDay(this.companyCd, this.haUserId, this.fromDate, this.toDate);
+			List<HaUserAttendanceDto> hauserAttendanceList = haUserAttendanceDao.selectHaUserAttendanceMonth(companyCd, null, null, null, null, null, null);
 
 			List<HaUserAttendanceDto> hauserAttendanceOuterList =  new ArrayList<HaUserAttendanceDto>(12);
 			List<HaUserAttendanceDto> hauserAttendanceInnerList =  new ArrayList<HaUserAttendanceDto>(31);

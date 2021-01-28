@@ -9,6 +9,7 @@ import java.util.List;
 import org.seasar.framework.exception.SRuntimeException;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HaUserDeemedOvertimeDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.ServiceDto;
 import jp.co.groony.hm.dto.ServiceFuncMapDto;
@@ -74,6 +75,14 @@ public class Hmma00102Logic extends Hmma001Logic {
 		int cnt = 0;
 		cnt = this.insertHaUser( page, page.getHansokuUserDto() );
 
+        //Insert HauserDeemedOverTime Dto
+		if(page.deemedOverTimeHours != null || page.deemedOverTimeMinutes != null) {
+			validateHauserDeemed(page.yearOfApplication,page.monthOfApplication,page.deemedOverTimeHours,page.deemedOverTimeMinutes);
+			HaUserDeemedOvertimeDto haUserDeemedOvertimeDto = this.setHaUserDeemedOvertime(page);
+			cnt = this.haUserDeemedOvertimeDao.insert(haUserDeemedOvertimeDto);
+		}
+
+
 		if( null != page.haUserGrpCd ) {
 			page.funcItems =
 				this.setHaUserFunc( Integer.valueOf( page.haUserGrpCd ), page.getHansokuUserDto().getCompanyCd(), page.funcItems );
@@ -125,6 +134,7 @@ public class Hmma00102Logic extends Hmma001Logic {
 		}
 		// 2018/10/4 追加(end)
 
+		int cnt = 0;
 		HansokuUserDto dto =
 			this.hansokuUserDao.selectById( hansokuUserDto.getCompanyCd(), hansokuUserDto.getHaUserId() );
 		if( null != dto ) {
@@ -135,8 +145,11 @@ public class Hmma00102Logic extends Hmma001Logic {
 		hansokuUserDto.setReservationWebPriority(this.hansokuUserDao.selectMaxReservationWebPriorityByCompanyCd(haUserDto.getCompanyCd()) + 1);
 
 		// 登録
-		int cnt =
-			this.hansokuUserDao.insert( hansokuUserDto );
+		if(dto == null)
+		{
+			cnt = this.hansokuUserDao.insert( hansokuUserDto );
+		}
+
 
 		return cnt;
 	}
@@ -184,6 +197,23 @@ public class Hmma00102Logic extends Hmma001Logic {
 		hansokuUserDto.setTantouNonPriorityFlag( page.tantouNonPriorityFlag );
 
 		return hansokuUserDto;
+	}
+
+	//Set HaUserDeemedOverTime Dto
+	private HaUserDeemedOvertimeDto setHaUserDeemedOvertime(final Hmma00102Page page) {
+
+		HaUserDeemedOvertimeDto haUserDeemedOvertimeDto = new HaUserDeemedOvertimeDto();
+		haUserDeemedOvertimeDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+		haUserDeemedOvertimeDto.setHaUserId(page.haUserIdReg);
+		haUserDeemedOvertimeDto.setDeemedOvertimeHours(page.deemedOverTimeHours);
+		haUserDeemedOvertimeDto.setDeemedOvertimeMinutes(page.deemedOverTimeMinutes);
+		haUserDeemedOvertimeDto.setMonthOfApplication(page.monthOfApplication);
+		haUserDeemedOvertimeDto.setYearOfApplication(page.yearOfApplication);
+		haUserDeemedOvertimeDto.setRegUser(page.getHansokuUserDto().getHaUserId());
+		haUserDeemedOvertimeDto.setRegDate(GrDate.getSysTimestamp());
+		haUserDeemedOvertimeDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+		haUserDeemedOvertimeDto.setTimestamp(GrDate.getSysTimestamp());
+		return haUserDeemedOvertimeDto;
 	}
 
 	/**

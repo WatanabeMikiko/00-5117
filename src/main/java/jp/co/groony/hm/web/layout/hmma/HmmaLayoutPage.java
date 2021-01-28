@@ -562,6 +562,7 @@ public class HmmaLayoutPage extends HmmaPage{
 			throw new HmmaSessionTimeoutException();
 		}
 
+		String pageId="";
 		// 画面IDから権限を持つかを確認
 		List<UserServicePartDto> spList =this.hmmaAppMenuLogic.getServicePages(
 				this.hansokuUserDto.getHaUserId(), this.hansokuUserDto.getCompanyCd(),
@@ -570,7 +571,17 @@ public class HmmaLayoutPage extends HmmaPage{
 		if (spList == null || spList.size() == 0) {
 			RolePageMappingDto pageDto = this.hmmaAppMenuLogic.getServicePage(
 					this.hansokuUserDto.getHaUserId(), this.hansokuUserDto.getCompanyCd(), this.posAppMenuItems.get(this.posAppMenuIndex).getServiceCd());
-			return pageDto.getPageId();
+
+			if(pageDto.getPageId().equals("hmma_hmma060_hmma06000")) {
+				if(HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME))) {
+					pageId = "hmma_hmma060_hmma06004";
+				}else {
+					pageId = pageDto.getPageId();
+				}
+			}else {
+				pageId = pageDto.getPageId();
+			}
+			return pageId;
 		} else {
 			UserServiceExpDto userServiceExpDto =
 				this.posAppMenuItems.get(this.posAppMenuIndex);

@@ -19,6 +19,7 @@ import jp.co.groony.hm.dao.HaUserNotGoodsDao;
 import jp.co.groony.hm.dao.MailProAppDao;
 import jp.co.groony.hm.dao.ReceiptMailDataDao;
 import jp.co.groony.hm.dao.SendMailDataDao;
+import jp.co.groony.hm.dto.HaUserDeemedOvertimeDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.ServiceDto;
 import jp.co.groony.hm.dto.ServiceFuncMapDto;
@@ -134,6 +135,20 @@ public class Hmma00103Logic extends Hmma001Logic {
 				this.deviceInfoDao.deleteByHaUserId(loginHaUserDto.getCompanyCd(), page.haUserIdReg);
 			}
 		}
+
+		return cnt;
+	}
+
+	//Update HaUserDeemedOverTime Dto
+	public int updateHaUserDeemedOvertime( final Hmma00103Page page){
+
+		int cnt = 0;
+
+
+		this.validateHauserDeemed(page.yearOfApplication,page.monthOfApplication,page.deemedOverTimeHours,
+					page.deemedOverTimeMinutes);
+		cnt = this.updateHaUserDeemed(page);
+
 
 		return cnt;
 	}
@@ -292,6 +307,42 @@ public class Hmma00103Logic extends Hmma001Logic {
 		}
 
 		return cnt;
+	}
+
+	//Update HaUserDeemedOvertime Dto
+	public int updateHaUserDeemed(final Hmma00103Page page)
+	{
+		if (page.yearOfApplication != null || page.monthOfApplication != null
+				|| page.deemedOverTimeHours != null || page.deemedOverTimeMinutes != null) {
+
+			HaUserDeemedOvertimeDto haUserDeemedOvertimeDto = haUserDeemedOvertimeDao.selectById(page.companyCd,
+					page.haUserIdOld, page.yearOfApplication, page.monthOfApplication);
+
+			if (haUserDeemedOvertimeDto != null) {
+
+				haUserDeemedOvertimeDto.setDeemedOvertimeHours(page.deemedOverTimeHours);
+				haUserDeemedOvertimeDto.setDeemedOvertimeMinutes(page.deemedOverTimeMinutes);
+				return this.haUserDeemedOvertimeDao.update(haUserDeemedOvertimeDto);
+
+			} else {
+				haUserDeemedOvertimeDto = new HaUserDeemedOvertimeDto();
+				haUserDeemedOvertimeDto.setCompanyCd(page.companyCd);
+				haUserDeemedOvertimeDto.setHaUserId(page.haUserIdReg);
+				haUserDeemedOvertimeDto.setDeemedOvertimeHours(page.deemedOverTimeHours);
+				haUserDeemedOvertimeDto.setDeemedOvertimeMinutes(page.deemedOverTimeMinutes);
+				haUserDeemedOvertimeDto.setMonthOfApplication(page.monthOfApplication);
+				haUserDeemedOvertimeDto.setYearOfApplication(page.yearOfApplication);
+
+				haUserDeemedOvertimeDto.setRegUser(page.regUser);
+				haUserDeemedOvertimeDto.setRegDate(Timestamp.valueOf(page.regDateStr));
+				haUserDeemedOvertimeDto.setUpdUser(page.regUser);
+				haUserDeemedOvertimeDto.setTimestamp(Timestamp.valueOf(page.timestampStr));
+
+				return this.haUserDeemedOvertimeDao.insert(haUserDeemedOvertimeDto);
+			}
+		}
+
+		return 0;
 	}
 
 	/**

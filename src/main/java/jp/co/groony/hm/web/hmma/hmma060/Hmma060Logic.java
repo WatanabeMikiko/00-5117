@@ -14,6 +14,7 @@ import jp.co.groony.hm.dao.HaUserAttendanceDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.SalesExpDao;
 import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.web.hmma.HmmaLogic;
@@ -92,7 +93,7 @@ public class Hmma060Logic extends HmmaLogic {
 		Timestamp date = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
 		
 		//月間売上実績取得
-		List<HaUserAttendanceDto> objItems = this.haUserAttendanceByDayDao.selectDailyAttendance(companyCd, haUserId , date);
+		List<HaUserAttendanceDto> objItems = this.haUserAttendanceDao.selectHaUserAttendanceDay(companyCd, haUserId , date);
 
 		return objItems;
 	}
@@ -133,5 +134,25 @@ public class Hmma060Logic extends HmmaLogic {
 
 	     }
 		return formList;
+	}
+
+	/**
+	 * 日別に合計値をもとめたリストを取得
+	 *
+	 * @param companyCd	会社コード
+	 * @param officeCd	オフィスコード
+	 * @param year		年
+	 * @param month		月
+	 */
+	public List<HaUserAttendanceByDayDto> selectDailyHaUserAttendanceDto(
+			Integer companyCd, String haUserId ,Integer year, Integer month) throws Exception{
+
+		//集計月作成（1日）
+		Timestamp date = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
+
+		//月間売上実績取得
+		List<HaUserAttendanceByDayDto> objItems = this.haUserAttendanceByDayDao.selectDailyAttendance(companyCd, haUserId , date);
+
+		return objItems;
 	}
 }

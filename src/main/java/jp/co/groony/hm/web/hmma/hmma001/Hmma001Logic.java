@@ -6,10 +6,12 @@ package jp.co.groony.hm.web.hmma.hmma001;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CompanyDao;
+import jp.co.groony.hm.dao.HaUserDeemedOvertimeDao;
 import jp.co.groony.hm.dao.HaUserGroupDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.KokyakuDao;
@@ -23,10 +25,13 @@ import jp.co.groony.hm.dao.UserServiceDao;
 import jp.co.groony.hm.dao.UserServicePartDao;
 import jp.co.groony.hm.dao.UserSrvGroupDao;
 import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HaUserDeemedOvertimeDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.ServiceFuncMapDto;
 import jp.co.groony.hm.logic.HmHansokuUserLogic;
 import jp.co.groony.hm.web.hmma.HmmaLogic;
+import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
 
@@ -55,6 +60,11 @@ public class Hmma001Logic extends HmmaLogic {
 	 */
 	public HansokuUserDao hansokuUserDao;
 	
+	/**
+	 * haUserDeemedOvertimeDao
+	 */
+	public HaUserDeemedOvertimeDao haUserDeemedOvertimeDao;
+
 	/**
 	 * サービス権限情報DAO
 	 */
@@ -123,6 +133,16 @@ public class Hmma001Logic extends HmmaLogic {
 		return this.hansokuUserDao.selectById2( companyCd, haUserId );
 	}
 	
+	/**
+     * Select HaUserDeemed
+     * @param companyCd
+     * @param haUserId
+     * @return
+     */
+	public List<HaUserDeemedOvertimeDto> selectHaUserDeemed(final Integer companyCd, final String haUserId) {
+		return this.haUserDeemedOvertimeDao.selectUserById(companyCd, haUserId);
+	}
+
 	/**
 	 * 権限リスト取得
 	 * @param companyCd
@@ -383,4 +403,52 @@ public class Hmma001Logic extends HmmaLogic {
 //		
 //		return ret;
 //	}
+
+
+
+
+	public List<FormListDto> getDeemedYears(){
+
+		List<FormListDto> deemedMonthsItems = new ArrayList<FormListDto>(2);
+
+		Calendar cal = Calendar.getInstance();
+		deemedMonthsItems.add(new FormListDto(cal.get(Calendar.YEAR)+"",cal.get(Calendar.YEAR)+""));
+		cal.add(Calendar.YEAR, 1);
+		deemedMonthsItems.add(new FormListDto(cal.get(Calendar.YEAR)+"",cal.get(Calendar.YEAR)+""));
+		return deemedMonthsItems;
+
+	}
+
+
+	public List<FormListDto> getDeemedMonths(){
+
+		List<FormListDto> deemedMonthsItems = new ArrayList<FormListDto>(12);
+		for(int i = 1; i <= 12; i++) {
+			deemedMonthsItems.add(new FormListDto(""+i, ""+i));
+		}
+
+		return deemedMonthsItems;
+
+	}
+
+	/**
+	 * Validate deemed fields
+	 */
+	public void validateHauserDeemed(Integer yearOfApplication,Integer monthOfApplication,Integer deemedHours,Integer deemedMinutes) {
+
+		if((yearOfApplication != null || monthOfApplication != null || deemedHours != null || deemedMinutes != null)
+			&&	(yearOfApplication == null || monthOfApplication == null || deemedHours == null || deemedMinutes == null)) {
+			throw new SRuntimeException("Please enter valid deemed hours details");
+		}
+
+		int year = GrDate.getNowYear();
+		int month = GrDate.getNowMonth();
+
+		if (yearOfApplication != null && monthOfApplication != null) {
+			if (yearOfApplication != year || !(monthOfApplication <= month)) {
+				throw new SRuntimeException("Please select valid year and month");
+			}
+
+		}
+	}
 }

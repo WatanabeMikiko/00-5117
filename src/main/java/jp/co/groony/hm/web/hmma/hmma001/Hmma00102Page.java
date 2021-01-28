@@ -237,6 +237,18 @@ public class Hmma00102Page extends Hmma001Page {
 	@SubapplicationScope
 	public boolean tantouNonPriorityFlag;
 
+	@SubapplicationScope
+	public Integer deemedOverTimeHours;
+
+	@SubapplicationScope
+	public Integer deemedOverTimeMinutes;
+
+	@SubapplicationScope
+	public Integer yearOfApplication;
+
+	@SubapplicationScope
+	public Integer monthOfApplication;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
