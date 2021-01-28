@@ -1579,44 +1579,7 @@ public class Hmma01703Page extends Hmma017Page{
 		this.kyaDoukiDate = this.kyaDtoForUpd.getKyaDoukiDate();
 		//顧客管理グループリンク情報の取得
 		kkglDtoForUpd = this.hmma01703Logic.getKokyakuKanriGropupLinkData(this.kokyakuCd);
-		// 顧客カルテ画像の取得
-		List<KokyakuKarteImagesDto> karteImageItems = this.hmma01703Logic.getKokyakuKarteImages(this.kokyakuCd);
-		this.karteImageFileName1 = karteImageItems.get(0).getFileName();
-		this.karteImageFileName2 = karteImageItems.get(1).getFileName();
-		this.karteImageFileName3 = karteImageItems.get(2).getFileName();
-		this.karteImageFileName4 = karteImageItems.get(3).getFileName();
-		this.karteImageFileName5 = karteImageItems.get(4).getFileName();
-		this.karteImageFileName6 = karteImageItems.get(5).getFileName();
-		this.karteImageName1 = karteImageItems.get(0).getImageName();
-		this.karteImageName2 = karteImageItems.get(1).getImageName();
-		this.karteImageName3 = karteImageItems.get(2).getImageName();
-		this.karteImageName4 = karteImageItems.get(3).getImageName();
-		this.karteImageName5 = karteImageItems.get(4).getImageName();
-		this.karteImageName6 = karteImageItems.get(5).getImageName();
-		this.uplKarteImageFileFlg1 = false;
-		this.uplKarteImageFileFlg2 = false;
-		this.uplKarteImageFileFlg3 = false;
-		this.uplKarteImageFileFlg4 = false;
-		this.uplKarteImageFileFlg5 = false;
-		this.uplKarteImageFileFlg6 = false;
-		this.delKarteImageFileFlg1 = false;
-		this.delKarteImageFileFlg2 = false;
-		this.delKarteImageFileFlg3 = false;
-		this.delKarteImageFileFlg4 = false;
-		this.delKarteImageFileFlg5 = false;
-		this.delKarteImageFileFlg6 = false;
-		this.krtImageNo1 = karteImageItems.get(0).getKrtImageNo();
-		this.krtImageNo2 = karteImageItems.get(1).getKrtImageNo();
-		this.krtImageNo3 = karteImageItems.get(2).getKrtImageNo();
-		this.krtImageNo4 = karteImageItems.get(3).getKrtImageNo();
-		this.krtImageNo5 = karteImageItems.get(4).getKrtImageNo();
-		this.krtImageNo6 = karteImageItems.get(5).getKrtImageNo();
-		this.karteImageBox1 = getKarteImageBoxSrc(1, this.karteImageFileName1, this.uplKarteImageFileFlg1);
-		this.karteImageBox2 = getKarteImageBoxSrc(2, this.karteImageFileName2, this.uplKarteImageFileFlg2);
-		this.karteImageBox3 = getKarteImageBoxSrc(3, this.karteImageFileName3, this.uplKarteImageFileFlg3);
-		this.karteImageBox4 = getKarteImageBoxSrc(4, this.karteImageFileName4, this.uplKarteImageFileFlg4);
-		this.karteImageBox5 = getKarteImageBoxSrc(5, this.karteImageFileName5, this.uplKarteImageFileFlg5);
-		this.karteImageBox6 = getKarteImageBoxSrc(6, this.karteImageFileName6, this.uplKarteImageFileFlg6);
+		loadKarteImage();
 
 		//顧客グループのタブ表示用
 		kokyakuKanriGroupDtoItems = this.hmma01703Logic.getKokyakuGrpTub(this.getHansokuUserDto().getCompanyCd(), this.kokyakuCd);
@@ -1735,6 +1698,49 @@ public class Hmma01703Page extends Hmma017Page{
 		this.dummyflagDisp = this.isDummyflagDisp();
 
 		return null;
+	}
+
+	/**
+	 * 顧客カルテ画像の取得
+	 */
+	private void loadKarteImage() {
+		List<KokyakuKarteImagesDto> karteImageItems = this.hmma01703Logic.getKokyakuKarteImages(this.kokyakuCd);
+		this.karteImageFileName1 = karteImageItems.get(0).getFileName();
+		this.karteImageFileName2 = karteImageItems.get(1).getFileName();
+		this.karteImageFileName3 = karteImageItems.get(2).getFileName();
+		this.karteImageFileName4 = karteImageItems.get(3).getFileName();
+		this.karteImageFileName5 = karteImageItems.get(4).getFileName();
+		this.karteImageFileName6 = karteImageItems.get(5).getFileName();
+		this.karteImageName1 = karteImageItems.get(0).getImageName();
+		this.karteImageName2 = karteImageItems.get(1).getImageName();
+		this.karteImageName3 = karteImageItems.get(2).getImageName();
+		this.karteImageName4 = karteImageItems.get(3).getImageName();
+		this.karteImageName5 = karteImageItems.get(4).getImageName();
+		this.karteImageName6 = karteImageItems.get(5).getImageName();
+		this.uplKarteImageFileFlg1 = false;
+		this.uplKarteImageFileFlg2 = false;
+		this.uplKarteImageFileFlg3 = false;
+		this.uplKarteImageFileFlg4 = false;
+		this.uplKarteImageFileFlg5 = false;
+		this.uplKarteImageFileFlg6 = false;
+		this.delKarteImageFileFlg1 = false;
+		this.delKarteImageFileFlg2 = false;
+		this.delKarteImageFileFlg3 = false;
+		this.delKarteImageFileFlg4 = false;
+		this.delKarteImageFileFlg5 = false;
+		this.delKarteImageFileFlg6 = false;
+		this.krtImageNo1 = karteImageItems.get(0).getKrtImageNo();
+		this.krtImageNo2 = karteImageItems.get(1).getKrtImageNo();
+		this.krtImageNo3 = karteImageItems.get(2).getKrtImageNo();
+		this.krtImageNo4 = karteImageItems.get(3).getKrtImageNo();
+		this.krtImageNo5 = karteImageItems.get(4).getKrtImageNo();
+		this.krtImageNo6 = karteImageItems.get(5).getKrtImageNo();
+		this.karteImageBox1 = getKarteImageBoxSrc(1, this.karteImageFileName1, this.uplKarteImageFileFlg1);
+		this.karteImageBox2 = getKarteImageBoxSrc(2, this.karteImageFileName2, this.uplKarteImageFileFlg2);
+		this.karteImageBox3 = getKarteImageBoxSrc(3, this.karteImageFileName3, this.uplKarteImageFileFlg3);
+		this.karteImageBox4 = getKarteImageBoxSrc(4, this.karteImageFileName4, this.uplKarteImageFileFlg4);
+		this.karteImageBox5 = getKarteImageBoxSrc(5, this.karteImageFileName5, this.uplKarteImageFileFlg5);
+		this.karteImageBox6 = getKarteImageBoxSrc(6, this.karteImageFileName6, this.uplKarteImageFileFlg6);
 	}
 
 	/**
@@ -2442,7 +2448,7 @@ public class Hmma01703Page extends Hmma017Page{
 
 		if(null == this.karteImageFile1) return null;
 		String filename = this.hmma01703Logic.getSaveFileName(GrFile.getFileName(this.karteImageFile1.getName()), 1);
-
+		this.delKarteImageFileFlg1 = false;
 		this.uplKarteImageFileFlg1 =
 			this.hmma01703Logic.uploadKarteImageFile(this.karteImageFile1, getKarteImageFolderPath(true, true), filename);
 
@@ -2459,6 +2465,7 @@ public class Hmma01703Page extends Hmma017Page{
 	public Class<?> doKarteImageUpLoad2() throws Exception {
 		if(null == this.karteImageFile2) return null;
 		String filename = this.hmma01703Logic.getSaveFileName(GrFile.getFileName(this.karteImageFile2.getName()), 2);
+		this.delKarteImageFileFlg2 = false;
 		this.uplKarteImageFileFlg2
 			= this.hmma01703Logic.uploadKarteImageFile(this.karteImageFile2, getKarteImageFolderPath(true, true), filename);
 		this.karteImageFileName2 = filename;
@@ -2474,6 +2481,7 @@ public class Hmma01703Page extends Hmma017Page{
 	public Class<?> doKarteImageUpLoad3() throws Exception {
 		if(null == this.karteImageFile3) return null;
 		String filename = this.hmma01703Logic.getSaveFileName(GrFile.getFileName(this.karteImageFile3.getName()), 3);
+		this.delKarteImageFileFlg3 = false;
 		this.uplKarteImageFileFlg3
 			= this.hmma01703Logic.uploadKarteImageFile(this.karteImageFile3, getKarteImageFolderPath(true, true), filename);
 		this.karteImageFileName3 = filename;
@@ -2489,6 +2497,7 @@ public class Hmma01703Page extends Hmma017Page{
 	public Class<?> doKarteImageUpLoad4() throws Exception {
 		if(null == this.karteImageFile4) return null;
 		String filename = this.hmma01703Logic.getSaveFileName(GrFile.getFileName(this.karteImageFile4.getName()), 4);
+		this.delKarteImageFileFlg4 = false;
 		this.uplKarteImageFileFlg4
 			= this.hmma01703Logic.uploadKarteImageFile(this.karteImageFile4, getKarteImageFolderPath(true, true), filename);
 		this.karteImageFileName4 = filename;
@@ -2504,6 +2513,7 @@ public class Hmma01703Page extends Hmma017Page{
 	public Class<?> doKarteImageUpLoad5() throws Exception {
 		if(null == this.karteImageFile5) return null;
 		String filename = this.hmma01703Logic.getSaveFileName(GrFile.getFileName(this.karteImageFile5.getName()), 5);
+		this.delKarteImageFileFlg5 = false;
 		this.uplKarteImageFileFlg5
 			= this.hmma01703Logic.uploadKarteImageFile(this.karteImageFile5, getKarteImageFolderPath(true, true), filename);
 		this.karteImageFileName5 = filename;
@@ -2519,6 +2529,7 @@ public class Hmma01703Page extends Hmma017Page{
 	public Class<?> doKarteImageUpLoad6() throws Exception {
 		if(null == this.karteImageFile6) return null;
 		String filename = this.hmma01703Logic.getSaveFileName(GrFile.getFileName(this.karteImageFile6.getName()), 6);
+		this.delKarteImageFileFlg6 = false;
 		this.uplKarteImageFileFlg6
 			= this.hmma01703Logic.uploadKarteImageFile(this.karteImageFile6, getKarteImageFolderPath(true, true), filename);
 		this.karteImageFileName6 = filename;
@@ -2612,25 +2623,8 @@ public class Hmma01703Page extends Hmma017Page{
 				, getKarteImageFolderPath(true, true)
 				, getKarteImageFolderPath(false, true));
 
-		// フラグの初期化
-		this.uplKarteImageFileFlg1 = false;
-		this.uplKarteImageFileFlg2 = false;
-		this.uplKarteImageFileFlg3 = false;
-		this.uplKarteImageFileFlg4 = false;
-		this.uplKarteImageFileFlg5 = false;
-		this.uplKarteImageFileFlg6 = false;
-		this.delKarteImageFileFlg1 = false;
-		this.delKarteImageFileFlg2 = false;
-		this.delKarteImageFileFlg3 = false;
-		this.delKarteImageFileFlg4 = false;
-		this.delKarteImageFileFlg5 = false;
-		this.delKarteImageFileFlg6 = false;
-		this.karteImageBox1 = getKarteImageBoxSrc(1, this.karteImageFileName1, this.uplKarteImageFileFlg1);
-		this.karteImageBox2 = getKarteImageBoxSrc(2, this.karteImageFileName2, this.uplKarteImageFileFlg2);
-		this.karteImageBox3 = getKarteImageBoxSrc(3, this.karteImageFileName3, this.uplKarteImageFileFlg3);
-		this.karteImageBox4 = getKarteImageBoxSrc(4, this.karteImageFileName4, this.uplKarteImageFileFlg4);
-		this.karteImageBox5 = getKarteImageBoxSrc(5, this.karteImageFileName5, this.uplKarteImageFileFlg5);
-		this.karteImageBox6 = getKarteImageBoxSrc(6, this.karteImageFileName6, this.uplKarteImageFileFlg6);
+		this.loadKarteImage();
+
 		return null;
 	}
 

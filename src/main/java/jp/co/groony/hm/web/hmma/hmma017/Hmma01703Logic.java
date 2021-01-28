@@ -729,7 +729,7 @@ public class Hmma01703Logic extends Hmma017Logic {
 				// 挿入
 				dtoImage = new KokyakuKarteImagesDto();
 				dtoImage.setKokyakuCd(kokyakuCd);
-				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + krtImageNoBlank);
+				dtoImage.setKrtImageNo(kokyakuKarteImagesDao.selectMaxKrtImageNo(kokyakuCd) + 1);
 				dtoImage.setImageName(null != karteImageName ? karteImageName:karteImageNameBlank);
 				dtoImage.setFileName(karteImageFileName);
 				dtoImage.setSortNo(krtImageNoBlank);
