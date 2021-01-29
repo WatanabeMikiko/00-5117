@@ -1527,7 +1527,7 @@ public abstract class Hmma090Page extends HmmaPage{
 		String hmmaCustomizeShift =
 			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_SHIFT);
 
-		if (HmConst.HM_CUSTOMIZE_SHIFT_ON.equals(hmmaCustomizeShift) || hmmaCustomizeShift == null) {
+		if (hmmaCustomizeShift!=null && HmConst.HM_CUSTOMIZE_SHIFT_ON.equals(hmmaCustomizeShift)) {
 			return true;
 		}
 		return false;

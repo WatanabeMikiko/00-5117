@@ -376,25 +376,28 @@ public class Hmma090B5Page extends Hmma090Page {
 				}
 			}
 
-			if (this.rest_start_time2 != null || this.rest_end_time2 != null) {
-				if( !this.isAvailableTime(this.rest_start_time2, this.rest_end_time2 ) ) {
-					final String[] args = {"休憩時間"};
-					throw new SRuntimeException("Eapp1953", args);
-				}
-				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time2, this.rest_end_time2)) {
-					final String[] args = {"休憩時間"};
-					throw new SRuntimeException("Eapp1969", args);
-				}
-			}
+			if(this.isCustomizeShift()) {
 
-			if (this.rest_start_time3 != null || this.rest_end_time3 != null) {
-				if( !this.isAvailableTime(this.rest_start_time3, this.rest_end_time3 ) ) {
-					final String[] args = {"休憩時間"};
-					throw new SRuntimeException("Eapp1953", args);
+				if (this.rest_start_time2 != null || this.rest_end_time2 != null) {
+					if( !this.isAvailableTime(this.rest_start_time2, this.rest_end_time2 ) ) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1953", args);
+					}
+					if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time2, this.rest_end_time2)) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1969", args);
+					}
 				}
-				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time3, this.rest_end_time3)) {
-					final String[] args = {"休憩時間"};
-					throw new SRuntimeException("Eapp1969", args);
+
+				if (this.rest_start_time3 != null || this.rest_end_time3 != null) {
+					if( !this.isAvailableTime(this.rest_start_time3, this.rest_end_time3 ) ) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1953", args);
+					}
+					if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time3, this.rest_end_time3)) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1969", args);
+					}
 				}
 			}
 
