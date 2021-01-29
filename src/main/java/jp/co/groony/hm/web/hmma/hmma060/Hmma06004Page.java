@@ -588,6 +588,11 @@ public class Hmma06004Page extends Hmma060Page{
 		return Hmma06004Page.class;
 	}
 
+
+	public Class<?> doHmma06003(){
+		return Hmma06003Page.class;
+	}
+
 	/**
 	 * 日別出勤簿画面遷移
 	 * @return

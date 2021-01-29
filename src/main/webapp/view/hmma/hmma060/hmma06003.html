@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja"
+	lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>勤怠管理－月別出勤簿一覧</title>
+<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=8" />
+	<meta http-equiv="imagetoolbar" content="yes" />
+	<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/sort.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+	<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+
+
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/hmma060.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+
+<style type="text/css">
+<!--
+	#mainContainer
+	{
+		/margin-bottom:0px;
+	}
+-->
+</style>
+</head>
+<body>
+
+<form id="hmma06003Form" onSubmit="return doubleSubmitChk()" >
+<input type="hidden" id="dispFlg"/>
+<input type="hidden" id="dspOrderItemsSave" />
+<input type="hidden" id="itemNameItemsSave" />
+
+
+	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+	<div id="subMenu">
+		<div id="subMenuCenter" class="pl15">
+
+		<ul class="groupTabContainer">
+			<li>
+				<a onclick="linkSubmit('doHmma06000');">勤怠管理</a>
+					<input type="submit" id="doHmma06000" style="display:none;"/>
+			</li>
+
+			<li class="stay">
+			<a onclick="linkSubmit('doHmma06003');">勤務設定</a>
+					<input type="submit" id="doHmma06003" style="display:none;"/>
+			</li>
+		</ul>
+
+	</div><!-- subMenuCenter -->
+	</div><!-- subMenu -->
+<div class="tableBack  pt10 pb10 pl15 pr15 clearfix">
+	<table>
+		<tr height="50px">
+			<th style="width:auto; padding-top:4px;">&nbsp;&nbsp;&nbsp;&nbsp;所属店舗</th>
+			<td align="left">
+				<select id="searchOfficeCd" />&nbsp;&nbsp;
+			</td>
+			<td align="left">
+				<a onclick="linkSubmit('dosearchOfName');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.png" alt="" />検索</a>
+				<input type="submit" id="dosearchOfName" style="display:none;"/>
+			</td>
+		</tr>
+	</table>
+	</div>
+
+
+
+			<table width="100%">
+				<tr>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage060('06003','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" class="ml30" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="movePage060('06003','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+					</td>
+				</tr>
+			</table>
+
+
+
+	<div class="tableBack ">
+		<table width="100%" class="maillist">
+			<tr class="maillist_title">
+				<td class="nowrap" width="40%">
+					<p>店舗</p>
+				</td>
+				<td  class="end nowrap" align="center"  width="30%">
+					<p>丸め値</p>
+				</td>
+
+				<td  class="end nowrap" align="right"  width="30%">
+					<p  style="margin-right:50px;">設定</p>
+				</td>
+
+			</tr>
+			<tbody id="officeListItems">
+				<tr id="officerow" class="dummy">
+					<td  width="40%">
+						<span id="ofName" />
+					</td>
+					<td align="center"  width="30%">
+						<p>
+						<select id="roundOffValue" style="width:160px;" />
+						</p>
+					</td>
+					<td align="right"  width="30%">
+						<a id="doSaveConfiglink" onclick="dummy" class="btn btn_6c mr10" >
+							保存</a>
+						<input type="submit" id="doSaveConfig"  value="設定する" style="display:none;" class="btn"/>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tableBackTop pt15 pb15">
+			<table width="100%">
+				<tr>
+					<td width="320">
+						&nbsp;
+					</td>
+					<td class="pagerBottom" align="center">&nbsp;
+						<span id="isdspPrevFlg-21" class="prev">
+							<a onclick="movePage060('06003','doMoveSelfPage',0,true,false,false,0);" style="text-decoration:none;">
+							<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a>
+						</span>
+						<span id="pageItems-21">
+							<span id="isNotnowPageFlg" te:omittag="true">
+								<span>
+									<a id="pageNumLinksBottom" onclick="dummy">
+										<span id="page" te:omittag="true"/>
+									</a>
+								</span>
+							</span>
+							<span id="isnowPageFlg" class="stay">
+								<a><span id="page" te:omittag="true"/></a>
+							</span>
+						</span>
+
+						<span id="isdspNextFlg-21" class="next">
+							<a onclick="movePage060('06003','doMoveSelfPage',0,false,true,false,0);" style="text-decoration: none;">次へ
+							<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;
+						</span>
+					</td>
+					<td class="pagerBottom2" width="320" align="right">
+						表示件数:
+						<div id="pageLimit06003Items"><input type="hidden" id="pageLimit06003Index" style="display:none;"/>
+							<span id="pageLimitList" class="dummy">
+								<a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a>
+								<input type="button" id="doSelectPageLimit" style="display:none;"/>
+							</span>
+						</div>
+				</td>
+				</tr>
+			</table>
+		</div>
+
+<input type="submit" id="doCreate" style="display:none"/>
+<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+<input type="hidden" id="pageNum06003"/>
+<input type="hidden" id="pageLimit06003ItemsSave" />
+<input type="hidden" id="page06003"/>
+<input type="hidden" id="clkPrevFlg06003"/>
+<input type="hidden" id="clkNextFlg06003"/>
+<input type="hidden" id="clkLastFlg06003"/>
+<input type="hidden" id="lastPageNum06003"/>
+
+
+</form>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/hmma06000.js"></script>
+<te:include id="tenpoGroupModal" te:src="/layout/hmma/modal/tenpoGroupModal.html" />
+
+</body></html>

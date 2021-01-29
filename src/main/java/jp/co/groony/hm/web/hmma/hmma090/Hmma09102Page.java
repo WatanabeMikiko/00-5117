@@ -275,6 +275,7 @@ public class Hmma09102Page extends Hmma090Page {
 	 * @return
 	 */
 	public Class doUpdate() {
+		this.isDiscountAtSales = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_TOTAL_DISCOUNT));
 
 		//割引マスタリストの取得
 		List<DiscountTicketDto> tempDiscountTicketDtoItems = this.hmma09102Logic.getDiscountTicketDtoList(this.getHansokuUserDto().getCompanyCd(),isDiscountAtSales);

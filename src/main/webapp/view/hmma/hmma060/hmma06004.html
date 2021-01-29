@@ -78,14 +78,17 @@ xml:lang="ja" lang="ja">
 	<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
 	<div id="subMenu">
 		<div id="subMenuCenter" class="pl15">
-			<table>
-				<tr>
-					<td class="stay">
-					<a onclick="linkSubmit('doHmma06004');">勤怠管理</a>
-					<input type="submit" id="doHmma06004" style="display:none;"/>
-					</td>
-				</tr>
-			</table>
+			<ul class="groupTabContainer">
+			<li class="stay">
+					<a onclick="linkSubmit('doHmma06000');">勤怠管理</a>
+					<input type="submit" id="doHmma06000" style="display:none;"/>
+			</li>
+
+			<li>
+			<a onclick="linkSubmit('doHmma06003');">勤務設定</a>
+					<input type="submit" id="doHmma06003" style="display:none;"/>
+			</li>
+			</ul>
 	</div><!-- subMenuCenter -->	</div><!-- subMenu -->
 
 	<!-- 標準メッセージ -->

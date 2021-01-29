@@ -214,6 +214,12 @@ public class Hmma06000Page extends Hmma060Page{
 	@PageScope
 	public String value;
 
+	@PageScope
+	public Integer customDeemedOvertimeHoursDisp;
+
+	@PageScope
+	public Integer customDeemedOvertimeMinutesDisp;
+
 	/**
 	 * 勤怠管理DTO
 	 */
@@ -335,6 +341,59 @@ public class Hmma06000Page extends Hmma060Page{
 	@SubapplicationScope
 	@Required
 	public String pageLimit06000;
+
+	/**
+	 * monthlyDeemedActualWorkHourDisp
+	 */
+	@PageScope
+	public Integer monthlyDeemedActualWorkHourDisp;
+
+	/**
+	 * monthlyDeemedActualWorkMinitusDisp
+	 */
+	@PageScope
+	@NumberConverter(pattern="00")
+	public Integer monthlyDeemedActualWorkMinitusDisp;
+
+	/**
+	 * actualWorkWithoutDeemedMonthlyHourDisp
+	 */
+	@PageScope
+	@NumberConverter(pattern="00")
+	public Integer actualWorkWithoutDeemedMonthlyHourDisp;
+
+	/**
+	 * actualWorkWithoutDeemedMonthlyMinitusDisp
+	 */
+	@PageScope
+	public Integer actualWorkWithoutDeemedMonthlyMinitusDisp;
+
+	/**
+	 * monthlyOverTimeHourDisp
+	 */
+	@PageScope
+	public Integer monthlyOverTimeHourDisp;
+
+	/**
+	 * monthlyOverTimeMinitusDisp
+	 */
+	@PageScope
+	@NumberConverter(pattern="00")
+	public Integer  monthlyOverTimeMinitusDisp;
+
+	/**
+	 * noOvertimeWithoutMonthHourDisp
+	 */
+	@PageScope
+	public Integer noOvertimeWithoutMonthHourDisp;
+
+	/**
+	 * noOvertimeWithoutMonthMinitusDisp
+	 */
+	@PageScope
+	@NumberConverter(pattern="00")
+	public Integer noOvertimeWithoutMonthMinitusDisp;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -1134,6 +1193,10 @@ public class Hmma06000Page extends Hmma060Page{
 			return "selectMonthlyCalendar('hmma06000Form'," + this.label + ",12)";
 		}
 
+		public Class<?> doHmma06003(){
+			return Hmma06003Page.class;
+		}
+
 		/**
 		* スタッフ表示順カスタマイズ
 		* @return
@@ -1142,5 +1205,28 @@ public class Hmma06000Page extends Hmma060Page{
 			return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.SPREAD_USER_DISP_ORDER));
 		}
 
+		/**
+		 * isActualWorkWithoutDeemedCustomizeShiftAttendence
+		 * @return true or false
+		 */
+		public boolean isActualWorkWithoutDeemedCustomizeShiftAttendence() {
+			return isHmmaOvertimeCustomize();
+		}
+
+		/**
+		 * ismonthlyOverTimeHourCustomizeShiftAttendence
+		 * @return true or false
+		 */
+		public boolean ismonthlyOverTimeHourCustomizeShiftAttendence() {
+			return isHmmaOvertimeCustomize();
+		}
+
+		/**
+		 * isNoOvertimeWithoutMonthCustomizeShiftAttendence
+		 * @return true or false
+		 */
+		public boolean isNoOvertimeWithoutMonthCustomizeShiftAttendence() {
+			return isHmmaOvertimeCustomize();
+		}
 }
 
