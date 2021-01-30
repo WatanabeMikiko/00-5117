@@ -230,11 +230,7 @@ public class Hmma06006Page extends Hmma060Page {
 	@PageScope
 	public Integer otherTimeEndMinutes;
 
-	public HaUserAttendanceAgrregateLogic attendanceAggregate;
-
-/*----------------------------------------------*/
-/* 制御項目 									*/
-/*----------------------------------------------*/
+	public HaUserAttendanceAgrregateLogic haUserAttendanceAgrregateLogic;
 
 	/**
 	 * 画面ID
@@ -318,7 +314,7 @@ public class Hmma06006Page extends Hmma060Page {
 
 		//更新メソッドへ
 		this.hmma06006Logic.doSave(objItems , this.hansokuUserDto.getCompanyCd() , this.haUserId , this.getHansokuUserDto() );
-		attendanceAggregate.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
+		haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
 				this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31");
 
 		//メッセージ設定

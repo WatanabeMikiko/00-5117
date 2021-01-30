@@ -427,7 +427,8 @@ public class Hmma00103Page extends Hmma001Page {
 	@PageScope
 	public boolean isDisplayBreakTimeFlg;
 
-	public transient HaUserAttendanceAgrregateLogic attendanceAggregate;
+	public HaUserAttendanceAgrregateLogic haUserAttendanceAgrregateLogic;
+
 	//スプレッド add 20210118 end
 
 /*----------------------------------------------*/
@@ -583,8 +584,7 @@ public class Hmma00103Page extends Hmma001Page {
 
 		Timestamp fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 		Timestamp toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
-		attendanceAggregate=new HaUserAttendanceAgrregateLogic();
-		attendanceAggregate.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	this.hansokuUserDto.getHaUserId(),
+		haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	 this.haUserIdReg,
 				fromDate.toString(),toDate.toString());
 
 

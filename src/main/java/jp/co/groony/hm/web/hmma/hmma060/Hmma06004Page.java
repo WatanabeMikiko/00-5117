@@ -247,9 +247,9 @@ public class Hmma06004Page extends Hmma060Page{
 	public HaUserAttendanceDto targetHaUserAttendanceDto;
 
 
-	public HaUserAttendanceAgrregateLogic attendanceAggregate;
+	public HaUserAttendanceAgrregateLogic haUserAttendanceAgrregateLogic;
 
-/*----------------------------------------------*/
+	/*----------------------------------------------*/
 /* 画面保持項目									*/
 /*----------------------------------------------*/
 	/**
@@ -607,7 +607,7 @@ public class Hmma06004Page extends Hmma060Page{
 		//パラメータの設定
     	haUserId = this.haUserAttendanceItems.get(this.haUserAttendanceIndex).getHaUserId();
 
-    	attendanceAggregate.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
+    	haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
 					this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31");
     	return Hmma06005Page.class;
 	}
