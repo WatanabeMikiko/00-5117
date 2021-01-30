@@ -206,22 +206,17 @@ public class ShiftPatternDto implements Serializable {
 	/**
 	 * Consider evening overtime
 	 */
-	private Boolean evening_overtime;
+	private boolean evening_overtime = true;
 
 	/**
 	 * Consider morining overtime
 	 */
-	private Boolean morning_overtime;
+	private boolean morning_overtime = true;
 
-	/**
-	 * Default over time set as buffer overtime
-	 */
-	private Integer buffer_overtime;
-
-	private Timestamp syncKeyDate;
-
-	private String syncKbn;
-
+//	/**
+//	 * Default over time set as buffer overtime
+//	 */
+//	private Integer buffer_overtime;
 
 	/*-------------------------------------------*/
 	/*-メソッド									-*/
@@ -686,7 +681,7 @@ public class ShiftPatternDto implements Serializable {
 	 * @return Consider evening overtime
 	 */
 	@Column("evening_overtime")
-	public Boolean isEvening_overtime() {
+	public boolean isEvening_overtime() {
 		return evening_overtime;
 	}
 
@@ -694,7 +689,7 @@ public class ShiftPatternDto implements Serializable {
 	 *
 	 * @param evening_overtime
 	 */
-	public void setEvening_overtime(Boolean evening_overtime) {
+	public void setEvening_overtime(boolean evening_overtime) {
 		this.evening_overtime = evening_overtime;
 	}
 
@@ -703,7 +698,7 @@ public class ShiftPatternDto implements Serializable {
 	 * @return Consider morning overtime
 	 */
 	@Column("morning_overtime")
-	public Boolean isMorning_overtime() {
+	public boolean isMorning_overtime() {
 		return morning_overtime;
 	}
 
@@ -711,45 +706,24 @@ public class ShiftPatternDto implements Serializable {
 	 *
 	 * @param morning_overtime
 	 */
-	public void setMorning_overtime(Boolean morning_overtime) {
+	public void setMorning_overtime(boolean morning_overtime) {
 		this.morning_overtime = morning_overtime;
 	}
 
-	/**
-	 *
-	 * @return Deemed over time included into shift
-	 */
-	@Column("buffer_overtime")
-	public Integer getBuffer_overtime() {
-		return buffer_overtime;
-	}
-
-	/**
-	 *
-	 * @param buffer_overtime
-	 */
-	public void setBuffer_overtime(Integer buffer_overtime) {
-		this.buffer_overtime = buffer_overtime;
-	}
-
-	@Column("sync_key_date")
-	public Timestamp getSyncKeyDate() {
-		return syncKeyDate;
-	}
-
-	public void setSyncKeyDate(Timestamp syncKeyDate) {
-		this.syncKeyDate = syncKeyDate;
-	}
-
-	@Column("sync_kbn")
-	public String getSyncKbn() {
-		return syncKbn;
-	}
-
-	public void setSyncKbn(String syncKbn) {
-		this.syncKbn = syncKbn;
-	}
-
-
-
+//	/**
+//	 *
+//	 * @return Deemed over time included into shift
+//	 */
+//	@Column("buffer_overtime")
+//	public Integer getBuffer_overtime() {
+//		return buffer_overtime;
+//	}
+//
+//	/**
+//	 *
+//	 * @param buffer_overtime
+//	 */
+//	public void setBuffer_overtime(Integer buffer_overtime) {
+//		this.buffer_overtime = buffer_overtime;
+//	}
 }

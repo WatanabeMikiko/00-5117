@@ -122,9 +122,10 @@ $(document).ready( function() {
 							<span id="work_start_timeMessage" class="valimes"/>&nbsp;&nbsp;
 							<span id="isCustomizeShift">
 								<b>出勤前残業</b>
-								<input type="radio" style="width: 50px" id="isOverTimeBeforeAttendingWork0" name="isOverTimeBeforeAttendingWork" checked="true" value="0" /><label>あり </label>
-
-								<input type="radio" style="width: 50px" id="isOverTimeBeforeAttendingWork1" name="isOverTimeBeforeAttendingWork" value="1" /><label>なし</label>
+								<div id="evening_overtime">
+									<label><input type="radio" name="evening_overtime" value="true" /><span class="f12 light">有り　／　</span></label>
+									<label><input type="radio" name="evening_overtime" value="false" /><span class="f12 light">無し</span></label>
+								</div>
 							</span>
 						</td>
 
@@ -139,9 +140,10 @@ $(document).ready( function() {
 							<span id="work_end_timeMessage" class="valimes"/>&nbsp;&nbsp;
 							<span id="isMorningOvertimeCustomizeShift">
 								<b>退勤後残業</b>
-								<input type="radio" style="width: 50px" id="isOverTimeAfterLeavingWork0" name="isOverTimeAfterLeavingWork" checked="true" value="0" /><label>あり </label>
-
-								<input type="radio" style="width: 50px" id="isOverTimeAfterLeavingWork1" name="isOverTimeAfterLeavingWork" value="1" /><label>なし</label>
+								<div id="morning_overtime">
+									<label><input type="radio" name="morning_overtime" value="true" /><span class="f12 light">有り　／　</span></label>
+									<label><input type="radio" name="morning_overtime" value="false" /><span class="f12 light">無し</span></label>
+								</div>
 							</span>
 						</td>
 					</tr>
@@ -168,9 +170,9 @@ $(document).ready( function() {
 							<input type="text" id="rest_start_time2" class="inputText time" readonly="readonly" title="休憩時間（開始）"/>
 							<span id="rest_start_time2Message" class="valimes"/>
                             &nbsp;～&nbsp;
-							<input type="text" id="rest_end_time2" class="inputText time"  maxlength="5" title="休憩時間（終了）" />
+							<input type="text" id="rest_end_time2" class="inputText time" readonly="readonly" title="休憩時間（終了）" />
 							<span id="rest_end_time2Message" class="valimes"/> &nbsp; &nbsp; <b>休憩分数</b>
-							<input type="text" class="T_currency inputText" id="breakTime2" readonly="readonly" onkeypress="enterCancel(event||window.event);" style="width:100px;"/>
+							<input type="text" class="T_currency inputText" id="breakTime2" onkeypress="enterCancel(event||window.event);" style="width:100px;"/>
 							<span class="mTani">分</span>
 							<span id="breakTime2Message" class="valimes"/>
 
@@ -212,7 +214,7 @@ $(document).ready( function() {
 							<input type="text" id="impossible_first_end_time" class="inputText time" maxlength="5" title="予約不可時間1（終了）"/>
 							<span id="impossible_first_end_timeMessage" class="valimes"/>
 
-							<br/>
+							<br/><br/>
 
 							<input type="text" id="impossible_second_start_time" class="inputText time" maxlength="5" title="予約不可時間2（開始）"/>
 							<span id="impossible_second_start_timeMessage" class="valimes"/>

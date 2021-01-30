@@ -84,20 +84,10 @@ public class Hmma090B5Logic extends Hmma090Logic {
 		shiftPatternDto.setImpossible_second_start_time(page.impossible_second_start_time);
 		shiftPatternDto.setImpossible_second_end_time(page.impossible_second_end_time);
 
-		Boolean overtimeFlag = null;
-		if(page.isOverTimeAfterLeavingWork != null ) {
-			overtimeFlag = page.isOverTimeAfterLeavingWork == 0 ;
-		}
-		shiftPatternDto.setEvening_overtime(overtimeFlag);
+		shiftPatternDto.setEvening_overtime(page.evening_overtime);
+		shiftPatternDto.setMorning_overtime(page.morning_overtime);
 
-		overtimeFlag= null;
-		if(page.isOverTimeBeforeAttendingWork != null ) {
-			overtimeFlag = page.isOverTimeBeforeAttendingWork == 0 ;
-		}
-
-		shiftPatternDto.setMorning_overtime(overtimeFlag);
-
-		shiftPatternDto.setBuffer_overtime(page.deemed_overTime);
+//		shiftPatternDto.setBuffer_overtime(page.deemed_overTime);
 
 //		// 出勤・退勤時刻の整合性チェック
 //		if ( GrDate.checkTime(shiftPatternDto.getWork_start_time(), shiftPatternDto.getWork_end_time()) == true ) {
@@ -186,8 +176,6 @@ public class Hmma090B5Logic extends Hmma090Logic {
 		shiftPatternDto.setReg_date(GrDate.getSysTimestamp());
 		shiftPatternDto.setUpd_user(page.getHansokuUserDto().getHaUserId());
 		shiftPatternDto.setUpd_date(GrDate.getSysTimestamp());
-		shiftPatternDto.setSyncKeyDate(GrDate.getSysTimestamp());
-		shiftPatternDto.setSyncKbn("0");
 
 		int cnt;
 

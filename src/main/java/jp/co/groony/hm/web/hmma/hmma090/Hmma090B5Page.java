@@ -194,19 +194,19 @@ public class Hmma090B5Page extends Hmma090Page {
 	 * Consider evening overtime
 	 */
 	@PageScope
-	public Integer isOverTimeAfterLeavingWork;
+	public boolean evening_overtime = true;
 
 	/**
 	 * Consider morning overtime
 	 */
 	@PageScope
-	public Integer isOverTimeBeforeAttendingWork;
+	public boolean morning_overtime = true;
 
-	/**
-	 * Buffer overtime
-	 */
-	@PageScope
-	public Integer deemed_overTime;
+//	/**
+//	 * Buffer overtime
+//	 */
+//	@PageScope
+//	public Integer deemed_overTime;
 
 	/**
 	 * To differentiate shift edit and shift addition pages
@@ -268,7 +268,7 @@ public class Hmma090B5Page extends Hmma090Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
@@ -309,7 +309,7 @@ public class Hmma090B5Page extends Hmma090Page {
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 

@@ -223,19 +223,19 @@ public class Hmma090B6Page extends Hmma090Page {
 	 * Consider evening overtime
 	 */
 	@PageScope
-	public Integer isOverTimeAfterLeavingWork;
+	public boolean evening_overtime = true;
 
 	/**
 	 * Consider morning overtime
 	 */
 	@PageScope
-	public Integer isOverTimeBeforeAttendingWork;
+	public boolean morning_overtime = true;
 
-	/**
-	 * Buffer overtime
-	 */
-	@PageScope
-	public Integer deemed_overTime;
+//	/**
+//	 * Buffer overtime
+//	 */
+//	@PageScope
+//	public Integer deemed_overTime;
 
 	/**
 	 * To differentiate shift edit and shift addition pages
@@ -276,7 +276,7 @@ public class Hmma090B6Page extends Hmma090Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
@@ -309,16 +309,11 @@ public class Hmma090B6Page extends Hmma090Page {
 
 		this.rest_start_time2 = this.targetShiftPatternDto.getRest_start_time2();
 		this.rest_start_time3 = this.targetShiftPatternDto.getRest_start_time3();
-		this.deemed_overTime = this.targetShiftPatternDto.getBuffer_overtime();
+//		this.deemed_overTime = this.targetShiftPatternDto.getBuffer_overtime();
 
 
-		if(this.targetShiftPatternDto.isEvening_overtime() != null) {
-			this.isOverTimeAfterLeavingWork = this.targetShiftPatternDto.isEvening_overtime() ? 0:1;
-		}
-
-		if(this.targetShiftPatternDto.isMorning_overtime() != null) {
-			this.isOverTimeBeforeAttendingWork = this.targetShiftPatternDto.isMorning_overtime() ? 0 : 1;
-		}
+		this.evening_overtime = this.targetShiftPatternDto.isEvening_overtime();
+		this.morning_overtime = this.targetShiftPatternDto.isMorning_overtime();
 
 		this.breakTime = this.targetShiftPatternDto.getBreak_minutes();
 		this.breakTime2 =this.targetShiftPatternDto.getBreak_minutes2();
@@ -333,7 +328,7 @@ public class Hmma090B6Page extends Hmma090Page {
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
@@ -357,7 +352,7 @@ public class Hmma090B6Page extends Hmma090Page {
 	 *
 	 * @return
 	 */
-	public Class doUpdate() {
+	public Class<?> doUpdate() {
 
 		//出勤時間
 		if (!this.isShiftAvailableTime(this.work_start_time, this.work_end_time)) {

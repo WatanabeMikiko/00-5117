@@ -121,14 +121,11 @@ $(document).ready( function() {
 							<input type="text" id="work_start_time" class="inputText time" maxlength="5" title="出勤時間"/>
 							<span id="work_start_timeMessage" class="valimes"/>&nbsp;&nbsp;
 							<span id="isCustomizeShift">
-									<b>出勤前残業</b>
-
-								<input type="hidden" id="isOverTimeBeforeAttendingWork"/>
-								<input type="radio" style="width: 50px" id="isOverTimeBeforeAttendingWork0" name="isOverTimeBeforeAttendingWorks"  value="0" />
-								<label for="isOverTimeBeforeAttendingWork0">あり </label>
-
-								<input type="radio" style="width: 50px" id="isOverTimeBeforeAttendingWork1" name="isOverTimeBeforeAttendingWorks" value="1" />
-								<label for="isOverTimeBeforeAttendingWork1">なし</label>
+								<b>出勤前残業</b>
+								<div id="evening_overtime">
+									<label><input type="radio" name="evening_overtime" value="true" /><span class="f12 light">有り　／　</span></label>
+									<label><input type="radio" name="evening_overtime" value="false" /><span class="f12 light">無し</span></label>
+								</div>
 							</span>
 						</td>
 
@@ -142,12 +139,10 @@ $(document).ready( function() {
 							<span id="work_end_timeMessage" class="valimes"/>&nbsp;&nbsp;
 							<span id="isMorningOvertimeCustomizeShift">
 								<b>退勤後残業</b>
-								<input type="hidden" id="isOverTimeAfterLeavingWork"/>
-								<input type="radio" style="width: 50px" id="isOverTimeAfterLeavingWork0" name="isOverTimeAfterLeavingWorks"  value="0" />
-								<label for="isOverTimeAfterLeavingWork0">あり </label>
-
-								<input type="radio" style="width: 50px" id="isOverTimeAfterLeavingWork1" name="isOverTimeAfterLeavingWorks" value="1" />
-								<label for="isOverTimeAfterLeavingWork1">なし</label>
+								<div id="morning_overtime">
+									<label><input type="radio" name="morning_overtime" value="true" /><span class="f12 light">有り　／　</span></label>
+									<label><input type="radio" name="morning_overtime" value="false" /><span class="f12 light">無し</span></label>
+								</div>
 							</span>
 						</td>
 					</tr>
@@ -216,7 +211,7 @@ $(document).ready( function() {
 							<input type="text" id="impossible_first_end_time" class="inputText time" maxlength="5" title="予約不可時間1（終了）"/>
 							<span id="impossible_first_end_timeMessage" class="valimes"/>
 
-							<br/>
+							<br/><br/>
 
 							<input type="text" id="impossible_second_start_time" class="inputText time" maxlength="5" title="予約不可時間2（開始）"/>
 							<span id="impossible_second_start_timeMessage" class="valimes"/>
@@ -233,7 +228,7 @@ $(document).ready( function() {
 		</tr>
 
 		<tr><td colspan="1" align="left" class="tableBackBottom pb10 pt5" rowspan="1">
-			<a class="btn btn_5c centerAuto" onclick="confirmSubmit();" shape="rect">編集</a>
+			<a class="btn btn_5c centerAuto" onclick="linkSubmit('doUpdate');" shape="rect">編集</a>
 			<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none" />
 		</td></tr>
 	</table>
