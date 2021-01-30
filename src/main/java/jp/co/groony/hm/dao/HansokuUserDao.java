@@ -2325,4 +2325,22 @@ public interface HansokuUserDao {
 				"company_cd = /*companyCd*/ ")
 	@Arguments("companyCd")
 	public int selectMaxReservationWebPriorityByCompanyCd(Integer companyCd);
+
+
+	/**
+	 * 責任者ユーザの情報を取得する
+	 * @return
+	 */
+	@Sql(
+			"SELECT " +
+				"* " +
+			"FROM " +
+				"hansoku_user " +
+			"WHERE company_cd = /*companyCd*/ "
+
+			)
+	@Arguments( { "companyCd" } )
+	public List<HansokuUserDto> selectUser( Integer companyCd );
+
+
 }

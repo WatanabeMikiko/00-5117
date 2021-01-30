@@ -438,15 +438,15 @@ public class Hmma001Logic extends HmmaLogic {
 
 		if((yearOfApplication != null || monthOfApplication != null || deemedHours != null || deemedMinutes != null)
 			&&	(yearOfApplication == null || monthOfApplication == null || deemedHours == null || deemedMinutes == null)) {
-			throw new SRuntimeException("Please enter valid deemed hours details");
+			throw new SRuntimeException("適用開始年月が不正です");
 		}
 
 		int year = GrDate.getNowYear();
 		int month = GrDate.getNowMonth();
 
 		if (yearOfApplication != null && monthOfApplication != null) {
-			if (yearOfApplication != year || !(monthOfApplication <= month)) {
-				throw new SRuntimeException("Please select valid year and month");
+			if (monthOfApplication < month) {
+				throw new SRuntimeException("適用開始年月が不正です");
 			}
 
 		}

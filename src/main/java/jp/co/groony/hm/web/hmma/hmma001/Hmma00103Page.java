@@ -7,6 +7,8 @@ import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.text.ParseException;
+import java.util.Calendar;
 import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
@@ -26,7 +28,9 @@ import org.seasar.teeda.extension.util.UploadedFile;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic;
 import jp.co.groony.hm.logic.TenpoGroupLogic;
+import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
 
@@ -422,6 +426,8 @@ public class Hmma00103Page extends Hmma001Page {
 	 */
 	@PageScope
 	public boolean isDisplayBreakTimeFlg;
+
+	public transient HaUserAttendanceAgrregateLogic attendanceAggregate;
 	//スプレッド add 20210118 end
 
 /*----------------------------------------------*/
@@ -554,6 +560,33 @@ public class Hmma00103Page extends Hmma001Page {
 
 		//Update HauserDeemedOverTimeDto
 		this.hmma00103Logic.updateHaUserDeemedOvertime(this);
+
+
+		//初期年取得(現年)
+		Integer year = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "yyyy"));
+		//初期月取得(現月)
+		Integer month = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "MM"));
+		//集計月作成
+		Timestamp startDate=GrDate.getSysTimestamp();
+		try {
+			startDate = GrDate
+					.dateToTimestamp(GrDate.strToDate3(year + "/" + month + "/1", "yyyy/MM/dd"));
+		} catch (ParseException e) {
+			// TODO 自動生成された catch ブロック
+			e.printStackTrace();
+		}
+		Calendar cal = Calendar.getInstance();
+		cal.set(year, month - 1, 1);
+		int last = cal.getActualMaximum(Calendar.DATE);
+		cal.set(year, month - 1, last);
+		Timestamp endDate = new Timestamp(cal.getTimeInMillis());
+
+		Timestamp fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
+		Timestamp toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
+		attendanceAggregate=new HaUserAttendanceAgrregateLogic();
+		attendanceAggregate.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	this.hansokuUserDto.getHaUserId(),
+				fromDate.toString(),toDate.toString());
+
 
 		// 一覧画面に遷移
 		return Hmma00100Page.class;

@@ -289,50 +289,17 @@ public interface HaUserAttendanceDao {
 	 * @return
 	 */
 	@Sql(
-			"SELECT " +
-				"to_timestamp(day.open_date,'YYYY-MM-DD') AS openDate, " +
-				"day.week_cd AS weekCd, " +
-				"day.week_text AS weekText, " +
-				"haad.* " +
-			"FROM ( " +
-				"SELECT " +
-					"to_char(to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count),'YYYY-MM-DD') AS open_date, " +
-					"EXTRACT(DOW FROM to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count)) + 1 AS week_cd," +
-					"(ARRAY['日','月','火','水','木','金','土'])[EXTRACT(DOW FROM to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count)) + 1 ] AS week_text " +
-				"FROM " +
-					"days " +
-				"WHERE " +
-					"days_count < " +
-						"case date_part('month', to_date(/*date*/, 'YYYY-MM-DD')) " +
-							"when 1 then 31 " +
-							"when 2 then " +
-								"case date_part('doy', to_date(to_char(to_date(/*date*/, 'YYYY-MM-DD'), 'yyyy-12-31'), 'yyyy-mm-dd')) " +
-									"when 365 then 28 " +
-									"else 29 " +
-								"end " +
-							"when 3 then 31 " +
-							"when 4 then 30 " +
-							"when 5 then 31 " +
-							"when 6 then 30 " +
-							"when 7 then 31 " +
-							"when 8 then 31 " +
-							"when 9 then 30 " +
-							"when 10 then 31 " +
-							"when 11 then 30 " +
-							"when 12 then 31 " +
-						"end " +
-			") AS day " +
-			"LEFT JOIN " +
-				"ha_user_attendance haad " +
-			"ON " +
-				"haad.company_cd = /*companyCd*/ " +
-				"AND haad.ha_user_id = /*haUserId*/ " +
-				"AND to_char(haad.work_day,'YYYY-MM-DD') = day.open_date " +
+			"SELECT hua.*, huh.huh_work_start_time AS shiftWorkStartTime, huh.huh_work_end_time AS shiftWorkEndTime " +
+			"FROM ha_user_attendance hua " +
+			"LEFT JOIN ha_user_holiday_time huh ON huh.company_cd = hua.company_cd AND huh.huh_day = hua.work_day and " +
+			"huh.huh_user_id = hua.ha_user_id " +
+			"LEFT JOIN shift_pattern sp ON huh.shift_pattern_cd = sp.shift_pattern_cd AND huh.company_cd = sp.company_cd " +
+			"WHERE (hua.work_day >=/*startDate*/ AND hua.work_day <=/*endDate*/) AND hua.ha_user_id=/*haUserId*/ AND hua.company_cd=/*companyCd*/ " +
 			"ORDER BY " +
-				"day.open_date ASC "
+				"hua.work_day ASC "
 			)
 	@Arguments( { "companyCd", "haUserId", "startDate", "endDate"})
-	public List<HaUserAttendanceDto> selectHaUserAttendanceDays( Integer companyCd, String haUserId, Timestamp startDate, Timestamp endtDate );
+	public List<HaUserAttendanceDto> selectHaUserAttendanceDays( Integer companyCd, String haUserId, Timestamp startDate, Timestamp endDate );
 
 
 }

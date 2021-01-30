@@ -36,13 +36,9 @@ public class HmSTaskLuncher {
             HmSTask hmSTask = (HmSTask) container.getComponent(args[1]);
             //タスクにS2コンテナをセット
             hmSTask.setContainer(container);
+          //タスク処理を実行
+            hmSTask.executeTask();
 
-            if(args.length == 6 ) {
-            	hmSTask.executeTask(args[2],args[3],args[4],args[5]);
-            }else {
-            	//タスク処理を実行
-                hmSTask.executeTask();
-            }
 
 
         } catch (Exception e) {

@@ -107,8 +107,10 @@ public class Hmma06004Logic extends Hmma060Logic {
 		startDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 		endDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
 
+		String strMonth = month < 10 ? "0" + month : "" + month ;
+
 		List<HaUserAttendanceAggregateDto> haUserAggregateList = this.haUserAttendanceAggregateDao.selectAggregateOfAllUsers(companyCd,
-				month+""+year,tenpoGroupNo,startDate,endDate,(dispCntFrom-1),
+				year+strMonth,tenpoGroupNo,startDate,endDate,(dispCntFrom-1),
 				(dispCntTo-dispCntFrom+1));
 
 		for(HaUserAttendanceAggregateDto aggregateDto : haUserAggregateList) {
@@ -156,8 +158,10 @@ public class Hmma06004Logic extends Hmma060Logic {
 		startDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 		endDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
 
+		String strMonth = page.month < 10 ? "0" + page.month : "" + page.month ;
+
 		List<HaUserAttendanceAggregateDto> haUserAttendanceExportItems = this.haUserAttendanceAggregateDao.selectAggregateOfAllUsers(page.getHansokuUserDto().getCompanyCd(),
-				page.month+""+page.year,page.tenpoGroup,startDate,endDate,null,null);
+				page.year + strMonth,page.tenpoGroup,startDate,endDate,null,null);
 
 
 		// エクスポートファイルパスの作成

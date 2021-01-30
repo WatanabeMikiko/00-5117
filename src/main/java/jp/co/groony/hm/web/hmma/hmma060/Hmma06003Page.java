@@ -615,9 +615,9 @@ public class Hmma06003Page extends Hmma060Page{
 	 * Redirect to attendance view page
 	 * @return
 	 */
-	public Class<?> doHmma06000() {
+	public Class<?> doHmma06004() {
 
-		return Hmma06000Page.class;
+		return Hmma06004Page.class;
 	}
 
 	/**

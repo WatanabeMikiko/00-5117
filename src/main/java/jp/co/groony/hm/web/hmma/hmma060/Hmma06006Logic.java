@@ -557,6 +557,9 @@ public class Hmma06006Logic extends Hmma060Logic {
 			Integer restTime2 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(11) , timeList.get(10) );
 			Integer restTime3 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(13) , timeList.get(12) );
 
+			restTime1 =  restTime1 == null ? 0 : restTime1;
+			restTime2 =  restTime2 == null ? 0 : restTime2;
+			restTime3 =  restTime3 == null ? 0 : restTime3;
 			Integer totalRestTime = restTime1 + restTime2 + restTime3 ;
 			// 残業時間算出
 			targetDto.setOvertimeWork( HaUserAttendanceLogic.calcOverWorkTime(targetDto, timeList.get(0), timeList.get(1), totalRestTime) );

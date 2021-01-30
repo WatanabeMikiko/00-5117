@@ -14,6 +14,7 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -169,7 +170,6 @@ public class Hmma06006Page extends Hmma060Page {
 	@PageScope
 	public Integer restTime2EndMinutes;
 
-
 	/**
 	 * 休憩開始時間(時)
 	 */
@@ -229,6 +229,8 @@ public class Hmma06006Page extends Hmma060Page {
 	 */
 	@PageScope
 	public Integer otherTimeEndMinutes;
+
+	public HaUserAttendanceAgrregateLogic attendanceAggregate;
 
 /*----------------------------------------------*/
 /* 制御項目 									*/
@@ -316,6 +318,8 @@ public class Hmma06006Page extends Hmma060Page {
 
 		//更新メソッドへ
 		this.hmma06006Logic.doSave(objItems , this.hansokuUserDto.getCompanyCd() , this.haUserId , this.getHansokuUserDto() );
+		attendanceAggregate.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
+				this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31");
 
 		//メッセージ設定
 		FacesMessageUtil.addInfoMessage("Iapp1601");

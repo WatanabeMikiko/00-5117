@@ -24,6 +24,7 @@ import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HaUserAttendanceAggregateDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -244,6 +245,9 @@ public class Hmma06004Page extends Hmma060Page{
 	 */
 	@RedirectScope
 	public HaUserAttendanceDto targetHaUserAttendanceDto;
+
+
+	public HaUserAttendanceAgrregateLogic attendanceAggregate;
 
 /*----------------------------------------------*/
 /* 画面保持項目									*/
@@ -599,8 +603,12 @@ public class Hmma06004Page extends Hmma060Page{
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="year,month,haUserId,tenpoGroup")
 	public Class<?> doHmma06005() {
+
 		//パラメータの設定
     	haUserId = this.haUserAttendanceItems.get(this.haUserAttendanceIndex).getHaUserId();
+
+    	attendanceAggregate.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
+					this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31");
     	return Hmma06005Page.class;
 	}
 

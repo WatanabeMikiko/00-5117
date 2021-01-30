@@ -108,14 +108,18 @@ public class Hmma06005Logic extends Hmma060Logic {
 			tmpLine.add(dto.getWeekText());
 
 // 出勤時間
-			tmpLine.add( dto.getWorkStartTimeStamping() == null ? "" : "" + dto.getWorkStartTimeStamping());
+			tmpLine.add( dto.getWorkStartTimeShift() == null ? "" : "" + GrDate.timestampToStr(dto.getWorkStartTimeShift(), "HH:mm"));
+
+			tmpLine.add( dto.getWorkEndTimeShift() == null ? "" : "" + GrDate.timestampToStr(dto.getWorkEndTimeShift(), "HH:mm"));
+
+			tmpLine.add( dto.getWorkStartTimeStamping() == null ? "" : "" + GrDate.timestampToStr(dto.getWorkStartTimeStamping(), "HH:mm"));
 
 // 退勤時間
-			tmpLine.add( dto.getWorkEndTimeStamping() == null ? "" : "" + dto.getWorkEndTimeStamping());
+			tmpLine.add( dto.getWorkEndTimeStamping() == null ? "" : "" + GrDate.timestampToStr(dto.getWorkEndTimeStamping(), "HH:mm"));
 
-			tmpLine.add( dto.getWorkStartTimeRound() == null ? "" : "" + dto.getWorkStartTimeRound());
+			tmpLine.add( dto.getWorkStartTimeRound() == null ? "" : "" + GrDate.timestampToStr(dto.getWorkStartTimeRound(), "HH:mm"));
 
-			tmpLine.add( dto.getWorkEndTimeRound() == null ? "" : "" +dto.getWorkEndTimeRound());
+			tmpLine.add( dto.getWorkEndTimeRound() == null ? "" : "" + GrDate.timestampToStr(dto.getWorkEndTimeRound(), "HH:mm"));
 
 // 実働時間
 			if (!isWorkTimeExist(dto)) {
@@ -424,7 +428,7 @@ public class Hmma06005Logic extends Hmma060Logic {
 
 			dto.setWorkStartTimeStampingDisp(GrDate.timestampToStr(dto.getWorkStartTimeStamping(), "HH:mm"));
 			dto.setWorkEndTimeStampingDisp(GrDate.timestampToStr(dto.getWorkEndTimeStamping(), "HH:mm"));
-			dto.setWorkStartTimeRoundDisp(GrDate.timestampToStr(dto.getWorkEndTimeRound(), "HH:mm"));
+			dto.setWorkStartTimeRoundDisp(GrDate.timestampToStr(dto.getWorkStartTimeRound(), "HH:mm"));
 			dto.setWorkEndTimeRoundDisp(GrDate.timestampToStr(dto.getWorkEndTimeRound(), "HH:mm"));
 			dto.setWorkStartTimeShiftDisp(GrDate.timestampToStr(dto.getWorkStartTimeShift(), "HH:mm"));
 			dto.setWorkEndTimeShiftDisp(GrDate.timestampToStr(dto.getWorkEndTimeShift(), "HH:mm"));

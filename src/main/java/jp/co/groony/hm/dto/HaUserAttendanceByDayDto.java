@@ -3,6 +3,7 @@ package jp.co.groony.hm.dto;
 import java.io.Serializable;
 import java.sql.Timestamp;
 import java.text.DecimalFormat;
+import java.util.Calendar;
 
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
@@ -810,6 +811,17 @@ public class HaUserAttendanceByDayDto implements Serializable{
 		this.regDate = dto.getRegDate();
 		this.updUser = dto.getUpdUser();
 		this.updDate = 	dto.getUpdDate();
+		this.restTime1StartTime = dto.getRestStartTime();
+		this.restTime1EndTime = dto.getRestEndTime();
+
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(dto.getWorkDay());
+
+		int day = cal.get(Calendar.DATE);
+		int month = cal.get(Calendar.MONTH);
+
+		this.targetDay = day < 10 ? "0" + day : "" + day;
+		this.targetYearMonth = cal.get(Calendar.YEAR) + "" + (month < 10 ? "0" + (month + 1) : (month + 1));
 
 
 	}
