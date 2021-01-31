@@ -219,8 +219,8 @@ public class HaUserAttendanceAgrregateLogic {
 						GrDate.timestampToDate(attendanceInnerDto.getWorkDay()));
 
 				if (huhtList.length > 0) {
-					haUserAttendanceByDayDto.setWorkStartTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkStartTime(), null));
-					haUserAttendanceByDayDto.setWorkEndTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkEndTime(), null));
+					haUserAttendanceByDayDto.setWorkStartTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkStartTime(), "MILLISECOND"));
+					haUserAttendanceByDayDto.setWorkEndTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
 				} else {
 					haUserAttendanceByDayDto.setWorkStartTimeShift(null);
 					haUserAttendanceByDayDto.setWorkEndTimeShift(null);
@@ -393,8 +393,8 @@ public class HaUserAttendanceAgrregateLogic {
 	 */
 	private void calculateWorkingTime(HaUserAttendanceDto haUserAttendanceDto,
 			HaUserAttendanceByDayDto haUserAttendanceByDayDto) {
-		Integer loginTime = this.getMinutes(haUserAttendanceDto.getRoundOffWorkStartTime());
-		Integer logoutTime = this.getMinutes(haUserAttendanceDto.getRoundOffWorkEndTime());
+		Integer loginTime = this.getMinutes(haUserAttendanceByDayDto.getWorkStartTimeRound());
+		Integer logoutTime = this.getMinutes(haUserAttendanceByDayDto.getWorkEndTimeRound());
 		Integer restTime1 = haUserAttendanceDto.getRestTime() == null ? 0 : haUserAttendanceDto.getRestTime();
 		Integer restTime2 = haUserAttendanceDto.getRestTime2() == null ? 0 : haUserAttendanceDto.getRestTime2();
 		Integer restTime3 = haUserAttendanceDto.getRestTime3() == null ? 0 : haUserAttendanceDto.getRestTime3();

@@ -108,13 +108,17 @@ public class HaUserAttendanceLogic {
 		if( null == minutes ) {
 			return null;
 		}
+		boolean minus = minutes < 0;
+		if(minus)minutes *= -1;
 		int hour = getMinutesToHourInternal(minutes);
-		int min  = getMinutesInternal(minutes);
+		int min = getMinutesInternal(minutes);
 
 		StringBuilder sb = new StringBuilder();
+		if(minus)sb.append("-");
 		sb.append(hour);
 		sb.append(":");
 		sb.append(String.format("%1$02d", min));
+
 		return sb.toString();
 	}
 
