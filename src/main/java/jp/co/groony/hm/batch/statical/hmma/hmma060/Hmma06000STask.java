@@ -38,16 +38,24 @@ public class Hmma06000STask extends HmSTask {
 	public Timestamp fromDate;
 
 	/**
-	 *
+	 * toDate
 	 */
 	public Timestamp toDate;
 
-
+	/**
+	 * cParamMastDao
+	 */
 	public CParamMastDao cParamMastDao;
 
-	public HansokuUserDao hosokuDao;
+	/**
+	 * 販促ユーザDAO
+	 */
+	public HansokuUserDao hansokuUserDao;
 
-	public HaUserAttendanceAgrregateLogic attendanceLogic;
+	/**
+	 * haUserAttendanceAgrregateLogic
+	 */
+	public HaUserAttendanceAgrregateLogic haUserAttendanceAgrregateLogic;
 
 	/**
 	 * バッチ処理の実行
@@ -67,7 +75,7 @@ public class Hmma06000STask extends HmSTask {
 					if (!GrStr.isBlank(cParamMastDto.getParamValue())) {
 						this.companyCd = cParamMastDto.getCompanyCd();
 
-						List<HansokuUserDto> userList = hosokuDao.selectUser(this.companyCd);
+						List<HansokuUserDto> userList = hansokuUserDao.selectUser(this.companyCd);
 						for (HansokuUserDto user : userList) {
 
 							this.haUserId = user.getHaUserId();
@@ -87,7 +95,7 @@ public class Hmma06000STask extends HmSTask {
 
 							this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 							this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
-							attendanceLogic.processAttendance(this.companyCd.toString(),  this.haUserId,  this.fromDate.toString(),  this.toDate.toString());
+							haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,  this.fromDate.toString(),  this.toDate.toString());
 
 						}
 

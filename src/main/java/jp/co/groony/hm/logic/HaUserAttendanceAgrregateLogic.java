@@ -127,9 +127,9 @@ public class HaUserAttendanceAgrregateLogic {
 				.selectLatestDeemedSettings(this.companyCd, this.haUserId);
 
 		if (haUserDeemedOvertimeDto != null) {
-			Integer month = null;
 
-			Calendar cal = Calendar.getInstance();
+			this.targetYearMonth = GrDate.timestampToStr(this.fromDate, "yyyyMM");
+			this.monthlyTargetYearMonth = this.targetYearMonth;
 
 			List<HaUserAttendanceDto> hauserAttendanceList = this.haUserAttendanceDao
 					.selectHaUserAttendanceDays(this.companyCd, this.haUserId, this.fromDate, this.toDate);
@@ -177,11 +177,6 @@ public class HaUserAttendanceAgrregateLogic {
 
 				haUserAttendanceByDayDto = new HaUserAttendanceByDayDto();
 				haUserAttendanceByDayDto.clone(attendanceInnerDto);
-
-				cal.setTime(attendanceInnerDto.getWorkDay());
-				month = cal.get(Calendar.MONTH);
-
-				this.targetYearMonth = cal.get(Calendar.YEAR) + "" + (month < 10 ? "0" + (month + 1) : (month + 1));
 
 				haUserAttendanceByDayDto.setTargetYearMonth(this.targetYearMonth);
 				haUserAttendanceByDayDto.setTargetDay(this.getDayByTimestamp(attendanceInnerDto.getWorkDay()));
@@ -264,7 +259,6 @@ public class HaUserAttendanceAgrregateLogic {
 						: attendanceInnerDto.getOvertimeWork();
 				this.totalOtherTime += haUserAttendanceByDayDto.getOtherTime() == null ? 0
 						: haUserAttendanceByDayDto.getOtherTime();
-				this.monthlyTargetYearMonth = haUserAttendanceByDayDto.getTargetYearMonth();
 
 			}
 			//set total values of month to aggregate instance
@@ -280,13 +274,11 @@ public class HaUserAttendanceAgrregateLogic {
 			} else {
 				this.haUserAttendanceAggregateDao.update(haUserAttendanceAggregateDto);
 			}
-
 			this.resetTotalValues();
 			cnt = 0;
-
 		} else {
-
-
+			//販促ユーザみなし残業テーブルに対象レコードがない場合、処理しない。
+			//ログ出力する？
 		}
 
 	}

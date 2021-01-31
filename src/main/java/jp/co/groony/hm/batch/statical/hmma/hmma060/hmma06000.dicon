@@ -30,7 +30,7 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
-	<component name="attendanceLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic" instance="prototype"/>
+	<component name="haUserAttendanceAgrregateLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic" instance="prototype"/>
 
 
 	</components>
