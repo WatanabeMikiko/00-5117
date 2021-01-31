@@ -600,9 +600,10 @@ public class Hmma06004Page extends Hmma060Page{
 	/**
 	 * 日別出勤簿画面遷移
 	 * @return
+	 * @throws ParseException
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="year,month,haUserId,tenpoGroup")
-	public Class<?> doHmma06005() {
+	public Class<?> doHmma06005() throws ParseException {
 
 		//パラメータの設定
     	haUserId = this.haUserAttendanceItems.get(this.haUserAttendanceIndex).getHaUserId();

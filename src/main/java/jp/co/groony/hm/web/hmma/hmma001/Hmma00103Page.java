@@ -504,9 +504,10 @@ public class Hmma00103Page extends Hmma001Page {
 	/**
 	 * 更新
 	 * @return
+	 * @throws ParseException
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="haUserNameSearch,haUserGrpCdSerach,roleKbnSearch,tenpoGroupNoSearch,pageNum00100,sortType00100,pageLimit00100")
-	public Class doUpdate() throws IOException {
+	public Class doUpdate() throws IOException, ParseException {
 
 		// 入力値チェック
 		this.hmma00103Logic.validateHaUserId( this.hansokuUserDto.getCompanyCd(), this.haUserIdReg, this.haUserIdOld );

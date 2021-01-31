@@ -1,23 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
 	"http://www.seasar.org/dtd/components24.dtd">
-	<components>
+<components>
 	<include path="j2ee.dicon"/>
-  <include path="dao.dicon"/>
+	<include path="dao.dicon"/>
 
 	<component name="hmma06000" class="jp.co.groony.hm.batch.statical.hmma.hmma060.Hmma06000STask" instance="prototype" />
 
-  <component name="HaUserAttendanceAggregateDao" class="jp.co.groony.hm.dao.HaUserAttendanceAggregateDao">
-  	<aspect>dao.interceptor</aspect>
-  </component>
+	<component name="HaUserAttendanceAggregateDao" class="jp.co.groony.hm.dao.HaUserAttendanceAggregateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 
+	<!-- HaUserAttendanceByDayDao -->
 	<component name="HaUserAttendanceByDayDao" class="jp.co.groony.hm.dao.HaUserAttendanceByDayDao">
   		<aspect>dao.interceptor</aspect>
   	</component>
+	<!-- HaUserDeemedOvertimeDao -->
   	<component name="HaUserDeemedOvertimeDao" class="jp.co.groony.hm.dao.HaUserDeemedOvertimeDao">
   		<aspect>dao.interceptor</aspect>
   	</component>
-
+	<!-- HaUserAttendanceDao -->
   	<component name="HaUserAttendanceDao" class="jp.co.groony.hm.dao.HaUserAttendanceDao">
   		<aspect>dao.interceptor</aspect>
   	</component>
@@ -25,12 +27,30 @@
 	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
-	<!-- パラメータマスタ（会社単位）DAO -->
+	<!-- 販促ユーザDAO -->
 	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
+	<!-- 店員休日時間DAO -->
+	<component name="HaUserHolidayTimeDao" class="jp.co.groony.hm.dao.HaUserHolidayTimeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- AttendanceRoundoffDao -->
+	<component name="AttendanceRoundoffDao" class="jp.co.groony.hm.dao.AttendanceRoundoffDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗グループ -->
+	<component name="TenpoGroupDao" class="jp.co.groony.hm.dao.TenpoGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 店舗グループマッピング -->
+	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 
-	<component name="haUserAttendanceAgrregateLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic" instance="prototype"/>
+	<!-- 店舗グループテキスト共通ロジック -->
+	<component name="HmTenpoGroupLogic" class="jp.co.groony.hm.logic.HmTenpoGroupLogic"/>
+	<!-- HaUserAttendanceAgrregateLogic -->
+	<component name="HaUserAttendanceAgrregateLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic"/>
 
-
-	</components>
+</components>

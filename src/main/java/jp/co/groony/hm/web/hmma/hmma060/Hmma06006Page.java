@@ -1,6 +1,7 @@
 package jp.co.groony.hm.web.hmma.hmma060;
 
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
@@ -309,8 +310,9 @@ public class Hmma06006Page extends Hmma060Page {
 	/**
 	 * 保存処理
 	 * @return
+	 * @throws ParseException
 	 */
-	public Class<?> doSave() {
+	public Class<?> doSave() throws ParseException {
 
 		//更新メソッドへ
 		this.hmma06006Logic.doSave(objItems , this.hansokuUserDto.getCompanyCd() , this.haUserId , this.getHansokuUserDto() );

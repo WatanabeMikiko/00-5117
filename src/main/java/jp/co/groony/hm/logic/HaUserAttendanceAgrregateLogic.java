@@ -1,18 +1,24 @@
 package jp.co.groony.hm.logic;
 
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import jp.co.groony.hm.dao.AttendanceRoundoffDao;
 import jp.co.groony.hm.dao.HaUserAttendanceAggregateDao;
 import jp.co.groony.hm.dao.HaUserAttendanceByDayDao;
 import jp.co.groony.hm.dao.HaUserAttendanceDao;
 import jp.co.groony.hm.dao.HaUserDeemedOvertimeDao;
+import jp.co.groony.hm.dao.HaUserHolidayTimeDao;
+import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dto.HaUserAttendanceAggregateDto;
 import jp.co.groony.hm.dto.HaUserAttendanceByDayDto;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 import jp.co.groony.hm.dto.HaUserDeemedOvertimeDto;
+import jp.co.groony.hm.dto.HaUserHolidayTimeDto;
+import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.util.GrDate;
 
 public class HaUserAttendanceAgrregateLogic {
@@ -36,6 +42,26 @@ public class HaUserAttendanceAgrregateLogic {
 	 * haUserAttendanceDao
 	 */
 	public HaUserAttendanceDao haUserAttendanceDao;
+
+	/**
+	 * 店員休日時間DAO
+	 */
+	public HaUserHolidayTimeDao haUserHolidayTimeDao;
+
+	/**
+	 * AttendanceRoundoffDao
+	 */
+	public AttendanceRoundoffDao attendanceRoundoffDao;
+
+	/**
+	 * 販促ユーザDAO
+	 */
+	public HansokuUserDao hansokuUserDao;
+
+	/**
+	 * 店舗グループテキスト共通ロジック
+	 */
+	public HmTenpoGroupLogic hmTenpoGroupLogic;
 
 	/**
 	 * companyCd
@@ -115,8 +141,9 @@ public class HaUserAttendanceAgrregateLogic {
 
 	/**
 	 * Process attendance calculations for deemed hours
+	 * @throws ParseException
 	 */
-	public void processAttendance(String companyCd, String haUserId, String fromDate, String toDate) {
+	public void processAttendance(String companyCd, String haUserId, String fromDate, String toDate) throws ParseException {
 
 		this.companyCd = Integer.parseInt(companyCd);
 		this.haUserId = haUserId;
@@ -130,6 +157,10 @@ public class HaUserAttendanceAgrregateLogic {
 
 			this.targetYearMonth = GrDate.timestampToStr(this.fromDate, "yyyyMM");
 			this.monthlyTargetYearMonth = this.targetYearMonth;
+
+			HansokuUserDto hansokuUserDto = this.hansokuUserDao.selectById(this.companyCd, haUserId);
+			Integer officeCd = hmTenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(hansokuUserDto.getTenpoGroupNo());
+			Integer roundoffValue = this.attendanceRoundoffDao.selectById(this.companyCd, officeCd);
 
 			List<HaUserAttendanceDto> hauserAttendanceList = this.haUserAttendanceDao
 					.selectHaUserAttendanceDays(this.companyCd, this.haUserId, this.fromDate, this.toDate);
@@ -172,6 +203,8 @@ public class HaUserAttendanceAgrregateLogic {
 
 			//Processing segregated dto(s)
 
+			HaUserHolidayTimeDto[] huhtList= null;
+
 			//attendance by day for complete month
 			for (HaUserAttendanceDto attendanceInnerDto : hauserAttendanceList) {
 
@@ -180,6 +213,25 @@ public class HaUserAttendanceAgrregateLogic {
 
 				haUserAttendanceByDayDto.setTargetYearMonth(this.targetYearMonth);
 				haUserAttendanceByDayDto.setTargetDay(this.getDayByTimestamp(attendanceInnerDto.getWorkDay()));
+
+				huhtList = haUserHolidayTimeDao.selectHaUserWorkdayList(this.companyCd, officeCd, this.haUserId,
+						GrDate.timestampToDate(attendanceInnerDto.getWorkDay()),
+						GrDate.timestampToDate(attendanceInnerDto.getWorkDay()));
+
+				if (huhtList.length > 0) {
+					haUserAttendanceByDayDto.setWorkStartTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkStartTime(), null));
+					haUserAttendanceByDayDto.setWorkEndTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkEndTime(), null));
+				} else {
+					haUserAttendanceByDayDto.setWorkStartTimeShift(null);
+					haUserAttendanceByDayDto.setWorkEndTimeShift(null);
+				}
+				if (haUserAttendanceByDayDto.getWorkStartTimeStamping() != null && haUserAttendanceByDayDto.getWorkEndTimeStamping() != null && roundoffValue != null) {
+					haUserAttendanceByDayDto.setWorkStartTimeRound(GrDate.MinutecCeil(haUserAttendanceByDayDto.getWorkStartTimeStamping(), roundoffValue));
+					haUserAttendanceByDayDto.setWorkEndTimeRound(GrDate.MinutecFloor(haUserAttendanceByDayDto.getWorkEndTimeStamping(), roundoffValue));
+				} else {
+					haUserAttendanceByDayDto.setWorkStartTimeRound(null);
+					haUserAttendanceByDayDto.setWorkEndTimeRound(null);
+				}
 
 				this.calculateWorkingTime(attendanceInnerDto, haUserAttendanceByDayDto);
 				this.calculateActualLaborWithoutDeeming(attendanceInnerDto, haUserAttendanceByDayDto);
@@ -564,16 +616,4 @@ public class HaUserAttendanceAgrregateLogic {
 
 		this.totalOtherTime = 0;
 	}
-
-	private int getHoursToMinutes(Timestamp ts) {
-
-		if (ts == null) {
-			return 0;
-		}
-		Calendar cal = Calendar.getInstance();
-		cal.setTime(ts);
-		return cal.get(Calendar.HOUR);
-	}
-
-
 }
