@@ -14,6 +14,10 @@ function submitGroup(goodsGroup) {
 }
 
 function selectGoods(obj, name, goodsId, groupId, workingHours, adjustmentTime) {
+
+	if (window.parent.selectFrame.selectGoodsClickFlg) return;
+	window.parent.selectFrame.selectGoodsClickFlg = true;
+
 	var ret = window.parent.selectFrame.addGoods(name, goodsId, groupId); //hmma02812.html
 	if(ret) {
 		obj.className = "itemGoodsSelected";
@@ -64,6 +68,8 @@ function selectGoods(obj, name, goodsId, groupId, workingHours, adjustmentTime) 
 		//商品工程取得のため選択商品のiframeをサブミットする
 		window.parent.selectFrame.setRegistData();
 		window.parent.selectFrame.doAddGoodsSelectGoodsProcessSubmit(); //hmma02812.html
+	} else {
+		window.parent.selectFrame.selectGoodsClickFlg = false;
 	}
 }
 
