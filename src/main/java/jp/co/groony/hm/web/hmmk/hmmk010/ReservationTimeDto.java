@@ -495,6 +495,17 @@ public class ReservationTimeDto implements Serializable {
 	}
 
 	/**
+	 * 指名スタッフ予約不可能時間帯判定結果
+	 * @return 判定結果
+	 */
+	public boolean isTimeStaff() {
+		if(ReservStatus.NG_TIME_STAFF == this.reservStatus)
+			return true;
+		else
+			return false;
+	}
+
+	/**
 	 * 行の高さ 取得
 	 * @return 行の高さ(単位は px)
 	 */

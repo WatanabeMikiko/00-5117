@@ -1731,13 +1731,14 @@ public class Hmmk010Logic extends HmmkLogic {
 								Calendar calRsvStTime = GrDate.cnvTimestamp2Calendar(reservationDto.getReservationStartTime());
 								Calendar calRsvEdTime = GrDate.cnvTimestamp2Calendar(reservationDto.getReservationEndTime());
 
-								//(予約可能 OR 営業時間内に処理不可能) AND
+								//(予約可能 OR 営業時間内に処理不可能 OR 指名スタッフ予約不可能時間帯) AND
 								//(判定開始時刻 = 予約開始時刻 OR
 								//(判定開始時刻 < 予約開始時刻 AND 判定終了時刻 > 予約開始時刻) OR
 								//(判定開始時刻 > 予約開始時刻 AND 判定終了時刻 < 予約終了時刻) OR
 								//(判定開始時刻 > 予約開始時刻 AND 判定開始時刻 < 予約終了時刻 AND 判定終了時刻 > 予約終了時刻) OR
 								//(判定終了時刻 = 予約終了時刻))
-								if((rsvTime.isReservation() || rsvTime.isOverTime()) &&
+								//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+								if((rsvTime.isReservation() || rsvTime.isOverTime() || rsvTime.isTimeStaff()) &&
 										(calStart.equals(calRsvStTime) ||
 										(calStart.before(calRsvStTime) && calEnd.after(calRsvStTime)) ||
 										(calStart.after(calRsvStTime) && calEnd.before(calRsvEdTime)) ||
@@ -1926,29 +1927,29 @@ public class Hmmk010Logic extends HmmkLogic {
 						reservationDate,
 						tmStart,
 						tmEnd, workdayList, beforeDateWorkdayList, haUserAttendanceEnable)) {
-					//	担当者の予約不可時間に該当する場合
-					//	timeTable.setReservStatusNotTimeStaff();
-					//	既に予約が入ってる場合に担当者の予約不可時間に該当すると予約がカウントされなくなる
-					//	※一番最後に作業時間を加味した勤務時間外を不可時間に戻す
-					if (rsvDtoList != null && getMatchTantouIdCount(hansokuUserDto.getHaUserId(), rsvDtoList) > 0) {
-						Calendar calStart = GrDate.cnvTimestamp2Calendar(timeTable.getStartTime());
-						Calendar calEnd = GrDate.cnvTimestamp2Calendar(timeTable.getStartTime());
-						calEnd.add(Calendar.MINUTE, 5);
-						for (ReservationDto rsvDto : rsvDtoList) {
-							if (!hansokuUserDto.getHaUserId().equals(rsvDto.getTantouId())) {
-								continue;
-							}
-							Calendar calStaffStTime = GrDate.cnvTimestamp2Calendar(rsvDto.getStaffStartTime());
-							calStaffStTime.add(Calendar.MINUTE, 5);
-							Calendar calStaffEdTime = GrDate.cnvTimestamp2Calendar(rsvDto.getStaffEndTime());
-							calStaffEdTime.add(Calendar.MINUTE, -5);
-							if (calEnd.before(calStaffStTime) || calStart.after(calStaffEdTime)) {
-								timeTable.setReservStatusNotTimeStaff();
-							}
-						}
-					} else {
+//					//	担当者の予約不可時間に該当する場合
+//					//	timeTable.setReservStatusNotTimeStaff();
+//					//	既に予約が入ってる場合に担当者の予約不可時間に該当すると予約がカウントされなくなる
+//					//	※一番最後に作業時間を加味した勤務時間外を不可時間に戻す
+//					if (rsvDtoList != null && getMatchTantouIdCount(hansokuUserDto.getHaUserId(), rsvDtoList) > 0) {
+//						Calendar calStart = GrDate.cnvTimestamp2Calendar(timeTable.getStartTime());
+//						Calendar calEnd = GrDate.cnvTimestamp2Calendar(timeTable.getStartTime());
+//						calEnd.add(Calendar.MINUTE, 5);
+//						for (ReservationDto rsvDto : rsvDtoList) {
+//							if (!hansokuUserDto.getHaUserId().equals(rsvDto.getTantouId())) {
+//								continue;
+//							}
+//							Calendar calStaffStTime = GrDate.cnvTimestamp2Calendar(rsvDto.getStaffStartTime());
+//							calStaffStTime.add(Calendar.MINUTE, 5);
+//							Calendar calStaffEdTime = GrDate.cnvTimestamp2Calendar(rsvDto.getStaffEndTime());
+//							calStaffEdTime.add(Calendar.MINUTE, -5);
+//							if (calEnd.before(calStaffStTime) || calStart.after(calStaffEdTime)) {
+//								timeTable.setReservStatusNotTimeStaff();
+//							}
+//						}
+//					} else {
 						timeTable.setReservStatusNotTimeStaff();
-					}
+//					}
 				} else {
 
 					//担当者が他店へヘルプ中、またはヘルプユーザで予約不可
@@ -2181,13 +2182,14 @@ public class Hmmk010Logic extends HmmkLogic {
 					Calendar calRsvStTime = GrDate.cnvTimestamp2Calendar(rsvDto.getReservationStartTime());
 					Calendar calRsvEdTime = GrDate.cnvTimestamp2Calendar(rsvDto.getReservationEndTime());
 
-					//(予約可能 OR 営業時間内に処理不可能) AND
+					//(予約可能 OR 営業時間内に処理不可能 OR 指名スタッフ予約不可能時間帯) AND
 					//(判定開始時刻 = 予約開始時刻 OR
 					//(判定開始時刻 < 予約開始時刻 AND 判定終了時刻 > 予約開始時刻) OR
 					//(判定開始時刻 > 予約開始時刻 AND 判定終了時刻 < 予約終了時刻) OR
 					//(判定開始時刻 > 予約開始時刻 AND 判定開始時刻 < 予約終了時刻 AND 判定終了時刻 > 予約終了時刻) OR
 					//(判定終了時刻 = 予約終了時刻))
-					if((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime()) &&
+					//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+					if((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff()) &&
 							(calStart.equals(calRsvStTime) ||
 							(calStart.before(calRsvStTime) && calEnd.after(calRsvStTime)) ||
 							(calStart.after(calRsvStTime) && calEnd.before(calRsvEdTime)) ||
@@ -2197,7 +2199,8 @@ public class Hmmk010Logic extends HmmkLogic {
 						// 予約数加算
 						rsvTimeTbl.addAllCount();
 
-						if(rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime()) {
+						//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+						if(rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff()) {
 
 							if(0 < seatCount && seatCount <= rsvTimeTbl.getAllCount()) {
 								// 座席数オーバー
@@ -2207,13 +2210,14 @@ public class Hmmk010Logic extends HmmkLogic {
 					}
 				}
 
-				//(予約可能 OR 営業時間内に処理不可能) AND
+				//(予約可能 OR 営業時間内に処理不可能 OR 指名スタッフ予約不可能時間帯) AND
 				//(判定開始時刻 = 予約開始時刻 OR
 				//(判定開始時刻 < 予約開始時刻 AND 判定終了時刻 > 予約開始時刻) OR
 				//(判定開始時刻 > 予約開始時刻 AND 判定終了時刻 < 予約終了時刻) OR
 				//(判定開始時刻 > 予約開始時刻 AND 判定開始時刻 < 予約終了時刻 AND 判定終了時刻 > 予約終了時刻) OR
 				//(判定終了時刻 = 予約終了時刻))
-				if((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime()) &&
+				//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+				if((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff()) &&
 						(calStart.equals(calStaffStTime) ||
 						(calStart.before(calStaffStTime) && calEnd.after(calStaffStTime)) ||
 						(calStart.after(calStaffStTime) && calEnd.before(calStaffEdTime)) ||
@@ -2238,7 +2242,8 @@ public class Hmmk010Logic extends HmmkLogic {
 						}
 					}
 
-					if(rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime()) {
+					//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+					if(rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff()) {
 						if(resrvCapacity <= rsvTimeTbl.getStaffCount()) {
 							// 対応可能人数制限オーバー
 							if(null == hansokuUserDto)
@@ -2583,20 +2588,20 @@ public class Hmmk010Logic extends HmmkLogic {
 		}
 	}
 
-	/**
-	 * 担当者がユーザIDに一致する予約をカウント
-	 * @author kakuta
-	 *
-	 * @param haUserId
-	 * @param rsvDtoList
-	 * @return
-	 */
-	private int getMatchTantouIdCount(String haUserId, List<ReservationDto> rsvDtoList) {
-		if (haUserId == null || rsvDtoList == null) return 0;
-		int cnt=0;
-		for (ReservationDto rsvDto : rsvDtoList) {
-			if (haUserId.equals(rsvDto.getTantouId())) cnt++;
-		}
-		return cnt;
-	}
+//	/**
+//	 * 担当者がユーザIDに一致する予約をカウント
+//	 * @author kakuta
+//	 *
+//	 * @param haUserId
+//	 * @param rsvDtoList
+//	 * @return
+//	 */
+//	private int getMatchTantouIdCount(String haUserId, List<ReservationDto> rsvDtoList) {
+//		if (haUserId == null || rsvDtoList == null) return 0;
+//		int cnt=0;
+//		for (ReservationDto rsvDto : rsvDtoList) {
+//			if (haUserId.equals(rsvDto.getTantouId())) cnt++;
+//		}
+//		return cnt;
+//	}
 }

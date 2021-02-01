@@ -1417,13 +1417,14 @@ public class Hmml01003Logic extends Hmml010Logic {
 						Calendar calRsvEdTime = GrDate.cnvTimestamp2Calendar(rsvDto.getReservationEndTime());
 
 						// 登録済み予約時間内の予約タイムリストについてチェックする
-						// (予約可能 OR 営業時間内に処理不可能) AND
+						// (予約可能 OR 営業時間内に処理不可能 OR 指名スタッフ予約不可能時間帯) AND
 						// (判定開始時刻 = 予約開始時刻 OR
 						// (判定開始時刻 < 予約開始時刻 AND 判定終了時刻 > 予約開始時刻) OR
 						// (判定開始時刻 > 予約開始時刻 AND 判定終了時刻 < 予約終了時刻) OR
 						// (判定開始時刻 > 予約開始時刻 AND 判定開始時刻 < 予約終了時刻 AND 判定終了時刻 > 予約終了時刻) OR
 						// (判定終了時刻 = 予約終了時刻))
-						if ((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime())
+						//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+						if ((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff())
 								&& (calStart.equals(calRsvStTime)
 										|| (calStart.before(calRsvStTime) && calEnd.after(calRsvStTime))
 										|| (calStart.after(calRsvStTime) && calEnd.before(calRsvEdTime))
@@ -1433,7 +1434,8 @@ public class Hmml01003Logic extends Hmml010Logic {
 							// 予約数加算
 							rsvTimeTbl.addAllCount();
 
-							if (rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime()) {
+							//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+							if (rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff()) {
 
 								if (0 < seatCount && seatCount <= rsvTimeTbl.getAllCount()) {
 									// 座席数オーバー seatCount=0
@@ -1456,15 +1458,15 @@ public class Hmml01003Logic extends Hmml010Logic {
 						|| (calEnd.equals(calRegistEdTime)))) {
 
 					// 登録済み予約時間内の予約タイムリストについてチェックする
-					// (予約可能 OR 営業時間内に処理不可能) AND
+					// (予約可能 OR 営業時間内に処理不可能 OR 指名スタッフ予約不可能時間帯) AND
 					// (判定開始時刻 = 予約開始時刻 OR
 					// (判定開始時刻 < 予約開始時刻 AND 判定終了時刻 > 予約開始時刻) OR
 					// (判定開始時刻 > 予約開始時刻 AND 判定終了時刻 < 予約終了時刻) OR
 					// (判定開始時刻 > 予約開始時刻 AND 判定開始時刻 < 予約終了時刻 AND 判定終了時刻 > 予約終了時刻)
 					// OR
 					// (判定終了時刻 = 予約終了時刻))
-					if ((rsvTimeTbl.isReservation()
-							|| rsvTimeTbl.isOverTime())
+					//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+					if ((rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff())
 							&& (calStart.equals(calStaffStTime)
 									|| (calStart.before(calStaffStTime) && calEnd.after(calStaffStTime))
 									|| (calStart.after(calStaffStTime) && calEnd.before(calStaffEdTime))
@@ -1489,7 +1491,8 @@ public class Hmml01003Logic extends Hmml010Logic {
 							}
 						}
 
-						if (rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime()) {
+						//#4984 時間重複しているのにLMから予約が入ってきてしまう対応により条件に指名スタッフ予約不可能時間帯を追加
+						if (rsvTimeTbl.isReservation() || rsvTimeTbl.isOverTime() || rsvTimeTbl.isTimeStaff()) {
 							if (resrvCapacity <= rsvTimeTbl.getStaffCount()) {
 								// 対応可能人数制限オーバー
 								errorMessage.setMessageId("Eapp5009");
