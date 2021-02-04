@@ -4,17 +4,16 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.ShiftPatternDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.web.hmma.hmma090.Hmma090Page;
-
 import org.apache.commons.lang.StringUtils;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.RedirectScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.ShiftPatternDto;
 
 /**
  * シフトパターン登録
@@ -150,6 +149,34 @@ public class Hmma090B4Page extends Hmma090Page {
 	public Timestamp rest_end_time;
 
 	/**
+	 * 休憩開始時間2
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp rest_start_time2;
+
+	/**
+	 * 休憩終了時間2
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp rest_end_time2;
+
+	/**
+	 * 休憩開始時間3
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp rest_start_time3;
+
+	/**
+	 * 休憩終了時間3
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp rest_end_time3;
+
+	/**
 	 * 折衝・その他開始時間
 	 */
 	@PageScope
@@ -263,7 +290,7 @@ public class Hmma090B4Page extends Hmma090Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
@@ -287,7 +314,7 @@ public class Hmma090B4Page extends Hmma090Page {
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
@@ -427,7 +454,7 @@ public class Hmma090B4Page extends Hmma090Page {
 	 *
 	 * @return
 	 */
-	public Class doDelete() {
+	public Class<?> doDelete() {
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(true);
@@ -496,6 +523,22 @@ public class Hmma090B4Page extends Hmma090Page {
 	 */
 	public boolean isRest_time() {
 		return (this.rest_start_time != null || this.rest_end_time != null );
+	}
+
+	/**
+	 * 休憩開始2・終了時間2がNOT NULL
+	 * @return
+	 */
+	public boolean isRest_time2() {
+		return (this.rest_start_time2 != null || this.rest_end_time2 != null );
+	}
+
+	/**
+	 * 休憩開始3・終了時間3がNOT NULL
+	 * @return
+	 */
+	public boolean isRest_time3() {
+		return (this.rest_start_time3 != null || this.rest_end_time3 != null );
 	}
 
 	/**

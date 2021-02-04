@@ -47,6 +47,10 @@
 	<component name="TenpoGroupMappingDao" class="jp.co.groony.hm.dao.TenpoGroupMappingDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
+	<!-- シフトパターンテーブルDAO -->
+	<component name="ShiftPatternDao" class="jp.co.groony.hm.dao.ShiftPatternDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 
 	<!-- 店舗グループテキスト共通ロジック -->
 	<component name="HmTenpoGroupLogic" class="jp.co.groony.hm.logic.HmTenpoGroupLogic"/>

@@ -76,14 +76,23 @@ public class Hmma090B6Logic extends Hmma090Logic {
 
 		shiftPatternDto.setRest_start_time(page.rest_start_time);
 		shiftPatternDto.setRest_end_time(page.rest_end_time);
+		if (page.rest_start_time != null && page.rest_end_time != null) {
+			page.breakTime = GrDate.differenceMinutes(page.rest_end_time, page.rest_start_time);
+		}
 		shiftPatternDto.setBreak_minutes(page.breakTime);
 
 		shiftPatternDto.setRest_start_time2(page.rest_start_time2);
 		shiftPatternDto.setRest_end_time2(page.rest_end_time2);
+		if (page.rest_start_time2 != null && page.rest_end_time2 != null) {
+			page.breakTime2 = GrDate.differenceMinutes(page.rest_end_time2, page.rest_start_time2);
+		}
 		shiftPatternDto.setBreak_minutes2(page.breakTime2);
 
 		shiftPatternDto.setRest_start_time3(page.rest_start_time3);
 		shiftPatternDto.setRest_end_time3(page.rest_end_time3);
+		if (page.rest_start_time3 != null && page.rest_end_time3 != null) {
+			page.breakTime3 = GrDate.differenceMinutes(page.rest_end_time3, page.rest_start_time3);
+		}
 		shiftPatternDto.setBreak_minutes3(page.breakTime3);
 
 		shiftPatternDto.setOther_start_time(page.other_start_time);

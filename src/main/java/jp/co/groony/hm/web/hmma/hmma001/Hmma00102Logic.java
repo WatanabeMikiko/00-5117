@@ -4,6 +4,7 @@
 package jp.co.groony.hm.web.hmma.hmma001;
 
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
@@ -67,9 +68,10 @@ public class Hmma00102Logic extends Hmma001Logic {
 	 * DB登録処理
 	 * @param  ページクラス
 	 * @return 登録件数
+	 * @throws ParseException
 	 */
 	public int doInsert( final Hmma00102Page page )
-	throws SRuntimeException, IOException {
+	throws SRuntimeException, IOException, ParseException {
 
 		// 販促ユーザテーブル登録
 		int cnt = 0;

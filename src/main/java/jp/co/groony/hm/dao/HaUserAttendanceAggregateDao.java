@@ -116,6 +116,12 @@ public interface HaUserAttendanceAggregateDao {
 			"     huag.company_cd = hnsk1.company_cd " +
 			"AND  huag.ha_user_id = hnsk1.ha_user_id " +
 
+			"LEFT JOIN ha_user_all_dsp_order hua " +
+			"ON hua.company_cd = hnsk1.company_cd " +
+			"AND hua.ha_user_id = hnsk1.ha_user_id " +
+
+			"ORDER BY hua.dsp_order, hnsk1.ha_user_name " +
+
 
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +
 			"/*IF dispCnt != null*/ LIMIT /*dispCnt*/10 /*END*/")

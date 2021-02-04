@@ -4,6 +4,7 @@
 package jp.co.groony.hm.web.hmma.hmma001;
 
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.List;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -313,8 +314,9 @@ public class Hmma00101Page extends Hmma001Page {
 	/**
 	 * 権限設定画面への遷移
 	 * @return
+	 * @throws ParseException
 	 */
-	public Class doHmma00102() throws IOException {
+	public Class doHmma00102() throws IOException, ParseException {
 
 		// 入力値チェック
 		this.hmma00101Logic.validateHaUserId( this.hansokuUserDto.getCompanyCd(), this.haUserIdReg );

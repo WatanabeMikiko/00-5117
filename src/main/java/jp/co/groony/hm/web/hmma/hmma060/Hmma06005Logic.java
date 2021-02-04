@@ -15,6 +15,7 @@ import jp.co.groony.hm.logic.HaUserAttendanceLogic;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 public class Hmma06005Logic extends Hmma060Logic {
 
@@ -202,15 +203,15 @@ public class Hmma06005Logic extends Hmma060Logic {
 				}
 			}
 
-			if (!isOvertimeHoursWithoutDeemedExist(dto)) {
-				tmpLine.add("");
-			} else {
-				if (isOvertimeHoursWithoutDeemedEnable(dto)) {
-					tmpLine.add(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeHoursWithoutDeemed()));
-				} else {
-					tmpLine.add(DISABLE_TEXT);
-				}
-			}
+//			if (!isOvertimeHoursWithoutDeemedExist(dto)) {
+//				tmpLine.add("");
+//			} else {
+//				if (isOvertimeHoursWithoutDeemedEnable(dto)) {
+//					tmpLine.add(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeHoursWithoutDeemed()));
+//				} else {
+//					tmpLine.add(DISABLE_TEXT);
+//				}
+//			}
 
 			if (!isRemainingDeemedOvertimeHoursExist(dto)) {
 				tmpLine.add("");
@@ -426,26 +427,23 @@ public class Hmma06005Logic extends Hmma060Logic {
 				continue;
 			}
 
-			dto.setWorkStartTimeStampingDisp(GrDate.timestampToStr(dto.getWorkStartTimeStamping(), "HH:mm"));
-			dto.setWorkEndTimeStampingDisp(GrDate.timestampToStr(dto.getWorkEndTimeStamping(), "HH:mm"));
-			dto.setWorkStartTimeRoundDisp(GrDate.timestampToStr(dto.getWorkStartTimeRound(), "HH:mm"));
-			dto.setWorkEndTimeRoundDisp(GrDate.timestampToStr(dto.getWorkEndTimeRound(), "HH:mm"));
-			dto.setWorkStartTimeShiftDisp(GrDate.timestampToStr(dto.getWorkStartTimeShift(), "HH:mm"));
-			dto.setWorkEndTimeShiftDisp(GrDate.timestampToStr(dto.getWorkEndTimeShift(), "HH:mm"));
-			dto.setActualLaborWithoutDeemingDisp(
-					HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getActualLaborWithoutDeeming()));
-			dto.setDeemedActualLaborDisp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getDeemedActualLabor()));
-			dto.setDeemedOvertimeHoursDisp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getDeemedOvertimeHours()));
-			dto.setOvertimeHoursWithoutDeemedDisp(
-					HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeHoursWithoutDeemed()));
-			dto.setRemainingDeemedOvertimeHoursDisp(
-					HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRemainingDeemedOvertimeHours()));
-			dto.setWorkTimeDisp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getWorkTime()));
-			dto.setRestTime1Disp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRestTime1()));
-			dto.setRestTime2Disp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRestTime2()));
-			dto.setRestTime3Disp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRestTime3()));
-			dto.setOvertimeWorkDisp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeWork()));
-			dto.setOtherTimeDisp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOtherTime()));
+			dto.setWorkStartTimeStampingDisp(GrStr.nullChanged(GrDate.timestampToStr(dto.getWorkStartTimeStamping(), "HH:mm"), "-"));
+			dto.setWorkEndTimeStampingDisp(GrStr.nullChanged(GrDate.timestampToStr(dto.getWorkEndTimeStamping(), "HH:mm"), "-"));
+			dto.setWorkStartTimeRoundDisp(GrStr.nullChanged(GrDate.timestampToStr(dto.getWorkStartTimeRound(), "HH:mm"), "-"));
+			dto.setWorkEndTimeRoundDisp(GrStr.nullChanged(GrDate.timestampToStr(dto.getWorkEndTimeRound(), "HH:mm"), "-"));
+			dto.setWorkStartTimeShiftDisp(GrStr.nullChanged(GrDate.timestampToStr(dto.getWorkStartTimeShift(), "HH:mm"), "-"));
+			dto.setWorkEndTimeShiftDisp(GrStr.nullChanged(GrDate.timestampToStr(dto.getWorkEndTimeShift(), "HH:mm"), "-"));
+			dto.setActualLaborWithoutDeemingDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getActualLaborWithoutDeeming()), "-"));
+			dto.setDeemedActualLaborDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getDeemedActualLabor()), "-"));
+			dto.setDeemedOvertimeHoursDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getDeemedOvertimeHours()), "-"));
+//			dto.setOvertimeHoursWithoutDeemedDisp(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeHoursWithoutDeemed()));
+			dto.setRemainingDeemedOvertimeHoursDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRemainingDeemedOvertimeHours()), "-"));
+			dto.setWorkTimeDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getWorkTime()), "-"));
+			dto.setRestTime1Disp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRestTime1()), "-"));
+			dto.setRestTime2Disp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRestTime2()), "-"));
+			dto.setRestTime3Disp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getRestTime3()), "-"));
+			dto.setOvertimeWorkDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOvertimeWork()), "-"));
+			dto.setOtherTimeDisp(GrStr.nullChanged(HaUserAttendanceLogic.convertMinutesToTimeStr(dto.getOtherTime()), "-"));
 
 		}
 		return retList;
@@ -589,22 +587,22 @@ public class Hmma06005Logic extends Hmma060Logic {
 		return dto.getDeemedOvertimeHours() != null;
 	}
 
-	public boolean isOvertimeHoursWithoutDeemedExist(HaUserAttendanceByDayDto dto) {
-		if (null == dto) {
-			return false;
-		}
-		if (null == dto.getCompanyCd() || null == dto.getHaUserId()) {
-			return false;
-		}
-		return dto.getOvertimeHoursWithoutDeemed() != null;
-	}
+//	public boolean isOvertimeHoursWithoutDeemedExist(HaUserAttendanceByDayDto dto) {
+//		if (null == dto) {
+//			return false;
+//		}
+//		if (null == dto.getCompanyCd() || null == dto.getHaUserId()) {
+//			return false;
+//		}
+//		return dto.getOvertimeHoursWithoutDeemed() != null;
+//	}
 
-	public boolean isOvertimeHoursWithoutDeemedEnable(HaUserAttendanceByDayDto dto) {
-		if (null == dto) {
-			return false;
-		}
-		return dto.getOvertimeHoursWithoutDeemed() != null;
-	}
+//	public boolean isOvertimeHoursWithoutDeemedEnable(HaUserAttendanceByDayDto dto) {
+//		if (null == dto) {
+//			return false;
+//		}
+//		return dto.getOvertimeHoursWithoutDeemed() != null;
+//	}
 
 	public boolean isRemainingDeemedOvertimeHoursExist(HaUserAttendanceByDayDto dto) {
 		if (null == dto) {

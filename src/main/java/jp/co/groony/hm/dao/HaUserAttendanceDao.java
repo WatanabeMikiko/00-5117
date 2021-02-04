@@ -31,9 +31,9 @@ public interface HaUserAttendanceDao {
 	 * @param workDay
 	 * @return
 	 */
-	@Arguments({ "company_cd", "ha_user_id", "work_day" })
-	public HaUserAttendanceDto selectById(Integer companyCd, String haUserId,
-			Timestamp workDay);
+	@Sql("SELECT * FROM ha_user_attendance WHERE company_cd = /*companyCd*/ AND ha_user_id = /*haUserId*/ AND work_day = /*workDay*/")
+	@Arguments({ "companyCd", "haUserId", "workDay" })
+	public HaUserAttendanceDto selectById(Integer companyCd, String haUserId, Timestamp workDay);
 
 
 	/**

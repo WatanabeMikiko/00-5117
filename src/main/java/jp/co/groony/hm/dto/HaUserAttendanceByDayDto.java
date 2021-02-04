@@ -89,10 +89,10 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	 * deemedOvertimeHours
 	 */
 	private Integer deemedOvertimeHours;
-	/**
-	 * overtimeHoursWithoutDeemed
-	 */
-	private Integer overtimeHoursWithoutDeemed;
+//	/**
+//	 * overtimeHoursWithoutDeemed
+//	 */
+//	private Integer overtimeHoursWithoutDeemed;
 	/**
 	 * remainingDeemedOvertimeHours
 	 */
@@ -670,22 +670,22 @@ public class HaUserAttendanceByDayDto implements Serializable{
 		this.deemedOvertimeHours = deemedOvertimeHours;
 	}
 
-	/**
-	 *
-	 * @return
-	 */
-	@Column("overtime_hours_without_deemed")
-	public Integer getOvertimeHoursWithoutDeemed() {
-		return overtimeHoursWithoutDeemed;
-	}
-
-	/**
-	 *
-	 * @param overtimeHoursWithoutDeemed
-	 */
-	public void setOvertimeHoursWithoutDeemed(Integer overtimeHoursWithoutDeemed) {
-		this.overtimeHoursWithoutDeemed = overtimeHoursWithoutDeemed;
-	}
+//	/**
+//	 *
+//	 * @return
+//	 */
+//	@Column("overtime_hours_without_deemed")
+//	public Integer getOvertimeHoursWithoutDeemed() {
+//		return overtimeHoursWithoutDeemed;
+//	}
+//
+//	/**
+//	 *
+//	 * @param overtimeHoursWithoutDeemed
+//	 */
+//	public void setOvertimeHoursWithoutDeemed(Integer overtimeHoursWithoutDeemed) {
+//		this.overtimeHoursWithoutDeemed = overtimeHoursWithoutDeemed;
+//	}
 
 	/**
 	 *
@@ -813,6 +813,12 @@ public class HaUserAttendanceByDayDto implements Serializable{
 		this.updDate = 	dto.getUpdDate();
 		this.restTime1StartTime = dto.getRestStartTime();
 		this.restTime1EndTime = dto.getRestEndTime();
+		this.restTime2StartTime = dto.getRestStartTime2();
+		this.restTime2EndTime = dto.getRestEndTime2();
+		this.restTime3StartTime = dto.getRestStartTime3();
+		this.restTime3EndTime = dto.getRestEndTime3();
+		this.otherTimeStartTime = dto.getOtherStartTime();
+		this.otherTimeEndTime = dto.getOtherEndTime();
 
 		Calendar cal = Calendar.getInstance();
 		cal.setTime(dto.getWorkDay());

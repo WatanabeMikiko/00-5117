@@ -79,6 +79,8 @@ public class Hmma06000STask extends HmSTask {
 						for (HansokuUserDto user : userList) {
 
 							this.haUserId = user.getHaUserId();
+							Timestamp systs = GrDate.getSysTimestamp();
+							systs = GrDate.addDate(systs, -1);				//前日を基準に修正する。
 							//初期年取得(現年)
 							Integer year = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "yyyy"));
 							//初期月取得(現月)

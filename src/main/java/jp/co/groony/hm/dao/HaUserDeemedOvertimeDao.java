@@ -64,7 +64,7 @@ public interface HaUserDeemedOvertimeDao {
 	 * @return
 	 */
 
-	@Sql("SELECT * FROM ha_user_deemed_overtime WHERE company_cd = /*companyCd*/ AND ha_user_id = /*haUserId*/")
+	@Sql("SELECT * FROM ha_user_deemed_overtime WHERE company_cd = /*companyCd*/ AND ha_user_id = /*haUserId*/ ORDER BY year_of_application, month_of_application")
 	@Arguments({ "companyCd", "haUserId" })
 	public List<HaUserDeemedOvertimeDto> selectUserById(Integer companyCd, String haUserId);
 
@@ -90,11 +90,14 @@ public interface HaUserDeemedOvertimeDao {
 			Integer deemedOvertimeHours,Integer deemedOvertimeMinutes,String regUser,Timestamp regDate,String updUser,Timestamp updDate);
 
 	@Sql(
-			"SELECT * FROM ha_user_deemed_overtime WHERE company_cd=/*companyCd*/ AND ha_user_id=/*haUserId*/ " +
-			"ORDER BY month_of_application,year_of_application DESC LIMIT 1"
+			"SELECT * FROM ha_user_deemed_overtime " +
+			"WHERE company_cd=/*companyCd*/38 AND ha_user_id=/*haUserId*/'test1' " +
+			"AND to_date(year_of_application || '/' || month_of_application || '/1', 'YYYY/MM/DD') <= /*appDate*/'2022/01/01' " +
+			"ORDER BY year_of_application DESC, month_of_application DESC " +
+			"LIMIT 1 "
 		)
-	@Arguments({"companyCd","haUserId"})
-	public HaUserDeemedOvertimeDto selectLatestDeemedSettings(Integer companyCd,String haUserId);
+	@Arguments({"companyCd","haUserId","appDate"})
+	public HaUserDeemedOvertimeDto selectLatestDeemedSettings(Integer companyCd, String haUserId, Timestamp appDate);
 
 
 	@Sql(

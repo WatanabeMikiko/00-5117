@@ -3,7 +3,6 @@ package jp.co.groony.hm.web.hmma.hmma060;
 import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
@@ -277,6 +276,9 @@ public class Hmma06006Logic extends Hmma060Logic {
 		dto.setRestTime3EndHours(this.getTimestampToHour(dto.getOpenDate(),dto.getRestTime3EndTime()));
 		dto.setRestTime3EndMinutes(this.getTimestampToMinitus(dto.getRestTime3EndTime()));
 
+		dto.setOvertimeWorkHours(HaUserAttendanceLogic.getMinutesToHour(dto.getOvertimeWork()));
+		dto.setOvertimeWorkMinutes(HaUserAttendanceLogic.getMinutes(dto.getOvertimeWork()));
+
 		dto.setOtherTimeStartHours(this.getTimestampToHour(dto.getOpenDate(),dto.getOtherTimeStartTime()));
 		dto.setOtherTimeStartMinutes(this.getTimestampToMinitus(dto.getOtherTimeStartTime()));
 
@@ -339,11 +341,11 @@ public class Hmma06006Logic extends Hmma060Logic {
 		// データを更新 or 追加する
 		for( HaUserAttendanceByDayDto saveDto : saveDataList ) {
 			if( isUpdateData( saveDto ) ) {
-				HaUserAttendanceByDayDto updateDto = createUpdateHaUserAttendanceDto( saveDto , regUserDto );
-				this.haUserAttendanceByDayDao.update(updateDto);
+				HaUserAttendanceDto updateDto = createUpdateHaUserAttendanceDto(saveDto , regUserDto );
+				this.haUserAttendanceDao.update(updateDto);
 			} else {
-				HaUserAttendanceByDayDto insertDto = createInsertHaUserAttendanceDto(saveDto , companyCd , haUserId , regUserDto);
-				this.haUserAttendanceByDayDao.insert(insertDto);
+				HaUserAttendanceDto insertDto = createInsertHaUserAttendanceDto(saveDto , companyCd , haUserId , regUserDto);
+				this.haUserAttendanceDao.insert(insertDto);
 			}
 		}
 	}
@@ -366,24 +368,25 @@ public class Hmma06006Logic extends Hmma060Logic {
 	 * @param baseDto
 	 * @return
 	 */
-	private HaUserAttendanceByDayDto createUpdateHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto ,  HansokuUserDto regUserDto ) {
+	private HaUserAttendanceDto createUpdateHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto ,  HansokuUserDto regUserDto ) {
 
-		HaUserAttendanceByDayDto dto = new HaUserAttendanceByDayDto();
-		dto.setCompanyCd( baseDto.getCompanyCd() );
-		dto.setHaUserId( baseDto.getHaUserId() );
-		dto.setTargetDay( baseDto.getTargetDay() );
-		dto.setTargetYearMonth(baseDto.getTargetYearMonth());
-
-		dto.setRegUser(baseDto.getRegUser());
-		dto.setRegDate(baseDto.getRegDate());
+		HaUserAttendanceDto dto = haUserAttendanceDao.selectById(baseDto.getCompanyCd(), baseDto.getHaUserId(), GrDate.strToTimestamp(baseDto.getTargetYearMonth() + baseDto.getTargetDay(), "yyyyMMdd"));
+		if (dto == null) {
+			dto = new HaUserAttendanceDto();
+			dto.setCompanyCd( baseDto.getCompanyCd() );
+			dto.setHaUserId( baseDto.getHaUserId() );
+			dto.setWorkDay( GrDate.strToTimestamp(baseDto.getTargetYearMonth() + baseDto.getTargetDay(), "yyyyMMdd"));
+			dto.setRegUser(baseDto.getRegUser());
+			dto.setRegDate(baseDto.getRegDate());
+		}
 		dto.setUpdUser(regUserDto.getHaUserId() );
 		dto.setUpdDate(GrDate.getSysTimestamp());
 
 		// 入力値から各設定値Timestamp 打刻時間を設定する
 		setInputTimeHaUserAttendanceDto( baseDto , dto );
 
-		// 入力されたタイムスタンプから各種作業時間を再算出する
-		setCalcTimeToHaUserAttendanceDto( dto );
+//		// 入力されたタイムスタンプから各種作業時間を再算出する
+//		setCalcTimeToHaUserAttendanceDto( dto );
 
 		return dto;
 	}
@@ -393,21 +396,12 @@ public class Hmma06006Logic extends Hmma060Logic {
 	 * @param baseDto
 	 * @return
 	 */
-	private HaUserAttendanceByDayDto createInsertHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto , Integer companyCd , String haUserId , HansokuUserDto regUserDto) {
-		HaUserAttendanceByDayDto dto = new HaUserAttendanceByDayDto();
+	private HaUserAttendanceDto createInsertHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto , Integer companyCd , String haUserId , HansokuUserDto regUserDto) {
+		HaUserAttendanceDto dto = new HaUserAttendanceDto();
 		// 引数から渡されたデータを対象とする
 		dto.setCompanyCd(companyCd);
 		dto.setHaUserId(haUserId);
-
-		Calendar cal = Calendar.getInstance();
-		cal.setTime(baseDto.getOpenDate());
-
-		int day = cal.get(Calendar.DATE);
-		int month = cal.get(Calendar.MONTH);
-
-		dto.setTargetDay(day < 10 ? "0" + day : "" + day);
-		dto.setTargetYearMonth(cal.get(Calendar.YEAR) + "" + (month < 10 ? "0" + (month + 1) : (month + 1)));
-
+		dto.setWorkDay(baseDto.getOpenDate());
 		dto.setRegUser( regUserDto.getHaUserId() );
 		dto.setRegDate( GrDate.getSysTimestamp() );
 		dto.setUpdUser( regUserDto.getHaUserId() );
@@ -416,8 +410,9 @@ public class Hmma06006Logic extends Hmma060Logic {
 		// 入力値から各設定値Timestamp 打刻時間を設定する
 		setInputTimeHaUserAttendanceDto(baseDto , dto);
 
-		// 入力されたタイムスタンプから各種作業時間を再算出する
-		setCalcTimeToHaUserAttendanceDto( dto );
+//		// 入力されたタイムスタンプから各種作業時間を再算出する
+//		setCalcTimeToHaUserAttendanceDto( dto );
+
 		return dto;
 	}
 
@@ -426,145 +421,171 @@ public class Hmma06006Logic extends Hmma060Logic {
 	 * @param srcDto
 	 * @param targetDto
 	 */
-	private void setInputTimeHaUserAttendanceDto( HaUserAttendanceByDayDto srcDto , HaUserAttendanceByDayDto targetDto  ) {
+	private void setInputTimeHaUserAttendanceDto( HaUserAttendanceByDayDto srcDto , HaUserAttendanceDto targetDto  ) {
 
 		// 出勤時刻を設定する
 		if( isTimeInput(srcDto.getWorkStartTimeStampingHours() , srcDto.getWorkStartTimeStampingMinutes() ) ) {
-			targetDto.setWorkStartTimeStamping(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getWorkStartTimeStampingHours() , srcDto.getWorkStartTimeStampingMinutes() ));
-			targetDto.setWorkStartTimeStampingHours(srcDto.getWorkStartTimeStampingHours() );
-			targetDto.setWorkStartTimeStampingMinutes(srcDto.getWorkStartTimeStampingMinutes());
+			targetDto.setWorkStartTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getWorkStartTimeStampingHours() , srcDto.getWorkStartTimeStampingMinutes() ));
+		} else {
+			targetDto.setWorkStartTime(null);
 		}
 
 		// 退勤時刻を設定する
 		if( isTimeInput(srcDto.getWorkEndTimeStampingHours() , srcDto.getWorkEndTimeStampingMinutes() ) ) {
-			targetDto.setWorkEndTimeStamping(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getWorkEndTimeStampingHours() , srcDto.getWorkEndTimeStampingMinutes() ));
-			targetDto.setWorkEndTimeStampingHours(srcDto.getWorkEndTimeStampingHours() );
-			targetDto.setWorkEndTimeStampingMinutes(srcDto.getWorkEndTimeStampingMinutes());
+			targetDto.setWorkEndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getWorkEndTimeStampingHours() , srcDto.getWorkEndTimeStampingMinutes() ));
+		} else {
+			targetDto.setWorkEndTime(null);
+		}
+
+		// 稼働時間(分)
+		if (targetDto.getWorkStartTime() != null && targetDto.getWorkEndTime() != null) {
+			targetDto.setWorkTime(GrDate.differenceMinutes(targetDto.getWorkEndTime(), targetDto.getWorkStartTime()));
+		} else {
+			targetDto.setWorkTime(null);
 		}
 
 		// 休憩開始時刻を設定する
 		if( isTimeInput(srcDto.getRestTime1StartHours() , srcDto.getRestTime1StartMinutes() ) ) {
-			targetDto.setRestTime1StartTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime1StartHours() , srcDto.getRestTime1StartMinutes() ));
-			targetDto.setRestTime1StartHours(srcDto.getRestTime1StartHours() );
-			targetDto.setRestTime1StartMinutes(srcDto.getRestTime1StartMinutes());
+			targetDto.setRestStartTime( HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime1StartHours() , srcDto.getRestTime1StartMinutes() ));
+		} else {
+			targetDto.setRestStartTime(null);
 		}
 
 		// 休憩終了時刻を設定する
 		if( isTimeInput(srcDto.getRestTime1EndHours() , srcDto.getRestTime1EndMinutes() ) ) {
-			targetDto.setRestTime1EndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime1EndHours() , srcDto.getRestTime1EndMinutes() ));
-			targetDto.setRestTime1EndHours(srcDto.getRestTime1EndHours() );
-			targetDto.setRestTime1EndMinutes(srcDto.getRestTime1EndMinutes());
+			targetDto.setRestEndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime1EndHours() , srcDto.getRestTime1EndMinutes() ));
+		} else {
+			targetDto.setRestEndTime(null);
 		}
 
+		// 休憩時間(分)
+		if (targetDto.getRestStartTime() != null && targetDto.getRestEndTime() != null) {
+			targetDto.setRestTime(GrDate.differenceMinutes(targetDto.getRestEndTime(), targetDto.getRestStartTime()));
+		} else {
+			targetDto.setRestTime(null);
+		}
 
-		// 休憩開始時刻を設定する
+		// 休憩開始時刻2を設定する
 		if( isTimeInput(srcDto.getRestTime2StartHours() , srcDto.getRestTime2StartMinutes() ) ) {
-			targetDto.setRestTime2StartTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime2StartHours() , srcDto.getRestTime2StartMinutes() ));
-			targetDto.setRestTime2StartHours(srcDto.getRestTime2StartHours() );
-			targetDto.setRestTime2StartMinutes(srcDto.getRestTime2StartMinutes());
+			targetDto.setRestStartTime2( HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime2StartHours() , srcDto.getRestTime2StartMinutes() ));
+		} else {
+			targetDto.setRestStartTime2(null);
 		}
 
-		// 休憩終了時刻を設定する
+		// 休憩終了時刻2を設定する
 		if( isTimeInput(srcDto.getRestTime2EndHours() , srcDto.getRestTime2EndMinutes() ) ) {
-			targetDto.setRestTime2EndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime2EndHours() , srcDto.getRestTime2EndMinutes() ));
-			targetDto.setRestTime2EndHours(srcDto.getRestTime2EndHours() );
-			targetDto.setRestTime2EndMinutes(srcDto.getRestTime2EndMinutes());
+			targetDto.setRestEndTime2(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime2EndHours() , srcDto.getRestTime2EndMinutes() ));
+		} else {
+			targetDto.setRestEndTime2(null);
 		}
 
+		// 休憩時間2(分)
+		if (targetDto.getRestStartTime2() != null && targetDto.getRestEndTime2() != null) {
+			targetDto.setRestTime2(GrDate.differenceMinutes(targetDto.getRestEndTime2(), targetDto.getRestStartTime2()));
+		} else {
+			targetDto.setRestTime2(null);
+		}
 
-		// 休憩開始時刻を設定する
+		// 休憩開始時刻3を設定する
 		if( isTimeInput(srcDto.getRestTime3StartHours() , srcDto.getRestTime3StartMinutes() ) ) {
-			targetDto.setRestTime3StartTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime3StartHours() , srcDto.getRestTime3StartMinutes() ));
-			targetDto.setRestTime3StartHours(srcDto.getRestTime3StartHours() );
-			targetDto.setRestTime3StartMinutes(srcDto.getRestTime3StartMinutes());
+			targetDto.setRestStartTime3( HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime3StartHours() , srcDto.getRestTime3StartMinutes() ));
+		} else {
+			targetDto.setRestStartTime3(null);
 		}
 
-		// 休憩終了時刻を設定する
+		// 休憩終了時刻3を設定する
 		if( isTimeInput(srcDto.getRestTime3EndHours() , srcDto.getRestTime3EndMinutes() ) ) {
-			targetDto.setRestTime3EndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime3EndHours() , srcDto.getRestTime3EndMinutes() ));
-			targetDto.setRestTime3EndHours(srcDto.getRestTime3EndHours() );
-			targetDto.setRestTime3EndMinutes(srcDto.getRestTime3EndMinutes());
+			targetDto.setRestEndTime3(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getRestTime3EndHours() , srcDto.getRestTime3EndMinutes() ));
+		} else {
+			targetDto.setRestEndTime3(null);
 		}
+
+		// 休憩時間(分)
+		if (targetDto.getRestStartTime3() != null && targetDto.getRestEndTime3() != null) {
+			targetDto.setRestTime3(GrDate.differenceMinutes(targetDto.getRestEndTime3(), targetDto.getRestStartTime3()));
+		} else {
+			targetDto.setRestTime3(null);
+		}
+
 		// 折衝・その他開始時刻を設定する
 		if( isTimeInput(srcDto.getOtherTimeStartHours() , srcDto.getOtherTimeStartMinutes() ) ) {
-			targetDto.setOtherTimeStartTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getOtherTimeStartHours() , srcDto.getOtherTimeStartMinutes() ));
-			targetDto.setOtherTimeStartHours(srcDto.getOtherTimeStartHours() );
-			targetDto.setOtherTimeStartMinutes(srcDto.getOtherTimeStartMinutes());
+			targetDto.setOtherStartTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getOtherTimeStartHours() , srcDto.getOtherTimeStartMinutes() ));
+		} else {
+			targetDto.setOtherStartTime(null);
 		}
 
 		// 折衝・その他終了時刻を設定する
 		if( isTimeInput(srcDto.getOtherTimeEndHours() , srcDto.getOtherTimeEndMinutes() ) ) {
-			targetDto.setOtherTimeEndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getOtherTimeEndHours() , srcDto.getOtherTimeEndMinutes() ));
-			targetDto.setOtherTimeEndHours(srcDto.getOtherTimeEndHours() );
-			targetDto.setOtherTimeEndMinutes(srcDto.getOtherTimeEndMinutes());
+			targetDto.setOtherEndTime(  HaUserAttendanceLogic.conbineAttendanceTimeToDate( srcDto.getOpenDate(), srcDto.getOtherTimeEndHours() , srcDto.getOtherTimeEndMinutes() ));
+		} else {
+			targetDto.setOtherEndTime(null);
+		}
+
+		// 折衝・その他時間(分)
+		if (targetDto.getOtherStartTime() != null && targetDto.getOtherEndTime() != null) {
+			targetDto.setOtherTime(GrDate.differenceMinutes(targetDto.getOtherEndTime(), targetDto.getOtherStartTime()));
+		} else {
+			targetDto.setOtherTime(null);
 		}
 
 		// 残業時間が編集されたか判断する
 		// (isOvertimeWorkEdit()にてsrcDtoの値を参照しているためは変えないこと)
 		targetDto.setOvertimeWorkEditFlg( isOvertimeWorkEdit( srcDto ) );
-		// 画面入力値を保存する(※残業が編集されている場合)
-		if( isTimeInput( srcDto.getOvertimeWorkHours() , srcDto.getOvertimeWorkMinutes() ) ) {
-			targetDto.setOvertimeWorkHours(srcDto.getOvertimeWorkHours());
-			targetDto.setOvertimeWorkMinutes(srcDto.getOvertimeWorkMinutes());
-		}
-
-		targetDto.setOpenDate(srcDto.getOpenDate());
-
 	}
 
-	/**
-	 * タイムスタンプから再算出する
-	 * @param srcDto
-	 * @param targetDto
-	 */
-	private void setCalcTimeToHaUserAttendanceDto( HaUserAttendanceByDayDto targetDto  ) {
-		// 稼動算出
-		targetDto.setWorkTime(HaUserAttendanceLogic.calcWorkTime(targetDto) );
-
-		// 休憩時間算出
-		targetDto.setRestTime1(HaUserAttendanceLogic.calcRestTime1(targetDto) );
-
-		targetDto.setRestTime2(HaUserAttendanceLogic.calcRestTime2(targetDto) );
-
-		targetDto.setRestTime3(HaUserAttendanceLogic.calcRestTime3(targetDto) );
-
-		// 折衝・その他時間算出
-		targetDto.setOtherTime(HaUserAttendanceLogic.calcOtherTime(targetDto) );
-
-		// 残業時間が手動で更新されていた場合
-		if( targetDto.isOvertimeWorkEditFlg() ) {
-			// 入力項目を残業時間とする
-			targetDto.setOvertimeWork(getOvertimeWorkInputValue(targetDto) );
-		} else {
-			// 残業算出(残業時間が編集されていない場合)
-			// スタッフの所属が単独店じゃない場合は残業算出は行わない
-			Integer officeCd = getOfficeCd( targetDto.getCompanyCd()  , targetDto.getHaUserId() );
-			if( null == officeCd ) {
-				return;
-			}
-
-
-			ArrayList<Timestamp> timeList = haUserHolidayLogic.getImpossibleReserveTimeTable(targetDto.getCompanyCd(),
-					officeCd, targetDto.getHaUserId(), targetDto.getOpenDate());
-			// 該当のシフトテーブル無し
-			if( null == timeList ) {
-				return;
-			}
-			if( 0 == timeList.size() || 2 > timeList.size() ) {
-				return;
-			}
-			Integer restTime1 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(7) , timeList.get(6) );
-			Integer restTime2 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(11) , timeList.get(10) );
-			Integer restTime3 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(13) , timeList.get(12) );
-
-			restTime1 =  restTime1 == null ? 0 : restTime1;
-			restTime2 =  restTime2 == null ? 0 : restTime2;
-			restTime3 =  restTime3 == null ? 0 : restTime3;
-			Integer totalRestTime = restTime1 + restTime2 + restTime3 ;
-			// 残業時間算出
-			targetDto.setOvertimeWork( HaUserAttendanceLogic.calcOverWorkTime(targetDto, timeList.get(0), timeList.get(1), totalRestTime) );
-		}
-	}
+//	/**
+//	 * タイムスタンプから再算出する
+//	 * @param srcDto
+//	 * @param targetDto
+//	 */
+//	private void setCalcTimeToHaUserAttendanceDto( HaUserAttendanceByDayDto targetDto  ) {
+//		// 稼動算出
+//		targetDto.setWorkTime(HaUserAttendanceLogic.calcWorkTime(targetDto) );
+//
+//		// 休憩時間算出
+//		targetDto.setRestTime1(HaUserAttendanceLogic.calcRestTime1(targetDto) );
+//
+//		targetDto.setRestTime2(HaUserAttendanceLogic.calcRestTime2(targetDto) );
+//
+//		targetDto.setRestTime3(HaUserAttendanceLogic.calcRestTime3(targetDto) );
+//
+//		// 折衝・その他時間算出
+//		targetDto.setOtherTime(HaUserAttendanceLogic.calcOtherTime(targetDto) );
+//
+//		// 残業時間が手動で更新されていた場合
+//		if( targetDto.isOvertimeWorkEditFlg() ) {
+//			// 入力項目を残業時間とする
+//			targetDto.setOvertimeWork(getOvertimeWorkInputValue(targetDto) );
+//		} else {
+//			// 残業算出(残業時間が編集されていない場合)
+//			// スタッフの所属が単独店じゃない場合は残業算出は行わない
+//			Integer officeCd = getOfficeCd( targetDto.getCompanyCd()  , targetDto.getHaUserId() );
+//			if( null == officeCd ) {
+//				return;
+//			}
+//
+//
+//			ArrayList<Timestamp> timeList = haUserHolidayLogic.getImpossibleReserveTimeTable(targetDto.getCompanyCd(),
+//					officeCd, targetDto.getHaUserId(), targetDto.getOpenDate());
+//			// 該当のシフトテーブル無し
+//			if( null == timeList ) {
+//				return;
+//			}
+//			if( 0 == timeList.size() || 2 > timeList.size() ) {
+//				return;
+//			}
+//			Integer restTime1 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(7) , timeList.get(6) );
+//			Integer restTime2 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(11) , timeList.get(10) );
+//			Integer restTime3 = HaUserAttendanceLogic.getDifferenceTime( timeList.get(13) , timeList.get(12) );
+//
+//			restTime1 =  restTime1 == null ? 0 : restTime1;
+//			restTime2 =  restTime2 == null ? 0 : restTime2;
+//			restTime3 =  restTime3 == null ? 0 : restTime3;
+//			Integer totalRestTime = restTime1 + restTime2 + restTime3 ;
+//			// 残業時間算出
+//			targetDto.setOvertimeWork( HaUserAttendanceLogic.calcOverWorkTime(targetDto, timeList.get(0), timeList.get(1), totalRestTime) );
+//		}
+//	}
 
 	/**
 	 * 残業時間が編集されたか判断する
@@ -769,6 +790,26 @@ public class Hmma06006Logic extends Hmma060Logic {
 
 		// 休憩終了時刻
 		if( ( null != dto.getRestTime1EndHours() ) && ( null != dto.getRestTime1EndMinutes() ) ) {
+			return true;
+		}
+
+		// 休憩開始時刻2
+		if( ( null != dto.getRestTime2StartHours() ) && ( null != dto.getRestTime2StartMinutes() ) ) {
+			return true;
+		}
+
+		// 休憩終了時刻2
+		if( ( null != dto.getRestTime2EndHours() ) && ( null != dto.getRestTime2EndMinutes() ) ) {
+			return true;
+		}
+
+		// 休憩開始時刻3
+		if( ( null != dto.getRestTime3StartHours() ) && ( null != dto.getRestTime3StartMinutes() ) ) {
+			return true;
+		}
+
+		// 休憩終了時刻3
+		if( ( null != dto.getRestTime3EndHours() ) && ( null != dto.getRestTime3EndMinutes() ) ) {
 			return true;
 		}
 

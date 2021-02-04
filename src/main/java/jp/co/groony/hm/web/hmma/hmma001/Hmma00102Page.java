@@ -4,11 +4,13 @@
 package jp.co.groony.hm.web.hmma.hmma001;
 
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.Iterator;
 import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
@@ -414,9 +416,11 @@ public class Hmma00102Page extends Hmma001Page {
 	/**
 	 * 登録
 	 * @return
+	 * @throws ParseException
+	 * @throws SRuntimeException
 	 */
 	@TakeOver(type=TakeOverType.NEVER)
-	public Class doInsert() throws IOException {
+	public Class doInsert() throws IOException, SRuntimeException, ParseException {
 
 		this.haUserDataDir = this.haUserDataDir == null ? GrDate.getSysDateTimeStr("yyyyMMdd") + GrStr.getRandomStr() : this.haUserDataDir;
 

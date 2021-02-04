@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.dto;
 
@@ -21,10 +21,10 @@ import jp.co.groony.util.GrDate;
 public class HaUserAttendanceDto implements Serializable {
 
 	/**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = -7068803165266856867L;
-	
+
 	/**
 	 * 会社コード
 	 */
@@ -62,6 +62,30 @@ public class HaUserAttendanceDto implements Serializable {
 	 */
 	private Integer restTime;
 	/**
+	 * 休憩開始時間2
+	 */
+	private Timestamp restStartTime2;
+	/**
+	 * 休憩終了時間2
+	 */
+	private Timestamp restEndTime2;
+	/**
+	 * 休憩時間2
+	 */
+	private Integer restTime2;
+	/**
+	 * 休憩開始時間3
+	 */
+	private Timestamp restStartTime3;
+	/**
+	 * 休憩終了時間3
+	 */
+	private Timestamp restEndTime3;
+	/**
+	 * 休憩時間3
+	 */
+	private Integer restTime3;
+	/**
 	 * 折衝・その他 開始時間
 	 */
 	private Timestamp otherStartTime;
@@ -97,7 +121,7 @@ public class HaUserAttendanceDto implements Serializable {
 	 * 同期日
 	 */
 	private Timestamp syncKeyDate;
-	
+
 	/**
 	 * 残業時間編集フラグ
 	 */
@@ -110,36 +134,36 @@ public class HaUserAttendanceDto implements Serializable {
 	 * 日付
 	 */
 	private Timestamp openDate;
-	
+
 	/**
 	 * 曜日コード
 	 */
 	private String weekCd;
-	
+
 	/**
 	 * 曜日テキスト
 	 */
 	private String weekText;
-	
+
 	/**
 	 * 日付(表示用)
 	 */
-	public String openDateDisp;	
-	
+	public String openDateDisp;
+
 	/**
 	 * ユーザ名
 	 */
-	private String haUserName;	
-	
+	private String haUserName;
+
 	/**
 	 * 性別
 	 */
-	private String haUserSex;	
-	
+	private String haUserSex;
+
 	/**
 	 * 出勤日数
 	 */
-	private String attendanceDays;	
+	private String attendanceDays;
 
 	//--------------------------------------
 	// 表示項目( 一覧画面用 )
@@ -148,28 +172,28 @@ public class HaUserAttendanceDto implements Serializable {
 	 * 出勤時間(表示用)
 	 */
 	private String workStartTimeDisp;
-	
+
 	/**
 	 * 退勤時間(表示用)
 	 */
 	private String workEndTimeDisp;
-	
+
 	/**
 	 * 実働時間(表示用)
 	 */
 	private String workTimeDisp;
-	
+
 	/**
 	 * 実働時間(表示用：時)
 	 */
 	private Integer workTimeHourDisp;
-	
-	
+
+
 	/**
 	 * 実働時間(表示用：分)
 	 */
 	private Integer workTimeMinitusDisp;
-	
+
 	/**
 	 * 休憩時間(表示用)
 	 */
@@ -184,27 +208,27 @@ public class HaUserAttendanceDto implements Serializable {
 	 * 残業時間(表示用：時)
 	 */
 	private Integer overworkTimeHourDisp;
-	
+
 	/**
 	 * 残業時間(表示用：分)
 	 */
 	private Integer overworkTimeMinitusDisp;
-	
+
 	/**
 	 * 折衝・その他時間(表示用)
 	 */
 	private String otherTimeDisp;
-	
+
 	/**
 	 * 折衝・その他時間(表示用：時)
 	 */
 	private Integer otherTimeHourDisp;
-	
+
 	/**
 	 * 折衝・その他時間(表示用：分)
 	 */
 	private Integer otherTimeMinitusDisp;
-	
+
 	//--------------------------------------
 	// 表示項目( 編集画面用 )
 	//--------------------------------------
@@ -236,8 +260,8 @@ public class HaUserAttendanceDto implements Serializable {
 	/**
 	 * 休憩開始時間(分)
 	 */
-	private Integer restStartTimeMinitus;	
-		
+	private Integer restStartTimeMinitus;
+
 	/**
 	 * 休憩終了時間(時)
 	 */
@@ -246,8 +270,8 @@ public class HaUserAttendanceDto implements Serializable {
 	/**
 	 * 休憩終了時間(分)
 	 */
-	private Integer restEndTimeMinitus;	
-	
+	private Integer restEndTimeMinitus;
+
 	/**
 	 * 残業時間(時)
 	 */
@@ -256,8 +280,8 @@ public class HaUserAttendanceDto implements Serializable {
 	/**
 	 * 残業時間(分)
 	 */
-	private Integer overTimeWorkMinitus;	
-	
+	private Integer overTimeWorkMinitus;
+
 	/**
 	 * 折衝・その他開始時間(時)
 	 */
@@ -266,8 +290,8 @@ public class HaUserAttendanceDto implements Serializable {
 	/**
 	 * 折衝・その他開始時間(分)
 	 */
-	private Integer otherStartTimeMinitus;	
-		
+	private Integer otherStartTimeMinitus;
+
 	/**
 	 * 折衝・その他終了時間(時)
 	 */
@@ -293,16 +317,6 @@ public class HaUserAttendanceDto implements Serializable {
 	 * roundOffWorkEndTime
 	 */
 	private Timestamp roundOffWorkEndTime;
-
-	/**
-	 * rest Time2
-	 */
-	private Integer restTime2;
-
-	/**
-	 * rest Time3
-	 */
-	private Integer restTime3;
 
 	/**
 	 * shiftWorkStartTime
@@ -642,7 +656,7 @@ public class HaUserAttendanceDto implements Serializable {
 	public String getWeekText() {
 		return weekText;
 	}
-	
+
 	/**
 	 * @return OpenDateDisp
 	 */
@@ -663,7 +677,7 @@ public class HaUserAttendanceDto implements Serializable {
 	public String getHaUserName() {
 		return haUserName;
 	}
-	
+
 	/**
 	 * @param haUserSex セットする haUserSex
 	 */
@@ -691,7 +705,7 @@ public class HaUserAttendanceDto implements Serializable {
 	public String getAttendanceDays() {
 		return attendanceDays;
 	}
-	
+
 	/**
 	 * @param workStartTimeDisp セットする workStartTimeDisp
 	 */
@@ -1171,6 +1185,62 @@ public class HaUserAttendanceDto implements Serializable {
 		 */
 		public void setShiftWorkEndTime(Timestamp shiftWorkEndTime) {
 			this.shiftWorkEndTime = shiftWorkEndTime;
+		}
+
+		/**
+		 * @return restStartTime2
+		 */
+		public Timestamp getRestStartTime2() {
+			return restStartTime2;
+		}
+
+		/**
+		 * @param restStartTime2 セットする restStartTime2
+		 */
+		public void setRestStartTime2(Timestamp restStartTime2) {
+			this.restStartTime2 = restStartTime2;
+		}
+
+		/**
+		 * @return restEndTime2
+		 */
+		public Timestamp getRestEndTime2() {
+			return restEndTime2;
+		}
+
+		/**
+		 * @param restEndTime2 セットする restEndTime2
+		 */
+		public void setRestEndTime2(Timestamp restEndTime2) {
+			this.restEndTime2 = restEndTime2;
+		}
+
+		/**
+		 * @return restStartTime3
+		 */
+		public Timestamp getRestStartTime3() {
+			return restStartTime3;
+		}
+
+		/**
+		 * @param restStartTime3 セットする restStartTime3
+		 */
+		public void setRestStartTime3(Timestamp restStartTime3) {
+			this.restStartTime3 = restStartTime3;
+		}
+
+		/**
+		 * @return restEndTime3
+		 */
+		public Timestamp getRestEndTime3() {
+			return restEndTime3;
+		}
+
+		/**
+		 * @param restEndTime3 セットする restEndTime3
+		 */
+		public void setRestEndTime3(Timestamp restEndTime3) {
+			this.restEndTime3 = restEndTime3;
 		}
 
 		//スプレッド add 20210106 end

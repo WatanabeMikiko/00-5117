@@ -5,6 +5,7 @@ package jp.co.groony.hm.web.hmma.hmma001;
 
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.util.Hashtable;
 import java.util.List;
 
@@ -140,7 +141,7 @@ public class Hmma00103Logic extends Hmma001Logic {
 	}
 
 	//Update HaUserDeemedOverTime Dto
-	public int updateHaUserDeemedOvertime( final Hmma00103Page page){
+	public int updateHaUserDeemedOvertime( final Hmma00103Page page) throws ParseException{
 
 		int cnt = 0;
 

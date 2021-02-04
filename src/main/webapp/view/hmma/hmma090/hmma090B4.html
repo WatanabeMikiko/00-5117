@@ -108,10 +108,17 @@ $(document).ready( function() {
                     <td>
                         <p><nobr>退勤時間</nobr></p>
                     </td>
-                    <span id="isHaUserAttendanceEnable" te:omittag="true" >
+                    <span id="isHaUserAttendanceEnable" te:omittag="true">
+					<span id="isNotCustomizeShift-1" te:omittag="true">
                     <td>
                         <p><nobr>休憩時間</nobr></p>
                     </td>
+					</span>
+					<span id="isCustomizeShift-1" te:omittag="true">
+                    <td colspan="3">
+                        <p><nobr>休憩時間</nobr></p>
+                    </td>
+					</span>
                     <td>
                         <p><nobr>折衝・その他</nobr></p>
                     </td>
@@ -156,6 +163,18 @@ $(document).ready( function() {
                             <p><span id="rest_start_time" te:omittag="true" />～<span id="rest_end_time" te:omittag="true" /></p>
                             </span>
                         </td>
+						<span id="isCustomizeShift-2" te:omittag="true">
+                        <td width="100px">
+                            <span id="isRest_time2" te:omittag="true">
+                            <p><span id="rest_start_time2" te:omittag="true" />～<span id="rest_end_time2" te:omittag="true" /></p>
+                            </span>
+                        </td>
+                        <td width="100px">
+                            <span id="isRest_time3" te:omittag="true">
+                            <p><span id="rest_start_time3" te:omittag="true" />～<span id="rest_end_time3" te:omittag="true" /></p>
+                            </span>
+                        </td>
+                        </span>
                         <td width="100px">
                             <span id="isOther_time" te:omittag="true">
                             <p><span id="other_start_time" te:omittag="true" />～<span id="other_end_time" te:omittag="true" /></p>

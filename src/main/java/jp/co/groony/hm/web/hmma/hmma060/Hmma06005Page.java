@@ -563,13 +563,13 @@ public class Hmma06005Page extends Hmma060Page {
 		return hmma06005Logic.isDeemedOvertimeHoursEnable( objItems.get(objIndex));
 	}
 
-	public boolean isOvertimeHoursWithoutDeemedExist() {
-		return hmma06005Logic.isOvertimeHoursWithoutDeemedExist( objItems.get(objIndex));
-	}
-
-	public boolean isOvertimeHoursWithoutDeemedEnable() {
-		return hmma06005Logic.isOvertimeHoursWithoutDeemedEnable( objItems.get(objIndex));
-	}
+//	public boolean isOvertimeHoursWithoutDeemedExist() {
+//		return hmma06005Logic.isOvertimeHoursWithoutDeemedExist( objItems.get(objIndex));
+//	}
+//
+//	public boolean isOvertimeHoursWithoutDeemedEnable() {
+//		return hmma06005Logic.isOvertimeHoursWithoutDeemedEnable( objItems.get(objIndex));
+//	}
 
 	public boolean isRemainingDeemedOvertimeHoursExist() {
 		return hmma06005Logic.isRemainingDeemedOvertimeHoursExist( objItems.get(objIndex));

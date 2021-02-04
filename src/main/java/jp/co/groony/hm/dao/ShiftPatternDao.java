@@ -5,13 +5,13 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.ShiftPatternDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.CheckSingleRowUpdate;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.ShiftPatternDto;
 
 /**
  * シフトパターンテーブルDAO
@@ -97,6 +97,22 @@ public interface ShiftPatternDao {
 	public List<ShiftPatternDto> selectByCompanyCd(Integer companyCd);
 
 	/**
+	 * 会社コード・シフトパターンコードで該当するレコードを検索
+	 * @param companyCd		会社コード
+	 * @param shiftPatternCd	シフトパターンコード
+	 * @return
+	 */
+	@Sql(
+			"SELECT sp.* " +
+			" FROM shift_pattern sp " +
+			" WHERE sp.company_cd = /*companyCd*/ " +
+			" AND sp.shift_pattern_cd = /*shiftPatternCd*/ " +
+			" AND sp.delete_flag = false "
+	)
+	@Arguments( { "companyCd", "shiftPatternCd" })
+	public ShiftPatternDto selectByCompanyCdShiftPatternCd(Integer companyCd, Integer shiftPatternCd);
+
+	/**
 	 * 会社コードで該当するレコードを取得 シフトパターン色の名前も入れておく
 	 * @author ube
 	 * @param companyCd			会社コード
@@ -109,8 +125,8 @@ public interface ShiftPatternDao {
 			" ON sp.color_map_cd = scm.shift_color_map_cd " +
 			" WHERE sp.company_cd = /*companyCd*/ " +
 			" AND sp.delete_flag = false " +
-			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_STMG_OFFICE_NAME_ASC*/ ORDER BY sp.disp_order ASC/*END*/ " +
-			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_STMG_OFFICE_NAME_DESC*/ ORDER BY sp.disp_order DESC/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_STMG_OFFICE_NAME_ASC*/ ORDER BY sp.disp_order ASC, sp.shift_pattern_cd/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_STMG_OFFICE_NAME_DESC*/ ORDER BY sp.disp_order DESC, sp.shift_pattern_cd/*END*/ " +
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 	)
 	@Arguments( { "companyCd", "sortType", "dispCntFrom", "dispCnt" })

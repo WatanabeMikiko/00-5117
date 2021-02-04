@@ -1,13 +1,17 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.web.hmma.hmma001;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.util.UploadedFile;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CompanyDao;
@@ -35,9 +39,6 @@ import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
 
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.util.UploadedFile;
-
 /**
  * ユーザ管理機能　スーパークラス
  * @author ootsubo
@@ -49,17 +50,17 @@ public class Hmma001Logic extends HmmaLogic {
 	 * 販促ユーザに関する共通ロジック
 	 */
 	public transient HmHansokuUserLogic hmHansokuUserLogic;
-	
+
 	/**
 	 * 会社テーブルDAO
 	 */
 	public CompanyDao companyDao;
-	
+
 	/**
 	 * 販促ユーザテーブルDAO
 	 */
 	public HansokuUserDao hansokuUserDao;
-	
+
 	/**
 	 * haUserDeemedOvertimeDao
 	 */
@@ -69,70 +70,70 @@ public class Hmma001Logic extends HmmaLogic {
 	 * サービス権限情報DAO
 	 */
 	public ServiceFuncInfoDao serviceFuncInfoDao;
-	
+
 	/**
 	 * サービス管理テーブルDAO
 	 */
 	public ServiceFuncMapDao serviceFuncMapDao;
-	
+
 	/**
 	 * ユーザ個別使用サービステーブルDAO
 	 */
 	public UserServiceDao userServiceDao;
-	
+
 	/**
 	 * ユーザ個別使用サービスグループテーブルDAO
 	 */
 	public UserSrvGroupDao userSrvGroupDao;
-	
+
 	/**
 	 * ユーザ個別使用サービス権限テーブルDAO
 	 */
 	public UserServicePartDao userServicePartDao;
-	
+
 	/**
 	 * サービステーブルDAO
 	 */
 	public ServiceDao serviceDao;
-	
+
 	/**
 	 * パラメータマスタ(ユーザ別)テーブルDAO
 	 */
 	public UParamMastDao uParamMastDao;
-	
+
 	/**
 	 * 販促ユーザグループテーブルDAO
 	 */
 	public HaUserGroupDao haUserGroupDao;
-	
+
 	/**
 	 * 販促ユーザグループ使用サービス権限テーブルDAO
 	 */
 	public UserGrpServicePartDao userGrpServicePartDao;
-	
+
 	/**
 	 * 顧客テーブルDAO
 	 */
 	public KokyakuDao kyaDao;
-	
+
 	/**
 	 * 店舗グループテーブルDAO
 	 */
 	public TenpoGroupDao tenpoGroupDao;
-	
+
 	/**
 	 * 店舗グループマッピングテーブルDAO
 	 */
 	public TenpoGroupMappingDao tenpoGroupMappingDao;
-	
+
 	/**
 	 * ユーザ情報取得
 	 */
 	public HansokuUserDto selectHaUser( final Integer companyCd, final String haUserId ) {
-		
+
 		return this.hansokuUserDao.selectById2( companyCd, haUserId );
 	}
-	
+
 	/**
      * Select HaUserDeemed
      * @param companyCd
@@ -149,43 +150,43 @@ public class Hmma001Logic extends HmmaLogic {
 	 * @return
 	 */
 	public List<ServiceFuncInfoDto> getSrvFuncList( final Integer companyCd ) {
-		
+
 		// 購入サービス取得
-		List<ServiceFuncInfoDto> srvFuncInfoList = 
+		List<ServiceFuncInfoDto> srvFuncInfoList =
 			this.serviceFuncInfoDao.selectByComapnyCd( companyCd );
-		
+
 		// 権限リスト取得
-		List<ServiceFuncMapDto> srvFuncMapList = 
+		List<ServiceFuncMapDto> srvFuncMapList =
 			this.serviceFuncMapDao.selectByCompanyCd( companyCd );
-		
+
 		for (ServiceFuncInfoDto funcInfoDto : srvFuncInfoList) {
-			
+
 			if( null == funcInfoDto.getSrvFuncMapItems() ) {
 				funcInfoDto.setSrvFuncMapItems( new ArrayList<ServiceFuncMapDto>() );
 			}
-		
+
 			for (ServiceFuncMapDto funcMapdto : srvFuncMapList) {
-			
+
 				if( true == funcMapdto.getServiceCd().equals( funcInfoDto.getServiceCd() ) ) {
 					funcInfoDto.getSrvFuncMapItems().add( funcMapdto );
 				}
 			}
 		}
-		
+
 		return srvFuncInfoList;
 	}
-	
+
 	/**
 	 * ユーザ画像テンポラリフォルダの画像ファイル名取得
 	 * @return 無い場合はNULL返却
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public String getHaUserTempImage( final Integer companyCd, final String haUserDataDir ) throws IOException {
 
 		// ユーザ画像テンポラリフォルダ
 		String haUserTmpDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
-			HmConst.COMPANY_FOLDER_NAME + File.separator + 
+			HmConst.COMPANY_FOLDER_NAME + File.separator +
 			companyCd + File.separator +
 			HmConst.USER_FOLDER_NAME + File.separator +
 			haUserDataDir + File.separator +
@@ -199,13 +200,13 @@ public class Hmma001Logic extends HmmaLogic {
 			return imgList.get(0).getName();	//※フォルダ内には画像が1つのみの前提
 		}
 	}
-	
+
 	/**
 	 * ユーザ画像テンポラリフォルダを削除する
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public void delHaUserTmpDir( final HansokuUserDto haUserDto ) throws IOException {
-	
+
 		// ユーザ画像テンポラリフォルダ
 		String haUserTmpDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -216,16 +217,16 @@ public class Hmma001Logic extends HmmaLogic {
 			HmConst.USER_IMGTEMP_FOLDER_NAME;
 		GrFile.del(haUserTmpDir);
 	}
-	
+
 	/**
 	 * ユーザ画像テンポラリフォルダに画像をアップロードする ※バリデーション含む
 	 * @throws IOException、SRuntimeException
 	 */
 	public void uploadHaUserImageTmp( final UploadedFile uploadedFile, final Integer companyCd, final String userTempDir ) throws IOException {
-		
+
 		// バリデーション ※エラーであればSRuntimeExceptionを発生させます
 		this.hmCommonLogic.validateUploadImg(uploadedFile);
-		
+
 		// ユーザ画像テンポラリフォルダ
 		String haUserTmpDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -242,10 +243,10 @@ public class Hmma001Logic extends HmmaLogic {
 		// アップロード
 		this.hmCommonLogic.uploadFile(uploadedFile, wFilePath);
 	}
-	
+
 	/**
 	 * ユーザ画像テンポラリフォルダからユーザ画像フォルダに画像ファイルをコピーする
-	 * 
+	 *
 	 * @throws IOException,SRuntimeExceptionhaUserDto
 	 */
 	public void copyHaUserImage( final HansokuUserDto loginUserDto, final String haUserId, final String haUserDataDir ) throws IOException {
@@ -255,9 +256,9 @@ public class Hmma001Logic extends HmmaLogic {
 		if( GrStr.isBlank(haUserImageName) ) {
 			throw new SRuntimeException("Eapp1051");
 		}
-		
+
 		// ユーザ画像フォルダが存在しなければ作成する
-		String haUserImageDir = 
+		String haUserImageDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
 			HmConst.COMPANY_FOLDER_NAME + File.separator +
 			loginUserDto.getCompanyCd() + File.separator +
@@ -266,7 +267,7 @@ public class Hmma001Logic extends HmmaLogic {
 			HmConst.USER_IMG_FOLDER_NAME;
 		GrFile.del(haUserImageDir);
 		GrFile.makeDirectory(haUserImageDir);
-		
+
 		// コピー元（ユーザ画像テンポラリフォルダの画像）
 		String haUserTmpImage =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -278,20 +279,20 @@ public class Hmma001Logic extends HmmaLogic {
 			haUserImageName;
 
 		// コピー先（ユーザ画像フォルダ）
-		String haUserImage = 
+		String haUserImage =
 			haUserImageDir + File.separator + haUserImageName;
-		
+
 		// コピー
 		GrFile.copyFile(haUserTmpImage, haUserImage);
 	}
-	
+
 	/**
 	 * ユーザフォルダを削除する
 	 * ※DBがロールバックした際のリストア処理していない
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public void delHaUserFolder( final HansokuUserDto haUserDto ) throws IOException {
-	
+
 		// ユーザフォルダ
 		String haUserDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -299,38 +300,38 @@ public class Hmma001Logic extends HmmaLogic {
 			haUserDto.getCompanyCd() + File.separator +
 			HmConst.USER_FOLDER_NAME + File.separator +
 			haUserDto.getHaUserDataDir();
-		
+
 		GrFile.del(haUserDir);
 	}
-	
+
 	/**
 	 * ユーザフォルダ名を変更する
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public void changeHaUserFolderName
 	( final Integer companyCd, final String haUserId , final String haUserIdOld ) throws IOException {
-	
+
 		// ユーザフォルダ
 		String haUserDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
 			HmConst.COMPANY_FOLDER_NAME + File.separator +
 			companyCd + File.separator +
 			HmConst.USER_FOLDER_NAME + File.separator ;
-		
+
 		// 変更前
 		String srcfile = haUserDir + haUserIdOld;
 		// 変更後
 		String destfile = haUserDir + haUserId;
-		
+
 		GrFile.rename(srcfile, destfile);
 	}
-	
+
 	/**
 	 * ユーザ画像フォルダを削除する
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public void delHaUserImage( final HansokuUserDto loginUserDto, final String haUserDataDir ) throws IOException {
-	
+
 		// ユーザフォルダ
 		String haUserImageDir =
 			this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -339,15 +340,15 @@ public class Hmma001Logic extends HmmaLogic {
 			HmConst.USER_FOLDER_NAME + File.separator +
 			haUserDataDir + File.separator +
 			HmConst.USER_IMG_FOLDER_NAME;
-		
+
 		GrFile.del(haUserImageDir);
 	}
-	
+
 	/**
 	 * ユーザIDの入力値チェック
 	 */
 	public void validateHaUserId( final Integer companyCd, final String haUserId ) {
-		
+
 		// ログインIDの重複チェック
 		HansokuUserDto haUserDto =
 			this.hansokuUserDao.selectById( companyCd, haUserId );
@@ -355,12 +356,12 @@ public class Hmma001Logic extends HmmaLogic {
 			throw new SRuntimeException("Iapp1011");
 		}
 	}
-	
+
 	/**
 	 * ユーザIDの入力値チェック
 	 */
 	public void validateHaUserId( final Integer companyCd, final String haUserId, final String haUserIdOld ) {
-		
+
 		// ログインIDの重複チェック
 		int cnt =
 			this.hansokuUserDao.selectCntByOldId( companyCd, haUserId, haUserIdOld );
@@ -372,10 +373,10 @@ public class Hmma001Logic extends HmmaLogic {
 	 * 会社情報の取得
 	 */
 	public CompanyDto selCompanyById(final Integer companyCd){
-		
+
 		return this.companyDao.selectById(companyCd);
 	}
-	
+
 //	/**
 //	 * Getで渡せない、またはディレクトリ名として適切でない文字を
 //	 * 除外して返す。
@@ -383,7 +384,7 @@ public class Hmma001Logic extends HmmaLogic {
 //	 * @return
 //	 */
 //	public String deleteNoGetParamChar( final String str ) {
-//		
+//
 //		String ret = str;
 //		// !#$%&'()+,-.;=@[]^_`~
 //		ret = ret.replace( "!", "" );
@@ -400,7 +401,7 @@ public class Hmma001Logic extends HmmaLogic {
 //		ret = ret.replace( ">", "" );
 //		ret = ret.replace( "\"", "" );
 //		ret = ret.replace( "|", "" );
-//		
+//
 //		return ret;
 //	}
 
@@ -433,19 +434,19 @@ public class Hmma001Logic extends HmmaLogic {
 
 	/**
 	 * Validate deemed fields
+	 * @throws ParseException
 	 */
-	public void validateHauserDeemed(Integer yearOfApplication,Integer monthOfApplication,Integer deemedHours,Integer deemedMinutes) {
+	public void validateHauserDeemed(Integer yearOfApplication,Integer monthOfApplication,Integer deemedHours,Integer deemedMinutes) throws ParseException {
 
 		if((yearOfApplication != null || monthOfApplication != null || deemedHours != null || deemedMinutes != null)
 			&&	(yearOfApplication == null || monthOfApplication == null || deemedHours == null || deemedMinutes == null)) {
 			throw new SRuntimeException("適用開始年月が不正です");
 		}
 
-		int year = GrDate.getNowYear();
-		int month = GrDate.getNowMonth();
-
 		if (yearOfApplication != null && monthOfApplication != null) {
-			if (monthOfApplication < month) {
+			String sysYyyymm = GrDate.getSysDateTimeStr("yyyyMM");
+			String appYyyymm = GrDate.dateToStr(GrDate.changeDate(yearOfApplication, monthOfApplication, 1) , "yyyyMM");
+			if (sysYyyymm.compareTo(appYyyymm) > 0) {
 				throw new SRuntimeException("適用開始年月が不正です");
 			}
 
