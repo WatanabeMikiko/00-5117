@@ -9,7 +9,11 @@ import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.dto.HaUserDeemedOvertimeDto;
 
-
+/**
+ * 販促ユーザみなし残業DAO
+ * @author kakuta
+ *
+ */
 @S2Dao(bean = HaUserDeemedOvertimeDto.class)
 public interface HaUserDeemedOvertimeDao {
 

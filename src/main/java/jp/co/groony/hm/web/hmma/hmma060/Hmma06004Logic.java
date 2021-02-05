@@ -128,8 +128,8 @@ public class Hmma06004Logic extends Hmma060Logic {
 			aggregateDto.setOverworkTimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOverworkTimeMinutes()));
 			aggregateDto.setCustomDeemedOvertimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getCustomDeemedOvertimeHours()));
 			aggregateDto.setCustomDeemedOvertimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getCustomDeemedOvertimeMinutes()));
-			aggregateDto.setNoOvertimeWithoutMonthHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getNoOvertimeWithoutMonthHours()));
-			aggregateDto.setNoOvertimeWithoutMonthMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getNoOvertimeWithoutMonthMinutes()));
+//			aggregateDto.setNoOvertimeWithoutMonthHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getNoOvertimeWithoutMonthHours()));
+//			aggregateDto.setNoOvertimeWithoutMonthMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getNoOvertimeWithoutMonthMinutes()));
 			aggregateDto.setOtherTimeHours(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOtherTimeHours()));
 			aggregateDto.setOtherTimeMinutes(HaUserAttendanceLogic.getDisplayTime(aggregateDto.getOtherTimeMinutes()));
 		}

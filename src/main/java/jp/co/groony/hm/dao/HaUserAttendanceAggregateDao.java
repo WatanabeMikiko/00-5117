@@ -9,6 +9,11 @@ import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.dto.HaUserAttendanceAggregateDto;
 
+/**
+ * 販促ユーザ勤怠管理集計DAO
+ * @author kakuta
+ *
+ */
 @S2Dao(bean=HaUserAttendanceAggregateDto.class)
 public interface HaUserAttendanceAggregateDao {
 

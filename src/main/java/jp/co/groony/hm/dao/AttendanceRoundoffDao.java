@@ -8,6 +8,11 @@ import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.dto.AttendanceRoundoffDto;
 
+/**
+ * 出退勤時刻丸め値DAO
+ * @author kakuta
+ *
+ */
 @S2Dao(bean=AttendanceRoundoffDto.class)
 public interface AttendanceRoundoffDao {
 

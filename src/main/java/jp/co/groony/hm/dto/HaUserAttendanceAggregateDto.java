@@ -6,6 +6,11 @@ import java.sql.Timestamp;
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
+/**
+ * 販促ユーザ勤怠管理集計DTO
+ * @author kakuta
+ *
+ */
 @Bean(table="ha_user_attendance_aggregate")
 public class HaUserAttendanceAggregateDto implements Serializable{
 
@@ -14,99 +19,99 @@ public class HaUserAttendanceAggregateDto implements Serializable{
 	 */
 	public static final long serialVersionUID = -3029881201749141852L;
 	/**
-	 * companyCd
+	 * 会社コード
 	 */
 	private Integer companyCd;
 	/**
-	 * haUserId
+	 * 販促ユーザID
 	 */
 	private String haUserId;
 	/**
-	 * targetYearMonth
+	 * 対象年月
 	 */
 	private String targetYearMonth;
 	/**
-	 * deemedOvertimeHours
+	 * みなし残業時間数（時）
 	 */
 	private Integer deemedOvertimeHours;
 	/**
-	 * deemedOvertimeMinutes
+	 * みなし残業時間数（分）
 	 */
 	private Integer deemedOvertimeMinutes;
 	/**
-	 * attendanceDays
+	 * 出勤日数
 	 */
 	private Integer attendanceDays;
 	/**
-	 * workTimeHours
+	 * 月間実働時間(時)
 	 */
 	private Integer workTimeHours;
 	/**
-	 * workTimeMinutes
+	 * 月間実働時間(分)
 	 */
 	private Integer workTimeMinutes;
 	/**
-	 * monthlyDeemedActualWorkHours
+	 * 月間みなし無しの実労働(時)
 	 */
 	private Integer monthlyDeemedActualWorkHours;
 	/**
-	 * monthlyDeemedActualWorkMinutes
+	 * 月間みなし無しの実労働(分)
 	 */
 	private Integer monthlyDeemedActualWorkMinutes;
 	/**
-	 * actualWorkWithoutDeemedMonthlyHours
+	 * 月間みなし込みの実労働(時)
 	 */
 	private Integer actualWorkWithoutDeemedMonthlyHours;
 	/**
-	 * actualWorkWithoutDeemedMonthlyMinutes
+	 * 月間みなし込みの実労働(分)
 	 */
 	private Integer actualWorkWithoutDeemedMonthlyMinutes;
 	/**
-	 * overworkTimeHours
+	 * 月間残業時間(時)
 	 */
 	private Integer overworkTimeHours;
 	/**
-	 * overworkTimeMinutes
+	 * 月間残業時間(分)
 	 */
 	private Integer overworkTimeMinutes;
 	/**
-	 * customDeemedOvertimeHours
+	 * 月間みなし込みの残業時間(時)
 	 */
 	private Integer customDeemedOvertimeHours;
 	/**
-	 * customDeemedOvertimeMinutes
+	 * 月間みなし込みの残業時間(分)
 	 */
 	private Integer customDeemedOvertimeMinutes;
+//	/**
+//	 * noOvertimeWithoutMonthHours
+//	 */
+//	private Integer noOvertimeWithoutMonthHours;
+//	/**
+//	 * noOvertimeWithoutMonthMinutes
+//	 */
+//	private Integer noOvertimeWithoutMonthMinutes;
 	/**
-	 * noOvertimeWithoutMonthHours
-	 */
-	private Integer noOvertimeWithoutMonthHours;
-	/**
-	 * noOvertimeWithoutMonthMinutes
-	 */
-	private Integer noOvertimeWithoutMonthMinutes;
-	/**
-	 * otherTimeHours
+	 * 月間折衝・その他時間(時)
 	 */
 	private Integer otherTimeHours;
 	/**
-	 * otherTimeMinutes
+	 * 月間折衝・その他時間(分)
 	 */
 	private Integer otherTimeMinutes;
 	/**
-	 * regUser
+	 * 登録ユーザ
 	 */
 	private String regUser;
 	/**
-	 * regDate
+	 * 登録日付
 	 */
 	private Timestamp regDate;
 	/**
-	 * updUser
+	 * 更新ユーザ
 	 */
 	private String updUser;
 	/**
-	 * updDate
+	 * 更新日付
 	 */
 	private Timestamp updDate;
 
@@ -459,39 +464,39 @@ public class HaUserAttendanceAggregateDto implements Serializable{
 		this.customDeemedOvertimeMinutes = customDeemedOvertimeMinutes;
 	}
 
-	/**
-	 *
-	 * @return
-	 */
-	@Column("no_overtime_without_month_hours")
-	public Integer getNoOvertimeWithoutMonthHours() {
-		return noOvertimeWithoutMonthHours;
-	}
-
-	/**
-	 *
-	 * @param noOvertimeWithoutMonthHours
-	 */
-	public void setNoOvertimeWithoutMonthHours(Integer noOvertimeWithoutMonthHours) {
-		this.noOvertimeWithoutMonthHours = noOvertimeWithoutMonthHours;
-	}
-
-	/**
-	 *
-	 * @return
-	 */
-	@Column("no_overtime_without_month_minutes")
-	public Integer getNoOvertimeWithoutMonthMinutes() {
-		return noOvertimeWithoutMonthMinutes;
-	}
-
-	/**
-	 *
-	 * @param noOvertimeWithoutMonthMinutes
-	 */
-	public void setNoOvertimeWithoutMonthMinutes(Integer noOvertimeWithoutMonthMinutes) {
-		this.noOvertimeWithoutMonthMinutes = noOvertimeWithoutMonthMinutes;
-	}
+//	/**
+//	 *
+//	 * @return
+//	 */
+//	@Column("no_overtime_without_month_hours")
+//	public Integer getNoOvertimeWithoutMonthHours() {
+//		return noOvertimeWithoutMonthHours;
+//	}
+//
+//	/**
+//	 *
+//	 * @param noOvertimeWithoutMonthHours
+//	 */
+//	public void setNoOvertimeWithoutMonthHours(Integer noOvertimeWithoutMonthHours) {
+//		this.noOvertimeWithoutMonthHours = noOvertimeWithoutMonthHours;
+//	}
+//
+//	/**
+//	 *
+//	 * @return
+//	 */
+//	@Column("no_overtime_without_month_minutes")
+//	public Integer getNoOvertimeWithoutMonthMinutes() {
+//		return noOvertimeWithoutMonthMinutes;
+//	}
+//
+//	/**
+//	 *
+//	 * @param noOvertimeWithoutMonthMinutes
+//	 */
+//	public void setNoOvertimeWithoutMonthMinutes(Integer noOvertimeWithoutMonthMinutes) {
+//		this.noOvertimeWithoutMonthMinutes = noOvertimeWithoutMonthMinutes;
+//	}
 
 	/**
 	 *

@@ -10,6 +10,11 @@ import org.seasar.dao.annotation.tiger.Column;
 
 import jp.co.groony.util.GrDate;
 
+/**
+ * 販促ユーザ勤怠管理日別DTO
+ * @author kakuta
+ *
+ */
 @Bean(table="ha_user_attendance_by_day")
 public class HaUserAttendanceByDayDto implements Serializable{
 
@@ -18,75 +23,75 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	 */
 	public static final long serialVersionUID = -1754924289105263602L;
 	/**
-	 * companyCd
+	 * 会社コード
 	 */
 	private Integer companyCd;
 	/**
-	 * haUserId
+	 * 販促ユーザID
 	 */
 	private String haUserId;
 	/**
-	 * targetYearMonth
+	 * 年月(yyyy/mm)
 	 */
 	private String targetYearMonth;
 	/**
-	 * targetDay
+	 * 日(dd)
 	 */
 	private String targetDay;
 	/**
-	 * workStartTimeStamping
+	 * 出勤時間（打刻）
 	 */
 	private Timestamp workStartTimeStamping;
 	/**
-	 * workEndTimeStamping
+	 * 退勤時間（打刻）
 	 */
 	private Timestamp workEndTimeStamping;
 	/**
-	 * workStartTimeShift
+	 * 出勤時間（シフト）
 	 */
 	private Timestamp workStartTimeShift;
 	/**
-	 * workEndTimeShift
+	 * 退勤時間（シフト）
 	 */
 	private Timestamp workEndTimeShift;
 	/**
-	 * workStartTimeRound
+	 * 出勤時間（丸め）
 	 */
 	private Timestamp workStartTimeRound;
 	/**
-	 * workEndTimeRound
+	 * 退勤時間（丸め）
 	 */
 	private Timestamp workEndTimeRound;
 	/**
-	 * workTime
+	 * 実働時間
 	 */
 	private Integer workTime;
 	/**
-	 * actualLaborWithoutDeeming
+	 * みなし無しの実労働
 	 */
 	private Integer actualLaborWithoutDeeming;
 	/**
-	 * deemedActualLabor
+	 * みなし込みの実労働
 	 */
 	private Integer deemedActualLabor;
 	/**
-	 * restTime1
+	 * 休憩時間1
 	 */
 	private Integer restTime1;
 	/**
-	 * restTime2
+	 * 休憩時間2
 	 */
 	private Integer restTime2;
 	/**
-	 * restTime3
+	 * 休憩時間3
 	 */
 	private Integer restTime3;
 	/**
-	 * overtimeWork
+	 * 残業時間
 	 */
 	private Integer overtimeWork;
 	/**
-	 * deemedOvertimeHours
+	 * みなし込みの残業時間
 	 */
 	private Integer deemedOvertimeHours;
 //	/**
@@ -94,27 +99,27 @@ public class HaUserAttendanceByDayDto implements Serializable{
 //	 */
 //	private Integer overtimeHoursWithoutDeemed;
 	/**
-	 * remainingDeemedOvertimeHours
+	 * みなし残業時間残り
 	 */
 	private Integer remainingDeemedOvertimeHours;
 	/**
-	 * otherTime
+	 * 折衝・その他
 	 */
 	private Integer otherTime;
 	/**
-	 * regUser
+	 * 登録ユーザ
 	 */
 	private String regUser;
 	/**
-	 * regDate
+	 * 登録日付
 	 */
 	private Timestamp regDate;
 	/**
-	 * updUser
+	 * 更新ユーザ
 	 */
 	private String updUser;
 	/**
-	 * updDate
+	 * 更新日付
 	 */
 	private Timestamp updDate;
 
@@ -125,7 +130,7 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	private Timestamp openDate;
 
 	/**
-	 * openDateDisp
+	 * 日付（表示用）
 	 */
 	public String openDateDisp;
 
@@ -140,221 +145,221 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	private String weekText;
 
 	/**
-	 * workStartTimeStampingDisp
+	 * 出勤時間（打刻）（表示用）
 	 */
 	private String workStartTimeStampingDisp;
 	/**
-	 * workEndTimeStampingDisp
+	 * 退勤時間（打刻）（表示用）
 	 */
 	private String workEndTimeStampingDisp;
 	/**
-	 * workStartTimeShiftDisp
+	 * 出勤時間（シフト）（表示用）
 	 */
 	private String workStartTimeShiftDisp;
 	/**
-	 * workEndTimeShiftDisp
+	 * 退勤時間（シフト）（表示用）
 	 */
 	private String workEndTimeShiftDisp;
 	/**
-	 * workStartTimeRoundDisp
+	 * 出勤時間（丸め）（表示用）
 	 */
 	private String workStartTimeRoundDisp;
 	/**
-	 * workEndTimeRoundDisp
+	 * 退勤時間（丸め）（表示用）
 	 */
 	private String workEndTimeRoundDisp;
 	/**
-	 * workTimeDisp
+	 * 実働時間（表示用）
 	 */
 	private String workTimeDisp;
 	/**
-	 * actualLaborWithoutDeemingDisp
+	 * みなし無しの実労働（表示用）
 	 */
 	private String actualLaborWithoutDeemingDisp;
 	/**
-	 * deemedActualLaborDisp
+	 * みなし込みの実労働（表示用）
 	 */
 	private String deemedActualLaborDisp;
 	/**
-	 * restTime1Disp
+	 * 休憩時間1（表示用）
 	 */
 	private String restTime1Disp;
 	/**
-	 * restTime2Disp
+	 * 休憩時間2（表示用）
 	 */
 	private String restTime2Disp;
 	/**
-	 * restTime3Disp
+	 * 休憩時間3（表示用）
 	 */
 	private String restTime3Disp;
 	/**
-	 * overtimeWorkDisp
+	 * 残業時間（表示用）
 	 */
 	private String overtimeWorkDisp;
 	/**
-	 * deemedOvertimeHoursDisp
+	 * みなし込みの残業時間（表示用）
 	 */
 	private String deemedOvertimeHoursDisp;
+//	/**
+//	 * overtimeHoursWithoutDeemedDisp
+//	 */
+//	private String overtimeHoursWithoutDeemedDisp;
 	/**
-	 * overtimeHoursWithoutDeemedDisp
-	 */
-	private String overtimeHoursWithoutDeemedDisp;
-	/**
-	 * remainingDeemedOvertimeHoursDisp
+	 * みなし残業時間残り（表示用）
 	 */
 	private String remainingDeemedOvertimeHoursDisp;
 	/**
-	 * otherTimeDisp
+	 * 折衝・その他（表示用）
 	 */
 	private String otherTimeDisp;
 	//スプレッド add 20210113 end
 
 	/**
-	 * workStartTimeStampingHours
+	 * 出勤時間（打刻）（時）
 	 */
 	private Integer workStartTimeStampingHours;
 	/**
-	 * workStartTimeStampingMinutes
+	 * 出勤時間（打刻）（分）
 	 */
 	private Integer workStartTimeStampingMinutes;
 
 	/**
-	 * workEndTimeStampingHours
+	 * 退勤時間（打刻）（時）
 	 */
 	private Integer workEndTimeStampingHours;
 
 	/**
-	 * workEndTimeStampingMinutes
+	 * 退勤時間（打刻）（分）
 	 */
 	private Integer workEndTimeStampingMinutes;
 
 
 	/**
-	 * restTime1
+	 * 休憩開始時間1（時）
 	 */
 	private Integer restTime1StartHours;
 
 	/**
-	 * restTime1
+	 * 休憩開始時間1（分）
 	 */
 	private Integer restTime1StartMinutes;
 
 	/**
-	 * restTime1
+	 * 休憩終了時間1（時）
 	 */
 	private Integer restTime1EndHours;
 
 	/**
-	 * restTime1
+	 * 休憩終了時間1（分）
 	 */
 	private Integer restTime1EndMinutes;
 
 	/**
-	 * restTime2
+	 * 休憩開始時間2（時）
 	 */
 	private Integer restTime2StartHours;
 
 	/**
-	 * restTime2
+	 * 休憩開始時間2（分）
 	 */
 	private Integer restTime2StartMinutes;
 
 	/**
-	 * restTime2
+	 * 休憩終了時間2（時）
 	 */
 	private Integer restTime2EndHours;
 
 	/**
-	 * restTime2
+	 * 休憩終了時間2（分）
 	 */
 	private Integer restTime2EndMinutes;
 	/**
-	 * restTime3
+	 * 休憩開始時間3（時）
 	 */
 	private Integer restTime3StartHours;
 
 	/**
-	 * restTime3
+	 * 休憩開始時間3（分）
 	 */
 	private Integer restTime3StartMinutes;
 
 	/**
-	 * restTime3
+	 * 休憩終了時間3（時）
 	 */
 	private Integer restTime3EndHours;
 
 	/**
-	 * restTime3
+	 * 休憩終了時間3（分）
 	 */
 	private Integer restTime3EndMinutes;
 
 	/**
-	 *
+	 * 休憩開始時間1
 	 */
 	private Timestamp restTime1StartTime;
 
 	/**
-	 *
+	 * 休憩終了時間1
 	 */
 	private Timestamp restTime1EndTime;
 
 	/**
-	 *
+	 * 休憩開始時間2
 	 */
 	private Timestamp restTime2StartTime;
 
 	/**
-	 *
+	 * 休憩終了時間2
 	 */
 	private Timestamp restTime2EndTime;
 
 	/**
-	 *
+	 * 休憩開始時間3
 	 */
 	private Timestamp restTime3StartTime;
 
 	/**
-	 *
+	 * 休憩終了時間3
 	 */
 	private Timestamp restTime3EndTime;
 
 	/**
-	 *
+	 * 残業時間（時）
 	 */
 	private Integer overtimeWorkHours;
 
 	/**
-	 *
+	 * 残業時間（分）
 	 */
 	private Integer overtimeWorkMinutes;
 
 	/**
-	 *
+	 * 折衝・その他開始時間
 	 */
 	private Timestamp otherTimeStartTime;
 
 	/**
-	 *
+	 * 折衝・その他終了時間
 	 */
 	private Timestamp otherTimeEndTime;
 
 	/**
-	 *
+	 * 折衝・その他開始時間（時）
 	 */
 	private Integer otherTimeStartHours;
 
 	/**
-	 *
+	 * 折衝・その他開始時間（分）
 	 */
 	private Integer otherTimeStartMinutes;
 
 	/**
-	 *
+	 * 折衝・その他終了時間（時）
 	 */
 	private Integer otherTimeEndHours;
 
 	/**
-	 *
+	 * 折衝・その他終了時間（分）
 	 */
 	private Integer otherTimeEndMinutes;
 
@@ -793,7 +798,47 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	 *
 	 * @param dto
 	 */
-	public void clone(HaUserAttendanceDto dto) {
+	public void clone(HaUserAttendanceByDayDto dto) {
+
+		this.companyCd = dto.getCompanyCd();
+		this.haUserId = dto.getHaUserId();
+		this.targetYearMonth = dto.getTargetYearMonth();
+		this.targetDay = dto.getTargetDay();
+		this.workStartTimeStamping = dto.getWorkStartTimeStamping();
+		this.workEndTimeStamping = dto.getWorkEndTimeStamping();
+		this.workStartTimeShift = dto.getWorkStartTimeShift();
+		this.workEndTimeShift = dto.getWorkEndTimeShift();
+		this.workStartTimeRound = dto.getWorkStartTimeRound();
+		this.workEndTimeRound = dto.getWorkEndTimeRound();
+		this.workTime = dto.getWorkTime();
+		this.actualLaborWithoutDeeming = dto.getActualLaborWithoutDeeming();
+		this.deemedActualLabor = dto.getDeemedActualLabor();
+		this.restTime1 = dto.getRestTime1();
+		this.restTime2 = dto.getRestTime2();
+		this.restTime3 = dto.getRestTime3();
+		this.overtimeWork = dto.getOvertimeWork();
+		this.remainingDeemedOvertimeHours = dto.getRemainingDeemedOvertimeHours();
+		this.overtimeWork = dto.getOvertimeWork();
+		this.otherTime = dto.getOtherTime();
+		this.regUser = dto.getRegUser();
+		this.regDate = dto.getRegDate();
+		this.updUser = dto.getUpdUser();
+		this.updDate = 	dto.getUpdDate();
+		this.restTime1StartTime = dto.getRestTime1StartTime();
+		this.restTime1EndTime = dto.getRestTime1EndTime();
+		this.restTime2StartTime = dto.getRestTime2StartTime();
+		this.restTime2EndTime = dto.getRestTime2EndTime();
+		this.restTime3StartTime = dto.getRestTime3StartTime();
+		this.restTime3EndTime = dto.getRestTime3EndTime();
+		this.otherTimeStartTime = dto.getOtherTimeStartTime();
+		this.otherTimeEndTime = dto.getOtherTimeEndTime();
+	}
+
+	/**
+	 *
+	 * @param dto
+	 */
+	public void setHaUserAttendanceDto(HaUserAttendanceDto dto) {
 
 		this.companyCd = dto.getCompanyCd();
 		this.haUserId = dto.getHaUserId();
@@ -801,8 +846,6 @@ public class HaUserAttendanceByDayDto implements Serializable{
 		this.workEndTimeStamping = dto.getWorkEndTime();
 		this.workStartTimeShift = dto.getShiftWorkStartTime();
 		this.workEndTimeShift = dto.getShiftWorkEndTime();
-		this.workStartTimeRound = dto.getRoundOffWorkStartTime();
-		this.workEndTimeRound = dto.getRoundOffWorkEndTime();
 		this.restTime1 = dto.getRestTime();
 		this.restTime2 = dto.getRestTime2();
 		this.restTime3 = dto.getRestTime3();
@@ -972,14 +1015,14 @@ public class HaUserAttendanceByDayDto implements Serializable{
 	public void setDeemedOvertimeHoursDisp(String deemedOvertimeHoursDisp) {
 		this.deemedOvertimeHoursDisp = deemedOvertimeHoursDisp;
 	}
-
-	public String getOvertimeHoursWithoutDeemedDisp() {
-		return overtimeHoursWithoutDeemedDisp;
-	}
-
-	public void setOvertimeHoursWithoutDeemedDisp(String overtimeHoursWithoutDeemedDisp) {
-		this.overtimeHoursWithoutDeemedDisp = overtimeHoursWithoutDeemedDisp;
-	}
+//
+//	public String getOvertimeHoursWithoutDeemedDisp() {
+//		return overtimeHoursWithoutDeemedDisp;
+//	}
+//
+//	public void setOvertimeHoursWithoutDeemedDisp(String overtimeHoursWithoutDeemedDisp) {
+//		this.overtimeHoursWithoutDeemedDisp = overtimeHoursWithoutDeemedDisp;
+//	}
 
 	public String getRemainingDeemedOvertimeHoursDisp() {
 		return remainingDeemedOvertimeHoursDisp;

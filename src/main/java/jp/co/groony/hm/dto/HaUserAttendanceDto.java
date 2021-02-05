@@ -308,15 +308,15 @@ public class HaUserAttendanceDto implements Serializable {
 	 */
 	private List<HaUserAttendanceDto> haUserAttendanceList;
 
-	/**
-	 * roundOffWorkStartTime
-	 */
-	private Timestamp roundOffWorkStartTime;
-
-	/**
-	 * roundOffWorkEndTime
-	 */
-	private Timestamp roundOffWorkEndTime;
+//	/**
+//	 * roundOffWorkStartTime
+//	 */
+//	private Timestamp roundOffWorkStartTime;
+//
+//	/**
+//	 * roundOffWorkEndTime
+//	 */
+//	private Timestamp roundOffWorkEndTime;
 
 	/**
 	 * shiftWorkStartTime
@@ -1087,39 +1087,39 @@ public class HaUserAttendanceDto implements Serializable {
 			this.haUserAttendanceList = haUserAttendanceList;
 		}
 
-		/**
-		 *
-		 * @return
-		 */
-		@Column("round_off_work_start_time")
-		public Timestamp getRoundOffWorkStartTime() {
-			return roundOffWorkStartTime;
-		}
-
-		/**
-		 *
-		 * @param roundOffWorkStartTime
-		 */
-		public void setRoundOffWorkStartTime(Timestamp roundOffWorkStartTime) {
-			this.roundOffWorkStartTime = roundOffWorkStartTime;
-		}
-
-		/**
-		 *
-		 * @return
-		 */
-		@Column("round_off_work_end_time")
-		public Timestamp getRoundOffWorkEndTime() {
-			return roundOffWorkEndTime;
-		}
-
-		/**
-		 *
-		 * @param roundOffWorkEndTime
-		 */
-		public void setRoundOffWorkEndTime(Timestamp roundOffWorkEndTime) {
-			this.roundOffWorkEndTime = roundOffWorkEndTime;
-		}
+//		/**
+//		 *
+//		 * @return
+//		 */
+//		@Column("round_off_work_start_time")
+//		public Timestamp getRoundOffWorkStartTime() {
+//			return roundOffWorkStartTime;
+//		}
+//
+//		/**
+//		 *
+//		 * @param roundOffWorkStartTime
+//		 */
+//		public void setRoundOffWorkStartTime(Timestamp roundOffWorkStartTime) {
+//			this.roundOffWorkStartTime = roundOffWorkStartTime;
+//		}
+//
+//		/**
+//		 *
+//		 * @return
+//		 */
+//		@Column("round_off_work_end_time")
+//		public Timestamp getRoundOffWorkEndTime() {
+//			return roundOffWorkEndTime;
+//		}
+//
+//		/**
+//		 *
+//		 * @param roundOffWorkEndTime
+//		 */
+//		public void setRoundOffWorkEndTime(Timestamp roundOffWorkEndTime) {
+//			this.roundOffWorkEndTime = roundOffWorkEndTime;
+//		}
 
 		/**
 		 *

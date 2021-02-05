@@ -14,6 +14,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.HaUserAttendanceDto;
 
 /**
+ * 販促ユーザ勤怠管理DAO
  * @author m.kayahara
  *
  */
