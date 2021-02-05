@@ -325,6 +325,8 @@ public class Hmma06006Logic extends Hmma060Logic {
 	 */
 	public void doSave( List<HaUserAttendanceByDayDto> objList , Integer companyCd , String haUserId ,  HansokuUserDto regUserDto ) {
 
+		HaUserAttendanceDto huaDto = null;
+
 		// エラーチェック
 		for( HaUserAttendanceByDayDto checkDto : objList ) {
 			validate( checkDto );
@@ -340,12 +342,25 @@ public class Hmma06006Logic extends Hmma060Logic {
 
 		// データを更新 or 追加する
 		for( HaUserAttendanceByDayDto saveDto : saveDataList ) {
-			if( isUpdateData( saveDto ) ) {
-				HaUserAttendanceDto updateDto = createUpdateHaUserAttendanceDto(saveDto , regUserDto );
-				this.haUserAttendanceDao.update(updateDto);
+			huaDto = haUserAttendanceDao.selectById(saveDto.getCompanyCd(), saveDto.getHaUserId(), saveDto.getOpenDate());
+			if(huaDto != null) {
+				huaDto.setUpdUser(regUserDto.getHaUserId() );
+				huaDto.setUpdDate(GrDate.getSysTimestamp());
+				// 入力値から各設定値Timestamp 打刻時間を設定する
+				setInputTimeHaUserAttendanceDto( saveDto , huaDto );
+				this.haUserAttendanceDao.update(huaDto);
 			} else {
-				HaUserAttendanceDto insertDto = createInsertHaUserAttendanceDto(saveDto , companyCd , haUserId , regUserDto);
-				this.haUserAttendanceDao.insert(insertDto);
+				huaDto = new HaUserAttendanceDto();
+				huaDto.setCompanyCd(companyCd);
+				huaDto.setHaUserId(haUserId);
+				huaDto.setWorkDay(saveDto.getOpenDate());
+				huaDto.setRegUser(regUserDto.getHaUserId());
+				huaDto.setRegDate(regUserDto.getRegDate());
+				huaDto.setUpdUser(regUserDto.getHaUserId() );
+				huaDto.setUpdDate(GrDate.getSysTimestamp());
+				// 入力値から各設定値Timestamp 打刻時間を設定する
+				setInputTimeHaUserAttendanceDto( saveDto , huaDto );
+				this.haUserAttendanceDao.insert(huaDto);
 			}
 		}
 	}
@@ -363,58 +378,58 @@ public class Hmma06006Logic extends Hmma060Logic {
 		return false;
 	}
 
-	/**
-	 * 更新用の勤怠管理DTOを生成する
-	 * @param baseDto
-	 * @return
-	 */
-	private HaUserAttendanceDto createUpdateHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto ,  HansokuUserDto regUserDto ) {
+//	/**
+//	 * 更新用の勤怠管理DTOを生成する
+//	 * @param baseDto
+//	 * @return
+//	 */
+//	private HaUserAttendanceDto createUpdateHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto ,  HansokuUserDto regUserDto ) {
+//
+//		HaUserAttendanceDto dto = haUserAttendanceDao.selectById(baseDto.getCompanyCd(), baseDto.getHaUserId(), GrDate.strToTimestamp(baseDto.getTargetYearMonth() + baseDto.getTargetDay(), "yyyyMMdd"));
+//		if (dto == null) {
+//			dto = new HaUserAttendanceDto();
+//			dto.setCompanyCd( baseDto.getCompanyCd() );
+//			dto.setHaUserId( baseDto.getHaUserId() );
+//			dto.setWorkDay( GrDate.strToTimestamp(baseDto.getTargetYearMonth() + baseDto.getTargetDay(), "yyyyMMdd"));
+//			dto.setRegUser(regUserDto.getRegUser());
+//			dto.setRegDate(regUserDto.getRegDate());
+//		}
+//		dto.setUpdUser(regUserDto.getHaUserId() );
+//		dto.setUpdDate(GrDate.getSysTimestamp());
+//
+//		// 入力値から各設定値Timestamp 打刻時間を設定する
+//		setInputTimeHaUserAttendanceDto( baseDto , dto );
+//
+////		// 入力されたタイムスタンプから各種作業時間を再算出する
+////		setCalcTimeToHaUserAttendanceDto( dto );
+//
+//		return dto;
+//	}
 
-		HaUserAttendanceDto dto = haUserAttendanceDao.selectById(baseDto.getCompanyCd(), baseDto.getHaUserId(), GrDate.strToTimestamp(baseDto.getTargetYearMonth() + baseDto.getTargetDay(), "yyyyMMdd"));
-		if (dto == null) {
-			dto = new HaUserAttendanceDto();
-			dto.setCompanyCd( baseDto.getCompanyCd() );
-			dto.setHaUserId( baseDto.getHaUserId() );
-			dto.setWorkDay( GrDate.strToTimestamp(baseDto.getTargetYearMonth() + baseDto.getTargetDay(), "yyyyMMdd"));
-			dto.setRegUser(baseDto.getRegUser());
-			dto.setRegDate(baseDto.getRegDate());
-		}
-		dto.setUpdUser(regUserDto.getHaUserId() );
-		dto.setUpdDate(GrDate.getSysTimestamp());
-
-		// 入力値から各設定値Timestamp 打刻時間を設定する
-		setInputTimeHaUserAttendanceDto( baseDto , dto );
-
-//		// 入力されたタイムスタンプから各種作業時間を再算出する
-//		setCalcTimeToHaUserAttendanceDto( dto );
-
-		return dto;
-	}
-
-	/**
-	 * 新規登録用の勤怠管理DTOを生成する
-	 * @param baseDto
-	 * @return
-	 */
-	private HaUserAttendanceDto createInsertHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto , Integer companyCd , String haUserId , HansokuUserDto regUserDto) {
-		HaUserAttendanceDto dto = new HaUserAttendanceDto();
-		// 引数から渡されたデータを対象とする
-		dto.setCompanyCd(companyCd);
-		dto.setHaUserId(haUserId);
-		dto.setWorkDay(baseDto.getOpenDate());
-		dto.setRegUser( regUserDto.getHaUserId() );
-		dto.setRegDate( GrDate.getSysTimestamp() );
-		dto.setUpdUser( regUserDto.getHaUserId() );
-		dto.setUpdDate( GrDate.getSysTimestamp() );
-
-		// 入力値から各設定値Timestamp 打刻時間を設定する
-		setInputTimeHaUserAttendanceDto(baseDto , dto);
-
-//		// 入力されたタイムスタンプから各種作業時間を再算出する
-//		setCalcTimeToHaUserAttendanceDto( dto );
-
-		return dto;
-	}
+//	/**
+//	 * 新規登録用の勤怠管理DTOを生成する
+//	 * @param baseDto
+//	 * @return
+//	 */
+//	private HaUserAttendanceDto createInsertHaUserAttendanceDto( HaUserAttendanceByDayDto baseDto , Integer companyCd , String haUserId , HansokuUserDto regUserDto) {
+//		HaUserAttendanceDto dto = new HaUserAttendanceDto();
+//		// 引数から渡されたデータを対象とする
+//		dto.setCompanyCd(companyCd);
+//		dto.setHaUserId(haUserId);
+//		dto.setWorkDay(baseDto.getOpenDate());
+//		dto.setRegUser( regUserDto.getHaUserId() );
+//		dto.setRegDate( GrDate.getSysTimestamp() );
+//		dto.setUpdUser( regUserDto.getHaUserId() );
+//		dto.setUpdDate( GrDate.getSysTimestamp() );
+//
+//		// 入力値から各設定値Timestamp 打刻時間を設定する
+//		setInputTimeHaUserAttendanceDto(baseDto , dto);
+//
+////		// 入力されたタイムスタンプから各種作業時間を再算出する
+////		setCalcTimeToHaUserAttendanceDto( dto );
+//
+//		return dto;
+//	}
 
 	/**
 	 * 画面からの入力項目から登録項目を生成する
@@ -746,6 +761,7 @@ public class Hmma06006Logic extends Hmma060Logic {
 		if( null == dto ) {
 			return false;
 		}
+		HaUserAttendanceDto huaDto = haUserAttendanceDao.selectById(dto.getCompanyCd(), dto.getHaUserId(), GrDate.strToTimestamp(dto.getTargetYearMonth() + dto.getTargetDay(), "yyyyMMdd"));
 		// プライマリキーがDTOに入っているデータである。
 		if( null != dto.getCompanyCd() && null != dto.getHaUserId() && null != dto.getTargetDay() ) {
 			return true;
