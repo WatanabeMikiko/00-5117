@@ -258,7 +258,7 @@ public class HaUserAttendanceAgrregateLogic {
 								haUserAttendanceByDayDto.setWorkStartTimeRound(haUserAttendanceByDayDto.getWorkStartTimeShift());
 							}
 							//退勤後残業フラグが無し（false）の場合、退勤時刻がシフト表の退勤時刻より後だったら、シフト表の退勤時刻を設定する。
-							if (!spDto.isMorning_overtime() && haUserAttendanceByDayDto.getWorkEndTimeRound().compareTo(haUserAttendanceByDayDto.getWorkEndTimeShift()) > 0) {
+							if (!spDto.isEvening_overtime() && haUserAttendanceByDayDto.getWorkEndTimeRound().compareTo(haUserAttendanceByDayDto.getWorkEndTimeShift()) > 0) {
 								haUserAttendanceByDayDto.setWorkEndTimeRound(haUserAttendanceByDayDto.getWorkEndTimeShift());
 							}
 							//シフトパターンの勤務時間（分）取得

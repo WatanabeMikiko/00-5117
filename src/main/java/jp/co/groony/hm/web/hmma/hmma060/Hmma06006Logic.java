@@ -348,7 +348,12 @@ public class Hmma06006Logic extends Hmma060Logic {
 				huaDto.setUpdDate(GrDate.getSysTimestamp());
 				// 入力値から各設定値Timestamp 打刻時間を設定する
 				setInputTimeHaUserAttendanceDto( saveDto , huaDto );
-				this.haUserAttendanceDao.update(huaDto);
+				if (huaDto.getWorkStartTime() == null && huaDto.getWorkEndTime() == null) {
+					this.haUserAttendanceByDayDao.delete(saveDto);
+					this.haUserAttendanceDao.delete(huaDto);
+				} else {
+					this.haUserAttendanceDao.update(huaDto);
+				}
 			} else {
 				huaDto = new HaUserAttendanceDto();
 				huaDto.setCompanyCd(companyCd);
@@ -728,46 +733,46 @@ public class Hmma06006Logic extends Hmma060Logic {
 		return overtimeWorkMin;
 	}
 
-	/**
-	 * 残業算出を行うための店舗コードを取得する
-	 * 対象スタッフが複数店舗に所属している場合、残業算出を行わない
-	 * @return
-	 *    単独店舗：店舗コード
-	 *    例外・全店：null
-	 */
-	private Integer getOfficeCd( Integer companyCd , String haUserId ) {
-		// 販促ユーザを取得する
-		HansokuUserDto hansokuUserDto = this.hansokuUserDao.selectById(companyCd, haUserId);
-		if( null == hansokuUserDto ) {
-			return null;
-		}
-		Integer officeCd = tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo( hansokuUserDto.getTenpoGroupNo() );
-		if( ( null == officeCd ) || ( 0 == officeCd ) ) {
-			return null;
-		}
-		return officeCd;
-	}
+//	/**
+//	 * 残業算出を行うための店舗コードを取得する
+//	 * 対象スタッフが複数店舗に所属している場合、残業算出を行わない
+//	 * @return
+//	 *    単独店舗：店舗コード
+//	 *    例外・全店：null
+//	 */
+//	private Integer getOfficeCd( Integer companyCd , String haUserId ) {
+//		// 販促ユーザを取得する
+//		HansokuUserDto hansokuUserDto = this.hansokuUserDao.selectById(companyCd, haUserId);
+//		if( null == hansokuUserDto ) {
+//			return null;
+//		}
+//		Integer officeCd = tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo( hansokuUserDto.getTenpoGroupNo() );
+//		if( ( null == officeCd ) || ( 0 == officeCd ) ) {
+//			return null;
+//		}
+//		return officeCd;
+//	}
 
-	/**
-	 * 更新するデータかチェックする
-	 * 更新対象とするデータは以下のデータ(PK)が入力すでに入力済みである<br>
-	 * ・会社コード
-	 * ・販促ユーザID
-	 * ・稼働日
-	 * @param dto
-	 * @return
-	 */
-	private boolean isUpdateData(HaUserAttendanceByDayDto dto ) {
-		if( null == dto ) {
-			return false;
-		}
-		HaUserAttendanceDto huaDto = haUserAttendanceDao.selectById(dto.getCompanyCd(), dto.getHaUserId(), GrDate.strToTimestamp(dto.getTargetYearMonth() + dto.getTargetDay(), "yyyyMMdd"));
-		// プライマリキーがDTOに入っているデータである。
-		if( null != dto.getCompanyCd() && null != dto.getHaUserId() && null != dto.getTargetDay() ) {
-			return true;
-		}
-		return false;
-	}
+//	/**
+//	 * 更新するデータかチェックする
+//	 * 更新対象とするデータは以下のデータ(PK)が入力すでに入力済みである<br>
+//	 * ・会社コード
+//	 * ・販促ユーザID
+//	 * ・稼働日
+//	 * @param dto
+//	 * @return
+//	 */
+//	private boolean isUpdateData(HaUserAttendanceByDayDto dto ) {
+//		if( null == dto ) {
+//			return false;
+//		}
+//		HaUserAttendanceDto huaDto = haUserAttendanceDao.selectById(dto.getCompanyCd(), dto.getHaUserId(), GrDate.strToTimestamp(dto.getTargetYearMonth() + dto.getTargetDay(), "yyyyMMdd"));
+//		// プライマリキーがDTOに入っているデータである。
+//		if( null != dto.getCompanyCd() && null != dto.getHaUserId() && null != dto.getTargetDay() ) {
+//			return true;
+//		}
+//		return false;
+//	}
 
 	/**
 	 * 保存対象データかチェックする<br>
@@ -863,8 +868,8 @@ public class Hmma06006Logic extends Hmma060Logic {
 		// 時間の逆転チェック
 		validateTimeReverse(dto);
 
-		// 残業時間編集時チェック(出退勤が行われていない状態、エラーとする)
-		validateOvertimeWork(dto);
+//		// 残業時間編集時チェック(出退勤が行われていない状態、エラーとする)
+//		validateOvertimeWork(dto);
 	}
 
 	/**
@@ -1075,25 +1080,25 @@ public class Hmma06006Logic extends Hmma060Logic {
 		}
 	}
 
-	/**
-	 * 残業時間が入力可能条件(出勤時間、退勤時間が入力されている）を満たしているかチェックする
-	 * 満たしていない場合、エラーをSRuntimeExceptionを投げる
-	 * @param dto
-	 */
-	private void validateOvertimeWork(  HaUserAttendanceByDayDto dto ) {
-		if( null == dto ) {
-			return;
-		}
-		List<Object> msglist = new ArrayList<Object>();
-		msglist.add( GrDate.timestampToStr(dto.getOpenDate(), "MM/dd") );
-		if( isTimeInput( dto.getOvertimeWorkHours(), dto.getOvertimeWorkMinutes() ) ) {
-			// 出勤・退勤が未入力の場合、エラーとする
-			if( !( isTimeInput( dto.getWorkStartTimeStampingHours()  , dto.getWorkStartTimeStampingMinutes()  ) &&
-				   isTimeInput( dto.getWorkEndTimeStampingHours()    , dto.getWorkEndTimeStampingMinutes() ) ) ) {
-				throw new SRuntimeException("Eapp1605", msglist.toArray());
-			}
-		}
-	}
+//	/**
+//	 * 残業時間が入力可能条件(出勤時間、退勤時間が入力されている）を満たしているかチェックする
+//	 * 満たしていない場合、エラーをSRuntimeExceptionを投げる
+//	 * @param dto
+//	 */
+//	private void validateOvertimeWork(  HaUserAttendanceByDayDto dto ) {
+//		if( null == dto ) {
+//			return;
+//		}
+//		List<Object> msglist = new ArrayList<Object>();
+//		msglist.add( GrDate.timestampToStr(dto.getOpenDate(), "MM/dd") );
+//		if( isTimeInput( dto.getOvertimeWorkHours(), dto.getOvertimeWorkMinutes() ) ) {
+//			// 出勤・退勤が未入力の場合、エラーとする
+//			if( !( isTimeInput( dto.getWorkStartTimeStampingHours()  , dto.getWorkStartTimeStampingMinutes()  ) &&
+//				   isTimeInput( dto.getWorkEndTimeStampingHours()    , dto.getWorkEndTimeStampingMinutes() ) ) ) {
+//				throw new SRuntimeException("Eapp1605", msglist.toArray());
+//			}
+//		}
+//	}
 
 	/**
 	 * 入力値が無効値かチェックする<br>

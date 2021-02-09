@@ -254,7 +254,7 @@ public class Hmma06006Page extends Hmma060Page {
 	 * 初期処理
 	 * @return
 	 */
-	public Class initialize() throws Exception, IOException, MessagingException {
+	public Class<?> initialize() throws Exception, IOException, MessagingException {
 
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
