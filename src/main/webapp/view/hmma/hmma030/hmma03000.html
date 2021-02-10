@@ -9,19 +9,32 @@ xml:lang="ja" lang="ja">
 
 <!-- jquery-ui -->
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
-<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/etc/exdate.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/etc/sizeAlign.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/monthCalendar/monthCalendar.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.drawPieChart.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/jquery.jqplot.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/plugins/jqplot.highlighter.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/plugins/jqplot.categoryAxisRenderer.min.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../js/jquery/jqplot/jquery.jqplot.css"/>
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/monthCalendar/monthCalendar.css"/>
 
 <link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma030/hmma030.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma030/hmma03000.css"/>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma030/hmma03000.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
 <script type="text/javascript" src="../../../js/swfobject.js"></script>
+
+<style type="text/css"><!--
+.chartitem01{border-color:#E35C30;}
+.chartitem02{border-color:#E3AD30;}
+.chartitem03{border-color:#2A83C2;}
+.chartitem04{border-color:#BABABA;}
+--></style>
 
 <script type="text/javascript">
 var flashvars = {};
@@ -363,13 +376,13 @@ swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "17
 							</td>
 							<td colspan="3" class="mc">
 								<div class="kakunouYouki">
-									<div id="graph01" style="height:320px;">
-										<style>
-										<!--
-											#flash1{ display:none !important; }
-											-->
-
-										</style>
+									<div class="linechartbox">
+											<div class="title">売上と入客数</div>
+											<ul class="periodswitch">
+												<li class="yy"><a onclick="linechartCreate('yeardata');"><span>年</span></a></li>
+												<li class="mm"><a onclick="linechartCreate('monthdata');"><span>月</span></a></li>
+											</ul>
+										<div id="linechart" style="width:800px; height:300px;"></div>
 									</div>
 								</div>
 								<input type="hidden" id="selectGraphTimestamp"/>
@@ -403,10 +416,25 @@ swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "17
 								&nbsp;
 							</td>
 							<td class="mc">
-								<div class="kakunouYouki" style="margin-right:14px !important;">
-									<div class="hmma030GraphTitle mb12" style="height:174px; width:460px">
-										<div id="pie01" style="height:174px;">
-										</div>
+								<div>
+									<div class="piechartbox chart01">
+										<div class="title">商品グループ別売上</div>
+										<ul class="sexswitch">
+											<li class="all"><a onclick="pieChartCreate1('alldata');"><span>総合</span></a></li>
+											<li class="man"><a onclick="pieChartCreate1('mandata');"><span>男</span></a></li>
+											<li class="woman"><a onclick="pieChartCreate1('womandata');"><span>女</span></a></li>
+										</ul>
+										<div id="pieChart" class="chart"></div>
+										<dl>
+											<dt class="chartitem01 pie1GoodsName" id="pie1Goods1">-</dt>
+											<dd><em class="pie1SalProceeds">0円</em><i class="pie1SalPercent">(0%)</i></dd>
+											<dt class="chartitem02 pie1GoodsName" id="pie1Goods2">-</dt>
+											<dd><em class="pie1SalProceeds">0円</em><i class="pie1SalPercent">(0%)</i></dd>
+											<dt class="chartitem03 pie1GoodsName" id="pie1Goods3">-</dt>
+											<dd><em class="pie1SalProceeds">0円</em><i class="pie1SalPercent">(0%)</i></dd>
+											<dt class="chartitem04 pie1GoodsName" id="pie1Goods4">-</dt>
+											<dd><em class="pie1SalProceeds">0円</em><i class="pie1SalPercent">(0%)</i></dd>
+										</dl>
 									</div>
 									<div class="tright">
 										<img src="../../../img/hmma/icon/search.png" /><a onclick="linkSubmit('doGoodsGroup');">会計別予算実績・日別へ</a>
@@ -419,9 +447,24 @@ swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "17
 							</td>
 							<td class="mc">
 								<div class="kakunouYouki" style="margin-right:11px !important;">
-									<div class="hmma030GraphTitle mb12" style="height:174px; width:463px">
-										<div id="pie02" style="height:174px;">
-										</div>
+									<div class="piechartbox chart02">
+										<div class="title">商品別別売上</div>
+										<ul class="sexswitch">
+											<li class="all"><a onclick="pieChartCreate2('alldata');"><span>総合</span></a></li>
+											<li class="man"><a onclick="pieChartCreate2('mandata');"><span>男</span></a></li>
+											<li class="woman"><a onclick="pieChartCreate2('womandata');"><span>女</span></a></li>
+										</ul>
+										<div id="pieChart2" class="chart"></div>
+										<dl>
+											<dt class="chartitem01 pie2GoodsName">-</dt>
+											<dd><em class="pie2SalProceeds">0円</em><i class="pie2SalPercent">(0%)</i></dd>
+											<dt class="chartitem02 pie2GoodsName">-</dt>
+											<dd><em class="pie2SalProceeds">0円</em><i class="pie2SalPercent">(0%)</i></dd>
+											<dt class="chartitem03 pie2GoodsName">-</dt>
+											<dd><em class="pie2SalProceeds">0円</em><i class="pie2SalPercent">(0%)</i></dd>
+											<dt class="chartitem04 pie2GoodsName">-</dt>
+											<dd><em class="pie2SalProceeds">0円</em><i class="pie2SalPercent">(0%)</i></dd>
+										</dl>
 									</div>
 									<span id="istenpoGroupKbnOneFlg-3" te:omittag="true">
 										<div class="tright">
@@ -714,6 +757,9 @@ swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "17
 <input type="hidden" id="newsletterItemsSave"/>
 <input type="hidden" id="reservationItemsSave"/>
 <input type="hidden" id="ppcdItemsSave"/>
+
+<input type="hidden" id="lineChartDataYearSaleProceeds"/>
+<input type="hidden" id="lineChartDataYearHeadCount"/>
 
 <!-- save (店舗グループ) -->
 <input type="hidden" id="schTenpoGroup"/>

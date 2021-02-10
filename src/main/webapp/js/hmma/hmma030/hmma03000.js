@@ -42,18 +42,22 @@ $("#analyzeMonth").ready(function(){
  */
 function sendData(){
 	var yearDtoData = $.parseJSON($("#salesGraphDataYear").val());
-	var yearData = new Array();
+	var yearDataSaleProceeds = new Array();
+	var yearDataHeadCount = new Array();
 	for(index = 0 ; index < yearDtoData.length ; index++){
 		var date = $.exDate(yearDtoData[index].openDate);
-		yearData[index] = [date.toChar("m"),date.toChar("yyyy年m月"),yearDtoData[index].salSaleProceeds,yearDtoData[index].salHeadCount];
+		yearDataSaleProceeds[index] = [date.toChar("m月"),yearDtoData[index].salSaleProceeds];
+		yearDataHeadCount[index] = [date.toChar("m月"),yearDtoData[index].salHeadCount];
 	}
 	var monthDtoData = $.parseJSON($("#salesGraphDataMonth").val());
-	var monthData = new Array();
+	var monthDataSaleProceeds = new Array();
+	var monthDataHeadCount = new Array();
 	for(index = 0 ; index < monthDtoData.length ; index++){
 		var date = $.exDate(monthDtoData[index].openDate);
-		monthData[index] = [date.toChar("d"),date.toChar("yyyy年m月d日"),monthDtoData[index].salSaleProceeds,monthDtoData[index].salHeadCount];
+		monthDataSaleProceeds[index] = [date.toChar("d日"),monthDtoData[index].salSaleProceeds];
+		monthDataHeadCount[index] = [date.toChar("d日"),monthDtoData[index].salHeadCount];
 	}
-	return [yearData,monthData];
+	return [yearDataSaleProceeds, yearDataHeadCount, monthDataSaleProceeds, monthDataHeadCount];
 }
 
 /**
@@ -238,4 +242,268 @@ function callBackTenpoGroupDialog(tenpoGroupNo,tenpoGroupKbn,tenpoGroupClass,ten
 		$("#close").click();
 	}
 
+}
+
+/**
+ * 読み込みグラフ描画
+ * @returns
+ */
+$(document).ready(function(){
+
+	linechartCreate('yeardata');
+
+	pieChartCreate1('alldata');
+
+	pieChartCreate2('alldata');
+
+	});
+
+/**
+ * 線グラフ描画
+ * @param dataCategory
+ * @returns
+ */
+function linechartCreate(dataCategory){
+	var salesData = sendData();
+	var salProceeds;
+	var salHeadCnt;
+
+	switch(dataCategory){
+	case 'yeardata':
+		salProceeds = salesData[0];
+		salHeadCnt = salesData[1];
+		break;
+	case 'monthdata':
+		salProceeds = salesData[2];
+		salHeadCnt = salesData[3];
+		break;
+	}
+
+	var plot = $.jqplot('linechart', [
+		salProceeds ,
+		salHeadCnt
+	],
+	{
+		series:[
+			{
+				label: '売上',
+				xaxis: 'xaxis',
+				yaxis: 'yaxis',
+				color: '#F6B700'
+			},
+			{
+				label: '客数',
+				xaxis: 'xaxis',
+				yaxis: 'y2axis',
+				color: '#307CC0'
+			}
+		],
+		axes: {
+			xaxis: {
+				tickOptions: {
+					mark: 'inside',
+					fontSize: '10px',
+				},
+				renderer: jQuery.jqplot.CategoryAxisRenderer,
+			},
+			yaxis: {
+				tickOptions: {
+					fontSize: '10px',
+				},
+				label: "円",
+				labelOptions: {
+					fontSize: '10px',
+				},
+				autoscale: true,
+			},
+			y2axis: {
+				tickOptions: {
+					fontSize: '10px',
+					showGridline: false,
+				},
+				label: "人数",
+				labelOptions: {
+					fontSize: '10px',
+				},
+				autoscale: true,
+			}
+		},
+		legend: {
+			// ラベルの表示
+			show: true,
+			// ラベルの配置方法
+			location: 'nw',
+			// 表示座標
+			xoffset: 10,
+			yoffset: 10,
+		},
+		highlighter: {
+			show: true,
+			tooltipAxes: 'y'
+		},
+		seriesDefaults: {
+			markerOptions: {
+				size: 12
+			},
+			lineWidth: 2,
+			shadow: false,
+			fill: false,
+			linePattern:'solid'
+		},
+		grid: {
+			gridLineColor: '#F5F5F0',
+			background: '#fff',
+			borderColor: '#E2E3DA',
+			borderWidth: 1.0,
+			shadow: false,
+		}
+	}
+	);
+	//plotを再描画
+	plot.replot();
+}
+/**
+ * 円グラフ描画１
+ * @param dataCategory
+ * @returns
+ */
+function pieChartCreate1(dataCategory){
+	var pieDate = sendDataPie01();
+	var selectPieDate;
+	switch(dataCategory){
+		case 'alldata':
+			selectPieDate = pieDate[0];
+			break;
+		case 'mandata':
+			selectPieDate = pieDate[1];
+			break;
+		case 'womandata':
+			selectPieDate = pieDate[2];
+			break;
+	}
+	//円グラフの削除
+	$("#pieChart").empty();
+
+	if(selectPieDate.length!==0){
+		//円グラフの描画
+		$("#pieChart").drawPieChart([
+		   { title: selectPieDate[0][0], value : selectPieDate[0][1], color: "#E35C30" },
+		   { title: selectPieDate[1][0], value : selectPieDate[1][1], color: "#E3AD30" },
+		   { title: selectPieDate[2][0], value : selectPieDate[2][1], color: "#2A83C2" },
+		   { title: selectPieDate[3][0], value : selectPieDate[3][1], color: "#BABABA" }
+		 ]);
+		//売上の百分率
+		var salesPercentData = salesPecentageCalc(selectPieDate);
+
+		//グラフ外データの設定
+		var pieGoodsName = document.getElementsByClassName("pie1GoodsName");
+		for(i=0;i<pieGoodsName.length ;i++){
+			pieGoodsName[i].textContent = selectPieDate[i][0];
+		}
+		var pieSalProceeds = document.getElementsByClassName("pie1SalProceeds");
+		for(i=0;i<pieSalProceeds.length ;i++){
+			pieSalProceeds[i].textContent = selectPieDate[i][1] + '円';
+		}
+		var pieSalPercent = document.getElementsByClassName("pie1SalPercent");
+		for(i=0;i<pieSalPercent.length ;i++){
+			pieSalPercent[i].textContent = "(" + salesPercentData[i] + ")";
+		}
+	} else {
+		//グラフ外データの設定
+		var pieGoodsName = document.getElementsByClassName("pie1GoodsName");
+		for(i=0;i<pieGoodsName.length ;i++){
+			pieGoodsName[i].textContent = "-";
+		}
+		var pieSalProceeds = document.getElementsByClassName("pie1SalProceeds");
+		for(i=0;i<pieSalProceeds.length ;i++){
+			pieSalProceeds[i].textContent = '0円';
+		}
+		var pieSalPercent = document.getElementsByClassName("pie1SalPercent");
+		for(i=0;i<pieSalPercent.length ;i++){
+			pieSalPercent[i].textContent = "(0%)";
+		}
+	}
+}
+
+/**
+ * 円グラフ描画２
+ * @param dataCategory
+ * @returns
+ */
+function pieChartCreate2(dataCategory){
+	var pieDate = sendDataPie02();
+	var selectPieDate;
+	switch(dataCategory){
+		case 'alldata':
+			selectPieDate = pieDate[0];
+			break;
+		case 'mandata':
+			selectPieDate = pieDate[1];
+			break;
+		case 'womandata':
+			selectPieDate = pieDate[2];
+			break;
+	}
+	//円グラフの削除
+	$("#pieChart2").empty();
+
+	if(selectPieDate.length!==0){
+		//円グラフの描画
+		$("#pieChart2").drawPieChart([
+		   { title: selectPieDate[0][0], value : selectPieDate[0][1], color: "#E35C30" },
+		   { title: selectPieDate[1][0], value : selectPieDate[1][1], color: "#E3AD30" },
+		   { title: selectPieDate[2][0], value : selectPieDate[2][1], color: "#2A83C2" },
+		   { title: selectPieDate[3][0], value : selectPieDate[3][1], color: "#BABABA" }
+		 ]);
+		//売上の百分率
+		var salesPercentData = salesPecentageCalc(selectPieDate);
+
+		//グラフ外データの設定
+		var pieGoodsName = document.getElementsByClassName("pie2GoodsName");
+		for(i=0;i<pieGoodsName.length ;i++){
+			pieGoodsName[i].textContent = selectPieDate[i][0];
+		}
+		var pieSalProceeds = document.getElementsByClassName("pie2SalProceeds");
+		for(i=0;i<pieSalProceeds.length ;i++){
+			pieSalProceeds[i].textContent = selectPieDate[i][1] + '円';
+		}
+		var pieSalPercent = document.getElementsByClassName("pie2SalPercent");
+		for(i=0;i<pieSalPercent.length ;i++){
+			pieSalPercent[i].textContent = "(" + salesPercentData[i] + ")";
+		}
+	} else {
+		//グラフ外データの設定
+		var pieGoodsName = document.getElementsByClassName("pie2GoodsName");
+		for(i=0;i<pieGoodsName.length ;i++){
+			pieGoodsName[i].textContent = "-";
+		}
+		var pieSalProceeds = document.getElementsByClassName("pie2SalProceeds");
+		for(i=0;i<pieSalProceeds.length ;i++){
+			pieSalProceeds[i].textContent = '0円';
+		}
+		var pieSalPercent = document.getElementsByClassName("pie2SalPercent");
+		for(i=0;i<pieSalPercent.length ;i++){
+			pieSalPercent[i].textContent = "(0%)";
+		}
+	}
+}
+/**
+ * 百分率算出
+ * @param dataCategory
+ * @returns
+ */
+function salesPecentageCalc(selectPieDate){
+	var salProSum= 0;
+	var percentData = [];
+	for(i=0;i<selectPieDate.length ;i++) {
+		salProSum += selectPieDate[i][1];
+	}
+	for(i=0;i<selectPieDate.length ;i++) {
+		if(salProSum !== 0){
+			percentData.push((Math.round(selectPieDate[i][1] / salProSum * 100 * 10)/10).toString() + "%");
+		}else{
+			percentData.push("0%");
+		}
+	}
+	return percentData;
 }
