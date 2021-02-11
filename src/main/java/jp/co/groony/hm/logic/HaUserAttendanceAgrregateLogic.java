@@ -244,10 +244,17 @@ public class HaUserAttendanceAgrregateLogic {
 					//退勤時間（シフト）を設定
 					haUserAttendanceByDayDto.setWorkEndTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(), huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
 					if (haUserAttendanceByDayDto.getWorkStartTimeStamping() != null && haUserAttendanceByDayDto.getWorkEndTimeStamping() != null && roundoffValue != null) {
-						//出勤時間（丸め）を設定
-						haUserAttendanceByDayDto.setWorkStartTimeRound(GrDate.MinutecCeil(haUserAttendanceByDayDto.getWorkStartTimeStamping(), haUserAttendanceByDayDto.getWorkStartTimeShift(), roundoffValue));
-						//退勤時間（丸め）を設定
-						haUserAttendanceByDayDto.setWorkEndTimeRound(GrDate.MinutecFloor(haUserAttendanceByDayDto.getWorkEndTimeStamping(), haUserAttendanceByDayDto.getWorkEndTimeShift(), roundoffValue));
+						if (roundoffValue != null && roundoffValue != 0) {
+							//出勤時間（丸め）を設定
+							haUserAttendanceByDayDto.setWorkStartTimeRound(GrDate.MinutecCeil(haUserAttendanceByDayDto.getWorkStartTimeStamping(), haUserAttendanceByDayDto.getWorkStartTimeShift(), roundoffValue));
+							//退勤時間（丸め）を設定
+							haUserAttendanceByDayDto.setWorkEndTimeRound(GrDate.MinutecFloor(haUserAttendanceByDayDto.getWorkEndTimeStamping(), haUserAttendanceByDayDto.getWorkEndTimeShift(), roundoffValue));
+						} else {
+							//出勤時間（丸め）を設定
+							haUserAttendanceByDayDto.setWorkStartTimeRound(haUserAttendanceByDayDto.getWorkStartTimeStamping());
+							//退勤時間（丸め）を設定
+							haUserAttendanceByDayDto.setWorkEndTimeRound(haUserAttendanceByDayDto.getWorkEndTimeStamping());
+						}
 
 						//シフトパターン取得
 						spDto = this.shiftPatternDao.selectByCompanyCdShiftPatternCd(huhtList[0].getCompanyCd(), huhtList[0].getShiftPatternCd());
@@ -288,7 +295,7 @@ public class HaUserAttendanceAgrregateLogic {
 				//実働時間を設定
 				haUserAttendanceByDayDto.setWorkTime(this.calculateWorkTime(attendanceInnerDto, haUserAttendanceByDayDto));
 				//みなし無しの実労働を設定
-				haUserAttendanceByDayDto.setActualLaborWithoutDeeming(this.calculateActualLaborWithoutDeeming(haUserAttendanceByDayDto, this.shiftWorkingHours));
+				haUserAttendanceByDayDto.setActualLaborWithoutDeeming(this.calculateActualLaborWithoutDeeming(haUserAttendanceByDayDto, this.shiftWorkingHours, deemedOvertimeRemaining));
 				//みなし込みの実労働を設定
 				haUserAttendanceByDayDto.setDeemedActualLabor(haUserAttendanceByDayDto.getWorkTime());
 
@@ -518,8 +525,9 @@ public class HaUserAttendanceAgrregateLogic {
 	 * CalculateActualLaborWithoutDeeming
 	 * @param haUserAttendanceByDayDto
 	 * @param shiftWorkingHours
+	 * @param deemedOvertimeRemaining
 	 */
-	private Integer calculateActualLaborWithoutDeeming(HaUserAttendanceByDayDto haUserAttendanceByDayDto, Integer shiftWorkingHours) {
+	private Integer calculateActualLaborWithoutDeeming(HaUserAttendanceByDayDto haUserAttendanceByDayDto, Integer shiftWorkingHours, Integer deemedOvertimeRemaining) {
 
 		//シフトパターンの勤務時間（分）がわからないので0を返す。
 		if (shiftWorkingHours == null) {
@@ -527,8 +535,13 @@ public class HaUserAttendanceAgrregateLogic {
 		}
 		//勤務時間働いたか判定
 		if (haUserAttendanceByDayDto.getWorkTime() >= shiftWorkingHours) {
-			//みなし残業時間（30分）を引く
-			return haUserAttendanceByDayDto.getWorkTime() -30;
+			if (deemedOvertimeRemaining >= 30) {
+				//みなし残業時間（30分）を引く
+				return haUserAttendanceByDayDto.getWorkTime() - 30;
+			} else {
+				//みなし残業時間数を引く
+				return haUserAttendanceByDayDto.getWorkTime() - deemedOvertimeRemaining;
+			}
 		} else {
 			return haUserAttendanceByDayDto.getWorkTime();
 		}
