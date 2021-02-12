@@ -389,8 +389,8 @@ public class HaUserAttendanceAgrregateLogic {
 			return 0;
 		}
 
-		//実働時間とみなし無しの実労働が同じときは0を返す。
-		if (haUserAttendanceByDayDto.getWorkTime().equals(haUserAttendanceByDayDto.getActualLaborWithoutDeeming())) {
+		//実働時間が勤務時間に満たないときは0を返す。
+		if (haUserAttendanceByDayDto.getWorkTime() < shiftWorkingHours) {
 			return 0;
 		}
 		//残業時間
@@ -427,8 +427,8 @@ public class HaUserAttendanceAgrregateLogic {
 			return 0;
 		}
 
-		//実働時間とみなし無しの実労働が同じときは0を返す。
-		if (haUserAttendanceByDayDto.getWorkTime().equals(haUserAttendanceByDayDto.getActualLaborWithoutDeeming())) {
+		//実働時間が勤務時間に満たないときは0を返す。
+		if (haUserAttendanceByDayDto.getWorkTime() < shiftWorkingHours) {
 			return 0;
 		}
 		//残業時間
