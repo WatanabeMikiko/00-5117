@@ -13,20 +13,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.HirePurchaseDao;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HirePurchaseDto;
-import jp.co.groony.hm.dto.KokyakuDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.TenpoGroupDto;
-import jp.co.groony.hm.logic.GoodsLogic;
-import jp.co.groony.hm.web.hmma.hmma021.Hmma02100Page;
-import jp.co.groony.hm.web.hmma.hmma021.Hmma021E1Page;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.framework.util.FileUtil;
 import org.seasar.teeda.core.exception.AppFacesException;
@@ -41,6 +27,19 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
 import au.com.bytecode.opencsv.CSVWriter;
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.HirePurchaseDao;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HirePurchaseDto;
+import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
+import jp.co.groony.hm.logic.GoodsLogic;
+import jp.co.groony.hm.web.hmma.hmma021.Hmma02100Page;
+import jp.co.groony.hm.web.hmma.hmma021.Hmma021E1Page;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 /**
  * 未払い顧客一覧
@@ -915,10 +914,14 @@ public class Hmma017A1Page extends Hmma017Page{
 	public String getReceiptNo() {
 
 		String receiptNo;
-		try {
-			Integer salesNo = this.hmma017A1Logic.getReceiptNo(this.companyCd, this.officeCd, this.termId, this.salesNo);
-			receiptNo = this.officeCd.toString() + "-" + this.termId + "-" + salesNo.toString();
-		} catch (Exception e) {
+		if(this.termId != null && this.salesNo != null) {
+			try {
+				Integer salesNo = this.hmma017A1Logic.getReceiptNo(this.companyCd, this.officeCd, this.termId, this.salesNo);
+				receiptNo = this.officeCd.toString() + "-" + this.termId + "-" + salesNo.toString();
+			} catch (Exception e) {
+				receiptNo = "";
+			}
+		}else {
 			receiptNo = "";
 		}
 		return receiptNo;

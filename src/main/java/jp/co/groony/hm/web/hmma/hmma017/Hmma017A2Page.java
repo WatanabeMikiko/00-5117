@@ -1034,10 +1034,14 @@ public class Hmma017A2Page extends Hmma017Page{
 	public String getReceiptNo() {
 
 		String receiptNo;
-		try {
-			Integer salesNo = this.hmma017A2Logic.getReceiptNo(this.companyCd, this.officeCd, this.termId, this.salesNo);
-			receiptNo = this.officeCd.toString() + "-" + this.termId + "-" + salesNo.toString();
-		} catch (Exception e) {
+		if(this.termId != null && this.salesNo != null) {
+			try {
+				Integer salesNo = this.hmma017A2Logic.getReceiptNo(this.companyCd, this.officeCd, this.termId, this.salesNo);
+				receiptNo = this.officeCd.toString() + "-" + this.termId + "-" + salesNo.toString();
+			} catch (Exception e) {
+				receiptNo = "";
+			}
+		}else {
 			receiptNo = "";
 		}
 		return receiptNo;
