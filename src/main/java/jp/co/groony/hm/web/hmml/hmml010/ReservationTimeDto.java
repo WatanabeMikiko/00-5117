@@ -607,6 +607,8 @@ public class ReservationTimeDto implements Serializable {
 		} else if(ReservStatus.NG_IMPOSSIBLE_ON_TIME == this.reservStatus) {	// オンタイムから予約不可時間
 			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(this.reserveTelDispKbn)) {
 				retStyle = "reserveImpossibleOnTime2";
+			} else if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(this.reserveTelDispKbn)) {
+				retStyle = "reserveImpossibleOnTime2";
 			} else {
 				retStyle = "reserveImpossibleOnTime";
 			}
