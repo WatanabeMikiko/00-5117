@@ -684,7 +684,7 @@ public interface SalesCourseTicketsDetailsDao {
 			"AND sct.office_cd = /*officeCd*/ \r\n" +
 			"AND sct.term_id = /*termId*/ \r\n" +
 			"AND sct.sales_course_tickets_no = /*salesCourseTicketsNo*/ \r\n" +
-			"AND (sct.sales_cancel_tickets_kbn NOT IN (1, 2, 3) OR sct.sales_cancel_tickets_kbn IS NULL)\r\n" + 	//(解約：1、返品：2、切替：3)以外
+			"AND (sct.sales_cancel_tickets_kbn NOT IN (1, 2) OR sct.sales_cancel_tickets_kbn IS NULL)\r\n" + 	//(解約：1、返品：2)以外
 			"\r\n" +
 			"UNION ALL \r\n" +
 			"SELECT \r\n" +

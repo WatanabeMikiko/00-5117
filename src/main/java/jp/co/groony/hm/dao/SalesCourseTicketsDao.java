@@ -1682,6 +1682,7 @@ public interface SalesCourseTicketsDao {
 			//残役務0回、返品・解約済みチケットは表示しない
 			"/*IF alreadyUsedFlag*/ " +
 			"AND (sct.total_round - COALESCE(cde.used_cnt, 0)) > 0\r\n" +
+			"AND (sct.sales_cancel_tickets_kbn is null OR sct.sales_cancel_tickets_kbn NOT IN ('1', '2')) " +	//1:解約、2:返品
 			"/*END*/ " +
 
 			"\r\n" +
