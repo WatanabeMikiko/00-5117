@@ -9,7 +9,7 @@ xml:lang="ja" lang="ja">
 
 <!-- jquery-ui -->
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
-<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/etc/jquery.timers.js"></script>
@@ -20,6 +20,7 @@ xml:lang="ja" lang="ja">
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/jquery.jqplot.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/plugins/jqplot.highlighter.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/plugins/jqplot.categoryAxisRenderer.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jqplot/plugins/jqplot.enhancedLegendRenderer.min.js"></script>
 <link type="text/css" rel="stylesheet" href="../../../js/jquery/jqplot/jquery.jqplot.css"/>
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/monthCalendar/monthCalendar.css"/>
 
@@ -28,6 +29,7 @@ xml:lang="ja" lang="ja">
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma030/hmma03000.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
 <script type="text/javascript" src="../../../js/swfobject.js"></script>
+
 
 <style type="text/css"><!--
 .chartitem01{border-color:#E35C30;}
@@ -382,7 +384,7 @@ swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "17
 												<li class="yy"><a onclick="linechartCreate('yeardata');"><span>年</span></a></li>
 												<li class="mm"><a onclick="linechartCreate('monthdata');"><span>月</span></a></li>
 											</ul>
-										<div id="linechart" style="width:800px; height:300px;"></div>
+										<div id="linechart" style="width: 100%; height: 100%;"></div>
 									</div>
 								</div>
 								<input type="hidden" id="selectGraphTimestamp"/>
@@ -416,7 +418,7 @@ swfobject.embedSWF("../../../flash/hmma030/piechart02.swf", "pie02", "100%", "17
 								&nbsp;
 							</td>
 							<td class="mc">
-								<div>
+								<div class="kakunouYouki" style="margin-right:14px !important;">
 									<div class="piechartbox chart01">
 										<div class="title">商品グループ別売上</div>
 										<ul class="sexswitch">

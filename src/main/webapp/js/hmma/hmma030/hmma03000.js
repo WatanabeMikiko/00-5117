@@ -1,3 +1,8 @@
+/**
+ * グローバル変数
+ */
+//jqplot用
+var plot;
 
 /**
  * 時計表示
@@ -258,6 +263,10 @@ $(document).ready(function(){
 
 	});
 
+$(window).resize(function() {
+    plot.replot( {resetAxes: true } );
+});
+
 /**
  * 線グラフ描画
  * @param dataCategory
@@ -279,7 +288,7 @@ function linechartCreate(dataCategory){
 		break;
 	}
 
-	var plot = $.jqplot('linechart', [
+	plot = $.jqplot('linechart', [
 		salProceeds ,
 		salHeadCnt
 	],
@@ -336,6 +345,11 @@ function linechartCreate(dataCategory){
 			// 表示座標
 			xoffset: 10,
 			yoffset: 10,
+			renderer: jQuery . jqplot . EnhancedLegendRenderer,
+            rendererOptions: {
+            	numberRows: 2,
+                seriesToggle: true
+            }
 		},
 		highlighter: {
 			show: true,
@@ -385,13 +399,22 @@ function pieChartCreate1(dataCategory){
 	$("#pieChart").empty();
 
 	if(selectPieDate.length!==0){
+		//売上がすべて0以下であった場合は円グラフの描画をしない
+		var canDrawPieChartFlag = false;
+		for(i=0;i<selectPieDate.length ;i++) {
+			if(selectPieDate[i][1] > 0){
+				canDrawPieChartFlag = true;
+			}
+		}
+		if(canDrawPieChartFlag === true){
 		//円グラフの描画
-		$("#pieChart").drawPieChart([
-		   { title: selectPieDate[0][0], value : selectPieDate[0][1], color: "#E35C30" },
-		   { title: selectPieDate[1][0], value : selectPieDate[1][1], color: "#E3AD30" },
-		   { title: selectPieDate[2][0], value : selectPieDate[2][1], color: "#2A83C2" },
-		   { title: selectPieDate[3][0], value : selectPieDate[3][1], color: "#BABABA" }
-		 ]);
+			$("#pieChart").drawPieChart([
+			   { title: selectPieDate[0][0], value :  (selectPieDate[0][1] > 0) ? selectPieDate[0][1] : 0, color: "#E35C30" },
+			   { title: selectPieDate[1][0], value :  (selectPieDate[1][1] > 0) ? selectPieDate[1][1] : 0, color: "#E3AD30" },
+			   { title: selectPieDate[2][0], value :  (selectPieDate[2][1] > 0) ? selectPieDate[2][1] : 0, color: "#2A83C2" },
+			   { title: selectPieDate[3][0], value :  (selectPieDate[3][1] > 0) ? selectPieDate[3][1] : 0, color: "#BABABA" }
+			 ]);
+		}
 		//売上の百分率
 		var salesPercentData = salesPecentageCalc(selectPieDate);
 
@@ -448,13 +471,22 @@ function pieChartCreate2(dataCategory){
 	$("#pieChart2").empty();
 
 	if(selectPieDate.length!==0){
-		//円グラフの描画
-		$("#pieChart2").drawPieChart([
-		   { title: selectPieDate[0][0], value : selectPieDate[0][1], color: "#E35C30" },
-		   { title: selectPieDate[1][0], value : selectPieDate[1][1], color: "#E3AD30" },
-		   { title: selectPieDate[2][0], value : selectPieDate[2][1], color: "#2A83C2" },
-		   { title: selectPieDate[3][0], value : selectPieDate[3][1], color: "#BABABA" }
-		 ]);
+		//売上がすべて0以下であった場合は円グラフの描画をしない
+		var canDrawPieChartFlag = false;
+		for(i=0;i<selectPieDate.length ;i++) {
+			if(selectPieDate[i][1] > 0){
+				canDrawPieChartFlag = true;
+			}
+		}
+		if(canDrawPieChartFlag === true){
+			//円グラフの描画
+			$("#pieChart2").drawPieChart([
+			   { title: selectPieDate[0][0], value : (selectPieDate[0][1] > 0) ? selectPieDate[0][1] : 0, color: "#E35C30" },
+			   { title: selectPieDate[1][0], value : (selectPieDate[1][1] > 0) ? selectPieDate[1][1] : 0, color: "#E3AD30" },
+			   { title: selectPieDate[2][0], value : (selectPieDate[2][1] > 0) ? selectPieDate[2][1] : 0, color: "#2A83C2" },
+			   { title: selectPieDate[3][0], value : (selectPieDate[3][1] > 0) ? selectPieDate[3][1] : 0, color: "#BABABA" }
+			 ]);
+		}
 		//売上の百分率
 		var salesPercentData = salesPecentageCalc(selectPieDate);
 
@@ -496,10 +528,12 @@ function salesPecentageCalc(selectPieDate){
 	var salProSum= 0;
 	var percentData = [];
 	for(i=0;i<selectPieDate.length ;i++) {
-		salProSum += selectPieDate[i][1];
+		if(selectPieDate[i][1] > 0){
+			salProSum += selectPieDate[i][1];
+		}
 	}
 	for(i=0;i<selectPieDate.length ;i++) {
-		if(salProSum !== 0){
+		if(salProSum !== 0 && selectPieDate[i][1] > 0){
 			percentData.push((Math.round(selectPieDate[i][1] / salProSum * 100 * 10)/10).toString() + "%");
 		}else{
 			percentData.push("0%");
