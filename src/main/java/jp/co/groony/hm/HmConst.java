@@ -8453,6 +8453,11 @@ public class HmConst {
 	 */
 	public static final String HMMA02440_KEEP_PAGE_NUM = "hmma02440.keep.page.num";
 
+	/**
+	 * 商品管理(hmma024)注文リスト保存カスタマイズパラメータ
+	 */
+	public static final String HMMA024_CUSTOMIZE_ORDER_LIST_SAVE = "hmma024.customize.order_list_save";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

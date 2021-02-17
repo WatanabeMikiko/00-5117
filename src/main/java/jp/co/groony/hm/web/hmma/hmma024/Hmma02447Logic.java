@@ -19,6 +19,7 @@ import jp.co.groony.hm.dao.GoodsWorkDetailsDao;
 import jp.co.groony.hm.dao.OrderListDao;
 import jp.co.groony.hm.dao.OrderListDetailsDao;
 import jp.co.groony.hm.dao.OrderListInputTempDao;
+import jp.co.groony.hm.dao.OrderListInputTempSaveDataDao;
 import jp.co.groony.hm.dao.TodoListDao;
 import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -55,6 +56,11 @@ public class Hmma02447Logic extends Hmma024Logic {
 	 * 注文リスト入力一時DAO
 	 */
 	public OrderListInputTempDao orderListInputTempDao;
+
+	/**
+	 * 注文リスト入力一時保存データDAO
+	 */
+	public OrderListInputTempSaveDataDao orderListInputTempSaveDataDao;
 
 	/**
 	 * ＴｏＤｏリスト管理テーブルDAO
@@ -107,13 +113,18 @@ public class Hmma02447Logic extends Hmma024Logic {
 	 * @param officeCd
 	 * @return
 	 */
-	public int insertInputList(String sessionId, HansokuUserDto huDto, Integer officeCd, String invokerObject){
+	public int insertInputList(String sessionId, HansokuUserDto huDto, Integer officeCd, String invokerObject, boolean loadInputListSaveDataFlag){
 		if (null != invokerObject && invokerObject.equals("Hmma02440Page")) {
 			//同じセッションIDのデータが残っていた場合削除する
 			this.orderListInputTempDao.deleteAllSelect(sessionId);
 
-			// 注文情報入力用一時データを作成する（在庫管理表上で注文選択された商品）
-			return this.orderListInputTempDao.insertInputListFromGoodsInOutInputTemp(sessionId, true, huDto.getHaUserId());
+			if(!loadInputListSaveDataFlag) {
+				// 注文情報入力用一時データを作成する（在庫管理表上で注文選択された商品）
+				return this.orderListInputTempDao.insertInputListFromGoodsInOutInputTemp(sessionId, true, huDto.getHaUserId());
+			}else {
+				// 注文情報入力用一時データを作成する（注文リスト入力一時保存データから）
+				return this.orderListInputTempDao.insertInputListFromSaveData(huDto.getCompanyCd(), officeCd, huDto.getHaUserId(), sessionId, huDto.getHaUserId());
+			}
 		} else if (null != invokerObject && invokerObject.equals("Hmma0244BPage")) {
 			// 注文情報入力用一時データへ商品を追加する（商品追加表上で追加選択された商品）
 			return this.orderListInputTempDao.addInputListFromGoodsSelectTemp(sessionId, true, huDto.getHaUserId());
@@ -254,6 +265,33 @@ public class Hmma02447Logic extends Hmma024Logic {
 	 */
 	public int updateOrderCntReset(String sessionId, HansokuUserDto huDto, Integer officeCd){
 		return this.orderListInputTempDao.updateOrderCntReset(sessionId, huDto.getCompanyCd(), officeCd, huDto.getHaUserId());
+	}
+
+	/**
+	 * 注文リスト入力一時保存データ削除
+	 * @param companyCd
+	 * @param officeCd
+	 * @param haUserId
+	 */
+	public void deleteInputListSaveData(Integer companyCd, Integer officeCd, String haUserId) {
+		//既にある保存データを削除する
+		this.orderListInputTempSaveDataDao.deleteByHaUserId(companyCd, officeCd, haUserId);
+	}
+
+	/**
+	 * 注文リスト入力一時テーブルから注文リスト入力一時保存データテーブルに保存する
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @param haUserId
+	 */
+	public void saveInputList(String sessionId, Integer companyCd, Integer officeCd, String haUserId) {
+
+		//既にある保存データは削除する
+		this.orderListInputTempSaveDataDao.deleteByHaUserId(companyCd, officeCd, haUserId);
+
+		//注文リスト入力一時テーブルから注文リスト入力一時保存データテーブルにインサートする
+		this.orderListInputTempSaveDataDao.insertFromOrderListInputTemp(sessionId, companyCd, officeCd, haUserId);
 	}
 
 	/**

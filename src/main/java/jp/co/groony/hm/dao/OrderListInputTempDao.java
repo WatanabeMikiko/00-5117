@@ -508,6 +508,80 @@ public interface OrderListInputTempDao {
 	public int addInputListFromGoodsSelectTemp(String sessionId, Boolean goodsSelectTarget, String haUserId) ;
 
 	/**
+	 * 注文リスト入力一時保存データからインサート
+	 * @param companyCd
+	 * @param officeCd
+	 * @param haUserId
+	 * @param sessionId
+	 * @param userId
+	 * @return
+	 */
+	@Sql(	"INSERT INTO " +
+				"order_list_input_temp( " +
+					"session_id, " +
+					"company_cd, " +
+					"office_cd, " +
+					"goods_id, " +
+					"goods_sales_kbn, " +
+					"goods_name, " +
+					"goods_name_kana, " +
+					"goods_group, " +
+					"goods_group_name, " +
+					"goods_stock_cnt, " +
+					"goods_proper_stock_cnt, " +
+					"order_cnt, " +
+					"order_cnt_input_flg, " +
+					"supplier_cd, " +
+					"supplier_name, " +
+					"supplier_name_kana, " +
+					"supplier_tel, " +
+					"supplier_fax, " +
+					"supplier_mail_address, " +
+					"supplier_address, " +
+					"upd_protect, " +
+					"order_goods_cost, " +
+					"reg_user, " +
+					"reg_date, " +
+					"upd_user, " +
+					"upd_date " +
+				") " +
+			"SELECT " +
+				"/*sessionId*/ AS session_id, " +
+				"company_cd, " +
+				"office_cd, " +
+				"goods_id, " +
+				"goods_sales_kbn, " +
+				"goods_name, " +
+				"goods_name_kana, " +
+				"goods_group, " +
+				"goods_group_name, " +
+				"goods_stock_cnt, " +
+				"goods_proper_stock_cnt, " +
+				"order_cnt, " +
+				"order_cnt_input_flg, " +
+				"supplier_cd, " +
+				"supplier_name, " +
+				"supplier_name_kana, " +
+				"supplier_tel, " +
+				"supplier_fax, " +
+				"supplier_mail_address, " +
+				"supplier_address, " +
+				"upd_protect, " +
+				"order_goods_cost, " +
+				"/*userId*/ AS reg_user, " +
+				"current_timestamp AS reg_date, " +
+				"/*userId*/ AS upd_user, " +
+				"current_timestamp AS upd_date " +
+			"FROM " +
+				"order_list_input_temp_save_data " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ " +
+				"AND ha_user_id = /*haUserId*/ ")
+	@Arguments({"companyCd", "officeCd", "haUserId", "sessionId", "userId"})
+	public int insertInputListFromSaveData(Integer companyCd, Integer officeCd, String haUserId, String sessionId, String userId);
+
+	/**
 	 * @param orderListInputTempDto
 	 * @return
 	 */

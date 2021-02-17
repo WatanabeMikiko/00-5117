@@ -25,6 +25,7 @@ import jp.co.groony.hm.dao.GoodsOutListDataDao;
 import jp.co.groony.hm.dao.GoodsStocktakingDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
 import jp.co.groony.hm.dao.GoodsWorkDetailsDao;
+import jp.co.groony.hm.dao.OrderListInputTempSaveDataDao;
 import jp.co.groony.hm.dao.TenpoGroupMappingDao;
 import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -136,6 +137,11 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * 選択タブの保存
 	 */
 	private String saveGoodsSalesKbn;
+
+	/**
+	 * 注文リスト入力一時保存データDAO
+	 */
+	public OrderListInputTempSaveDataDao orderListInputTempSaveDataDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -1142,4 +1148,14 @@ public class Hmma02440Logic extends Hmma024Logic {
 		return selectedGdsOutInputList;
 	}
 
+	/**
+	 * 注文リスト入力一時保存データが存在するか？
+	 * @param companyCd
+	 * @param officeCd
+	 * @param haUserId
+	 * @return
+	 */
+	public boolean isOrderListInputTempSaveData(Integer companyCd, Integer officeCd, String haUserId) {
+		return this.orderListInputTempSaveDataDao.selectExistsByHaUserId(companyCd, officeCd, haUserId);
+	}
 }

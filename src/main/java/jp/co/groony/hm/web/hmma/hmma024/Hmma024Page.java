@@ -16,6 +16,22 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
+import org.apache.commons.lang.ArrayUtils;
+import org.seasar.framework.container.annotation.tiger.Binding;
+import org.seasar.framework.container.annotation.tiger.BindingType;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+import org.seasar.teeda.extension.annotation.validator.Length;
+import org.seasar.teeda.extension.annotation.validator.NumberLength;
+import org.seasar.teeda.extension.annotation.validator.RegularExpression;
+import org.seasar.teeda.extension.annotation.validator.Required;
+import org.seasar.teeda.extension.util.UploadedFile;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.ApproachGoodsDao;
 import jp.co.groony.hm.dao.GoodsDetailsDao;
@@ -49,22 +65,6 @@ import jp.co.groony.hm.web.hmma.hmma090.Hmma090A3Page;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 import net.arnx.jsonic.JSON;
-
-import org.apache.commons.lang.ArrayUtils;
-import org.seasar.framework.container.annotation.tiger.Binding;
-import org.seasar.framework.container.annotation.tiger.BindingType;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
-import org.seasar.teeda.extension.annotation.validator.Length;
-import org.seasar.teeda.extension.annotation.validator.NumberLength;
-import org.seasar.teeda.extension.annotation.validator.RegularExpression;
-import org.seasar.teeda.extension.annotation.validator.Required;
-import org.seasar.teeda.extension.util.UploadedFile;
 
 /**
  * 商品管理の機能階層スーパークラス
@@ -1359,6 +1359,12 @@ public abstract class Hmma024Page extends HmmaPage{
 	@SubapplicationScope
 	public String selectSalesKbnTab02484;
 
+	/**
+	 * 注文リスト入力一時保存データ読込フラグ
+	 */
+	@SubapplicationScope
+	public boolean orderListInputTempSaveDataLoadFlag;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -2426,4 +2432,14 @@ public abstract class Hmma024Page extends HmmaPage{
 		return HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_GOODS_IN_OUT_HISTORY));
 
 	}
+
+	/**
+	 * 注文リスト保存カスタマイズ
+	 * @return
+	 */
+	public boolean isHmma024CustomizeOrderListSave() {
+
+		return HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA024_CUSTOMIZE_ORDER_LIST_SAVE));
+	}
+
 }

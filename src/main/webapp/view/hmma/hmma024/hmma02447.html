@@ -281,11 +281,18 @@ xml:lang="ja" lang="ja">
 				</div>
 			</span>
 			<span id="isOrderOperationFlg" te:omittag="true">
-				<div class="centerAuto" style="width:249px;">
+				<div class="clearfix centerAuto" style="width:249px;">
 					<a onclick="linkSubmit('doOrderCntReset');" class="btn btn_7c fleft mr5">注文数リセット</a>
 					<a class="btn btn_7c fleft" onclick="linkSubmit('doHmma02446');">注文中止</a>
 					<input type="submit" id="doOrderCntReset" style="display:none;"/>
 				</div>
+				<span id="isHmma024CustomizeOrderListSave-1" te:omittag="true">
+					<div class="pt10 pb10">
+						<a class="btn btn_14c centerAuto" onclick="if(window.confirm('注文リストを保存します。\n既に注文リスト保存データが存在する場合は上書きされます。\nよろしいですか？')) linkSubmit('doOrderListSave');">途中保存</a>
+						<input type="submit" id="doOrderListSave" style="display:none;"/>
+					</div>
+				</span>
+
 			</span>
 		</div>
 		<div class="tableBack pb10 pt15">

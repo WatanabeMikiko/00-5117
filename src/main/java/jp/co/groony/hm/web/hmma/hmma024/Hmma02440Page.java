@@ -596,6 +596,9 @@ public class Hmma02440Page extends Hmma024Page{
 			this.infoMessageId = null ;
 		}
 
+		//注文リスト入力一時保存データ読込フラグ初期化
+		this.orderListInputTempSaveDataLoadFlag = false;
+
 		//検索
 		this.serch(true);
 
@@ -1149,6 +1152,7 @@ public class Hmma02440Page extends Hmma024Page{
 
 		boolean stat = saveData();
 		if (stat) {
+			this.orderListInputTempSaveDataLoadFlag = false;
 			return Hmma02447Page.class;
 		} else {
 			return null;
@@ -1578,6 +1582,20 @@ public class Hmma02440Page extends Hmma024Page{
 		return shortCnt;
 	}
 
+	/**
+	 * 注文再開ボタン
+	 */
+	public Class<?> doLoadOrderListInputTempSaveData() {
+
+		this.invokerObject02447 = "Hmma02440Page" ;
+
+		this.saveData();
+
+		this.orderListInputTempSaveDataLoadFlag = true;
+
+		return Hmma02447Page.class;
+	}
+
 /*----------------------------------------------*/
 /* プロパティ									*/
 /*----------------------------------------------*/
@@ -1687,6 +1705,22 @@ public class Hmma02440Page extends Hmma024Page{
 		}else{
 			return false;
 		}
+	}
+
+	/**
+	 * 注文リスト入力一時保存データが存在するか？
+	 * @return
+	 */
+	public boolean isOrderListInputTempSaveData() {
+
+		//会社コード取得
+		Integer companyCd = this.getHansokuUserDto().getCompanyCd();
+		//オフィスコード取得
+		Integer officeCd = this.getOfficeCd();
+		//ユーザID取得
+		String haUserId = this.getHansokuUserDto().getHaUserId();
+
+		return this.hmma02440Logic.isOrderListInputTempSaveData(companyCd, officeCd, haUserId);
 	}
 
 /*----------------------------------------------*/

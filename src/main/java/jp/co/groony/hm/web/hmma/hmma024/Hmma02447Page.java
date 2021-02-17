@@ -16,7 +16,6 @@ import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
-import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
@@ -339,7 +338,7 @@ public class Hmma02447Page extends Hmma024Page{
 		//オフィスコード取得
 		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
 		//注文リスト入力用の一時データを作成する
-		this.hmma02447Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, this.invokerObject02447);
+		this.hmma02447Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, this.invokerObject02447, this.orderListInputTempSaveDataLoadFlag);
 
 		//仕入先リストの所得
 		this.supplierCdItems = this.hmma02447Logic.getSupplierList(this.getHansokuUserDto().getCompanyCd());
@@ -378,7 +377,7 @@ public class Hmma02447Page extends Hmma024Page{
 			Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
 			//商品入出庫入力用の一時データが存在しなかった場合、一時データを作成する
 			if(!this.hmma02447Logic.isTempData(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd)){
-				this.hmma02447Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, this.invokerObject02447);
+				this.hmma02447Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, this.invokerObject02447, this.orderListInputTempSaveDataLoadFlag);
 				this.serch(false);
 			}
 		}
@@ -447,6 +446,17 @@ public class Hmma02447Page extends Hmma024Page{
 		String sessionId = this.request.getRequestedSessionId();
 		//オフィスコード取得
 		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+
+		//注文リスト入力一時保存データ読込している場合はデータ削除する
+		if(this.orderListInputTempSaveDataLoadFlag) {
+			//会社コード取得
+			Integer companyCd = this.getHansokuUserDto().getCompanyCd();
+			//ユーザID取得
+			String haUserId = this.getHansokuUserDto().getHaUserId();
+
+			this.hmma02447Logic.deleteInputListSaveData(companyCd, officeCd, haUserId);
+			this.orderListInputTempSaveDataLoadFlag = false;
+		}
 
 		//商品入出庫入力用の一時データから商品入出庫データを作成する
 		Map<String, Integer> data = this.hmma02447Logic.insertOrderList(sessionId,this.getHansokuUserDto(),officeCd);
@@ -655,6 +665,31 @@ public class Hmma02447Page extends Hmma024Page{
 
 		return null;
 	}
+
+	/**
+	 * 途中保存ボタン
+	 * @return
+	 */
+	public Class<?> doOrderListSave() {
+
+		//セッションID取得
+		String sessionId = this.request.getRequestedSessionId();
+		//会社コード取得
+		Integer companyCd = this.getHansokuUserDto().getCompanyCd();
+		//オフィスコード取得
+		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+		//ユーザID取得
+		String haUserId = this.getHansokuUserDto().getHaUserId();
+
+		//変更されているデータを保存する
+		this.hmma02447Logic.updateInputList(this.orderListInputTempItems, this.getHansokuUserDto().getHaUserId());
+
+		//注文リスト入力一時テーブルから注文リスト入力一時保存データテーブルに保存する
+		this.hmma02447Logic.saveInputList(sessionId, companyCd, officeCd, haUserId);
+
+		return Hmma02440Page.class;
+	}
+
 
 /*----------------------------------------------*/
 /* プロパティ									*/
