@@ -87,6 +87,18 @@ public class GoodsSelectTempDto implements Serializable {
 	 * 公開商品コード
 	 */
 	private String publicGoodsCd;
+	/**
+	 * 仕入先コード
+	 */
+	private Integer supplierCd;
+	/**
+	 * 仕入先名
+	 */
+	private String supplierName;
+	/**
+	 * 仕入先名フリガナ
+	 */
+	private String supplierNameKana;
 
 	@Column("session_id")
 	public String getSessionId() {
@@ -268,6 +280,51 @@ public class GoodsSelectTempDto implements Serializable {
 	 */
 	public String getPublicGoodsCd() {
 		return publicGoodsCd;
+	}
+
+	/**
+	 * @return supplierCd
+	 */
+	@Column("supplier_cd")
+	public Integer getSupplierCd() {
+		return supplierCd;
+	}
+
+	/**
+	 * @param supplierCd セットする supplierCd
+	 */
+	public void setSupplierCd(Integer supplierCd) {
+		this.supplierCd = supplierCd;
+	}
+
+	/**
+	 * @return supplierName
+	 */
+	@Column("supplier_name")
+	public String getSupplierName() {
+		return supplierName;
+	}
+
+	/**
+	 * @param supplierName セットする supplierName
+	 */
+	public void setSupplierName(String supplierName) {
+		this.supplierName = supplierName;
+	}
+
+	/**
+	 * @return supplierNameKana
+	 */
+	@Column("supplier_name_kana")
+	public String getSupplierNameKana() {
+		return supplierNameKana;
+	}
+
+	/**
+	 * @param supplierNameKana セットする supplierNameKana
+	 */
+	public void setSupplierNameKana(String supplierNameKana) {
+		this.supplierNameKana = supplierNameKana;
 	}
 
 }

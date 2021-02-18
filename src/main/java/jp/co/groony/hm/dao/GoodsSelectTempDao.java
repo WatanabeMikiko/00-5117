@@ -1,12 +1,13 @@
 package jp.co.groony.hm.dao;
 
 import java.util.List;
-
-import jp.co.groony.hm.dto.GoodsSelectTempDto;
+import java.util.Map;
 
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.GoodsSelectTempDto;
 
 @S2Dao(bean=GoodsSelectTempDto.class)
 public interface GoodsSelectTempDao {
@@ -28,6 +29,10 @@ public interface GoodsSelectTempDao {
 			"goods_name_kana, " +
 			"goods_group, " +
 			"public_goods_cd, " +
+			"goods_group_name, " +
+			"supplier_cd, " +
+			"supplier_name, " +
+			"supplier_name_kana, " +
 			"reg_user, " +
 			"reg_date, " +
 			"upd_user, " +
@@ -43,6 +48,10 @@ public interface GoodsSelectTempDao {
 			"goods_name_kana, " +
 			"goods_group, " +
 			"public_goods_cd, " +
+			"goods_group_name, " +
+			"supplier_cd, " +
+			"supplier_name, " +
+			"supplier_name_kana, " +
 			"/*haUserId*/ AS reg_user, " +
 			"current_timestamp AS reg_date, " +
 			"/*haUserId*/ AS upd_user, " +
@@ -72,9 +81,11 @@ public interface GoodsSelectTempDao {
 				"AND company_cd = /*companyCd*/ " +
 				"AND office_cd = /*officeCd*/ " +
 				"/*IF goodsSalesKbn != null*/AND goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
-				"/*IF schGoodsName != null*/AND (goods_name LIKE '%' || /*schGoodsName*/ || '%' OR goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ ")
-	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn" , "schGoodsName" })
-	public int selectCountBySessionIdOfficeCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName);
+				"/*IF schGoodsName != null*/AND (goods_name LIKE '%' || /*schGoodsName*/ || '%' OR goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
+				"/*IF schSupplierCd != null*/AND supplier_cd = /*schSupplierCd*/ /*END*/ " +
+				"/*IF schGoodsGroup != null*/AND goods_group = /*schGoodsGroup*/ /*END*/ ")
+	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn" , "schGoodsName", "schSupplierCd", "schGoodsGroup" })
+	public int selectCountBySessionIdOfficeCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, Integer schSupplierCd, String schGoodsGroup);
 
 	/**
 	 * 選択対象商品のデータ取得
@@ -93,17 +104,23 @@ public interface GoodsSelectTempDao {
 				"AND office_cd = /*officeCd*/ " +
 				"/*IF goodsSalesKbn != null*/AND goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
 				"/*IF schGoodsName != null*/AND (goods_name LIKE '%' || /*schGoodsName*/ || '%' OR goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
+				"/*IF schSupplierCd != null*/AND supplier_cd = /*schSupplierCd*/ /*END*/ " +
+				"/*IF schGoodsGroup != null*/AND goods_group = /*schGoodsGroup*/ /*END*/ " +
 			"ORDER BY " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSID_ASC*/public_goods_cd ASC, /*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSID_DESC*/public_goods_cd DESC, /*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_ASC*/goods_name_kana ASC, goods_name ASC, /*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_DESC*/goods_name_kana DESC, goods_name ASC, /*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SUPPLIERNAME_ASC*/supplier_name_kana ASC, supplier_name ASC, /*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SUPPLIERNAME_DESC*/supplier_name_kana DESC, supplier_name ASC, /*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODS_GROUP_NAME_ASC*/goods_group_name ASC, /*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODS_GROUP_NAME_DESC*/goods_group_name DESC, /*END*/ " +
 				"goods_sales_kbn ASC, " +
 				"goods_group ASC, " +
 				"goods_id ASC " +
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
-	@Arguments( { "sessionId", "companyCd", "officeCd", "goodsSalesKbn", "schGoodsName", "sortType", "dispCntFrom", "dispCnt" })
-	public List<GoodsSelectTempDto> selectBySessionIdOfficeCd(String sessionId, Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String sortType, int dispCntFrom, int dispCnt) ;
+	@Arguments( { "sessionId", "companyCd", "officeCd", "goodsSalesKbn", "schGoodsName", "schSupplierCd" , "schGoodsGroup", "sortType", "dispCntFrom", "dispCnt" })
+	public List<GoodsSelectTempDto> selectBySessionIdOfficeCd(String sessionId, Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, Integer schSupplierCd, String schGoodsGroup, String sortType, int dispCntFrom, int dispCnt) ;
 
 	/**
 	 * 選択対象商品のデータ取得
@@ -141,5 +158,25 @@ public interface GoodsSelectTempDao {
 			)
 	@Arguments( {"sessionId"})
 	public void deleteAllSelect(String sessionId);
+
+	/**
+	 * 選択対象商品のデータ取得
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	@Sql(	"SELECT DISTINCT " +
+				"goods_sales_kbn, " +
+				"goods_group, " +
+				"goods_group_name " +
+			"FROM " +
+				"goods_select_temp " +
+			"WHERE " +
+				"session_id = /*sessionId*/ " +
+				"AND company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ ")
+	@Arguments( { "sessionId", "companyCd", "officeCd"})
+	public List<GoodsSelectTempDto> selectGoodsGroupBySessionIdOfficeCd(String sessionId, Integer companyCd, Integer officeCd) ;
 
 }

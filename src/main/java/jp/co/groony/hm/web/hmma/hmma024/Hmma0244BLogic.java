@@ -3,10 +3,12 @@
  */
 package jp.co.groony.hm.web.hmma.hmma024;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.GoodsSelectTempDao;
+import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsSelectTempDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 
@@ -57,7 +59,7 @@ public class Hmma0244BLogic extends Hmma024Logic {
 	 * @param officeCd
 	 * @return
 	 */
-	public int selectCntInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName){
+	public int selectCntInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, Integer schSupplierCd, String schGoodsGroup){
 		String goodsSalesKbn = "";
 
 		if(selectSalesKbnTab.equals(Hmma02440Page.SALES_KBN_TAB_ALL)){
@@ -70,7 +72,7 @@ public class Hmma0244BLogic extends Hmma024Logic {
 			goodsSalesKbn = HmConst.GOODS_SALES_KBN_WORK;
 		}
 
-		return this.goodsSelectTempDao.selectCountBySessionIdOfficeCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName);
+		return this.goodsSelectTempDao.selectCountBySessionIdOfficeCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schSupplierCd, schGoodsGroup);
 	}
 
 	/**
@@ -82,7 +84,7 @@ public class Hmma0244BLogic extends Hmma024Logic {
 	 * @param dispCnt
 	 * @return
 	 */
-	public List<GoodsSelectTempDto> selectInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String sortType, int dispCntFrom, int dispCnt){
+	public List<GoodsSelectTempDto> selectInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, Integer schSupplierCd, String schGoodsGroup, String sortType, int dispCntFrom, int dispCnt){
 		String goodsSalesKbn = "";
 
 		if(selectSalesKbnTab.equals(Hmma02440Page.SALES_KBN_TAB_ALL)){
@@ -96,8 +98,8 @@ public class Hmma0244BLogic extends Hmma024Logic {
 		}
 
 		//リスト取得
-		List<GoodsSelectTempDto> gioitList = 
-			this.goodsSelectTempDao.selectBySessionIdOfficeCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, sortType, dispCntFrom, dispCnt);
+		List<GoodsSelectTempDto> gioitList =
+			this.goodsSelectTempDao.selectBySessionIdOfficeCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schSupplierCd, schGoodsGroup, sortType, dispCntFrom, dispCnt);
 
 		return gioitList;
 	}
@@ -125,4 +127,30 @@ public class Hmma0244BLogic extends Hmma024Logic {
 
 		return cnt;
 	}
+
+	/**
+	 * 検索用商品グループリスト作成
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	public ArrayList<FormListDto> getGoodsGroupList(String sessionId, Integer companyCd, Integer officeCd) {
+
+		ArrayList<FormListDto> schGoodsGroupItems = new ArrayList<FormListDto>();
+
+		List<GoodsSelectTempDto> goodsSelectTempList =
+			this.goodsSelectTempDao.selectGoodsGroupBySessionIdOfficeCd(sessionId, companyCd, officeCd);
+
+		for(GoodsSelectTempDto goodsSelectTemp : goodsSelectTempList) {
+
+			String goodsGroupName = goodsSelectTemp.getGoodsGroupName();
+			if(HmConst.GOODS_SALES_KBN_WORK.equals(goodsSelectTemp.getGoodsSalesKbn())) goodsGroupName += "（業務）";
+
+			schGoodsGroupItems.add(new FormListDto(goodsGroupName, goodsSelectTemp.getGoodsGroup()));
+		}
+
+		return schGoodsGroupItems;
+	}
+
 }

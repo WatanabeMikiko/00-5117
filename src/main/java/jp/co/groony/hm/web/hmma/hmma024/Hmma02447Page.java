@@ -690,6 +690,27 @@ public class Hmma02447Page extends Hmma024Page{
 		return Hmma02440Page.class;
 	}
 
+	/**
+	 * 注文中止ボタン
+	 * @return
+	 */
+	public Class<?> doCancelOrderList() {
+
+		//注文リスト入力一時保存データ読込している場合はデータ削除する
+		if(this.orderListInputTempSaveDataLoadFlag) {
+			//会社コード取得
+			Integer companyCd = this.getHansokuUserDto().getCompanyCd();
+			//オフィスコード取得
+			Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			//ユーザID取得
+			String haUserId = this.getHansokuUserDto().getHaUserId();
+
+			this.hmma02447Logic.deleteInputListSaveData(companyCd, officeCd, haUserId);
+			this.orderListInputTempSaveDataLoadFlag = false;
+		}
+
+		return Hmma02446Page.class;
+	}
 
 /*----------------------------------------------*/
 /* プロパティ									*/

@@ -6,6 +6,13 @@ package jp.co.groony.hm.web.hmma.hmma024;
 import java.io.IOException;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsSelectTempDto;
@@ -14,13 +21,6 @@ import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.TenpoGroupLogic;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.apache.log4j.Logger;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * 商品追加
@@ -63,10 +63,44 @@ public class Hmma0244BPage extends Hmma024Page{
 	public String goodsName;
 
 	/**
+	 * 商品グループ名
+	 */
+	@PageScope
+	public String goodsGroupName;
+
+	/**
+	 * 仕入先名
+	 */
+	@PageScope
+	public String supplierName;
+
+	/**
 	 * 追加対象選択有無
 	 */
 	@PageScope
 	public Boolean goodsSelectTarget;
+
+	/**
+	 * 一覧画面の検索キー（仕入先コードリスト）
+	 */
+	@PageScope
+	public List<FormListDto> schSupplierCd0244BItems;
+	/**
+	 * 一覧画面の検索キー（仕入先コード）
+	 */
+	@PageScope
+	public Integer schSupplierCd0244B;
+
+	/**
+	 * 一覧画面の検索キー（商品グループリスト）
+	 */
+	@PageScope
+	public List<FormListDto> schGoodsGroup0244BItems;
+	/**
+	 * 一覧画面の検索キー（商品グループ）
+	 */
+	@PageScope
+	public String schGoodsGroup0244B;
 
 /*----------------------------------------------*/
 /* 画面表示項目									*/
@@ -196,6 +230,14 @@ public class Hmma0244BPage extends Hmma024Page{
 			throw new SRuntimeException("Wapp0015");
 		}
 
+		//仕入先リストの取得
+		this.schSupplierCd0244BItems =
+				this.hmma0244BLogic.getSupplierList(this.getHansokuUserDto().getCompanyCd());
+
+		// 商品グループ名の取得
+		this.schGoodsGroup0244BItems =
+				this.hmma0244BLogic.getGoodsGroupList(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd());
+
 		//店舗グループセット
 		this.initTenpoGroup(false);
 
@@ -215,7 +257,7 @@ public class Hmma0244BPage extends Hmma024Page{
 		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
 
 		// 全件数取得
-		this.allDataCnt = this.hmma0244BLogic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab0244B, this.schGoodsName0244B);
+		this.allDataCnt = this.hmma0244BLogic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab0244B, this.schGoodsName0244B, this.schSupplierCd0244B, this.schGoodsGroup0244B);
 		if (0 == this.allDataCnt) {
 			//商品選択リストの一時データを作成する
 			this.hmma0244BLogic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd);
@@ -268,13 +310,13 @@ public class Hmma0244BPage extends Hmma024Page{
 		this.settingPageNumInfo();
 
 		// 全件数取得
-		this.allDataCnt = this.hmma0244BLogic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab0244B, this.schGoodsName0244B);
+		this.allDataCnt = this.hmma0244BLogic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab0244B, this.schGoodsName0244B, this.schSupplierCd0244B, this.schGoodsGroup0244B);
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
 
 		// 商品一覧の取得（ページ単位）
-		this.goodsSelectTempItems = this.hmma0244BLogic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab0244B, this.schGoodsName0244B, this.sortType0244B, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1);
+		this.goodsSelectTempItems = this.hmma0244BLogic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab0244B, this.schGoodsName0244B, this.schSupplierCd0244B, this.schGoodsGroup0244B, this.sortType0244B, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1);
 	}
 
 	/**
@@ -418,6 +460,30 @@ public class Hmma0244BPage extends Hmma024Page{
 		this.hmma0244BLogic.updateInputList(this.goodsSelectTempItems, this.getHansokuUserDto().getHaUserId());
 		//データ検索
 		this.sortType0244B = HmConst.SORT_GOODSNAME_ASC.equals(this.sortType0244B) ? HmConst.SORT_GOODSNAME_DESC : HmConst.SORT_GOODSNAME_ASC;
+		this.serch(true);
+		return null;
+	}
+
+	/**
+	 * 仕入先名ソート（昇順・降順）ボタン処理
+	 */
+	public Class<?> doSupplierNameSort() {
+		//変更されているデータを保存する
+		this.hmma0244BLogic.updateInputList(this.goodsSelectTempItems, this.getHansokuUserDto().getHaUserId());
+		//データ検索
+		this.sortType0244B = HmConst.SORT_SUPPLIERNAME_ASC.equals(this.sortType0244B) ? HmConst.SORT_SUPPLIERNAME_DESC : HmConst.SORT_SUPPLIERNAME_ASC;
+		this.serch(true);
+		return null;
+	}
+
+	/**
+	 * 仕入先名ソート（昇順・降順）ボタン処理
+	 */
+	public Class<?> doGoodsGroupNameSort() {
+		//変更されているデータを保存する
+		this.hmma0244BLogic.updateInputList(this.goodsSelectTempItems, this.getHansokuUserDto().getHaUserId());
+		//データ検索
+		this.sortType0244B = HmConst.SORT_GOODS_GROUP_NAME_ASC.equals(this.sortType0244B) ? HmConst.SORT_GOODS_GROUP_NAME_DESC : HmConst.SORT_GOODS_GROUP_NAME_ASC;
 		this.serch(true);
 		return null;
 	}
@@ -708,6 +774,20 @@ public class Hmma0244BPage extends Hmma024Page{
 	}
 
 	/**
+	 * 商品グループのアイコンのクラス指定
+	 * @return
+	 */
+	public String getGoodsGroupSalesKbnIconStyleClass(){
+		if(HmConst.GOODS_SALES_KBN_SELL.equals(this.goodsSelectTempItems.get(this.goodsSelectTempIndex).getGoodsSalesKbn())){
+			return "icoItemGroup";
+		}
+		else if(HmConst.GOODS_SALES_KBN_WORK.equals(this.goodsSelectTempItems.get(this.goodsSelectTempIndex).getGoodsSalesKbn())){
+			return "icoItemGroupUses";
+		}
+		return "";
+	}
+
+	/**
 	 * 商品IDソート（昇順）ボタンのdisabledダイナミックプロパティ
 	 * @return
 	 */
@@ -737,6 +817,38 @@ public class Hmma0244BPage extends Hmma024Page{
 	 */
 	public String getGoodsNameSortDescStyle(){
 		return true == HmConst.SORT_GOODSNAME_DESC.equals( this.sortType0244B ) ? "display:inline;" : "display:none;";
+	}
+
+	/**
+	 * 仕入先名ソート（昇順）ボタンのdisabledダイナミックプロパティ
+	 * @return
+	 */
+	public String getSupplierNameSortAscStyle(){
+		return true == HmConst.SORT_SUPPLIERNAME_ASC.equals( this.sortType0244B ) ? "display:inline;" : "display:none;";
+	}
+
+	/**
+	 * 仕入先名ソート（降順）ボタンのdisabledダイナミックプロパティ
+	 * @return
+	 */
+	public String getSupplierNameSortDescStyle(){
+		return true == HmConst.SORT_SUPPLIERNAME_DESC.equals( this.sortType0244B ) ? "display:inline;" : "display:none;";
+	}
+
+	/**
+	 * 商品グループ名ソート（昇順）ボタンのdisabledダイナミックプロパティ
+	 * @return
+	 */
+	public String getGoodsGroupNameSortAscStyle(){
+		return true == HmConst.SORT_GOODS_GROUP_NAME_ASC.equals( this.sortType0244B ) ? "display:inline;" : "display:none;";
+	}
+
+	/**
+	 * 商品グループ名ソート（降順）ボタンのdisabledダイナミックプロパティ
+	 * @return
+	 */
+	public String getGoodsGroupNameSortDescStyle(){
+		return true == HmConst.SORT_GOODS_GROUP_NAME_DESC.equals( this.sortType0244B ) ? "display:inline;" : "display:none;";
 	}
 
 	/**

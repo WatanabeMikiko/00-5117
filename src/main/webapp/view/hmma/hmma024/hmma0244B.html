@@ -126,6 +126,16 @@ xml:lang="ja" lang="ja">
 				<th style="width:auto; padding-top:4px;">
 					<div class="inlineBox" style="margin-right:0 !important;">商品名 <input type="text" class="inputText" id="schGoodsName0244B" title="商品名" style="ime-mode: active; width:160px;" onkeypress="enterCancel(event||window.event);"/></div>
 				</th>
+				<th style="width:auto; padding-top:4px;">
+					<div class="pl15 pr15 pt10 pb10">
+						仕入先 <select id="schSupplierCd0244B"/>
+					</div>
+				</th>
+				<th style="width:auto; padding-top:4px;">
+					<div class="inlineBox" style="margin-right:2 !important;">
+						商品グループ <select id="schGoodsGroup0244B"/>
+					</div>
+				</th>
 				<td>
 					<a onclick="linkSubmit('doSerchNormal');" class="btn btn_3c"><img src="../../../img/hmma/icon/search.gif" alt="" />検索</a>
 					<input type="submit" id="doSerchNormal" style="display:none;"/>
@@ -215,6 +225,37 @@ xml:lang="ja" lang="ja">
 							</div>
 						</div>
 					</td>
+					<td class="sort" onclick="linkSubmit('doGoodsGroupNameSort');">
+						<div class="maillist_title_cell">
+							<a title="商品グループ">
+								<nobr>商品グループ</nobr>
+							</a>
+							<input type="submit" id="doGoodsGroupNameSort" style="display:none;"/>
+							<div id="goodsGroupNameSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="goodsGroupNameSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="sort" onclick="linkSubmit('doSupplierNameSort');">
+						<div class="maillist_title_cell">
+							<a title="仕入先名">
+								<nobr>仕入先名</nobr>
+							</a>
+							<input type="submit" id="doSupplierNameSort" style="display:none;"/>
+							<div id="supplierNameSortAsc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_upper.gif" />
+							</div>
+							<div id="supplierNameSortDesc" class="sortCursor" style="dummy">
+								<img src="../../../img/hmma/buttons/btn_lower.gif" />
+							</div>
+						</div>
+					</td>
+					<td class="nowrap" width="180">
+						<p></p>
+					</td>
 					<td class="nowrap" width="20"><!-- 商品追加対象選択 -->
 					</td>
 				</tr>
@@ -229,6 +270,12 @@ xml:lang="ja" lang="ja">
 						<!-- 商品名 -->
 						<td id="goodsNameTd" class="dummy">
 							<p id="goodsSalesKbnIcon" class="dummy"><span id="goodsName" te:omittag="true"/></p>
+						</td>
+						<td class="nowrap">
+							<p id="goodsGroupSalesKbnIcon" class="dummy"><span id="goodsGroupName" te:omittag="true"/></p>
+						</td>
+						<td class="nowrap">
+							<p><span id="supplierName" te:omittag="true"/></p>
 						</td>
 						<!-- 商品追加対象選択チェック -->
 						<td>
