@@ -397,6 +397,7 @@ function pieChartCreate1(dataCategory){
 	}
 	//円グラフの削除
 	$("#pieChart").empty();
+	$(".pieTip").css('display','none');
 
 	if(selectPieDate.length!==0){
 		//売上がすべて0以下であった場合は円グラフの描画をしない
@@ -469,6 +470,7 @@ function pieChartCreate2(dataCategory){
 	}
 	//円グラフの削除
 	$("#pieChart2").empty();
+	$(".pieTip").css('display','none');
 
 	if(selectPieDate.length!==0){
 		//売上がすべて0以下であった場合は円グラフの描画をしない
