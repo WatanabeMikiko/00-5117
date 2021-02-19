@@ -154,11 +154,11 @@ function sendDataPie02(){
 /**
  * 商品グループ別と商品別の売上円グラフの横幅設定
  */
-$("#pie").ready(function(){
+/*$("#pie").ready(function(){
 	$("#pie").everyTime(1000,"pieTimer",function(){
 		$(this).children(".mc").avgWidth();
 	});
-});
+});*/
 
 /**
  * ニュースレター処理
@@ -264,7 +264,7 @@ $(document).ready(function(){
 	});
 
 $(window).resize(function() {
-    plot.replot( {resetAxes: true } );
+	plot.replot( {resetAxes: true } );
 });
 
 /**
@@ -344,10 +344,10 @@ function linechartCreate(dataCategory){
 			location: 'nw',
 			// 表示座標
 			xoffset: 10,
-			yoffset: 10,
+			yoffset: 5,
 			renderer: jQuery . jqplot . EnhancedLegendRenderer,
             rendererOptions: {
-            	numberRows: 2,
+            	numberRows: 1,
                 seriesToggle: true
             }
 		},
@@ -409,10 +409,10 @@ function pieChartCreate1(dataCategory){
 		if(canDrawPieChartFlag === true){
 		//円グラフの描画
 			$("#pieChart").drawPieChart([
-			   { title: selectPieDate[0][0], value :  (selectPieDate[0][1] > 0) ? selectPieDate[0][1] : 0, color: "#E35C30" },
-			   { title: selectPieDate[1][0], value :  (selectPieDate[1][1] > 0) ? selectPieDate[1][1] : 0, color: "#E3AD30" },
-			   { title: selectPieDate[2][0], value :  (selectPieDate[2][1] > 0) ? selectPieDate[2][1] : 0, color: "#2A83C2" },
-			   { title: selectPieDate[3][0], value :  (selectPieDate[3][1] > 0) ? selectPieDate[3][1] : 0, color: "#BABABA" }
+			   { title: selectPieDate[0][0].slice(0,16), value :  (selectPieDate[0][1] > 0) ? selectPieDate[0][1] : 0, color: "#E35C30" },
+			   { title: selectPieDate[1][0].slice(0,16), value :  (selectPieDate[1][1] > 0) ? selectPieDate[1][1] : 0, color: "#E3AD30" },
+			   { title: selectPieDate[2][0].slice(0,16), value :  (selectPieDate[2][1] > 0) ? selectPieDate[2][1] : 0, color: "#2A83C2" },
+			   { title: selectPieDate[3][0].slice(0,16), value :  (selectPieDate[3][1] > 0) ? selectPieDate[3][1] : 0, color: "#BABABA" }
 			 ]);
 		}
 		//売上の百分率
@@ -481,10 +481,10 @@ function pieChartCreate2(dataCategory){
 		if(canDrawPieChartFlag === true){
 			//円グラフの描画
 			$("#pieChart2").drawPieChart([
-			   { title: selectPieDate[0][0], value : (selectPieDate[0][1] > 0) ? selectPieDate[0][1] : 0, color: "#E35C30" },
-			   { title: selectPieDate[1][0], value : (selectPieDate[1][1] > 0) ? selectPieDate[1][1] : 0, color: "#E3AD30" },
-			   { title: selectPieDate[2][0], value : (selectPieDate[2][1] > 0) ? selectPieDate[2][1] : 0, color: "#2A83C2" },
-			   { title: selectPieDate[3][0], value : (selectPieDate[3][1] > 0) ? selectPieDate[3][1] : 0, color: "#BABABA" }
+			   { title: selectPieDate[0][0].slice(0,16), value : (selectPieDate[0][1] > 0) ? selectPieDate[0][1] : 0, color: "#E35C30" },
+			   { title: selectPieDate[1][0].slice(0,16), value : (selectPieDate[1][1] > 0) ? selectPieDate[1][1] : 0, color: "#E3AD30" },
+			   { title: selectPieDate[2][0].slice(0,16), value : (selectPieDate[2][1] > 0) ? selectPieDate[2][1] : 0, color: "#2A83C2" },
+			   { title: selectPieDate[3][0].slice(0,16), value : (selectPieDate[3][1] > 0) ? selectPieDate[3][1] : 0, color: "#BABABA" }
 			 ]);
 		}
 		//売上の百分率

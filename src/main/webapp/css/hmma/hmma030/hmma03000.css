@@ -51,4 +51,4 @@ ul.sexswitch li.woman a:active	{background-position:-255px -300px;}
 /* chart
 --------------------------------------------------------------*/
 .chart							{width:150px; height:150px;}
-.pieTip							{position: absolute; float: left; min-width: 100px; max-width: 300px; padding: 5px; border:1px solid #ddd; border-radius: 2px; background: rgba(255,255,255,.97); font-size:12px; text-align: center;}
+.pieTip							{position: absolute; float: left; min-width: 100px; max-width: 350px; padding: 5px; border:1px solid #ddd; border-radius: 2px; background: rgba(255,255,255,.97); font-size:12px; text-align: center;}
