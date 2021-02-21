@@ -10,6 +10,8 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoRobotPaymentDao;
 import jp.co.groony.hm.dao.EcCustomerMailBodyDao;
 import jp.co.groony.hm.dao.EcPurchaseCompleteMailAddressDao;
 import jp.co.groony.hm.dao.EcSalesTemporaryDao;
@@ -17,6 +19,8 @@ import jp.co.groony.hm.dao.EcSalesTemporaryDetailDao;
 import jp.co.groony.hm.dao.GoodsInOutDao;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.EcCustomerMailBodyDto;
 import jp.co.groony.hm.dto.EcKokyakuLoginDto;
 import jp.co.groony.hm.dto.EcPurchaseCompleteMailAddressDto;
@@ -59,9 +63,19 @@ public class Hmme00110Logic extends HmmeLogic {
 	public EcPurchaseCompleteMailAddressDao ecPurchaseCompleteMailAddressDao;
 
 	/**
-	 * クレジット決済画面への遷移情報
+	 * クレジット決済画面への遷移情報(イプシロン)
 	 */
 	public CreditSettleActingInfoDao creditSettleActingInfoDao;
+
+	/**
+	 * クレジット決済画面への遷移情報(ベリトランス)
+	 */
+	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
+
+	/**
+	 * クレジット決済画面への遷移情報(ROBOTPAYMENT)
+	 */
+	public CreditSettleActingInfoRobotPaymentDao creditSettleActingInfoRobotPaymentDao;
 
 	/**
 	 * 商品入出庫
@@ -69,10 +83,24 @@ public class Hmme00110Logic extends HmmeLogic {
 	public GoodsInOutDao goodsInOutDao;
 
 	/**
-	 * 決済代行会社情報
+	 * 決済代行会社情報(イプシロン)
 	 */
 	public CreditSettleActingInfoDto getCreditSettleActingInfoDto(Integer companyCd) {
 		return creditSettleActingInfoDao.selectById(companyCd);
+	}
+
+	/**
+	 * 決済代行会社情報(ベリトランス)
+	 */
+	public CreditSettleActingInfoVeritransDto getCreditSettleActingInfoVeritransDto(Integer companyCd) {
+		return creditSettleActingInfoVeritransDao.selectById(companyCd);
+	}
+
+	/**
+	 * 決済代行会社情報(ROBOTPAYMENT)
+	 */
+	public CreditSettleActingInfoRobotPaymentDto getCreditSettleActingInfoRobotPaymentDto(Integer companyCd) {
+		return creditSettleActingInfoRobotPaymentDao.selectById(companyCd);
 	}
 
 	/**
@@ -517,7 +545,7 @@ public class Hmme00110Logic extends HmmeLogic {
 			public int compare(BuyGoodsDto o1, BuyGoodsDto o2) {
 				return o1.getGdsGoodsId().compareTo(o2.getGdsGoodsId());
 			}
-			
+
 		}
 		List<GoodsInOutDto> goodsInOutDtoList = new ArrayList<GoodsInOutDto>();
 		GoodsInOutDto goodsInOutDto = null;

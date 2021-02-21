@@ -45,7 +45,7 @@ public class Hmma09064Logic extends Hmma090Logic {
 	public String getDefaultMailTitle(String ecmMethodCd) {
 
 		//クレジットカード
-		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd)) {
+		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecmMethodCd)) {
 
 			return hmCommonLogic.getStrParam(null, null, HmConst.EC_CARD_COMPLETE_SUBJECT);
 
@@ -82,7 +82,7 @@ public class Hmma09064Logic extends Hmma090Logic {
 	public String getDefaultMailBody(String ecmMethodCd) {
 
 		//クレジットカード
-		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd)) {
+		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecmMethodCd)) {
 
 			return hmCommonLogic.getStrParam(null, null, HmConst.EC_CARD_COMPLETE_BODY);
 

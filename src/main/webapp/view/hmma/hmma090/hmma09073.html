@@ -201,6 +201,48 @@ xml:lang="ja" lang="ja">
 		</table>
 		</span>
 
+		<span id="isCreditCardRobotPayment" te:omittag="true">
+		<h4>4.決済代行会社設定 &nbsp;&nbsp;※ROBOTPAYMENT決済代行会社から提供された情報を登録してください。</h4>
+		<table width="100%" class="normalTable mb10">
+			<tr>
+				<th width="10" class="nowrap">
+					<p>決済URL</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="csairpSettleUrl" title="決済URL" style="ime-mode: inactive; width:620px;" onkeypress="enterCancel(event||window.event,'');"/>
+					<br/><span id="csairpSettleUrlMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="10" class="nowrap">
+					<p>店舗ID</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="csairpContractCode" title="店舗ID" style="ime-mode: inactive; width:120px;" onkeypress="enterCancel(event||window.event,'');"/>
+					<br/><span id="csairpContractCodeMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="10" class="nowrap">
+					<p>決済金額上限</p>
+				</th>
+				<td>
+					<input type="text" class="T_currency inputText mr2" id="csairpUpperLimitTotalAmount" title="決済金額上限" style="ime-mode: inactive; width:90px;" onkeypress="enterCancel(event||window.event,'');"/><span class="mTani">円</span>
+					<br/><span id="csairpUpperLimitTotalMessage" class="valimes"/>
+				</td>
+			</tr>
+			<tr>
+				<th width="10" class="nowrap">
+					<p>決済金額下限</p>
+				</th>
+				<td>
+					<input type="text" class="T_currency inputText mr2" id="csairpLowerLimitTotalAmount" title="決済金額下限" style="ime-mode: inactive; width:90px;" onkeypress="enterCancel(event||window.event,'');"/><span class="mTani">円</span>
+					<br/><span id="csairpLowerLimitTotalMessage" class="valimes"/>
+				</td>
+			</tr>
+		</table>
+		</span>
+
 		<h4>備考</h4>
 		<div class="mb10">
 			<p class="mb5"><label><input type="checkbox" id="csfExceptionFlg" value="true"/>備考をサイト上に表示する</label></p>

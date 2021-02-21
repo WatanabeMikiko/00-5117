@@ -559,7 +559,9 @@ public class Hmma04000Page extends HmmaPage {
     		EcSalesTemporaryDto ecSalesTemporaryDto = this.ecSalesTemporaryDtoItems.get(this.ecSalesTemporaryDtoIndex);
 
     		//クレジットカード
-    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())
+    				|| HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd())
+    				|| HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
     			if (HmConst.NOT_CREDIT_COMPLETE.equals(ecSalesTemporaryDto.getEcstStatus())) {
     				return true;
     			} else {
@@ -592,7 +594,9 @@ public class Hmma04000Page extends HmmaPage {
     		EcSalesTemporaryDto ecSalesTemporaryDto = this.ecSalesTemporaryDtoItems.get(this.ecSalesTemporaryDtoIndex);
 
     		//クレジットカード
-    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())
+    				|| HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd())
+    				|| HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
     			if (HmConst.CREDIT_COMPLETE.equals(ecSalesTemporaryDto.getEcstStatus())) {
     				return true;
     			} else {

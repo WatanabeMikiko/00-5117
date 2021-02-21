@@ -201,7 +201,7 @@ public class Hmma09064Page extends Hmma090Page  {
 	 */
 	public boolean isCreditCard() {
 
-		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd)) {
+		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd) || HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecmMethodCd)) {
 			return true;
 		}
 		return false;

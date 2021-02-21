@@ -194,7 +194,8 @@ public class Hmma09063Page extends Hmma090Page  {
 
 				//クレジットカードでの購入者宛てメールタイトル"
 				if (HmConst.SETTLEMENT_CREDIT.equals(ecCustomerMailBodyDtoItems.get(ecCustomerMailBodyDtoIndex).getEcmMethodCd())
-						|| HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecCustomerMailBodyDtoItems.get(ecCustomerMailBodyDtoIndex).getEcmMethodCd())) {
+						|| HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecCustomerMailBodyDtoItems.get(ecCustomerMailBodyDtoIndex).getEcmMethodCd())
+						|| HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecCustomerMailBodyDtoItems.get(ecCustomerMailBodyDtoIndex).getEcmMethodCd())) {
 
 					return hmCommonLogic.getStrParam(null, null, HmConst.EC_CARD_COMPLETE_SUBJECT);
 				//コンビニ決済での購入者宛てメールタイトル"

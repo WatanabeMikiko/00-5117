@@ -173,6 +173,33 @@ public class Hmma09072Page extends Hmma090Page {
 	@Length(maximum=100, target="doInsert")
 	public String csaivPopClientKey;
 
+	/**
+	 * (ROBOTPAYMENT)決済URL
+	 */
+	@PageScope
+	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doInsert")
+	@Length(maximum=500, target="doInsert")
+	public String csairpSettleUrl;
+
+	/**
+	 * (ROBOTPAYMENT)店舗ID
+	 */
+	@PageScope
+	@Length(maximum=100, target="doInsert")
+	public String csairpContractCode;
+
+	/**
+	 * (ROBOTPAYMENT)決済金額上限
+	 */
+	@PageScope
+	public Integer csairpUpperLimitTotalAmount;
+
+	/**
+	 * (ROBOTPAYMENT)決済金額上限
+	 */
+	@PageScope
+	public Integer csairpLowerLimitTotalAmount;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -222,6 +249,10 @@ public class Hmma09072Page extends Hmma090Page {
         csfExceptionFlg = false;
         //備考の初期値
         csfExceptionText = null;
+
+        // ROBOTPAYMENT 決済金額上限デフォルト値
+        csairpUpperLimitTotalAmount = 100000;
+        csairpLowerLimitTotalAmount = 1000;
 
 		return null;
 	}

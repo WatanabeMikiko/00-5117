@@ -9,6 +9,7 @@ import java.util.List;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 
@@ -180,6 +181,33 @@ public class Hmma09073Page extends Hmma090Page {
 	@Length(maximum=100, target="doUpdate")
 	public String csaivPopClientKey;
 
+	/**
+	 * (ROBOTPAYMENT)決済URL
+	 */
+	@PageScope
+	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doUpdate")
+	@Length(maximum=500, target="doUpdate")
+	public String csairpSettleUrl;
+
+	/**
+	 * (ROBOTPAYMENT)店舗ID
+	 */
+	@PageScope
+	@Length(maximum=100, target="doUpdate")
+	public String csairpContractCode;
+
+	/**
+	 * (ROBOTPAYMENT)決済金額上限
+	 */
+	@PageScope
+	public Integer csairpUpperLimitTotalAmount;
+
+	/**
+	 * (ROBOTPAYMENT)決済金額上限
+	 */
+	@PageScope
+	public Integer csairpLowerLimitTotalAmount;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -273,6 +301,20 @@ public class Hmma09073Page extends Hmma090Page {
 			csaivSettleUrl = creditSettleActingInfoVeritransDto.getCsaivSettleUrl();
 			csaivPopServerKey = creditSettleActingInfoVeritransDto.getCsaivPopServerKey();
 			csaivPopClientKey = creditSettleActingInfoVeritransDto.getCsaivPopClientKey();
+		}
+
+		CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotPaymentDto = hmma09073Logic.getCreditSettleActingInfoRobotPaymentDto(this.getHansokuUserDto().getCompanyCd());
+		if (null != creditSettleActingInfoRobotPaymentDto) {
+			csairpSettleUrl = creditSettleActingInfoRobotPaymentDto.getCsairpSettleUrl();
+			csairpContractCode = creditSettleActingInfoRobotPaymentDto.getCsairpContractCode();
+			csairpUpperLimitTotalAmount = creditSettleActingInfoRobotPaymentDto.getUpperLimitTotalAmount();
+			csairpLowerLimitTotalAmount = creditSettleActingInfoRobotPaymentDto.getLowerLimitTotalAmount();
+		}
+		else {
+			// ROBOTPAYMENTの決済金額上限／下限のデフォルト値を設定する
+			// https://jpayment.zendesk.com/hc/ja/articles/360000174182-ER017-ER018-%E6%B1%BA%E6%B8%88%E4%B8%8B%E9%99%90-%E4%B8%8A%E9%99%90%E9%87%91%E9%A1%8D%E3%82%A8%E3%83%A9%E3%83%BC-
+			csairpUpperLimitTotalAmount = 100000;
+			csairpLowerLimitTotalAmount = 1000;
 		}
 
 		return null;
@@ -388,6 +430,15 @@ public class Hmma09073Page extends Hmma090Page {
 	public boolean isCreditCardVeritrans() {
 
 		return HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(csfMethodCd);
+	}
+
+	/**
+	 * クレジットカード（ROBOTPAYMENT）
+	 * @return
+	 */
+	public boolean isCreditCardRobotPayment() {
+
+		return HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(csfMethodCd);
 	}
 
 }

@@ -32,6 +32,7 @@ import org.xml.sax.SAXException;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
 import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoRobotPaymentDao;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.CreditSettleFeeRangeDao;
 import jp.co.groony.hm.dao.CreditSettlePostageAreaDao;
@@ -46,6 +47,7 @@ import jp.co.groony.hm.dao.KokyakuKanriGroupDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupLinkDao;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettlePostageDto;
 import jp.co.groony.hm.dto.CreditSettlePostageRangeDto;
@@ -64,6 +66,13 @@ import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 import net.arnx.jsonic.JSON;
 
+import java.net.URL;
+import javax.net.ssl.HttpsURLConnection;
+import java.io.OutputStream;
+import java.io.InputStream;
+import java.io.PrintStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
 /**
  *  ECサイト － 決済前確認画面 ロジック
@@ -152,6 +161,11 @@ public class Hmme00109Logic extends HmmeLogic {
 	 */
 	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
 
+	/**
+	 * クレジット決済画面への遷移情報(ROBOTPAYMENT)
+	 */
+	public CreditSettleActingInfoRobotPaymentDao creditSettleActingInfoRobotPaymentDao;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -168,6 +182,13 @@ public class Hmme00109Logic extends HmmeLogic {
 	 */
 	public CreditSettleActingInfoVeritransDto getCreditSettleActingInfoVeritransDto(Integer companyCd) {
 		return creditSettleActingInfoVeritransDao.selectById(companyCd);
+	}
+
+	/**
+	 * 決済代行会社情報（ROBOTPAYMENT）
+	 */
+	public CreditSettleActingInfoRobotPaymentDto getCreditSettleActingInfoRobotPaymentDto(Integer companyCd) {
+		return creditSettleActingInfoRobotPaymentDao.selectById(companyCd);
 	}
 
 	/**
@@ -333,7 +354,9 @@ public class Hmme00109Logic extends HmmeLogic {
         ecSalesTemporaryDto.setCspDeliveryCompanyName(page.creditSettlePostageDto.getCspDeliveryCompanyName());
         //状態
         //クレジットカードの場合
-        if (HmConst.SETTLEMENT_CREDIT.equals(page.creditSettleFeeDto.getCsfMethodCd())) {
+        if (HmConst.SETTLEMENT_CREDIT.equals(page.creditSettleFeeDto.getCsfMethodCd())
+        		|| HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.creditSettleFeeDto.getCsfMethodCd())
+        		|| HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(page.creditSettleFeeDto.getCsfMethodCd())) {
         	//未決済
         	ecSalesTemporaryDto.setEcstStatus(HmConst.NOT_CREDIT_COMPLETE);
 
@@ -863,6 +886,204 @@ public class Hmme00109Logic extends HmmeLogic {
 
 
 	/**
+	 * RobotPaymentで決済を行う
+	 * @throws IOException
+	 * @return ROBOTPAYMENTのpayment key取得戻り値Dto
+	 */
+
+	public ResultRobotPaymentDto goJava8RobotpaymentServer(Hmme00109Page page, BigDecimal orderNo) throws IOException,KeyManagementException,NoSuchAlgorithmException {
+
+        DefaultHttpClient httpclient = null;
+        HttpPost post = null;
+        HttpEntity entity = null;
+
+        String resultStr = "";
+
+        CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotPaymentDto = creditSettleActingInfoRobotPaymentDao.selectById(page.eCompanyCd);
+		ResultRobotPaymentDto resultRobotPaymentDto = new ResultRobotPaymentDto();
+
+        try {
+
+	    	httpclient = new DefaultHttpClient();
+
+			// java8サーバ
+			ParamMastDto paramMastDto = this.hmCommonLogic.getParam("ec.robotpayment.pk.url");
+			post = new HttpPost(paramMastDto.getParamValue());
+			post.setHeader("Content-Type", "application/json; charset=UTF-8");
+
+			HashMap<String, String> params = new HashMap<String, String>();
+
+			params.put("robot_settle_url",creditSettleActingInfoRobotPaymentDto.getCsairpSettleUrl());
+			// 契約
+			params.put("aid", creditSettleActingInfoRobotPaymentDto.getCsairpContractCode());
+			// ジョブタイプ
+			params.put("jb", "CAPTURE");
+
+			// 結果取得タイプ
+			params.put("rt", "1");
+
+			// 店舗オーダー番号
+			params.put("cod", orderNo.toString());
+
+			// トークン情報
+			params.put("tkn", page.tkn);
+
+	        //顧客電話番号
+			if( page.getEcKokyakuLoginDto().getKyaTel1() != null ) {
+				params.put("pn", page.getEcKokyakuLoginDto().getKyaTel1().replaceAll("[^0-9]", ""));
+			}
+			//顧客e-mail
+			if( page.getEcKokyakuLoginDto().getKyaMailAddress() != null ) {
+				params.put("em", page.getEcKokyakuLoginDto().getKyaMailAddress());
+			}
+
+			Integer total = 0;
+			Integer tax = 0;
+			for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
+				total += buyGoodsDto.getKgaGoodsPrice();
+				if (HmConst.TAX_KBN_ZEINUKI.equals(buyGoodsDto.getConsumptionTaxKbn())) {
+					tax += buyGoodsDto.getConsumptionTax();
+				}
+			}
+			// 商品金額
+			params.put("am", total.toString());
+			// 税金
+			params.put("tx", tax.toString());
+	        // 送料
+	        if (false == page.cspPostageFreeFlg && null != page.cspPostage) {
+	        	params.put("sf", page.cspPostage.toString());
+	        } else {
+	        	params.put("sf", "0");
+	        }
+
+	        String strRequestJson = JSON.encode(params);
+	        post.setEntity(new StringEntity(strRequestJson, ContentType.APPLICATION_JSON));
+	    	HttpResponse response = null;
+	    	try {
+	    		response = httpclient.execute(post);
+	    	} catch (Exception e) {
+	    		//java8サーバ接続エラー
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("PK");
+				throw new SRuntimeException("Eapp6023", olist.toArray());
+			}
+
+	        if(response.getStatusLine().getStatusCode() != 200 ){
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("PK");
+				throw new SRuntimeException("Eapp6022", olist.toArray());
+	        }
+
+	        entity = response.getEntity();
+	        if (entity != null) {
+
+	        	resultStr = EntityUtils.toString(entity);
+
+	            EntityUtils.consume(entity);
+	            post.abort();
+	        }
+
+	    } finally {
+	        httpclient.getConnectionManager().shutdown();
+	    }
+
+	    //結果の戻り無し
+	    if (GrStr.isBlank(resultStr)) {
+			throw new SRuntimeException("Eapp6045");
+	    }
+
+		//java8サーバからの戻り
+		HashMap<String, Object> map = JSON.decode( resultStr );
+		if (map == null) {
+			throw new SRuntimeException("Eapp6045");
+		}
+
+		if (map.get("local-err-goRobotPayment") != null) {
+
+			String localErrGoRobotPayment = (String)map.get("local-err-goRobotPayment");
+
+			if ("1".equals(localErrGoRobotPayment)) {
+
+				//代行会社への接続エラー
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("robotpayment");
+				throw new SRuntimeException("Eapp6023", olist.toArray());
+
+			} else if ("2".equals(localErrGoRobotPayment)) {
+				//status != 200
+				List<Object> olist = new ArrayList<Object>();
+				olist.add("robotpayment");
+				throw new SRuntimeException("Eapp6022", olist.toArray());
+			}
+		}
+
+		//java8サーバでエラー有り
+		if (map.get("local-err-prerender") != null) {
+
+			//処理中にException発生
+			String localErrPrerender = (String)map.get("local-err-prerender");
+			Hmme00109Page.logger.error(localErrPrerender);
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("PK-prerender");
+			throw new SRuntimeException("Eapp6023", olist.toArray());
+		}
+
+	    //ROBOTPAYMENTからの戻り
+		if (map.get("gid") != null) {
+			resultRobotPaymentDto.setPaymentNumber((String)map.get("gid"));
+		}
+		if (map.get("rst") != null) {
+			resultRobotPaymentDto.setResultCode((String)map.get("rst"));
+		}
+		if (map.get("ap") != null) {
+			resultRobotPaymentDto.setApprovalNumber((String)map.get("ap"));
+		}
+		if (map.get("ec") != null) {
+			resultRobotPaymentDto.setErrorCode((String)map.get("ec"));
+		}
+		if (map.get("god") != null) {
+			resultRobotPaymentDto.setOrderCode((String)map.get("god"));
+		}
+		if (map.get("cod") != null) {
+			resultRobotPaymentDto.setOrderNumber((String)map.get("cod"));
+		}
+		if (map.get("am") != null) {
+			resultRobotPaymentDto.setSettlementAamount((String)map.get("am"));
+		}
+		if (map.get("tx") != null) {
+			resultRobotPaymentDto.setTaxAmount((String)map.get("tx"));
+		}
+		if (map.get("sf") != null) {
+			resultRobotPaymentDto.setShipping((String)map.get("sf"));
+		}
+		if (map.get("ta") != null) {
+			resultRobotPaymentDto.setTotalFee((String)map.get("ta"));
+		}
+		if (map.get("id") != null) {
+			resultRobotPaymentDto.setIssueID((String)map.get("id"));
+		}
+		if (map.get("ps") != null) {
+			resultRobotPaymentDto.setIssuePassword((String)map.get("ps"));
+		}
+		if (map.get("etc") != null) {
+			resultRobotPaymentDto.setEtc((String)map.get("etc"));
+		}
+
+	    //ROBOTPAYMENTからの戻りがエラー
+	    if (GrStr.isBlank(resultRobotPaymentDto.getResultCode()) || "2".equals(resultRobotPaymentDto.getResultCode())) {
+
+			List<Object> olist = new ArrayList<Object>();
+			olist.add("result_code=" + resultRobotPaymentDto.getResultCode() + ":message=" + resultRobotPaymentDto.getErrorCode());
+			throw new SRuntimeException("Eapp6046", olist.toArray());
+	    }
+
+		return resultRobotPaymentDto;
+	}
+
+
+
+	/**
 	 * イプシロンに問い合わせて、決済画面のURLを取得
 	 *
 	 * @throws IOException
@@ -1294,4 +1515,31 @@ public class Hmme00109Logic extends HmmeLogic {
 
 		return comsumptionTax;
 	}
+
+	/**
+	 * 仮売上の取得
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param ecstNo
+	 * @return
+	 */
+	public EcSalesTemporaryDto getNotActiveEcSalesTemporaryDto(Integer companyCd, Integer officeCd, BigDecimal ecstNo) {
+
+    	return ecSalesTemporaryDao.selectNotActiveById(companyCd, ecstNo, officeCd);
+	}
+
+	/**
+	 * 仮売上の削除
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param ecstNo
+	 * @return
+	 */
+	public void deleteEcSalesTemporary(EcSalesTemporaryDto ecSalesTemporaryDto) {
+
+    	ecSalesTemporaryDao.delete(ecSalesTemporaryDto);
+	}
+
 }

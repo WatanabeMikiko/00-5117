@@ -6,11 +6,14 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.EcSalesTemporaryDto;
 import jp.co.groony.hm.web.hmme.HmmePage;
 import jp.co.groony.util.GrStr;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.RedirectScope;
 
 /**
  * ECサイト － 注文完了画面
@@ -74,6 +77,12 @@ public class Hmme00110Page extends HmmePage {
 	 * 注文番号（イプシロンからの戻り。cgiからGETで渡される）
 	 */
 	public String order_number;
+
+	/**
+	 * ROBOTPAYMENT 決済結果
+	 */
+	@RedirectScope
+	public String rstRobotPayment;
 
 
 	/*----------------------------------------------*/
@@ -165,7 +174,7 @@ public class Hmme00110Page extends HmmePage {
 		//仮売上をアクティブにしてメール送信
         hmme00110Logic.doUpdateActive(eCompanyCd, eOfficeCd, ecKokyakuLoginDto);
 
-        //決済代行会社情報が登録されている
+        //決済代行会社情報が登録されている(イプシロン)
         CreditSettleActingInfoDto creditSettleActingInfoDto = hmme00110Logic.getCreditSettleActingInfoDto(eCompanyCd);
         if (creditSettleActingInfoDto != null && !GrStr.isBlank(creditSettleActingInfoDto.getCsaiSettleUrl())) {
 
@@ -174,6 +183,38 @@ public class Hmme00110Page extends HmmePage {
 
     			//決済処理失敗
     			if ("0".equals(result)) {
+    				creditErrorFlg = true;
+    				//仮売上の削除
+    				hmme00110Logic.deleteEcSalesTemporary(ecSalesTemporaryDto);
+    			} else {
+    				creditErrorFlg = false;
+        			//決済済みに更新
+        			hmme00110Logic.updateEcstStatus(eCompanyCd, eOfficeCd, orderNo, HmConst.CREDIT_COMPLETE);
+    			}
+    		}
+        }
+
+        // 決済代行会社情報が登録されている(ベリトランス)
+        CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmme00110Logic.getCreditSettleActingInfoVeritransDto(eCompanyCd);
+        if (null != creditSettleActingInfoVeritransDto && !GrStr.isBlank(creditSettleActingInfoVeritransDto.getCsaivSettleUrl())) {
+    		//クレジット決済
+    		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+
+    			//ベリトランスの場合、決済結果==リダイレクト先 なのでここに来た場合決済成功とみなせる
+				creditErrorFlg = false;
+    			//決済済みに更新
+    			hmme00110Logic.updateEcstStatus(eCompanyCd, eOfficeCd, orderNo, HmConst.CREDIT_COMPLETE);
+    		}
+        }
+
+        // 決済代行会社情報が登録されている(ROBOTPAYMENT)
+        CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotPaymentDto = hmme00110Logic.getCreditSettleActingInfoRobotPaymentDto(eCompanyCd);
+        if (null != creditSettleActingInfoRobotPaymentDto && !GrStr.isBlank(creditSettleActingInfoRobotPaymentDto.getCsairpSettleUrl())) {
+    		//クレジット決済
+    		if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+
+    			//決済処理失敗
+    			if ("2".equals(rstRobotPayment)) {
     				creditErrorFlg = true;
     				//仮売上の削除
     				hmme00110Logic.deleteEcSalesTemporary(ecSalesTemporaryDto);

@@ -9,10 +9,12 @@ import java.util.List;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleActingInfoDao;
 import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
+import jp.co.groony.hm.dao.CreditSettleActingInfoRobotPaymentDao;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.CreditSettleFeeRangeDao;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 import jp.co.groony.util.GrStr;
@@ -57,6 +59,11 @@ public class Hmma09073Logic extends Hmma090Logic {
 	 */
 	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
 
+	/**
+	 * クレジット決済画面への遷移情報DAO（ROBOTPAYMENT）
+	 *
+	 */
+	public CreditSettleActingInfoRobotPaymentDao creditSettleActingInfoRobotPaymentDao;
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -188,6 +195,21 @@ public class Hmma09073Logic extends Hmma090Logic {
     		}
 		}
 
+		//クレジットカード（ROBOTPAYMENT）の場合のみ
+		else if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(page.csfMethodCd) && !GrStr.isBlank(page.csairpSettleUrl)  && !GrStr.isBlank(page.csairpContractCode) && 0 < page.csairpUpperLimitTotalAmount && 0 < page.csairpLowerLimitTotalAmount) {
+    		CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotDto = new CreditSettleActingInfoRobotPaymentDto();
+    		creditSettleActingInfoRobotDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+    		creditSettleActingInfoRobotDto.setCsairpSettleUrl(page.csairpSettleUrl);
+    		creditSettleActingInfoRobotDto.setCsairpContractCode(page.csairpContractCode);
+    		creditSettleActingInfoRobotDto.setUpperLimitTotalAmount(page.csairpUpperLimitTotalAmount);
+    		creditSettleActingInfoRobotDto.setLowerLimitTotalAmount(page.csairpLowerLimitTotalAmount);
+    		if (null == creditSettleActingInfoRobotPaymentDao.selectById(page.getHansokuUserDto().getCompanyCd())) {
+    			creditSettleActingInfoRobotPaymentDao.insert(creditSettleActingInfoRobotDto);
+    		} else {
+    			creditSettleActingInfoRobotPaymentDao.update(creditSettleActingInfoRobotDto);
+    		}
+		}
+
 	}
 
 	/**
@@ -265,6 +287,31 @@ public class Hmma09073Logic extends Hmma090Logic {
 				throw new SRuntimeException("Eapp1926");
 			}
 		}
+		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd)) {
+			if (GrStr.isBlank(page.csaivSettleUrl)) {
+				throw new SRuntimeException("Eapp1988");
+			}
+			if (GrStr.isBlank(page.csaivPopServerKey)) {
+				throw new SRuntimeException("Eapp1989");
+			}
+			if (GrStr.isBlank(page.csaivPopClientKey)) {
+				throw new SRuntimeException("Eapp1990");
+			}
+		}
+		if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(page.csfMethodCd)) {
+			if (GrStr.isBlank(page.csairpSettleUrl)) {
+				throw new SRuntimeException("Eapp1991");
+			}
+			if (GrStr.isBlank(page.csairpContractCode)) {
+				throw new SRuntimeException("Eapp1992");
+			}
+			if (page.csairpUpperLimitTotalAmount < 0) {
+				throw new SRuntimeException("Eapp1993");
+			}
+			if (page.csairpLowerLimitTotalAmount < 0) {
+				throw new SRuntimeException("Eapp1994");
+			}
+		}
 	}
 
 	/**
@@ -279,6 +326,13 @@ public class Hmma09073Logic extends Hmma090Logic {
 	 */
 	public CreditSettleActingInfoVeritransDto getCreditSettleActingInfoVeritransDto(Integer companyCd) {
 		return creditSettleActingInfoVeritransDao.selectById(companyCd);
+	}
+
+	/**
+	 * クレジット決済画面への遷移情報の取得（ROBOTPAYMENT）
+	 */
+	public CreditSettleActingInfoRobotPaymentDto getCreditSettleActingInfoRobotPaymentDto(Integer companyCd) {
+		return creditSettleActingInfoRobotPaymentDao.selectById(companyCd);
 	}
 
 }

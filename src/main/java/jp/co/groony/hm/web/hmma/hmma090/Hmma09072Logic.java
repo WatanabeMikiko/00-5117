@@ -16,6 +16,8 @@ import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
 import jp.co.groony.hm.dao.CreditSettleActingInfoVeritransDao;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
+import jp.co.groony.hm.dao.CreditSettleActingInfoRobotPaymentDao;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -65,6 +67,12 @@ public class Hmma09072Logic extends Hmma090Logic {
 	 *
 	 */
 	public CreditSettleActingInfoVeritransDao creditSettleActingInfoVeritransDao;
+
+	/**
+	 * クレジット決済画面への遷移情報DAO（ROBOT PAYMENT）
+	 *
+	 */
+	public CreditSettleActingInfoRobotPaymentDao creditSettleActingInfoRobotPaymentDao;
 
 	/**
 	 * ECサイト購入者宛て手続き完了メールDAO
@@ -196,6 +204,9 @@ public class Hmma09072Logic extends Hmma090Logic {
     		}
     		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
     		deleteCreditSettleActingVeritransInfo(page.getHansokuUserDto().getCompanyCd());
+
+    		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
+    		deleteCreditSettleActingRobotpaymentInfo(page.getHansokuUserDto().getCompanyCd());
 		}
 
 		// クレジットカード（ベリトランス）の場合
@@ -212,6 +223,29 @@ public class Hmma09072Logic extends Hmma090Logic {
     		}
     		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
     		deleteCreditSettleActingInfo(page.getHansokuUserDto().getCompanyCd());
+    		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
+    		deleteCreditSettleActingRobotpaymentInfo(page.getHansokuUserDto().getCompanyCd());
+		}
+
+
+		// クレジットカード（ROBOTPAYMENT）の場合
+		else if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(page.csfMethodCd) && !GrStr.isBlank(page.csairpSettleUrl) && !GrStr.isBlank(page.csairpContractCode) && 0 < page.csairpUpperLimitTotalAmount && 0 < page.csairpLowerLimitTotalAmount) {
+   		CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotpaymentDto = new CreditSettleActingInfoRobotPaymentDto();
+    		creditSettleActingInfoRobotpaymentDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+    		creditSettleActingInfoRobotpaymentDto.setCsairpSettleUrl(page.csairpSettleUrl);
+    		creditSettleActingInfoRobotpaymentDto.setCsairpContractCode(page.csairpContractCode);
+    		creditSettleActingInfoRobotpaymentDto.setUpperLimitTotalAmount(page.csairpUpperLimitTotalAmount);
+    		creditSettleActingInfoRobotpaymentDto.setLowerLimitTotalAmount(page.csairpLowerLimitTotalAmount);
+
+    		if (null == creditSettleActingInfoRobotPaymentDao.selectById(page.getHansokuUserDto().getCompanyCd())) {
+    			creditSettleActingInfoRobotPaymentDao.insert(creditSettleActingInfoRobotpaymentDto);
+    		} else {
+    			creditSettleActingInfoRobotPaymentDao.update(creditSettleActingInfoRobotpaymentDto);
+    		}
+    		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
+    		deleteCreditSettleActingInfo(page.getHansokuUserDto().getCompanyCd());
+       		// クレジットカードの設定は択一とし、どちらかが設定されたらもう片方を消す
+    		deleteCreditSettleActingVeritransInfo(page.getHansokuUserDto().getCompanyCd());
 		}
 
 	}
@@ -242,6 +276,20 @@ public class Hmma09072Logic extends Hmma090Logic {
 		creditSettleActingInfoVeritransDao.deleteByCompanyCd(companyCd);
 		//削除するときにec_customer_mail_bodyも削除（配送完了があるので外部キー貼れなかった）
 		ecCustomerMailBodyDao.deleteByEcmMethodCd(companyCd, HmConst.SETTLEMENT_CREDIT_VERITRANS);
+	}
+
+	/**
+	 * 指定されたクレジットカード決済情報を削除する（ROBOT PAYMENT）
+	 * @param companyCd
+	 */
+	private void deleteCreditSettleActingRobotpaymentInfo(Integer companyCd) {
+		CreditSettleFeeDto csfDto = creditSettleFeeDao.selectByCompanyCdMethod(companyCd, HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT);
+		if (null != csfDto) {
+			creditSettleFeeDao.delete(csfDto);
+		}
+		creditSettleActingInfoRobotPaymentDao.deleteByCompanyCd(companyCd);
+		//削除するときにec_customer_mail_bodyも削除（配送完了があるので外部キー貼れなかった）
+		ecCustomerMailBodyDao.deleteByEcmMethodCd(companyCd, HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT);
 	}
 
 	/**
@@ -333,6 +381,20 @@ public class Hmma09072Logic extends Hmma090Logic {
 			}
 			if (GrStr.isBlank(page.csaivPopClientKey)) {
 				throw new SRuntimeException("Eapp1990");
+			}
+		}
+		if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(page.csfMethodCd)) {
+			if (GrStr.isBlank(page.csairpSettleUrl)) {
+				throw new SRuntimeException("Eapp1991");
+			}
+			if (GrStr.isBlank(page.csairpContractCode)) {
+				throw new SRuntimeException("Eapp1992");
+			}
+			if (page.csairpUpperLimitTotalAmount < 0) {
+				throw new SRuntimeException("Eapp1993");
+			}
+			if (page.csairpLowerLimitTotalAmount < 0) {
+				throw new SRuntimeException("Eapp1994");
 			}
 		}
 

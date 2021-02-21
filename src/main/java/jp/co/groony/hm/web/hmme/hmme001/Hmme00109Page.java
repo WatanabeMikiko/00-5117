@@ -6,6 +6,7 @@ import java.security.KeyManagementException;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.UnrecoverableKeyException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -13,8 +14,10 @@ import javax.xml.parsers.ParserConfigurationException;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CreditSettleActingInfoDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
+import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettlePostageDto;
+import jp.co.groony.hm.dto.EcSalesTemporaryDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.logic.PublicKaiinNoLogic.PublicKaiinNoLogicException;
@@ -328,9 +331,27 @@ public class Hmme00109Page extends HmmePage {
 	@SubapplicationScope
 	public String veritransScriptTag;
 
+	/**
+	 * ROBOTPAYMENT トークン情報
+	 */
+	@PageScope
+	public String tkn;
+
+	/**
+	 * ROBOTPAYMENT 契約ID情報
+	 */
+	@PageScope
+	public String aid;
+
 	/*----------------------------------------------*/
 	/* 画面入力パラメータ							*/
 	/*----------------------------------------------*/
+
+	/**
+	 * ROBOTPAYMENT 決済結果
+	 */
+	@RedirectScope
+	public String rstRobotPayment;
 
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
@@ -525,6 +546,16 @@ public class Hmme00109Page extends HmmePage {
     	}
     	veritransScriptTag = "<script type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"" + veritransDataClientKey + "\"></script>";
 
+
+    	// ROBOTPAYMENT 契約ID取得
+    	CreditSettleActingInfoRobotPaymentDto csairDto = hmme00109Logic.getCreditSettleActingInfoRobotPaymentDto(eCompanyCd);
+    	if (null != csairDto) {
+    		aid = csairDto.getCsairpContractCode();
+    	}
+    	else {
+    		aid = "none";
+    	}
+
 		return null;
 	}
 
@@ -621,7 +652,7 @@ public class Hmme00109Page extends HmmePage {
     		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(creditSettleFeeDto.getCsfMethodCd())) {
     			// 価格の上限
     			if (total >= 99999999) {
-    				throw new SRuntimeException("Eapp6021");
+    				throw new SRuntimeException("Eapp6047");
     			}
 
     			ResultVeritransDto resultVeritransDto = hmme00109Logic.goJava8VeritransServer(this, orderNo);
@@ -638,6 +669,37 @@ public class Hmme00109Page extends HmmePage {
     				return Hmme00109Page.class;
     			}
     			// goJava8VeritransServer() コール後はこのブロック内でreturnし、下には行かない（二重決済防止）
+    		}
+        }
+
+        //決済代行会社情報（ROBOTPAYMENT）が登録されている
+        CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotPaymentDto = hmme00109Logic.getCreditSettleActingInfoRobotPaymentDto(eCompanyCd);
+        if (null != creditSettleActingInfoRobotPaymentDto && !GrStr.isBlank(creditSettleActingInfoRobotPaymentDto.getCsairpSettleUrl())) {
+      	  	// クレジット（ROBOTPAYMENT）決済
+    		if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(creditSettleFeeDto.getCsfMethodCd())) {
+    			// 価格の上限
+    			if (total > creditSettleActingInfoRobotPaymentDto.getUpperLimitTotalAmount()) {
+    				List<Object> olist = new ArrayList<Object>();
+    				olist.add(creditSettleActingInfoRobotPaymentDto.getUpperLimitTotalAmount().toString());
+    				throw new SRuntimeException("Eapp6048", olist.toArray());
+    			}
+    			// 価格の下限
+    			if (total < creditSettleActingInfoRobotPaymentDto.getLowerLimitTotalAmount()) {
+    				List<Object> olist = new ArrayList<Object>();
+    				olist.add(creditSettleActingInfoRobotPaymentDto.getLowerLimitTotalAmount().toString());
+    				throw new SRuntimeException("Eapp6021", olist.toArray());
+    			}
+
+    			ResultRobotPaymentDto resultRobotPaymentDto = hmme00109Logic.goJava8RobotpaymentServer(this, orderNo);
+    			if (null != resultRobotPaymentDto && "1".equals(resultRobotPaymentDto.getResultCode())) {
+    				rstRobotPayment = resultRobotPaymentDto.getResultCode();
+    				return Hmme00110Page.class;
+    			}
+    			else {
+    				rstRobotPayment = resultRobotPaymentDto.getResultCode();
+    				return null;
+    			}
+    			// goJava8RobotpaymentServer() コール後はこのブロック内でreturnし、下には行かない（二重決済防止）
     		}
         }
 
@@ -671,6 +733,22 @@ public class Hmme00109Page extends HmmePage {
 	 */
 	public Boolean isCsfMethodTypeVeritrans() {
 		return HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(creditSettleFeeDto.getCsfMethodCd());
+	}
+
+	/**
+	 * 決済手段がROBOTPAYMENTのクレジット払いか
+	 * @return ROBOTPAYMENTのクレジット払いならtrue
+	 */
+	public Boolean isCsfMethodTypeRobotpayment() {
+		return HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(creditSettleFeeDto.getCsfMethodCd());
+	}
+
+	/**
+	 * 決済手段がEpsilonのクレジット払いあるいはカード以外の支払いか
+	 * @return Epsilonのクレジット払いあるいはカード以外の支払いならtrue
+	 */
+	public Boolean isCsfMethodTypeEpsilonOrNotCreditCard() {
+		return !isCsfMethodTypeVeritrans() && !isCsfMethodTypeRobotpayment()  ;
 	}
 
 	/**

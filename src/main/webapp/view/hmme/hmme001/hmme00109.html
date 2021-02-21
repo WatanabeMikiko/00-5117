@@ -13,6 +13,11 @@
 <script language="javascript" src="../../../js/hm.js"></script>
 <script language="javascript" src="../../../js/hmConst.js"></script>
 
+<!-- ROBOTPAYMENTのスクリプト -->
+<script type="text/javascript" src="https://credit.j-payment.co.jp/gateway/js/jquery.js"></script>
+<script type="text/javascript" src="https://credit.j-payment.co.jp/gateway/js/CPToken.js"></script>
+<script type="text/javascript" src="../../../js/hmme/hmme001/hmme00109.js"></script>
+
 <title id="title"/>
 
 <!-- 2重サブミット防止制御 -->
@@ -264,7 +269,11 @@ window.onunload=function(e){
 		<span id="isCsfMethodTypeVeritrans" te:omittag="true">
 		<input type="button" id="doDecision" onClick="pop.show();" value="注文を確定する" class="BtnOder" />
 		</span>
-		<span id="isNotCsfMethodTypeVeritrans" te:omittag="true">
+		<span id="isCsfMethodTypeRobotpayment" te:omittag="true">
+		<input type="button" onClick="doPurchase();" value="注文を確定する" class="BtnOder" />
+		<input type="submit" id="doDecision" style="display:none;" />
+		</span>
+		<span id="isCsfMethodTypeEpsilonOrNotCreditCard" te:omittag="true">
 		<input type="submit" id="doDecision" value="注文を確定する" class="BtnOder" />
 		</span>
 		<br clear="all" />
@@ -463,7 +472,10 @@ window.onunload=function(e){
 		<span id="isCsfMethodTypeVeritrans" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="pop.show();linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
 		</span>
-		<span id="isNotCsfMethodTypeVeritrans" te:omittag="true">
+		<span id="isCsfMethodTypeRobotpayment" te:omittag="true">
+		<input type="button" value="この内容で注文を確定" class="buy" onclick="doPurchase();"/><input type="submit" id="doDecision" style="display:none;" />
+		</span>
+		<span id="isCsfMethodTypeEpsilonOrNotCreditCard" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<br clear="all" />
@@ -656,7 +668,10 @@ window.onunload=function(e){
 		<span id="isCsfMethodTypeVeritrans" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="pop.show();linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
 		</span>
-		<span id="isNotCsfMethodTypeVeritrans" te:omittag="true">
+		<span id="isCsfMethodTypeRobotpayment" te:omittag="true">
+		<input type="button" value="この内容で注文を確定" class="buy" onclick="doPurchase();"/><input type="submit" id="doDecision" style="display:none;" />
+		</span>
+		<span id="isCsfMethodTypeEpsilonOrNotCreditCard" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<br clear="all" />
@@ -717,6 +732,9 @@ window.onunload=function(e){
 <input type="hidden" id="kyaAddress2XXX" />
 <input type="hidden" id="kyaAddress3XXX" />
 <input type="hidden" id="option" />
+<input type="hidden" id="aid"/>
+<div id="CARD_INPUT_FORM"></div>
+<input id="tkn" name="tkn" type="hidden" value="" />
 </form>
 </body>
 </html>

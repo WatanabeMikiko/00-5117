@@ -6624,6 +6624,11 @@ public class HmConst {
 	 */
 	public static final String SETTLEMENT_CREDIT_VERITRANS = "4";
 
+	/**
+	 * クレジットカード（ROBOT PAYMENT）
+	 */
+	public static final String SETTLEMENT_CREDIT_ROBOT_PAYMENT = "6";
+
 
 /*----------------------------------------------*/
 /* ECサイト商品の状態（汎用マスタに持っているが判断のため）
