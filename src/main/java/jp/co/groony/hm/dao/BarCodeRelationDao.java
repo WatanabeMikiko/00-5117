@@ -5,11 +5,11 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.BarCodeRelationDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.BarCodeRelationDto;
 
 /**
  * バーコード関連付けテーブルDao
@@ -61,5 +61,24 @@ public interface BarCodeRelationDao {
 	 * @return
 	 */
 	public int delete(BarCodeRelationDto dto);
+
+	/**
+	 * 顧客が存在しないデータを削除する
+	 * @return
+	 */
+	@Sql(	"DELETE " +
+			"FROM " +
+				"barcode_relation " +
+			"WHERE " +
+				"NOT EXISTS ( " +
+					"SELECT " +
+						"* " +
+					"FROM " +
+						"kokyaku " +
+					"WHERE " +
+						"barcode_relation.company_cd = kokyaku.company_cd " +
+						"AND barcode_relation.kokyaku_cd = kokyaku.kokyaku_cd " +
+				") ")
+	public int deleteByNotExistsKokyaku();
 
 }

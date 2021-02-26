@@ -16,6 +16,7 @@ import org.apache.log4j.Logger;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmMailSender;
 import jp.co.groony.hm.dao.AutoMarketingDao;
+import jp.co.groony.hm.dao.BarCodeRelationDao;
 import jp.co.groony.hm.dao.ChangeDateTimeDao;
 import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.DynamicTaskDao;
@@ -337,6 +338,11 @@ public class HmDayBatchSTask extends HmSTask{
 	 * 顧客LiveMembersアプリプッシュ通知処理結果DAO
 	 */
 	private KokyakuLmappPushResultsDao kokyakuLmappPushResultsDao;
+
+	/**
+	 * バーコード関連付けテーブルDao
+	 */
+	private BarCodeRelationDao barCodeRelationDao;
 
 	/**
      * 日次バッチバッチ処理の実行
@@ -891,6 +897,16 @@ public class HmDayBatchSTask extends HmSTask{
 			clog.info("[hmma090M7Proc]--------------------顧客LiveMembersアプリプッシュ通知処理結果 90日経過したデータ削除処理を終了します（予期しない例外発生）。 ");
 		}
 
+		//************************************************
+		//顧顧客の存在しないバーコード番号連携テーブル削除
+		//************************************************
+		try {
+			hmma0170AProc();
+		} catch (Exception e) {
+			//ログ出力して処理継続する
+			exceptionPrint(e);
+			clog.info("[hmma090M7Proc]--------------------顧顧客の存在しないバーコード番号連携テーブル削除処理を終了します（予期しない例外発生）。 ");
+		}
 
 		clog.info("********************[executeTask]日次バッチ処理を終了します。 ********************");
     }
@@ -5441,6 +5457,23 @@ public class HmDayBatchSTask extends HmSTask{
 		return;
 	}
 
+	/**
+	 * 顧顧客の存在しないバーコード番号連携テーブル削除
+	 */
+	public void hmma0170AProc() {
+
+		clog.info("[hmma0170AProc]--------------------顧顧客の存在しないバーコード番号連携テーブル削除処理を開始します。 ");
+
+		int cnt = this.barCodeRelationDao.deleteByNotExistsKokyaku();
+		if(cnt > 0) {
+			clog.info("barcode_relation:" + Integer.valueOf(cnt).toString() + "件削除しました。");
+		}
+
+		clog.info("[hmma0170AProc]--------------------顧顧客の存在しないバーコード番号連携テーブル削除処理を終了します。 ");
+
+		return;
+	}
+
 	public void setMgKariKokyakuDao(MgKariKokyakuDao mgKariKokyakuDao) {
 		this.mgKariKokyakuDao = mgKariKokyakuDao;
 	}
@@ -5665,6 +5698,20 @@ public class HmDayBatchSTask extends HmSTask{
 	 */
 	public void setKokyakuLmappPushResultsDao(KokyakuLmappPushResultsDao kokyakuLmappPushResultsDao) {
 		this.kokyakuLmappPushResultsDao = kokyakuLmappPushResultsDao;
+	}
+
+	/**
+	 * @return barCodeRelationDao
+	 */
+	public BarCodeRelationDao getBarCodeRelationDao() {
+		return barCodeRelationDao;
+	}
+
+	/**
+	 * @param barCodeRelationDao セットする barCodeRelationDao
+	 */
+	public void setBarCodeRelationDao(BarCodeRelationDao barCodeRelationDao) {
+		this.barCodeRelationDao = barCodeRelationDao;
 	}
 
 }
