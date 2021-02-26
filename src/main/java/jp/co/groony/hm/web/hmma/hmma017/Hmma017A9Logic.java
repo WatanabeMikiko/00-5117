@@ -531,8 +531,8 @@ public class Hmma017A9Logic extends Hmma017Logic {
 			e.setTermId("0");
 			e.setSalesNo(regSalesNo);
 			e.setSalesDetailsNo(1);
-			e.setSctOfficeCd(item.getOfficeCd());
-			e.setSctTermId(item.getTermId());
+			e.setSctOfficeCd(scth.getSctOfficeCd());
+			e.setSctTermId(scth.getSctTermId());
 			e.setSalesChargeTicketsNo(scth.getSalesChargeTicketsNo());
 			e.setKaiinNo(scth.getKaiinNo());
 			e.setGoodsGroup(sd.getSadGoodsGroup());
