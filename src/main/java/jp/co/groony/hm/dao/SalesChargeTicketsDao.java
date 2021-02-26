@@ -703,8 +703,28 @@ public interface SalesChargeTicketsDao {
 			"-- ELSE " +
 				",s.sal_open_date AS lastVisitDate " +																		// 最終来店日
 			"/*END*/" +
-			",CASE WHEN his.sales_history_cnt is null and uhis.sales_used_history_cnt is null THEN true " +
-				"else false end as deleteable_flg " +
+			//",CASE WHEN his.sales_history_cnt is null and uhis.sales_used_history_cnt is null THEN true " +
+			//	"else false end as deleteable_flg " +
+			",NOT EXISTS( " +
+				"SELECT * " +
+				"FROM sales_charge_tickets_history scth " +
+				"WHERE scth.company_cd = /*companyCd*/ " +
+				"AND sct.company_cd = scth.company_cd " +
+				"AND sct.office_cd = scth.sct_office_cd " +
+				"AND sct.term_id = scth.sct_term_id " +
+				"AND sct.sales_charge_tickets_no = scth.sales_charge_tickets_no " +
+				"AND EXISTS( " +
+					"SELECT * " +
+					"FROM sales_details sd " +
+					"WHERE sd.company_cd = /*companyCd*/ " +
+					"AND scth.company_cd = sd.company_cd " +
+					"AND scth.office_cd = sd.office_cd " +
+					"AND scth.term_id = sd.sad_term_id " +
+					"AND scth.sales_no = sd.sales_no " +
+					"AND scth.sales_details_no = sd.sales_details_no " +
+				") " +
+			") " +
+			"AND uhis.sales_used_history_cnt IS NULL AS deleteable_flg " +
 
 			// 2018/6/29 金種追加及びつい既存の金額加算のため変更
 			// #1906 購入時の金種での検索条件を追加
