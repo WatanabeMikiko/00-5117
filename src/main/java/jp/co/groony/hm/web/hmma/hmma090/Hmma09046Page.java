@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.web.hmma.hmma090;
 
@@ -33,20 +33,20 @@ public class Hmma09046Page extends Hmma090Page {
 
 /*----------------------------------------------*/
 /* 画面入力項目									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 
 	/**
 	 * ショップロゴファイル
 	 */
 	@PageScope
 	public UploadedFile psmReceiptImageFile;
-	
+
 	/**
 	 * ショップロゴファイル名
 	 */
 	@SubapplicationScope
 	public String psmReceiptImageFileName;
-	
+
 	/**
 	 * ショップロゴファイルの伸縮率
 	 */
@@ -58,14 +58,20 @@ public class Hmma09046Page extends Hmma090Page {
 	 * ショップロゴ 元ファイル名
 	 */
 	@PageScope
-	public String orgImageFileName;	
-	
+	public String orgImageFileName;
+
 	/**
 	 * ショップロゴ アップロードフラグ
 	 */
 	@SubapplicationScope
 	public boolean uplImageFileFlg;
-	
+
+	/**
+	 * ショップロゴ 削除フラグ
+	 */
+	@SubapplicationScope
+	public boolean delImageFileFlg;
+
 	/**
 	 * 店名
 	 */
@@ -106,59 +112,59 @@ public class Hmma09046Page extends Hmma090Page {
 	 */
 	@SubapplicationScope
 	public String psmReceiptRegTanto;
-	
+
 	/**
 	 * 確認用ＰＤＦボタンフラグ
 	 */
 	@PageScope
 	public boolean pdfButtonFlg;
-	
+
 	/**
 	 * 確認用ＰＤＦ表示フラグ
 	 */
 	@PageScope
 	public boolean pdfViewFlg;
-	
+
 	/**
 	 * POS管理
 	 */
 	@PageScope
 	public PosSystemManageDto psmDto;
-	
+
 	/**
 	 * POS管理リスト（画面保存バックアップ用）
 	 */
 	@SubapplicationScope
 	public List<PosSystemManageDto> psmItems;
-	
+
 	/**
 	 * オフィス用
 	 */
 	@SubapplicationScope
 	public String ofName;
-	
+
 	@SubapplicationScope
 	public int officeCd;
-	
-	
+
+
 /*----------------------------------------------*/
 /* 画面表示項目									*/
-/*----------------------------------------------*/	
-	
+/*----------------------------------------------*/
+
 /*----------------------------------------------*/
 /* 画面保持項目									*/
-/*----------------------------------------------*/	
-	
+/*----------------------------------------------*/
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
-/*----------------------------------------------*/	
-	
+/*----------------------------------------------*/
+
 	/**
 	 * 従来版POSレジの推奨コメント表示フラグ
 	 */
 	@PageScope
 	public boolean windowsRecommendationDisp;
-	
+
 	/**
 	 * android版POSレジの推奨コメント表示フラグ
 	 */
@@ -167,7 +173,7 @@ public class Hmma09046Page extends Hmma090Page {
 
 /*----------------------------------------------*/
 /* メンバ変数									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * 画面ロジック
 	 */
@@ -176,45 +182,48 @@ public class Hmma09046Page extends Hmma090Page {
 	 * 画面ID
 	 */
 	private static final String PAGE_ID = "hmma_hmma090_hmma09046";
-	
+
 	@SubapplicationScope
 	public boolean isTaxIncluded;
 
-	
+
 /*----------------------------------------------*/
 /* メソッド										*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * @return
-	 * @throws Exception 
+	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
-		
+
 		//画面権限のチェック
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, null)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
 
 		//所属店舗グループ設定
-		this.syozokuTenpoGroupName = 
-			this.hmma09046Logic.getTenpoGroupName(this.getHansokuUserDto().getTenpoGroupNo());		
-		
+		this.syozokuTenpoGroupName =
+			this.hmma09046Logic.getTenpoGroupName(this.getHansokuUserDto().getTenpoGroupNo());
+
 		//確認用ＰＤＦ表示フラグにfalseを設定
 		this.pdfButtonFlg = false;
 		this.pdfViewFlg = false;
-		
+
 		//POS管理の取得
 		this.psmDto = this.hmma09046Logic.selPosSystemManageByCompanyCd(this.getHansokuUserDto().getCompanyCd(),this.officeCd);
-		
+
 		//POS管理バックアップ
 		this.psmItems = new ArrayList<PosSystemManageDto>();
 		this.psmItems.add(this.psmDto);
-		
+
 		//ショップロゴ アップロードフラグを初期化
 		this.uplImageFileFlg = false;
-		
+
+		//ショップロゴ 削除フラグを初期化
+		this.delImageFileFlg = false;
+
 		if(this.psmDto == null){
 			//データがない場合初期値を設定
 			this.psmReceiptTenNm = null;
@@ -239,12 +248,12 @@ public class Hmma09046Page extends Hmma090Page {
 			if(!this.uplImageFileFlg){
 				this.psmReceiptImageFileName = this.psmDto.getPsmReceiptImage();
 			}
-			
+
 			//DBの元々のショップロゴファイル名を設定（更新時ファイル削除用）
 			this.orgImageFileName = this.psmDto.getPsmReceiptImage();
-			
+
 		}
-		
+
 		//機種区分ごとの推奨メッセージ表示フラグ設定
 		this.windowsRecommendationDisp = false;
 		this.androidRecommendationDisp = false;
@@ -258,22 +267,22 @@ public class Hmma09046Page extends Hmma090Page {
 				this.androidRecommendationDisp = true;
 			}
 		}
-		
+
 		return null;
 	}
 
 	/**
 	 * @return
 	 */
-	public Class prerender() throws IOException{
+	public Class<?> prerender() throws IOException{
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
-		
+
 		//レイアウト情報設定
 		this.setInfoForLayout();
 		//権限設定
 		this.setAuthority();
-		
+
 		//PDF表示フラグ設定
 		if(this.pdfButtonFlg){
 			this.pdfButtonFlg = false;
@@ -281,7 +290,7 @@ public class Hmma09046Page extends Hmma090Page {
 		}else{
 			this.pdfViewFlg = false;
 		}
-		
+
 		//画像の存在チェック
 		if(this.psmReceiptImageFileName != null &&
 				!GrFile.isExistFile(
@@ -291,11 +300,11 @@ public class Hmma09046Page extends Hmma090Page {
 				File.separator +
 				this.hansokuUserDto.getCompanyCd() +
 				File.separator +
-				HmConst.OFFICE_FOLDER_NAME + 
+				HmConst.OFFICE_FOLDER_NAME +
 				File.separator +
-				this.officeCd + 
+				this.officeCd +
 				File.separator +
-				HmConst.POS_FOLDER_NAME + 
+				HmConst.POS_FOLDER_NAME +
 				File.separator +
 				HmConst.POS_RECEIPT_FOLDER_NAME +
 				(this.uplImageFileFlg ? (File.separator + HmConst.TEMP_FOLDER_NAME) : "") +
@@ -304,40 +313,43 @@ public class Hmma09046Page extends Hmma090Page {
 			//画像が無い場合、エラーメッセージを表示する
 			FacesMessageUtil.addInfoMessage("Iapp1911");
 		}
-		
+
 		return null;
 	}
-	
+
 	/**
 	 * 設定
 	 * @return
 	 */
-	public Class doSetting() throws Exception{
-		
+	public Class<?> doSetting() throws Exception{
+
 		//POS管理復元
 		this.psmDto = this.psmItems.get(0);
-		
+
 		//設定
 		this.hmma09046Logic.setPosSystemManage(this);
-		
+
 		//ショップロゴ アップロードフラグを初期化
 		this.uplImageFileFlg = false;
-		
+
+		//ショップロゴ 削除フラグを初期化
+		this.delImageFileFlg = false;
+
 		return null;
 	}
-	
+
 	/**
 	 * 画像表示可否
 	 */
 	public boolean getpsmReceiptImageDisp(){
 		return (this.psmReceiptImageFileName != null);
 	}
-	
+
 	/**
 	 * 画像のソース
 	 */
 	public String getpsmReceiptImageSrc() throws IOException{
-		
+
 		//画像の存在チェック
 		if(!GrFile.isExistFile(
 				this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) +
@@ -346,11 +358,11 @@ public class Hmma09046Page extends Hmma090Page {
 				File.separator +
 				this.hansokuUserDto.getCompanyCd() +
 				File.separator +
-				HmConst.OFFICE_FOLDER_NAME + 
+				HmConst.OFFICE_FOLDER_NAME +
 				File.separator +
-				this.officeCd + 
+				this.officeCd +
 				File.separator +
-				HmConst.POS_FOLDER_NAME + 
+				HmConst.POS_FOLDER_NAME +
 				File.separator +
 				HmConst.POS_RECEIPT_FOLDER_NAME +
 				(this.uplImageFileFlg ? (File.separator + HmConst.TEMP_FOLDER_NAME) : "") +
@@ -358,64 +370,79 @@ public class Hmma09046Page extends Hmma090Page {
 				this.psmReceiptImageFileName)){
 			return "";
 		}
-		
+
 		//ダウンロードパスを設定
-		String psmReceiptImageFilePath = 
-			HmConst.COMPANY_FOLDER_NAME + 
+		String psmReceiptImageFilePath =
+			HmConst.COMPANY_FOLDER_NAME +
 			"/" +
-			this.hansokuUserDto.getCompanyCd() + 
+			this.hansokuUserDto.getCompanyCd() +
 			"/" +
-			HmConst.OFFICE_FOLDER_NAME + 
+			HmConst.OFFICE_FOLDER_NAME +
 			"/" +
-			this.officeCd + 
+			this.officeCd +
 			"/" +
-			HmConst.POS_FOLDER_NAME + 
+			HmConst.POS_FOLDER_NAME +
 			"/" +
-			HmConst.POS_RECEIPT_FOLDER_NAME + 
+			HmConst.POS_RECEIPT_FOLDER_NAME +
 			(this.uplImageFileFlg ? ("/" + HmConst.TEMP_FOLDER_NAME) : "");
-		
+
 		return  "hmma09099.html?printType=" + HmConst.PRINT_TYPE_BINARY + "&dataPath=" + psmReceiptImageFilePath + "/" + this.psmReceiptImageFileName;
 	}
-	
+
 	/**
 	 * ショップロゴアップロード処理
 	 * @throws IOException
 	 */
-	public Class doPsmReceiptImageUpLoad() throws Exception {
+	public Class<?> doPsmReceiptImageUpLoad() throws Exception {
 		if(this.psmReceiptImageFile != null){
 			this.uplImageFileFlg = this.hmma09046Logic.uplReceiptImageFile(this.psmReceiptImageFile, this.hansokuUserDto.getCompanyCd(),this.officeCd, this.psmReceiptImageRate);
 			this.psmReceiptImageFileName = GrFile.getFileName(this.psmReceiptImageFile.getName());
+			this.delImageFileFlg = false;
 		}
-		
+
 		return null;
 	}
-	
+
+	/**
+	 * ショップロゴ削除処理
+	 * @throws IOException
+	 */
+	public Class<?> doPsmReceiptImageDelete() throws Exception {
+		if(this.psmReceiptImageFileName != null){
+			this.uplImageFileFlg = false;
+			this.psmReceiptImageFileName = null;
+			this.delImageFileFlg = true;
+		}
+
+		return null;
+	}
+
 	/**
 	 * 確認用ＰＤＦ表示
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.NEVER)
-	public Class doPdf() {
+	public Class<?> doPdf() {
 
 		//確認用ＰＤＦボタンフラグにtrueを設定
 		this.pdfButtonFlg = true;
-		
+
 		return null;
 	}
-	
+
 	/**
 	 * 権限設定
 	 */
 	private void setAuthority(){
-		
+
 	}
-	
+
 	/**
 	 * HMMA用のレイアウトHTML指定
 	 * @return
 	 */
 	public String getLayout(){
-		
+
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
 
@@ -450,5 +477,5 @@ public class Hmma09046Page extends Hmma090Page {
 
 		return "false";
 	}
-	
+
 }

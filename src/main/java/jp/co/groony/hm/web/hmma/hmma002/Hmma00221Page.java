@@ -10,17 +10,6 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.CompanyDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HansokuUserDto;
-import jp.co.groony.hm.dto.KounyuServiceDto;
-import jp.co.groony.hm.dto.OfficeDto;
-import jp.co.groony.hm.dto.TenpoGroupDto;
-import jp.co.groony.hm.logic.TenpoGroupLogic;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -32,6 +21,17 @@ import org.seasar.teeda.extension.annotation.validator.LongRange;
 import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.KounyuServiceDto;
+import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
+import jp.co.groony.hm.logic.TenpoGroupLogic;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 /**
  * 自社情報の編集ウインドウ（インライン）
@@ -285,7 +285,7 @@ public class Hmma00221Page extends Hmma002Page {
 	/**
 	 * @return
 	 */
-	public Class initialize() {
+	public Class<?> initialize() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -313,10 +313,13 @@ public class Hmma00221Page extends Hmma002Page {
 			this.coKaiinSyaMei = this.coDto.getCoKaiinSyaMei();
     		//会社ロゴ
     		this.coLogoImageFileName = this.coDto.getCoLogoImage();
+    		//DBの元々の会社ロゴファイル名を設定（更新時・削除時ファイル削除用）
+    		this.orgImageFileName = this.coDto.getCoLogoImage();
 
     		this.havePosFlg = true;
     	}
     	this.uplImageFileFlg = false;
+		this.delImageFileFlg = false;
 
     	//社名
     	this.coSyaMei = this.coDto.getCoSyaMei();
@@ -389,7 +392,7 @@ public class Hmma00221Page extends Hmma002Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.NEVER)
-	public String doUpdate() throws IOException {
+	public Class<?> doUpdate() throws IOException {
 
 		//更新処理
 		hmma00221Logic.update(this);
@@ -398,6 +401,12 @@ public class Hmma00221Page extends Hmma002Page {
 		//return this.getHansokuUserDto().getInitPartId();
 
 		FacesMessageUtil.addInfoMessage("Iapp1025");
+
+		//会社ロゴ アップロードフラグを初期化
+		this.uplImageFileFlg = false;
+
+		//会社ロゴ 削除フラグを初期化
+		this.delImageFileFlg = false;
 
 		return null;
 
@@ -408,7 +417,7 @@ public class Hmma00221Page extends Hmma002Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="officeItems")
-	public Class doHmma00222If() {
+	public Class<?> doHmma00222If() {
 
 		return Hmma00222IfPage.class;
 	}
@@ -418,7 +427,7 @@ public class Hmma00221Page extends Hmma002Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="officeItems,officeIndex")
-	public Class doHmma00224If() {
+	public Class<?> doHmma00224If() {
 
 		return Hmma00224IfPage.class;
 	}
@@ -427,7 +436,7 @@ public class Hmma00221Page extends Hmma002Page {
 	 * 店舗・営業所の削除
 	 * @return
 	 */
-	public Class doDeleteOffice() {
+	public Class<?> doDeleteOffice() {
 
 		//削除オフィス取得
 		OfficeDto coDto = this.officeItems.get(this.officeIndex);
@@ -553,7 +562,7 @@ public class Hmma00221Page extends Hmma002Page {
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -607,7 +616,7 @@ public class Hmma00221Page extends Hmma002Page {
 	 * 店舗ロゴアップロード処理
 	 * @throws IOException
 	 */
-	public Class doCoLogoImageUpLoad() throws Exception {
+	public Class<?> doCoLogoImageUpLoad() throws Exception {
 		if(this.coLogoImageFile != null){
 			this.uplImageFileFlg =
 				this.hmma00221Logic.uplCoLogoImageFile(
@@ -615,6 +624,7 @@ public class Hmma00221Page extends Hmma002Page {
 						this.hansokuUserDto.getCompanyCd(),
 						this.coLogoImageRate);
 			this.coLogoImageFileName = GrFile.getFileName(this.coLogoImageFile.getName());
+			this.delImageFileFlg = false;
 		}
 
 		return null;
@@ -647,6 +657,20 @@ public class Hmma00221Page extends Hmma002Page {
 
 		return 	"linkSubmit('includeChildBody:hmma00221Form:officeItems:" + this.officeIndex + ":doDeleteOffice');";
 
+	}
+
+	/**
+	 * 会社ロゴ削除処理
+	 * @throws IOException
+	 */
+	public Class<?> doCoLogoImageDelete() throws Exception {
+		if(this.coLogoImageFileName != null){
+			this.uplImageFileFlg = false;
+			this.coLogoImageFileName = null;
+			this.delImageFileFlg = true;
+		}
+
+		return null;
 	}
 
 //	/* Add start n.shinki 日本ビューティ対応 */

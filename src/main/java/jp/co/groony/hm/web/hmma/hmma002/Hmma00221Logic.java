@@ -11,6 +11,8 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.util.UploadedFile;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.GoodsDetailsDao;
@@ -28,8 +30,6 @@ import jp.co.groony.hm.logic.OutsideKokyakuRezeptLinkLogic;
 import jp.co.groony.hm.web.hmma.HmmaLogic;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.util.UploadedFile;
 
 /**
  * 管理者情報の編集画面
@@ -189,6 +189,25 @@ public class Hmma00221Logic extends HmmaLogic {
 
 				//会社ロゴ アップロードフラグを戻す
 				page.uplImageFileFlg = false;
+			} else if (page.delImageFileFlg) {
+				//ショップロゴ保存フォルダ
+				String receiptImageDir =
+					this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+					HmConst.COMPANY_FOLDER_NAME +
+					File.separator +
+					page.getHansokuUserDto().getCompanyCd() +
+					File.separator +
+					HmConst.COMPANY_LOGO_FOLDER_NAME;
+				//削除先パス
+				String dFilePath = receiptImageDir + File.separator + page.orgImageFileName;
+				//旧ファイルを削除
+				GrFile.del(dFilePath);
+
+				//元ファイル名を更新
+				page.orgImageFileName = null;
+
+				//会社ロゴ 削除フラグを戻す
+				page.delImageFileFlg = false;
 			}
 		}
 
