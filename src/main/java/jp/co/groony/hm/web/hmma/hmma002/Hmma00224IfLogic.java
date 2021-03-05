@@ -13,6 +13,9 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.util.UploadedFile;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.EcPropertyDao;
 import jp.co.groony.hm.dao.EcSiteLayoutDao;
@@ -27,9 +30,6 @@ import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.util.UploadedFile;
 
 /**
  * 店舗・営業所の編集ウインドウ（インライン）　ロジック
@@ -107,9 +107,32 @@ public class Hmma00224IfLogic extends Hmma002Logic {
 			//元ファイル名を更新
 			page.orgOfficeImageFileName = page.officeLogoImageFileName;
 
-			//会社ロゴ アップロードフラグを戻す
+			//店舗ロゴ アップロードフラグを戻す
 			page.uplOfficeImageFileFlg = false;
 
+		} else if (page.delOfficeImageFileFlg) {
+			//ショップロゴ保存フォルダ
+			String receiptImageDir =
+				this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+				HmConst.COMPANY_FOLDER_NAME +
+				File.separator +
+				page.getHansokuUserDto().getCompanyCd() +
+				File.separator +
+				HmConst.OFFICE_FOLDER_NAME +
+				File.separator +
+				page.officeDto.getOfficeCd() +
+				File.separator +
+				HmConst.OFFICE_LOGO_FOLDER_NAME;
+			//削除先パス
+			String dFilePath = receiptImageDir + File.separator + page.orgOfficeImageFileName;
+			//旧ファイルを削除
+			GrFile.del(dFilePath);
+
+			//元ファイル名を更新
+			page.orgOfficeImageFileName = null;
+
+			//店舗ロゴ 削除フラグを戻す
+			page.delOfficeImageFileFlg = false;
 		}
 
 		//アップロードされた店舗バナーファイルがある場合、一時格納フォルダから移動
@@ -140,7 +163,7 @@ public class Hmma00224IfLogic extends Hmma002Logic {
 			//元ファイル名を更新
 			page.orgOfficeBannerFileName = page.officeBannerFileName;
 
-			//会社ロゴ アップロードフラグを戻す
+			//店舗バナー アップロードフラグを戻す
 			page.uplOfficeBannerFileFlg = false;
 
 		}
@@ -613,13 +636,13 @@ public class Hmma00224IfLogic extends Hmma002Logic {
 	/**
 	 * 店舗バナーファイルアップロード
 	 * @author kakuta
-	 * 
+	 *
 	 * @param officeBannerImageFile
 	 * @param 会社コード
 	 * @param 店舗コード
 	 * @return true:ファイル、false:
-	 * @throws IOException 
-	 * @throws SRuntimeException 
+	 * @throws IOException
+	 * @throws SRuntimeException
 	 */
 	public boolean uplOfficeBannerImageFile(UploadedFile officeBannerImageFile, Integer companyCd, Integer officeCd) throws SRuntimeException, IOException {
 		boolean uplImageFileFlg = false;

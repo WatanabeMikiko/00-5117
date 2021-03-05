@@ -11,15 +11,6 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.EcSiteLayoutDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.KounyuServiceDto;
-import jp.co.groony.hm.dto.OfficeDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.container.annotation.tiger.Binding;
 import org.seasar.framework.container.annotation.tiger.BindingType;
 import org.seasar.framework.exception.SRuntimeException;
@@ -32,6 +23,15 @@ import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.annotation.validator.Url;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.EcSiteLayoutDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.KounyuServiceDto;
+import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 /**
  * 店舗・営業所の編集ウインドウ（インライン）
@@ -387,6 +387,12 @@ public class Hmma00224IfPage extends Hmma002Page {
 	public boolean uplOfficeImageFileFlg;
 
 	/**
+	 * 店舗ロゴ 削除フラグ
+	 */
+	@SubapplicationScope
+	public boolean delOfficeImageFileFlg;
+
+	/**
 	 * 店舗バナーファイル名
 	 */
 	@SubapplicationScope
@@ -668,6 +674,7 @@ public class Hmma00224IfPage extends Hmma002Page {
 		// 店舗ロゴ
 		this.orgOfficeImageFileName = this.officeLogoImageFileName = this.officeDto.getOfficeLogoImage();
 		this.uplOfficeImageFileFlg = false;
+		this.delOfficeImageFileFlg = false;
 
 		// 店舗バナー
 		this.orgOfficeBannerFileName = this.officeBannerFileName = this.officeDto.getOfficeBanner();
@@ -1232,6 +1239,21 @@ public class Hmma00224IfPage extends Hmma002Page {
 						this.officeDto.getOfficeCd(),
 						this.officeLogoImageRate);
 			this.officeLogoImageFileName = GrFile.getFileName(this.officeLogoImageFile.getName());
+			this.delOfficeImageFileFlg = false;
+		}
+
+		return null;
+	}
+
+	/**
+	 * 店舗バナー削除処理
+	 * @throws IOException
+	 */
+	public Class<?> doOfficeLogoImageDelete() throws Exception {
+		if(this.officeLogoImageFileName != null){
+			this.uplOfficeImageFileFlg = false;
+			this.officeLogoImageFileName = null;
+			this.delOfficeImageFileFlg = true;
 		}
 
 		return null;

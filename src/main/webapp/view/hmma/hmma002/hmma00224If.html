@@ -90,6 +90,12 @@ xml:lang="ja" lang="ja">
 						<div class="mb10">
 							<h4>現在の画像</h4>
 							<img id="officeLogoImage" src="dummy"/>
+							<div class="mt5">
+								<label class="file_design" style="display:inline-block;">
+									<a id="doOfficeLogoImageDeleteLink" href="#" onclick="linkSubmit('doOfficeLogoImageDelete');" class="btn_s btn_4c_s centerAuto">削除</a>
+									<input type="submit" id="doOfficeLogoImageDelete" style="display:none;"/>
+								</label>
+							</div>
 						</div>
 						</span>
 						<div>
@@ -593,6 +599,7 @@ xml:lang="ja" lang="ja">
 <input type="hidden" id="officeLogoImageRate"/>
 <input type="hidden" id="orgOfficeImageFileName"/>
 <input type="hidden" id="uplOfficeImageFileFlg"/>
+<input type="hidden" id="delOfficeImageFileFlg"/>
 
 <input type="hidden" id="ecDesignTabDisp"/>
 <input type="hidden" id="ecpLayoutNo"/>
