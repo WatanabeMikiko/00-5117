@@ -342,7 +342,7 @@ public class Hmma06006Logic extends Hmma060Logic {
 
 		// データを更新 or 追加する
 		for( HaUserAttendanceByDayDto saveDto : saveDataList ) {
-			huaDto = haUserAttendanceDao.selectById(saveDto.getCompanyCd(), saveDto.getHaUserId(), saveDto.getOpenDate());
+			huaDto = haUserAttendanceDao.selectById(companyCd, haUserId, saveDto.getOpenDate());
 			if(huaDto != null) {
 				huaDto.setUpdUser(regUserDto.getHaUserId() );
 				huaDto.setUpdDate(GrDate.getSysTimestamp());

@@ -134,11 +134,6 @@ public class HaUserAttendanceAgrregateLogic {
 	 */
 	private Integer totatlOvertime = 0;
 
-//	/**
-//	 * totalAttendanceOvertime
-//	 */
-//	private Integer totalAttendanceOvertime = 0;
-
 	/**
 	 * 月間折衝・その他時間
 	 */
@@ -185,48 +180,21 @@ public class HaUserAttendanceAgrregateLogic {
 			HaUserAttendanceByDayDto haUserDailyDto = null;
 			HaUserAttendanceAggregateDto haUserMonthlyDto = null;
 
-//			//ここから処理が謎？
-//			List<HaUserAttendanceDto> hauserAttendanceInnerList = new ArrayList<HaUserAttendanceDto>(31);
-//
-//			for (HaUserAttendanceDto haUserAttendanceDto : hauserAttendanceList) {
-//
-//				if (haUserAttendanceDto.getWorkDay()
-//						.compareTo(this.getLastDateOfMonth(haUserAttendanceDto.getWorkDay())) < 0) {
-//
-//					hauserAttendanceInnerList.add(haUserAttendanceDto);
-//
-//				} else if (haUserAttendanceDto.getWorkDay()
-//						.compareTo(this.getLastDateOfMonth(haUserAttendanceDto.getWorkDay())) == 0) {
-//
-//					hauserAttendanceInnerList.add(haUserAttendanceDto);
-//					haUserAttendanceDto.setHaUserAttendanceList(hauserAttendanceInnerList);
-//
-//					hauserAttendanceInnerList = new ArrayList<HaUserAttendanceDto>();
-//
-//				} else {
-//					hauserAttendanceInnerList.add(haUserAttendanceDto);
-//				}
-//			}
-//			//ここまで
-
 			HaUserAttendanceByDayDto haUserAttendanceByDayDto;
 			HaUserAttendanceAggregateDto haUserAttendanceAggregateDto;
 
-//			Integer shiftDeemedOvertimeHours = 0;
-//			Integer shiftDeemedOvertimeMinutes = 0;
-//			Integer deemedActualLabor = 0;
-//			Integer overtimeHoursWithoutDeemed = 0;
-
-			//Processing segregated dto(s)
-
 			HaUserHolidayTimeDto[] huhtList = null;
 			ShiftPatternDto spDto = null;
+			Integer totalRestTime;
 
 			//attendance by day for complete month
 			for (HaUserAttendanceDto attendanceInnerDto : hauserAttendanceList) {
 
 				haUserAttendanceByDayDto = new HaUserAttendanceByDayDto();
 				haUserAttendanceByDayDto.setHaUserAttendanceDto(attendanceInnerDto);
+
+				//シフトパターンの休憩時間（分）を設定
+				totalRestTime = 0;
 
 				//年月(yyyy/mm)
 				haUserAttendanceByDayDto.setTargetYearMonth(this.targetYearMonth);
@@ -270,6 +238,8 @@ public class HaUserAttendanceAgrregateLogic {
 							}
 							//シフトパターンの勤務時間（分）取得
 							this.shiftWorkingHours = this.calculateShiftWorkingHours(spDto);
+							//シフトパターンの休憩時間（分）取得
+							totalRestTime = this.calculateTotalRestTime(spDto);
 						}
 					} else {
 						//出勤時間（丸め）を設定
@@ -293,27 +263,11 @@ public class HaUserAttendanceAgrregateLogic {
 				}
 
 				//実働時間を設定
-				haUserAttendanceByDayDto.setWorkTime(this.calculateWorkTime(attendanceInnerDto, haUserAttendanceByDayDto));
+				haUserAttendanceByDayDto.setWorkTime(this.calculateWorkTime(attendanceInnerDto, haUserAttendanceByDayDto, totalRestTime));
 				//みなし無しの実労働を設定
 				haUserAttendanceByDayDto.setActualLaborWithoutDeeming(this.calculateActualLaborWithoutDeeming(haUserAttendanceByDayDto, this.shiftWorkingHours, deemedOvertimeRemaining));
 				//みなし込みの実労働を設定
 				haUserAttendanceByDayDto.setDeemedActualLabor(haUserAttendanceByDayDto.getWorkTime());
-
-//				//この処理いらいない？
-//				//setting shift and deemed variables
-////				shiftDeemedOvertimeHours = haUserDeemedOvertimeDto.getDeemedOvertimeHours();
-////				shiftDeemedOvertimeMinutes = haUserDeemedOvertimeDto.getDeemedOvertimeMinutes();
-////				deemedActualLabor = haUserAttendanceByDayDto.getDeemedActualLabor();
-////				overtimeHoursWithoutDeemed = haUserAttendanceByDayDto.getOvertimeHoursWithoutDeemed();
-//
-//				if (attendanceInnerDto.getRoundOffWorkStartTime() == null) {
-//					attendanceInnerDto.setRoundOffWorkStartTime(attendanceInnerDto.getWorkStartTime());
-//				}
-//
-//				if (attendanceInnerDto.getRoundOffWorkEndTime() == null) {
-//					attendanceInnerDto.setRoundOffWorkEndTime(attendanceInnerDto.getWorkEndTime());
-//				}
-//				//ここまで
 
 				//残業時間を設定
 				haUserAttendanceByDayDto.setOvertimeWork(this.calculateOvertimeWork(haUserAttendanceByDayDto, this.shiftWorkingHours, deemedOvertimeRemaining));
@@ -366,7 +320,6 @@ public class HaUserAttendanceAgrregateLogic {
 				this.haUserAttendanceAggregateDao.update(haUserAttendanceAggregateDto);
 			}
 			this.resetTotalValues();
-//			cnt = 0;
 		} else {
 			//販促ユーザみなし残業テーブルに対象レコードがない場合、処理しない。
 			//ログ出力する？
@@ -394,13 +347,18 @@ public class HaUserAttendanceAgrregateLogic {
 			return 0;
 		}
 		//残業時間
-		Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours + 30;
+		Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
+		if (deemedOvertimeRemaining > 30) {
+			ow = ow + 30;
+		} else {
+			ow = ow + deemedOvertimeRemaining;
+		}
 		//みなし残業時間残りが0のときは全残業時間を返す。
 		if (deemedOvertimeRemaining == 0) {
 			return ow;
 		}
 		//みなし残業時間残りより残業時間が少ないときは0を返す。
-		if (deemedOvertimeRemaining > ow) {
+		if (deemedOvertimeRemaining >= ow) {
 			return 0;
 		}
 		//みなし残業時間残りより残業時間が少ないときはみなし残業時間残りを返す。
@@ -432,7 +390,12 @@ public class HaUserAttendanceAgrregateLogic {
 			return 0;
 		}
 		//残業時間
-		Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours + 30;
+		Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
+		if (deemedOvertimeRemaining > 30) {
+			ow = ow + 30;
+		} else {
+			ow = ow + deemedOvertimeRemaining;
+		}
 
 		//全残業時間から残業時間を引いた値を返す。
 		return ow - haUserAttendanceByDayDto.getOvertimeWork();
@@ -455,8 +418,6 @@ public class HaUserAttendanceAgrregateLogic {
 		dto.setActualWorkWithoutDeemedMonthlyMinutes(this.getHoursAndMinutes(this.totalActualWorkWithoutDeemed, false));
 		dto.setOverworkTimeHours(this.getHoursAndMinutes(this.totatlOvertime, true));
 		dto.setOverworkTimeMinutes(this.getHoursAndMinutes(this.totatlOvertime, false));
-//		dto.setNoOvertimeWithoutMonthHours(this.getHoursAndMinutes(this.totalAttendanceOvertime, true));
-//		dto.setNoOvertimeWithoutMonthMinutes(this.getHoursAndMinutes(totalAttendanceOvertime, false));
 		dto.setOtherTimeHours(this.getHoursAndMinutes(this.totalOtherTime, true));
 		dto.setOtherTimeMinutes(this.getHoursAndMinutes(this.totalOtherTime, false));
 		dto.setCompanyCd(this.companyCd);
@@ -495,15 +456,17 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param haUserAttendanceByDayDto
 	 */
 	private Integer calculateWorkTime(HaUserAttendanceDto haUserAttendanceDto,
-			HaUserAttendanceByDayDto haUserAttendanceByDayDto) {
+			HaUserAttendanceByDayDto haUserAttendanceByDayDto, Integer totalRestTime) {
 		Integer loginTime = this.getMinutes(haUserAttendanceByDayDto.getWorkStartTimeRound());
 		Integer logoutTime = this.getMinutes(haUserAttendanceByDayDto.getWorkEndTimeRound());
-		Integer restTime1 = haUserAttendanceDto.getRestTime() == null ? 0 : haUserAttendanceDto.getRestTime();
-		Integer restTime2 = haUserAttendanceDto.getRestTime2() == null ? 0 : haUserAttendanceDto.getRestTime2();
-		Integer restTime3 = haUserAttendanceDto.getRestTime3() == null ? 0 : haUserAttendanceDto.getRestTime3();
-		Integer totalRestTime = restTime1 + restTime2 + restTime3;
+		Integer workTime = logoutTime - loginTime;
 
-		return logoutTime - (loginTime + totalRestTime);
+		//実働時間が6時間1分を超えた時に休憩時間を引く
+		if (workTime > 360) {
+			workTime = workTime - totalRestTime;
+		}
+
+		return workTime;
 	}
 
 	/**
@@ -513,12 +476,21 @@ public class HaUserAttendanceAgrregateLogic {
 	private Integer calculateShiftWorkingHours(ShiftPatternDto shiftPatternDto) {
 		Integer loginTime = this.getMinutes(shiftPatternDto.getWork_start_time());
 		Integer logoutTime = this.getMinutes(shiftPatternDto.getWork_end_time());
+		Integer totalRestTime = this.calculateTotalRestTime(shiftPatternDto);
+
+		return logoutTime - (loginTime + totalRestTime);
+	}
+
+	/**
+	 * シフトパターンの休憩時間（分）取得
+	 * @param shiftPatternDto
+	 */
+	private Integer calculateTotalRestTime(ShiftPatternDto shiftPatternDto) {
 		Integer restTime1 = shiftPatternDto.getBreak_minutes() == null ? 0 : shiftPatternDto.getBreak_minutes();
 		Integer restTime2 = shiftPatternDto.getBreak_minutes2() == null ? 0 : shiftPatternDto.getBreak_minutes2();
 		Integer restTime3 = shiftPatternDto.getBreak_minutes3() == null ? 0 : shiftPatternDto.getBreak_minutes3();
-		Integer totalRestTime = restTime1 + restTime2 + restTime3;
 
-		return logoutTime - (loginTime + totalRestTime);
+		return restTime1 + restTime2 + restTime3;
 	}
 
 	/**
@@ -547,147 +519,6 @@ public class HaUserAttendanceAgrregateLogic {
 		}
 	}
 
-//	/**
-//	 * Get overtime worked
-//	 * @param deemedOvertimeHours
-//	 * @param deemedOvertimeMinutes
-//	 * @param deemedActualLabor
-//	 * @param deemedOvertimeRemaining
-//	 * @return
-//	 */
-//	private int calculateOvertimeWork(Integer deemedOvertimeHours, Integer deemedOvertimeMinutes,
-//			Integer deemedActualLabor, Integer deemedOvertimeRemaining) {
-//
-//		if (deemedOvertimeHours == null || deemedOvertimeMinutes == null || this.shiftWorkingHours == null) {
-//			return 0;
-//		}
-//		int deemedOvertime = deemedOvertimeHours * 60 + deemedOvertimeMinutes;
-//
-//		if (deemedOvertimeRemaining == null) {
-//			if (deemedOvertime == 0) {
-//				return deemedActualLabor - this.shiftWorkingHours;
-//			} else {
-//				return 0;
-//			}
-//		} else {
-//
-//			if (deemedOvertimeRemaining > 0) {
-//				if (deemedActualLabor > this.shiftWorkingHours - 30) {
-//
-//					if ((deemedActualLabor - this.shiftWorkingHours - 30) > deemedOvertimeRemaining) {
-//
-//						return deemedActualLabor - (this.shiftWorkingHours - 30) - deemedOvertimeRemaining;
-//					} else {
-//						return 0;
-//					}
-//				} else if (deemedActualLabor > this.shiftWorkingHours) {
-//					return deemedActualLabor - this.shiftWorkingHours;
-//				} else {
-//					return 0;
-//				}
-//			} else {
-//				return 0;
-//			}
-//		}
-//
-//	}
-//
-//	/**
-//	 * Calculate DeemedOvertimeHours
-//	 * @param deemedOvertimeHours
-//	 * @param deemedOvertimeMinutes
-//	 * @param deemedActualLabor
-//	 * @param deemedOvertimeRemaining
-//	 * @return
-//	 */
-//	public int getDeemedOvertimeHours(Integer deemedOvertimeHours, Integer deemedOvertimeMinutes,
-//			Integer deemedActualLabor, Integer deemedOvertimeRemaining) {
-//
-//		if (deemedOvertimeHours == null || deemedOvertimeMinutes == null) {
-//			return 0;
-//		}
-//		int deemedOvertime = deemedOvertimeHours * 60 + deemedOvertimeMinutes;
-//
-//		if (deemedOvertimeRemaining == null) {
-//			if (deemedOvertime == 0 && deemedActualLabor > (this.shiftWorkingHours - 30)) {
-//				return deemedActualLabor - (this.shiftWorkingHours - 30);
-//			}
-//			return 0;
-//		} else {
-//
-//			if (deemedOvertimeRemaining > 0) {
-//				if (deemedActualLabor > this.shiftWorkingHours - 30) {
-//					if (deemedActualLabor - (this.shiftWorkingHours - 30) > deemedOvertimeRemaining) {
-//						return deemedOvertimeRemaining;
-//					} else {
-//						return deemedActualLabor - (this.shiftWorkingHours - 30);
-//					}
-//				} else {
-//					return 0;
-//				}
-//			} else {
-//				return 0;
-//			}
-//		}
-//
-//	}
-//
-//	/**
-//	 * Calculate DeemedOvertime Remaining For First Day Of Month
-//	 * @param deemedOvertimeHours
-//	 * @param deemedOvertimeMinutes
-//	 * @param deemedOvertime
-//	 * @return
-//	 */
-//	public int getDeemedOvertimeRemainingForFirstDayOfMonth(Integer deemedOvertimeHours, Integer deemedOvertimeMinutes,
-//			Integer deemedOvertime) {
-//
-//		if (deemedOvertimeHours == null || deemedOvertimeMinutes == null || deemedOvertime == null) {
-//			return 0;
-//		}
-//
-//		int shiftDeemedOvertime = deemedOvertimeHours * 60 + deemedOvertimeMinutes;
-//
-//		if (shiftDeemedOvertime - deemedOvertime > 0) {
-//			return shiftDeemedOvertime - deemedOvertime;
-//		}
-//		return 0;
-//
-//	}
-//
-//	/**
-//	 * Calculate DeemedOvertimeRemaining
-//	 * @param deemedOvertimeHours
-//	 * @param deemedOvertimeRemaining
-//	 * @return
-//	 */
-//	public int getDeemedOvertimeRemaining(Integer deemedOvertimeHours, Integer deemedOvertimeRemaining) {
-//
-//		if (deemedOvertimeHours == null || deemedOvertimeRemaining == null) {
-//			return 0;
-//		}
-//		if (deemedOvertimeRemaining - deemedOvertimeHours > 0) {
-//			return deemedOvertimeRemaining - deemedOvertimeHours;
-//		} else {
-//			return 0;
-//		}
-//	}
-//
-//	/**
-//	 * getLastDateOfMonth
-//	 * @param ts
-//	 * @return
-//	 */
-//	private Timestamp getLastDateOfMonth(Timestamp ts) {
-//		Calendar cal = Calendar.getInstance();
-//		cal.setTime(ts);
-//		cal.add(Calendar.MONTH, 1);
-//		cal.set(Calendar.DAY_OF_MONTH, 1);
-//		cal.add(Calendar.DATE, -1);
-//
-//		return GrDate.calendarToTimestamp(cal);
-//	}
-
 	/**
 	 * Get minutes by timestamp
 	 * @param time
@@ -698,20 +529,6 @@ public class HaUserAttendanceAgrregateLogic {
 		return (int) GrDate.timestampToMinute(time);
 
 	}
-
-//	/**
-//	 * Get day from timestamp
-//	 * @param ts
-//	 * @return
-//	 */
-//	private String getDayByTimestamp(Timestamp ts) {
-//		if (ts == null) {
-//			return null;
-//		}
-//		Calendar cal = Calendar.getInstance();
-//		cal.setTime(ts);
-//		return "" + cal.get(Calendar.DATE);
-//	}
 
 	/**
 	 * Reset total values of aggregate
@@ -729,8 +546,6 @@ public class HaUserAttendanceAgrregateLogic {
 		this.totalActualWorkWithoutDeemed = 0;
 
 		this.totatlOvertime = 0;
-
-//		this.totalAttendanceOvertime = 0;
 
 		this.totalOtherTime = 0;
 	}
