@@ -429,7 +429,7 @@ public class Hmma017A2Logic extends Hmma017Logic {
 			String regUser = huDto.getHaUserId();
 			Timestamp regDate = GrDate.getSysTimestamp();
 			for (HirePurchaseDetailsCreditDto credit : creditList) {
-				credit.setHpRoundNo(hp.getPaidCount() + 1);
+				credit.setHpRoundNo(hp.getPaidCount());
 				credit.setDeposit(-1 * credit.getDeposit());
 				credit.setRegUser(regUser);
 				credit.setRegDate(regDate);
@@ -449,7 +449,7 @@ public class Hmma017A2Logic extends Hmma017Logic {
 			for (HirePurchaseDetailsTicketDto ticket : ticketList) {
 				List<HirePurchaseSalesTicketDto> salesList = hirePurchaseSalesTicketDao.selectBySales(ticket.getCompanyCd(), ticket.getReceivableOfficeCd(), ticket.getReceivableTermId(), ticket.getReceivableSalesNo());
 
-				ticket.setHpRoundNo(hp.getPaidCount() + 1);
+				ticket.setHpRoundNo(hp.getPaidCount());
 				ticket.setReceivableTermId("0");
 				ticket.setReceivableSalesNo(regSalesNo);
 				ticket.setRegUser(regUser);
