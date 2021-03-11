@@ -969,16 +969,21 @@ ________________________________________________________________________________
 	margin:30px auto 0 auto;
 }
 
-.headermessage								{width:100%; background:#282829; color:#fff; border-bottom:1px solid #444447;}
-.headermessage dl							{padding:3px 5px;}
-.headermessage dl dt						{float:left; background:#BD2727; padding:3px 5px; margin:0 5px 0 0; border-radius:2px; -webkit-border-radius:2px; -moz-border-radius:2px; -ms-border-radius:2px;}
-.headermessage dl dd						{float:left; padding:3px;}
-.headermessage dl dd a						{color:#fff; text-decoration:underline;}
-.headermessage dl dd a:hover				{color:#FFFF66;}
-.headermessage dl:after						{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
-.headermessage dl dd.service				{float:right;}
-.headermessage dl dd.service a				{display:block; padding:3px 12px; background:#2F9AA8; color:#fff; border-radius: 4px; text-shadow:1px 1px 0px #183D42; text-decoration:none;}
-.headermessage dl dd.service a:hover		{background:#3CBDCD;}
+.headermessage												{width:100%; background:#282829; color:#fff; border-bottom:1px solid #444447;}
+.headermessage dl											{padding:3px 5px;}
+.headermessage dl dt										{float:left; background:#BD2727; padding:3px 5px; margin:0 5px 0 0; border-radius:2px; -webkit-border-radius:2px; -moz-border-radius:2px; -ms-border-radius:2px;}
+.headermessage dl dd										{float:left; padding:3px;}
+.headermessage dl dd a										{color:#fff; text-decoration:underline;}
+.headermessage dl dd a:hover								{color:#FFFF66;}
+.headermessage dl:after										{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
+.headermessage dl dd.service								{float:right;}
+.headermessage dl dd.service a								{display:block; position:relative; text-decoration:none !important;}
+.headermessage dl dd.service a span.oyaku					{padding:3px 12px; background:#2F9AA8; color:#fff; border-radius: 4px; text-shadow:1px 1px 0px #183D42; }
+.headermessage dl dd.service a span.case					{position:absolute; top:-2px; left:-104px; padding:3px 6px 2px; border-radius:3px; background:#e2e2e2; color:#000; font-size:11px;}
+.headermessage dl dd.service a span.case::after			{content:""; display:block; position:absolute; top:2px; right:-9px; width:0; height:0; border-style:solid; border-width:8px 0 8px 16px; border-color:transparent transparent transparent #e2e2e2;}
+.headermessage dl dd.service a:hover span.oyaku			{background:#3CBDCD;}
+.headermessage dl dd.service a:hover span.case				{background:#fff;}
+.headermessage dl dd.service a:hover span.case::after		{border-color:transparent transparent transparent #fff;}
 
 /* インフォメーションモーダル */
 .header_information							{background:#363638; color:#fff; border-bottom:1px solid #1A1A1A; padding:8px 10px;}
