@@ -206,7 +206,7 @@ public class Hmma02448Page extends Hmma024Page{
 	 * 商品入出庫入力一時テーブルリスト
 	 */
 	@PageScope
-	public GoodsInOutInputTempDao goodsInOutInputTemp ;
+	public transient GoodsInOutInputTempDao goodsInOutInputTempDao ;
 
 	/**
 	 * 注文数編集可能フラグ
@@ -450,7 +450,7 @@ public class Hmma02448Page extends Hmma024Page{
 		orderListDetailsDtoList = null;
 
 		// 注文リスト追加対象選択の取消し
-		this.goodsInOutInputTemp.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), companyCd, officeCd) ;
+		this.goodsInOutInputTempDao.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), companyCd, officeCd) ;
 
 		// 再描画後のメッセージＩＤの設定
 		this.infoMessageId = "Iapp1248" ;

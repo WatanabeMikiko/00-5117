@@ -401,7 +401,7 @@ public class Hmma02440Page extends Hmma024Page{
 	 * 商品入出庫入力一時テーブルリスト
 	 */
 	@PageScope
-	public GoodsInOutInputTempDao goodsInOutInputTemp ;
+	public transient GoodsInOutInputTempDao goodsInOutInputTempDao ;
 
 	/**
 	 * 商品原価閲覧権限
@@ -588,7 +588,7 @@ public class Hmma02440Page extends Hmma024Page{
 		String viewId = GrFile.getFnameFromUrl(this.previousViewId) ;
 		if ( true != viewId.toLowerCase().startsWith("hmma02440") ) {
 			// 注文リスト追加対象選択の取消し
-			this.goodsInOutInputTemp.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd()) ;
+			this.goodsInOutInputTempDao.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd()) ;
 		}
 
 		if ( null != this.infoMessageId ) {
