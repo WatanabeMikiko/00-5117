@@ -49,6 +49,12 @@ public class Hmml01012Page extends Hmml01003Page {
 	@SubapplicationScope
 	public Integer sFormNo;
 
+	/**
+	 * 予約済み予約コード
+	 */
+	@SubapplicationScope
+	public Long reservedReservationCd;
+
 	/*----------------------------------------------*/
 	/* 画面表示項目 */
 	/*----------------------------------------------*/
@@ -176,6 +182,13 @@ public class Hmml01012Page extends Hmml01003Page {
 	 */
 	@PageScope
 	public String header_err_msg;
+
+	/**
+	 * カスタマイズトラッキングタグ
+	 */
+	@PageScope
+	public String customizeTruckingHeadTag;
+
 	/*----------------------------------------------*/
 	/* 画面制御項目 */
 	/*----------------------------------------------*/
@@ -245,6 +258,9 @@ public class Hmml01012Page extends Hmml01003Page {
 			return null;
 		}
 
+		//予約済み予約コードクリア
+		this.reservedReservationCd = null;
+
 		return null;
 	}
 
@@ -283,6 +299,9 @@ public class Hmml01012Page extends Hmml01003Page {
 			this.syoukaiMapUrl = reservationTextManagementDto.getSyoukaiMapUrl();
 		}
 		reservationTextManagementDto = null;
+
+		//カスタマイズトラッキングタグ設定
+		this.setCustomizeTruckingHeadTag(this.sCompanyCd);
 
 		//新規予約フォーム
 		NewReservationFormDto newReservationFormDto = this.hmml01012Logic.getNewReservationFormDto(this.sCompanyCd, this.sFormNo);
@@ -454,6 +473,25 @@ public class Hmml01012Page extends Hmml01003Page {
 		this.resCmpFlg = true;
 
 		return Hmml01013Page.class;
+	}
+
+	/**
+	 * カスタマイズトラッキングタグ設定（新規予約フォームの予約完了以外用）
+	 * @param companyCd
+	 */
+	private void setCustomizeTruckingHeadTag(Integer companyCd) {
+		String customizeTruckingHeadTagParam = this.hmCommonLogic.getStrParam(companyCd, null, HmConst.HMML01009_14_CUSTOMIZE_TRUCKING_HEAD_TAG);
+		if(GrStr.isBlank(customizeTruckingHeadTagParam)) {
+			//パラメータが存在しない場合設定なし
+			this.customizeTruckingHeadTag = null;
+		}else {
+			//パラメータが存在する場合そのタグを設定する
+
+			//現状置換処理は無し
+
+			//パラメータのタグを設定
+			this.customizeTruckingHeadTag = customizeTruckingHeadTagParam;
+		}
 	}
 
 

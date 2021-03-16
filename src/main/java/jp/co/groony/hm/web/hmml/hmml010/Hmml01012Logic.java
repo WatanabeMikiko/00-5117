@@ -497,6 +497,9 @@ public class Hmml01012Logic extends Hmml010Logic {
 		// 予約コード
 		reservationDto.setReservationCd(this.reservationDao.getCurrvalReservationCdSeq());
 
+		//予約済み予約コード保持
+		page.reservedReservationCd = reservationDto.getReservationCd();
+
 		// ----------
 		// 予約詳細
 		// ----------

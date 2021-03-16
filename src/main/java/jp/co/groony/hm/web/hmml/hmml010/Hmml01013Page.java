@@ -10,18 +10,19 @@ import java.text.ParseException;
 import javax.annotation.Resource;
 import javax.transaction.UserTransaction;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.NewReservationFormDto;
-import jp.co.groony.hm.dto.OfficeDto;
-import jp.co.groony.hm.dto.ReservationTextManagementDto;
-import jp.co.groony.hm.web.hmml.HmmlPage;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.apache.log4j.Logger;
 import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.NewReservationFormDto;
+import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.ReservationDto;
+import jp.co.groony.hm.dto.ReservationTextManagementDto;
+import jp.co.groony.hm.web.hmml.HmmlPage;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 
 /**
@@ -44,6 +45,12 @@ public class Hmml01013Page extends Hmml010Page {
 	 */
 	@SubapplicationScope
 	public Integer sFormNo;
+
+	/**
+	 * 予約済み予約コード
+	 */
+	@SubapplicationScope
+	public Long reservedReservationCd;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目 */
@@ -171,6 +178,13 @@ public class Hmml01013Page extends Hmml010Page {
 	 */
 	@PageScope
 	public String completionHeadTag;
+
+	/**
+	 * カスタマイズトラッキングタグ
+	 */
+	@PageScope
+	public String customizeTruckingHeadTag;
+
 	/*----------------------------------------------*/
 	/* 画面制御項目 */
 	/*----------------------------------------------*/
@@ -304,9 +318,42 @@ public class Hmml01013Page extends Hmml010Page {
 		}
 		officeDto = null;
 
+		//カスタマイズトラッキングタグ設定（予約完了）
+		this.setCustomizeTruckingHeadTag(this.sCompanyCd, this.sOfficeCd, HmConst.POS_SERVER_TERM_ID, this.reservedReservationCd);
 
 		return null;
 	}
+
+
+	/**
+	 * カスタマイズトラッキングタグ設定（新規予約フォームの予約完了用）
+	 * @param companyCd
+	 */
+	private void setCustomizeTruckingHeadTag(Integer companyCd, Integer officeCd, String termId, Long reservationCd) {
+		String customizeTruckingHeadTagParam = this.hmCommonLogic.getStrParam(companyCd, null, HmConst.HMML01009_14_CUSTOMIZE_COMPLETION_HEAD_TAG);
+		if(GrStr.isBlank(customizeTruckingHeadTagParam)) {
+			//パラメータが存在しない場合設定なし
+			this.customizeTruckingHeadTag = null;
+		}else {
+			//パラメータが存在する場合そのタグを設定する
+
+			//予約を取得し置換する値を作成する
+			String reservationId = "";
+			if(companyCd != null && officeCd != null && GrStr.isBlank(termId) && reservationCd != null) {
+				ReservationDto reservation = this.hmml01012Logic.reservationDao.selectById(companyCd, officeCd, termId, reservationCd);
+				if(reservation != null) {
+					reservationId = reservation.getOfficeCd() + "-" + reservation.getTermId() + "-" + reservation.getReservationCd();
+				}
+			}
+
+			//置換する値を置換する
+			customizeTruckingHeadTagParam = customizeTruckingHeadTagParam.replace("{reservationId}", reservationId);
+
+			//パラメータのタグを設定
+			this.customizeTruckingHeadTag = customizeTruckingHeadTagParam;
+		}
+	}
+
 
 	/**
 	 * HMML用のレイアウトHTML指定

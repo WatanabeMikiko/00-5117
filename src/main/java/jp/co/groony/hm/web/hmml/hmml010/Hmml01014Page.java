@@ -6,16 +6,16 @@ package jp.co.groony.hm.web.hmml.hmml010;
 
 import java.io.IOException;
 
+import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.NewReservationFormDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * 新規予約フォーム プライバシーポリシー
@@ -72,6 +72,12 @@ public class Hmml01014Page extends Hmml010Page {
 	 */
 	@PageScope
 	public String header_err_msg;
+
+	/**
+	 * カスタマイズトラッキングタグ
+	 */
+	@PageScope
+	public String customizeTruckingHeadTag;
 
 	/*----------------------------------------------*/
 	/* 画面保持項目									*/
@@ -161,6 +167,9 @@ public class Hmml01014Page extends Hmml010Page {
 		}
 		reservationTextManagementDto = null;
 
+		//カスタマイズトラッキングタグ設定
+		this.setCustomizeTruckingHeadTag(this.sCompanyCd);
+
 		//新規予約フォーム
 		NewReservationFormDto newReservationFormDto = this.hmml01014Logic.getNewReservationFormDto(this.sCompanyCd, this.sFormNo);
 		if (newReservationFormDto != null) {
@@ -191,6 +200,25 @@ public class Hmml01014Page extends Hmml010Page {
 		officeDto = null;
 
 		return null;
+	}
+
+	/**
+	 * カスタマイズトラッキングタグ設定（新規予約フォームの予約完了以外用）
+	 * @param companyCd
+	 */
+	private void setCustomizeTruckingHeadTag(Integer companyCd) {
+		String customizeTruckingHeadTagParam = this.hmCommonLogic.getStrParam(companyCd, null, HmConst.HMML01009_14_CUSTOMIZE_TRUCKING_HEAD_TAG);
+		if(GrStr.isBlank(customizeTruckingHeadTagParam)) {
+			//パラメータが存在しない場合設定なし
+			this.customizeTruckingHeadTag = null;
+		}else {
+			//パラメータが存在する場合そのタグを設定する
+
+			//現状置換処理は無し
+
+			//パラメータのタグを設定
+			this.customizeTruckingHeadTag = customizeTruckingHeadTagParam;
+		}
 	}
 
 	/**

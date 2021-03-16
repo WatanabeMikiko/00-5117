@@ -8806,4 +8806,19 @@ public class HmConst {
 
 
 	public static final String HM_DISCOUNT_AT_SALES = "hmma09102.display.discount.at.sales";
+
+/*----------------------------------------------*/
+/* 新規予約フォームカスタマイズトラッキングタグ */
+/*----------------------------------------------*/
+	/**
+	 * パラメータ 新規予約フォームカスタマイズ 予約完了画面以外のトラッキングタグ
+	 */
+	public static final String HMML01009_14_CUSTOMIZE_TRUCKING_HEAD_TAG = "hmml01009-14.customize.trucking_head_tag";
+
+	/**
+	 * パラメータ 新規予約フォームカスタマイズ 予約完了画面のトラッキングタグ
+	 */
+	public static final String HMML01009_14_CUSTOMIZE_COMPLETION_HEAD_TAG = "hmml01009-14.customize.completion_head_tag";
+
+
 }
