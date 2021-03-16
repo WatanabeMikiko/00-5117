@@ -339,7 +339,7 @@ public class Hmml01013Page extends Hmml010Page {
 
 			//予約を取得し置換する値を作成する
 			String reservationId = "";
-			if(companyCd != null && officeCd != null && GrStr.isBlank(termId) && reservationCd != null) {
+			if(companyCd != null && officeCd != null && !GrStr.isBlank(termId) && reservationCd != null) {
 				ReservationDto reservation = this.hmml01012Logic.reservationDao.selectById(companyCd, officeCd, termId, reservationCd);
 				if(reservation != null) {
 					reservationId = reservation.getOfficeCd() + "-" + reservation.getTermId() + "-" + reservation.getReservationCd();
