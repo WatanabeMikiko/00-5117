@@ -8,14 +8,14 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.SalesStaffDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.CheckSingleRowUpdate;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.SalesStaffDto;
 
 /**
  * スタッフ売上DAO
@@ -240,8 +240,9 @@ public interface SalesStaffDao {
 	        "cstf.sales_round_no IS NOT NULL) " +
 
 		"inner join sales_course_tickets_details sct on " +
-	       "(sal.company_cd = sct.company_cd and " +
-	       "sal.office_cd = sct.office_cd and " +
+	       "(cstf.company_cd = sct.company_cd and " +
+	       "cstf.sct_office_cd = sct.office_cd and " +
+	       "cstf.sct_term_id = sct.term_id and " +
 	       "cstf.sales_course_tickets_no = sct.sales_course_tickets_no and " +
 	       "cstf.sales_round_no = sct.sales_round_no) " +
 
@@ -349,14 +350,19 @@ public interface SalesStaffDao {
             "(select * from sal_1day_temp where sal_returned_resheet_no <> 0) sal " +
 
         "inner join sas_1day_temp cstf on " +
-            "(sal.company_cd = cstf.company_cd and sal.office_cd = cstf.office_cd and " +
-            "sal.sal_term_id = cstf.term_id and sal.sales_no = cstf.sales_no and " +
-            "cstf.sales_course_tickets_no IS NOT NULL and cstf.sales_round_no IS NOT NULL) " +
+            "(sal.company_cd = cstf.company_cd and " +
+            "sal.office_cd = cstf.office_cd and " +
+            "sal.sal_term_id = cstf.term_id and " +
+            "sal.sales_no = cstf.sales_no and " +
+            "cstf.sales_course_tickets_no IS NOT NULL and " +
+            "cstf.sales_round_no IS NOT NULL) " +
 
         "inner join sales_course_tickets_details sct on " +
-           "(sal.company_cd = sct.company_cd and cstf.sales_course_tickets_no = sct.sales_course_tickets_no and " +
-           "sal.office_cd = sct.office_cd and " +
-           "cstf.sales_round_no = sct.sales_round_no and cstf.goods_id = sct.goods_id) " +
+           "(cstf.company_cd = sct.company_cd and " +
+           "cstf.sct_office_cd = sct.office_cd and " +
+           "cstf.sct_term_id = sct.term_id and " +
+           "cstf.sales_course_tickets_no = sct.sales_course_tickets_no and " +
+           "cstf.sales_round_no = sct.sales_round_no) " +
 
         "left outer join reservation res on " +
            "(sal.company_cd = res.company_cd and sal.office_cd = res.sal_office_cd and " +
