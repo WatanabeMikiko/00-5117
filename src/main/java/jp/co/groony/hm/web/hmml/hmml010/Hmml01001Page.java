@@ -83,6 +83,11 @@ public class Hmml01001Page extends Hmml010Page {
 	public boolean nullHaUserImage;
 	@PageScope
 	public String haUserFurigana;
+	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@PageScope
+	public String lmGoodsDispTaxKbn;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
@@ -150,8 +155,11 @@ public class Hmml01001Page extends Hmml010Page {
 			this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
 		}
 
+		this.lmGoodsDispTaxKbn = hmml01001Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 		// 選択されたサービスの合計料金
 		this.serviceTotalPrice = hmml01001Logic.getServiceTotalPriceIncledeMitei(this.sCompanyCd, this.sOfficeCd, this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
+		// 選択されたサービスの合計料金（総額表示）
+		this.serviceTotalPriceIncludeTax = hmml01001Logic.getServiceTotalPriceMiteiIncludeTax(this.sCompanyCd, this.sOfficeCd, this.rsvMiteiItems, this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
 
 		List<String> goodsIdList = new ArrayList<String>();
 		for (ReservationDetailsDto rdDto : this.serviceItems) {
@@ -226,6 +234,8 @@ public class Hmml01001Page extends Hmml010Page {
 
 		// 予約 合計料金 設定
 		this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
+		// 予約 合計料金（総額表示） 設定
+		this.hmmlDataDto.setServiceTotalPriceIncludeTax(this.serviceTotalPriceIncludeTax);
 
 		// 予約日付 時間設定
 		this.hmmlDataDto.setRsvYy(null);

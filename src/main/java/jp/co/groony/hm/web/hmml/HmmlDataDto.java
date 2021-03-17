@@ -186,6 +186,12 @@ public class HmmlDataDto implements Serializable {
 	 */
 	List<String> goodsIdList;
 
+	/**
+	 * 予約 料金合計（総額表示）
+	 */
+	private int serviceTotalPriceIncludeTax;
+
+
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -746,6 +752,19 @@ public class HmmlDataDto implements Serializable {
 	 */
 	public void setOfKname(String ofKname) {
 		this.ofKname = ofKname;
+	}
+
+	/**
+	 * @return serviceTotalPriceIncludeTax
+	 */
+	public int getServiceTotalPriceIncludeTax() {
+		return serviceTotalPriceIncludeTax;
+	}
+	/**
+	 * @param serviceTotalPriceIncludeTax セットする serviceTotalPriceIncludeTax
+	 */
+	public void setServiceTotalPriceIncludeTax(int serviceTotalPriceIncludeTax) {
+		this.serviceTotalPriceIncludeTax = serviceTotalPriceIncludeTax;
 	}
 
 

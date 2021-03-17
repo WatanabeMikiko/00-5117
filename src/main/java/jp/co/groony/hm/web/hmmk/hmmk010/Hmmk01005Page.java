@@ -7,13 +7,13 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * 予約詳細
@@ -163,8 +163,11 @@ public class Hmmk01005Page extends Hmmk010Page {
 		if (this.serviceItems == null) this.serviceItems = this.hmmk01005Logic.getReservationService(this.reservationDto);
 
 
+		this.lmGoodsDispTaxKbn = this.hmmk01005Logic.getLmGoodsPriceTaxKbn(reservationDto.getOfficeCd());
 		//合計金額
 		this.serviceTotalPrice = this.hmmk01005Logic.getTotalPrice(this.serviceItems, reservationDto.getOfficeCd());
+		//合計金額（総額表示）
+		this.serviceTotalPriceIncludeTax = this.hmmk01005Logic.getTotalPriceIncludeTax(this.serviceItems, reservationDto.getOfficeCd(), this.lmGoodsDispTaxKbn);
 
 		//会計時入力の商品を含む
 		List<String> goodsIdList = new ArrayList<String>();

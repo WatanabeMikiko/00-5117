@@ -110,6 +110,13 @@ public abstract class Hmml010Page extends HmmlPage {
 	public int serviceTotalPrice;
 
 	/**
+	 * サービス料金合計（総額表示）
+	 */
+	@SubapplicationScope
+	@NumberConverter(pattern="#,##0")
+	public int serviceTotalPriceIncludeTax;
+
+	/**
 	 * サービス(商品グループ)
 	 */
 //	@SubapplicationScope

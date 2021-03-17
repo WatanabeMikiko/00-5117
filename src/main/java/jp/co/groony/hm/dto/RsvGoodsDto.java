@@ -136,6 +136,11 @@ public class RsvGoodsDto implements Serializable {
 	private boolean goodsGroupDoubleNoFlg;
 
 	/**
+	 * 料金（総額表示用）
+	 */
+	private int goodsPriceIncludeTaxDisp;
+
+	/**
 	 * コンストラクター
 	 */
 	public RsvGoodsDto() {
@@ -437,6 +442,22 @@ public class RsvGoodsDto implements Serializable {
 	// 2018/10/11 追加
 	public void setGoodsGroupDoubleNoFlg(boolean goodsGroupDoubleNoFlg){
 		this.goodsGroupDoubleNoFlg = goodsGroupDoubleNoFlg;
+	}
+
+	/**
+	 *
+	 * @return goodsPriceIncludeTaxDisp
+	 */
+	public int getGoodsPriceIncludeTaxDisp() {
+		return goodsPriceIncludeTaxDisp;
+	}
+
+	/**
+	 *
+	 * @param goodsPriceIncludeTaxDisp セットする goodsPriceIncludeTaxDisp
+	 */
+	public void setGoodsPriceIncludeTaxDisp(int goodsPriceIncludeTaxDisp) {
+		this.goodsPriceIncludeTaxDisp = goodsPriceIncludeTaxDisp;
 	}
 
 

@@ -184,6 +184,11 @@ public class ReservationDetailsDto implements Serializable {
      */
 	private String dispTreatmentTime;
 
+	/**
+	 * 予約時商品金額(総額表示)
+	 */
+	private Integer reservationGoodsPriceIncludeTax;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -626,6 +631,20 @@ public class ReservationDetailsDto implements Serializable {
 	 */
 	public void setDispTreatmentTime(String dispTreatmentTime) {
 		this.dispTreatmentTime = dispTreatmentTime;
+	}
+	/**
+	 * reservationGoodsPriceIncludeTax セットする reservationGoodsPriceIncludeTax
+	 * @return
+	 */
+	public Integer getReservationGoodsPriceIncludeTax() {
+		return reservationGoodsPriceIncludeTax;
+	}
+	/**
+	 *
+	 * @param reservationGoodsPriceIncludeTax
+	 */
+	public void setReservationGoodsPriceIncludeTax(Integer reservationGoodsPriceIncludeTax) {
+		this.reservationGoodsPriceIncludeTax = reservationGoodsPriceIncludeTax;
 	}
 
 

@@ -12,6 +12,10 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
@@ -22,10 +26,6 @@ import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.LoginKokyakuMemberRankDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  *  PC用会員ページ － 予約一覧画面
@@ -185,6 +185,19 @@ public class Hmml00500Page extends Hmml005Page {
 	@SubapplicationScope
 	public String sortType;
 
+	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@PageScope
+	public String lmGoodsDispTaxKbn;
+
+	/**
+	 * サービス料金合計（総額表示）
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0")
+	public int serviceTotalPriceIncludeTax;
+
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -329,9 +342,11 @@ public class Hmml00500Page extends Hmml005Page {
 
 			if(0 < dspName.length())
 				rsvDataDto.setRsvServiceName(new String(dspName));
-
+			this.lmGoodsDispTaxKbn = hmml00500Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 			// 合計金額
 			rsvDataDto.setServiceTotalPrice(hmml00500Logic.getServiceTotalPrice(rsvDetailsList, reservationDto.getOfficeCd()));
+			//合計金額（総額表示）
+			rsvDataDto.setServiceTotalPriceIncludeTax(this.hmml00500Logic.getServiceTotalPriceIncludeTax(rsvDetailsList, reservationDto.getOfficeCd(), this.lmGoodsDispTaxKbn));
 
 			//予約の取り消し締切期限
 			rsvDataDto.setCancelLimitTimeHour(reservationDto.getCancelLimitTimeHour());

@@ -135,4 +135,38 @@ public class Hmmk01005Logic extends Hmmk010Logic {
 		}
 		return bdPrice.intValue();
 	}
+
+	/**
+	 * // LiveMembers商品価格表示区分 取得
+	 * @param officeCd
+	 * @return LiveMembers商品価格表示区分
+	 */
+	public String getLmGoodsPriceTaxKbn(Integer officeCd) {
+		return officeDao.selectById(officeCd).getLmGoodsDispTaxKbn();
+	}
+
+	/**
+	 * 合計金額を取得する（総額表示）
+	 * @param rsvDetailsList
+	 * @return
+	 */
+	public Integer getTotalPriceIncludeTax(List<ReservationDetailsDto> rsvDetailsList, Integer officeCd, String lmGoodsDispTaxKbn) {
+		BigDecimal bdPrice = new BigDecimal(0);
+		GoodsDetailsDto dtoGoods  = null;
+		for(ReservationDetailsDto detail : rsvDetailsList) {
+			if (detail.getGoodsId() == null) {
+				continue;
+			}
+			dtoGoods = goodsDetailsDao.selectById(detail.getCompanyCd(), detail.getGoodsId(), detail.getOfficeCd());
+			if(dtoGoods != null && null != dtoGoods.getGddGoodsPrice()) {
+				// 店舗.LiveMembers商品価格表示区分が税込のとき
+				if (HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+					// 税込価格を取得
+					Integer value = goodsLogic.getTaxInPrice(detail.getCompanyCd(), detail.getGoodsId(), detail.getOfficeCd());
+					bdPrice = bdPrice.add(new BigDecimal(value));
+				}
+			}
+		}
+		return bdPrice.intValue();
+	}
 }

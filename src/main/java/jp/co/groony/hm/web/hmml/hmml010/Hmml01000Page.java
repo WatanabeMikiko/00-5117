@@ -214,6 +214,19 @@ public class Hmml01000Page extends Hmml010Page {
 	@PageScope
 	public Boolean goodsGroupDoubleNoFlg;	// Teedaが仕様する変数
 
+	/**
+	 * 総額表示（税込み価格）
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0")
+	public int goodsPriceIncludeTaxDisp;
+
+	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@PageScope
+	public String lmGoodsDispTaxKbn;
+
 
 
 	/*----------------------------------------------*/
@@ -402,6 +415,8 @@ public class Hmml01000Page extends Hmml010Page {
 			this.reservationGoodsGroupNotDouble = "off";
 		}
 		// 2018/10/8 追加 (end)
+
+		this.lmGoodsDispTaxKbn = hmml01000Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 
 		return null;
 	}
@@ -677,6 +692,10 @@ public class Hmml01000Page extends Hmml010Page {
 			// 選択されたサービスの合計料金
 			this.serviceTotalPrice = hmml01001Logic.getServiceTotalPriceIncledeMitei(this.sCompanyCd, this.sOfficeCd, this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
 			this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
+
+			// 選択されたサービスの合計料金（総額表示）
+			this.serviceTotalPriceIncludeTax = hmml01001Logic.getServiceTotalPriceMiteiIncludeTax(this.sCompanyCd, this.sOfficeCd, this.rsvMiteiItems, this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
+			this.hmmlDataDto.setServiceTotalPriceIncludeTax(this.serviceTotalPriceIncludeTax);
 
 			// 選択されたサービスに要する時間
 			if (this.ticketsSelectedFlg == false) {
@@ -1004,6 +1023,17 @@ public class Hmml01000Page extends Hmml010Page {
 	}
 	public String gettime_title_hStyle() {
 		return getgoodsGroupFontColor();
+	}
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
+			return false;
+		}
 	}
 
 }

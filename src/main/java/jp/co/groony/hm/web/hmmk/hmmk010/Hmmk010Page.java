@@ -9,6 +9,14 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.DateTimeConverter;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.Length;
+import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
@@ -17,13 +25,6 @@ import jp.co.groony.hm.dto.SalesCourseTicketsDto;
 import jp.co.groony.hm.web.hmmk.HmmkPage;
 import jp.co.groony.hm.web.hmmk.hmmk001.Hmmk00101Page;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.teeda.extension.annotation.convert.DateTimeConverter;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Length;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * 予約受付ページ スーパークラス
@@ -272,6 +273,19 @@ public class Hmmk010Page extends HmmkPage {
 	@SubapplicationScope
 	public boolean hmml01001SkipFlg;
 
+	/**
+	 * サービス料金合計（総額表示）
+	 */
+	@SubapplicationScope
+	@NumberConverter(pattern="#,##0")
+	public int serviceTotalPriceIncludeTax;
+
+	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@SubapplicationScope
+	public String lmGoodsDispTaxKbn;
+
 /*----------------------------------------------*/
 /* 画面入力パラメータ							*/
 /*----------------------------------------------*/
@@ -338,6 +352,18 @@ public class Hmmk010Page extends HmmkPage {
 	 */
 	public String getReservationDateWeek() {
 		return GrDate.getDayOfWeek(this.reservationDate);
+	}
+
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
+			return false;
+		}
 	}
 
 }

@@ -138,6 +138,15 @@ public class Hmmk01014Page extends Hmmk010Page {
 	@TimestampConverter(pattern="HH:mm")
 	public Timestamp gddLastReservationTime;
 
+	/**
+	 * 総額表示（税込み価格）
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0")
+	public int goodsPriceIncludeTaxDisp;
+
+
+
 	/*----------------------------------------------*/
 	/* 画面入力項目									*/
 	/*----------------------------------------------*/
@@ -224,6 +233,8 @@ public class Hmmk01014Page extends Hmmk010Page {
 		}
 		// 2018/10/8 追加 (end)
 
+		this.lmGoodsDispTaxKbn = this.hmmk01014Logic.getLmGoodsPriceTaxKbn(this.officeCd);
+
 		return null;
 	}
 
@@ -277,6 +288,9 @@ public class Hmmk01014Page extends Hmmk010Page {
 
     		// 選択されたサービスの合計金額
     		this.serviceTotalPrice = this.hmmk01014Logic.getServiceTotalTaxPrice(this.kokyakuLoginDto.getCompanyCd(), this.reservationDto.getOfficeCd(), this.rsvGoodsGroupDtoItems);
+
+			// 選択されたサービスの合計料金（総額表示）
+			this.serviceTotalPriceIncludeTax = this.hmmk01014Logic.getServiceTotalPriceIncludeTax(this.kokyakuLoginDto.getCompanyCd(), this.reservationDto.getOfficeCd(), this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
 
 			// 担当者未定モード
 			if (this.hmml01001SkipFlg) {
@@ -395,4 +409,5 @@ public class Hmmk01014Page extends Hmmk010Page {
 	public String getgoodsGroupNameStyle() {
 		return getgoodsGroupFontColor();
 	}
+
 }

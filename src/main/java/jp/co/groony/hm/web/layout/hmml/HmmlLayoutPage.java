@@ -14,6 +14,7 @@ import org.seasar.teeda.extension.annotation.scope.PageScope;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPreView;
 import jp.co.groony.hm.dao.KokyakuDao;
+import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.SalesChargeTicketsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDao;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
@@ -49,6 +50,11 @@ public class HmmlLayoutPage extends HmmlPage {
 	 * 顧客 DAO
 	 */
 	public transient KokyakuDao kokyakuDao;
+
+	/**
+	 * オフィスDao
+	 */
+	public transient OfficeDao officeDao;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
@@ -293,6 +299,13 @@ public class HmmlLayoutPage extends HmmlPage {
 	@PageScope
 	@NumberConverter(pattern="#,##0円")
 	public int serviceTotalPrice;
+
+	/**
+	 * サービス料金合計（総額表示）
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0")
+	public int serviceTotalPriceIncludeTax;
 
 	/**
 	 * true Eサロン
@@ -551,6 +564,8 @@ public class HmmlLayoutPage extends HmmlPage {
 
 				// OMG
 				this.serviceTotalPrice = this.hmmlDataDto.getServiceTotalPrice();
+
+				this.serviceTotalPriceIncludeTax = this.hmmlDataDto.getServiceTotalPriceIncludeTax();
 
 				if(GrStr.isBlank(this.rsvWorkTimeHour))
 					this.displayWorkTime = false;		// 予約 施術時間合計 表示なし
@@ -898,5 +913,19 @@ public class HmmlLayoutPage extends HmmlPage {
 	public boolean isRequiredLogin() {
 
 		return this.customizeMemberRankFlg || this.topLoginFlg;
+	}
+
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		// LiveMembers商品価格表示区分 取得
+		String lmGoodsDispTaxKbn = officeDao.selectById(this.sOfficeCd).getLmGoodsDispTaxKbn();
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
+			return false;
+		}
 	}
 }

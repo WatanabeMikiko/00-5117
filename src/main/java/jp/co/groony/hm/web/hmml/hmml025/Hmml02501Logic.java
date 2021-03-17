@@ -1,6 +1,5 @@
 package jp.co.groony.hm.web.hmml.hmml025;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -76,8 +75,12 @@ public class Hmml02501Logic extends HmmlAppLogic{
 				}
 				// 店舗.LiveMembers商品価格表示区分が税抜のとき
 				else if (HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+					// 税抜価格を取得
 					Integer value = goodsLogic.getTaxOutPrice(detail.getCompanyCd(), detail.getGoodsId(), detail.getOfficeCd());
 					rsvDetailsPriceList.get(rsvDetailsDtoIndex).setReservationGoodsPrice(value);
+					//総額を取得
+					Integer valueInTax = goodsLogic.getTaxInPrice(detail.getCompanyCd(), detail.getGoodsId(), detail.getOfficeCd());
+					rsvDetailsPriceList.get(rsvDetailsDtoIndex).setReservationGoodsPriceIncludeTax(valueInTax);
 					rsvDetailsDtoIndex++;
 				}
 			}

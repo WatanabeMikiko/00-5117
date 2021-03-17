@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.List;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.RedirectScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 import jp.co.groony.hm.HmConst;
@@ -144,6 +143,12 @@ public class Hmml02501Page extends Hmml00501Page{
 	 * 金額表示 チケット購入済み
 	 */
 	public Boolean soldTicketFlg = false;
+
+	/**
+	 * 価格(総額表示)
+	 */
+	@PageScope
+	public Integer reservationGoodsPriceIncludeTax;
 
 
 	/**

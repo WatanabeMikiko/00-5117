@@ -163,6 +163,13 @@ public class Hmml00501Page extends Hmml005Page {
 	@RedirectScope
 	public boolean mailSendFailFlg;
 
+	/**
+	 * サービス料金合計（総額表示）
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0")
+	public int serviceTotalPriceIncludeTax;
+
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -229,6 +236,8 @@ public class Hmml00501Page extends Hmml005Page {
 
 		// 金額
 		this.serviceTotalPrice = rsvDataDto.getServiceTotalPrice();
+		// 金額（総額表示）
+		this.serviceTotalPriceIncludeTax = rsvDataDto.getServiceTotalPriceIncludeTax();
 
 		if(null == rsvDataDto.getRsvTantouId() || 0 == rsvDataDto.getRsvTantouId().length())
 			this.displayStaffPicNo = true;		// 担当スタッフ指名なし

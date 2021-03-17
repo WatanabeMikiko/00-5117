@@ -130,6 +130,11 @@ public class ReservationDataDto implements Serializable {
 	 */
 	private Integer cancelLimitTimeHour;
 
+	/**
+	 * 料金（総額表示用）
+	 */
+	private int serviceTotalPriceIncludeTax;
+
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -519,6 +524,22 @@ public class ReservationDataDto implements Serializable {
 
 	public void setCancelLimitTimeHour(Integer cancelLimitTimeHour) {
 		this.cancelLimitTimeHour = cancelLimitTimeHour;
+	}
+
+	/**
+	 *
+	 * @return serviceTotalPriceIncludeTax セットする serviceTotalPriceIncludeTax
+	 */
+	public int getServiceTotalPriceIncludeTax() {
+		return serviceTotalPriceIncludeTax;
+	}
+
+	/**
+	 *
+	 * @param serviceTotalPriceIncludeTax
+	 */
+	public void setServiceTotalPriceIncludeTax(int serviceTotalPriceIncludeTax) {
+		this.serviceTotalPriceIncludeTax = serviceTotalPriceIncludeTax;
 	}
 
 

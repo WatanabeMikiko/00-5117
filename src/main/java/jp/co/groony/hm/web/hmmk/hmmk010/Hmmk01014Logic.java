@@ -295,6 +295,8 @@ public class Hmmk01014Logic extends Hmmk010Logic {
 							// 店舗.LiveMembers商品価格表示区分が税抜のとき
 							else if (HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
 								rsvGdsDto.setGoodsPrice(goodsLogic.getTaxOut(companyCd, gdsDetailsDto.getGddGoodsId(), officeCd, rsvGdsDto.getGoodsPrice()));
+								//総額表示のため、税込み価格も取得
+								rsvGdsDto.setGoodsPriceIncludeTaxDisp(goodsLogic.getTaxInPrice(companyCd, gdsDetailsDto.getGddGoodsId(), officeCd));
 							}
 					// 外税
 					} else if(gdsDto.getTaxKbn().equals("1")) {
@@ -305,6 +307,8 @@ public class Hmmk01014Logic extends Hmmk010Logic {
 						// 店舗.LiveMembers商品価格表示区分が税抜のとき
 						else if (HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
 							rsvGdsDto.setGoodsPrice(goodsLogic.getTaxOutPrice(companyCd, gdsDetailsDto.getGddGoodsId(), officeCd));
+							//総額表示のため、税込み価格も取得
+							rsvGdsDto.setGoodsPriceIncludeTaxDisp(goodsLogic.getTaxOutZikomi(companyCd, gdsDetailsDto.getGddGoodsId(), officeCd, rsvGdsDto.getGoodsPrice()));
 						}
 					}
 				}else{
@@ -498,5 +502,36 @@ public class Hmmk01014Logic extends Hmmk010Logic {
 			}
 		}
 		return totalValue;
+	}
+
+	/**
+	 * 選択されたサービスの総料金を取得する。(総額表示)
+	 *
+	 * @param goodsGroupList 商品グループリスト
+	 * @return 料金合計
+	 */
+	public int getServiceTotalPriceIncludeTax(Integer companyCd, Integer officeCd, List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems, String lmGoodsDispTaxKbn) {
+
+		int totalValue = 0;
+		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
+			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+					if (HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+						// 税込価格を取得
+						totalValue += goodsLogic.getTaxInPrice(companyCd, rsvGdsDto.getGoodsId(), officeCd);
+					}
+				}
+			}
+		}
+		return totalValue;
+	}
+	/**
+	 * // LiveMembers商品価格表示区分 取得
+	 * @param officeCd
+	 * @return LiveMembers商品価格表示区分
+	 */
+	public String getLmGoodsPriceTaxKbn(Integer officeCd) {
+		return officeDao.selectById(officeCd).getLmGoodsDispTaxKbn();
 	}
 }

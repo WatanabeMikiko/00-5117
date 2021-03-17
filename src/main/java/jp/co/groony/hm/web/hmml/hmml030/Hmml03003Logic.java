@@ -62,8 +62,12 @@ public class Hmml03003Logic extends HmmlAppLogic {
 				}
 				// 店舗.LiveMembers商品価格表示区分が税抜のとき
 				else if (HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+					// 税抜価格を取得
 					Integer value = goodsLogic.getTaxOutPrice(companyCd, detail.getGoodsId(), officeCd);
 					rsvDetailsPriceList.get(rsvDetailsDtoIndex).setReservationGoodsPrice(value);
+					//総額を取得
+					Integer valueInTax = goodsLogic.getTaxInPrice(companyCd, detail.getGoodsId(), officeCd);
+					rsvDetailsPriceList.get(rsvDetailsDtoIndex).setReservationGoodsPriceIncludeTax(valueInTax);
 					rsvDetailsDtoIndex++;
 				}
 			}

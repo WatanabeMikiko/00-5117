@@ -62,6 +62,12 @@ public class Hmml03003Page extends Hmml01003Page{
 	@PageScope
 	public Integer reservationGoodsPrice;
 
+	/**
+	 * 価格(総額表示)
+	 */
+	@PageScope
+	public Integer reservationGoodsPriceIncludeTax;
+
 	/*----------------------------------------------*/
 	/* メソッド */
 	/*----------------------------------------------*/

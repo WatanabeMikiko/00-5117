@@ -161,7 +161,11 @@ function clickBackButton() {
 
 						<span id="isdisplayServicePriceFlg-2" te:omittag="true">
 							<li class="total">
-								<p><span>合計</span><span><span id="serviceTotalPrice" te:omittag="true"/></span><span>円</span></p>
+								<p><span>合計</span><span><span id="serviceTotalPrice" te:omittag="true"/></span><span>円</span>
+								<span id="isGoodsPriceTax" te:omittag="true">
+									<span class="f12">（税込<span id="serviceTotalPriceIncludeTax" te:omittag="true"/>円）</span>
+								</span>
+								</p>
 							</li>
 						</span>
 
@@ -184,6 +188,9 @@ function clickBackButton() {
 	    	 											</span>
 	    	 											<span id="isNotSoldTicketFlg" te:omittag="true">
 	    	 												<span id="reservationGoodsPrice" te:omittag="true"/><span class="f12 mgl3">円</span>
+	    	 												<span id="isGoodsPriceTax" te:omittag="true">
+																<p class="f11">（税込<span id="reservationGoodsPriceIncludeTax" te:omittag="true"/>円）</p>
+															</span>
 	    	 											</span>
 	    	 										</span>
 

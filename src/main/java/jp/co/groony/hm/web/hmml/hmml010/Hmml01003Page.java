@@ -27,6 +27,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPreView;
 import jp.co.groony.hm.dao.ChangeDateTimeDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
+import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
@@ -86,6 +87,11 @@ public class Hmml01003Page extends Hmml010Page {
 	 * 営業時間 Dao
 	 */
 	public transient ChangeDateTimeDao changeDateTimeDao;
+
+	/**
+	 * オフィスDao
+	 */
+	public transient OfficeDao officeDao;
 
 	/**
 	 * 画面ロジック
@@ -334,6 +340,12 @@ public class Hmml01003Page extends Hmml010Page {
 	 */
 	@RedirectScope
 	public boolean mailSendFailFlg;
+
+	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@PageScope
+	public String lmGoodsDispTaxKbn;
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -564,9 +576,15 @@ public class Hmml01003Page extends Hmml010Page {
 //				// 選択されたサービスの合計料金
 //				this.serviceTotalPrice = hmml01003Logic.getServiceTotalPrice(this.rsvGoodsGroupDtoItems);
 //				this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
+
+			this.lmGoodsDispTaxKbn = hmml01003Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 //			}
 			this.serviceTotalPrice = hmml01003Logic.getServiceTotalPrice(this.sCompanyCd, this.sOfficeCd, this.rsvGoodsGroupDtoItems);
 			this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
+
+			// 選択されたサービスの合計料金（総額表示）
+			this.serviceTotalPriceIncludeTax = hmml01003Logic.getServiceTotalPriceIncludeTax(this.sCompanyCd, this.sOfficeCd, this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
+			this.hmmlDataDto.setServiceTotalPriceIncludeTax(this.serviceTotalPriceIncludeTax);
 
 			// 一時会員予約と詳細データを削除する。
 			this.hmml01003Logic.deleteTempReserv(this.tempReservDto);
@@ -1102,6 +1120,20 @@ public class Hmml01003Page extends Hmml010Page {
 		if (GrStr.isBlank(this.reservationConfirmationPageText)) {
 			return true;
 		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		// LiveMembers商品価格表示区分 取得
+		String lmGoodsDispTaxKbn = officeDao.selectById(this.sOfficeCd).getLmGoodsDispTaxKbn();
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
 			return false;
 		}
 	}
