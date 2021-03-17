@@ -8820,5 +8820,9 @@ public class HmConst {
 	 */
 	public static final String HMML01009_14_CUSTOMIZE_COMPLETION_HEAD_TAG = "hmml01009-14.customize.completion_head_tag";
 
+	/**
+	 * パラメータ 新規予約フォーム 店舗敬称（デフォルト：クリニック）
+	 */
+	public static final String HMML01009_14_OFFICE_HONORIFIC_TITLE = "hmml01009-14.office_honorific_title";
 
 }

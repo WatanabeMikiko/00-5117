@@ -15,12 +15,14 @@ import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
+import jp.co.groony.util.GrStr;
 
 /**
  * PC用会員ページ － 予約関連画面 スーパークラス
@@ -312,5 +314,18 @@ public abstract class Hmml010Page extends HmmlPage {
 		} else {
 			return false;
 		}
+	}
+
+	/**
+	 * 新規予約フォーム 店舗敬称
+	 * @return
+	 */
+	public String getHmml01009_14OfficeHonorificTitle() {
+
+		String officeHonorificTitle = this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.HMML01009_14_OFFICE_HONORIFIC_TITLE);
+		if(GrStr.isBlank(officeHonorificTitle)) {
+			officeHonorificTitle = "クリニック";
+		}
+		return officeHonorificTitle;
 	}
 }
