@@ -490,4 +490,15 @@ public class Hmma090B6Page extends Hmma090Page {
 	public boolean isMorningOvertimeCustomizeShift() {
 		return this.isCustomizeShift();
 	}
+
+	/**
+	 * シフトカスタマイズのときにtableBackTopを表示しない。
+	 * @return
+	 */
+	public String getShiftPatternTdStyleClass(){
+		if (this.isCustomizeShift()) {
+			return "";
+		}
+		return "tableBackTop";
+	}
 }

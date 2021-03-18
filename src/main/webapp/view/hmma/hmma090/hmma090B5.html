@@ -68,8 +68,17 @@ $(document).ready( function() {
 	</h2>
 	<input type="hidden" id="isEditPage"/>
 	<table width="100%">
+		<span id="isCustomizeShift-2" te:omittag="true">
 		<tr>
 			<td align="left" class="tableBackTop">
+				<div class="pt15">
+					<span style="color:#ff0000; padding-left:15px;">勤務時間を6時間以下に設定した場合、休憩時間・休憩分数に入力した値は無効になります。</span>
+				</div>
+			</td>
+		</tr>
+		</span>
+		<tr>
+			<td id="shiftPatternTd" align="left" class="dummy">
 
 				<div class="pl15 pr15 pt15 mb0">
 					<table class="normalTable" width="100%">
@@ -238,7 +247,7 @@ $(document).ready( function() {
 
 
 	<div class="tableBack pt10 pl15 pr15 pb10">
-		<a onclick="insertSubmit();" class="backSamePage">シフトパターン一覧</a>
+		<a onclick="linkSubmit('doHmma090B4');" class="backSamePage">シフトパターン一覧</a>
 		<input type="submit" id="doHmma090B4" style="display:none"/>
 	</div>
 

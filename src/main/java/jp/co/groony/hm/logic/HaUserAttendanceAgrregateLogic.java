@@ -461,7 +461,7 @@ public class HaUserAttendanceAgrregateLogic {
 		Integer logoutTime = this.getMinutes(haUserAttendanceByDayDto.getWorkEndTimeRound());
 		Integer workTime = logoutTime - loginTime;
 
-		//実働時間が6時間1分を超えた時に休憩時間を引く
+		//実働時間が6時間を超えた時に休憩時間を引く
 		if (workTime > 360) {
 			workTime = workTime - totalRestTime;
 		}
@@ -477,8 +477,14 @@ public class HaUserAttendanceAgrregateLogic {
 		Integer loginTime = this.getMinutes(shiftPatternDto.getWork_start_time());
 		Integer logoutTime = this.getMinutes(shiftPatternDto.getWork_end_time());
 		Integer totalRestTime = this.calculateTotalRestTime(shiftPatternDto);
+		Integer shiftWorkTime = logoutTime - loginTime;
 
-		return logoutTime - (loginTime + totalRestTime);
+		//勤務時間が6時間を超えた時に休憩時間を引く
+		if (shiftWorkTime > 360) {
+			shiftWorkTime = shiftWorkTime - totalRestTime;
+		}
+
+		return shiftWorkTime;
 	}
 
 	/**
