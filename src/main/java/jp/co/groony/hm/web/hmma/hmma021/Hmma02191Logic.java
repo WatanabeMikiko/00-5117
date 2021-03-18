@@ -601,8 +601,8 @@ public class Hmma02191Logic extends Hmma021Logic {
 					salesStaffDto.setTermId(usedTermId);
 
 					// 分配済みでの担当者変更でも店舗コード、端末IDが消えるので追加
-					salesStaffDto.setSctOfficeCd(usedOfficeCd);
-					salesStaffDto.setSctTermId(usedTermId);
+					salesStaffDto.setSctOfficeCd(inputSalesStaffDto.getSctOfficeCd());
+					salesStaffDto.setSctTermId(inputSalesStaffDto.getSctTermId());
 
 					// 登録区分
 					salesStaffDto.setRegistKbn("0");
