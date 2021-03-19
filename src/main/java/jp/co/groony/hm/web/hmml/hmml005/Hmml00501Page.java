@@ -164,6 +164,12 @@ public class Hmml00501Page extends Hmml005Page {
 	public boolean mailSendFailFlg;
 
 	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@PageScope
+	public String lmGoodsDispTaxKbn;
+
+	/**
 	 * サービス料金合計（総額表示）
 	 */
 	@PageScope
@@ -234,6 +240,7 @@ public class Hmml00501Page extends Hmml005Page {
 		//金額会計時に入力商品有り
 		this.priceInputFlg = rsvDataDto.isPriceInputFlg();
 
+		this.lmGoodsDispTaxKbn = hmml00501Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 		// 金額
 		this.serviceTotalPrice = rsvDataDto.getServiceTotalPrice();
 		// 金額（総額表示）
@@ -312,4 +319,15 @@ public class Hmml00501Page extends Hmml005Page {
 		return HmConst.HMML_LAYOUT_HTML;
 	}
 
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
+			return false;
+		}
+	}
 }

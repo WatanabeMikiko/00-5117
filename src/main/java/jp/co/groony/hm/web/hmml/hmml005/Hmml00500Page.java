@@ -471,4 +471,16 @@ public class Hmml00500Page extends Hmml005Page {
 		}
 	}
 
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
+			return false;
+		}
+	}
+
 }

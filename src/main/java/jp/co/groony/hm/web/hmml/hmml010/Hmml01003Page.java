@@ -1129,8 +1129,6 @@ public class Hmml01003Page extends Hmml010Page {
 	 * @return
 	 */
 	public boolean isGoodsPriceTax() {
-		// LiveMembers商品価格表示区分 取得
-		String lmGoodsDispTaxKbn = officeDao.selectById(this.sOfficeCd).getLmGoodsDispTaxKbn();
 		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
 			return true;
 		}else  {

@@ -708,4 +708,13 @@ public class Hmml00501Logic extends HmmlLogic {
     		}
 		}
 	}
+
+	/**
+	 * // LiveMembers商品価格表示区分 取得
+	 * @param officeCd
+	 * @return LiveMembers商品価格表示区分
+	 */
+	public String getLmGoodsPriceTaxKbn(Integer officeCd) {
+		return officeDao.selectById(officeCd).getLmGoodsDispTaxKbn();
+	}
 }
