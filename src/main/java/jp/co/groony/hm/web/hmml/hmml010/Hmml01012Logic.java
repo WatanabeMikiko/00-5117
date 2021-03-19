@@ -492,6 +492,9 @@ public class Hmml01012Logic extends Hmml010Logic {
 		// 要望
 		reservationDto.setReservBikou(GrStr.nullChanged(page.reservBikou, ""));
 
+		//新規予約フォームフラグ
+		reservationDto.setNewReservationFormFlag(true);
+
 		this.reservationDao.insert(reservationDto);
 
 		// 予約コード

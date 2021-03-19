@@ -233,6 +233,11 @@ public class ReservationDto implements Serializable, Cloneable {
 	private boolean mailSendFlg;
 	/** # 2825 ryu_noguchi add end		 */
 
+	/**
+	 * 新規予約フォームフラグ（新規予約フォームからの予約の場合true）
+	 */
+	private boolean newReservationFormFlag;
+
 	/*-------------------------------------------------------*/
 	/*-	予約表で使用する項目								-*/
 	/*-------------------------------------------------------*/
@@ -1658,5 +1663,19 @@ public class ReservationDto implements Serializable, Cloneable {
 		this.kokyakuCd = kokyakuCd;
 	}
 
+	/**
+	 * @return newReservationFormFlag
+	 */
+	@Column("new_reservation_form_flag")
+	public boolean isNewReservationFormFlag() {
+		return newReservationFormFlag;
+	}
+
+	/**
+	 * @param newReservationFormFlag セットする newReservationFormFlag
+	 */
+	public void setNewReservationFormFlag(boolean newReservationFormFlag) {
+		this.newReservationFormFlag = newReservationFormFlag;
+	}
 
 }
