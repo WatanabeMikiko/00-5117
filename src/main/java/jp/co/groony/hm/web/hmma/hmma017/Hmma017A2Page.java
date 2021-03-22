@@ -395,6 +395,12 @@ public class Hmma017A2Page extends Hmma017Page{
 	@PageScope
 	public boolean cancelCreditFlag;
 
+	/**
+	 * 売掛入金取消クレジットカード決済フラグ
+	 */
+	@PageScope
+	public boolean canceledTicketFlag;
+
 	/*----------------------------------------------*/
 	/* ページ遷移操作情報							*/
 	/*----------------------------------------------*/
@@ -473,6 +479,11 @@ public class Hmma017A2Page extends Hmma017Page{
 
         //顧客の一括操作、インポート、エクスポート機能の表示切替フラグ
         this.customersDataImportEnableFlg = this.isCustomersDataImportEnable();
+
+        //売掛商品詳細の解約チケットフラグを取得
+        if(this.hirePurchaseDetailsItems != null) {
+        	this.canceledTicketFlag = hmma017A2Logic.getCancelledTicketFlag(this.hirePurchaseDetailsItems);
+        }
 
 		return null;
 	}

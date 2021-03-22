@@ -168,6 +168,9 @@ xml:lang="ja" lang="ja">
 
 	<h4>売掛金入金履歴</h4>
 	<div class="tableBackBottom pl15 pr15 pb15">
+		<span id="isCanceledTicketFlag-1" te:omittag="true">
+			<p class="fright fRed">※チケット解約がされているため売掛入金の取消操作は行えません。</p>
+		</span>
 		<table width="100%" class="normalTable mb15">
 			<thead>
 				<tr class="maillist_title">
@@ -231,8 +234,13 @@ xml:lang="ja" lang="ja">
 					<td align="right"><span id="accountsReceivableBalance">dummy</span>円</td>
 					<td>
 						<span id="isNotCancelReceivableFlag" te:omittag="true">
-						<a class="btn btn_3c mr10" id="doCancelLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />取消</a>
-				  		<input type="submit" id="doCancel" onclick="return cancelConfirm();" style="display:none"/>
+							<span id="isNotCanceledTicketFlag" te:omittag="true">
+								<a class="btn btn_3c mr10" id="doCancelLink" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />取消</a>
+						  		<input type="submit" id="doCancel" onclick="return cancelConfirm();" style="display:none"/>
+						  	</span>
+						  	<span id="isCanceledTicketFlag-2" te:omittag="true">
+						  		<a class="btn btn_3c_disabled mr10"><img src="../../../img/hmma/icon/delete.png" />取消</a>
+						  	</span>
 				  		</span>
 						<span id="isCancelReceivableFlag" te:omittag="true">
 						<a class="btn btn_3c_disabled mr10"><img src="../../../img/hmma/icon/delete.png" />取消</a>

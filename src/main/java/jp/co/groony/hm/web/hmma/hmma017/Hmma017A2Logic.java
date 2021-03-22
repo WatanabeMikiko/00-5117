@@ -1008,4 +1008,16 @@ public class Hmma017A2Logic extends Hmma017Logic {
 			this.cashbookDao.insert(cashbookDto);
 		}
 	}
+
+	/**
+	 * 売掛商品が解約チケットならtrue
+	 */
+	public boolean getCancelledTicketFlag(List<HirePurchaseDetailsDto> hpdItems) {
+		for(HirePurchaseDetailsDto hpdDto : hpdItems) {
+			if(hpdDto.isCancelTicketFlag() == true) {
+				return true;
+			}
+		}
+		return false;
+	}
 }
