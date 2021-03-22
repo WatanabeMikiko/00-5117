@@ -577,14 +577,9 @@ public class Hmml01003Page extends Hmml010Page {
 //				this.serviceTotalPrice = hmml01003Logic.getServiceTotalPrice(this.rsvGoodsGroupDtoItems);
 //				this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
 
-			this.lmGoodsDispTaxKbn = hmml01003Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 //			}
 			this.serviceTotalPrice = hmml01003Logic.getServiceTotalPrice(this.sCompanyCd, this.sOfficeCd, this.rsvGoodsGroupDtoItems);
 			this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
-
-			// 選択されたサービスの合計料金（総額表示）
-			this.serviceTotalPriceIncludeTax = hmml01003Logic.getServiceTotalPriceIncludeTax(this.sCompanyCd, this.sOfficeCd, this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
-			this.hmmlDataDto.setServiceTotalPriceIncludeTax(this.serviceTotalPriceIncludeTax);
 
 			// 一時会員予約と詳細データを削除する。
 			this.hmml01003Logic.deleteTempReserv(this.tempReservDto);
@@ -759,6 +754,11 @@ public class Hmml01003Page extends Hmml010Page {
 			//this.rsvWorkTimeMinute = preViewStatus.rsvWorkTimeMinute;
 			//this.displayWorkTime = true;
 		}
+
+		this.lmGoodsDispTaxKbn = hmml01003Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
+		// 選択されたサービスの合計料金（総額表示）
+		this.serviceTotalPriceIncludeTax = hmml01003Logic.getServiceTotalPriceIncludeTax(this.sCompanyCd, this.sOfficeCd, this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
+		this.hmmlDataDto.setServiceTotalPriceIncludeTax(this.serviceTotalPriceIncludeTax);
 
 		return null;
 	}
