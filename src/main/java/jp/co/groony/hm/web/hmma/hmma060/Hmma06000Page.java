@@ -526,20 +526,7 @@ public class Hmma06000Page extends Hmma060Page{
 		//初期検索
 		if(GrStr.isBlank(this.sortType06000)){
 			//デフォルトソートはユーザ名の昇順
-			if(isSpredUserDispOrder()){
-				this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
-				}else {
-					this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
-			}
-		}
-
-		if(this.tenpoGroup == null){
-			//店舗グループが未選択になった場合ソート設定
-			if(isSpredUserDispOrder()){
-					this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
-					}else {
-						this.sortType06000 = HmConst.SORT_HA_USERNAME_ASC;
-			}
+			this.sortType06000 = HmConst.SORT_HA_USER_DSP_ORDER_ASC;
 		}
 
 		// ページ遷移操作情報セット
