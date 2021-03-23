@@ -242,7 +242,7 @@ public class Hmml00501Logic extends HmmlLogic {
 		}
 		//予約取消メール送信（会員向け）
 		this.sendMailKaiin(officeDto,  kokyakuDto, reservationDto, reservationDetailsList, courseTicketList,
-				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.rsvDataDto, shopName);
+				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.rsvDataDto, shopName, page.lmGoodsDispTaxKbn);
 
 	}
 
@@ -279,7 +279,7 @@ public class Hmml00501Logic extends HmmlLogic {
 													, List<ReservationDetailsDto> reservationDetailsList
 													,List<SalesCourseTicketsDetailsDto> courseTicketList
 													,boolean displayServiceTimeFlg, boolean displayServicePriceFlg
-													, ReservationDataDto rsvDataDto, String shopName) {
+													, ReservationDataDto rsvDataDto, String shopName, String lmGoodsDispTaxKbn) {
 
 		if (message == null) {
 			return null;
@@ -324,6 +324,10 @@ public class Hmml00501Logic extends HmmlLogic {
 
 				NumberFormat nfNum = NumberFormat.getNumberInstance();
 				reservationStartTime += "\n\n" + "■合計金額：\n" + nfNum.format(rsvDataDto.getServiceTotalPrice()) + " 円";
+
+				if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+					reservationStartTime += "\n" + "(税込 " + nfNum.format(rsvDataDto.getServiceTotalPriceIncludeTax()) + " 円)";
+				}
 
 				//会計時金額入力の商品有り
 				if (rsvDataDto.isPriceInputFlg()) {
@@ -370,7 +374,8 @@ public class Hmml00501Logic extends HmmlLogic {
 	protected void sendMailKaiin(OfficeDto officeDto, KokyakuDto kokyakuDto
 			, ReservationDto reservationDto, List<ReservationDetailsDto> reservationDetailsList
 			, List<SalesCourseTicketsDetailsDto> courseTicketList
-			,boolean displayServiceTimeFlg, boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName) {
+			,boolean displayServiceTimeFlg, boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName,
+			String lmGoodsDispTaxKbn) {
 
 		if (GrStr.isBlank(kokyakuDto.getKyaMailAddress())) return;
 
@@ -393,7 +398,7 @@ public class Hmml00501Logic extends HmmlLogic {
 		//本文
 		String text = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_BODY); //hmml00501.mail.body
 		text = this.replaceMessage(text, officeDto, kokyakuDto, reservationDto, reservationDetailsList, courseTicketList,
-				displayServiceTimeFlg, displayServicePriceFlg, rsvDataDto, shopName);
+				displayServiceTimeFlg, displayServicePriceFlg, rsvDataDto, shopName, lmGoodsDispTaxKbn);
 
 		//送信者アドレス
 		String fromMadd = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_FROM_ADDRESS); //hmml00501.mail.from.address

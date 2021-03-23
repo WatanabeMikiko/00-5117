@@ -312,7 +312,7 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 		// 予約確認メールを送信（顧客）
 		this.sendMailKaiin(officeDto, kokyakuDto, reservationDto, page.serviceItems,
 				selectedSalesCourseTicketsDetailsDtoItems, page.displayServiceTimeFlg, page.displayServicePriceFlg,
-				page.serviceTotalPrice, page.priceInputFlg, page.customizeCompany, shopName);
+				page.serviceTotalPrice, page.priceInputFlg, page.customizeCompany, shopName, page.lmGoodsDispTaxKbn, page.serviceTotalPriceIncludeTax);
 	}
 
 	/**
@@ -364,7 +364,8 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 	public void sendMailKaiin(OfficeDto officeDto, KokyakuDto kokyakuDto, ReservationDto reservationDto,
 			List<ReservationDetailsDto> reservationDetailsList,
 			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems, boolean displayServiceTimeFlg,
-			boolean displayServicePriceFlg, int serviceTotalPrice, boolean priceInputFlg, boolean customizeCompany, String shopName) {
+			boolean displayServicePriceFlg, int serviceTotalPrice, boolean priceInputFlg, boolean customizeCompany, String shopName,
+			String lmGoodsDispTaxKbn, int serviceTotalPriceIncludeTax) {
 
 		if (GrStr.isBlank(kokyakuDto.getKyaMailAddress()))
 			return;
@@ -392,10 +393,10 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 		}
 		subject = this.replaceKaiinMessage(subject, officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, displayServiceTimeFlg, displayServicePriceFlg,
-				serviceTotalPrice, priceInputFlg, shopName);
+				serviceTotalPrice, priceInputFlg, shopName, lmGoodsDispTaxKbn, serviceTotalPriceIncludeTax);
 		text = this.replaceKaiinMessage(text, officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, displayServiceTimeFlg, displayServicePriceFlg,
-				serviceTotalPrice, priceInputFlg, shopName);
+				serviceTotalPrice, priceInputFlg, shopName, lmGoodsDispTaxKbn, serviceTotalPriceIncludeTax);
 		// 送信者アドレス
 		String fromMadd = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMK01003_MAIL_FROM_ADDRESS); // hmmk01003.mail.from.address
 		// 送信者表示名

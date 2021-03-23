@@ -701,7 +701,9 @@ public class Hmmk010Logic extends HmmkLogic {
 			boolean displayServicePriceFlg,
 			int serviceTotalPrice,
 			boolean priceInputFlg,
-			String shopName
+			String shopName,
+			String lmGoodsDispTaxKbn,
+			int serviceTotalPriceIncludeTax
 			) {
 
 		if (message == null) {
@@ -755,6 +757,10 @@ public class Hmmk010Logic extends HmmkLogic {
 
 				NumberFormat nfNum = NumberFormat.getNumberInstance();
 				reservationStartTime += "\n\n" + "■合計金額：\n" + nfNum.format(serviceTotalPrice) + " 円";
+
+				if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+					reservationStartTime += "\n" + "(税込 " + nfNum.format(serviceTotalPriceIncludeTax) + " 円)";
+				}
 
 				//会計時金額入力の商品有り
 				if (priceInputFlg) {

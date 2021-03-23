@@ -139,6 +139,12 @@ public class Hmml03002Page extends Hmml01002Page{
 	@PageScope
 	public String goodsName;
 
+	/**
+	 * LiveMembers商品価格消費税区分
+	 */
+	@PageScope
+	public String lmGoodsDispTaxKbn;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -178,6 +184,8 @@ public class Hmml03002Page extends Hmml01002Page{
 		//必要項目の設定等を行う
 		this.lmappSetSessionStatus(true, hmml03002Logic);
 
+		this.lmGoodsDispTaxKbn = hmml03002Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
+
 		//マルチログイン対応後はログアウト状態を許さない
 		if(this.isLmappMultiLogin() && (this.logoutStatus == null || this.logoutStatus)){
 			return Hmml02000Page.class;
@@ -187,7 +195,7 @@ public class Hmml03002Page extends Hmml01002Page{
 		this.suppressAskByTel03002 = this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.HMML_CUSTOMIZE_SUPPRESS_ASK_BY_TEL);
 
 		// 予約機能使用可能判定
-		this.availableReservation = this.hmml03002Logic.isAvailableReservation(this.sCompanyCd, this.sOfficeCd);
+		this.availableReservation = hmml03002Logic.isAvailableReservation(this.sCompanyCd, this.sOfficeCd);
 		if(!this.availableReservation) {
 			if(this.isLmappMultiLogin()) {
 				return Hmml02004Page.class;
@@ -497,6 +505,17 @@ public class Hmml03002Page extends Hmml01002Page{
 		return (null != this.suppressAskByTel03002 && this.suppressAskByTel03002.equals(HmConst.HM_CUSTOMIZE_ON)) ? true : false;
 	}
 
+	/**
+	 * 商品価格表示が税抜きならtrue
+	 * @return
+	 */
+	public boolean isGoodsPriceTax() {
+		if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)){
+			return true;
+		}else  {
+			return false;
+		}
+	}
 
 
 }

@@ -471,7 +471,7 @@ public class Hmml01003Logic extends Hmml010Logic {
 		// 予約確認メールを送信（顧客）
 		this.sendMailKaiin(officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, page.displayServiceTimeFlg, page.displayServicePriceFlg,
-				page.hmmlDataDto, page.priceInputFlg, page.customizeCompany, shopName);
+				page.hmmlDataDto, page.priceInputFlg, page.customizeCompany, shopName, page.lmGoodsDispTaxKbn);
 
 		try {
 			// 予約確認メールを送信（店舗）
@@ -548,7 +548,8 @@ public class Hmml01003Logic extends Hmml010Logic {
 	protected String replaceKaiinMessage(String message, OfficeDto officeDto, KokyakuDto kokyakuDto,
 			ReservationDto reservationDto, List<ReservationDetailsDto> reservationDetailsList,
 			List<SalesCourseTicketsDetailsDto> courseItem, boolean displayServiceTimeFlg,
-			boolean displayServicePriceFlg, HmmlDataDto hmmlDataDto, boolean priceInputFlg, String shopName) {
+			boolean displayServicePriceFlg, HmmlDataDto hmmlDataDto, boolean priceInputFlg, String shopName,
+			String lmGoodsDispTaxKbn) {
 
 		if (message == null) {
 			return null;
@@ -611,6 +612,10 @@ public class Hmml01003Logic extends Hmml010Logic {
 
 				NumberFormat nfNum = NumberFormat.getNumberInstance();
 				reservationStartTime += "\n\n" + "■合計金額：\n" + nfNum.format(hmmlDataDto.getServiceTotalPrice()) + " 円";
+
+				if(HmConst.LM_GOODS_DISP_TAX_KBN_ZEINUKI.equals(lmGoodsDispTaxKbn)) {
+					reservationStartTime += "\n" + "(税込 " + nfNum.format(hmmlDataDto.getServiceTotalPriceIncludeTax()) + " 円)";
+				}
 
 				// 会計時金額入力の商品有り
 				if (priceInputFlg) {
@@ -694,7 +699,8 @@ public class Hmml01003Logic extends Hmml010Logic {
 	public void sendMailKaiin(OfficeDto officeDto, KokyakuDto kokyakuDto, ReservationDto reservationDto,
 			List<ReservationDetailsDto> reservationDetailsList,
 			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems, boolean displayServiceTimeFlg,
-			boolean displayServicePriceFlg, HmmlDataDto hmmlDataDto, boolean priceInputFlg, boolean customizeCompany, String shopName) {
+			boolean displayServicePriceFlg, HmmlDataDto hmmlDataDto, boolean priceInputFlg, boolean customizeCompany, String shopName,
+			String lmGoodsDispTaxKbn) {
 
 		if (GrStr.isBlank(kokyakuDto.getKyaMailAddress()))
 			return;
@@ -721,10 +727,10 @@ public class Hmml01003Logic extends Hmml010Logic {
 		}
 		subject = this.replaceKaiinMessage(subject, officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, displayServiceTimeFlg, displayServicePriceFlg, hmmlDataDto,
-				priceInputFlg, shopName);
+				priceInputFlg, shopName,lmGoodsDispTaxKbn);
 		body = this.replaceKaiinMessage(body, officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, displayServiceTimeFlg, displayServicePriceFlg, hmmlDataDto,
-				priceInputFlg, shopName);
+				priceInputFlg, shopName,lmGoodsDispTaxKbn);
 		// 送信者アドレス
 		String fromMailAdd = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML01003_MAIL_FROM_ADDRESS); // hmml01003.mail.from.address
 		// 送信者表示名

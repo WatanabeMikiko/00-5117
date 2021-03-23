@@ -145,7 +145,7 @@ public class Hmmk01006Logic extends Hmmk010Logic {
 
 		//予約取消メール送信（会員向け）
 		this.sendMailKaiin(officeDto,  kokyakuDto, page.reservationDto, page.serviceItems, courseTicketList,
-				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.serviceTotalPrice, page.priceInputFlg, shopName);
+				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.serviceTotalPrice, page.priceInputFlg, shopName, page.lmGoodsDispTaxKbn, page.serviceTotalPriceIncludeTax);
 	}
 
 	/**
@@ -171,7 +171,9 @@ public class Hmmk01006Logic extends Hmmk010Logic {
 		boolean displayServicePriceFlg,
 		int serviceTotalPrice,
 		boolean priceInputFlg,
-		String shopName
+		String shopName,
+		String lmGoodsDispTaxKbn,
+		int serviceTotalPriceIncludeTax
 		) {
 
 		if (GrStr.isBlank(kokyakuDto.getKyaMailAddress())) return;
@@ -188,12 +190,12 @@ public class Hmmk01006Logic extends Hmmk010Logic {
 		String subject = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML01003_KAIIN_MAIL_SUBJECT_DELETE); //hmmk01003.kaiin.mail.subject.delete
 		subject = this.replaceKaiinMessage(subject, officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, displayServiceTimeFlg, displayServicePriceFlg,
-				serviceTotalPrice, priceInputFlg, shopName);
+				serviceTotalPrice, priceInputFlg, shopName, lmGoodsDispTaxKbn, serviceTotalPriceIncludeTax);
 		//本文
 		String text = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMK01003_KAIIN_MAIL_BODY_DELETE); //hmmk01003.kaiin.mail.body.delete
 		text = this.replaceKaiinMessage(text, officeDto, kokyakuDto, reservationDto, reservationDetailsList,
 				selectedSalesCourseTicketsDetailsDtoItems, displayServiceTimeFlg, displayServicePriceFlg,
-				serviceTotalPrice, priceInputFlg, shopName);
+				serviceTotalPrice, priceInputFlg, shopName, lmGoodsDispTaxKbn, serviceTotalPriceIncludeTax);
 
 		//送信者アドレス
 		String fromMadd = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMK01003_MAIL_FROM_ADDRESS); //hmmk01003.mail.from.address
