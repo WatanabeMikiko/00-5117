@@ -5,13 +5,13 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.dto.HirePurchaseDepositSearchDto;
-import jp.co.groony.hm.dto.HirePurchaseDto;
-import jp.co.groony.hm.dto.ReceivableDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.HirePurchaseDepositSearchDto;
+import jp.co.groony.hm.dto.HirePurchaseDto;
+import jp.co.groony.hm.dto.ReceivableDto;
 
 /**
  * 分割払DAO
@@ -2019,28 +2019,78 @@ public interface HirePurchaseDao {
 	 * @return true：同期が必要あり、false:同期必要なし
 	 */
 	@Sql(
-		"SELECT EXISTS ( \r\n" + 
-		"	SELECT 1 \r\n" + 
-		"	FROM hire_purchase \r\n" + 
-		"	WHERE company_cd = /*companyCd*/ \r\n" + 
-		"	AND office_cd = /*officeCd*/ \r\n" + 
-		"	AND term_id = /*termId*/ \r\n" + 
-		"	AND sales_no = /*salesNo*/ \r\n" + 
-		"	AND sales_details_no = /*salesDetailsNo*/ \r\n" + 
-		"	AND sync_key_date > /*hpSyncKeyDate*/ \r\n" + 
-		") \r\n" + 
-		"OR EXISTS ( \r\n" + 
-		"	SELECT 1 \r\n" + 
-		"	FROM hire_purchase_details \r\n" + 
-		"	WHERE company_cd = /*companyCd*/ \r\n" + 
-		"	AND office_cd = /*officeCd*/ \r\n" + 
-		"	AND term_id = /*termId*/ \r\n" + 
-		"	AND sales_no = /*salesNo*/ \r\n" + 
-		"	AND sales_details_no = /*salesDetailsNo*/ \r\n" + 
-		"	AND sync_key_date > /*hpdSyncKeyDate*/ \r\n" + 
+		"SELECT EXISTS ( \r\n" +
+		"	SELECT 1 \r\n" +
+		"	FROM hire_purchase \r\n" +
+		"	WHERE company_cd = /*companyCd*/ \r\n" +
+		"	AND office_cd = /*officeCd*/ \r\n" +
+		"	AND term_id = /*termId*/ \r\n" +
+		"	AND sales_no = /*salesNo*/ \r\n" +
+		"	AND sales_details_no = /*salesDetailsNo*/ \r\n" +
+		"	AND sync_key_date > /*hpSyncKeyDate*/ \r\n" +
+		") \r\n" +
+		"OR EXISTS ( \r\n" +
+		"	SELECT 1 \r\n" +
+		"	FROM hire_purchase_details \r\n" +
+		"	WHERE company_cd = /*companyCd*/ \r\n" +
+		"	AND office_cd = /*officeCd*/ \r\n" +
+		"	AND term_id = /*termId*/ \r\n" +
+		"	AND sales_no = /*salesNo*/ \r\n" +
+		"	AND sales_details_no = /*salesDetailsNo*/ \r\n" +
+		"	AND sync_key_date > /*hpdSyncKeyDate*/ \r\n" +
 		") "
 		)
 	@Arguments({"companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo", "hpSyncKeyDate", "hpdSyncKeyDate"})
 	public boolean isExistsBySyncKeyDate(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo,
 			Timestamp hpSyncKeyDate, Timestamp hpdSyncKeyDate);
+
+	/**
+	 * 解約チケットの検索
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql(
+		"SELECT " +
+			"EXISTS( " +
+				"SELECT " +
+					"* " +
+				"FROM " +
+					"sales_course_tickets " +
+				"WHERE " +
+					"company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id = /*termId*/ " +
+					"AND sales_no = /*salesNo*/ " +
+					"AND sales_details_no = /*salesDetailsNo*/ " +
+					"AND cancel_sales_no is not null " +
+			") " +
+			"OR EXISTS( " +
+				"SELECT " +
+					"* " +
+				"FROM " +
+					"sales_charge_tickets_history scth " +
+				"LEFT JOIN " +
+					"sales_charge_tickets sct " +
+				"ON " +
+					"scth.company_cd = sct.company_cd " +
+					"AND scth.office_cd = sct.office_cd " +
+					"AND scth.term_id = sct.term_id " +
+					"AND scth.sales_charge_tickets_no = sct.sales_charge_tickets_no " +
+					" " +
+				"WHERE " +
+					"scth.company_cd = /*companyCd*/ " +
+					"AND scth.office_cd = /*officeCd*/ " +
+					"AND scth.term_id = /*termId*/ " +
+					"AND scth.sales_no = /*salesNo*/ " +
+					"AND scth.sales_details_no = /*salesDetailsNo*/ " +
+					"AND sct.cancel_sales_no is not null " +
+				")"
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo" })
+	public boolean isExistsCancelTicket(Integer companyCd, Integer officeCd,
+			String termId, Integer salesNo, Integer salesDetailsNo);
 }

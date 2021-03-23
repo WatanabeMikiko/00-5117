@@ -482,7 +482,11 @@ public class Hmma017A2Page extends Hmma017Page{
 
         //売掛商品詳細の解約チケットフラグを取得
         if(this.hirePurchaseDetailsItems != null) {
-        	this.canceledTicketFlag = hmma017A2Logic.getCancelledTicketFlag(this.hirePurchaseDetailsItems);
+        	this.canceledTicketFlag = hmma017A2Logic.getCancelledTicketFlag(this.companyCd,
+					this.officeCd,
+					this.termId,
+					this.salesNo,
+					this.salesDetailsNo);
         }
 
 		return null;
