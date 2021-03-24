@@ -1960,7 +1960,7 @@ public interface HansokuUserDao {
 			"  ,hu.ha_user_name   AS ha_user_name " +
 			"  ,hu.tenpo_group_no AS tenpo_group_no " +
 			"  ,hu.ha_user_grp_cd AS ha_user_grp_cd " +
-			"  ,null AS dsp_order " +
+			"  ,hud.dsp_order AS dsp_order " +
 			" FROM ( SELECT DISTINCT ha_user_id FROM ( SELECT company_cd, office_cd, sal_term_id AS term_id, sales_no " +
 // △主担当者(sales.sal_ha_user_id)のみでなく全担当者(sales_staff.ha_user_id)を参照する△
 			"  FROM " +
@@ -1983,6 +1983,10 @@ public interface HansokuUserDao {
 //			" AND s.sal_ha_user_id = hu.ha_user_id " +
 			" AND s.ha_user_id = hu.ha_user_id " +
 // △主担当者(sales.sal_ha_user_id)のみでなく全担当者(sales_staff.ha_user_id)を参照する△
+			" LEFT JOIN ha_user_dsp_order hud " +
+			" ON hu.company_cd = hud.company_cd " +
+			" AND hu.ha_user_id = hud.ha_user_id " +
+			" AND hud.office_cd = /*officeCd*/ " +
 			" ORDER BY dsp_order ASC, ha_user_id ASC " +
 			"/*IF dispCntFrom != null && dispCnt != null*/ " +
 			" OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/9 " +
