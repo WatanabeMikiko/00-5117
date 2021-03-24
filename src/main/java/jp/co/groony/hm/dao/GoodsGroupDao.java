@@ -813,7 +813,7 @@ public interface GoodsGroupDao {
 			" 	WHERE " +
 			" 	 gg.company_cd = /*company_cd*/ " +
 			" 	AND gg.tenpo_group_no = /*tenpo_group_no*/ " +
-			" 	UNION ALL " +
+			" 	UNION " +
 			" 	SELECT " +
 			" 	 gg.*  " +
 			" 	FROM " +
