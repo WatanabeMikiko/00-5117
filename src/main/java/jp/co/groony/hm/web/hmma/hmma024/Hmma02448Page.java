@@ -503,8 +503,13 @@ public class Hmma02448Page extends Hmma024Page{
 				if ( 0 < nowSupplierCd ) {
 					// 仕入れコードに対応つけて注文リストを設定する
 					orderListBySupplier.put(nowSupplierCd, data) ;
-					// 新しい注文リストを作成する
-					data = new ArrayList<OrderListDetailsDto>() ;
+					if (orderListBySupplier.containsKey(nextSupplierCd)) {
+						// 注文リストを取得する
+						data = orderListBySupplier.get(nextSupplierCd);
+					} else {
+						// 新しい注文リストを作成する
+						data = new ArrayList<OrderListDetailsDto>() ;
+					}
 				}
 				// 仕入先が切り替える
 				nowSupplierCd = nextSupplierCd ;
