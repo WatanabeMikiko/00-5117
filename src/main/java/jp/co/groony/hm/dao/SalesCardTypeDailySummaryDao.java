@@ -1,15 +1,15 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.SalesCardTypeDailySummaryDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.SalesCardTypeDailySummaryDto;
 
 /**
  * @author s.miki
@@ -35,13 +35,19 @@ public interface SalesCardTypeDailySummaryDao {
 			+"max(used_card_name) used_card_name, "
 			+"sum(used_card_count) used_card_count, "
 			+"sum(used_card_price) used_card_price "
-		+"from "
-			+"sales_card_type_daily_summary "
-		+"where "
-			+"company_cd = /*company_cd*/0 and "
-			+"office_cd = /*office_cd*/0 and "
-			+"open_date >= /*open_date_start*/'00000000' and "
-			+"open_date <= /*open_date_end*/'00000000' "
+		+"from ( "
+			+"SELECT "
+			+"  card_type_cd "
+			+", first_value(used_card_name) OVER (PARTITION BY card_type_cd ORDER BY open_date DESC) AS used_card_name "
+			+", used_card_count "
+			+", used_card_price "
+			+", open_date "
+			+"FROM sales_card_type_daily_summary "
+			+"WHERE company_cd = /*company_cd*/0 "
+			+"AND office_cd = /*office_cd*/0 "
+			+"AND open_date >= /*open_date_start*/'00000000' "
+			+"AND open_date <= /*open_date_end*/'00000000' "
+		+ ") a "
 		+"group by "
 			+"card_type_cd "
 		+"order by "
