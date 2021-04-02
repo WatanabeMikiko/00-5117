@@ -3211,7 +3211,11 @@ public interface SalesResultsTantouHikakuDao {
 			"AND tbl.srdtg_ha_user_id = hu.ha_user_id " +
 			"AND tbl.discount_ticket_id = dt.discount_ticket_id " +
 			"WHERE hu.company_cd = /*companyCd*/ " +
+			"/*IF haUserIdList != null && haUserIdList.size() > 0*/ " +
 			"AND hu.ha_user_id IN /*haUserIdList*/('user1', 'user2') " +
+			"--ELSE " +
+			"AND hu.ha_user_id IN ('') " +
+			"/*END*/ " +
 			"AND dt.discount_ticket_id IS NOT NULL " +
 			"ORDER BY  srdtg_ha_user_id, discount_ticket_id "
 		)
