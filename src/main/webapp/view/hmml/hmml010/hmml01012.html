@@ -24,6 +24,12 @@
 
 <script type="text/javascript">
 <!--
+$(function(){
+    $("#syoukaiMap").hide();
+    $("#syoukaiMapLink").on("click", function() {
+        $("#syoukaiMap").slideToggle();
+    });
+});
 var submitcount = 1;
 function doubleSubmitChk() {
 	if (submitcount > 0) {
@@ -130,11 +136,16 @@ $(function(){
 		<h4><span id="ofName"  te:omittag="true"/></h4>
 		<span id="isNotNullOfAddress" te:omittag="true">
 			<p>
-				<span id="ofAddress"  te:omittag="true"/>&nbsp;
+				<span id="ofAddress"  te:omittag="true"/>
 				<span id="isNotNullSyoukaiMapUrl" te:omittag="true">
-					<a id="syoukaiMap" href="dummy" target="_blank"><img src="../../../img/ico/googlemap.png" style="width:30px;" /></a>
+					&nbsp;<a id="syoukaiMapLink" style="cursor:pointer;" target="_blank"><img src="../../../img/ico/googlemap.png" style="width:30px;" /></a>
 				</span>
 			</p>
+			<span id="isNotNullSyoukaiMapUrl-2" te:omittag="true">
+			<p id="syoukaiMap" class="mgt10">
+				<span id="syoukaiMapUrl" te:omittag="true" te:escape="false"/>
+			</p>
+			</span>
 		</span>
 		<span id="isNotNullOfTel1" te:omittag="true">
 			<p><a id="ofTel1Link" href="dummy"><span id="ofTel1" te:omittag="true"/></a></p>

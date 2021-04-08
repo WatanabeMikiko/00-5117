@@ -560,10 +560,6 @@ public class Hmml01012Page extends Hmml01003Page {
 		return GrStr.isBlank(this.syoukaiMapUrl);
 	}
 
-	public String getsyoukaiMapHref() {
-		return this.syoukaiMapUrl;
-	}
-
 	/**
 	 * 対象店舗が１つ(true)
 	 * @return
