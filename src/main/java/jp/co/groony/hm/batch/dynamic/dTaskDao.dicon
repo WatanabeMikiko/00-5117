@@ -753,7 +753,7 @@
 	</component>
 
 	<!-- 予約ページ設定Dao -->
-	<component name="reservationTextManagementDao" class="jp.co.groony.hm.dao.ReservationTextManagementDao">
+	<component name="ReservationTextManagementDao" class="jp.co.groony.hm.dao.ReservationTextManagementDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
 

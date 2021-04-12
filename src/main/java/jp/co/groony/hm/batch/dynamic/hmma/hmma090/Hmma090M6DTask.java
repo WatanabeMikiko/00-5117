@@ -24,12 +24,14 @@ import jp.co.groony.hm.dao.ParamMastDao;
 import jp.co.groony.hm.dao.ReservationOshiraseDao;
 import jp.co.groony.hm.dao.ReservationOshiraseKokyakuDao;
 import jp.co.groony.hm.dao.ReservationOshiraseOfficeDao;
+import jp.co.groony.hm.dao.ReservationTextManagementDao;
 import jp.co.groony.hm.dto.KokyakuLmappPushResultsDto;
 import jp.co.groony.hm.dto.KokyakuLmappRegistrationDto;
 import jp.co.groony.hm.dto.ParamMastDto;
 import jp.co.groony.hm.dto.ReservationOshiraseDto;
 import jp.co.groony.hm.dto.ReservationOshiraseKokyakuDto;
 import jp.co.groony.hm.dto.ReservationOshiraseOfficeDto;
+import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
 import net.arnx.jsonic.JSON;
@@ -97,6 +99,12 @@ public class Hmma090M6DTask extends HmDTask{
 	 * 顧客LiveMembersアプリプッシュ通知処理結果DAO
 	 */
 	public KokyakuLmappPushResultsDao kokyakuLmappPushResultsDao;
+
+
+	/**
+	 * 予約ページ設定DAO
+	 */
+	public ReservationTextManagementDao reservationTextManagementDao;
 
 	/**
 	 * コンストラクタ
@@ -189,7 +197,14 @@ public class Hmma090M6DTask extends HmDTask{
 				List<KokyakuLmappRegistrationDto> kokyakuLmappRegistrationDtoList = null;
 				List<String> tokenList = null;
 				HashMap<String, Object> pushResults = null;
+				ReservationTextManagementDto rtmDto = null;
 				for(Integer officeCd : officeCdList) {
+
+					rtmDto = reservationTextManagementDao.selectById(this.pCompanyCd, officeCd);
+					if (rtmDto != null && !rtmDto.isPushOshiraseUpdateFlg()) {
+						continue;
+					}
+
 					while (true) {
 
 						if(lmappMultiLogin) {
@@ -223,6 +238,7 @@ public class Hmma090M6DTask extends HmDTask{
 						//レスポンス
 						if (pushResults != null) {
 							if(lmappMultiLogin) {
+								@SuppressWarnings("unchecked")
 								List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
 								if (resultsList != null && resultsList.size() > 0) {
 
@@ -241,6 +257,7 @@ public class Hmma090M6DTask extends HmDTask{
 								//処理件数が一致
 								if (String.valueOf(tokenList.size()).equals(String.valueOf(pushResults.get("success")))) {
 
+									@SuppressWarnings("unchecked")
 									List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
 									if (resultsList != null && resultsList.size() > 0) {
 
