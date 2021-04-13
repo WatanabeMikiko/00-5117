@@ -203,7 +203,7 @@ function openGoodsListSerchDialog(){
 	}
 
 	// 初期レンダリング時のパフォーマンスを考慮して、モーダルオープンが操作されてからiframeにて対象のページを参照する。
-	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="650px" src="../hmma024/hmma0244C.html" frameborder="0"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="650px" src="../hmma024/hmma0244C.html?newwindow=true" frameborder="0"/>';
 	$("#goodsListSerchModal").html( html );
 
 	// 送信先履歴一覧モーダル設定
