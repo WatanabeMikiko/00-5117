@@ -11,6 +11,7 @@ import jp.co.groony.hm.dto.GoodsGroupDto;
 import jp.co.groony.hm.dto.GoodsOptionDto;
 import jp.co.groony.hm.web.hmme.HmmePage;
 import jp.co.groony.util.GrStr;
+import jp.co.groony.hm.web.hmme.hmme000.Hmme00001Page;
 
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
@@ -203,6 +204,10 @@ public class Hmme00104Page extends HmmePage {
 	 */
 	public Class<? extends HmmePage> initialize() throws IOException {
 
+		if (session.getAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER) == null) {
+			ecpNotRegularCustomer = hmme00104Logic.isEcpNotRegularCustomer(eCompanyCd, eOfficeCd);
+			session.setAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER, ecpNotRegularCustomer);
+		}
     	//会社コード、オフィスコードをセッションから取得
     	getCompanyParamFromSession();
 
@@ -210,6 +215,9 @@ public class Hmme00104Page extends HmmePage {
 
     	//画像の取得
     	hmme00104Logic.setEcProperty(this);
+
+    	// 直接hmme00104を開かれた場合のためセッションに値を保存する
+    	setSessionParam();
 
 		return null;
 	}
@@ -221,6 +229,11 @@ public class Hmme00104Page extends HmmePage {
 	 */
 	public Class<? extends HmmePage> prerender() throws IOException  {
 
+		// 一見様お断りかつ未ログイン時はメンテナンス中画面に遷移する
+		Boolean logined = isEcLogined();
+		if (!this.ecpNotRegularCustomer && !logined) {
+			return Hmme00001Page.class;
+		}
     	//商品の取得
     	GoodsDto goodsDto = hmme00104Logic.getGoodsDto(this, gdsGoodsId);
     	//公開商品コード
@@ -589,6 +602,15 @@ public class Hmme00104Page extends HmmePage {
 	 * @return String
 	 */
 	public String getLayout(){
+
+		if (this.ecpLayoutNo == null) {
+			getCompanyParamFromSession();
+			try {
+				this.hmme00104Logic.setEcProperty(this);
+			} catch(IOException e) {
+				// throwしない
+			}
+		}
 
 		super.getLayout();
 

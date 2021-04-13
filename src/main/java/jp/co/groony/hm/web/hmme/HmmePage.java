@@ -1087,4 +1087,12 @@ public abstract class HmmePage extends HmPage {
 		}
 	}
 
+	/**
+	 * セッションからログイン状態を取得し返す
+	 * @return ログイン状態(true＝ログイン中)
+	 */
+	public boolean isEcLogined() {
+		Boolean logined = (Boolean) session.getAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER_LOGINED);
+    	return logined == null ? false : logined;
+	}
 }

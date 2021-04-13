@@ -263,8 +263,9 @@ public class Hmme00000Page extends HmmePage {
 			return doLogin();
 		}
 
-		Boolean logined = (Boolean) session.getAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER_LOGINED);
-    	logined = logined == null ? false : logined;
+//		Boolean logined = (Boolean) session.getAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER_LOGINED);
+//    	logined = logined == null ? false : logined;
+		Boolean logined = isEcLogined();
 
     	GoToPage gotoPage = hmme00000Logic.isGotoPage(ecpNotRegularCustomer, logined, this.getEcKokyakuLoginDto());
     	session.setAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER_LOGINED, false);

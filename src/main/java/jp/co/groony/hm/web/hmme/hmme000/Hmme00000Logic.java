@@ -75,21 +75,6 @@ public class Hmme00000Logic extends HmmeLogic {
 	}
 
 	/**
-	 * 一見様許可状態取得
-	 * @param eCompanyCd
-	 * @param eOfficeCd
-	 * @return
-	 */
-	public boolean isEcpNotRegularCustomer(Integer eCompanyCd, Integer eOfficeCd) {
-
-		EcPropertyDto ecPropertyDto = this.ecPropertyDao.selectById(eCompanyCd, eOfficeCd);
-		if (ecPropertyDto == null) {
-			return false;
-		}
-		return ecPropertyDto.isEcpNotRegularCustomer();
-
-	}
-	/**
 	 * 遷移ページ定数
 	 *
 	 */

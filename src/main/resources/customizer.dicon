@@ -222,7 +222,7 @@
           <!-- インターセプター除外クラスの指定 -->
           <initMethod name="addIgnoreClassPattern">
             <arg>"jp.co.groony.hm.web"</arg>
-            <arg>"HmmeLayoutPage,Hmme00000Page,Hmme00100Page,Hmme00114Page,Hmme00115Page,Hmme00116Page,Hmme00117Page,Hmme00118Page,Hmme00101Page,Hmme00001Page"</arg>
+            <arg>"HmmeLayoutPage,Hmme00000Page,Hmme00100Page,Hmme00114Page,Hmme00115Page,Hmme00116Page,Hmme00117Page,Hmme00118Page,Hmme00101Page,Hmme00001Page,Hmme1LayoutPage,Hmme2LayoutPage,Hmme3LayoutPage,Hmme00104Page"</arg>
           </initMethod>
           <!-- インターセプターを適用するメソッド -->
           <property name="pointcut">"do.*, initialize, prerender"</property>
