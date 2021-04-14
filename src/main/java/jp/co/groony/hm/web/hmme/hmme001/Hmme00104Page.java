@@ -204,10 +204,10 @@ public class Hmme00104Page extends HmmePage {
 	 */
 	public Class<? extends HmmePage> initialize() throws IOException {
 
-		if (session.getAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER) == null) {
-			ecpNotRegularCustomer = hmme00104Logic.isEcpNotRegularCustomer(eCompanyCd, eOfficeCd);
-			session.setAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER, ecpNotRegularCustomer);
-		}
+		// 直接商品ページを開かれた場合用に一見様設定値を取得し直す
+		ecpNotRegularCustomer = hmme00104Logic.isEcpNotRegularCustomer(eCompanyCd, eOfficeCd);
+		session.setAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER, ecpNotRegularCustomer);
+
     	//会社コード、オフィスコードをセッションから取得
     	getCompanyParamFromSession();
 
@@ -230,7 +230,10 @@ public class Hmme00104Page extends HmmePage {
 	public Class<? extends HmmePage> prerender() throws IOException  {
 
 		// 一見様お断りかつ未ログイン時はメンテナンス中画面に遷移する
-		Boolean logined = isEcLogined();
+		Boolean logined = false;
+		if (this.ecKokyakuLoginDto != null) {
+			logined = this.ecKokyakuLoginDto.getKokyakuCd() == null ? false : true;
+		}
 		if (!this.ecpNotRegularCustomer && !logined) {
 			return Hmme00001Page.class;
 		}
