@@ -8,9 +8,7 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.MessageFormat;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -55,23 +53,6 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 /*----------------------------------------------*/
 /* 定数											*/
 /*----------------------------------------------*/
-	/**
-	 * 時間帯ごとのスタイル名 00:01 ～ 06:00 スタイル名
-	 */
-	private static final String HOURSTYLECLASS_1 = "style_1";
-	/**
-	 * 時間帯ごとのスタイル名 06:01 ～ 12:00 スタイル名
-	 */
-	private static final String HOURSTYLECLASS_2 = "style_2";
-	/**
-	 * 時間帯ごとのスタイル名 12:01 ～ 18:00 スタイル名
-	 */
-	private static final String HOURSTYLECLASS_3 = "style_3";
-	/**
-	 * 時間帯ごとのスタイル名 18:01 ～ 24:00 スタイル名
-	 */
-	private static final String HOURSTYLECLASS_4 = "style_4";
-
 
 	/**
 	 * 顧客 性別 Icon スタイル名 男性
@@ -438,160 +419,6 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	public Timestamp endTime;
 
 	/**
-	 * 予約開始時間リスト
-	 */
-	@SubapplicationScope
-	public List<HashMap<String, String>> startHourItems;
-
-	/**
-	 * 予約開始時間
-	 */
-	@SubapplicationScope
-	@Required
-	public String startHour;
-
-	/**
-	 * 予約開始時間（分）リスト
-	 */
-	@SubapplicationScope
-	public List<HashMap<String, String>> startMinutesItems;
-
-	/**
-	 * 予約開始時間（分）
-	 */
-	@SubapplicationScope
-	@Required
-	public String startMinutes;
-
-	/**
-	 * 予約終了時間リスト
-	 */
-	@SubapplicationScope
-	public List<HashMap<String, String>> endHourItems;
-
-	/**
-	 * 予約終了時間
-	 */
-	@SubapplicationScope
-	@Required
-	public String endHour;
-
-	/**
-	 * 予約終了時間（分）リスト
-	 */
-	@SubapplicationScope
-	public List<HashMap<String, String>> endMinutesItems;
-
-	/**
-	 * 予約終了時間（分）
-	 */
-	@SubapplicationScope
-	@Required
-	public String endMinutes;
-
-	/**
-	 * 予約開始時間 目盛り リスト
-	 */
-	@SubapplicationScope
-	public List<String> startHourScaleItems;
-
-	/**
-	 * 予約開始時間 目盛り
-	 */
-	@SubapplicationScope
-	public String startHourScale;
-
-	/**
-	 * 予約開始時間 目盛り Index
-	 */
-	@SubapplicationScope
-	public Integer startHourScaleIndex;
-
-	/**
-	 * 予約開始時間（分）目盛り リスト
-	 */
-	@SubapplicationScope
-	public List<String> startMinutesScaleItems;
-
-	/**
-	 * 予約開始時間（分）目盛り
-	 */
-	@SubapplicationScope
-	public String startMinutesScale;
-
-	/**
-	 * 予約開始時間（分）目盛り Index
-	 */
-	@SubapplicationScope
-	public Integer startMinutesScaleIndex;
-
-	/**
-	 * 予約終了時間 目盛り リスト
-	 */
-	@SubapplicationScope
-	public List<String> endHourScaleItems;
-
-	/**
-	 * 予約終了時間 目盛り
-	 */
-	@SubapplicationScope
-	public String endHourScale;
-
-	/**
-	 * 予約終了時間 目盛り Index
-	 */
-	@SubapplicationScope
-	public Integer endHourScaleIndex;
-
-	/**
-	 * 予約開始時間（分）目盛り リスト
-	 */
-	@SubapplicationScope
-	public List<String> endMinutesScaleItems;
-
-	/**
-	 * 予約開始時間（分）目盛り
-	 */
-	@SubapplicationScope
-	public String endMinutesScale;
-
-	/**
-	 * 予約開始時間（分）目盛り Index
-	 */
-	@SubapplicationScope
-	public Integer endMinutesScaleIndex;
-
-	/**
-	 * 予約開始時間
-	 */
-	@SubapplicationScope
-	public String stHh;
-
-	/**
-	 * 予約終了時間
-	 */
-	@SubapplicationScope
-	public String edHh;
-
-	/**
-	 * 予約開始時間（分）
-	 */
-	@SubapplicationScope
-	public String stMm;
-
-	/**
-	 * 予約終了時間（分）
-	 */
-	@SubapplicationScope
-	public String edMm;
-
-	/**
-	 * 予約開始時間 目盛り 幅
-	 */
-	@SubapplicationScope
-	public List<Integer> startEndHourScaleWidth;
-
-	/**
 	 * 予約更新の初期処理で
 	 * 商品の有無により商品担当設定ボタンの表示を切り替える
 	 */
@@ -904,87 +731,6 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 		this.reservationStartTime = this.getLogicClass().combineReservationDateTime(this.reservationDate, this.reservationStartTime, this.startTime);
 		this.reservationEndTime = this.getLogicClass().combineReservationDateTime(this.reservationDate, this.reservationEndTime, this.startTime);
 
-		// スライダー
-		setTimeSlider();
-	}
-
-	/**
-	 * 予約開始、終了スライダー設定
-	 */
-	protected void setTimeSlider(){
-		// 予約開始、終了スライダー設定
-		Calendar startCal = GrDate.cnvTimestamp2Calendar(startTime);
-		Calendar endCal = GrDate.cnvTimestamp2Calendar(endTime);
-		Calendar rsvStartCal = GrDate.cnvTimestamp2Calendar(reservationStartTime);
-		Calendar rsvEndCal = GrDate.cnvTimestamp2Calendar(reservationEndTime);
-		SimpleDateFormat sdf = new SimpleDateFormat("HH");
-
-		// 開始時間/終了時間 スライダー
-		this.startHourItems = new ArrayList<HashMap<String, String>>();
-		this.endHourItems = new ArrayList<HashMap<String, String>>();
-
-		this.startHourScaleItems = new ArrayList<String>();
-		this.endHourScaleItems = new ArrayList<String>();
-
-		while( !startCal.after(endCal) ) {
-			String dspStr = sdf.format(GrDate.calendarToTimestamp(startCal));
-			this.startHourScaleItems.add(dspStr);
-			this.endHourScaleItems.add(dspStr);
-			HashMap<String, String> hashMap = new HashMap<String, String>();
-			hashMap.put("label", dspStr);
-			hashMap.put("value", dspStr);
-			this.startHourItems.add(hashMap);
-			this.endHourItems.add(hashMap);
-			startCal.add(Calendar.HOUR, 1);	// 1時間加算
-		}
-		// スライダー初期設定値
-		this.startHour = sdf.format(GrDate.calendarToTimestamp(rsvStartCal));
-		this.endHour = sdf.format(GrDate.calendarToTimestamp(rsvEndCal));
-
-		this.stHh = this.startHourScaleItems.get(0);
-		this.edHh = this.startHourScaleItems.get(this.startHourScaleItems.size() - 1);
-
-		// 開始時間(分)/終了時間(分) スライダー
-		this.startMinutesItems = new ArrayList<HashMap<String, String>>();
-		this.endMinutesItems = new ArrayList<HashMap<String, String>>();
-
-		// 目盛り幅
-		this.startEndHourScaleWidth = new ArrayList<Integer>();
-		int hourMaxCount = this.startHourScaleItems.size();
-		Integer width = 148 / hourMaxCount;
-		Integer remainder = 148 - (width * hourMaxCount);
-
-		width -= 1;
-		for(int i=0 ; i < hourMaxCount ; i++) {
-			if(0 < remainder) {
-				this.startEndHourScaleWidth.add(width+1);
-				remainder--;
-			} else {
-				this.startEndHourScaleWidth.add(width);
-			}
-		}
-
-		this.startMinutesScaleItems = new ArrayList<String>();
-		this.endMinutesScaleItems = new ArrayList<String>();
-
-		for(int i=0; i < 60; i+=5) {
-			HashMap<String, String> hashMap = new HashMap<String, String>();
-			String mm = String.format("%1$02d", i);
-			this.startMinutesScaleItems.add(mm);
-			this.endMinutesScaleItems.add(mm);
-			hashMap.put("label", mm);
-			hashMap.put("value", mm);
-			this.startMinutesItems.add(hashMap);
-			this.endMinutesItems.add(hashMap);
-		}
-
-		this.stMm = this.startMinutesScaleItems.get(0);
-		this.edMm = this.startMinutesScaleItems.get(this.startMinutesScaleItems.size() - 1);
-
-		// スライダー初期設定値
-		sdf = new SimpleDateFormat("mm");
-		this.startMinutes = sdf.format(GrDate.calendarToTimestamp(rsvStartCal));
-		this.endMinutes = sdf.format(GrDate.calendarToTimestamp(rsvEndCal));
 	}
 
 	/**
@@ -1754,62 +1500,6 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	}
 
 	/**
-	 * 開始時間のスタイルクラス
-	 * @return クラス名
-	 */
-	public String getstHourScaleStyleClass(){
-		String valueStr = this.startHourScaleItems.get(this.startHourScaleIndex);
-		Integer hourValue = Integer.parseInt(valueStr);
-		if(0 <= hourValue && hourValue < 6) {
-			return HOURSTYLECLASS_1;
-		} else if (6 <= hourValue && hourValue < 12) {
-			return HOURSTYLECLASS_2;
-		} else if (12 <= hourValue && hourValue < 18) {
-			return HOURSTYLECLASS_3;
-		} else {
-			return HOURSTYLECLASS_4;
-		}
-	}
-
-	/**
-	 * 開始時間のスタイル
-	 * @return スタイル
-	 */
-	public String getstHourScaleStyle(){
-		int width = this.startEndHourScaleWidth.get(this.startHourScaleIndex);
-
-		return "width:"+width+"px";
-	}
-
-	/**
-	 * 終了時間のスタイルクラス
-	 * @return クラス名
-	 */
-	public String getedHourScaleStyleClass(){
-		String valueStr = this.endHourScaleItems.get(this.endHourScaleIndex);
-		Integer hourValue = Integer.parseInt(valueStr);
-		if(0 <= hourValue && hourValue < 6) {
-			return HOURSTYLECLASS_1;
-		} else if (6 <= hourValue && hourValue < 12) {
-			return HOURSTYLECLASS_2;
-		} else if (12 <= hourValue && hourValue < 18) {
-			return HOURSTYLECLASS_3;
-		} else {
-			return HOURSTYLECLASS_4;
-		}
-	}
-
-	/**
-	 * 終了時間のスタイルクラス
-	 * @return クラス名
-	 */
-	public String getedHourScaleStyle(){
-		int width = this.startEndHourScaleWidth.get(this.endHourScaleIndex);
-
-		return "width:"+width+"px";
-	}
-
-	/**
 	 * 顧客 Icon スタイルクラス
 	 * @return クラス名
 	 */
@@ -1852,32 +1542,6 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 		}
 
 		return false;
-	}
-
-	/**
-	 * 予約時間スライダーの表示可否
-	 * @return
-	 */
-	public String gethourTimesliderClass() {
-
-		if (isExistsOtherStuff()) {
-			return "kamehamehaHm028";
-		} else {
-			return "";
-		}
-	}
-
-	/**
-	 * 予約時間スライダーの表示可否
-	 * @return
-	 */
-	public String getminTimesliderClass() {
-
-		if (isExistsOtherStuff()) {
-			return "kamehamehaHm028";
-		} else {
-			return "";
-		}
 	}
 
 	/**

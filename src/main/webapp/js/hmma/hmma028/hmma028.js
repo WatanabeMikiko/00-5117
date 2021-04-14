@@ -12,21 +12,9 @@ function initDateTimePicker() {
 			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
 	});
 
-	// 開始時間
-	$('select#startHour').selectToUISlider({labels:0,tooltip:true,sliderOptions:{change:function(e,ui){getReservStart();}}}).hide();
-	// 開始 分
-	$('select#startMinutes').selectToUISlider({labels:0,tooltip:true,sliderOptions:{change:function(e,ui){getReservStart();}}}).hide();
-
-	// 終了時間
-	$('select#endHour').selectToUISlider({labels:0,tooltip:true,sliderOptions:{change:function(e,ui){getReservEnd();}}}).hide();
-	// 終了 分
-	$('select#endMinutes').selectToUISlider({labels:0,tooltip:true,sliderOptions:{change:function(e,ui){getReservEnd();}}}).hide();
-
 	//fix color
 	fixToolTipColor();
 
-	timeColorCheck( $('#startHour').val() , ".hm028StartM" );
-	timeColorCheck( $('#endHour').val() , ".hm028EndM" );
 }
 
 
@@ -39,33 +27,6 @@ function fixToolTipColor(){
 		var bColor = $(this).parents('.ui-slider-tooltip').css('backgroundColor');
 		$(this).css('border-top', bWidth+' solid '+bColor);
 	});
-}
-
-function getReservStart(){
-	var hour =$('#startHour').val();
-	var minutes =$('#startMinutes').val();
-	var outStr = hour+':'+minutes;
-	jQuery('#reservationStartTime').val(outStr).change();
-	timeColorCheck(hour , ".hm028StartM");
-}
-
-function getReservEnd(){
-	var hour =$('#endHour').val();
-	var minutes =$('#endMinutes').val();
-	var outStr = hour+':'+minutes;
-	jQuery('#reservationEndTime').val(outStr).change();
-	timeColorCheck(hour , ".hm028EndM");
-}
-
-/*
-timeColorCheck
-h=Hour , type=Class Name
-*/
-function timeColorCheck( h, type ){
-	$(type + ' .reserveTimeColor li').removeClass("style_1 style_2 style_3 style_4");
-	switch ( h ) {
-		case "00":$(type + ' .reserveTimeColor li').addClass("style_1");break;case "01":$(type + ' .reserveTimeColor li').addClass("style_1");break;case "02":$(type + ' .reserveTimeColor li').addClass("style_1");break;case "03":$(type + ' .reserveTimeColor li').addClass("style_1");break;case "04":$(type + ' .reserveTimeColor li').addClass("style_1");break;case "05":$(type + ' .reserveTimeColor li').addClass("style_1");break;case "06":$(type + ' .reserveTimeColor li').addClass("style_2");break;case "07":$(type + ' .reserveTimeColor li').addClass("style_2");break;case "08":$(type + ' .reserveTimeColor li').addClass("style_2");break;case "09":$(type + ' .reserveTimeColor li').addClass("style_2");break;case "10":$(type + ' .reserveTimeColor li').addClass("style_2");break;case "11":$(type + ' .reserveTimeColor li').addClass("style_2");break;case "12":$(type + ' .reserveTimeColor li').addClass("style_3");break;case "13":$(type + ' .reserveTimeColor li').addClass("style_3");break;case "14":$(type + ' .reserveTimeColor li').addClass("style_3");break;case "15":$(type + ' .reserveTimeColor li').addClass("style_3");break;case "16":$(type + ' .reserveTimeColor li').addClass("style_3");break;case "17":$(type + ' .reserveTimeColor li').addClass("style_3");break;case "18":$(type + ' .reserveTimeColor li').addClass("style_4");break;case "19":$(type + ' .reserveTimeColor li').addClass("style_4");break;case "20":$(type + ' .reserveTimeColor li').addClass("style_4");break;case "21":$(type + ' .reserveTimeColor li').addClass("style_4");break;case "22":$(type + ' .reserveTimeColor li').addClass("style_4");break;case "23":$(type + ' .reserveTimeColor li').addClass("style_4");break;
-	}
 }
 
 /**

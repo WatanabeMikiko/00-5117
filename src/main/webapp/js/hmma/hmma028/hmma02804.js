@@ -10,6 +10,8 @@ $(document).ready(function(){
 	//特定機材設定ボタン切替
 	disableDoSpecificEquipmentUseTime($('#specificEquipmentUseFlg').val())
 
+	$(".inputText.hm02804InputTime.timepicker").timepickerCustomize(5,true,undefined,undefined,false);
+
 });
 
 // メインフォームの名称を取得する

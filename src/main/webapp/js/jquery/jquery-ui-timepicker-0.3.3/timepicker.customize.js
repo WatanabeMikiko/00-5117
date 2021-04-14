@@ -1,6 +1,6 @@
 (function ( $ ) {
 
-	$.fn.timepickerCustomize = function(interval,ampm,maxHour,maxMinute){
+	$.fn.timepickerCustomize = function(interval,ampm,maxHour,maxMinute,deselect){
 
 		if(typeof interval !== "number"){
 			interval = 5;
@@ -18,6 +18,10 @@
 		}else{
 			maxHour = undefined;
 			maxMinute = undefined;
+		}
+
+		if(typeof deselect !== "boolean"){
+			deselect = true;
 		}
 
 		return this.each(function(index, element){
@@ -94,7 +98,7 @@
 							}
 						}
 					},
-					showDeselectButton: true,
+					showDeselectButton: deselect,
 					deselectButtonText: "クリア"
 			};
 

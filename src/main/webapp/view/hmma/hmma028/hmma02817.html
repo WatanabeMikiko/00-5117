@@ -14,13 +14,15 @@ xml:lang="ja" lang="ja">
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.12.custom.css"/>
 -->
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
-<link type="text/css" rel="stylesheet" href="../../../css/jquery/selecttouislider/ui.slider.extras.css"/>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
-<script type="text/javascript" language="javascript" src="../../../js/jquery/selecttouislider/selectToUISlider.jQuery.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma028.js?d=20170801"></script>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02817.js"></script>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui-timepicker-0.3.3/timepicker.customize.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui-timepicker-0.3.3/jquery.ui.timepicker.css" />
 
 <link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
 <link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
@@ -200,7 +202,7 @@ function registInsert() {
 									<td class="centerAlign" style="padding-bottom:13px;">
 
 										<span id="isNotExistsOtherStuff-2" te:omittag="true">
-											<input type="text" id="reservationStartTime" class="inputText hm02804InputTime arial" title="予約開始時間" readonly="readonly" />
+											<input type="text" id="reservationStartTime" class="inputText hm02804InputTime arial timepicker" title="予約開始時間" readonly="readonly" />
 											<span id="reservationStartTimeMessage" class="valimes"/>
 										</span>
 
@@ -215,7 +217,7 @@ function registInsert() {
 									<td class="centerAlign" style="padding-bottom:13px;">
 
 										<span id="isNotExistsOtherStuff-3" te:omittag="true">
-											<input type="text" id="reservationEndTime" class="inputText hm02804InputTime arial" title="予約終了時間" readonly="readonly" />
+											<input type="text" id="reservationEndTime" class="inputText hm02804InputTime arial timepicker" title="予約終了時間" readonly="readonly" />
 											<span id="reservationEndTimeMessage" class="valimes"/>
 										</span>
 
@@ -225,78 +227,9 @@ function registInsert() {
 
 									</td>
 								</tr>
-								<tr id="hourTimeslider" class="dummy">
-									<td>
-										<div class="hm028TimeCell">
-											<p class="startTxt"><span id="stHh-1" te:omittag="true"/></p>
-											<div class="background">&nbsp;</div>
-											<fieldset class="sliderInTD">
-												<!-- <legend>開始時間</legend> -->
-												<select id="startHour"></select>
-											</fieldset>
-											<p class="endTxt"><span id="edHh-1" te:omittag="true"/></p>
-
-											<!-- 開始時間帯ごとの色 -->
-											<ul class="reserveTimeColor">
-												<span id="startHourScaleItems">
-													<li id="stHourScale" class="dummy" style="dummy"><p><span id="startHourScale" te:omittag="true"/></p></li>
-												</span>
-											</ul>
-										</div>
-									</td>
-									<td>
-										<div class="hm028TimeCell">
-											<p class="startTxt"><span id="stHh-2" te:omittag="true"/></p>
-											<div class="background">&nbsp;</div>
-											<fieldset class="sliderInTD">
-												<!-- <legend>終了時間</legend> -->
-												<select id="endHour"></select>
-											</fieldset>
-											<p class="endTxt"><span id="edHh-2" te:omittag="true"/></p>
-											<!-- 終了時間帯ごとの色 -->
-											<ul class="reserveTimeColor">
-												<span id="endHourScaleItems">
-												<li id="edHourScale" class="dummy" style="dummy"><p><span id="endHourScale" te:omittag="true"/></p></li>
-												</span>
-											</ul>
-										</div>
-									</td>
-								</tr>
-								<tr id="minTimeslider" class="dummy">
-									<td>
-										<div class="hm028TimeCell hm028StartM">
-											<p class="startTxt"><span id="stMm-1" te:omittag="true"/></p>
-											<div class="background">&nbsp;</div>
-											<fieldset class="sliderInTD">
-												<!-- <legend>開始 分</legend> -->
-												<select id="startMinutes"></select>
-											</fieldset>
-											<p class="endTxt"><span id="edMm-1" te:omittag="true"/></p>
-											<!-- 開始時間帯（分）ごとの色 -->
-											<ul class="reserveTimeColor reserveTimeM">
-												<span id="startMinutesScaleItems">
-												<li id="stMinutesScale"><p><span id="startMinutesScale" te:omittag="true"/></p></li>
-												</span>
-											</ul>
-										</div>
-									</td>
-									<td>
-										<div class="hm028TimeCell hm028EndM">
-											<p class="startTxt"><span id="stMm-2" te:omittag="true"/></p>
-											<div class="background">&nbsp;</div>
-											<fieldset class="sliderInTD">
-												<!-- <legend>終了 分</legend> -->
-												<select id="endMinutes"></select>
-											</fieldset>
-											<p class="endTxt"><span id="edMm-2" te:omittag="true"/></p>
-											<!-- 開始時間帯（分）ごとの色 -->
-											<ul class="reserveTimeColor reserveTimeM">
-												<span id="endMinutesScaleItems">
-												<li id="edMinutesScale"><p><span id="endMinutesScale" te:omittag="true"/></p></li>
-												</span>
-											</ul>
-										</div>
-									</td>
+								<tr>
+									<td><div class="hm028TimeCell"></div><div class="hm028TimeCell"></div></td>
+									<td><div class="hm028TimeCell"></div><div class="hm028TimeCell"></div></td>
 								</tr>
 							</tbody>
 						</table>
