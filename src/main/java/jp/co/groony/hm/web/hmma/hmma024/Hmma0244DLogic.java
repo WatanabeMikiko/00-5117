@@ -1020,7 +1020,8 @@ public class Hmma0244DLogic extends Hmma024Logic {
 					//商品出庫数
 					Integer goodsOutCnt = goodsInOutCostDto.getGoodsOutCnt();
 					// 移動先店舗の入庫管理表へ移動商品情報を追加する
-					Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, orderGoodsCost) ;
+					Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd,
+							moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, orderGoodsCost) ;
 					if (null == goodsInNo) {
 						// 入庫管理表に対象商品（識別子として入庫事象も含む）がない場合
 
@@ -1053,7 +1054,8 @@ public class Hmma0244DLogic extends Hmma024Logic {
 						// 入庫管理表に対象商品（識別子として入庫事象も含む）がある場合
 
 						// 既存管理商品に対して入庫数を加算する
-						this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, moveGoodsCnt, orderGoodsCost) ;
+						this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn,
+								moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, goodsOutCnt, orderGoodsCost) ;
 						outCnt += goodsOutCnt;
 					}
 				}
@@ -1062,7 +1064,8 @@ public class Hmma0244DLogic extends Hmma024Logic {
 				//残り出庫数
 				Integer remainingCnt = moveGoodsCnt - outCnt;
 				// 移動先店舗の入庫管理表へ移動商品情報を追加する
-				Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, null) ;
+				Integer goodsInNo = this.goodsInManagementDetailsDao.getGoodsInNoByGoodsIndex(companyCd, moveToOfficeCd,
+						moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, null) ;
 				if (null == goodsInNo) {
 					// 入庫管理表に対象商品（識別子として入庫事象も含む）がない場合
 
@@ -1094,7 +1097,8 @@ public class Hmma0244DLogic extends Hmma024Logic {
 					// 入庫管理表に対象商品（識別子として入庫事象も含む）がある場合
 
 					// 既存管理商品に対して入庫数を加算する
-					this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn, moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, remainingCnt, null) ;
+					this.goodsInManagementDetailsDao.updateGoodsInPlanCnt(companyCd, moveToOfficeCd, moveGoodsKbn,
+							moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, remainingCnt, null) ;
 
 				}
 			}

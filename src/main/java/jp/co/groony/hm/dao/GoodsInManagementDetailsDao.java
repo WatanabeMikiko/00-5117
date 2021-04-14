@@ -168,7 +168,11 @@ public interface GoodsInManagementDetailsDao {
 				"AND goods_sales_kbn	= /*goodsSalesKbn*/ " +
 				"AND goods_id 			= /*goodsId*/ " +
 				"AND goods_in_ope		= /*goodsInOpe*/ " +
-				"AND order_goods_cost		= /*orderGoodsCost*/ ")
+				"/*IF orderGoodsCost != null*/ " +
+					"AND order_goods_cost = /*orderGoodsCost*/ " +
+				"--ELSE " +
+					"AND order_goods_cost IS NULL " +
+				"/*END*/")
 	@Arguments({ "companyCd", "officeCd", "goodsSalesKbn" , "goodsId", "goodsInOpe", "orderGoodsCost"})
 	public Integer getGoodsInNoByGoodsIndex(Integer companyCd, Integer officeCd, String goodsSalesKbn, String goodsId, Integer goodsInOpe, Double orderGoodsCost);
 
@@ -219,8 +223,12 @@ public interface GoodsInManagementDetailsDao {
 				"AND goods_sales_kbn	= /*goodsSalesKbn*/ " +
 				"AND goods_id 			= /*goodsId*/ " +
 				"AND goods_in_ope		= /*goodsInOpe*/ " +
-				"AND order_goods_cost	= /*orderGoodsCost*/ ")
-	@Arguments( {						   "companyCd",       "officeCd",      "goodsSalesKbn",      "goodsId",       "goodsInOpe",       "goodsInPlanCntDelta", 		"orderGoodsCost"})
+				"/*IF orderGoodsCost != null*/ " +
+					"AND order_goods_cost = /*orderGoodsCost*/ " +
+				"--ELSE " +
+					"AND order_goods_cost IS NULL " +
+			"/*END*/")
+	@Arguments( {"companyCd", "officeCd", "goodsSalesKbn", "goodsId", "goodsInOpe", "goodsInPlanCntDelta", "orderGoodsCost"})
 	public int updateGoodsInPlanCnt(Integer companyCd, Integer officeCd, String goodsSalesKbn, String goodsId, Integer goodsInOpe, Integer goodsInPlanCntDelta, Double orderGoodsCost);
 
 	/**
