@@ -1095,4 +1095,48 @@ public abstract class HmmePage extends HmPage {
 		Boolean logined = (Boolean) session.getAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER_LOGINED);
     	return logined == null ? false : logined;
 	}
+
+	/**
+	 * URLにパラメータを追加
+	 */
+	protected void addUrlParam() {
+
+		String reqURL = request.getRequestURL().toString();
+		String paramCd = this.request.getQueryString();
+		List<String> paramList = new ArrayList<String>();
+		boolean redirectFlag = false;
+
+		if (paramCd != null) {
+			// パラメータを分ける
+			String[] paramArr = paramCd.split("&");
+			for (String param : paramArr) {
+				paramList.add(param);
+			}
+		}
+
+		if (paramCd != null && paramCd.indexOf(SESSION_OFFICE_CD_NAME) == -1) {
+			paramList.add(0, SESSION_OFFICE_CD_NAME + "=" + this.eOfficeCd.toString());
+			redirectFlag = true;
+		}
+
+		if (paramCd != null && paramCd.indexOf(SESSION_COMPANY_CD_NAME) == -1) {
+			paramList.add(0, SESSION_COMPANY_CD_NAME + "=" + this.eCompanyCd.toString());
+			redirectFlag = true;
+		}
+
+		for (int i = 0; i < paramList.size(); i++) {
+			String param = paramList.get(i);
+			reqURL += (i == 0 ? "?" : "&") + param;
+		}
+
+		if (exception == null && redirectFlag) {
+			try {
+				response.sendRedirect(reqURL);
+				this.facesContext.responseComplete();
+			} catch (IOException e) {
+				// TODO 自動生成された catch ブロック
+				e.printStackTrace();
+			}
+		}
+	}
 }

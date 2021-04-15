@@ -9,6 +9,7 @@ import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.GoodsGroupDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.web.hmme.HmmePage;
+import jp.co.groony.hm.web.hmme.hmme000.Hmme00000Page;
 import jp.co.groony.util.GrStr;
 
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
@@ -141,6 +142,10 @@ public class Hmme00101Page extends HmmePage {
 	 */
 	public Class<? extends HmmePage> initialize() throws IOException {
 
+		// 直接TOPページを開かれた場合用に一見様設定値を取得し直す
+		ecpNotRegularCustomer = hmme00101Logic.isEcpNotRegularCustomer(eCompanyCd, eOfficeCd);
+		session.setAttribute(SESSION_ECP_NOT_REGULAR_CUSTOMER, ecpNotRegularCustomer);
+
     	//会社コード、オフィスコードをセッションから取得
     	getCompanyParamFromSession();
 
@@ -151,6 +156,9 @@ public class Hmme00101Page extends HmmePage {
 
     	//画像の取得
     	hmme00101Logic.setEcProperty(this);
+
+    	// 直接TOPページを開かれた場合のためセッションに値を保存する
+    	setSessionParam();
 
     	// 全フリースペース
     	EcPropertyDto ecPropertyDto = hmme00101Logic.selectEcPropertyById(eCompanyCd, eOfficeCd);
@@ -237,6 +245,14 @@ public class Hmme00101Page extends HmmePage {
 	 */
 	public Class<? extends HmmePage> prerender() throws IOException {
 
+		// 一見様お断りかつ未ログイン時はログイン画面に遷移する
+		Boolean logined = false;
+		if (this.ecKokyakuLoginDto != null) {
+			logined = this.ecKokyakuLoginDto.getKokyakuCd() == null ? false : true;
+		}
+		if (!this.ecpNotRegularCustomer && !logined) {
+			return Hmme00000Page.class;
+		}
     	//カテゴリが選択された
     	if (selGoodsGroup != null) {
     		GoodsGroupDto goodsGroupDto = hmme00101Logic.getGoodsGroupDto(eCompanyCd, selGoodsGroup);
@@ -249,6 +265,9 @@ public class Hmme00101Page extends HmmePage {
 
 		//レイアウト情報設定
 		this.setInfoForLayout();
+
+		// URLに会社コード・店舗コードを付与する
+		this.addUrlParam();
 
 		return null;
 	}
@@ -423,6 +442,15 @@ public class Hmme00101Page extends HmmePage {
 	 * @return String
 	 */
 	public String getLayout(){
+
+		if (this.ecpLayoutNo == null) {
+			getCompanyParamFromSession();
+			try {
+				this.hmme00101Logic.setEcProperty(this);
+			} catch(IOException e) {
+				// throwしない
+			}
+		}
 
 		super.getLayout();
 
