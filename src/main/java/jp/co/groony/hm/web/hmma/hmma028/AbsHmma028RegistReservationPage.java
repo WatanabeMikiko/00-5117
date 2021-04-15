@@ -8,7 +8,9 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.MessageFormat;
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -892,6 +894,35 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 
 		//確認メッセージ表示フラグオフ
 		this.displayConfirmFlg = false;
+
+		//スライダーからタイムピッカーへ変更に伴い、元々スライダーで設定できていた範囲外の時刻が設定された場合エラーとする
+		Calendar startCal = GrDate.cnvTimestamp2Calendar(startTime);
+		Calendar endCal = GrDate.cnvTimestamp2Calendar(endTime);
+		SimpleDateFormat sdf = new SimpleDateFormat("HH");
+		List<Integer> hourItems = new ArrayList<Integer>();
+		while( !startCal.after(endCal) ) {
+			Integer hour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(startCal)));
+			hourItems.add(hour);
+			startCal.add(Calendar.HOUR, 1);	// 1時間加算
+		}
+		Calendar rsvStartCal = GrDate.cnvTimestamp2Calendar(reservationStartTime);
+		Calendar rsvEndCal = GrDate.cnvTimestamp2Calendar(reservationEndTime);
+		Integer startHour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(rsvStartCal)));
+		Integer endHour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(rsvEndCal)));
+		boolean startHourExists = false;
+		boolean endHourExists = false;
+		for(Integer hour : hourItems) {
+			if(hour.equals(startHour)) {
+				startHourExists = true;
+			}
+			if(hour.equals(endHour)) {
+				endHourExists = true;
+			}
+		}
+		if(startHourExists == false || endHourExists == false) {
+			this.alertMessage = "営業開始時刻より前は予約できません。";
+			return false;
+		}
 
     	//商品工程の担当者未設定チェック
 		this.alertMessage =  this.getLogicClass().checkGoodsProcessTantou(this.goodsTantouReservationDetailsDtoItems);
