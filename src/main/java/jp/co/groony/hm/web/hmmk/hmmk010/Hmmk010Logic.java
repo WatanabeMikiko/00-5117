@@ -1308,6 +1308,7 @@ public class Hmmk010Logic extends HmmkLogic {
 											&& sctdDto.getSalesRoundNo().equals(rsvGdsDto.getSalesRoundId())
 											&& rsvGdsDto.getGoodsName() != null
 											&& rsvGdsDto.getGoodsName().equals(sctdDto.getCtdName())) {
+										sctdDto.setLimitDate(sctDto.getLimitDate());
 										// セッションに格納
 										selectedSalesCourseTicketsDetailsDtoItems.add(sctdDto);
 										sctdCnt = sctdCnt + 1;

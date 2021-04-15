@@ -25,10 +25,12 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
 import jp.co.groony.hm.dto.ChangeDateTimeDto;
 import jp.co.groony.hm.dto.HaUserHelpDto;
 import jp.co.groony.hm.dto.HaUserHolidayTimeDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.PosSystemManageDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
@@ -619,6 +621,11 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	 */
 	public transient HaUserHolidayLogic haUserHolidayLogic;
 
+	/**
+	 * POS管理(会社単位)DAO
+	 */
+	public transient PosSystemManageCompanyDao posSystemManageCompanyDao;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -941,6 +948,10 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 
 		//営業開始前チェック
 		if (isReservateDateErr()) {
+			return false;
+		}
+		//コースチケットの有効期限チェック
+		if (isCourseticketsExpirationCheck()) {
 			return false;
 		}
 
@@ -1469,6 +1480,40 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 
     	return null;
 
+	}
+
+	/**
+	 * コースチケット有効期限チェック
+	 * @return
+	 * @throws ParseException
+	 */
+	protected boolean isCourseticketsExpirationCheck() throws ParseException {
+
+		PosSystemManageCompanyDto posSystemManageCompanyDto = this.posSystemManageCompanyDao.selectById(this.getHansokuUserDto().getCompanyCd());
+
+		//コースチケット有効期限処理フラグを取得
+		boolean courseTicketsTreatExpirationFlg = posSystemManageCompanyDto.isCourseTicketsTreatExpirationFlg();
+		//コースチケット有効期限処理フラグが有効でないならチェックを抜ける
+		if(courseTicketsTreatExpirationFlg == false || selectedSalesCourseTicketsDetailsDtoItems == null) return this.alertMessageFlg;
+		//有効期限切れチェック用フラグ
+		boolean expiredFlag = false;
+		//有効期限切れのコースチケットがあればexpiredFlagをtrue
+		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
+			//予約日 < 有効期限日なら正数、予約日 > 有効期限日なら負数を返す
+			int limitDateDiff = GrDate.compareToTimestamp(salesCourseTicketsDetailsDto.getLimitDate(),this.reservationDate);
+			if (salesCourseTicketsDetailsDto.getLimitDate() != null && limitDateDiff < 0 ) {
+				expiredFlag = true;
+			}
+		}
+    	//有効期限切れのコースチケットのチェック
+		if(expiredFlag == true){
+			//有効期限が切れている
+			this.alertMessageFlg = true;
+			this.alertMessage = "有効期限切れのコースチケットが選択されているため予約ができません。";
+			return this.alertMessageFlg;
+		}
+
+		return this.alertMessageFlg;
 	}
 
 //	/**

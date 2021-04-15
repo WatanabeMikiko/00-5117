@@ -509,14 +509,18 @@ public class Hmml01000Page extends Hmml010Page {
 								for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
 									salesCourseTicketsDetailsDtoItems = hmml01000Logic.getSalesCourseTicketsDetailsDtoListApp(
 											sctDto.getCompanyCd(),sctDto.getOfficeCd(), sctDto.getTermId(), sctDto.getSalesCourseTicketsNo());
-
+									for(SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
+										sctdDto.setLimitDate(sctDto.getLimitDate());
+									}
 									salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
 								}
 							}else{
 								for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
 									salesCourseTicketsDetailsDtoItems = hmml01000Logic.getSalesCourseTicketsDetailsDtoList(
 											sctDto.getCompanyCd(),sctDto.getOfficeCd(), sctDto.getTermId(), sctDto.getSalesCourseTicketsNo());
-
+									for(SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
+										sctdDto.setLimitDate(sctDto.getLimitDate());
+									}
 									salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
 								}
 							}
