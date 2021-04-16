@@ -270,8 +270,9 @@ function delGoodsSubmit(btnId) {
 
 	var wp = window.parent;
 
-	var eh = parseInt($("#startHour", wp.form).val());
-	var em = parseInt($("#startMinutes", wp.form).val());
+	var stTime = $("input[type=text][id^=reservationStartTime]", wp.form).val().split(":");
+	var eh = parseInt(stTime[0]);
+	var em = parseInt(stTime[1]);
 	var emd = em;
 
 	em += getWorkingHoursTotal();
@@ -280,8 +281,6 @@ function delGoodsSubmit(btnId) {
 
 	//予約終了時間の設定
 	calculateReservationEndTime(eh, em, emd);
-
-	wp.getReservEnd();
 
 	linkSubmit(btnId);
 }
@@ -303,8 +302,9 @@ function delCourseTiketsSubmit(btnId) {
 
 	var wp = window.parent;
 
-	var eh = parseInt($("#startHour", wp.form).val());
-	var em = parseInt($("#startMinutes", wp.form).val());
+	var stTime = $("input[type=text][id^=reservationStartTime]", wp.form).val().split(":");
+	var eh = parseInt(stTime[0]);
+	var em = parseInt(stTime[1]);
 	var emd = em;
 
 	em += getWorkingHoursTotal();
@@ -314,8 +314,6 @@ function delCourseTiketsSubmit(btnId) {
 
 	//予約終了時間の設定
 	calculateReservationEndTime(eh, em, emd);
-
-	wp.getReservEnd();
 
 	linkSubmit(btnId);
 }
@@ -342,13 +340,8 @@ function calculateReservationEndTime(eh, em, emd) {
 	if(em.toString(10).length == 1) {
 		em = "0" + em.toString(10);
 	}
-	$("#endHour", wp.form).val(eh);
-	$("#handle_endHour", wp.form).attr("style", $("#endHour", wp.form).next().find("span:contains(" + eh + ")").parent().attr("style"));
-	$("#handle_endHour", wp.form).find("span[class='ttContent']").html(eh);
-
-	$("#endMinutes", wp.form).val(em);
-	$("#handle_endMinutes", wp.form).attr("style", $("#endMinutes", wp.form).next().find("span:contains(" + em + ")").parent().attr("style"));
-	$("#handle_endMinutes", wp.form).find("span[class='ttContent']").html(em);
+	
+	$("input[type=text][id^=reservationEndTime]", wp.form).val(("00" + eh).slice(-2) + ":" + ("00" + em).slice(-2));
 
 }
 

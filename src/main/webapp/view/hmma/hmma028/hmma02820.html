@@ -21,8 +21,9 @@ function selectGoods(obj, name, goodsId, groupId, workingHours, adjustmentTime) 
 		var hhmm = workingHours.split(":");
 		var wp = window.parent;
 
-		var eh = parseInt($("#startHour", wp.form).val());
-		var em = parseInt($("#startMinutes", wp.form).val());
+		var stTime = $("input[type=text][id^=reservationStartTime]", wp.form).val().split(":");
+		var eh = parseInt(stTime[0]);
+		var em = parseInt(stTime[1]);
 
 		var total = wp.selectFrame.getWorkingHoursTotal() + ((parseInt(hhmm[0]) * 60) + parseInt(hhmm[1])) + parseInt(adjustmentTime);
 
@@ -44,15 +45,8 @@ function selectGoods(obj, name, goodsId, groupId, workingHours, adjustmentTime) 
 		if(em.toString(10).length == 1) {
 			em = "0" + em.toString(10);
 		}
-		$("#endHour", wp.form).val(eh);
-		$("#handle_endHour", wp.form).attr("style", $("#endHour", wp.form).next().find("span:contains(" + eh + ")").parent().attr("style"));
-		$("#handle_endHour", wp.form).find("span[class='ttContent']").html(eh);
 
-		$("#endMinutes", wp.form).val(em);
-		$("#handle_endMinutes", wp.form).attr("style", $("#endMinutes", wp.form).next().find("span:contains(" + em + ")").parent().attr("style"));
-		$("#handle_endMinutes", wp.form).find("span[class='ttContent']").html(em);
-
-		wp.getReservEnd();
+		$("input[type=text][id^=reservationEndTime]", wp.form).val(("00" + eh).slice(-2) + ":" + ("00" + em).slice(-2));
 
 		//商品担当者ボタンを有効
     window.parent.disableDoSelectGoodsTantou(false);
