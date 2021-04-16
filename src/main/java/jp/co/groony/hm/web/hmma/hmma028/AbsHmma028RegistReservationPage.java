@@ -589,6 +589,12 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	public boolean mailSendflg;
 	/** # 2825 ryu_noguchi add end		 */
 
+	/**
+	 * 予約可能終了時間（JavaScriptでのチェック用）
+	 */
+	@PageScope
+	public String endTimeForJS;
+
 /*----------------------------------------------*/
 /* Ajax											*/
 /*----------------------------------------------*/
@@ -739,6 +745,9 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 		//予約開始時間と予約終了時間に日付を付けを設定する
 		this.reservationStartTime = this.getLogicClass().combineReservationDateTime(this.reservationDate, this.reservationStartTime, this.startTime);
 		this.reservationEndTime = this.getLogicClass().combineReservationDateTime(this.reservationDate, this.reservationEndTime, this.startTime);
+
+		//JavaScriptでチェックするための予約可能終了時間を設定
+		this.endTimeForJS = GrDate.timestampToStr(this.endTime, "HHmm");
 
 	}
 
@@ -903,32 +912,34 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 		this.displayConfirmFlg = false;
 
 		//スライダーからタイムピッカーへ変更に伴い、元々スライダーで設定できていた範囲外の時刻が設定された場合エラーとする
-		Calendar startCal = GrDate.cnvTimestamp2Calendar(startTime);
-		Calendar endCal = GrDate.cnvTimestamp2Calendar(endTime);
-		SimpleDateFormat sdf = new SimpleDateFormat("HH");
-		List<Integer> hourItems = new ArrayList<Integer>();
-		while( !startCal.after(endCal) ) {
-			Integer hour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(startCal)));
-			hourItems.add(hour);
-			startCal.add(Calendar.HOUR, 1);	// 1時間加算
-		}
-		Calendar rsvStartCal = GrDate.cnvTimestamp2Calendar(reservationStartTime);
-		Calendar rsvEndCal = GrDate.cnvTimestamp2Calendar(reservationEndTime);
-		Integer startHour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(rsvStartCal)));
-		Integer endHour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(rsvEndCal)));
-		boolean startHourExists = false;
-		boolean endHourExists = false;
-		for(Integer hour : hourItems) {
-			if(hour.equals(startHour)) {
-				startHourExists = true;
+		if(startTime != null && endTime != null) { //予約表でドラッグ＆ドロップした場合startTimeとendTimeが入ってこないのでnullチェックする
+			Calendar startCal = GrDate.cnvTimestamp2Calendar(startTime);
+			Calendar endCal = GrDate.cnvTimestamp2Calendar(endTime);
+			SimpleDateFormat sdf = new SimpleDateFormat("HH");
+			List<Integer> hourItems = new ArrayList<Integer>();
+			while( !startCal.after(endCal) ) {
+				Integer hour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(startCal)));
+				hourItems.add(hour);
+				startCal.add(Calendar.HOUR, 1);	// 1時間加算
 			}
-			if(hour.equals(endHour)) {
-				endHourExists = true;
+			Calendar rsvStartCal = GrDate.cnvTimestamp2Calendar(reservationStartTime);
+			Calendar rsvEndCal = GrDate.cnvTimestamp2Calendar(reservationEndTime);
+			Integer startHour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(rsvStartCal)));
+			Integer endHour = Integer.parseInt(sdf.format(GrDate.calendarToTimestamp(rsvEndCal)));
+			boolean startHourExists = false;
+			boolean endHourExists = false;
+			for(Integer hour : hourItems) {
+				if(hour.equals(startHour)) {
+					startHourExists = true;
+				}
+				if(hour.equals(endHour)) {
+					endHourExists = true;
+				}
 			}
-		}
-		if(startHourExists == false || endHourExists == false) {
-			this.alertMessage = "営業開始時刻より前は予約できません。";
-			return false;
+			if(startHourExists == false || endHourExists == false) {
+				this.alertMessage = "営業開始時刻より前は予約できません。";
+				return false;
+			}
 		}
 
     	//商品工程の担当者未設定チェック
