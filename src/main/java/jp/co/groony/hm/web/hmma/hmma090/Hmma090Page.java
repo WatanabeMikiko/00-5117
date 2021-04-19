@@ -1414,14 +1414,6 @@ public abstract class Hmma090Page extends HmmaPage{
 	}
 
 	/**
-	 * コースチケット有効期限取扱設定
-	 * @return
-	 */
-	public Class<?> doHmma090N1() {
-		return Hmma090N1Page.class;
-	}
-
-	/**
 	 * 与えられた時間の値が正常値がチェックする
 	 * @param tsStart 開始
 	 * @param tsEnd   終了

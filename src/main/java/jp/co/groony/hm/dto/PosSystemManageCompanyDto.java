@@ -114,11 +114,6 @@ public class PosSystemManageCompanyDto implements Serializable {
 	 */
 	private Integer discountCalcPriorityKbn;
 
-	/**
-	 * コースチケット有効期限取扱設定フラグ
-	 */
-	private boolean courseTicketsTreatExpirationFlg;
-
 /*----------------------------------------------*/
 /* 表示項目等									*/
 /*----------------------------------------------*/
@@ -405,20 +400,4 @@ public class PosSystemManageCompanyDto implements Serializable {
 	public void setDiscountCalcPriorityKbn(Integer discountCalcPriorityKbn) {
 		this.discountCalcPriorityKbn = discountCalcPriorityKbn;
 	}
-
-	/**
-	 * @param courseTicketsTreatExpirationFlg
-	 */
-	@Column("course_tickets_treat_expiration_flg")
-	public boolean isCourseTicketsTreatExpirationFlg() {
-		return courseTicketsTreatExpirationFlg;
-	}
-
-	/**
-	 * @param courseTicketsTreatExpirationFlg セットする courseTicketsTreatExpirationFlg
-	 */
-	public void setCourseTicketsTreatExpirationFlg(boolean courseTicketsTreatExpirationFlg) {
-		this.courseTicketsTreatExpirationFlg = courseTicketsTreatExpirationFlg;
-	}
-
 }
