@@ -236,10 +236,16 @@ function chkRegistTime() {
 	var rsTime = parseInt($("input[id^='reservationStartTime']").val().replace(":", ""));
 	var reTime = parseInt($("input[id^='reservationEndTime']").val().replace(":", ""));
 	if (rsTime >= reTime) {
+		var startHHMM = parseInt($("#startTimeForJS").val());
 		var endHHMM = parseInt($("#endTimeForJS").val());
-		if (reTime >= endHHMM) {
+		if (startHHMM < endHHMM) {
 			window.alert('予約終了時間を予約開始時間より後に設定してください。');
 			return false;
+		} else {
+			if(reTime >= endHHMM) {
+				window.alert('予約終了時間を予約開始時間より後に設定してください。');
+				return false;
+			}
 		}
 	}
 
@@ -1002,6 +1008,7 @@ function kokyakuLink(){
 <input type="hidden" id="staffViewStartDate"/>
 <input type="hidden" id="todayReservationFlg"/>
 
+<input type="hidden" id="startTimeForJS"/>
 <input type="hidden" id="endTimeForJS"/>
 
 </form><div style="transparent; height:30px;"></div>

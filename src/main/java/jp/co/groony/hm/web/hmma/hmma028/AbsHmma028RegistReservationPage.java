@@ -588,6 +588,12 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	/** # 2825 ryu_noguchi add end		 */
 
 	/**
+	 * 予約可能開始時間（JavaScriptでのチェック用）
+	 */
+	@PageScope
+	public String startTimeForJS;
+
+	/**
 	 * 予約可能終了時間（JavaScriptでのチェック用）
 	 */
 	@PageScope
@@ -739,6 +745,8 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 		this.reservationStartTime = this.getLogicClass().combineReservationDateTime(this.reservationDate, this.reservationStartTime, this.startTime);
 		this.reservationEndTime = this.getLogicClass().combineReservationDateTime(this.reservationDate, this.reservationEndTime, this.startTime);
 
+		//JavaScriptでチェックするための予約可能開始時間を設定
+		this.startTimeForJS = GrDate.timestampToStr(this.startTime, "HHmm");
 		//JavaScriptでチェックするための予約可能終了時間を設定
 		this.endTimeForJS = GrDate.timestampToStr(this.endTime, "HHmm");
 
