@@ -8463,6 +8463,11 @@ public class HmConst {
 	 */
 	public static final String HMMA024_CUSTOMIZE_ORDER_LIST_SAVE = "hmma024.customize.order_list_save";
 
+	/**
+	 * AMサロン様カスタマイズ
+	 */
+	public static final String CUSTOMIZE_AMSALON = "customize.amsalon";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

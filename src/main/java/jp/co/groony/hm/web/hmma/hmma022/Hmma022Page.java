@@ -704,6 +704,15 @@ public abstract class Hmma022Page extends HmmaPage{
 		return Hmma02271Page.class;
 	}
 
+	/**
+	 * 予約一覧へ遷移
+	 * AMサロン様カスタマイズ
+	 */
+	public Class<Hmma02272Page> doHmma02272() {
+
+		return Hmma02272Page.class;
+	}
+	
 	/*----------------------------------------------*/
 	/* アフターフォロー分析							*/
 	/*----------------------------------------------*/

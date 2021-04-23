@@ -1197,4 +1197,15 @@ public abstract class HmmaPage extends HmPage {
 		return HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_OVERTIME));
 	}
 	//スプレッド add 20201128 end
+
+	/**
+	 * AMサロン様カスタマイズ判定
+	 *  true:AMサロン様カスタマイズ有効
+	 *  false:AMサロン様カスタマイズ無効
+	 * @return
+	 */
+	public boolean isCustomizeAmsalon() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_AMSALON));
+	}
+
 }
