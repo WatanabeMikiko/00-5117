@@ -389,10 +389,6 @@ public class Hmml01003Page extends Hmml010Page {
         	}
         }
 
-
-    	//LiveMembers 予約確認画面 要望欄非表示
-    	this.rsvBikouDisabledFlg = this.isRsvBikouDisabled();
-
 		// PC LiveMembers画面デザインを変更する会社コード取得
 		Integer customizeCompanyCd = null;
 		try {
@@ -592,6 +588,9 @@ public class Hmml01003Page extends Hmml010Page {
 			this.hmml01003Logic.deleteOldTempReservDetails(deleteTs);
 
 		}
+
+    	//LiveMembers 予約確認画面 要望欄非表示
+    	this.rsvBikouDisabledFlg = this.isRsvBikouDisabled();
 
 		if(null == this.sCompanyCd || null == this.sOfficeCd || null == this.rsvGoodsGroupDtoItems) {
 			// 不正アクセス
