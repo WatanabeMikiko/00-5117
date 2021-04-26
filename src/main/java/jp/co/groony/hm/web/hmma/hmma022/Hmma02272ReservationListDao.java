@@ -88,23 +88,15 @@ public interface Hmma02272ReservationListDao {
 				"AND sd.sad_goods_id = sdg.gds_goods_id " +
 			"LEFT JOIN ( " +
 				"SELECT " +
-					"r2.company_cd, " +
-					"r2.office_cd, " +
-					"r2.term_id, " +
-					"r2.reservation_cd, " +
+					"sd2.company_cd, " +
+					"sd2.office_cd, " +
+					"sd2.sad_term_id, " +
+					"sd2.sales_no, " +
+					"sd2.sales_details_no, " +
 					"(COALESCE(SUM(s.sal_sale_proceeds), 0) * -1) - COALESCE(SUM(s2.sal_sale_proceeds), 0) AS return_price " +
 				"FROM " +
 					"reservation r2 " +
-				"LEFT JOIN " +
-					"reservation_details rd2 " +
-				"ON " +
-					"rd2.company_cd = /*companyCd*/ " +
-					"AND NOT r2.completed_flag " +
-					"AND r2.company_cd = rd2.company_cd " +
-					"AND r2.office_cd = rd2.office_cd " +
-					"AND r2.term_id = rd2.term_id " +
-					"AND r2.reservation_cd = rd2.reservation_cd " +
-				"LEFT JOIN " +
+				"INNER JOIN " +
 					"sales_details sd2 " +
 				"ON " +
 					"sd2.company_cd = /*companyCd*/ " +
@@ -145,16 +137,18 @@ public interface Hmma02272ReservationListDao {
 					"AND r2.new_reservation_form_flag  " +
 					"AND date_trunc('day', r2.reservation_date) BETWEEN date_trunc('day', cast(/*startDate*/ AS timestamp)) AND date_trunc('day', cast(/*endDate*/ AS timestamp)) " +
 				"GROUP BY " +
-					"r2.company_cd, " +
-					"r2.office_cd, " +
-					"r2.term_id, " +
-					"r2.reservation_cd " +
+					"sd2.company_cd, " +
+					"sd2.office_cd, " +
+					"sd2.sad_term_id, " +
+					"sd2.sales_no, " +
+					"sd2.sales_details_no " +
 			") cancel_data  " +
 			"ON " +
-				"r.company_cd = cancel_data.company_cd " +
-				"AND r.office_cd = cancel_data.office_cd " +
-				"AND r.term_id = cancel_data.term_id " +
-				"AND r.reservation_cd = cancel_data.reservation_cd " +
+				"sd.company_cd = cancel_data.company_cd " +
+				"AND sd.office_cd = cancel_data.office_cd " +
+				"AND sd.sad_term_id = cancel_data.sad_term_id " +
+				"AND sd.sales_no = cancel_data.sales_no " +
+				"AND sd.sales_details_no = cancel_data.sales_details_no " +
 			"WHERE " +
 				"r.company_cd = /*companyCd*/ " +
 				"AND r.office_cd = /*officeCd*/ " +
