@@ -271,7 +271,7 @@ public class Hmmk00301Page extends HmmkPage {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//売上取得
 		SalesDto salDto = this.hmmk00301Logic.getSales(this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.salTermId, this.salesNo);
@@ -318,7 +318,7 @@ public class Hmmk00301Page extends HmmkPage {
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		this.JudgmentCustomizeCompany();
 
@@ -329,7 +329,7 @@ public class Hmmk00301Page extends HmmkPage {
 	 * 来店履歴に遷移
 	 * @return
 	 */
-	public Class doHmmk00300() {
+	public Class<?> doHmmk00300() {
 
 		return Hmmk00300Page.class;
 
