@@ -9,19 +9,19 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.SalesDto;
-import jp.co.groony.hm.web.hmml.HmmlPage;
-import jp.co.groony.hm.web.hmml.LoginKokyakuMemberRankDto;
-
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.SalesDto;
+import jp.co.groony.hm.web.hmml.HmmlPage;
+import jp.co.groony.hm.web.hmml.LoginKokyakuMemberRankDto;
 
 /**
  * 来店履歴表示
@@ -244,7 +244,7 @@ public class Hmml00800Page extends HmmlPage {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		// 全件数取得
 		this.allDataCnt = this.hmml00800Logic.selectSalesAllCnt(
@@ -363,7 +363,7 @@ public class Hmml00800Page extends HmmlPage {
 	 */
 
 	@TakeOver(type = TakeOverType.INCLUDE, properties = "sCompanyCd,sOfficeCd,pageNum00800,pageLimit00800,officeCd,salTermId,salesNo")
-	public Class doHmml00801() {
+	public Class<?> doHmml00801() {
 
 		this.officeCd = this.salesItems.get(this.salesIndex).getOfficeCd();
 
@@ -430,7 +430,7 @@ public class Hmml00800Page extends HmmlPage {
 	 *
 	 * @return
 	 */
-	public Class doMoveSelfPage() {
+	public Class<?> doMoveSelfPage() {
 		return Hmml00800Page.class;
 	}
 

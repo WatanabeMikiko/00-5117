@@ -6,17 +6,18 @@ package jp.co.groony.hm.web.hmmk.hmmk003;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.KarteDto;
-import jp.co.groony.hm.dto.SalesDetailsExpDto;
-import jp.co.groony.hm.dto.SalesDto;
-import jp.co.groony.hm.dto.SalesGroupDto;
-import jp.co.groony.hm.web.hmmk.HmmkPage;
-
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.KarteDto;
+import jp.co.groony.hm.dto.KarteImgDto;
+import jp.co.groony.hm.dto.SalesDetailsExpDto;
+import jp.co.groony.hm.dto.SalesDto;
+import jp.co.groony.hm.dto.SalesGroupDto;
+import jp.co.groony.hm.web.hmmk.HmmkPage;
 
 /**
  * モバイル－来店履歴詳細　ページ
@@ -241,6 +242,16 @@ public class Hmmk00301Page extends HmmkPage {
 	@PageScope
 	public KarteDto karte;
 	/**
+	 * 電子カルテ画像リスト
+	 */
+	@PageScope
+	public List<KarteImgDto> karteImgItems;
+	/**
+	 * 電子カルテ画像インデックス
+	 */
+	@PageScope
+	public int karteImgIndex;
+	/**
 	 * 店舗のカルテ種別
 	 */
 	@PageScope
@@ -298,6 +309,8 @@ public class Hmmk00301Page extends HmmkPage {
 		this.karteType = this.hmmk00301Logic.selectKarteType(this.kokyakuLoginDto.getCompanyCd(), this.officeCd);
 
 		this.karte = this.hmmk00301Logic.getKarte(this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.salTermId, this.salesNo);
+
+		this.karteImgItems = this.hmmk00301Logic.getKarteImgItems(this.karte);
 
 		return null;
 	}
@@ -517,5 +530,24 @@ public class Hmmk00301Page extends HmmkPage {
 		if(!this.karte.isImage4LiveMembersDispFlag())return "";
 		return this.hmmk00301Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(), this.karte.isImageServerSaveFlag(), this.karte.getImagePath4(), this.karteType, this.karte.getKyaSex(), 4);
 	}
-
+	/**
+	 * カルテ画像Href
+	 * @return
+	 */
+	public String getKarteImageHref(){
+		if(this.karteImgItems == null)return "";
+		if(this.karteImgItems.get(this.karteImgIndex) == null)return "";
+		return this.hmmk00301Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(),
+				this.karte.isImageServerSaveFlag(), this.karteImgItems.get(this.karteImgIndex).getImagePath(),
+				this.karteType, this.karte.getKyaSex(), this.karteImgItems.get(this.karteImgIndex).getImageNo());
+	}
+	/**
+	 * カルテ画像名
+	 * @return
+	 */
+	public String getKarteImageName(){
+		if(this.karteImgItems == null)return "";
+		if(this.karteImgItems.get(this.karteImgIndex) == null)return "";
+		return "画像" + String.valueOf(this.karteImgItems.get(this.karteImgIndex).getImageNo());
+	}
 }

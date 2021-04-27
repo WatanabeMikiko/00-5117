@@ -7,16 +7,18 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.KarteDto;
-import jp.co.groony.hm.dto.SalesDetailsExpDto;
-import jp.co.groony.hm.dto.SalesDto;
-import jp.co.groony.hm.dto.SalesGroupDto;
-
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.KarteDto;
+import jp.co.groony.hm.dto.KarteImgDto;
+import jp.co.groony.hm.dto.SalesDetailsExpDto;
+import jp.co.groony.hm.dto.SalesDto;
+import jp.co.groony.hm.dto.SalesGroupDto;
+import jp.co.groony.hm.web.hmml.HmmlPage;
 
 /**
  * モバイル－来店履歴詳細　ページ
@@ -241,6 +243,16 @@ public class Hmml00801Page extends Hmml00800Page {
 		@PageScope
 		public KarteDto karte;
 		/**
+		 * 電子カルテ画像リスト
+		 */
+		@PageScope
+		public List<KarteImgDto> karteImgItems;
+		/**
+		 * 電子カルテ画像インデックス
+		 */
+		@PageScope
+		public int karteImgIndex;
+		/**
 		 * 店舗のカルテ種別
 		 */
 		@PageScope
@@ -286,7 +298,7 @@ public class Hmml00801Page extends Hmml00800Page {
 		 * @return
 		 * @throws Exception
 		 */
-		public Class initialize() throws Exception {
+		public Class<?> initialize() throws Exception {
 
 			//売上取得
 			SalesDto salDto = this.hmml00801Logic.getSales(this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.salTermId, this.salesNo);
@@ -328,13 +340,15 @@ public class Hmml00801Page extends Hmml00800Page {
 
 			this.karte = this.hmml00801Logic.getKarte(this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.salTermId, this.salesNo);
 
+			this.karteImgItems = this.hmml00801Logic.getKarteImgItems(this.karte);
+
 			return null;
 		}
 
 		/**
 		 * @return
 		 */
-		public Class prerender() throws IOException {
+		public Class<? extends HmmlPage> prerender() throws IOException {
 
 			this.JudgmentCustomizeCompany();
 
@@ -345,7 +359,7 @@ public class Hmml00801Page extends Hmml00800Page {
 		 * 来店履歴に遷移
 		 * @return
 		 */
-		public Class doHmml00800() {
+		public Class<?> doHmml00800() {
 
 			return Hmml00800Page.class;
 
@@ -565,6 +579,17 @@ public class Hmml00801Page extends Hmml00800Page {
 			return this.hmml00801Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(), this.karte.isImageServerSaveFlag(), this.karte.getImagePath4(), this.karteType, this.karte.getKyaSex(), 4);
 		}
 		/**
+		 * カルテ画像Src
+		 * @return
+		 */
+		public String getKarteImageSrc(){
+			if(this.karteImgItems == null)return "";
+			if(this.karteImgItems.get(this.karteImgIndex) == null)return "";
+			return this.hmml00801Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(),
+					this.karte.isImageServerSaveFlag(), this.karteImgItems.get(this.karteImgIndex).getImagePath(),
+					this.karteType, this.karte.getKyaSex(), this.karteImgItems.get(this.karteImgIndex).getImageNo());
+		}
+		/**
 		 * カルテ画像1リンク
 		 * @return
 		 */
@@ -600,5 +625,15 @@ public class Hmml00801Page extends Hmml00800Page {
 			if(!this.karte.isImage4LiveMembersDispFlag())return "";
 			return this.hmml00801Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(), this.karte.isImageServerSaveFlag(), this.karte.getImagePath4(), this.karteType, this.karte.getKyaSex(), 4);
 		}
-
+		/**
+		 * カルテ画像リンク
+		 * @return
+		 */
+		public String getKarteImageLinkHref(){
+			if(this.karteImgItems == null)return "";
+			if(this.karteImgItems.get(this.karteImgIndex) == null)return "";
+			return this.hmml00801Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(),
+					this.karte.isImageServerSaveFlag(), this.karteImgItems.get(this.karteImgIndex).getImagePath(),
+					this.karteType, this.karte.getKyaSex(), this.karteImgIndex);
+		}
 }

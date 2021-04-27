@@ -1,15 +1,17 @@
 package jp.co.groony.hm.web.hmml.hmml028;
 
 import java.io.IOException;
+import java.util.List;
+
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.KarteImgDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml008.Hmml00801Page;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * LMアプリ用会員ページ － 来店履歴表示画面
@@ -46,6 +48,27 @@ public class Hmml02801Page extends Hmml00801Page{
 	@SubapplicationScope
 	public String paramSyoukaiEyeCatchingImgUrl;
 
+	/**
+	 * 電子カルテ画像行リスト
+	 */
+	@PageScope
+	public List<List<KarteImgDto>> karteImgTblItemsItems;
+	/**
+	 * 電子カルテ画像列リスト
+	 */
+	@PageScope
+	public List<KarteImgDto> karteImgTblItems;
+	/**
+	 * 電子カルテ画像行インデックス
+	 */
+	@PageScope
+	public int karteImgTblItemsIndex;
+	/**
+	 * 電子カルテ画像列インデックス
+	 */
+	@PageScope
+	public int karteImgTblIndex;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -58,6 +81,17 @@ public class Hmml02801Page extends Hmml00801Page{
 	/*----------------------------------------------*/
 	/* メソッド */
 	/*----------------------------------------------*/
+	/**
+	 * @return
+	 * @throws Exception
+	 */
+	public Class<?> initialize() throws Exception {
+		super.initialize();
+
+		this.karteImgTblItemsItems = this.hmml02801Logic.getKarteImgTblItemsItems(this.karteImgItems);
+
+		return null;
+	}
 
 	/**
 	 * 描画前メソッド
@@ -125,6 +159,50 @@ public class Hmml02801Page extends Hmml00801Page{
 	 */
 	public String getremodalKarteImage4Src(){
 		return super.getKarteImage4Src();
+	}
+
+	/**
+	 * カルテ画像
+	 * @return
+	 */
+	public String getKarteImageTag(){
+		return "					<td>\r\n" +
+				"						<div class=\"master_imagebox\" data-remodal-target=\"" + getKarteImageTagRemodal() + "\">\r\n" +
+				"							<div class=\"thumbnail\">\r\n" +
+				"								<div class=\"centered\">\r\n" +
+				"									<img src=\"" + getKarteImageTagSrc() +  "\" />\r\n" +
+				"								</div>\r\n" +
+				"							</div>\r\n" +
+				"						</div>\r\n" +
+				"						<div class=\"remodal modal_karte\" data-remodal-id=\"" + getKarteImageTagRemodal() + "\" data-remodal-options=\"hashTracking:false\">\r\n" +
+				"							<button data-remodal-action=\"close\" class=\"remodal-close\"></button>\r\n" +
+				"							<div>\r\n" +
+				"								<img src=\"" + getKarteImageTagSrc() +  "\" />\r\n" +
+				"							</div>\r\n" +
+				"						</div>\r\n" +
+				"					</td>";
+	}
+
+	/**
+	 * カルテ画像 remodal用
+	 * @return
+	 */
+	private String getKarteImageTagSrc(){
+		if(this.karteImgTblItems == null)return "";
+		if(this.karteImgTblItems.get(this.karteImgTblIndex) == null)return "";
+		return this.hmml00801Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(),
+				this.karte.isImageServerSaveFlag(), this.karteImgTblItems.get(this.karteImgTblIndex).getImagePath(),
+				this.karteType, this.karte.getKyaSex(), this.karteImgTblItems.get(this.karteImgTblIndex).getImageNo());
+	}
+
+	/**
+	 * カルテ画像 data-remodal-target用
+	 * @return
+	 */
+	private String getKarteImageTagRemodal(){
+		if(this.karteImgTblItems == null)return "";
+		if(this.karteImgTblItems.get(this.karteImgTblIndex) == null)return "";
+		return "modal" + String.valueOf(this.karteImgTblItems.get(this.karteImgTblIndex).getImageNo());
 	}
 
 	/**

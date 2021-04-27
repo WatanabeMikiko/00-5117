@@ -4,6 +4,7 @@
 package jp.co.groony.hm.web.hmml.hmml008;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
@@ -13,6 +14,7 @@ import jp.co.groony.hm.dao.SalesDao;
 import jp.co.groony.hm.dao.SalesDetailsExpDao;
 import jp.co.groony.hm.dao.SalesGroupDao;
 import jp.co.groony.hm.dto.KarteDto;
+import jp.co.groony.hm.dto.KarteImgDto;
 import jp.co.groony.hm.dto.KarteSettingDto;
 import jp.co.groony.hm.dto.SalesDetailsExpDto;
 import jp.co.groony.hm.dto.SalesDto;
@@ -257,6 +259,35 @@ public class Hmml00801Logic extends HmmlLogic {
 		}catch(Exception e){
 			return "../../../img/karteimage/noimg.jpg";
 		}
+	}
+
+	/**
+	 * 画像パスをリスト化する。※画像05(拡張)以降
+	 * @param karte
+	 * @return
+	 */
+	public List<KarteImgDto> getKarteImgItems(KarteDto karte) {
+
+		List<KarteImgDto> kiList = new ArrayList<KarteImgDto>();
+		KarteImgDto kiDto = null;
+
+		if (karte != null) {
+			for (int i = 5; i <= 50; i++) {
+				if (karte.isImageLiveMembersDispFlag(i)) {
+					kiDto = new KarteImgDto();
+					kiDto.setCompanyCd(karte.getCompanyCd());
+					kiDto.setOfficeCd(karte.getOfficeCd());
+					kiDto.setTermId(karte.getTermId());
+					kiDto.setReservationCd(karte.getReservationCd());
+					kiDto.setImagePath(karte.getImagePath(i));
+					kiDto.setImageLiveMembersDispFlag(karte.isImageLiveMembersDispFlag(i));
+					kiDto.setImageNo(i);
+					kiList.add(kiDto);
+				}
+			}
+		}
+
+		return kiList;
 	}
 
 }
