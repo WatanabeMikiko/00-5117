@@ -438,7 +438,7 @@ public class Hmma00103Page extends Hmma001Page {
 	 * 初期処理
 	 * @return
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -479,9 +479,9 @@ public class Hmma00103Page extends Hmma001Page {
 		this.yearOfApplicationItems = hmma00103Logic.getDeemedYears();
 
 		//スプレッド add 20210122 start
-				this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
-				this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
-				//スプレッド add 20210122 end
+		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
+			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+		//スプレッド add 20210122 end
 
 		return null;
 	}
@@ -490,7 +490,7 @@ public class Hmma00103Page extends Hmma001Page {
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -507,7 +507,7 @@ public class Hmma00103Page extends Hmma001Page {
 	 * @throws ParseException
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="haUserNameSearch,haUserGrpCdSerach,roleKbnSearch,tenpoGroupNoSearch,pageNum00100,sortType00100,pageLimit00100")
-	public Class doUpdate() throws IOException, ParseException {
+	public Class<?> doUpdate() throws IOException, ParseException {
 
 		// 入力値チェック
 		this.hmma00103Logic.validateHaUserId( this.hansokuUserDto.getCompanyCd(), this.haUserIdReg, this.haUserIdOld );
@@ -560,8 +560,10 @@ public class Hmma00103Page extends Hmma001Page {
 		// 更新
 		this.hmma00103Logic.doUpdate( this, this.hansokuUserDto );
 
-		//Update HauserDeemedOverTimeDto
-		this.hmma00103Logic.updateHaUserDeemedOvertime(this);
+		if (this.isDisplayBreakTimeFlg) {
+			//Update HauserDeemedOverTimeDto
+			this.hmma00103Logic.updateHaUserDeemedOvertime(this);
+		}
 
 
 		//初期年取得(現年)
@@ -598,7 +600,7 @@ public class Hmma00103Page extends Hmma001Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="haUserIdReg,haUserNameSearch,haUserGrpCdSerach,roleKbnSearch,tenpoGroupNoSearch,pageNum00100,sortType00100,pageLimit00100")
-	public Class doHmma00104() {
+	public Class<?> doHmma00104() {
 
 		this.haUserIdReg = this.haUserIdOld;
 

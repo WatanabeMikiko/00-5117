@@ -77,13 +77,14 @@ public class Hmma00102Logic extends Hmma001Logic {
 		int cnt = 0;
 		cnt = this.insertHaUser( page, page.getHansokuUserDto() );
 
-        //Insert HauserDeemedOverTime Dto
-		if(page.deemedOverTimeHours != null || page.deemedOverTimeMinutes != null) {
-			validateHauserDeemed(page.yearOfApplication,page.monthOfApplication,page.deemedOverTimeHours,page.deemedOverTimeMinutes);
-			HaUserDeemedOvertimeDto haUserDeemedOvertimeDto = this.setHaUserDeemedOvertime(page);
-			cnt = this.haUserDeemedOvertimeDao.insert(haUserDeemedOvertimeDto);
+		if (page.isDisplayBreakTimeFlg) {
+	        //Insert HauserDeemedOverTime Dto
+			if(page.deemedOverTimeHours != null || page.deemedOverTimeMinutes != null) {
+				validateHauserDeemed(page.yearOfApplication,page.monthOfApplication,page.deemedOverTimeHours,page.deemedOverTimeMinutes);
+				HaUserDeemedOvertimeDto haUserDeemedOvertimeDto = this.setHaUserDeemedOvertime(page);
+				cnt = this.haUserDeemedOvertimeDao.insert(haUserDeemedOvertimeDto);
+			}
 		}
-
 
 		if( null != page.haUserGrpCd ) {
 			page.funcItems =

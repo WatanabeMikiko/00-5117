@@ -235,11 +235,11 @@ public class Hmma00101Page extends Hmma001Page {
 	public List<FormListDto> monthOfApplicationItems;
 
 	//スプレッド add 20210118 start
-		/**
-		* isDisplayBreakTimeFlg
-		*/
-		public boolean isDisplayBreakTimeFlg;
-		//スプレッド add 20210118 end
+	/**
+	 * isDisplayBreakTimeFlg
+	 */
+	public boolean isDisplayBreakTimeFlg;
+	//スプレッド add 20210118 end
 
 
 
@@ -250,7 +250,7 @@ public class Hmma00101Page extends Hmma001Page {
 	 * 初期処理
 	 * @return
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -289,9 +289,9 @@ public class Hmma00101Page extends Hmma001Page {
 		this.yearOfApplicationItems = hmma00101Logic.getDeemedYears();
 
 		//スプレッド add 20210118 start
-				this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
-				this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
-				//スプレッド add 20210118 end
+		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
+			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+		//スプレッド add 20210118 end
 
 		return null;
 	}
@@ -300,7 +300,7 @@ public class Hmma00101Page extends Hmma001Page {
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -316,13 +316,15 @@ public class Hmma00101Page extends Hmma001Page {
 	 * @return
 	 * @throws ParseException
 	 */
-	public Class doHmma00102() throws IOException, ParseException {
+	public Class<?> doHmma00102() throws IOException, ParseException {
 
 		// 入力値チェック
 		this.hmma00101Logic.validateHaUserId( this.hansokuUserDto.getCompanyCd(), this.haUserIdReg );
 
-		//Validate method for year and month
-		this.hmma00101Logic.validateHauserDeemed(this.yearOfApplication,this.monthOfApplication,this.deemedOverTimeHours,this.deemedOverTimeMinutes);
+		if (this.isDisplayBreakTimeFlg) {
+			//Validate method for year and month
+			this.hmma00101Logic.validateHauserDeemed(this.yearOfApplication,this.monthOfApplication,this.deemedOverTimeHours,this.deemedOverTimeMinutes);
+		}
 
 		// 画像処理
 		if( null != this.uploadedFile ) {
@@ -346,7 +348,7 @@ public class Hmma00101Page extends Hmma001Page {
 	@TakeOver(type=
 		TakeOverType.INCLUDE,
 		properties="haUserItems,pageNum00100,haUserNameSearch,haUserGrpCdSerach,roleKbnSearch,tenpoGroupNoSearch,sortType00100,pageLimit00100")
-	public Class doHmma00100() {
+	public Class<?> doHmma00100() {
 
 		return Hmma00100Page.class;
 	}

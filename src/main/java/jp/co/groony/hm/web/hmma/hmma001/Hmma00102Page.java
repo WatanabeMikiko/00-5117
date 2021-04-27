@@ -251,6 +251,13 @@ public class Hmma00102Page extends Hmma001Page {
 	@SubapplicationScope
 	public Integer monthOfApplication;
 
+	//スプレッド add 20210118 start
+	/**
+	 * isDisplayBreakTimeFlg
+	 */
+	public boolean isDisplayBreakTimeFlg;
+	//スプレッド add 20210118 end
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -258,7 +265,7 @@ public class Hmma00102Page extends Hmma001Page {
 	 * 初期処理
 	 * @return
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -312,13 +319,13 @@ public class Hmma00102Page extends Hmma001Page {
 
 		//LM 会員ランク無し
 		if (!this.isCustomizeMemberRank()) {
-        	boolean existsFlg = false;
+//        	boolean existsFlg = false;
 			// サービス単位でループ
 			for( ServiceFuncInfoDto srvFuncInfoDto : this.funcItems ) {
 				//LM
 				if ("29".equals(srvFuncInfoDto.getServiceCd())) {
 					// 権限単位でループ
-					Iterator itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
+					Iterator<?> itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
 					while(itr.hasNext()){
 					    ServiceFuncMapDto srvFuncMapDto = (ServiceFuncMapDto)itr.next();
 					    if ("17".equals(srvFuncMapDto.getFuncCd()) || "18".equals(srvFuncMapDto.getFuncCd())) {
@@ -340,13 +347,13 @@ public class Hmma00102Page extends Hmma001Page {
 		}
 		//無効ならPOS「レセコン連携設定」を削除
         if (GrStr.isBlank(outsideRezeptCd)) {
-        	boolean existsFlg = false;
+//        	boolean existsFlg = false;
 			// サービス単位でループ
 			for( ServiceFuncInfoDto srvFuncInfoDto : this.funcItems ) {
 				//POS
 				if ("11".equals(srvFuncInfoDto.getServiceCd())) {
 					// 権限単位でループ
-					Iterator itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
+					Iterator<?> itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
 					while(itr.hasNext()){
 					    ServiceFuncMapDto srvFuncMapDto = (ServiceFuncMapDto)itr.next();
 					    if ("63".equals(srvFuncMapDto.getFuncCd()) || "64".equals(srvFuncMapDto.getFuncCd())) {
@@ -364,7 +371,7 @@ public class Hmma00102Page extends Hmma001Page {
 					//POS
 					if ("11".equals(srvFuncInfoDto.getServiceCd())) {
 						// 権限単位でループ
-						Iterator itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
+						Iterator<?> itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
 						while(itr.hasNext()){
 							ServiceFuncMapDto srvFuncMapDto = (ServiceFuncMapDto)itr.next();
 							if ("64".equals(srvFuncMapDto.getFuncCd())) {
@@ -384,7 +391,7 @@ public class Hmma00102Page extends Hmma001Page {
 				//LM
 				if ("29".equals(srvFuncInfoDto.getServiceCd())) {
 					// 権限単位でループ
-					Iterator itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
+					Iterator<?> itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
 					while(itr.hasNext()){
 					    ServiceFuncMapDto srvFuncMapDto = (ServiceFuncMapDto)itr.next();
 					    if ("21".equals(srvFuncMapDto.getFuncCd()) || "22".equals(srvFuncMapDto.getFuncCd()) || "23".equals(srvFuncMapDto.getFuncCd())) {
@@ -395,6 +402,9 @@ public class Hmma00102Page extends Hmma001Page {
 			}
 		}
 
+		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
+			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+
 		return null;
 	}
 
@@ -402,7 +412,7 @@ public class Hmma00102Page extends Hmma001Page {
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -420,7 +430,7 @@ public class Hmma00102Page extends Hmma001Page {
 	 * @throws SRuntimeException
 	 */
 	@TakeOver(type=TakeOverType.NEVER)
-	public Class doInsert() throws IOException, SRuntimeException, ParseException {
+	public Class<?> doInsert() throws IOException, SRuntimeException, ParseException {
 
 		this.haUserDataDir = this.haUserDataDir == null ? GrDate.getSysDateTimeStr("yyyyMMdd") + GrStr.getRandomStr() : this.haUserDataDir;
 
@@ -435,7 +445,7 @@ public class Hmma00102Page extends Hmma001Page {
 	 * @return
 	 */
 	@TakeOver
-	public Class doHmma00101() {
+	public Class<?> doHmma00101() {
 
 		return Hmma00101Page.class;
 	}
