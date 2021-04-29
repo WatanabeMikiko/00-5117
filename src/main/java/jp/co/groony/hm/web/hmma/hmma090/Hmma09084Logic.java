@@ -4,14 +4,11 @@
 package jp.co.groony.hm.web.hmma.hmma090;
 
 import java.sql.Timestamp;
-import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.dao.HaUserDspOrderDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dto.HaUserDspOrderDto;
-import jp.co.groony.hm.dto.HansokuUserDto;
-import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrDate;
 
 /**
@@ -46,17 +43,7 @@ public class Hmma09084Logic extends Hmma090Logic {
 	public List<HaUserDspOrderDto> getHaUserDspOrderList(Integer companyCd, Integer officeCd) {
 
 		// 会社コード、オフィスコードによる担当スタッフ検索
-		List<HaUserDspOrderDto> tempHaUserDspOrderDtoList	= this.haUserDspOrderDao.selectByOfficeCd(companyCd, officeCd);
-		List<HaUserDspOrderDto> haUserDspOrderDtoList		= new ArrayList<HaUserDspOrderDto>();
-
-		for(HaUserDspOrderDto haUserDspOrderDto : tempHaUserDspOrderDtoList)
-		{
-			HansokuUserDto hansokuUserDto = hansokuUserDao.selectById(companyCd, haUserDspOrderDto.getHaUserId());
-			TenpoGroupDto tenpoGroupDto = tenpoGroupDao.selectById(hansokuUserDto.getTenpoGroupNo());
-			if(tenpoGroupDto != null && tenpoGroupDto.getOyaTenpoGroupNo() == null) {
-				haUserDspOrderDtoList.add(haUserDspOrderDto);
-			}
-		}
+		List<HaUserDspOrderDto> haUserDspOrderDtoList	= this.haUserDspOrderDao.selectByOfficeCd(companyCd, officeCd);
 
 		return haUserDspOrderDtoList;
 	}
