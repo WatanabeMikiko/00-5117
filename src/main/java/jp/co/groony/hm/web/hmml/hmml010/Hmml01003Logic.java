@@ -23,6 +23,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmMailSender;
 import jp.co.groony.hm.dao.ChangeDateTimeDao;
 import jp.co.groony.hm.dao.ChangeDateTimeOpenDateDao;
+import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
 import jp.co.groony.hm.dao.ReservationChangeLogDao;
 import jp.co.groony.hm.dao.ReservationDetailsChangeLogDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsChangeLogDao;
@@ -40,6 +41,7 @@ import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.KokyakuLoginDto;
 import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.ReservationChangeLogDto;
 import jp.co.groony.hm.dto.ReservationDetailsChangeLogDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
@@ -119,6 +121,11 @@ public class Hmml01003Logic extends Hmml010Logic {
 	 * 予約変更履歴（販売済コースチケット明細） DAO
 	 */
 	public SalesCourseTicketsDetailsChangeLogDao salesCourseTicketsDetailsChangeLogDao;
+
+	/**
+	 * POS管理(会社単位) DAO
+	 */
+	public PosSystemManageCompanyDao posSystemManageCompanyDao;
 
 	/**
 	 * 予約ロジック
@@ -1664,6 +1671,28 @@ public class Hmml01003Logic extends Hmml010Logic {
 			errorMessage.setMessageId("Eapp5034");
 			errorMessage.setArgs(new Object[]{GrDate.dateToStr(GrDate.strToDate3(limitDate, "yyyyMMdd"), "M月d日")});
 			return false;
+		}
+
+		//コースチケット有効期限チェック
+		PosSystemManageCompanyDto posSystemManageCompanyDto = this.posSystemManageCompanyDao.selectById(companyCd);
+		//コースチケット有効期限処理フラグを取得
+		boolean courseTicketsTreatExpirationFlg = posSystemManageCompanyDto.isCourseTicketsTreatExpirationFlg();
+		if(courseTicketsTreatExpirationFlg == true || selectedSalesCourseTicketsDetailsDtoList != null) {
+			//有効期限切れチェック用フラグ
+			boolean expiredFlag = false;
+			//有効期限切れのコースチケットがあればexpiredFlagをtrue
+			for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : selectedSalesCourseTicketsDetailsDtoList) {
+				//予約日 < 有効期限日なら正数、予約日 > 有効期限日なら負数を返す
+				int limitDateDiff = GrDate.compareToTimestamp(salesCourseTicketsDetailsDto.getLimitDate(),reservDate);
+				if (salesCourseTicketsDetailsDto.getLimitDate() != null && limitDateDiff < 0 ) {
+					expiredFlag = true;
+				}
+			}
+			if(expiredFlag == true){
+				//有効期限が切れている
+				errorMessage.setMessageId("Eapp5010");
+				return false;
+			}
 		}
 
 		return true;
