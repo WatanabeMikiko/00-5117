@@ -30,9 +30,6 @@ import jp.co.groony.hm.dto.UserServicePartDto;
 import jp.co.groony.hm.dto.UserSrvGroupDto;
 import jp.co.groony.util.GrDate;
 
-
-
-
 /**
  * ユーザ情報編集
  * @author ootsubo
@@ -182,6 +179,9 @@ public class Hmma00103Logic extends Hmma001Logic {
 			} else {
 				dto.setHaUserImage( page.haUserImage );
 			}
+		} else {
+			page.haUserImage = null;
+			dto.setHaUserImage( page.haUserImage );
 		}
 		dto.setHaUserBikou( page.haUserBikou );
 		dto.setRoleKbn( page.roleKbn );

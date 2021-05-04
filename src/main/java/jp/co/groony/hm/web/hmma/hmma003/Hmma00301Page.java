@@ -10,14 +10,6 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.CompanyDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.logic.HmHaUserGroupLogic;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -28,6 +20,14 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.logic.HmHaUserGroupLogic;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 /**
  * 個人設定-ユーザ情報の編集
@@ -316,7 +316,7 @@ public class Hmma00301Page extends Hmma003Page {
 	/**
 	 * @return
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -422,7 +422,7 @@ public class Hmma00301Page extends Hmma003Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="messageId")
-	public Class doUpdate2() throws IOException {
+	public Class<?> doUpdate2() throws IOException {
 
 		//2010/07/10 ikemoto 再入力パスワードを削除
 		this.haPass = this.haPassForUpd;
@@ -576,7 +576,7 @@ public class Hmma00301Page extends Hmma003Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.NEVER)
-	public Class doHmma00301() {
+	public Class<?> doHmma00301() {
 
 		return Hmma00301Page.class;
 	}
@@ -586,7 +586,7 @@ public class Hmma00301Page extends Hmma003Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.NEVER)
-	public Class doHmma00300() {
+	public Class<?> doHmma00300() {
 
 		return Hmma00300Page.class;
 	}
@@ -604,7 +604,7 @@ public class Hmma00301Page extends Hmma003Page {
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();

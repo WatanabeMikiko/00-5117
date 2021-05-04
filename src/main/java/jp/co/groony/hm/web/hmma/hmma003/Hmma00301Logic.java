@@ -9,6 +9,9 @@ import java.sql.Timestamp;
 import java.util.Hashtable;
 import java.util.List;
 
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmMailSender;
 import jp.co.groony.hm.dao.MailProAppDao;
@@ -24,9 +27,6 @@ import jp.co.groony.hm.dto.UserServicePartDto;
 import jp.co.groony.hm.dto.UserSrvGroupDto;
 import jp.co.groony.hm.web.hmma.hmma001.ServiceFuncInfoDto;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
 
 /**
  * 表示の設定
@@ -149,6 +149,9 @@ public class Hmma00301Logic extends Hmma003Logic {
 			} else {
 				dto.setHaUserImage( page.haUserImage );
 			}
+		} else {
+			page.haUserImage = null;
+			dto.setHaUserImage( page.haUserImage );
 		}
 		dto.setHaUserBikou( page.haUserBikou );
 		dto.setRoleKbn( page.roleKbn );
