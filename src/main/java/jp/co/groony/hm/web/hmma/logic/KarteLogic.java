@@ -1,5 +1,6 @@
 package jp.co.groony.hm.web.hmma.logic;
 
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.ServiceOfficeDto;
 import jp.co.groony.hm.dto.TenpoGroupMappingDto;
+import jp.co.groony.util.GrDate;
 
 /**
  * 電子カルテ用共通ロジック
@@ -107,8 +109,11 @@ public class KarteLogic {
 	public int getLimit(Integer serviceCompanyCd, Integer serviceOfficeCd) {
 
 		ServiceOfficeDto dto = this.serviceOfficeDao.selectByOffice(HmConst.SERVICE_CD_TABLET, serviceCompanyCd, serviceOfficeCd);
+		Timestamp sysDate = GrDate.rdownTimestamp(GrDate.getSysTimestamp(), GrDate.HOUR);
 
-		if (dto != null) {
+		if (dto != null && Boolean.TRUE.equals(dto.getUsedFlag())
+				&& (dto.getStartDate() == null || sysDate.compareTo(dto.getStartDate()) >= 0)
+				&& (dto.getEndDate() == null || sysDate.compareTo(dto.getEndDate()) <= 0)) {
 			return dto.getServiceAccount();
 		} else {
 			return 0;

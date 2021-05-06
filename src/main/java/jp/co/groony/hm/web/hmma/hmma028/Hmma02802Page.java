@@ -7,17 +7,18 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.KokyakuDto;
-import jp.co.groony.hm.dto.TentativeReservationDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.TentativeReservationDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 予約管理-会員選択ダイアログ
@@ -162,7 +163,7 @@ public class Hmma02802Page extends Hmma028Page {
 	/**
 	 * @return
 	 */
-	public Class initialize() throws IOException, Exception {
+	public Class<?> initialize() throws IOException, Exception {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -170,6 +171,12 @@ public class Hmma02802Page extends Hmma028Page {
 		// 画面権限のチェック
 		if (false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto,PAGE_ID, PAGE_ID)) {
 //			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
+		}
+
+		if (this.haUserId != null) {
+			//文字化けすることがあるので再取得する。
+			HansokuUserDto huDto = hansokuUserDao.selectById(this.hansokuUserDto.getCompanyCd(), this.haUserId);
+			this.haUserName = huDto.getHaUserName();
 		}
 
 		//性別リストの設定
@@ -212,7 +219,7 @@ public class Hmma02802Page extends Hmma028Page {
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -230,7 +237,7 @@ public class Hmma02802Page extends Hmma028Page {
 	 * 検索ボタン
 	 * @return
 	 */
-	public Class doKyaSearch(){
+	public Class<?> doKyaSearch(){
 		//顧客リストの取得
 		this.kokyakuItems = this.hmma02802Logic.selectKokyaku(this.hansokuUserDto.getCompanyCd(), this.schKyaName, this.schKyaSex, this.schKyaKaiinNo, this.schKyaTel, this.schKyaTantouCd);
 		return null;
@@ -241,7 +248,7 @@ public class Hmma02802Page extends Hmma028Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE,properties="reservationDialogKbn,officeCd,termId,haUserId,haUserName,openDate,selectTime,kokyakuCd,tentativeFlg,reservationCd,reservationFrameKbn,viewKbn,staffViewStartDate")
-	public Class doKyaSelect(){
+	public Class<?> doKyaSelect(){
 		//選択された会員を設定
 		KokyakuDto kya = this.kokyakuItems.get(this.kokyakuIndex);
 		//選択された会員の顧客コードを設定
@@ -259,7 +266,7 @@ public class Hmma02802Page extends Hmma028Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE,properties="reservationDialogKbn,officeCd,termId,haUserId,haUserName,openDate,selectTime,tentativeFlg,reservationCd,reservationFrameKbn,viewKbn,staffViewStartDate")
-	public Class doHmma02802(){
+	public Class<?> doHmma02802(){
 		return Hmma02802Page.class;
 	}
 
@@ -268,7 +275,7 @@ public class Hmma02802Page extends Hmma028Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE,properties="reservationDialogKbn,officeCd,termId,haUserId,haUserName,openDate,selectTime,tentativeFlg,reservationCd,reservationFrameKbn,viewKbn,staffViewStartDate")
-	public Class doHmma02803(){
+	public Class<?> doHmma02803(){
 		if(this.tentativeFlg) {
 			return Hmma02818Page.class;
 		} else {

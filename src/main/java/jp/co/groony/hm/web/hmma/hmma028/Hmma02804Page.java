@@ -333,6 +333,12 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 //			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
 
+		if (this.haUserId != null) {
+			//文字化けすることがあるので再取得する。
+			HansokuUserDto huDto = hansokuUserDao.selectById(this.hansokuUserDto.getCompanyCd(), this.haUserId);
+			this.haUserName = huDto.getHaUserName();
+		}
+
 		//カルテ編集権限があるか
 		this.doKarteEditFlg = this.hmmaCommonLogic.isUserServicePart(this.hansokuUserDto.getHaUserId(), this.hansokuUserDto.getCompanyCd(), HmConst.SERVICE_CD_POS, HmConst.FUNC_CD_KARTE_EDIT);
 

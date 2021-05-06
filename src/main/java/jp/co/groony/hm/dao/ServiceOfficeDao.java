@@ -2,11 +2,11 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.ServiceOfficeDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.ServiceOfficeDto;
 
 /**
  * 販売促進アプリサービス店舗DAO
@@ -52,7 +52,13 @@ public interface ServiceOfficeDao {
 	 * @param serviceOfficeCd
 	 * @return
 	 */
-	@Arguments({ "service_cd", "service_company_cd", "service_office_cd"})
+	@Sql(
+			"SELECT * FROM service_office " +
+			"WHERE service_cd = /*serviceCd*/ " +
+			"AND service_company_cd = /*serviceCompanyCd*/ " +
+			"AND service_office_cd =/*serviceOfficeCd*/ "
+			)
+	@Arguments({ "serviceCd", "serviceCompanyCd", "serviceOfficeCd"})
 	public ServiceOfficeDto selectByOffice(String serviceCd, int serviceCompanyCd, int serviceOfficeCd);
 
 	/**
