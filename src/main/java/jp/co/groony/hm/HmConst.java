@@ -8830,4 +8830,11 @@ public class HmConst {
 	 */
 	public static final String HMML01009_14_OFFICE_HONORIFIC_TITLE = "hmml01009-14.office_honorific_title";
 
+/*----------------------------------------------*/
+/* お知らせパラメータ							*/
+/*----------------------------------------------*/
+	/**
+	 * お知らせ
+	 */
+	public static final String HMMA_NOTICE = "hmma.notice";
 }

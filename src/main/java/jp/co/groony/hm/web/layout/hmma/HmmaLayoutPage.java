@@ -9,6 +9,11 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.PageHelpFilePathDao;
 import jp.co.groony.hm.dto.FormListDto;
@@ -24,11 +29,6 @@ import jp.co.groony.hm.web.hmma.HmmaPage;
 import jp.co.groony.hm.web.layout.UserServiceExpDto;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * Hmma layout
@@ -204,6 +204,12 @@ public class HmmaLayoutPage extends HmmaPage{
 	@PageScope
 	public String ofName;
 
+	/**
+	 * お知らせ
+	 */
+	@PageScope
+	public String notice;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -243,7 +249,7 @@ public class HmmaLayoutPage extends HmmaPage{
 	 * 初期処理
 	 * @return
 	 */
-	public Class initialize() {
+	public Class<?> initialize() {
 
 		return null;
 	}
@@ -252,7 +258,7 @@ public class HmmaLayoutPage extends HmmaPage{
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -308,6 +314,9 @@ public class HmmaLayoutPage extends HmmaPage{
    			}
 
 		}
+
+		//お知らせ取得
+		this.notice = this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_NOTICE);
 
 		return null;
 	}
