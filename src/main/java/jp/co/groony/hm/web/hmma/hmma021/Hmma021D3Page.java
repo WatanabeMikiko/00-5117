@@ -14,6 +14,14 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -24,14 +32,6 @@ import jp.co.groony.hm.logic.HmCsvLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * 担当-金種別売上[現金]
@@ -783,10 +783,19 @@ public class Hmma021D3Page extends Hmma021Page {
 		else
 			this.existTicketSales = false;
 
+		List<SalesReportMoneyTypesDto> salesReportCashDtoList = this.hmma021D3Logic.selectTantouSalesProceedsCashDays2(companyCd, officeCd, tsDate, edData, this.schHaUserId);
+
 		while( 0 >= stCal.compareTo(edCal) ) {
 
 			// 現金売上
-			SalesReportMoneyTypesDto salesReportCashDto = this.hmma021D3Logic.selectTantouSalesProceedsCashDays(companyCd, officeCd, tsDate, this.schHaUserId);
+			//SalesReportMoneyTypesDto salesReportCashDto = this.hmma021D3Logic.selectTantouSalesProceedsCashDays(companyCd, officeCd, tsDate, this.schHaUserId);
+			SalesReportMoneyTypesDto salesReportCashDto = null;
+			for(SalesReportMoneyTypesDto listDto : salesReportCashDtoList) {
+				if(tsDate.equals(listDto.getSalOpenDate())) {
+					salesReportCashDto = listDto;
+					break;
+				}
+			}
 			if(null == salesReportCashDto) {
 				salesReportCashDto = new SalesReportMoneyTypesDto();
 			}
