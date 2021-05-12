@@ -219,6 +219,17 @@ public class Hmma021D8Logic extends Hmma021Logic {
 		return salesReportMoneyTypesDto;
 	}
 
+	/**
+	 * 指定された担当の日別 金種別売上[金券] 取得（営業日範囲指定版）
+	 * @param 会社コード
+	 * @param 店舗コード
+	 * @param 対象日付
+	 * @param 担当ユーザID
+	 * @return 売上[金券]
+	 */
+	public List<SalesReportMoneyTypesDto> selectTantouSalesProceedsTicketDays2( Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate, String haUserId ) {
+		return this.salesReportMoneyTypesDao.selectTantouSalesProceedsTicketDays2(companyCd, officeCd, startDate, endDate, haUserId);
+	}
 
 	/**
 	 * 指定された担当の日別 コースチケットごと売上[金券] 取得

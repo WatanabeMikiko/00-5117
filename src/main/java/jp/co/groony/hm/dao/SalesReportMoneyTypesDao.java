@@ -5057,6 +5057,755 @@ public interface SalesReportMoneyTypesDao {
 		@Arguments( { "companyCd", "officeCd", "date", "haUserId" })
 		public SalesReportMoneyTypesDto selectTantouSalesProceedsCreditDays( Integer companyCd, Integer officeCd, Timestamp date, String haUserId );
 
+
+		/**
+		 * 指定された担当の日別 金種別売上[クレジット] 取得（営業日範囲指定版）
+		 * @param 会社コード
+		 * @param 対象日付
+		 * @param 担当ユーザID
+		 * @return 売上[クレジット]
+		 */
+		@Sql(
+			"SELECT " +
+				"salkey.sal_open_date, " +
+				"COALESCE(SUM(saltotal.sale_proceeds),0) AS total_sales " +					// 総売上
+				",COALESCE(SUM(salcount.head_count),0) AS total_head " +					// 総来客数
+				",COALESCE(SUM(saldata.sale_proceeds_credit),0) AS total_money " +			// クレジット売上
+				",COALESCE(SUM(sd_nominate_tech.nominate_tech), 0) AS nominate_tech " +		// 指名技術
+				",COALESCE(SUM(sd_nominate_price.nominate_price), 0) AS nominate_price " +	// 指名料
+				",COALESCE(SUM(sd_nominate_count.nominate_count), 0) AS nominate_count " +	// 指名客数
+				",COALESCE(SUM(sd_free_tech.free_tech), 0) AS free_tech " +					// フリー技術
+				",COALESCE(SUM(sd_free_count.free_count), 0) AS free_count " +				// フリー客数
+				",COALESCE(SUM(sd_entrance_price.entrance_price), 0) AS entrance_price " +	// 入会金
+				",COALESCE(SUM(sd_sell_sales.sell_sales), 0) AS sell_sales " +				// 店販金額
+				",COALESCE(SUM(sd_sell_count.sell_count), 0) AS sell_count " +				// 店販客数
+				",COALESCE(SUM(sd_company_sales.company_sales), 0) AS company_sales " +		// 社販金額
+				",COALESCE(SUM(sd_company_count.company_count), 0) AS company_count " +		// 社販客数
+
+			"FROM " +
+			"( " +
+				// 売上キーを抽出
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sal.sal_open_date " +
+				"FROM " +
+					"sales sal " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sal.sal_open_date " +
+			") salkey " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 総来客数
+				// 売上客数(社販を除く)
+				"SELECT " +
+					"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, " +
+					"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+					"INNER JOIN " +
+						"sales_details sd " +
+					"ON " +
+							"sd.company_cd = sal.company_cd " +
+						"AND sd.office_cd = sal.office_cd  " +
+						"AND sd.sad_term_id = sal.sal_term_id " +
+						"AND sd.sales_no = sal.sales_no " +
+					"INNER JOIN " +
+						"sales_staff sas " +
+					"ON " +
+							"sas.company_cd = sal.company_cd " +
+						"AND sas.office_cd = sal.office_cd " +
+						"AND sas.term_id = sal.sal_term_id " +
+						"AND sas.sales_no = sal.sales_no " +
+						"AND sas.ha_user_id = /*haUserId*/ " +
+					"WHERE " +
+							"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_company_sales_flag = false " + 		// 社販フラグ：false(社販以外)
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") salkey " +
+				"INNER JOIN sales sa " +
+					"ON sa.company_cd = salkey.company_cd " +
+					"AND sa.office_cd = salkey.office_cd " +
+					"AND sa.sal_term_id = salkey.sal_term_id " +
+					"AND sa.sales_no = salkey.sales_no " +
+					"AND sa.company_cd = /*companyCd*/ " +
+				"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no " +
+
+//				"UNION ALL " +
+				"UNION " +
+
+				// コースチケット利用客数
+				"SELECT " +
+					"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, " +
+					"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+
+					"INNER JOIN sales_course_tickets_details sctd " +
+						"ON sctd.company_cd = sal.company_cd " +
+						"AND sctd.used_office_cd = sal.office_cd " +
+						"AND sctd.used_term_id = sal.sal_term_id " +
+						"AND sctd.used_sales_no = sal.sales_no " +
+						"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+						"AND date_trunc('day', sctd.used_date) = date_trunc('day', sal.sal_open_date) " +
+
+					"INNER JOIN sales_staff staf " +
+						"ON staf.company_cd = sal.company_cd " +
+						"AND staf.office_cd = sal.office_cd " +
+						"AND staf.term_id = sal.sal_term_id " +
+						"AND staf.sales_no = sal.sales_no " +
+						"AND staf.ha_user_id = /*haUserId*/ " +
+
+					"WHERE " +
+						"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") salkey " +
+				"INNER JOIN sales sa " +
+					"ON sa.company_cd = salkey.company_cd " +
+					"AND sa.office_cd = salkey.office_cd " +
+					"AND sa.sal_term_id = salkey.sal_term_id " +
+					"AND sa.sales_no = salkey.sales_no " +
+					"AND sa.company_cd = /*companyCd*/ " +
+				"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no " +
+
+//				"UNION ALL " +
+				"UNION " +
+
+				// 社販客数
+				"SELECT " +
+					"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, " +
+					"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+					"WHERE " +
+						"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+						"AND sal.sal_ha_user_id = /*haUserId*/ " +
+						"AND sal.sal_company_sales_flag = true " + 		// 社販フラグ：true(社販)
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") salkey " +
+				"INNER JOIN  sales sa " +
+					"ON  sa.company_cd = salkey.company_cd " +
+					"AND sa.office_cd = salkey.office_cd " +
+					"AND sa.sal_term_id = salkey.sal_term_id " +
+					"AND sa.sales_no = salkey.sales_no " +
+					"AND sa.company_cd = /*companyCd*/ " +
+				"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no " +
+			") salcount " +
+				"ON salcount.company_cd = salkey.company_cd " +
+				"AND salcount.office_cd = salkey.office_cd " +
+				"AND salcount.sal_term_id = salkey.sal_term_id " +
+				"AND salcount.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// クレジット売上
+				// 社販以外の売上(コースチケット利用は除く)
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sas.sale_proceeds_credit),0) AS sale_proceeds_credit " +		// 売上金額[クレジット]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_staff sas " +
+					"ON sas.company_cd = sal.company_cd " +
+					"AND sas.office_cd = sal.office_cd " +
+					"AND sas.term_id = sal.sal_term_id " +
+					"AND sas.sales_no = sal.sales_no " +
+					"AND sas.ha_user_id = /*haUserId*/ " +
+					"AND sas.sales_details_no IS NOT NULL " +	// コースチケットを除く
+					"AND sas.use_kbn= '" + HmConst.USE_KBN_SALE + "' " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_company_sales_flag = false " + 		// 社販フラグ：false(社販以外)
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+
+				"UNION ALL " +
+				// 社販売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_sale_proceeds_credit),0) AS sale_proceeds_credit " +		// 売上金額[クレジット]
+				"FROM " +
+					"sales sal " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = true " + 		// 社販フラグ：true(社販)
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") saldata " +
+				"ON saldata.company_cd = salkey.company_cd " +
+				"AND saldata.office_cd = salkey.office_cd " +
+				"AND saldata.sal_term_id = salkey.sal_term_id " +
+				"AND saldata.sales_no = salkey.sales_no " +
+
+
+			"LEFT JOIN " +
+			"( " +
+				// 総売上
+				// 社販以外の売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sas.sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_staff sas " +
+					"ON sas.company_cd = sal.company_cd " +
+					"AND sas.office_cd = sal.office_cd " +
+					"AND sas.term_id = sal.sal_term_id " +
+					"AND sas.sales_no = sal.sales_no " +
+					"AND sas.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_company_sales_flag = false " + 		// 社販フラグ：false(社販以外)
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+
+				"UNION ALL " +
+				// 社販売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+				"FROM " +
+					"sales sal " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = true " + 		// 社販フラグ：true(社販)
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") saltotal " +
+				"ON saltotal.company_cd = salkey.company_cd " +
+				"AND saltotal.office_cd = salkey.office_cd " +
+				"AND saltotal.sal_term_id = salkey.sal_term_id " +
+				"AND saltotal.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 指名技術売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(staf.sale_proceeds_credit), 0) AS nominate_tech " +		// 売上金額[クレジット]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_OTHER + "' " +		// 帳票区分：0(その他)
+					"AND gop.op_start_date <= sal.sal_sales_date " +		// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +			// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN reservation rsv " +
+					"ON rsv.company_cd = sal.company_cd " +
+					"AND rsv.sal_office_cd = sal.office_cd " +		// 会計したオフィスコード
+					"AND rsv.sal_term_id = sal.sal_term_id " +		// 会計した端末ID
+					"AND rsv.sales_no = sal.sales_no " +			// 会計したレシート番号
+
+				"INNER JOIN reservation_staff rss " +
+					"ON rss.company_cd = rsv.company_cd " +
+					"AND rss.office_cd = rsv.office_cd " +		// 会計したオフィスコード
+					"AND rss.term_id = rsv.term_id " +			// 会計した端末ID
+					"AND rss.reservation_cd = rsv.reservation_cd " +	// 会計したレシート番号
+					"AND rss.nominate_flg = true " +			// 指名フラグ:true(指名)
+					"AND rss.ha_user_id = /*haUserId*/ " +
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = rss.ha_user_id " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_nominate_tech " +
+				"ON sd_nominate_tech.company_cd = salkey.company_cd " +
+				"AND sd_nominate_tech.office_cd = salkey.office_cd " +
+				"AND sd_nominate_tech.sal_term_id = salkey.sal_term_id " +
+				"AND sd_nominate_tech.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 指名料金
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sad.sad_sale_proceeds_credit), 0) AS nominate_price " + 		// 売上金額[クレジット]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_NOMINATE_FEE + "' " +		// 帳票区分：1(指名料)
+					"AND gop.op_start_date <= sal.sal_sales_date " +		// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +			// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_nominate_price " +
+				"ON sd_nominate_price.company_cd = salkey.company_cd " +
+				"AND sd_nominate_price.office_cd = salkey.office_cd " +
+				"AND sd_nominate_price.sal_term_id = salkey.sal_term_id " +
+				"AND sd_nominate_price.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 指名客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(MAX(sal.sal_head_count), 0) AS nominate_count " +
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN reservation rsv " +
+					"ON rsv.company_cd = sal.company_cd " +
+					"AND rsv.sal_office_cd = sal.office_cd " +		// 会計したオフィスコード
+					"AND rsv.sal_term_id = sal.sal_term_id " +		// 会計した端末ID
+					"AND rsv.sales_no = sal.sales_no " +			// 会計したレシート番号
+
+				"INNER JOIN reservation_staff rss " +
+					"ON rss.company_cd = rsv.company_cd " +
+					"AND rss.office_cd = rsv.office_cd " +			// 会計したオフィスコード
+					"AND rss.term_id = rsv.term_id " +				// 会計した端末ID
+					"AND rss.reservation_cd = rsv.reservation_cd " +	// 会計したレシート番号
+					"AND rss.nominate_flg = true " +				// 指名フラグ:true(指名)
+					"AND rss.ha_user_id = /*haUserId*/ " +
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = rss.ha_user_id " +
+					"AND staf.sale_proceeds_credit <> 0 " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_nominate_count " +
+				"ON sd_nominate_count.company_cd = salkey.company_cd " +
+				"AND sd_nominate_count.office_cd = salkey.office_cd " +
+				"AND sd_nominate_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_nominate_count.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 フリー技術売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(staf.sale_proceeds_credit), 0) AS free_tech " +			// 売上金額[クレジット]
+
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_OTHER + "' " +		// 帳票区分：0(その他)
+					"AND gop.op_start_date <= sal.sal_sales_date " +		// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +			// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN " +
+				"( " +
+					"SELECT " +
+						"ss.*, " +
+						"COALESCE(rs.nominate_flg, false) AS nominate_flg " +
+					"FROM " +
+						"sales_staff ss " +
+					"LEFT JOIN " +
+						"reservation rv " +
+					"ON " +
+							"rv.company_cd = ss.company_cd " +
+						"AND rv.sal_office_cd = ss.office_cd " +
+						"AND rv.sal_term_id = ss.term_id " +
+						"AND rv.sales_no = ss.sales_no " +
+					"LEFT JOIN " +
+						"reservation_staff rs " +
+					"ON " +
+							"rs.company_cd = rv.company_cd " +
+						"AND rs.office_cd = rv.office_cd " +
+						"AND rs.term_id = rv.term_id " +
+						"AND rs.reservation_cd = rv.reservation_cd " +
+						"AND rs.ha_user_id = ss.ha_user_id " +
+					"WHERE " +
+							"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.ha_user_id = /*haUserId*/ " +
+				") staf " +
+				"ON " +
+						"staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.nominate_flg = false " +
+
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_free_tech " +
+				"ON sd_free_tech.company_cd = salkey.company_cd " +
+				"AND sd_free_tech.office_cd = salkey.office_cd " +
+				"AND sd_free_tech.sal_term_id = salkey.sal_term_id " +
+				"AND sd_free_tech.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 フリー客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(MAX(sal.sal_head_count), 0) AS free_count " +
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN " +
+				"( " +
+					"SELECT " +
+						"ss.*, " +
+						"COALESCE(rs.nominate_flg, false) AS nominate_flg " +
+					"FROM " +
+						"sales_staff ss " +
+					"LEFT JOIN " +
+						"reservation rv " +
+					"ON " +
+							"rv.company_cd = ss.company_cd " +
+						"AND rv.sal_office_cd = ss.office_cd " +
+						"AND rv.sal_term_id = ss.term_id " +
+						"AND rv.sales_no = ss.sales_no " +
+					"LEFT JOIN " +
+						"reservation_staff rs " +
+					"ON " +
+							"rs.company_cd = rv.company_cd " +
+						"AND rs.office_cd = rv.office_cd " +
+						"AND rs.term_id = rv.term_id " +
+						"AND rs.reservation_cd = rv.reservation_cd " +
+						"AND rs.ha_user_id = ss.ha_user_id " +
+					"WHERE " +
+							"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.ha_user_id = /*haUserId*/ " +
+						"AND ss.sale_proceeds_credit <> 0 " +
+				") staf " +
+				"ON " +
+						"staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.nominate_flg = false " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_free_count " +
+				"ON sd_free_count.company_cd = salkey.company_cd " +
+				"AND sd_free_count.office_cd = salkey.office_cd " +
+				"AND sd_free_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_free_count.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 入会金
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sad.sad_sale_proceeds_credit), 0) AS entrance_price " +		// 売上金額[クレジット]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_ENTRANCE_FEE + "' " +		// 帳票区分：2(入会金)
+					"AND gop.op_start_date <= sal.sal_sales_date " +		// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +			// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_entrance_price " +
+				"ON sd_entrance_price.company_cd = salkey.company_cd " +
+				"AND sd_entrance_price.office_cd = salkey.office_cd " +
+				"AND sd_entrance_price.sal_term_id = salkey.sal_term_id " +
+				"AND sd_entrance_price.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 店販売上 店販
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(staf.sale_proceeds_credit), 0) AS sell_sales " +		// 売上金額[クレジット]
+
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_SELL + "' " +		// 売上区分：2(店販)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_sell_sales " +
+				"ON sd_sell_sales.company_cd = salkey.company_cd " +
+				"AND sd_sell_sales.office_cd = salkey.office_cd " +
+				"AND sd_sell_sales.sal_term_id = salkey.sal_term_id " +
+				"AND sd_sell_sales.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 店販売上 店販客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, " +
+					"COALESCE(SUM(sal.sal_head_count), 0) AS sell_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+					"INNER JOIN sales_details sad " +
+						"ON sad.company_cd = sal.company_cd " +
+						"AND sad.sales_no = sal.sales_no " +
+						"AND sad.office_cd = sal.office_cd " +
+						"AND sad.sad_term_id = sal.sal_term_id " +
+						"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_SELL + "' " +		// 売上区分：2(店販)
+						"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+					"INNER JOIN sales_staff staf " +
+						"ON staf.company_cd = sal.company_cd " +
+						"AND staf.office_cd = sal.office_cd " +
+						"AND staf.term_id = sal.sal_term_id " +
+						"AND staf.sales_no = sal.sales_no " +
+						"AND staf.sales_details_no = sad.sales_details_no " +
+						"AND staf.ha_user_id = /*haUserId*/ " +
+						"AND staf.sale_proceeds_credit <> 0 " +
+					"WHERE " +
+						"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+						"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") sskey " +
+				"INNER JOIN sales sal " +
+					"ON sal.company_cd = sskey.company_cd " +
+					"AND sal.office_cd = sskey.office_cd " +
+					"AND sal.sal_term_id = sskey.sal_term_id " +
+					"AND sal.sales_no = sskey.sales_no " +
+					"AND sal.company_cd = /*companyCd*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_sell_count " +
+				"ON sd_sell_count.company_cd = salkey.company_cd " +
+				"AND sd_sell_count.office_cd = salkey.office_cd " +
+				"AND sd_sell_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_sell_count.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 社販売上 社販
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_sale_proceeds_credit), 0) AS company_sales " +		// 売上金額[クレジット]
+
+				"FROM " +
+					"sales sal " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = true	" +		// 社販フラグ：true(社販)
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_company_sales " +
+				"ON sd_company_sales.company_cd = salkey.company_cd " +
+				"AND sd_company_sales.office_cd = salkey.office_cd " +
+				"AND sd_company_sales.sal_term_id = salkey.sal_term_id " +
+				"AND sd_company_sales.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 社販売上 社販客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_head_count), 0) AS company_count " +
+				"FROM " +
+					"sales sal " +
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = true	" +		// 社販フラグ：true(社販)
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+					"AND sal.sal_sale_proceeds_credit <> 0 " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_company_count " +
+				"ON sd_company_count.company_cd = salkey.company_cd " +
+				"AND sd_company_count.office_cd = salkey.office_cd " +
+				"AND sd_company_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_company_count.sales_no = salkey.sales_no " +
+			"GROUP BY " +
+				"salkey.sal_open_date "
+		)
+		@Arguments( { "companyCd", "officeCd", "startDate", "endDate", "haUserId" })
+		public List<SalesReportMoneyTypesDto> selectTantouSalesProceedsCreditDays2( Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate, String haUserId );
+
+
 	// ### 9.3  金券売上
 		/**
 		 * 指定された担当の日別 金種別売上[金券] 取得
@@ -5802,5 +6551,754 @@ public interface SalesReportMoneyTypesDao {
 		)
 		@Arguments( { "companyCd", "officeCd", "date", "haUserId" })
 		public SalesReportMoneyTypesDto selectTantouSalesProceedsTicketDays( Integer companyCd, Integer officeCd, Timestamp date, String haUserId );
+
+
+		/**
+		 * 指定された担当の日別 金種別売上[金券] 取得（営業日範囲指定版）
+		 * @param 会社コード
+		 * @param 対象日付
+		 * @param 担当ユーザID
+		 * @return 売上[金券]
+		 */
+		@Sql(
+			"SELECT " +
+				"salkey.sal_open_date, " +
+				"COALESCE(SUM(saltotal.sale_proceeds),0) AS total_sales " +					// 総売上
+				",COALESCE(SUM(salcount.head_count),0) AS total_head " +					// 総来客数
+				",COALESCE(SUM(saldata.sale_proceeds_ticket),0) AS total_money " +			// 金券売上
+				",COALESCE(SUM(sd_nominate_tech.nominate_tech), 0) AS nominate_tech " +		// 指名技術
+				",COALESCE(SUM(sd_nominate_price.nominate_price), 0) AS nominate_price " +	// 指名料
+				",COALESCE(SUM(sd_nominate_count.nominate_count), 0) AS nominate_count " +	// 指名客数
+				",COALESCE(SUM(sd_free_tech.free_tech), 0) AS free_tech " +					// フリー技術
+				",COALESCE(SUM(sd_free_count.free_count), 0) AS free_count " +				// フリー客数
+				",COALESCE(SUM(sd_entrance_price.entrance_price), 0) AS entrance_price " +	// 入会金
+				",COALESCE(SUM(sd_sell_sales.sell_sales), 0) AS sell_sales " +				// 店販金額
+				",COALESCE(SUM(sd_sell_count.sell_count), 0) AS sell_count " +				// 店販客数
+				",COALESCE(SUM(sd_company_sales.company_sales), 0) AS company_sales " +		// 社販金額
+				",COALESCE(SUM(sd_company_count.company_count), 0) AS company_count " +		// 社販客数
+
+			"FROM " +
+			"( " +
+				// 売上キーを抽出
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sal.sal_open_date " +
+				"FROM " +
+					"sales sal " +
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sal.sal_open_date " +
+			") salkey " +
+
+
+			"LEFT JOIN " +
+			"( " +
+				// 総来客数
+				// 売上客数(社販を除く)
+				"SELECT " +
+					"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, " +
+					"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+					"INNER JOIN " +
+						"sales_details sd " +
+					"ON " +
+							"sd.company_cd = sal.company_cd " +
+						"AND sd.office_cd = sal.office_cd  " +
+						"AND sd.sad_term_id = sal.sal_term_id " +
+						"AND sd.sales_no = sal.sales_no " +
+					"INNER JOIN " +
+						"sales_staff sas " +
+					"ON " +
+							"sas.company_cd = sal.company_cd " +
+						"AND sas.office_cd = sal.office_cd " +
+						"AND sas.term_id = sal.sal_term_id " +
+						"AND sas.sales_no = sal.sales_no " +
+						"AND sas.ha_user_id = /*haUserId*/ " +
+					"WHERE " +
+							"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_company_sales_flag = false " + 		// 社販フラグ：false(社販以外)
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") salkey " +
+				"INNER JOIN sales sa " +
+					"ON sa.company_cd = salkey.company_cd " +
+					"AND sa.office_cd = salkey.office_cd " +
+					"AND sa.sal_term_id = salkey.sal_term_id " +
+					"AND sa.sales_no = salkey.sales_no " +
+					"AND sa.company_cd = /*companyCd*/ " +
+				"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no " +
+
+//				"UNION ALL " +
+				"UNION " +
+
+				// コースチケット利用客数
+				"SELECT " +
+					"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, " +
+					"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+
+					"INNER JOIN sales_course_tickets_details sctd " +
+						"ON sctd.company_cd = sal.company_cd " +
+						"AND sctd.used_office_cd = sal.office_cd " +
+						"AND sctd.used_term_id = sal.sal_term_id " +
+						"AND sctd.used_sales_no = sal.sales_no " +
+						"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+						"AND date_trunc('day', sctd.used_date) = date_trunc('day', sal.sal_open_date) " +
+
+					"INNER JOIN sales_staff staf " +
+						"ON staf.company_cd = sal.company_cd " +
+						"AND staf.office_cd = sal.office_cd " +
+						"AND staf.term_id = sal.sal_term_id " +
+						"AND staf.sales_no = sal.sales_no " +
+						"AND staf.ha_user_id = /*haUserId*/ " +
+
+					"WHERE " +
+						"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") salkey " +
+				"INNER JOIN sales sa " +
+					"ON sa.company_cd = salkey.company_cd " +
+					"AND sa.office_cd = salkey.office_cd " +
+					"AND sa.sal_term_id = salkey.sal_term_id " +
+					"AND sa.sales_no = salkey.sales_no " +
+					"AND sa.company_cd = /*companyCd*/ " +
+				"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no " +
+
+//				"UNION ALL " +
+				"UNION " +
+
+				// 社販客数
+				"SELECT " +
+					"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, " +
+					"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+					"WHERE " +
+						"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+						"AND sal.sal_ha_user_id = /*haUserId*/ " +
+						"AND sal.sal_company_sales_flag = true " + 		// 社販フラグ：true(社販)
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") salkey " +
+				"INNER JOIN  sales sa " +
+					"ON  sa.company_cd = salkey.company_cd " +
+					"AND sa.office_cd = salkey.office_cd " +
+					"AND sa.sal_term_id = salkey.sal_term_id " +
+					"AND sa.sales_no = salkey.sales_no " +
+					"AND sa.company_cd = /*companyCd*/ " +
+				"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no " +
+			") salcount " +
+				"ON salcount.company_cd = salkey.company_cd " +
+				"AND salcount.office_cd = salkey.office_cd " +
+				"AND salcount.sal_term_id = salkey.sal_term_id " +
+				"AND salcount.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+
+				// 金券売上
+				// 社販以外の売上(コースチケット利用は除く)
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sas.sale_proceeds_ticket),0) AS sale_proceeds_ticket " +		// 売上金額[金券]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_staff sas " +
+					"ON sas.company_cd = sal.company_cd " +
+					"AND sas.office_cd = sal.office_cd " +
+					"AND sas.term_id = sal.sal_term_id " +
+					"AND sas.sales_no = sal.sales_no " +
+					"AND sas.ha_user_id = /*haUserId*/ " +
+					"AND sas.sales_details_no IS NOT NULL " +	// コースチケットを除く
+					"AND sas.use_kbn= '" + HmConst.USE_KBN_SALE + "' " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_company_sales_flag = false " + 		// 社販フラグ：false(社販以外)
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+
+				"UNION ALL " +
+				// 社販売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_sale_proceeds_ticket),0) AS sale_proceeds_ticket " +		// 売上金額[金券]
+				"FROM " +
+					"sales sal " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = true " + 		// 社販フラグ：true(社販)
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+
+			") saldata " +
+				"ON saldata.company_cd = salkey.company_cd " +
+				"AND saldata.office_cd = salkey.office_cd " +
+				"AND saldata.sal_term_id = salkey.sal_term_id " +
+				"AND saldata.sales_no = salkey.sales_no " +
+
+
+			"LEFT JOIN " +
+			"( " +
+				// 総売上
+				// 社販以外の売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sas.sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_staff sas " +
+					"ON sas.company_cd = sal.company_cd " +
+					"AND sas.office_cd = sal.office_cd " +
+					"AND sas.term_id = sal.sal_term_id " +
+					"AND sas.sales_no = sal.sales_no " +
+					"AND sas.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_company_sales_flag = false " + 		// 社販フラグ：false(社販以外)
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+
+				"UNION ALL " +
+				// 社販売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+				"FROM " +
+					"sales sal " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = true " + 		// 社販フラグ：true(社販)
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+
+			") saltotal " +
+				"ON saltotal.company_cd = salkey.company_cd " +
+				"AND saltotal.office_cd = salkey.office_cd " +
+				"AND saltotal.sal_term_id = salkey.sal_term_id " +
+				"AND saltotal.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 指名技術売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(staf.sale_proceeds_ticket), 0) AS nominate_tech " +		// 売上金額[金券]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_OTHER + "' " +		// 帳票区分：0(その他)
+					"AND gop.op_start_date <= sal.sal_sales_date " +	// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +		// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN reservation rsv " +
+					"ON rsv.company_cd = sal.company_cd " +
+					"AND rsv.sal_office_cd = sal.office_cd " +		// 会計したオフィスコード
+					"AND rsv.sal_term_id = sal.sal_term_id " +		// 会計した端末ID
+					"AND rsv.sales_no = sal.sales_no " +			// 会計したレシート番号
+
+				"INNER JOIN reservation_staff rss " +
+					"ON rss.company_cd = rsv.company_cd " +
+					"AND rss.office_cd = rsv.office_cd " +				// 会計したオフィスコード
+					"AND rss.term_id = rsv.term_id " +					// 会計した端末ID
+					"AND rss.reservation_cd = rsv.reservation_cd " +	// 会計したレシート番号
+					"AND rss.nominate_flg = true " + 					// 指名フラグ:true(指名)
+					"AND rss.ha_user_id = /*haUserId*/ " +
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = rss.ha_user_id " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_nominate_tech " +
+				"ON sd_nominate_tech.company_cd = salkey.company_cd " +
+				"AND sd_nominate_tech.office_cd = salkey.office_cd " +
+				"AND sd_nominate_tech.sal_term_id = salkey.sal_term_id " +
+				"AND sd_nominate_tech.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 指名料金
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sad.sad_sale_proceeds_ticket), 0) AS nominate_price " +		// 売上金額[金券]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_NOMINATE_FEE + "' " +		// 帳票区分：1(指名料)
+					"AND gop.op_start_date <= sal.sal_sales_date " +	// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +		// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_nominate_price " +
+				"ON sd_nominate_price.company_cd = salkey.company_cd " +
+				"AND sd_nominate_price.office_cd = salkey.office_cd " +
+				"AND sd_nominate_price.sal_term_id = salkey.sal_term_id " +
+				"AND sd_nominate_price.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 指名客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(MAX(sal.sal_head_count), 0) AS nominate_count " +
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN reservation rsv " +
+					"ON rsv.company_cd = sal.company_cd " +
+					"AND rsv.sal_office_cd = sal.office_cd " +		// 会計したオフィスコード
+					"AND rsv.sal_term_id = sal.sal_term_id " +		// 会計した端末ID
+					"AND rsv.sales_no = sal.sales_no " +			// 会計したレシート番号
+
+				"INNER JOIN reservation_staff rss " +
+					"ON rss.company_cd = rsv.company_cd " +
+					"AND rss.office_cd = rsv.office_cd " +			// 会計したオフィスコード
+					"AND rss.term_id = rsv.term_id " +				// 会計した端末ID
+					"AND rss.reservation_cd = rsv.reservation_cd " +	// 会計したレシート番号
+					"AND rss.nominate_flg = true " +				// 指名フラグ:true(指名)
+					"AND rss.ha_user_id = /*haUserId*/ " +
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = rss.ha_user_id " +
+					"AND staf.sale_proceeds_ticket <> 0 " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_nominate_count " +
+				"ON sd_nominate_count.company_cd = salkey.company_cd " +
+				"AND sd_nominate_count.office_cd = salkey.office_cd " +
+				"AND sd_nominate_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_nominate_count.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 フリー技術売上
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(staf.sale_proceeds_ticket), 0) AS free_tech " +		// 売上金額[金券]
+
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_OTHER + "' " +	// 帳票区分：0(その他)
+					"AND gop.op_start_date <= sal.sal_sales_date " +	// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +		// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN " +
+				"( " +
+					"SELECT " +
+						"ss.*, " +
+						"COALESCE(rs.nominate_flg, false) AS nominate_flg " +
+					"FROM " +
+						"sales_staff ss " +
+					"LEFT JOIN " +
+						"reservation rv " +
+					"ON " +
+							"rv.company_cd = ss.company_cd " +
+						"AND rv.sal_office_cd = ss.office_cd " +
+						"AND rv.sal_term_id = ss.term_id " +
+						"AND rv.sales_no = ss.sales_no " +
+					"LEFT JOIN " +
+						"reservation_staff rs " +
+					"ON " +
+							"rs.company_cd = rv.company_cd " +
+						"AND rs.office_cd = rv.office_cd " +
+						"AND rs.term_id = rv.term_id " +
+						"AND rs.reservation_cd = rv.reservation_cd " +
+						"AND rs.ha_user_id = ss.ha_user_id " +
+					"WHERE " +
+							"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.ha_user_id = /*haUserId*/ " +
+				") staf " +
+				"ON " +
+						"staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.nominate_flg = false " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_free_tech " +
+				"ON sd_free_tech.company_cd = salkey.company_cd " +
+				"AND sd_free_tech.office_cd = salkey.office_cd " +
+				"AND sd_free_tech.sal_term_id = salkey.sal_term_id " +
+				"AND sd_free_tech.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 フリー客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(MAX(sal.sal_head_count), 0) AS free_count " +
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN " +
+				"( " +
+					"SELECT " +
+						"ss.*, " +
+						"COALESCE(rs.nominate_flg, false) AS nominate_flg " +
+					"FROM " +
+						"sales_staff ss " +
+					"LEFT JOIN " +
+						"reservation rv " +
+					"ON " +
+							"rv.company_cd = ss.company_cd " +
+						"AND rv.sal_office_cd = ss.office_cd " +
+						"AND rv.sal_term_id = ss.term_id " +
+						"AND rv.sales_no = ss.sales_no " +
+					"LEFT JOIN " +
+						"reservation_staff rs " +
+					"ON " +
+							"rs.company_cd = rv.company_cd " +
+						"AND rs.office_cd = rv.office_cd " +
+						"AND rs.term_id = rv.term_id " +
+						"AND rs.reservation_cd = rv.reservation_cd " +
+						"AND rs.ha_user_id = ss.ha_user_id " +
+					"WHERE " +
+							"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.ha_user_id = /*haUserId*/ " +
+						"AND ss.sale_proceeds_ticket <> 0 " +
+				") staf " +
+				"ON " +
+						"staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.nominate_flg = false " +
+
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_free_count " +
+				"ON sd_free_count.company_cd = salkey.company_cd " +
+				"AND sd_free_count.office_cd = salkey.office_cd " +
+				"AND sd_free_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_free_count.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 技術 入会金
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sad.sad_sale_proceeds_ticket), 0) AS entrance_price " +		// 売上金額[金券]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_TECH + "' " +		// 売上区分：1(技術)
+
+				"INNER JOIN goods_of_period gop " +
+					"ON gop.company_cd = sal.company_cd " +
+					"AND gop.gds_goods_id = sad.sad_goods_id " +
+					"AND gop.gds_report_kbn = '" + HmConst.GDS_REPORT_KBN_ENTRANCE_FEE + "' " +		// 帳票区分：2(入会金)
+					"AND gop.op_start_date <= sal.sal_sales_date " +	// 売上日時 が 期間化開始日時 より後
+					"AND gop.op_end_date > sal.sal_sales_date " +		// 売上日時 が 期間化終了日時 より前
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_entrance_price " +
+				"ON sd_entrance_price.company_cd = salkey.company_cd " +
+				"AND sd_entrance_price.office_cd = salkey.office_cd " +
+				"AND sd_entrance_price.sal_term_id = salkey.sal_term_id " +
+				"AND sd_entrance_price.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 店販売上 店販
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(staf.sale_proceeds_ticket), 0) AS sell_sales " +		// 売上金額[金券]
+				"FROM " +
+					"sales sal " +
+
+				"INNER JOIN sales_details sad " +
+					"ON  sad.company_cd = sal.company_cd " +
+					"AND sad.sales_no = sal.sales_no " +
+					"AND sad.office_cd = sal.office_cd " +
+					"AND sad.sad_term_id = sal.sal_term_id " +
+					"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_SELL + "' " +		// 売上区分：2(店販)
+					"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.sales_details_no = sad.sales_details_no " +
+					"AND staf.ha_user_id = /*haUserId*/ " +
+
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_sell_sales " +
+				"ON sd_sell_sales.company_cd = salkey.company_cd " +
+				"AND sd_sell_sales.office_cd = salkey.office_cd " +
+				"AND sd_sell_sales.sal_term_id = salkey.sal_term_id " +
+				"AND sd_sell_sales.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( "+
+				// 店販売上 店販客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, " +
+					"COALESCE(SUM(sal.sal_head_count), 0) AS sell_count " +
+				"FROM " +
+				"( " +
+					"SELECT " +
+						"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					"FROM " +
+						"sales sal " +
+					"INNER JOIN sales_details sad " +
+						"ON sad.company_cd = sal.company_cd " +
+						"AND sad.sales_no = sal.sales_no " +
+						"AND sad.office_cd = sal.office_cd " +
+						"AND sad.sad_term_id = sal.sal_term_id " +
+						"AND sad.sad_sales_kbn = '" + HmConst.GOODS_SALES_KBN_SELL + "' " +		// 売上区分：2(店販)
+						"AND sad.sad_ticket_kbn = '" + HmConst.GDS_TICKET_KBN_NOT_TICKET + "' " +		// 販売時チケット区分：0(チケット以外)
+					"INNER JOIN sales_staff staf " +
+						"ON staf.company_cd = sal.company_cd " +
+						"AND staf.office_cd = sal.office_cd " +
+						"AND staf.term_id = sal.sal_term_id " +
+						"AND staf.sales_no = sal.sales_no " +
+						"AND staf.sales_details_no = sad.sales_details_no " +
+						"AND staf.ha_user_id = /*haUserId*/ " +
+						"AND staf.sale_proceeds_ticket <> 0 " +
+					"WHERE " +
+						"sal.company_cd = /*companyCd*/ " +
+						"AND sal.office_cd = /*officeCd*/ " +
+						"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+						"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+						"AND sal.sal_company_sales_flag = false	" +		// 社販：false
+					"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+				") sskey " +
+				"INNER JOIN sales sal " +
+					"ON sal.company_cd = sskey.company_cd " +
+					"AND sal.office_cd = sskey.office_cd " +
+					"AND sal.sal_term_id = sskey.sal_term_id " +
+					"AND sal.sales_no = sskey.sales_no " +
+					"AND sal.company_cd = /*companyCd*/ " +
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_sell_count " +
+				"ON sd_sell_count.company_cd = salkey.company_cd " +
+				"AND sd_sell_count.office_cd = salkey.office_cd " +
+				"AND sd_sell_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_sell_count.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 社販売上 社販
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_sale_proceeds_ticket), 0) AS company_sales " +		// 売上金額[金券]
+
+				"FROM " +
+					"sales sal " +
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_company_sales_flag = true	" +		// 社販：true(社販)
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_company_sales " +
+				"ON sd_company_sales.company_cd = salkey.company_cd " +
+				"AND sd_company_sales.office_cd = salkey.office_cd " +
+				"AND sd_company_sales.sal_term_id = salkey.sal_term_id " +
+				"AND sd_company_sales.sales_no = salkey.sales_no " +
+
+			"LEFT JOIN " +
+			"( " +
+				// 社販売上 社販客数
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+					",COALESCE(SUM(sal.sal_head_count), 0) AS company_count " +
+				"FROM " +
+					"sales sal " +
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.office_cd = /*officeCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+					"AND sal.sal_company_sales_flag = true	" +		// 社販：true(社販)
+					"AND sal.sal_ha_user_id = /*haUserId*/ " +
+					"AND sal.sal_sale_proceeds_ticket <> 0 " +
+
+				"GROUP BY sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
+			") sd_company_count " +
+				"ON sd_company_count.company_cd = salkey.company_cd " +
+				"AND sd_company_count.office_cd = salkey.office_cd " +
+				"AND sd_company_count.sal_term_id = salkey.sal_term_id " +
+				"AND sd_company_count.sales_no = salkey.sales_no " +
+			"GROUP BY " +
+				"salkey.sal_open_date "
+		)
+		@Arguments( { "companyCd", "officeCd", "startDate", "endDate", "haUserId" })
+		public List<SalesReportMoneyTypesDto> selectTantouSalesProceedsTicketDays2( Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate, String haUserId );
+
 
 }

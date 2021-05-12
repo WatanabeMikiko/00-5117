@@ -221,6 +221,18 @@ public class Hmma021D7Logic extends Hmma021Logic {
 	}
 
 	/**
+	 * 指定された担当の日別 金種別売上[クレジット] 取得（営業日範囲指定版）
+	 * @param 会社コード
+	 * @param 店舗コード
+	 * @param 対象日付
+	 * @param 担当ユーザID
+	 * @return 売上[クレジット]
+	 */
+	public List<SalesReportMoneyTypesDto> selectTantouSalesProceedsCreditDays2( Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate, String haUserId ) {
+		return this.salesReportMoneyTypesDao.selectTantouSalesProceedsCreditDays2(companyCd, officeCd, startDate, endDate, haUserId);
+	}
+
+	/**
 	 * 指定された担当の日別 コースチケットごと売上[クレジット] 取得
 	 * @param 会社コード
 	 * @param 店舗コード
