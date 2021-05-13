@@ -126,7 +126,7 @@ public class Hmma09065Page extends Hmma090Page  {
 			String settleMethodName;
 			//配送完了ならば決済方法はクレジット
 			if (HmConst.ECM_METHOD_CD_DELIVERY_COMPLETE.equals(ecmMethodCd)) {
-				settleMethodName = hmma09065Logic.getSettleMethodName(HmConst.SETTLEMENT_CREDIT);
+				settleMethodName = hmma09065Logic.getSettleMethodName(ecmMethodCd);	// クレジット＝イプシロン では決め打てなくなったので配送完了の場合もecmMethodCdで名称取得する
 			} else {
 				settleMethodName = hmma09065Logic.getSettleMethodName(ecmMethodCd);
 			}
@@ -198,7 +198,9 @@ public class Hmma09065Page extends Hmma090Page  {
 	 */
 	public boolean isCreditCard() {
 
-		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd)) {
+		if (HmConst.SETTLEMENT_CREDIT.equals(ecmMethodCd) ||
+				HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecmMethodCd) ||
+				HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecmMethodCd)) {
 			return true;
 		}
 		return false;

@@ -339,7 +339,9 @@ public class Hmma04000Logic extends HmmaLogic {
 
             //売上金額
             salesDto.setSalSaleProceeds(ecSalesTemporaryDto.getEcstTotal());
-            if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+            if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd()) ||
+            	HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd()) ||
+            	HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
                 //売上金額[クレジット]
                 salesDto.setSalSaleProceedsCredit(ecSalesTemporaryDto.getEcstTotal());
             } else {
