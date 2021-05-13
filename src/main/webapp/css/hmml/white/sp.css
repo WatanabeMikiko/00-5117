@@ -256,9 +256,9 @@ a.btnStep2								{top:auto !important;}
 
 
 .karte									{width:100%;}
-.karte ul								{padding:0 10px; margin-top:10px;}
-.karte ul li							{width:100%; height:100%; float:none; margin-bottom:10px;}
-
+.karte ul								{margin-top:10px;}
+.karte ul li							{width:calc(50% - 5px); margin-right:10px; margin-bottom:10px;}
+.karte ul li:nth-of-type(2n)			{margin-right:0;}
 
 
 .CourseTicketName						{float:none; }

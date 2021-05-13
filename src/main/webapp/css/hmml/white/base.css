@@ -546,12 +546,8 @@ h4.title									{ font-weight:bold; border-bottom:1px solid #ececec; margin-bot
 
 .clfx:after								{content:""; clear:both; display:block;}
 .karte									{width:860px; margin:0 auto;}
-.karte ul 								{margin-top:20px;}
-.karte ul li							{width:200px; height:200px; float:left; margin-right:20px; border:1px solid #ececec; background:#fff; box-sizing: border-box;}
-.karte ul li:nth-last-of-type(1)		{margin-right:0;}
-.karte ul li a img						{max-width:100%;}
-
-
-
-
-
+.karte ul 								{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:stretch; margin-top:20px;}
+.karte ul li							{width:200px; height:auto; margin-right:20px; margin-bottom:20px; box-sizing:border-box;}
+.karte ul li:nth-of-type(4n)			{margin-right:0;}
+.karte ul li a							{display:flex; align-items:start; height:100%;}
+.karte ul li a img						{max-width:100%; border:1px solid #ececec; vertical-align:top;}
