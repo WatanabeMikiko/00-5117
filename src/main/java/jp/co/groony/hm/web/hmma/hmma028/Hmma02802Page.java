@@ -168,15 +168,18 @@ public class Hmma02802Page extends Hmma028Page {
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
-		// 画面権限のチェック
-		if (false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto,PAGE_ID, PAGE_ID)) {
-//			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
-		}
+//		// 画面権限のチェック
+//		if (false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto,PAGE_ID, PAGE_ID)) {
+////			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
+//		}
 
-		if (this.haUserId != null) {
+		if (this.haUserId != null && !"".equals(this.haUserId)) {
 			//文字化けすることがあるので再取得する。
 			HansokuUserDto huDto = hansokuUserDao.selectById(this.hansokuUserDto.getCompanyCd(), this.haUserId);
-			this.haUserName = huDto.getHaUserName();
+			//過去のスタッフのとき、ユーザが取得できないので再設定しない。
+			if (huDto != null) {
+				this.haUserName = huDto.getHaUserName();
+			}
 		}
 
 		//性別リストの設定
