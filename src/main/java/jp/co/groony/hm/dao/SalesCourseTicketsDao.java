@@ -482,10 +482,11 @@ public interface SalesCourseTicketsDao {
 	 * @return
 	 */
 	@Sql(
-        "select count(1) " +
-
-        SELECT_TICKET_WITH_USED_CNT_DELETEABLE_FLG
-
+		"SELECT COUNT(1) FROM ( " +
+			"SELECT DISTINCT * FROM (SELECT sct.* " +
+				SELECT_TICKET_WITH_USED_CNT_DELETEABLE_FLG +
+			") tbl " +
+		") tbl2 "
 		)
 	@Arguments( { "companyCd", "kaiinNo", "kyaName", "goodsId", "ticketsName", "officeCd"
 					,"salesGoodsTantouName" ,  "limitDate", "limitOverFlg", "usesFlg"
@@ -537,6 +538,7 @@ public interface SalesCourseTicketsDao {
 	 * @return
 	 */
 	@Sql(
+		"SELECT DISTINCT * FROM ( " +
         "select " +
         "sct.*, " +
 
@@ -665,6 +667,8 @@ public interface SalesCourseTicketsDao {
         // ソートタイプ－最終来店日
         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_ASC*/ORDER BY k.kya_last_purchase_date IS NULL ASC, k.kya_last_purchase_date ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_DESC*/ORDER BY k.kya_last_purchase_date IS NULL ASC, k.kya_last_purchase_date DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+
+		") tbl " +
 
         "/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 
