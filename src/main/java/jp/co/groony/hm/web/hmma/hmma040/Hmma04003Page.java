@@ -422,7 +422,7 @@ public class Hmma04003Page extends HmmaPage {
     		EcSalesTemporaryDto ecSalesTemporaryDto = this.ecSalesTemporaryDtoItems.get(this.ecSalesTemporaryDtoIndex);
 
     		//クレジットカード
-    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+    		if (isSettlementCredit(ecSalesTemporaryDto.getEcstMethodCd())) {
     			if (HmConst.NOT_CREDIT_COMPLETE.equals(ecSalesTemporaryDto.getEcstStatus())) {
     				return true;
     			} else {
@@ -455,7 +455,7 @@ public class Hmma04003Page extends HmmaPage {
     		EcSalesTemporaryDto ecSalesTemporaryDto = this.ecSalesTemporaryDtoItems.get(this.ecSalesTemporaryDtoIndex);
 
     		//クレジットカード
-    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+    		if (isSettlementCredit(ecSalesTemporaryDto.getEcstMethodCd())) {
     			if (HmConst.CREDIT_COMPLETE.equals(ecSalesTemporaryDto.getEcstStatus())) {
     				return true;
     			} else {
@@ -850,7 +850,7 @@ public class Hmma04003Page extends HmmaPage {
     		EcSalesTemporaryDto ecSalesTemporaryDto = this.ecSalesTemporaryDtoItems.get(this.ecSalesTemporaryDtoIndex);
 
     		//クレジットカード
-    		if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+    		if (isSettlementCredit(ecSalesTemporaryDto.getEcstMethodCd())) {
     			return true;
     		}
     	}
@@ -868,4 +868,15 @@ public class Hmma04003Page extends HmmaPage {
     	return isSalesAccountComplete();
     }
 
+    /**
+     * 決済種別がクレジットカードか否か
+     */
+    private boolean isSettlementCredit(String ecstMethodCd) {
+		if (HmConst.SETTLEMENT_CREDIT.equals(ecstMethodCd) ||
+				HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecstMethodCd) ||
+				HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecstMethodCd)) {
+			return true;
+		}
+		return false;
+    }
 }

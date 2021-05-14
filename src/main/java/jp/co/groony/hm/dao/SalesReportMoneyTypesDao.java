@@ -23,6 +23,12 @@ import jp.co.groony.hm.dto.SalesReportMoneyTypesTicketDto;
 @S2Dao(bean=SalesReportMoneyTypesDto.class)
 public interface SalesReportMoneyTypesDao {
 
+	/**
+	 * クレジットの決済種別タプル文字列
+	 */
+	public String tupleSettlementCredit =
+			"('" + HmConst.SETTLEMENT_CREDIT + "','" + HmConst.SETTLEMENT_CREDIT_VERITRANS + "','" + HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT + "')";
+
 //###  3.1  現金売上
 	/**
 	 * 指定された店舗の日別 金種別売上[現金] 取得
@@ -58,8 +64,8 @@ public interface SalesReportMoneyTypesDao {
 
 				",COALESCE(sal.sal_sale_proceeds,0) AS sale_proceeds " +				// 売上金額
 				",COALESCE(sal.sal_sale_proceeds_cash,0) AS sale_proceeds_cash " +		// 売上金額[現金]
-				",COALESCE(case when sal.sal_method_cd != '" + HmConst.SETTLEMENT_CREDIT + "' then sal.sal_settlement_fee else 0 end,0) AS sal_settlement_fee " +		// 手数料（ECサイト）
-				",COALESCE(case when sal.sal_method_cd != '" + HmConst.SETTLEMENT_CREDIT + "' then sal.sal_postage else 0 end,0) AS sal_postage " +		// 送料（ECサイト）
+				",COALESCE(case when sal.sal_method_cd not in " + tupleSettlementCredit + " then sal.sal_settlement_fee else 0 end,0) AS sal_settlement_fee " +		// 手数料（ECサイト）
+				",COALESCE(case when sal.sal_method_cd not in " + tupleSettlementCredit + " then sal.sal_postage else 0 end,0) AS sal_postage " +		// 送料（ECサイト）
 
 				",COALESCE(case when sal.sal_company_sales_flag = true then sal.sal_sale_proceeds_cash else 0 end, 0) AS company_sales " +		// 売上金額[現金] 社販フラグ：true(社販)
 				",COALESCE(case when sal.sal_company_sales_flag = true and sal.sal_sale_proceeds_cash <> 0 then sal.sal_head_count else 0 end, 0) AS company_count " +		// 社販売上 社販客数
@@ -1005,8 +1011,8 @@ public interface SalesReportMoneyTypesDao {
 				",COALESCE(SUM(sal.sal_sale_proceeds),0) AS sale_proceeds " +		// 売上金額
 //				",COALESCE(SUM(sal.sal_head_count),0) AS head_count " +				// 来店人数
 				",COALESCE(SUM(sal.sal_sale_proceeds_credit),0) AS sale_proceeds_credit " +	// 売上金額[クレジット]
-				",COALESCE(SUM(case when sal.sal_method_cd = '" + HmConst.SETTLEMENT_CREDIT + "' then sal.sal_settlement_fee else 0 end),0) AS sal_settlement_fee " +		// 手数料（ECサイト）
-				",COALESCE(SUM(case when sal.sal_method_cd = '" + HmConst.SETTLEMENT_CREDIT + "' then sal.sal_postage else 0 end),0) AS sal_postage " +		// 送料（ECサイト）
+				",COALESCE(SUM(case when sal.sal_method_cd in " + tupleSettlementCredit + " then sal.sal_settlement_fee else 0 end),0) AS sal_settlement_fee " +		// 手数料（ECサイト）
+				",COALESCE(SUM(case when sal.sal_method_cd in " + tupleSettlementCredit + " then sal.sal_postage else 0 end),0) AS sal_postage " +		// 送料（ECサイト）
 			"FROM " +
 				"hmma02103_stask_sales_temp sal " +
 			"WHERE " +
