@@ -690,6 +690,57 @@ public class Hmms08200Logic extends Hmms082Logic {
 			String memoText, HashMap<String, File> uploadImage, String featureListJson/*,
 			String[] imagePathEx, boolean[] imageLiveMembersDispFlagEx, String[] videoPathEx*/) throws Exception{
 
+		logger.info("image1LiveMembersDispFlag:" + String.valueOf(image1LiveMembersDispFlag) +
+				" image2LiveMembersDispFlag:" + String.valueOf(image2LiveMembersDispFlag) +
+				" image3LiveMembersDispFlag:" + String.valueOf(image3LiveMembersDispFlag) +
+				" image4LiveMembersDispFlag:" + String.valueOf(image4LiveMembersDispFlag) +
+				" image05LiveMembersDispFlag:" + String.valueOf(image05LiveMembersDispFlag) +
+				" image06LiveMembersDispFlag:" + String.valueOf(image06LiveMembersDispFlag) +
+				" image07LiveMembersDispFlag:" + String.valueOf(image07LiveMembersDispFlag) +
+				" image08LiveMembersDispFlag:" + String.valueOf(image08LiveMembersDispFlag) +
+				" image09LiveMembersDispFlag:" + String.valueOf(image09LiveMembersDispFlag) +
+				" image10LiveMembersDispFlag:" + String.valueOf(image10LiveMembersDispFlag) +
+				" image11LiveMembersDispFlag:" + String.valueOf(image11LiveMembersDispFlag) +
+				" image12LiveMembersDispFlag:" + String.valueOf(image12LiveMembersDispFlag) +
+				" image13LiveMembersDispFlag:" + String.valueOf(image13LiveMembersDispFlag) +
+				" image14LiveMembersDispFlag:" + String.valueOf(image14LiveMembersDispFlag) +
+				" image15LiveMembersDispFlag:" + String.valueOf(image15LiveMembersDispFlag) +
+				" image16LiveMembersDispFlag:" + String.valueOf(image16LiveMembersDispFlag) +
+				" image17LiveMembersDispFlag:" + String.valueOf(image17LiveMembersDispFlag) +
+				" image18LiveMembersDispFlag:" + String.valueOf(image18LiveMembersDispFlag) +
+				" image19LiveMembersDispFlag:" + String.valueOf(image19LiveMembersDispFlag) +
+				" image20LiveMembersDispFlag:" + String.valueOf(image20LiveMembersDispFlag) +
+				" image21LiveMembersDispFlag:" + String.valueOf(image21LiveMembersDispFlag) +
+				" image22LiveMembersDispFlag:" + String.valueOf(image22LiveMembersDispFlag) +
+				" image23LiveMembersDispFlag:" + String.valueOf(image23LiveMembersDispFlag) +
+				" image24LiveMembersDispFlag:" + String.valueOf(image24LiveMembersDispFlag) +
+				" image25LiveMembersDispFlag:" + String.valueOf(image25LiveMembersDispFlag) +
+				" image26LiveMembersDispFlag:" + String.valueOf(image26LiveMembersDispFlag) +
+				" image27LiveMembersDispFlag:" + String.valueOf(image27LiveMembersDispFlag) +
+				" image28LiveMembersDispFlag:" + String.valueOf(image28LiveMembersDispFlag) +
+				" image29LiveMembersDispFlag:" + String.valueOf(image29LiveMembersDispFlag) +
+				" image30LiveMembersDispFlag:" + String.valueOf(image30LiveMembersDispFlag) +
+				" image31LiveMembersDispFlag:" + String.valueOf(image31LiveMembersDispFlag) +
+				" image32LiveMembersDispFlag:" + String.valueOf(image32LiveMembersDispFlag) +
+				" image33LiveMembersDispFlag:" + String.valueOf(image33LiveMembersDispFlag) +
+				" image34LiveMembersDispFlag:" + String.valueOf(image34LiveMembersDispFlag) +
+				" image35LiveMembersDispFlag:" + String.valueOf(image35LiveMembersDispFlag) +
+				" image36LiveMembersDispFlag:" + String.valueOf(image36LiveMembersDispFlag) +
+				" image37LiveMembersDispFlag:" + String.valueOf(image37LiveMembersDispFlag) +
+				" image38LiveMembersDispFlag:" + String.valueOf(image38LiveMembersDispFlag) +
+				" image39LiveMembersDispFlag:" + String.valueOf(image39LiveMembersDispFlag) +
+				" image40LiveMembersDispFlag:" + String.valueOf(image40LiveMembersDispFlag) +
+				" image41LiveMembersDispFlag:" + String.valueOf(image41LiveMembersDispFlag) +
+				" image42LiveMembersDispFlag:" + String.valueOf(image42LiveMembersDispFlag) +
+				" image43LiveMembersDispFlag:" + String.valueOf(image43LiveMembersDispFlag) +
+				" image44LiveMembersDispFlag:" + String.valueOf(image44LiveMembersDispFlag) +
+				" image45LiveMembersDispFlag:" + String.valueOf(image45LiveMembersDispFlag) +
+				" image46LiveMembersDispFlag:" + String.valueOf(image46LiveMembersDispFlag) +
+				" image47LiveMembersDispFlag:" + String.valueOf(image47LiveMembersDispFlag) +
+				" image48LiveMembersDispFlag:" + String.valueOf(image48LiveMembersDispFlag) +
+				" image49LiveMembersDispFlag:" + String.valueOf(image49LiveMembersDispFlag) +
+				" image50LiveMembersDispFlag:" + String.valueOf(image50LiveMembersDispFlag));
+
 		this.karteImageBackupFlag = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.PARAM_HMMS08200_KARTE_IMAGE_BACKUP));
 
 		ReservationDto reservation = this.reservationDao.selectById(companyCd, officeCd, termId, reservationCd);
