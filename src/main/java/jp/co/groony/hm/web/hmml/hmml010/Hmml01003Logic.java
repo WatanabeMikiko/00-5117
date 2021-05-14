@@ -1677,7 +1677,7 @@ public class Hmml01003Logic extends Hmml010Logic {
 		PosSystemManageCompanyDto posSystemManageCompanyDto = this.posSystemManageCompanyDao.selectById(companyCd);
 		//コースチケット有効期限処理フラグを取得
 		boolean courseTicketsTreatExpirationFlg = posSystemManageCompanyDto.isCourseTicketsTreatExpirationFlg();
-		if(courseTicketsTreatExpirationFlg == true || selectedSalesCourseTicketsDetailsDtoList != null) {
+		if(courseTicketsTreatExpirationFlg == true && selectedSalesCourseTicketsDetailsDtoList != null) {
 			//有効期限切れチェック用フラグ
 			boolean expiredFlag = false;
 			//有効期限切れのコースチケットがあればexpiredFlagをtrue

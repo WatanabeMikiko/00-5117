@@ -83,7 +83,7 @@ public class Hmma090N1Page extends Hmma090Page {
 		//更新処理
 		hmma090N1Logic.update(this.courseTicketsTreatExpirationFlg, this.hansokuUserDto);
 
-		FacesMessageUtil.addInfoMessage("Iapp1928");
+		FacesMessageUtil.addInfoMessage("Iapp1994");
 
 		return null;
 	}

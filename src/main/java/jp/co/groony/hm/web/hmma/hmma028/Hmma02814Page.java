@@ -7,6 +7,11 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
@@ -15,11 +20,6 @@ import jp.co.groony.hm.logic.ReservationLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * 予約管理-コースチケット選択
@@ -308,6 +308,14 @@ public class Hmma02814Page extends Hmma028Page {
 				selectedSalesCourseTicketsDto.getCompanyCd(),
 				selectedSalesCourseTicketsDto.getOfficeCd(), selectedSalesCourseTicketsDto.getTermId(), salesCourseTicketsDtoItems.get(0).getSalesCourseTicketsNo());
 
+			//チケット詳細に有効期限情報追加
+			Timestamp limitDate = selectedSalesCourseTicketsDto.getLimitDate();
+			if(limitDate != null) {
+				for(SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
+					sctdDto.setLimitDate(limitDate);
+				}
+			}
+
 			//チケットの所有者名
 			ticketOwnerName = selectedSalesCourseTicketsDto.getKyaName();
 
@@ -418,6 +426,13 @@ public class Hmma02814Page extends Hmma028Page {
 			selectedSalesCourseTicketsDto.getCompanyCd(),
 			selectedSalesCourseTicketsDto.getOfficeCd(), selectedSalesCourseTicketsDto.getTermId(), selectedSalesCourseTicketsDto.getSalesCourseTicketsNo());
 
+		//チケット詳細に有効期限情報追加
+		Timestamp limitDate = selectedSalesCourseTicketsDto.getLimitDate();
+		if(limitDate != null) {
+			for(SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
+				sctdDto.setLimitDate(limitDate);
+			}
+		}
 		//チケットの所有者名（チケットIDでの検索で所有者が変わることがあるので）
 		ticketOwnerName = selectedSalesCourseTicketsDto.getKyaName();
 
