@@ -35,6 +35,7 @@ import jp.co.groony.hm.dto.ContractIssueDto;
 import jp.co.groony.hm.dto.ContractIssueGoodsSellDto;
 import jp.co.groony.hm.dto.ContractSettingDto;
 import jp.co.groony.hm.logic.JapaneseDateLogic;
+import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.hm.web.hmma.HmmaLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
@@ -328,6 +329,14 @@ public class ContractPdfLogic extends HmmaLogic {
 		PdfReader reader = new PdfReader(templatePdfPath);
 		PdfStamper stamper= new PdfStamper(reader, new FileOutputStream(tempPdfPath), PdfWriter.VERSION_1_7);
 		AcroFields form = stamper.getAcroFields();
+
+		HmProp hmProp = new HmProp();
+		String fontsPath = hmProp.rPropStr("fonts.path");
+		BaseFont bf = BaseFont.createFont(fontsPath + File.separator + "Kosugi-Regular.ttf", BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+		form.addSubstitutionFont(bf);
+		for (Object key : form.getFields().keySet()) {
+			form.setFieldProperty(String.valueOf(key), "textfont", bf, null);
+		}
 
 		form.setField("hikae", hikae);
 
