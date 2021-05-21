@@ -394,7 +394,9 @@ public class Hmma04000Logic extends HmmaLogic {
             salesTax.setSalesNo(salesNo);
             salesTax.setCashConsumptionTax(0);
             salesTax.setCreditConsumptionTax(0);
-            if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+            if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd()) ||
+            		HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd()) ||
+            		HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
             	salesTax.setCreditConsumptionTax(salesDto.getSalConsumptionTax());
             } else {
             	salesTax.setCashConsumptionTax(salesDto.getSalConsumptionTax());
@@ -463,7 +465,9 @@ public class Hmma04000Logic extends HmmaLogic {
                 salesDetailsDto.setSadOtherGoodsNo(ecSalesTemporaryDetailDto.getEcstNoSeq().intValue());
                 //売上金額
                 salesDetailsDto.setSadSaleProceeds(ecSalesTemporaryDetailDto.getEcstdGoodsTotal());
-                if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
+                if (HmConst.SETTLEMENT_CREDIT.equals(ecSalesTemporaryDto.getEcstMethodCd()) ||
+                		HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd()) ||
+                		HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
                     //売上金額[クレジット]
                     salesDetailsDto.setSadSaleProceedsCredit(ecSalesTemporaryDetailDto.getEcstdGoodsTotal());
                 } else {
