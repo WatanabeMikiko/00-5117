@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.FirstVisitOpenDateDao;
 import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.SalesDao;
 import jp.co.groony.hm.dao.SalesDataMigrationDao;
 import jp.co.groony.hm.dto.DynamicTaskDto;
+import jp.co.groony.hm.dto.FirstVisitOpenDateDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.SalesDataMigrationDto;
 import jp.co.groony.hm.dto.SalesDto;
@@ -44,6 +46,11 @@ public class Hmma09002Logic extends Hmma090Logic {
 	 * 会計データ移行DAO
 	 */
 	public SalesDataMigrationDao salesDataMigrationDao;
+
+	/**
+	 * 初回来店営業日DAO
+	 */
+	public FirstVisitOpenDateDao firstVisitOpenDateDao;
 
 	/**
 	 * ダイナミックタスク制御用共通ロジック（API）
@@ -224,4 +231,28 @@ public class Hmma09002Logic extends Hmma090Logic {
 
 		return HmConst.SDM_PROCESS_KBN_PROCESSED.equals(salesDataMigrationDto.getSdmProcessKbn());
 	}
+
+	/**
+	 * 初回来店日の更新
+	 * @param companyCd
+	 * @param fromSalesDto
+	 * @param fromKokyakuDto
+	 * @param toKokyakuDto
+	 * @param userId
+	 */
+	public void firstVisitDateUpd(Integer companyCd, SalesDto fromSalesDto, KokyakuDto fromKokyakuDto, KokyakuDto toKokyakuDto){
+		List<FirstVisitOpenDateDto> firstVisitOpenDateDtoList = firstVisitOpenDateDao.selectByKaiinNo(companyCd,toKokyakuDto.getKyaKaiinNo());
+		if(firstVisitOpenDateDtoList != null || firstVisitOpenDateDtoList.size() != 0) {
+			if(fromSalesDto != null) {
+				//未登録施術履歴の統合時
+				firstVisitOpenDateDao.updateOpenDateKaiinNo(companyCd,fromSalesDto.getOfficeCd(),toKokyakuDto.getKyaKaiinNo());
+			}else if(fromKokyakuDto != null) {
+				//重複顧客の統合時
+				for(FirstVisitOpenDateDto fvodDto : firstVisitOpenDateDtoList) {
+					firstVisitOpenDateDao.updateOpenDateKaiinNo(companyCd,fvodDto.getOfficeCd(),toKokyakuDto.getKyaKaiinNo());
+				}
+			}
+		}
+	}
+
 }

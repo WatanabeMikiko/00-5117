@@ -506,6 +506,8 @@ public class Hmma09002Page extends Hmma090Page {
 
 		if(this.hmma09002Logic.isSalesDataMigrationProcessed(this.salesDataMigrationDtaskId)){
 			FacesMessageUtil.addInfoMessage("Iapp1985");
+			//初回来店日の更新
+			this.hmma09002Logic.firstVisitDateUpd(this.getHansokuUserDto().getCompanyCd(),this.selectFromSales, this.selectFromKokyaku, this.selectToKokyaku);
 		}else{
 			FacesMessageUtil.addInfoMessage("Iapp1986");
 		}

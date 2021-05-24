@@ -4,12 +4,13 @@
 package jp.co.groony.hm.dao;
 
 import java.sql.Date;
-
-import jp.co.groony.hm.dto.FirstVisitOpenDateDto;
+import java.util.List;
 
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.FirstVisitOpenDateDto;
 
 /**
  * 初回来店営業日DAO
@@ -371,4 +372,55 @@ public interface FirstVisitOpenDateDao {
 		"AND fvd.kaiin_no = t3.kaiin_no ")
 	@Arguments({"companyCd", "startOpenDate", "endOpenDate"})
 	public int updateOpenDateRangeTemp(Integer companyCd, Date startOpenDate, Date endOpenDate);
+
+
+	/**
+	 * 顧客単位の初回来店営業日更新（現在の初回来店より古い営業日が後からきた場合）
+	 * @param companyCd
+	 * @param officeCd
+	 * @param kaiinNo
+	 * @return
+	 */
+	@Sql(
+		"UPDATE first_visit_open_date fvd " +
+		"SET fv_open_date = t3.fv_open_date, upd_user = 'system', upd_date = current_timestamp FROM(" +
+			"SELECT t1.company_cd, t1.office_cd, t1.kaiin_no, t1.fv_open_date FROM(" +
+				"SELECT company_cd, office_cd, sal_kaiin_no AS kaiin_no, min(sal_open_date) AS fv_open_date " +
+				"FROM sales s " +
+				"WHERE s.company_cd = /*companyCd*/ " +
+				"and s.office_cd = /*officeCd*/ " +
+				"and s.sal_kaiin_no = /*kaiinNo*/ " +
+				"AND s.sal_returned_resheet_no = 0 " +
+				"AND NOT EXISTS(" +
+					"SELECT * FROM sales sal " +
+					"WHERE s.company_cd = sal.company_cd " +
+					"AND s.office_cd = sal.sal_returned_office_cd " +
+					"AND s.sal_term_id = sal.sal_returned_term_id " +
+					"AND s.sales_no = sal.sal_returned_resheet_no " +
+					"AND s.sal_kaiin_no = sal.sal_kaiin_no" +
+				") " +
+				"GROUP BY company_cd, office_cd, sal_kaiin_no " +
+			")t1 " +
+			"LEFT JOIN first_visit_open_date t2 USING(company_cd, office_cd, kaiin_no) " +
+			"WHERE t1.fv_open_date < t2.fv_open_date " +
+		")t3 " +
+		"WHERE fvd.company_cd = t3.company_cd " +
+		"AND fvd.office_cd = t3.office_cd " +
+		"AND fvd.kaiin_no = t3.kaiin_no ")
+	@Arguments({"companyCd","officeCd","kaiinNo"})
+	public int updateOpenDateKaiinNo(Integer companyCd,Integer officeCd, String kaiinNo);
+
+	/**
+	 * 初回来店営業日の取得
+	 * @param companyCd
+	 * @param kaiinNo
+	 * @return
+	 */
+	@Sql(
+		"SELECT * " +
+		"FROM first_visit_open_date " +
+		"WHERE company_cd = /*companyCd*/ " +
+		"and kaiin_no = /*kaiinNo*/ ")
+	@Arguments({ "company_cd", "kaiin_no" })
+	public List<FirstVisitOpenDateDto> selectByKaiinNo(Integer companyCd, String kaiinNo);
 }
