@@ -946,7 +946,29 @@ ________________________________________________________________________________
 	color:#ffffff;
 	background:url(../../../img/hmma/menu/menu_other.png) no-repeat;
 }
-
+#headContainer table td.notice{
+	width:72px;
+}
+#headContainer table td.notice a{
+	display:block;
+	position:relative;
+	padding:0;
+}
+#headContainer table td.notice a span.count{
+	display:block;
+	position:absolute;
+	top:4px;
+	left:0px;
+	width:19px;
+	font-size:10px;
+	text-align:center;
+}
+#headContainer table td.setting{
+	width:48px;
+}
+#headContainer table td.logout{
+	width:70px;
+}
 .menuOther:link
 {
 	color:#ffffff;
