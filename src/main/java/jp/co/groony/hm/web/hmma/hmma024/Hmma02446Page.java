@@ -18,6 +18,14 @@ import java.util.StringTokenizer;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
+import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.OrderListDetailsDto;
@@ -27,15 +35,6 @@ import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
-
-import au.com.bytecode.opencsv.CSVWriter;
 
 /**
  * 注文リスト一覧
@@ -86,11 +85,11 @@ public class Hmma02446Page extends Hmma024Page{
 	@PageScope
 	public String authUserName;
 	/**
-	 * 更新日付
+	 * 作成・承認依頼日時
 	 */
 	@PageScope
 	@TimestampConverter(pattern="yyyy/M/d HH:mm")
-	public Timestamp timestamp;
+	public Timestamp reqDate;
 
 	/**
 	 * 削除チェック

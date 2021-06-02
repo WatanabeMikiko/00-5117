@@ -5,12 +5,12 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.OrderListDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.OrderListDto;
 
 /**
  * 注文リストDAO
@@ -143,7 +143,7 @@ public interface OrderListDao {
 				"company_cd			= /*companyCd*/ " +
 				"AND office_cd		= /*officeCd*/ " +
 				"AND order_list_no	= /*orderListNo*/ " +
-				"/*IF regUser!=null*/AND req_user		= /*reqUserId*/ /*END*/")
+				"/*IF reqUserId!=null*/AND req_user		= /*reqUserId*/ /*END*/")
 	@Arguments({ "companyCd", "officeCd", "orderListNo", "reqUserId"})
 	public Integer updateUnsetAuthMode(Integer companyCd, Integer officeCd,Integer orderListNo, String reqUserId);
 
