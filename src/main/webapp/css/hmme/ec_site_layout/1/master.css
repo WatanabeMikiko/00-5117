@@ -380,12 +380,81 @@ p.urikire{
 	padding:20px 0 20px 10px;
 	min-height:110px;
 }
+.bg01 .bg01main .login_lminfo{
+	display:flex;
+	align-items:center;
+	width:100%;
+	margin-top:10px;
+	padding:10px;
+	box-sizing:border-box;
+	border:1px solid #e1ece8;
+	background:#f8fffc;
+}
+.bg01 .bg01main .login_lminfo img{
+	width:48px;
+	margin-right:10px;
+}
+.bg01 .bg01main .login_lminfo p a{
+	display:none;
+	margin-left:10px;
+	text-decoration:underline;
+}
+.bg01 .bg01main .login_lminfo_step{
+	width:100%;
+	margin-top:40px;
+	padding-top:20px;
+	border-top:1px solid #ddd;
 
+}
+.bg01 .bg01main .login_lminfo_step h5{
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	color:#333;
+	font-size:14px;
+}
+.bg01 .bg01main .login_lminfo_step h5 span img{
+	width:32px;
+	margin-right:10px;
+}
+.bg01 .bg01main .login_lminfo_step h5 span{
+	display:block;
+}
+.bg01 .bg01main .login_lminfo_step h5 span.title{
+	font-size:14px;
+}
+.bg01 .bg01main .login_lminfo_step h5 span.title span{
+	margin-bottom:-3px;
+	font-size:11px;
+}
+.bg01 .bg01main .login_lminfo_step ul{
+	display:flex;
+	justify-content:space-between;
+	align-items:stretch;
+	margin-top:10px;
 
-
-
-
-
+}
+.bg01 .bg01main .login_lminfo_step ul li{
+	display:flex;
+	flex-direction:column;
+	justify-content:space-between;
+	align-items:center;
+	width:calc(50% - 5px);
+	margin-bottom:20px;
+	padding:10px 10px 0 10px;
+	box-sizing:border-box;
+	background:#f9f9f9;
+	text-align:center;
+}
+.bg01 .bg01main .login_lminfo_step ul li h6{
+	margin-bottom:2px;
+	color:#333;
+	font-size:12px;
+}
+.bg01 .bg01main .login_lminfo_step ul li img{
+	width:128px;
+	margin-top:10px;
+}
 /*------------------------------------------------
 買い物カゴ
 ------------------------------------------------*/
@@ -1003,6 +1072,23 @@ sp_ログインページ
 	border-radius:3px;
 	box-sizing:border-box;
 	display:block;
+}
+.bg01 .bg01main .login_lminfo{
+	align-items:start;
+}
+.bg01 .bg01main .login_lminfo img{
+	width:32px;
+}
+.bg01 .bg01main .login_lminfo p a{
+	display:inline-block;
+	margin-top:5px;
+	margin-left:0;
+}
+.bg01 .bg01main .login_lminfo_step ul{
+	flex-direction:column;
+}
+.bg01 .bg01main .login_lminfo_step ul li{
+	width:100%;
 }
 /*------------------------------------------------
 sp_買い物カゴ

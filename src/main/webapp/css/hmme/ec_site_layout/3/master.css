@@ -243,7 +243,80 @@ hr{
 #login .regist{
 	text-align:center;
 }
-
+#login .login_lminfo{
+	display:flex;
+	align-items:center;
+	max-width:494px;
+	margin:10px auto 20px;
+	padding:10px;
+	box-sizing:border-box;
+	border:1px solid #f1e3e3;
+	background:#fffbfb;
+}
+#login .login_lminfo img{
+	width:48px;
+	margin-right:10px;
+}
+#login .login_lminfo p a{
+	display:none;
+	margin-left:10px;
+	text-decoration:underline;
+}
+#login .login_lminfo_step{
+	width:100%;
+	margin-top:40px;
+	padding-top:20px;
+	border-top:1px solid #CECBB8;
+}
+#login .login_lminfo_step h5{
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	color:#333;
+	font-size:14px;
+}
+#login .login_lminfo_step h5 span img{
+	width:32px;
+	margin-right:10px;
+}
+#login .login_lminfo_step h5 span{
+	display:block;
+}
+.bg01 .bg01main .login_lminfo_step h5 span.title{
+	font-size:14px;
+}
+#login .login_lminfo_step h5 span.title span{
+	margin-bottom:-3px;
+	font-size:11px;
+}
+#login .login_lminfo_step ul{
+	display:flex;
+	justify-content:space-between;
+	align-items:stretch;
+	max-width:550px;
+	margin:10px auto 0;
+}
+#login .login_lminfo_step ul li{
+	display:flex;
+	flex-direction:column;
+	justify-content:space-between;
+	align-items:center;
+	width:calc(50% - 5px);
+	margin-bottom:20px;
+	padding:10px 10px 0 10px;
+	box-sizing:border-box;
+	background:#fff;
+	text-align:center;
+}
+#login .login_lminfo_step ul li h6{
+	margin-bottom:2px;
+	color:#333;
+	font-size:12px;
+}
+#login .login_lminfo_step ul li img{
+	width:128px;
+	margin-top:10px;
+}
 /*サイド
 ------------------------------------------------*/
 .category{
