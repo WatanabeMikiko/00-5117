@@ -313,8 +313,7 @@ var changeGoodsSalesKbn = function(goodsSalesKbn,initFlg){
 		$('#gdsReportKbnSelectTable').css('display', 'none');
 
 		//タブの表示
-//		$("#tabs").tabs("option","disabled",[2,3,4]);
-		$("#tabs").tabs("option","disabled",[3]);
+		$("#tabs").tabs("option","disabled",[2,3]);
 
 	}
 

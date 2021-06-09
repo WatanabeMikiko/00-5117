@@ -205,7 +205,7 @@ var changeGoodsSalesKbn = function(goodsSalesKbn){
 			$("#tabs").tabs("option","disabled",[]);
 		} else {
 			//店販売
-			$("#tabs").tabs("option","disabled",[2,4]);
+			$("#tabs").tabs("option","disabled",[2,3]);
 		}
 	}else if(goodsSalesKbn == GOODS_SALES_KBN_WORK){
 		//商品基本情報タブの技術・店販商品向け項目の非表示
@@ -225,13 +225,8 @@ var changeGoodsSalesKbn = function(goodsSalesKbn){
 		$("#insertWork").css("display","");
 		//商品基本情報タブを選択
 		$("#tabs").tabs("select",0);
-		if($("#customizeEXPANDFlg").val() == "false"){	//エクスパンド用
-			//商品基本情報タブ以外を非表示
-			$("#tabs").tabs("option","disabled",[1,2,3,4]);
-		} else {
-			//商品基本情報タブ以外を非表示
-			$("#tabs").tabs("option","disabled",[1,2,4]);
-		}
+		//商品基本情報タブ以外を非表示
+		$("#tabs").tabs("option","disabled",[1,2,3]);
 	}
 	//店販以外の場合は商品金額を入力可（チケットで入力不可にしているので戻す）
 	if(GOODS_SALES_KBN_SELL != goodsSalesKbn){
