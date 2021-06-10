@@ -253,6 +253,8 @@ public class Hmma09002Logic extends Hmma090Logic {
 				}
 			}
 		}
+		//初回来店日登録
+		firstVisitOpenDateDao.insertOpenDateKaiinNo(companyCd,toKokyakuDto.getKyaKaiinNo());
 	}
 
 }

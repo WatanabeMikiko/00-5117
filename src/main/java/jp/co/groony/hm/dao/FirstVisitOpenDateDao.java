@@ -423,4 +423,52 @@ public interface FirstVisitOpenDateDao {
 		"and kaiin_no = /*kaiinNo*/ ")
 	@Arguments({ "company_cd", "kaiin_no" })
 	public List<FirstVisitOpenDateDto> selectByKaiinNo(Integer companyCd, String kaiinNo);
+
+
+	/**
+	 * 顧客単位の初回来店営業日登録
+	 * @param companyCd
+	 * @param officeCd
+	 * @param kaiinNo
+	 * @return
+	 */
+	@Sql(
+		"INSERT INTO first_visit_open_date(company_cd, office_cd, kaiin_no, fv_open_date, reg_user, reg_date, upd_user, upd_date) " +
+		"SELECT s1.company_cd, s1.office_cd, s1.sal_kaiin_no, MIN(s1.sal_open_date) AS open_date, 'system', current_timestamp , 'system', current_timestamp " +
+		"FROM sales s1 " +
+		"WHERE company_cd = /*companyCd*/ " +
+		"AND sal_kaiin_no = /*kaiinNo*/ " +
+		"AND EXISTS ( " +
+			"SELECT * FROM ( " +
+				"SELECT * FROM ( " +
+					"SELECT DISTINCT s.company_cd, s.office_cd, s.sal_kaiin_no " +
+					"FROM sales s " +
+					"WHERE s.company_cd = /*companyCd*/ " +
+					"AND s.sal_kaiin_no = /*kaiinNo*/ " +
+					"AND s.sal_returned_resheet_no = 0 " +
+					"AND NOT EXISTS(" +
+						"SELECT * FROM sales sal " +
+						"WHERE s.company_cd = sal.company_cd " +
+						"AND s.office_cd = sal.sal_returned_office_cd " +
+						"AND s.sal_term_id = sal.sal_returned_term_id " +
+						"AND s.sales_no = sal.sal_returned_resheet_no " +
+						"AND s.sal_kaiin_no = sal.sal_kaiin_no" +
+					") " +
+				") s " +
+				"WHERE NOT EXISTS ( " +
+					"SELECT fvod.company_cd, fvod.kaiin_no " +
+					"FROM first_visit_open_date fvod " +
+					"WHERE fvod.company_cd = /*companyCd*/ " +
+					"AND s.company_cd = fvod.company_cd " +
+					"AND s.office_cd = fvod.office_cd " +
+					"AND s.sal_kaiin_no = fvod.kaiin_no " +
+				") " +
+			") s2 " +
+			"WHERE s1.company_cd = s2.company_cd " +
+			"AND s1.office_cd = s2.office_cd " +
+			"AND s1.sal_kaiin_no = s2.sal_kaiin_no " +
+		") " +
+		"GROUP BY s1.company_cd, s1.office_cd, s1.sal_kaiin_no ")
+	@Arguments({"companyCd","kaiinNo"})
+	public int insertOpenDateKaiinNo(Integer companyCd, String kaiinNo);
 }
