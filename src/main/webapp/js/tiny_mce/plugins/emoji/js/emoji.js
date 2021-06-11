@@ -9,7 +9,7 @@ var EmojiDialog = {
 		var ed = tinyMCEPopup.editor, dom = ed.dom;
 
 		tinyMCEPopup.execCommand('mceInsertContent', false, dom.createHTML('img', {
-			src : 'https://login.power-k.jp/hm_data/mgpro_emoji/' + file,
+			src : '/hm_data/mgpro_emoji/' + file,
 			border : 0
 		}));
 
