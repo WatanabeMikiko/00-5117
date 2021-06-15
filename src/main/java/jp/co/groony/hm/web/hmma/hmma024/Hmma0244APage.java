@@ -1161,8 +1161,14 @@ public class Hmma0244APage extends Hmma024Page{
 
 						array[cnt++] = GrDate.timestampToStr(data.getGoodsInOutDate(), "yyyy/MM/dd HH:mm");
 						array[cnt++] = String.valueOf(data.getGoodsInOutCnt());
-						array[cnt++] = String.valueOf(data.getGoodsRate());
-						array[cnt++] = String.valueOf(data.getGoodsPrice());
+
+						if(data.getOrderGoodsCost() == null) {
+							array[cnt++] = String.valueOf(data.getGoodsRate());
+							array[cnt++] = String.valueOf(data.getGoodsPrice());
+						}else {
+							array[cnt++] = String.valueOf(data.getOrderGoodsCost());
+							array[cnt++] = String.valueOf(data.getTotalOrderGoodsCost());
+						}
 					csv.add(array);
 					} else {
 						array = new String[9];
