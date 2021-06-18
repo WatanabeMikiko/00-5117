@@ -17,7 +17,6 @@ import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.RedirectScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
@@ -1134,7 +1133,7 @@ public class Hmma021E1Page extends Hmma021Page {
 	 * @return
 	 */
 	public String getPublicKaiinNo(){
-		if(this.cardReconciliationItems == null || this.cardReconciliationItems.size() == 0)return null;
+		if(this.cardReconciliationItems == null || this.cardReconciliationItems.size() == 0 || this.cardReconciliationIndex == null)return null;
 		return this.kokyakuLogic.getPublicKaiinNo(this.hansokuUserDto.getCompanyCd(), this.cardReconciliationItems.get(this.cardReconciliationIndex).getKaiinNo());
 	}
 
