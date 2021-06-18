@@ -205,7 +205,7 @@ var changeGoodsSalesKbn = function(goodsSalesKbn){
 			$("#tabs").tabs("option","disabled",[]);
 		} else {
 			//店販売
-			$("#tabs").tabs("option","disabled",[2,3]);
+			$("#tabs").tabs("option","disabled",[2]);	//特定機材
 		}
 	}else if(goodsSalesKbn == GOODS_SALES_KBN_WORK){
 		//商品基本情報タブの技術・店販商品向け項目の非表示
