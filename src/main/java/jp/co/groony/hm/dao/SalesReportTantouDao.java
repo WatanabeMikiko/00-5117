@@ -4288,7 +4288,6 @@ public interface SalesReportTantouDao {
             "AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	//返品伝票区分:0(購入データ)
             "AND sal.sal_company_sales_flag = false " +	//社販フラグ:fasle(社販以外)
             "AND sal.sal_open_date = /*openDate*/'2016/10/01' " +
-            "AND staf.allotment_rate > 0 " +
 
             "union " +
 
