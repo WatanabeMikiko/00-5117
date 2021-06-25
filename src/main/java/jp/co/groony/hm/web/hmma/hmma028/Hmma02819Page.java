@@ -5,9 +5,9 @@ package jp.co.groony.hm.web.hmma.hmma028;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.GoodsGroupDto;
-
 import org.seasar.teeda.extension.annotation.scope.PageScope;
+
+import jp.co.groony.hm.dto.GoodsGroupDto;
 
 /**
  * 予約管理ダイアログ ご予約 サービス 商品グループ選択フレーム
@@ -23,7 +23,7 @@ public class Hmma02819Page extends Hmma028Page {
 	/**
 	 * 画面ロジック
 	 */
-	public transient Hmma02810Logic hmma02810Logic;
+	public transient Hmma02819Logic hmma02819Logic;
 
 	/**
 	 * 商品グループリスト
@@ -67,7 +67,7 @@ public class Hmma02819Page extends Hmma028Page {
 		this.setSessionObjects();
 
 		// 商品グループ Dto リスト 取得
-		this.goodsGroupItems = this.hmma02810Logic.getGoodsGroupList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
+		this.goodsGroupItems = this.hmma02819Logic.getGoodsGroupList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
 
 		return null;
 	}

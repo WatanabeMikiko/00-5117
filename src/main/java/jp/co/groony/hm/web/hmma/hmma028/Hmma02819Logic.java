@@ -43,12 +43,12 @@ public class Hmma02819Logic extends Hmma028Logic {
 	public List<GoodsGroupDto> getGoodsGroupList(Integer companyCd, Integer officeCd) {
 
 		List<GoodsGroupDto> rsvGoodsGroupDtoList = new ArrayList<GoodsGroupDto>();
-		// よく使う商品
-		GoodsGroupDto gdsFrequentlyDto = new GoodsGroupDto();
-		gdsFrequentlyDto.setCompanyCd(companyCd);
-		gdsFrequentlyDto.setGoodsGroupName("よく使う商品");
-		gdsFrequentlyDto.setGoodsGroup(null);
-		rsvGoodsGroupDtoList.add(gdsFrequentlyDto);
+//		// よく使う商品
+//		GoodsGroupDto gdsFrequentlyDto = new GoodsGroupDto();
+//		gdsFrequentlyDto.setCompanyCd(companyCd);
+//		gdsFrequentlyDto.setGoodsGroupName("よく使う商品");
+//		gdsFrequentlyDto.setGoodsGroup(null);
+//		rsvGoodsGroupDtoList.add(gdsFrequentlyDto);
 
 		// 商品グループ一覧取得
 		List<GoodsGroupDto> goodsGroupTempItems = this.goodsGroupDao.selectByOfficeCd(companyCd, officeCd);

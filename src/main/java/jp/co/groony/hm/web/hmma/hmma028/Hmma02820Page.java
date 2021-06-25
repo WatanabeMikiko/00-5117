@@ -5,10 +5,10 @@ package jp.co.groony.hm.web.hmma.hmma028;
 
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * 予約管理ダイアログ ご予約 サービス 商品選択フレーム
@@ -95,16 +95,21 @@ public class Hmma02820Page extends Hmma028Page {
 			// よく使う商品検索
 			this.goodsItems = this.hmma02820Logic.getFrequentlyList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
 			if(0 >= this.goodsItems.size()) {
-				//よく使う商品テーブルにデータが存在しない場合
-				this.goodsItems = this.hmma02820Logic.getGoodsFrequentlyList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
-				if(0 < this.goodsItems.size())
-					this.searchResult = true;
+//				//よく使う商品テーブルにデータが存在しない場合
+//				this.goodsItems = this.hmma02820Logic.getGoodsFrequentlyList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
+				this.goodsGroup = this.hmma02820Logic.getGoodsGroup(this.hansokuUserDto.getCompanyCd(), officeCd);
+				if (this.goodsGroup != null) {
+					this.goodsItems = this.hmma02820Logic.getGoodsList(this.hansokuUserDto.getCompanyCd(), this.officeCd, this.goodsGroup);
+					if(0 < this.goodsItems.size()) this.searchResult = true;
+				}
 			} else {
 				this.searchResult = true;
 			}
 		}
 
-		this.hmma02820Logic.addAdjustmentTime(this.goodsItems, this.hansokuUserDto.getCompanyCd(), this.haUserId);
+		if (this.goodsItems != null) {
+			this.hmma02820Logic.addAdjustmentTime(this.goodsItems, this.hansokuUserDto.getCompanyCd(), this.haUserId);
+		}
 
 		return null;
 	}

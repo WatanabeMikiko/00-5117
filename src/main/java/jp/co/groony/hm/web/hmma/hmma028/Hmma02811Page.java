@@ -97,16 +97,21 @@ public class Hmma02811Page extends Hmma028Page {
 			// よく使う商品検索
 			this.goodsItems = this.hmma02811Logic.getFrequentlyList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
 			if(0 >= this.goodsItems.size()) {
-				//よく使う商品テーブルにデータが存在しない場合
-				this.goodsItems = this.hmma02811Logic.getGoodsFrequentlyList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
-				if(0 < this.goodsItems.size())
-					this.searchResult = true;
+//				//よく使う商品テーブルにデータが存在しない場合
+//				this.goodsItems = this.hmma02811Logic.getGoodsFrequentlyList(this.hansokuUserDto.getCompanyCd(), this.officeCd);
+				this.goodsGroup = this.hmma02811Logic.getGoodsGroup(this.hansokuUserDto.getCompanyCd(), officeCd);
+				if (this.goodsGroup != null) {
+					this.goodsItems = this.hmma02811Logic.getGoodsList(this.hansokuUserDto.getCompanyCd(), this.officeCd, this.goodsGroup);
+					if(0 < this.goodsItems.size()) this.searchResult = true;
+				}
 			} else {
 				this.searchResult = true;
 			}
 		}
 
-		this.hmma02811Logic.addAdjustmentTime(this.goodsItems, this.hansokuUserDto.getCompanyCd(), this.haUserId);
+		if (this.goodsItems != null) {
+			this.hmma02811Logic.addAdjustmentTime(this.goodsItems, this.hansokuUserDto.getCompanyCd(), this.haUserId);
+		}
 
 		return null;
 	}
