@@ -2367,17 +2367,17 @@ public class Hmma028Logic extends HmmaLogic {
 		return goodsList;
 	}
 
-	/**
-	 * よく使う商品（売上から検索） 商品 Dto 一覧（店販は除く）取得
-	 * @param 会社コード
-	 * @param オフィスコード
-	 * @return 商品 Dto リスト
-	 */
-	public List<GoodsDto> getGoodsFrequentlyList(Integer companyCd, Integer officeCd) {
-		// 売上区分(技術)の商品一覧を売上から取得
-		List<GoodsDto> goodsList = this.goodsDao.selByOfficeCd(companyCd, officeCd);
-		return goodsList;
-	}
+//	/**
+//	 * よく使う商品（売上から検索） 商品 Dto 一覧（店販は除く）取得
+//	 * @param 会社コード
+//	 * @param オフィスコード
+//	 * @return 商品 Dto リスト
+//	 */
+//	public List<GoodsDto> getGoodsFrequentlyList(Integer companyCd, Integer officeCd) {
+//		// 売上区分(技術)の商品一覧を売上から取得
+//		List<GoodsDto> goodsList = this.goodsDao.selByOfficeCd(companyCd, officeCd);
+//		return goodsList;
+//	}
 
 	/**
 	 * 施術時間にスタッフ毎の施術目安時間調整を追加

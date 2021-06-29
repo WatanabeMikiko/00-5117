@@ -925,44 +925,44 @@ public interface GoodsDao {
 
 	public GoodsDto selectNoLoginGoodsECPrice(Integer companyCd, Integer officeCd, String gdsGoodsId);
 
-	/**
-	 * よく使う商品 商品一覧を取得
-	 * @param 会社コード
-	 * @param オフィスコード
-	 * @param 売上区分
-	 * @return 商品リスト
-	 */
-	@Sql(
-		"SELECT g2.company_cd, g2.office_cd, g2.gds_goods_group, g2.gds_goods_id, COALESCE(SUM(sd2.sad_amount), 0)," +
-			"gg2.dsp_order,  g2.gds_goods_name, g2.gds_goods_name_kana, g2.gdd_price_input_flg, " +
-			"COALESCE(g2.working_hours, gg2.working_hours) AS working_hours " +
-		"FROM " +
-		"(" +
-			"SELECT " +
-				"g.*," +
-				"tgm.office_cd, gd.gdd_goods_price, gd.gdd_point_kbn, gd.gdd_manual_point, gd.gdd_price_input_flg," +
-				"gd.gdd_sale_active, gd.gdd_sale_price_kbn, gd.gdd_sale_price, gd.gdd_sale_percent," +
-				"gd.gdd_sale_term_from, gd.gdd_sale_term_to, gd.working_hours "+
-			"FROM goods g " +
-			"INNER JOIN tenpo_group_mapping tgm "+
-				"ON g.company_cd = /*companyCd*/ AND tgm.office_cd = /*officeCd*/ AND g.tenpo_group_no = tgm.tenpo_group_no " +
-			"INNER JOIN goods_details gd " +
-				"ON g.company_cd = gd.company_cd AND g.gds_goods_id = gd.gdd_goods_id AND tgm.office_cd = gd.office_cd AND (gd.gdd_price_input_flg = true OR gd.gdd_goods_price IS NOT NULL) " +
-//			"WHERE g.gds_sales_kbn = /*salesKbn*/ "+
-		") g2 " +
-		"LEFT JOIN sales_details sd2 " +
-//			"( SELECT sd.* FROM sales_details sd WHERE sd.company_cd = /*companyCd*/ AND sd.office_cd = /*officeCd*/ AND sd.sad_open_date >= CAST(current_date - CAST('1 months' AS INTERVAL) AS date) ) sd2 " +
-			"ON g2.company_cd = sd2.company_cd AND g2.office_cd = sd2.office_cd AND g2.gds_goods_id = sd2.sad_goods_id AND sd2.sad_open_date >= CAST(current_date - CAST('1 months' AS INTERVAL) AS date) " +
-		"INNER JOIN " +
-			"( SELECT gg.* FROM goods_group gg LEFT JOIN tenpo_group_mapping tgm ON gg.company_cd = tgm.company_cd AND gg.tenpo_group_no = tgm.tenpo_group_no WHERE gg.company_cd = /*companyCd*/ AND tgm.office_cd = /*officeCd*/ ORDER BY gg.dsp_order ) gg2 "+
-			"ON g2.company_cd = gg2.company_cd AND g2.gds_goods_group = gg2.goods_group " +
-		"GROUP BY g2.company_cd, g2.office_cd, g2.gds_goods_group, g2.gds_goods_id," +
-				"gg2.dsp_order, g2.gds_goods_name, g2.gds_goods_name_kana, g2.gdd_price_input_flg," +
-				"g2.working_hours, gg2.working_hours " +
-		"ORDER BY COALESCE(SUM(sd2.sad_amount), 0) DESC, gg2.dsp_order, g2.gds_goods_name_kana, g2.gds_goods_name OFFSET 0 LIMIT 18"
-		)
-	@Arguments({ "companyCd", "officeCd" })
-	public List<GoodsDto> selByOfficeCd(Integer companyCd, Integer officeCd);
+//	/**
+//	 * よく使う商品 商品一覧を取得
+//	 * @param 会社コード
+//	 * @param オフィスコード
+//	 * @param 売上区分
+//	 * @return 商品リスト
+//	 */
+//	@Sql(
+//		"SELECT g2.company_cd, g2.office_cd, g2.gds_goods_group, g2.gds_goods_id, COALESCE(SUM(sd2.sad_amount), 0)," +
+//			"gg2.dsp_order,  g2.gds_goods_name, g2.gds_goods_name_kana, g2.gdd_price_input_flg, " +
+//			"COALESCE(g2.working_hours, gg2.working_hours) AS working_hours " +
+//		"FROM " +
+//		"(" +
+//			"SELECT " +
+//				"g.*," +
+//				"tgm.office_cd, gd.gdd_goods_price, gd.gdd_point_kbn, gd.gdd_manual_point, gd.gdd_price_input_flg," +
+//				"gd.gdd_sale_active, gd.gdd_sale_price_kbn, gd.gdd_sale_price, gd.gdd_sale_percent," +
+//				"gd.gdd_sale_term_from, gd.gdd_sale_term_to, gd.working_hours "+
+//			"FROM goods g " +
+//			"INNER JOIN tenpo_group_mapping tgm "+
+//				"ON g.company_cd = /*companyCd*/ AND tgm.office_cd = /*officeCd*/ AND g.tenpo_group_no = tgm.tenpo_group_no " +
+//			"INNER JOIN goods_details gd " +
+//				"ON g.company_cd = gd.company_cd AND g.gds_goods_id = gd.gdd_goods_id AND tgm.office_cd = gd.office_cd AND (gd.gdd_price_input_flg = true OR gd.gdd_goods_price IS NOT NULL) " +
+////			"WHERE g.gds_sales_kbn = /*salesKbn*/ "+
+//		") g2 " +
+//		"LEFT JOIN sales_details sd2 " +
+////			"( SELECT sd.* FROM sales_details sd WHERE sd.company_cd = /*companyCd*/ AND sd.office_cd = /*officeCd*/ AND sd.sad_open_date >= CAST(current_date - CAST('1 months' AS INTERVAL) AS date) ) sd2 " +
+//			"ON g2.company_cd = sd2.company_cd AND g2.office_cd = sd2.office_cd AND g2.gds_goods_id = sd2.sad_goods_id AND sd2.sad_open_date >= CAST(current_date - CAST('1 months' AS INTERVAL) AS date) " +
+//		"INNER JOIN " +
+//			"( SELECT gg.* FROM goods_group gg LEFT JOIN tenpo_group_mapping tgm ON gg.company_cd = tgm.company_cd AND gg.tenpo_group_no = tgm.tenpo_group_no WHERE gg.company_cd = /*companyCd*/ AND tgm.office_cd = /*officeCd*/ ORDER BY gg.dsp_order ) gg2 "+
+//			"ON g2.company_cd = gg2.company_cd AND g2.gds_goods_group = gg2.goods_group " +
+//		"GROUP BY g2.company_cd, g2.office_cd, g2.gds_goods_group, g2.gds_goods_id," +
+//				"gg2.dsp_order, g2.gds_goods_name, g2.gds_goods_name_kana, g2.gdd_price_input_flg," +
+//				"g2.working_hours, gg2.working_hours " +
+//		"ORDER BY COALESCE(SUM(sd2.sad_amount), 0) DESC, gg2.dsp_order, g2.gds_goods_name_kana, g2.gds_goods_name OFFSET 0 LIMIT 18"
+//		)
+//	@Arguments({ "companyCd", "officeCd" })
+//	public List<GoodsDto> selByOfficeCd(Integer companyCd, Integer officeCd);
 
 	/**
 	 * 店舗グループで使用可能な商品件数（1 or 0）
