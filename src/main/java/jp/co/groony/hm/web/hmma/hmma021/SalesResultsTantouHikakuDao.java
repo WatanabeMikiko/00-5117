@@ -3138,17 +3138,33 @@ public interface SalesResultsTantouHikakuDao {
 			") " +
 			"SELECT " +
 			"  hu.ha_user_id AS srdtg_ha_user_id, " +
-			"  dt.discount_ticket_id, " +
+			"  pdtb.discount_ticket_id, " +
 			"  COALESCE(tbl.discount_ticket_goods_sum_cnt, 0) AS discount_ticket_goods_sum_cnt, " +
 			"  COALESCE(tbl.discount_ticket_goods_sum_price, 0) AS discount_ticket_goods_sum_price " +
 			"FROM hansoku_user hu " +
-			"LEFT JOIN discount_ticket dt " +
-			"ON hu.company_cd = dt.company_cd " +
-			"/*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
-			"AND dt.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
-			"--ELSE " +
-			"AND dt.discount_ticket_id IN ( 0 ) " +
-			"/*END*/ " +
+			"LEFT JOIN ( " +
+			"  SELECT " +
+			"    s.company_cd, " +
+			"    pdt.discount_ticket_id " +
+			"  FROM sales s   " +
+			"  INNER JOIN p_discount_ticket pdt   " +
+			"  ON   " +
+			"    s.company_cd = pdt.company_cd " +
+			"    AND s.office_cd = pdt.office_cd " +
+			"    AND s.sal_term_id = pdt.term_id " +
+			"    AND s.sales_no = pdt.sales_no " +
+			"  WHERE   " +
+			"    s.company_cd = 38 " +
+			"    AND s.sal_open_date BETWEEN to_timestamp(/*startOpenDate*/, 'yyyymmdd') AND to_timestamp(/*endOpenDate*/, 'yyyymmdd') " +
+			"    /*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
+			"    AND pdt.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
+			"    --ELSE " +
+			"    AND pdt.discount_ticket_id IN ( 0 ) " +
+			"   /*END*/ " +
+			"  GROUP BY s.company_cd, pdt.discount_ticket_id " +
+			") pdtb " +
+			"ON   " +
+			"hu.company_cd = pdtb.company_cd     " +
 			"LEFT JOIN ( " +
 			"SELECT " +
 			"  b.company_cd, " +
@@ -3209,14 +3225,14 @@ public interface SalesResultsTantouHikakuDao {
 			") tbl " +
 			"ON tbl.company_cd = hu.company_cd " +
 			"AND tbl.srdtg_ha_user_id = hu.ha_user_id " +
-			"AND tbl.discount_ticket_id = dt.discount_ticket_id " +
+			"AND tbl.discount_ticket_id = pdtb.discount_ticket_id " +
 			"WHERE hu.company_cd = /*companyCd*/ " +
 			"/*IF haUserIdList != null && haUserIdList.size() > 0*/ " +
 			"AND hu.ha_user_id IN /*haUserIdList*/('user1', 'user2') " +
 			"--ELSE " +
 			"AND hu.ha_user_id IN ('') " +
 			"/*END*/ " +
-			"AND dt.discount_ticket_id IS NOT NULL " +
+			"AND pdtb.discount_ticket_id IS NOT NULL " +
 			"ORDER BY  srdtg_ha_user_id, discount_ticket_id "
 		)
 	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" ,"dispZeinuki"})
