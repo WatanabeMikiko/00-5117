@@ -61,6 +61,7 @@ import jp.co.groony.util.GrStr;
  */
 public class Hmma021C1Logic extends Hmma021Logic {
 
+	@SuppressWarnings("unused")
 	private static Logger clog = Logger.getLogger(Hmma021C1Logic.class);
 
 	private static final float DOC_A4_WIDTH = 595f; // A4用紙 幅
@@ -142,7 +143,7 @@ public class Hmma021C1Logic extends Hmma021Logic {
 	 * 売掛金支払履歴DAO
 	 */
 	public HirePurchaseDetailsDao hirePurchaseDetailsDao;
-	
+
 	/*----------------------------------------------*/
 	/* メソッド */
 	/*----------------------------------------------*/
@@ -1495,14 +1496,15 @@ public class Hmma021C1Logic extends Hmma021Logic {
 	/**
 	 * PDFファイルの作成(PDFの原点は左下、単位は pixel、解像度は 72dpi(1 inch = 25.4mm)
 	 *
-	 * @param 帳票タイトル
-	 * @param テンプフォルダ
-	 * @param 店舗名
-	 * @param 出力対象日
-	 * @param 報告者名
-	 * @param 作成日
-	 * @param 店舗ごと営業日報データ
-	 *            Dto
+	 * @param title					帳票タイトル
+	 * @param tmpFolder				テンプフォルダ
+	 * @param tenpoName				店舗名
+	 * @param outputDate				出力対象日
+	 * @param userName 				報告者名
+	 * @param reportDate				作成日
+	 * @param salesReportDataTenpoDto	店舗ごと営業日報データ
+	 * @param ecSiteAble
+	 * @param taxGroupViewFlag
 	 *
 	 * @return テンプフォルダパス(絶対パス)
 	 * @throws IOException
@@ -2069,6 +2071,71 @@ public class Hmma021C1Logic extends Hmma021Logic {
 		receivableTable.setSpacingAfter(TABLE_SPACING_AFTER);
 
 		// doc.add(receivableTable);
+
+		// 売掛金入金 金種内訳
+		PdfPTable receivablePaymentTable = new PdfPTable(3);
+		int receivablePaymentTable_width[] = { 2, 1, 1 };
+		receivablePaymentTable.setWidths(receivablePaymentTable_width);
+
+		PdfPCell receivablePaymentTitle = new PdfPCell(new Phrase("売掛金入金 金種内訳", font_gm));
+		receivablePaymentTitle.setColspan(4);
+		receivablePaymentTitle.setBackgroundColor(titleColor);
+		receivablePaymentTitle.setHorizontalAlignment(Element.ALIGN_CENTER);
+		receivablePaymentTable.addCell(receivablePaymentTitle);
+
+		PdfPCell rpHead1 = createTitleCell("項目");
+		receivablePaymentTable.addCell(rpHead1);
+		PdfPCell rpHead2 = createTitleCell("件数");
+		receivablePaymentTable.addCell(rpHead2);
+		PdfPCell rpHead3 = createTitleCell("金額");
+		receivablePaymentTable.addCell(rpHead3);
+
+		PdfPCell rpData1 = createDataFieldCell("現金");
+		receivablePaymentTable.addCell(rpData1);
+		PdfPCell rpData2 = createDataCounterCell(salesReportDataTenpoDto.getTotalCashCount());
+		receivablePaymentTable.addCell(rpData2);
+		PdfPCell rpData3 = createDataAmountCell(salesReportDataTenpoDto.getReceivableCash());
+		receivablePaymentTable.addCell(rpData3);
+
+		PdfPCell rpData4 = createDataFieldCell("クレジット");
+		receivablePaymentTable.addCell(rpData4);
+		PdfPCell rpData5 = createDataCounterCell(salesReportDataTenpoDto.getTotalCreditCount());
+		receivablePaymentTable.addCell(rpData5);
+		PdfPCell rpData6 = createDataAmountCell(salesReportDataTenpoDto.getReceivableCredit());
+		receivablePaymentTable.addCell(rpData6);
+
+		PdfPCell rpData7 = createDataFieldCell("金券");
+		receivablePaymentTable.addCell(rpData7);
+		PdfPCell rpData8 = createDataCounterCell(salesReportDataTenpoDto.getTotalTicketCount());
+		receivablePaymentTable.addCell(rpData8);
+		PdfPCell rpData9 = createDataAmountCell(salesReportDataTenpoDto.getReceivableTicket());
+		receivablePaymentTable.addCell(rpData9);
+
+		PdfPCell rpData10 = createDataFieldCell("送金");
+		receivablePaymentTable.addCell(rpData10);
+		PdfPCell rpData11 = createDataCounterCell(salesReportDataTenpoDto.getTotalRemittanceCount());
+		receivablePaymentTable.addCell(rpData11);
+		PdfPCell rpData12 = createDataAmountCell(salesReportDataTenpoDto.getReceivableRemittance());
+		receivablePaymentTable.addCell(rpData12);
+
+		PdfPCell rpData13 = createDataFieldCell("振込");
+		receivablePaymentTable.addCell(rpData13);
+		PdfPCell rpData14 = createDataCounterCell(salesReportDataTenpoDto.getTotalTransferCount());
+		receivablePaymentTable.addCell(rpData14);
+		PdfPCell rpData15 = createDataAmountCell(salesReportDataTenpoDto.getReceivableTransfer());
+		receivablePaymentTable.addCell(rpData15);
+
+		PdfPCell rpData16 = createDataFieldCell("振替");
+		receivablePaymentTable.addCell(rpData16);
+		PdfPCell rpData17 = createDataCounterCell(salesReportDataTenpoDto.getTotalChangeCount());
+		receivablePaymentTable.addCell(rpData17);
+		PdfPCell rpData18 = createDataAmountCell(salesReportDataTenpoDto.getReceivableChange());
+		receivablePaymentTable.addCell(rpData18);
+
+		receivablePaymentTable.setHeaderRows(2);
+		receivablePaymentTable.setTotalWidth(REPORT_TABLE_WIDTH);
+		receivablePaymentTable.setLockedWidth(true);
+		receivablePaymentTable.setSpacingAfter(TABLE_SPACING_AFTER);
 
 		// 割引集計
 		PdfPTable discountTbl = new PdfPTable(3);
@@ -2886,6 +2953,7 @@ public class Hmma021C1Logic extends Hmma021Logic {
 		}
 		columnText.addElement(goodsGroupTable); // 商品グループ別売上
 		columnText.addElement(receivableTable); // 売掛集計
+		columnText.addElement(receivablePaymentTable); // 売掛金入金 金種内訳
 		columnText.addElement(discountTbl); // 割引集計
 		if (null != againcancelTable)
 			columnText.addElement(againcancelTable); // アゲイン・キャンセル数

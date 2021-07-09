@@ -13,6 +13,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.seasar.framework.beans.util.Beans;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ChangeDto;
 import jp.co.groony.hm.dto.DailyRegistCountDto;
@@ -23,15 +32,6 @@ import jp.co.groony.hm.web.hmma.hmma021.Hmma21CommonLogic.Maeuke;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.beans.util.Beans;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * 店舗-営業日報
@@ -2630,60 +2630,77 @@ public class Hmma021C1Page extends Hmma021Page {
 		this.receivableCash = this.hmma021C1Logic.selectReceivableCashDays(this.hansokuUserDto.getCompanyCd(), officeCd,
 				this.outputDate);
 		receivable.setReceivableCash(this.receivableCash);
+		this.salesReportDataTenpoDto.setReceivableCash(this.receivableCash);
+
 		// 売掛金(現金）件数
 		this.totalCashCount = this.hmma021C1Logic.selectTotalCashCountDays(this.hansokuUserDto.getCompanyCd(), officeCd,
 				this.outputDate);
 		receivable.setTotalCashCount(this.totalCashCount);
+		this.salesReportDataTenpoDto.setTotalCashCount(this.totalCashCount);
 
 		// 売掛金(クレジット）
 		this.receivableCredit = this.hmma021C1Logic.selectReceivableCreditDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setReceivableCredit(this.receivableCredit);
+		this.salesReportDataTenpoDto.setReceivableCredit(this.receivableCredit);
+
 		// 売掛金(クレジット）件数
 		this.totalCreditCount = this.hmma021C1Logic.selectTotalCreditCountDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setTotalCreditCount(this.totalCreditCount);
+		this.salesReportDataTenpoDto.setTotalCreditCount(this.totalCreditCount);
 
 		// 売掛金(金券）
 		this.receivableTicket = this.hmma021C1Logic.selectReceivableTicketDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setReceivableTicket(this.receivableTicket);
+		this.salesReportDataTenpoDto.setReceivableTicket(this.receivableTicket);
+
 		// 売掛金(金券）件数
 		this.totalTicketCount = this.hmma021C1Logic.selectTotalTicketCountDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setTotalTicketCount(this.totalTicketCount);
+		this.salesReportDataTenpoDto.setTotalTicketCount(this.totalTicketCount);
 
 		// 売掛金(送金）
 		this.receivableRemittance = this.hmma021C1Logic
 				.selectReceivableRemittanceDays(this.hansokuUserDto.getCompanyCd(), officeCd, this.outputDate);
 		receivable.setReceivableRemittance(this.receivableRemittance);
+		this.salesReportDataTenpoDto.setReceivableRemittance(this.receivableRemittance);
+
 		// 売掛金(送金）件数
 		this.totalRemittanceCount = this.hmma021C1Logic
 				.selectTotalRemittanceCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, this.outputDate);
 		receivable.setTotalRemittanceCount(this.totalRemittanceCount);
+		this.salesReportDataTenpoDto.setTotalRemittanceCount(this.totalRemittanceCount);
 
 		// 売掛金(振込）
 		this.receivableTransfer = this.hmma021C1Logic.selectReceivableTransferDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setReceivableTransfer(this.receivableTransfer);
+		this.salesReportDataTenpoDto.setReceivableTransfer(this.receivableTransfer);
+
 		// 売掛金(振込）件数
 		this.totalTransferCount = this.hmma021C1Logic.selectTotalTransferCountDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setTotalTransferCount(this.totalTransferCount);
+		this.salesReportDataTenpoDto.setTotalTransferCount(this.totalTransferCount);
 
 		// 売掛金(振替）
 		this.receivableChange = this.hmma021C1Logic.selectReceivableChangeDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setReceivableChange(this.receivableChange);
+		this.salesReportDataTenpoDto.setReceivableChange(this.receivableChange);
+
 		// 売掛金(振替）件数
 		this.totalChangeCount = this.hmma021C1Logic.selectTotalChangeCountDays(this.hansokuUserDto.getCompanyCd(),
 				officeCd, this.outputDate);
 		receivable.setTotalChangeCount(this.totalChangeCount);
+		this.salesReportDataTenpoDto.setTotalChangeCount(this.totalChangeCount);
 
 		receivablelist.add(receivable);
 
 		this.receivableItems = receivablelist;
-
 
 		// 合計値算出
 		this.sellTicketSalesTotal = 0L;
