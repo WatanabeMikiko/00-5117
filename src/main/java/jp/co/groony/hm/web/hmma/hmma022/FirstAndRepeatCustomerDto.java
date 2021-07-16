@@ -58,6 +58,10 @@ public class FirstAndRepeatCustomerDto implements Serializable {
 		return fvaItems;
 	}
 
+	public VisitCustomerAnalyzeDto getFirstVisitAnalyzeDto() {
+		return firstVisitAnalyzeDto;
+	}
+
 	public void setFirstVisitAnalyzeDto(VisitCustomerAnalyzeDto firstVisitAnalyzeDto) {
 		this.firstVisitAnalyzeDto = firstVisitAnalyzeDto;
 	}
@@ -66,6 +70,10 @@ public class FirstAndRepeatCustomerDto implements Serializable {
 		List<VisitCustomerAnalyzeDto> rvaItems = new ArrayList<VisitCustomerAnalyzeDto>();
 		rvaItems.add(repeatVisitAnalyzeDto);
 		return rvaItems;
+	}
+
+	public VisitCustomerAnalyzeDto getRepeatVisitAnalyzeDto() {
+		return repeatVisitAnalyzeDto;
 	}
 
 	public void setRepeatVisitAnalyzeDto(VisitCustomerAnalyzeDto repeatVisitAnalyzeDto) {

@@ -19,7 +19,7 @@ public interface VisitCustomerAnalyzeDao {
 	 * 新規
 	 */
 	@Sql(
-		"SELECT t.company_cd, t.office_cd, t.fv_ha_user_id as tantou_id, fvcm.visit_count_mounth, " +
+		"SELECT t.company_cd, t.office_cd, t.fv_ha_user_id as tantou_id, " +
 			"SUM(t.visit_pireod_7) as visit_count_7days , SUM(t.visit_pireod_14) as visit_count_14days, " +
 			"SUM(t.visit_pireod_21) as visit_count_21days, SUM(t.visit_pireod_30) as visit_count_30days, " +
 			"SUM(t.visit_pireod_60) as visit_count_60days, SUM(t.visit_pireod_180) as visit_count_180days " +
@@ -117,13 +117,7 @@ public interface VisitCustomerAnalyzeDao {
 			"WHERE " +
 				"ss.today_round_no = 1 " +
 		") t " +
-		"LEFT JOIN ( " +
-			FIRST_VISIT_COUNT_MOUNTH +
-		") fvcm " +
-		"ON " +
-			"t.company_cd = fvcm.company_cd " +
-			"AND t.fv_ha_user_id = fvcm.tantou_id " +
-		"GROUP BY t.company_cd, t.office_cd,t.fv_ha_user_id, fvcm.visit_count_mounth "
+		"GROUP BY t.company_cd, t.office_cd,t.fv_ha_user_id "
 	)
 	@Arguments({ "companyCd", "officeCd", "startOpenDate", "endOpenDate" })
 	public List<VisitCustomerAnalyzeDto> selectFirstVisitAnalyze(Integer companyCd, Integer officeCd, String startOpenDate, String endOpenDate);
@@ -279,43 +273,46 @@ public interface VisitCustomerAnalyzeDao {
 	 * 新規来店客総数
 	 * @return
 	 */
-	public static final String FIRST_VISIT_COUNT_MOUNTH =
-	"SELECT fv.company_cd, fv.tantou_id, count(fv.tantou_id) as visit_count_mounth " +
-	"FROM ( " +
-		"SELECT  " +
-			"s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, s.sal_ha_user_id as tantou_id " +
-			" ,fv.kaiin_no, s.sal_sales_date, fv.fv_open_date " +
-			",ROW_NUMBER() OVER(PARTITION BY s.sal_kaiin_no ORDER BY s.sal_open_date ,s.sal_sales_date) as today_round_no " +
-		"FROM " +
-			"(SELECT company_cd, kaiin_no, MIN(fv_open_date) as fv_open_date " +
-			" FROM first_visit_open_date	" +
-			" WHERE "+
-			" company_cd = /*companyCd*/ "+
-			" GROUP BY company_cd, kaiin_no "+
-			" ) fv "+
-		"JOIN sales s " +
-		"ON s.company_cd = fv.company_cd   " +
-		"AND s.sal_kaiin_no = fv.kaiin_no   " +
-		"AND s.sal_open_date = fv.fv_open_date " +
-		"LEFT JOIN sales return_sales " +
-		"ON " +
-			"s.company_cd = return_sales.company_cd " +
-			"AND s.office_cd = return_sales.sal_returned_office_cd " +
-			"AND s.sal_term_id = return_sales.sal_returned_term_id " +
-			"AND s.sales_no = return_sales.sal_returned_resheet_no " +
-			"AND s.sal_kaiin_no = return_sales.sal_kaiin_no " +
+	@Sql(
+		"SELECT fv.company_cd, fv.tantou_id, count(fv.tantou_id) as visit_count_mounth " +
+		"FROM ( " +
+			"SELECT  " +
+				"s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, s.sal_ha_user_id as tantou_id " +
+				" ,fv.kaiin_no, s.sal_sales_date, fv.fv_open_date " +
+				",ROW_NUMBER() OVER(PARTITION BY s.sal_kaiin_no ORDER BY s.sal_open_date ,s.sal_sales_date) as today_round_no " +
+			"FROM " +
+				"(SELECT company_cd, kaiin_no, MIN(fv_open_date) as fv_open_date " +
+				" FROM first_visit_open_date	" +
+				" WHERE "+
+				" company_cd = /*companyCd*/ "+
+				" GROUP BY company_cd, kaiin_no "+
+				" ) fv "+
+			"JOIN sales s " +
+			"ON s.company_cd = fv.company_cd   " +
+			"AND s.sal_kaiin_no = fv.kaiin_no   " +
+			"AND s.sal_open_date = fv.fv_open_date " +
+			"LEFT JOIN sales return_sales " +
+			"ON " +
+				"s.company_cd = return_sales.company_cd " +
+				"AND s.office_cd = return_sales.sal_returned_office_cd " +
+				"AND s.sal_term_id = return_sales.sal_returned_term_id " +
+				"AND s.sales_no = return_sales.sal_returned_resheet_no " +
+				"AND s.sal_kaiin_no = return_sales.sal_kaiin_no " +
+			"WHERE " +
+			"fv.company_cd = /*companyCd*/  " +
+			"AND fv.fv_open_date  BETWEEN to_date(/*startOpenDate*/, 'yyyymmdd') and to_date(/*endOpenDate*/, 'yyyymmdd') " +
+			"AND return_sales.sal_returned_resheet_no is NULL " +
+			"AND s.sal_returned_resheet_no = 0  " +
+			"AND s.minus_sales_flg = false " +
+			") fv " +
 		"WHERE " +
-		"fv.company_cd = /*companyCd*/  " +
-		"AND fv.fv_open_date  BETWEEN to_date(/*startOpenDate*/, 'yyyymmdd') and to_date(/*endOpenDate*/, 'yyyymmdd') " +
-		"AND return_sales.sal_returned_resheet_no is NULL " +
-		"AND s.sal_returned_resheet_no = 0  " +
-		"AND s.minus_sales_flg = false " +
-		") fv " +
-	"WHERE " +
-	"fv.fv_open_date BETWEEN to_date(/*startOpenDate*/, 'yyyymmdd') and to_date(/*endOpenDate*/, 'yyyymmdd') " +
-	"AND fv.office_cd = /*officeCd*/  " +
-	"AND fv.today_round_no = 1 " +
-	"GROUP BY fv.company_cd, fv.tantou_id ";
+		"fv.fv_open_date BETWEEN to_date(/*startOpenDate*/, 'yyyymmdd') and to_date(/*endOpenDate*/, 'yyyymmdd') " +
+		"AND fv.office_cd = /*officeCd*/  " +
+		"AND fv.today_round_no = 1 " +
+		"GROUP BY fv.company_cd, fv.tantou_id "
+		)
+	@Arguments({ "companyCd", "officeCd", "startOpenDate", "endOpenDate" })
+	public List<VisitCustomerAnalyzeDto> selectFirstVisitCountMounth(Integer companyCd, Integer officeCd, String startOpenDate, String endOpenDate);
 
 	/**
 	 * リピート来店客総数

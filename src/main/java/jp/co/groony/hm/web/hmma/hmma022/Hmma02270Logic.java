@@ -53,6 +53,8 @@ public class Hmma02270Logic extends Hmma021Logic {
 
 		//新規取得
 		List<VisitCustomerAnalyzeDto> firstVisitAnalyzeList = visitCustomerAnalyzeDao.selectFirstVisitAnalyze(companyCd,officeCd,startDate,endDate);
+		//新規来店回数
+		List<VisitCustomerAnalyzeDto> firstVisitCountList = visitCustomerAnalyzeDao.selectFirstVisitCountMounth(companyCd,officeCd,startDate,endDate);
 		//リピーター取得
 		List<VisitCustomerAnalyzeDto> repeatVisitAnalyzeList = visitCustomerAnalyzeDao.selectRepeatVisitAnalyze(companyCd,officeCd,startDate,endDate);
 		//担当者ごとのリスト作成
@@ -67,6 +69,13 @@ public class Hmma02270Logic extends Hmma021Logic {
 				if (tantouId.equals(firstVisitAnalyzeDto.getTantouId())){
 					calcVisitRate(firstVisitAnalyzeDto);
 					firstAndRepeatCustomerDto.setFirstVisitAnalyzeDto(firstVisitAnalyzeDto);
+					break;
+				}
+			}
+			for (VisitCustomerAnalyzeDto firstVisitCountDto : firstVisitCountList){
+				if (tantouId.equals(firstVisitCountDto.getTantouId())){
+					VisitCustomerAnalyzeDto firstCustomerDto = firstAndRepeatCustomerDto.getFirstVisitAnalyzeDto();
+					firstCustomerDto.setVisitCountMounth(firstVisitCountDto.getVisitCountMounth());
 					break;
 				}
 			}
