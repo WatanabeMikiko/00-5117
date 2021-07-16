@@ -3,6 +3,7 @@
  */
 package jp.co.groony.hm.web.hmma.hmma024;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -112,7 +113,7 @@ public class Hmma0244ALogic extends Hmma024Logic {
 	 * @param officeCd
 	 * @return
 	 */
-	public Integer getCntGoodsInOutHistorPrice(Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName,
+	public Double getCntGoodsInOutHistorPrice(Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName,
 			String productId,Timestamp workStartTime, Timestamp workEndTime,String[] shopName,Integer[] workCategory,String salesFlg,Integer[] goodsSalesAndReturnCategory,
 			String supplierCd, String[] schGoodsNameMulti){
 		String goodsSalesKbn = "";
@@ -127,7 +128,7 @@ public class Hmma0244ALogic extends Hmma024Logic {
 			goodsSalesKbn = HmConst.GOODS_SALES_KBN_WORK;
 		}
 
-		Integer totalPrice = 0;
+		BigDecimal totalPrice = new BigDecimal(0);
 		String isSameShop = null;
 		if(shopName != null && shopName.length == 1){
 			String shopname = shopName[0];
@@ -150,14 +151,18 @@ public class Hmma0244ALogic extends Hmma024Logic {
 
 			for(GoodsInOutHistoryDto priceDto: priceList){
 				if(priceDto != null && priceDto.getGoodsPrice() != null) {
-					totalPrice += priceDto.getGoodsPrice();
+					if(priceDto.getOrderGoodsCost() == null) {
+						totalPrice = totalPrice.add(BigDecimal.valueOf(priceDto.getGoodsPrice()));
+					}else {
+						totalPrice = totalPrice.add(BigDecimal.valueOf(priceDto.getTotalOrderGoodsCost()));
+					}
 				}
 
 			}
 		}
 
 
-		return totalPrice;
+		return totalPrice.doubleValue();
 
 	}
 

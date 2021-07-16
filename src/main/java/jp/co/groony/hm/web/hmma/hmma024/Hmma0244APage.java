@@ -381,7 +381,7 @@ public class Hmma0244APage extends Hmma024Page{
 	 */
 	@NumberConverter(pattern="#,##0.00")
 	@PageScope
-	public Integer goodsFinalPrice;
+	public Double goodsFinalPrice;
 
 	/**
 	 * Inventory cost (total)
