@@ -68,23 +68,25 @@ public class Hmma02270Logic extends Hmma021Logic {
 			//新規
 			for (VisitCustomerAnalyzeDto firstVisitAnalyzeDto : firstVisitAnalyzeList){
 				if (tantouId.equals(firstVisitAnalyzeDto.getTantouId())){
-					//新規来店回数をセット
-					for (VisitCustomerAnalyzeDto firstVisitCountDto : firstVisitCountList){
-						if (tantouId.equals(firstVisitCountDto.getTantouId())){
-							firstVisitAnalyzeDto.setVisitCountMounth(firstVisitCountDto.getVisitCountMounth());
-							break;
-						}
-					}
-					//来店率算出
-					calcVisitRate(firstVisitAnalyzeDto);
 					firstAndRepeatCustomerDto.setFirstVisitAnalyzeDto(firstVisitAnalyzeDto);
 					break;
 				}
 			}
+			//新規来店回数をセット
+			for (VisitCustomerAnalyzeDto firstVisitCountDto : firstVisitCountList){
+				if (tantouId.equals(firstVisitCountDto.getTantouId())){
+					VisitCustomerAnalyzeDto fvaDto = firstAndRepeatCustomerDto.getFirstVisitAnalyzeDto();
+					fvaDto.setVisitCountMounth(firstVisitCountDto.getVisitCountMounth());
+					break;
+				}
+			}
+			//新規来店率算出
+			calcVisitRate(firstAndRepeatCustomerDto.getFirstVisitAnalyzeDto());
 
 			//リピーター
 			for (VisitCustomerAnalyzeDto repeatVisitAnalyzeDto : repeatVisitAnalyzeList){
 				if (tantouId.equals(repeatVisitAnalyzeDto.getTantouId())){
+					//リピーター来店率算出
 					calcVisitRate(repeatVisitAnalyzeDto);
 					firstAndRepeatCustomerDto.setRepeatVisitAnalyzeDto(repeatVisitAnalyzeDto);
 					break;
