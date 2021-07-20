@@ -65,21 +65,24 @@ public class Hmma02270Logic extends Hmma021Logic {
 			firstAndRepeatCustomerDto.setFirstVisitAnalyzeDto(new VisitCustomerAnalyzeDto());
 			firstAndRepeatCustomerDto.setRepeatVisitAnalyzeDto(new VisitCustomerAnalyzeDto());
 
+			//新規
 			for (VisitCustomerAnalyzeDto firstVisitAnalyzeDto : firstVisitAnalyzeList){
 				if (tantouId.equals(firstVisitAnalyzeDto.getTantouId())){
+					//新規来店回数をセット
+					for (VisitCustomerAnalyzeDto firstVisitCountDto : firstVisitCountList){
+						if (tantouId.equals(firstVisitCountDto.getTantouId())){
+							firstVisitAnalyzeDto.setVisitCountMounth(firstVisitCountDto.getVisitCountMounth());
+							break;
+						}
+					}
+					//来店率算出
 					calcVisitRate(firstVisitAnalyzeDto);
 					firstAndRepeatCustomerDto.setFirstVisitAnalyzeDto(firstVisitAnalyzeDto);
 					break;
 				}
 			}
-			for (VisitCustomerAnalyzeDto firstVisitCountDto : firstVisitCountList){
-				if (tantouId.equals(firstVisitCountDto.getTantouId())){
-					VisitCustomerAnalyzeDto firstCustomerDto = firstAndRepeatCustomerDto.getFirstVisitAnalyzeDto();
-					firstCustomerDto.setVisitCountMounth(firstVisitCountDto.getVisitCountMounth());
-					break;
-				}
-			}
 
+			//リピーター
 			for (VisitCustomerAnalyzeDto repeatVisitAnalyzeDto : repeatVisitAnalyzeList){
 				if (tantouId.equals(repeatVisitAnalyzeDto.getTantouId())){
 					calcVisitRate(repeatVisitAnalyzeDto);
