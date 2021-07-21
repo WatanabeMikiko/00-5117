@@ -3154,7 +3154,7 @@ public interface SalesResultsTantouHikakuDao {
 			"    AND s.sal_term_id = pdt.term_id " +
 			"    AND s.sales_no = pdt.sales_no " +
 			"  WHERE   " +
-			"    s.company_cd = 38 " +
+			"    s.company_cd = /*companyCd*/ " +
 			"    AND s.sal_open_date BETWEEN to_timestamp(/*startOpenDate*/, 'yyyymmdd') AND to_timestamp(/*endOpenDate*/, 'yyyymmdd') " +
 			"    /*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
 			"    AND pdt.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
