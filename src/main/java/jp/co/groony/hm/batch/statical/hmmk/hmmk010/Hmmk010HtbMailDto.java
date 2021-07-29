@@ -74,6 +74,11 @@ public class Hmmk010HtbMailDto implements Serializable {
 	private String goodName;
 
 	/**
+	 * クーポン名
+	 */
+	private String couponName;
+
+	/**
 	 * 施術時間
 	 */
 	private Timestamp workTime;
@@ -282,6 +287,20 @@ public class Hmmk010HtbMailDto implements Serializable {
 	 */
 	public void setCancelFlag(boolean cancelFlag) {
 		this.cancelFlag = cancelFlag;
+	}
+
+	/**
+	 * @return couponName
+	 */
+	public String getCouponName() {
+		return couponName;
+	}
+
+	/**
+	 * @param couponName セットする couponName
+	 */
+	public void setCouponName(String couponName) {
+		this.couponName = couponName;
 	}
 
 

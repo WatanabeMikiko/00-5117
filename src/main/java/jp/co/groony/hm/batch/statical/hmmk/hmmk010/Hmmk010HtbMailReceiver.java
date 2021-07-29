@@ -182,7 +182,7 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param bodyText		メール本文
 	 * @param sysDate		システム日時
 	 * @param dtoMailBody	受信メール内容DTO
@@ -246,41 +246,58 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 		}
 
 		// 商品ID
+		Timestamp tmEndTime = rDto.getReservationStartTime();
+		GoodsDto goodsDto = null;
+		GoodsDetailsDto goodsDetailsDto = null;
+		Integer hh = null;
+		Integer mm = null;
+		// メニュー
 		String goodsId = null;
 		if(null != dtoMailBody.getGoodName()) {
-			GoodsDto goodsDto = goodsDao.selByGoodsName2(this.companyCd, dtoMailBody.getGoodName());
+			goodsDto = goodsDao.selByGoodsName2(this.companyCd, dtoMailBody.getGoodName());
 			if(null != goodsDto) {
 				goodsId = goodsDto.getGdsGoodsId();
 				// 作業時間を取得する
-				GoodsDetailsDto goodsDetailsDto = goodsDetailsDao.selectById(this.companyCd, goodsId, this.officeCd);
+				goodsDetailsDto = goodsDetailsDao.selectById(this.companyCd, goodsId, this.officeCd);
 				if(null != goodsDetailsDto) {
 					if(null != goodsDetailsDto.getWorkingHours()) {
-						Integer hh = Integer.parseInt(GrDate.timestampToStr(goodsDetailsDto.getWorkingHours(), "HH"));
-						Integer mm = Integer.parseInt(GrDate.timestampToStr(goodsDetailsDto.getWorkingHours(), "mm"));
-
-						Timestamp tmEndTime = GrDate.addHourTimestamp(rDto.getReservationStartTime(), hh);
+						hh = Integer.parseInt(GrDate.timestampToStr(goodsDetailsDto.getWorkingHours(), "HH"));
+						mm = Integer.parseInt(GrDate.timestampToStr(goodsDetailsDto.getWorkingHours(), "mm"));
+						tmEndTime = GrDate.addHourTimestamp(tmEndTime, hh);
 						tmEndTime = GrDate.addMinuteTimestamp(tmEndTime, mm);
-						rDto.setReservationEndTime(tmEndTime);
-					} else {
-						// 作業時間がない場合は予約終了時間を+作業時間で設定する
-						rDto.setReservationEndTime(getDefaultEndTime(rDto.getReservationStartTime(), dtoMailBody.getWorkTime()));
 					}
-				} else {
-					// 商品がない場合は予約終了時間を+作業時間で設定する
-					rDto.setReservationEndTime(getDefaultEndTime(rDto.getReservationStartTime(), dtoMailBody.getWorkTime()));
 				}
-			} else {
-				// 商品がない場合は予約終了時間を+作業時間で設定する
-				rDto.setReservationEndTime(getDefaultEndTime(rDto.getReservationStartTime(), dtoMailBody.getWorkTime()));
 			}
+		}
+		// ご利用クーポン
+		String goodsId2 = null;
+		if(null != dtoMailBody.getCouponName()) {
+			goodsDto = goodsDao.selByGoodsName2(this.companyCd, dtoMailBody.getCouponName());
+			if(null != goodsDto) {
+				goodsId2 = goodsDto.getGdsGoodsId();
+				// 作業時間を取得する
+				goodsDetailsDto = goodsDetailsDao.selectById(this.companyCd, goodsId2, this.officeCd);
+				if(null != goodsDetailsDto) {
+					if(null != goodsDetailsDto.getWorkingHours()) {
+						hh = Integer.parseInt(GrDate.timestampToStr(goodsDetailsDto.getWorkingHours(), "HH"));
+						mm = Integer.parseInt(GrDate.timestampToStr(goodsDetailsDto.getWorkingHours(), "mm"));
+						tmEndTime = GrDate.addHourTimestamp(tmEndTime, hh);
+						tmEndTime = GrDate.addMinuteTimestamp(tmEndTime, mm);
+					}
+				}
+			}
+		}
+		if (tmEndTime != null && tmEndTime.compareTo(rDto.getReservationStartTime()) > 0) {
+			rDto.setReservationEndTime(tmEndTime);
 		} else {
 			// 商品名がない場合は予約終了時間を+作業時間で設定する
-			rDto.setReservationEndTime(getDefaultEndTime(rDto.getReservationStartTime(), dtoMailBody.getWorkTime()));			
+			rDto.setReservationEndTime(getDefaultEndTime(rDto.getReservationStartTime(), dtoMailBody.getWorkTime()));
 		}
 		// 登録
 		tentativeReservationDao.insert(rDto);
 
-		// 商品があるとき詳細を登録する
+		int rdCd = 0;
+		// メニューがあるとき詳細を登録する
 		if(null != goodsId) {
 			// シーケンスから最新IDを取得する
 			rDto.settReservationCd(this.tentativeReservationDao.getCurrvalTentativeReservationCdSeq());
@@ -293,9 +310,34 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 			// 仮予約コード
 			rdDto.settReservationCd(rDto.gettReservationCd());
 			// 仮予約詳細コード
-			rdDto.settReservationDetailsCd(1);
+			rdDto.settReservationDetailsCd(++rdCd);
 			// 商品ID
 			rdDto.setGoodsId(goodsId);
+			// 登録・更新
+			rdDto.setRegUser(HmConst.BATCH_SYSTEM_USERID);
+			rdDto.setRegDate(sysDate);
+			rdDto.setUpdUser(HmConst.BATCH_SYSTEM_USERID);
+			rdDto.setUpdDate(sysDate);
+
+			// 登録
+			tentativeReservationDetailsDao.insert(rdDto);
+		}
+		// ご利用クーポンがあるとき詳細を登録する
+		if(null != goodsId2) {
+			// シーケンスから最新IDを取得する
+			rDto.settReservationCd(this.tentativeReservationDao.getCurrvalTentativeReservationCdSeq());
+
+			TentativeReservationDetailsDto rdDto = new TentativeReservationDetailsDto();
+			// 会社コード
+			rdDto.setCompanyCd(this.companyCd);
+			// 店舗コード
+			rdDto.setOfficeCd(this.officeCd);
+			// 仮予約コード
+			rdDto.settReservationCd(rDto.gettReservationCd());
+			// 仮予約詳細コード
+			rdDto.settReservationDetailsCd(++rdCd);
+			// 商品ID
+			rdDto.setGoodsId(goodsId2);
 			// 登録・更新
 			rdDto.setRegUser(HmConst.BATCH_SYSTEM_USERID);
 			rdDto.setRegDate(sysDate);
@@ -355,6 +397,8 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 		String tantou_staff = null;
 		//商品
 		String goods = null;
+		//クーポン
+		String coupon = null;
 		//施術時間
 		Date work_time = null;
 
@@ -372,6 +416,7 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 		String KEY_DATETIME = this.hmCommonLogic.getStrParam( null, null, "tentative.resevation.htb.datetime" );
 		String KEY_TANTOU = this.hmCommonLogic.getStrParam( null, null, "tentative.resevation.htb.tantou" );
 		String KEY_GOODS = this.hmCommonLogic.getStrParam( null, null, "tentative.resevation.htb.goods" );
+		String KEY_COUPON = this.hmCommonLogic.getStrParam( null, null, "tentative.resevation.htb.coupon" );
 		String KEY_PRIFIX = this.hmCommonLogic.getStrParam( null, null, "tentative.resevation.htb.prifix" );
 		String KEY_WORK_TIME = this.hmCommonLogic.getStrParam( null, null, "tentative.resevation.htb.worktime" );
 
@@ -446,6 +491,12 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 					tantou_staff = str.replaceAll("^[\\s　]*", "").replaceAll("[\\s　]*$", "");
 				}else if(keyword.equals(KEY_GOODS)){
 					goods = str.replaceAll("^[\\s　]*", "").replaceAll("[\\s　]*$", "");
+				}else if(keyword.equals(KEY_COUPON)){
+					if (coupon == null) {
+						coupon = str.replaceAll("^[\\s　]*", "").replaceAll("[\\s　]*$", "");
+					} else {
+						coupon = coupon + str.replaceAll("^[\\s　]*", "").replaceAll("[\\s　]*$", "");
+					}
 				}else if(keyword.equals(KEY_WORK_TIME)) {
 					try {
 						String sWorkTime = str.substring(str.indexOf(keyword) + keyword.length() + 1);
@@ -463,7 +514,9 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 						//System.out.println(e);
 					}
 				}
-				keyword = null;
+				if (!KEY_COUPON.equals(keyword)) {
+					keyword = null;
+				}
 			}
 		}
 
@@ -486,6 +539,7 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 	    }
 	    dtoMailBody.setTantouName(tantou_staff);
 	    dtoMailBody.setGoodName(goods);
+	    dtoMailBody.setCouponName(coupon);
 	    if(null == work_time) {
 	    	try {
 		    	work_time = GrDate.addMinute(workFormat.parse("00時間00分"), GrNumeric.convNull(this.hmCommonLogic.getIntegerParam(this.companyCd, null, HmConst.RESEVATION_DEFAULT_MINUTE), 30));
