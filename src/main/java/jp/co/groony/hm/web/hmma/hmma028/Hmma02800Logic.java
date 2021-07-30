@@ -15,6 +15,7 @@ import jp.co.groony.hm.dao.PDiscountTicketDao;
 import jp.co.groony.hm.dao.PDiscountTicketTmpDao;
 import jp.co.groony.hm.dao.ReservationMemoDao;
 import jp.co.groony.hm.dao.SalesTmpDao;
+import jp.co.groony.hm.dao.TentativeReservationDetailsDao;
 import jp.co.groony.hm.dao.WaitingCancelReservationDao;
 import jp.co.groony.hm.dto.ChangeDateTimeDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -84,6 +85,11 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	 * 汎用マスタDAO
 	 */
 	public HanyouMastDao hanyouMastDao;
+
+	/**
+	 * 仮予約Dao
+	 */
+	public TentativeReservationDetailsDao tentativeReservationDetailsDao;
 
 	/**
 	 * 過去の担当者名
@@ -845,6 +851,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 		// 仮予約を取得する
 		List<ReservationDto> rTentativeList = this.reservationDao.selectTentativeReservation(companyCd, officeCd,
 				reservationDate, startTime, false, sectionCd);
+		rTentativeList = this.setAbbreviateName(rTentativeList);
 
 		// 仮予約を含める
 		rList.addAll(rTentativeList);
@@ -853,6 +860,32 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 		this.staffListSetting(companyCd, officeCd, reservationDate, startTime, viewKbn, trList, rList, refDiscountFlg);
 
 		return trList;
+	}
+
+	/**
+	 * サービスの略称を設定する。
+	 * @param rTentativeList
+	 * @return
+	 */
+	private List<ReservationDto> setAbbreviateName(List<ReservationDto> rTentativeList) {
+		if (rTentativeList != null) {
+			String abbreviateName = null;
+			for (ReservationDto rDto: rTentativeList) {
+				abbreviateName = "";
+				List<String> goodsNameList = tentativeReservationDetailsDao.selectByTReservationCd(
+						rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getReservationCd());
+				if (goodsNameList != null) {
+					for (String goodsName: goodsNameList) {
+						if (!GrStr.isBlank(abbreviateName)) {
+							abbreviateName = abbreviateName + "、";
+						}
+						abbreviateName = abbreviateName + goodsName;
+					}
+				}
+				rDto.setAbbreviateName(abbreviateName);
+			}
+		}
+		return rTentativeList;
 	}
 
 	/**
@@ -879,6 +912,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 		// 仮予約を取得する
 		List<ReservationDto> rTentativeList = this.reservationDao.selectTentativeReservation(companyCd, officeCd,
 				reservationDate, startTime, true, sectionCd);
+		rTentativeList = this.setAbbreviateName(rTentativeList);
 
 		// 仮予約を含める
 		rList.addAll(rTentativeList);
@@ -1398,8 +1432,10 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 		List<ReservationDto> reservationDtoList = this.getReservationPeriodOneStaff(companyCd, officeCd,
 				choiceHansokuUserDto.getHaUserId(), reservationDateFrom, reservationDateTo, startTime, refDiscountFlg);
 		// 仮予約
-		reservationDtoList.addAll(this.getTentativeReservationPeriodOneStaff(companyCd, officeCd,
-				choiceHansokuUserDto.getHaUserId(), reservationDateFrom, reservationDateTo, startTime));
+		List<ReservationDto> rTentativeList = this.getTentativeReservationPeriodOneStaff(companyCd, officeCd,
+				choiceHansokuUserDto.getHaUserId(), reservationDateFrom, reservationDateTo, startTime);
+        rTentativeList = this.setAbbreviateName(rTentativeList);
+		reservationDtoList.addAll(rTentativeList);
 
 		// 予約表表示位置に使用する分
 		String startTimeHHmmss = GrDate.timestampToStr(startTime, "HH:mm:ss");

@@ -244,6 +244,9 @@ public interface ReservationDao {
 	/**
 	 * 商品部門の絞込み条件
 	 * 外部予約
+	 *
+	 * 注意事項
+	 * 担当者ありは全て表示。担当者なしの場合だけ部門が一致した予約を表示する。
 	 */
 	public static final String WHERE_GOODS_SECTION_TENTATIVE_SQL =
 		"AND (" +
@@ -877,32 +880,32 @@ public interface ReservationDao {
 		"  , r.delete_flag AS delete_flag " +
 		"  , EXTRACT(EPOCH FROM date_trunc('minute',r.reservation_end_time - r.reservation_start_time) ) / 60 AS reservation_minute " +
 		"  , EXTRACT(EPOCH FROM date_trunc('minute',r.reservation_start_time - to_timestamp(/*startTime*/,'YYYY-MM-DD HH24:MI:SS') ) ) / 60 AS relative_start_minute " +
-		"  , trd.goods_name AS abbreviate_name " +
+//		"  , trd.goods_name AS abbreviate_name " +
 		"  , r.cancel_flag AS cancel_flag " +
 		"  , false AS karte_memo_flag" +
 		" FROM " +
 		"  tentative_reservation r " +
-		" LEFT OUTER JOIN ( " +
-		" SELECT " +
-		"     trd.t_reservation_cd " +
-		"   , trd.goods_id " +
-		"   , g.gds_goods_name AS goods_name " +
-		" FROM " +
-		"   tentative_reservation_details trd " +
-		" INNER JOIN  " +
-		" ( SELECT " +
-		"    t_reservation_cd " +
-		"  , MIN(t_reservation_details_cd) " +
-		" FROM " +
-		"  tentative_reservation_details " +
-		" GROUP BY t_reservation_cd " +
-		" ) trdg ON " +
-		" trd.t_reservation_cd = trdg.t_reservation_cd " +
-		" LEFT OUTER JOIN goods g ON " +
-		"  trd.company_cd = g.company_cd " +
-		" AND trd.goods_id = g.gds_goods_id " +
-		" ) trd ON " +
-		"  r.t_reservation_cd = trd.t_reservation_cd " +
+//		" LEFT OUTER JOIN ( " +
+//		" SELECT " +
+//		"     trd.t_reservation_cd " +
+//		"   , trd.goods_id " +
+//		"   , g.gds_goods_name AS goods_name " +
+//		" FROM " +
+//		"   tentative_reservation_details trd " +
+//		" INNER JOIN  " +
+//		" ( SELECT " +
+//		"    t_reservation_cd " +
+//		"  , MIN(t_reservation_details_cd) " +
+//		" FROM " +
+//		"  tentative_reservation_details " +
+//		" GROUP BY t_reservation_cd " +
+//		" ) trdg ON " +
+//		" trd.t_reservation_cd = trdg.t_reservation_cd " +
+//		" LEFT OUTER JOIN goods g ON " +
+//		"  trd.company_cd = g.company_cd " +
+//		" AND trd.goods_id = g.gds_goods_id " +
+//		" ) trd ON " +
+//		"  r.t_reservation_cd = trd.t_reservation_cd " +
 		" LEFT OUTER JOIN  " +
 		"  hansoku_user hu ON " +
 		"  r.company_cd = hu.company_cd " +
