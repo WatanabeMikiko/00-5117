@@ -1,7 +1,7 @@
 /**
  *
  */
-package jp.co.groony.hm.web.hmmk.hmmk010;
+package jp.co.groony.hm.batch.statical.hmmk.hmmk010;
 
 import java.sql.Timestamp;
 
