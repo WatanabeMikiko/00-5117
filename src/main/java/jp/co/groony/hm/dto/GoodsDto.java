@@ -8,12 +8,12 @@ import java.io.Serializable;
 import java.sql.Time;
 import java.sql.Timestamp;
 
+import org.seasar.dao.annotation.tiger.Bean;
+import org.seasar.dao.annotation.tiger.Column;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.dao.annotation.tiger.Bean;
-import org.seasar.dao.annotation.tiger.Column;
 
 /**
  *	商品DTO
@@ -379,6 +379,12 @@ public class GoodsDto implements Serializable {
 	 * 消費税分
 	 */
 	private String taxKbn;
+
+	/**
+	 * HPBクーポン名
+	 */
+	private String hpbCouponName;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -399,6 +405,7 @@ public class GoodsDto implements Serializable {
     	cloneDto.gdsHealthInsuranceTreatmentKbn = this.gdsHealthInsuranceTreatmentKbn;
     	cloneDto.gddLastReservationTime = this.gddLastReservationTime;
     	cloneDto.medicalIntervalDays = this.medicalIntervalDays;
+    	cloneDto.hpbCouponName = this.hpbCouponName;
 
     	return cloneDto;
 	}
@@ -1377,6 +1384,20 @@ public class GoodsDto implements Serializable {
 
 	public void setGdsSdGoodsTextKbn(String gdsSdGoodsTextKbn) {
 		this.gdsSdGoodsTextKbn = gdsSdGoodsTextKbn;
+	}
+
+	/**
+	 * @return hpbCouponName
+	 */
+	public String getHpbCouponName() {
+		return hpbCouponName;
+	}
+
+	/**
+	 * @param hpbCouponName セットする hpbCouponName
+	 */
+	public void setHpbCouponName(String hpbCouponName) {
+		this.hpbCouponName = hpbCouponName;
 	}
 
 }

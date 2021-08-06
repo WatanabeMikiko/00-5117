@@ -14,6 +14,18 @@ import java.util.List;
 import javax.faces.context.FacesContext;
 import javax.faces.internal.FacesMessageUtil;
 
+import org.apache.commons.lang.StringUtils;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.StringUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+import org.seasar.teeda.extension.annotation.validator.Length;
+import org.seasar.teeda.extension.annotation.validator.Required;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ChmMaterialGroupExpDto;
 import jp.co.groony.hm.dto.CourseTicketsDetailsDto;
@@ -30,18 +42,6 @@ import jp.co.groony.hm.logic.PublicGoodsCdLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.apache.commons.lang.StringUtils;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.framework.util.StringUtil;
-import org.seasar.teeda.core.exception.AppFacesException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
-import org.seasar.teeda.extension.annotation.validator.Length;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * 商品の編集
@@ -1274,6 +1274,9 @@ public class Hmma02403Page extends Hmma024Page {
 
 		// 最低施術間隔（日数）
 		this.medicalIntervalDays = goodsDto4Upd.getMedicalIntervalDays();
+
+		//HPBクーポン名
+		this.hpbCouponName = goodsDto4Upd.getHpbCouponName();
 	}
 
 	/**

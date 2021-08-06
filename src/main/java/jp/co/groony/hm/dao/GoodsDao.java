@@ -317,6 +317,15 @@ public interface GoodsDao {
 	public GoodsDto selByGoodsName2(Integer companyCd, String goodsName);
 
 	/**
+	 * HPBクーポン名によるデータ取得取得
+	 * ※論理的に1レコードのみが取得される。
+	 * @return
+	 */
+	@Sql("SELECT * FROM goods WHERE company_cd = /*companyCd*/ AND TRANSLATE(hpb_coupon_name, '　 ', '') = TRANSLATE(/*hpbCouponName*/, '　 ', '')")
+	@Arguments( {"companyCd", "hpbCouponName"})
+	public GoodsDto selByHpbCouponName(Integer companyCd, String hpbCouponName);
+
+	/**
 	 * 商品リスト取得
 	 * @param companyCd 			[必須]	会社コード
 	 * @param schGoodsGroup			[任意]　商品グループID

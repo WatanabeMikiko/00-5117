@@ -427,6 +427,9 @@ public class Hmma02401Logic extends Hmma024Logic {
 			goodsDto.setMedicalIntervalDays(page.medicalIntervalDays);
 		}
 
+		// HPBクーポン名
+		goodsDto.setHpbCouponName(page.hpbCouponName);
+
 		return goodsDto;
 	}
 

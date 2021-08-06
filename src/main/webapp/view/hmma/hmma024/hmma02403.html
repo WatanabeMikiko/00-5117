@@ -1499,6 +1499,18 @@ function saveConfirm(){
 					</table>
 				</div>
 			</span>
+			<h4><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb7" />外部予約取込</h4>
+			<table width="100%" class="normalTable mb15">
+				<tr>
+					<th class="nowrap" style="width:150px;">
+						<p>HPBクーポン名</p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="hpbCouponName" title="HPBクーポン名" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+						<span id="hpbCouponNameMessage" class="valimes"></span>
+					</td>
+				</tr>
+			</table>
 		</span>
 	</div>
 
@@ -1533,10 +1545,11 @@ function saveConfirm(){
 </div>
 </span>
 
-<div class="tableBackBottom pt10 pl15 pr15 pb10">
+<div class="tableBack pt10 pl15 pr15 pb10" style="border-top:1px solid #babbb3;">
 	<a onclick="linkSubmit('doHmma02400');" class="backSamePage">商品一覧へ戻る</a>
 	<input type="submit" id="doHmma02400" value="商品一覧へ戻る[Alt-c]" class="btn" style="display:none;" />
 </div>
+
 <input type="hidden" id="blnInitFlg" />
 <input type="hidden" id="blnChangeTenpoFlg" />
 <!-- <input type="hidden" id="goodsSalesKbnItemsSave" /> -->

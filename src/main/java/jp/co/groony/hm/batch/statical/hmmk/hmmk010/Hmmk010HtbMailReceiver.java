@@ -272,7 +272,7 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 		// ご利用クーポン
 		String goodsId2 = null;
 		if(null != dtoMailBody.getCouponName()) {
-			goodsDto = goodsDao.selByGoodsName2(this.companyCd, dtoMailBody.getCouponName());
+			goodsDto = goodsDao.selByHpbCouponName(this.companyCd, dtoMailBody.getCouponName());
 			if(null != goodsDto) {
 				goodsId2 = goodsDto.getGdsGoodsId();
 				// 作業時間を取得する

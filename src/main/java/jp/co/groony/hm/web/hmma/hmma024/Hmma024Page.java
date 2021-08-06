@@ -1184,6 +1184,14 @@ public abstract class Hmma024Page extends HmmaPage{
 	public String gdsSdGoodsTextKbn;
 
 	/**
+	 * HPBクーポン名
+	 */
+	@SubapplicationScope
+	@Length(maximum=100, target="doInsert,doUpdate")
+	@RegularExpression(messageId="Wapp0008", pattern = "[^｡-ﾟ]*", target="doInsert,doUpdate")
+	public String hpbCouponName;
+
+	/**
 	 * 商品フッタフリーペース
 	 */
 	@SubapplicationScope

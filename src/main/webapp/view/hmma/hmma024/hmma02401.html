@@ -111,7 +111,6 @@ $(function(){
 
 	<h2><div class="h2border">&nbsp;</div><a id="doHmma02400Link2" onclick="linkSubmit('doHmma02400');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/item2.png" class="mr2" style="/margin-top:4px;" />商品追加</h2>
 
-
 <span id="isTenpo">
 <div class="addItemTable">
 	<h4>商品区分<span class="hissu">(※)</span></h4>
@@ -1389,6 +1388,19 @@ $(function(){
 			</table>
 		</span>
 
+		<h4><img src="../../../img/hmma/icon/eigyoubunseki.png" class="mb7" />外部予約取込</h4>
+		<table width="100%" class="normalTable mb15">
+			<tr>
+				<th class="nowrap" style="width:150px;">
+					<p>HPBクーポン名</p>
+				</th>
+				<td>
+					<input type="text" class="inputText" id="hpbCouponName" title="HPBクーポン名" style="width:98%;" onkeypress="enterCancel(event||window.event);"/><br/>
+					<span id="hpbCouponNameMessage" class="valimes"></span>
+				</td>
+			</tr>
+		</table>
+
 	<div id="tenpanDisp" style="display:none;">
 		<span id="isCustomizeExpand-2" te:omittag="true">
 		<h4><img src="../../../img/hmma/icon/coin.png" class="mb4" />売上管理</h4>
@@ -1730,7 +1742,7 @@ $(function(){
 	<!-- 説明 End =============================================================== -->
 </span>
 
-<div class="tableBackBottom pt10 pl15 pr15 pb10">
+<div class="tableBack pt10 pl15 pr15 pb10" style="border-top:1px solid #babbb3;">
 	<a id="doHmma02400Link" onclick="linkSubmit('doHmma02400');" class="backSamePage" style="height: 18px;">商品一覧へ戻る</a>
 	<input type="submit" id="doHmma02400" value="商品一覧へ戻る[Alt-c]" class="btn" style="display:none;" />
 </div>

@@ -11,6 +11,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.StringUtil;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.ChargeTicketsDao;
 import jp.co.groony.hm.dao.CourseTicketsDao;
@@ -49,10 +53,6 @@ import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.framework.util.StringUtil;
 
 /**
  * 商品編集　ロジック
@@ -353,6 +353,9 @@ public class Hmma02403Logic extends Hmma024Logic {
 		if (HmConst.GOODS_SALES_KBN_TECH.equals(page.goodsSalesKbn)) {
 			goodsDto.setMedicalIntervalDays(page.medicalIntervalDays);
 		}
+
+		// HPBクーポン名
+		goodsDto.setHpbCouponName(page.hpbCouponName);
 
 		return goodsDto;
 	}
