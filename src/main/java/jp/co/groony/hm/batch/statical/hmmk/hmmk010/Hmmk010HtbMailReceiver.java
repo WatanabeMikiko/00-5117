@@ -514,7 +514,7 @@ public class Hmmk010HtbMailReceiver extends GrMailReceiver {
 						//System.out.println(e);
 					}
 				}
-				if (!keyword.equals(KEY_COUPON)) {
+				if (keyword != null && !keyword.equals(KEY_COUPON)) {
 					keyword = null;
 				}
 			}
