@@ -239,7 +239,7 @@ public class Hmml01109Page extends Hmml011Page {
 			throw new SRuntimeException("Wapp0001");
 		}
 
-		this.kokyakuDto = null;
+//		this.kokyakuDto = null;
 
 		return Hmml01110Page.class;
 	}

@@ -4168,6 +4168,16 @@ public class HmConst {
 	 * バーコードイメージ一時フォルダ名
 	 */
 	public static final String LM_BARCODEIMG_TEMP_FOLDER_NAME = "lm_barcodeimg_temp";
+	/**
+	 * LiveMemberアプリ登録
+	 * QRコードイメージフォルダ名
+	 */
+	public static final String LM_AP_REG_QR_FOLDER_NAME = "lm_ap_reg_qr";
+	/**
+	 * LiveMemberアプリ登録
+	 * QRコードイメージファイル名
+	 */
+	public static final String LM_AP_REG_QR_FILE_NAME = "lm_ap_reg_qr.jpg";
 
 	/**
 	 * RINX イベントバナー
@@ -8467,6 +8477,11 @@ public class HmConst {
 	 * AMサロン様カスタマイズ
 	 */
 	public static final String CUSTOMIZE_AMSALON = "customize.amsalon";
+
+	/**
+	 * ビューティラッシュ様カスタマイズ セルフ属性登録 LMアプリ登録QRコード表示
+	 */
+	public static final String CUSTOMIZE_LM_APP_REG_QR_DISP = "customize.lm.app.reg.qr.disp";
 
 /*----------------------------------------------*/
 /* 環境変数名									*/

@@ -1,10 +1,11 @@
 package jp.co.groony.hm.web.hmml.hmml011;
 
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.KokyakuSelfRegistrationSettingDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
-
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * セルフ属性登録 スーパークラス
@@ -163,4 +164,19 @@ public class Hmml011Page extends HmmlPage {
 		else return this.kokyakuSelfRegistrationSettingDto.isKsrsKyaMTel1Required();
 	}
 
+	/**
+	 * ビューティラッシュ様カスタマイズ セルフ属性登録 LMアプリ登録QRコード表示判定
+	 * @return
+	 */
+	public boolean isCustomizeLmAppRegQrDisp() {
+
+		String customizeLmAppRegQrDisp =
+			this.hmCommonLogic.getStrParam(this.kokyakuDto.getCompanyCd(), null, HmConst.CUSTOMIZE_LM_APP_REG_QR_DISP);
+
+		if (HmConst.HM_CUSTOMIZE_ON.equals(customizeLmAppRegQrDisp)) {
+			return true;
+		}
+
+		return false;
+	}
 }
