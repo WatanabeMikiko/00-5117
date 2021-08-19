@@ -5,12 +5,12 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.CParamMastDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.CParamMastDto;
 
 /**
  * @author Administrator
@@ -95,6 +95,17 @@ public interface CParamMastDao {
 	@Sql("SELECT * FROM c_param_mast WHERE param_cd = /*paramCd*/ and param_value = /*paramValue*/")
 	@Arguments( { "paramCd", "paramValue" })
 	public List<CParamMastDto> selectByParamCdValue(String paramCd, String paramValue);
+
+
+	/**
+	 * @param companyCd
+	 * @param paramCd
+	 * @param paramValue
+	 * @return
+	 */
+	@Sql("SELECT company_cd FROM c_param_mast WHERE param_cd = /*paramCd*/ AND param_value = /*paramValue*/")
+	@Arguments( { "paramCd", "paramValue" })
+	public List<Integer> selectCompanyCdByParamCdValue(String paramCd, String paramValue);
 
 	/**
 	 * @param companyCd

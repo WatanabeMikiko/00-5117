@@ -8483,6 +8483,11 @@ public class HmConst {
 	 */
 	public static final String CUSTOMIZE_LM_APP_REG_QR_DISP = "customize.lm.app.reg.qr.disp";
 
+	/**
+	 * ビューティラッシュ様カスタマイズ 予約リマインドメール送信バッチ
+	 */
+	public static final String HMMK01009_RESERVE_REMIND_MAIL = "hmmk01009.reserve.remind.mail";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

@@ -696,6 +696,39 @@ public interface ReservationDao {
 	public List<ReservationDto> selectReservationSendMail();
 
 	/**
+	 * 予約通知メールを送信するリストを取得する。
+	 *
+	 * @return 予約リスト
+	 */
+	@Sql(	"SELECT r.*, " +
+				   "k.kya_name, " +
+				   "k.kya_mail_address, " +
+				   "coalesce(c.co_kaiin_sya_mei, c.co_sya_mei) AS co_kaiin_sya_mei, " +
+				   "o.of_name, " +
+				   "o.of_mail, " +
+				   "hu.ha_user_name AS tantouName " +
+			  "FROM reservation r " +
+		 "INNER JOIN kokyaku k " +
+				"ON r.company_cd = k.company_cd " +
+			   "AND r.kaiin_no = k.kya_kaiin_no " +
+			   "AND k.kya_mail_address IS NOT NULL " +
+		 "INNER JOIN company c " +
+				"ON r.company_cd = c.company_cd " +
+		 "INNER JOIN office o " +
+				"ON r.company_cd = o.company_cd " +
+			   "AND r.office_cd = o.office_cd " +
+		 "LEFT JOIN hansoku_user hu " +
+		 		"ON r.company_cd = hu.company_cd " +
+		 	   "AND r.tantou_id = hu.ha_user_id " +
+			 "WHERE (r.reservation_date - CAST(/*days*/ || ' days' AS INTERVAL)) = current_date " +
+			   "AND NOT r.delete_flag " +
+			   "AND r.company_cd IN /*companyCdList*/(1,2) " +
+		  "ORDER BY r.company_cd, (r.reservation_date - CAST(/*days*/ || ' days' AS INTERVAL)) "
+			)
+	@Arguments( { "companyCdList", "days"})
+	public List<ReservationDto> selectReservationsendRemindMail(List<Integer> companyCdList,Integer days);
+
+	/**
 	 * 予約リマインダpush通知 を送信するリストを取得する。
 	 *
 	 * @return 予約リスト
