@@ -134,7 +134,7 @@ function callBackKokyakuDetailDialog() {
  */
 function selfRegistration(){
 	if($("#liveMembersRegisterFlag-1").val() == "false"){
-		if(confirm($("#selfRegistrationOfficeName").val() + "で登録します。よろいですか？")){
+		if(confirm($("#selfRegistrationOfficeName").val() + "で登録します。よろしいですか？")){
 			window.open($("#selfRegistrationUrl").val());
 			location.href = $("#jumpHmma00000").attr("href");
 		}
