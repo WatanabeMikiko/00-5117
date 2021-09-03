@@ -8488,6 +8488,11 @@ public class HmConst {
 	 */
 	public static final String HMMK01009_RESERVE_REMIND_MAIL = "hmmk01009.reserve.remind.mail";
 
+	/**
+	 * ベンチャーバンク様カスタマイズ 会計詳細CSVエクスポート
+	 */
+	public static final String CUSTOMIZE_VENTUREBANK_HMMA021C9_CSV = "customize.venturebank.hmma021c9.csv";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

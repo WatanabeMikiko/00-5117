@@ -108,12 +108,14 @@ public class SalesReportTotalUpLogic {
 		SalesReportTotalUpGoodsDto gdsDto;
 		Integer beforeNo = null;
 		String beforeRoundNo = null;
+		Integer meisaiBango = 1;
 		for(SalesReportTotalUpDto srcDto : srcDtoItems) {
 //			// 売掛入金レシート番号が設定されており、売掛入力表示切替フラグが「非表示」の場合はレコードを読み飛ばす.
 //			if (!StringUtil.isEmpty(srcDto.getAccountsReceivableResheetNo()) && HmConst.DSP_KBN_OFF.equals(showAccountReceivable)) continue;
 
 			if(null == beforeSalesNo || false == beforeSalesNo.equals(srcDto.getSales_no())) {
 				// 別の会計データの場合
+				meisaiBango = 1;	// 別会計に移ったときに明細番号をリセットする
 				dstDto = new SalesReportTotalUpDataDto();
 				// 会計データコピー
 				dstDto.setCompany_cd(srcDto.getCompany_cd());
@@ -189,6 +191,9 @@ public class SalesReportTotalUpLogic {
 					gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 					gdsDto.setSad_ha_user_name(srcDto.getSad_ha_user_name());
 					gdsDto.setSad_nominate_flg(srcDto.getSad_nominate_flg());
+					gdsDto.setSad_goods_id(srcDto.getSad_goods_id());
+					gdsDto.setSal_kaiin_no(srcDto.getSal_kaiin_no());
+					gdsDto.setMeisaiBango(meisaiBango);
 					if(true == dstDto.getSal_company_sales_flag()) {
 						gdsDto.setSad_nominate_flg_name(SalesReportTotalUpGoodsDto.SAD_NOMINATE_OTHER);	// 社販
 					}
@@ -248,6 +253,7 @@ public class SalesReportTotalUpLogic {
 				if (!StringUtil.isEmpty(srcDto.getAccountsReceivableResheetNo())) {
 					continue;
 				}
+				meisaiBango += 1;
 				//コースチケット利用合計 ※販売チケット番号・チケット名が代わったら加算する。
 				if (dstDto != null && srcDto.getSales_details_no() !=null && srcDto.getSales_round_no_ctd_name() !=null
 						&& (!srcDto.getSales_details_no().equals(beforeNo) || !srcDto.getSales_round_no_ctd_name().equals(beforeRoundNo))) {
@@ -270,6 +276,9 @@ public class SalesReportTotalUpLogic {
 				gdsDto.setSad_course_used(srcDto.getSad_course_used());
 				gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 				gdsDto.setSad_ha_user_name(srcDto.getSad_ha_user_name());
+				gdsDto.setSad_goods_id(srcDto.getSad_goods_id());
+				gdsDto.setSal_kaiin_no(srcDto.getSal_kaiin_no());
+				gdsDto.setMeisaiBango(meisaiBango);
 				gdsDto.setSad_nominate_flg(srcDto.getSad_nominate_flg());
 				if(srcDto.getSad_nominate_flg()) {
 					gdsDto.setSad_nominate_flg_name(SalesReportTotalUpGoodsDto.SAD_NOMINATE);	// 指名

@@ -656,6 +656,7 @@ public interface SalesReportTotalUpDao {
 				"sal.sal_company_sales_flag, " +//社販フラグ
 				"sal.sal_ha_user_name, " +		//担当者名
 				"sal.sal_nominate_flg, " +		//指名フラグ
+				"sad.sad_goods_id, " +		//商品コード
 				"COALESCE(sal.sal_goods_discount_subtotal,0) AS sal_goods_discount_subtotal, " +//商品合計
 				"COALESCE(sal.sal_subtotal,0) AS sal_subtotal, " +								//小計
 				"COALESCE(sal.sal_discount_all,0) AS sal_discount_all, " +						//総割引額
@@ -1027,6 +1028,7 @@ public interface SalesReportTotalUpDao {
 			"   , sadt.consumption_tax_rate " +
 			"   , sadt.consumption_tax " +
 			"   , sadt.vat_relief_flag " +
+			"   , sat.sad_goods_id " +
 			" FROM " +
 			"   sales_data_temp sat  " +
 			"   LEFT JOIN sales_details_tax sadt  " +

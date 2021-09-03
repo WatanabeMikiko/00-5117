@@ -127,6 +127,18 @@ public class SalesReportTotalUpGoodsDto implements Serializable {
 	 * 利用プレミア控除（明細データ）
 	 */
 	private Integer sad_ded_prem;
+	/**
+	 * 商品コード
+	 */
+	private String sad_goods_id;
+	/**
+	 * 会員番号
+	 */
+	private String sal_kaiin_no;
+	/**
+	 * 明細番号(ベンチャーバンク様CSVカスタマイズ)
+	 */
+	private Integer meisaiBango;
 
 	/**
 	 * @return sales_details_no
@@ -426,6 +438,42 @@ public class SalesReportTotalUpGoodsDto implements Serializable {
 	 */
 	public void setVatReliefFlag(boolean vat_relief_flag) {
 		this.vat_relief_flag = vat_relief_flag;
+	}
+	/**
+	 * @return sad_goods_id
+	 */
+	public String getSad_goods_id() {
+		return sad_goods_id;
+	}
+	/**
+	 * @param sad_goods_id セットする sad_goods_id
+	 */
+	public void setSad_goods_id(String sad_goods_id) {
+		this.sad_goods_id = sad_goods_id;
+	}
+	/**
+	 * @return sal_kaiin_no
+	 */
+	public String getSal_kaiin_no() {
+		return sal_kaiin_no;
+	}
+	/**
+	 * @param sal_kaiin_no セットする sal_kaiin_no
+	 */
+	public void setSal_kaiin_no(String sal_kaiin_no) {
+		this.sal_kaiin_no = sal_kaiin_no;
+	}
+	/**
+	 * @return meisaiBango
+	 */
+	public Integer getMeisaiBango() {
+		return meisaiBango;
+	}
+	/**
+	 * @param meisaiBango セットする meisaiBango
+	 */
+	public void setMeisaiBango(Integer meisaiBango) {
+		this.meisaiBango = meisaiBango;
 	}
 
 }

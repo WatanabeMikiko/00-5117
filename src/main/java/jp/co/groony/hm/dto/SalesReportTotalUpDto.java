@@ -296,6 +296,11 @@ public class SalesReportTotalUpDto implements Serializable {
 	private Integer discountTicketAll;
 
 	/**
+	 * 商品コード
+	 */
+	private String sad_goods_id;
+
+	/**
 	 * @return company_cd
 	 */
 	public Integer getCompany_cd() {
@@ -1157,6 +1162,18 @@ public class SalesReportTotalUpDto implements Serializable {
 	}
 	public void setDiscountTicketAll(Integer discountTicketAll) {
 		this.discountTicketAll = discountTicketAll;
+	}
+	/**
+	 * @return sad_goods_id
+	 */
+	public String getSad_goods_id() {
+		return sad_goods_id;
+	}
+	/**
+	 * @param sad_goods_id セットする sad_goods_id
+	 */
+	public void setSad_goods_id(String sad_goods_id) {
+		this.sad_goods_id = sad_goods_id;
 	}
 
 }
