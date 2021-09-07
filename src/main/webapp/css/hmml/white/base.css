@@ -1,5 +1,5 @@
 /* Body */
-body										{ font-size:12px; color:#212121; position:relative; line-height:18px; font-family:'Lucida Grande','ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','メイリオ',Meiryo,'ＭＳ Ｐゴシック','MS PGothic',Osaka,sans-serif;}
+body										{ font-size:12px; color:#212121; position:relative; line-height:18px; font-family:'Lucida Grande','ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','メイリオ',Meiryo,'ＭＳ Ｐゴシック','MS PGothic',Osaka,sans-serif; word-wrap: break-word;}
 #baseContainer								{ width:860px; margin:0 auto; padding-top:10px; }
 #baseContentsContainer						{ width:838px; margin:0 auto; }
 #contentsContainer100						{ position:relative;}
