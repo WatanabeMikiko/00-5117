@@ -1951,7 +1951,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		titleLine.add( "店舗名" );
 		titleLine.add( "レシート番号" );
 		titleLine.add( "会計日時(売上営業日)" );
-//		titleLine.add( "売上営業日" );
 		titleLine.add( "レジ担当" );
 		titleLine.add( "顧客名" );
 		titleLine.add( "顧客コード" );
@@ -1980,7 +1979,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		titleLine.add( "フリー／指名" );
 
 		// 商品ごとタイトル
-//		titleLine.add( "" );
 		titleLine.add( "明細番号" );
 		titleLine.add( "会員番号" );
 		titleLine.add( "商品コード" );
@@ -2037,7 +2035,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			// レシート番号
 			oneLineData.add( receiptNo );
 			// 2.会計日時
-//			oneLineData.add( GrDate.dateToStr(srcDto.getSal_sales_date(), "yyyy/MM/dd HH:mm") + "(" + GrDate.dateToStr(srcDto.getSal_open_date(), "yyyy/MM/dd") + ")" );
 			oneLineData.add( GrDate.dateToStr(srcDto.getSal_open_date(), "yyyy/MM/dd") );
 			// レジ担当
 			oneLineData.add( srcDto.getReg_user_name() );
@@ -2056,7 +2053,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			}
 
 			// 4.小計
-//			oneLineData.add( String.valueOf(srcDto.getSal_goods_discount_subtotal()) );
 			oneLineData.add( String.valueOf(srcDto.getSal_subtotal()) );
 			// 5.割引
 			oneLineData.add( String.valueOf(srcDto.getSal_discount_all()) );
@@ -2112,12 +2108,8 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			// 13.フリー／指名
 			oneLineData.add( srcDto.getSal_nominate_flg_name() );
 
-			// CSV出力
-			//csvWriter.writeNext( (String[])oneLineData.toArray( new String[0] ) );	//会計毎の行は出力しない
-			// サンパティックカスタマイズ start
 			List<String> commonParam = new ArrayList<String>();
 			commonParam.addAll(oneLineData);	// 会計データの前に共通データを入れる
-			// サンパティックカスタマイズ end
 			oneLineData.clear();
 
 
@@ -2127,48 +2119,52 @@ public class Hmma021C9Logic extends Hmma021Logic {
 
 			int itemIndex = 0;
 			int rowSpan = 0;
-			for(SalesReportTotalUpGoodsDto gdsDto : gdsDtoItems) {
-				// サンパティックカスタマイズ start
-/*
-				// 会計毎データ分の空白
-				oneLineData.add( "" );	//店舗名
-				oneLineData.add( "" );	//レシート番号
-				oneLineData.add( "" );	//会計日時(売上営業日)
-				oneLineData.add( "" );	//レジ担当
-				oneLineData.add( "" );	//顧客名
-
-				if (ecSiteAble) {
-    				oneLineData.add( "" );	//送料
-    				oneLineData.add( "" );	//手数料
-				}
-
-				oneLineData.add( "" );	//小計
-				oneLineData.add( "" );	//割引
-				oneLineData.add( "" );	//ﾎﾟｲﾝﾄ利用
-				oneLineData.add( "" );	//売上合計
-				oneLineData.add( "" );	//内消費税
-				oneLineData.add( "" );	//チケット利用
-				oneLineData.add( "" );	//預り金
-				oneLineData.add( "" );	//売掛金
-				oneLineData.add( "" );	//現金支払
-				oneLineData.add( "" );	//クレジット支払
-				oneLineData.add( "" );	//金券支払
-				oneLineData.add( "" );	//チャージ支払
-				oneLineData.add( "" );	//非課税商品券売上
-				oneLineData.add( "" );	//施術担当者
-				oneLineData.add( "" );	//施術時間
-				oneLineData.add( "" );	//フリー／指名
-*/
+			if (gdsDataCnt == 0) {
+				// 会計詳細が0行のデータは空データを挿入する
 				oneLineData.addAll(commonParam);
-				// サンパティックカスタマイズ
-				// スペース
-//				oneLineData.add( "" );	//
+				// 明細番号
+				oneLineData.add( "1" );
+				// 会員番号
+				oneLineData.add( kyaDto != null ? kyaDto.getKyaKaiinNo() : "" );
+				// 商品コード
+				oneLineData.add( "" );	// 明細がない＝商品を買い上げたわけではない ので商品コードは入らない
+				// 購入商品
+				oneLineData.add( "" );
+				// 区分
+				oneLineData.add( "" );
+				// 単価
+				oneLineData.add( "" );
+				// 数量
+				oneLineData.add( "" );
+				// 小計
+				oneLineData.add( "" );
+				// 割引
+				oneLineData.add( "" );
+				// 商品売上
+				oneLineData.add( "" );
+				// コースチケット
+				oneLineData.add( "" );
+				// 担当名
+				oneLineData.add( "" );
+				// 施術担当時間
+				oneLineData.add( "" );
+				// フリー／指名
+				oneLineData.add( "" );
 
-				Integer salesDetailsNo = gdsDto.getSales_details_no();
-				String sadGoodsName = gdsDto.getSad_goods_name();
-				String salesRoundNoCtdName = gdsDto.getSales_round_no_ctd_name();
+				// CSV出力
+				csvWriter.writeNext( (String[])oneLineData.toArray( new String[0] ) );
+				oneLineData.clear();
 
-//				if(0 == rowSpan) {
+				// gdsDtoItems が0件なのでforループには入らない
+			}
+			else {
+				for(SalesReportTotalUpGoodsDto gdsDto : gdsDtoItems) {
+					oneLineData.addAll(commonParam);
+
+					Integer salesDetailsNo = gdsDto.getSales_details_no();
+					String sadGoodsName = gdsDto.getSad_goods_name();
+					String salesRoundNoCtdName = gdsDto.getSales_round_no_ctd_name();
+
 					for(int i=itemIndex+1; i < gdsDataCnt; i++){
 						SalesReportTotalUpGoodsDto tmpDto = gdsDtoItems.get(i);
 						if(!salesDetailsNo.equals(tmpDto.getSales_details_no()) || !GrStr.compareString(sadGoodsName, tmpDto.getSad_goods_name()) || !GrStr.compareString(salesRoundNoCtdName, tmpDto.getSales_round_no_ctd_name())) {
@@ -2209,111 +2205,27 @@ public class Hmma021C9Logic extends Hmma021Logic {
 					oneLineData.add( String.valueOf(gdsDto.getSad_proceeds()) );
 					// チケット
 					oneLineData.add( String.valueOf(gdsDto.getSad_course_used()) );
-//				}
-//				else {
-//					// 明細番号
-//					oneLineData.add( String.valueOf(gdsDto.getMeisaiBango()) );
-//					// 会員番号
-//					oneLineData.add( gdsDto.getSal_kaiin_no());
-//					// 商品コード
-//					oneLineData.add( gdsDto.getSad_goods_id());
-//					// 購入商品
-//					oneLineData.add( "" );
-//					// 区分
-//					oneLineData.add( "" );
-//					// 単価
-//					oneLineData.add( "" );
-//					// 数量
-//					oneLineData.add( "" );
-//					// 小計
-//					oneLineData.add( "" );
-//					// 割引
-//					oneLineData.add( "" );
-//					// 商品売上
-//					oneLineData.add( "" );
-//					// チケット
-//					oneLineData.add( "" );
-//				}
 
-				// 担当名
-				oneLineData.add( gdsDto.getSad_ha_user_name() );
-				// 施術担当時間
-				oneLineData.add( String.valueOf(gdsDto.getSad_working_mins()) );
-				// フリー／指名
-				oneLineData.add( gdsDto.getSad_nominate_flg_name() );
+					// 担当名
+					oneLineData.add( gdsDto.getSad_ha_user_name() );
+					// 施術担当時間
+					oneLineData.add( String.valueOf(gdsDto.getSad_working_mins()) );
+					// フリー／指名
+					oneLineData.add( gdsDto.getSad_nominate_flg_name() );
 
-				// CSV出力
-				csvWriter.writeNext( (String[])oneLineData.toArray( new String[0] ) );
-				oneLineData.clear();
+					// CSV出力
+					csvWriter.writeNext( (String[])oneLineData.toArray( new String[0] ) );
+					oneLineData.clear();
 
-				if(0 < rowSpan)
-					rowSpan--;
+					if(0 < rowSpan)
+						rowSpan--;
 
-				itemIndex++;
-			}	// End of for
+					itemIndex++;
+				}	// End of for
+			}	// End if
 
 			cnt++;
 		}	// End of for
-
-//		// 3行送り
-//		csvWriter.writeNext( new String[0] );
-//		csvWriter.writeNext( new String[0] );
-//		csvWriter.writeNext( new String[0] );
-//
-//		// 合計値タイトル出力
-//		csvWriter.writeNext( (String[])totalTitleLine.toArray( new String[0] ) );
-//
-//		oneLineData.add( "合計" );
-//
-//		if (ecSiteAble) {
-//    		// 送料
-//    		oneLineData.add( String.valueOf(totalReportDto.getSalPostage()) );
-//    		// 手数料
-//    		oneLineData.add( String.valueOf(totalReportDto.getSalSettlementFee()) );
-//		}
-//
-//		// 商品合計
-////		oneLineData.add( String.valueOf(totalReportDto.getSal_goods_discount_subtotal()) );
-//		oneLineData.add( String.valueOf(totalReportDto.getSal_subtotal()) );
-//		// 会計割引
-//		oneLineData.add( String.valueOf(totalReportDto.getSal_discount_all()) );
-//		// 売上金額
-//		List<SalesReportTotalUpDataDto.TaxGroupDataDto> taxGroupItems = totalReportDto.getTaxGroupDataDtoItems();
-//		String totalSalesProceedsStr = "";
-//		for(SalesReportTotalUpDataDto.TaxGroupDataDto taxGroupItem : taxGroupItems) {
-//			totalSalesProceedsStr += taxGroupItem.getTaxName();
-//			totalSalesProceedsStr += " ";
-//			totalSalesProceedsStr += taxGroupItem.getSalesProceeds() + "円";
-//			totalSalesProceedsStr += "\n";
-//		}
-//		totalSalesProceedsStr += "合計";
-//		totalSalesProceedsStr += " ";
-//		totalSalesProceedsStr += totalReportDto.getSal_sale_proceeds() + "円" ;
-//		totalSalesProceedsStr += "";
-//		oneLineData.add( totalSalesProceedsStr );
-//		// 消費税
-//		String totalSalesTaxStr = "";
-//		for(SalesReportTotalUpDataDto.TaxGroupDataDto taxGroupItem : taxGroupItems) {
-//			totalSalesTaxStr += taxGroupItem.getTaxName();
-//			totalSalesTaxStr += " ";
-//			totalSalesTaxStr += taxGroupItem.getSalesTax() + "円";
-//			totalSalesTaxStr += "\n";
-//		}
-//		totalSalesTaxStr += "合計";
-//		totalSalesTaxStr += " ";
-//		totalSalesTaxStr += totalReportDto.getSal_consumption_tax() + "円" ;
-//		totalSalesTaxStr += "";
-//		oneLineData.add( totalSalesTaxStr );
-//		// コースチケット利用
-//		oneLineData.add( String.valueOf(totalReportDto.getSal_course_used()) );
-//		// 非課税商品券売上
-//		oneLineData.add( String.valueOf(totalReportDto.getSal_sale_proceeds_taxfree()) );
-//		// 施術時間
-//		oneLineData.add( String.valueOf(totalReportDto.getSal_working_mins()) );
-//
-//		// CSV出力
-//		csvWriter.writeNext( (String[])oneLineData.toArray( new String[0] ) );
-//		oneLineData.clear();
 
 		if( null != csvWriter ) {
 			csvWriter.close();	//エクスポートCSVファイルのクローズ
