@@ -2035,7 +2035,7 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			// レシート番号
 			oneLineData.add( receiptNo );
 			// 2.会計日時
-			oneLineData.add( GrDate.dateToStr(srcDto.getSal_open_date(), "yyyy/MM/dd") );
+			oneLineData.add( GrDate.dateToStr(srcDto.getSal_sales_date(), "yyyy/MM/dd HH:mm") + "(" + GrDate.dateToStr(srcDto.getSal_open_date(), "yyyy/MM/dd") + ")" );
 			// レジ担当
 			oneLineData.add( srcDto.getReg_user_name() );
 			// 3.顧客名
