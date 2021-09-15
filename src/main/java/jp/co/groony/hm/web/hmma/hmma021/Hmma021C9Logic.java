@@ -1953,7 +1953,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		titleLine.add( "会計日時(売上営業日)" );
 		titleLine.add( "レジ担当" );
 		titleLine.add( "顧客名" );
-		titleLine.add( "顧客コード" );
 
 		//EC有り
 		if (ecSiteAble) {
@@ -2021,6 +2020,7 @@ public class Hmma021C9Logic extends Hmma021Logic {
 				// タイトル出力
 				csvWriter.writeNext( (String[])titleLine.toArray( new String[0] ) );
 			}
+			KokyakuDto kyaDto = kokyakuDao.selectByCoKyaNo(companyCd, srcDto.getSal_kaiin_no());
 
 			// 1.店舗名
 			oneLineData.add( srcDto.getOf_name() );
@@ -2040,10 +2040,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			oneLineData.add( srcDto.getReg_user_name() );
 			// 3.顧客名
 			oneLineData.add( srcDto.getKya_name() );
-			// 3-1. 顧客コード
-			KokyakuDto kyaDto = kokyakuDao.selectByCoKyaNo(companyCd, srcDto.getSal_kaiin_no());
-			String kokyakuCd = kyaDto != null ? Integer.toString(kyaDto.getKokyakuCd()) : "";
-			oneLineData.add( kokyakuCd );
 
 			if (ecSiteAble) {
     			// 送料
