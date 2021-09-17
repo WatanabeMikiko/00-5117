@@ -2020,7 +2020,6 @@ public class Hmma021C9Logic extends Hmma021Logic {
 				// タイトル出力
 				csvWriter.writeNext( (String[])titleLine.toArray( new String[0] ) );
 			}
-			KokyakuDto kyaDto = kokyakuDao.selectByCoKyaNo(companyCd, srcDto.getSal_kaiin_no());
 
 			// 1.店舗名
 			oneLineData.add( srcDto.getOf_name() );
@@ -2121,7 +2120,7 @@ public class Hmma021C9Logic extends Hmma021Logic {
 				// 明細番号
 				oneLineData.add( "1" );
 				// 会員番号
-				oneLineData.add( kyaDto != null ? kyaDto.getKyaKaiinNo() : "" );
+				oneLineData.add( srcDto.getKya_public_kaiin_no() );
 				// 商品コード
 				oneLineData.add( "" );	// 明細がない＝商品を買い上げたわけではない ので商品コードは入らない
 				// 購入商品
@@ -2174,9 +2173,9 @@ public class Hmma021C9Logic extends Hmma021Logic {
 					// 明細番号
 					oneLineData.add( String.valueOf(gdsDto.getMeisaiBango()) );
 					// 会員番号
-					oneLineData.add( gdsDto.getSal_kaiin_no());
+					oneLineData.add( srcDto.getKya_public_kaiin_no() );
 					// 商品コード
-					oneLineData.add( gdsDto.getSad_goods_id());
+					oneLineData.add( gdsDto.getGds_public_goods_cd());
 					// 購入商品
 					if (gdsDto.getSales_round_no_ctd_name() != null) {
 						oneLineData.add( gdsDto.getSad_goods_name() + " " + gdsDto.getSales_round_no_ctd_name());

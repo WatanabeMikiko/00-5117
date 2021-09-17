@@ -174,6 +174,8 @@ public class SalesReportTotalUpLogic {
 					srcDto.setNoneDetailsFlag(true);
 				}
 
+				dstDto.setKya_public_kaiin_no(srcDto.getKya_public_kaiin_no());
+
 				if(!srcDto.isNoneDetailsFlag()){
 					//明細がある場合
 
@@ -191,7 +193,7 @@ public class SalesReportTotalUpLogic {
 					gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 					gdsDto.setSad_ha_user_name(srcDto.getSad_ha_user_name());
 					gdsDto.setSad_nominate_flg(srcDto.getSad_nominate_flg());
-					gdsDto.setSad_goods_id(srcDto.getSad_goods_id());
+					gdsDto.setGds_public_goods_cd(srcDto.getGds_public_goods_cd());
 					gdsDto.setSal_kaiin_no(srcDto.getSal_kaiin_no());
 					gdsDto.setMeisaiBango(meisaiBango);
 					if(true == dstDto.getSal_company_sales_flag()) {
@@ -276,7 +278,7 @@ public class SalesReportTotalUpLogic {
 				gdsDto.setSad_course_used(srcDto.getSad_course_used());
 				gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 				gdsDto.setSad_ha_user_name(srcDto.getSad_ha_user_name());
-				gdsDto.setSad_goods_id(srcDto.getSad_goods_id());
+				gdsDto.setGds_public_goods_cd(srcDto.getGds_public_goods_cd());
 				gdsDto.setSal_kaiin_no(srcDto.getSal_kaiin_no());
 				gdsDto.setMeisaiBango(meisaiBango);
 				gdsDto.setSad_nominate_flg(srcDto.getSad_nominate_flg());

@@ -128,9 +128,9 @@ public class SalesReportTotalUpGoodsDto implements Serializable {
 	 */
 	private Integer sad_ded_prem;
 	/**
-	 * 商品コード
+	 * 公開商品コード
 	 */
-	private String sad_goods_id;
+	private String gds_public_goods_cd;
 	/**
 	 * 会員番号
 	 */
@@ -440,16 +440,16 @@ public class SalesReportTotalUpGoodsDto implements Serializable {
 		this.vat_relief_flag = vat_relief_flag;
 	}
 	/**
-	 * @return sad_goods_id
+	 * @return gds_public_goods_cd
 	 */
-	public String getSad_goods_id() {
-		return sad_goods_id;
+	public String getGds_public_goods_cd() {
+		return gds_public_goods_cd;
 	}
 	/**
-	 * @param sad_goods_id セットする sad_goods_id
+	 * @param gds_public_goods_cd セットする gds_public_goods_cd
 	 */
-	public void setSad_goods_id(String sad_goods_id) {
-		this.sad_goods_id = sad_goods_id;
+	public void setGds_public_goods_cd(String gds_public_goods_cd) {
+		this.gds_public_goods_cd = gds_public_goods_cd;
 	}
 	/**
 	 * @return sal_kaiin_no

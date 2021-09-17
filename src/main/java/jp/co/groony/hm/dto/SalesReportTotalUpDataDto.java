@@ -322,6 +322,11 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	private Map<String, List<Long>> taxGroupSales = new HashMap<String, List<Long>>();
 
 	/**
+	 * 公開会員番号
+	 */
+	private String kya_public_kaiin_no;
+
+	/**
 	 * @return company_cd
 	 */
 	public Integer getCompany_cd() {
@@ -981,5 +986,17 @@ public class SalesReportTotalUpDataDto implements Serializable {
 		}
 
 		Collections.sort(this.taxGroupDataDtoItems, new SortByTaxRate());
+	}
+	/**
+	 * @return kya_public_kaiin_no
+	 */
+	public String getKya_public_kaiin_no() {
+		return kya_public_kaiin_no;
+	}
+	/**
+	 * @param kya_public_kaiin_no セットする kya_public_kaiin_no
+	 */
+	public void setKya_public_kaiin_no(String kya_public_kaiin_no) {
+		this.kya_public_kaiin_no = kya_public_kaiin_no;
 	}
 }
