@@ -350,6 +350,16 @@ public class Hmma02100Page extends HmmaPage {
 	}
 
 	/**
+	 * 請求統計表遷移
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.NEVER)
+	public Class<?> doHmma021O0() {
+
+		return Hmma021O0Page.class;
+	}
+
+	/**
 	 * HMMA用のレイアウトHTML指定
 	 * @return
 	 */

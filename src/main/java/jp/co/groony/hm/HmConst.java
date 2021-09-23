@@ -8002,6 +8002,11 @@ public class HmConst {
 	 * スプレッド様専用帳票出力機能
 	 */
 	public static final String HMMA021_CUSTOMIZE_SPREAD = "hmma021.customize.spread";
+
+	/**
+	 * 請求統計集計機能
+	 */
+	public static final String HMMA021_SEIKYU_TOUKEI = "hmma021.seikyu.toukei";
 /*----------------------------------------------*/
 /* 売掛管理機能									*/
 /*----------------------------------------------*/
@@ -8862,4 +8867,42 @@ public class HmConst {
 	 * お知らせ
 	 */
 	public static final String HMMA_NOTICE = "hmma.notice";
+
+/*----------------------------------------------*/
+/* 請求統計集計バッチ制御							*/
+/*----------------------------------------------*/
+	/**
+	 * 処理ステータス（未処理）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_PROC_STAT_UNPROCESSED = "0";
+	/**
+	 * 処理ステータス（処理済）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_PROC_STAT_PROCESSED = "1";
+	/**
+	 * 処理ステータス（処理エラー）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_PROC_STAT_ERROR = "2";
+	/**
+	 * 処理ステータス（処理中）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_PROC_STAT_PROCESSING = "3";
+	/**
+	 * 自費 ID（自費合計）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_ID = "1";
+	/**
+	 * 自費 名前（自費合計）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_NAME = "自費合計";
+	/**
+	 * 自費 ID（自費合計）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN = "0";
+	/**
+	 * 自費 ID（自費合計）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN = "1";
+
+
 }

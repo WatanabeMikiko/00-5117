@@ -1,0 +1,692 @@
+package jp.co.groony.hm.web.hmma.hmma021;
+
+import java.io.IOException;
+import java.sql.Date;
+import java.text.DecimalFormat;
+import java.text.ParseException;
+import java.util.List;
+
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryDto;
+import jp.co.groony.hm.dto.SeikyuToukeiTotalMonthlySummaryDto;
+import jp.co.groony.hm.web.hmma.hmma000.Hmma00000Page;
+import jp.co.groony.util.GrDate;
+
+public class Hmma021O1Page extends Hmma021Page {
+
+	/*----------------------------------------------*/
+	/* 画面表示項目									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 請求統計日別リスト - レセプト
+	 */
+	@PageScope
+	public List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyReceiptItems;
+
+	/**
+	 * 請求統計日別（合計）リスト - レセプト
+	 */
+	@PageScope
+	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyReceiptItems;
+
+	/**
+	 * 請求統計日別リスト - 自費
+	 */
+	@PageScope
+	public List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyZihiItems;
+
+	/**
+	 * 請求統計日別（合計）リスト - 自費
+	 */
+	@PageScope
+	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyZihiItems;
+
+	@PageScope
+	public String totalItemName;
+	@PageScope
+	public String goodsName;
+	@PageScope
+	public Integer karteCount;
+	@PageScope
+	public Integer visitCount;
+	@PageScope
+	public Integer totalInjuredCount;
+	@PageScope
+	public Integer onePart;
+	@PageScope
+	public Integer twoPart;
+	@PageScope
+	public Integer threePart;
+	@PageScope
+	public Integer fourPart;
+	@PageScope
+	public Integer copaymentAmount;
+	@PageScope
+	public Integer billingAmount;
+	@PageScope
+	public Integer totalAmount;
+	@PageScope
+	public String karteOfVisitCountRateDsp;
+	@PageScope
+	public String karteOfInjuredCountRateDsp;
+	@PageScope
+	public String karteOfTotalAmountRateDsp;
+	/*----------------------------------------------*/
+	/* 定数											*/
+	/*----------------------------------------------*/
+
+	private static final String RECEIPT_KBN = "1";
+
+	private static final String ZIHI_KBN = "0";
+
+
+	/*----------------------------------------------*/
+	/* 画面保持項目									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 月間リスト選択した事を示すフラグ（年リストOR月リスト）
+	 */
+	@PageScope
+	public boolean monthlySelected;
+
+	/**
+	 * 検索条件をリスト内から選択した事を示すフラグ(表示件数)
+	 */
+	@PageScope
+	public boolean listSelected;
+
+	/*----------------------------------------------*/
+	/* 画面入力項目									*/
+	/*----------------------------------------------*/
+
+		/**
+		 * 年(基準年)
+		 */
+		@SubapplicationScope
+		public Integer year;
+
+		/**
+		 * 内訳選択区分（1:基準月 2:前月 3:前年月 ）
+		 */
+		@SubapplicationScope
+		public String selMonthlyKbn;
+
+		/**
+		 * 月(基準月)
+		 */
+		@SubapplicationScope
+		public Integer month;
+
+		/**
+		 * 年リスト（売上データ初年度～現年度まで）
+		 */
+		@PageScope
+		public List<FormListDto> yearItems;
+
+		/**
+		 * 年リスト 表示ラベル
+		 */
+		@PageScope
+		public String label;
+
+		/**
+		 * 年リスト 表示開始位置
+		 */
+		@PageScope
+		public Integer calendarDispIndex;
+
+	/*----------------------------------------------*/
+	/* メンバ変数									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 画面ロジック
+	 */
+	public transient Hmma021O1Logic hmma021O1Logic;
+
+	/**
+	 * 画面ID
+	 */
+	private static final String PAGE_ID = "hmma_hmma021_hmma021O1";
+
+	/*----------------------------------------------*/
+	/* メソッド										*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 初期処理
+	 * @return
+	 */
+	public Class<?> initialize() throws IOException, Exception{
+
+		//たまに取れないときがあるのでセッションオブジェクトの再設定
+		this.setSessionObjects();
+
+		// 店舗登録なしの時対応
+		if(!this.isTenpo()){
+			throw new SRuntimeException("Wapp0015");
+		}
+
+		//年リスト取得
+		this.yearItems = this.hmma021O1Logic.getYearFormList(this.hansokuUserDto.getCompanyCd());
+
+		//初期年取得(現年)
+		if( null == this.year )this.year = Integer.valueOf(GrDate.timestampToStr( GrDate.addDate(GrDate.getSysTimestamp(), -1), "yyyy"));
+		//初期月取得(現月)
+		if( null == this.month )this.month = Integer.valueOf(GrDate.timestampToStr( GrDate.addDate(GrDate.getSysTimestamp(), -1), "MM"));
+
+		//店舗グループセット
+		this.initTenpoGroup(false);
+
+		//分析表作成
+		this.createAnalyze(false);
+
+		return null;
+	}
+
+	/**
+	 * 描画前処理
+	 * @return
+	 * @throws ParseException
+	 */
+	public Class<?> prerender() throws ParseException {
+
+		//たまに取れないときがあるのでセッションオブジェクトの再設定
+		this.setSessionObjects();
+
+		// レイアウト情報設定
+		this.setInfoForLayout();
+
+		//カレンダー日付選択時処理
+		if( true == this.monthlySelected ) {
+			this.doCreate();
+		}
+
+		//表示件数リスト選択時処理
+		if( true == this.listSelected ){
+			this.doCreate();
+		}
+
+		this.monthlySelected = false;
+		this.listSelected = false;
+
+		//カレンダー初期位置設定
+		this.setCalendarDispIndex();
+
+		return null;
+	}
+
+	/**
+	 * 集計表作成
+	 */
+	public void createAnalyze(final boolean initPageFlg)throws ParseException{
+		//選択中の単独店舗グループコードから店舗コード取得
+		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+
+		//検索月の設定
+		Date tsOpenDate = GrDate.changeDate(year, month, 1);
+
+		this.seikyuToukeiMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
+		this.seikyuToukeiTotalMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
+		this.seikyuToukeiMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
+		this.seikyuToukeiTotalMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
+	}
+
+	/**
+	 * 表作成ボタン（非表示、年・月変更時押される）
+	 * @return
+	 */
+	public Class<?> doCreate()throws ParseException{
+
+		//選択店舗グループ名取得
+		this.setTenpoGroupName();
+
+		//店舗来店集計表作成
+		this.createAnalyze(true);
+
+		return null;
+
+	}
+
+	/**
+	 * 画面遷移
+	 * @return
+	 */
+	public Class<?> doHmma00000() {
+
+		return Hmma00000Page.class;
+	}
+
+	/**
+	 * 請求統計表－日別 画面遷移
+	 *
+	 * @return
+	 */
+	public Class<?> doHmma021O0(){
+		//請求統計表－日別 画面に遷移
+		return Hmma021O0Page.class;
+	}
+
+	/**
+	 * カレンダーの初期表示位置
+	 * @return
+	 */
+	private void setCalendarDispIndex() {
+		if(this.yearItems.size() <= 5){
+			this.calendarDispIndex = 0;
+			return;
+		}
+		for(int index = 0 ; index < this.yearItems.size() ; index++){
+			if(Integer.valueOf(this.yearItems.get(index).getLabel()).equals(this.year)){
+				Integer retIndex = index -2;
+				if(retIndex < 0){
+					this.calendarDispIndex = 0;
+					return;
+				}else if(retIndex > this.yearItems.size() - 5){
+					this.calendarDispIndex = this.yearItems.size() - 5;
+					return;
+				}else{
+					this.calendarDispIndex = retIndex;
+					return;
+				}
+			}
+		}
+		this.calendarDispIndex = 0;
+	}
+
+	/*----------------------------------------------*/
+	/* カレンダー ダイナミックプロパティ			*/
+	/*----------------------------------------------*/
+
+	/**
+	 * カレンダーの年のタイトルの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarTitleStyleClass() {
+		if(this.year.equals(Integer.valueOf(this.label))) return "titleNow";
+		else return "title";
+	}
+
+	/**
+	 * カレンダーの１月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarJanLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "01");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの２月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarFebLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "02");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの３月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarMarLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "03");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの４月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarAprLiStyleClass() {
+		String ret = "clear ";
+		int calMonth = Integer.valueOf(this.label + "04");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの５月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarMayLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "05");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの６月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarJunLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "06");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの７月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarJulLiStyleClass() {
+		String ret = "clear ";
+		int calMonth = Integer.valueOf(this.label + "07");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの８月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarAugLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "08");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの９月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarSepLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "09");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの１０月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarOctLiStyleClass() {
+		String ret = "clear ";
+		int calMonth = Integer.valueOf(this.label + "10");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの１１月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarNovLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "11");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの１２月のマスの色を変えるダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarDecLiStyleClass() {
+		String ret = "";
+		int calMonth = Integer.valueOf(this.label + "12");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		int selMonth = Integer.valueOf(this.year.toString() + new DecimalFormat("00").format(this.month) );
+		if(calMonth > nowMonth) ret += "calendarDisabled";
+		else if(calMonth == nowMonth) ret += "nowday";
+		else if(calMonth == selMonth) ret += "today";
+		return ret;
+	}
+
+	/**
+	 * カレンダーの１月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarJanAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "01");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",1)";
+	}
+
+	/**
+	 * カレンダーの２月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarFebAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "02");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",2)";
+	}
+
+	/**
+	 * カレンダーの３月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarMarAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "03");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",3)";
+	}
+
+	/**
+	 * カレンダーの４月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarAprAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "04");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",4)";
+	}
+
+	/**
+	 * カレンダーの５月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarMayAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "05");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",5)";
+	}
+
+	/**
+	 * カレンダーの６月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarJunAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "06");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",6)";
+	}
+
+	/**
+	 * カレンダーの７月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarJulAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "07");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",7)";
+	}
+
+	/**
+	 * カレンダーの８月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarAugAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "08");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",8)";
+	}
+
+	/**
+	 * カレンダーの９月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarSepAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "09");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",9)";
+	}
+
+	/**
+	 * カレンダーの１０月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarOctAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "10");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",10)";
+	}
+
+	/**
+	 * カレンダーの１１月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarNovAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "11");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",11)";
+	}
+
+	/**
+	 * カレンダーの１２月のオンクリックダイナミックプロパティ
+	 * @return
+	 */
+	public String getcalendarDecAOnclick() {
+		int calMonth = Integer.valueOf(this.label + "12");
+		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
+		if(calMonth > nowMonth) return "";
+		return "selectMonthlyCalendar('hmma021O1Form'," + this.label + ",12)";
+	}
+
+	/**
+	 * 請求統計日別リスト - レセプトリストの有無
+	 * @return
+	 */
+	public boolean isSeikyuToukeiMonthlyReceiptDisp() {
+		if (this.seikyuToukeiMonthlyReceiptItems != null && this.seikyuToukeiMonthlyReceiptItems.size() > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * 請求統計日別リスト - 自費リストの有無
+	 * @return
+	 */
+	public boolean isSeikyuToukeiMonthlyZihiItemsDisp() {
+		if (this.seikyuToukeiMonthlyZihiItems != null && this.seikyuToukeiMonthlyZihiItems.size() > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * 健康保険項目 縦サイズ
+	 *
+	 * @return
+	 */
+	public int getReceiptTitleRowspan() {
+		if (this.isSeikyuToukeiMonthlyReceiptDisp()) {
+			int cnt = this.seikyuToukeiMonthlyReceiptItems.size();
+			return cnt + 1;
+		} else {
+			return 1;
+		}
+	}
+
+	/**
+	 * 自費項目 縦サイズ
+	 *
+	 * @return
+	 */
+	public int getZihiTitleRowspan() {
+		if (this.isSeikyuToukeiMonthlyZihiItemsDisp()) {
+			int cnt = this.seikyuToukeiMonthlyZihiItems.size();
+			return cnt + 1;
+		} else {
+			return 1;
+		}
+	}
+
+	/*----------------------------------------------*/
+	/* レイアウト									*/
+	/*----------------------------------------------*/
+	/**
+	 * HMMA用のレイアウトHTML指定
+	 * @return HMMAレイアウトHTML 文字列
+	 */
+	public String getLayout(){
+		return HmConst.HMMA_LAYOUT_HTML;
+	}
+
+}

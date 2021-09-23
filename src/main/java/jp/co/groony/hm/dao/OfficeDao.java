@@ -45,6 +45,14 @@ public interface OfficeDao {
 	public List<OfficeDto> readOfficeByCompanyCode(Integer companyCd);
 
 	/**
+	 * 会社コードリストをキーにオフィスDTOを取得する
+	 * @return
+	 */
+	@Sql("select * from office  where company_cd IN /*companyCd*/('000','001')")
+	@Arguments({ "companyCd"})
+	public List<OfficeDto> selectByCompanyCdList(List<Integer> companyCd);
+
+	/**
 	 * 会社コード・オフィスコードをキーにオフィスDTOを取得する。
 	 * @param companyCd 会社コード
 	 * @param officeCd  オフィスコード

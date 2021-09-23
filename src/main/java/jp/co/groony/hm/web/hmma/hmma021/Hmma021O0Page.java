@@ -1,0 +1,476 @@
+package jp.co.groony.hm.web.hmma.hmma021;
+
+import java.io.IOException;
+import java.sql.Date;
+import java.text.ParseException;
+import java.util.List;
+
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.SeikyuToukeiDailySummaryDto;
+import jp.co.groony.hm.dto.SeikyuToukeiTotalDailySummaryDto;
+import jp.co.groony.hm.web.hmma.hmma000.Hmma00000Page;
+import jp.co.groony.util.GrDate;
+
+public class Hmma021O0Page extends Hmma021Page {
+
+	/*----------------------------------------------*/
+	/* 画面表示項目									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 基準日曜日
+	 */
+	@PageScope
+	public String kijyunWeekDsp;
+
+	/**
+	 * 請求統計日別リスト - レセプト
+	 */
+	@PageScope
+	public List<SeikyuToukeiDailySummaryDto> seikyuToukeiDailyReceiptItems;
+
+	/**
+	 * 請求統計日別（合計）リスト - レセプト
+	 */
+	@PageScope
+	public List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailyReceiptItems;
+
+	/**
+	 * 請求統計日別リスト - 自費
+	 */
+	@PageScope
+	public List<SeikyuToukeiDailySummaryDto> seikyuToukeiDailyZihiItems;
+
+	/**
+	 * 請求統計日別（合計）リスト - 自費
+	 */
+	@PageScope
+	public List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailyZihiItems;
+
+	@PageScope
+	public String totalItemName;
+	@PageScope
+	public String goodsName;
+	@PageScope
+	public Integer karteCount;
+	@PageScope
+	public Integer visitCount;
+	@PageScope
+	public Integer totalInjuredCount;
+	@PageScope
+	public Integer onePart;
+	@PageScope
+	public Integer twoPart;
+	@PageScope
+	public Integer threePart;
+	@PageScope
+	public Integer fourPart;
+	@PageScope
+	public Integer copaymentAmount;
+	@PageScope
+	public Integer billingAmount;
+	@PageScope
+	public Integer totalAmount;
+	@PageScope
+	public String karteOfVisitCountRateDsp;
+	@PageScope
+	public String karteOfInjuredCountRateDsp;
+	@PageScope
+	public String karteOfTotalAmountRateDsp;
+
+	/*----------------------------------------------*/
+	/* 定数											*/
+	/*----------------------------------------------*/
+
+	private static final String RECEIPT_KBN = "1";
+
+	private static final String ZIHI_KBN = "0";
+
+	/*----------------------------------------------*/
+	/* 画面保持項目									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 月間リスト選択した事を示すフラグ（年リストOR月リスト）
+	 */
+	@PageScope
+	public boolean calendarSelected;
+
+	/**
+	 * 検索条件をリスト内から選択した事を示すフラグ(表示件数)
+	 */
+	@PageScope
+	public boolean listSelected;
+
+	/*----------------------------------------------*/
+	/* 画面入力項目									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 年(基準年)
+	 */
+	@SubapplicationScope
+	public Integer year;
+
+	/**
+	 * 内訳選択区分（1:基準月 2:前月 3:前年月 ）
+	 */
+	@SubapplicationScope
+	public String selMonthlyKbn;
+
+	/**
+	 * 月(基準月)
+	 */
+	@SubapplicationScope
+	public Integer month;
+
+	/**
+	 * 年リスト（売上データ初年度～現年度まで）
+	 */
+	@PageScope
+	public List<FormListDto> yearItems;
+
+	/**
+	 * 年リスト 表示ラベル
+	 */
+	@PageScope
+	public String label;
+
+	/**
+	 * 年リスト 表示開始位置
+	 */
+	@PageScope
+	public Integer calendarDispIndex;
+
+	// ---------カレンダー表示用--------
+	/**
+	 * 選択可能最終日
+	 */
+	@PageScope
+	public Date selMaxDate;
+	/**
+	 * 選択可能最小日
+	 */
+	@PageScope
+	public Date selMinDate;
+
+	/*----------------------------------------------*/
+	/* メンバ変数									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 画面ロジック
+	 */
+	public transient Hmma021O0Logic hmma021O0Logic;
+
+	/**
+	 * 画面ID
+	 */
+	private static final String PAGE_ID = "hmma_hmma021_hmma021O0";
+
+	/*----------------------------------------------*/
+	/* メソッド										*/
+	/*----------------------------------------------*/
+
+	/**
+	 * 初期処理
+	 * @return
+	 */
+	public Class<?> initialize() throws IOException, Exception {
+
+		//たまに取れないときがあるのでセッションオブジェクトの再設定
+		this.setSessionObjects();
+
+		// 店舗登録なしの時対応
+		if (!this.isTenpo()) {
+			throw new SRuntimeException("Wapp0015");
+		}
+
+		//年リスト取得
+		this.yearItems = this.hmma021O0Logic.getYearFormList(this.hansokuUserDto.getCompanyCd());
+
+		//初期年取得(現年)
+		if (null == this.year)
+			this.year = Integer.valueOf(GrDate.timestampToStr(GrDate.addDate(GrDate.getSysTimestamp(), -1), "yyyy"));
+		//初期月取得(現月)
+		if (null == this.month)
+			this.month = Integer.valueOf(GrDate.timestampToStr(GrDate.addDate(GrDate.getSysTimestamp(), -1), "MM"));
+
+		//店舗グループセット
+		this.initTenpoGroup(false);
+
+		//日付が設定されていない場合設定
+		if (this.kijyunDate == null) {
+			this.kijyunDate = GrDate.addDate(GrDate.getSysDate(), -1);
+		}
+
+		//曜日設定
+		this.kijyunWeekDsp = GrDate.getDayOfWeek(this.kijyunDate);
+
+		//カレンダー最終日セット
+		this.selMaxDate = GrDate.getSysDate();
+
+		this.selMinDate = this.hmma021O0Logic.getFirstOpenDateYear(this.hansokuUserDto.getCompanyCd());
+
+		//分析表作成
+		this.createAnalyze();
+
+		return null;
+	}
+
+	/**
+	 * 描画前処理
+	 * @return
+	 * @throws ParseException
+	 */
+	public Class<?> prerender() throws ParseException {
+
+		//たまに取れないときがあるのでセッションオブジェクトの再設定
+		this.setSessionObjects();
+
+		// レイアウト情報設定
+		this.setInfoForLayout();
+
+		//カレンダー日付選択時処理
+		if (true == this.calendarSelected) {
+			this.doSelectOpenDate();
+		}
+
+		//表示件数リスト選択時処理
+		if (true == this.listSelected) {
+			this.doCreate();
+		}
+
+		this.calendarSelected = false;
+		this.listSelected = false;
+
+		//カレンダー初期位置設定
+		this.setCalendarDispIndex();
+
+		return null;
+	}
+
+	/**
+	 * 集計表作成
+	 */
+	public void createAnalyze() {
+		//選択中の単独店舗グループコードから店舗コード取得
+		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+
+		this.seikyuToukeiDailyReceiptItems = this.hmma021O0Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, RECEIPT_KBN);
+		this.seikyuToukeiTotalDailyReceiptItems = this.hmma021O0Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, RECEIPT_KBN);
+		this.seikyuToukeiDailyZihiItems = this.hmma021O0Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, ZIHI_KBN);
+		this.seikyuToukeiTotalDailyZihiItems = this.hmma021O0Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, ZIHI_KBN);
+	}
+
+	/**
+	 * 表作成ボタン（非表示、年・月変更時押される）
+	 * @return
+	 */
+	public Class<?> doCreate() throws ParseException {
+
+		//選択店舗グループ名取得
+		this.setTenpoGroupName();
+
+		//店舗来店集計表作成
+		this.createAnalyze();
+
+		return null;
+
+	}
+
+	/**
+	 * 画面遷移
+	 * @return
+	 */
+	public Class<?> doHmma00000() {
+
+		return Hmma00000Page.class;
+	}
+	/**
+	 * 請求統計表－月別 画面遷移
+	 *
+	 * @return
+	 */
+	public Class<?> doHmma021O1(){
+		//請求統計表－月別 画面に遷移
+		return Hmma021O1Page.class;
+	}
+
+	/**
+	 * カレンダーの初期表示位置
+	 * @return
+	 */
+	private void setCalendarDispIndex() {
+		if (this.yearItems.size() <= 5) {
+			this.calendarDispIndex = 0;
+			return;
+		}
+		for (int index = 0; index < this.yearItems.size(); index++) {
+			if (Integer.valueOf(this.yearItems.get(index).getLabel()).equals(this.year)) {
+				Integer retIndex = index - 2;
+				if (retIndex < 0) {
+					this.calendarDispIndex = 0;
+					return;
+				} else if (retIndex > this.yearItems.size() - 5) {
+					this.calendarDispIndex = this.yearItems.size() - 5;
+					return;
+				} else {
+					this.calendarDispIndex = retIndex;
+					return;
+				}
+			}
+		}
+		this.calendarDispIndex = 0;
+	}
+
+	/**
+	 * 日付選択（カレンダー変更時）
+	 *
+	 * @return
+	 */
+	private void doSelectOpenDate() {
+
+		//曜日設定
+		this.kijyunWeekDsp = GrDate.getDayOfWeek(this.kijyunDate);
+
+		//曜日設定
+		this.kijyunWeekDsp = GrDate.getDayOfWeek(this.kijyunDate);
+
+		//年、月設定（月間売上実績に戻った時用）
+		this.year = Integer.valueOf(GrDate.dateToStr(this.kijyunDate, "yyyy"));
+		this.month = Integer.valueOf(GrDate.dateToStr(this.kijyunDate, "MM"));
+
+		//売上実績集計表作成
+		this.createAnalyze();
+
+	}
+
+	/**
+	 * 前へ矢印ボタン押下
+	 *
+	 * @return
+	 */
+	public Class<?> doPrevDate() throws Exception {
+
+		this.kijyunDate = GrDate.addDate(this.kijyunDate, -1);
+		this.calendarSelected = true;
+
+		return null;
+	}
+
+	/**
+	 * 次へ矢印ボタン押下
+	 *
+	 * @return
+	 */
+	public Class<?> doNextDate() throws Exception {
+
+		this.kijyunDate = GrDate.addDate(this.kijyunDate, 1);
+		this.calendarSelected = true;
+
+		return null;
+	}
+
+	/**
+	 * 前へ矢印ボタンの使用可否設定
+	 * @return 使用可否
+	 */
+	public boolean isPrevDate() {
+
+		if (this.selMinDate == null || GrDate.dateToStr(this.kijyunDate, HmConst.FORMAT_YYYYMMDD)
+				.compareTo(GrDate.dateToStr(this.selMinDate, HmConst.FORMAT_YYYYMMDD)) <= 0) {
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+	/**
+	 * 次へ矢印ボタンの使用可否設定
+	 * @return 使用可否
+	 */
+	public boolean isNextDate() {
+
+		if (GrDate.dateToStr(this.kijyunDate, HmConst.FORMAT_YYYYMMDD)
+				.compareTo(GrDate.dateToStr(GrDate.getSysDate(), HmConst.FORMAT_YYYYMMDD)) >= 0) {
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+
+	/**
+	 * 請求統計日別リスト - レセプトリストの有無
+	 * @return
+	 */
+	public boolean isSeikyuToukeiDailyReceiptDisp() {
+		if (this.seikyuToukeiDailyReceiptItems != null && this.seikyuToukeiDailyReceiptItems.size() > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * 請求統計日別リスト - 自費リストの有無
+	 * @return
+	 */
+	public boolean isSeikyuToukeiDailyZihiItemsDisp() {
+		if (this.seikyuToukeiDailyZihiItems != null && this.seikyuToukeiDailyZihiItems.size() > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * 健康保険項目 縦サイズ
+	 *
+	 * @return
+	 */
+	public int getReceiptTitleRowspan() {
+		if (this.isSeikyuToukeiDailyReceiptDisp()) {
+			int cnt = this.seikyuToukeiDailyReceiptItems.size();
+			return cnt + 1;
+		} else {
+			return 1;
+		}
+	}
+
+	/**
+	 * 自費項目 縦サイズ
+	 *
+	 * @return
+	 */
+	public int getZihiTitleRowspan() {
+		if (this.isSeikyuToukeiDailyZihiItemsDisp()) {
+			int cnt = this.seikyuToukeiDailyZihiItems.size();
+			return cnt + 1;
+		} else {
+			return 1;
+		}
+	}
+
+
+	/*----------------------------------------------*/
+	/* レイアウト									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * HMMA用のレイアウトHTML指定
+	 * @return HMMAレイアウトHTML 文字列
+	 */
+	public String getLayout() {
+		return HmConst.HMMA_LAYOUT_HTML;
+	}
+
+}

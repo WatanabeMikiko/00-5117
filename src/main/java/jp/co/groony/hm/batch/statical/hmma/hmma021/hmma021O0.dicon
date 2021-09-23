@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+	"http://www.seasar.org/dtd/components24.dtd">
+<components>
+	<include path="j2ee.dicon"/>
+	<include path="dao.dicon"/>
+
+	<!-- 請求統計集計バッチ -->
+	<component name="hmma021O0" class="jp.co.groony.hm.batch.statical.hmma.hmma021.Hmma021O0STask" instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="createSeikyuToukeiSummary">j2ee.requiredTx</aspect>
+    </component>
+
+	<!-- 売上データDAO -->
+	<component name="SalesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 店舗TBL DAO -->
+	<component name="OfficeDao" class="jp.co.groony.hm.dao.OfficeDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 請求統計集計バッチ制御DAO -->
+	<component name="SeikyuToukeiSummaryTaskDao" class="jp.co.groony.hm.dao.SeikyuToukeiSummaryTaskDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!--  請求統計日別集計 DAO -->
+	<component name="SeikyuToukeiDailySummaryDao" class="jp.co.groony.hm.dao.SeikyuToukeiDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!--  請求統計（合計）日別集計 DAO -->
+	<component name="SeikyuToukeiTotalDailySummaryDao" class="jp.co.groony.hm.dao.SeikyuToukeiTotalDailySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!--  請求統計月別集計 DAO -->
+	<component name="SeikyuToukeiMonthlySummaryDao" class="jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 請求統計（合計）月別集計 DAO -->
+	<component name="SeikyuToukeiTotalMonthlySummaryDao" class="jp.co.groony.hm.dao.SeikyuToukeiTotalMonthlySummaryDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 請求統計集計作成ロジック  -->
+	<component name="SeikyuToukeiSummaryLogic" class="jp.co.groony.hm.logic.SeikyuToukeiSummaryLogic"/>
+
+
+</components>
