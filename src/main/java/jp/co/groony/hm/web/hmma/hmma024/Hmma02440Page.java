@@ -910,9 +910,7 @@ public class Hmma02440Page extends Hmma024Page{
 					FacesMessageUtil.addErrorMessage("Eapp1288");
 				} else if (4 == ret) {
 					FacesMessageUtil.addErrorMessage("Eapp1288");
-				} else if (5 == ret) {
-					FacesMessageUtil.addErrorMessage("Eapp1289");
-				} else if (0 == ret) {
+				}else if (0 == ret) {
 					this.hmma02440Logic.insertInputList(sessionId, this.getHansokuUserDto(), officeCd, null, null);
 					this.serch(false);
 					FacesMessageUtil.addInfoMessage("Iapp1242");

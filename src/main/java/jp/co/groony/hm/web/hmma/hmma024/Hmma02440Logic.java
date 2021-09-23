@@ -826,9 +826,6 @@ public class Hmma02440Logic extends Hmma024Logic {
 		} else if ( goodsStockCnt < moveGoodsCnt ) {
 			// 移動元商品の在庫数より移動数が多い場合
 			ret = 4 ;
-		} else if ( !(tenpoGroupKbn.equals(HmConst.TENPO_GROUP_KBN_ALL)) ) {
-			// 商品所属が単独店舗の場合
-			ret = 5 ;
 		} else {
 			// 自店舗の移動対象商品に対して商品数を減算する
 //			this.goodsInOutInputTempDao.updateGoodsOutMoveOfficeCnt(sessionId, companyCd, officeCd, moveGoodsCode, moveGoodsKbn, -moveGoodsCnt) ;
@@ -953,8 +950,8 @@ public class Hmma02440Logic extends Hmma024Logic {
 							moveGoodsCode, HmConst.GOODS_IN_OUT_OPERATION_IN_MOVE_OFFICE, remainingCnt, null) ;
 				}
 			}
+			ret = 0 ;
 		}
-		ret = 0 ;
 
 		return ret ;
 	}
