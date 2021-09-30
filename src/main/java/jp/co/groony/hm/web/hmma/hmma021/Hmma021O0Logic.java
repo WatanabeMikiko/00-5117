@@ -2,8 +2,10 @@ package jp.co.groony.hm.web.hmma.hmma021;
 
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.sql.Timestamp;
 import java.text.DecimalFormat;
 import java.text.FieldPosition;
+import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.dao.SeikyuToukeiDailySummaryDao;
@@ -97,6 +99,88 @@ public class Hmma021O0Logic extends Hmma021Logic {
 			}
 
 			return seikyuToukeiTotalDailySummaryDtoList;
+		}
+		/**
+		 * 請求統計集計の総合計
+		 * @return
+		 */
+		public List<SeikyuToukeiTotalDailySummaryDto> getSeikyuToukeiTotal(List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailyReceiptItems, List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailyZihiItems) {
+			List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailySummaryList = new ArrayList<SeikyuToukeiTotalDailySummaryDto>();
+			SeikyuToukeiTotalDailySummaryDto totalDto = new SeikyuToukeiTotalDailySummaryDto();
+			totalDto.setKarteCount(0);
+			totalDto.setVisitCount(0);
+			totalDto.setTotalInjuredCount(0);
+			totalDto.setOnePart(0);
+			totalDto.setTwoPart(0);
+			totalDto.setThreePart(0);
+			totalDto.setFourPart(0);
+			totalDto.setCopaymentAmount(0);
+			totalDto.setBillingAmount(0);
+			totalDto.setTotalAmount(0);
+
+			for(SeikyuToukeiTotalDailySummaryDto stdsDto : seikyuToukeiTotalDailyReceiptItems) {
+				totalDto.setKarteCount(stdsDto.getKarteCount());
+				totalDto.setVisitCount(stdsDto.getVisitCount());
+				totalDto.setTotalInjuredCount(stdsDto.getTotalInjuredCount());
+				totalDto.setOnePart(stdsDto.getOnePart());
+				totalDto.setTwoPart(stdsDto.getTwoPart());
+				totalDto.setThreePart(stdsDto.getThreePart());
+				totalDto.setFourPart(stdsDto.getFourPart());
+				totalDto.setCopaymentAmount(stdsDto.getCopaymentAmount());
+				totalDto.setBillingAmount(stdsDto.getBillingAmount());
+				totalDto.setTotalAmount(stdsDto.getTotalAmount());
+			}
+
+			for(SeikyuToukeiTotalDailySummaryDto stdsDto : seikyuToukeiTotalDailyZihiItems) {
+				totalDto.setKarteCount(totalDto.getKarteCount() + stdsDto.getKarteCount());
+				totalDto.setVisitCount(totalDto.getVisitCount() + stdsDto.getVisitCount());
+				totalDto.setTotalInjuredCount(totalDto.getTotalInjuredCount() + stdsDto.getTotalInjuredCount());
+				totalDto.setOnePart(totalDto.getOnePart() + stdsDto.getOnePart());
+				totalDto.setTwoPart(totalDto.getTwoPart() + stdsDto.getTwoPart());
+				totalDto.setThreePart(totalDto.getThreePart() + stdsDto.getThreePart());
+				totalDto.setFourPart(totalDto.getFourPart() + stdsDto.getFourPart());
+				totalDto.setCopaymentAmount(totalDto.getCopaymentAmount() + stdsDto.getCopaymentAmount());
+				totalDto.setBillingAmount(totalDto.getBillingAmount() + stdsDto.getBillingAmount());
+				totalDto.setTotalAmount(totalDto.getTotalAmount() + stdsDto.getTotalAmount());
+			}
+			seikyuToukeiTotalDailySummaryList.add(totalDto);
+
+			for(SeikyuToukeiTotalDailySummaryDto stdsDto : seikyuToukeiTotalDailySummaryList) {
+				//1カルテ当たりの平均来院回数
+				if(0 < stdsDto.getVisitCount() && 0 < stdsDto.getKarteCount()) {
+					stdsDto.setKarteOfVisitCountRate((float) stdsDto.getVisitCount() / (float) stdsDto.getKarteCount());
+					stdsDto.setKarteOfVisitCountRateDsp(floatRoundHalfUp(stdsDto.getKarteOfVisitCountRate()));
+				}else {
+					stdsDto.setKarteOfVisitCountRateDsp("0.0");
+				}
+				//1カルテ当たりの平均負傷数
+				if(0 < stdsDto.getTotalInjuredCount() && 0 < stdsDto.getKarteCount()) {
+					stdsDto.setKarteOfInjuredCountRate((float) stdsDto.getTotalInjuredCount() / (float) stdsDto.getKarteCount());
+					stdsDto.setKarteOfInjuredCountRateDsp(floatRoundHalfUp(stdsDto.getKarteOfInjuredCountRate()));
+				}else {
+					stdsDto.setKarteOfInjuredCountRateDsp("0.0");
+				}
+				//1カルテ当たりの金額
+				if(0 < stdsDto.getTotalAmount() && 0 < stdsDto.getKarteCount()) {
+					stdsDto.setKarteOfTotalAmountRate((float) stdsDto.getTotalAmount() / (float) stdsDto.getKarteCount());
+					stdsDto.setKarteOfTotalAmountRateDsp(floatRoundHalfUp2(stdsDto.getKarteOfTotalAmountRate()));
+				}else {
+					stdsDto.setKarteOfTotalAmountRateDsp("0");
+				}
+			}
+
+			return seikyuToukeiTotalDailySummaryList;
+		}
+
+		/**
+		 * 総来店客数
+		 * @param companyCd
+		 * @param officeCd
+		 * @param date
+		 * @return
+		 */
+		public Long getTotalHeadCountDays(Integer companyCd, Integer officeCd, Timestamp date ) {
+			return seikyuToukeiDailySummaryDao.selectTotalHeadCountDays(companyCd, officeCd, date);
 		}
 
 	    /**

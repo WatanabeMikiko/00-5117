@@ -6,6 +6,7 @@ import java.text.ParseException;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
@@ -52,6 +53,12 @@ public class Hmma021O0Page extends Hmma021Page {
 	@PageScope
 	public List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailyZihiItems;
 
+	/**
+	 * 請求統計日別リスト - 総合計
+	 */
+	@PageScope
+	public List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailyItems;
+
 	@PageScope
 	public String totalItemName;
 	@PageScope
@@ -82,6 +89,10 @@ public class Hmma021O0Page extends Hmma021Page {
 	public String karteOfInjuredCountRateDsp;
 	@PageScope
 	public String karteOfTotalAmountRateDsp;
+	@PageScope
+	@NumberConverter(pattern = "#,##0;▲#,##0")
+	public Long totalHeadCount;
+
 
 	/*----------------------------------------------*/
 	/* 定数											*/
@@ -266,6 +277,10 @@ public class Hmma021O0Page extends Hmma021Page {
 		this.seikyuToukeiTotalDailyReceiptItems = this.hmma021O0Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, RECEIPT_KBN);
 		this.seikyuToukeiDailyZihiItems = this.hmma021O0Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, ZIHI_KBN);
 		this.seikyuToukeiTotalDailyZihiItems = this.hmma021O0Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, ZIHI_KBN);
+		this.seikyuToukeiTotalDailyItems = this.hmma021O0Logic.getSeikyuToukeiTotal(this.seikyuToukeiTotalDailyReceiptItems, this.seikyuToukeiTotalDailyZihiItems);
+
+		this.totalHeadCount = this.hmma021O0Logic.getTotalHeadCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(this.kijyunDate));
+
 	}
 
 	/**

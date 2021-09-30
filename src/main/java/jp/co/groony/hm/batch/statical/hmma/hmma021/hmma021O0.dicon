@@ -11,8 +11,41 @@
         <aspect pointcut="createSeikyuToukeiSummary">j2ee.requiredTx</aspect>
     </component>
 
+	<!-- システム共通ロジック -->
+	<component name="HmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic"/>
+
+	<!-- 汎用マスタDAO -->
+	<component name="HanyouMastDao" class="jp.co.groony.hm.dao.HanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 汎用マスタ（会社単位）DAO -->
+	<component name="CHanyouMastDao" class="jp.co.groony.hm.dao.CHanyouMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタDAO -->
+	<component name="ParamMastDao" class="jp.co.groony.hm.dao.ParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- パラメータマスタ（ユーザ単位）DAO -->
+	<component name="UParamMastDao" class="jp.co.groony.hm.dao.UParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 売上テーブルDAO -->
+	<component name="SalesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 	<!-- 売上データDAO -->
 	<component name="SalesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販売済コースチケット明細DAO -->
+	<component name="SalesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
+	<!-- 販促アプリの購入会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
 

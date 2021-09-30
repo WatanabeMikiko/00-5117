@@ -1,11 +1,23 @@
 package jp.co.groony.hm.logic;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.math.BigDecimal;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
+import javax.net.ssl.HttpsURLConnection;
 import javax.transaction.Status;
 import javax.transaction.UserTransaction;
 
@@ -14,12 +26,14 @@ import org.seasar.framework.exception.SRuntimeException;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPage;
+import jp.co.groony.hm.dao.CParamMastDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.SeikyuToukeiDailySummaryDao;
 import jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryDao;
 import jp.co.groony.hm.dao.SeikyuToukeiSummaryTaskDao;
 import jp.co.groony.hm.dao.SeikyuToukeiTotalDailySummaryDao;
 import jp.co.groony.hm.dao.SeikyuToukeiTotalMonthlySummaryDao;
+import jp.co.groony.hm.dto.CParamMastDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.SeikyuToukeiDailySummaryDto;
 import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryDto;
@@ -27,7 +41,9 @@ import jp.co.groony.hm.dto.SeikyuToukeiSummaryTaskDto;
 import jp.co.groony.hm.dto.SeikyuToukeiTotalDailySummaryDto;
 import jp.co.groony.hm.dto.SeikyuToukeiTotalMonthlySummaryDto;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrLooseTrustHttpsURLConnection;
 import jp.co.groony.util.GrStr;
+import net.arnx.jsonic.JSON;
 
 /**
  * 請求統計表集計 ロジック
@@ -49,10 +65,19 @@ public class SeikyuToukeiSummaryLogic {
 	public UserTransaction userTransaction;
 
 	/**
+	 * システム共通ロジック
+	 */
+	public transient HmCommonLogic hmCommonLogic;
+
+	/**
 	 * オフィスDAO
 	 */
 	public OfficeDao officeDao;
 
+	/**
+	 * パラメータマスタ（会社単位）共通DAO
+	 */
+	public CParamMastDao cParamMastDao;
 
 	/**
 	 * 請求統計表バッチ制御DAO
@@ -78,6 +103,15 @@ public class SeikyuToukeiSummaryLogic {
 	 * 請求統計（合計）月別集計Dao
 	 */
 	public SeikyuToukeiTotalMonthlySummaryDao seikyuToukeiTotalMonthlySummaryDao;
+
+	/**
+	 * 店舗ID(レセコン用)
+	 */
+	public String shopId;
+	/**
+	 * レセプト集計データ
+	 */
+	public LinkedHashMap<String, Map<String, List<BigDecimal>>> receiptDataMap;
 
 
 	/**
@@ -135,9 +169,7 @@ public class SeikyuToukeiSummaryLogic {
 	 * @throws ParseException
 	 */
 	private void createDaySummary(SeikyuToukeiSummaryTaskDto task, String haUserId) throws InterruptedException, ParseException{
-		//APIでのレセコンデータ
 		//日別の集計
-
 		Timestamp tsOpenDate = GrDate.strToTimestamp(task.getOpenDate(), "yyyyMMdd");
 
 		List<SeikyuToukeiDailySummaryDto> seikyuToukeilDailySummaryList =
@@ -146,8 +178,8 @@ public class SeikyuToukeiSummaryLogic {
 		List<SeikyuToukeiTotalDailySummaryDto> seikyuToukeiTotalDailySummaryList =
 				this.seikyuToukeiTotalDailySummaryDao.selectSeikyuToukeiTotalSummary(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate);
 
-		this.seikyuToukeiDailySummaryDao.deleteById(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,"0");
-		this.seikyuToukeiTotalDailySummaryDao.deleteById(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,"0");
+		this.seikyuToukeiDailySummaryDao.deleteByOpenDate(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,"0");
+		this.seikyuToukeiTotalDailySummaryDao.deleteByOpenDate(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,"0");
 
 		for(SeikyuToukeiDailySummaryDto stdsDto : seikyuToukeilDailySummaryList) {
 			stdsDto.setOpenDate(task.getOpenDate());
@@ -181,9 +213,7 @@ public class SeikyuToukeiSummaryLogic {
 	 * @throws ParseException
 	 */
 	private void createMonthSummary(SeikyuToukeiSummaryTaskDto task, String haUserId) throws InterruptedException, ParseException{
-		//APIでのレセコンデータ
 		//月別の集計
-
 		Date tsOpenMonth = GrDate.strToDate3(task.getOpenDate(), "yyyyMM");
 
 		String mm = GrDate.dateToStr(tsOpenMonth, "yyyyMM").substring(4,6);
@@ -203,8 +233,8 @@ public class SeikyuToukeiSummaryLogic {
 		List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlySummaryList =
 				this.seikyuToukeiTotalMonthlySummaryDao.selectSeikyuToukeiTotalSummary(task.getCompanyCd(), task.getOfficeCd(), openToDate, endToDate);
 
-		this.seikyuToukeiMonthlySummaryDao.deleteById(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,HmConst.SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN);
-		this.seikyuToukeiTotalMonthlySummaryDao.deleteById(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,HmConst.SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN);
+		this.seikyuToukeiMonthlySummaryDao.deleteByOpenDate(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,HmConst.SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN);
+		this.seikyuToukeiTotalMonthlySummaryDao.deleteByOpenDate(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate() ,HmConst.SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN);
 
 		for(SeikyuToukeiMonthlySummaryDto stmsDto : seikyuToukeilMonthlySummaryList) {
 			stmsDto.setOpenDate(task.getOpenDate());
@@ -226,6 +256,246 @@ public class SeikyuToukeiSummaryLogic {
 			sttmsDto.setUpdDate(GrDate.getSysTimestamp());
 
 			this.seikyuToukeiTotalMonthlySummaryDao.insert(sttmsDto);
+		}
+	}
+
+	/**
+	 * 日別集計作成 - レセコン
+	 * @param task
+	 * @param haUserId
+	 * @throws InterruptedException
+	 * @throws ParseException
+	 */
+	private void createDaySummaryReceipt(Integer companyCd, Integer officeCd, String openDate, String receiptNum, Map<String, List<BigDecimal>> receiptData, String haUserId) throws InterruptedException, ParseException{
+		//receiptNumで判別
+		String totalKbn;
+		String receiptName;
+		switch(Integer.parseInt(receiptNum)) {
+		case 1:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KOKUHO_NAME;
+			totalKbn = "0";
+			break;
+		case 2:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KYOUKAI_NAME;
+			totalKbn = "0";
+			break;
+		case 3:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KUMIAI_NAME;
+			totalKbn = "0";
+			break;
+		case 4:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KYOUSAI_NAME;
+			totalKbn = "0";
+			break;
+		case 5:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_ZIBAISEKI_NAME;
+			totalKbn = "1";
+			break;
+		case 6:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_ROUSAI_NAME;
+			totalKbn = "1";
+			break;
+		case 7:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_NAME;
+			totalKbn = "1";
+			break;
+		default:
+			return;
+		}
+
+		if(totalKbn == "0") {
+			Integer day = Integer.parseInt(openDate.substring(6, 8));
+			List<BigDecimal> mrNumList = receiptData.get("mr_num");
+			List<BigDecimal> visNumList = receiptData.get("vis_num");
+			List<BigDecimal> totalInjNumList = receiptData.get("total_inj_num");
+			List<BigDecimal> oneInjNumList = receiptData.get("one_inj_num");
+			List<BigDecimal> twoInjNumList = receiptData.get("two_inj_num");
+			List<BigDecimal> threeInjNumList = receiptData.get("three_inj_num");
+			List<BigDecimal> fourInjNumList = receiptData.get("four_inj_num");
+			List<BigDecimal> amountFeesList = receiptData.get("amount_fees");
+			List<BigDecimal> amountChargedList = receiptData.get("amount_charged");
+			List<BigDecimal> amountTotalList = receiptData.get("amount_total");
+
+			SeikyuToukeiDailySummaryDto stdsDto = new SeikyuToukeiDailySummaryDto();
+			stdsDto.setCompanyCd(companyCd);
+			stdsDto.setOfficeCd(officeCd);
+			stdsDto.setOpenDate(openDate);
+			stdsDto.setGoodsId(receiptNum);
+			stdsDto.setGoodsName(receiptName);
+			stdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			BigDecimal aa = mrNumList.get(day -1);
+			stdsDto.setKarteCount(mrNumList.get(day -1).intValue());
+			stdsDto.setVisitCount(visNumList.get(day -1).intValue());
+			stdsDto.setTotalInjuredCount(totalInjNumList.get(day -1).intValue());
+			stdsDto.setOnePart(oneInjNumList.get(day -1).intValue());
+			stdsDto.setTwoPart(twoInjNumList.get(day -1).intValue());
+			stdsDto.setThreePart(threeInjNumList.get(day -1).intValue());
+			stdsDto.setFourPart(fourInjNumList.get(day -1).intValue());
+			stdsDto.setCopaymentAmount(amountFeesList.get(day -1).intValue());
+			stdsDto.setBillingAmount(amountChargedList.get(day -1).intValue());
+			stdsDto.setTotalAmount(amountTotalList.get(day -1).intValue());
+			stdsDto.setRegUser(haUserId);
+			stdsDto.setRegDate(GrDate.getSysTimestamp());
+			stdsDto.setUpdUser(haUserId);
+			stdsDto.setUpdDate(GrDate.getSysTimestamp());
+			this.seikyuToukeiDailySummaryDao.deleteById(companyCd, officeCd, openDate, receiptNum, HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			this.seikyuToukeiDailySummaryDao.insert(stdsDto);
+
+		}else if(totalKbn == "1") {
+			Integer day = Integer.parseInt(openDate.substring(6, 8));
+			List<BigDecimal> mrNumList = receiptData.get("mr_num");
+			List<BigDecimal> visNumList = receiptData.get("vis_num");
+			List<BigDecimal> totalInjNumList = receiptData.get("total_inj_num");
+			List<BigDecimal> oneInjNumList = receiptData.get("one_inj_num");
+			List<BigDecimal> twoInjNumList = receiptData.get("two_inj_num");
+			List<BigDecimal> threeInjNumList = receiptData.get("three_inj_num");
+			List<BigDecimal> fourInjNumList = receiptData.get("four_inj_num");
+			List<BigDecimal> amountFeesList = receiptData.get("amount_fees");
+			List<BigDecimal> amountChargedList = receiptData.get("amount_charged");
+			List<BigDecimal> amountTotalList = receiptData.get("amount_total");
+
+			SeikyuToukeiTotalDailySummaryDto sttdsDto = new SeikyuToukeiTotalDailySummaryDto();
+			sttdsDto.setCompanyCd(companyCd);
+			sttdsDto.setOfficeCd(officeCd);
+			sttdsDto.setOpenDate(openDate);
+			sttdsDto.setTotalItemId(receiptNum);
+			sttdsDto.setTotalItemName(receiptName);
+			sttdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			sttdsDto.setKarteCount(mrNumList.get(day -1).intValue());
+			sttdsDto.setVisitCount(visNumList.get(day -1).intValue());
+			sttdsDto.setTotalInjuredCount(totalInjNumList.get(day -1).intValue());
+			sttdsDto.setOnePart(oneInjNumList.get(day -1).intValue());
+			sttdsDto.setTwoPart(twoInjNumList.get(day -1).intValue());
+			sttdsDto.setThreePart(threeInjNumList.get(day -1).intValue());
+			sttdsDto.setFourPart(fourInjNumList.get(day -1).intValue());
+			sttdsDto.setCopaymentAmount(amountFeesList.get(day -1).intValue());
+			sttdsDto.setBillingAmount(amountChargedList.get(day -1).intValue());
+			sttdsDto.setTotalAmount(amountTotalList.get(day -1).intValue());
+			sttdsDto.setRegUser(haUserId);
+			sttdsDto.setRegDate(GrDate.getSysTimestamp());
+			sttdsDto.setUpdUser(haUserId);
+			sttdsDto.setUpdDate(GrDate.getSysTimestamp());
+			this.seikyuToukeiTotalDailySummaryDao.deleteById(companyCd, officeCd, openDate , receiptNum, HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			this.seikyuToukeiTotalDailySummaryDao.insert(sttdsDto);
+		}
+
+	}
+
+	/**
+	 * 月別集計作成 - レセコン
+	 * @param task
+	 * @param haUserId
+	 * @throws InterruptedException
+	 * @throws ParseException
+	 */
+	private void createMonthSummaryReceipt(Integer companyCd, Integer officeCd, String openDate, String receiptNum, Map<String, List<BigDecimal>> receiptData, String haUserId) throws InterruptedException, ParseException{
+		//receiptNumで判別
+		String totalKbn;
+		String receiptName;
+		switch(Integer.parseInt(receiptNum)) {
+		case 1:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KOKUHO_NAME;
+			totalKbn = "0";
+			break;
+		case 2:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KYOUKAI_NAME;
+			totalKbn = "0";
+			break;
+		case 3:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KUMIAI_NAME;
+			totalKbn = "0";
+			break;
+		case 4:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KYOUSAI_NAME;
+			totalKbn = "0";
+			break;
+		case 5:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_ZIBAISEKI_NAME;
+			totalKbn = "1";
+			break;
+		case 6:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_ROUSAI_NAME;
+			totalKbn = "1";
+			break;
+		case 7:
+			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_NAME;
+			totalKbn = "1";
+			break;
+		default:
+			return;
+		}
+
+		if(totalKbn == "0") {
+			List<BigDecimal> mrNumList = receiptData.get("mr_num");
+			List<BigDecimal> visNumList = receiptData.get("vis_num");
+			List<BigDecimal> totalInjNumList = receiptData.get("total_inj_num");
+			List<BigDecimal> oneInjNumList = receiptData.get("one_inj_num");
+			List<BigDecimal> twoInjNumList = receiptData.get("two_inj_num");
+			List<BigDecimal> threeInjNumList = receiptData.get("three_inj_num");
+			List<BigDecimal> fourInjNumList = receiptData.get("four_inj_num");
+			List<BigDecimal> amountFeesList = receiptData.get("amount_fees");
+			List<BigDecimal> amountChargedList = receiptData.get("amount_charged");
+			List<BigDecimal> amountTotalList = receiptData.get("amount_total");
+
+			SeikyuToukeiMonthlySummaryDto stdsDto = new SeikyuToukeiMonthlySummaryDto();
+			stdsDto.setCompanyCd(companyCd);
+			stdsDto.setOfficeCd(officeCd);
+			stdsDto.setOpenDate(openDate);
+			stdsDto.setGoodsId(receiptNum);
+			stdsDto.setGoodsName(receiptName);
+			stdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			stdsDto.setKarteCount(this.sumList(mrNumList));
+			stdsDto.setVisitCount(this.sumList(visNumList));
+			stdsDto.setTotalInjuredCount(this.sumList(totalInjNumList));
+			stdsDto.setOnePart(this.sumList(oneInjNumList));
+			stdsDto.setTwoPart(this.sumList(twoInjNumList));
+			stdsDto.setThreePart(this.sumList(threeInjNumList));
+			stdsDto.setFourPart(this.sumList(fourInjNumList));
+			stdsDto.setCopaymentAmount(this.sumList(amountFeesList));
+			stdsDto.setBillingAmount(this.sumList(amountChargedList));
+			stdsDto.setTotalAmount(this.sumList(amountTotalList));
+			stdsDto.setRegUser(haUserId);
+			stdsDto.setRegDate(GrDate.getSysTimestamp());
+			stdsDto.setUpdUser(haUserId);
+			stdsDto.setUpdDate(GrDate.getSysTimestamp());
+			this.seikyuToukeiMonthlySummaryDao.deleteById(companyCd, officeCd, openDate , receiptNum, HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			this.seikyuToukeiMonthlySummaryDao.insert(stdsDto);
+
+		}else if(totalKbn == "1") {
+			List<BigDecimal> mrNumList = receiptData.get("mr_num");
+			List<BigDecimal> visNumList = receiptData.get("vis_num");
+			List<BigDecimal> totalInjNumList = receiptData.get("total_inj_num");
+			List<BigDecimal> oneInjNumList = receiptData.get("one_inj_num");
+			List<BigDecimal> twoInjNumList = receiptData.get("two_inj_num");
+			List<BigDecimal> threeInjNumList = receiptData.get("three_inj_num");
+			List<BigDecimal> fourInjNumList = receiptData.get("four_inj_num");
+			List<BigDecimal> amountFeesList = receiptData.get("amount_fees");
+			List<BigDecimal> amountChargedList = receiptData.get("amount_charged");
+			List<BigDecimal> amountTotalList = receiptData.get("amount_total");
+
+			SeikyuToukeiTotalMonthlySummaryDto sttdsDto = new SeikyuToukeiTotalMonthlySummaryDto();
+			sttdsDto.setCompanyCd(companyCd);
+			sttdsDto.setOfficeCd(officeCd);
+			sttdsDto.setOpenDate(openDate);
+			sttdsDto.setTotalItemId(receiptNum);
+			sttdsDto.setTotalItemName(receiptName);
+			sttdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			sttdsDto.setKarteCount(this.sumList(mrNumList));
+			sttdsDto.setVisitCount(this.sumList(visNumList));
+			sttdsDto.setTotalInjuredCount(this.sumList(totalInjNumList));
+			sttdsDto.setOnePart(this.sumList(oneInjNumList));
+			sttdsDto.setTwoPart(this.sumList(twoInjNumList));
+			sttdsDto.setThreePart(this.sumList(threeInjNumList));
+			sttdsDto.setFourPart(this.sumList(fourInjNumList));
+			sttdsDto.setCopaymentAmount(this.sumList(amountFeesList));
+			sttdsDto.setBillingAmount(this.sumList(amountChargedList));
+			sttdsDto.setTotalAmount(this.sumList(amountTotalList));
+			sttdsDto.setRegUser(haUserId);
+			sttdsDto.setRegDate(GrDate.getSysTimestamp());
+			sttdsDto.setUpdUser(haUserId);
+			sttdsDto.setUpdDate(GrDate.getSysTimestamp());
+			this.seikyuToukeiTotalMonthlySummaryDao.deleteById(companyCd, officeCd, openDate, receiptNum, HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
+			this.seikyuToukeiTotalMonthlySummaryDao.insert(sttdsDto);
 		}
 	}
 
@@ -429,4 +699,99 @@ public class SeikyuToukeiSummaryLogic {
 
 		return cnt;
 	}
+
+	/**
+	 * レセコンデータの作成
+	 * @param companyCd
+	 * @param officeCd
+	 * @param startDate
+	 * @param endDate
+	 * @param haUserId
+	 * @return
+	 * @throws NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 */
+	public void createReceiptData(Integer companyCd, Integer officeCd, String startDate, String endDate, String haUserId) throws KeyManagementException, NoSuchAlgorithmException, ParseException{
+
+		//cParamMastからshop_idの検索
+		String vParamCd = HmConst.HMMA021_SEIKYU_TOUKEI_SHOPID + "." + officeCd;
+		CParamMastDto cParamMastDto = cParamMastDao.selectById(companyCd, vParamCd);
+		if(null != cParamMastDto) {
+			this.shopId = cParamMastDto.getParamValue();
+		}else {
+			return;
+		}
+
+		Date tsStartDate = null;
+		String strStartDate = null;
+		String pDate = null;
+		try {
+		if (startDate != null) {
+			tsStartDate = GrDate.strToDate3(startDate.substring(0, 6), "yyyyMM");
+		}
+		if(tsStartDate == null)tsStartDate = GrDate.strToDate3(GrDate.getSysDateTimeStr("yyyyMM"), "yyyyMM");
+		strStartDate = GrDate.dateToStr(tsStartDate, "yyyyMM");
+		pDate = GrDate.dateToStr(tsStartDate, "yyyy-M");
+		} catch (ParseException e) {
+			// エラー
+			throw new SRuntimeException("Eapp0001");
+		}
+		String apiUrl = this.hmCommonLogic.getStrParam(null, null, HmConst.SEIKYU_TOUKEI_RECEIPT_API_URL);
+
+		//String strUrl = "https://153.127.216.91/ajax/getstatistics_test.php?date=2021-9&shopid=104&apikey=AjsWuAKR-fm202109&time=3";
+		String strUrl = apiUrl + "?" + "date=" + pDate + "&apikey=" + HmConst.SEIKYU_TOUKEI_RECEIPT_API_KEY + "&shopid=" + this.shopId;
+
+
+		try {
+            URL url = new URL(strUrl);
+            HttpsURLConnection conn =  GrLooseTrustHttpsURLConnection.makeConnection(url);
+
+            InputStream in = conn.getInputStream();//POSTした結果を取得
+
+			BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+			StringBuilder out = new StringBuilder();
+			String line;
+
+			while ((line = reader.readLine()) != null) {
+				out.append(line);
+			}
+			String outStr =out.toString();
+			this.receiptDataMap = JSON.decode(outStr);
+
+			reader.close();
+
+			conn.disconnect();
+
+        } catch (MalformedURLException e) {
+           throw new SRuntimeException("Eapp0001");
+
+        } catch (IOException e) {
+            throw new SRuntimeException("Eapp0001");
+        }
+
+		for(Map.Entry<String, Map<String, List<BigDecimal>>> em : this.receiptDataMap.entrySet()) {
+			String receiptNum = em.getKey();
+			Map<String, List<BigDecimal>> receiptData = em.getValue();
+			try {
+				this.createDaySummaryReceipt(companyCd, officeCd, startDate, receiptNum, receiptData, haUserId);
+				this.createMonthSummaryReceipt(companyCd, officeCd, strStartDate, receiptNum, receiptData, haUserId);
+			} catch (InterruptedException e) {}
+		}
+	}
+
+	/**
+	 * リスト内数値の合計
+	 * @param list
+	 * @return
+	 */
+	public int sumList(List<BigDecimal> list) {
+			//int sum = 0;
+			BigDecimal sum = new BigDecimal(0);
+			for (int i= 0; i < list.size(); i++) {
+				sum = sum.add(list.get(i));
+			}
+
+			return sum.intValue();
+		}
+
 }

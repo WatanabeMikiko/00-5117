@@ -7,6 +7,7 @@ import java.text.ParseException;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
@@ -24,28 +25,34 @@ public class Hmma021O1Page extends Hmma021Page {
 	/*----------------------------------------------*/
 
 	/**
-	 * 請求統計日別リスト - レセプト
+	 * 請求統計月別リスト - レセプト
 	 */
 	@PageScope
 	public List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyReceiptItems;
 
 	/**
-	 * 請求統計日別（合計）リスト - レセプト
+	 * 請求統計月別（合計）リスト - レセプト
 	 */
 	@PageScope
 	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyReceiptItems;
 
 	/**
-	 * 請求統計日別リスト - 自費
+	 * 請求統計月別リスト - 自費
 	 */
 	@PageScope
 	public List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyZihiItems;
 
 	/**
-	 * 請求統計日別（合計）リスト - 自費
+	 * 請求統計月別（合計）リスト - 自費
 	 */
 	@PageScope
 	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyZihiItems;
+
+	/**
+	 * 請求統計月別リスト - 総合計
+	 */
+	@PageScope
+	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyItems;
 
 	@PageScope
 	public String totalItemName;
@@ -77,6 +84,9 @@ public class Hmma021O1Page extends Hmma021Page {
 	public String karteOfInjuredCountRateDsp;
 	@PageScope
 	public String karteOfTotalAmountRateDsp;
+	@PageScope
+	@NumberConverter(pattern = "#,##0;▲#,##0")
+	public Long totalHeadCount;
 	/*----------------------------------------------*/
 	/* 定数											*/
 	/*----------------------------------------------*/
@@ -232,11 +242,15 @@ public class Hmma021O1Page extends Hmma021Page {
 
 		//検索月の設定
 		Date tsOpenDate = GrDate.changeDate(year, month, 1);
+		Date endDate = GrDate.changeDate(year, month, GrDate.getManthEnd(year, month));
 
 		this.seikyuToukeiMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
 		this.seikyuToukeiTotalMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
 		this.seikyuToukeiMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
 		this.seikyuToukeiTotalMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
+		this.seikyuToukeiTotalMonthlyItems = this.hmma021O1Logic.getSeikyuToukeiTotal(this.seikyuToukeiTotalMonthlyReceiptItems, this.seikyuToukeiTotalMonthlyZihiItems);
+
+		this.totalHeadCount = this.hmma021O1Logic.getTotalHeadCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(tsOpenDate), GrDate.dateToTimestamp(endDate));
 	}
 
 	/**

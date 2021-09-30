@@ -41,7 +41,26 @@ public interface SeikyuToukeiMonthlySummaryDao {
 				"AND open_date = /*openDate*/ " +
 				"AND receipt_kbn = /*receiptKbn*/ ")
 	@Arguments({"companyCd", "officeCd", "openDate" ,"receiptKbn"})
-	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String receiptKbn);
+	public int deleteByOpenDate(Integer companyCd ,Integer officeCd ,String openDate, String receiptKbn);
+
+	/**
+	 * 削除
+	 * @param companyCd
+	 * @param officeCd
+	 * @param openDate
+	 * @return
+	 */
+	@Sql(	"DELETE " +
+			"FROM " +
+				"seikyu_toukei_monthly_summary " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ " +
+				"AND open_date = /*openDate*/ " +
+				"AND goods_id = /*goodsId*/ " +
+				"AND receipt_kbn = /*receiptKbn*/ ")
+	@Arguments({"companyCd", "officeCd", "openDate" , "goodsId", "receiptKbn"})
+	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String goodsId, String receiptKbn);
 
 	/**
 	 * 請求統計表取得(営業日)
@@ -93,5 +112,44 @@ public interface SeikyuToukeiMonthlySummaryDao {
 		"GROUP BY s.company_cd, s.office_cd, sd.sad_goods_id, sd.sad_goods_name, sd.health_insurance_treatment_kbn " )
 	@Arguments({ "companyCd", "officeCd", "openDate", "endDate"})
 	public List<SeikyuToukeiMonthlySummaryDto> selectSeikyuToukeiSummary(Integer companyCd, Integer officeCd, Timestamp openDate, Timestamp endDate);
+
+	/**
+	 * 指定された店舗の日別 総来客数(売上客、チケット利用客の合計で重複除く、社販含まない) 取得
+	 * @param 会社コード
+	 * @param オフィスコード
+	 * @param 対象日付
+	 * @return 総来客数
+	 */
+	@Sql(
+		"SELECT COALESCE(SUM(sal.sal_head_count),0) AS head_count " +
+		"FROM sales sal " +
+		"WHERE sal.company_cd = /*companyCd*/ " +
+		"AND sal.office_cd = /*officeCd*/ " +
+		"AND sal.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +		// 売上営業日が対象日付
+		"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+		"AND sal.sal_company_sales_flag = false  " + // 社販フラグ：false(社販以外)
+		// 売上客数とコースチケット利用客数が重複しないと
+		"AND (EXISTS ( " +
+			"SELECT 1 " +
+			"FROM sales_details sd " +
+			"WHERE sd.company_cd = /*companyCd*/ " +
+			"AND sd.office_cd = /*officeCd*/ " +
+			"AND sd.company_cd = sal.company_cd " +
+			"AND sd.office_cd = sal.office_cd " +
+			"AND sd.sad_term_id = sal.sal_term_id " +
+			"AND sd.sales_no = sal.sales_no ) " +
+		"OR EXISTS ( " +
+			"SELECT 1 " +
+			"FROM sales_course_tickets_details sctd " +
+			"WHERE sctd.company_cd = /*companyCd*/ " +
+			"AND sctd.used_office_cd = /*officeCd*/ " +
+			"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +	// 利用済み区分：1(利用済み)
+			"AND sctd.company_cd = sal.company_cd " +
+			"AND sctd.used_office_cd = sal.office_cd " +				// 利用した店舗コード
+			"AND sctd.used_term_id = sal.sal_term_id " +				// 利用した端末ID
+			"AND sctd.used_sales_no = sal.sales_no )) "					// 利用したレシート番号
+	)
+	@Arguments( { "companyCd", "officeCd", "startDate", "endDate" })
+	public Long selectTotalHeadCountMonth( Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate );
 
 }

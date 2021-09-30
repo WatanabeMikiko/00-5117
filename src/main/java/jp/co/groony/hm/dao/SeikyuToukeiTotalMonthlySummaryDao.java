@@ -46,7 +46,26 @@ public interface SeikyuToukeiTotalMonthlySummaryDao {
 				"AND open_date = /*openDate*/ " +
 				"AND receipt_kbn = /*receiptKbn*/ ")
 	@Arguments({"companyCd", "officeCd", "openDate" ,"receiptKbn"})
-	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String receiptKbn);
+	public int deleteByOpenDate(Integer companyCd ,Integer officeCd ,String openDate, String receiptKbn);
+
+	/**
+	 * 削除
+	 * @param companyCd
+	 * @param officeCd
+	 * @param openDate
+	 * @return
+	 */
+	@Sql(	"DELETE " +
+			"FROM " +
+				"seikyu_toukei_total_monthly_summary " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ " +
+				"AND open_date = /*openDate*/ " +
+				"AND total_item_id = /*totalItemId*/ " +
+				"AND receipt_kbn = /*receiptKbn*/ ")
+	@Arguments({"companyCd", "officeCd", "openDate" , "totalItemId", "receiptKbn"})
+	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String totalItemId,  String receiptKbn);
 
 	/**
 	 * 請求統計表取得(営業日)

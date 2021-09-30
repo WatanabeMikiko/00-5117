@@ -8007,6 +8007,22 @@ public class HmConst {
 	 * 請求統計集計機能
 	 */
 	public static final String HMMA021_SEIKYU_TOUKEI = "hmma021.seikyu.toukei";
+
+	/**
+	 * 請求統計集計機能 - 店舗ID連携用
+	 * "HMMA021_SEIKYU_TOUKEI_SHOPID" + "." + "officeCd"
+	 */
+	public static final String HMMA021_SEIKYU_TOUKEI_SHOPID = "hmma021.seikyu.toukei.shopid";
+
+	/**
+	 * 請求統計集計機能 - API連携キー
+	 */
+	public static final String SEIKYU_TOUKEI_RECEIPT_API_KEY = "AjsWuAKR-fm202109";
+
+	/**
+	 * 請求統計集計機能
+	 */
+	public static final String SEIKYU_TOUKEI_RECEIPT_API_URL = "seikyu.toukei.receipt.api.url";
 /*----------------------------------------------*/
 /* 売掛管理機能									*/
 /*----------------------------------------------*/
@@ -8896,13 +8912,91 @@ public class HmConst {
 	 */
 	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_NAME = "自費合計";
 	/**
-	 * 自費 ID（自費合計）
+	 * 区分 - 自費
 	 */
 	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN = "0";
 	/**
-	 * 自費 ID（自費合計）
+	 * 区分 - レセコン
 	 */
 	public static final String SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN = "1";
 
+	/**
+	 * レセコン ID（国保）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KOKUHO_ID = "1";
+
+	/**
+	 * レセコン 名前（国保）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KOKUHO_NAME = "国保";
+
+	/**
+	 * レセコン ID（協会）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUKAI_ID = "2";
+
+	/**
+	 * レセコン 名前（協会）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUKAI_NAME = "協会";
+
+	/**
+	 * レセコン ID（組合）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KUMIAI_ID = "3";
+
+	/**
+	 * レセコン 名前（組合）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KUMIAI_NAME = "組合";
+
+	/**
+	 * レセコン ID（共済）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUSAI_ID = "4";
+
+	/**
+	 * レセコン 名前（共済）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUSAI_NAME = "共済";
+
+	/**
+	 * レセコン ID（自賠責）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIBAISEKI_ID = "5";
+
+	/**
+	 * レセコン 名前（自賠責）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIBAISEKI_NAME = "自賠責";
+
+	/**
+	 * レセコン ID（労災）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ROUSAI_ID = "6";
+
+	/**
+	 * レセコン 名前（労災）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ROUSAI_NAME = "労災";
+
+	/**
+	 * レセコン ID（生活保護）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_ID = "7";
+
+	/**
+	 * レセコン 名前（生活保護）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_NAME = "生活保護";
+
+	/**
+	 * レセコン ID（健康保険合計）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID = "0";
+	/**
+	 * 自費 名前（健康保険合計）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_NAME = "健康保険合計";
 
 }

@@ -2,7 +2,6 @@ package jp.co.groony.hm.batch.statical.hmma.hmma021;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 import org.apache.log4j.Logger;
@@ -53,7 +52,7 @@ public abstract class Hmma021O0STask extends HmSTask {
 		boolean exceptionFlg = false;
 
 		try {
-			//今日
+			//前日
     		this.bOpenDateStr = GrDate.dateToStr(GrDate.addDate(GrDate.getSysDate(), -1),"yyyyMMdd");
 
 			//請求統計集計作成
@@ -83,14 +82,10 @@ public abstract class Hmma021O0STask extends HmSTask {
 		for(CParamMastDto cParamMastDto : cParamMastDtoList) {
 			companyList.add(cParamMastDto.getCompanyCd());
 		}
+		//カスタマイズ利用対象店舗リスト
 		List<OfficeDto> officeList = this.officeDao.selectByCompanyCdList(companyList);
 
-		Calendar nowCal = Calendar.getInstance();
-		nowCal.add(Calendar.MINUTE, 5);
-		nowCal.set(Calendar.SECOND, 0);
-		nowCal.set(Calendar.MILLISECOND, 0);
-
-
+		//請求統計表集計バッチ制御のデータ作成
 		for(OfficeDto officeDto : officeList) {
 			int cnt = this.seikyuToukeiSummaryLogic.insertSeikyuToukeiSummaryTask(officeDto.getCompanyCd(), officeDto.getOfficeCd(), this.bOpenDateStr, this.bOpenDateStr, HmConst.BATCH_SYSTEM_USERID);
 			clog.debug("請求統計表集計" +
@@ -105,7 +100,10 @@ public abstract class Hmma021O0STask extends HmSTask {
 					"店舗:" + Integer.valueOf(officeDto.getOfficeCd()).toString() + " " +
 					"インサート:" + Integer.valueOf(cnt2).toString() + "件");
 		}
-
+		//レセコンデータの登録
+		for(OfficeDto officeDto : officeList) {
+			this.seikyuToukeiSummaryLogic.createReceiptData(officeDto.getCompanyCd(), officeDto.getOfficeCd(), this.bOpenDateStr, this.bOpenDateStr, HmConst.BATCH_SYSTEM_USERID);
+		}
 		//未処理データ分の集計データを作成する（会社指定無し、店舗指定無し、期間指定無し →環境全ての未処理データ分作成する）
 		List<Exception> exceptionList = this.seikyuToukeiSummaryLogic.create(null, null, null, null, HmConst.BATCH_SYSTEM_USERID);
 
@@ -128,4 +126,6 @@ public abstract class Hmma021O0STask extends HmSTask {
 		}
 		clog.error("############################################################");
 	}
+
+
 }
