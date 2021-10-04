@@ -277,10 +277,14 @@ public class Hmma021O0Page extends Hmma021Page {
 		this.seikyuToukeiTotalDailyReceiptItems = this.hmma021O0Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, RECEIPT_KBN);
 		this.seikyuToukeiDailyZihiItems = this.hmma021O0Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, ZIHI_KBN);
 		this.seikyuToukeiTotalDailyZihiItems = this.hmma021O0Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, ZIHI_KBN);
+		//総合計
 		this.seikyuToukeiTotalDailyItems = this.hmma021O0Logic.getSeikyuToukeiTotal(this.seikyuToukeiTotalDailyReceiptItems, this.seikyuToukeiTotalDailyZihiItems);
-
+		//健康保険合計をリストに追加
+		if(null != seikyuToukeiDailyReceiptItems && this.seikyuToukeiDailyReceiptItems.size() > 0) {
+			this.seikyuToukeiTotalDailyReceiptItems = this.hmma021O0Logic.seikyuToukeiKenkouhokenSum(this.seikyuToukeiDailyReceiptItems ,seikyuToukeiTotalDailyReceiptItems);
+		}
+		//総来院人数
 		this.totalHeadCount = this.hmma021O0Logic.getTotalHeadCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(this.kijyunDate));
-
 	}
 
 	/**

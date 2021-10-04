@@ -79,7 +79,9 @@ public interface SeikyuToukeiDailySummaryDao {
 				"company_cd = /*companyCd*/ " +
 				"AND office_cd = /*officeCd*/ " +
 				"AND open_date = /*openDate*/ " +
-				"AND receipt_kbn = /*receiptKbn*/ " )
+				"AND receipt_kbn = /*receiptKbn*/ " +
+				"AND karte_count <> 0 " +
+				"AND total_amount <> 0 ")
 	@Arguments({ "companyCd", "officeCd", "openDate" ,"receiptKbn"})
 	public List<SeikyuToukeiDailySummaryDto> selectDailySummary(Integer companyCd, Integer officeCd, String openDate,
 			String receiptKbn);

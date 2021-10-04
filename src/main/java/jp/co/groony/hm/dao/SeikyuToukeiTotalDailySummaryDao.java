@@ -67,7 +67,23 @@ public interface SeikyuToukeiTotalDailySummaryDao {
 	@Arguments({"companyCd", "officeCd", "openDate" ,"totalItemId", "receiptKbn"})
 	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String totalItemId, String receiptKbn);
 
-	@Arguments({ "company_cd", "office_cd", "open_date" ,"receipt_kbn"})
+	/**
+	 * 請求統計表取得(営業日)
+	 * @param tableName
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"* " +
+			"FROM " +
+				"seikyu_toukei_total_daily_summary " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND office_cd = /*officeCd*/ " +
+				"AND open_date = /*openDate*/ " +
+				"AND receipt_kbn = /*receiptKbn*/ " +
+				"AND karte_count <> 0 " +
+				"AND total_amount <> 0 ")
+	@Arguments({ "companyCd", "officeCd", "openDate" ,"receiptKbn"})
 	public List<SeikyuToukeiTotalDailySummaryDto> selectDailySummary(Integer companyCd, Integer officeCd, String openDate, String receiptKbn);
 
 	/**
