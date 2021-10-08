@@ -267,9 +267,9 @@ public class SeikyuToukeiSummaryLogic {
 	 * @throws ParseException
 	 */
 	private void createDaySummaryReceipt(Integer companyCd, Integer officeCd, String openDate, String receiptNum, Map<String, List<BigDecimal>> receiptData, String haUserId) throws InterruptedException, ParseException{
-		//receiptNumで判別
-		String totalKbn;
-		String receiptName;
+		String totalKbn;		//単体項目：0  合計項目：1
+		String receiptName;	//レセコンの項目名
+		//項目種別の判別
 		switch(Integer.parseInt(receiptNum)) {
 		case 1:
 			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KOKUHO_NAME;
@@ -323,17 +323,16 @@ public class SeikyuToukeiSummaryLogic {
 			stdsDto.setGoodsId(receiptNum);
 			stdsDto.setGoodsName(receiptName);
 			stdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
-			BigDecimal aa = mrNumList.get(day -1);
-			stdsDto.setKarteCount(mrNumList.get(day -1).intValue());
-			stdsDto.setVisitCount(visNumList.get(day -1).intValue());
-			stdsDto.setTotalInjuredCount(totalInjNumList.get(day -1).intValue());
-			stdsDto.setOnePart(oneInjNumList.get(day -1).intValue());
-			stdsDto.setTwoPart(twoInjNumList.get(day -1).intValue());
-			stdsDto.setThreePart(threeInjNumList.get(day -1).intValue());
-			stdsDto.setFourPart(fourInjNumList.get(day -1).intValue());
-			stdsDto.setCopaymentAmount(amountFeesList.get(day -1).intValue());
-			stdsDto.setBillingAmount(amountChargedList.get(day -1).intValue());
-			stdsDto.setTotalAmount(amountTotalList.get(day -1).intValue());
+			stdsDto.setKarteCount(mrNumList.get(day).intValue());
+			stdsDto.setVisitCount(visNumList.get(day).intValue());
+			stdsDto.setTotalInjuredCount(totalInjNumList.get(day).intValue());
+			stdsDto.setOnePart(oneInjNumList.get(day).intValue());
+			stdsDto.setTwoPart(twoInjNumList.get(day).intValue());
+			stdsDto.setThreePart(threeInjNumList.get(day).intValue());
+			stdsDto.setFourPart(fourInjNumList.get(day).intValue());
+			stdsDto.setCopaymentAmount(amountFeesList.get(day).intValue());
+			stdsDto.setBillingAmount(amountChargedList.get(day).intValue());
+			stdsDto.setTotalAmount(amountTotalList.get(day).intValue());
 			stdsDto.setRegUser(haUserId);
 			stdsDto.setRegDate(GrDate.getSysTimestamp());
 			stdsDto.setUpdUser(haUserId);
@@ -361,16 +360,16 @@ public class SeikyuToukeiSummaryLogic {
 			sttdsDto.setTotalItemId(receiptNum);
 			sttdsDto.setTotalItemName(receiptName);
 			sttdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
-			sttdsDto.setKarteCount(mrNumList.get(day -1).intValue());
-			sttdsDto.setVisitCount(visNumList.get(day -1).intValue());
-			sttdsDto.setTotalInjuredCount(totalInjNumList.get(day -1).intValue());
-			sttdsDto.setOnePart(oneInjNumList.get(day -1).intValue());
-			sttdsDto.setTwoPart(twoInjNumList.get(day -1).intValue());
-			sttdsDto.setThreePart(threeInjNumList.get(day -1).intValue());
-			sttdsDto.setFourPart(fourInjNumList.get(day -1).intValue());
-			sttdsDto.setCopaymentAmount(amountFeesList.get(day -1).intValue());
-			sttdsDto.setBillingAmount(amountChargedList.get(day -1).intValue());
-			sttdsDto.setTotalAmount(amountTotalList.get(day -1).intValue());
+			sttdsDto.setKarteCount(mrNumList.get(day).intValue());
+			sttdsDto.setVisitCount(visNumList.get(day).intValue());
+			sttdsDto.setTotalInjuredCount(totalInjNumList.get(day).intValue());
+			sttdsDto.setOnePart(oneInjNumList.get(day).intValue());
+			sttdsDto.setTwoPart(twoInjNumList.get(day).intValue());
+			sttdsDto.setThreePart(threeInjNumList.get(day).intValue());
+			sttdsDto.setFourPart(fourInjNumList.get(day).intValue());
+			sttdsDto.setCopaymentAmount(amountFeesList.get(day).intValue());
+			sttdsDto.setBillingAmount(amountChargedList.get(day).intValue());
+			sttdsDto.setTotalAmount(amountTotalList.get(day).intValue());
 			sttdsDto.setRegUser(haUserId);
 			sttdsDto.setRegDate(GrDate.getSysTimestamp());
 			sttdsDto.setUpdUser(haUserId);
@@ -383,15 +382,16 @@ public class SeikyuToukeiSummaryLogic {
 
 	/**
 	 * 月別集計作成 - レセコン
+	 * 各種Listにおいてindex(0)は月合計が入っている
 	 * @param task
 	 * @param haUserId
 	 * @throws InterruptedException
 	 * @throws ParseException
 	 */
 	private void createMonthSummaryReceipt(Integer companyCd, Integer officeCd, String openDate, String receiptNum, Map<String, List<BigDecimal>> receiptData, String haUserId) throws InterruptedException, ParseException{
-		//receiptNumで判別
-		String totalKbn;
-		String receiptName;
+		String totalKbn;		//単体項目：0  合計項目：1
+		String receiptName;	//レセコンの項目名
+		//項目種別の判別
 		switch(Integer.parseInt(receiptNum)) {
 		case 1:
 			receiptName = HmConst.SEIKYU_TOUKEI_SUMMARY_KOKUHO_NAME;
@@ -444,16 +444,16 @@ public class SeikyuToukeiSummaryLogic {
 			stdsDto.setGoodsId(receiptNum);
 			stdsDto.setGoodsName(receiptName);
 			stdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
-			stdsDto.setKarteCount(this.sumList(mrNumList));
-			stdsDto.setVisitCount(this.sumList(visNumList));
-			stdsDto.setTotalInjuredCount(this.sumList(totalInjNumList));
-			stdsDto.setOnePart(this.sumList(oneInjNumList));
-			stdsDto.setTwoPart(this.sumList(twoInjNumList));
-			stdsDto.setThreePart(this.sumList(threeInjNumList));
-			stdsDto.setFourPart(this.sumList(fourInjNumList));
-			stdsDto.setCopaymentAmount(this.sumList(amountFeesList));
-			stdsDto.setBillingAmount(this.sumList(amountChargedList));
-			stdsDto.setTotalAmount(this.sumList(amountTotalList));
+			stdsDto.setKarteCount(mrNumList.get(0).intValue()); 						//index(0) 月合計
+			stdsDto.setVisitCount(visNumList.get(0).intValue()); 						//index(0) 月合計
+			stdsDto.setTotalInjuredCount(totalInjNumList.get(0).intValue()); 			//index(0) 月合計
+			stdsDto.setOnePart(oneInjNumList.get(0).intValue()); 						//index(0) 月合計
+			stdsDto.setTwoPart(twoInjNumList.get(0).intValue()); 						//index(0) 月合計
+			stdsDto.setThreePart(threeInjNumList.get(0).intValue()); 					//index(0) 月合計
+			stdsDto.setFourPart(fourInjNumList.get(0).intValue()); 						//index(0) 月合計
+			stdsDto.setCopaymentAmount(amountFeesList.get(0).intValue()); 				//index(0) 月合計
+			stdsDto.setBillingAmount(amountChargedList.get(0).intValue()); 				//index(0) 月合計
+			stdsDto.setTotalAmount(amountTotalList.get(0).intValue()); 					//index(0) 月合計
 			stdsDto.setRegUser(haUserId);
 			stdsDto.setRegDate(GrDate.getSysTimestamp());
 			stdsDto.setUpdUser(haUserId);
@@ -480,16 +480,16 @@ public class SeikyuToukeiSummaryLogic {
 			sttdsDto.setTotalItemId(receiptNum);
 			sttdsDto.setTotalItemName(receiptName);
 			sttdsDto.setReceiptKbn(HmConst.SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN);
-			sttdsDto.setKarteCount(this.sumList(mrNumList));
-			sttdsDto.setVisitCount(this.sumList(visNumList));
-			sttdsDto.setTotalInjuredCount(this.sumList(totalInjNumList));
-			sttdsDto.setOnePart(this.sumList(oneInjNumList));
-			sttdsDto.setTwoPart(this.sumList(twoInjNumList));
-			sttdsDto.setThreePart(this.sumList(threeInjNumList));
-			sttdsDto.setFourPart(this.sumList(fourInjNumList));
-			sttdsDto.setCopaymentAmount(this.sumList(amountFeesList));
-			sttdsDto.setBillingAmount(this.sumList(amountChargedList));
-			sttdsDto.setTotalAmount(this.sumList(amountTotalList));
+			sttdsDto.setKarteCount(mrNumList.get(0).intValue());						//index(0) 月合計
+			sttdsDto.setVisitCount(visNumList.get(0).intValue());						//index(0) 月合計
+			sttdsDto.setTotalInjuredCount(totalInjNumList.get(0).intValue());			//index(0) 月合計
+			sttdsDto.setOnePart(oneInjNumList.get(0).intValue());						//index(0) 月合計
+			sttdsDto.setTwoPart(twoInjNumList.get(0).intValue());						//index(0) 月合計
+			sttdsDto.setThreePart(threeInjNumList.get(0).intValue());					//index(0) 月合計
+			sttdsDto.setFourPart(fourInjNumList.get(0).intValue());						//index(0) 月合計
+			sttdsDto.setCopaymentAmount(amountFeesList.get(0).intValue());				//index(0) 月合計
+			sttdsDto.setBillingAmount(amountChargedList.get(0).intValue());				//index(0) 月合計
+			sttdsDto.setTotalAmount(amountTotalList.get(0).intValue());					//index(0) 月合計
 			sttdsDto.setRegUser(haUserId);
 			sttdsDto.setRegDate(GrDate.getSysTimestamp());
 			sttdsDto.setUpdUser(haUserId);
@@ -738,15 +738,16 @@ public class SeikyuToukeiSummaryLogic {
 		}
 		String apiUrl = this.hmCommonLogic.getStrParam(null, null, HmConst.SEIKYU_TOUKEI_RECEIPT_API_URL);
 
-		//String strUrl = "https://153.127.216.91/ajax/getstatistics_test.php?date=2021-9&shopid=104&apikey=AjsWuAKR-fm202109&time=3";
-		String strUrl = apiUrl + "?" + "date=" + pDate + "&apikey=" + HmConst.SEIKYU_TOUKEI_RECEIPT_API_KEY + "&shopid=" + this.shopId;
+		//apiUrl = "https://153.127.216.91/ajax/getstatistics.php"; //テスト時利用
 
+		//レセコンデータ取得のためのAPI URL
+		String strUrl = apiUrl + "?" + "date=" + pDate + "&apikey=" + HmConst.SEIKYU_TOUKEI_RECEIPT_API_KEY + "&shopid=" + this.shopId;
 
 		try {
             URL url = new URL(strUrl);
             HttpsURLConnection conn =  GrLooseTrustHttpsURLConnection.makeConnection(url);
 
-            InputStream in = conn.getInputStream();//POSTした結果を取得
+            InputStream in = conn.getInputStream();
 
 			BufferedReader reader = new BufferedReader(new InputStreamReader(in));
 			StringBuilder out = new StringBuilder();
@@ -756,6 +757,13 @@ public class SeikyuToukeiSummaryLogic {
 				out.append(line);
 			}
 			String outStr =out.toString();
+
+			if(this.isJsonError(outStr)) {
+				reader.close();
+				conn.disconnect();
+				return;
+			}
+
 			this.receiptDataMap = JSON.decode(outStr);
 
 			reader.close();
@@ -793,5 +801,21 @@ public class SeikyuToukeiSummaryLogic {
 
 			return sum.intValue();
 		}
+
+	/**
+	 * JSONデータのチェック
+	 * APIキー不正時：notkey
+	 * 店舗ID指定無し：notshop
+	 * 該当患者データ無し：data get error
+	 * @param s
+	 * @return
+	 */
+	public Boolean isJsonError(String s) {
+		String firstStr = s.substring(0,1);
+		if(firstStr.equals("{")) return false;
+		clog.error("レセコンデータ取得エラー：" + s);
+		return true;
+
+	}
 
 }
