@@ -726,6 +726,11 @@ public class Hmma01703Logic extends Hmma017Logic {
 			}
 		} else {
 			if(uplKarteImageFileFlg) {
+				//表示順重複チェック
+				if(this.kokyakuKarteImagesDao.isExistsSortNo(kokyakuCd, krtImageNoBlank)) {
+					//表示順が既に存在する場合はエラーにする
+					throw new SRuntimeException("Wapp0001");
+				}
 				// 挿入
 				dtoImage = new KokyakuKarteImagesDto();
 				dtoImage.setKokyakuCd(kokyakuCd);
