@@ -248,12 +248,12 @@ public class Hmma021O1Page extends Hmma021Page {
 		this.seikyuToukeiTotalMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
 		this.seikyuToukeiMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
 		this.seikyuToukeiTotalMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
-		//総合計
-		this.seikyuToukeiTotalMonthlyItems = this.hmma021O1Logic.getSeikyuToukeiTotal(this.seikyuToukeiTotalMonthlyReceiptItems, this.seikyuToukeiTotalMonthlyZihiItems);
 		//健康保険合計をリストに追加
 		if(null != seikyuToukeiMonthlyReceiptItems && this.seikyuToukeiMonthlyReceiptItems.size() > 0) {
 			this.seikyuToukeiTotalMonthlyReceiptItems = this.hmma021O1Logic.seikyuToukeiKenkouhokenSum(this.seikyuToukeiMonthlyReceiptItems ,seikyuToukeiTotalMonthlyReceiptItems);
 		}
+		//総合計
+		this.seikyuToukeiTotalMonthlyItems = this.hmma021O1Logic.getSeikyuToukeiTotal(this.seikyuToukeiTotalMonthlyReceiptItems, this.seikyuToukeiTotalMonthlyZihiItems);
 		//総来院人数
 		this.totalHeadCount = this.hmma021O1Logic.getTotalHeadCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(tsOpenDate), GrDate.dateToTimestamp(endDate));
 	}
