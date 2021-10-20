@@ -8906,24 +8906,24 @@ public class HmConst {
 	/**
 	 * 自費 ID（自費合計）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_ID = "1";
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_ID = "0";
 	/**
 	 * 自費 名前（自費合計）
 	 */
 	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_NAME = "自費合計";
 	/**
-	 * 区分 - 自費
+	 * 区分 - 小項目
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_ZIHI_KBN = "0";
+	public static final String SEIKYU_TOUKEI_SUMMARY_SUB_ITEM = "0";
 	/**
-	 * 区分 - レセコン
+	 * 区分 - 大項目
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_RECEIPT_KBN = "1";
+	public static final String SEIKYU_TOUKEI_SUMMARY_PRIMARY_ITEM = "1";
 
 	/**
 	 * レセコン ID（国保）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_KOKUHO_ID = "1";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_KOKUHO_ID = 1;
 
 	/**
 	 * レセコン 名前（国保）
@@ -8933,7 +8933,7 @@ public class HmConst {
 	/**
 	 * レセコン ID（協会）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUKAI_ID = "2";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_KYOUKAI_ID = 2;
 
 	/**
 	 * レセコン 名前（協会）
@@ -8943,7 +8943,7 @@ public class HmConst {
 	/**
 	 * レセコン ID（組合）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_KUMIAI_ID = "3";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_KUMIAI_ID = 3;
 
 	/**
 	 * レセコン 名前（組合）
@@ -8953,7 +8953,7 @@ public class HmConst {
 	/**
 	 * レセコン ID（共済）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUSAI_ID = "4";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_KYOUSAI_ID = 4;
 
 	/**
 	 * レセコン 名前（共済）
@@ -8961,9 +8961,129 @@ public class HmConst {
 	public static final String SEIKYU_TOUKEI_SUMMARY_KYOUSAI_NAME = "共済";
 
 	/**
+	 * レセコン ID（後高）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_KOUKOU_ID = 5;
+
+	/**
+	 * レセコン 名前（後高）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_KOUKOU_NAME = "後高";
+
+	/**
+	 * レセコン ID（日雇）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_HIYATOI_ID = 6;
+
+	/**
+	 * レセコン 名前（日雇）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_HIYATOI_NAME = "日雇";
+
+	/**
+	 * レセコン ID（船員）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_SENIN_ID = 7;
+
+	/**
+	 * レセコン 名前（船員）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_SENIN_NAME = "船員";
+
+	/**
+	 * レセコン ID（退職国保）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_TAISYOKU_ID = 8;
+
+	/**
+	 * レセコン 名前（退職国保）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_TAISYOKU_NAME = "退職";
+
+	/**
+	 * レセコン ID（自衛官）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_ZIEIKAN_ID = 9;
+
+	/**
+	 * レセコン 名前（自衛官）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ZIEIKAN_NAME = "自衛官";
+
+	/**
+	 * レセコン ID（母子）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_BOSHI_ID = 10;
+
+	/**
+	 * レセコン 名前（母子）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_BOSHI_NAME = "母子";
+
+	/**
+	 * レセコン ID（身障者）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_SHINSYOUSYA_ID = 11;
+
+	/**
+	 * レセコン 名前（身障者）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_SHINSYOUSYA_NAME = "身障者";
+
+	/**
+	 * レセコン ID（被爆）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_HIBAKU_ID = 12;
+
+	/**
+	 * レセコン 名前（被爆）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_HIBAKU_NAME = "被爆";
+
+	/**
+	 * レセコン ID（乳幼児）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_NYUUYOUZI_ID = 13;
+
+	/**
+	 * レセコン 名前（乳幼児）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_NYUUYOUZI_NAME = "乳幼児";
+
+	/**
+	 * レセコン ID（その他）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_ROUZIN_ID = 14;
+
+	/**
+	 * レセコン 名前（その他）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_ROUZIN_NAME = "老人";
+
+	/**
+	 * レセコン ID（生活保護）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_ID = 15;
+
+	/**
+	 * レセコン 名前（生活保護）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_NAME = "生活保護";
+
+	/**
+	 * レセコン ID（その他）
+	 */
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_SONOTA_ID = 16;
+
+	/**
+	 * レセコン 名前（その他）
+	 */
+	public static final String SEIKYU_TOUKEI_SUMMARY_SONOTA_NAME = "その他";
+
+	/**
 	 * レセコン ID（自賠責）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_ZIBAISEKI_ID = "5";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_ZIBAISEKI_ID = 17;
 
 	/**
 	 * レセコン 名前（自賠責）
@@ -8973,7 +9093,7 @@ public class HmConst {
 	/**
 	 * レセコン ID（労災）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_ROUSAI_ID = "6";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_ROUSAI_ID = 18;
 
 	/**
 	 * レセコン 名前（労災）
@@ -8981,22 +9101,21 @@ public class HmConst {
 	public static final String SEIKYU_TOUKEI_SUMMARY_ROUSAI_NAME = "労災";
 
 	/**
-	 * レセコン ID（生活保護）
+	 * レセコン ID（健康保険合計）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_ID = "7";
-
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID = 0;
 	/**
-	 * レセコン 名前（生活保護）
+	 * レセコン 名前（健康保険合計）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_SEIKATSUHOGO_NAME = "生活保護";
+	public static final String SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_NAME = "健康保険合計";
 
 	/**
 	 * レセコン ID（健康保険合計）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID = "0";
+	public static final Integer SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_ID = 1;
 	/**
-	 * 自費 名前（健康保険合計）
+	 * レセコン 名前（健康保険合計）
 	 */
-	public static final String SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_NAME = "健康保険合計";
+	public static final String SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_NAME = "医療助成合計";
 
 }

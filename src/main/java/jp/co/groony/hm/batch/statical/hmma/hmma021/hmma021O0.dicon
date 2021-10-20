@@ -64,8 +64,8 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
-	<!--  請求統計（合計）日別集計 DAO -->
-	<component name="SeikyuToukeiTotalDailySummaryDao" class="jp.co.groony.hm.dao.SeikyuToukeiTotalDailySummaryDao">
+	<!--  請求統計日別集計レセコン DAO -->
+	<component name="SeikyuToukeiDailySummaryReceiptDao" class="jp.co.groony.hm.dao.SeikyuToukeiDailySummaryReceiptDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
 
@@ -74,8 +74,8 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
-	<!-- 請求統計（合計）月別集計 DAO -->
-	<component name="SeikyuToukeiTotalMonthlySummaryDao" class="jp.co.groony.hm.dao.SeikyuToukeiTotalMonthlySummaryDao">
+	<!-- 請求統計月別集計レセコン DAO -->
+	<component name="SeikyuToukeiMonthlySummaryReceiptDao" class="jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryReceiptDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
 

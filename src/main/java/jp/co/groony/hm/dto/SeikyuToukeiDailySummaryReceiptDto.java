@@ -5,15 +5,15 @@ import java.sql.Timestamp;
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
-@Bean(table="seikyu_toukei_total_daily_summary")
-public class SeikyuToukeiTotalDailySummaryDto {
+@Bean(table="seikyu_toukei_daily_summary_receipt")
+public class SeikyuToukeiDailySummaryReceiptDto {
 
 	private Integer companyCd;
 	private Integer officeCd;
 	private String openDate;
-	private String totalItemId;
-	private String totalItemName;
-	private String receiptKbn;
+	private String primaryItemKbn;
+	private Integer receiptKindId;
+	private String receiptKindName;
 	private Integer karteCount;
 	private Integer visitCount;
 	private Integer totalInjuredCount;
@@ -21,6 +21,7 @@ public class SeikyuToukeiTotalDailySummaryDto {
 	private Integer twoPart;
 	private Integer threePart;
 	private Integer fourPart;
+	private Integer fiveOrMorePart;
 	private Integer copaymentAmount;
 	private Integer billingAmount;
 	private Integer totalAmount;
@@ -62,31 +63,31 @@ public class SeikyuToukeiTotalDailySummaryDto {
 		this.openDate = openDate;
 	}
 
-	@Column("total_item_id")
-	public String getTotalItemId() {
-		return totalItemId;
+	@Column("receipt_kind_id")
+	public Integer getReceiptKindId() {
+		return receiptKindId;
 	}
 
-	public void setTotalItemId(String totalItemId) {
-		this.totalItemId = totalItemId;
+	public void setReceiptKindId(Integer receiptKindId) {
+		this.receiptKindId = receiptKindId;
 	}
 
-	@Column("total_item_name")
-	public String getTotalItemName() {
-		return totalItemName;
+	@Column("receipt_kind_name")
+	public String getReceiptKindName() {
+		return receiptKindName;
 	}
 
-	public void setTotalItemName(String totalItemName) {
-		this.totalItemName = totalItemName;
+	public void setReceiptKindName(String receiptKindName) {
+		this.receiptKindName = receiptKindName;
 	}
 
-	@Column("receipt_kbn")
-	public String getReceiptKbn() {
-		return receiptKbn;
+	@Column("primary_item_kbn")
+	public String getPrimaryItemKbn() {
+		return primaryItemKbn;
 	}
 
-	public void setReceiptKbn(String receiptKbn) {
-		this.receiptKbn = receiptKbn;
+	public void setPrimaryItemKbn(String primaryItemKbn) {
+		this.primaryItemKbn = primaryItemKbn;
 	}
 
 	@Column("karte_count")
@@ -150,6 +151,15 @@ public class SeikyuToukeiTotalDailySummaryDto {
 
 	public void setFourPart(Integer fourPart) {
 		this.fourPart = fourPart;
+	}
+
+	@Column("five_or_more_part")
+	public Integer getFiveOrMorePart() {
+		return fiveOrMorePart;
+	}
+
+	public void setFiveOrMorePart(Integer fiveOrMorePart) {
+		this.fiveOrMorePart = fiveOrMorePart;
 	}
 
 	@Column("copayment_amount")

@@ -14,7 +14,7 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryDto;
-import jp.co.groony.hm.dto.SeikyuToukeiTotalMonthlySummaryDto;
+import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryReceiptDto;
 import jp.co.groony.hm.web.hmma.hmma000.Hmma00000Page;
 import jp.co.groony.util.GrDate;
 
@@ -25,16 +25,34 @@ public class Hmma021O1Page extends Hmma021Page {
 	/*----------------------------------------------*/
 
 	/**
-	 * 請求統計月別リスト - レセプト
+	 * 請求統計月別リスト - レセプト健康保険
 	 */
 	@PageScope
-	public List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyReceiptItems;
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyReceiptKenkouItems;
 
 	/**
-	 * 請求統計月別（合計）リスト - レセプト
+	 * 請求統計月別リスト - レセプト医療助成
 	 */
 	@PageScope
-	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyReceiptItems;
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyReceiptIryouItems;
+
+	/**
+	 * 請求統計月別リスト - レセプト健康保険合計
+	 */
+	@PageScope
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyReceiptKenkouTotalItems;
+
+	/**
+	 * 請求統計月別リスト - レセプト医療助成合計
+	 */
+	@PageScope
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyReceiptIryouTotalItems;
+
+	/**
+	 * 請求統計月別（大項目）リスト - レセプト
+	 */
+	@PageScope
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyPrimaryItemReceiptItems;
 
 	/**
 	 * 請求統計月別リスト - 自費
@@ -46,18 +64,18 @@ public class Hmma021O1Page extends Hmma021Page {
 	 * 請求統計月別（合計）リスト - 自費
 	 */
 	@PageScope
-	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyZihiItems;
+	public List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyZihiTotalItems;
 
 	/**
 	 * 請求統計月別リスト - 総合計
 	 */
 	@PageScope
-	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyItems;
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiTotalMonthlyItems;
 
 	@PageScope
-	public String totalItemName;
+	public String receiptKindName;
 	@PageScope
-	public String goodsName;
+	public String goodsGroupName;
 	@PageScope
 	public Integer karteCount;
 	@PageScope
@@ -73,6 +91,8 @@ public class Hmma021O1Page extends Hmma021Page {
 	@PageScope
 	public Integer fourPart;
 	@PageScope
+	public Integer fiveOrMorePart;
+	@PageScope
 	public Integer copaymentAmount;
 	@PageScope
 	public Integer billingAmount;
@@ -87,14 +107,6 @@ public class Hmma021O1Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern = "#,##0;▲#,##0")
 	public Long totalHeadCount;
-	/*----------------------------------------------*/
-	/* 定数											*/
-	/*----------------------------------------------*/
-
-	private static final String RECEIPT_KBN = "1";
-
-	private static final String ZIHI_KBN = "0";
-
 
 	/*----------------------------------------------*/
 	/* 画面保持項目									*/
@@ -244,16 +256,23 @@ public class Hmma021O1Page extends Hmma021Page {
 		Date tsOpenDate = GrDate.changeDate(year, month, 1);
 		Date endDate = GrDate.changeDate(year, month, GrDate.getManthEnd(year, month));
 
-		this.seikyuToukeiMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
-		this.seikyuToukeiTotalMonthlyReceiptItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, RECEIPT_KBN);
-		this.seikyuToukeiMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
-		this.seikyuToukeiTotalMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiTotalDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd, tsOpenDate, ZIHI_KBN);
-		//健康保険合計をリストに追加
-		if(null != seikyuToukeiMonthlyReceiptItems && this.seikyuToukeiMonthlyReceiptItems.size() > 0) {
-			this.seikyuToukeiTotalMonthlyReceiptItems = this.hmma021O1Logic.seikyuToukeiKenkouhokenSum(this.seikyuToukeiMonthlyReceiptItems ,seikyuToukeiTotalMonthlyReceiptItems);
-		}
+		//健康保険
+		this.seikyuToukeiMonthlyReceiptKenkouItems = this.hmma021O1Logic.getSeikyuToukeiMonthlySummaryReceiptKenkouList(this.hansokuUserDto.getCompanyCd(),officeCd,tsOpenDate);
+		//医療助成
+		this.seikyuToukeiMonthlyReceiptIryouItems = this.hmma021O1Logic.getSeikyuToukeiMonthlySummaryReceiptIryouList(this.hansokuUserDto.getCompanyCd(),officeCd,tsOpenDate);
+		//レセコン大項目リスト
+		this.seikyuToukeiMonthlyPrimaryItemReceiptItems = this.hmma021O1Logic.getSeikyuToukeiMonthlySummaryReceiptList(this.hansokuUserDto.getCompanyCd(),officeCd,tsOpenDate, HmConst.SEIKYU_TOUKEI_SUMMARY_PRIMARY_ITEM);
+		//自費
+		this.seikyuToukeiMonthlyZihiItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,tsOpenDate, HmConst.SEIKYU_TOUKEI_SUMMARY_SUB_ITEM);
+		//自費合計
+		this.seikyuToukeiMonthlyZihiTotalItems = this.hmma021O1Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,tsOpenDate, HmConst.SEIKYU_TOUKEI_SUMMARY_PRIMARY_ITEM);
+		//健康保険合計
+		this.seikyuToukeiMonthlyReceiptKenkouTotalItems = this.hmma021O1Logic.seikyuToukeiReceiptSum(this.seikyuToukeiMonthlyReceiptKenkouItems, HmConst.SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID);
+		//医療助成合計
+		this.seikyuToukeiMonthlyReceiptIryouTotalItems = this.hmma021O1Logic.seikyuToukeiReceiptSum(this.seikyuToukeiMonthlyReceiptIryouItems, HmConst.SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_ID);
+
 		//総合計
-		this.seikyuToukeiTotalMonthlyItems = this.hmma021O1Logic.getSeikyuToukeiTotal(this.seikyuToukeiTotalMonthlyReceiptItems, this.seikyuToukeiTotalMonthlyZihiItems);
+		this.seikyuToukeiTotalMonthlyItems = this.hmma021O1Logic.getSeikyuToukeiTotal(this.seikyuToukeiMonthlyReceiptKenkouTotalItems, this.seikyuToukeiMonthlyPrimaryItemReceiptItems, this.seikyuToukeiMonthlyZihiTotalItems);
 		//総来院人数
 		this.totalHeadCount = this.hmma021O1Logic.getTotalHeadCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(tsOpenDate), GrDate.dateToTimestamp(endDate));
 	}
@@ -646,11 +665,23 @@ public class Hmma021O1Page extends Hmma021Page {
 	}
 
 	/**
-	 * 請求統計日別リスト - レセプトリストの有無
+	 * 請求統計日別リスト - レセプト健康保険リストの有無
 	 * @return
 	 */
-	public boolean isSeikyuToukeiMonthlyReceiptDisp() {
-		if (this.seikyuToukeiMonthlyReceiptItems != null && this.seikyuToukeiMonthlyReceiptItems.size() > 0) {
+	public boolean isSeikyuToukeiMonthlyReceiptKenkouDisp() {
+		if (this.seikyuToukeiMonthlyReceiptKenkouItems != null && this.seikyuToukeiMonthlyReceiptKenkouItems.size() > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * 請求統計日別リスト - レセプト医療助成リストの有無
+	 * @return
+	 */
+	public boolean isSeikyuToukeiMonthlyReceiptIryouDisp() {
+		if (this.seikyuToukeiMonthlyReceiptIryouItems != null && this.seikyuToukeiMonthlyReceiptIryouItems.size() > 0) {
 			return true;
 		} else {
 			return false;
@@ -674,9 +705,23 @@ public class Hmma021O1Page extends Hmma021Page {
 	 *
 	 * @return
 	 */
-	public int getReceiptTitleRowspan() {
-		if (this.isSeikyuToukeiMonthlyReceiptDisp()) {
-			int cnt = this.seikyuToukeiMonthlyReceiptItems.size();
+	public int getReceiptKenkouTitleRowspan() {
+		if (this.isSeikyuToukeiMonthlyReceiptKenkouDisp()) {
+			int cnt = this.seikyuToukeiMonthlyReceiptKenkouItems.size();
+			return cnt + 1;
+		} else {
+			return 1;
+		}
+	}
+
+	/**
+	 * 医療助成項目 縦サイズ
+	 *
+	 * @return
+	 */
+	public int getReceiptIryouTitleRowspan() {
+		if (this.isSeikyuToukeiMonthlyReceiptIryouDisp()) {
+			int cnt = this.seikyuToukeiMonthlyReceiptIryouItems.size();
 			return cnt + 1;
 		} else {
 			return 1;

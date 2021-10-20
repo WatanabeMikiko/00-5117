@@ -204,6 +204,9 @@ xml:lang="ja" lang="ja">
 				<p align="center" style="margin-right:10px">4部位（枚）</p>
 			</td>
 			<td class="nowrap">
+				<p align="center" style="margin-right:10px">5部位以上（枚）</p>
+			</td>
+			<td class="nowrap">
 				<p align="center" style="margin-right:10px">窓口負担額（円）</p>
 			</td>
 			<td class="nowrap">
@@ -217,16 +220,16 @@ xml:lang="ja" lang="ja">
 			</td>
 
 		</tr>
-		<span id="isSeikyuToukeiDailyReceiptDisp" te:omittag="true">
-			<th id="receiptTitle" rowspan="dummy" >
+		<span id="isSeikyuToukeiDailyReceiptKenkouDisp" te:omittag="true">
+			<th id="receiptKenkouTitle" rowspan="dummy" >
 				<p class="nowrap">健康保険</p>
 			</th>
 		</span>
 		<!-- 繰り返し -->
-		<span id="seikyuToukeiDailyReceiptItems" te:omittag="true">
+		<span id="seikyuToukeiDailyReceiptKenkouItems" te:omittag="true">
 			<tr id="tjRow" class="dummy">
 				<td class="rightBorder"><!-- 商品名 -->
-					<p class="nowrap" align="left"><span id="goodsName-1" te:omittag="true"/></p>
+					<p class="nowrap" align="left"><span id="receiptKindName-1" te:omittag="true"/></p>
 				</td>
 				<td><!-- カルテ枚数 -->
 					<p class="nowrap" align="right"><span id="karteCount-1" te:omittag="true"/></p>
@@ -255,6 +258,9 @@ xml:lang="ja" lang="ja">
 				<td><!-- ４部位 -->
 					<p class="nowrap" align="right"><span id="fourPart-1" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right"><span id="fiveOrMorePart-1" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
 				<td><!-- 窓口負担額 -->
 					<p class="nowrap" align="right"><span id="copaymentAmount-1" te:omittag="true"/></p>
 				</td>
@@ -269,10 +275,10 @@ xml:lang="ja" lang="ja">
 				</td>
 			</tr>
 		</span>
-		<span id="seikyuToukeiTotalDailyReceiptItems" te:omittag="true">
+		<span id="seikyuToukeiDailyReceiptKenkouTotalItems" te:omittag="true">
 			<tr id="tjRow" class="cellRight table_alt bottomBorder">
 				<th colspan="2"><!-- 商品名 -->
-					<p class="nowrap" align="left"><span id="totalItemName-1" te:omittag="true"/></p>
+					<p class="nowrap" align="left"><span id="receiptKindName-2" te:omittag="true"/></p>
 				</th>
 				<td><!-- カルテ枚数 -->
 					<p class="nowrap" align="right"><span id="karteCount-2" te:omittag="true"/></p>
@@ -301,6 +307,9 @@ xml:lang="ja" lang="ja">
 				<td><!-- ４部位 -->
 					<p class="nowrap" align="right"><span id="fourPart-2" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right"><span id="fiveOrMorePart-2" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
 				<td><!-- 窓口負担額 -->
 					<p class="nowrap" align="right"><span id="copaymentAmount-2" te:omittag="true"/></p>
 				</td>
@@ -315,15 +324,16 @@ xml:lang="ja" lang="ja">
 				</td>
 			</tr>
 		</span>
-		<span id="isSeikyuToukeiDailyZihiItemsDisp"  te:omittag="true">
-		<th id="zihiTitle" rowspan="dummy">
-			<p class="nowrap">自費</p>
-		</th>
+		<span id="isSeikyuToukeiDailyReceiptIryouDisp" te:omittag="true">
+			<th id="receiptIryouTitle" rowspan="dummy" >
+				<p class="nowrap">医療助成</p>
+			</th>
 		</span>
-		<span id="seikyuToukeiDailyZihiItems" te:omittag="true">
+		<!-- 繰り返し -->
+		<span id="seikyuToukeiDailyReceiptIryouItems" te:omittag="true">
 			<tr id="tjRow" class="dummy">
 				<td class="rightBorder"><!-- 商品名 -->
-					<p class="nowrap" align="left"><span id="goodsName-2" te:omittag="true"/></p>
+					<p class="nowrap" align="left"><span id="receiptKindName-3" te:omittag="true"/></p>
 				</td>
 				<td><!-- カルテ枚数 -->
 					<p class="nowrap" align="right"><span id="karteCount-3" te:omittag="true"/></p>
@@ -335,28 +345,31 @@ xml:lang="ja" lang="ja">
 					<p class="nowrap" align="right"><span id="karteOfVisitCountRateDsp-3" te:omittag="true"/></p>
 				</td>
 				<td><!-- 総負傷数 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="totalInjuredCount-3" te:omittag="true"/></p>
 				</td>
 				<td><!-- カルテ枚数/総負傷数 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="karteOfInjuredCountRateDsp-3" te:omittag="true"/></p>
 				</td>
 				<td><!-- １部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="onePart-3"></span></p>
 				</td>
 				<td><!-- ２部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="twoPart-3" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- ３部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="threePart-3" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- ４部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="fourPart-3" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right"><span id="fiveOrMorePart-3" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- 窓口負担額 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="copaymentAmount-3" te:omittag="true"/></p>
 				</td>
 				<td><!-- 請求額 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="billingAmount-3" te:omittag="true"/></p>
 				</td>
 				<td><!-- 総金額 -->
 					<p class="nowrap" align="right"><span id="totalAmount-3" te:omittag="true"/><span class="mTani"></span></p>
@@ -366,10 +379,10 @@ xml:lang="ja" lang="ja">
 				</td>
 			</tr>
 		</span>
-		<span id="seikyuToukeiTotalDailyZihiItems" te:omittag="true">
+		<span id="seikyuToukeiDailyReceiptIryouTotalItems" te:omittag="true">
 			<tr id="tjRow" class="cellRight table_alt bottomBorder">
 				<th colspan="2"><!-- 商品名 -->
-					<p class="nowrap" align="left"><span id="totalItemName-2" te:omittag="true"/></p>
+					<p class="nowrap" align="left"><span id="receiptKindName-4" te:omittag="true"/></p>
 				</th>
 				<td><!-- カルテ枚数 -->
 					<p class="nowrap" align="right"><span id="karteCount-4" te:omittag="true"/></p>
@@ -381,28 +394,31 @@ xml:lang="ja" lang="ja">
 					<p class="nowrap" align="right"><span id="karteOfVisitCountRateDsp-4" te:omittag="true"/></p>
 				</td>
 				<td><!-- 総負傷数 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="totalInjuredCount-4" te:omittag="true"/></p>
 				</td>
 				<td><!-- カルテ枚数/総負傷数 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="karteOfInjuredCountRateDsp-4" te:omittag="true"/></p>
 				</td>
 				<td><!-- １部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="onePart-4"></span></p>
 				</td>
 				<td><!-- ２部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="twoPart-4" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- ３部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="threePart-4" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- ４部位 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="fourPart-4" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right"><span id="fiveOrMorePart-4" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- 窓口負担額 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="copaymentAmount-4" te:omittag="true"/></p>
 				</td>
 				<td><!-- 請求額 -->
-					<p class="nowrap" align="right">-</p>
+					<p class="nowrap" align="right"><span id="billingAmount-4" te:omittag="true"/></p>
 				</td>
 				<td><!-- 総金額 -->
 					<p class="nowrap" align="right"><span id="totalAmount-4" te:omittag="true"/><span class="mTani"></span></p>
@@ -412,11 +428,65 @@ xml:lang="ja" lang="ja">
 				</td>
 			</tr>
 		</span>
-		<span id="seikyuToukeiTotalDailyItems" te:omittag="true">
-			<tr id="tjRow" class="cellRight cellTotal">
+		<span id="seikyuToukeiDailyPrimaryItemReceiptItems" te:omittag="true">
+			<tr id="tjRow" class="cellRight table_alt bottomBorder">
 				<th colspan="2"><!-- 商品名 -->
-					<p class="nowrap" align="left">総合計<span id="totalItemName-3" te:omittag="true"/></p>
+					<p class="nowrap" align="left"><span id="receiptKindName-8" te:omittag="true"/></p>
 				</th>
+				<td><!-- カルテ枚数 -->
+					<p class="nowrap" align="right"><span id="karteCount-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- 来院数 -->
+					<p class="nowrap" align="right"><span id="visitCount-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- カルテ枚数/来院数 -->
+					<p class="nowrap" align="right"><span id="karteOfVisitCountRateDsp-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- 総負傷数 -->
+					<p class="nowrap" align="right"><span id="totalInjuredCount-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- カルテ枚数/総負傷数 -->
+					<p class="nowrap" align="right"><span id="karteOfInjuredCountRateDsp-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- １部位 -->
+					<p class="nowrap" align="right"><span id="onePart-8"></span></p>
+				</td>
+				<td><!-- ２部位 -->
+					<p class="nowrap" align="right"><span id="twoPart-8" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ３部位 -->
+					<p class="nowrap" align="right"><span id="threePart-8" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ４部位 -->
+					<p class="nowrap" align="right"><span id="fourPart-8" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right"><span id="fiveOrMorePart-8" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- 窓口負担額 -->
+					<p class="nowrap" align="right"><span id="copaymentAmount-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- 請求額 -->
+					<p class="nowrap" align="right"><span id="billingAmount-8" te:omittag="true"/></p>
+				</td>
+				<td><!-- 総金額 -->
+					<p class="nowrap" align="right"><span id="totalAmount-8" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- カルテ枚数/総金額 -->
+					<p class="nowrap" align="right"><span id="karteOfTotalAmountRateDsp-8" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+			</tr>
+		</span>
+		<span id="isSeikyuToukeiDailyZihiItemsDisp"  te:omittag="true">
+		<th id="zihiTitle" rowspan="dummy">
+			<p class="nowrap">自費</p>
+		</th>
+		</span>
+		<span id="seikyuToukeiDailyZihiItems" te:omittag="true">
+			<tr id="tjRow" class="dummy">
+				<td class="rightBorder"><!-- 商品名 -->
+					<p class="nowrap" align="left"><span id="goodsGroupName-5" te:omittag="true"/></p>
+				</td>
 				<td><!-- カルテ枚数 -->
 					<p class="nowrap" align="right"><span id="karteCount-5" te:omittag="true"/></p>
 				</td>
@@ -427,34 +497,135 @@ xml:lang="ja" lang="ja">
 					<p class="nowrap" align="right"><span id="karteOfVisitCountRateDsp-5" te:omittag="true"/></p>
 				</td>
 				<td><!-- 総負傷数 -->
-					<p class="nowrap" align="right"><span id="totalInjuredCount-5" te:omittag="true"/></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- カルテ枚数/総負傷数 -->
-					<p class="nowrap" align="right"><span id="karteOfInjuredCountRateDsp-5" te:omittag="true"/></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- １部位 -->
-					<p class="nowrap" align="right"><span id="onePart-5" te:omittag="true"/><span class="mTani"></span></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- ２部位 -->
-					<p class="nowrap" align="right"><span id="twoPart-5" te:omittag="true"/><span class="mTani"></span></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- ３部位 -->
-					<p class="nowrap" align="right"><span id="threePart-5" te:omittag="true"/><span class="mTani"></span></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- ４部位 -->
-					<p class="nowrap" align="right"><span id="fourPart-5" te:omittag="true"/><span class="mTani"></span></p>
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- 窓口負担額 -->
-					<p class="nowrap" align="right"><span id="copaymentAmount-5" te:omittag="true"/></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- 請求額 -->
-					<p class="nowrap" align="right"><span id="billingAmount-5" te:omittag="true"/></p>
+					<p class="nowrap" align="right">-</p>
 				</td>
 				<td><!-- 総金額 -->
 					<p class="nowrap" align="right"><span id="totalAmount-5" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 				<td><!-- カルテ枚数/総金額 -->
 					<p class="nowrap" align="right"><span id="karteOfTotalAmountRateDsp-5" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+			</tr>
+		</span>
+		<span id="seikyuToukeiDailyZihiTotalItems" te:omittag="true">
+			<tr id="tjRow" class="cellRight table_alt bottomBorder">
+				<th colspan="2"><!-- 商品名 -->
+					<p class="nowrap" align="left"><span id="goodsGroupName-6" te:omittag="true"/></p>
+				</th>
+				<td><!-- カルテ枚数 -->
+					<p class="nowrap" align="right"><span id="karteCount-6" te:omittag="true"/></p>
+				</td>
+				<td><!-- 来院数 -->
+					<p class="nowrap" align="right"><span id="visitCount-6" te:omittag="true"/></p>
+				</td>
+				<td><!-- カルテ枚数/来院数 -->
+					<p class="nowrap" align="right"><span id="karteOfVisitCountRateDsp-6" te:omittag="true"/></p>
+				</td>
+				<td><!-- 総負傷数 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- カルテ枚数/総負傷数 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- １部位 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- ２部位 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- ３部位 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- ４部位 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- 窓口負担額 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- 請求額 -->
+					<p class="nowrap" align="right">-</p>
+				</td>
+				<td><!-- 総金額 -->
+					<p class="nowrap" align="right"><span id="totalAmount-6" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- カルテ枚数/総金額 -->
+					<p class="nowrap" align="right"><span id="karteOfTotalAmountRateDsp-6" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+			</tr>
+		</span>
+		<span id="seikyuToukeiTotalDailyItems" te:omittag="true">
+			<tr id="tjRow" class="cellRight cellTotal">
+				<th colspan="2"><!-- 商品名 -->
+					<p class="nowrap" align="left">総合計<span id="receiptKindName-7" te:omittag="true"/></p>
+				</th>
+				<td><!-- カルテ枚数 -->
+					<p class="nowrap" align="right"><span id="karteCount-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- 来院数 -->
+					<p class="nowrap" align="right"><span id="visitCount-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- カルテ枚数/来院数 -->
+					<p class="nowrap" align="right"><span id="karteOfVisitCountRateDsp-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- 総負傷数 -->
+					<p class="nowrap" align="right"><span id="totalInjuredCount-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- カルテ枚数/総負傷数 -->
+					<p class="nowrap" align="right"><span id="karteOfInjuredCountRateDsp-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- １部位 -->
+					<p class="nowrap" align="right"><span id="onePart-7" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ２部位 -->
+					<p class="nowrap" align="right"><span id="twoPart-7" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ３部位 -->
+					<p class="nowrap" align="right"><span id="threePart-7" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ４部位 -->
+					<p class="nowrap" align="right"><span id="fourPart-7" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- ５部位以上 -->
+					<p class="nowrap" align="right"><span id="fiveOrMorePart-7" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- 窓口負担額 -->
+					<p class="nowrap" align="right"><span id="copaymentAmount-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- 請求額 -->
+					<p class="nowrap" align="right"><span id="billingAmount-7" te:omittag="true"/></p>
+				</td>
+				<td><!-- 総金額 -->
+					<p class="nowrap" align="right"><span id="totalAmount-7" te:omittag="true"/><span class="mTani"></span></p>
+				</td>
+				<td><!-- カルテ枚数/総金額 -->
+					<p class="nowrap" align="right"><span id="karteOfTotalAmountRateDsp-7" te:omittag="true"/><span class="mTani"></span></p>
 				</td>
 			</tr>
 		</span>

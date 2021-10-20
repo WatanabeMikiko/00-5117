@@ -10,9 +10,9 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryDao;
-import jp.co.groony.hm.dao.SeikyuToukeiTotalMonthlySummaryDao;
+import jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryReceiptDao;
 import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryDto;
-import jp.co.groony.hm.dto.SeikyuToukeiTotalMonthlySummaryDto;
+import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryReceiptDto;
 import jp.co.groony.util.GrDate;
 
 public class Hmma021O1Logic extends Hmma021Logic {
@@ -26,15 +26,15 @@ public class Hmma021O1Logic extends Hmma021Logic {
 	 */
 	public SeikyuToukeiMonthlySummaryDao seikyuToukeiMonthlySummaryDao;
 	/**
-	 * 請求統計（合計）集計 Dao
+	 * 請求統計集計レセコンDao
 	 */
-	public SeikyuToukeiTotalMonthlySummaryDao seikyuToukeiTotalMonthlySummaryDao;
+	public SeikyuToukeiMonthlySummaryReceiptDao seikyuToukeiMonthlySummaryReceiptDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
 	/**
-	 * 請求統計集計の取得
+	 * 請求統計集計(自費)の取得
 	 *
 	 */
 	public List<SeikyuToukeiMonthlySummaryDto> getSeikyuToukeiDailySummaryList(Integer companyCd, Integer officeCd, Date openDate, String receiptKbn) {
@@ -48,12 +48,7 @@ public class Hmma021O1Logic extends Hmma021Logic {
 			}else {
 				stmsDto.setKarteOfVisitCountRateDsp("0.0");
 			}
-			if(0 < stmsDto.getTotalInjuredCount() && 0 < stmsDto.getKarteCount()) {
-				stmsDto.setKarteOfInjuredCountRate((float) stmsDto.getTotalInjuredCount() / (float) stmsDto.getKarteCount());
-				stmsDto.setKarteOfInjuredCountRateDsp(floatRoundHalfUp(stmsDto.getKarteOfInjuredCountRate()));
-			}else {
-				stmsDto.setKarteOfInjuredCountRateDsp("0.0");
-			}
+
 			if(0 < stmsDto.getTotalAmount() && 0 < stmsDto.getKarteCount()) {
 				stmsDto.setKarteOfTotalAmountRate((float) stmsDto.getTotalAmount() / (float) stmsDto.getKarteCount());
 				stmsDto.setKarteOfTotalAmountRateDsp(floatRoundHalfUp2(stmsDto.getKarteOfTotalAmountRate()));
@@ -66,36 +61,41 @@ public class Hmma021O1Logic extends Hmma021Logic {
 	}
 
 	/**
-	 * 請求統計(合計)集計の取得
+	 * 請求統計集計の取得 - レセコン健康保険
 	 *
 	 */
-	public List<SeikyuToukeiTotalMonthlySummaryDto> getSeikyuToukeiTotalDailySummaryList(Integer companyCd, Integer officeCd, Date openDate, String receiptKbn) {
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> getSeikyuToukeiMonthlySummaryReceiptKenkouList(Integer companyCd, Integer officeCd, Date openDate) {
+		//健康保険リストの取得
+		List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiDailySummaryReceiptList = this.seikyuToukeiMonthlySummaryReceiptDao.selectDailySummaryKehkou(companyCd, officeCd, GrDate.dateToStr(openDate, "yyyyMM"));
+		//平均項目の算出
+		seikyuToukeiDailySummaryReceiptList = this.receiptAverageCalc(seikyuToukeiDailySummaryReceiptList);
 
-		List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlySummaryDtoList = this.seikyuToukeiTotalMonthlySummaryDao.selectDailySummary(companyCd, officeCd, GrDate.dateToStr(openDate, "yyyyMM"),receiptKbn);
+		return seikyuToukeiDailySummaryReceiptList;
+	}
 
-		for(SeikyuToukeiTotalMonthlySummaryDto stmsDto : seikyuToukeiTotalMonthlySummaryDtoList) {
-			//1カルテ当たりの平均来院回数
-			if(0 < stmsDto.getVisitCount() && 0 < stmsDto.getKarteCount()) {
-				stmsDto.setKarteOfVisitCountRate((float) stmsDto.getVisitCount() / (float) stmsDto.getKarteCount());
-				stmsDto.setKarteOfVisitCountRateDsp(floatRoundHalfUp(stmsDto.getKarteOfVisitCountRate()));
-			}else {
-				stmsDto.setKarteOfVisitCountRateDsp("0.0");
-			}
-			//1カルテ当たりの平均負傷数
-			if(0 < stmsDto.getTotalInjuredCount() && 0 < stmsDto.getKarteCount()) {
-				stmsDto.setKarteOfInjuredCountRate((float) stmsDto.getTotalInjuredCount() / (float) stmsDto.getKarteCount());
-				stmsDto.setKarteOfInjuredCountRateDsp(floatRoundHalfUp(stmsDto.getKarteOfInjuredCountRate()));
-			}else {
-				stmsDto.setKarteOfInjuredCountRateDsp("0.0");
-			}
-			//1カルテ当たりの金額
-			if(0 < stmsDto.getTotalAmount() && 0 < stmsDto.getKarteCount()) {
-				stmsDto.setKarteOfTotalAmountRate((float) stmsDto.getTotalAmount() / (float) stmsDto.getKarteCount());
-				stmsDto.setKarteOfTotalAmountRateDsp(floatRoundHalfUp2(stmsDto.getKarteOfTotalAmountRate()));
-			}else {
-				stmsDto.setKarteOfTotalAmountRateDsp("0");
-			}
-		}
+	/**
+	 * 請求統計集計の取得 - レセコン医療助成
+	 *
+	 */
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> getSeikyuToukeiMonthlySummaryReceiptIryouList(Integer companyCd, Integer officeCd, Date openDate) {
+		//健康保険リストの取得
+		List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiDailySummaryReceiptList = this.seikyuToukeiMonthlySummaryReceiptDao.selectDailySummaryIryou(companyCd, officeCd, GrDate.dateToStr(openDate, "yyyyMM"));
+		//平均項目の算出
+		seikyuToukeiDailySummaryReceiptList = this.receiptAverageCalc(seikyuToukeiDailySummaryReceiptList);
+
+		return seikyuToukeiDailySummaryReceiptList;
+	}
+
+	/**
+	 * 請求統計集計の取得 - レセコン項目別
+	 *
+	 */
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> getSeikyuToukeiMonthlySummaryReceiptList(Integer companyCd, Integer officeCd, Date openDate, String receiptKbn) {
+
+		List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiTotalMonthlySummaryDtoList = this.seikyuToukeiMonthlySummaryReceiptDao.selectDailySummary(companyCd, officeCd, GrDate.dateToStr(openDate, "yyyyMM"),receiptKbn);
+
+		//平均項目の算出
+		seikyuToukeiTotalMonthlySummaryDtoList = this.receiptAverageCalc(seikyuToukeiTotalMonthlySummaryDtoList);
 
 		return seikyuToukeiTotalMonthlySummaryDtoList;
 	}
@@ -104,9 +104,11 @@ public class Hmma021O1Logic extends Hmma021Logic {
 	 * 請求統計集計の総合計
 	 * @return
 	 */
-	public List<SeikyuToukeiTotalMonthlySummaryDto> getSeikyuToukeiTotal(List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyReceiptItems, List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyZihiItems) {
-		List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlySummaryList = new ArrayList<SeikyuToukeiTotalMonthlySummaryDto>();
-		SeikyuToukeiTotalMonthlySummaryDto totalDto = new SeikyuToukeiTotalMonthlySummaryDto();
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> getSeikyuToukeiTotal(List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyReceiptIryouTotal,
+				List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyPrimaryItemReceiptList, List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiTotalMonthlyZihiList) {
+
+		List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiTotalMonthlySummaryList = new ArrayList<SeikyuToukeiMonthlySummaryReceiptDto>();
+		SeikyuToukeiMonthlySummaryReceiptDto totalDto = new SeikyuToukeiMonthlySummaryReceiptDto();
 		totalDto.setKarteCount(0);
 		totalDto.setVisitCount(0);
 		totalDto.setTotalInjuredCount(0);
@@ -114,11 +116,25 @@ public class Hmma021O1Logic extends Hmma021Logic {
 		totalDto.setTwoPart(0);
 		totalDto.setThreePart(0);
 		totalDto.setFourPart(0);
+		totalDto.setFiveOrMorePart(0);
 		totalDto.setCopaymentAmount(0);
 		totalDto.setBillingAmount(0);
 		totalDto.setTotalAmount(0);
+		for(SeikyuToukeiMonthlySummaryReceiptDto stmrDto : seikyuToukeiMonthlyReceiptIryouTotal) {
+			totalDto.setKarteCount(totalDto.getKarteCount() + stmrDto.getKarteCount());
+			totalDto.setVisitCount(totalDto.getVisitCount() + stmrDto.getVisitCount());
+			totalDto.setTotalInjuredCount(totalDto.getTotalInjuredCount() + stmrDto.getTotalInjuredCount());
+			totalDto.setOnePart(totalDto.getOnePart() + stmrDto.getOnePart());
+			totalDto.setTwoPart(totalDto.getTwoPart() + stmrDto.getTwoPart());
+			totalDto.setThreePart(totalDto.getThreePart() + stmrDto.getThreePart());
+			totalDto.setFourPart(totalDto.getFourPart() + stmrDto.getFourPart());
+			totalDto.setFiveOrMorePart(totalDto.getFiveOrMorePart() + stmrDto.getFiveOrMorePart());
+			totalDto.setCopaymentAmount(totalDto.getCopaymentAmount() + stmrDto.getCopaymentAmount());
+			totalDto.setBillingAmount(totalDto.getBillingAmount() + stmrDto.getBillingAmount());
+			totalDto.setTotalAmount(totalDto.getTotalAmount() + stmrDto.getTotalAmount());
+		}
 
-		for(SeikyuToukeiTotalMonthlySummaryDto stdsDto : seikyuToukeiTotalMonthlyReceiptItems) {
+		for(SeikyuToukeiMonthlySummaryReceiptDto stdsDto : seikyuToukeiMonthlyPrimaryItemReceiptList) {
 			totalDto.setKarteCount(totalDto.getKarteCount() + stdsDto.getKarteCount());
 			totalDto.setVisitCount(totalDto.getVisitCount() + stdsDto.getVisitCount());
 			totalDto.setTotalInjuredCount(totalDto.getTotalInjuredCount() + stdsDto.getTotalInjuredCount());
@@ -131,43 +147,14 @@ public class Hmma021O1Logic extends Hmma021Logic {
 			totalDto.setTotalAmount(totalDto.getTotalAmount() + stdsDto.getTotalAmount());
 		}
 
-		for(SeikyuToukeiTotalMonthlySummaryDto stdsDto : seikyuToukeiTotalMonthlyZihiItems) {
+		for(SeikyuToukeiMonthlySummaryDto stdsDto : seikyuToukeiTotalMonthlyZihiList) {
 			totalDto.setKarteCount(totalDto.getKarteCount() + stdsDto.getKarteCount());
 			totalDto.setVisitCount(totalDto.getVisitCount() + stdsDto.getVisitCount());
-			totalDto.setTotalInjuredCount(totalDto.getTotalInjuredCount() + stdsDto.getTotalInjuredCount());
-			totalDto.setOnePart(totalDto.getOnePart() + stdsDto.getOnePart());
-			totalDto.setTwoPart(totalDto.getTwoPart() + stdsDto.getTwoPart());
-			totalDto.setThreePart(totalDto.getThreePart() + stdsDto.getThreePart());
-			totalDto.setFourPart(totalDto.getFourPart() + stdsDto.getFourPart());
-			totalDto.setCopaymentAmount(totalDto.getCopaymentAmount() + stdsDto.getCopaymentAmount());
-			totalDto.setBillingAmount(totalDto.getBillingAmount() + stdsDto.getBillingAmount());
 			totalDto.setTotalAmount(totalDto.getTotalAmount() + stdsDto.getTotalAmount());
 		}
 		seikyuToukeiTotalMonthlySummaryList.add(totalDto);
 
-		for(SeikyuToukeiTotalMonthlySummaryDto stdsDto : seikyuToukeiTotalMonthlySummaryList) {
-			//1カルテ当たりの平均来院回数
-			if(0 < stdsDto.getVisitCount() && 0 < stdsDto.getKarteCount()) {
-				stdsDto.setKarteOfVisitCountRate((float) stdsDto.getVisitCount() / (float) stdsDto.getKarteCount());
-				stdsDto.setKarteOfVisitCountRateDsp(floatRoundHalfUp(stdsDto.getKarteOfVisitCountRate()));
-			}else {
-				stdsDto.setKarteOfVisitCountRateDsp("0.0");
-			}
-			//1カルテ当たりの平均負傷数
-			if(0 < stdsDto.getTotalInjuredCount() && 0 < stdsDto.getKarteCount()) {
-				stdsDto.setKarteOfInjuredCountRate((float) stdsDto.getTotalInjuredCount() / (float) stdsDto.getKarteCount());
-				stdsDto.setKarteOfInjuredCountRateDsp(floatRoundHalfUp(stdsDto.getKarteOfInjuredCountRate()));
-			}else {
-				stdsDto.setKarteOfInjuredCountRateDsp("0.0");
-			}
-			//1カルテ当たりの金額
-			if(0 < stdsDto.getTotalAmount() && 0 < stdsDto.getKarteCount()) {
-				stdsDto.setKarteOfTotalAmountRate((float) stdsDto.getTotalAmount() / (float) stdsDto.getKarteCount());
-				stdsDto.setKarteOfTotalAmountRateDsp(floatRoundHalfUp2(stdsDto.getKarteOfTotalAmountRate()));
-			}else {
-				stdsDto.setKarteOfTotalAmountRateDsp("0");
-			}
-		}
+		seikyuToukeiTotalMonthlySummaryList = this.receiptAverageCalc(seikyuToukeiTotalMonthlySummaryList);
 
 		return seikyuToukeiTotalMonthlySummaryList;
 	}
@@ -176,11 +163,15 @@ public class Hmma021O1Logic extends Hmma021Logic {
 	 * 健康保険の合計
 	 *
 	 */
-	public List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiKenkouhokenSum(List<SeikyuToukeiMonthlySummaryDto> seikyuToukeiMonthlyReceiptItems, List<SeikyuToukeiTotalMonthlySummaryDto> seikyuToukeiTotalMonthlyReceiptItems) {
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiReceiptSum(List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiMonthlyReceiptItems, Integer receiptKindKbn) {
 		//健康保険合計を作成
-		SeikyuToukeiTotalMonthlySummaryDto kenhoDto = new SeikyuToukeiTotalMonthlySummaryDto();
-		kenhoDto.setTotalItemName(HmConst.SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_NAME);
-		kenhoDto.setTotalItemId(HmConst.SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID);
+		SeikyuToukeiMonthlySummaryReceiptDto kenhoDto = new SeikyuToukeiMonthlySummaryReceiptDto();
+		List<SeikyuToukeiMonthlySummaryReceiptDto> resultReceiptList = new ArrayList<SeikyuToukeiMonthlySummaryReceiptDto>();
+		if(receiptKindKbn == HmConst.SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID) {
+			kenhoDto.setReceiptKindName(HmConst.SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_NAME);
+		}else{
+			kenhoDto.setReceiptKindName(HmConst.SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_NAME);
+		}
 		kenhoDto.setKarteCount(0);
 		kenhoDto.setVisitCount(0);
 		kenhoDto.setTotalInjuredCount(0);
@@ -188,10 +179,11 @@ public class Hmma021O1Logic extends Hmma021Logic {
 		kenhoDto.setTwoPart(0);
 		kenhoDto.setThreePart(0);
 		kenhoDto.setFourPart(0);
+		kenhoDto.setFiveOrMorePart(0);
 		kenhoDto.setCopaymentAmount(0);
 		kenhoDto.setBillingAmount(0);
 		kenhoDto.setTotalAmount(0);
-		for(SeikyuToukeiMonthlySummaryDto stdsDto : seikyuToukeiMonthlyReceiptItems) {
+		for(SeikyuToukeiMonthlySummaryReceiptDto stdsDto : seikyuToukeiMonthlyReceiptItems) {
 			kenhoDto.setKarteCount(kenhoDto.getKarteCount() + stdsDto.getKarteCount());
 			kenhoDto.setVisitCount(kenhoDto.getVisitCount() + stdsDto.getVisitCount());
 			kenhoDto.setTotalInjuredCount(kenhoDto.getTotalInjuredCount() + stdsDto.getTotalInjuredCount());
@@ -199,6 +191,7 @@ public class Hmma021O1Logic extends Hmma021Logic {
 			kenhoDto.setTwoPart(kenhoDto.getTwoPart() + stdsDto.getTwoPart());
 			kenhoDto.setThreePart(kenhoDto.getThreePart() + stdsDto.getThreePart());
 			kenhoDto.setFourPart(kenhoDto.getFourPart() + stdsDto.getFourPart());
+			kenhoDto.setFiveOrMorePart(kenhoDto.getFiveOrMorePart() + stdsDto.getFiveOrMorePart());
 			kenhoDto.setCopaymentAmount(kenhoDto.getCopaymentAmount() + stdsDto.getCopaymentAmount());
 			kenhoDto.setBillingAmount(kenhoDto.getBillingAmount() + stdsDto.getBillingAmount());
 			kenhoDto.setTotalAmount(kenhoDto.getTotalAmount() + stdsDto.getTotalAmount());
@@ -225,8 +218,8 @@ public class Hmma021O1Logic extends Hmma021Logic {
 			kenhoDto.setKarteOfTotalAmountRateDsp("0");
 		}
 		//先頭行に健康保険合計
-		seikyuToukeiTotalMonthlyReceiptItems.add(0, kenhoDto);
-		return seikyuToukeiTotalMonthlyReceiptItems;
+		resultReceiptList.add(0, kenhoDto);
+		return resultReceiptList;
 	}
 
 	/**
@@ -290,5 +283,37 @@ public class Hmma021O1Logic extends Hmma021Logic {
 		sb = df.format(dblVar, sb, fp);
 
 		return sb.toString();
+	}
+
+	/**
+	 * レセコン平均項目の算出
+	 * @param seikyuToukeiTotalDailySummaryList
+	 * @return
+	 */
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> receiptAverageCalc(List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiSummaryList){
+		for(SeikyuToukeiMonthlySummaryReceiptDto stdsDto : seikyuToukeiSummaryList) {
+			//1カルテ当たりの平均来院回数
+			if(0 < stdsDto.getVisitCount() && 0 < stdsDto.getKarteCount()) {
+				stdsDto.setKarteOfVisitCountRate((float) stdsDto.getVisitCount() / (float) stdsDto.getKarteCount());
+				stdsDto.setKarteOfVisitCountRateDsp(floatRoundHalfUp(stdsDto.getKarteOfVisitCountRate()));
+			}else {
+				stdsDto.setKarteOfVisitCountRateDsp("0.0");
+			}
+			//1カルテ当たりの平均負傷数
+			if(0 < stdsDto.getTotalInjuredCount() && 0 < stdsDto.getKarteCount()) {
+				stdsDto.setKarteOfInjuredCountRate((float) stdsDto.getTotalInjuredCount() / (float) stdsDto.getKarteCount());
+				stdsDto.setKarteOfInjuredCountRateDsp(floatRoundHalfUp(stdsDto.getKarteOfInjuredCountRate()));
+			}else {
+				stdsDto.setKarteOfInjuredCountRateDsp("0.0");
+			}
+			//1カルテ当たりの金額
+			if(0 < stdsDto.getTotalAmount() && 0 < stdsDto.getKarteCount()) {
+				stdsDto.setKarteOfTotalAmountRate((float) stdsDto.getTotalAmount() / (float) stdsDto.getKarteCount());
+				stdsDto.setKarteOfTotalAmountRateDsp(floatRoundHalfUp2(stdsDto.getKarteOfTotalAmountRate()));
+			}else {
+				stdsDto.setKarteOfTotalAmountRateDsp("0");
+			}
+		}
+		return seikyuToukeiSummaryList;
 	}
 }

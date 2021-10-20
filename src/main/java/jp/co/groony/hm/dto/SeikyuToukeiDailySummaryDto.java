@@ -11,18 +11,11 @@ public class SeikyuToukeiDailySummaryDto {
 	private Integer companyCd;
 	private Integer officeCd;
 	private String openDate;
-	private String goodsId;
-	private String goodsName;
-	private String receiptKbn;
+	private String primaryItemKbn;
+	private String goodsGroup;
+	private String goodsGroupName;
 	private Integer karteCount;
 	private Integer visitCount;
-	private Integer totalInjuredCount;
-	private Integer onePart;
-	private Integer twoPart;
-	private Integer threePart;
-	private Integer fourPart;
-	private Integer copaymentAmount;
-	private Integer billingAmount;
 	private Integer totalAmount;
 	private String regUser;
 	private Timestamp regDate;
@@ -62,31 +55,31 @@ public class SeikyuToukeiDailySummaryDto {
 		this.openDate = openDate;
 	}
 
-	@Column("goods_id")
-	public String getGoodsId() {
-		return goodsId;
+	@Column("goods_group")
+	public String getGoodsGroup() {
+		return goodsGroup;
 	}
 
-	public void setGoodsId(String goodsId) {
-		this.goodsId = goodsId;
+	public void setGoodsGroup(String goodsGroup) {
+		this.goodsGroup = goodsGroup;
 	}
 
-	@Column("goods_name")
-	public String getGoodsName() {
-		return goodsName;
+	@Column("goods_group_name")
+	public String getGoodsGroupName() {
+		return goodsGroupName;
 	}
 
-	public void setGoodsName(String goodsName) {
-		this.goodsName = goodsName;
+	public void setGoodsGroupName(String goodsGroupName) {
+		this.goodsGroupName = goodsGroupName;
 	}
 
-	@Column("receipt_kbn")
-	public String getReceiptKbn() {
-		return receiptKbn;
+	@Column("primary_item_kbn")
+	public String getPrimaryItemKbn() {
+		return primaryItemKbn;
 	}
 
-	public void setReceiptKbn(String receiptKbn) {
-		this.receiptKbn = receiptKbn;
+	public void setPrimaryItemKbn(String primaryItemKbn) {
+		this.primaryItemKbn = primaryItemKbn;
 	}
 
 	@Column("karte_count")
@@ -105,69 +98,6 @@ public class SeikyuToukeiDailySummaryDto {
 
 	public void setVisitCount(Integer visitCount) {
 		this.visitCount = visitCount;
-	}
-
-	@Column("total_injured_count")
-	public Integer getTotalInjuredCount() {
-		return totalInjuredCount;
-	}
-
-	public void setTotalInjuredCount(Integer totalInjuredCount) {
-		this.totalInjuredCount = totalInjuredCount;
-	}
-
-	@Column("one_part")
-	public Integer getOnePart() {
-		return onePart;
-	}
-
-	public void setOnePart(Integer onePart) {
-		this.onePart = onePart;
-	}
-
-	@Column("two_part")
-	public Integer getTwoPart() {
-		return twoPart;
-	}
-
-	public void setTwoPart(Integer twoPart) {
-		this.twoPart = twoPart;
-	}
-
-	@Column("three_part")
-	public Integer getThreePart() {
-		return threePart;
-	}
-
-	public void setThreePart(Integer threePart) {
-		this.threePart = threePart;
-	}
-
-	@Column("four_part")
-	public Integer getFourPart() {
-		return fourPart;
-	}
-
-	public void setFourPart(Integer fourPart) {
-		this.fourPart = fourPart;
-	}
-
-	@Column("copayment_amount")
-	public Integer getCopaymentAmount() {
-		return copaymentAmount;
-	}
-
-	public void setCopaymentAmount(Integer copaymentAmount) {
-		this.copaymentAmount = copaymentAmount;
-	}
-
-	@Column("billing_amount")
-	public Integer getBillingAmount() {
-		return billingAmount;
-	}
-
-	public void setBillingAmount(Integer billingAmount) {
-		this.billingAmount = billingAmount;
 	}
 
 	@Column("total_amount")
