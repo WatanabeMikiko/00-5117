@@ -70,6 +70,26 @@ public class SalesExpHistoryDto extends SalesDto implements Serializable  {
 	 * 予約のカルテメモ
 	 */
 	private String reservationKarteMemo;
+	/**
+	 * 予約開始時刻（時）
+	 */
+	private Integer rsvStartTimeHour;
+	/**
+	 * 予約開始時刻（分）
+	 */
+	private Integer rsvStartTimeMinute;
+	/**
+	 * 予約終了時刻（時）
+	 */
+	private Integer rsvEndTimeHour;
+	/**
+	 * 予約終了時刻（分）
+	 */
+	private Integer rsvEndTimeMinute;
+	/**
+	 * メイン施術担当者名
+	 */
+	private String mainTherapistName;
 
 	/**
 	 * @return ofName
@@ -224,6 +244,76 @@ public class SalesExpHistoryDto extends SalesDto implements Serializable  {
 	 */
 	public void setReservationKarteMemo(String reservationKarteMemo) {
 		this.reservationKarteMemo = reservationKarteMemo;
+	}
+
+	/**
+	 * @return mainTherapistName
+	 */
+	public String getMainTherapistName() {
+		return mainTherapistName;
+	}
+
+	/**
+	 * @param mainTherapistName セットする mainTherapistName
+	 */
+	public void setMainTherapistName(String mainTherapistName) {
+		this.mainTherapistName = mainTherapistName;
+	}
+
+	/**
+	 * @return rsvStartTimeHour
+	 */
+	public Integer getRsvStartTimeHour() {
+		return rsvStartTimeHour;
+	}
+
+	/**
+	 * @param rsvStartTimeHour セットする rsvStartTimeHour
+	 */
+	public void setRsvStartTimeHour(Integer rsvStartTimeHour) {
+		this.rsvStartTimeHour = rsvStartTimeHour;
+	}
+
+	/**
+	 * @return rsvStartTimeMinute
+	 */
+	public Integer getRsvStartTimeMinute() {
+		return rsvStartTimeMinute;
+	}
+
+	/**
+	 * @param rsvStartTimeMinute セットする rsvStartTimeMinute
+	 */
+	public void setRsvStartTimeMinute(Integer rsvStartTimeMinute) {
+		this.rsvStartTimeMinute = rsvStartTimeMinute;
+	}
+
+	/**
+	 * @return rsvEndTimeHour
+	 */
+	public Integer getRsvEndTimeHour() {
+		return rsvEndTimeHour;
+	}
+
+	/**
+	 * @param rsvEndTimeHour セットする rsvEndTimeHour
+	 */
+	public void setRsvEndTimeHour(Integer rsvEndTimeHour) {
+		this.rsvEndTimeHour = rsvEndTimeHour;
+	}
+
+	/**
+	 * @return rsvEndTimeMinute
+	 */
+	public Integer getRsvEndTimeMinute() {
+		return rsvEndTimeMinute;
+	}
+
+	/**
+	 * @param rsvEndTimeMinute セットする rsvEndTimeMinute
+	 */
+	public void setRsvEndTimeMinute(Integer rsvEndTimeMinute) {
+		this.rsvEndTimeMinute = rsvEndTimeMinute;
 	}
 
 

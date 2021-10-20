@@ -5,8 +5,10 @@ import java.util.List;
 
 import jp.co.groony.hm.dao.SalesDetailsDao;
 import jp.co.groony.hm.dao.SalesExpHistoryDao;
+import jp.co.groony.hm.dao.ReservationDetailsDao;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesExpHistoryDto;
+import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.util.GrStr;
 
 
@@ -29,6 +31,11 @@ public class Hmma02805Logic extends Hmma028Logic {
 	 * 売上明細テーブルDAO
 	 */
 	public SalesDetailsDao salesDetailsDao;
+
+	/**
+	 * 予約詳細テーブルDAO
+	 */
+	public ReservationDetailsDao reservationDetailsDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -150,4 +157,14 @@ public class Hmma02805Logic extends Hmma028Logic {
 		return salesCourseTicketsDetailsDtoList;
 	}
 
+	/**
+	 * 未会計予約の商品名リスト
+	 */
+	public List<ReservationDetailsDto> selectUnaccountedReservationDetailsList(Integer companyCd,Integer officeCd, List<Long> reservationCdList) {
+		List<ReservationDetailsDto> rdList = new ArrayList<ReservationDetailsDto>();
+		if (reservationCdList != null && reservationCdList.isEmpty() != true) {
+			rdList = reservationDetailsDao.selectByReservationCdList(companyCd, officeCd, reservationCdList);
+		}
+		return rdList;
+	}
 }

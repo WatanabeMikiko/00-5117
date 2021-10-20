@@ -93,6 +93,18 @@ public interface SalesExpHistoryDao {
 				"rsv.term_id AS reservation_term_id, " +
 				"rsv.reservation_cd AS reservation_reservation_cd, " +
 				"rsv.karte_memo AS reservation_karte_memo " +
+				", extract(hour from rsv.reservation_start_time) AS rsv_start_time_hour " +
+				", extract(minute from rsv.reservation_start_time) AS rsv_start_time_minute " +
+				", extract(hour from rsv.reservation_end_time) AS rsv_end_time_hour " +
+				", extract(minute from rsv.reservation_end_time) AS rsv_end_time_minute, " +
+				"/*IF cutSalHuNameSize > 0*/ " +
+					"CASE WHEN /*cutSalHuNameSize*/10 < CHAR_LENGTH(hmt.main_therapist_name) " +
+						"THEN SUBSTR( hmt.main_therapist_name,1,/*cutSalHuNameSize*/10) || '...' " +
+						"ELSE hmt.main_therapist_name " +
+						"END " +
+				"-- ELSE " +
+					"hmt.main_therapist_name " +
+				"/*END*/ AS main_therapist_name " +
 			"FROM ( " +
 				"SELECT " +
 					"s.* " +
@@ -116,6 +128,8 @@ public interface SalesExpHistoryDao {
 					"r.sales_no, " +
 					"k.memo_text AS karte_memo, " +
 					"r.reservation_start_time " +
+					", r.reservation_end_time " +
+					", r.tantou_id " +
 				"FROM " +
 					"reservation r " +
 				"LEFT JOIN " +
@@ -146,6 +160,18 @@ public interface SalesExpHistoryDao {
 			"ON " +
 				"hu.company_cd = /*companyCd*/ " +
 				"AND hu.ha_user_id = sal.sal_ha_user_id " +
+			"LEFT JOIN (" +
+			"	SELECT " +
+			"		ha2.company_cd as main_tantou_company_cd, " +
+			"		ha2.ha_user_id as main_tantou_id, " +
+			"		ha2.ha_user_name as main_therapist_name " +
+			"	FROM " +
+			"		hansoku_user ha2 " +
+			"	WHERE " +
+			"		ha2.company_cd = /*companyCd*/ " +
+			") hmt " +
+			"ON hmt.main_tantou_company_cd = rsv.company_cd " +
+			"AND hmt.main_tantou_id = rsv.tantou_id " +
 			"ORDER BY " +
 				"COALESCE(sal.sal_open_date,rsv.reservation_date) DESC, sal.sal_sales_date DESC, rsv.reservation_start_time " +
 			"LIMIT " +

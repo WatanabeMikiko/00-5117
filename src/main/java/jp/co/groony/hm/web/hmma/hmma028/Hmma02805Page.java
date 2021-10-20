@@ -1,6 +1,7 @@
 package jp.co.groony.hm.web.hmma.hmma028;
 
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.dto.ReservationDetailsDto;
@@ -161,6 +162,39 @@ public class Hmma02805Page extends Hmma028Page {
 	@PageScope
 	public String goodsName;
 
+	/**
+	 * メイン施術担当者名
+	 */
+	@PageScope
+	public String mainTherapistName;
+
+	/**
+	 * 予約開始時刻（時）
+	 */
+	@PageScope
+	public String rsvStartTimeHour;
+	/**
+	 * 予約開始時刻（分）
+	 */
+	@PageScope
+	public String rsvStartTimeMinute;
+	/**
+	 * 予約終了時刻（時）
+	 */
+	@PageScope
+	public String rsvEndTimeHour;
+	/**
+	 * 予約終了時刻（分）
+	 */
+	@PageScope
+	public String rsvEndTimeMinute;
+
+	/**
+	 * 予約詳細（未会計の予約のみ）
+	 */
+	@PageScope
+	public List<ReservationDetailsDto> unaccountedReservationDetailsDtoItems;
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
@@ -279,6 +313,15 @@ public class Hmma02805Page extends Hmma028Page {
 
 		//施術履歴設定
 		this.salesItems = this.hmma02805Logic.selectSalesHistoryByKaiinNo(this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.kaiinNo, true);
+
+		// 未会計の予約コードをListにまとめ、予約詳細（が示す商品名）を取得する
+		List<Long> rsvcdList = new ArrayList<Long>();
+		for (SalesExpHistoryDto sal : this.salesItems ) {
+			if (sal.getSalesNo() == null) {
+				rsvcdList.add(sal.getReservationReservationCd());
+			}
+		}
+		this.unaccountedReservationDetailsDtoItems = this.hmma02805Logic.selectUnaccountedReservationDetailsList(this.getHansokuUserDto().getCompanyCd(), this.officeCd, rsvcdList);
 
 		return null;
 	}
@@ -408,4 +451,107 @@ public class Hmma02805Page extends Hmma028Page {
 		return 	"linkSubmit('hmma02805Form:salesItems:" + this.salesIndex + ":doHmma02806Sales');";
 	}
 
+	/**
+	 * 予約開始時刻（時）
+	 * @return 2桁の時
+	 */
+	public String getRsvStartTimeHour() {
+		String s = null;
+		if (null != this.salesIndex) {
+			Integer t = this.salesItems.get(this.salesIndex).getRsvStartTimeHour();
+			if (null != t) {
+				s = format2DigitsNumString(t);
+			}
+		}
+		return s;
+	}
+
+	/**
+	 * 予約開始時刻（分）
+	 * @return 2桁の分
+	 */
+	public String getRsvStartTimeMinute() {
+		String s = null;
+		if (null != this.salesIndex) {
+			Integer t = this.salesItems.get(this.salesIndex).getRsvStartTimeMinute();
+			if (null != t) {
+				s = format2DigitsNumString(t);
+			}
+		}
+		return s;
+	}
+
+	/**
+	 * 予約終了時刻（時）
+	 * @return 2桁の時
+	 */
+	public String getRsvEndTimeHour() {
+		String s = null;
+		if (null != this.salesIndex) {
+			Integer t = this.salesItems.get(this.salesIndex).getRsvEndTimeHour();
+			if (null != t) {
+				s = format2DigitsNumString(t);
+			}
+		}
+		return s;
+	}
+
+	/**
+	 * 予約終了時刻（分）
+	 * @return 2桁の分
+	 */
+	public String getRsvEndTimeMinute() {
+		String s = null;
+		if (null != this.salesIndex) {
+			Integer t = this.salesItems.get(this.salesIndex).getRsvEndTimeMinute();
+			if (null != t) {
+				s = format2DigitsNumString(t);
+			}
+		}
+		return s;
+	}
+
+	/**
+	 * 数値を2桁の文字列で返す
+	 */
+	private String format2DigitsNumString(Integer num) {
+		return String.format("%02d", num);
+	}
+
+	/**
+	 * メイン施術担当者名設定有無を返す
+	 */
+	public boolean isExistMainTherapistName() {
+		if (this.mainTherapistName == null || this.mainTherapistName.isEmpty() == true) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * 未会計予約の商品名を返す
+	 */
+	public String getUnaccountedReservationGoodsName() {
+		String slash = " ／ ";
+		Long rsvCd = this.salesItems.get(this.salesIndex).getReservationReservationCd();
+		StringBuffer goodsNameSb = new StringBuffer();
+		String goodsName = null;
+		if (rsvCd != null) {
+			for (ReservationDetailsDto rdDto : this.unaccountedReservationDetailsDtoItems) {
+				if (rdDto.getReservationCd().equals(rsvCd)) {
+					goodsNameSb.append(slash);
+					goodsNameSb.append(rdDto.getGoodsName());
+				}
+			}
+		}
+		// 1件以上の商品がある場合、先頭の" ／ "を削って戻り値にする
+		// 0件の場合は空文字列を戻り値にする
+		if (goodsNameSb.length() > 0) {
+			goodsName = goodsNameSb.substring(slash.length());
+		}
+		else {
+			goodsName = goodsNameSb.toString();
+		}
+		return goodsName;
+	}
 }

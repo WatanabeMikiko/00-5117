@@ -72,6 +72,29 @@ public interface ReservationDetailsDao {
 			Integer officeCd, String termId, Long reservationCd);
 
 	/**
+	 * 予約コードから取得
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return
+	 */
+	@Sql(
+		"select rd.*, g.gds_goods_name as goods_name from reservation_details rd " +
+		"left outer join goods g on (g.company_cd = rd.company_cd and g.gds_goods_id = rd.goods_id) " +
+		"where " +
+		"rd.company_cd = /*companyCd*/ " +
+		"and rd.office_cd = /*officeCd*/ " +
+		"and rd.reservation_cd IN /*reservationCdList*/(0,0) " +
+		"and rd.delete_flag != true " +
+		"order by rd.reservation_cd, rd.reservation_details_cd"
+			)
+	@Arguments( { "companyCd", "officeCd", "reservationCdList" })
+	public List<ReservationDetailsDto> selectByReservationCdList(Integer companyCd,
+			Integer officeCd, List<Long> reservationCdList);
+
+	/**
 	 * 予約から予約詳細と商品グループ名を取得
 	 * @param companyCd
 	 * @param officeCd
