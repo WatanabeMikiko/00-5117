@@ -195,6 +195,12 @@ public class Hmma02805Page extends Hmma028Page {
 	@PageScope
 	public List<ReservationDetailsDto> unaccountedReservationDetailsDtoItems;
 
+	/**
+	 * 予約済みコースチケット詳細リスト（未会計の予約のみ）
+	 */
+	@PageScope
+	public List<SalesCourseTicketsDetailsDto> reservedCourseTicketsDetailsDtoItems;
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
@@ -322,6 +328,7 @@ public class Hmma02805Page extends Hmma028Page {
 			}
 		}
 		this.unaccountedReservationDetailsDtoItems = this.hmma02805Logic.selectUnaccountedReservationDetailsList(this.getHansokuUserDto().getCompanyCd(), this.officeCd, rsvcdList);
+		this.reservedCourseTicketsDetailsDtoItems = this.hmma02805Logic.selectReservedCourseTicketsDetailsList(this.getHansokuUserDto().getCompanyCd(), rsvcdList);
 
 		return null;
 	}
@@ -529,7 +536,7 @@ public class Hmma02805Page extends Hmma028Page {
 	}
 
 	/**
-	 * 未会計予約の商品名を返す
+	 * 未会計予約の商品名・コースチケット名を返す
 	 */
 	public String getUnaccountedReservationGoodsName() {
 		String slash = " ／ ";
@@ -543,7 +550,17 @@ public class Hmma02805Page extends Hmma028Page {
 					goodsNameSb.append(rdDto.getGoodsName());
 				}
 			}
+
+			for (SalesCourseTicketsDetailsDto sctdDto : this.reservedCourseTicketsDetailsDtoItems ) {
+				if (sctdDto.getReservationCd().equals(rsvCd)) {
+					goodsNameSb.append(slash);
+					goodsNameSb.append(this.hmma02805Logic.compileCourseTicketsDisplayName(
+							sctdDto.getGoodsName(), sctdDto.getSalesRoundNo(), sctdDto.getCtdName())
+					);
+				}
+			}
 		}
+
 		// 1件以上の商品がある場合、先頭の" ／ "を削って戻り値にする
 		// 0件の場合は空文字列を戻り値にする
 		if (goodsNameSb.length() > 0) {

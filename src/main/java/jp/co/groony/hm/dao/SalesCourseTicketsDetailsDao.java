@@ -70,6 +70,24 @@ public interface SalesCourseTicketsDetailsDao {
 	public List<SalesCourseTicketsDetailsDto> selectUsedBySalesNo(Integer companyCd, Integer usedOfficeCd, String usedTermId, Integer usedSalesNo);
 
 	/**
+	 * 予約済みかつ未会計のチケットを予約コードリストで一括取得
+	 *
+	 * @param companyCd
+	 * @param reservationCdList
+	 * @return
+	 */
+	@Sql(
+			"select sctd.*, sct.goods_name, sct.goods_group from sales_course_tickets_details sctd " +
+			"inner join sales_course_tickets sct on (sctd.company_cd = sct.company_cd and sctd.office_cd = sct.office_cd and sctd.term_id = sct.term_id and sctd.sales_course_tickets_no = sct.sales_course_tickets_no) " +
+			"where sctd.company_cd = /*companyCd*/ " +
+			"and sctd.reservation_cd in /*reservationCdList*/(0,0) " +
+			"and sctd.used_sales_no is null " +
+			"order by sctd.sales_course_tickets_no, sctd.sales_round_no"
+		)
+	@Arguments( { "companyCd", "reservationCdList" })
+	public List<SalesCourseTicketsDetailsDto> selectReservedListByReservationCd(Integer companyCd, List<Long> reservationCdList);
+
+	/**
 	 * 販売済コースチケット（返品）を取得
 	 *
 	 * @param companyCd

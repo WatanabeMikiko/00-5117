@@ -67,6 +67,25 @@ public class Hmma02805Logic extends Hmma028Logic {
 	}
 
 	/**
+	 * 予約・施術メモで表示する形式のコースチケット名文字列を作成し返す
+	 *
+	 * @param goodsName
+	 * @param salesRoundNo
+	 * @param ctdName
+	 * @return
+	 */
+	public String compileCourseTicketsDisplayName(String goodsName, Integer salesRoundNo, String ctdName) {
+		// "チケット名 回数.販売時施術名称" の形式
+		StringBuffer sbCtd = new StringBuffer();
+		sbCtd.append(goodsName);
+		sbCtd.append(" ");
+		sbCtd.append(salesRoundNo);
+		sbCtd.append(".");
+		sbCtd.append(ctdName);
+		return sbCtd.toString();
+	}
+
+	/**
 	 * 利用コースチケット
 	 *
 	 * @param companyCd
@@ -81,18 +100,14 @@ public class Hmma02805Logic extends Hmma028Logic {
 		List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsDtoList = salesCourseTicketsDetailsDao.selectUsedBySalesNo(companyCd, usedOfficeCd, usedTermId, usedSalesNo);
 		if (salesCourseTicketsDetailsDtoList != null && salesCourseTicketsDetailsDtoList.size() > 0) {
 
-			StringBuffer sbCtd = null;
     		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : salesCourseTicketsDetailsDtoList) {
 
 				// サービス
-				sbCtd = new StringBuffer();
-	    		sbCtd.append(salesCourseTicketsDetailsDto.getGoodsName());
-	    		sbCtd.append(" ");
-	    		sbCtd.append(salesCourseTicketsDetailsDto.getSalesRoundNo());
-	    		sbCtd.append(".");
-	    		sbCtd.append(salesCourseTicketsDetailsDto.getCtdName());
-
-            	salesCourseTicketsDetailsDto.setGoodsName(sbCtd.toString());
+    			salesCourseTicketsDetailsDto.setGoodsName(this.compileCourseTicketsDisplayName(
+    					salesCourseTicketsDetailsDto.getGoodsName()
+    					, salesCourseTicketsDetailsDto.getSalesRoundNo()
+    					, salesCourseTicketsDetailsDto.getCtdName())
+    			);
 
     		}
     		/*
@@ -166,5 +181,20 @@ public class Hmma02805Logic extends Hmma028Logic {
 			rdList = reservationDetailsDao.selectByReservationCdList(companyCd, officeCd, reservationCdList);
 		}
 		return rdList;
+	}
+
+	/**
+	 * 未会計予約のコースチケット詳細リスト
+	 *
+	 * @param companyCd
+	 * @param reservationCdList
+	 * @return
+	 */
+	public List<SalesCourseTicketsDetailsDto> selectReservedCourseTicketsDetailsList(Integer companyCd, List<Long> reservationCdList) {
+		List<SalesCourseTicketsDetailsDto> sctdList = new ArrayList<SalesCourseTicketsDetailsDto>();
+		if (reservationCdList != null && reservationCdList.isEmpty() != true) {
+			sctdList = this.salesCourseTicketsDetailsDao.selectReservedListByReservationCd(companyCd, reservationCdList);
+		}
+		return sctdList;
 	}
 }
