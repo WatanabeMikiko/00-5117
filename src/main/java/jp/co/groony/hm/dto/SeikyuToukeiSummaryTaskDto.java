@@ -13,7 +13,9 @@ public class SeikyuToukeiSummaryTaskDto implements Serializable {
 	 * serialVersionUID
 	 */
 	private static final long serialVersionUID = 1581672722353179572L;
-
+/*----------------------------------------------*/
+/* DB項目	 									*/
+/*----------------------------------------------*/
 	/**
 	 * 会社コード
 	 */

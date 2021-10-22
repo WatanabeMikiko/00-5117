@@ -71,39 +71,89 @@ public class Hmma021O1Page extends Hmma021Page {
 	 */
 	@PageScope
 	public List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiTotalMonthlyItems;
-
+	/**
+	 * レセコン種別名
+	 */
 	@PageScope
 	public String receiptKindName;
+	/**
+	 * 商品グループ名
+	 */
 	@PageScope
 	public String goodsGroupName;
+	/**
+	 * カルテ枚数
+	 */
 	@PageScope
 	public Integer karteCount;
+	/**
+	 * 来院数
+	 */
 	@PageScope
 	public Integer visitCount;
+	/**
+	 * 総負傷数
+	 */
 	@PageScope
 	public Integer totalInjuredCount;
+	/**
+	 * １部位
+	 */
 	@PageScope
 	public Integer onePart;
+	/**
+	 * ２部位
+	 */
 	@PageScope
 	public Integer twoPart;
+	/**
+	 * ３部位
+	 */
 	@PageScope
 	public Integer threePart;
+	/**
+	 * ４部位
+	 */
 	@PageScope
 	public Integer fourPart;
+	/**
+	 * ５部位以上
+	 */
 	@PageScope
 	public Integer fiveOrMorePart;
+	/**
+	 * 窓口負担額
+	 */
 	@PageScope
 	public Integer copaymentAmount;
+	/**
+	 * 請求額
+	 */
 	@PageScope
 	public Integer billingAmount;
+	/**
+	 * 総金額
+	 */
 	@PageScope
 	public Integer totalAmount;
+	/**
+	 * 平均来院回数表示用
+	 */
 	@PageScope
 	public String karteOfVisitCountRateDsp;
+	/**
+	 * 平均負傷数表示用
+	 */
 	@PageScope
 	public String karteOfInjuredCountRateDsp;
+	/**
+	 * 平均金額表示用
+	 */
 	@PageScope
 	public String karteOfTotalAmountRateDsp;
+	/**
+	 * 総来院数
+	 */
 	@PageScope
 	@NumberConverter(pattern = "#,##0;▲#,##0")
 	public Long totalHeadCount;

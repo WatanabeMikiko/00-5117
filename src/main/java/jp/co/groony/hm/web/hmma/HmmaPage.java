@@ -1208,4 +1208,13 @@ public abstract class HmmaPage extends HmPage {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_AMSALON));
 	}
 
+	/**
+	 * 請求統計表カスタマイズ判定
+	 * ハートメディカル様
+	 * @return
+	 */
+	public boolean isCustomizeSeikyuToukeiHyou() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA021_SEIKYU_TOUKEI));
+	}
+
 }

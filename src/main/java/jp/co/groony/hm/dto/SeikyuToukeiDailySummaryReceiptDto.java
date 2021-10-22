@@ -1,39 +1,131 @@
 package jp.co.groony.hm.dto;
 
+import java.io.Serializable;
 import java.sql.Timestamp;
 
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
 @Bean(table="seikyu_toukei_daily_summary_receipt")
-public class SeikyuToukeiDailySummaryReceiptDto {
+public class SeikyuToukeiDailySummaryReceiptDto implements Serializable {
 
+	/**
+	 * serialVersionUID
+	 */
+	private static final long serialVersionUID = 1816630317242481081L;
+/*----------------------------------------------*/
+/* DB項目	 									*/
+/*----------------------------------------------*/
+	/**
+	 * 会社コード
+	 */
 	private Integer companyCd;
+	/**
+	 * 店舗コード
+	 */
 	private Integer officeCd;
+	/**
+	 * 営業日
+	 */
 	private String openDate;
+	/**
+	 * 項目区分(小項目：0, 大項目：1)
+	 */
 	private String primaryItemKbn;
+	/**
+	 * レセコン種別ID
+	 */
 	private Integer receiptKindId;
+	/**
+	 * レセコン種別名
+	 */
 	private String receiptKindName;
+	/**
+	 * カルテ枚数
+	 */
 	private Integer karteCount;
+	/**
+	 * 来院数
+	 */
 	private Integer visitCount;
+	/**
+	 * 総負傷数
+	 */
 	private Integer totalInjuredCount;
+	/**
+	 * １部位
+	 */
 	private Integer onePart;
+	/**
+	 * ２部位
+	 */
 	private Integer twoPart;
+	/**
+	 * ３部位
+	 */
 	private Integer threePart;
+	/**
+	 * ４部位
+	 */
 	private Integer fourPart;
+	/**
+	 * ５部位以上
+	 */
 	private Integer fiveOrMorePart;
+	/**
+	 * 窓口負担額
+	 */
 	private Integer copaymentAmount;
+	/**
+	 * 請求額
+	 */
 	private Integer billingAmount;
+	/**
+	 * 総金額
+	 */
 	private Integer totalAmount;
+	/**
+	 * 登録ユーザ
+	 */
 	private String regUser;
+	/**
+	 * 登録日付
+	 */
 	private Timestamp regDate;
+	/**
+	 * 更新ユーザ
+	 */
 	private String updUser;
+	/**
+	 * 更新日付
+	 */
 	private Timestamp updDate;
+/*----------------------------------------------*/
+/* DB以外の項目	 								*/
+/*----------------------------------------------*/
+	/**
+	 * 平均来院回数
+	 */
 	private Float karteOfVisitCountRate;
+	/**
+	 * 平均負傷数
+	 */
 	private Float karteOfInjuredCountRate;
+	/**
+	 * 平均金額
+	 */
 	private Float karteOfTotalAmountRate;
+	/**
+	 * 平均来院回数表示用
+	 */
 	private String karteOfVisitCountRateDsp;
+	/**
+	 * 平均負傷数表示用
+	 */
 	private String karteOfInjuredCountRateDsp;
+	/**
+	 * 平均金額表示用
+	 */
 	private String karteOfTotalAmountRateDsp;
 
 	@Column("company_cd")

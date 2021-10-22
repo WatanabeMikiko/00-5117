@@ -1,31 +1,100 @@
 package jp.co.groony.hm.dto;
 
+import java.io.Serializable;
 import java.sql.Timestamp;
 
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
 @Bean(table="seikyu_toukei_monthly_summary")
-public class SeikyuToukeiMonthlySummaryDto {
+public class SeikyuToukeiMonthlySummaryDto implements Serializable {
 
+	/**
+	 * serialVersionUID
+	 */
+	private static final long serialVersionUID = 3518786428840046484L;
+/*----------------------------------------------*/
+/* DB項目	 									*/
+/*----------------------------------------------*/
+	/**
+	 * 会社コード
+	 */
 	private Integer companyCd;
+	/**
+	 * 店舗コード
+	 */
 	private Integer officeCd;
+	/**
+	 * 営業日
+	 */
 	private String openDate;
+	/**
+	 * 項目区分(小項目：0, 大項目：1)
+	 */
 	private String primaryItemKbn;
+	/**
+	 * 商品グループ
+	 */
 	private String goodsGroup;
+	/**
+	 * 商品グループ名
+	 */
 	private String goodsGroupName;
+	/**
+	 * カルテ枚数
+	 */
 	private Integer karteCount;
+	/**
+	 * 来院数
+	 */
 	private Integer visitCount;
+	/**
+	 * 総金額
+	 */
 	private Integer totalAmount;
+	/**
+	 * 登録ユーザ
+	 */
 	private String regUser;
+	/**
+	 * 登録日付
+	 */
 	private Timestamp regDate;
+	/**
+	 * 更新ユーザ
+	 */
 	private String updUser;
+	/**
+	 * 更新日付
+	 */
 	private Timestamp updDate;
+
+/*----------------------------------------------*/
+/* DB以外の項目	 								*/
+/*----------------------------------------------*/
+	/**
+	 * 平均来院回数
+	 */
 	private Float karteOfVisitCountRate;
+	/**
+	 * 平均負傷数
+	 */
 	private Float karteOfInjuredCountRate;
+	/**
+	 * 平均金額
+	 */
 	private Float karteOfTotalAmountRate;
+	/**
+	 * 平均来院回数表示用
+	 */
 	private String karteOfVisitCountRateDsp;
+	/**
+	 * 平均負傷数表示用
+	 */
 	private String karteOfInjuredCountRateDsp;
+	/**
+	 * 平均金額表示用
+	 */
 	private String karteOfTotalAmountRateDsp;
 
 	@Column("company_cd")
