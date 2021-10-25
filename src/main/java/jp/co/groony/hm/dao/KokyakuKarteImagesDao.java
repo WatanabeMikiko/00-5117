@@ -5,11 +5,11 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
+import jp.co.groony.hm.dto.KokyakuKarteImagesDto;
+
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
-
-import jp.co.groony.hm.dto.KokyakuKarteImagesDto;
 
 /**
  * 顧客カルテ画像Dao
@@ -67,14 +67,6 @@ public interface KokyakuKarteImagesDao {
 			"   kokyaku_karte_images  " +
 			" WHERE " +
 			"   kokyaku_cd = /*kokyaku_cd*/  " +
-
-				//表示順(sort_no)が重複すると正常に表示できなくなるため重複分を排除する
-				"AND krt_image_no IN ( " +
-					"SELECT DISTINCT first_value(krt_image_no) OVER(PARTITION BY sort_no ORDER BY krt_image_no) " +
-					"FROM kokyaku_karte_images " +
-					"WHERE kokyaku_cd = /*kokyaku_cd*/ " +
-				") " +
-
 			" ORDER BY " +
 			"   sort_no ")
 	@Arguments("kokyaku_cd")
@@ -93,21 +85,6 @@ public interface KokyakuKarteImagesDao {
 			"   kokyaku_cd = /*kokyaku_cd*/")
 	@Arguments("kokyaku_cd")
 	public Integer selectMaxKrtImageNo(Integer kokyakuCd);
-
-	/**
-	 * 表示順(sort_no)が存在するか
-	 * @param kokyakuCd
-	 * @param sortNo
-	 * @return
-	 */
-	@Sql(	"SELECT EXISTS( " +
-				"SELECT * " +
-				"FROM kokyaku_karte_images " +
-				"WHERE kokyaku_cd = /*kokyakuCd*/ " +
-				"AND sort_no = /*sortNo*/ " +
-			") ")
-	@Arguments({"kokyakuCd", "sortNo"})
-	public boolean isExistsSortNo(Integer kokyakuCd, Integer sortNo);
 
 	/**
 	 * 挿入
