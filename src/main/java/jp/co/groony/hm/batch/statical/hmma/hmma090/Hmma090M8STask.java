@@ -14,6 +14,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLSession;
+
 import org.apache.log4j.Logger;
 
 import jp.co.groony.hm.HmConst;
@@ -283,6 +287,12 @@ public abstract class Hmma090M8STask extends HmSTask {
 
 		String urlString = "https://fcm.googleapis.com/fcm/send";
         try {
+			HttpsURLConnection.setDefaultHostnameVerifier(new HostnameVerifier() {
+				@Override
+				public boolean verify(String hostname, SSLSession session) {
+					return true;
+				}
+			});
             URL url = new URL(urlString);
             URLConnection uc = url.openConnection();
             uc.setDoOutput(true);//POST可能にする
