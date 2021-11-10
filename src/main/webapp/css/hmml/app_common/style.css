@@ -491,6 +491,7 @@ ul.infolist li a .tablebox .linkarrow img										{width:18px; height:18px;}
 .myprofile .profilecontainer ul li label .displaytable															{width:100%; display:table;}
 .myprofile .profilecontainer ul li label .displaytable > div													{vertical-align:middle; display:table-cell;}
 .myprofile .profilecontainer ul li label .displaytable > div input[type="text"]									{width:100%; text-align:right; background:none; outline:none;}
+.myprofile .profilecontainer ul li label .displaytable > div input[type="password"]									{width:100%; text-align:right; background:none; outline:none;}
 .myprofile .profilecontainer ul li label .displaytable > div input[type="checkbox"]								{display:none;}
 .myprofile .profilecontainer ul li label .displaytable > div select												{width:100%; text-align:right; background:none; border:none; padding-right:15px; outline:none; -webkit-appearance:none; -moz-appearance:none; appearance:none;}
 .myprofile .profilecontainer ul li .displaytable .th															{font-size:12px;}
