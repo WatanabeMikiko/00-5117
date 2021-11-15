@@ -10,7 +10,11 @@ import org.seasar.dao.annotation.tiger.Sql;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.SeikyuToukeiSummaryTaskDto;
 
-
+/**
+ * 請求統計集計バッチ制御 Dao
+ * @author a.satou
+ *
+ */
 @S2Dao(bean=SeikyuToukeiSummaryTaskDto.class)
 public interface SeikyuToukeiSummaryTaskDao {
 
@@ -123,6 +127,26 @@ public interface SeikyuToukeiSummaryTaskDao {
 				"AND stst.proc_stat = '" + HmConst.SALES_DAILY_SUMMARY_PROC_STAT_UNPROCESSED + "'")
 	@Arguments({ "companyCd", "officeCd", "startDate", "endDate" })
 	public boolean selectIsExistUnprocessedDataByCoOfOpenDateRange(Integer companyCd, Integer officeCd, String startDate, String endDate);
+
+	/**
+	 * 集計中のデータがあるか？
+	 * @param companyCd
+	 * @param officeCd
+	 * @param openDate
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"COUNT(1) > 0 " +
+			"FROM " +
+				"seikyu_toukei_summary_task stst " +
+			"WHERE " +
+				"stst.proc_stat = '" + HmConst.SEIKYU_TOUKEI_SUMMARY_PROC_STAT_PROCESSING + "'" +
+				"/*IF companyCd != null*/AND stst.company_cd = /*companyCd*/ /*END*/ " +
+				"/*IF officeCd != null*/AND stst.office_cd = /*officeCd*/ /*END*/ " +
+				"/*IF startDate != null && endDate != null*/AND stst.open_date BETWEEN /*startDate*/ AND /*endDate*/ /*END*/ "
+				)
+	@Arguments({ "companyCd", "officeCd", "startDate", "endDate" })
+	public boolean selectIsExistProcessing(Integer companyCd, Integer officeCd, String startDate, String endDate);
 
 	/**
 	 * 一覧を取得、100件まで。

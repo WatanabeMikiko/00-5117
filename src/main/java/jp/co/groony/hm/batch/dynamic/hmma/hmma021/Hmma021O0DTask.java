@@ -91,10 +91,14 @@ public class Hmma021O0DTask extends HmDTask{
 
 			// タスク初期処理
 			if( true == this.initProc() ) {
+				if(8 == this.pOpenDate.length()) {
+					this.seikyuToukeiSummaryLogic.insertSeikyuToukeiSummaryTask(this.pCompanyCd, this.pOfficeCd, this.pOpenDate, this.pOpenDate, HmConst.WEB_SYSTEM_USERID);
+				}else if(6 == this.pOpenDate.length()){
+					this.seikyuToukeiSummaryLogic.insertSeikyuToukeiMonthlySummaryTask(this.pCompanyCd, this.pOfficeCd, this.pOpenDate, this.pOpenDate, HmConst.WEB_SYSTEM_USERID);
+				}
 
 				//集計データを作成する
-				List<Exception> exceptionList = this.seikyuToukeiSummaryLogic.create(this.pCompanyCd, this.pOfficeCd, this.pOpenDate, this.pOpenDate, HmConst.BATCH_SYSTEM_USERID);
-
+				List<Exception> exceptionList = this.seikyuToukeiSummaryLogic.create(this.pCompanyCd, this.pOfficeCd, this.pOpenDate, this.pOpenDate, HmConst.WEB_SYSTEM_USERID);
 				//エラーログ
 				for(Exception exception : exceptionList){
 					this.exceptionPrint(exception);
@@ -163,5 +167,32 @@ public class Hmma021O0DTask extends HmDTask{
 		return true;
 	}
 
+	/**
+	 * @return officeDao
+	 */
+	public OfficeDao getOfficeDao() {
+		return officeDao;
+	}
+
+	/**
+	 * @param officeDao セットする officeDao
+	 */
+	public void setOfficeDao(OfficeDao officeDao) {
+		this.officeDao = officeDao;
+	}
+
+	/**
+	 * @return salesDailySummaryLogic
+	 */
+	public SeikyuToukeiSummaryLogic getSeikyuToukeiSummaryLogic() {
+		return seikyuToukeiSummaryLogic;
+	}
+
+	/**
+	 * @param salesDailySummaryLogic セットする salesDailySummaryLogic
+	 */
+	public void setSeikyuToukeiSummaryLogic(SeikyuToukeiSummaryLogic seikyuToukeiSummaryLogic) {
+		this.seikyuToukeiSummaryLogic = seikyuToukeiSummaryLogic;
+	}
 
 }

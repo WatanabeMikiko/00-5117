@@ -311,4 +311,14 @@
 
 	<!-- 他社レセコン csv顧客連携ロジック  -->
 	<component name="OutsideKokyakuRezeptLinkLogic" class="jp.co.groony.hm.logic.OutsideKokyakuRezeptLinkLogic" instance="prototype"/>
+
+	<!--請求統計集計タスク -->
+	<component name="hmma021O0" class="jp.co.groony.hm.batch.dynamic.hmma.hmma021.Hmma021O0DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
+	</component>
+
+	<!-- 請求統計集計作成ロジック  -->
+	<component name="SeikyuToukeiSummaryLogic" class="jp.co.groony.hm.logic.SeikyuToukeiSummaryLogic" instance="prototype"/>
 </components>

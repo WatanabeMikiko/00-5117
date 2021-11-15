@@ -5,6 +5,8 @@ import java.sql.Date;
 import java.text.ParseException;
 import java.util.List;
 
+import javax.faces.internal.FacesMessageUtil;
+
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -385,6 +387,25 @@ public class Hmma021O0Page extends Hmma021Page {
 	public Class<?> doHmma021O1(){
 		//請求統計表－月別 画面に遷移
 		return Hmma021O1Page.class;
+	}
+
+	/**
+	 * 再集計ボタン処理
+	 * @return
+	 */
+	public Class<?> doCreateSummary(){
+		//選択中の単独店舗グループコードから店舗コード取得
+		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+		//実行中タスクの確認
+		boolean executionFlag = this.hmma021O0Logic.executionTaskCheck(this.hansokuUserDto.getCompanyCd(), officeCd, this.kijyunDate);
+		if(executionFlag) {
+			FacesMessageUtil.addErrorMessage("Iapp1238");
+			return null;
+		}
+		//実行処理
+		this.hmma021O0Logic.registSeikyuToukeiDTask(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToStr(this.kijyunDate, "yyyyMMdd"));
+		FacesMessageUtil.addErrorMessage("Iapp1239");
+		return null;
 	}
 
 	/**

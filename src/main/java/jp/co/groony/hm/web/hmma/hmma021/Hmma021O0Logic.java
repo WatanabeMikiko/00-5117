@@ -11,6 +11,7 @@ import java.util.List;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.SeikyuToukeiDailySummaryDao;
 import jp.co.groony.hm.dao.SeikyuToukeiDailySummaryReceiptDao;
+import jp.co.groony.hm.dao.SeikyuToukeiSummaryTaskDao;
 import jp.co.groony.hm.dto.SeikyuToukeiDailySummaryDto;
 import jp.co.groony.hm.dto.SeikyuToukeiDailySummaryReceiptDto;
 import jp.co.groony.util.GrDate;
@@ -28,6 +29,11 @@ public class Hmma021O0Logic extends Hmma021Logic {
 	 * 請求統計集計レセコン Dao
 	 */
 	public SeikyuToukeiDailySummaryReceiptDao seikyuToukeiDailySummaryReceiptDao;
+	/**
+	 * 請求統計集計レセコン Dao
+	 */
+	public SeikyuToukeiSummaryTaskDao seikyuToukeiSummaryTaskDao;
+
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -318,4 +324,17 @@ public class Hmma021O0Logic extends Hmma021Logic {
 			}
 			return seikyuToukeiSummaryList;
 		}
+
+		/**
+		 * 請求統計集計
+		 * @param companyCd
+		 * @param officeCd
+		 * @param openDate
+		 */
+		public boolean executionTaskCheck(Integer companyCd,Integer officeCd, Date openDate){
+			return this.seikyuToukeiSummaryTaskDao.selectIsExistProcessing(null, null, null, null);
+
+		}
+
+
 }

@@ -411,7 +411,8 @@ public class SeikyuToukeiSummaryLogic {
 				//月別集計　yyyyMMdd(6桁)
 				this.createMonthSummary(task, haUserId);
 			}
-
+			//レセコンデータ集計
+			this.createReceiptData(task.getCompanyCd(), task.getOfficeCd(), task.getOpenDate(), task.getOpenDate(), HmConst.BATCH_SYSTEM_USERID);
 
 			Thread.sleep(100);
 

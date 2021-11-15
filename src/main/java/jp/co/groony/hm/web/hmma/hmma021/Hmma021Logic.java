@@ -15,9 +15,9 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
 
 import org.apache.log4j.Logger;
 
@@ -64,6 +64,7 @@ import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HmDynamicTaskLogic;
 import jp.co.groony.hm.logic.HmTenpoGroupLogic;
 import jp.co.groony.hm.logic.SalesDailySummaryLogic;
+import jp.co.groony.hm.logic.SeikyuToukeiSummaryLogic;
 import jp.co.groony.hm.web.hmma.HmmaLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
@@ -396,6 +397,21 @@ public class Hmma021Logic extends HmmaLogic {
 	 * 月フォーマット
 	 */
 	public static final DecimalFormat MONTH_FORMAT = new DecimalFormat("00");
+
+	/**
+	 * 請求統計表集計タスク機能ID
+	 */
+	public static final String DTASK_STS_FID = "hmma021O0";
+
+	/**
+	 * 請求統計表集計タスク
+	 */
+	public static final String DTASK_STS_NOTE = "請求統計表集計タスク";
+
+	/**
+	 * 請求統計表集計計作成ロジック
+	 */
+	public SeikyuToukeiSummaryLogic seikyuToukeiSummaryLogic;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -4016,6 +4032,50 @@ public class Hmma021Logic extends HmmaLogic {
 		}
 
 		return dailyStartOpenDate;
+	}
+
+	  /**
+     * 売上集計(パーティショニング)タスク登録
+     * @param companyCd
+     * @param officeCd
+     * @param openDate
+     * @return dtaskId
+     */
+	public Integer registSeikyuToukeiDTask(Integer companyCd, Integer officeCd, String openDate) {
+
+		//請求統計表集計タスクを取得
+		List<DynamicTaskDto> dTaskList = this.dynamicTaskDao.selectByFunctionId(DTASK_STS_FID);
+
+		//請求統計表集計タスクに同じ店舗の同じ営業日が無いか確認する。
+		Integer dtaskId = null;
+		for(DynamicTaskDto dTask : dTaskList){
+			if(GrStr.compareString(companyCd.toString(), dTask.getDtParam1())
+					&& GrStr.compareString(officeCd.toString(), dTask.getDtParam2())
+					&& GrStr.compareString(openDate, dTask.getDtParam3()) ){
+				//初期状態又は即時起動中のデータがあればそのidを取得する
+				if(HmConst.TK_STS_INIT.equals(dTask.getDtStatus())
+						|| HmConst.TK_STS_NONDELAY_BOOT.equals(dTask.getDtStatus())){
+					dtaskId = dTask.getDtaskId();
+				}
+			}
+		}
+
+		//同じ店舗、同じ営業日のデータがすでにあるので、新たに登録しない
+		if(dtaskId != null){
+			return dtaskId;
+		}
+
+		//請求統計表集計タスクのパラメータ作成
+		List<String> dtParamList = new ArrayList<String>();
+		//会社コード
+		dtParamList.add(companyCd.toString());
+		//オフィスコード
+		dtParamList.add(officeCd.toString());
+		//営業日
+		dtParamList.add(openDate);
+		//即時起動
+		return this.hmDynamicTaskLogic.registNonDelayDTask( DTASK_STS_FID, companyCd, DTASK_STS_NOTE, dtParamList, HmConst.WEB_SYSTEM_USERID);
+
 	}
 
 }
