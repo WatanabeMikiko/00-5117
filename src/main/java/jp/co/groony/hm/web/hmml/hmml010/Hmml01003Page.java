@@ -538,6 +538,13 @@ public class Hmml01003Page extends Hmml010Page {
 				}
 			}
 
+			// 担当者未定モード [パラメータ] hmml01001.skip = "on" でスキップ
+			if (GrStr.compareString(this.hmCommonLogic.getStrParam(this.sCompanyCd, null, "hmml01001.skip"), HmConst.PARAM_ON)) {
+				this.hmml01001SkipFlg = true;
+			} else {
+				this.hmml01001SkipFlg = false;
+			}
+
 			// HMML共通データ設定
 			if(null == this.hmmlDataDto)
 				this.hmmlDataDto = new HmmlDataDto();

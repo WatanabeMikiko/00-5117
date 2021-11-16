@@ -13,6 +13,14 @@ import javax.faces.internal.FacesMessageUtil;
 import javax.faces.internal.ValidatorChain;
 import javax.faces.validator.Validator;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.Equal;
+import org.seasar.teeda.extension.annotation.validator.Length;
+import org.seasar.teeda.extension.annotation.validator.RegularExpression;
+import org.seasar.teeda.extension.annotation.validator.Required;
+import org.seasar.teeda.extension.validator.TRequiredValidator;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.converter.DateListConverter;
 import jp.co.groony.hm.dto.FormListDto;
@@ -22,14 +30,6 @@ import jp.co.groony.hm.dto.KokyakuSelfRegistrationSettingDto;
 import jp.co.groony.hm.logic.GenerationLogic;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Equal;
-import org.seasar.teeda.extension.annotation.validator.Length;
-import org.seasar.teeda.extension.annotation.validator.RegularExpression;
-import org.seasar.teeda.extension.annotation.validator.Required;
-import org.seasar.teeda.extension.validator.TRequiredValidator;
 
 /**
  * PC用会員ページ － 会員情報 表示画面
@@ -376,6 +376,12 @@ public class Hmml00101Page extends Hmml001Page {
 	@PageScope
 	public boolean outsideRezeptLinkFlg;
 
+	/**
+	 * hmml01001スキップフラグ
+	 */
+	@PageScope
+	public boolean hmml01001SkipFlg;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -394,6 +400,14 @@ public class Hmml00101Page extends Hmml001Page {
 	 * @return Class
 	 */
 	public Class<? extends HmmlPage> initialize() {
+
+		// 担当者未定モード [パラメータ] hmml01001.skip = "on" でスキップ
+		if (GrStr.compareString(this.hmCommonLogic.getStrParam(this.sCompanyCd, null, "hmml01001.skip"), HmConst.PARAM_ON)) {
+			this.hmml01001SkipFlg = true;
+		} else {
+			this.hmml01001SkipFlg = false;
+		}
+
 		// スタイル指定
 		this.hmmlDataDto.setStyleColor("signup");
 		this.hmmlDataDto.setStyleName("white");

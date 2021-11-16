@@ -11,6 +11,7 @@ import org.seasar.teeda.extension.annotation.scope.PageScope;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01003Page;
+import jp.co.groony.util.GrStr;
 
 /**
  * PC用会員ページ － 会員登録完了画面
@@ -49,6 +50,16 @@ public class Hmml00102Page extends Hmml001Page {
 	public String kyaPass;
 
 	/*----------------------------------------------*/
+	/* 画面制御項目									*/
+	/*----------------------------------------------*/
+
+	/**
+	 * hmml01001スキップフラグ
+	 */
+	@PageScope
+	public boolean hmml01001SkipFlg;
+
+	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
 	/**
@@ -56,6 +67,13 @@ public class Hmml00102Page extends Hmml001Page {
 	 * @return Class
 	 */
 	public Class<? extends HmmlPage> initialize() {
+
+		// 担当者未定モード [パラメータ] hmml01001.skip = "on" でスキップ
+		if (GrStr.compareString(this.hmCommonLogic.getStrParam(this.sCompanyCd, null, "hmml01001.skip"), HmConst.PARAM_ON)) {
+			this.hmml01001SkipFlg = true;
+		} else {
+			this.hmml01001SkipFlg = false;
+		}
 
 		// スタイル指定
 		this.hmmlDataDto.setStyleColor("signup");
