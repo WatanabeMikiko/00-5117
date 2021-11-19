@@ -20,9 +20,9 @@ public interface SeikyuToukeiMonthlySummaryDao {
 
 	public SeikyuToukeiMonthlySummaryDto[] selectAll();
 
-	@Arguments({ "company_cd", "office_cd", "open_date", "goods_group", "primary_item_kbn"})
+	@Arguments({ "company_cd", "office_cd", "open_date", "primary_item_kbn", "goods_group", "goods_group_name"})
 	public SeikyuToukeiMonthlySummaryDto selectById(Integer companyCd, Integer officeCd, String openDate,
-			String goodsGroup, String primaryItemKbn);
+			String primaryItemKbn, String goodsGroup, String goodsGroupName);
 
 	public int insert(SeikyuToukeiMonthlySummaryDto seikyuToukeiMounthlySummaryDto);
 
@@ -63,8 +63,8 @@ public interface SeikyuToukeiMonthlySummaryDao {
 				"AND open_date = /*openDate*/ " +
 				"AND goods_group = /*goodsGroup*/ " +
 				"AND primary_item_kbn = /*primaryItemKbn*/ ")
-	@Arguments({"companyCd", "officeCd", "openDate" , "goodsGroup", "primaryItemKbn"})
-	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String goodsGroup, String primaryItemKbn);
+	@Arguments({"companyCd", "officeCd", "openDate" , "primary_item_kbn", "goods_group", "goods_group_name"})
+	public int deleteById(Integer companyCd ,Integer officeCd ,String openDate, String primaryItemKbn, String goodsGroup, String goodsGroupName);
 
 	/**
 	 * 請求統計表取得(営業日)
