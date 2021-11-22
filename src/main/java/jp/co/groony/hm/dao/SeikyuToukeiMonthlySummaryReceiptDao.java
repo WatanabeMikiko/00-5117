@@ -96,9 +96,7 @@ public interface SeikyuToukeiMonthlySummaryReceiptDao {
 				"AND office_cd = /*officeCd*/ " +
 				"AND open_date = /*openDate*/ " +
 				"AND primary_item_kbn = '" + HmConst.SEIKYU_TOUKEI_SUMMARY_SUB_ITEM + "' " +
-				"AND receipt_kind_id BETWEEN '1' AND '9' " +
-				"AND karte_count <> 0 " +
-				"AND total_amount <> 0 ")
+				"AND receipt_kind_id BETWEEN '1' AND '9' ")
 	@Arguments({ "companyCd", "officeCd", "openDate" ,"primaryItemKbn"})
 	public List<SeikyuToukeiMonthlySummaryReceiptDto> selectDailySummaryKehkou(Integer companyCd, Integer officeCd, String openDate);
 
@@ -116,9 +114,7 @@ public interface SeikyuToukeiMonthlySummaryReceiptDao {
 				"AND office_cd = /*officeCd*/ " +
 				"AND open_date = /*openDate*/ " +
 				"AND primary_item_kbn = '" + HmConst.SEIKYU_TOUKEI_SUMMARY_SUB_ITEM + "' " +
-				"AND receipt_kind_id BETWEEN '10' AND '16' " +
-				"AND karte_count <> 0 " +
-				"AND total_amount <> 0 ")
+				"AND receipt_kind_id BETWEEN '10' AND '16' ")
 	@Arguments({ "companyCd", "officeCd", "openDate" ,"primaryItemKbn"})
 	public List<SeikyuToukeiMonthlySummaryReceiptDto> selectDailySummaryIryou(Integer companyCd, Integer officeCd, String openDate);
 

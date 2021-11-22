@@ -72,14 +72,59 @@ public interface SeikyuToukeiMonthlySummaryDao {
 	 * @return
 	 */
 	@Sql(	"SELECT " +
-				"* " +
+			"	company_cd " +
+			"	,office_cd " +
+			"	,open_date " +
+			"	,primary_item_kbn " +
+			"	,goods_group " +
+			"	,goods_group_name " +
+			"	,karte_count " +
+			"	,visit_count " +
+			"	,total_amount " +
 			"FROM " +
-				"seikyu_toukei_monthly_summary " +
+			"	seikyu_toukei_monthly_summary stms " +
 			"WHERE " +
-				"company_cd = /*companyCd*/ " +
-				"AND office_cd = /*officeCd*/ " +
-				"AND open_date = /*openDate*/ " +
-				"AND primary_item_kbn = /*primaryItemKbn*/ ")
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND open_date = /*openDate*/ " +
+			"AND primary_item_kbn = /*primaryItemKbn*/ " +
+			" " +
+			"/*IF primaryItemKbn == 0*/ " +
+			"UNION ALL " +
+			"SELECT " +
+			"	ggop.company_cd " +
+			"	,tgm.office_cd " +
+			"	,/*openDate*/ " +
+			"	,'0' " +
+			"	,ggop.goods_group " +
+			"	,ggop.goods_group_name " +
+			"	,0 " +
+			"	,0 " +
+			"	,0 " +
+			"FROM " +
+			"	goods_group_of_period ggop " +
+			"LEFT JOIN " +
+			"	tenpo_group_mapping tgm " +
+			"ON	ggop.company_cd = tgm.company_cd " +
+			"	AND ggop.tenpo_group_no = tgm.tenpo_group_no " +
+			"WHERE " +
+			"ggop.company_cd = /*companyCd*/ " +
+			"AND tgm.office_cd = /*officeCd*/ " +
+			" AND ggop.op_start_date <= TO_DATE(/*openDate*/, 'YYYYMMDD') " +
+			" AND ggop.op_end_date > TO_DATE(/*openDate*/, 'YYYYMMDD') " +
+			" AND NOT EXISTS ( " +
+			" 	SELECT  " +
+			" 		* " +
+			" 	FROM " +
+			" 		seikyu_toukei_monthly_summary stms " +
+			" 	WHERE " +
+			" 		stms.company_cd = /*companyCd*/ " +
+			" 		AND stms.office_cd = /*officeCd*/ " +
+			" 		AND stms.open_date = /*openDate*/ " +
+			" 		AND ggop.goods_group = stms.goods_group " +
+			" 		AND ggop.goods_group_name = stms.goods_group_name " +
+			" 	) " +
+			"/*END*/ ")
 	@Arguments({ "companyCd", "officeCd", "openDate" ,"primaryItemKbn"})
 	public List<SeikyuToukeiMonthlySummaryDto> selectDailySummary(Integer companyCd, Integer officeCd, String openDate,
 			String primaryItemKbn);
