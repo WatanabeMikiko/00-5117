@@ -65,7 +65,7 @@ public interface SalesReportTicketExpiredDao {
 				"ON gds.company_cd = ticket.company_cd " +
 				"AND gds.gds_goods_id = ticket.goods_id " +
 				"AND gds.op_start_date <= /*endMonth*/ " +		// 月末 が 期間化開始日時 より後
-				"AND gds.op_end_date > /*startMonth*/ " +		// 月始 が 期間化終了日時 より前
+//				"AND gds.op_end_date > /*startMonth*/ " +		// 月始 が 期間化終了日時 より前
 			"GROUP BY gds.company_cd, gds.gds_goods_id " +
 		") search " +
 		"INNER JOIN goods_of_period gds " +
@@ -99,6 +99,7 @@ public interface SalesReportTicketExpiredDao {
 			"INNER JOIN sales_course_tickets_details sctd " +
 				"ON sctd.company_cd = sct.company_cd " +
 				"AND sctd.office_cd = sct.office_cd " +
+				"AND sctd.office_cd = /*officeCd*/ " +
 				"AND sctd.term_id = sct.term_id " +
 				"AND sctd.sales_course_tickets_no = sct.sales_course_tickets_no " +
 				"AND sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +		// 利用済み区分：0(未利用)
@@ -131,6 +132,7 @@ public interface SalesReportTicketExpiredDao {
 		"INNER JOIN sales_course_tickets_details sctd " +
 			"ON sctd.company_cd = sct.company_cd " +
 			"AND sctd.office_cd = sct.office_cd " +
+			"AND sctd.office_cd = /*officeCd*/ " +
 			"AND sctd.term_id = sct.term_id " +
 			"AND sctd.sales_course_tickets_no = sct.sales_course_tickets_no " +
 			"AND sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +		// 利用済み区分：0(未利用)
