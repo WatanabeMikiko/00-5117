@@ -303,7 +303,15 @@ public class Hmma00202Page extends Hmma002Page {
 	public boolean isPos() {
     	return HmConst.SERVICE_CD_POS.equals(addRequestUnConSrvItems.get(addRequestUnConSrvIndex).serviceCd);
 	}
-
+	
+	/**
+	 * ENQか
+	 * @return
+	 */
+	public boolean isENQ() {
+    	return HmConst.SERVICE_CD_ENQ.equals(addRequestUnConSrvItems.get(addRequestUnConSrvIndex).serviceCd);
+	}
+	
 	/**
 	 * グループウェアか否か
 	 *
