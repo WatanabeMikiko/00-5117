@@ -663,8 +663,11 @@ public class SeikyuToukeiSummaryLogic {
 			if(receiptNum.equals(""))continue;
 			Map<String, List<BigDecimal>> receiptData = em.getValue();
 			try {
-				this.createDaySummaryReceipt(companyCd, officeCd, startDate, receiptNum, receiptData, haUserId);
-				this.createMonthSummaryReceipt(companyCd, officeCd, strStartDate, receiptNum, receiptData, haUserId);
+				if(8 == startDate.length()) {
+					this.createDaySummaryReceipt(companyCd, officeCd, startDate, receiptNum, receiptData, haUserId);
+				}else if(6 == startDate.length()) {
+					this.createMonthSummaryReceipt(companyCd, officeCd, strStartDate, receiptNum, receiptData, haUserId);
+				}
 			} catch (InterruptedException e) {}
 		}
 	}
