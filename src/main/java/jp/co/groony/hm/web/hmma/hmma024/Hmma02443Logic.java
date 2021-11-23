@@ -16,7 +16,6 @@ import org.seasar.framework.exception.SRuntimeException;
 import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.GoodsStocktakingDao;
-import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dto.GoodsStocktakingDetailsDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
@@ -34,11 +33,6 @@ public class Hmma02443Logic extends Hmma024Logic {
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
-	/**
-	 * 販促ユーザテーブルDAO
-	 */
-	public HansokuUserDao hansokuUserDao;
-
 	/**
 	 * 商品棚卸DAO
 	 */

@@ -8,7 +8,6 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.GoodsDao;
-import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.PosSystemManageDao;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -41,11 +40,6 @@ public class Hmma024E2Logic extends Hmma024Logic {
 	 * 店舗TBL DAO
 	 */
 	public transient OfficeDao officeDao;
-
-	/**
-	 * 販促ユーザDAO
-	 */
-	public transient HansokuUserDao hansokuUserDao;
 
 	/**
 	 * 商品の取得

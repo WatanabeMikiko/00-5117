@@ -42,6 +42,7 @@ import jp.co.groony.hm.dao.GoodsGroupDao;
 import jp.co.groony.hm.dao.GoodsStocktakingDetailsDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
 import jp.co.groony.hm.dao.GoodsWorkLinkDao;
+import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.dao.KokyakuGroupGoodsAmountDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupDao;
@@ -132,6 +133,11 @@ public class Hmma024Logic extends HmmaLogic {
 	 * 商品棚卸明細DAO
 	 */
 	public GoodsStocktakingDetailsDao goodsStocktakingDetailsDao;
+
+	/**
+	 * 販売促進アプリユーザ
+	 */
+	public HansokuUserDao hansokuUserDao;
 
 	/**
 	 * 仕入先DAO
@@ -362,6 +368,8 @@ public class Hmma024Logic extends HmmaLogic {
 				gsDto.getGoodsStocktakingNo(),
 				null, 0, 0
 			);
+		
+		HansokuUserDto authUsr = this.hansokuUserDao.selectById(gsDto.getCompanyCd(), gsDto.getAuthUser());
 
 		//ヘッダ文字列
 		String tenpoName = "";
@@ -384,7 +392,7 @@ public class Hmma024Logic extends HmmaLogic {
 			headerTitle += "完了日:" + GrDate.timestampToStr(gsDto.getGoodsStocktakingDate(), "yyyy/M/d");
 			headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
 			headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
-			headerTitle += "　承認者:" + gsDto.getAuthUserName() + "\n";
+			headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";
 		}
 
 		//ヘッダーの設定
@@ -661,7 +669,7 @@ public class Hmma024Logic extends HmmaLogic {
 					headerTitle += "完了日:" + GrDate.timestampToStr(gsDto.getGoodsStocktakingDate(), "yyyy/M/d");
 					headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
 					headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
-					headerTitle += "　承認者:" + gsDto.getAuthUserName() + "\n";
+					headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";
 				}
 
         		//ヘッダーの設定

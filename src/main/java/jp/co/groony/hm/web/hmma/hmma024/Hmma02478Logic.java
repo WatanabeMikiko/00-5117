@@ -10,7 +10,6 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CourseTicketsDao;
 import jp.co.groony.hm.dao.CourseTicketsDetailsDao;
 import jp.co.groony.hm.dao.GoodsDao;
-import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao;
@@ -65,11 +64,6 @@ public class Hmma02478Logic extends Hmma024Logic {
 	 * 店舗TBL DAO
 	 */
 	public transient OfficeDao officeDao;
-
-	/**
-	 * 販促ユーザDAO
-	 */
-	public transient HansokuUserDao hansokuUserDao;
 
 	/**
 	 * 商品の取得
