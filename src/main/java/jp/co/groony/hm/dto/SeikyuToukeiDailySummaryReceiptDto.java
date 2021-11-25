@@ -128,6 +128,30 @@ public class SeikyuToukeiDailySummaryReceiptDto implements Serializable {
 	 */
 	private String karteOfTotalAmountRateDsp;
 
+	/**
+	 * コンストラクタ
+	 * @return
+	 */
+	public SeikyuToukeiDailySummaryReceiptDto(){
+    	this.companyCd = 0;             //会社コード
+        this.officeCd = 0;              //オフィスコード
+        this.openDate = null;
+        this.receiptKindId = null;
+        this.receiptKindName = null;
+        this.primaryItemKbn = null;
+        this.karteCount = 0;
+        this.visitCount = 0;
+        this.totalInjuredCount = 0;
+        this.onePart = 0;
+        this.twoPart = 0;
+        this.threePart = 0;
+        this.fourPart = 0;
+        this.fiveOrMorePart = 0;
+        this.copaymentAmount = 0;
+        this.billingAmount = 0;
+        this.totalAmount = 0;
+	}
+
 	@Column("company_cd")
 	public Integer getCompanyCd() {
 		return companyCd;
