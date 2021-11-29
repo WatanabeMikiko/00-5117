@@ -167,6 +167,21 @@ public interface SeikyuToukeiDailySummaryDao {
 			"AND sd.health_insurance_treatment_kbn = '0' " +
 			"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "'	 " + // 返品伝票区分(購入データ) 返品は除く
 			"AND s.sal_company_sales_flag = false  " + // 社販フラグ：false(社販以外)
+			"AND s.sal_returned_resheet_no = 0 " +
+			"AND NOT EXISTS ( " +
+				"SELECT return_s.*  " +
+				"FROM sales ss " +
+				"JOIN sales return_s " +
+				"ON ss.company_cd = return_s.company_cd " +
+					"AND ss.office_cd = return_s.sal_returned_office_cd " +
+					"AND ss.sal_term_id = return_s.sal_returned_term_id " +
+					"AND ss.sales_no = return_s.sal_returned_resheet_no " +
+				"WHERE " +
+					"ss.company_cd = /*companyCd*/ " +
+					"AND ss.office_cd = /*officeCd*/ " +
+					"AND ss.sal_open_date = /*openDate*/ " +
+					"AND ss.sales_no = s.sales_no " +
+			") " +
 		"GROUP BY s.company_cd, s.office_cd, sd.sad_goods_group, sg.sag_goods_group_name, sd.health_insurance_treatment_kbn " )
 	@Arguments({ "companyCd", "officeCd", "openDate"})
 	public List<SeikyuToukeiDailySummaryDto> selectSeikyuToukeiSummary(Integer companyCd, Integer officeCd, Timestamp openDate);
@@ -236,6 +251,21 @@ public interface SeikyuToukeiDailySummaryDao {
 			"AND sd.health_insurance_treatment_kbn = '0' " +
 			"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "'	 " + // 返品伝票区分(購入データ) 返品は除く
 			"AND s.sal_company_sales_flag = false  " + // 社販フラグ：false(社販以外)
+			"AND s.sal_returned_resheet_no = 0 " +
+			"AND NOT EXISTS ( " +
+				"SELECT return_s.*  " +
+				"FROM sales ss " +
+				"JOIN sales return_s " +
+				"ON ss.company_cd = return_s.company_cd " +
+					"AND ss.office_cd = return_s.sal_returned_office_cd " +
+					"AND ss.sal_term_id = return_s.sal_returned_term_id " +
+					"AND ss.sales_no = return_s.sal_returned_resheet_no " +
+				"WHERE " +
+					"ss.company_cd = /*companyCd*/ " +
+					"AND ss.office_cd = /*officeCd*/ " +
+					"AND ss.sal_open_date = /*openDate*/ " +
+					"AND ss.sales_no = s.sales_no " +
+			") " +
 		"GROUP BY s.company_cd, s.office_cd, sd.health_insurance_treatment_kbn "  )
 	@Arguments({ "companyCd", "officeCd", "openDate"})
 	public List<SeikyuToukeiDailySummaryDto> selectSeikyuToukeiPrimaryItemSummary(Integer companyCd, Integer officeCd, Timestamp openDate);
