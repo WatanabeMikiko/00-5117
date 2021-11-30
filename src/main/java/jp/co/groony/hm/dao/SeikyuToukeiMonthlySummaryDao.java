@@ -136,53 +136,122 @@ public interface SeikyuToukeiMonthlySummaryDao {
 	 * @param openDate
 	 * @return
 	 */
-	@Sql("SELECT " +
+	@Sql("SELECT  " +
 			"s.company_cd, " +
 			"s.office_cd, " +
-			"sd.sad_goods_group AS goods_group, " +
-			"sg.sag_goods_group_name AS goods_group_name, " +
+			"s.sad_goods_group AS goods_group, " +
+			"s.sag_goods_group_name AS goods_group_name, " +
 			"count(distinct s.sal_kaiin_no) AS karte_count, " +
 			"COALESCE(SUM(s.sal_head_count),0) AS visit_count, " +
-			"SUM(sd.sad_sale_proceeds) AS total_amount, " +
-			"sd.health_insurance_treatment_kbn " +
-		"FROM " +
-			"sales s  " +
-		"LEFT JOIN " +
-			"sales_details sd  " +
-		"ON  s.company_cd = sd.company_cd " +
-			"AND s.office_cd = sd.office_cd " +
-			"AND s.sal_term_id = sd.sad_term_id  " +
-			"AND s.sales_no = sd.sales_no   " +
-		"LEFT JOIN " +
-			"sales_group sg  " +
-		"ON  sd.company_cd = sg.company_cd " +
-			"AND sd.office_cd = sg.office_cd " +
-			"AND sd.sad_term_id = sg.term_id  " +
-			"AND sd.sales_no = sg.sales_no " +
-			"AND sd.sad_goods_group = sg.goods_group " +
-		"WHERE " +
-			"s.company_cd = /*companyCd*/  " +
-			"AND s.office_cd = /*officeCd*/  " +
-			"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/  " +
-			"AND sd.health_insurance_treatment_kbn = '0' " +
-			"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "'	 " + // 返品伝票区分(購入データ) 返品は除く
-			"AND s.sal_company_sales_flag = false  " + // 社販フラグ：false(社販以外)
-			"AND s.sal_returned_resheet_no = 0 " +
-			"AND NOT EXISTS ( " +
-				"SELECT return_s.*  " +
-				"FROM sales ss " +
-				"JOIN sales return_s " +
-				"ON ss.company_cd = return_s.company_cd " +
-					"AND ss.office_cd = return_s.sal_returned_office_cd " +
-					"AND ss.sal_term_id = return_s.sal_returned_term_id " +
-					"AND ss.sales_no = return_s.sal_returned_resheet_no " +
-				"WHERE " +
-					"ss.company_cd = /*companyCd*/ " +
-					"AND ss.office_cd = /*officeCd*/ " +
-					"AND ss.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
-					"AND ss.sales_no = s.sales_no " +
+			"SUM(s.sad_sale_proceeds) AS total_amount, " +
+			"s.health_insurance_treatment_kbn " +
+		"FROM ( " +
+			"SELECT  " +
+				"s.company_cd, " +
+				"s.office_cd, " +
+				"sd.sad_goods_group, " +
+				"sg.sag_goods_group_name, " +
+				"s.sal_kaiin_no, " +
+				"s.sal_head_count, " +
+				"sd.sad_sale_proceeds, " +
+				"sd.health_insurance_treatment_kbn " +
+			"FROM " +
+				"sales s " +
+			"LEFT JOIN  " +
+				"sales_details sd " +
+			"ON " +
+				"s.company_cd = sd.company_cd " +
+				"AND s.office_cd = sd.office_cd " +
+				"AND s.sal_term_id = sd.sad_term_id " +
+				"AND s.sales_no = sd.sales_no " +
+			"LEFT JOIN  " +
+				"sales_group sg " +
+			"ON " +
+				"sd.company_cd = sg.company_cd " +
+				"AND sd.office_cd = sg.office_cd " +
+				"AND sd.sad_term_id = sg.term_id " +
+				"AND sd.sales_no = sg.sales_no " +
+				"AND sd.sad_goods_group = sg.goods_group " +
+			"WHERE  " +
+				"s.company_cd = /*companyCd*/ " +
+				"AND s.office_cd = /*officeCd*/ " +
+				"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+				"AND sd.health_insurance_treatment_kbn = '0' " +
+				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+				"AND s.sal_company_sales_flag = false " +
+				"AND s.sal_returned_resheet_no = 0 " +
+				"AND NOT EXISTS ( " +
+					"SELECT  " +
+						"return_s.* " +
+					"FROM  " +
+						"sales ss " +
+					"JOIN  " +
+						"sales return_s " +
+					"ON " +
+					  	"ss.company_cd = return_s.company_cd " +
+					  	"AND ss.office_cd = return_s.sal_returned_office_cd " +
+					  	"AND ss.sal_term_id = return_s.sal_returned_term_id " +
+					  	"AND ss.sales_no = return_s.sal_returned_resheet_no " +
+					"WHERE  " +
+						"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+						"AND ss.sales_no = s.sales_no " +
 				") " +
-		"GROUP BY s.company_cd, s.office_cd, sd.sad_goods_group, sg.sag_goods_group_name, sd.health_insurance_treatment_kbn " )
+			" " +
+			"UNION ALL " +
+			//チケット消化分のカウント
+			"SELECT  " +
+				"s.company_cd, " +
+				"s.office_cd, " +
+				"sd.sad_goods_group, " +
+				"sg.sag_goods_group_name, " +
+				"s.sal_kaiin_no, " +
+				"s.sal_head_count, " +
+				"0 AS sad_sale_proceeds, " +
+				"sd.health_insurance_treatment_kbn " +
+			"FROM  " +
+				"sales s " +
+			"LEFT JOIN  " +
+				"sales_course_tickets_details sctd " +
+			"ON " +
+				"s.company_cd = sctd.company_cd " +
+				"AND s.office_cd = sctd.used_office_cd " +
+				"AND s.sal_term_id = sctd.used_term_id " +
+				"AND s.sales_no = sctd.used_sales_no " +
+			"LEFT JOIN  " +
+				"sales_course_tickets sct " +
+			"ON " +
+				"s.company_cd = sctd.company_cd " +
+				"AND sctd.office_cd = sct.office_cd " +
+				"AND sctd.term_id = sct.term_id " +
+				"AND sctd.sales_course_tickets_no = sct.sales_course_tickets_no " +
+			"LEFT JOIN  " +
+				"sales_group sg " +
+			"ON " +
+				"sct.company_cd = sg.company_cd " +
+				"AND sct.office_cd = sg.office_cd " +
+				"AND sct.term_id = sg.term_id " +
+				"AND sct.sales_no = sg.sales_no " +
+				"AND sct.goods_group = sg.goods_group " +
+			"LEFT JOIN " +
+				"sales_details sd " +
+			"ON " +
+				"sct.company_cd = sd.company_cd " +
+				"AND sct.office_cd = sd.office_cd " +
+				"AND sct.term_id = sd.sad_term_id " +
+				"AND sct.sales_no = sd.sales_no " +
+				"AND sct.sales_details_no = sd.sales_details_no " +
+			"WHERE  " +
+				"s.company_cd = /*companyCd*/ " +
+				"AND s.office_cd = /*officeCd*/ " +
+				"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+				"AND sd.health_insurance_treatment_kbn = '0' " +
+				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+				"AND s.sal_company_sales_flag = false " +
+				"AND s.sal_returned_resheet_no = 0 " +
+			") s " +
+		"GROUP BY  s.company_cd, s.office_cd, s.sad_goods_group, s.sag_goods_group_name, s.health_insurance_treatment_kbn " )
 	@Arguments({ "companyCd", "officeCd", "openDate", "endDate"})
 	public List<SeikyuToukeiMonthlySummaryDto> selectSeikyuToukeiSummary(Integer companyCd, Integer officeCd, Timestamp openDate, Timestamp endDate);
 
@@ -232,41 +301,106 @@ public interface SeikyuToukeiMonthlySummaryDao {
 	 * @param openDate
 	 * @return
 	 */
-	@Sql("SELECT " +
+	@Sql("SELECT  " +
 			"s.company_cd, " +
 			"s.office_cd, " +
 			"count(distinct s.sal_kaiin_no) AS karte_count, " +
 			"COALESCE(SUM(s.sal_head_count),0) AS visit_count, " +
-			"SUM(sd.sad_sale_proceeds) AS total_amount " +
-		"FROM sales s  " +
-		"LEFT JOIN sales_details sd  " +
-		"ON  s.company_cd = sd.company_cd " +
-			"AND s.office_cd = sd.office_cd " +
-			"AND s.sal_term_id = sd.sad_term_id  " +
-			"AND s.sales_no = sd.sales_no   " +
-		"WHERE " +
-			"s.company_cd = /*companyCd*/  " +
-			"AND s.office_cd = /*officeCd*/  " +
-			"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
-			"AND sd.health_insurance_treatment_kbn = '0' " +
-			"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "'	 " + // 返品伝票区分(購入データ) 返品は除く
-			"AND s.sal_company_sales_flag = false  " + // 社販フラグ：false(社販以外)
-			"AND s.sal_returned_resheet_no = 0 " +
-			"AND NOT EXISTS ( " +
-				"SELECT return_s.*  " +
-				"FROM sales ss " +
-				"JOIN sales return_s " +
-				"ON ss.company_cd = return_s.company_cd " +
-					"AND ss.office_cd = return_s.sal_returned_office_cd " +
-					"AND ss.sal_term_id = return_s.sal_returned_term_id " +
-					"AND ss.sales_no = return_s.sal_returned_resheet_no " +
-				"WHERE " +
-					"ss.company_cd = /*companyCd*/ " +
-					"AND ss.office_cd = /*officeCd*/ " +
-					"AND ss.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
-					"AND ss.sales_no = s.sales_no " +
+			"SUM(s.sad_sale_proceeds) AS total_amount " +
+		"FROM ( " +
+			"SELECT " +
+				"s.company_cd, " +
+				"s.office_cd, " +
+				"s.sal_kaiin_no, " +
+				"s.sal_head_count, " +
+				"sd.sad_sale_proceeds, " +
+				"sd.health_insurance_treatment_kbn " +
+			"FROM " +
+				"sales s " +
+			"LEFT JOIN  " +
+				"sales_details sd " +
+			"ON " +
+				"s.company_cd = sd.company_cd " +
+				"AND s.office_cd = sd.office_cd " +
+				"AND s.sal_term_id = sd.sad_term_id " +
+				"AND s.sales_no = sd.sales_no " +
+			"WHERE  " +
+				"s.company_cd = /*companyCd*/ " +
+				"AND s.office_cd = /*officeCd*/ " +
+				"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+				"AND sd.health_insurance_treatment_kbn = '0' " +
+				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+				"AND s.sal_company_sales_flag = false " +
+				"AND s.sal_returned_resheet_no = 0 " +
+				"AND NOT EXISTS ( " +
+					"SELECT " +
+						"return_s.* " +
+					"FROM " +
+						"sales ss " +
+					"JOIN  " +
+						"sales return_s " +
+					"ON  " +
+						"ss.company_cd = return_s.company_cd " +
+						"AND ss.office_cd = return_s.sal_returned_office_cd " +
+						"AND ss.sal_term_id = return_s.sal_returned_term_id " +
+						"AND ss.sales_no = return_s.sal_returned_resheet_no " +
+					"WHERE  " +
+						"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+						"AND ss.sales_no = s.sales_no " +
 				") " +
-		"GROUP BY s.company_cd, s.office_cd, sd.health_insurance_treatment_kbn "  )
+			"UNION ALL " +
+			//チケット消化分のカウント
+			"SELECT  " +
+				"s.company_cd, " +
+				"s.office_cd, " +
+				"s.sal_kaiin_no, " +
+				"s.sal_head_count, " +
+				"0 AS sad_sale_proceeds, " +
+				"sd.health_insurance_treatment_kbn " +
+			"FROM  " +
+				"sales s " +
+			"LEFT JOIN  " +
+				"sales_course_tickets_details sctd " +
+			"ON " +
+				"s.company_cd = sctd.company_cd " +
+				"AND s.office_cd = sctd.used_office_cd " +
+				"AND s.sal_term_id = sctd.used_term_id " +
+				"AND s.sales_no = sctd.used_sales_no " +
+			"LEFT JOIN  " +
+				"sales_course_tickets sct " +
+			"ON  " +
+				"s.company_cd = sctd.company_cd " +
+				"AND sctd.office_cd = sct.office_cd " +
+				"AND sctd.term_id = sct.term_id " +
+				"AND sctd.sales_course_tickets_no = sct.sales_course_tickets_no " +
+			"LEFT JOIN  " +
+				"sales_group sg " +
+			"ON  " +
+				"sct.company_cd = sg.company_cd " +
+				"AND sct.office_cd = sg.office_cd " +
+				"AND sct.term_id = sg.term_id " +
+				"AND sct.sales_no = sg.sales_no " +
+				"AND sct.goods_group = sg.goods_group " +
+			"LEFT JOIN  " +
+				"sales_details sd " +
+			"ON " +
+				"sct.company_cd = sd.company_cd " +
+				"AND sct.office_cd = sd.office_cd " +
+				"AND sct.term_id = sd.sad_term_id " +
+				"AND sct.sales_no = sd.sales_no " +
+				"AND sct.sales_details_no = sd.sales_details_no " +
+			"WHERE  " +
+				"s.company_cd = /*companyCd*/ " +
+				"AND s.office_cd = /*officeCd*/ " +
+				"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+				"AND sd.health_insurance_treatment_kbn = '0' " +
+				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+				"AND s.sal_company_sales_flag = false " +
+				"AND s.sal_returned_resheet_no = 0 " +
+			") s " +
+		"GROUP BY  s.company_cd, s.office_cd, s.health_insurance_treatment_kbn ")
 	@Arguments({ "companyCd", "officeCd", "openDate", "endDate"})
 	public List<SeikyuToukeiMonthlySummaryDto> selectSeikyuToukeiPrimaryItemSummary(Integer companyCd, Integer officeCd, Timestamp openDate, Timestamp endDate);
 
