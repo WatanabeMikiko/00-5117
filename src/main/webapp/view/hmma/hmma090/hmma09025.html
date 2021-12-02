@@ -73,28 +73,21 @@ xml:lang="ja" lang="ja">
 <div class="tableBackBottom pb10 pl15 pr15">
 	<table>
 		<tr>
-			<td class="pr10">
-				定休日設定期間
-			</td>
-			<td>
-				<select id="psmAvailableReserveTermItems" class="inputText"/>
-			</td>
-		</tr>
-		<tr>
-			<td class="pr10">
-				休日を追加
-			</td>
-			<td class="pr5">
-				<select id="year" class="inputText" onchange="changeMontjly();"/>年
+			<td class="pr20">
+				<select id="year" class="inputText" onchange="changeMontjly();"/> 年の休日を表示
 				<input type="submit" id="doChangeYear" style="display:none;"/>
 			</td>
-
-			<td>
+			<td class="pr5">
+				定休日設定期間
+			</td>
+			<td class="pr20">
+				<select id="psmAvailableReserveTermItems" class="inputText"/>
+			</td>
+			<td class="pr5">
 				<input type="text" class="inputText" id="holHolidayIns" title="休日選択" onkeypress="enterCancel(event||window.event);"/>
 				<span id="holHolidayInsMessage" class="valimes"/>
 			</td>
-
-			<td class="pl10">
+			<td>
 				<a class="btn btn_5c" onclick="linkSubmit('doInsert')"><img src="../../../img/hmma/icon/plus2.gif" />追加する</a>
 				<input type="submit" class="btn" id="doInsert" value="追加" style="display:none;"/>
 			</td>
