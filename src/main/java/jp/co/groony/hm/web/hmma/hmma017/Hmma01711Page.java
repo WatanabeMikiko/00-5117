@@ -9,13 +9,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.teeda.extension.annotation.convert.DateTimeConverter;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
@@ -25,6 +18,13 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 顧客詳細：コースチケット履歴
@@ -488,6 +488,18 @@ public class Hmma01711Page extends Hmma017Page{
 	@SubapplicationScope
 	public boolean posUsed;
 
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * Main staff incharge
+	 */
+	@PageScope
+	public String staffIncharge;
+	//ビューティーラッシュ add 2020/12/21 end
+	//ビューティーラッシュ add 2021/02/08 start
+	//to check customer is beauty rashi or not
+	@PageScope
+	public boolean visible;
+	//ビューティーラッシュ add 2021/02/08 end
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -532,6 +544,10 @@ public class Hmma01711Page extends Hmma017Page{
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
+		//ビューティーラッシュ add 2021/02/08 start
+       // to check customer is beauty rashi or not
+		this.visible=this.isCustomerBeautyRashi();
+		//ビューティーラッシュ add 2021/02/08 end
 
 		//画面入力パラメータチェック
 		if(null == this.kokyakuCd) throw new Exception(this.labelHelper.getLabelValue("E0000001"));

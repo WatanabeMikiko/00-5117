@@ -1308,4 +1308,39 @@ public interface GoodsDao {
 	@Arguments({ "companyCd", "haUserId" })
 	public int updateGoodsTaxCd(Integer companyCd, String haUserId);
 
+	/**
+	 *
+	 * @return
+	 */
+	@Sql("select * from goods  WHERE company_cd = /*companyCd*/")
+	@Arguments( { "companyCd"})
+	public List<GoodsDto> readGoodsNameBy(Integer companyCd);
+
+	/**
+	 * 商品コードから商品を取得
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	@Sql(
+		"SELECT * FROM goods WHERE gds_goods_id = /*goodsId*/ AND company_cd=/*companyCd*/")
+	@Arguments( {"companyCd","goodsId" } )
+	public GoodsDto selectGoodsId(Integer companyCd,String goodsId);
+	
+	
+		//ビューティーラッシュ add 2021/02/08 start
+
+	@Sql(	"SELECT " +
+			"gs.* " +
+		"FROM " +
+			"goods gs " +
+
+		"WHERE " +
+			"gs.company_cd = /*companyCd*/ " +
+			"AND gs.gds_sales_kbn = /*salesKbn*/ "
+			)
+	@Arguments( { "companyCd", "salesKbn" })
+	public List<GoodsDto> getCourseTickets(Integer companyCd, String salesKbn);
+ 	//ビューティーラッシュ add 2021/02/10 end
+
 }

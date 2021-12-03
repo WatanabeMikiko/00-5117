@@ -524,7 +524,12 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
 	 */
 	private List<HashMap<String, String>> staffList;
 
-
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * Main staff incharge
+	 */
+	private String staffIncharge;
+	//ビューティーラッシュ add 2020/12/21 end
 	/**
 	 * クローン
 	 */
@@ -594,7 +599,9 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
     		}
     		cloneDto.setReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
     	}
-
+    	//ビューティーラッシュ add 2020/12/21 start
+    	cloneDto.setStaffIncharge(this.staffIncharge);
+    	//ビューティーラッシュ add 2020/12/21 end
 		return cloneDto;
 	}
 
@@ -2140,5 +2147,23 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
 	public void setStaffList(List<HashMap<String, String>> staffList) {
 		this.staffList = staffList;
 	}
+
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * get main staff
+	 * @return
+	 */
+	public String getStaffIncharge() {
+		return staffIncharge;
+	}
+
+	/**
+	 * set main staff
+	 * @param staffIncharge
+	 */
+	public void setStaffIncharge(String staffIncharge) {
+		this.staffIncharge = staffIncharge;
+	}
+	//ビューティーラッシュ add 2020/12/21 end
 
 }

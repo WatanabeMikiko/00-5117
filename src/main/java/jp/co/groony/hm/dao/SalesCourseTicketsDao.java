@@ -1649,6 +1649,7 @@ public interface SalesCourseTicketsDao {
 			"	,sct.office_cd\r\n" +
 			"	,sct.term_id\r\n" +
 			"	,sct.sales_course_tickets_no\r\n" +
+			"	,(SELECT ha_user_name FROM hansoku_user hus WHERE hus.company_cd=rr.company_cd AND hus.ha_user_id=rr.tantou_id) AS staffIncharge \r\n" +
 			"FROM sales_course_tickets sct\r\n" +
 			"\r\n" +
 			"LEFT JOIN sales sal\r\n" +
@@ -1674,6 +1675,12 @@ public interface SalesCourseTicketsDao {
 			"AND sct.term_id = cde.term_id\r\n" +
 			"AND sct.sales_course_tickets_no = cde.sales_course_tickets_no\r\n" +
 			"\r\n" +
+			"LEFT JOIN reservation rr  \r\n" +
+			"ON \r\n" +
+			"sal.company_cd = rr.company_cd\r\n" +
+			"AND sal.office_cd = rr.office_cd\r\n" +
+			"AND sal.sal_term_id = rr.term_id\r\n" +
+			"AND sal.sales_no = rr.sales_no\r\n"+
 			"WHERE sct.company_cd = /*companyCd*/\r\n" +
 			"AND sct.kaiin_no = /*kaiinNo*/\r\n" +
 			"AND (sct.delete_flag = false OR sct.sales_cancel_tickets_kbn IS NOT NULL)\r\n" +
@@ -1698,6 +1705,7 @@ public interface SalesCourseTicketsDao {
 			"	,sal.office_cd \r\n" +
 			"	,sal.sal_term_id AS term_id \r\n" +
 			"	,sal.sales_no as salesCourseTicketsNo\r\n" +
+			"	,sal.sal_kya_tantou_name AS staffIncharge\r\n" +
 			"FROM sales sal \r\n" +
 			"\r\n" +
 			"INNER JOIN sales_details sad \r\n" +

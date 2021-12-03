@@ -548,6 +548,7 @@ public interface SalesCourseTicketsDetailsDao {
 			"	, 0 as used_available_price \r\n" +
 			"	, sct.limit_date \r\n" +
 			"	, cde.used_available_price as used_price \r\n" +
+			"	,(SELECT ha_user_name FROM hansoku_user hus WHERE hus.company_cd=rr.company_cd AND hus.ha_user_id=rr.tantou_id) AS staffIncharge \r\n" +//ビューティーラッシュ add 2020/12/21
 			"FROM sales_course_tickets sct \r\n" +
 			"\r\n" +
 			"LEFT JOIN sales sal \r\n" +
@@ -592,6 +593,11 @@ public interface SalesCourseTicketsDetailsDao {
 			"AND chg.change_term_id = sad.sad_term_id \r\n" +
 			"AND chg.change_sales_details_no = sad.sales_details_no \r\n" +
 			"\r\n" +
+			"LEFT JOIN reservation rr  \r\n" +//ビューティーラッシュ add 2020/12/21 start
+			"ON \r\n" +
+			"sal.company_cd = rr.company_cd\r\n" +
+			"AND sal.office_cd = rr.office_cd\r\n" +
+			"AND sal.sales_no = rr.sales_no\r\n"+//ビューティーラッシュ add 2020/12/21 end
 			"WHERE sct.company_cd = /*companyCd*/ \r\n" +
 			"AND sct.office_cd = /*officeCd*/ \r\n" +
 			"AND sct.term_id = /*termId*/ \r\n" +
@@ -647,6 +653,7 @@ public interface SalesCourseTicketsDetailsDao {
 			"	, std.sale_proceeds as used_available_price \r\n" +
 			"	, sct.limit_date \r\n" +
 			"	, 0 as used_price \r\n" +
+			"	,(SELECT ha_user_name FROM hansoku_user hus WHERE hus.company_cd=rr.company_cd AND hus.ha_user_id=rr.tantou_id) AS staffIncharge \r\n" +//ビューティーラッシュ add 2020/12/21
 			"FROM sales_course_tickets sct \r\n" +
 			"\r\n" +
 			"INNER JOIN sales_course_tickets_details std \r\n" +
@@ -698,6 +705,11 @@ public interface SalesCourseTicketsDetailsDao {
 			"AND sct.term_id = cde.term_id \r\n" +
 			"AND sct.sales_course_tickets_no = cde.sales_course_tickets_no\r\n" +
 			"\r\n" +
+			"LEFT JOIN reservation rr  \r\n" +//ビューティーラッシュ add 2020/12/21 start
+			"ON \r\n" +
+			"sal.company_cd = rr.company_cd\r\n" +
+			"AND sal.office_cd = rr.office_cd\r\n" +
+			"AND std.used_sales_no = rr.sales_no\r\n"+//ビューティーラッシュ add 2020/12/21 end
 			"WHERE sct.company_cd = /*companyCd*/ \r\n" +
 			"AND sct.office_cd = /*officeCd*/ \r\n" +
 			"AND sct.term_id = /*termId*/ \r\n" +
@@ -753,6 +765,7 @@ public interface SalesCourseTicketsDetailsDao {
 			"	, 0 as used_available_price \r\n" +
 			"	, sct.limit_date \r\n" +
 			"	, 0 as used_price \r\n" +
+			"	,(SELECT ha_user_name FROM hansoku_user hus WHERE hus.company_cd=rr.company_cd AND hus.ha_user_id=rr.tantou_id) AS staffIncharge \r\n" +//ビューティーラッシュ add 2020/12/21
 			"FROM sales sal \r\n" +
 			"\r\n" +
 			"INNER JOIN sales_details sad \r\n" +
@@ -815,6 +828,11 @@ public interface SalesCourseTicketsDetailsDao {
 			"AND sct.term_id = cde.term_id \r\n" +
 			"AND sct.sales_course_tickets_no = cde.sales_course_tickets_no \r\n" +
 			"\r\n" +
+			"LEFT JOIN reservation rr  \r\n" + //ビューティーラッシュ add 2020/12/21 start
+			"ON \r\n" +
+			"sal.company_cd = rr.company_cd\r\n" +
+			"AND sal.office_cd = rr.office_cd\r\n" +
+			"AND sal.sales_no = rr.sales_no\r\n"+ //ビューティーラッシュ add 2020/12/21 end
 			"LEFT JOIN (\r\n" +
 			"	SELECT \r\n" +
 			"		goods_name, cancel_office_cd, cancel_term_id, cancel_sales_no \r\n" +
@@ -907,6 +925,7 @@ public interface SalesCourseTicketsDetailsDao {
 			"	, 0 as used_available_price \r\n" +
 			"	, sct.limit_date \r\n" +
 			"	, 0 as used_price \r\n" +
+			"	,(SELECT ha_user_name FROM hansoku_user hus WHERE hus.company_cd=rr.company_cd AND hus.ha_user_id=rr.tantou_id) AS staffIncharge \r\n" + //ビューティーラッシュ add 2020/12/21
 			"FROM sales sal \r\n" +
 			"\r\n" +
 			"INNER JOIN sales_details sad \r\n" +
@@ -929,6 +948,11 @@ public interface SalesCourseTicketsDetailsDao {
 			"AND sct.term_id = sal.sal_term_id \r\n" +
 			"AND sct.sales_no = sal.sales_no \r\n" +
 			"\r\n" +
+			"LEFT JOIN reservation rr  \r\n" + //ビューティーラッシュ add 2020/12/21 start
+			"ON \r\n" +
+			"sal.company_cd = rr.company_cd\r\n" +
+			"AND sal.office_cd = rr.office_cd\r\n" +
+			"AND sal.sales_no = rr.sales_no\r\n"+ //ビューティーラッシュ add 2020/12/21 end
 			"LEFT JOIN goods g \r\n" +
 			"ON g.company_cd = /*companyCd*/ \r\n" +
 			"AND g.company_cd = sad.company_cd \r\n" +
