@@ -12,9 +12,11 @@ xml:lang="ja" lang="ja">
 <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
 
 <script language="JavaScript" src="../../../js/ajax.js"></script>
 <script language="JavaScript" src="../../../js/kumu.js"></script>
+<script language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
 <script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
 <script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01701.js?a=1"></script>
 
@@ -489,6 +491,62 @@ $(document).ready( function() {
 						</div>
 					</td>
 				</tr>
+				<!-- ビューティーラッシュ add 2020/12/21 start	-->
+             <span id="isvisible">
+
+				<!-- ビューティーラッシュ add 2021/02/08 start-->
+
+				<!-- ビューティーラッシュ add 2021/02/08 start-->
+					<tr>
+						<th style="width:120px;">
+								担当STA
+							</th>
+							<td colspan="3" style="width:400px;">
+								<select id="chargeUserId" style="width:200px;"/> <span class="f10 arial">/SPA:</span> <select id="spaUserId" style="width:200px;"/>
+							</td>
+					</tr>
+
+				<tr>
+					<th style="width:120px;">
+						Course
+					</th>
+					<td colspan="3" style="width:400px;">
+						<textarea id="course" rows="10" cols="60"></textarea>
+						<span id="courseMessage" class="valimes"></span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						ご紹介者
+					</th>
+					<td colspan="3" style="width:400px;">
+						<input type="text" id="shokaisyaName" title="ご紹介者」" class="inputText fleft mr2"
+						style="ime-mode:disabled; width:250px;" readonly="readonly" onkeypress="enterCancel(event||window.event);"/>
+						<a id="searchKokyaku" onclick="openKokyakuList(false);" class="btn_5c_s bold btn_s fleft">顧客選択</a>
+						<a id="resetKokyaku" onclick="resetShokaisya();" class="btn_5c_s bold btn_s fleft ml10">クリア</a>
+						<input type="hidden" id="shokaisyaCd" />
+
+					</td>
+				</tr>
+
+				<tr>
+					<th style="width:150px;">
+						ご入会日
+					</th>
+					<td colspan="3" style="width:400px;">
+						<input type="text" id="admissionDate" title="ご入会日"  class="inputText" style="ime-mode: inactive; width:80px;"  onkeypress="enterCancel(event||window.event);"/>
+						<span class="f10 arial">(yyyy/MM/dd) 体験日</span>
+						<input type="text" id="experienceDate" title="ご入会日"  class="inputText" style="ime-mode: inactive; width:80px;"  onkeypress="enterCancel(event||window.event);"/>
+						<span class="f10 arial">(yyyy/MM/dd)</span>
+						<span id="admissionDateMessage" class="valimes"></span>
+						<span id="experienceDateMessage" class="valimes"></span>
+
+					</td>
+				</tr>
+				</span>
+				<!-- ビューティーラッシュ add 2021/02/10 end-->
+
+		<!-- ビューティーラッシュ add 2020/12/21 end -->
 				<span id="isCustomizePatientRegistrationCard-1" te:omittag="true">
 
 					<tr>
@@ -1029,4 +1087,5 @@ $(document).ready( function() {
 
 <!-- /mainContainer -->
 </form>
+<te:include id="kokyakuListModal" te:src="/layout/hmma/modal/kokyakuListModal.html" />
 </body></html>

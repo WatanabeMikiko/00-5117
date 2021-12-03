@@ -787,7 +787,7 @@ public class Hmma01701Page extends Hmma017Page{
 	@PageScope
 	@Length(maximum=30, target=TARGET_EVENT)
 	public String patientRegistrationCardNumber;
-	
+
 /*----------------------------------------------*/
 /* 画面表示項目									*/
 /*----------------------------------------------*/
@@ -875,6 +875,60 @@ public class Hmma01701Page extends Hmma017Page{
 	@PageScope
 	@TimestampConverter(pattern = "yyyy/MM/dd", target = TARGET_EVENT)
 	public Timestamp rankLimitEndDate;
+
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * Course tickets goods_id
+	 */
+	@PageScope
+	@Length(maximum=2000, target=TARGET_EVENT)
+	public String course;
+
+	/**
+	 * Charge staff
+	 */
+	@PageScope
+	public String chargeUserId;
+
+	/**
+	 * Charge staff list
+	 */
+	@PageScope
+	public List<FormListDto> chargeUserIdItems;
+
+	/**
+	 * Spa staff
+	 */
+	@PageScope
+	public String spaUserId;
+
+	/**
+	 * Spa staff list
+	 */
+	@PageScope
+	public List<FormListDto> spaUserIdItems;
+
+	/**
+	 * Referral customer
+	 */
+	@PageScope
+	public Integer shokaisyaCd;
+
+	/**
+	 * Registration date for referral
+	 */
+	@PageScope
+	@DateTimeConverter(pattern="yyyy/MM/dd", target=TARGET_EVENT)
+	public Date admissionDate;
+
+	/**
+	 * End date for referral
+	 */
+	@PageScope
+	@DateTimeConverter(pattern="yyyy/MM/dd", target=TARGET_EVENT)
+	public Date experienceDate;
+
+	//ビューティーラッシュ add 2020/12/21 end
 
 /*----------------------------------------------*/
 /* 画面保持項目									*/
@@ -976,7 +1030,10 @@ public class Hmma01701Page extends Hmma017Page{
 	 */
 	@PageScope
 	public boolean dummyflagDisp;
-
+	//ビューティーラッシュ add 2021/02/08 start
+	@PageScope
+	public boolean visible;
+	//ビューティーラッシュ add 2021/02/10 end
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -1011,6 +1068,10 @@ public class Hmma01701Page extends Hmma017Page{
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
+	//ビューティーラッシュ add 2021/02/08 start
+		this.visible = this.isCustomerBeautyRashi();
+	//ビューティーラッシュ add 2021/02/10 end
+
 		//担当者リストの取得
 		this.kyaTantouCdItems = this.hmma01701Logic.getTantouLis(this.hansokuUserDto.getCompanyCd(), this.ROLE_KBN);
 		//性別リストの設定
@@ -1136,6 +1197,10 @@ public class Hmma01701Page extends Hmma017Page{
 		//ダミー顧客フラグ表示
 		this.dummyflagDisp = this.isDummyflagDisp();
 
+		//ビューティーラッシュ add 2020/12/21 start
+		this.chargeUserIdItems =  this.kyaTantouCdItems;
+		this.spaUserIdItems = this.kyaTantouCdItems;
+		//ビューティーラッシュ add 2020/12/21 end
 		return null;
 	}
 

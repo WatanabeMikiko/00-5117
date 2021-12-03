@@ -686,3 +686,13 @@ var enable_insurance = function() {
 
 	}
 }
+function checkCourseLength(el) {
+	  if (el.value.length > 2000) {
+				$('#courseErrorMessageDisplay').show();
+				errorFlag = 1;
+				}
+		  else{
+			  $('#courseErrorMessageDisplay').hide();
+				errorFlag = 0;
+		  }
+	  }

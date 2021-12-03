@@ -1241,4 +1241,12 @@ public abstract class Hmma017Page extends HmmaPage{
 			return false;
 		}
 	}
+	//ビューティーラッシュ add 2021/02/08 start
+	/*
+	 *to check customer is beauty rashi or not
+	 */
+	public boolean isCustomerBeautyRashi() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.IS_CUSTOMER_BEAUTY_RASHI));
+  }
+	//ビューティーラッシュ add 2021/02/08 end
 }

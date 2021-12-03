@@ -795,6 +795,13 @@ public class Hmma01705Logic extends Hmma017Logic {
 
     	page.kyaDtoForUpd.setPatientRegistrationCardNumber(page.patientRegistrationCardNumber);
 
+    	page.kyaDtoForUpd.setCourse(page.course);
+    	page.kyaDtoForUpd.setChargeUserId(page.chargeUserId);
+    	page.kyaDtoForUpd.setSpaUserId(page.spaUserId);
+    	page.kyaDtoForUpd.setShokaisyaCd(page.shokaisyaCd);
+    	page.kyaDtoForUpd.setAdmissionDate(page.admissionDate);
+    	page.kyaDtoForUpd.setExperienceDate(page.experienceDate);
+
 		return page.kyaDtoForUpd;
 	}
 

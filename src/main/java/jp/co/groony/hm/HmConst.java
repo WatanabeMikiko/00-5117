@@ -8876,6 +8876,13 @@ public class HmConst {
 	 */
 	public static final String HMML01009_14_OFFICE_HONORIFIC_TITLE = "hmml01009-14.office_honorific_title";
 
+
+	//ビューティーラッシュ add 2021/02/08 start
+	/**
+	 * to check customer is beauty rashi or not
+	 */
+	public static final String IS_CUSTOMER_BEAUTY_RASHI = "is_customer_beauty_rashi";
+
 /*----------------------------------------------*/
 /* お知らせパラメータ							*/
 /*----------------------------------------------*/

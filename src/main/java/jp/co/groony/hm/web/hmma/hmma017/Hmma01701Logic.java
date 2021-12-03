@@ -636,6 +636,12 @@ public class Hmma01701Logic extends Hmma017Logic {
 			kyaDto.setPatientRegistrationCardNumber(page.patientRegistrationCardNumber);
 		}
 
+		kyaDto.setCourse(page.course);
+		kyaDto.setChargeUserId(page.chargeUserId);
+		kyaDto.setSpaUserId(page.spaUserId);
+		kyaDto.setShokaisyaCd(page.shokaisyaCd);
+		kyaDto.setAdmissionDate(page.admissionDate);
+		kyaDto.setExperienceDate(page.experienceDate);
 
 		return kyaDto;
 	}
@@ -672,4 +678,5 @@ public class Hmma01701Logic extends Hmma017Logic {
 	public PosSystemManageDto selectPosSystemManageDto(final Integer companyCd, final Integer officeCd) {
 		return posSystemManageDao.selectByCoOfId(companyCd, officeCd);
 	}
+
 }

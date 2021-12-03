@@ -1037,6 +1037,77 @@ public class KokyakuDto implements Serializable {
 	 */
 	private boolean deletable = true;
 
+	//ビューティーラッシュ add 2020/12/21 start
+
+	/*
+	 * Course
+	 */
+	private String course;
+
+	/**
+	 * Charge staff
+	 */
+	private String chargeUserId;
+	/**
+	 * Spa staff
+	 */
+	private String spaUserId;
+
+	/**
+	 * referred customer
+	 */
+	private Integer shokaisyaCd;
+	/**
+	 * admission date
+	 */
+	private Date admissionDate;
+	/**
+	 * experience date
+	 */
+	private Date experienceDate;
+	/**
+	 * charge staff name
+	 */
+	private String chargeUserName;
+	/**
+	 * spa staff name
+	 */
+	private String spaUserName;
+	/**
+	 * referred customer name
+	 */
+	private String shokaisyaName;
+
+
+	//ビューティーラッシュ add 2020/12/21 end
+
+	//ビューティーラッシュ add 2021/02/08 start
+
+	/**
+	 *bloodType
+	 */
+	public String bloodType;
+
+	/**
+	 *selectedCourseTicket
+	 */
+	public boolean selectedCourseTicket;
+
+	/**
+	 *bloodtypeEtc
+	 */
+
+	private String bloodtypeEtc;
+	/**
+	 *contractCourseProductId
+	 */
+
+    private String contractCourseProductId;
+    /**
+     *facePhotoSaveDestination
+     */
+    private String facePhotoSaveDestination;
+	//ビューティーラッシュ add 2021/02/10 end
 	/*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -4135,5 +4206,172 @@ public class KokyakuDto implements Serializable {
 	public void setPatientRegistrationCardNumber(String patientRegistrationCardNumber) {
 		this.patientRegistrationCardNumber = patientRegistrationCardNumber;
 	}
+
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * get course
+	 * @return
+	 */
+	@Column("course")
+	public String getCourse() {
+		return course;
+	}
+
+	public void setCourse(String course) {
+		this.course = course;
+	}
+
+	@Column("charge_user_id")
+	public String getChargeUserId() {
+		return chargeUserId;
+	}
+
+	public void setChargeUserId(String chargeUserId) {
+		this.chargeUserId = chargeUserId;
+	}
+
+	@Column("spa_user_id")
+	public String getSpaUserId() {
+		return spaUserId;
+	}
+
+	public void setSpaUserId(String spaUserId) {
+		this.spaUserId = spaUserId;
+	}
+
+	@Column("shokaisya_cd")
+	public Integer getShokaisyaCd() {
+		return shokaisyaCd;
+	}
+
+	public void setShokaisyaCd(Integer shokaisyaCd) {
+		this.shokaisyaCd = shokaisyaCd;
+	}
+
+	@Column("admission_date")
+	public Date getAdmissionDate() {
+		return admissionDate;
+	}
+
+	public void setAdmissionDate(Date admissionDate) {
+		this.admissionDate = admissionDate;
+	}
+
+	@Column("experience_date")
+	public Date getExperienceDate() {
+		return experienceDate;
+	}
+
+	public void setExperienceDate(Date experienceDate) {
+		this.experienceDate = experienceDate;
+	}
+
+	public String getChargeUserName() {
+		return chargeUserName;
+	}
+
+	public void setChargeUserName(String chargeUserName) {
+		this.chargeUserName = chargeUserName;
+	}
+
+	public String getSpaUserName() {
+		return spaUserName;
+	}
+
+	public void setSpaUserName(String spaUserName) {
+		this.spaUserName = spaUserName;
+	}
+
+	public String getShokaisyaName() {
+		return shokaisyaName;
+	}
+
+	public void setShokaisyaName(String shokaisyaName) {
+		this.shokaisyaName = shokaisyaName;
+	}
+
+	//ビューティーラッシュ add 2020/12/21 end
+
+	//ビューティーラッシュ add 2021/02/08 start
+	/**
+	 *
+	 * @return
+	 */
+	public boolean isSelectedCourseTicket() {
+		return selectedCourseTicket;
+	}
+
+	/**
+	 *
+	 * @param selectedCourseTicket
+	 */
+	public void setSelectedCourseTicket(boolean selectedCourseTicket) {
+		this.selectedCourseTicket = selectedCourseTicket;
+	}
+
+	/**
+	 *
+	 * @return
+	 */
+	public String getBloodType() {
+		return bloodType;
+	}
+
+	/**
+	 *
+	 * @param bloodType
+	 */
+	public void setBloodType(String bloodType) {
+		this.bloodType = bloodType;
+	}
+
+	/**
+	 *
+	 * @return
+	 */
+	public String getBloodtypeEtc() {
+		return bloodtypeEtc;
+	}
+
+	/**
+	 *
+	 * @param bloodtypeEtc
+	 */
+	public void setBloodtypeEtc(String bloodtypeEtc) {
+		this.bloodtypeEtc = bloodtypeEtc;
+	}
+
+	/**
+	 *
+	 * @return
+	 */
+	public String getContractCourseProductId() {
+		return contractCourseProductId;
+	}
+
+	/**
+	 *
+	 * @param contractCourseProductId
+	 */
+	public void setContractCourseProductId(String contractCourseProductId) {
+		this.contractCourseProductId = contractCourseProductId;
+	}
+
+	/**
+	 *
+	 * @return
+	 */
+	public String getFacePhotoSaveDestination() {
+		return facePhotoSaveDestination;
+	}
+
+	/**
+	 *
+	 * @param facePhotoSaveDestination
+	 */
+	public void setFacePhotoSaveDestination(String facePhotoSaveDestination) {
+		this.facePhotoSaveDestination = facePhotoSaveDestination;
+	}
+	//ビューティーラッシュ add 2021/02/08 end
 
 }

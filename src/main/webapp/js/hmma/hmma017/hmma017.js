@@ -137,3 +137,49 @@ var disabledLinkButton = function(id, flg) {
 function deleteKokyakuConfirm(){
   return window.confirm("削除します。よろしいですか？\n削除した顧客は復元できません。");
 }
+
+//ビューティーラッシュ add 2020/12/21 start
+/**
+ * Open customer list pop-up window
+ * @returns
+ */
+function openKokyakuList(){
+
+	// 他のモーダルの内容を破棄する。
+	$("#ticketsGoodsListModal").html("");
+
+	// 初期レンダリング時のパフォーマンスを考慮して、モーダルオープンが操作されてからiframeにて対象のページを参照する。
+	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="600px" src="../hmma000/hmma00013.html?newwindow=true" frameborder="0"/>';
+
+	$("#kokyakuListModal").html( html );
+
+	// モーダル設定
+	$('#kokyakuListModal').lightbox_me({
+        centered : true,
+        overlaySpeed : 0,
+        lightboxSpeed : 0,
+        closeSelector : "#close",
+        closeClick : false
+    });
+}
+
+/**
+ * モーダル処理後のcallback関数
+ */
+function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo) {
+
+	if(0 < $("#kokyakuCd-30").size() && $("#kokyakuCd-30").val() == kokyakuCd ){
+		alert("既存顧客を選択できない。");
+
+
+	}else if(0 < $("#shokaisyaCd").size()){
+		$("#shokaisyaCd").val(kokyakuCd);
+		$("#shokaisyaName").val(kokyakuName);
+
+
+		$('#close').click()
+	}
+
+
+}
+//ビューティーラッシュ add 2020/12/21 end

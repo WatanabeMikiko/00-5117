@@ -12,6 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 import javax.crypto.BadPaddingException;
@@ -976,6 +977,59 @@ public class Hmma01703Page extends Hmma017Page{
 	@SubapplicationScope
 	public Class<?> hmma017D1BackPage;
 
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * Course tickets goods_id
+	 */
+	@SubapplicationScope
+	public String course;
+
+	/**
+	 * Charge staff
+	 */
+	@SubapplicationScope
+	public String chargeUserId;
+
+	/**
+	 * Spa staff
+	 */
+	@SubapplicationScope
+	public String spaUserId;
+
+	/**
+	 * Referral customer
+	 */
+	@SubapplicationScope
+	public Integer shokaisyaCd;
+
+	/**
+	 * Registration date for referral
+	 */
+	@SubapplicationScope
+	public Date admissionDate;
+
+	/**
+	 * End date for referral
+	 */
+	@SubapplicationScope
+	public Date experienceDate;
+
+	@PageScope
+	public String chargeUserName;
+
+	@PageScope
+	public String spaUserName;
+
+	@SubapplicationScope
+	public String shokaisyaName;
+
+	@PageScope
+	public String admissionDateDisp;
+
+	@PageScope
+	public String experienceDateDisp;
+
+	//ビューティーラッシュ add 2020/12/21 end
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
@@ -1498,7 +1552,10 @@ public class Hmma01703Page extends Hmma017Page{
 	 * 電子カルテ用共通ロジック
 	 */
 	public transient KarteLogic karteLogic;
-
+	//ビューティーラッシュ add 2021/02/08 start
+	@PageScope
+	public boolean isvisible;
+	//ビューティーラッシュ add 2021/02/08 end
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -1852,6 +1909,22 @@ public class Hmma01703Page extends Hmma017Page{
 
 		//null項目チェック
 		this.notNulFlgSet();
+		//ビューティーラッシュ add 2020/12/21 start
+		this.chargeUserId =  this.kyaDtoForUpd.getChargeUserId();
+		this.spaUserId = this.kyaDtoForUpd.getSpaUserId();
+		this.course = this.kyaDtoForUpd.getCourse();
+		this.chargeUserName = this.kyaDtoForUpd.getChargeUserName();
+		this.spaUserName = this.kyaDtoForUpd.getSpaUserName();
+		this.shokaisyaName = this.kyaDtoForUpd.getShokaisyaName();
+		this.admissionDate =  this.kyaDtoForUpd.getAdmissionDate();
+		this.experienceDate  = this.kyaDtoForUpd.getExperienceDate();
+		this.admissionDateDisp = this.setDateDisp(this.admissionDate);
+		this.experienceDateDisp = this.setDateDisp(this.experienceDate);
+		//ビューティーラッシュ add 2020/12/21 end
+		//ビューティーラッシュ add 2021/02/08 start
+		this.isvisible = this.isCustomerBeautyRashi();
+		//ビューティーラッシュ add 2021/02/08 end
+
 	}
 
 	/**
@@ -2914,5 +2987,27 @@ public class Hmma01703Page extends Hmma017Page{
 		return this.insuranceSwitchLastTime == null;
 	}
 
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 *
+	 * @param displayDate
+	 * @return
+	 */
+	private String setDateDisp(Date displayDate) {
+
+		if(displayDate == null) {
+			return null;
+		}
+
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(displayDate);
+
+		StringBuilder dateStrBuilder = new StringBuilder();
+		dateStrBuilder.append(cal.get(Calendar.YEAR)).append("年").append(cal.get(Calendar.MONTH))
+		.append("月").append(cal.get(Calendar.DATE)).append("日");
+
+		return dateStrBuilder.toString();
+	}
+	//ビューティーラッシュ add 2020/12/21 end
 }
 

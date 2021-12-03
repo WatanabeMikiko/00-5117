@@ -687,3 +687,14 @@ var enable_insurance = function() {
 
 
 }
+
+function checkCourseLength(el) {
+	  if (el.value.length > 2000) {
+				$('#courseMessageDisplay').show();
+				errorFlag = 1;
+				}
+		  else{
+			  $('#courseMessageDisplay').hide();
+				errorFlag = 0;
+		  }
+	  }

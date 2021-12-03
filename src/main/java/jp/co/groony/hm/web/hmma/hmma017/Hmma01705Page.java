@@ -966,6 +966,62 @@ public class Hmma01705Page extends Hmma017Page{
 	@TimestampConverter(pattern = "yyyy/MM/dd", target = TARGET_EVENT)
 	public Timestamp rankLimitEndDate;
 
+	//ビューティーラッシュ add 2020/12/21 start
+	/**
+	 * Course tickets goods_id
+	 */
+	@PageScope
+	@Length(maximum=2000, target=TARGET_EVENT)
+	public String course;
+
+	/**
+	 * Charge staff
+	 */
+	@PageScope
+	public String chargeUserId;
+
+	/**
+	 * Charge staff list
+	 */
+	@PageScope
+	public List<FormListDto> chargeUserIdItems;
+
+	/**
+	 * Spa staff
+	 */
+	@PageScope
+	public String spaUserId;
+
+	/**
+	 * Spa staff list
+	 */
+	@PageScope
+	public List<FormListDto> spaUserIdItems;
+
+	/**
+	 * Referral customer
+	 */
+	@PageScope
+	public Integer shokaisyaCd;
+
+	/**
+	 * Registration date for referral
+	 */
+	@PageScope
+	@DateTimeConverter(pattern="yyyy/MM/dd", target=TARGET_EVENT)
+	public Date admissionDate;
+
+	/**
+	 * End date for referral
+	 */
+	@PageScope
+	@DateTimeConverter(pattern="yyyy/MM/dd", target=TARGET_EVENT)
+	public Date experienceDate;
+
+	@SubapplicationScope
+	public String shokaisyaName;
+
+	//ビューティーラッシュ add 2020/12/21 end
 /*----------------------------------------------*/
 /* 画面保持項目									*/
 /*----------------------------------------------*/
@@ -1149,7 +1205,10 @@ public class Hmma01705Page extends Hmma017Page{
 	*/
 	@PageScope
 	public boolean dummyflagDisp;
-
+	//ビューティーラッシュ add 2021/02/08 start
+	@PageScope
+	public boolean visible;
+	//ビューティーラッシュ add 2021/02/08 end
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -1406,6 +1465,11 @@ public class Hmma01705Page extends Hmma017Page{
 		//ダミー顧客フラグ表示
 		this.dummyflagDisp = this.isDummyflagDisp();
 
+		//ビューティーラッシュ add 2020/12/21 start
+		this.chargeUserIdItems =  this.kyaTantouCdItems;
+		this.spaUserIdItems = this.kyaTantouCdItems;
+		//ビューティーラッシュ add 2020/12/21 end
+
 		return null;
 	}
 
@@ -1644,7 +1708,7 @@ public class Hmma01705Page extends Hmma017Page{
 	 * @throws InvalidKeyException
 	 * @throws SRuntimeException
 	 */
-	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017 + ",kokyakuCd")
+	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017 + ",kokyakuCd,kyaDtoForUpd")
 	public Class<?> doUpdate()
 	throws IOException, java.text.ParseException, InvalidKeyException, SRuntimeException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
 
@@ -2014,6 +2078,14 @@ public class Hmma01705Page extends Hmma017Page{
 
 		this.KyaPrimaryKokyakuCd = this.kyaDtoForUpd.getKyaPrimaryKokyakuCd();
 		this.patientRegistrationCardNumber = this.kyaDtoForUpd.getPatientRegistrationCardNumber();
+
+		//ビューティーラッシュ add 2020/12/21 start
+		this.shokaisyaCd = this.kyaDtoForUpd.getShokaisyaCd();
+		//ビューティーラッシュ add 2020/12/21 end
+		//ビューティーラッシュ add 2021/02/08 start
+		//to check customer is beauty rashi or not
+		this.visible = this.isCustomerBeautyRashi();
+		//ビューティーラッシュ add 2021/02/08 end
 	}
 
 	/**
