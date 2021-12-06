@@ -553,6 +553,7 @@ public interface SalesCourseTicketsDao {
         "COALESCE(sad.sales_goods_tantou_id, sct.tantou_id) AS sales_goods_tantou_id, " +
         "COALESCE(sad.sales_goods_tantou_name, sct.tantou_name) AS sales_goods_tantou_name, " +
         "cde.used_cnt, " +
+        "sct.total_round - cde.used_cnt as rest_cnt_sort, "+
         "cde.used_available_price, " +
         "case when sct.total_round - cde.used_cnt >= 0 then sct.total_round - cde.used_cnt " +
         "else 0 end as rest_cnt, " +
@@ -619,59 +620,58 @@ public interface SalesCourseTicketsDao {
 		+ ", COALESCE(hpd_total.total_receivable_change, 0) AS sad_receivable_change " +
 		// 売掛金額合計（現在は未使用）
 		// + ", total_purchase_price + COALESCE(hpd_total.total_payment_amount, 0) AS total_payment_amount " +
+		",o.of_sort_no "+", k.kya_last_purchase_date " +	
         // ------------------------------------------------------------------------------------------------------------- 変更後(end)
 
         SELECT_TICKET_WITH_USED_CNT_DELETEABLE_FLG +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_REGDATE_ASC*/ORDER BY COALESCE(s.sal_open_date, sct.reg_date) ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_REGDATE_DESC*/ORDER BY COALESCE(s.sal_open_date, sct.reg_date) DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+       		") tbl " +
+       	 "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_REGDATE_ASC*/ORDER BY  open_date  ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_REGDATE_DESC*/ORDER BY  open_date DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LIMITDATE_ASC*/ORDER BY sct.limit_date ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LIMITDATE_DESC*/ORDER BY sct.limit_date DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LIMITDATE_ASC*/ORDER BY limit_date ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LIMITDATE_DESC*/ORDER BY limit_date DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OFNAME_ASC*/ORDER BY o.of_sort_no is null, o.of_sort_no ASC, sct.office_cd ASC, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OFNAME_DESC*/ORDER BY o.of_sort_no is not null, o.of_sort_no DESC, sct.office_cd DESC, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OFNAME_ASC*/ORDER BY  of_sort_no ASC, office_cd ASC, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OFNAME_DESC*/ORDER BY  of_sort_no DESC, office_cd DESC, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_GOODS_TANTOU_NAME_ASC*/ORDER BY sad.sales_goods_tantou_name ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_GOODS_TANTOU_NAME_DESC*/ORDER BY sad.sales_goods_tantou_name DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_GOODS_TANTOU_NAME_ASC*/ORDER BY sales_goods_tantou_name ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_GOODS_TANTOU_NAME_DESC*/ORDER BY sales_goods_tantou_name DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_TICKETSNOREMARKS_ASC*/ORDER BY sct.tickets_no_remarks is null, sct.tickets_no_remarks ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_TICKETSNOREMARKS_DESC*/ORDER BY sct.tickets_no_remarks is not null, sct.tickets_no_remarks DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_TICKETSNOREMARKS_ASC*/ORDER BY  tickets_no_remarks ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_TICKETSNOREMARKS_DESC*/ORDER BY  tickets_no_remarks DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_ASC*/ORDER BY sct.goods_name ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_DESC*/ORDER BY sct.goods_name DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_ASC*/ORDER BY goods_name ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_DESC*/ORDER BY goods_name DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_KYANAME_ASC*/ORDER BY sct.kya_name ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_KYANAME_DESC*/ORDER BY sct.kya_name DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_KYANAME_ASC*/ORDER BY kya_name ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_KYANAME_DESC*/ORDER BY kya_name DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USEDCNT_ASC*/ORDER BY cde.used_cnt ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USEDCNT_DESC*/ORDER BY cde.used_cnt DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USEDCNT_ASC*/ORDER BY used_cnt ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USEDCNT_DESC*/ORDER BY used_cnt DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USED_AVAILABLE_PRICE_ASC*/ORDER BY cde.used_available_price ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USED_AVAILABLE_PRICE_DESC*/ORDER BY cde.used_available_price DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USED_AVAILABLE_PRICE_ASC*/ORDER BY used_available_price ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_USED_AVAILABLE_PRICE_DESC*/ORDER BY used_available_price DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESTCNT_ASC*/ORDER BY sct.total_round - cde.used_cnt ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESTCNT_DESC*/ORDER BY sct.total_round - cde.used_cnt DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESTCNT_ASC*/ORDER BY rest_cnt_sort ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESTCNT_DESC*/ORDER BY rest_cnt_sort DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_UN_USED_AVAILABLE_PRICE_ASC*/ORDER BY cde.un_used_available_price ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_UN_USED_AVAILABLE_PRICE_DESC*/ORDER BY cde.un_used_available_price DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_UN_USED_AVAILABLE_PRICE_ASC*/ORDER BY un_used_available_price ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_UN_USED_AVAILABLE_PRICE_DESC*/ORDER BY un_used_available_price DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        // ソートタイプ－初回消化日
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_FIRST_USED_DATE_ASC*/ORDER BY firstDigestionDate IS NULL ASC, firstDigestionDate ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_FIRST_USED_DATE_DESC*/ORDER BY firstDigestionDate IS NULL ASC, firstDigestionDate DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         // ソートタイプ－初回消化日
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_FIRST_USED_DATE_ASC*/ORDER BY firstDigestionDate ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_FIRST_USED_DATE_DESC*/ORDER BY firstDigestionDate DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        // ソートタイプ－最終消化日
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_USED_DATE_ASC*/ORDER BY finalDigestionDate IS NULL ASC, finalDigestionDate ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_USED_DATE_DESC*/ORDER BY finalDigestionDate IS NULL ASC, finalDigestionDate DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
+         // ソートタイプ－最終消化日
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_USED_DATE_ASC*/ORDER BY finalDigestionDate ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_USED_DATE_DESC*/ORDER BY finalDigestionDate DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
 
-        // ソートタイプ－最終来店日
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_ASC*/ORDER BY k.kya_last_purchase_date IS NULL ASC, k.kya_last_purchase_date ASC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-        "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_DESC*/ORDER BY k.kya_last_purchase_date IS NULL ASC, k.kya_last_purchase_date DESC, o.of_sort_no, sct.office_cd, sct.term_id, sct.sales_course_tickets_no DESC/*END*/ " +
-
-		") tbl " +
-
+         // ソートタイプ－最終来店日
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_ASC*/ORDER BY kya_last_purchase_date ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_DESC*/ORDER BY kya_last_purchase_date DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
+         
         "/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
-
 
 		)
 	@Arguments( { "companyCd", "kaiinNo", "kyaName", "goodsId", "ticketsName", "officeCd"
