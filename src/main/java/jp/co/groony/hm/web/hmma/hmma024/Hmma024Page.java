@@ -1187,7 +1187,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	 * HPBクーポン名
 	 */
 	@SubapplicationScope
-	@Length(maximum=100, target="doInsert,doUpdate")
+	@Length(maximum=500, target="doInsert,doUpdate")
 	@RegularExpression(messageId="Wapp0008", pattern = "[^｡-ﾟ]*", target="doInsert,doUpdate")
 	public String hpbCouponName;
 
