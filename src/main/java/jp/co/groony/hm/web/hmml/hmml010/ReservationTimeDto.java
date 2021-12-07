@@ -628,7 +628,7 @@ public class ReservationTimeDto implements Serializable {
 
 	private static final String STR_OK = "○";
 	private static final String STR_NG = "-";
-	private static final String STR_TEL = "Tel";
+	private static final String STR_TEL = "TEL";
 	private static final String STR_NO = "Ｘ";
 
 	/**
