@@ -164,6 +164,7 @@ public class Hmma021O0Logic extends Hmma021Logic {
 				totalDto.setCopaymentAmount(totalDto.getCopaymentAmount() + stmrDto.getCopaymentAmount());
 				totalDto.setBillingAmount(totalDto.getBillingAmount() + stmrDto.getBillingAmount());
 				totalDto.setTotalAmount(totalDto.getTotalAmount() + stmrDto.getTotalAmount());
+				totalDto.setCopaymentAmountPos(stmrDto.getCopaymentAmountPos());
 			}
 
 			for(SeikyuToukeiDailySummaryReceiptDto stdsDto : seikyuToukeiDailyPrimaryItemReceiptList) {
@@ -352,5 +353,25 @@ public class Hmma021O0Logic extends Hmma021Logic {
 
 		}
 
+		/**
+		 * 窓口負担額(POS会計)を取得
+		 * @param companyCd
+		 * @param officeCd
+		 * @param openDate
+		 */
+		public List<SeikyuToukeiDailySummaryReceiptDto> getCopaymentAmountPos(List<SeikyuToukeiDailySummaryReceiptDto> seikyuToukeiSummaryList, Integer companyCd,Integer officeCd, Timestamp openDate){
+			Integer copaymentAmountPos = 0;
+			//集計がされている場合に取得
+			if(this.seikyuToukeiSummaryTaskDao.selectIsExistProcessed(companyCd, officeCd, GrDate.dateToStr(openDate, "yyyyMMdd"),GrDate.dateToStr(openDate, "yyyyMMdd"))) {
+				Integer fetchResult = this.seikyuToukeiDailySummaryReceiptDao.selectCopaymentAmountPos(companyCd, officeCd, openDate);
+				if(fetchResult != null) {
+					copaymentAmountPos = fetchResult;
+				}
+			}
+			for(SeikyuToukeiDailySummaryReceiptDto stdsrDto : seikyuToukeiSummaryList) {
+				stdsrDto.setCopaymentAmountPos(copaymentAmountPos);
+			}
+			return seikyuToukeiSummaryList;
+		}
 
 }

@@ -149,6 +149,27 @@ public interface SeikyuToukeiSummaryTaskDao {
 	public boolean selectIsExistProcessing(Integer companyCd, Integer officeCd, String startDate, String endDate);
 
 	/**
+	 * 実行済みのデータがあるか？
+	 * @param companyCd
+	 * @param officeCd
+	 * @param startDate
+	 * @param endDate
+	 * @return
+	 */
+	@Sql("SELECT " +
+			"COUNT(1) > 0 " +
+		"FROM " +
+			"seikyu_toukei_summary_task stst " +
+		"WHERE " +
+			"stst.proc_stat = '" + HmConst.SEIKYU_TOUKEI_SUMMARY_PROC_STAT_PROCESSED + "'" +
+			"/*IF companyCd != null*/AND stst.company_cd = /*companyCd*/ /*END*/ " +
+			"/*IF officeCd != null*/AND stst.office_cd = /*officeCd*/ /*END*/ " +
+			"/*IF startDate != null && endDate != null*/AND stst.open_date BETWEEN /*startDate*/ AND /*endDate*/ /*END*/ "
+			)
+	@Arguments({ "companyCd", "officeCd", "startDate", "endDate" })
+	public boolean selectIsExistProcessed(Integer companyCd, Integer officeCd, String startDate, String endDate);
+
+	/**
 	 * 一覧を取得、100件まで。
 	 * @param 会社コード
 	 * @param 店舗コード

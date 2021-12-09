@@ -129,6 +129,11 @@ public class Hmma021O0Page extends Hmma021Page {
 	@PageScope
 	public Integer fiveOrMorePart;
 	/**
+	 * 窓口負担額(POS会計)
+	 */
+	@PageScope
+	public Integer copaymentAmountPos;
+	/**
 	 * 窓口負担額
 	 */
 	@PageScope
@@ -347,6 +352,8 @@ public class Hmma021O0Page extends Hmma021Page {
 		this.seikyuToukeiDailyZihiTotalItems = this.hmma021O0Logic.getSeikyuToukeiDailySummaryList(this.hansokuUserDto.getCompanyCd(),officeCd,this.kijyunDate, HmConst.SEIKYU_TOUKEI_SUMMARY_PRIMARY_ITEM);
 		//健康保険合計
 		this.seikyuToukeiDailyReceiptKenkouTotalItems = this.hmma021O0Logic.seikyuToukeiReceiptSum(this.seikyuToukeiDailyReceiptKenkouItems, HmConst.SEIKYU_TOUKEI_SUMMARY_KENKOUHOKEN_ID);
+		//窓口負担額(POS会計)を取得
+		this.seikyuToukeiDailyReceiptKenkouTotalItems = this.hmma021O0Logic.getCopaymentAmountPos(seikyuToukeiDailyReceiptKenkouTotalItems, this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(this.kijyunDate));
 		//医療助成合計
 		this.seikyuToukeiDailyReceiptIryouTotalItems = this.hmma021O0Logic.seikyuToukeiReceiptSum(this.seikyuToukeiDailyReceiptIryouItems, HmConst.SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_ID);
 		//総合計

@@ -163,6 +163,7 @@ public class Hmma021O1Logic extends Hmma021Logic {
 			totalDto.setCopaymentAmount(totalDto.getCopaymentAmount() + stmrDto.getCopaymentAmount());
 			totalDto.setBillingAmount(totalDto.getBillingAmount() + stmrDto.getBillingAmount());
 			totalDto.setTotalAmount(totalDto.getTotalAmount() + stmrDto.getTotalAmount());
+			totalDto.setCopaymentAmountPos(stmrDto.getCopaymentAmountPos());
 		}
 
 		for(SeikyuToukeiMonthlySummaryReceiptDto stdsDto : seikyuToukeiMonthlyPrimaryItemReceiptList) {
@@ -348,4 +349,26 @@ public class Hmma021O1Logic extends Hmma021Logic {
 	public boolean executionTaskCheck(Integer companyCd,Integer officeCd, Date openDate){
 		return this.seikyuToukeiSummaryTaskDao.selectIsExistProcessing(null, null, null, null);
 	}
+
+	/**
+	 * 窓口負担額(POS会計)を取得
+	 * @param companyCd
+	 * @param officeCd
+	 * @param openDate
+	 */
+	public List<SeikyuToukeiMonthlySummaryReceiptDto> getCopaymentAmountPos(List<SeikyuToukeiMonthlySummaryReceiptDto> seikyuToukeiSummaryList, Integer companyCd,Integer officeCd, Timestamp startDate, Timestamp endDate){
+		Integer copaymentAmountPos = 0;
+		//集計がされている場合に取得
+		if(this.seikyuToukeiSummaryTaskDao.selectIsExistProcessed(companyCd, officeCd, GrDate.dateToStr(startDate, "yyyyMM"),GrDate.dateToStr(startDate, "yyyyMM"))) {
+			Integer fetchResult = this.seikyuToukeiMonthlySummaryReceiptDao.selectCopaymentAmountPos(companyCd, officeCd, startDate, endDate);
+			if(fetchResult != null) {
+				copaymentAmountPos = fetchResult;
+			}
+		}
+		for(SeikyuToukeiMonthlySummaryReceiptDto stmsrDto : seikyuToukeiSummaryList) {
+			stmsrDto.setCopaymentAmountPos(copaymentAmountPos);
+		}
+		return seikyuToukeiSummaryList;
+	}
+
 }

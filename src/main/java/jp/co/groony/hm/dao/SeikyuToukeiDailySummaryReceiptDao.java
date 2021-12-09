@@ -1,5 +1,6 @@
 package jp.co.groony.hm.dao;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 import org.seasar.dao.annotation.tiger.Arguments;
@@ -117,5 +118,51 @@ public interface SeikyuToukeiDailySummaryReceiptDao {
 				"AND receipt_kind_id BETWEEN '10' AND '16' ")
 	@Arguments({ "companyCd", "officeCd", "openDate" ,"primaryItemKbn"})
 	public List<SeikyuToukeiDailySummaryReceiptDto> selectDailySummaryIryou(Integer companyCd, Integer officeCd, String openDate);
+
+	/**
+	 * 窓口負担額(POS会計)の取得
+	 * @param tableName
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"SUM(sd.sad_sale_proceeds) " +
+			"FROM " +
+				"sales s " +
+			"LEFT JOIN  " +
+				"sales_details sd " +
+			"ON " +
+				"s.company_cd = sd.company_cd " +
+				"AND s.office_cd = sd.office_cd " +
+				"AND s.sal_term_id = sd.sad_term_id " +
+				"AND s.sales_no = sd.sales_no " +
+			"WHERE " +
+				"s.company_cd = /*companyCd*/ " +
+				"AND s.office_cd = /*officeCd*/ " +
+				"AND s.sal_open_date = /*openDate*/ " +
+				"AND sd.health_insurance_treatment_kbn = '1' " +
+				"AND s.sal_company_sales_flag = false " +
+				"AND s.sal_returned_resheet_no = 0 " +
+				"AND NOT EXISTS ( " +
+					"SELECT  " +
+						"return_s.* " +
+					"FROM  " +
+						"sales ss " +
+					"JOIN  " +
+						"sales return_s " +
+					"ON " +
+					  	"ss.company_cd = return_s.company_cd " +
+					  	"AND ss.office_cd = return_s.sal_returned_office_cd " +
+					  	"AND ss.sal_term_id = return_s.sal_returned_term_id " +
+					  	"AND ss.sales_no = return_s.sal_returned_resheet_no " +
+					"WHERE  " +
+						"ss.company_cd = /*companyCd*/ " +
+						"AND ss.office_cd = /*officeCd*/ " +
+						"AND ss.sal_open_date = /*openDate*/ " +
+						"AND ss.sales_no = s.sales_no " +
+				") " +
+			"GROUP BY  s.company_cd, s.office_cd"
+				)
+	@Arguments({ "companyCd", "officeCd", "openDate"})
+	public Integer selectCopaymentAmountPos(Integer companyCd, Integer officeCd, Timestamp openDate);
 
 }

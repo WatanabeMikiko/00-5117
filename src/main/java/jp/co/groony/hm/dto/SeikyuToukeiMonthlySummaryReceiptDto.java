@@ -129,6 +129,11 @@ public class SeikyuToukeiMonthlySummaryReceiptDto implements Serializable {
 	private String karteOfTotalAmountRateDsp;
 
 	/**
+	 * 窓口負担額(POS会計)
+	 */
+	private Integer copaymentAmountPos;
+
+	/**
 	 * コンストラクタ
 	 * @return
 	 */
@@ -387,6 +392,14 @@ public class SeikyuToukeiMonthlySummaryReceiptDto implements Serializable {
 
 	public void setKarteOfTotalAmountRateDsp(String karteOfTotalAmountRateDsp) {
 		this.karteOfTotalAmountRateDsp = karteOfTotalAmountRateDsp;
+	}
+
+	public Integer getCopaymentAmountPos() {
+		return copaymentAmountPos;
+	}
+
+	public void setCopaymentAmountPos(Integer copaymentAmountPos) {
+		this.copaymentAmountPos = copaymentAmountPos;
 	}
 
 }
