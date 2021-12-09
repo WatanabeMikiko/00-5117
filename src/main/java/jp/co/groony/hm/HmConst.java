@@ -8514,6 +8514,11 @@ public class HmConst {
 	 */
 	public static final String CUSTOMIZE_VENTUREBANK_HMMA021C9_CSV = "customize.venturebank.hmma021c9.csv";
 
+	/**
+	 * ビューティーラッシュ様カスタマイズ スタッフ休日設定 過去日変更 enable or not modify past work shift
+	 */
+	public static final String CUSTOMIZE_ENABLE_MODIFY_PAST_WORK_SHIFT = "customize.enable.modify.past.work.shift";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

@@ -932,6 +932,12 @@ public class Hmma09087Page extends Hmma090Page {
 	@PageScope
 	public boolean customizeESALON = false;
 
+	/**
+	 * 過去日シフト変更可否 enable or not modify past work shift
+	 */
+	@SubapplicationScope
+	public boolean enableModifyPastWorkShift;
+
 	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
@@ -1032,6 +1038,15 @@ public class Hmma09087Page extends Hmma090Page {
 
 		//Eサロン
 		this.customizeESALON = hmCommonLogic.isCustomizeESALON(this.hansokuUserDto.getCompanyCd());
+
+		// 過去日シフト変更可否 enable or not modify past work shift
+		this.enableModifyPastWorkShift = hmCommonLogic.isEnableModifyPastWorkShift(this.hansokuUserDto.getCompanyCd());
+		if (true == this.enableModifyPastWorkShift) {
+			// 過去日シフト変更が可の場合最初から前月リンクを有効にする make available backward link if modify past work shift enabled
+			this.prevMonth = true;
+			// 過去日シフト変更が可の場合朔日から表示する display from 1st day of month if modify past work shift enabled
+			this.scrollDay = 1;
+		}
 
 		return null;
 	}
@@ -1857,6 +1872,10 @@ public class Hmma09087Page extends Hmma090Page {
 		} else {
 			this.prevMonth = true;
 		}
+		if (true == this.enableModifyPastWorkShift) {
+			this.prevMonth = true;
+		}
+
         int date = 1;
         calendar.set(year, month-1, date);
         int last = calendar.getActualMaximum(Calendar.DATE);
@@ -1950,6 +1969,10 @@ public class Hmma09087Page extends Hmma090Page {
 
 		// 過去日判定
 		boolean isKakobi = GrDate.dateToStr(day, FORMAT_YYYYMMDD).compareTo(GrDate.dateToStr(systemNowDate, FORMAT_YYYYMMDD)) < 0;
+		if (true == this.enableModifyPastWorkShift) {
+			// 過去日シフト変更可の場合は常にfalseとする isKakobi is always false if modify past work shift enabled
+			isKakobi = false;
+		}
 		if (isKakobi) {
 			cell.nonDataEnable = false;
 			cell.nonDataDisable = true;
@@ -3553,7 +3576,7 @@ public class Hmma09087Page extends Hmma090Page {
 			rtn.setHuhReservationImpossibleFirstFlg(true);
 			rtn.setHuhReservationImpossibleFirstStartTime(GrDate.strToTimestamp(staffCellDto.getReserveImpossibleStartTime11(), TIME_FORMAT));
 			rtn.setHuhReservationImpossibleFirstEndTime(GrDate.strToTimestamp(staffCellDto.getReserveImpossibleEndTime11(), TIME_FORMAT));
-			
+
 			rtn.setImpossible_first_start_time_hour(getHourString(rtn.getHuhReservationImpossibleFirstStartTime()));
 			rtn.setImpossible_first_start_time_minute(getMinuteString(rtn.getHuhReservationImpossibleFirstStartTime()));
 			rtn.setImpossible_first_end_time_hour(getHourString(rtn.getHuhReservationImpossibleFirstEndTime()));
@@ -3564,7 +3587,7 @@ public class Hmma09087Page extends Hmma090Page {
 			rtn.setHuhReservationImpossibleFirstFlg(true);
 			rtn.setHuhReservationImpossibleFirstStartTime(GrDate.strToTimestamp(staffCellDto.getReserveImpossibleStartTime21(), TIME_FORMAT));
 			rtn.setHuhReservationImpossibleFirstEndTime(GrDate.strToTimestamp(staffCellDto.getReserveImpossibleEndTime21(), TIME_FORMAT));
-			
+
 			rtn.setImpossible_first_start_time_hour(getHourString(rtn.getHuhReservationImpossibleFirstStartTime()));
 			rtn.setImpossible_first_start_time_minute(getMinuteString(rtn.getHuhReservationImpossibleFirstStartTime()));
 			rtn.setImpossible_first_end_time_hour(getHourString(rtn.getHuhReservationImpossibleFirstEndTime()));

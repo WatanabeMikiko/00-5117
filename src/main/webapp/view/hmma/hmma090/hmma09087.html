@@ -233,9 +233,9 @@ window.onload = function(){
     		    <!-- 年月コンボボックス -->
     				&nbsp;
     				<img src="../../../img/hmma/border/border01.gif" class="mr10" height="24" width="1" />
-            <select id="year" onChange="changeYearMonth();"></select>&nbsp;年
+            <select id="year" onClick="onClickYearMonth()" onChange="changeYearMonth();"></select>&nbsp;年
             &nbsp;
-            <select id="month" onChange="changeYearMonth();"></select>&nbsp;月
+            <select id="month" onClick="onClickYearMonth()" onChange="changeYearMonth();"></select>&nbsp;月
             &nbsp;
             <div id="isPrevMonth" te:omittag="true">
               <a name="top" onClick="prevMonth();">

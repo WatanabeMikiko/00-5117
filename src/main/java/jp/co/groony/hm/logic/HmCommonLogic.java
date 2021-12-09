@@ -1228,6 +1228,23 @@ public class HmCommonLogic {
 	}
 
 	/**
+	 * 過去日シフト変更可否判定 enable or not modify past work shift
+	 *
+	 * @param companyCd
+	 * @return
+	 */
+	public boolean isEnableModifyPastWorkShift(Integer companyCd) {
+
+		String enablePastWorkShift = getStrParam(companyCd, null, HmConst.CUSTOMIZE_ENABLE_MODIFY_PAST_WORK_SHIFT);
+
+		if(enablePastWorkShift != null && enablePastWorkShift.equals(HmConst.HM_CUSTOMIZE_ON)){
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
 	 * 予約変更履歴カスタマイズ判定
 	 *
 	 * @param companyCd

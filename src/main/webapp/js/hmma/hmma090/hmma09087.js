@@ -59,6 +59,15 @@ function getMonthListSelected() {
 }
 
 // 年月リスト選択時処理
+// selectboxがクリックされた時に変更前の値を保持する keep value before changed when selectbox clicked
+// この値を使ってよいのはselectboxが変更されたがrequestを行えない場合のみ these can be used only in when selectbox changed while waiting response
+var nowSelYear;
+var nowSelMonth;
+function onClickYearMonth() {
+	nowSelYear = $('#year').val();
+	nowSelMonth = $('#month').val();
+}
+
 function changeYearMonth(){
 	zero=new String("0");
 	// 過去日チェック
@@ -77,13 +86,22 @@ function changeYearMonth(){
 			}
 		}
 	} else {
-		document.getElementById('doChangeYearMonth').click();
-		$('#beforeMonth').val($('#month').val());
-		$('#beforeYear').val($('#year').val());
+		if (submitcount > 0) {
+			doubleSubmitChk();	// calling for only to show alert
+			$('#month').val(nowSelMonth);
+			$('#year').val(nowSelYear);
+		} else {
+			document.getElementById('doChangeYearMonth').click();
+			$('#beforeMonth').val($('#month').val());
+			$('#beforeYear').val($('#year').val());
+		}
 	}
 }
 
 function prevMonth(){
+	if (submitcount > 0) {
+		return doubleSubmitChk();	// calling for only to show alert
+	}
 	var yearIdx = document.getElementById('year').selectedIndex;
 	var monthIdx = document.getElementById('month').selectedIndex;
 	if (monthIdx == 0) {
@@ -98,6 +116,9 @@ function prevMonth(){
 }
 
 function nextMonth(){
+	if (submitcount > 0) {
+		return doubleSubmitChk();	// calling for only to show alert
+	}
 	var yearIdx = document.getElementById('year').selectedIndex;
 	var monthIdx = document.getElementById('month').selectedIndex;
 
