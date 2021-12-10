@@ -1159,4 +1159,15 @@ public class Hmma02440Logic extends Hmma024Logic {
 	public boolean isOrderListInputTempSaveData(Integer companyCd, Integer officeCd, String haUserId) {
 		return this.orderListInputTempSaveDataDao.selectExistsByHaUserId(companyCd, officeCd, haUserId);
 	}
+
+	/**
+	 * updateResetGoodsOrderTarget
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 */
+	public void updateResetGoodsOrderTarget(String sessionId, Integer companyCd, Integer officeCd) {
+		this.goodsInOutInputTempDao.updateResetGoodsOrderTarget(sessionId, companyCd, officeCd);
+	}
+
 }

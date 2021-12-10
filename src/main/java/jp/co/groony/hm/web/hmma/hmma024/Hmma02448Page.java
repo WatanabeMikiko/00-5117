@@ -29,7 +29,6 @@ import com.lowagie.text.pdf.PdfReader;
 import com.lowagie.text.pdf.PdfStamper;
 
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.GoodsInOutInputTempDao;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.OrderListDetailsDto;
@@ -201,12 +200,6 @@ public class Hmma02448Page extends Hmma024Page{
 	 */
 	@SubapplicationScope
 	public String infoMessageId ;
-
-	/**
-	 * 商品入出庫入力一時テーブルリスト
-	 */
-	@PageScope
-	public transient GoodsInOutInputTempDao goodsInOutInputTempDao ;
 
 	/**
 	 * 注文数編集可能フラグ
@@ -450,7 +443,7 @@ public class Hmma02448Page extends Hmma024Page{
 		orderListDetailsDtoList = null;
 
 		// 注文リスト追加対象選択の取消し
-		this.goodsInOutInputTempDao.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), companyCd, officeCd) ;
+		this.hmma02448Logic.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), companyCd, officeCd) ;
 
 		// 再描画後のメッセージＩＤの設定
 		this.infoMessageId = "Iapp1248" ;

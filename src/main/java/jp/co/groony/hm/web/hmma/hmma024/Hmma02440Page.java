@@ -33,7 +33,6 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.GoodsInOutInputTempDao;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsInOutInputTempDto;
 import jp.co.groony.hm.dto.GoodsStocktakingDetailsDto;
@@ -398,12 +397,6 @@ public class Hmma02440Page extends Hmma024Page{
 	public boolean protectGoodsInOut ;
 
 	/**
-	 * 商品入出庫入力一時テーブルリスト
-	 */
-	@PageScope
-	public transient GoodsInOutInputTempDao goodsInOutInputTempDao ;
-
-	/**
 	 * 商品原価閲覧権限
 	 */
 	@PageScope
@@ -588,7 +581,7 @@ public class Hmma02440Page extends Hmma024Page{
 		String viewId = GrFile.getFnameFromUrl(this.previousViewId) ;
 		if ( true != viewId.toLowerCase().startsWith("hmma02440") ) {
 			// 注文リスト追加対象選択の取消し
-			this.goodsInOutInputTempDao.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd()) ;
+			this.hmma02440Logic.updateResetGoodsOrderTarget(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd()) ;
 		}
 
 		if ( null != this.infoMessageId ) {

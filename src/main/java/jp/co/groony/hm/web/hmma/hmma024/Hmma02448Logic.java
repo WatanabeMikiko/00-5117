@@ -14,6 +14,7 @@ import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.GoodsDao;
 import jp.co.groony.hm.dao.GoodsDetailsDao;
 import jp.co.groony.hm.dao.GoodsInManagementDetailsDao;
+import jp.co.groony.hm.dao.GoodsInOutInputTempDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
 import jp.co.groony.hm.dao.GoodsWorkDetailsDao;
 import jp.co.groony.hm.dao.OfficeDao;
@@ -102,6 +103,11 @@ public class Hmma02448Logic extends Hmma024Logic {
 	 * 業務商品明細
 	 */
 	public GoodsWorkDetailsDao goodsWorkDetailsDao;
+
+	/**
+	 * 商品入出庫入力一時テーブルDAO
+	 */
+	public transient GoodsInOutInputTempDao goodsInOutInputTempDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -369,4 +375,15 @@ public class Hmma02448Logic extends Hmma024Logic {
 
 		return false;
 	}
+
+	/**
+	 * updateResetGoodsOrderTarget
+	 * @param sessionId
+	 * @param companyCd
+	 * @param officeCd
+	 */
+	public void updateResetGoodsOrderTarget(String sessionId, Integer companyCd, Integer officeCd) {
+		this.goodsInOutInputTempDao.updateResetGoodsOrderTarget(sessionId, companyCd, officeCd);
+	}
+
 }
