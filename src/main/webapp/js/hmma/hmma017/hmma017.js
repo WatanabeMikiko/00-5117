@@ -169,7 +169,7 @@ function openKokyakuList(){
 function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo) {
 
 	if(0 < $("#kokyakuCd-30").size() && $("#kokyakuCd-30").val() == kokyakuCd ){
-		alert("既存顧客を選択できない。");
+		alert("同一顧客は選択できません。");
 
 
 	}else if(0 < $("#shokaisyaCd").size()){
@@ -183,3 +183,10 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 
 }
 //ビューティーラッシュ add 2020/12/21 end
+
+//ビューティーラッシュ add 2021/03/03 start
+function resetShokaisya(){
+	$("#shokaisyaCd").val('');
+	$("#shokaisyaName").val('');
+}
+//ビューティーラッシュ add 2021/03/03 end
