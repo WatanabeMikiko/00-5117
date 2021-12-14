@@ -491,6 +491,12 @@ public class Hmma090B12Page extends Hmma090Page {
 	@SubapplicationScope
 	public boolean returnOK = false;
 
+	/**
+	 * 過去日シフト変更可否 enable or not modify past work shift
+	 */
+	@SubapplicationScope
+	public boolean enableModifyPastWorkShift;
+
 	/*----------------------------------------------*/
 	/* メンバ変数 */
 	/*----------------------------------------------*/
@@ -846,7 +852,9 @@ public class Hmma090B12Page extends Hmma090Page {
 		rtn.setHuhHolidayFlg(false);
 		rtn.setHuhDayWeekFlg(false);
 		rtn.setHuhDay(this.startDate);
-		if(rtn.getHuhDay().before(nowTime)) rtn.setHuhDay(nowTime);
+		if (false == this.enableModifyPastWorkShift) {
+			if(rtn.getHuhDay().before(nowTime)) rtn.setHuhDay(nowTime);
+		}
 		if (this.dai1 || this.dai2 || this.dai3 || this.dai4 || this.dai5) {
 			rtn.setHuhEveryWeekFlg(false);
 		} else {
@@ -1381,9 +1389,11 @@ public class Hmma090B12Page extends Hmma090Page {
 	private boolean checkMonthTerm() {
 		if(null == this.startDate) return false;
 
-		// 開始日付が過去日付の場合
-		if (GrDate.checkTime(GrDate.rdownTimestamp(nowDate, "HOUR"), this.startDate)) {
-			return false;
+		if (false == this.enableModifyPastWorkShift) {
+			// 開始日付が過去日付の場合
+			if (GrDate.checkTime(GrDate.rdownTimestamp(nowDate, "HOUR"), this.startDate)) {
+				return false;
+			}
 		}
 
 		if(null != this.endDate) {
