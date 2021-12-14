@@ -357,7 +357,7 @@ public class Hmma021O0Page extends Hmma021Page {
 		//医療助成合計
 		this.seikyuToukeiDailyReceiptIryouTotalItems = this.hmma021O0Logic.seikyuToukeiReceiptSum(this.seikyuToukeiDailyReceiptIryouItems, HmConst.SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_ID);
 		//総合計
-		this.seikyuToukeiTotalDailyItems = this.hmma021O0Logic.getSeikyuToukeiTotal(this.seikyuToukeiDailyReceiptKenkouTotalItems, this.seikyuToukeiDailyPrimaryItemReceiptItems, this.seikyuToukeiDailyZihiTotalItems);
+		this.seikyuToukeiTotalDailyItems = this.hmma021O0Logic.getSeikyuToukeiTotal(this.seikyuToukeiDailyReceiptKenkouTotalItems, this.seikyuToukeiDailyReceiptIryouTotalItems, this.seikyuToukeiDailyPrimaryItemReceiptItems, this.seikyuToukeiDailyZihiTotalItems);
 		//総来院人数
 		this.totalHeadCount = this.hmma021O0Logic.getTotalHeadCountDays(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToTimestamp(this.kijyunDate));
 	}
