@@ -3003,7 +3003,7 @@ public class Hmma01703Page extends Hmma017Page{
 		cal.setTime(displayDate);
 
 		StringBuilder dateStrBuilder = new StringBuilder();
-		dateStrBuilder.append(cal.get(Calendar.YEAR)).append("年").append(cal.get(Calendar.MONTH))
+		dateStrBuilder.append(cal.get(Calendar.YEAR)).append("年").append(cal.get(Calendar.MONTH) + 1)
 		.append("月").append(cal.get(Calendar.DATE)).append("日");
 
 		return dateStrBuilder.toString();
