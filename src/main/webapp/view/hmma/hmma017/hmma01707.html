@@ -518,17 +518,8 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 					</span>
 				</td>
 				<td>
-					<label><input type="checkbox" id="setKyaEnqFlg" name="selchk" onclick="dspKyaEnqFlg()"/><strong>[アンケート通知の対象者とする]を設定</strong></label><br />
-					<span id="kyaEnqFlg"><!-- ラジオボタン用 -->
-						<div id="kyaEnqFlgDiv">
-						<input type="radio" id="kyaEnqFlg1" name="kyaEnqFlg" value="1" onkeypress="enterCancel(event||window.event);"/><label for="kyaEnqFlg1">ON</label>
-						<input type="radio" id="kyaEnqFlg2" name="kyaEnqFlg" value="2" onkeypress="enterCancel(event||window.event);"/><label for="kyaEnqFlg2">OFF</label>
-						</div>
-					</span>
-				</td>
-				<td>
 					<label><input type="checkbox" id="setKyaTantouCdFlg" name="selchk" onclick="dspKyaTantouCd()"/><strong>[担当者]を設定</strong></label><br />
-					<select id="kyaTantouCd">
+					<select id="kyaTantouCd" style="display: none;">
 					</select>
 				</td>
 			</tr>
@@ -537,7 +528,7 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 			<tr>
 				<td style="padding:10px;">
 					<label><input type="checkbox" id="setKokyakuOfficeItemsFlg" name="selchk" onclick="dspKokyakuOfficeItems()"/><strong>[所属店舗]を設定</strong></label><br />
-					<span id="dspKokyakuOffice">
+					<span id="dspKokyakuOffice" style="display: none;">
 					※チェックしていない店舗は所属から外します。<br/>
 					<ul id="kokyakuOfficeItems">
 						<li class="shopBox">
