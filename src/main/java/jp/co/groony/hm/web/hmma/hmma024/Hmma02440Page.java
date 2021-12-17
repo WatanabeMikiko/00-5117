@@ -1433,7 +1433,7 @@ public class Hmma02440Page extends Hmma024Page{
 		List<Map<String, String>> columnInfoList = this.hmma02440Logic.selectGroupName(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd());
 		for (int i = 0 ; i < columnInfoList.size() ; i++) {
 			Map<String, String> columnInfo	= columnInfoList.get(i) ;
-			String columnName	= columnInfo.get("groupname");
+			String columnName	= columnInfo.get("groupcd");
 			String columnComment	= columnInfo.get("groupname");
 			if( columnName == null || columnComment == null ) continue;
 			this.schGoodsGroupNameItems.add(new FormListDto(columnComment, columnName));

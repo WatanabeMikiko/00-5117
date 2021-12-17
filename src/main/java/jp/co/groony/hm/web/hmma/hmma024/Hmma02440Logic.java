@@ -245,7 +245,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * @param dispCnt
 	 * @return
 	 */
-	public List<GoodsInOutInputTempDto> selectInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd, String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget){
+	public List<GoodsInOutInputTempDto> selectInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String schGoodsGroup, Integer schSupplierCd, String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget){
 
 		String goodsSalesKbn = "";
 
@@ -260,7 +260,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 		}
 
 		//リスト取得
-		List<GoodsInOutInputTempDto> gioitList = this.goodsInOutInputTempDao.selectBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schGoodsGroupName, schSupplierCd, sortType, dispCntFrom, dispCnt, goodsOrderTarget);
+		List<GoodsInOutInputTempDto> gioitList = this.goodsInOutInputTempDao.selectBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName, schGoodsGroup, schSupplierCd, sortType, dispCntFrom, dispCnt, goodsOrderTarget);
 
 
 		//今回入庫、今回出庫の変更前の値を保持しておく
