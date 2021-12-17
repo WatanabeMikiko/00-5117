@@ -202,54 +202,41 @@ public interface SeikyuToukeiMonthlySummaryDao {
 			"UNION ALL " +
 			//チケット消化分のカウント
 			"SELECT  " +
-				"s.company_cd, " +
-				"s.office_cd, " +
-				"sd.sad_goods_group, " +
-				"sg.sag_goods_group_name, " +
-				"s.sal_kaiin_no, " +
-				"s.sal_head_count, " +
-				"0 AS sad_sale_proceeds, " +
-				"sd.health_insurance_treatment_kbn " +
-			"FROM  " +
-				"sales s " +
-			"LEFT JOIN  " +
-				"sales_course_tickets_details sctd " +
-			"ON " +
-				"s.company_cd = sctd.company_cd " +
-				"AND s.office_cd = sctd.used_office_cd " +
-				"AND s.sal_term_id = sctd.used_term_id " +
-				"AND s.sales_no = sctd.used_sales_no " +
-			"LEFT JOIN  " +
-				"sales_course_tickets sct " +
-			"ON " +
-				"s.company_cd = sctd.company_cd " +
-				"AND sctd.office_cd = sct.office_cd " +
-				"AND sctd.term_id = sct.term_id " +
-				"AND sctd.sales_course_tickets_no = sct.sales_course_tickets_no " +
-			"LEFT JOIN  " +
-				"sales_group sg " +
-			"ON " +
-				"sct.company_cd = sg.company_cd " +
-				"AND sct.office_cd = sg.office_cd " +
-				"AND sct.term_id = sg.term_id " +
-				"AND sct.sales_no = sg.sales_no " +
-				"AND sct.goods_group = sg.goods_group " +
-			"LEFT JOIN " +
-				"sales_details sd " +
-			"ON " +
-				"sct.company_cd = sd.company_cd " +
-				"AND sct.office_cd = sd.office_cd " +
-				"AND sct.term_id = sd.sad_term_id " +
-				"AND sct.sales_no = sd.sales_no " +
-				"AND sct.sales_details_no = sd.sales_details_no " +
-			"WHERE  " +
-				"s.company_cd = /*companyCd*/ " +
-				"AND s.office_cd = /*officeCd*/ " +
-				"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
-				"AND sd.health_insurance_treatment_kbn = '0' " +
-				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
-				"AND s.sal_company_sales_flag = false " +
-				"AND s.sal_returned_resheet_no = 0 " +
+			"sct.company_cd, " +
+			"sct.office_cd, " +
+			"sct.goods_group, " +
+			"ggop.goods_group_name, " +
+			"sct.kaiin_no, " +
+			"1 AS sal_head_count, " +
+			"0 AS sad_sale_proceeds, " +
+			"cast(0 as varchar) AS health_insurance_treatment_kbn " +
+		"FROM  " +
+			"sales_course_tickets sct " +
+		"LEFT JOIN  " +
+			"sales_course_tickets_details sctd " +
+		"ON " +
+			"sct.company_cd = sctd.company_cd " +
+			"AND sct.office_cd = sctd.office_cd " +
+			"AND sct.term_id = sctd.term_id " +
+			"AND sct.sales_course_tickets_no = sctd.sales_course_tickets_no " +
+		"LEFT JOIN  " +
+			"goods_group_of_period ggop " +
+		"ON " +
+			"sct.company_cd = ggop.company_cd " +
+			"AND sct.goods_group = ggop.goods_group " +
+		"LEFT JOIN  " +
+			"tenpo_group_mapping tgm " +
+		"ON " +
+			"sct.company_cd = tgm.company_cd " +
+			"AND ggop.tenpo_group_no = tgm.tenpo_group_no " +
+			"AND sct.office_cd = tgm.office_cd " +
+		"WHERE  " +
+			"sct.company_cd = /*companyCd*/ " +
+			"AND sctd.used_office_cd = /*officeCd*/ " +
+			"AND sctd.used_kbn = '1' " +
+			"AND sctd.used_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+			"AND ggop.op_start_date <= sct.actual_date " +
+			"AND ggop.op_end_date > sct.actual_date " +
 			") s " +
 		"GROUP BY  s.company_cd, s.office_cd, s.sad_goods_group, s.sag_goods_group_name, s.health_insurance_treatment_kbn " )
 	@Arguments({ "companyCd", "officeCd", "openDate", "endDate"})
@@ -353,52 +340,39 @@ public interface SeikyuToukeiMonthlySummaryDao {
 			"UNION ALL " +
 			//チケット消化分のカウント
 			"SELECT  " +
-				"s.company_cd, " +
-				"s.office_cd, " +
-				"s.sal_kaiin_no, " +
-				"s.sal_head_count, " +
+				"sct.company_cd, " +
+				"sct.office_cd, " +
+				"sct.kaiin_no, " +
+				"1 AS sal_head_count, " +
 				"0 AS sad_sale_proceeds, " +
-				"sd.health_insurance_treatment_kbn " +
+				"cast(0 as varchar) AS health_insurance_treatment_kbn " +
 			"FROM  " +
-				"sales s " +
+				"sales_course_tickets sct " +
 			"LEFT JOIN  " +
 				"sales_course_tickets_details sctd " +
 			"ON " +
-				"s.company_cd = sctd.company_cd " +
-				"AND s.office_cd = sctd.used_office_cd " +
-				"AND s.sal_term_id = sctd.used_term_id " +
-				"AND s.sales_no = sctd.used_sales_no " +
+				"sct.company_cd = sctd.company_cd " +
+				"AND sct.office_cd = sctd.office_cd " +
+				"AND sct.term_id = sctd.term_id " +
+				"AND sct.sales_course_tickets_no = sctd.sales_course_tickets_no " +
 			"LEFT JOIN  " +
-				"sales_course_tickets sct " +
-			"ON  " +
-				"s.company_cd = sctd.company_cd " +
-				"AND sctd.office_cd = sct.office_cd " +
-				"AND sctd.term_id = sct.term_id " +
-				"AND sctd.sales_course_tickets_no = sct.sales_course_tickets_no " +
-			"LEFT JOIN  " +
-				"sales_group sg " +
-			"ON  " +
-				"sct.company_cd = sg.company_cd " +
-				"AND sct.office_cd = sg.office_cd " +
-				"AND sct.term_id = sg.term_id " +
-				"AND sct.sales_no = sg.sales_no " +
-				"AND sct.goods_group = sg.goods_group " +
-			"LEFT JOIN  " +
-				"sales_details sd " +
+				"goods_group_of_period ggop " +
 			"ON " +
-				"sct.company_cd = sd.company_cd " +
-				"AND sct.office_cd = sd.office_cd " +
-				"AND sct.term_id = sd.sad_term_id " +
-				"AND sct.sales_no = sd.sales_no " +
-				"AND sct.sales_details_no = sd.sales_details_no " +
+				"sct.company_cd = ggop.company_cd " +
+				"AND sct.goods_group = ggop.goods_group " +
+			"LEFT JOIN  " +
+				"tenpo_group_mapping tgm " +
+			"ON " +
+				"sct.company_cd = tgm.company_cd " +
+				"AND ggop.tenpo_group_no = tgm.tenpo_group_no " +
+				"AND sct.office_cd = tgm.office_cd " +
 			"WHERE  " +
-				"s.company_cd = /*companyCd*/ " +
-				"AND s.office_cd = /*officeCd*/ " +
-				"AND s.sal_open_date BETWEEN /*openDate*/ AND /*endDate*/ " +
-				"AND sd.health_insurance_treatment_kbn = '0' " +
-				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
-				"AND s.sal_company_sales_flag = false " +
-				"AND s.sal_returned_resheet_no = 0 " +
+				"sct.company_cd = /*companyCd*/ " +
+				"AND sctd.used_office_cd = /*officeCd*/ " +
+				"AND sctd.used_kbn = '1' " +
+				"AND sctd.used_date BETWEEN /*openDate*/ AND /*endDate*/ " +
+				"AND ggop.op_start_date <= sct.actual_date " +
+				"AND ggop.op_end_date > sct.actual_date " +
 			") s " +
 		"GROUP BY  s.company_cd, s.office_cd, s.health_insurance_treatment_kbn ")
 	@Arguments({ "companyCd", "officeCd", "openDate", "endDate"})
