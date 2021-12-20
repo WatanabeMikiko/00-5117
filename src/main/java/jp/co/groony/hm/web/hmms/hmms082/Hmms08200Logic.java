@@ -812,6 +812,11 @@ public class Hmms08200Logic extends Hmms082Logic {
 //				" image49LiveMembersDispFlag:" + String.valueOf(image49LiveMembersDispFlag) +
 //				" image50LiveMembersDispFlag:" + String.valueOf(image50LiveMembersDispFlag));
 
+
+		if(!this.tenpoGroupMappingDao.isOfficeByUserId(companyCd, officeCd, userId)) {
+			throw new Exception("所属外の電子カルテ保存 companyCd:" + companyCd.toString() + " officeCd:" + officeCd + " userId:" + userId);
+		}
+
 		this.karteImageBackupFlag = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.PARAM_HMMS08200_KARTE_IMAGE_BACKUP));
 
 		ReservationDto reservation = this.reservationDao.selectById(companyCd, officeCd, termId, reservationCd);
