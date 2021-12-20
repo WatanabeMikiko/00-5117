@@ -139,6 +139,11 @@ public class Hmms08200Logic extends Hmms082Logic {
 	private boolean karteImageBackupFlag = false;
 
 	/**
+	 * カルテ画像一覧取得上限
+	 */
+	private static final int KARTE_IMAGE_LIST_LIMIT = 30;
+
+	/**
 	 * 電子カルテ基本情報
 	 * @param companyCd
 	 * @param officeCd
@@ -185,6 +190,11 @@ public class Hmms08200Logic extends Hmms082Logic {
 		 * 画像登録の変わりに動画のURL登録を許可するかを判定
 		 */
 		map.put("videoEntry", isVideoEntry(companyCd));
+
+		/**
+		 * 画像一覧カスタマイズ
+		 */
+		map.put("karteImageListFlag", this.isCustomizeImegelist(companyCd));
 
 		return JSON.encode( map );
 	}
@@ -586,6 +596,67 @@ public class Hmms08200Logic extends Hmms082Logic {
 				}
 			}
 		}
+	}
+
+	/**
+	 * 電子カルテ画像一覧
+	 * @param companyCd
+	 * @param schOfficeCd
+	 * @param kaiinNo
+	 * @param offset
+	 * @param startDate
+	 * @param endDate
+	 * @return
+	 * @throws Exception
+	 */
+	public String karteImageListResponse(Integer companyCd, Integer schOfficeCd, String kaiinNo, Timestamp startDate, Timestamp endDate, Integer offset) throws Exception{
+
+		if(!this.isCustomizeImegelist(companyCd)) {
+			throw new Exception("電子カルテ画像一覧カスタマイズ無効状態で電子カルテ画像一覧のアクセス companyCd:" + companyCd.toString());
+		}
+
+		if(schOfficeCd == 0)schOfficeCd = null;
+
+		HashMap<String, Object> map = new HashMap<String, Object>();
+
+		Integer count = this.karteDao.selectCountKarteImageList(companyCd, schOfficeCd, kaiinNo, startDate, endDate);
+
+		map.put("count", count);
+
+		List<KarteDto> karteImageList = this.karteDao.selectKarteImageList(companyCd, schOfficeCd, kaiinNo, startDate, endDate, offset, KARTE_IMAGE_LIST_LIMIT);
+
+		List<HashMap<String, Object>> karteImageMapList = new ArrayList<HashMap<String, Object>>();
+
+		for(KarteDto karteDto : karteImageList) {
+
+			HashMap<String, Object> karteImageMap = new HashMap<String, Object>();
+
+			karteImageMap.put("order", karteDto.getDispOrder());
+			karteImageMap.put("o", karteDto.getOfficeCd());
+			karteImageMap.put("t", karteDto.getTermId());
+			karteImageMap.put("r", karteDto.getReservationCd());
+			karteImageMap.put("oName", karteDto.getOfName());
+			karteImageMap.put("date", karteDto.getReservationDate());
+			karteImageMap.put("serverSave", karteDto.isImageServerSaveFlag());
+
+			if(!GrStr.isBlank(karteDto.getImagePath1()))karteImageMap.put("imagePath1", karteDto.getImagePath1());
+			if(!GrStr.isBlank(karteDto.getImagePath2()))karteImageMap.put("imagePath2", karteDto.getImagePath2());
+			if(!GrStr.isBlank(karteDto.getImagePath3()))karteImageMap.put("imagePath3", karteDto.getImagePath3());
+			if(!GrStr.isBlank(karteDto.getImagePath4()))karteImageMap.put("imagePath4", karteDto.getImagePath4());
+
+			int maxCnt = getImagesNum(companyCd);
+			for (int i = 4 ; i < maxCnt ; i++) {
+				String pra = "imagePath" + String.format("%02d", i + 1);
+				if(!GrStr.isBlank(karteDto.getImagePath(i + 1)))karteImageMap.put(pra, karteDto.getImagePath(i + 1));
+			}
+
+			karteImageMapList.add(karteImageMap);
+
+		}
+
+		map.put("karteList", karteImageMapList);
+
+		return JSON.encode( map );
 	}
 
 	/**
@@ -2697,6 +2768,16 @@ public class Hmms08200Logic extends Hmms082Logic {
 		bufferedWriter.close();
 		fileWriter.close();
 
+	}
+
+	/**
+	 * 画像一覧カスタマイズ判定
+	 *  true:画像一覧カスタマイズ有効
+	 *  false:画像一覧カスタマイズ無効
+	 * @return
+	 */
+	private boolean isCustomizeImegelist(Integer companyCd) {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.PARAM_KARTE_CUSTOMIZE_IMEGELIST));
 	}
 
 }

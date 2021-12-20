@@ -1,10 +1,13 @@
 package jp.co.groony.hm.dao;
 
-import jp.co.groony.hm.dto.KarteDto;
+import java.sql.Timestamp;
+import java.util.List;
 
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.KarteDto;
 
 /**
  * カルテ情報 DAO
@@ -198,6 +201,103 @@ public interface KarteDao {
 				"AND NOT r.delete_flag ")
 	@Arguments({ "companyCd", "salOfficeCd", "salTermId", "salesNo" })
 	public KarteDto selectKarteBySalesNo(Integer companyCd, Integer salOfficeCd, String salTermId, Integer salesNo);
+
+	/**
+	 * 電子カルテ画像一覧件数取得
+	 * @param companyCd
+	 * @param schOfficeCd
+	 * @param kaiinNo
+	 * @param startDate
+	 * @param endDate
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"count(*) " +
+			"FROM " +
+				"reservation r " +
+			"INNER JOIN " +
+				"karte k " +
+			"ON " +
+				"r.company_cd =  k.company_cd " +
+				"AND r.office_cd =  k.office_cd " +
+				"AND r.term_id =  k.term_id " +
+				"AND r.reservation_cd =  k.reservation_cd " +
+				"AND (k.image_path1 IS NOT NULL OR k.image_path2 IS NOT NULL OR k.image_path3 IS NOT NULL OR k.image_path4 IS NOT NULL OR k.image_path05 IS NOT NULL) " +
+			"WHERE " +
+				"r.company_cd = /*companyCd*/ " +
+				"AND NOT r.delete_flag " +
+				"AND r.kaiin_no = /*kaiinNo*/ " +
+				"/*IF officeCd!=null*/AND r.office_cd = /*schOfficeCd*//*END*/ " +
+				"/*IF startDate!=null&&endDate!=null*/AND date_trunc('day', r.reservation_date) BETWEEN date_trunc('day', cast(/*startDate*/ AS date)) AND date_trunc('day', cast(/*endDate*/ AS date))/*END*/ ")
+	@Arguments({ "companyCd", "schOfficeCd", "kaiinNo", "startDate", "endDate" })
+	public Integer selectCountKarteImageList(Integer companyCd, Integer schOfficeCd, String kaiinNo, Timestamp startDate, Timestamp endDate);
+
+	/**
+	 * 電子カルテ画像一覧取得
+	 * @param companyCd
+	 * @param schOfficeCd
+	 * @param kaiinNo
+	 * @param startDate
+	 * @param endDate
+	 * @param offset
+	 * @param limit
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"row_number() OVER(ORDER BY r.reservation_start_time DESC, r.reservation_end_time DESC, r.company_cd, r.office_cd, r.term_id, r.reservation_cd) AS disp_order, " +
+				"r.company_cd, " +
+				"r.office_cd, " +
+				"r.term_id, " +
+				"r.reservation_cd, " +
+				"COALESCE(k.image_server_save_flag, true) AS image_server_save_flag, " +
+				"k.image_path1, " +
+				"k.image_path2, " +
+				"k.image_path3, " +
+				"k.image_path4, " +
+				"k.image_path05, " +
+				"k.image_path06, k.image_path07, k.image_path08, k.image_path09, k.image_path10, " +
+				"k.image_path11, k.image_path12, k.image_path13, k.image_path14, k.image_path15, " +
+				"k.image_path16, k.image_path17, k.image_path18, k.image_path19, k.image_path20, " +
+				"k.image_path21, k.image_path22, k.image_path23, k.image_path24, k.image_path25, " +
+				"k.image_path26, k.image_path27, k.image_path28, k.image_path29, k.image_path30, " +
+				"k.image_path31, k.image_path32, k.image_path33, k.image_path34, k.image_path35, " +
+				"k.image_path36, k.image_path37, k.image_path38, k.image_path39, k.image_path40, " +
+				"k.image_path41, k.image_path42, k.image_path43, k.image_path44, k.image_path45, " +
+				"k.image_path46, k.image_path47, k.image_path48, k.image_path49, k.image_path50, " +
+				"k.reg_user, " +
+				"k.reg_date, " +
+				"k.upd_user, " +
+				"k.upd_date, " +
+				"r.reservation_date, " +
+				"o.of_name " +
+			"FROM " +
+				"reservation r " +
+			"LEFT JOIN " +
+				"office o " +
+			"ON " +
+				"o.company_cd = /*companyCd*/ " +
+				"AND r.company_cd = o.company_cd " +
+				"AND r.office_cd = o.office_cd  " +
+			"INNER JOIN " +
+				"karte k " +
+			"ON " +
+				"r.company_cd =  k.company_cd " +
+				"AND r.office_cd =  k.office_cd " +
+				"AND r.term_id =  k.term_id " +
+				"AND r.reservation_cd =  k.reservation_cd " +
+				"AND (k.image_path1 IS NOT NULL OR k.image_path2 IS NOT NULL OR k.image_path3 IS NOT NULL OR k.image_path4 IS NOT NULL OR k.image_path05 IS NOT NULL) " +
+			"WHERE " +
+				"r.company_cd = /*companyCd*/ " +
+				"AND NOT r.delete_flag " +
+				"AND r.kaiin_no = /*kaiinNo*/ " +
+				"/*IF officeCd!=null*/AND r.office_cd = /*schOfficeCd*//*END*/ " +
+				"/*IF startDate!=null&&endDate!=null*/AND date_trunc('day', r.reservation_date) BETWEEN date_trunc('day', cast(/*startDate*/ AS date)) AND date_trunc('day', cast(/*endDate*/ AS date))/*END*/ " +
+			"ORDER BY " +
+				"r.reservation_start_time DESC, r.reservation_end_time DESC, r.company_cd, r.office_cd, r.term_id, r.reservation_cd " +
+			"OFFSET /*offset*/ " +
+			"LIMIT /*limit*/ ")
+	@Arguments({ "companyCd", "schOfficeCd", "kaiinNo", "startDate", "endDate", "offset", "limit" })
+	public List<KarteDto> selectKarteImageList(Integer companyCd, Integer schOfficeCd, String kaiinNo, Timestamp startDate, Timestamp endDate, Integer offset, Integer limit);
 
 	/**
 	 * @param karteDto

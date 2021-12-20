@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.dto;
 
@@ -675,6 +675,11 @@ public class KarteDto implements Serializable {
 	 * 店舗名
 	 */
 	private String ofName;
+
+	/**
+	 * 表示順番
+	 */
+	private Integer dispOrder;
 
 	/**
 	 * @return companyCd
@@ -3459,5 +3464,19 @@ public class KarteDto implements Serializable {
 	 */
 	public void setVideoPath50(String videoPath50) {
 		this.videoPath50 = videoPath50;
+	}
+
+	/**
+	 * @return dispOrder
+	 */
+	public Integer getDispOrder() {
+		return dispOrder;
+	}
+
+	/**
+	 * @param dispOrder セットする dispOrder
+	 */
+	public void setDispOrder(Integer dispOrder) {
+		this.dispOrder = dispOrder;
 	}
 }

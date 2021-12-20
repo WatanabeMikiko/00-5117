@@ -8154,6 +8154,11 @@ public class HmConst {
 	 */
 	public static final String PARAM_HMMS08200_KARTE_IMAGE_BACKUP = "hmms08200.karte.image.backup";
 
+	/**
+	 * 画像一覧カスタマイズ(有効:on、無効:on以外)
+	 */
+	public static final String PARAM_KARTE_CUSTOMIZE_IMEGELIST = "karte.customize.imegelist";
+
 /*----------------------------------------------*/
 /* 契約書										*/
 /*----------------------------------------------*/

@@ -5,16 +5,16 @@ import java.sql.Timestamp;
 import java.util.HashMap;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.apache.commons.fileupload.FileItem;
 import org.apache.commons.fileupload.FileItemFactory;
 import org.apache.commons.fileupload.disk.DiskFileItemFactory;
 import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import org.apache.log4j.Logger;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 
 /**
@@ -53,7 +53,7 @@ public class Hmms08200Page extends Hmms082Page {
 /*----------------------------------------------*/
 	/**
 	 * POSTによりリクエストされる為、initializeではなくprerenderを開始メソッドとする。
-	 * 
+	 *
 	 * @return
 	 * @throws Exception
 	 */
@@ -69,7 +69,7 @@ public class Hmms08200Page extends Hmms082Page {
 
 		return null;
 	}
-	
+
 	/**
 	 * 電子カルテデータ作成
 	 */
@@ -175,6 +175,26 @@ public class Hmms08200Page extends Hmms082Page {
 
 				//処理結果出力
 				this.responseWrite("");
+
+			}
+			//電子カルテ画像一覧
+			else if("karteImageList".equals(mode)){
+				Integer companyCd = Integer.parseInt(this.request.getParameter("c"));
+				Integer schOfficeCd = Integer.parseInt(this.request.getParameter("so"));
+				String kaiinNo = this.request.getParameter("k");
+				Integer offset = Integer.parseInt(this.request.getParameter("offset"));
+				Timestamp startDate = null;
+				Timestamp endDate = null;
+				if(this.request.getParameter("startDate") != null && this.request.getParameter("endDate") != null){
+					startDate = new Timestamp(Long.parseLong(this.request.getParameter("startDate")));
+					endDate = new Timestamp(Long.parseLong(this.request.getParameter("endDate")));
+				}
+
+				String response = this.hmms08200Logic.karteImageListResponse(companyCd, schOfficeCd, kaiinNo, startDate, endDate, offset);
+
+				//処理結果出力
+				this.responseWrite(response);
+
 			}
 			//パラメータ不正
 			else throw new Exception("mパラメータ不正:" + mode);
@@ -187,10 +207,10 @@ public class Hmms08200Page extends Hmms082Page {
 			HashMap<String, String> parameterMap = new HashMap<String, String>();
 			HashMap<String, File> uploadImage = new HashMap<String, File>();
 
-			String tempFolder = 
+			String tempFolder =
 				this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) +
 				File.separator +
-				HmConst.PUT_TABLET_DIRECTORY + 
+				HmConst.PUT_TABLET_DIRECTORY +
 				File.separator +
 				HmConst.TEMP_FOLDER_NAME +
 				File.separator +
