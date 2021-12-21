@@ -1075,15 +1075,18 @@ public class Hmma021Logic extends HmmaLogic {
 		List<AccountingPeriodDto> apItems = this.accountingPeriodDao.selectByCompanyCdNowDate(companyCd, GrDate.addDate(GrDate.getSysDate(), -1));//this.accountingPeriodDao.selectByCompanyCd(companyCd);
 
 		//取得した会計期間を5つずつリストにし、それをさらにリスト化した2重リストを作成する
-		int index = 0;
+		int index = 0, listNo = 0;
 		List<List<AccountingPeriodDto>> retApItemsItems = new ArrayList<List<AccountingPeriodDto>>();
 		List<AccountingPeriodDto> retApItems = new ArrayList<AccountingPeriodDto>();
 		for(AccountingPeriodDto apDto : apItems){
 			if(index >= 5){
 				index = 0;
+				listNo++;
 				retApItemsItems.add(retApItems);
 				retApItems = new ArrayList<AccountingPeriodDto>();
 			}
+			apDto.setApListNo(listNo);
+			apDto.setApItemIndex(index);
 			retApItems.add(apDto);
 			index++;
 		}

@@ -55,6 +55,16 @@ function selectAccountingPeriodCalendar(myform,accountingPeriod){
 	document.getElementById(myform).submit();
 }
 
+//会計期間カレンダー選択時処理
+function selectAccountingPeriodCalendar1(myform,accountingPeriod,period,accPeriodItemIndex,listNo){
+	document.getElementById('listNo').value = listNo;
+	document.getElementById('periodNo').value = period;
+	document.getElementById('accountingPeriodItemIndex').value = accPeriodItemIndex;
+	document.getElementById('accountingPeriod').value = accountingPeriod;
+	document.getElementById('monthlySelected').value = true;
+	document.getElementById(myform).submit();
+}
+
 //リンクチェック
 function daysLimitCheck(){
 

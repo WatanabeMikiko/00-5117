@@ -97,6 +97,18 @@ public class AccountingPeriodDto implements Serializable {
 	 */
 	private String dispEnding;
 
+	/**
+	 * List Number
+	 * @author shrinidhi;2021/12/20
+	 */
+	private Integer apListNo;
+
+	/**
+	 * Accounting Period Item Index
+	 * @author shrinidhi;2021/12/20
+	 */
+	private Integer apItemIndex;
+
 	/*-------------------------------------------*/
 	/*-メソッド									-*/
 	/*-------------------------------------------*/
@@ -296,6 +308,38 @@ public class AccountingPeriodDto implements Serializable {
 	 */
 	public void setDispEnding(String dispEnding) {
 		this.dispEnding = dispEnding;
+	}
+
+	/**
+	 * @author shrinidhi;2021/12/20
+	 * @return apItemIndex
+	 */
+	public Integer getApItemIndex() {
+		return apItemIndex;
+	}
+
+	/**
+	 * @author shrinidhi;2021/12/20
+	 * @param apItemIndex 設定する apItemIndex
+	 */
+	public void setApItemIndex(Integer apItemIndex) {
+		this.apItemIndex = apItemIndex;
+	}
+
+	/**
+	 * @author shrinidhi;2021/12/20
+	 * @return apListNo
+	 */
+	public Integer getApListNo() {
+		return apListNo;
+	}
+
+	/**
+	 * @author shrinidhi;2021/12/20
+	 * @param apListNo 設定する apListNo
+	 */
+	public void setApListNo(Integer apListNo) {
+		this.apListNo = apListNo;
 	}
 
 }
