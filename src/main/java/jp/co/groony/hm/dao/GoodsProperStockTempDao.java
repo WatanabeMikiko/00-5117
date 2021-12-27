@@ -77,7 +77,7 @@ public interface GoodsProperStockTempDao {
 				"/*IF schGoodsName != null*/AND (goods_name LIKE '%' || /*schGoodsName*/ || '%' OR goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
 			"ORDER BY " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_ASC*/goods_name_kana ASC, goods_name ASC, /*END*/ " +
-				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_DESC*/goods_name_kana DESC, goods_name ASC, /*END*/ " +
+				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_GOODSNAME_DESC*/goods_name_kana DESC, goods_name DESC, /*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_WEEK_GOODS_OUT_CNT_ASC*/last_week_goods_out_cnt ASC, /*END*/ " +
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_WEEK_GOODS_OUT_CNT_DESC*/last_week_goods_out_cnt DESC, /*END*/ " + 
 				"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_MONTH_GOODS_OUT_CNT_ASC*/last_month_goods_out_cnt ASC, /*END*/ " +
