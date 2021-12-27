@@ -1,6 +1,8 @@
 package jp.co.groony.hm.web.hmma.hmma021;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.sql.Date;
 import java.text.DecimalFormat;
 import java.text.ParseException;
@@ -9,9 +11,14 @@ import java.util.List;
 import javax.faces.internal.FacesMessageUtil;
 
 import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.FileUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.core.util.CancelUtil;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
@@ -19,6 +26,7 @@ import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryDto;
 import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryReceiptDto;
 import jp.co.groony.hm.web.hmma.hmma000.Hmma00000Page;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 public class Hmma021O1Page extends Hmma021Page {
 
@@ -818,6 +826,48 @@ public class Hmma021O1Page extends Hmma021Page {
 		} else {
 			return 1;
 		}
+	}
+
+	/**
+	 * CSV出力
+	 *
+	 * @return
+	 */
+	@TakeOver(type = TakeOverType.NEVER)
+	public void doExport() throws Exception {
+		// ファイルの生成
+		hmma021O1Logic.createExportFile(tmpFolder, this);
+
+		// ファイルパスの取得
+		String filename = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+				HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + tmpFolder +
+				File.separator + HmConst.EXPDATA_CSV_PATH;
+
+		final File file = new File(filename);
+		this.response.setContentType( "binary/octet-stream" );
+
+		String disHeader = "Attachment;Filename=\"" + file.getName();
+		String ret = this.getEncodedStringByBrowser( file.getName() );
+		if( false == GrStr.isBlank( ret ) ) {
+			disHeader = "Attachment;Filename=\"" + ret + "\"";
+		}
+		this.response.setHeader( "Content-Disposition", disHeader );
+		OutputStream os = null;
+		try {
+			os = response.getOutputStream();
+			os.write(FileUtil.getBytes(file));
+		} catch (IOException e) {
+			Throwable cause = e.getCause();
+			if (!CancelUtil.isCancelled(cause)) {
+				throw new AppFacesException("E0000002");
+			}
+		} finally {
+			try {
+				os.close();
+			} catch (final IOException e) {
+			}
+		}
+		this.facesContext.responseComplete();
 	}
 
 	/*----------------------------------------------*/

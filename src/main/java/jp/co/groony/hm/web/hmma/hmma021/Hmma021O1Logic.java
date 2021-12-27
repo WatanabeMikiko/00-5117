@@ -1,5 +1,9 @@
 package jp.co.groony.hm.web.hmma.hmma021;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Timestamp;
@@ -8,6 +12,7 @@ import java.text.FieldPosition;
 import java.util.ArrayList;
 import java.util.List;
 
+import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryDao;
 import jp.co.groony.hm.dao.SeikyuToukeiMonthlySummaryReceiptDao;
@@ -15,6 +20,7 @@ import jp.co.groony.hm.dao.SeikyuToukeiSummaryTaskDao;
 import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryDto;
 import jp.co.groony.hm.dto.SeikyuToukeiMonthlySummaryReceiptDto;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
 
 public class Hmma021O1Logic extends Hmma021Logic {
 
@@ -373,6 +379,273 @@ public class Hmma021O1Logic extends Hmma021Logic {
 			resultTotalDto.setTotalAmount(resultTotalDto.getTotalAmount() + stmrDto.getTotalAmount());
 		}
 		return resultTotalDto;
+	}
+
+	/**
+	 * エクスポートするデータのCSVファイルを作成
+	 *
+	 * @param tmpFolder テンポラリフォルダ
+	 * @throws IOException
+	 */
+	public void createExportFile(String tmpFolder, final Hmma021O1Page page ) throws IOException {
+		//ファイル削除
+		String dir = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+		HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + tmpFolder;
+		String filename = dir + File.separator + HmConst.EXPDATA_CSV_PATH;
+		GrFile.del(filename);
+
+		//ディレクトリの作成
+		GrFile.makeDirectory(dir);
+
+		//エクスポートCSVファイルライターの生成
+		CSVWriter csvWriter =
+			new CSVWriter(new OutputStreamWriter(new FileOutputStream(filename), "windows-31J" ), ',');
+
+		//////////////////////////////////////////////////////////////
+		// エクスポートループ
+		//////////////////////////////////////////////////////////////
+		List<String> ttmpLine = new ArrayList<String>();	//1行
+		ttmpLine.add("");
+		ttmpLine.add("");
+		ttmpLine.add("カルテ枚数（枚）");
+		ttmpLine.add("延べ来院数（回）");
+		ttmpLine.add("1カルテ当たりの平均来院回数（回/枚）");
+		ttmpLine.add("総負傷数（部位）");
+		ttmpLine.add("1カルテ当たりの平均負傷数（部位/枚）");
+		ttmpLine.add("1部位（枚）");
+		ttmpLine.add("2部位（枚）");
+		ttmpLine.add("3部位（枚）");
+		ttmpLine.add("4部位（枚）");
+		ttmpLine.add("5部位以上（枚）");
+		ttmpLine.add("窓口負担額（POS会計）");
+		ttmpLine.add("窓口負担額（円）");
+		ttmpLine.add("請求額（円）");
+		ttmpLine.add("総金額（円）");
+		ttmpLine.add("1カルテ当たりの金額（円/枚）");
+
+		// CSV出力
+		csvWriter.writeNext( ttmpLine.toArray( new String[0] ) );
+
+		List<String> tmpLine = null;
+
+		for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiMonthlyReceiptKenkouItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("健康保険");
+			tmpLine.add(dto.getReceiptKindName());
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getTotalInjuredCount()));
+			tmpLine.add(dto.getKarteOfInjuredCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getOnePart()));
+			tmpLine.add(String.valueOf(dto.getTwoPart()));
+			tmpLine.add(String.valueOf(dto.getThreePart()));
+			tmpLine.add(String.valueOf(dto.getFourPart()));
+			tmpLine.add(String.valueOf(dto.getFiveOrMorePart()));
+			tmpLine.add("-");
+			tmpLine.add(String.valueOf(dto.getCopaymentAmount()));
+			tmpLine.add(String.valueOf(dto.getBillingAmount()));
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiMonthlyReceiptKenkouTotalItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("健康保険合計");
+			tmpLine.add("");
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getTotalInjuredCount()));
+			tmpLine.add(dto.getKarteOfInjuredCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getOnePart()));
+			tmpLine.add(String.valueOf(dto.getTwoPart()));
+			tmpLine.add(String.valueOf(dto.getThreePart()));
+			tmpLine.add(String.valueOf(dto.getFourPart()));
+			tmpLine.add(String.valueOf(dto.getFiveOrMorePart()));
+			tmpLine.add(String.valueOf(dto.getCopaymentAmountPos()));
+			tmpLine.add(String.valueOf(dto.getCopaymentAmount()));
+			tmpLine.add(String.valueOf(dto.getBillingAmount()));
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiMonthlyReceiptIryouItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("医療助成");
+			tmpLine.add(dto.getReceiptKindName());
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getTotalInjuredCount()));
+			tmpLine.add(dto.getKarteOfInjuredCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getOnePart()));
+			tmpLine.add(String.valueOf(dto.getTwoPart()));
+			tmpLine.add(String.valueOf(dto.getThreePart()));
+			tmpLine.add(String.valueOf(dto.getFourPart()));
+			tmpLine.add(String.valueOf(dto.getFiveOrMorePart()));
+			tmpLine.add("-");
+			tmpLine.add(String.valueOf(dto.getCopaymentAmount()));
+			tmpLine.add(String.valueOf(dto.getBillingAmount()));
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiMonthlyReceiptIryouTotalItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("医療助成合計");
+			tmpLine.add("");
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getTotalInjuredCount()));
+			tmpLine.add(dto.getKarteOfInjuredCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getOnePart()));
+			tmpLine.add(String.valueOf(dto.getTwoPart()));
+			tmpLine.add(String.valueOf(dto.getThreePart()));
+			tmpLine.add(String.valueOf(dto.getFourPart()));
+			tmpLine.add(String.valueOf(dto.getFiveOrMorePart()));
+			tmpLine.add("-");
+			tmpLine.add(String.valueOf(dto.getCopaymentAmount()));
+			tmpLine.add(String.valueOf(dto.getBillingAmount()));
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiMonthlyPrimaryItemReceiptItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add(dto.getReceiptKindName());
+			tmpLine.add(dto.getReceiptKindName());
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getTotalInjuredCount()));
+			tmpLine.add(dto.getKarteOfInjuredCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getOnePart()));
+			tmpLine.add(String.valueOf(dto.getTwoPart()));
+			tmpLine.add(String.valueOf(dto.getThreePart()));
+			tmpLine.add(String.valueOf(dto.getFourPart()));
+			tmpLine.add(String.valueOf(dto.getFiveOrMorePart()));
+			tmpLine.add("-");
+			tmpLine.add(String.valueOf(dto.getCopaymentAmount()));
+			tmpLine.add(String.valueOf(dto.getBillingAmount()));
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryDto dto : page.seikyuToukeiMonthlyZihiItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("自費");
+			tmpLine.add(dto.getGoodsGroupName());
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf("-"));
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryDto dto : page.seikyuToukeiMonthlyZihiTotalItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("自費合計");
+			tmpLine.add("");
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf("-"));
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add("-");
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+
+		for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiTotalMonthlyItems ) {
+			// CSVに出力する1行を作成
+			tmpLine = new ArrayList<String>();	//1行
+
+			//行にデータ追加
+			tmpLine.add("総合計");
+			tmpLine.add("");
+			tmpLine.add(String.valueOf(dto.getKarteCount()));
+			tmpLine.add(String.valueOf(dto.getVisitCount()));
+			tmpLine.add(dto.getKarteOfVisitCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getTotalInjuredCount()));
+			tmpLine.add(dto.getKarteOfInjuredCountRateDsp());
+			tmpLine.add(String.valueOf(dto.getOnePart()));
+			tmpLine.add(String.valueOf(dto.getTwoPart()));
+			tmpLine.add(String.valueOf(dto.getThreePart()));
+			tmpLine.add(String.valueOf(dto.getFourPart()));
+			tmpLine.add(String.valueOf(dto.getFiveOrMorePart()));
+			tmpLine.add(String.valueOf(dto.getCopaymentAmountPos()));
+			tmpLine.add(String.valueOf(dto.getCopaymentAmount()));
+			tmpLine.add(String.valueOf(dto.getBillingAmount()));
+			tmpLine.add(String.valueOf(dto.getTotalAmount()));
+			tmpLine.add(dto.getKarteOfTotalAmountRateDsp());
+
+			// CSV出力
+			csvWriter.writeNext( tmpLine.toArray( new String[0] ) );
+		}
+		if( null != csvWriter ) {
+			csvWriter.close();	//エクスポートCSVファイルのクローズ
+		}
 	}
 
 }
