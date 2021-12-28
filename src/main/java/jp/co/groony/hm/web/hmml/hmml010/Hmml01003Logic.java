@@ -1365,6 +1365,11 @@ public class Hmml01003Logic extends Hmml010Logic {
 		if(reservationTextManagementDto != null) {
 			autoStaffAssignFlg = reservationTextManagementDto.isAutoStaffAssignFlg();
 		}
+		// 担当者自動振分設定フラグ
+		if (!HmConst.PARAM_ON
+				.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.HMMA090_AUTO_STAFF_ASSIGN_SETTING))) {
+			autoStaffAssignFlg = false;
+		}
 
 		// 予約数カウント および 予約可否判定処理
 		for (ReservationDto rsvDto : rsvDtoList) {

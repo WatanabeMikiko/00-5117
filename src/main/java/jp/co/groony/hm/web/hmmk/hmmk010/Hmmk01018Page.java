@@ -217,6 +217,11 @@ public class Hmmk01018Page extends Hmmk010Page {
 		if(reservationTextManagementDto != null) {
 			autoStaffAssignFlg = reservationTextManagementDto.isAutoStaffAssignFlg();
 		}
+		// 担当者自動振分設定フラグ
+		if (!HmConst.PARAM_ON
+				.equals(this.hmCommonLogic.getStrParam(this.sessionCompanyCd, null, HmConst.HMMA090_AUTO_STAFF_ASSIGN_SETTING))) {
+			autoStaffAssignFlg = false;
+		}
 
 		if(!nomination && autoStaffAssignFlg) {
 			//指名なし 担当者自動振り分けあり
