@@ -9,6 +9,7 @@ a:link										{ color:#07bb8f; text-decoration:none;}
 a:visited									{ color:#07bb8f; text-decoration:none; }
 a:hover										{ color:#2bd3aa; text-decoration:underline; }
 a:active									{ color:#25aa8a; }
+strong										{ font-weight:bold;}
 
 /* Methods */
 .mzero										{ margin:0 !important; }
