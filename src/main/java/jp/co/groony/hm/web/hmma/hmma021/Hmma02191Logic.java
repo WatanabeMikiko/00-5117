@@ -914,9 +914,13 @@ public class Hmma02191Logic extends Hmma021Logic {
 						GrDate.minuteToTimestamp(GrDate.TimestampToMinute(salesDetailsDto.getSadWorkingMins()) * -1));
 			}
 
-			int sadWorkingMins = GrDate.TimestampToMinute(salesDetailsDto.getSadWorkingMins());
-			sadWorkingMins = new Long(Math.round(sadWorkingMins * salesStaffDto.getAllotmentRate())).intValue();
-			salesStaffDto.setWorkingMins(GrDate.minuteToTimestamp(sadWorkingMins));
+			if (salesStaffDto.getAllotmentRate() > 0.0) {
+				int sadWorkingMins = GrDate.TimestampToMinute(salesDetailsDto.getSadWorkingMins());
+				sadWorkingMins = new Long(Math.round(sadWorkingMins * salesStaffDto.getAllotmentRate())).intValue();
+				salesStaffDto.setWorkingMins(GrDate.minuteToTimestamp(sadWorkingMins));
+			} else {
+				salesStaffDto.setWorkingMins(inputSalesStaffDto.getWorkingMins());
+			}
 		}
 
 		// 販売チケット番号
