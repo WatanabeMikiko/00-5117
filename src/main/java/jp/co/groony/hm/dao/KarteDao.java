@@ -227,7 +227,7 @@ public interface KarteDao {
 				"r.company_cd = /*companyCd*/ " +
 				"AND NOT r.delete_flag " +
 				"AND r.kaiin_no = /*kaiinNo*/ " +
-				"/*IF officeCd!=null*/AND r.office_cd = /*schOfficeCd*//*END*/ " +
+				"/*IF schOfficeCd!=null*/AND r.office_cd = /*schOfficeCd*//*END*/ " +
 				"/*IF startDate!=null&&endDate!=null*/AND date_trunc('day', r.reservation_date) BETWEEN date_trunc('day', cast(/*startDate*/ AS date)) AND date_trunc('day', cast(/*endDate*/ AS date))/*END*/ ")
 	@Arguments({ "companyCd", "schOfficeCd", "kaiinNo", "startDate", "endDate" })
 	public Integer selectCountKarteImageList(Integer companyCd, Integer schOfficeCd, String kaiinNo, Timestamp startDate, Timestamp endDate);
@@ -290,7 +290,7 @@ public interface KarteDao {
 				"r.company_cd = /*companyCd*/ " +
 				"AND NOT r.delete_flag " +
 				"AND r.kaiin_no = /*kaiinNo*/ " +
-				"/*IF officeCd!=null*/AND r.office_cd = /*schOfficeCd*//*END*/ " +
+				"/*IF schOfficeCd!=null*/AND r.office_cd = /*schOfficeCd*//*END*/ " +
 				"/*IF startDate!=null&&endDate!=null*/AND date_trunc('day', r.reservation_date) BETWEEN date_trunc('day', cast(/*startDate*/ AS date)) AND date_trunc('day', cast(/*endDate*/ AS date))/*END*/ " +
 			"ORDER BY " +
 				"r.reservation_start_time DESC, r.reservation_end_time DESC, r.company_cd, r.office_cd, r.term_id, r.reservation_cd " +
