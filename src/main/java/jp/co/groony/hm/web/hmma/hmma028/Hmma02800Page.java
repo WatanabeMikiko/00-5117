@@ -4312,8 +4312,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 					Timestamp closeTime = GrDate.combineDateTime(targetDate,
 							endDate, "yyyy-MM-dd" + "HH:mm:ss");
 
-					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhRestStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
-					Timestamp enTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhRestEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp stTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhRestStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhRestEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
 
 					// 休憩終了時間が営業終了時間を超えていない場合
 					if(closeTime.compareTo(enTime) >= 0) {
@@ -4380,8 +4380,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 					Timestamp closeTime = GrDate.combineDateTime(this.openDate,
 							endDate, "yyyy-MM-dd" + "HH:mm:ss");
 
-					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhRestStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
-					Timestamp enTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhRestEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp stTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhRestStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhRestEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
 
 					// 休憩終了時間が営業終了時間を超えていない場合
 					if(closeTime.compareTo(enTime) >= 0) {
@@ -4868,8 +4868,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 					Timestamp closeTime = GrDate.combineDateTime(targetDate,
 							endDate, "yyyy-MM-dd" + "HH:mm:ss");
 
-					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhOtherStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
-					Timestamp enTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhOtherEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp stTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhOtherStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhOtherEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
 
 
 
@@ -4940,8 +4940,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 					Timestamp closeTime = GrDate.combineDateTime(this.openDate,
 							endDate, "yyyy-MM-dd" + "HH:mm:ss");
 
-					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhOtherStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
-					Timestamp enTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(), this.workdayItems.get(this.workdayIndex).getHuhOtherEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp stTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhOtherStartTime(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhOtherEndTime(), "yyyy-MM-dd" + "HH:mm:ss");
 
 					// 折衝・その他時間が営業終了時間を超えていない場合
 					if(closeTime.compareTo(enTime) >= 0) {
