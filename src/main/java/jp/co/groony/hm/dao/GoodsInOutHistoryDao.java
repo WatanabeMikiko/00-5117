@@ -66,7 +66,6 @@ public interface GoodsInOutHistoryDao {
 					"END " +
 				"ELSE gh.public_goods_cd " +
 				"END AS public_goods_cd, " +
-				"gio.goods_out_sales_cnt AS goods_out_cnt, " +
 				"CASE WHEN (gh.public_goods_cd is null OR gh.public_goods_cd = '' ) THEN " +
 					"CASE WHEN gh.goods_sales_kbn = '3' AND gw.gw_public_goods_cd IS NOT NULL AND gw.gw_public_goods_cd != '' THEN gw.gw_public_goods_cd " +
 					"ELSE " +
@@ -141,15 +140,6 @@ public interface GoodsInOutHistoryDao {
 			"ON gwd.company_cd = gh.company_cd " +
 			"AND gwd.office_cd = gh.office_cd " +
 			"AND gwd.gwd_goods_work_id = gh.goods_id " +
-
-			"LEFT JOIN (" +
-				"SELECT DISTINCT company_cd,office_cd,goods_id,goods_sales_kbn,goods_out_sales_cnt "+
-				"FROM goods_in_out_input_temp" +
-			") gio " +
-			"ON gio.company_cd = gh.company_cd " +
-			"AND gio.office_cd = gh.office_cd " +
-			"AND gio.goods_id = gh.goods_id " +
-			"AND gio.goods_sales_kbn = gh.goods_sales_kbn " +
 
 			"LEFT JOIN supplier sup " +
 			"ON gh.company_cd = sup.company_cd " +
@@ -238,7 +228,6 @@ public interface GoodsInOutHistoryDao {
 				"CASE WHEN gin.goods_sales_kbn = '3' THEN gw1.gw_public_goods_cd " +
 				"ELSE g1.gds_public_goods_cd " +
 				"END AS public_goods_cd," +
-			" gin.goods_out_cnt AS goods_out_cnt, " +
 			"(CASE WHEN (gin.goods_id IS NULL OR gin.goods_id = '') THEN " +
 				"CASE WHEN gin.goods_sales_kbn = '3' THEN  gw1.gw_public_goods_cd " +
 				"ELSE g1.gds_public_goods_cd " +
