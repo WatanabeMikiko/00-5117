@@ -25,6 +25,7 @@ import jp.co.groony.hm.dto.SeikyuToukeiDailySummaryDto;
 import jp.co.groony.hm.dto.SeikyuToukeiDailySummaryReceiptDto;
 import jp.co.groony.hm.web.hmma.hmma000.Hmma00000Page;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
 
 public class Hmma021O0Page extends Hmma021Page {
@@ -261,6 +262,33 @@ public class Hmma021O0Page extends Hmma021Page {
 	private static final String PAGE_ID = "hmma_hmma021_hmma021O0";
 
 	/*----------------------------------------------*/
+	/*PDF印刷										*/
+	/*----------------------------------------------*/
+
+	/**
+	 * pdfのプリント時にtrue、画面のonroadでpdfを表示する（PDF印刷）
+	 */
+	@PageScope
+	public boolean pdfPrintFlg = false;
+	/**
+	 * ユーザデータURL（PDF印刷）
+	 */
+	@PageScope
+	public String hmDataUrl = "";
+
+	/**
+	 * 作成日(現在日付)
+	 */
+	@PageScope
+	public Date reportDate;
+
+	/**
+	 * 報告者名
+	 */
+	@PageScope
+	public String reportUserName;
+
+	/*----------------------------------------------*/
 	/* メソッド										*/
 	/*----------------------------------------------*/
 
@@ -303,6 +331,13 @@ public class Hmma021O0Page extends Hmma021Page {
 		this.selMaxDate = GrDate.getSysDate();
 
 		this.selMinDate = this.hmma021O0Logic.getFirstOpenDateYear(this.hansokuUserDto.getCompanyCd());
+
+		// PDF作成日
+		this.reportDate = GrDate.getSysDate();
+		// PDF報告者名
+		this.reportUserName = this.hansokuUserDto.getHaUserName();
+		//テンポラリフォルダ(tmpFolder)にパスを設定
+		this.setTmpFolder();
 
 		//分析表作成
 		this.createAnalyze();
@@ -648,6 +683,38 @@ public class Hmma021O0Page extends Hmma021Page {
 		}
 		this.facesContext.responseComplete();
 	}
+
+	/**
+	 * PDF印刷
+	 *
+	 * @return
+	 */
+	@TakeOver(type = TakeOverType.NEVER)
+	public Class<?> doPdfPrint() throws Exception {
+
+		this.pdfPrintFlg = false;
+
+		// tmpフォルダの削除
+		String dir = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator
+				+ HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + this.tmpFolder;
+		GrFile.del(dir);
+
+		//表の列数
+		int tableColumnCnt = 17;
+		//表の列幅
+		int tableWidth[] = {10,20,13,13,13,11,14,9,9,9,9,9,14,14,14,14,14};
+
+		// pdfデータ生成
+		this.hmma021O0Logic.createPdf("請求統計表（" + kijyunDate + "）", this.tmpFolder, this.reportUserName,
+				GrDate.dateToStr(this.reportDate, "yyyy/MM/dd"), tableColumnCnt, tableWidth, this);
+
+		this.pdfPrintFlg = true;
+
+		this.hmDataUrl = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY);
+
+		return null;
+	}
+
 
 	/*----------------------------------------------*/
 	/* レイアウト									*/

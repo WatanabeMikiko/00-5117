@@ -165,9 +165,8 @@ xml:lang="ja" lang="ja">
 		<div class="fleft"><span class="h3TextRightBorder">請求統計表</span>
 			<span id="year-2" te:omittag="true"/>/<span id="month-2" te:omittag="true"/>
 		</div>
-		<div class="fright mr15">
-			<img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/>
-		</div>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/export_book.png" /><a onclick="linkSubmit('doExport'); submitcount=0;">エクスポート</a><input type="submit" id="doExport" style="display:none;"/></span>
+		<span class="fright f12 light mr15"><img src="../../../img/hmma/icon/print.gif" /><a onclick="linkSubmit('doPdfPrint');">PDF印刷</a><input type="submit" id="doPdfPrint" style="display:none;"/></span>
 	</h3>
 
 	<table width="100%" class="maillist" id="jissekiTable">
@@ -696,7 +695,17 @@ xml:lang="ja" lang="ja">
 <input type="hidden" id="clkPrevFlg021O1"/>
 <input type="hidden" id="clkNextFlg021O1"/>
 
+<!-- PDF印刷 -->
+<input type="hidden" id="pdfPrintFlg" />
+<input type="hidden" id="hmDataUrl" />
 <input type="hidden" id="tmpFolder" />
+<script type="text/javascript">
+<!--
+	window.onload = function() {
+		printEnqPDF();
+	}
+-->
+</script>
 
 </form>
 

@@ -153,6 +153,7 @@ public class SeikyuToukeiDailySummaryReceiptDto implements Serializable {
         this.fourPart = 0;
         this.fiveOrMorePart = 0;
         this.copaymentAmount = 0;
+        this.copaymentAmountPos = 0;
         this.billingAmount = 0;
         this.totalAmount = 0;
 	}
