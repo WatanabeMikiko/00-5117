@@ -421,14 +421,17 @@ public class Hmma021O1Page extends Hmma021Page {
 	public Class<?> doCreateSummary(){
 		//選択中の単独店舗グループコードから店舗コード取得
 		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+		//集計対象日付
+		Date aggrDate = GrDate.changeDate(this.year, this.month, 1);
+		String stAggrDate = GrDate.dateToStr(aggrDate, "yyyyMM");
 		//実行中タスクの確認
-		boolean executionFlag = this.hmma021O1Logic.executionTaskCheck(this.hansokuUserDto.getCompanyCd(), officeCd, this.kijyunDate);
+		boolean executionFlag = this.hmma021O1Logic.executionTaskCheck(this.hansokuUserDto.getCompanyCd(), officeCd, aggrDate);
 		if(executionFlag) {
 			FacesMessageUtil.addErrorMessage("Iapp1238");
 			return null;
 		}
 		//実行処理
-		this.hmma021O1Logic.registSeikyuToukeiDTask(this.hansokuUserDto.getCompanyCd(), officeCd, GrDate.dateToStr(this.kijyunDate, "yyyyMM"));
+		this.hmma021O1Logic.registSeikyuToukeiDTask(this.hansokuUserDto.getCompanyCd(), officeCd, stAggrDate);
 		FacesMessageUtil.addErrorMessage("Iapp1239");
 		return null;
 	}
@@ -926,7 +929,7 @@ public class Hmma021O1Page extends Hmma021Page {
 		int tableWidth[] = {10,20,13,13,13,11,14,9,9,9,9,9,14,14,14,14,14};
 
 		// pdfデータ生成
-		this.hmma021O1Logic.createPdf("請求統計表（" + kijyunDate + "）", this.tmpFolder, this.reportUserName,
+		this.hmma021O1Logic.createPdf("請求統計表（" + this.year + "/" + this.month + "）", this.tmpFolder, this.reportUserName,
 				GrDate.dateToStr(this.reportDate, "yyyy/MM/dd"), tableColumnCnt, tableWidth, this);
 
 		this.pdfPrintFlg = true;

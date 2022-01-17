@@ -1405,7 +1405,7 @@ public class Hmma021O1Logic extends Hmma021Logic {
 		    table.addCell(cell_zihi17);
 		}
       //総合計
-        for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiMonthlyReceiptIryouTotalItems ) {
+        for( SeikyuToukeiMonthlySummaryReceiptDto dto : page.seikyuToukeiTotalMonthlyItems ) {
         	tableRow++;
 			//大項目名
         	PdfPCell cell_total1 =  new PdfPCell(new Phrase("総合計", font_gm));
