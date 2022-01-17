@@ -46,6 +46,10 @@ public interface AttendanceRoundoffDao {
 	 */
 	@Sql("SELECT ofc.company_cd,ofc.office_cd,ar.roundoff_value,ofc.reg_user,ofc.reg_date,ofc.upd_user,ofc.upd_date,"
 			+ "ofc.sync_key_date,ofc.sync_kbn,ofc.of_name,ar.office_cd AS currOfficeCd "
+			+ ", COALESCE(ar.morning_overtime, true) AS morning_overtime"
+			+ ", COALESCE(ar.evening_overtime, true) AS evening_overtime "
+			+ ", COALESCE(ar.working_minutes_required_to_subtract_break_time, 0) AS working_minutes_required_to_subtract_break_time "
+			+ ", COALESCE(ar.break_time_subtracted_from_working_hours, '0') AS break_time_subtracted_from_working_hours "
 			+ "FROM office ofc LEFT JOIN attendance_roundoff ar ON ofc.company_cd=ar.company_cd"
 			+ " AND ofc.office_cd=ar.office_cd WHERE ofc.company_cd=/*companyCd*/ "
 			+ "/*IF officeCd != null*/ AND ofc.office_cd = /*officeCd*/ /*END*/ ORDER BY ofc.of_name DESC "
@@ -60,8 +64,18 @@ public interface AttendanceRoundoffDao {
 	 * @param officeCcd
 	 * @return
 	 */
-
 	@Sql("SELECT  roundoff_value FROM attendance_roundoff WHERE company_cd=/*companyCd*/ AND office_cd= /*officeCd*/")
 	@Arguments({"companyCd","officeCd"})
 	public Integer selectById(Integer companyCd,Integer officeCd);
+
+
+	/**
+	 * 勤務設定取得
+	 * @param companyCd 会社コード
+	 * @param officeCcd 店舗コード
+	 * @return
+	 */
+	@Sql("SELECT * FROM attendance_roundoff WHERE company_cd=/*companyCd*/ AND office_cd=/*officeCd*/ ")
+	@Arguments({"companyCd","officeCd"})
+	public AttendanceRoundoffDto selectDtoById(Integer companyCd,Integer officeCd);
 }

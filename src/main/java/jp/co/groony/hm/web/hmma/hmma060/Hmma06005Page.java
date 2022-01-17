@@ -122,26 +122,32 @@ public class Hmma06005Page extends Hmma060Page {
 	/**
 	 * workStartTimeStampingDisp
 	 */
+	@PageScope
 	public String workStartTimeStampingDisp;
 	/**
 	 * workEndTimeStampingDisp
 	 */
+	@PageScope
 	public String workEndTimeStampingDisp;
 	/**
 	 * workStartTimeShiftDisp
 	 */
+	@PageScope
 	public String workStartTimeShiftDisp;
 	/**
 	 * workEndTimeShiftDisp
 	 */
+	@PageScope
 	public String workEndTimeShiftDisp;
 	/**
 	 * workStartTimeRoundDisp
 	 */
+	@PageScope
 	public String workStartTimeRoundDisp;
 	/**
 	 * workEndTimeRoundDisp
 	 */
+	@PageScope
 	public String workEndTimeRoundDisp;
 	/**
 	 * 実働時間(表示用)
@@ -152,38 +158,47 @@ public class Hmma06005Page extends Hmma060Page {
 	/**
 	 * actualLaborWithoutDeemingDisp
 	 */
+	@PageScope
 	public String actualLaborWithoutDeemingDisp;
 	/**
 	 * deemedActualLaborDisp
 	 */
+	@PageScope
 	public String deemedActualLaborDisp;
 	/**
 	 * restTime1Disp
 	 */
+	@PageScope
 	public String restTime1Disp;
 	/**
 	 * restTime2Disp
 	 */
+	@PageScope
 	public String restTime2Disp;
 	/**
 	 * restTime3Disp
 	 */
+	@PageScope
 	public String restTime3Disp;
 	/**
 	 * overtimeWorkDisp
 	 */
+	@PageScope
 	public String overtimeWorkDisp;
 	/**
 	 * deemedOvertimeHoursDisp
 	 */
+	@PageScope
 	public String deemedOvertimeHoursDisp;
 	/**
 	 * overtimeHoursWithoutDeemedDisp
 	 */
+	@PageScope
 	public String overtimeHoursWithoutDeemedDisp;
 	/**
 	 * remainingDeemedOvertimeHoursDisp
 	 */
+	@PageScope
 	public String remainingDeemedOvertimeHoursDisp;
 	/**
 	 * otherTimeDisp
@@ -191,12 +206,11 @@ public class Hmma06005Page extends Hmma060Page {
 	@PageScope
 	public String otherTimeDisp;
 
-	//スプレッド add 20210118 start
 	/**
-	 * isDisplayBreakTimeFlg
+	 * displayBreakTimeFlg
 	 */
-	public boolean isDisplayBreakTimeFlg;
-	//スプレッド add 20210118 end
+	@PageScope
+	public boolean displayBreakTimeFlg;
 
 /*----------------------------------------------*/
 /* 制御項目 									*/
@@ -273,7 +287,7 @@ public class Hmma06005Page extends Hmma060Page {
 		this.setInfoForLayout();
 
 		//スプレッド add 20210118 start
-		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+		this.displayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
 		//スプレッド add 20210118 end
 
 		// 検索
@@ -578,15 +592,5 @@ public class Hmma06005Page extends Hmma060Page {
 	public boolean isRemainingDeemedOvertimeHoursEnable() {
 		return hmma06005Logic.isRemainingDeemedOvertimeHoursEnable( objItems.get(objIndex));
 	}
-
-	//スプレッド add 20210118 start
-	/**
-	 *
-	 * @return
-	 */
-	public boolean isDisplayBreakTime() {
-		return this.isDisplayBreakTimeFlg;
-	}
-	//スプレッド add 20210118 end
 }
 

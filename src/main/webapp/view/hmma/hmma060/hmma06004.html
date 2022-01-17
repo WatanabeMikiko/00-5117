@@ -99,7 +99,7 @@ xml:lang="ja" lang="ja">
 	</div>
 
 
-	<div class="tableBack pt10 pb10 pl15 pr15 clearfix">
+	<div class="tableBackBottom pt10 pb10 pl15 pr15 clearfix">
 	<table>
 		<tr height="50px">
 			<th style="width:auto; padding-top:4px;">&nbsp;&nbsp;&nbsp;&nbsp;所属店舗</th>
@@ -194,130 +194,118 @@ xml:lang="ja" lang="ja">
 
 		<div class="tableBack">
 		<table width="100%" class="maillist" id="jissekiTable">
-				<tr class="maillist_title">
-					<td class="nowrap pr10">
-    					<p>スタッフ名</p>
+			<tr class="maillist_title">
+				<td class="nowrap pr10">
+  					<p>スタッフ名</p>
+				</td>
+				<span id="isDisplayBreakTimeFlg-1">
+				<td class="nowrap pr10">
+					<p>みなし残業時間</p>
+				</td>
+				</span>
+				<td class="nowrap pr10">
+  					<p>出勤日数</p>
+				</td>
+				<td class="nowrap pr10">
+					<p>月間実働時間</p>
+				</td>
+				<span id="isDisplayBreakTimeFlg-2">
+				<td class="nowrap pr10">
+					<p>月間みなし無しの実労働</p>
+				</td>
+				<td class="nowrap pr10">
+					<p>月間みなし込みの実労働</p>
+				</td>
+				</span>
+				<td class="nowrap pr10">
+  					<p>月間残業時間</p>
+				</td>
+				<span id="isDisplayBreakTimeFlg-3">
+				<td class="nowrap pr10">
+  					<p>月間みなし込みの残業時間</p>
+				</td>
+				</span>
+				<td class="nowrap pr10">
+					<p>月間折衝・その他時間</p>
+				</td>
+				<td class="end nowrap">
+					&nbsp;
+				</td>
+			</tr>
+			<!-- 繰り返し-->
+			<tbody id="haUserAttendanceItems">
+				<tr id="haUserAttendanceRow" class="dummy">
+					<!-- スタッフ名 -->
+					<td class="nowrap" >
+						<p id="icoSex" class="dummy"><span id="haUserName" te:omittag="true" /><span id="haUserSex" style="display:none;"></span></p>
+						<input type="hidden" id="haUserAttendanceIndex"/>
 					</td>
-					<td class="nowrap pr10">
-   						<p>みなし残業時間</p>
+					<span id="isDisplayBreakTimeFlg-4">
+					<!-- みなし残業時間 -->
+					<td width="90">
+						<p class="nowrap pr10" align="right">
+							<span id="deemedOvertimeHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="deemedOvertimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+  					</span>
+					<!-- 出勤日数 -->
+					<td class="nowrap" width="60">
+						<p class="nowrap pr10" align="right"><span id="attendanceDays" te:omittag="true"/><span class="mTani">日</span></p>
 					</td>
-					<td class="nowrap pr10">
-    					<p>出勤日数</p>
-					</td>
-					<td class="nowrap pr10">
-   						<p>月間実働時間</p>
-					</td>
-
-						<span id="isActualWorkWithoutDeemedCustomizeShiftAttendence">
-							<td class="nowrap pr10">
-								<p>月間みなし無しの実労働</p>
-						</td>
-						</span>
-
-						<span id="isMonthlyDeemedActualWorkCustomizeShiftAttendence">
-					<td class="nowrap pr10">
-   						<p>月間みなし込みの実労働</p>
-					</td>
-					</span>
-
-
-
-					<td class="nowrap pr10">
-    					<p>月間残業時間</p>
-					</td>
-
-                    <span id="ismonthlyOverTimeHourCustomizeShiftAttendence">
-					<td class="nowrap pr10">
-    					<p>月間みなし込みの残業時間</p>
-					</td>
-				     </span>
-
-					<td class="nowrap pr10">
-   						<p>月間折衝・その他時間</p>
-					</td>
-					<td class="end nowrap">
-						&nbsp;
+					<!-- 月間実働時間 -->
+					<td width="90">
+						<p class="nowrap pr10" align="right">
+							<span id="workTimeHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="workTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+					<span id="isDisplayBreakTimeFlg-5">
+					<!-- 月間みなし無しの実労働 -->
+  					<td width="90">
+						<p class="nowrap pr10" align="right">
+							<span id="monthlyDeemedActualWorkHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="monthlyDeemedActualWorkMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+					<!-- 月間みなし込みの実労働 -->
+  					<td width="90">
+						<p class="nowrap pr10" align="right">
+							<span id="actualWorkWithoutDeemedMonthlyHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="actualWorkWithoutDeemedMonthlyMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+  					</span>
+					<!-- 月間残業時間 -->
+					<td width="90">
+						<p class="nowrap pr10" align="right">
+							<span id="overworkTimeHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="overworkTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+					<span id="isDisplayBreakTimeFlg-6">
+					<!-- 月間みなし込みの残業時間 -->
+  					<td width="90">
+						<p class="nowrap pr10" align="right">
+							<span id="customDeemedOvertimeHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="customDeemedOvertimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+  					</span>
+					<!-- 月間折衝・その他時間 -->
+					<td width="140">
+						<p class="nowrap pr10" align="right">
+							<span id="otherTimeHours" te:omittag="true" /><span class="mTani">時間</span>
+							<span id="otherTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
+						</p>
+  					</td>
+					<td class="nowrap"  width="110">
+						<a id="doHmma06005Link" onclick="dummy" class="btn btn_5c">日別出勤簿</a>
+						<input type="submit" id="doHmma06005" style="display:none;"/>
 					</td>
 				</tr>
-				<!-- 繰り返し-->
-				<tbody id="haUserAttendanceItems">
-					<tr id="haUserAttendanceRow" class="dummy">
-						<td class="nowrap" >
-							<p id="icoSex" class="dummy"><span id="haUserName" te:omittag="true" /><span id="haUserSex" style="display:none;"></span></p>
-							<input type="hidden" id="haUserAttendanceIndex"/>
-						</td>
-
-						<td width="90">
-							<p class="nowrap pr10" align="right">
-								<span id="deemedOvertimeHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="deemedOvertimeMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-
-
-						<td class="nowrap" width="60">
-							<p class="nowrap pr10" align="right"><span id="attendanceDays" te:omittag="true"/><span class="mTani">日</span></p>
-						</td>
-						<td width="90">
-							<p class="nowrap pr10" align="right">
-								<span id="workTimeHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="workTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-
-    					<!-- New added column -->
-    					 <span id="isMonthlyDeemedActualWorkCustomizeShiftAttendence" te:omittag="true">
-    					<td width="90">
-							<p class="nowrap pr10" align="right">
-								<span id="monthlyDeemedActualWorkHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="monthlyDeemedActualWorkMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-    					</span>
-
-                         <span id="isActualWorkWithoutDeemedCustomizeShiftAttendence">
-    					<td width="90">
-							<p class="nowrap pr10" align="right">
-								<span id="actualWorkWithoutDeemedMonthlyHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="actualWorkWithoutDeemedMonthlyMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-    					</span>
-
-    					<!-- New added column end-->
-
-						<td width="90">
-							<p class="nowrap pr10" align="right">
-								<span id="overworkTimeHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="overworkTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-
-    					<!-- New added column -->
-    					<span id="ismonthlyOverTimeHourCustomizeShiftAttendence">
-    					<td width="90">
-							<p class="nowrap pr10" align="right">
-								<span id="customDeemedOvertimeHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="customDeemedOvertimeMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-    					</span>
-    					<!-- New added column end-->
-
-						<td width="140">
-							<p class="nowrap pr10" align="right">
-								<span id="otherTimeHours" te:omittag="true" /><span class="mTani">時間</span>
-								<span id="otherTimeMinutes" te:omittag="true" /><span class="mTani">分</span>
-							</p>
-    					</td>
-
-						<td class="nowrap"  width="110">
-            				<a id="doHmma06005Link" onclick="dummy" class="btn btn_5c">日別出勤簿</a>
-            				<input type="submit" id="doHmma06005" style="display:none;"/>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+			</tbody>
+		</table>
 		</div>
 
 		<div class="tableBackTop pt15 pb15">

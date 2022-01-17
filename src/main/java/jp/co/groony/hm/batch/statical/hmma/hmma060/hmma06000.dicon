@@ -7,26 +7,23 @@
 
 	<component name="hmma06000" class="jp.co.groony.hm.batch.statical.hmma.hmma060.Hmma06000STask" instance="prototype" />
 
+	<!-- 販促ユーザ勤怠管理集計DAO -->
 	<component name="HaUserAttendanceAggregateDao" class="jp.co.groony.hm.dao.HaUserAttendanceAggregateDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
 
-	<!-- HaUserAttendanceByDayDao -->
+	<!-- 販促ユーザ勤怠管理日別DAO -->
 	<component name="HaUserAttendanceByDayDao" class="jp.co.groony.hm.dao.HaUserAttendanceByDayDao">
   		<aspect>dao.interceptor</aspect>
   	</component>
-	<!-- HaUserDeemedOvertimeDao -->
+	<!-- 販促ユーザみなし残業DAO -->
   	<component name="HaUserDeemedOvertimeDao" class="jp.co.groony.hm.dao.HaUserDeemedOvertimeDao">
   		<aspect>dao.interceptor</aspect>
   	</component>
-	<!-- HaUserAttendanceDao -->
+	<!-- 販促ユーザ勤怠管理DAO -->
   	<component name="HaUserAttendanceDao" class="jp.co.groony.hm.dao.HaUserAttendanceDao">
   		<aspect>dao.interceptor</aspect>
   	</component>
-  	<!-- パラメータマスタ（会社単位）DAO -->
-	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
-		<aspect>dao.interceptor</aspect>
-	</component>
 	<!-- 販促ユーザDAO -->
 	<component name="HansokuUserDao" class="jp.co.groony.hm.dao.HansokuUserDao">
 		<aspect>dao.interceptor</aspect>
@@ -56,5 +53,10 @@
 	<component name="HmTenpoGroupLogic" class="jp.co.groony.hm.logic.HmTenpoGroupLogic"/>
 	<!-- HaUserAttendanceAgrregateLogic -->
 	<component name="HaUserAttendanceAgrregateLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic"/>
+
+	<!-- 会社テーブルDAO -->
+	<component name="CompanyDao" class="jp.co.groony.hm.dao.CompanyDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 
 </components>

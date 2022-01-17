@@ -56,6 +56,34 @@ public class Hmma06003Page extends Hmma060Page{
 	public Integer roundOffValue;
 
 	/**
+	 * 出勤前残業
+	 */
+	@PageScope
+	@Required
+	public boolean morningOvertime;
+
+	/**
+	 * 退勤後残業
+	 */
+	@PageScope
+	@Required
+	public boolean eveningOvertime;
+
+	/**
+	 * 休憩時間を引く為の最低勤務時間
+	 */
+	@PageScope
+	@Required
+	public Integer workingMinutesRequiredToSubtractBreakTime;
+
+	/**
+	 * 勤務時間から引く休憩時間
+	 */
+	@PageScope
+	@Required
+	public String breakTimeSubtractedFromWorkingHours;
+
+	/**
 	 * 初期化フラグ
 	 */
 	@SubapplicationScope

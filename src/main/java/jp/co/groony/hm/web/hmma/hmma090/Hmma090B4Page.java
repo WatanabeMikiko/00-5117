@@ -190,6 +190,36 @@ public class Hmma090B4Page extends Hmma090Page {
 	@TimestampConverter(pattern="HH:mm")
 	public Timestamp other_end_time;
 
+	/**
+	 * 休憩時間
+	 */
+	@PageScope
+	public Integer break_minutes;
+
+	/**
+	 * 休憩時間2
+	 */
+	@PageScope
+	public Integer break_minutes2;
+
+	/**
+	 * 休憩時間3
+	 */
+	@PageScope
+	public Integer break_minutes3;
+
+	/**
+	 * 出勤前残業
+	 */
+	@PageScope
+	public boolean morning_overtime;
+
+	/**
+	 * 退勤後残業
+	 */
+	@PageScope
+	public boolean evening_overtime;
+
 
 	/**
 	 * １ページのデータ件数リスト
@@ -602,6 +632,30 @@ public class Hmma090B4Page extends Hmma090Page {
 //	}
 
 	/**
+	 * 休憩時間がNOT NULL
+	 * @return
+	 */
+	public boolean isBreakMinutesDisp() {
+		return (this.break_minutes != null);
+	}
+
+	/**
+	 * 休憩時間2がNOT NULL
+	 * @return
+	 */
+	public boolean isBreakMinutesDisp2() {
+		return (this.break_minutes2 != null);
+	}
+
+	/**
+	 * 休憩時間3がNOT NULL
+	 * @return
+	 */
+	public boolean isBreakMinutesDisp3() {
+		return (this.break_minutes3 != null);
+	}
+
+	/**
 	 * 店舗ソート（昇順）ボタンのダイナミックプロパティ
 	 * @return
 	 */
@@ -641,16 +695,7 @@ public class Hmma090B4Page extends Hmma090Page {
 	 * @return Class
 	 */
 	public Class<?> doHmma09086() {
-
-		//c_paramからパラメータ参照
-    	this.customizeShiftFlg = this.isCustomizeShift();
-    	// true:シフト設定 新パターンを利用
-    	if(this.customizeShiftFlg) {
-    		return Hmma09087Page.class;
-    	// false:シフト設定 旧パターンを利用
-    	} else {
-    		return Hmma09086Page.class;
-    	}
+		return Hmma09087Page.class;
 	}
 
 //	/**

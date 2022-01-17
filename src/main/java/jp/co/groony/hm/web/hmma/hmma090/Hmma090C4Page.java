@@ -301,15 +301,7 @@ public class Hmma090C4Page extends Hmma090Page {
 			return Hmma09083Page.class;
 		}
 
-		//c_paramからパラメータ参照
-    	this.customizeShiftFlg = this.isCustomizeShift();
-    	// true:シフト設定 新パターンを利用
-    	if(this.customizeShiftFlg) {
-    		return Hmma09087Page.class;
-    	// false:シフト設定 旧パターンを利用
-    	} else {
-    		return Hmma09086Page.class;
-    	}
+		return Hmma09087Page.class;
 	}
 
 //	/**

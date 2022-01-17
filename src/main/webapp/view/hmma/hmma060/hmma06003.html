@@ -60,14 +60,14 @@
 			</li>
 		</ul>
 
-	</div><!-- subMenuCenter -->
+		</div><!-- subMenuCenter -->
 	</div><!-- subMenu -->
 	<div id="messageDisp" style="dummy">
 		<div class="warning tableBack fRed">
 			<span id="allMessages" class="stames" />
 		</div>
 	</div>
-<div class="tableBack  pt10 pb10 pl15 pr15 clearfix">
+	<div class="tableBackBottom pt10 pb10 pl15 pr15 clearfix">
 	<table>
 		<tr height="50px">
 			<th style="width:auto; padding-top:4px;">&nbsp;&nbsp;&nbsp;&nbsp;所属店舗</th>
@@ -82,8 +82,7 @@
 	</table>
 	</div>
 
-
-
+	<div class="tableBack pt10 pb10 pl15 pr15 clearfix">
 			<table width="100%">
 				<tr>
 					<td class="vTop" align="right">
@@ -103,33 +102,63 @@
 					</td>
 				</tr>
 			</table>
-
-
+	</div>
 
 	<div class="tableBack ">
 		<table width="100%" class="maillist">
 			<tr class="maillist_title">
-				<td class="nowrap" width="40%">
+				<td class="nowrap" width="30%">
 					<p>店舗</p>
 				</td>
-				<td  class="end nowrap" align="center"  width="30%">
+				<td  class="nowrap" align="center"  width="10%">
 					<p>丸め値</p>
 				</td>
-
-				<td  class="end nowrap" align="right"  width="30%">
-					<p  style="margin-right:50px;">設定</p>
+				<td  class="nowrap" align="center"  width="10%">
+					<p>出勤前残業</p>
+				</td>
+				<td  class="nowrap" align="center"  width="10%">
+					<p>退勤後残業</p>
+				</td>
+				<td  class="nowrap" align="center"  width="10%">
+					<p style="margin-right:10px;">休憩時間を引く為の最低勤務時間</p>
+				</td>
+				<td  class="nowrap" align="center"  width="20%">
+					<p>勤務時間から引く休憩時間</p>
+				</td>
+				<td  class="end nowrap" align="right"  width="10%">
+					<p style="margin-right:50px;">設定</p>
 				</td>
 
 			</tr>
 			<tbody id="officeListItems">
 				<tr id="officerow" class="dummy">
-					<td  width="40%">
+					<td>
 						<span id="ofName" />
 					</td>
-					<td align="center"  width="30%">
-						<p>
-						<select id="roundOffValue" style="width:160px;" />
-						</p>
+					<td align="center">
+						<select id="roundOffValue"/>
+					</td>
+					<td align="center">
+						<div id="morningOvertime">
+							<label><input type="radio" name="morningOvertime" value="true" /><span class="f12 light">有り</span></label>　／　
+							<label><input type="radio" name="morningOvertime" value="false" /><span class="f12 light">無し</span></label>
+						</div>
+					</td>
+					<td align="center">
+						<div id="eveningOvertime">
+							<label><input type="radio" name="eveningOvertime" value="true" /><span class="f12 light">有り</span></label>　／　
+							<label><input type="radio" name="eveningOvertime" value="false" /><span class="f12 light">無し</span></label>
+						</div>
+					</td>
+					<td align="center">
+						<input type="text" id="workingMinutesRequiredToSubtractBreakTime" class="inputText" style="width:25px;" maxlength="4" title="休憩時間を引く為の最低勤務時間"/> 分以上
+						<span id="workingMinutesRequiredToSubtractBreakTimeMessage" class="valimes"/>
+					</td>
+					<td align="center">
+						<div id="breakTimeSubtractedFromWorkingHours">
+							<label><input type="radio" name="breakTimeSubtractedFromWorkingHours" value="0" /><span class="f12 light">実時間</span></label>　／　
+							<label><input type="radio" name="breakTimeSubtractedFromWorkingHours" value="1" /><span class="f12 light">シフト時間</span></label>
+						</div>
 					</td>
 					<td align="right"  width="30%">
 						<a id="doSaveConfiglink" onclick="dummy" class="btn btn_6c mr10" >
@@ -141,7 +170,7 @@
 		</table>
 	</div>
 
-	<div class="tableBackTop pt15 pb15">
+	<div class="tableBack pt15 pb15">
 			<table width="100%">
 				<tr>
 					<td width="320">

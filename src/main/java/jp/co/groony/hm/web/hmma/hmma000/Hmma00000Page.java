@@ -4,7 +4,6 @@
 package jp.co.groony.hm.web.hmma.hmma000;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -19,19 +18,6 @@ import javax.faces.context.FacesContext;
 import javax.faces.internal.FacesMessageUtil;
 import javax.servlet.http.Cookie;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.UserConnectionDao;
-import jp.co.groony.hm.dto.HansokuUserDto;
-import jp.co.groony.hm.dto.RolePageMappingDto;
-import jp.co.groony.hm.dto.ServiceDto;
-import jp.co.groony.hm.dto.UserConnectionDto;
-import jp.co.groony.hm.logic.HmCommonLogic;
-import jp.co.groony.hm.logic.StorageLimitLogic;
-import jp.co.groony.hm.util.HmProp;
-import jp.co.groony.hm.web.hmma.HmmaPage;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.aop.annotation.RemoveSession;
 import org.seasar.framework.exception.SQLRuntimeException;
 import org.seasar.framework.exception.SRuntimeException;
@@ -44,6 +30,19 @@ import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.exception.DoubleSubmittedException;
 import org.seasar.teeda.extension.exception.HtmlNotFoundRuntimeExcpetion;
 import org.seasar.teeda.extension.exception.JspRuntimeException;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.UserConnectionDao;
+import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.RolePageMappingDto;
+import jp.co.groony.hm.dto.ServiceDto;
+import jp.co.groony.hm.dto.UserConnectionDto;
+import jp.co.groony.hm.logic.HmCommonLogic;
+import jp.co.groony.hm.logic.StorageLimitLogic;
+import jp.co.groony.hm.util.HmProp;
+import jp.co.groony.hm.web.hmma.HmmaPage;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * HMMAログインPage
@@ -647,13 +646,6 @@ public class Hmma00000Page extends HmmaPage{
 			}
 		}
 
-		if(!GrStr.isBlank(initPage) ) {
-			if(initPage.equals("hmma_hmma060_hmma06000")
-					&& HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME))) {
-
-				initPage = "hmma_hmma060_hmma06004";
-			}
-		}
 		return initPage;
 	}
 

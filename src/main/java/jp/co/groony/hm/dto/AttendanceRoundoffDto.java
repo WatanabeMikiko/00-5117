@@ -50,6 +50,26 @@ public class AttendanceRoundoffDto implements Serializable{
 	private Timestamp updDate;
 
 	/**
+	 * 出勤前残業
+	 */
+	private boolean morningOvertime = true;
+
+	/**
+	 * 退勤後残業
+	 */
+	private boolean eveningOvertime = true;
+
+	/**
+	 * 勤務時間から休憩時間を引くのに必要な勤務時間。単位は分。勤務時間がこの分数以下の場合は休憩時間を引かない。
+	 */
+	private Integer workingMinutesRequiredToSubtractBreakTime = 0;
+
+	/**
+	 * 勤務時間から引く休憩時間。0：実休憩時間。1：シフト休憩時間
+	 */
+	private String breakTimeSubtractedFromWorkingHours = "0";
+
+	/**
 	 * Sync key date
 	 */
 	private Timestamp syncKeyDate;
@@ -265,6 +285,62 @@ public class AttendanceRoundoffDto implements Serializable{
 	 */
 	public void setOfName(String ofName) {
 		this.ofName = ofName;
+	}
+
+	/**
+	 * @return morningOvertime
+	 */
+	public boolean isMorningOvertime() {
+		return morningOvertime;
+	}
+
+	/**
+	 * @param morningOvertime セットする morningOvertime
+	 */
+	public void setMorningOvertime(boolean morningOvertime) {
+		this.morningOvertime = morningOvertime;
+	}
+
+	/**
+	 * @return eveningOvertime
+	 */
+	public boolean isEveningOvertime() {
+		return eveningOvertime;
+	}
+
+	/**
+	 * @param eveningOvertime セットする eveningOvertime
+	 */
+	public void setEveningOvertime(boolean eveningOvertime) {
+		this.eveningOvertime = eveningOvertime;
+	}
+
+	/**
+	 * @return workingMinutesRequiredToSubtractBreakTime
+	 */
+	public Integer getWorkingMinutesRequiredToSubtractBreakTime() {
+		return workingMinutesRequiredToSubtractBreakTime;
+	}
+
+	/**
+	 * @param workingMinutesRequiredToSubtractBreakTime セットする workingMinutesRequiredToSubtractBreakTime
+	 */
+	public void setWorkingMinutesRequiredToSubtractBreakTime(Integer workingMinutesRequiredToSubtractBreakTime) {
+		this.workingMinutesRequiredToSubtractBreakTime = workingMinutesRequiredToSubtractBreakTime;
+	}
+
+	/**
+	 * @return breakTimeSubtractedFromWorkingHours
+	 */
+	public String getBreakTimeSubtractedFromWorkingHours() {
+		return breakTimeSubtractedFromWorkingHours;
+	}
+
+	/**
+	 * @param breakTimeSubtractedFromWorkingHours セットする breakTimeSubtractedFromWorkingHours
+	 */
+	public void setBreakTimeSubtractedFromWorkingHours(String breakTimeSubtractedFromWorkingHours) {
+		this.breakTimeSubtractedFromWorkingHours = breakTimeSubtractedFromWorkingHours;
 	}
 
 

@@ -186,9 +186,6 @@ public class Hmma09083Page extends Hmma090Page {
 		// 所属店舗グループ設定
 		this.syozokuTenpoGroupName = this.hmma09083Logic.getTenpoGroupName(this.getHansokuUserDto().getTenpoGroupNo());
 
-		//c_paramからパラメータ参照
-    	this.customizeShiftFlg = this.isCustomizeShift();
-
     	this.prevHmma09083Flg = false;
 
 		return null;
@@ -321,15 +318,7 @@ public class Hmma09083Page extends Hmma090Page {
 		// 店舗名
 		this.ofName = this.officeItems.get(this.officeIndex).getOfName();
 
-		//c_paramからパラメータ参照
-    	this.customizeShiftFlg = this.isCustomizeShift();
-    	// true:シフト設定 新パターンを利用
-    	if(this.customizeShiftFlg) {
-    		return Hmma09087Page.class;
-    	// false:シフト設定 旧パターンを利用
-    	} else {
-    		return Hmma09086Page.class;
-    	}
+		return Hmma09087Page.class;
 	}
 
 	/**
@@ -572,20 +561,6 @@ public class Hmma09083Page extends Hmma090Page {
 		this.searchOfficeItems(true);
 
 		return null;
-	}
-
-	/**
-	 * シフトカスタマイズ判定を設定
-	 * @return
-	 */
-	public boolean isCustomizeShift() {
-		String hmmaCustomizeShift =
-			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_SHIFT);
-
-		if (HmConst.HM_CUSTOMIZE_SHIFT_OFF.equals(hmmaCustomizeShift)) {
-			return false;
-		}
-		return true;
 	}
 
 	/**

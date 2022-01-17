@@ -426,7 +426,7 @@ public class Hmma00104Page extends Hmma001Page {
 
 		//スプレッド add 20210118 start
 		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
-		this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_BREAK_TIME));
+		this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
 		//スプレッド add 20210118 end
 
 		return null;

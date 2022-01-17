@@ -146,13 +146,6 @@ public abstract class Hmma090Page extends HmmaPage{
 	public static final String TEIKYU_RADIO_SPECIFICATION = "2";
 
 	/**
-	 * true:新パターン（Hmma09087.Page）
-	 *
-	 * カスタマイズ有無の判断に使用
-	 */
-	@PageScope
-	public boolean customizeShiftFlg;
-	/**
 	 * 遷移元 担当者表示順 店舗選択フラグ
 	 */
 	@SubapplicationScope
@@ -1524,20 +1517,6 @@ public abstract class Hmma090Page extends HmmaPage{
 		if (tsStart1.compareTo(tsStart2) <= 0 && tsStart1.compareTo(tsEnd2) <= 0
 				&& tsEnd1.compareTo(tsStart2) >= 0 && tsEnd1.compareTo(tsEnd2) >= 0) return true;
 
-		return false;
-	}
-
-	/**
-	 * シフトカスタマイズ判定を設定
-	 * @return
-	 */
-	public boolean isCustomizeShift() {
-		String hmmaCustomizeShift =
-			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_CUSTOMIZE_SHIFT);
-
-		if (hmmaCustomizeShift!=null && HmConst.HM_CUSTOMIZE_SHIFT_ON.equals(hmmaCustomizeShift)) {
-			return true;
-		}
 		return false;
 	}
 

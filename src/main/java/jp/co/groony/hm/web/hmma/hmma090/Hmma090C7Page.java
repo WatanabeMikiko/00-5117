@@ -220,16 +220,7 @@ public class Hmma090C7Page extends Hmma090Page {
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_09000)
 	public Class<?> doHmma09086() {
-
-		//c_paramからパラメータ参照
-    	this.customizeShiftFlg = this.isCustomizeShift();
-    	// true:シフト設定 新パターンを利用
-    	if(this.customizeShiftFlg) {
-    		return Hmma09087Page.class;
-    	// false:シフト設定 旧パターンを利用
-    	} else {
-    		return Hmma09086Page.class;
-    	}
+		return Hmma09087Page.class;
 	}
 
 	/**

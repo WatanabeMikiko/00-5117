@@ -376,28 +376,25 @@ public class Hmma090B5Page extends Hmma090Page {
 				}
 			}
 
-			if(this.isCustomizeShift()) {
-
-				if (this.rest_start_time2 != null || this.rest_end_time2 != null) {
-					if( !this.isAvailableTime(this.rest_start_time2, this.rest_end_time2 ) ) {
-						final String[] args = {"休憩時間"};
-						throw new SRuntimeException("Eapp1953", args);
-					}
-					if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time2, this.rest_end_time2)) {
-						final String[] args = {"休憩時間"};
-						throw new SRuntimeException("Eapp1969", args);
-					}
+			if (this.rest_start_time2 != null || this.rest_end_time2 != null) {
+				if( !this.isAvailableTime(this.rest_start_time2, this.rest_end_time2 ) ) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
 				}
+				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time2, this.rest_end_time2)) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1969", args);
+				}
+			}
 
-				if (this.rest_start_time3 != null || this.rest_end_time3 != null) {
-					if( !this.isAvailableTime(this.rest_start_time3, this.rest_end_time3 ) ) {
-						final String[] args = {"休憩時間"};
-						throw new SRuntimeException("Eapp1953", args);
-					}
-					if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time3, this.rest_end_time3)) {
-						final String[] args = {"休憩時間"};
-						throw new SRuntimeException("Eapp1969", args);
-					}
+			if (this.rest_start_time3 != null || this.rest_end_time3 != null) {
+				if( !this.isAvailableTime(this.rest_start_time3, this.rest_end_time3 ) ) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time3, this.rest_end_time3)) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1969", args);
 				}
 			}
 
@@ -431,32 +428,5 @@ public class Hmma090B5Page extends Hmma090Page {
 	public String getLayout() {
 
 		return HmConst.HMMA_LAYOUT_HTML;
-	}
-
-	/**
-	 * Customized rendering of deemed overtime field
-	 * @return
-	 */
-	public boolean isDeemedCustomizeShift() {
-		return this.isCustomizeShift();
-	}
-
-	/**
-	 * Cutomized rendering of morinig overtime fields
-	 * @return
-	 */
-	public boolean isMorningOvertimeCustomizeShift() {
-		return this.isCustomizeShift();
-	}
-
-	/**
-	 * シフトカスタマイズのときにtableBackTopを表示しない。
-	 * @return
-	 */
-	public String getShiftPatternTdStyleClass(){
-		if (this.isCustomizeShift()) {
-			return "";
-		}
-		return "tableBackTop";
 	}
 }

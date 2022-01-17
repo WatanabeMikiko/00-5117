@@ -15,7 +15,7 @@ import jp.co.groony.hm.dto.ShiftColorMapDto;
 import jp.co.groony.hm.dto.ShiftPatternDto;
 
 /**
- * シフトパターン登録
+ * シフトパターン編集
  *
  * @author ube
  */
@@ -473,32 +473,5 @@ public class Hmma090B6Page extends Hmma090Page {
 	public String getLayout() {
 
 		return HmConst.HMMA_LAYOUT_HTML;
-	}
-
-	/**
-	 * Customized rendering of deemed overtime field
-	 * @return
-	 */
-	public boolean isDeemedCustomizeShift() {
-		return this.isCustomizeShift();
-	}
-
-	/**
-	 * Cutomized rendering of morinig overtime fields
-	 * @return
-	 */
-	public boolean isMorningOvertimeCustomizeShift() {
-		return this.isCustomizeShift();
-	}
-
-	/**
-	 * シフトカスタマイズのときにtableBackTopを表示しない。
-	 * @return
-	 */
-	public String getShiftPatternTdStyleClass(){
-		if (this.isCustomizeShift()) {
-			return "";
-		}
-		return "tableBackTop";
 	}
 }

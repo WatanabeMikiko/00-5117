@@ -50,12 +50,14 @@
 			<td class="nowrap" >
 				<p>実働時間</p>
 			</td>
+			<span id="isDisplayBreakTimeFlg-1">
 			<td class="nowrap" >
 				<p>みなし無し実労働</p>
 			</td>
 			<td class="nowrap" >
 				<p>みなし込み実労働</p>
 			</td>
+			</span>
 			<td class="nowrap" >
 				<p>休憩時間1</p>
 			</td>
@@ -68,66 +70,79 @@
 			<td class="nowrap" >
 				<p>残業時間</p>
 			</td>
+			<span id="isDisplayBreakTimeFlg-2" te:omittag="true">
 			<td class="nowrap" >
 				<p>みなし込み残業時間</p>
 			</td>
+			</span>
 			<td class="nowrap" >
 				<p>折衝・その他</p>
 			</td>
 		</tr>
 
-		<tbody>
-		<span id="objItems">
+		<tbody id="objItems">
 		<tr id="srRow" class="dummy">
+			<!-- 日にち -->
 			<th class="nowrap pr15" width="10">
 				<p><span id="openDateDisp" te:omittag="true"/></p>
 			</th>
-			<!-- 出勤時間 -->
+			<!-- 出勤時間（打刻） -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="workStartTimeStampingDisp" te:omittag="true" /></p>
 			</td>
-			<!-- 退勤時間 -->
+			<!-- 退勤時間（打刻） -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="workEndTimeStampingDisp" te:omittag="true" /></p>
 			</td>
+			<!-- 出勤時間 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="workStartTimeRoundDisp" te:omittag="true" /></p>
 			</td>
+			<!-- 退勤時間 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="workEndTimeRoundDisp" te:omittag="true" /></p>
 			</td>
-			<!-- 稼動時間 -->
+			<!-- 実働時間 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="workTimeDisp" te:omittag="true" /></p>
 			</td>
+			<span id="isDisplayBreakTimeFlg-3" te:omittag="true">
+			<!-- みなし無し実労働 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="actualLaborWithoutDeemingDisp" te:omittag="true"/></p>
 			</td>
+			<!-- みなし込み実労働 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="deemedActualLaborDisp" te:omittag="true"/></p>
 			</td>
-			<!-- 休憩時間 -->
+			</span>
+			<!-- 休憩時間1 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="restTime1Disp" te:omittag="true" /></p>
 			</td>
+			<!-- 休憩時間2 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="restTime2Disp" te:omittag="true" /></p>
 			</td>
+			<!-- 休憩時間3 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="restTime3Disp" te:omittag="true" /></p>
 			</td>
+			<!-- 残業時間 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="overtimeWorkDisp" te:omittag="true"/></p>
 			</td>
+			<span id="isDisplayBreakTimeFlg-4" te:omittag="true">
+			<!-- みなし込み残業時間 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="deemedOvertimeHoursDisp" te:omittag="true"/></p>
 			</td>
+			</span>
 			<!-- 折衝・その他時間 -->
 			<td align="right" class="nowrap pr15">
 				<p><span id="otherTimeDisp" te:omittag="true" /></p>
 			</td>
 		</tr>
-		</span>
 		</tbody>
 	</table>
 	</div>

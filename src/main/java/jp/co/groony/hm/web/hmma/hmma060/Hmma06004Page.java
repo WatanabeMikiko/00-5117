@@ -249,7 +249,13 @@ public class Hmma06004Page extends Hmma060Page{
 
 	public HaUserAttendanceAgrregateLogic haUserAttendanceAgrregateLogic;
 
-	/*----------------------------------------------*/
+	/**
+	 * displayBreakTimeFlg
+	 */
+	@PageScope
+	public boolean displayBreakTimeFlg;
+
+/*----------------------------------------------*/
 /* 画面保持項目									*/
 /*----------------------------------------------*/
 	/**
@@ -459,6 +465,8 @@ public class Hmma06004Page extends Hmma060Page{
 
 		//カレンダー初期位置設定
 		this.setCalendarDispIndex();
+
+		this.displayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
 
 		return null;
 	}

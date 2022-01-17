@@ -7,14 +7,19 @@ import java.util.List;
 import org.apache.log4j.Logger;
 
 import jp.co.groony.hm.batch.statical.HmSTask;
-import jp.co.groony.hm.dao.CParamMastDao;
+import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
-import jp.co.groony.hm.dto.CParamMastDto;
+import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic;
 import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
 
+/**
+ * 販促ユーザ勤怠管理集計バッチ
+ *
+ * @author kakuta
+ *
+ */
 public class Hmma06000STask extends HmSTask {
 
 	/**
@@ -43,9 +48,9 @@ public class Hmma06000STask extends HmSTask {
 	public Timestamp toDate;
 
 	/**
-	 * cParamMastDao
+	 * 販促アプリの購入会社テーブルDAO
 	 */
-	public CParamMastDao cParamMastDao;
+	public CompanyDao companyDao;
 
 	/**
 	 * 販促ユーザDAO
@@ -66,46 +71,34 @@ public class Hmma06000STask extends HmSTask {
 		clog.info("[executeTask] Start ");
 
 		try {
-			//fetch all the comapny id related to spread
-			// fetch all the user respect to company id
-			// run batch wrt to current year and month
-			List<CParamMastDto> cParamMastDtoList = cParamMastDao.selectByParamCd("breaktime");
-			if (cParamMastDtoList != null) {
-				for (CParamMastDto cParamMastDto : cParamMastDtoList) {
-					if (!GrStr.isBlank(cParamMastDto.getParamValue())) {
-						this.companyCd = cParamMastDto.getCompanyCd();
+			List<CompanyDto> companyDtoList = companyDao.selectAll();
+			for (CompanyDto companyDto : companyDtoList) {
+				this.companyCd = companyDto.getCompanyCd();
+				List<HansokuUserDto> userList = hansokuUserDao.selectUser(this.companyCd);
+				for (HansokuUserDto user : userList) {
+					this.haUserId = user.getHaUserId();
+					Timestamp systs = GrDate.getSysTimestamp();
+					systs = GrDate.addDate(systs, -1);				//前日を基準に修正する。
+					//初期年取得(現年)
+					Integer year = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "yyyy"));
+					//初期月取得(現月)
+					Integer month = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "MM"));
 
-						List<HansokuUserDto> userList = hansokuUserDao.selectUser(this.companyCd);
-						for (HansokuUserDto user : userList) {
+					//集計月作成
+					Timestamp startDate = GrDate
+							.dateToTimestamp(GrDate.strToDate3(year + "/" + month + "/1", "yyyy/MM/dd"));
+					Calendar cal = Calendar.getInstance();
+					cal.set(year, month - 1, 1);
+					int last = cal.getActualMaximum(Calendar.DATE);
+					cal.set(year, month - 1, last);
+					Timestamp endDate = new Timestamp(cal.getTimeInMillis());
 
-							this.haUserId = user.getHaUserId();
-							Timestamp systs = GrDate.getSysTimestamp();
-							systs = GrDate.addDate(systs, -1);				//前日を基準に修正する。
-							//初期年取得(現年)
-							Integer year = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "yyyy"));
-							//初期月取得(現月)
-							Integer month = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "MM"));
-
-							//集計月作成
-							Timestamp startDate = GrDate
-									.dateToTimestamp(GrDate.strToDate3(year + "/" + month + "/1", "yyyy/MM/dd"));
-							Calendar cal = Calendar.getInstance();
-							cal.set(year, month - 1, 1);
-							int last = cal.getActualMaximum(Calendar.DATE);
-							cal.set(year, month - 1, last);
-							Timestamp endDate = new Timestamp(cal.getTimeInMillis());
-
-							this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
-							this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
-							haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,  this.fromDate.toString(),  this.toDate.toString());
-
-						}
-
-					}
+					this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
+					this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
+					haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,  this.fromDate.toString(),  this.toDate.toString());
 				}
 			}
-
-			} catch (Exception e) {
+		} catch (Exception e) {
 			this.exceptionPrint(e);
 		}
 

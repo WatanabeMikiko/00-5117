@@ -580,31 +580,10 @@ public class HmmaLayoutPage extends HmmaPage{
 		if (spList == null || spList.size() == 0) {
 			RolePageMappingDto pageDto = this.hmmaAppMenuLogic.getServicePage(
 					this.hansokuUserDto.getHaUserId(), this.hansokuUserDto.getCompanyCd(), this.posAppMenuItems.get(this.posAppMenuIndex).getServiceCd());
-
-			if(pageDto.getPageId().equals("hmma_hmma060_hmma06000")) {
-				if(HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME))) {
-					pageId = "hmma_hmma060_hmma06004";
-				}else {
-					pageId = pageDto.getPageId();
-				}
-			}else {
-				pageId = pageDto.getPageId();
-			}
-			return pageId;
+			return pageDto.getPageId();
 		} else {
-			UserServiceExpDto userServiceExpDto =
-				this.posAppMenuItems.get(this.posAppMenuIndex);
-
-			if(userServiceExpDto.getSrvPageId().equals("hmma_hmma060_hmma06000")) {
-				if(HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_BREAK_TIME))) {
-					pageId = "hmma_hmma060_hmma06004";
-				}else {
-					pageId = userServiceExpDto.getSrvPageId();
-				}
-			}else {
-				pageId = userServiceExpDto.getSrvPageId();
-			}
-			return pageId;
+			UserServiceExpDto userServiceExpDto = this.posAppMenuItems.get(this.posAppMenuIndex);
+			return userServiceExpDto.getSrvPageId();
 		}
 	}
 

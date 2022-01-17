@@ -8850,11 +8850,6 @@ public class HmConst {
 
 	//スプレッド add 20210118 start
 	/**
-	 * Customize break time flag
-	 */
-	public static final String HMMA_BREAK_TIME = "breaktime";
-
-	/**
 	 * Discount coupon at sales point flag
 	 */
 	public static final String HMMA_TOTAL_DISCOUNT = "total_discount";
@@ -8867,6 +8862,11 @@ public class HmConst {
 
 
 	public static final String HM_DISCOUNT_AT_SALES = "hmma09102.display.discount.at.sales";
+
+	/**
+	 * みなし残業
+	 */
+	public static final String HMMA_DEEMED_OVERTIME_HOURS = "deemed_overtime_hours";
 
 /*----------------------------------------------*/
 /* 新規予約フォームカスタマイズトラッキングタグ */
