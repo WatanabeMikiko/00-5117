@@ -30,7 +30,12 @@
 		<div class="fleft"><span id="year" />年<span id="month" />月：日別勤怠簿</div>
 	</h3>
 	<div class="pb5 pl15 pr15 pt5">
-		<p>勤怠簿の編集を行います。<br/><span class="fRed">※出退勤時間・休憩時間より残業が算出されます。残業時間の編集は出来ません。</span></p>
+		<span id="isDeemedOvertimeHours-1">
+			<p>勤怠簿の編集を行います。<br/><span class="fRed">※出退勤時間・休憩時間より残業が算出されます。残業時間の編集は出来ません。</span></p>
+		</span>
+		<span id="isNotDeemedOvertimeHours-1">
+			<p>勤怠簿の編集を行います。<br/><span class="fRed">※残業時間を入力・編集するとシフト表の出退勤時間から残業時間の算出を行わなくなります。編集済み残業時間は赤字で表示します。</span></p>
+		</span>
 	</div>
 	<div class="tableBackBottom">
 	<table width="100%" class="maillist">
@@ -62,6 +67,11 @@
 			<td>
 				<p>休憩終了時間3</p>
 			</td>
+			<span id="isNotDeemedOvertimeHours-2">
+			<td>
+				<p>残業時間</p>
+			</td>
+			</span>
 			<td>
 				<p>折衝・その他開始時間</p>
 			</td>
@@ -111,7 +121,7 @@
 				</span>
 
 			</td>
-			<!-- 休憩開始時間 -->
+			<!-- 休憩開始時間1 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-3" te:omittag="true">
 					<p>
@@ -128,7 +138,7 @@
 					</p>
 				</span>
 			</td>
-			<!-- 休憩終了時間 -->
+			<!-- 休憩終了時間1 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-4" te:omittag="true">
 					<p>
@@ -145,7 +155,7 @@
 					</p>
 				</span>
 			</td>
-
+			<!-- 休憩開始時間2 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-8" te:omittag="true">
 					<p>
@@ -162,7 +172,7 @@
 					</p>
 				</span>
 			</td>
-			<!-- 休憩終了時間 -->
+			<!-- 休憩終了時間2 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-9" te:omittag="true">
 					<p>
@@ -179,7 +189,7 @@
 					</p>
 				</span>
 			</td>
-
+			<!-- 休憩開始時間3 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-10" te:omittag="true">
 					<p>
@@ -196,7 +206,7 @@
 					</p>
 				</span>
 			</td>
-			<!-- 休憩終了時間 -->
+			<!-- 休憩終了時間3 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-11" te:omittag="true">
 					<p>
@@ -213,6 +223,32 @@
 					</p>
 				</span>
 			</td>
+			<span id="isNotDeemedOvertimeHours-3">
+			<!-- 残業時間 -->
+			<td align="left" class="nowrap pl15">
+				<span id="isRowEditable-12" te:omittag="true">
+					<p>
+						<span id="isNotOverTimeWorkEdited-1" te:omittag="true">
+						<input type="text" id="overtimeWorkHours-1" class="inputText mr2 timeInputText" title="残業(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="overtimeWorkMinutes-1" class="inputText mr2 timeInputText" title="残業(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						</span>
+						<span id="isOverTimeWorkEdited-1" te:omittag="true">
+						<input type="text" id="overtimeWorkHours-2" class="inputText mr2 timeInputText fRed bgEdited" title="残業(時)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						：
+						<input type="text" id="overtimeWorkMinutes-2" class="inputText mr2 timeInputText fRed bgEdited" title="残業(分)" maxlength="2" style="ime-mode: disabled; width:24px;" onkeypress="enterCancel(event||window.event);" />
+						</span>
+					</p>
+				</span>
+				<span id="isNotRowEditable-12" te:omittag="true">
+					<p>
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+						：
+						<input type="text" class="inputTextDisable mr2 timeInputText" maxlength="2" style="ime-mode: disabled; width:24px;" disabled="disabled" />
+					</p>
+				</span>
+			</td>
+			</span>
 			<!-- 折衝・その他開始時間 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-6" te:omittag="true">
@@ -230,7 +266,6 @@
 					</p>
 				</span>
 			</td>
-
 			<!-- 折衝・その他終了時間 -->
 			<td align="left" class="nowrap pl15">
 				<span id="isRowEditable-7" te:omittag="true">

@@ -466,7 +466,7 @@ public class Hmma06004Page extends Hmma060Page{
 		//カレンダー初期位置設定
 		this.setCalendarDispIndex();
 
-		this.displayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
+		this.displayBreakTimeFlg = this.isDeemedOvertimeHours();
 
 		return null;
 	}
@@ -617,7 +617,7 @@ public class Hmma06004Page extends Hmma060Page{
     	haUserId = this.haUserAttendanceItems.get(this.haUserAttendanceIndex).getHaUserId();
 
     	haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
-					this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31");
+					this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31", this.isDeemedOvertimeHours());
     	return Hmma06005Page.class;
 	}
 

@@ -479,8 +479,7 @@ public class Hmma00103Page extends Hmma001Page {
 		this.yearOfApplicationItems = hmma00103Logic.getDeemedYears();
 
 		//スプレッド add 20210122 start
-		this.isDisplayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(
-			this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
+		this.isDisplayBreakTimeFlg = this.isDeemedOvertimeHours();
 		//スプレッド add 20210122 end
 
 		return null;
@@ -588,7 +587,7 @@ public class Hmma00103Page extends Hmma001Page {
 		Timestamp fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 		Timestamp toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
 		haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	 this.haUserIdReg,
-				fromDate.toString(),toDate.toString());
+				fromDate.toString(),toDate.toString(), this.isDeemedOvertimeHours());
 
 
 		// 一覧画面に遷移

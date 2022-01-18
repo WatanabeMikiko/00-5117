@@ -8864,7 +8864,7 @@ public class HmConst {
 	public static final String HM_DISCOUNT_AT_SALES = "hmma09102.display.discount.at.sales";
 
 	/**
-	 * みなし残業
+	 * みなし残業（有:on、無:on以外）
 	 */
 	public static final String HMMA_DEEMED_OVERTIME_HOURS = "deemed_overtime_hours";
 

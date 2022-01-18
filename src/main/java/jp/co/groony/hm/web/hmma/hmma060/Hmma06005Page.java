@@ -287,7 +287,7 @@ public class Hmma06005Page extends Hmma060Page {
 		this.setInfoForLayout();
 
 		//スプレッド add 20210118 start
-		this.displayBreakTimeFlg = HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
+		this.displayBreakTimeFlg = this.isDeemedOvertimeHours();
 		//スプレッド add 20210118 end
 
 		// 検索

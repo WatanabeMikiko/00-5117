@@ -149,9 +149,15 @@ public class HaUserAttendanceAgrregateLogic {
 	/**
 	 * 販促ユーザ勤怠日別月別集計
 	 * Process attendance calculations for deemed hours
+	 * @param companyCd
+	 * @param haUserId
+	 * @param fromDate
+	 * @param toDate
+	 * @param deemedOvertimeHoursFlag
+	 *
 	 * @throws ParseException
 	 */
-	public void processAttendance(String companyCd, String haUserId, String fromDate, String toDate) throws ParseException {
+	public void processAttendance(String companyCd, String haUserId, String fromDate, String toDate, boolean deemedOvertimeHoursFlag) throws ParseException {
 
 		this.companyCd = Integer.parseInt(companyCd);
 		this.haUserId = haUserId;
@@ -172,9 +178,11 @@ public class HaUserAttendanceAgrregateLogic {
 			hudoDto.setDeemedOvertimeMinutes(0);
 		}
 
-		Integer deemedOvertimeRemaining =
-				GrNumeric.n2z(hudoDto.getDeemedOvertimeHours()) * 60
+		Integer deemedOvertimeRemaining = 0;
+		if (deemedOvertimeHoursFlag) {
+			deemedOvertimeRemaining = GrNumeric.n2z(hudoDto.getDeemedOvertimeHours()) * 60
 					+ GrNumeric.n2z(hudoDto.getDeemedOvertimeMinutes());
+		}
 
 		this.targetYearMonth = GrDate.timestampToStr(this.fromDate, "yyyyMM");
 		this.monthlyTargetYearMonth = this.targetYearMonth;
@@ -302,9 +310,9 @@ public class HaUserAttendanceAgrregateLogic {
 				//退勤時間（シフト）を設定
 				huabdDto.setWorkEndTimeShift(null);
 				//出勤時間（丸め）を設定
-				huabdDto.setWorkStartTimeRound(null);
+				huabdDto.setWorkStartTimeRound(attendanceInnerDto.getWorkStartTime());
 				//退勤時間（丸め）を設定
-				huabdDto.setWorkEndTimeRound(null);
+				huabdDto.setWorkEndTimeRound(attendanceInnerDto.getWorkEndTime());
 				//シフトパターンの勤務時間（分）を設定
 				this.shiftWorkingHours = null;
 			}
@@ -313,16 +321,16 @@ public class HaUserAttendanceAgrregateLogic {
 			huabdDto.setWorkTime(this.calculateWorkTime(attendanceInnerDto, huabdDto, totalRestTime, arDto));
 			//みなし無しの実労働を設定
 			huabdDto.setActualLaborWithoutDeeming(this.calculateActualLaborWithoutDeeming(huabdDto,
-					this.shiftWorkingHours, deemedOvertimeRemaining));
+					this.shiftWorkingHours, deemedOvertimeRemaining, deemedOvertimeHoursFlag));
 			//みなし込みの実労働を設定
 			huabdDto.setDeemedActualLabor(huabdDto.getWorkTime());
 
 			//残業時間を設定
 			huabdDto.setOvertimeWork(this.calculateOvertimeWork(huabdDto, this.shiftWorkingHours,
-					deemedOvertimeRemaining));
+					deemedOvertimeRemaining, attendanceInnerDto, deemedOvertimeHoursFlag));
 			//みなし込みの残業時間を設定
 			huabdDto.setDeemedOvertimeHours(this.calculateDeemedOvertimeHours(huabdDto, this.shiftWorkingHours,
-					deemedOvertimeRemaining));
+					deemedOvertimeRemaining, attendanceInnerDto, deemedOvertimeHoursFlag));
 			//みなし残業時間残りを設定
 			deemedOvertimeRemaining = deemedOvertimeRemaining - huabdDto.getDeemedOvertimeHours();
 			huabdDto.setRemainingDeemedOvertimeHours(deemedOvertimeRemaining);
@@ -377,42 +385,49 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param haUserAttendanceByDayDto
 	 * @param shiftWorkingHours
 	 * @param deemedOvertimeRemaining
+	 * @param haUserAttendanceDto
+	 * @param deemedOvertimeHoursFlag
 	 * @return
 	 */
 	private Integer calculateOvertimeWork(HaUserAttendanceByDayDto haUserAttendanceByDayDto,
-			Integer shiftWorkingHours, Integer deemedOvertimeRemaining) {
+			Integer shiftWorkingHours, Integer deemedOvertimeRemaining,
+			HaUserAttendanceDto haUserAttendanceDto, boolean deemedOvertimeHoursFlag) {
 
-		//シフトパターンの勤務時間（分）がnullのときはシフトの勤務時間がわからないので0を返す。
-		if (shiftWorkingHours == null) {
-			return 0;
-		}
-
-		//実働時間が勤務時間に満たないときは0を返す。
-		if (haUserAttendanceByDayDto.getWorkTime() < shiftWorkingHours) {
-			return 0;
-		}
-		//残業時間
-		Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
-		if (deemedOvertimeRemaining > 30) {
-			ow = ow + 30;
+		if (haUserAttendanceDto.isOvertimeWorkEditFlg()) {
+			return haUserAttendanceDto.getOvertimeWork();
 		} else {
-			ow = ow + deemedOvertimeRemaining;
+			//シフトパターンの勤務時間（分）がnullのときはシフトの勤務時間がわからないので0を返す。
+			if (shiftWorkingHours == null) {
+				return 0;
+			}
+			//実働時間が勤務時間に満たないときは0を返す。
+			if (haUserAttendanceByDayDto.getWorkTime() < shiftWorkingHours) {
+				return 0;
+			}
+			//残業時間
+			Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
+			if (deemedOvertimeHoursFlag) {
+				if (deemedOvertimeRemaining > 30) {
+					ow = ow + 30;
+				} else {
+					ow = ow + deemedOvertimeRemaining;
+				}
+			}
+			//みなし残業時間残りが0のときは全残業時間を返す。
+			if (deemedOvertimeRemaining == 0) {
+				return ow;
+			}
+			//みなし残業時間残りより残業時間が少ないときは0を返す。
+			if (deemedOvertimeRemaining >= ow) {
+				return 0;
+			}
+			//みなし残業時間残りより残業時間が少ないときはみなし残業時間残りを返す。
+			if (deemedOvertimeRemaining < ow) {
+				return ow - deemedOvertimeRemaining;
+			}
+			//正しい引数ならここはとおらないがnullを返す。
+			return null;
 		}
-		//みなし残業時間残りが0のときは全残業時間を返す。
-		if (deemedOvertimeRemaining == 0) {
-			return ow;
-		}
-		//みなし残業時間残りより残業時間が少ないときは0を返す。
-		if (deemedOvertimeRemaining >= ow) {
-			return 0;
-		}
-		//みなし残業時間残りより残業時間が少ないときはみなし残業時間残りを返す。
-		if (deemedOvertimeRemaining < ow) {
-			return ow - deemedOvertimeRemaining;
-		}
-
-		//正しい引数ならここはとおらないがnullを返す。
-		return null;
 	}
 
 	/**
@@ -420,30 +435,37 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param haUserAttendanceByDayDto
 	 * @param shiftWorkingHours
 	 * @param deemedOvertimeRemaining
+	 * @param haUserAttendanceDto
+	 * @param deemedOvertimeHoursFlag
 	 * @return
 	 */
 	private Integer calculateDeemedOvertimeHours(HaUserAttendanceByDayDto haUserAttendanceByDayDto,
-			Integer shiftWorkingHours, Integer deemedOvertimeRemaining) {
+			Integer shiftWorkingHours, Integer deemedOvertimeRemaining,
+			HaUserAttendanceDto haUserAttendanceDto, boolean deemedOvertimeHoursFlag) {
 
-		//シフトパターンの勤務時間（分）がnullのときはシフトの勤務時間がわからないので0を返す。
-		if (shiftWorkingHours == null) {
+		if (haUserAttendanceDto.isOvertimeWorkEditFlg()) {
 			return 0;
-		}
-
-		//実働時間が勤務時間に満たないときは0を返す。
-		if (haUserAttendanceByDayDto.getWorkTime() < shiftWorkingHours) {
-			return 0;
-		}
-		//残業時間
-		Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
-		if (deemedOvertimeRemaining > 30) {
-			ow = ow + 30;
 		} else {
-			ow = ow + deemedOvertimeRemaining;
+			//シフトパターンの勤務時間（分）がnullのときはシフトの勤務時間がわからないので0を返す。
+			if (shiftWorkingHours == null) {
+				return 0;
+			}
+			//実働時間が勤務時間に満たないときは0を返す。
+			if (haUserAttendanceByDayDto.getWorkTime() < shiftWorkingHours) {
+				return 0;
+			}
+			//残業時間
+			Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
+			if (deemedOvertimeHoursFlag) {
+				if (deemedOvertimeRemaining > 30) {
+					ow = ow + 30;
+				} else {
+					ow = ow + deemedOvertimeRemaining;
+				}
+			}
+			//全残業時間から残業時間を引いた値を返す。
+			return ow - haUserAttendanceByDayDto.getOvertimeWork();
 		}
-
-		//全残業時間から残業時間を引いた値を返す。
-		return ow - haUserAttendanceByDayDto.getOvertimeWork();
 	}
 
 	/**
@@ -560,21 +582,27 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param haUserAttendanceByDayDto
 	 * @param shiftWorkingHours
 	 * @param deemedOvertimeRemaining
+	 * @param deemedOvertimeHoursFlag
 	 */
-	private Integer calculateActualLaborWithoutDeeming(HaUserAttendanceByDayDto haUserAttendanceByDayDto, Integer shiftWorkingHours, Integer deemedOvertimeRemaining) {
+	private Integer calculateActualLaborWithoutDeeming(HaUserAttendanceByDayDto haUserAttendanceByDayDto,
+			Integer shiftWorkingHours, Integer deemedOvertimeRemaining, boolean deemedOvertimeHoursFlag) {
 
-		//シフトパターンの勤務時間（分）がわからないので0を返す。
-		if (shiftWorkingHours == null) {
-			return 0;
-		}
-		//勤務時間働いたか判定
-		if (haUserAttendanceByDayDto.getWorkTime() >= shiftWorkingHours) {
-			if (deemedOvertimeRemaining >= 30) {
-				//みなし残業時間（30分）を引く
-				return haUserAttendanceByDayDto.getWorkTime() - 30;
+		if (deemedOvertimeHoursFlag) {
+			//シフトパターンの勤務時間（分）がわからないので0を返す。
+			if (shiftWorkingHours == null) {
+				return 0;
+			}
+			//勤務時間働いたか判定
+			if (haUserAttendanceByDayDto.getWorkTime() >= shiftWorkingHours) {
+				if (deemedOvertimeRemaining >= 30) {
+					//みなし残業時間（30分）を引く
+					return haUserAttendanceByDayDto.getWorkTime() - 30;
+				} else {
+					//みなし残業時間数を引く
+					return haUserAttendanceByDayDto.getWorkTime() - deemedOvertimeRemaining;
+				}
 			} else {
-				//みなし残業時間数を引く
-				return haUserAttendanceByDayDto.getWorkTime() - deemedOvertimeRemaining;
+				return haUserAttendanceByDayDto.getWorkTime();
 			}
 		} else {
 			return haUserAttendanceByDayDto.getWorkTime();

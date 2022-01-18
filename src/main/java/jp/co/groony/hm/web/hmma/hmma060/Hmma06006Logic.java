@@ -551,6 +551,8 @@ public class Hmma06006Logic extends Hmma060Logic {
 		// 残業時間が編集されたか判断する
 		// (isOvertimeWorkEdit()にてsrcDtoの値を参照しているためは変えないこと)
 		targetDto.setOvertimeWorkEditFlg( isOvertimeWorkEdit( srcDto ) );
+		//
+		targetDto.setOvertimeWork(getOvertimeWorkInputValue(srcDto));
 	}
 
 //	/**
@@ -561,14 +563,12 @@ public class Hmma06006Logic extends Hmma060Logic {
 //	private void setCalcTimeToHaUserAttendanceDto( HaUserAttendanceByDayDto targetDto  ) {
 //		// 稼動算出
 //		targetDto.setWorkTime(HaUserAttendanceLogic.calcWorkTime(targetDto) );
-//
-//		// 休憩時間算出
+//		// 休憩時間1算出
 //		targetDto.setRestTime1(HaUserAttendanceLogic.calcRestTime1(targetDto) );
-//
+//		// 休憩時間2算出
 //		targetDto.setRestTime2(HaUserAttendanceLogic.calcRestTime2(targetDto) );
-//
+//		// 休憩時間3算出
 //		targetDto.setRestTime3(HaUserAttendanceLogic.calcRestTime3(targetDto) );
-//
 //		// 折衝・その他時間算出
 //		targetDto.setOtherTime(HaUserAttendanceLogic.calcOtherTime(targetDto) );
 //
@@ -583,8 +583,6 @@ public class Hmma06006Logic extends Hmma060Logic {
 //			if( null == officeCd ) {
 //				return;
 //			}
-//
-//
 //			ArrayList<Timestamp> timeList = haUserHolidayLogic.getImpossibleReserveTimeTable(targetDto.getCompanyCd(),
 //					officeCd, targetDto.getHaUserId(), targetDto.getOpenDate());
 //			// 該当のシフトテーブル無し
@@ -666,35 +664,27 @@ public class Hmma06006Logic extends Hmma060Logic {
 		if( null != dto.getWorkEndTimeStamping() ) {
 			return true;
 		}
-
-		// 休憩開始
+		// 休憩開始1
 		if( null != dto.getRestTime1StartTime() ) {
 			return true;
 		}
-
-		// 休憩終了
+		// 休憩終了1
 		if( null != dto.getRestTime1EndTime() ) {
 			return true;
 		}
-
-
-		// 休憩開始
+		// 休憩開始2
 		if( null != dto.getRestTime2StartTime() ) {
 			return true;
 		}
-
-		// 休憩終了
+		// 休憩終了2
 		if( null != dto.getRestTime2EndTime() ) {
 			return true;
 		}
-
-
-		// 休憩開始
+		// 休憩開始3
 		if( null != dto.getRestTime3StartTime() ) {
 			return true;
 		}
-
-		// 休憩終了
+		// 休憩終了3
 		if( null != dto.getRestTime3EndTime() ) {
 			return true;
 		}
@@ -708,6 +698,7 @@ public class Hmma06006Logic extends Hmma060Logic {
 		}
 		return false;
 	}
+
 	/**
 	 * 入力された残業時間を取得する(分)で取得する
 	 * @param baseDto

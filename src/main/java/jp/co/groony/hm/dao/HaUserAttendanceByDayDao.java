@@ -73,6 +73,7 @@ public interface HaUserAttendanceByDayDao {
 				"day.week_cd AS weekCd, " +
 				"day.week_text AS weekText, " +
 				"haad.* " +
+				",hua.overtime_work_edit_flg " +
 			"FROM ( " +
 				"SELECT " +
 					"to_char(to_date(/*date*/, 'YYYY-MM-DD') + (cast('1 days' AS INTERVAL) * days_count),'YYYY-MM-DD') AS open_date, " +
@@ -108,8 +109,15 @@ public interface HaUserAttendanceByDayDao {
 			"ON " +
 				"haad.company_cd = /*companyCd*/ " +
 				"AND haad.ha_user_id = /*haUserId*/ " +
-				"AND 	  haad.target_year_month = day.yearMonth " +
-				"AND       haad.target_day = day.tarDate " +
+				"AND haad.target_year_month = day.yearMonth " +
+				"AND haad.target_day = day.tarDate " +
+			"LEFT JOIN " +
+				"ha_user_attendance hua " +
+			"ON " +
+				"hua.company_cd = /*companyCd*/ " +
+				"AND hua.ha_user_id = /*haUserId*/ " +
+				"AND TO_CHAR(work_day, 'YYYYMM') = day.yearMonth " +
+				"AND TO_CHAR(work_day, 'DD') = day.tarDate " +
 			"ORDER BY " +
 				"day.open_date ASC "
 			)

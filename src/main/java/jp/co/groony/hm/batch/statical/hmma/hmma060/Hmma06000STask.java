@@ -6,12 +6,14 @@ import java.util.List;
 
 import org.apache.log4j.Logger;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.batch.statical.HmSTask;
 import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic;
+import jp.co.groony.hm.logic.HmCommonLogic;
 import jp.co.groony.util.GrDate;
 
 /**
@@ -63,6 +65,11 @@ public class Hmma06000STask extends HmSTask {
 	public HaUserAttendanceAgrregateLogic haUserAttendanceAgrregateLogic;
 
 	/**
+	 * システム共通ロジック
+	 */
+	public HmCommonLogic hmCommonLogic;
+
+	/**
 	 * バッチ処理の実行
 	 * @throws Exception
 	 */
@@ -72,8 +79,11 @@ public class Hmma06000STask extends HmSTask {
 
 		try {
 			List<CompanyDto> companyDtoList = companyDao.selectAll();
+			boolean deemedOvertimeHoursFlag;
 			for (CompanyDto companyDto : companyDtoList) {
 				this.companyCd = companyDto.getCompanyCd();
+				deemedOvertimeHoursFlag = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(
+						this.companyCd, null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
 				List<HansokuUserDto> userList = hansokuUserDao.selectUser(this.companyCd);
 				for (HansokuUserDto user : userList) {
 					this.haUserId = user.getHaUserId();
@@ -95,7 +105,8 @@ public class Hmma06000STask extends HmSTask {
 
 					this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 					this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
-					haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,  this.fromDate.toString(),  this.toDate.toString());
+					haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,
+							this.fromDate.toString(),  this.toDate.toString(), deemedOvertimeHoursFlag);
 				}
 			}
 		} catch (Exception e) {

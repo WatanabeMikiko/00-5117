@@ -59,4 +59,8 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
+	<!-- パラメータマスタ（会社単位）DAO -->
+	<component name="CParamMastDao" class="jp.co.groony.hm.dao.CParamMastDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 </components>

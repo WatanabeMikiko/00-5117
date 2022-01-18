@@ -1217,4 +1217,12 @@ public abstract class HmmaPage extends HmPage {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA021_SEIKYU_TOUKEI));
 	}
 
+	/**
+	 * みなし残業カスタマイズ判定（有:on、無:on以外）
+	 * スプレッド様
+	 * @return
+	 */
+	public boolean isDeemedOvertimeHours() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
+	}
 }
