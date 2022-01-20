@@ -200,11 +200,15 @@ public class Hmma06004Logic extends Hmma060Logic {
 		ttmpLine.add( "みなし残業時間");
 		ttmpLine.add( "出勤日数");
 		ttmpLine.add( "月間実働時間");
-		ttmpLine.add( "月間みなし無しの実労働");
-		ttmpLine.add( "月間みなし込みの実労働");
+		if (page.displayBreakTimeFlg) {
+			ttmpLine.add( "月間みなし無しの実労働");
+			ttmpLine.add( "月間みなし込みの実労働");
+		}
+
 		ttmpLine.add( "月間残業時間");
-		ttmpLine.add( "月間みなし込みの残業時間");
-//		ttmpLine.add( "月間みなし無しの残業時間");
+		if (page.displayBreakTimeFlg) {
+			ttmpLine.add( "月間みなし込みの残業時間");
+		}
 		ttmpLine.add( "月間折衝・その他時間");
 
 		// CSV出力
@@ -240,20 +244,22 @@ public class Hmma06004Logic extends Hmma060Logic {
 				tmpLine.add(timeStr);
 			}
 
-			//5.月間みなし無しの実労働
-			timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getMonthlyDeemedActualWorkHours(),haUserAttendanceDto.getMonthlyDeemedActualWorkMinutes());
-			if( GrStr.isBlank(timeStr) )  {
-				tmpLine.add(ZERO_TIME);
-			} else {
-				tmpLine.add(timeStr);
-			}
+			if (page.displayBreakTimeFlg) {
+				//5.月間みなし無しの実労働
+				timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getMonthlyDeemedActualWorkHours(),haUserAttendanceDto.getMonthlyDeemedActualWorkMinutes());
+				if( GrStr.isBlank(timeStr) )  {
+					tmpLine.add(ZERO_TIME);
+				} else {
+					tmpLine.add(timeStr);
+				}
 
-			//6.月間みなし込みの実労働
-			timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getActualWorkWithoutDeemedMonthlyHours(),haUserAttendanceDto.getActualWorkWithoutDeemedMonthlyMinutes());
-			if( GrStr.isBlank(timeStr) )  {
-				tmpLine.add(ZERO_TIME);
-			} else {
-				tmpLine.add(timeStr);
+				//6.月間みなし込みの実労働
+				timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getActualWorkWithoutDeemedMonthlyHours(),haUserAttendanceDto.getActualWorkWithoutDeemedMonthlyMinutes());
+				if( GrStr.isBlank(timeStr) )  {
+					tmpLine.add(ZERO_TIME);
+				} else {
+					tmpLine.add(timeStr);
+				}
 			}
 
 			//7.月間残業時間
@@ -264,21 +270,15 @@ public class Hmma06004Logic extends Hmma060Logic {
 				tmpLine.add(timeStr);
 			}
 
-			//8.月間みなし込みの残業時間
-			timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getCustomDeemedOvertimeHours() ,haUserAttendanceDto.getCustomDeemedOvertimeMinutes());
-			if( GrStr.isBlank(timeStr) )  {
-				tmpLine.add(ZERO_TIME);
-			} else {
-				tmpLine.add(timeStr);
+			if (page.displayBreakTimeFlg) {
+				//8.月間みなし込みの残業時間
+				timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getCustomDeemedOvertimeHours() ,haUserAttendanceDto.getCustomDeemedOvertimeMinutes());
+				if( GrStr.isBlank(timeStr) )  {
+					tmpLine.add(ZERO_TIME);
+				} else {
+					tmpLine.add(timeStr);
+				}
 			}
-
-//			//9.月間みなし無しの残業時間
-//			timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getNoOvertimeWithoutMonthHours(), haUserAttendanceDto.getNoOvertimeWithoutMonthMinutes());
-//			if( GrStr.isBlank(timeStr) )  {
-//				tmpLine.add(ZERO_TIME);
-//			} else {
-//				tmpLine.add(timeStr);
-//			}
 
 			// 10.月間残業時間
 			timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getOtherTimeHours(), haUserAttendanceDto.getOtherTimeMinutes());

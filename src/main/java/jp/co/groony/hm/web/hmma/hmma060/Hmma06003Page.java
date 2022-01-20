@@ -556,13 +556,11 @@ public class Hmma06003Page extends Hmma060Page{
 
 		AttendanceRoundoffDto attendanceDto = officeListItems.get(officeListIndex);
 
-			if(attendanceDto.getCurrOfficeCd() == null ) {
-
-				hmma06003Logic.addNewAttendanceRoundoff(attendanceDto);
-			}else {
-				hmma06003Logic.updateAttendanceRoundoff(attendanceDto);
-			}
-
+		if(attendanceDto.getCurrOfficeCd() == null ) {
+			hmma06003Logic.addNewAttendanceRoundoff(attendanceDto);
+		}else {
+			hmma06003Logic.updateAttendanceRoundoff(attendanceDto);
+		}
 
 		return null;
 	}

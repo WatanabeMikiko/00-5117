@@ -402,7 +402,7 @@ public class Hmma00102Page extends Hmma001Page {
 			}
 		}
 
-		this.isDisplayBreakTimeFlg = this.isDeemedOvertimeHours();
+		this.isDisplayBreakTimeFlg = this.isDeemedOvertime();
 
 		return null;
 	}

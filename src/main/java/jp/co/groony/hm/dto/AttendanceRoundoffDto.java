@@ -47,7 +47,7 @@ public class AttendanceRoundoffDto implements Serializable{
 	/**
 	 * Upd date
 	 */
-	private Timestamp updDate;
+	private Timestamp timestamp;
 
 	/**
 	 * 出勤前残業
@@ -149,8 +149,8 @@ public class AttendanceRoundoffDto implements Serializable{
 	 * @return
 	 */
 	@Column("upd_date")
-	public Timestamp getUpdDate() {
-		return updDate;
+	public Timestamp getTimestamp() {
+		return timestamp;
 	}
 
 	/**
@@ -259,8 +259,8 @@ public class AttendanceRoundoffDto implements Serializable{
 	 * Setter for updDate
 	 * @param updDate
 	 */
-	public void setUpdDate(Timestamp updDate) {
-		this.updDate = updDate;
+	public void setTimestamp(Timestamp timestamp) {
+		this.timestamp = timestamp;
 	}
 
 	/**

@@ -79,11 +79,11 @@ public class Hmma06000STask extends HmSTask {
 
 		try {
 			List<CompanyDto> companyDtoList = companyDao.selectAll();
-			boolean deemedOvertimeHoursFlag;
+			boolean deemedOvertimeFlag;
 			for (CompanyDto companyDto : companyDtoList) {
 				this.companyCd = companyDto.getCompanyCd();
-				deemedOvertimeHoursFlag = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(
-						this.companyCd, null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
+				deemedOvertimeFlag = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(
+						this.companyCd, null, HmConst.HMMA_DEEMED_OVERTIME));
 				List<HansokuUserDto> userList = hansokuUserDao.selectUser(this.companyCd);
 				for (HansokuUserDto user : userList) {
 					this.haUserId = user.getHaUserId();
@@ -106,7 +106,7 @@ public class Hmma06000STask extends HmSTask {
 					this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
 					this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
 					haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,
-							this.fromDate.toString(),  this.toDate.toString(), deemedOvertimeHoursFlag);
+							this.fromDate.toString(),  this.toDate.toString(), deemedOvertimeFlag);
 				}
 			}
 		} catch (Exception e) {

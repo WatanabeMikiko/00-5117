@@ -289,7 +289,7 @@ public class Hmma00101Page extends Hmma001Page {
 		this.yearOfApplicationItems = hmma00101Logic.getDeemedYears();
 
 		//スプレッド add 20210118 start
-		this.isDisplayBreakTimeFlg = this.isDeemedOvertimeHours();
+		this.isDisplayBreakTimeFlg = this.isDeemedOvertime();
 		//スプレッド add 20210118 end
 
 		return null;

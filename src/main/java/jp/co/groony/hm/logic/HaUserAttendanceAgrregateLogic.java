@@ -153,11 +153,11 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param haUserId
 	 * @param fromDate
 	 * @param toDate
-	 * @param deemedOvertimeHoursFlag
+	 * @param deemedOvertimeFlag
 	 *
 	 * @throws ParseException
 	 */
-	public void processAttendance(String companyCd, String haUserId, String fromDate, String toDate, boolean deemedOvertimeHoursFlag) throws ParseException {
+	public void processAttendance(String companyCd, String haUserId, String fromDate, String toDate, boolean deemedOvertimeFlag) throws ParseException {
 
 		this.companyCd = Integer.parseInt(companyCd);
 		this.haUserId = haUserId;
@@ -179,7 +179,7 @@ public class HaUserAttendanceAgrregateLogic {
 		}
 
 		Integer deemedOvertimeRemaining = 0;
-		if (deemedOvertimeHoursFlag) {
+		if (deemedOvertimeFlag) {
 			deemedOvertimeRemaining = GrNumeric.n2z(hudoDto.getDeemedOvertimeHours()) * 60
 					+ GrNumeric.n2z(hudoDto.getDeemedOvertimeMinutes());
 		}
@@ -321,16 +321,16 @@ public class HaUserAttendanceAgrregateLogic {
 			huabdDto.setWorkTime(this.calculateWorkTime(attendanceInnerDto, huabdDto, totalRestTime, arDto));
 			//みなし無しの実労働を設定
 			huabdDto.setActualLaborWithoutDeeming(this.calculateActualLaborWithoutDeeming(huabdDto,
-					this.shiftWorkingHours, deemedOvertimeRemaining, deemedOvertimeHoursFlag));
+					this.shiftWorkingHours, deemedOvertimeRemaining, deemedOvertimeFlag));
 			//みなし込みの実労働を設定
 			huabdDto.setDeemedActualLabor(huabdDto.getWorkTime());
 
 			//残業時間を設定
 			huabdDto.setOvertimeWork(this.calculateOvertimeWork(huabdDto, this.shiftWorkingHours,
-					deemedOvertimeRemaining, attendanceInnerDto, deemedOvertimeHoursFlag));
+					deemedOvertimeRemaining, attendanceInnerDto, deemedOvertimeFlag));
 			//みなし込みの残業時間を設定
 			huabdDto.setDeemedOvertimeHours(this.calculateDeemedOvertimeHours(huabdDto, this.shiftWorkingHours,
-					deemedOvertimeRemaining, attendanceInnerDto, deemedOvertimeHoursFlag));
+					deemedOvertimeRemaining, attendanceInnerDto, deemedOvertimeFlag));
 			//みなし残業時間残りを設定
 			deemedOvertimeRemaining = deemedOvertimeRemaining - huabdDto.getDeemedOvertimeHours();
 			huabdDto.setRemainingDeemedOvertimeHours(deemedOvertimeRemaining);
@@ -386,12 +386,12 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param shiftWorkingHours
 	 * @param deemedOvertimeRemaining
 	 * @param haUserAttendanceDto
-	 * @param deemedOvertimeHoursFlag
+	 * @param deemedOvertimeFlag
 	 * @return
 	 */
 	private Integer calculateOvertimeWork(HaUserAttendanceByDayDto haUserAttendanceByDayDto,
 			Integer shiftWorkingHours, Integer deemedOvertimeRemaining,
-			HaUserAttendanceDto haUserAttendanceDto, boolean deemedOvertimeHoursFlag) {
+			HaUserAttendanceDto haUserAttendanceDto, boolean deemedOvertimeFlag) {
 
 		if (haUserAttendanceDto.isOvertimeWorkEditFlg()) {
 			return haUserAttendanceDto.getOvertimeWork();
@@ -406,7 +406,7 @@ public class HaUserAttendanceAgrregateLogic {
 			}
 			//残業時間
 			Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
-			if (deemedOvertimeHoursFlag) {
+			if (deemedOvertimeFlag) {
 				if (deemedOvertimeRemaining > 30) {
 					ow = ow + 30;
 				} else {
@@ -436,12 +436,12 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param shiftWorkingHours
 	 * @param deemedOvertimeRemaining
 	 * @param haUserAttendanceDto
-	 * @param deemedOvertimeHoursFlag
+	 * @param deemedOvertimeFlag
 	 * @return
 	 */
 	private Integer calculateDeemedOvertimeHours(HaUserAttendanceByDayDto haUserAttendanceByDayDto,
 			Integer shiftWorkingHours, Integer deemedOvertimeRemaining,
-			HaUserAttendanceDto haUserAttendanceDto, boolean deemedOvertimeHoursFlag) {
+			HaUserAttendanceDto haUserAttendanceDto, boolean deemedOvertimeFlag) {
 
 		if (haUserAttendanceDto.isOvertimeWorkEditFlg()) {
 			return 0;
@@ -456,7 +456,7 @@ public class HaUserAttendanceAgrregateLogic {
 			}
 			//残業時間
 			Integer ow = haUserAttendanceByDayDto.getWorkTime() - shiftWorkingHours;
-			if (deemedOvertimeHoursFlag) {
+			if (deemedOvertimeFlag) {
 				if (deemedOvertimeRemaining > 30) {
 					ow = ow + 30;
 				} else {
@@ -582,12 +582,12 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @param haUserAttendanceByDayDto
 	 * @param shiftWorkingHours
 	 * @param deemedOvertimeRemaining
-	 * @param deemedOvertimeHoursFlag
+	 * @param deemedOvertimeFlag
 	 */
 	private Integer calculateActualLaborWithoutDeeming(HaUserAttendanceByDayDto haUserAttendanceByDayDto,
-			Integer shiftWorkingHours, Integer deemedOvertimeRemaining, boolean deemedOvertimeHoursFlag) {
+			Integer shiftWorkingHours, Integer deemedOvertimeRemaining, boolean deemedOvertimeFlag) {
 
-		if (deemedOvertimeHoursFlag) {
+		if (deemedOvertimeFlag) {
 			//シフトパターンの勤務時間（分）がわからないので0を返す。
 			if (shiftWorkingHours == null) {
 				return 0;

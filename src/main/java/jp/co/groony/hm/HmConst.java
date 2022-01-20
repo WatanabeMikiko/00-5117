@@ -8866,7 +8866,7 @@ public class HmConst {
 	/**
 	 * みなし残業（有:on、無:on以外）
 	 */
-	public static final String HMMA_DEEMED_OVERTIME_HOURS = "deemed_overtime_hours";
+	public static final String HMMA_DEEMED_OVERTIME = "deemed_overtime";
 
 /*----------------------------------------------*/
 /* 新規予約フォームカスタマイズトラッキングタグ */

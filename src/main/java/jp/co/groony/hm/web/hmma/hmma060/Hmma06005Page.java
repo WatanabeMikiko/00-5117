@@ -287,7 +287,7 @@ public class Hmma06005Page extends Hmma060Page {
 		this.setInfoForLayout();
 
 		//スプレッド add 20210118 start
-		this.displayBreakTimeFlg = this.isDeemedOvertimeHours();
+		this.displayBreakTimeFlg = this.isDeemedOvertime();
 		//スプレッド add 20210118 end
 
 		// 検索
@@ -319,7 +319,8 @@ public class Hmma06005Page extends Hmma060Page {
 	public void doExport() throws Exception {
 
 		// ファイルの生成
-		hmma06005Logic.createExportFile(tmpFolder, this.hansokuUserDto.getCompanyCd() , haUserId , haUserName , year , month );
+		hmma06005Logic.createExportFile(tmpFolder, this.hansokuUserDto.getCompanyCd(), haUserId, haUserName,
+				year, month, displayBreakTimeFlg);
 
 		// ファイルパスの取得
 		String filename = hmma06005Logic.getExportResultDirectoryPath( this.hansokuUserDto.getCompanyCd() ) +
@@ -421,74 +422,74 @@ public class Hmma06005Page extends Hmma060Page {
 		return this.hmCommonLogic.getImageUrl(HmConst.RERATIVE_PATH) + "/hmma/icon/" + iconName + ".png";
 	}
 
-	/**
-	 * 稼動時間が存在するかチェックする
-	 * @return cssクラス名
-	 */
-	public boolean isWorkTimeExist() throws IOException {
-		return hmma06005Logic.isWorkTimeExist(objItems.get(objIndex));
-	}
-
-	/**
-	 * 稼動時間が無効かチェックする
-	 * @return
-	 * @throws IOException
-	 */
-	public boolean isWorkTimeEnable() throws IOException {
-		return hmma06005Logic.isWorkTimeEnable( objItems.get(objIndex));
-	}
-
-	/**
-	 * 休憩時間が存在するかチェックする
-	 * @return cssクラス名
-	 */
-	public boolean isRestTime1Exist() throws IOException {
-		return hmma06005Logic.isRestTime1Exist(objItems.get(objIndex));
-	}
-
-	/**
-	 * 休憩時間が無効かチェックする
-	 * @return
-	 * @throws IOException
-	 */
-	public boolean isRestTime1Enable() throws IOException {
-		return hmma06005Logic.isRestTime1Enable( objItems.get(objIndex));
-	}
-
-	/**
-	 * 残業時間が存在するかチェックする
-	 * @return cssクラス名
-	 */
-	public boolean isOverworkTimeExist() throws IOException {
-		return hmma06005Logic.isOverworkTimeExist(objItems.get(objIndex));
-	}
-
-	/**
-	 * 残業時間が無効かチェックする
-	 * @return
-	 * @throws IOException
-	 */
-	public boolean isOverworkTimeEnable() throws IOException {
-		return hmma06005Logic.isOverworkTimeEnable( objItems.get(objIndex));
-	}
-
-
-	/**
-	 * 折衝・その他時間が存在するかチェックする
-	 * @return cssクラス名
-	 */
-	public boolean isOtherTimeExist() throws IOException {
-		return hmma06005Logic.isOtherTimeExist(objItems.get(objIndex));
-	}
-
-	/**
-	 * 折衝・その他時間が無効かチェックする
-	 * @return
-	 * @throws IOException
-	 */
-	public boolean isOtherTimeEnable() throws IOException {
-		return hmma06005Logic.isOtherTimeEnable( objItems.get(objIndex));
-	}
+//	/**
+//	 * 稼動時間が存在するかチェックする
+//	 * @return cssクラス名
+//	 */
+//	public boolean isWorkTimeExist() throws IOException {
+//		return hmma06005Logic.isWorkTimeExist(objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 稼動時間が無効かチェックする
+//	 * @return
+//	 * @throws IOException
+//	 */
+//	public boolean isWorkTimeEnable() throws IOException {
+//		return hmma06005Logic.isWorkTimeEnable( objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 休憩時間が存在するかチェックする
+//	 * @return cssクラス名
+//	 */
+//	public boolean isRestTime1Exist() throws IOException {
+//		return hmma06005Logic.isRestTime1Exist(objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 休憩時間が無効かチェックする
+//	 * @return
+//	 * @throws IOException
+//	 */
+//	public boolean isRestTime1Enable() throws IOException {
+//		return hmma06005Logic.isRestTime1Enable( objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 残業時間が存在するかチェックする
+//	 * @return cssクラス名
+//	 */
+//	public boolean isOverworkTimeExist() throws IOException {
+//		return hmma06005Logic.isOverworkTimeExist(objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 残業時間が無効かチェックする
+//	 * @return
+//	 * @throws IOException
+//	 */
+//	public boolean isOverworkTimeEnable() throws IOException {
+//		return hmma06005Logic.isOverworkTimeEnable( objItems.get(objIndex));
+//	}
+//
+//
+//	/**
+//	 * 折衝・その他時間が存在するかチェックする
+//	 * @return cssクラス名
+//	 */
+//	public boolean isOtherTimeExist() throws IOException {
+//		return hmma06005Logic.isOtherTimeExist(objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 折衝・その他時間が無効かチェックする
+//	 * @return
+//	 * @throws IOException
+//	 */
+//	public boolean isOtherTimeEnable() throws IOException {
+//		return hmma06005Logic.isOtherTimeEnable( objItems.get(objIndex));
+//	}
 
 	/**
 	 * 編集ボタンのdisabledダイナミックプロパティ
@@ -519,63 +520,63 @@ public class Hmma06005Page extends Hmma060Page {
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
 
-	/**
-	 * 休憩時間が存在するかチェックする
-	 * @return cssクラス名
-	 */
-	public boolean isRestTime2Exist() {
-		return hmma06005Logic.isRestTime2Exist(objItems.get(objIndex));
-	}
-
-	/**
-	 * 休憩時間が無効かチェックする
-	 * @return
-	 * @throws IOException
-	 */
-	public boolean isRestTime2Enable() {
-		return hmma06005Logic.isRestTime2Enable( objItems.get(objIndex));
-	}
-
-	/**
-	 * 休憩時間が存在するかチェックする
-	 * @return cssクラス名
-	 */
-	public boolean isRestTime3Exist() throws IOException {
-		return hmma06005Logic.isRestTime3Exist(objItems.get(objIndex));
-	}
-
-	/**
-	 * 休憩時間が無効かチェックする
-	 * @return
-	 *
-	 */
-	public boolean isRestTime3Enable() {
-		return hmma06005Logic.isRestTime3Enable( objItems.get(objIndex));
-	}
-
-	public boolean isActualLaborWithoutDeemingExist() {
-		return hmma06005Logic.isActualLaborWithoutDeemingExist( objItems.get(objIndex));
-	}
-
-	public boolean isActualLaborWithoutDeemingEnable() {
-		return hmma06005Logic.isActualLaborWithoutDeemingEnable( objItems.get(objIndex));
-	}
-
-	public boolean isDeemedActualLaborExist() {
-		return hmma06005Logic.isDeemedActualLaborExist( objItems.get(objIndex));
-	}
-
-	public boolean isDeemedActualLaborEnable() {
-		return hmma06005Logic.isDeemedActualLaborEnable( objItems.get(objIndex));
-	}
-
-	public boolean isDeemedOvertimeHoursExist() {
-		return hmma06005Logic.isDeemedOvertimeHoursExist( objItems.get(objIndex));
-	}
-
-	public boolean isDeemedOvertimeHoursEnable() {
-		return hmma06005Logic.isDeemedOvertimeHoursEnable( objItems.get(objIndex));
-	}
+//	/**
+//	 * 休憩時間が存在するかチェックする
+//	 * @return cssクラス名
+//	 */
+//	public boolean isRestTime2Exist() {
+//		return hmma06005Logic.isRestTime2Exist(objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 休憩時間が無効かチェックする
+//	 * @return
+//	 * @throws IOException
+//	 */
+//	public boolean isRestTime2Enable() {
+//		return hmma06005Logic.isRestTime2Enable( objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 休憩時間が存在するかチェックする
+//	 * @return cssクラス名
+//	 */
+//	public boolean isRestTime3Exist() throws IOException {
+//		return hmma06005Logic.isRestTime3Exist(objItems.get(objIndex));
+//	}
+//
+//	/**
+//	 * 休憩時間が無効かチェックする
+//	 * @return
+//	 *
+//	 */
+//	public boolean isRestTime3Enable() {
+//		return hmma06005Logic.isRestTime3Enable( objItems.get(objIndex));
+//	}
+//
+//	public boolean isActualLaborWithoutDeemingExist() {
+//		return hmma06005Logic.isActualLaborWithoutDeemingExist( objItems.get(objIndex));
+//	}
+//
+//	public boolean isActualLaborWithoutDeemingEnable() {
+//		return hmma06005Logic.isActualLaborWithoutDeemingEnable( objItems.get(objIndex));
+//	}
+//
+//	public boolean isDeemedActualLaborExist() {
+//		return hmma06005Logic.isDeemedActualLaborExist( objItems.get(objIndex));
+//	}
+//
+//	public boolean isDeemedActualLaborEnable() {
+//		return hmma06005Logic.isDeemedActualLaborEnable( objItems.get(objIndex));
+//	}
+//
+//	public boolean isDeemedOvertimeHoursExist() {
+//		return hmma06005Logic.isDeemedOvertimeHoursExist( objItems.get(objIndex));
+//	}
+//
+//	public boolean isDeemedOvertimeHoursEnable() {
+//		return hmma06005Logic.isDeemedOvertimeHoursEnable( objItems.get(objIndex));
+//	}
 
 //	public boolean isOvertimeHoursWithoutDeemedExist() {
 //		return hmma06005Logic.isOvertimeHoursWithoutDeemedExist( objItems.get(objIndex));
@@ -585,12 +586,12 @@ public class Hmma06005Page extends Hmma060Page {
 //		return hmma06005Logic.isOvertimeHoursWithoutDeemedEnable( objItems.get(objIndex));
 //	}
 
-	public boolean isRemainingDeemedOvertimeHoursExist() {
-		return hmma06005Logic.isRemainingDeemedOvertimeHoursExist( objItems.get(objIndex));
-	}
+//	public boolean isRemainingDeemedOvertimeHoursExist() {
+//		return hmma06005Logic.isRemainingDeemedOvertimeHoursExist( objItems.get(objIndex));
+//	}
 
-	public boolean isRemainingDeemedOvertimeHoursEnable() {
-		return hmma06005Logic.isRemainingDeemedOvertimeHoursEnable( objItems.get(objIndex));
-	}
+//	public boolean isRemainingDeemedOvertimeHoursEnable() {
+//		return hmma06005Logic.isRemainingDeemedOvertimeHoursEnable( objItems.get(objIndex));
+//	}
 }
 

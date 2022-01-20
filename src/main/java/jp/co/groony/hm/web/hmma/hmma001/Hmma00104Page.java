@@ -425,7 +425,7 @@ public class Hmma00104Page extends Hmma001Page {
 		this.setInfoForLayout();
 
 		//スプレッド add 20210118 start
-		this.isDisplayBreakTimeFlg = this.isDeemedOvertimeHours();
+		this.isDisplayBreakTimeFlg = this.isDeemedOvertime();
 		//スプレッド add 20210118 end
 
 		return null;

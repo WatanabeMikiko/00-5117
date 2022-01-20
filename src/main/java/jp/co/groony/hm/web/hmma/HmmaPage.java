@@ -1222,7 +1222,7 @@ public abstract class HmmaPage extends HmPage {
 	 * スプレッド様
 	 * @return
 	 */
-	public boolean isDeemedOvertimeHours() {
-		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME_HOURS));
+	public boolean isDeemedOvertime() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME));
 	}
 }
