@@ -197,7 +197,9 @@ public class Hmma06004Logic extends Hmma060Logic {
 
 		ttmpLine = new ArrayList<String>(10);	//1行
 		ttmpLine.add( "スタッフ名");
-		ttmpLine.add( "みなし残業時間");
+		if (page.displayBreakTimeFlg) {
+			ttmpLine.add( "みなし残業時間");
+		}
 		ttmpLine.add( "出勤日数");
 		ttmpLine.add( "月間実働時間");
 		if (page.displayBreakTimeFlg) {
@@ -225,12 +227,14 @@ public class Hmma06004Logic extends Hmma060Logic {
 			// 1.スタッフ名
 			tmpLine.add( haUserAttendanceDto.getHaUserName() ) ;
 
-			// 2.みなし残業時間
-			timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getDeemedOvertimeHours(),haUserAttendanceDto.getDeemedOvertimeMinutes());
-			if( GrStr.isBlank(timeStr) )  {
-				tmpLine.add(ZERO_TIME);
-			} else {
-				tmpLine.add(timeStr);
+			if (page.displayBreakTimeFlg) {
+				// 2.みなし残業時間
+				timeStr = HaUserAttendanceLogic.convertToTimeStr(haUserAttendanceDto.getDeemedOvertimeHours(),haUserAttendanceDto.getDeemedOvertimeMinutes());
+				if( GrStr.isBlank(timeStr) )  {
+					tmpLine.add(ZERO_TIME);
+				} else {
+					tmpLine.add(timeStr);
+				}
 			}
 
 			// 3.出勤日数
