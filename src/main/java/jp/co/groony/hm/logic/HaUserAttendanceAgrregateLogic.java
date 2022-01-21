@@ -238,11 +238,17 @@ public class HaUserAttendanceAgrregateLogic {
 
 			if (huhtList.length > 0) {
 				//出勤時間（シフト）を設定
-				huabdDto.setWorkStartTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(),
+				huabdDto.setWorkStartTimeShift(GrDate.combineDateTime(attendanceInnerDto.getWorkDay(),
 						huhtList[0].getHuhWorkStartTime(), "MILLISECOND"));
 				//退勤時間（シフト）を設定
-				huabdDto.setWorkEndTimeShift(GrDate.combineDateTime(huhtList[0].getHuhDay(),
-						huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
+				if (huhtList[0].getHuhWorkStartTime().compareTo(huhtList[0].getHuhWorkEndTime()) < 0) {
+					huabdDto.setWorkEndTimeShift(GrDate.combineDateTime(attendanceInnerDto.getWorkDay(),
+							huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
+				} else {
+					huabdDto.setWorkEndTimeShift(GrDate.combineDateTime(
+							GrDate.addDate(attendanceInnerDto.getWorkDay(), 1),
+							huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
+				}
 				if (huabdDto.getWorkStartTimeStamping() != null && huabdDto.getWorkEndTimeStamping() != null
 						&& arDto.getRoundOffValue() != null) {
 					if (arDto.getRoundOffValue() != null && arDto.getRoundOffValue() != 0) {
@@ -529,7 +535,7 @@ public class HaUserAttendanceAgrregateLogic {
 		Integer loginTime = this.getMinutes(huabdDto.getWorkStartTimeRound());
 		Integer logoutTime = this.getMinutes(huabdDto.getWorkEndTimeRound());
 		Integer workTime = logoutTime - loginTime;
-		Integer restTime = totalRestTime;
+		Integer restTime = 0;
 
 		if ("0".equals(arDto.getBreakTimeSubtractedFromWorkingHours())) {			//実休憩時間
 			restTime += GrDate.diffMinSsp(huabdDto.getRestTime1EndTime(), huabdDto.getRestTime1StartTime());

@@ -78,8 +78,26 @@ public class Hmma06000STask extends HmSTask {
 		clog.info("[executeTask] Start ");
 
 		try {
-			List<CompanyDto> companyDtoList = companyDao.selectAll();
+			//みなし残業フラグ
 			boolean deemedOvertimeFlag;
+
+			//基準日
+			Timestamp systs = GrDate.addDate(GrDate.getSysTimestamp(), -1);
+			//初期年取得(現年)
+			Integer year = Integer.valueOf(GrDate.timestampToStr(systs, "yyyy"));
+			//初期月取得(現月)
+			Integer month = Integer.valueOf(GrDate.timestampToStr(systs, "MM"));
+			Timestamp startDate = GrDate.dateToTimestamp(
+					GrDate.strToDate3(year + "/" + month + "/1", "yyyy/MM/dd"));
+			Calendar cal = Calendar.getInstance();
+			cal.set(year, month - 1, 1);
+			int last = cal.getActualMaximum(Calendar.DATE);
+			cal.set(year, month - 1, last);
+			Timestamp endDate = new Timestamp(cal.getTimeInMillis());
+			this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
+			this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
+
+			List<CompanyDto> companyDtoList = companyDao.selectAll();
 			for (CompanyDto companyDto : companyDtoList) {
 				this.companyCd = companyDto.getCompanyCd();
 				deemedOvertimeFlag = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(
@@ -87,24 +105,7 @@ public class Hmma06000STask extends HmSTask {
 				List<HansokuUserDto> userList = hansokuUserDao.selectUser(this.companyCd);
 				for (HansokuUserDto user : userList) {
 					this.haUserId = user.getHaUserId();
-					Timestamp systs = GrDate.getSysTimestamp();
-					systs = GrDate.addDate(systs, -1);				//前日を基準に修正する。
-					//初期年取得(現年)
-					Integer year = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "yyyy"));
-					//初期月取得(現月)
-					Integer month = Integer.valueOf(GrDate.timestampToStr(GrDate.getSysTimestamp(), "MM"));
-
 					//集計月作成
-					Timestamp startDate = GrDate
-							.dateToTimestamp(GrDate.strToDate3(year + "/" + month + "/1", "yyyy/MM/dd"));
-					Calendar cal = Calendar.getInstance();
-					cal.set(year, month - 1, 1);
-					int last = cal.getActualMaximum(Calendar.DATE);
-					cal.set(year, month - 1, last);
-					Timestamp endDate = new Timestamp(cal.getTimeInMillis());
-
-					this.fromDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
-					this.toDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
 					haUserAttendanceAgrregateLogic.processAttendance(this.companyCd.toString(),  this.haUserId,
 							this.fromDate.toString(),  this.toDate.toString(), deemedOvertimeFlag);
 				}
