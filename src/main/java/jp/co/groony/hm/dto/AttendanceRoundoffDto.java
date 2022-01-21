@@ -42,7 +42,7 @@ public class AttendanceRoundoffDto implements Serializable{
 	/**
 	 * Upd user
 	 */
-	private String upduser;
+	private String updUser;
 
 	/**
 	 * Upd date
@@ -68,16 +68,6 @@ public class AttendanceRoundoffDto implements Serializable{
 	 * 勤務時間から引く休憩時間。0：実休憩時間。1：シフト休憩時間
 	 */
 	private String breakTimeSubtractedFromWorkingHours = "0";
-
-	/**
-	 * Sync key date
-	 */
-	private Timestamp syncKeyDate;
-
-	/**
-	 * Sync kbn
-	 */
-	private String syncKbn;
 
 	/**
 	 * Office name
@@ -140,8 +130,8 @@ public class AttendanceRoundoffDto implements Serializable{
 	 * @return
 	 */
 	@Column("upd_user")
-	public String getUpduser() {
-		return upduser;
+	public String getUpdUser() {
+		return updUser;
 	}
 
 	/**
@@ -151,24 +141,6 @@ public class AttendanceRoundoffDto implements Serializable{
 	@Column("upd_date")
 	public Timestamp getTimestamp() {
 		return timestamp;
-	}
-
-	/**
-	 * Getter for
-	 * @return
-	 */
-	@Column("sync_key_date")
-	public Timestamp getSyncKeyDate() {
-		return syncKeyDate;
-	}
-
-	/**
-	 * Getter for
-	 * @return
-	 */
-	@Column("sync_kbn")
-	public String getSyncKbn() {
-		return syncKbn;
 	}
 
 	/**
@@ -251,8 +223,8 @@ public class AttendanceRoundoffDto implements Serializable{
 	 * Setter for upduser
 	 * @param upduser
 	 */
-	public void setUpduser(String upduser) {
-		this.upduser = upduser;
+	public void setUpdUser(String upduser) {
+		this.updUser = upduser;
 	}
 
 	/**
@@ -261,22 +233,6 @@ public class AttendanceRoundoffDto implements Serializable{
 	 */
 	public void setTimestamp(Timestamp timestamp) {
 		this.timestamp = timestamp;
-	}
-
-	/**
-	 * Setter for syncKeyDate
-	 * @param syncKeyDate
-	 */
-	public void setSyncKeyDate(Timestamp syncKeyDate) {
-		this.syncKeyDate = syncKeyDate;
-	}
-
-	/**
-	 * Setter for syncKbn
-	 * @param syncKbn
-	 */
-	public void setSyncKbn(String syncKbn) {
-		this.syncKbn = syncKbn;
 	}
 
 	/**

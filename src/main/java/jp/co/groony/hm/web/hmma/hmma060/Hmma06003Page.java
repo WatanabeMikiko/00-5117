@@ -5,6 +5,7 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.faces.internal.FacesMessageUtil;
 import javax.mail.MessagingException;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -16,6 +17,7 @@ import jp.co.groony.hm.dto.AttendanceRoundoffDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.util.GrDate;
 
 
 public class Hmma06003Page extends Hmma060Page{
@@ -557,10 +559,15 @@ public class Hmma06003Page extends Hmma060Page{
 		AttendanceRoundoffDto attendanceDto = officeListItems.get(officeListIndex);
 
 		if(attendanceDto.getCurrOfficeCd() == null ) {
+			attendanceDto.setRegUser(this.getHansokuUserDto().getHaUserId());
+			attendanceDto.setRegDate(GrDate.getSysTimestamp());
+			attendanceDto.setUpdUser(this.getHansokuUserDto().getHaUserId());
+			attendanceDto.setTimestamp(GrDate.getSysTimestamp());
 			hmma06003Logic.addNewAttendanceRoundoff(attendanceDto);
 		}else {
 			hmma06003Logic.updateAttendanceRoundoff(attendanceDto);
 		}
+		FacesMessageUtil.addInfoMessage("Iapp000e");
 
 		return null;
 	}
