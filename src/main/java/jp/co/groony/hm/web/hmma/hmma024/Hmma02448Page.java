@@ -597,6 +597,8 @@ public class Hmma02448Page extends Hmma024Page{
 						form.setField("goods_code"	+ no,	orderItem.getGoodsCd());
 						form.setField("goods_name"	+ no,	orderItem.getGoodsName());
 						form.setField("goods_num"	+ no,	Integer.toString(orderItem.getOrderCnt()));
+						form.setField("goods_price"	+ no,	Double.toString(orderItem.getOrderGoodsCost()));
+						form.setField("goods_subtotal"	+ no,	Double.toString(orderItem.getOrderCnt() * orderItem.getOrderGoodsCost()));
 
 						if ( 0 == (i % HmConst.ORDER_SHEET_GOODS_MAX_COUNT) ) {
 							i++ ;
