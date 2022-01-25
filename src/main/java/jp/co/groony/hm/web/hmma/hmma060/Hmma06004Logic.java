@@ -12,13 +12,16 @@ import java.util.List;
 
 import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.DynamicTaskDao;
 import jp.co.groony.hm.dao.HaUserAttendanceAggregateDao;
 import jp.co.groony.hm.dao.HaUserAttendanceDao;
 import jp.co.groony.hm.dao.TenpoGroupDao;
+import jp.co.groony.hm.dto.DynamicTaskDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HaUserAttendanceAggregateDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HaUserAttendanceLogic;
+import jp.co.groony.hm.logic.HmDynamicTaskLogic;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
@@ -31,12 +34,35 @@ public class Hmma06004Logic extends Hmma060Logic {
 	 */
 	public HaUserAttendanceDao haUserAttendanceDao;
 
+	/**
+	 * 店舗グループDAO
+	 */
 	public TenpoGroupDao tenpoGroupDao;
 
 	/**
-	 * haUserAttendanceAggregateDao
+	 * 販促ユーザ勤怠管理集計DAO
 	 */
 	public HaUserAttendanceAggregateDao haUserAttendanceAggregateDao;
+
+	/**
+	 * ダイナミックタスク情報DAO
+	 */
+	public DynamicTaskDao dynamicTaskDao;
+
+	/**
+	 * 勤怠管理集計タスクID
+	 */
+	public static final String DTASK_HMMA06004_ID = "hmma06004";
+
+	/**
+	 * 勤怠管理集計タスク備考
+	 */
+	public static final String DTASK_HMMA06004_NOTE = "勤怠管理集計タスク";
+
+	/**
+	 * ダイナミックタスク制御用共通ロジック（API）
+	 */
+	public HmDynamicTaskLogic hmDynamicTaskLogic;
 
 	/**
 	 * 当年から前後param[tickets.limit.date.year]の年リスト
@@ -329,6 +355,97 @@ public class Hmma06004Logic extends Hmma060Logic {
 		}else{
 			return true;
 		}
+	}
+
+	/**
+	 * 勤怠管理集計タスク終了確認
+	 *
+	 * @param ajaxHaUserAttendanceSummaryDtaskId
+	 * @return
+	 */
+	public boolean isEndSalesDailySummaryDTaskStatus(Integer dTaskId) {
+
+		if(dTaskId == null)return false;
+
+		DynamicTaskDto dTask = this.hmDynamicTaskLogic.selectById(dTaskId);
+
+		if(dTask == null)return false;
+
+		if(HmConst.TK_STS_END.equals(dTask.getDtStatus())){
+			return true;
+		}else if(HmConst.TK_STS_STOPEND.equals(dTask.getDtStatus())){
+			return true;
+		}else if(HmConst.TK_STS_ERREND.equals(dTask.getDtStatus())){
+			return true;
+		}else{
+			return false;
+		}
+	}
+
+	/**
+	 * 勤怠管理集計タスク登録
+	 *
+	 * @param companyCd
+	 * @param year
+	 * @param month
+	 * @return
+	 */
+	public Integer registHaUserAttendanceSummaryDtask(Integer companyCd, Integer year, Integer month) {
+
+		String startDate = year.toString() + "-" + month.toString() + "-1";
+		String endDate = year.toString() + "-" + month.toString() + "-" + String.valueOf(GrDate.getManthEnd(year, month));
+
+		//勤怠管理集計タスクを取得
+		List<DynamicTaskDto> dTaskList = this.dynamicTaskDao.selectByFunctionId(DTASK_HMMA06004_ID);
+
+		//売上集計(パーティショニング)タスクに同じ店舗の同じ営業日が無いか確認する。
+		Integer dtaskId = null;
+		for(DynamicTaskDto dTask : dTaskList){
+			if(GrStr.compareString(companyCd.toString(), dTask.getDtParam1())
+					&& GrStr.compareString(startDate, dTask.getDtParam2())
+					&& GrStr.compareString(endDate, dTask.getDtParam3()) ){
+				//初期状態又は即時起動中のデータがあればそのidを取得する
+				if(HmConst.TK_STS_INIT.equals(dTask.getDtStatus())
+						|| HmConst.TK_STS_NONDELAY_BOOT.equals(dTask.getDtStatus())){
+					dtaskId = dTask.getDtaskId();
+				}
+			}
+		}
+
+		//同じ店舗、同じ営業日のデータがすでにあるので、新たに登録しない
+		if(dtaskId != null){
+			return dtaskId;
+		}
+
+		//POS同期（下り）一時テーブル作成タスクのパラメータ作成
+		List<String> dtParamList = new ArrayList<String>();
+		//会社コード
+		dtParamList.add(companyCd.toString());
+		//開始日
+		dtParamList.add(startDate);
+		//終了日
+		dtParamList.add(endDate);
+		//即時起動
+		return this.hmDynamicTaskLogic.registNonDelayDTask( DTASK_HMMA06004_ID, companyCd,
+				DTASK_HMMA06004_NOTE, dtParamList, HmConst.WEB_SYSTEM_USERID);
+	}
+
+	/**
+	 * 販促ユーザ勤怠管理集計にレコードが存在するか確認
+	 * @param companyCd
+	 * @param year
+	 * @param month
+	 * @return ture：0件、false：0件以外
+	 */
+	public boolean isHaUserAttendanceAggregateCountZero(Integer companyCd, Integer year, Integer month) {
+
+		int cnt = this.haUserAttendanceAggregateDao.selectCount(companyCd,
+				GrDate.timestampToStr(GrDate.strToTimestamp(year + "-" + month + "-01", "yyyy-MM-dd"), "yyyyMM"));
+
+		if (cnt == 0) {
+			return true;
+		}
+		return false;
 	}
 
 }

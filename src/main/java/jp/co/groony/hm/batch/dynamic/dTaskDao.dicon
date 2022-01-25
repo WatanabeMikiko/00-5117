@@ -817,4 +817,21 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
+	<!-- 販促ユーザ勤怠管理集計DAO -->
+	<component name="HaUserAttendanceAggregateDao" class="jp.co.groony.hm.dao.HaUserAttendanceAggregateDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 販促ユーザ勤怠管理日別DAO -->
+	<component name="HaUserAttendanceByDayDao" class="jp.co.groony.hm.dao.HaUserAttendanceByDayDao">
+  		<aspect>dao.interceptor</aspect>
+  	</component>
+	<!-- 販促ユーザみなし残業DAO -->
+  	<component name="HaUserDeemedOvertimeDao" class="jp.co.groony.hm.dao.HaUserDeemedOvertimeDao">
+  		<aspect>dao.interceptor</aspect>
+  	</component>
+	<!-- 出退勤時刻丸め値DAO -->
+	<component name="AttendanceRoundoffDao" class="jp.co.groony.hm.dao.AttendanceRoundoffDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
 </components>

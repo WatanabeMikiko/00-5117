@@ -24,6 +24,12 @@ xml:lang="ja" lang="ja">
 	}
 -->
 </style>
+<span id="isHaUserAttendanceSummaryDtaskProcessing-1" te:omittag="true">
+<style>
+#loading		{width:100%; min-height:307px; padding-top:170px; overflow:hidden; background:#58585A; border-bottom:1px solid #BABBB3; text-align:center;}
+#loading .area	{width:280px; padding:30px 10px; margin:0 auto; background:#DFE0D8; border:1px solid #C6C7BE; border-radius:10px; -webkit-border-radius:10px; -moz-border-radius:2px; -ms-border-radius:10px; box-shadow:0px 0px 10px rgba(0, 0, 0, 0.5); -webkit-box-shadow:0px 0px 10px rgba(0, 0, 0, 0.5); -moz-box-shadow:0px 0px 10px rgba(0, 0, 0, 0.5);}
+</style>
+</span>
 </head>
 <body>
 
@@ -192,6 +198,8 @@ xml:lang="ja" lang="ja">
 			</div>
 		</h3>
 
+<span id="isNotHaUserAttendanceSummaryDtaskProcessing-2" te:omittag="true">
+
 		<div class="tableBack">
 		<table width="100%" class="maillist" id="jissekiTable">
 			<tr class="maillist_title">
@@ -324,8 +332,45 @@ xml:lang="ja" lang="ja">
 				</tr>
 			</table>
 		</div>
-
+</span>
 	</div>
+
+<span id="isHaUserAttendanceSummaryDtaskProcessing-3" te:omittag="true">
+<table width="100%">
+	<tr>
+		<td>
+			<div id="loading">
+				<div class="area">
+					<div><img src="../../../img/hmma/loading.gif" /></div>
+					<p>読込中です...<br />しばらくお待ちください</p>
+				</div>
+			</div>
+		</td>
+	</tr>
+</table>
+<script type="text/javascript">
+<!--
+var timeout;
+var endHaUserAttendanceSummaryDtaskStatus = function(){
+	function hmma_hmma060_hmma06004Page_ajaxIsEndHaUserAttendanceSummaryDtaskStatus(res){
+		if(res || res == "true"){
+			clearTimeout(timeout);
+			$("#haUserAttendanceSummaryDtaskProcessed").val("true");
+			$("#hmma06004Form").submit();
+		}else{
+			clearTimeout(timeout);
+			timeout = setTimeout("endHaUserAttendanceSummaryDtaskStatus()", 5000);
+		}
+	}
+	Kumu.Ajax.executeTeedaAjax(hmma_hmma060_hmma06004Page_ajaxIsEndHaUserAttendanceSummaryDtaskStatus,
+			{"ajaxHaUserAttendanceSummaryDtaskId":$("#haUserAttendanceSummaryDtaskId").val()});
+}
+$(document).ready(function(){
+	endHaUserAttendanceSummaryDtaskStatus();
+});
+-->
+</script>
+</span>
 
 <input type="submit" id="doCreate" style="display:none"/>
 
@@ -339,6 +384,9 @@ xml:lang="ja" lang="ja">
 <input type="hidden" id="lastPageNum06004"/>
 
 <input type="hidden" id="haUserAttendanceItemsSave"/>
+<input type="hidden" id="haUserAttendanceSummaryDtaskProcessing" />
+<input type="hidden" id="haUserAttendanceSummaryDtaskProcessed" />
+<input type="hidden" id="haUserAttendanceSummaryDtaskId" />
 
 </form>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma060/hmma06000.js"></script>

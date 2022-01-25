@@ -309,6 +309,27 @@ public class Hmma06004Page extends Hmma060Page{
 	@PageScope
 	public String tmpFolder = "";
 
+	/**
+	 * 勤怠管理集計タスク処理中
+	 */
+	@PageScope
+	public boolean haUserAttendanceSummaryDtaskProcessing = false;
+	/**
+	 * 勤怠管理集計タスク終了
+	 */
+	@PageScope
+	public boolean haUserAttendanceSummaryDtaskProcessed = false;
+	/**
+	 * 勤怠管理集計タスクのタスクID
+	 */
+	@PageScope
+	public Integer haUserAttendanceSummaryDtaskId;
+	/**
+	 * ajax 勤怠管理集計タスクのタスクID
+	 */
+	@PageScope
+	public Integer ajaxHaUserAttendanceSummaryDtaskId;
+
 /*----------------------------------------------*/
 /* ページ遷移操作情報							*/
 /*----------------------------------------------*/
@@ -445,6 +466,11 @@ public class Hmma06004Page extends Hmma060Page{
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
+		// 売上集計(パーティショニング)タスク終了時
+		if (this.haUserAttendanceSummaryDtaskProcessed) {
+			this.search(false);
+		}
+
 		// レイアウト情報設定
 		this.setInfoForLayout();
 
@@ -501,6 +527,11 @@ public class Hmma06004Page extends Hmma060Page{
 	 * @throws ParseException
 	 */
 	public void search( final boolean initPageFlg) throws NumberFormatException, ParseException {
+
+		this.haUserAttendanceSummaryDtaskId = null;
+		this.haUserAttendanceSummaryDtaskProcessing = false;
+		this.haUserAttendanceSummaryDtaskProcessed = false;
+
 		//初期検索
 		if(GrStr.isBlank(this.sortType06004)){
 			//デフォルトソートはスタッフ表示順及びユーザ名の昇順
@@ -520,6 +551,13 @@ public class Hmma06004Page extends Hmma060Page{
 				this.hansokuUserDto.getCompanyCd(),
 				this.year,
 				this.month, this.tenpoGroup);
+
+		if (this.Hmma06004Logic.isHaUserAttendanceAggregateCountZero(this.hansokuUserDto.getCompanyCd(), this.year, this.month)) {
+			this.haUserAttendanceSummaryDtaskProcessing = true;
+			this.haUserAttendanceSummaryDtaskId = this.Hmma06004Logic.registHaUserAttendanceSummaryDtask(
+					this.hansokuUserDto.getCompanyCd(), this.year, this.month);
+			return;
+		}
 
 
 		// ページ遷移情報を設定
@@ -711,6 +749,16 @@ public class Hmma06004Page extends Hmma060Page{
 			}
 		}
 		this.calendarDispIndex = 0;
+	}
+
+	/**
+	 * ajax勤怠管理集計タスク終了確認
+	 *
+	 * @return
+	 */
+	public boolean ajaxIsEndHaUserAttendanceSummaryDtaskStatus() {
+
+		return this.Hmma06004Logic.isEndSalesDailySummaryDTaskStatus(this.ajaxHaUserAttendanceSummaryDtaskId);
 	}
 
 /*----------------------------------------------*/

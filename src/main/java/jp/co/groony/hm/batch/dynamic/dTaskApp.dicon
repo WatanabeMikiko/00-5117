@@ -249,6 +249,13 @@
 		<aspect pointcut="initProc,bodyProc">j2ee.requiredTx</aspect>
 	</component>
 
+	<!--勤怠管理集計タスク -->
+	<component name="hmma06004" class="jp.co.groony.hm.batch.dynamic.hmma.hmma060.Hmma06004DTask" instance="prototype">
+		<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+		<!-- トランザクションの設定 -->
+		<aspect pointcut="initProc,bodyProc">j2ee.requiredTx</aspect>
+	</component>
+
 	<!-- システム共通ロジック -->
 	<component name="hmCommonLogic" class="jp.co.groony.hm.logic.HmCommonLogic" instance="prototype"/>
 
@@ -321,4 +328,10 @@
 
 	<!-- 請求統計集計作成ロジック  -->
 	<component name="SeikyuToukeiSummaryLogic" class="jp.co.groony.hm.logic.SeikyuToukeiSummaryLogic" instance="prototype"/>
+
+	<!-- 店舗グループテキスト共通ロジック -->
+	<component name="HmTenpoGroupLogic" class="jp.co.groony.hm.logic.HmTenpoGroupLogic"/>
+	<!-- 販促ユーザ勤怠管理集計ロジック  -->
+	<component name="HaUserAttendanceAgrregateLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic" instance="prototype"/>
+
 </components>

@@ -149,10 +149,10 @@ public class HaUserAttendanceAgrregateLogic {
 	/**
 	 * 販促ユーザ勤怠日別月別集計
 	 * Process attendance calculations for deemed hours
-	 * @param companyCd
-	 * @param haUserId
-	 * @param fromDate
-	 * @param toDate
+	 * @param companyCd	会社コード
+	 * @param haUserId		ユーザID
+	 * @param fromDate		開始日
+	 * @param toDate		終了日
 	 * @param deemedOvertimeFlag
 	 *
 	 * @throws ParseException
@@ -379,6 +379,7 @@ public class HaUserAttendanceAgrregateLogic {
 		haUserMonthlyDto = this.haUserAttendanceAggregateDao.selectById(this.companyCd, this.haUserId,
 				this.monthlyTargetYearMonth);
 		if (haUserMonthlyDto == null) {
+
 			this.haUserAttendanceAggregateDao.insert(huaaDto);
 		} else {
 			this.haUserAttendanceAggregateDao.update(huaaDto);
@@ -480,26 +481,46 @@ public class HaUserAttendanceAgrregateLogic {
 	 * @return
 	 */
 	private HaUserAttendanceAggregateDto setMonthlyAttendanceReport(HaUserAttendanceAggregateDto dto) {
-		dto.setAttendanceDays(this.attendanceDays);
-		dto.setCustomDeemedOvertimeHours(this.getHoursAndMinutes(this.totalDeemedOvertime, true));
-		dto.setCustomDeemedOvertimeMinutes(this.getHoursAndMinutes(this.totalDeemedOvertime, false));
-		dto.setWorkTimeHours(this.getHoursAndMinutes(this.totalWorkTime, true));
-		dto.setWorkTimeMinutes(this.getHoursAndMinutes(this.totalWorkTime, false));
-		dto.setMonthlyDeemedActualWorkHours(this.getHoursAndMinutes(this.totalDeemedActualWork, true));
-		dto.setMonthlyDeemedActualWorkMinutes(this.getHoursAndMinutes(this.totalDeemedActualWork, false));
-		dto.setActualWorkWithoutDeemedMonthlyHours(this.getHoursAndMinutes(this.totalActualWorkWithoutDeemed, true));
-		dto.setActualWorkWithoutDeemedMonthlyMinutes(this.getHoursAndMinutes(this.totalActualWorkWithoutDeemed, false));
-		dto.setOverworkTimeHours(this.getHoursAndMinutes(this.totatlOvertime, true));
-		dto.setOverworkTimeMinutes(this.getHoursAndMinutes(this.totatlOvertime, false));
-		dto.setOtherTimeHours(this.getHoursAndMinutes(this.totalOtherTime, true));
-		dto.setOtherTimeMinutes(this.getHoursAndMinutes(this.totalOtherTime, false));
+		//会社コード
 		dto.setCompanyCd(this.companyCd);
+		//販促ユーザID
 		dto.setHaUserId(this.haUserId);
+		//対象年月
 		dto.setTargetYearMonth(this.monthlyTargetYearMonth);
+		//出勤日数
+		dto.setAttendanceDays(this.attendanceDays);
+		//月間実働時間(時)
+		dto.setWorkTimeHours(this.getHoursAndMinutes(this.totalWorkTime, true));
+		//月間実働時間(時)
+		dto.setWorkTimeMinutes(this.getHoursAndMinutes(this.totalWorkTime, false));
+		//月間みなし無しの実労働(時)
+		dto.setMonthlyDeemedActualWorkHours(this.getHoursAndMinutes(this.totalDeemedActualWork, true));
+		//月間みなし無しの実労働(分)
+		dto.setMonthlyDeemedActualWorkMinutes(this.getHoursAndMinutes(this.totalDeemedActualWork, false));
+		//月間みなし無しの実労働(分)
+		dto.setActualWorkWithoutDeemedMonthlyHours(this.getHoursAndMinutes(this.totalActualWorkWithoutDeemed, true));
+		//月間みなし無しの実労働(分)
+		dto.setActualWorkWithoutDeemedMonthlyMinutes(this.getHoursAndMinutes(this.totalActualWorkWithoutDeemed, false));
+		//月間残業時間(時)
+		dto.setOverworkTimeHours(this.getHoursAndMinutes(this.totatlOvertime, true));
+		//月間残業時間(分)
+		dto.setOverworkTimeMinutes(this.getHoursAndMinutes(this.totatlOvertime, false));
+		//月間みなし込みの残業時間(時)
+		dto.setCustomDeemedOvertimeHours(this.getHoursAndMinutes(this.totalDeemedOvertime, true));
+		//月間みなし込みの残業時間(分)
+		dto.setCustomDeemedOvertimeMinutes(this.getHoursAndMinutes(this.totalDeemedOvertime, false));
+		//月間折衝・その他時間(時)
+		dto.setOtherTimeHours(this.getHoursAndMinutes(this.totalOtherTime, true));
+		//月間折衝・その他時間(分)
+		dto.setOtherTimeMinutes(this.getHoursAndMinutes(this.totalOtherTime, false));
+		//登録ユーザ
 		dto.setRegUser(this.haUserId);
+		//登録日付
 		dto.setRegDate(GrDate.getSysTimestamp());
-		dto.setUpdDate(GrDate.getSysTimestamp());
+		//更新ユーザ
 		dto.setUpdUser(this.haUserId);
+		//更新日付
+		dto.setUpdDate(GrDate.getSysTimestamp());
 
 		return dto;
 	}

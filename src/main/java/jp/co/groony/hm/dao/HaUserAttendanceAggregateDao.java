@@ -30,6 +30,7 @@ public interface HaUserAttendanceAggregateDao {
 	 * @param targetYearMonth
 	 * @return
 	 */
+	@Sql("SELECT * FROM ha_user_attendance_aggregate WHERE company_cd = /*company_cd*/ AND ha_user_id = /*ha_user_id*/ AND target_year_month = /*target_year_month*/")
 	@Arguments({ "company_cd", "ha_user_id", "target_year_month" })
 	public HaUserAttendanceAggregateDto selectById(Integer companyCd, String haUserId, String targetYearMonth);
 
@@ -134,5 +135,15 @@ public interface HaUserAttendanceAggregateDao {
 	@Arguments({"companyCd","targetMonthYear","tenpoGroupNo","startDate","endDate","dispCntFrom","dispCnt"})
 	public List<HaUserAttendanceAggregateDto> selectAggregateOfAllUsers(Integer companyCd,String targetMonthYear,Integer tenpoGroupNo,
 			Timestamp startDate, Timestamp endDate,Integer dispCntFrom, Integer dispCnt );
+
+	/**
+	 * 件数取得
+	 * @param companyCd
+	 * @param timestampToStr
+	 * @return
+	 */
+	@Sql("SELECT COUNT(1) FROM ha_user_attendance_aggregate WHERE company_cd = /*companyCd*/ AND target_year_month = /*targetMonthYear*/")
+	@Arguments({"companyCd", "targetMonthYear"})
+	public int selectCount(Integer companyCd, String targetMonthYear);
 
 }
