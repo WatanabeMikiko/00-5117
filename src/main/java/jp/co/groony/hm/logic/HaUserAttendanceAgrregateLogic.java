@@ -553,6 +553,11 @@ public class HaUserAttendanceAgrregateLogic {
 	 */
 	private Integer calculateWorkTime(HaUserAttendanceDto huaDto,
 			HaUserAttendanceByDayDto huabdDto, Integer totalRestTime, AttendanceRoundoffDto arDto) {
+
+		if (huabdDto == null || huabdDto.getWorkStartTimeRound() == null || huabdDto.getWorkEndTimeRound() == null) {
+			return 0;
+		}
+
 		Integer loginTime = this.getMinutes(huabdDto.getWorkStartTimeRound());
 		Integer logoutTime = this.getMinutes(huabdDto.getWorkEndTimeRound());
 		Integer workTime = logoutTime - loginTime;
