@@ -8524,6 +8524,16 @@ public class HmConst {
 	 */
 	public static final String CUSTOMIZE_ENABLE_MODIFY_PAST_WORK_SHIFT = "customize.enable.modify.past.work.shift";
 
+	/**
+	 * PC版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
+	 */
+	public static final String HMML01000_CUSTOMIZE_DEFAULT_MENU_CLOSE = "hmml01000.customize.default_menu_close";
+
+	/**
+	 * アプリ版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
+	 */
+	public static final String HMML03000_CUSTOMIZE_DEFAULT_MENU_CLOSE = "hmml03000.customize.default_menu_close";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

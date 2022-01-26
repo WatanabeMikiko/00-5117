@@ -100,6 +100,17 @@ public class Hmml03000Page extends Hmml01000Page {
 		return ret;
 	}
 
+	/**
+	 * メニューデフォルトクローズカスタマイズ
+	 * @return
+	 */
+	@Override
+	protected boolean isCustomizeDefaultMenuClose(){
+		String customizeDefaultMenuClose =
+				this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.HMML03000_CUSTOMIZE_DEFAULT_MENU_CLOSE);
+		return HmConst.PARAM_ON.equals(customizeDefaultMenuClose);
+	}
+
 	@Override
 	public Class<? extends HmmlPage> doMoveSelfPage() {
 		return webClassToLmappClass(super.doMoveSelfPage());

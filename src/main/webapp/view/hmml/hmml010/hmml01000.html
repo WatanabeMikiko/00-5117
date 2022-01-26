@@ -421,6 +421,18 @@ $(function() {
         return false;
     });
  });
+
+//施術カテゴリーアコーディオン処理
+$(function(){
+	if($("#customizeDefaultMenuCloseFlag").val() == "true"){
+		$('h5').next('ul').css("display","none");
+		$('h5').addClass("close");
+	}
+	  $('h5').click(function(){
+	    $(this).next('ul').slideToggle();
+	    $(this).toggleClass("close");
+	  });
+	});
 -->
 </script>
 
@@ -468,7 +480,7 @@ $(function() {
 						<tr class="accordionServiceTr">
 							<td colspan="2">
 								<span id="isCourseTicketFlg" te:omittag="true">
-									<h5 class="coursetickets">購入済みのコースチケット
+									<h5 class="coursetickets"><span style="padding-left:4px;">購入済みのコースチケット</span>
 
 									<span id="isdisplayServicePriceFlg-1" te:omittag="true">
 										<span class="label2 PC-VIEW">料金&nbsp;<span class="txt-en">[Price]</span></span>
@@ -771,6 +783,9 @@ $(function() {
 	<input type="hidden" id="displayServicePriceFlg-999"/>
 
 	<input type="hidden" id="reservationGoodsGroupNotDouble"/>
+
+	<input type="hidden" id="customizeDefaultMenuCloseFlag"/>
+
 </form>
 
 </body>

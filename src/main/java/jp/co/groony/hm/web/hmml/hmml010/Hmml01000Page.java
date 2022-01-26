@@ -243,6 +243,12 @@ public class Hmml01000Page extends Hmml010Page {
 	 */
 	public String reservationGoodsGroupNotDouble;
 
+	/**
+	 * メニューデフォルトクローズカスタマイズフラグ
+	 */
+	@PageScope
+	public boolean customizeDefaultMenuCloseFlag = false;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -459,6 +465,11 @@ public class Hmml01000Page extends Hmml010Page {
 			this.multipleTabWindowErrorFlag = false;
 		}
 
+		/**
+		 * メニューデフォルトクローズカスタマイズフラグ設定
+		 */
+		this.customizeDefaultMenuCloseFlag = this.isCustomizeDefaultMenuClose();
+
 		//HMML共通データ設定
 		this.initHmmlDataDto();
 
@@ -587,6 +598,15 @@ public class Hmml01000Page extends Hmml010Page {
 		this.hmmlDataDto.setRsvEnd(null);
 	}
 
+	/**
+	 * メニューデフォルトクローズカスタマイズ
+	 * @return
+	 */
+	protected boolean isCustomizeDefaultMenuClose(){
+		String customizeDefaultMenuClose =
+				this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.HMML01000_CUSTOMIZE_DEFAULT_MENU_CLOSE);
+		return HmConst.PARAM_ON.equals(customizeDefaultMenuClose);
+	}
 
 	/**
 	 * 自画面遷移(商品グループ絞込み)

@@ -203,9 +203,9 @@ h3										{ /*background:url(../../../img/hmml/white/icon.png) no-repeat 3px -
 .accordionServiceTr td li a.ticketsoff					{ color:#212121; text-decoration:none; display:block; clear:both; overflow:hidden; cursor:pointer;  background:#fff url("../../../img/hmml/white/li_icon_plus_off.png") 15px 29px no-repeat; border:1px solid #ddd; padding:25px 15px;  width: 100%;  box-sizing: border-box; }
 .accordionServiceTr td li a.ticketsoff:hover			{ background:#bbfbeb url("../../../img/hmml/white/li_icon_plus_off.png") 15px 29px no-repeat; border:1px solid #8ae6d0; }
 .accordionServiceTr td li a.ticketsoff:active			{ color:#ffffff; background:#43caa9 url("../../../img/hmml/white/li_icon_plus_on.png") 15px 29px no-repeat; }
-.accordionServiceTr td li a.ticketsactive				{ color:#212121; text-decoration:none; display:block; clear:both; overflow:hidden; cursor:pointer;  background:#fff url("../../../img/hmml/white/li_icon_plus_off.png") 15px 29px no-repeat; border:1px solid #ddd; padding:25px 15px;  width: 100%;  box-sizing: border-box; }
-.accordionServiceTr td li a.ticketsactive:hover			{ background:#bbfbeb url("../../../img/hmml/white/li_icon_plus_off.png") 15px 29px no-repeat; border:1px solid #8ae6d0; }
-.accordionServiceTr td li a.ticketsactive:active		{ color:#ffffff; background:#43caa9 url("../../../img/hmml/white/li_icon_plus_on.png") 15px 29px no-repeat; }
+.accordionServiceTr td li a.ticketsactive				{ color:#212121; text-decoration:none; display:block; clear:both; overflow:hidden; cursor:pointer;  background:#fff url("../../../img/hmml/white/li_icon_minus_off.png") 15px 29px no-repeat; border:1px solid #ddd; padding:25px 15px;  width: 100%;  box-sizing: border-box; }
+.accordionServiceTr td li a.ticketsactive:hover			{ background:#bbfbeb url("../../../img/hmml/white/li_icon_minus_off.png") 15px 29px no-repeat; border:1px solid #8ae6d0; }
+.accordionServiceTr td li a.ticketsactive:active		{ color:#ffffff; background:#43caa9 url("../../../img/hmml/white/li_icon_minus_on.png") 15px 29px no-repeat; }
 .accordionServiceTr td li a.ticketsdetail				{ color:#fff; text-decoration:none; display:block; clear:both; overflow:hidden; cursor:pointer; background: #43caa9 url("../../../img/hmml/white/li_icon_plus_on.png") 15px 29px no-repeat; border: 1px solid #36b899; padding:25px 15px; width: 100%;  box-sizing: border-box; }
 .accordionServiceTr td li a.ticketsdetail:hover			{ background:#1cc0a0 url("../../../img/hmml/white/li_icon_plus_on.png") 15px 29px no-repeat;}
 .accordionServiceTr td li a.ticketsdetail:active		{ background:#28b596 url("../../../img/hmml/white/li_icon_plus_on.png") 15px 29px no-repeat;}
@@ -260,21 +260,31 @@ table.TimePrice .SP_Price													{ display:none;}
 
 h4.title									{ font-weight:bold; border-bottom:1px solid #ececec; margin-bottom:20px; padding-top:1px; }
 #svcLst table							{width:100%; max-width:838px;}
+#svcLst table td,
+#svcLst2 table td						{ padding:0;}
 #svcLst ul 								{ display:block; margin-bottom:21px; }
 /* #svcLst h5								{ border-bottom:1px solid #ddd; display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReserveServiceNoLabel.png) no-repeat;}  */
-#svcLst h5								{ display:block; font-weight:bold; width:838px; height:34px; text-indent:17px; background: #f1f1f1; border: 1px solid #ddd; line-height: 32px; box-shadow: 0px 1px 0px 0px rgb(255, 255, 255) inset; box-sizing: border-box;}
+#svcLst h5								{ display:block; font-weight:bold; width:838px; height:auto; padding:12px 0; text-indent:17px; background: #f1f1f1; border: 1px solid #ddd; line-height: 1.4; box-shadow: 0px 1px 0px 0px rgb(255, 255, 255) inset; box-sizing: border-box; font-size:12px; cursor: pointer;}
+#svcLst h5:hover						{ background:#e3e3e3;}
+#svcLst h5::before						{ display:inline-block; width:8px; height:8px; content:url(../../../img/hmml/white/li_icon_minus_black_off.png); text-indent:0px; opacity:0.3; transform:translateX(-4px);}
+#svcLst h5.close::before				{ content:url(../../../img/hmml/white/li_icon_plus_black_off.png);}
 #svcLst h5.price						{ display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReservePrice.png) no-repeat; }
 #svcLst h5.inTaxPrice					{ display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReserveInTaxPrice.png) no-repeat; }
 #svcLst h5.outTaxPrice					{ display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReserveOutTaxPrice.png) no-repeat; }
-#svcLst h5.coursetickets				{ color:#212121; font-size:1em; }
+#svcLst h5.coursetickets				{ color:#212121; }
 #svcLst h5 .label2,
-#svcLst2 h5 .label2						{ color:#a2a2a2; float:right; padding-right:15px; font-weight:normal; font-size:10px; display:table-cell;}
 
+
+#svcLst2 h5 .label2						{ color:#a2a2a2; float:right; padding-right:15px; font-weight:normal; font-size:10px; display:table-cell;}
 #svcLst2 ul 							{ display:block; margin-bottom:21px; }
-#svcLst2 h5								{ display:block; font-weight:bold; width:838px; height:34px; text-indent:17px; background: #f1f1f1; border: 1px solid #ddd; line-height: 32px; box-shadow: 0px 1px 0px 0px rgb(255, 255, 255) inset; box-sizing: border-box;}
+#svcLst2 h5								{ display:block; font-weight:bold; width:838px; height:auto; padding:12px 0; text-indent:17px; background: #f1f1f1; border: 1px solid #ddd; line-height: 1.4; box-shadow: 0px 1px 0px 0px rgb(255, 255, 255) inset; box-sizing: border-box; font-size:12px; cursor: pointer;}
+#svcLst2 h5:hover						{ background:#e3e3e3;}
+#svcLst2 h5::before						{ display:inline-block; width:8px; height:8px; content:url(../../../img/hmml/white/li_icon_minus_black_off.png); text-indent:0px; opacity:0.3; transform:translateX(-4px);}
+#svcLst2 h5.close::before				{ content:url(../../../img/hmml/white/li_icon_plus_black_off.png);}
 #svcLst2 h5.price						{ display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReservePrice.png) no-repeat; }
 #svcLst2 h5.inTaxPrice					{ display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReserveInTaxPrice.png) no-repeat; }
 #svcLst2 h5.outTaxPrice					{ display:block; font-weight:bold; width:838px; height:34px; line-height:34px; text-indent:17px; background:url(../../../img/hmml/white/titleReserveOutTaxPrice.png) no-repeat; }
+
 
 .chooseServiceCustomize					{width:100%; margin:0 0 40px 0;}
 .chooseServiceCustomize .ui-datepicker-trigger{vertical-align: middle;}
