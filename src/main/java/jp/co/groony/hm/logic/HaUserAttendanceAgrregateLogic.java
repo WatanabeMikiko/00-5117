@@ -285,7 +285,7 @@ public class HaUserAttendanceAgrregateLogic {
 						spDto.setBreak_minutes3(GrDate.diffMinSsp(
 								huhtList[0].getHuhRestEndTime3(), huhtList[0].getHuhRestStartTime3()));	//休憩時間3
 						spDto.setMorning_overtime(arDto.isMorningOvertime());			//出勤前残業
-						spDto.setEvening_overtime(arDto.isMorningOvertime());			//退勤後残業
+						spDto.setEvening_overtime(arDto.isEveningOvertime());			//退勤後残業
 					}
 
 					//出勤前残業フラグが無し（false）の場合、出勤時刻がシフト表の出勤時刻より前だったら、シフト表の出勤時刻を設定する。
