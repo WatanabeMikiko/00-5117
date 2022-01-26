@@ -708,7 +708,10 @@ public interface SalesReportTotalUpDao {
 					"ELSE '1' " +
 				"END AS gds_sales_kbn, " +
 				"COALESCE(huop_ss.ha_user_name, '－') AS sad_ha_user_name, " +					//商品ごと施術担当者名
-				"COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) AS sad_working_mins, " +	//商品ごと施術時間
+				// "COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) AS sad_working_mins, " +	//商品ごと施術時間
+				"CASE WHEN NOT course_flag.course_flag THEN COALESCE(EXTRACT(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) " +
+				"ELSE COALESCE(EXTRACT(EPOCH from CAST(ss.working_mins as timestamp with time zone)) / 60, 0) " +
+				"END as sad_working_mins, " + 
 				"COALESCE(rss.nominate_flg, false) AS sad_nominate_flg, " +						//商品ごと指名フラグ
 				"CASE WHEN NOT course_flag.course_flag AND sad.sad_ticket_kbn <> '0' " +//前受け金
 					"THEN sad.sad_sale_proceeds " +
