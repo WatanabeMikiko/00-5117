@@ -502,4 +502,23 @@ public class Hmml01030Logic extends Hmml010Logic {
 
 		return (companyDto == null || GrStr.isBlank(companyDto.getCoKaiinSyaMei()) ) ? companyDto.getCoSyaMei() : companyDto.getCoKaiinSyaMei();
 	}
+
+	/**
+	 * 商品IDが入っていない物があるかチェック
+	 * @param rsvGoodsGroupDtoItems
+	 * @return true:商品IDが入っていない物がある false:商品IDが入っていない物がない
+	 */
+	public boolean isGoodsIdBlankCheck(List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems) {
+		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
+			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if (rsvGdsDto.getGoodsCheck() != null && rsvGdsDto.getGoodsCheck().booleanValue()) {
+					if(GrStr.isBlank(rsvGdsDto.getGoodsId())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
 }

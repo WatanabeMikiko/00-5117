@@ -482,8 +482,14 @@ public class Hmml01003Page extends Hmml010Page {
 							this.groupReservation = true;
 							break;
 						}
-						// 「未定」には商品IDが存在しないため 商品名 で比較
-						if(tmpDto.getGoodsName().equals(rsvGdsDto.getGoodsName())) {
+						//// 「未定」には商品IDが存在しないため 商品名 で比較
+						//if(tmpDto.getGoodsName().equals(rsvGdsDto.getGoodsName())) {
+						//	rsvGdsDto.setGoodsCheck(true);
+						//	goodsIdList.add(rsvGdsDto.getGoodsId());
+						//	goodsNameList.add(rsvGdsDto.getGoodsName());
+						//}
+						//「未定」が使用されなくなったため商品IDでの比較に戻す
+						if(tmpDto.getGoodsId().equals(rsvGdsDto.getGoodsId())) {
 							rsvGdsDto.setGoodsCheck(true);
 							goodsIdList.add(rsvGdsDto.getGoodsId());
 							goodsNameList.add(rsvGdsDto.getGoodsName());
@@ -510,8 +516,14 @@ public class Hmml01003Page extends Hmml010Page {
 								this.groupReservation = true;
 								break;
 							}
-							// 「未定」には商品IDが存在しないため 商品名 で比較
-							if(tmpDto.getGoodsName().equals(rsvGdsDto.getGoodsName())) {
+							//// 「未定」には商品IDが存在しないため 商品名 で比較
+							//if(tmpDto.getGoodsName().equals(rsvGdsDto.getGoodsName())) {
+							//	rsvGdsDto.setGoodsCheck(true);
+							//	goodsIdList.add(rsvGdsDto.getGoodsId());
+							//	goodsNameList.add(rsvGdsDto.getGoodsName());
+							//}
+							//「未定」が使用されなくなったため商品IDでの比較に戻す
+							if(tmpDto.getGoodsId().equals(rsvGdsDto.getGoodsId())) {
 								rsvGdsDto.setGoodsCheck(true);
 								goodsIdList.add(rsvGdsDto.getGoodsId());
 								goodsNameList.add(rsvGdsDto.getGoodsName());
