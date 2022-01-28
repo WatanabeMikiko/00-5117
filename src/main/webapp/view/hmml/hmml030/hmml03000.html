@@ -71,6 +71,10 @@ function otherUncheck(obj){
 
 $(document).ready(function() {
 	changeGoodsCheck();
+	if($("#customizeDefaultMenuCloseFlag").val() == "true"){
+		$(".title_normal_acc").next().css("display","none");
+		$(".title_normal_acc").addClass("close");
+	}
 });
 //-->
 </script>
@@ -385,6 +389,8 @@ $(document).ready(function() {
 <input type="hidden" id="customizeOMGFlg"/>
 
 <input type="hidden" id="reservationGoodsGroupNotDouble"/>
+
+<input type="hidden" id="customizeDefaultMenuCloseFlag"/>
 
 </form>
 
