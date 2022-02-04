@@ -188,6 +188,10 @@ public class HaUserAttendanceAgrregateLogic {
 		this.monthlyTargetYearMonth = this.targetYearMonth;
 
 		HansokuUserDto hansokuUserDto = this.hansokuUserDao.selectById(this.companyCd, haUserId);
+		//ユーザが削除されている場合は集計しない。
+		if (hansokuUserDto == null) {
+			return;
+		}
 		Integer officeCd = hmTenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(hansokuUserDto.getTenpoGroupNo());
 
 		//勤務設定取得
