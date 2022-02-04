@@ -7,13 +7,13 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.HaUserHolidayTimeDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.HaUserHolidayTimeDto;
 
 /**
  * 店員休日時間DAO
@@ -177,6 +177,37 @@ public interface HaUserHolidayTimeDao {
 				"/*END*/ ")
 	@Arguments({ "companyCd", "huhOfficeCd", "huhUserId", "startDate", "endDate"})
 	public HaUserHolidayTimeDto[] selectHaUserWorkdayList(Integer companyCd, Integer huhOfficeCd, String huhUserId, Date startDate, Date endDate);
+
+	/**
+	 * 店員休日時間を取得する.
+	 *
+	 * @param companyCd	会社コード
+	 * @param huhOfficeCcd	店舗コード
+	 * @param huhUserId	販促ユーザID
+	 * @param targetDate	日付
+	 * @return 店員休日時間DTO
+	 */
+	@Sql(	"SELECT huh.* " +
+			"FROM ha_user_holiday_time huh " +
+			"WHERE huh.company_cd = /*companyCd*/ " +
+			"AND huh.huh_office_cd = /*huhOfficeCd*/ " +
+			"AND huh.huh_user_id = /*huhUserId*/ " +
+			"AND huh.huh_holiday_flg = FALSE " +
+			"AND ((huh.huh_day_week_flg = TRUE AND huh.huh_day = /*targetDate*/ ) " +
+			"  OR (huh.huh_day_week_flg = FALSE AND huh.huh_day <= /*targetDate*/ " +
+			"      AND (huh.huh_end_day IS NULL OR huh.huh_end_day >= /*targetDate*/ ) " +
+			"      AND huh_week_cd = (date_part('dow', /*targetDate*/ ::date) + 1) ::text " +
+			"    AND (huh.huh_every_week_flg = TRUE " +
+			"     OR (trunc((date_part('day', /*targetDate*/ ::date) + 6) / 7) = 1 AND huh.huh_first_week_flg = TRUE) " +
+			"     OR (trunc((date_part('day', /*targetDate*/ ::date) + 6) / 7) = 2 AND huh.huh_second_week_flg = TRUE) " +
+			"     OR (trunc((date_part('day', /*targetDate*/ ::date) + 6) / 7) = 3 AND huh.huh_third_week_flg = TRUE) " +
+			"     OR (trunc((date_part('day', /*targetDate*/ ::date) + 6) / 7) = 4 AND huh.huh_fourth_week_flg = TRUE) " +
+			"     OR (trunc((date_part('day', /*targetDate*/ ::date) + 6) / 7) = 5 AND huh.huh_fifth_week_flg = TRUE) " +
+			"    ) " +
+			"  ) " +
+			") ")
+	@Arguments({"companyCd", "huhOfficeCd", "huhUserId", "targetDate"})
+	public HaUserHolidayTimeDto getHaUserHolidayTime(Integer companyCd, Integer huhOfficeCd, String huhUserId, Date targetDate);
 
 	/**
 	 * ユーザの祝日レコードを取得する

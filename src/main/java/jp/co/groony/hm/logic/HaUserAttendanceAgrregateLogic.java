@@ -213,7 +213,7 @@ public class HaUserAttendanceAgrregateLogic {
 		HaUserAttendanceByDayDto huabdDto = null;
 		HaUserAttendanceAggregateDto huaaDto = null;
 
-		HaUserHolidayTimeDto[] huhtList = null;
+		HaUserHolidayTimeDto huhtDto = null;
 		ShiftPatternDto spDto = null;
 		Integer totalRestTime;
 
@@ -232,22 +232,21 @@ public class HaUserAttendanceAgrregateLogic {
 			huabdDto.setTargetDay(GrDate.timestampToStr(attendanceInnerDto.getWorkDay(), "dd"));
 
 			//シフト表を取得
-			huhtList = haUserHolidayTimeDao.selectHaUserWorkdayList(this.companyCd, officeCd, this.haUserId,
-					GrDate.timestampToDate(attendanceInnerDto.getWorkDay()),
+			huhtDto = haUserHolidayTimeDao.getHaUserHolidayTime(this.companyCd, officeCd, this.haUserId,
 					GrDate.timestampToDate(attendanceInnerDto.getWorkDay()));
 
-			if (huhtList.length > 0) {
+			if (huhtDto != null) {
 				//出勤時間（シフト）を設定
 				huabdDto.setWorkStartTimeShift(GrDate.combineDateTime(attendanceInnerDto.getWorkDay(),
-						huhtList[0].getHuhWorkStartTime(), "MILLISECOND"));
+						huhtDto.getHuhWorkStartTime(), "MILLISECOND"));
 				//退勤時間（シフト）を設定
-				if (huhtList[0].getHuhWorkStartTime().compareTo(huhtList[0].getHuhWorkEndTime()) < 0) {
+				if (huhtDto.getHuhWorkStartTime().compareTo(huhtDto.getHuhWorkEndTime()) < 0) {
 					huabdDto.setWorkEndTimeShift(GrDate.combineDateTime(attendanceInnerDto.getWorkDay(),
-							huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
+							huhtDto.getHuhWorkEndTime(), "MILLISECOND"));
 				} else {
 					huabdDto.setWorkEndTimeShift(GrDate.combineDateTime(
 							GrDate.addDate(attendanceInnerDto.getWorkDay(), 1),
-							huhtList[0].getHuhWorkEndTime(), "MILLISECOND"));
+							huhtDto.getHuhWorkEndTime(), "MILLISECOND"));
 				}
 				if (huabdDto.getWorkStartTimeStamping() != null && huabdDto.getWorkEndTimeStamping() != null
 						&& arDto.getRoundOffValue() != null) {
@@ -266,24 +265,24 @@ public class HaUserAttendanceAgrregateLogic {
 					}
 
 					//シフトパターン取得
-					spDto = this.shiftPatternDao.selectByCompanyCdShiftPatternCd(huhtList[0].getCompanyCd(),
-							huhtList[0].getShiftPatternCd());
+					spDto = this.shiftPatternDao.selectByCompanyCdShiftPatternCd(huhtDto.getCompanyCd(),
+							huhtDto.getShiftPatternCd());
 					if (spDto == null) {
 						spDto = new ShiftPatternDto();
-						spDto.setWork_start_time(huhtList[0].getHuhWorkStartTime());	//出勤時刻
-						spDto.setWork_end_time(huhtList[0].getHuhWorkEndTime());		//退勤時刻v
-						spDto.setRest_start_time(huhtList[0].getHuhRestStartTime());	//休憩開始時間
-						spDto.setRest_end_time(huhtList[0].getHuhRestEndTime());		//休憩終了時間
-						spDto.setRest_start_time2(huhtList[0].getHuhRestStartTime2());	//休憩開始時間2
-						spDto.setRest_end_time2(huhtList[0].getHuhRestEndTime2());		//休憩終了時間2
-						spDto.setRest_start_time3(huhtList[0].getHuhRestStartTime3());	//休憩開始時間3
-						spDto.setRest_end_time3(huhtList[0].getHuhRestEndTime3());		//休憩終了時間3
+						spDto.setWork_start_time(huhtDto.getHuhWorkStartTime());	//出勤時刻
+						spDto.setWork_end_time(huhtDto.getHuhWorkEndTime());		//退勤時刻v
+						spDto.setRest_start_time(huhtDto.getHuhRestStartTime());	//休憩開始時間
+						spDto.setRest_end_time(huhtDto.getHuhRestEndTime());		//休憩終了時間
+						spDto.setRest_start_time2(huhtDto.getHuhRestStartTime2());	//休憩開始時間2
+						spDto.setRest_end_time2(huhtDto.getHuhRestEndTime2());		//休憩終了時間2
+						spDto.setRest_start_time3(huhtDto.getHuhRestStartTime3());	//休憩開始時間3
+						spDto.setRest_end_time3(huhtDto.getHuhRestEndTime3());		//休憩終了時間3
 						spDto.setBreak_minutes(GrDate.diffMinSsp(
-								huhtList[0].getHuhRestEndTime(), huhtList[0].getHuhRestStartTime()));	//休憩時間
+								huhtDto.getHuhRestEndTime(), huhtDto.getHuhRestStartTime()));	//休憩時間
 						spDto.setBreak_minutes2(GrDate.diffMinSsp(
-								huhtList[0].getHuhRestEndTime2(), huhtList[0].getHuhRestStartTime2()));	//休憩時間2
+								huhtDto.getHuhRestEndTime2(), huhtDto.getHuhRestStartTime2()));	//休憩時間2
 						spDto.setBreak_minutes3(GrDate.diffMinSsp(
-								huhtList[0].getHuhRestEndTime3(), huhtList[0].getHuhRestStartTime3()));	//休憩時間3
+								huhtDto.getHuhRestEndTime3(), huhtDto.getHuhRestStartTime3()));	//休憩時間3
 						spDto.setMorning_overtime(arDto.isMorningOvertime());			//出勤前残業
 						spDto.setEvening_overtime(arDto.isEveningOvertime());			//退勤後残業
 					}
