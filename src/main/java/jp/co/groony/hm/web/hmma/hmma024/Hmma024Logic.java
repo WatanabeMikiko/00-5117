@@ -392,7 +392,11 @@ public class Hmma024Logic extends HmmaLogic {
 			headerTitle += "完了日:" + GrDate.timestampToStr(gsDto.getGoodsStocktakingDate(), "yyyy/M/d");
 			headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
 			headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
-			headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";
+			if(authUsr == null) {
+				headerTitle += "　承認者:" + gsDto.getGoodsStocktakingTantouName() + "\n";	
+			} else {
+				headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";	
+			}
 		}
 
 		//ヘッダーの設定
@@ -668,8 +672,12 @@ public class Hmma024Logic extends HmmaLogic {
 				if(gsDto.getAuthDate() != null) {
 					headerTitle += "完了日:" + GrDate.timestampToStr(gsDto.getGoodsStocktakingDate(), "yyyy/M/d");
 					headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
-					headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
-					headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";
+					headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");			
+					if(authUsr == null) {
+						headerTitle += "　承認者:" + gsDto.getGoodsStocktakingTantouName() + "\n";	
+					} else {
+						headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";		
+					}
 				}
 
         		//ヘッダーの設定

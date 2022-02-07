@@ -61,6 +61,9 @@ public class Hmma02443Logic extends Hmma024Logic {
 				if (null != hansokuUser) {
 					String userName = hansokuUser.getHaUserName() ;
 					goodsStocktakingItem.setAuthUserName(userName) ;
+				} else {
+					String userName=goodsStocktakingItem.getGoodsStocktakingTantouName();
+					goodsStocktakingItem.setAuthUserName(userName) ;
 				}
 			}
 		}
