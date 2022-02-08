@@ -393,7 +393,7 @@ public class Hmma024Logic extends HmmaLogic {
 			headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
 			headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
 			if(authUsr == null) {
-				headerTitle += "　承認者:" + gsDto.getGoodsStocktakingTantouName() + "\n";	
+				headerTitle += "　承認者:" + HmConst.DELETED_USER + "\n";	
 			} else {
 				headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";	
 			}
@@ -674,7 +674,7 @@ public class Hmma024Logic extends HmmaLogic {
 					headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
 					headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");			
 					if(authUsr == null) {
-						headerTitle += "　承認者:" + gsDto.getGoodsStocktakingTantouName() + "\n";	
+						headerTitle += "　承認者:" + HmConst.DELETED_USER + "\n";	
 					} else {
 						headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";		
 					}

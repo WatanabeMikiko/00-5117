@@ -9144,5 +9144,9 @@ public class HmConst {
 	 * レセコン 名前（健康保険合計）
 	 */
 	public static final String SEIKYU_TOUKEI_SUMMARY_IRYOUZYOSEI_NAME = "医療助成合計";
+	/**
+	 *削除されたユーザ
+	 */
+	public static final String DELETED_USER = "削除されたユーザ";
 
 }
