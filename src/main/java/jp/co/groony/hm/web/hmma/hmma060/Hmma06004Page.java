@@ -652,10 +652,15 @@ public class Hmma06004Page extends Hmma060Page{
 	public Class<?> doHmma06005() throws ParseException {
 
 		//パラメータの設定
-    	haUserId = this.haUserAttendanceItems.get(this.haUserAttendanceIndex).getHaUserId();
+		haUserId = this.haUserAttendanceItems.get(this.haUserAttendanceIndex).getHaUserId();
 
-    	haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
-					this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31", this.isDeemedOvertime());
+		this.haUserAttendanceAgrregateLogic.processAttendance(
+				this.hansokuUserDto.getCompanyCd().toString(),
+				haUserId,
+				this.year + "-" + this.month + "-01",
+				this.year + "-" + this.month + "-"  + String.valueOf(GrDate.getManthEnd(this.year, this.month)),
+				this.isDeemedOvertime());
+
     	return Hmma06005Page.class;
 	}
 

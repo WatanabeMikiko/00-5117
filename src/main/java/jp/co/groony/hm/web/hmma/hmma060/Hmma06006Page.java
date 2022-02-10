@@ -316,8 +316,13 @@ public class Hmma06006Page extends Hmma060Page {
 
 		//更新メソッドへ
 		this.hmma06006Logic.doSave(objItems , this.hansokuUserDto.getCompanyCd() , this.haUserId , this.getHansokuUserDto() );
-		haUserAttendanceAgrregateLogic.processAttendance(this.hansokuUserDto.getCompanyCd().toString(),	haUserId,
-				this.year+"-"+this.month+"-01",this.year+"-"+this.month+"-31", this.isDeemedOvertime());
+
+		this.haUserAttendanceAgrregateLogic.processAttendance(
+				this.hansokuUserDto.getCompanyCd().toString(),
+				haUserId,
+				this.year + "-" + this.month + "-01",
+				this.year + "-" + this.month + "-" + String.valueOf(GrDate.getManthEnd(this.year, this.month)),
+				this.isDeemedOvertime());
 
 		//メッセージ設定
 		FacesMessageUtil.addInfoMessage("Iapp1601");

@@ -1518,16 +1518,14 @@ public interface HansokuUserDao {
 		" WHERE " +
 		"     hup.company_cd = /*companyCd*/ " +
 		"     AND ha_user_id = /*haUserId*/ " +
-		"     AND ( " +
-		"                ( op_start_date <= /*startTime*/ AND op_end_date >= /*startTime*/ ) " +
-		"             OR ( op_start_date <= /*endTime*/ AND op_end_date >= /*endTime*/ ) " +
-		"         ) " +
+		"     AND (TO_CHAR(op_start_date, 'YYYYMM') <= /*targetMonthYear*/ " +
+		"         AND TO_CHAR(op_end_date, 'YYYYMM') >= /*targetMonthYear*/) " +
 		" ORDER BY " +
 		"     op_end_date desc " +
 		" LIMIT 1 OFFSET 0; "
 	)
-	@Arguments( { "companyCd", "haUserId", "startTime" , "endTime" })
-	public HansokuUserDto selectByPeriodLatestUser( Integer companyCd , String haUserId , Timestamp startTime , Timestamp endTime );
+	@Arguments( { "companyCd", "haUserId", "targetMonthYear" })
+	public HansokuUserDto selectByPeriodLatestUser( Integer companyCd , String haUserId , String targetMonthYear );
 
 
 	/**

@@ -135,9 +135,8 @@ public class Hmma06004Logic extends Hmma060Logic {
 
 		String strMonth = month < 10 ? "0" + month : "" + month ;
 
-		List<HaUserAttendanceAggregateDto> haUserAggregateList = this.haUserAttendanceAggregateDao.selectAggregateOfAllUsers(companyCd,
-				year+strMonth,tenpoGroupNo,startDate,endDate,(dispCntFrom-1),
-				(dispCntTo-dispCntFrom+1));
+		List<HaUserAttendanceAggregateDto> haUserAggregateList = this.haUserAttendanceAggregateDao.selectAggregateOfAllUsers(
+				companyCd, year+strMonth, tenpoGroupNo, (dispCntFrom-1), (dispCntTo-dispCntFrom+1));
 
 		for(HaUserAttendanceAggregateDto aggregateDto : haUserAggregateList) {
 
@@ -186,9 +185,9 @@ public class Hmma06004Logic extends Hmma060Logic {
 
 		String strMonth = page.month < 10 ? "0" + page.month : "" + page.month ;
 
-		List<HaUserAttendanceAggregateDto> haUserAttendanceExportItems = this.haUserAttendanceAggregateDao.selectAggregateOfAllUsers(page.getHansokuUserDto().getCompanyCd(),
-				page.year + strMonth,page.tenpoGroup,startDate,endDate,null,null);
-
+		List<HaUserAttendanceAggregateDto> haUserAttendanceExportItems =
+				this.haUserAttendanceAggregateDao.selectAggregateOfAllUsers(page.getHansokuUserDto().getCompanyCd(),
+				page.year + strMonth, page.tenpoGroup, null, null);
 
 		// エクスポートファイルパスの作成
 		//ファイル削除(exportdataを利用する)

@@ -520,6 +520,14 @@ public class Hmma06005Page extends Hmma060Page {
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
 
+	/**
+	 * 編集ボタン表示・非表示
+	 * @return true：表示、false：非表示
+	 */
+	public boolean isEditFlag() {
+		return this.hmma06005Logic.isCheckByHaUserId(this.hansokuUserDto.getCompanyCd(), this.haUserId);
+	}
+
 //	/**
 //	 * 休憩時間が存在するかチェックする
 //	 * @return cssクラス名

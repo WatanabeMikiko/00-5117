@@ -75,9 +75,8 @@ public class Hmma060Logic extends HmmaLogic {
 		}
 
 		// ユーザが削除されている場合、指定月の１日から末日の最新の販促ユーザDTOを取得する。
-		Timestamp startTime  = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd") );
-		Timestamp endTime = GrDate.endMonth(startTime);
-		dto = hansokuUserDao.selectByPeriodLatestUser(companyCd, haUserId, startTime , endTime );
+		String strMonth = month < 10 ? "0" + month : "" + month ;
+		dto = hansokuUserDao.selectByPeriodLatestUser(companyCd, haUserId, year + strMonth );
 		return dto;
 	}
 

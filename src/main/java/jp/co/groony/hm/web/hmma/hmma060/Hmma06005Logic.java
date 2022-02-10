@@ -387,6 +387,16 @@ public class Hmma06005Logic extends Hmma060Logic {
 
 	}
 
+	/**
+	 * ユーザ存在チェック
+	 * @param companyCd
+	 * @param haUserId
+	 * @return true:有、false:無
+	 */
+	public boolean isCheckByHaUserId(Integer companyCd, String haUserId) {
+		return this.hansokuUserDao.selCheckGroupByHaUserId(companyCd, null, haUserId) > 0;
+	}
+
 //	public boolean isRestTime2Exist(HaUserAttendanceByDayDto dto) {
 //		if (null == dto) {
 //			return false;

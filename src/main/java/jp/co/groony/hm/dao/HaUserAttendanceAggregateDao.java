@@ -1,6 +1,5 @@
 package jp.co.groony.hm.dao;
 
-import java.sql.Timestamp;
 import java.util.List;
 
 import org.seasar.dao.annotation.tiger.Arguments;
@@ -90,15 +89,8 @@ public interface HaUserAttendanceAggregateDao {
 			"       MAX (op_start_date) AS op_start_date " +
 			"    FROM " +
 			"       hansoku_user_of_period hhsk " +
-			"    WHERE " +
-			"           (( " +
-			"               op_start_date <= /*startDate*/" +
-			"           AND op_end_date >= /*startDate*/ " +
-			"           ) " +
-			"       OR  ( " +
-			"               op_start_date <= /*endDate*/" +
-			"           AND op_end_date >= /*endDate*/" +
-			"           )) " +
+			"    WHERE (TO_CHAR(op_start_date, 'YYYYMM') <= /*targetMonthYear*/ " +
+			"         AND TO_CHAR(op_end_date, 'YYYYMM') >= /*targetMonthYear*/) " +
 			"/*IF tenpoGroupNo != null*/AND tenpo_group_no = /*tenpoGroupNo*//*END*/ " +
 			"    GROUP BY " +
 			"       company_cd , " +
@@ -132,9 +124,9 @@ public interface HaUserAttendanceAggregateDao {
 			"/*IF dispCntFrom != null*/ OFFSET /*dispCntFrom*/0 /*END*/" +
 			"/*IF dispCnt != null*/ LIMIT /*dispCnt*/10 /*END*/")
 
-	@Arguments({"companyCd","targetMonthYear","tenpoGroupNo","startDate","endDate","dispCntFrom","dispCnt"})
-	public List<HaUserAttendanceAggregateDto> selectAggregateOfAllUsers(Integer companyCd,String targetMonthYear,Integer tenpoGroupNo,
-			Timestamp startDate, Timestamp endDate,Integer dispCntFrom, Integer dispCnt );
+	@Arguments({"companyCd","targetMonthYear","tenpoGroupNo","dispCntFrom","dispCnt"})
+	public List<HaUserAttendanceAggregateDto> selectAggregateOfAllUsers(Integer companyCd,String targetMonthYear,
+			Integer tenpoGroupNo, Integer dispCntFrom, Integer dispCnt );
 
 	/**
 	 * 件数取得

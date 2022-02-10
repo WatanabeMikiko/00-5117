@@ -147,9 +147,14 @@
 	</table>
 	</div>
 
-		<div class="tableBack pt10 pl15 pr15 pb10" align="center">
-			<a id="doHmma06006Link" onclick="linkSubmit('doHmma06006');" class="btn btn_8c mr2" style="dummy">編集する</a>
-			<input type="submit" id="doHmma06006" style="display:none"/>
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<div class="fleft"><img src="../../../img/hmma/icon/warning.png" />削除されたユーザの勤退打刻時間を編集することは出来ません。</div>
+			<span id="isEditFlag" te:omittag="true">
+			<div align="center"><a id="doHmma06006Link" onclick="linkSubmit('doHmma06006');" class="btn btn_8c mr2">編集する</a><input type="submit" id="doHmma06006" style="display:none"/></div>
+			</span>
+			<span id="isNotEditFlag" te:omittag="true">
+			<div align="center"><a id="doHmma06006Link" class="btn btn_8c_disabled mr2">編集する</a></div>
+			</span>
 		</div>
 
 <div class="tableBack pt10 pl15 pr15 pb10">
