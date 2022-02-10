@@ -95,19 +95,11 @@ public class Hmma06004Logic extends Hmma060Logic {
 	 * @throws ParseException
 	 */
 	public int getHaUserAttendanceCnt(Integer companyCd,Integer year,Integer month, Integer tenpoGroupNo) throws ParseException {
-		//集計月作成
-		Timestamp startDate = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
-		Calendar cal = Calendar.getInstance();
-		cal.set(year,month-1,1);
-		int last = cal.getActualMaximum(Calendar.DATE);
-		cal.set(year,month-1,last);
-		Timestamp endDate = new Timestamp(cal.getTimeInMillis());
 
-		startDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
-		endDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
+		String strMonth = month < 10 ? "0" + month : "" + month ;
 
 		//勤怠管理DAOより指定月のユーザー数を取得
-		return this.haUserAttendanceDao.selectHaUserAttendanceMonthCnt(companyCd, startDate, endDate, tenpoGroupNo);
+		return this.haUserAttendanceDao.selectHaUserAttendanceMonthCnt(companyCd, year+strMonth, tenpoGroupNo);
 
 	}
 

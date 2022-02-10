@@ -263,15 +263,8 @@ public interface HaUserAttendanceDao {
 			"         ha_user_id " +
 			"     FROM " +
 			"         hansoku_user_of_period " +
-			"     WHERE " +
-			"        (( " +
-			"             op_start_date <= /*startDate*/ " +
-			"         AND op_end_date >= /*startDate*/  " +
-			"        ) " +
-			"     OR ( " +
-			"             op_start_date <= /*endDate*/ " +
-			"         AND op_end_date >= /*endDate*/ " +
-			"        )) " +
+			"    WHERE (TO_CHAR(op_start_date, 'YYYYMM') <= /*targetMonthYear*/ " +
+			"         AND TO_CHAR(op_end_date, 'YYYYMM') >= /*targetMonthYear*/) " +
 			"/*IF tenpoGroupNo != null*/AND tenpo_group_no = /*tenpoGroupNo*//*END*/ " +
 			"      GROUP BY " +
 			"          company_cd, " +
@@ -280,8 +273,8 @@ public interface HaUserAttendanceDao {
 			"          company_cd=/*companyCd*/ " +
 			") as monthCnt "
 			)
-	@Arguments( { "companyCd", "startDate", "endDate", "tenpoGroupNo" })
-	public int selectHaUserAttendanceMonthCnt( Integer companyCd, Timestamp startDate, Timestamp endDate, Integer tenpoGroupNo);
+	@Arguments( { "companyCd", "targetMonthYear", "tenpoGroupNo" })
+	public int selectHaUserAttendanceMonthCnt( Integer companyCd, String targetMonthYear, Integer tenpoGroupNo);
 
 
 	/**
