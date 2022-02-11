@@ -1198,8 +1198,8 @@ public class Hmma01701Page extends Hmma017Page{
 		this.dummyflagDisp = this.isDummyflagDisp();
 
 		//ビューティーラッシュ add 2020/12/21 start
-		this.chargeUserIdItems =  this.kyaTantouCdItems;
-		this.spaUserIdItems = this.kyaTantouCdItems;
+		this.chargeUserIdItems =  this.hmma01701Logic.getAllStaffsList(this.hansokuUserDto.getCompanyCd(), this.ROLE_KBN);
+		this.spaUserIdItems = this.hmma01701Logic.getAllStaffsList(this.hansokuUserDto.getCompanyCd(), this.ROLE_KBN);
 		//ビューティーラッシュ add 2020/12/21 end
 		return null;
 	}

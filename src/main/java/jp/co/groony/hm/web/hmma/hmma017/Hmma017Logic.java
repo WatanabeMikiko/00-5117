@@ -414,6 +414,25 @@ public class Hmma017Logic extends HmmaLogic {
 		return formList;
 
 	}
+	
+	/**
+	 * 店舗グループを含めて顧客担当リスト取得
+	 */
+	public List<FormListDto> getAllStaffsList(Integer companyCd, String roleKbn) {
+
+		// フォーム用リスト生成
+		ArrayList<FormListDto> formList = new ArrayList<FormListDto>();
+
+		// 販促ユーザ取得
+		List<HansokuUserDto> haUserLis = this.hansokuUserDao.selectByCompanyCd(companyCd, roleKbn);
+		for (HansokuUserDto haUdto : (List<HansokuUserDto>) haUserLis) {
+				final FormListDto fldto = new FormListDto(haUdto.getHaUserName(), haUdto.getHaUserId());
+				formList.add(fldto);
+			}
+		
+		return formList;
+
+	}
 
 	/**
 	 * 顧客インポート履歴取得
