@@ -1,5 +1,7 @@
 
 body											{font-size:12px;}
+h2												{padding:10px;}
+h3												{padding-left:0px;}
 table											{width:100%;}
 img												{max-width:100%;}
 
@@ -8,28 +10,40 @@ img												{max-width:100%;}
 
 
 #baseContainer,
-#baseContentsContainer							{min-width:310px; width:92%; padding:0; margin:0 auto;}
+#baseContentsContainer							{width:100%; padding:10px; margin:0 auto; box-sizing:border-box;}
 
-#stepContainer									{display:none;}
-#stepContainer+img								{display:none;}
 
-#headerContainer								{height:auto; margin-top:10px;}
+#headerContainer								{height:auto; padding-top:10px;}
 
 #headerContainer .shopname						{margin:0 0 5px 0; text-align:center;}
 #headerContainer #logo							{float:none; text-align:center; width:100%;}
 
-#headerContainer #loginMenuContainer			{width:auto; float:left;}
-#headerContainer #loginMenuContainer div.myname	{width:100%; height:auto; margin:0; background:transparent;}
+#headerContainer #loginMenuContainer			{width:auto; float:none;}
+#headerContainer #loginMenuContainer div.myname	{width:100%; height:auto; margin:0; padding:0; background:transparent; box-sizing:border-box;}
 
-#navigation										{height:auto; margin:20px 0 30px 10px;}
-#navigation:after								{content: "."; display: block; clear: both; height: 0; visibility: hidden;}
+#navigation										{height:auto; margin:20px 0;}
+/*#navigation:after								{content: "."; display: block; clear: both; height: 0; visibility: hidden;}*/
 
 #navigation .navReserve,
 #navigation .navReserveList,
 #navigation .navProfile							{}
-#navigation li a								{width:150px !important;}
-#navigation li.navCourseTickets a				{width:240px !important;}
-#navigation li.navChargeTickets a				{width:240px !important;}
+#navigation li::before							{}
+#navigation li.navCourseTickets a				{font-feature-settings:"palt";}
+#navigation li.navChargeTickets a				{font-feature-settings:"palt"; letter-spacing:-0.2px;}
+
+#navigation li									{width:50%; border-bottom:1px solid #ececec; border-left:none; border-right:1px solid #E2E2E2; background:#FBFBFB;}
+#navigation li:nth-of-type(odd)					{border-left:1px solid #E2E2E2;}
+#navigation li:nth-of-type(1),
+#navigation li:nth-of-type(2)					{border-top:1px solid #E2E2E2;}
+#navigation li a								{width:100%; padding:14px 10px;}
+
+#navigation .navReserve,
+#navigation .navNotReserve,
+#navigation .navReserveList						{width:50%;}
+#navigation .navReserve a,
+#navigation .navReserveList a					{font-size:16px;}
+#navigation .navNotReserve span					{width:100%; padding:14px 10px; transform:translateY(0px);}
+
 
 body div.white h2,
 #svcLst h5,
@@ -56,17 +70,21 @@ body div.pp h2									{background:transparent; text-indent:0px; font-size:20px;
 
 .chooseServiceTr td li a.off:hover				{background:#fff url("../../../img/hmml/white/li_icon_maru_off.png") 15px 29px no-repeat; border:1px solid #ddd;}
 .accordionServiceTr td li a.tickets:hover,
-.accordionServiceTr td li a.ticketsoff:hover,
-.accordionServiceTr td li a.ticketsactive:hover		{background:#fff url("../../../img/hmml/white/li_icon_plus_off.png") 15px 29px no-repeat; border:1px solid #ddd; padding:25px 15px;}
+.accordionServiceTr td li a.ticketsoff:hover		{background:#fff url("../../../img/hmml/white/li_icon_plus_off.png") 15px 29px no-repeat; border:1px solid #ddd; padding:25px 15px;}
+.accordionServiceTr td li a.ticketsactive:hover		{background:#fff url("../../../img/hmml/white/li_icon_minus_off.png") 15px 29px no-repeat; border:1px solid #ddd; padding:25px 15px;}
 
-.chooseStylist									{margin:0 auto; border:none;}
-.chooseStylist td								{display:table-row !important; border:none !important; width:100% !important; padding:10px !important;}
+
+.chooseStylist									{margin:0 auto 20px; border:none;}
+.chooseStylist td								{display:table-row !important; border:none !important; border-bottom:1px solid #ececec !important; width:100% !important; padding:10px !important; box-sizing:border-box;}
 .chooseStylist td:after							{content: "."; display: block; clear: both; height: 0; visibility: hidden;}
 .chooseStylist tr td:first-child				{border:none;}
 .chooseStylist tr td+td+td						{border:none;}
-.chooseStylist a.photo							{margin:20px;}
-.chooseStylist tr td .photoText					{padding-top:20px; width:180px;}
-.chooseStylist tr td p							{width:auto;}
+.chooseStylist tr td .tdbox						{display:flex; width:calc(100vw - 40px); padding:20px 0; box-sizging:border-box;}
+.chooseStylist a.photo							{float:none;}
+.chooseStylist tr td .photoText					{width:100%; padding-top:20px; float:none;}
+.chooseStylist tr td .photoText a				{margin:0;}
+.chooseStylist tr td h4						{width:100%;}
+.chooseStylist tr td p							{width:100%; margin-bottom:10px;}
 
 
 .chooseServiceCustomize							{margin:0 auto 40px; text-align:center;}
@@ -74,7 +92,7 @@ body div.pp h2									{background:transparent; text-indent:0px; font-size:20px;
 
 .textBlock1 p									{display:block; float:none !important; height:auto;}
 
-.chooseDay														{width:320px;}
+.chooseDay														{width:100%; margin:0 auto 5px;}
 .chooseDay thead tr.month td a									{width:50px; background:#F7F7F7; border:1px solid #ddd;}
 .chooseDay tbody td.timeCell table td							{width:50px;}
 .chooseDay tbody td.timeCell table td p							{width:50px; height:40px; line-height:40px;}
@@ -105,21 +123,28 @@ body div.pp h2									{background:transparent; text-indent:0px; font-size:20px;
 .chooseDay tbody td.reserveTable table tr.reserveOK td a:hover			{background:#BDFFEE; color:#44B095; text-decoration:none;}
 .chooseDay tbody td.reserveTable table tr.reserveOK td a:active			{background:#51D8B7; color:#fff;}
 .chooseDay tbody td.reserveTable table tr.reserveOverLimit td p			{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC;}
-.chooseDay tbody td.reserveTable table tr.reserveOverTime td p			{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC;}
+.chooseDay tbody td.reserveTable table tr.reserveOverTime td p			{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC; font-size:10px;}
 .chooseDay tbody td.reserveTable table tr.reserveOverLimitAll td p		{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC;}
 .chooseDay tbody td.reserveTable table tr.reserveOverSeat td p			{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC;}
 
 .chooseDay tbody td.reserveTable table tr.reserveImpossibleOnTime td p	{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC;}
 .chooseDay tbody td.reserveTable table tr.reserveSpecificEquipment td p	{text-indent:0px; text-align:center; background:#fff; color:#4C9180; border:1px solid #ECECEC;}
-.chooseDay tbody td.reserveTable table tr.reserveHoliday td p			{width:40px; text-align:center; background:#fff url(../../../img/hmml/white/cal_holiday.png) center 110px no-repeat; color:#4C9180; border:1px solid #fff;}
-.chooseDay tbody td.reserveTable table tr.reserveHolidayStaff td p		{background:#fff url(../../../img/hmml/white/cal_holidaystaff.png) center 90px no-repeat; border:1px solid #fff;}
 
-.chooseDay tbody td.reserveTable table tr.reserveOverTime2 td p			{width:40px !important; height:40px !important;}
-.chooseDay tbody td.reserveTable table tr.reserveOverLimit2 td p		{width:40px !important; height:40px !important;}
-.chooseDay tbody td.reserveTable table tr.reserveOverLimitAll2 td p		{width:40px !important; height:40px !important;}
-.chooseDay tbody td.reserveTable table tr.reserveOverSeat2 td p			{width:40px !important; height:40px !important;}
+.chooseDay tbody td.reserveTable table tr.reserveHoliday td p	,
+.chooseDay tbody td.reserveTable table tr.reserveHolidayStaff td p,
+.chooseDay tbody td.reserveTable table tr.reserveOverDay td p,
+.chooseDay tbody td.reserveTable table tr.reserveHolidayStaffNoTel td p,
+.chooseDay tbody td.reserveTable table tr.reserveOverDayNoTel td p			{border:1px solid #fff; background:#fff;}
+
+.chooseDay tbody td.reserveTable table tr.reserveOverTime2 td p				{width:40px !important; height:40px !important;}
+.chooseDay tbody td.reserveTable table tr.reserveOverLimit2 td p				{width:40px !important; height:40px !important;}
+.chooseDay tbody td.reserveTable table tr.reserveOverLimitAll2 td p			{width:40px !important; height:40px !important;}
+.chooseDay tbody td.reserveTable table tr.reserveOverSeat2 td p				{width:40px !important; height:40px !important;}
 .chooseDay tbody td.reserveTable table tr.reserveImpossibleOnTime2 td p		{width:40px !important; height:40px !important;}
-.chooseDay tbody td.reserveTable table tr.reserveSpecificEquipment2 td p	{width:40px !important; height:40px !important;}
+.chooseDay tbody td.reserveTable table tr.reserveSpecificEquipment2 td p		{width:40px !important; height:40px !important;}
+
+
+
 
 .bottomContents textarea#rsvBikou										{ height:100px; width:300px; margin-bottom:20px;}
 
@@ -140,15 +165,15 @@ h5.members								{width:100%;}
 .simpleFormTable td p,
 .simpleFormTable2 td p					{text-align:left; margin:10px 0;}
 
-input.inputText 		{width:97% !important;}
+input.inputText 						{width:100% !important; box-sizing: border-box;}
 
-a.btnWL									{display:block; width:280px; height:36px; background-size:cover;}
-a.btnWL:hover							{background-position:0 -39px; }
-a.btnWL:active							{background-position:0 -78px; }
+a.btnWL									{width:100%; max-width:280px; height:38px;}
+a.btnWL:hover							{}
+a.btnWL:active							{}
 
-a.btnWSL								{display:block; width:130px; height:38px; background-size:cover;}
-a.btnWSL:hover							{background-position:0 -38px; }
-a.btnWSL:active							{background-position:0 -76px; }
+a.btnWSL								{width:130px; height:38px;}
+a.btnWSL:hover							{}
+a.btnWSL:active							{}
 
 
 #contentsContainer .thankyou			{width:100%;}
@@ -157,14 +182,14 @@ a.btnWSL:active							{background-position:0 -76px; }
 #footerContainer												{padding-bottom:50px;}
 #footerContainer .footerLink									{height:auto;}
 #footerContainer .footerLink li									{float:none; width:100%;}
-#footerContainer .footerLink li a								{float:none; display:block; width:100%; padding:5px;}
+#footerContainer .footerLink li a								{float:none; display:block; width:100%; padding:5px; box-sizing:border-box;}
 #footerContainer .footerLink li a#goMobile						{display:none;}
 
 
 #bottomContainerOK a.tab2										{width:100%;}
 
 #bottomContainer,
-#bottomContainerOK												{width:100%; min-width:340px; height:100%; margin:0; position:static; background:#74E2CC;}
+#bottomContainerOK												{width:100%; height:100%; margin:0; position:static; background:#74E2CC;}
 
 #bottomContainer .bottomContentsContainer						{width:100%; height:auto; padding-bottom:30px;}
 #bottomContainer a.tab											{display:none;}
@@ -239,13 +264,13 @@ a.btnWSL:active							{background-position:0 -76px; }
 #contentsContainer100in											{width:100%; position:static;}
 
 #reserveListContainer											{height:auto; margin-bottom:10px;}
-#reserveListContainer .bottomContentsContainer					{padding:10px; height:auto; background:#6de1ca;}
+#reserveListContainer .bottomContentsContainer					{height:auto; background:#6de1ca;}
 
 #bottomContainer table th					{display:block; width:auto; border:none; background:#5DCFB8;}
 #bottomContainer table td					{display:block; width:auto !important; border:none;}
 
 #bottomContainer table em					{display:inline;}
-#bottomContainer .Date p					{display:inline;}
+#bottomContainer .Date p					{display:block;}
 
 
 .btnContainerS2													{width:100%;}
@@ -257,9 +282,8 @@ a.btnStep2								{top:auto !important;}
 
 
 .karte									{width:100%;}
-.karte ul								{margin-top:10px;}
-.karte ul li							{width:calc(50% - 5px); margin-right:10px; margin-bottom:10px;}
-.karte ul li:nth-of-type(2n)			{margin-right:0;}
+.karte ul								{gap:10px; margin:10px 0;}
+.karte ul li							{width: calc((100% - 10px) / 2);}
 
 
 .CourseTicketName						{float:none; }
@@ -297,6 +321,95 @@ table.TimePrice .SP_Price				{padding-left:15px;}
 #ReservationLM .Total:first-child 			{background:#5dcfb8; margin-top:20px;}
 #ReservationLM .Name:first-child 			{background:#5dcfb8; margin-top:20px;}
 #ReservationLM .Service:first-child 		{background:#5dcfb8; margin-top:20px;}
+
+
+
+/* hmml00400.html
+--------------------------------------------------------------- */
+#hmml00400Form .textBlock2												{}
+#hmml00400Form .textBlock2 table.simpleFormTable						{width:100%; max-width:320px; margin:0 auto;}
+
+/* hmml00500.html
+--------------------------------------------------------------- */
+#hmml00500Form #reserveListContainer .bottomContents								{width:100%; box-sizing:border-box;}
+#hmml00500Form #reserveListContainer .bottomContentsContainer div.dayBlock,
+#hmml00500Form #reserveListContainer .bottomContentsContainer div.MoneyBlock,
+#hmml00500Form #reserveListContainer .bottomContentsContainer div.stylistBlock,
+#hmml00500Form #reserveListContainer .bottomContentsContainer div.serviceBlock,
+#hmml00500Form #reserveListContainer .bottomContentsContainer div.btnBlock			{width:100%; min-width:auto; max-width:none;}
+
+/* hmml00600.html
+--------------------------------------------------------------------- */
+#hmml00600Form		{}
+#hmml00600Form table.formTable td					{width:100%; box-sizing:border-box;}
+#hmml00600Form table.formTable td textarea		{width:100%; box-sizing:border-box;}
+
+/* hmml01002.html
+--------------------------------------------------------------------- */
+#hmml01002Form #baseContentsContainer												{padding:0;}
+#hmml01002Form .chooseDay thead td													{width:46px; padding-right:1px; padding-bottom:1px; box-sizing:border-box;}
+#hmml01002Form .chooseDay thead tr.month td a,
+#hmml01002Form .chooseDay thead tr.month td.monthText,
+#hmml01002Form .chooseDay tbody td.timeCell table td								{padding-right:1px; padding-bottom:1px; box-sizing:border-box;}
+#hmml01002Form .chooseDay thead tr.month td.monthText								{}
+#hmml01002Form .chooseDay thead tr.month td a										{width:100%; height:73px; padding-top:18px; box-sizing:border-box;}
+#hmml01002Form .chooseDay thead tr.day td p,
+#hmml01002Form .chooseDay tbody td.reserveTable table td,
+#hmml01002Form .chooseDay tbody td.reserveTable table td,
+#hmml01002Form .chooseDay tbody td.reserveTable table tr.reservePassed td			{padding-right:1px; padding-bottom:1px; box-sizing:border-box;}
+#hmml01002Form .chooseDay tbody td.timeCell table td								{width:46px;}
+#hmml01002Form .chooseDay tbody td.timeCell table td p							{width:100%;}
+#hmml01002Form .chooseDay thead tr.month td.monthText p,
+#hmml01002Form .chooseDay tbody td.timeCell table td p							{margin-right:0px; margin-bottom:0px;}
+#hmml01002Form .chooseDay thead tr.day td p,
+#hmml01002Form .chooseDay tbody td.reserveTable table td a,
+#hmml01002Form .chooseDay tbody td.reserveTable table td p,
+#hmml01002Form .chooseDay tbody td.reserveTable table tr.reservePassed td p		{width: 100% !important; margin-right:0px; margin-bottom:0px;}
+#hmml01002Form .chooseDay tbody td.reserveTable table tr.reserveOverLimit td p	{font-size:10px;}
+#hmml01002Form .chooseDay tbody td.reserveTable table tr.reserveOK td a			{font-size:16px;}
+
+/* hmml01005.html
+--------------------------------------------------------------------- */
+#hmml01005Form .chooseDay thead td													{padding-right:1px; padding-bottom:1px;}
+#hmml01005Form .chooseDay thead tr.month td.monthText p							{margin:0;}
+#hmml01005Form .chooseDay thead tr.day td p										{width: 100% !important; margin:0;}
+
+/* hmml01030.html
+--------------------------------------------------------------- */
+#hmml01030Form #contentsContainer .area												{align-items:flex-start;}
+#hmml01030Form #contentsContainer .area .textBlock2									{width:100% !important;}
+#hmml01030Form #contentsContainer .area .textBlock2 .simpleFormTable,
+#hmml01030Form #contentsContainer .area .textBlock2	.simpleFormTable2				{max-width:320px; margin:0 auto 10px; box-sizing:border-box;}
+#hmml01030Form #contentsContainer .area .textBlock2 a.btnWL							{margin-bottom:20px;}
+
+/* hmml01071.html
+--------------------------------------------------------------------- */
+#hmml01071Form select																{width:calc(100% - 40px); box-sizing:border-box;}
+#hmml01071Form table th															{width:70px;}
+#hmml01071Form table td															{width:calc(100% - 70px);}
+#hmml01071Form table td #kyaBirthdayYear,
+#hmml01071Form table td #kyaBirthdayMonth											{margin-bottom:4px;}
+
+/* hmml01080.html
+--------------------------------------------------------------- */
+#hmml01080Form table.formTable td.ctdnone								{width:20px;}
+#hmml01080Form table.formTable td.ctdname								{width:auto;}
+#hmml01080Form table.formTable td.ctduse								{width:70px; text-align:right;}
+
+/* hmml01081.html
+--------------------------------------------------------------- */
+#hmml01081Form table.formTable td.goodsname							{width:auto;}
+#hmml01081Form table.formTable td.useableprice							{width:90px;}
+#hmml01081Form table.formTable td.limitdate							{width:110px;}
+
+/* hmml01090.html
+--------------------------------------------------------------- */
+#hmml01090Form .textBlock2 table.simpleFormTable						{width:100%; max-width:320px; margin:0 auto 15px;}
+
+
+
+
+
 
 
 

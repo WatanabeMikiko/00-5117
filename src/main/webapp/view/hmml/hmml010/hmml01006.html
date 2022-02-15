@@ -189,6 +189,17 @@ $(function() {
     });
  });
 
+//施術カテゴリーアコーディオン処理
+$(function(){
+	if($("#customizeDefaultMenuCloseFlag").val() == "true"){
+		$('h5').next('ul').css("display","none");
+		$('h5').addClass("close");
+	}
+	  $('h5').click(function(){
+	    $(this).next('ul').slideToggle();
+	    $(this).toggleClass("close");
+	  });
+	});
 //-->
 </script>
 
@@ -215,7 +226,7 @@ $(function() {
 		<div id="allMessagesDisp" class="error" style="dummy">
 			<span id="allMessages" te:omittag="true"/>
 		</div>
-		<h2 class="step clearfix">ご予約</h2>
+		<h2 class="step clearfix"><span class="h2_translation">Reserve</span><span class="h2_word">ご予約</span></h2>
 		<div id="baseContentsContainer">
 			<br />
 			<div id="contentsContainer">
@@ -600,7 +611,7 @@ $(function() {
 					</div>
 				</span>
 				<div>
-					<input type="submit" id="doHmml01001"  style="display:none;"/><a class="btnWL btnReservationStep1"  onclick="linkSubmit('doHmml01001');">サービスを決定して次へ</a>
+					<input type="submit" id="doHmml01001"  style="display:none;"/><a class="btnWL btnReservationStep1"  onclick="linkSubmit('doHmml01001');"><span class="btntext"><span class="bt_word">サービスを決定して次へ</span><span class="bt_translation">Next page</span></span></a>
 				</div>
 			</div>
 			<!-- contentsContainer -->

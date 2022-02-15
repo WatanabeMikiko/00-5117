@@ -21,18 +21,19 @@ xml:lang="ja" lang="ja">
 	(function(){
 		if ((navigator.userAgent.indexOf('Android') > 0 && navigator.userAgent.indexOf('Mobile') > 0) || navigator.userAgent.indexOf('iPod') > 0 || (navigator.userAgent.indexOf('iPhone') > 0 && navigator.userAgent.indexOf('iPad') == -1)) {
 			//スマホ（iPhone,iPod touch,Android）の場合
-			document.write('<meta name="viewport" content="width=320">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
 			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
 		}else if(navigator.userAgent.indexOf('Android') > 0){
 			//タブレット（Androidタブレット）の場合
-			document.write('<meta name="viewport" content="width=480">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
 			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
 		}else if(navigator.userAgent.indexOf('iPad') > 0){
 			//タブレット（iPad）の場合
-			document.write('<meta name="viewport" content="width=device-width">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
+			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
 		}else{
 			//それ以外
-			document.write('<meta name="viewport" content="width=device-width">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
 		}
 	})();
 	-->
@@ -130,7 +131,7 @@ xml:lang="ja" lang="ja">
 
 
 
-		<h2 class="step">ご予約</h2>
+		<h2 class="step"><span class="h2_translation">Reserve</span><span class="h2_word">ご予約</span></h2>
 
 		<div id="baseContentsContainer">
 			<div id = "isNotCustomizeOMGFlg" te:omittag="true">
@@ -259,17 +260,17 @@ xml:lang="ja" lang="ja">
 				<div class="btnContainerS2">
 					<!-- 通常版（会員ランク以外） -->
 					<span id="isNotcustomizeMemberRankFlg" te:omittag="true">
-						<input type="submit" id="doHmml01004"  style="display:none;"/><a class="btnWL btnReserveOK"  onclick="linkSubmit('doHmml01004');" title="予約する">予約する</a>
+						<input type="submit" id="doHmml01004"  style="display:none;"/><a class="btnWL btnReserveOK"  onclick="linkSubmit('doHmml01004');" title="予約する"><span class="btntext"><span class="bt_word">上記の内容で予約する</span><span class="bt_translation">Reserve with adove contents</span></span></a>
 					</span>
 
 					<!-- 会員ランク -->
 					<span id="iscustomizeMemberRankFlg" te:omittag="true">
 						<span id="ismemberRankReservationFlg" te:omittag="true">
-							<input type="submit" id="doHmml01004"  style="display:none;"/><a class="btnWL btnReserveOK"  onclick="linkSubmit('doHmml01004');" title="予約する">予約する</a>
+							<input type="submit" id="doHmml01004"  style="display:none;"/><a class="btnWL btnReserveOK"  onclick="linkSubmit('doHmml01004');" title="予約する"><span class="btntext"><span class="bt_word">上記の内容で予約する</span><span class="bt_translation">Reserve with adove contents</span></span></a>
 						</span>
 					</span>
 
-					<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01002');" title="戻る">戻る</a>
+					<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01002');" title="戻る"><span class="btntext"><span class="bt_word">戻る</span><span class="bt_translation">Back</span></span></a>
 				</div>
 
 

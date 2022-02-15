@@ -4,6 +4,7 @@
  xmlns:te="http://www.seasar.org/teeda/extension"
 xml:lang="ja" lang="ja">
 <head>
+
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 	<meta http-equiv="Content-Style-Type" content="text/css" />
 	<meta http-equiv="Content-Script-Type" content="text/javascript" />
@@ -22,18 +23,19 @@ xml:lang="ja" lang="ja">
 	(function(){
 		if ((navigator.userAgent.indexOf('Android') > 0 && navigator.userAgent.indexOf('Mobile') > 0) || navigator.userAgent.indexOf('iPod') > 0 || (navigator.userAgent.indexOf('iPhone') > 0 && navigator.userAgent.indexOf('iPad') == -1)) {
 			//スマホ（iPhone,iPod touch,Android）の場合
-			document.write('<meta name="viewport" content="width=320">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
 			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
 		}else if(navigator.userAgent.indexOf('Android') > 0){
 			//タブレット（Androidタブレット）の場合
-			document.write('<meta name="viewport" content="width=480">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
 			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
 		}else if(navigator.userAgent.indexOf('iPad') > 0){
 			//タブレット（iPad）の場合
-			document.write('<meta name="viewport" content="width=device-width">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
+			document.write('<link rel="stylesheet" href="../../../css/hmml/white/sp.css">');
 		}else{
 			//それ以外
-			document.write('<meta name="viewport" content="width=device-width">');
+			document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />');
 		}
 
 	})();
@@ -70,6 +72,7 @@ window.onload = function(){
 }
 //-->
 </script>
+
 </head>
 <body>
 <div id="styleItem" class="dummy">
@@ -178,7 +181,7 @@ window.onload = function(){
 
 			<!-- 予約不可 -->
 			<span id="isNotmemberRankReservationFlg" te:omittag="true">
-				<li class="navNotReserve"><span id="goNewReserv">お客様の会員ランクでは予約の登録は行なえません</span></li>
+				<li class="navNotReserve"><span id="goNewReserv">お客様の会員ランクでは<br/>予約の登録は行なえません</span></li>
 			</span>
 		</span>
 

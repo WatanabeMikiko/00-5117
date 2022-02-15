@@ -22,7 +22,7 @@
 </div>
 
 
-		<h2 class="step">ご予約内容</h2>
+		<h2 class="step"><span class="h2_translation">Reservation</span><span class="h2_word">ご予約内容</span></h2>
 
 <span id="isExistReservation" te:omittag="true">
 		<div id="baseContentsContainer">
@@ -39,16 +39,16 @@
 						<div class="bottomContents">
 							<div class="result dayBlock">
 								<h4>来店日時</h4>
-								<div class="fleft left">
+								<div class="left">
 									<p class="day">
 										<span id="rsvMm" te:omittag="true"/><span class="unit">月</span><span id="rsvDd" te:omittag="true"/><span class="unit">日</span><span class="yobi">&nbsp;<span id="rsvWeekDay" te:omittag="true"/></span>
 									</p>
 								</div>
-								<div class="fleft">
+								<div class="">
 									<p class="time">予約時間&nbsp;<span class="f18 fb"><span id="rsvStart" te:omittag="true"/></span></p>
 									<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
 									<p class="time">終了時間&nbsp;<span class="f15 fb"><span id="rsvEnd" te:omittag="true"/></span></p>
-									※終了時間は目安となります
+									<p class="f10">※終了時間は目安となります</p>
 									</span>
 								</div>
 							</div>
@@ -97,7 +97,7 @@
 									<!-- 予約取り消し可能 -->
 									<span id="isNotCancelLimitOver" te:omittag="true">
     									<input type="submit" id="doHmml00501" style="display:none;"/>
-    									<a class="btnWS btnReserveCancel" id="doHmml00501Link" onclick="dummy">この予約を取り消す</a>
+    									<a class="btnWS btnReserveCancel" id="doHmml00501Link" onclick="dummy"><span class="btntext"><span class="bt_word">この予約を取り消す</span><span class="bt_translation">Reservation Cancel</span></span></a>
     								</span>
 
 									<!-- 予約取り消し不可（締切期限切れ） -->
@@ -121,7 +121,7 @@
 
 			</div>
 			</div>
-			<div style="margin-bottom:600px;" />
+			<!-- <div style="margin-bottom:600px;" /> -->
 			<!-- contentsContainer -->
 
 		</div>

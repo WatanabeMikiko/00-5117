@@ -44,7 +44,7 @@ function checkRadio(text)
 <div id="allMessagesDisp" class="error" style="dummy">
 	<span id="allMessages" te:omittag="true"/>
 </div>
-		<h2 class="step">ご予約</h2>
+		<h2 class="step"><span class="h2_translation">Reserve</span><span class="h2_word">ご予約</span></h2>
 
 		<div id="baseContentsContainer">
 			<div id = "isNotCustomizeOMGFlg" te:omittag="true">
@@ -69,17 +69,17 @@ function checkRadio(text)
 			<h3>ご予約にはログインが必要です。はじめてのお客様は、会員登録してください。<br/><span class="txt-en">[Log in is required for reservation.&nbsp;If you are New then please make a registration.]</span></h3>
 
 			<div id="contentsContainer">
-				<div class="clearfix" style="margin-bottom:15px;">
-				<div class="textBlock2 fleft mr24" style="width:369px;" >
+				<div class="area">
+				<div class="textBlock2">
 					<div class="pop">既</div>
 					<h4>すでに会員(Live Members)の方<br/><span class="txt-en" style="padding:0 0 0 20px;">[Members log in]</span></h4>
-						<table class="simpleFormTable" width="100%" style="margin-bottom:5px;">
+						<table class="simpleFormTable">
 							<tr>
 								<td style="padding-right:10px;">
 									<p class="tright">ご登録のメールアドレス<br/><span class="txt-en">[mail address]</span></p>
 								</td>
 								<td>
-									<input class="inputText inputTextM" style="width:210px;" type="text"  id="kyaMailAddress" title="メールアドレス" />
+									<input class="inputText inputTextM" type="text"  id="kyaMailAddress" title="メールアドレス" />
 									<div id="kyaMailAddressError" class="errorS" style="dummy"><span id="kyaMailAddressMessage"/></div>
 								</td>
 							</tr>
@@ -88,13 +88,13 @@ function checkRadio(text)
 									<p class="tright">パスワード<br/><span class="txt-en">[password]</span></p>
 								</td>
 								<td>
-									<input class="inputText inputTextM" style="width:210px;" type="password" id="kyaPassword" title="パスワード"/>
+									<input class="inputText inputTextM" type="password" id="kyaPassword" title="パスワード"/>
 									<div id="kyaPasswordError" class="errorS" style="dummy"><span id="kyaPasswordMessage"/></div>
 								</td>
 							</tr>
 						</table>
 						<div class="clearfix">
-<input type="submit" id="doLogin" style="display:none;"/><a class="btnWL btnLoginW" onclick="linkSubmit('doLogin');">ログイン</a>
+<input type="submit" id="doLogin" style="display:none;"/><a class="btnWL btnLoginW" onclick="linkSubmit('doLogin');"><span class="btntext"><span class="bt_word">ログイン</span><span class="bt_translation">Login</span></span></a>
 						</div>
 						<div class="borderTop section">
 							<a class="linkCursor" id="goPasswd" href="dummy">パスワードをお忘れの方・ご不明の方はこちら<br/><span class="txt-en" style="padding:0 0 0 10px;">[Forgot your password?&nbsp;Click here.]</span></a>
@@ -105,7 +105,7 @@ function checkRadio(text)
 				</div>
 
 
-				<div class="textBlock2 fleft" style="width:369px;" >
+				<div class="textBlock2">
 					<div class="pop" style="background-position:0 -50px;">new</div>
 					<h4>はじめてご来店のお客様はこちら<br/><span class="txt-en" style="padding:0 0 0 20px;">[For new guests, Here.]</span></h4>
 					<h5 class="members">Live Membersへのご登録</h5>
@@ -117,7 +117,7 @@ function checkRadio(text)
 					メールアドレス送信後、確認メールが届きますので、メール内にあるURLをクリックして、引き続き会員登録を行ってください。
 					</p>
 					<span id="newText-en" class="txt-en">[After receiving your mail address,&nbsp;a confirmation mail with a URL will be sent. Please click the URL for further registration procedures.]</span><br/><br/>
-						<table class="simpleFormTable2" width="100%" style="margin-bottom:9px;">
+						<table class="simpleFormTable2">
 							<!--
 							<tr>
 								<td style="padding-right:10px;" width="110">
@@ -137,14 +137,14 @@ function checkRadio(text)
 									</p>
 								</td>
 								<td>
-									<input class="inputText inputTextM" style="width:200px;" type="text"  id="kyaNewMailAddress" title="メールアドレス"/>
+									<input class="inputText inputTextM" type="text"  id="kyaNewMailAddress" title="メールアドレス"/>
 									<div id="kyaNewMailAddressError" class="errorS" style="dummy"><span id="kyaNewMailAddressMessage"/></div>
 
 								</td>
 							</tr>
 						</table>
 						<div class="clearfix">
-<input type="submit" id="doRegist" style="display:none;"/><a class="btnWL btnSignupW"  onclick="linkSubmit('doRegist');">新規会員登録</a>
+<input type="submit" id="doRegist" style="display:none;"/><a class="btnWL btnSignupW"  onclick="linkSubmit('doRegist');"><span class="btntext"><span class="bt_word">新規会員登録</span><span class="bt_translation">Registration</span></span></a>
 
 						<p class="f10" style="letter-spacing: -0.1px; line-height: 14px;">
 							※フィーチャーフォン（ガラケー）ではお申込みいただけません。<br/> パソコンまたはスマートフォンよりお申込みいただきますようお願いいたします。
@@ -173,7 +173,7 @@ function checkRadio(text)
 				</div>
 				-->
 				<div class="clearfix">
-<input type="submit" id="doHmml01002" style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01002');">戻る</a>
+<input type="submit" id="doHmml01002" style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01002');"><span class="btntext"><span class="bt_word">戻る</span><span class="bt_translation">Back</span></span></a>
 				</div>
 			</div>
 			<!-- contentsContainer -->
