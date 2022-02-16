@@ -203,7 +203,7 @@ public interface SeikyuToukeiMonthlySummaryDao {
 			//チケット消化分のカウント
 			"SELECT  " +
 			"sct.company_cd, " +
-			"sct.office_cd, " +
+			"sctd.used_office_cd, " +
 			"sct.goods_group, " +
 			"ggop.goods_group_name, " +
 			"sct.kaiin_no, " +
@@ -341,7 +341,7 @@ public interface SeikyuToukeiMonthlySummaryDao {
 			//チケット消化分のカウント
 			"SELECT  " +
 				"sct.company_cd, " +
-				"sct.office_cd, " +
+				"sctd.used_office_cd, " +
 				"sct.kaiin_no, " +
 				"1 AS sal_head_count, " +
 				"0 AS sad_sale_proceeds, " +
