@@ -159,6 +159,13 @@ public class Hmml01010Page extends Hmml01002Page {
 	 */
 	@SubapplicationScope
 	public Integer rsvMinVal;
+
+	/**
+	 * メンテナンスメッセージ
+	 */
+	@PageScope
+	public String maintenanceMsg;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -213,6 +220,12 @@ public class Hmml01010Page extends Hmml01002Page {
 			}
 		} catch (Exception e) {
 			clog.warn("ライブメンバーズアクセスログ登録失敗", e);
+		}
+
+		// メンテナンスメッセージ取得
+		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
+		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
+			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML01010_MAINTENANCEMESSAGE);
 		}
 
 		return null;

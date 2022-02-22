@@ -8911,7 +8911,37 @@ public class HmConst {
 	 */
 	public static final String HMMA_NOTICE = "hmma.notice";
 
-/*----------------------------------------------*/
+	/**
+	 * メンテナンスのお知らせメッセージ（HTML）を表示するかしないかフラグ(true/false)
+	 */
+	public static final String HMMAINTENANCEMESSAGE_DISP_FLG = "hmMaintenanceMessage.disp.flg";
+
+	/**
+	 * メンテナンスメッセージ(Main)
+	 */
+	public static final String HMMA00000_MAINTENANCEMESSAGE = "hmma00000.MaintenanceMessage";
+
+	/**
+	 * メンテナンスメッセージ(hmmk00100)
+	 */
+	public static final String HMMK00100_MAINTENANCEMESSAGE = "hmmk00100.MaintenanceMessage";
+
+	/**
+	 * メンテナンスメッセージ(hmml01000)
+	 */
+	public static final String HMML01000_MAINTENANCEMESSAGE = "hmml01000.MaintenanceMessage";
+
+	/**
+	 * メンテナンスメッセージ(hmml01010)
+	 */
+	public static final String HMML01010_MAINTENANCEMESSAGE = "hmml01010.MaintenanceMessage";
+
+	/**
+	 * メンテナンスメッセージ(hmml02004)
+	 */
+	public static final String HMML02004_MAINTENANCEMESSAGE = "hmml02004.MaintenanceMessage";
+
+	/*----------------------------------------------*/
 /* 請求統計集計バッチ制御							*/
 /*----------------------------------------------*/
 	/**

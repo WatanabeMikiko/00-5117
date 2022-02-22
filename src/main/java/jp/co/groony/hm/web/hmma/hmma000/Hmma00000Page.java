@@ -112,6 +112,12 @@ public class Hmma00000Page extends HmmaPage{
 	@PageScope
 	public String fqdn;
 
+	/**
+	 * メンテナンスメッセージ
+	 */
+	@PageScope
+	public String maintenanceMsg;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -208,6 +214,12 @@ public class Hmma00000Page extends HmmaPage{
 
 		// バックエンドのバージョンを取得
 		this.bVersion = this.getBackendVersion();
+
+		// メンテナンスメッセージ取得
+		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
+		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
+			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMA00000_MAINTENANCEMESSAGE);
+		}
 
 		if( false == this.autoLogin ) {
 			// 10/02/03 ootsubo

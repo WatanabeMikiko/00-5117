@@ -127,6 +127,12 @@ public class Hmmk00100Page extends HmmkPage {
 	 */
 	public boolean sLoginFlag = false;
 
+	/**
+	 * メンテナンスメッセージ
+	 */
+	@PageScope
+	public String maintenanceMsg;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -193,6 +199,12 @@ public class Hmmk00100Page extends HmmkPage {
 
 		if(null != this.exception){
 			this.clearKyaLoginUserDto();
+		}
+
+		// メンテナンスメッセージ取得
+		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
+		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
+			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMK00100_MAINTENANCEMESSAGE);
 		}
 
 		return null;

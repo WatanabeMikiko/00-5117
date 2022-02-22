@@ -249,6 +249,12 @@ public class Hmml01000Page extends Hmml010Page {
 	@PageScope
 	public boolean customizeDefaultMenuCloseFlag = false;
 
+	/**
+	 * メンテナンスメッセージ
+	 */
+	@PageScope
+	public String maintenanceMsg;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -423,6 +429,12 @@ public class Hmml01000Page extends Hmml010Page {
 		// 2018/10/8 追加 (end)
 
 		this.lmGoodsDispTaxKbn = hmml01000Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
+
+		// メンテナンスメッセージ取得
+		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
+		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
+			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML01000_MAINTENANCEMESSAGE);
+		}
 
 		return null;
 	}

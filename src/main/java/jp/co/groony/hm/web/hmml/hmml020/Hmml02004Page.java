@@ -265,6 +265,13 @@ public class Hmml02004Page extends HmmlPage{
 	 */
 	@PageScope
 	public boolean patientRegistrationCardEnable;
+
+	/**
+	 * メンテナンスメッセージ
+	 */
+	@PageScope
+	public String maintenanceMsg;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -290,6 +297,12 @@ public class Hmml02004Page extends HmmlPage{
 		if(this.appPageRestoreData != null) {
 			this.hmml02004Logic.restorePage(Hmml02004Page.class, this, this.appPageRestoreData);
 			this.appPageRestoreData = null;
+		}
+
+		// メンテナンスメッセージ取得
+		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
+		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
+			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML02004_MAINTENANCEMESSAGE);
 		}
 
 		return null;
