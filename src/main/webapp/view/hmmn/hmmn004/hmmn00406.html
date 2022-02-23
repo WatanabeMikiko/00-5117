@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>パラメータマスタ（環境単位）一覧</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.7.2.min.js"></script>
+
+</head>
+<body>
+<form id="hmmn00406Form">
+<script type="text/javascript" language="javascript">
+<!--
+function getRowStyleClass(i) {
+	if ((i + 1) % 2 == 0) {
+		return "even";
+	}
+	else {
+		return "table_alt";
+	}
+}
+$(document).ready(() => {
+	$('#filteredDataCnt').text($('#allDataCnt').text());
+	$pmRows = $('#pmItems').children();
+	for (let i = 0; i < parseInt($('#allDataCnt').text()); i++) {
+		$pmRows[i].className = getRowStyleClass(i);
+	}
+})
+$(function() {
+	var $filterkw = $('#filterkw');
+	$filterkw.on('input', function(event) {
+		var $allDataCnt = $('#allDataCnt');
+		var $filteredDataCnt = $('#filteredDataCnt');
+		var fdc = 0;
+		$pmRows = $('#pmItems').children();
+		if ($filterkw.val() == "") {
+			$filteredDataCnt.text($allDataCnt.text());
+			for (let i = 0; i < parseInt($allDataCnt.text()); i++) {
+				$pmRows[i].style.display = "table-row";
+				$pmRows[i].className = getRowStyleClass(fdc++);
+			}
+		}
+		else {
+			for (let i = 0; i < parseInt($allDataCnt.text()); i++) {
+				if ($pmRows[i].cells[0].children[0].textContent.indexOf($filterkw.val()) == -1) {
+					$pmRows[i].style.display = "none";
+				}
+				else {
+					$pmRows[i].style.display = "table-row";
+					$pmRows[i].className = getRowStyleClass(fdc++);
+				}
+			}
+		}
+		$filteredDataCnt.text(fdc.toString());
+	});
+});
+-->
+</script>
+<br/>
+<!-- 標準メッセージ  -->
+<hr/>
+
+<table>
+<tr>
+	<td bgcolor="#DFDFDF"><label id="message"/></td>
+	<td height="50" valign="top">
+		<span id="messages" class="stames"></span>
+	</td>
+</tr></table>
+<hr/>
+
+<table width="100%" style="font-size:12px;">
+	<tr>
+		<td colspan="2">
+			抽出条件
+		</td>
+	</tr>
+	<tr>
+		<td style="width:120px">
+			パラメータコード
+		</td>
+		<td>
+			<input type="text" class="ipt" size="5" id="filterkw" style="ime-mode:disabled; width:300px;" />
+		</td>
+	</tr>
+</table>
+<hr/>
+
+<!-- 一覧表示 -->
+<table width="100%" style="font-size:12px;">
+	<tr>
+		<td>
+			パラメータコード
+		</td>
+		<td colspan="2">
+			<input type="text" class="ipt" size="50" id="paramCdIns" style="ime-mode:disabled; width:300px;" maxlength="50" onkeypress="enterCancel(event||window.event);" title="パラメータコード" />
+			<br/><span id="paramCdInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			パラメータ値
+		</td>
+		<td colspan="2">
+			<textarea class="ipt" id="paramValueIns" wrap="off" style="ime-mode:disabled; overflow:hidden; width:300px; height:15px;" maxlength="3000"/><br/>
+			<br/><span id="paramValueInsMessage" class="valimes"/>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			備考
+		</td>
+		<td>
+			<input type="text" class="ipt" size="400" id="noteIns" maxlength="400"  style="width:300px" onkeypress="enterCancel(event||window.event);" title="備考" />
+			<br/><span id="noteInsMessage" class="valimes"/>
+		</td>
+		<td style="font-size: 12px;">
+			※パラメータコード・パラメータ値・備考は登録・更新時に前後の半角空白・全角空白・タブが取除かれます。
+		</td>
+	</tr>
+	<tr>
+		<td align="left">
+			<input type="submit" class="btn" id="doInsert" value="登録" onclick="return insertConfirm();"/>
+		</td>
+		<td colspan="2" align="right">
+			<span id="filteredDataCnt" /> / <span id="allDataCnt" />件
+		</td>
+	</tr>
+</table>
+
+<table>
+	<thead class="theader">
+		<th>パラメータコード</th>
+		<th>パラメータ値</th>
+		<th>備考</th>
+		<th>変更</th>
+	</thead>
+	<!-- 繰り返し -->
+	<tbody id="pmItems">
+	<tr id="pmRow" class="dummy">
+		<td>
+			<span id="paramCd" />
+		</td>
+	  	<td>
+			<textarea class="ipt" id="paramValue" wrap="off" style="ime-mode:disabled; overflow:hidden; width:200px; height:15px;"/><br/>
+			<span id="paramValueMessage"/>
+	  	</td>
+	  	<td>
+			<input type="text" class="ipt" size="400" id="note" style="width:300px" onkeypress="enterCancel(event||window.event);" /><br/>
+			<span id="noteMessage"/>
+	  	</td>
+		<td>
+			<input type="submit" class="btn" id="doUpdate" value="更新" onclick="return updateConfirm();"/>
+			<input type="submit" class="btn" id="doDelete" value="削除" onclick="return deleteConfirm();"/>
+		</td>
+	</tr>
+	</tbody>
+</table>
+
+<input type="hidden" id="pmItemsSave" /><!-- 削除フラグ取得用 -->
+
+</form>
+</body></html>

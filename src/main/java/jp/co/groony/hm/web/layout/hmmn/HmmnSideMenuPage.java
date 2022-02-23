@@ -23,6 +23,7 @@ import jp.co.groony.hm.web.hmmn.hmmn004.Hmmn00402Page;
 import jp.co.groony.hm.web.hmmn.hmmn004.Hmmn00403Page;
 import jp.co.groony.hm.web.hmmn.hmmn004.Hmmn00404Page;
 import jp.co.groony.hm.web.hmmn.hmmn004.Hmmn00405Page;
+import jp.co.groony.hm.web.hmmn.hmmn004.Hmmn00406Page;
 import jp.co.groony.hm.web.hmmn.hmmn005.Hmmn00500Page;
 import jp.co.groony.hm.web.hmmn.hmmn006.Hmmn00600Page;
 import jp.co.groony.hm.web.hmmn.hmmn007.Hmmn00700Page;
@@ -425,6 +426,17 @@ public class HmmnSideMenuPage {
 	public boolean isMainte() {
 
 		return HmConst.TANTOU_ROLE_KBN_MAINTE.equals( this.tantouEigyouDto.getTaRole());
+	}
+
+	/**
+	 * パラメータマスタ(環境単位)遷移
+	 * ※doFinishメソッドなのでサブアプリケーションスコープの内容はクリアされます。
+	 * @return
+	 * @throws IOException
+	 */
+	public Class doFinishHmmn00406() throws IOException{
+
+		return Hmmn00406Page.class;
 	}
 
 }
