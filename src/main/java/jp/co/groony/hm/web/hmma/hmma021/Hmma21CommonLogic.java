@@ -821,23 +821,21 @@ public class Hmma21CommonLogic {
 
 			// 総売上(売上)
 			totalSales = ticketItems.totalSalesCalcMaeuke(salesDailySummary.getTotalSales());
+			// 送料(EC売上)
+			totalPostage = salesDailySummary.getTotalPostage();
 
+			// 送料(内税)
+			totalPostageTax = calcTax(totalPostage);
 			// 総売上(内税)
 			// totalSalesTax = calcTax(totalSales);
 			totalSalesTax = ticketItems.totalSalesCalcMaeukeTax(
-					salesDailySummary.getInConsumptionTax() + salesDailySummary.getOutConsumptionTax());
+					totalPostageTax + salesDailySummary.getInConsumptionTax() + salesDailySummary.getOutConsumptionTax());
 
 			// 差額(売上)
 			difference = (long) (totalSales - objectsProceeds);
 
 			// 差額(内税)
 			differenceTax = totalSalesTax - objectsProceedsTax;
-
-			// 送料(EC売上)
-			totalPostage = salesDailySummary.getTotalPostage();
-
-			// 送料(内税)
-			totalPostageTax = calcTax(totalPostage);
 
 			// 送料(売上比率)
 			totalPostageRate = (float) 0;
