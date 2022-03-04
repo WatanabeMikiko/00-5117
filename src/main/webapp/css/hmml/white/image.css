@@ -115,7 +115,7 @@ a.btnReserveBK							{ background:url(../../../img/hmml/white/btn/btnReserveBK.p
 /*a.btnCheckBK								{ background:url(../../../img/hmml/white/btn/btnCheckBK.png) no-repeat; margin-bottom:56px; }*/
 /*a.btnCorrectionBK							{ background:url(../../../img/hmml/white/btn/btnCorrectionBK.png) no-repeat; margin-bottom:56px; }*/
 /*a.btnTransmissionBK						{ background:url(../../../img/hmml/white/btn/btnTransmissionBK.png) no-repeat; margin-bottom:56px; }*/
-a.btnRefineBK							{ background:url(../../../img/hmml/white/btn/btnRefineBK.png) no-repeat; margin-bottom:56px; }
+/*a.btnRefineBK								{ background:url(../../../img/hmml/white/btn/btnRefineBK.png) no-repeat; margin-bottom:56px; }*/
 
 
 a.btnReservationStep1					{margin-bottom:56px;}
@@ -139,7 +139,7 @@ a.btnSignupW							{margin-bottom:8px;}
 a.btnCheckBK							{margin-top:12px; margin-bottom:56px;}
 a.btnCorrectionBK						{margin-bottom:56px;}
 a.btnTransmissionBK						{margin-bottom:56px;}
-
+a.btnRefineBK.filter					{margin-bottom:40px;}
 
 
 a.btnStep2None .btntext,

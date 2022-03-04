@@ -87,8 +87,11 @@ body div.pp h2									{background:transparent; text-indent:0px; font-size:20px;
 .chooseStylist tr td p							{width:100%; margin-bottom:10px;}
 
 
-.chooseServiceCustomize							{margin:0 auto 40px; text-align:center;}
+.chooseServiceCustomize							{margin:0 auto 20px; text-align:center;}
 .chooseServiceCustomize label					{text-align:left; display:block; padding:8px; border:1px solid #ddd;margin: 0 0 -1px 0;}
+
+.chooseServiceCustomize.staffselect				{margin-bottom:24px;}
+.chooseServiceCustomize.staffselect select		{width:100%;}
 
 .textBlock1 p									{display:block; float:none !important; height:auto;}
 
