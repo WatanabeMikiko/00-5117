@@ -1140,25 +1140,4 @@ public class Hmma090Logic extends HmmaLogic {
 		return creditCardReaderTypeDao.selectByOfficeCd(companyCd, officeCd);
 	}
 
-	/**
-	 * 新規予約フォームの有効有無
-	 *
-	 * @param companyCd
-	 * @param tenpoGroupNo
-	 * @return
-	 */
-	public boolean isNewReservationFormFlg(Integer companyCd, Integer tenpoGroupNo) {
-
-		boolean newReservationFormFlg = false;
-		List<ReservationTextManagementDto> reservationTextManagementDtoList = this.reservationTextManagementDao.selectListByTenpoGroupNo(companyCd, tenpoGroupNo);
-		for (ReservationTextManagementDto reservationTextManagementDto : reservationTextManagementDtoList) {
-			if (reservationTextManagementDto.isNewReservationFormFlg()) {
-				newReservationFormFlg = true;
-				break;
-			}
-		}
-
-		return newReservationFormFlg;
-	}
-
 }

@@ -89,8 +89,7 @@ public class Hmma090M4Page extends Hmma090Page {
     	//LM設定の権限
     	this.hmma090M4Logic.setLMServiceFunc(this, this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId(), this.getHansokuUserDto().getHaUserGrpCd());
 
-    	//新規予約フォーム有効
-    	this.newReservationFormFlg = this.hmma090M4Logic.isNewReservationFormFlg(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getTenpoGroupNo());
+    	//新規予約フォームは常に有効とする
 
 		return null;
 	}

@@ -771,28 +771,4 @@ public class Hmma090M5Page extends Hmma090Page  {
     	}
     }
 
-    /**
-     * 新規フォーム、TOPログインの表示有無
-     * @return
-     */
-    public boolean isNewformDisp() {
-
-		//リロードエッジ検証のため、リロードエッジのみ新規フォーム、TOPログインを表示
-		//リロードエッジ検証が終わったらこの処理を外す
-    	if (hotyogaFlg || omgFlg) {
-    		return false;
-    	}
-    	if (this.reload_h_flg) {
-    		return true;
-    	} else {
-    		return false;
-    	}
-
-		//リロードエッジ検証が終わったらこのコメントを外す
-    	//ホットヨガ、OMGは非表示
-    	//return !hotyogaFlg && !omgFlg;
-    }
-
-    public void setNewformDisp(boolean newformDisp) {
-    }
 }

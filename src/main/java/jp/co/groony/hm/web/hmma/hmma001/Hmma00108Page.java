@@ -294,24 +294,6 @@ public class Hmma00108Page extends Hmma001Page {
         	}
         }
 
-        //OMG,ホットヨガなら新規予約フォーム無し
-        if (this.isCustomizeHotyoga() || this.isCustomizeOMG()) {
-			// サービス単位でループ
-			for( ServiceFuncInfoDto srvFuncInfoDto : this.funcItems ) {
-				//LM
-				if ("29".equals(srvFuncInfoDto.getServiceCd())) {
-					// 権限単位でループ
-					Iterator itr = srvFuncInfoDto.getSrvFuncMapItems().iterator();
-					while(itr.hasNext()){
-					    ServiceFuncMapDto srvFuncMapDto = (ServiceFuncMapDto)itr.next();
-					    if ("21".equals(srvFuncMapDto.getFuncCd()) || "22".equals(srvFuncMapDto.getFuncCd()) || "23".equals(srvFuncMapDto.getFuncCd())) {
-					    	itr.remove();
-					    }
-					}
-				}
-			}
-		}
-
 		// 現在登録されている権限を設定
 		this.funcItems =
 			this.hmma00108Logic.setHaUserFunc( this.haUserGrpCd, this.hansokuUserDto.getCompanyCd(), this.funcItems );
