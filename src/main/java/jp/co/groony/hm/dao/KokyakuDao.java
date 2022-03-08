@@ -813,6 +813,18 @@ public interface KokyakuDao {
             		"left outer join member_rank mr on (mr.company_cd = kmr.company_cd and mr.member_rank_cd = kmr.member_rank_cd) " +
             "	/*END*/ " +
 
+            //顧客グループ
+            "LEFT JOIN ( " +
+            	"SELECT " +
+            		"array_to_string(array_agg(kokyaku_group_code),':') AS kokyaku_group_code, " +
+            		"kokyaku_cd AS kkgl_kokyaku_cd " +
+            	"FROM kokyaku_kanri_group_link " +
+            	"GROUP BY kokyaku_cd " +
+            ") kkgl "+
+            "ON " +
+            "	ko.kokyaku_cd = kkgl.kkgl_kokyaku_cd  " +
+
+            //WHERE句
             "/*BEGIN*/ " +
             "WHERE " +
             "/*IF skey.schCompanyCd!=null*/(ko.company_cd = /*skey.schCompanyCd*/1)/*END*/ " +
@@ -1795,6 +1807,7 @@ public interface KokyakuDao {
         "	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_tan_sex )  AS kyaTanSexDsp, " +
         "	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_ket_sex )  AS kyaKetSexDsp, " +
         "	GET_ITEM_NAME(/* HmConst.HCD_SEX_CD*/'0000000006', ko.kya_Dai_sex )  AS kyaDaiSexDsp, " +
+        "	kkgl.kokyaku_group_code, " +
         "	ko.* " +
         KOKYAKU_LIST_SQL;
 

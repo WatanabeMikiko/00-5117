@@ -537,6 +537,8 @@ public class Hmma01790DTask extends HmDTask {
 
 	}
 
+
+
 	/**
 	 * csvファイル出力
 	 *
@@ -599,6 +601,7 @@ public class Hmma01790DTask extends HmDTask {
 			tcolumn.add(selectChek("顧客コード",true));// 顧客コード
 			tcolumn.add(selectChek("顧客区分（個人：1/企業：2）",true)); // 顧客区分（個人：1/企業：2）
 			tcolumn.add(selectChek("当社担当コード",true));//担当コード
+			tcolumn.add(selectChek("顧客グループ",true));//顧客グループ
 			tcolumn.add(selectChek("姓",true));// 姓
 			tcolumn.add(selectChek("名",true));// 名
 			tcolumn.add(selectChek("フリガナ",true));// フリガナ
@@ -635,6 +638,8 @@ public class Hmma01790DTask extends HmDTask {
 			tcolumn.add(selectChek("ポイント残高",true));// ポイント残高
 			tcolumn.add(selectChek("最新来店日",true));// 最新来店日
 			tcolumn.add(selectChek("ログインパスワード",true));// ログインパスワード
+			tcolumn.add(selectChek("DM配信有無",true));//DM配信有無
+			tcolumn.add(selectChek("メルマガ配信有無",true));//メルマガ配信有無
 
 			//他社レセコン連携
 			if (this.outsideRezeptLinkFlg) {
@@ -765,6 +770,7 @@ public class Hmma01790DTask extends HmDTask {
     				column.add(selectChek(kyaDto.getKokyakuCd(),true));// 顧客コード
     				column.add(selectChek(kyaDto.getKyaKbn(),true)); // 顧客区分（個人：1/企業：2）
     				column.add(selectChek(kyaDto.getKyaTantouCd(),true));//当社担当コード
+    				column.add(selectChek(kyaDto.getKokyakuGroupCode(),true));//顧客グループ
     				column.add(selectChek(kyaDto.getKyaNameSei(),true));// 姓
     				column.add(selectChek(kyaDto.getKyaNameMei(),true));// 名
     				column.add(selectChek(kyaDto.getKyaFurigana(),true));// フリガナ
@@ -801,6 +807,8 @@ public class Hmma01790DTask extends HmDTask {
     				column.add(selectChek(kyaDto.getKyaPoint(),true));// ポイント
     				column.add(selectChek(kyaDto.getKyaLastPurchaseDate(),true));// 最新来店日
     				column.add(selectChek(kyaDto.getKyaPass(),true));// ログインパスワード
+    				column.add(selectChek(GrStr.boolToStr(kyaDto.isKyaDmFlg()),true));//DM配信有無
+    				column.add(selectChek(GrStr.boolToStr(kyaDto.isMgFlg()),true));//メルマガ配信有無
 
 					//他社レセコン連携
 					if (this.outsideRezeptLinkFlg) {

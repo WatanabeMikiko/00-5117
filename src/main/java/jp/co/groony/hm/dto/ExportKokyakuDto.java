@@ -214,6 +214,11 @@ public class ExportKokyakuDto extends KokyakuDto implements Serializable {
 	 */
 	private String csvOpeKbn;
 
+	/**
+	 * 顧客グループコード
+	 */
+	private String kokyakuGroupCode;
+
 
 
 	public ExportKokyakuDto() {
@@ -835,6 +840,20 @@ public class ExportKokyakuDto extends KokyakuDto implements Serializable {
 
 	public void setCsvOpeKbn(String csvOpeKbn) {
 		this.csvOpeKbn = csvOpeKbn;
+	}
+	/**
+	 * @return kokyakuGroupCode
+	 */
+	@Column("kokyaku_group_code")
+	public String getKokyakuGroupCode() {
+		return kokyakuGroupCode;
+	}
+
+	/**
+	 * @param kokyakuGroupCode セットする kokyakuGroupCode
+	 */
+	public void setKokyakuGroupCode(String kokyakuGroupCode) {
+		this.kokyakuGroupCode = kokyakuGroupCode;
 	}
 
 
