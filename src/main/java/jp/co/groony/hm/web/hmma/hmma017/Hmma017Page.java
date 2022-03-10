@@ -744,13 +744,13 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * 残役務表示フラグ
 	 */
 	@SubapplicationScope
-	public boolean checkbox1;
+	public boolean checkbox1 = true;
 
 	/**
 	 * 有効期限切れ表示フラグ
 	 */
 	@SubapplicationScope
-	public boolean checkbox2;
+	public boolean checkbox2 = true;
 
 /*----------------------------------------------*/
 /* ロジック										*/
