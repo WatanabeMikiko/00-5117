@@ -44,7 +44,12 @@ public class Hmma02812Page extends Hmma028Page {
 	 * 画面ロジック
 	 */
 	public transient Hmma02812Logic hmma02812Logic;
-
+	
+	/**
+	 * 会計済みフラグ
+	 */
+	@SubapplicationScope
+	public boolean completedFlag;
 	/**
 	 * 商品管理共通ロジック
 	 */
@@ -747,26 +752,27 @@ public class Hmma02812Page extends Hmma028Page {
 	 * @return Class
 	 */
 	public Class<?> doDeleteGoods() {
+		if(isNotCompleted()){
+			ReservationDetailsDto goodsTantouReservationDetailsDto = this.goodsTantouReservationDetailsDtoItems.get(this.goodsTantouReservationDetailsDtoIndex);
 
-		ReservationDetailsDto goodsTantouReservationDetailsDto = this.goodsTantouReservationDetailsDtoItems.get(this.goodsTantouReservationDetailsDtoIndex);
-
-		//goodsIdItemsから対象商品を削除（goodsIdItemsでremoveが使えなかったので削除文字列GOODS_CANCEL_STRを入れて削除扱いにした）
-		for (int i = 0; i < this.goodsIdItems.size(); i++) {
-			if (this.goodsIdItems.get(i).equals(goodsTantouReservationDetailsDto.getGoodsId())) {
-				this.goodsIdItems.set(i, ReservationLogic.GOODS_CANCEL_STR);
-				break;
+			//goodsIdItemsから対象商品を削除（goodsIdItemsでremoveが使えなかったので削除文字列GOODS_CANCEL_STRを入れて削除扱いにした）
+			for (int i = 0; i < this.goodsIdItems.size(); i++) {
+				if (this.goodsIdItems.get(i).equals(goodsTantouReservationDetailsDto.getGoodsId())) {
+					this.goodsIdItems.set(i, ReservationLogic.GOODS_CANCEL_STR);
+					break;
+				}
 			}
+			//商品工程担当者リストからも対象商品を削除
+			this.goodsTantouReservationDetailsDtoItems.remove(this.goodsTantouReservationDetailsDtoIndex);
+
+			//特定機材の有無
+			this.specificEquipmentUseFlg = this.useSpecificEquipment();
+
+			return null;
 		}
-		//商品工程担当者リストからも対象商品を削除
-		this.goodsTantouReservationDetailsDtoItems.remove(this.goodsTantouReservationDetailsDtoIndex);
-
-		//特定機材の有無
-		this.specificEquipmentUseFlg = this.useSpecificEquipment();
-
-		return null;
-	}
-
-
+		else {
+			return null;
+	}}
 	/**
 	 * コースチケット削除
 	 *
@@ -816,7 +822,19 @@ public class Hmma02812Page extends Hmma028Page {
 
 		return 0;
 	}
+	/**
+	 * 会計済みない
+	 * @return
+	 */
+	public boolean isNotCompleted() {
 
+		if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn) && completedFlag){
+			return false;
+		}
+
+		return true;
+	}
+	
 	/**
 	 * コースチケットの施術時間(分)
 	 * （setter無いとエラーになるから作った）

@@ -6,6 +6,7 @@ package jp.co.groony.hm.web.hmma.hmma028;
 import java.util.List;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.util.GrDate;
@@ -23,7 +24,12 @@ public class Hmma02811Page extends Hmma028Page {
 	 * 画面ロジック
 	 */
 	public transient Hmma02811Logic hmma02811Logic;
-
+	
+	/**
+	 * 会計済みフラグ
+	 */
+	@SubapplicationScope
+	public boolean completedFlag;
 	/**
 	 * 検索結果有無
 	 */
@@ -124,10 +130,14 @@ public class Hmma02811Page extends Hmma028Page {
 	 * @return JavaScript文字列
 	 */
 	public String getdoGoodsSelectLinkOnclick() {
+		if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn) && completedFlag){
+			return "";
+		}
+		else {
 		return "selectGoods(this, '" + this.goodsItems.get(this.goodsIndex).getGdsGoodsName().replace("\\", "\\\\") + "'"
 				+ ",'" + this.goodsItems.get(this.goodsIndex).getGdsGoodsId() + "'"
 				+ ",'" + this.goodsItems.get(this.goodsIndex).getGdsGoodsGroup() + "'"
 				+ ",'" + GrDate.timeToStr(this.goodsItems.get(this.goodsIndex).getWorkingHours(), "HH:mm") + "'"
 				+ ",'" + this.goodsItems.get(this.goodsIndex).getAdjustmentTime() + "');";
 	}
-}
+}}
