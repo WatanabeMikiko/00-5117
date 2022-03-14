@@ -1092,8 +1092,13 @@ public class Hmma21CommonLogic {
 			sexOtherCustomerSalesTax = ticketItems
 					.sexOtherSalesTotalCalcMaeukeTax(salesDailySummary.getSexOtherCustomerSalesTax());
 			vo = createUriageDisp(sexOtherCustomerSales, sexOtherCustomerSalesTax, totalSales);
+			// 送料(EC売上)
+			Long totalPostage = salesDailySummary.getTotalPostage();
+			// 送料(内税)
+			Long totalPostageTax = depositTax.calcTax(totalPostage);
+
 			sexOtherCustomerSales = vo.uriage;
-			sexOtherCustomerSalesTax = vo.uchizei;
+			sexOtherCustomerSalesTax = vo.uchizei + totalPostageTax;
 			sexOtherCustomerSalesRate = vo.rate;
 			sexOtherCustomerSalesRateDsp = vo.rateDisp;
 
@@ -1669,8 +1674,13 @@ public class Hmma21CommonLogic {
 			// クレジット売上(売上)
 			vo = createUriageDisp(ticketItems.creditSalesTotalCalcMaeuke(salesDailySummary.getCreditSales()),
 					salesDailySummary.getCreditSalesTax(), salesDailySummary.getTotalSales());
+			// 送料(EC売上)
+			Long totalPostage = salesDailySummary.getTotalPostage();
+			// 送料(内税)
+			Long totalPostageTax = depositTax.calcTax(totalPostage);
+
 			creditSales = vo.uriage;
-			creditSalesTax = vo.uchizei;
+			creditSalesTax = vo.uchizei + totalPostageTax;
 			creditSalesRate = vo.rate;
 			creditSalesRateDsp = vo.rateDisp;
 
