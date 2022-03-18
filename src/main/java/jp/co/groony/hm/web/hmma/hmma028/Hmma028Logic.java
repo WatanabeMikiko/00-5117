@@ -1623,10 +1623,10 @@ public class Hmma028Logic extends HmmaLogic {
 
 		if(sroot.startsWith("https://")){
 			url = sroot.replaceFirst("https://", "pkkarte://");
-			url += "view/hmms/hmms082/hmms08200.html?v=4&s=true";
+			url += "view/hmms/hmms082/hmms08200.html?v=5&s=true";
 		}else{
 			url = sroot.replaceFirst("http://", "pkkarte://");
-			url += "view/hmms/hmms082/hmms08200.html?v=4&s=false";
+			url += "view/hmms/hmms082/hmms08200.html?v=5&s=false";
 		}
 
 		url += "&c=" + companyCd.toString() + "&o=" + officeCd.toString() + "&t=" + termId + "&r=" + reservationCd.toString() + "&l=" + userId;
