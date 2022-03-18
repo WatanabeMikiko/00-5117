@@ -79,6 +79,7 @@ public class Hmma090G0Logic extends Hmma090Logic {
 		beautyDiagnosisTitleDto.setTitleDspOrder(page.dispOrderForIns);
 		beautyDiagnosisTitleDto.setTitleDspKbn(page.titleNameUseKbnForIns);
 		beautyDiagnosisTitleDto.setTitleCatalogKbn(page.titleCatalogKbnForIns);
+		beautyDiagnosisTitleDto.setTitleKbn(page.titleKbnForIns);
 		beautyDiagnosisTitleDto.setRegUser(page.getHansokuUserDto().getHaUserId());
 		beautyDiagnosisTitleDto.setRegDate(GrDate.getSysTimestamp());
 		beautyDiagnosisTitleDto.setUpdUser(page.getHansokuUserDto().getHaUserId());

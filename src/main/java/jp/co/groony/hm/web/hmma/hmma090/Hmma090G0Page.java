@@ -9,11 +9,6 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.web.hmma.logic.KarteLogic;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -23,6 +18,11 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.web.hmma.logic.KarteLogic;
 
 /**
  * Beauty診断タイトルのメンテナンス
@@ -64,7 +64,7 @@ public class Hmma090G0Page extends Hmma090Page {
 	 * Beauty診断タイトル名（追加用）
 	 */
 	@Required(target="doInsert")
-	@Length(maximum=100, target="doInsert")
+	@Length(maximum=30, target="doInsert")
 	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doInsert")
 	@PageScope
 	public String titleNameForIns;
@@ -103,6 +103,13 @@ public class Hmma090G0Page extends Hmma090Page {
 	public boolean kobetuTitleCatalogKbnForIns;
 
 	/**
+	 * Beauty診断回答区分、0:単一回答、1:複数回答、2:自由回答（追加用）
+	 */
+	@Required(target="doInsert")
+	@PageScope
+	public String titleKbnForIns;
+
+	/**
 	 *  Beauty診断タイトルリストインデックス
 	 */
 	@SubapplicationScope
@@ -125,7 +132,7 @@ public class Hmma090G0Page extends Hmma090Page {
 	 * Beauty診断タイトルリスト項目（タイトル名）
 	 */
 	@Required(target="doUpdate")
-	@Length(maximum=100, target="doUpdate")
+	@Length(maximum=30, target="doUpdate")
 	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doUpdate")
 	@PageScope
 	public String titleCategoryName;
@@ -143,6 +150,13 @@ public class Hmma090G0Page extends Hmma090Page {
 	@Required(target="doUpdate")
 	@PageScope
 	public boolean dspUseKbn;
+
+	/**
+	 * Beauty診断タイトルリスト項目（回答区分、0:単一回答、1:複数回答、2:自由回答）
+	 */
+	@Required(target="doUpdate")
+	@PageScope
+	public String titleKbn;
 
 	/**
 	 *  カタログ 使用する/使用しない（一覧用）
@@ -223,6 +237,8 @@ public class Hmma090G0Page extends Hmma090Page {
 					this.hansokuUserDto.getCompanyCd(),
 					this.hansokuUserDto.getTenpoGroupNo(), HmConst.SERVICE_CD_TABLET);
 		}
+
+		this.titleKbnForIns = HmConst.BEAUTY_DETAILS_TITLEKBN_SINGLE;
 
 		//Beauty診断タイトルリストの取得
 		this.beautyDiagnosisTitleDtoItems = this.hmma090G0Logic.getBeautyDiagnosisTitleDtoList(this.getHansokuUserDto().getCompanyCd());
@@ -356,6 +372,7 @@ public class Hmma090G0Page extends Hmma090Page {
 		//入力領域のクリア
 		this.dispOrderForIns = null;
 		this.titleNameForIns = null;
+		this.titleKbnForIns = HmConst.BEAUTY_DETAILS_TITLEKBN_SINGLE;
 
 		return null;
 	}
@@ -382,7 +399,8 @@ public class Hmma090G0Page extends Hmma090Page {
 						(!wkBeautyDiagnosisTitleDto.getTitleCategoryName().equals(beautyDiagnosisTitleDto.getTitleCategoryName()) ||
 						 !wkBeautyDiagnosisTitleDto.getTitleDspOrder().equals(beautyDiagnosisTitleDto.getTitleDspOrder()) ||
 						  wkBeautyDiagnosisTitleDto.isDspUseKbn() != beautyDiagnosisTitleDto.isDspUseKbn()||
-						  wkBeautyDiagnosisTitleDto.isCatalogNameUseKbn() != beautyDiagnosisTitleDto.isCatalogNameUseKbn() )
+						  wkBeautyDiagnosisTitleDto.isCatalogNameUseKbn() != beautyDiagnosisTitleDto.isCatalogNameUseKbn() ||
+						  !wkBeautyDiagnosisTitleDto.getTitleKbn().equals(beautyDiagnosisTitleDto.getTitleKbn()))
 					){
 
 						// 同一表示順データ　チェック

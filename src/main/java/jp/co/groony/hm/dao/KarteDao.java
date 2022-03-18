@@ -300,6 +300,29 @@ public interface KarteDao {
 	public List<KarteDto> selectKarteImageList(Integer companyCd, Integer schOfficeCd, String kaiinNo, Timestamp startDate, Timestamp endDate, Integer offset, Integer limit);
 
 	/**
+	 * 電子カルテが存在するか？（過去に保存しているか検知する）
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return 存在する:true 存在しない:false
+	 */
+	@Sql(	"SELECT " +
+				"EXISTS( " +
+					"SELECT " +
+						"* " +
+					"FROM " +
+						"karte " +
+					"WHERE " +
+						"company_cd = /*companyCd*/ " +
+						"AND office_cd = /*officeCd*/ " +
+						"AND term_id = /*termId*/ " +
+						"AND reservation_cd = /*reservationCd*/ " +
+				") ")
+	@Arguments({"companyCd", "officeCd", "termId", "reservationCd"})
+	public boolean selectExistsKarte(Integer companyCd, Integer officeCd, String termId, Long reservationCd);
+
+	/**
 	 * @param karteDto
 	 * @return
 	 */

@@ -8080,6 +8080,19 @@ public class HmConst {
 	 */
 	public static final String BEAUTY_DETAILS_USEKBN_01 = "1";
 
+	/**
+	 * Beauty診断回答区分（単一回答:0）
+	 */
+	public static final String BEAUTY_DETAILS_TITLEKBN_SINGLE = "0";
+	/**
+	 * Beauty診断回答区分（複数回答:1）
+	 */
+	public static final String BEAUTY_DETAILS_TITLEKBN_MULTIPLE = "1";
+	/**
+	 * Beauty診断回答区分（自由回答:2）
+	 */
+	public static final String BEAUTY_DETAILS_TITLEKBN_FREE = "2";
+
 /*----------------------------------------------*/
 /* 電子カルテ									*/
 /*----------------------------------------------*/

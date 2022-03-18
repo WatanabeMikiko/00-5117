@@ -5,12 +5,12 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
 
 /**
  * @author T.Ohuchi
@@ -117,6 +117,7 @@ public interface BeautyDiagnosisTitleDao {
 				", title.reg_date as reg_date " +
 				", title.upd_user as upd_user " +
 				", title.upd_date as upd_date " +
+				", title.title_kbn " +
 			"FROM " +
 				"office o " +
 			"INNER JOIN " +

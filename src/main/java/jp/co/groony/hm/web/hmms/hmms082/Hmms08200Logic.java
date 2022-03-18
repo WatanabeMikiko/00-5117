@@ -24,7 +24,7 @@ import jp.co.groony.hm.dao.BeautyDiagnosisDetailsDao;
 import jp.co.groony.hm.dao.BeautyDiagnosisTitleDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.KarteDao;
-import jp.co.groony.hm.dao.KarteFeatureDao;
+import jp.co.groony.hm.dao.KarteFeatureBeautyDiagnosisDao;
 import jp.co.groony.hm.dao.KarteSettingDao;
 import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.OfficeDao;
@@ -37,7 +37,7 @@ import jp.co.groony.hm.dao.SalesDetailsDao;
 import jp.co.groony.hm.dao.TenpoGroupMappingDao;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.KarteDto;
-import jp.co.groony.hm.dto.KarteFeatureDto;
+import jp.co.groony.hm.dto.KarteFeatureBeautyDiagnosisDto;
 import jp.co.groony.hm.dto.KarteSettingDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.OfficeDto;
@@ -91,9 +91,9 @@ public class Hmms08200Logic extends Hmms082Logic {
 	 */
 	public KarteDao karteDao;
 	/**
-	 * カルテ特徴情報 DAO
+	 * 電子カルテビューティー診断情報Dao
 	 */
-	public KarteFeatureDao karteFeatureDao;
+	public KarteFeatureBeautyDiagnosisDao karteFeatureBeautyDiagnosisDao;
 	/**
 	 * カルテ大項目 DAO
 	 */
@@ -546,19 +546,33 @@ public class Hmms08200Logic extends Hmms082Logic {
 		//特徴
 		List<HashMap<String, Object>> featureMapList = new ArrayList<HashMap<String, Object>>();
 
-		List<KarteFeatureDto> featureList = this.karteFeatureDao.selectKarteFeatureList(companyCd, officeCd, termId, reservationCd);
+		//電子カルテデータが存在するか？（存在しない場合過去に保存していない）
+		boolean karteExists = this.karteDao.selectExistsKarte(companyCd, officeCd, termId, reservationCd);
 
-		for(KarteFeatureDto feature : featureList){
+		List<KarteFeatureBeautyDiagnosisDto> featureList = null;
+
+		//if(karteExists) {
+			//電子カルテデータがある場合はそのデータを使用する
+			featureList = this.karteFeatureBeautyDiagnosisDao.selectKarteFeatureBeautyDiagnosisList(companyCd, officeCd, termId, reservationCd);
+		//}else {
+			//
+		//}
+
+		/*List<KarteFeatureDto> */
+
+		for(KarteFeatureBeautyDiagnosisDto feature : featureList){
 
 			HashMap<String, Object> featureMap = new HashMap<String, Object>();
 
 			featureMap.put("titleCd", feature.getTitleCategoryCd());
 			featureMap.put("titleName", feature.getTitleCategoryName());
 			featureMap.put("titleOrder", feature.getTitleDspOrder());
+			featureMap.put("titleKbn", feature.getTitleKbn());
 			featureMap.put("detailsCd", feature.getDetailsCategoryCd());
 			featureMap.put("detailsName", feature.getDetailsCategoryName());
 			featureMap.put("detailsOrder", feature.getDetailsDspOrder());
 			featureMap.put("detailsSelected", feature.isDetailsSelected());
+			featureMap.put("freeAnswer", feature.getDetailsTextFreeAnswer());
 
 			featureMapList.add(featureMap);
 		}
@@ -1299,31 +1313,82 @@ public class Hmms08200Logic extends Hmms082Logic {
 
 		}
 
-		this.karteFeatureDao.deleteByReservationCd(companyCd, officeCd, termId, reservationCd);
+		this.karteFeatureBeautyDiagnosisDao.deleteByReservationCd(companyCd, officeCd, termId, reservationCd);
 
 		@SuppressWarnings("unchecked")
 		List<Map<String, Object>> featureMapList = JSON.decode(featureListJson, List.class);
 		for(Map<String, Object> featureMap : featureMapList){
 
 			Integer titleCd = Integer.parseInt(featureMap.get("titleCd").toString());
-			Integer detailsCd = null;
+
 			if(featureMap.containsKey("detailsCd")){
-				detailsCd = Integer.parseInt(featureMap.get("detailsCd").toString());
+
+				//単一回答
+				Integer detailsCd = Integer.parseInt(featureMap.get("detailsCd").toString());
+
+				KarteFeatureBeautyDiagnosisDto karteFeatureBeautyDiagnosis = new KarteFeatureBeautyDiagnosisDto();
+				karteFeatureBeautyDiagnosis.setCompanyCd(companyCd);
+				karteFeatureBeautyDiagnosis.setOfficeCd(officeCd);
+				karteFeatureBeautyDiagnosis.setTermId(termId);
+				karteFeatureBeautyDiagnosis.setReservationCd(reservationCd);
+				karteFeatureBeautyDiagnosis.setTitleCategoryCd(titleCd);
+				karteFeatureBeautyDiagnosis.setDetailsCategoryCd(detailsCd);
+				karteFeatureBeautyDiagnosis.setDetailsTextFreeAnswer(null);
+				karteFeatureBeautyDiagnosis.setRegUser(userId);
+				karteFeatureBeautyDiagnosis.setRegDate(GrDate.getSysTimestamp());
+				karteFeatureBeautyDiagnosis.setUpdUser(userId);
+				karteFeatureBeautyDiagnosis.setTimestamp(GrDate.getSysTimestamp());
+
+				this.karteFeatureBeautyDiagnosisDao.insert(karteFeatureBeautyDiagnosis);
+
+			}else if(featureMap.containsKey("multipleDetailsCd")) {
+
+				//複数回答
+				@SuppressWarnings("unchecked")
+				List<Object> multipleDetailsCd = (List<Object>)featureMap.get("multipleDetailsCd");
+
+				for(Object detailsCdObj : multipleDetailsCd) {
+
+					Integer detailsCd = Integer.parseInt(detailsCdObj.toString());
+
+					KarteFeatureBeautyDiagnosisDto karteFeatureBeautyDiagnosis = new KarteFeatureBeautyDiagnosisDto();
+					karteFeatureBeautyDiagnosis.setCompanyCd(companyCd);
+					karteFeatureBeautyDiagnosis.setOfficeCd(officeCd);
+					karteFeatureBeautyDiagnosis.setTermId(termId);
+					karteFeatureBeautyDiagnosis.setReservationCd(reservationCd);
+					karteFeatureBeautyDiagnosis.setTitleCategoryCd(titleCd);
+					karteFeatureBeautyDiagnosis.setDetailsCategoryCd(detailsCd);
+					karteFeatureBeautyDiagnosis.setDetailsTextFreeAnswer(null);
+					karteFeatureBeautyDiagnosis.setRegUser(userId);
+					karteFeatureBeautyDiagnosis.setRegDate(GrDate.getSysTimestamp());
+					karteFeatureBeautyDiagnosis.setUpdUser(userId);
+					karteFeatureBeautyDiagnosis.setTimestamp(GrDate.getSysTimestamp());
+
+					this.karteFeatureBeautyDiagnosisDao.insert(karteFeatureBeautyDiagnosis);
+
+				}
+
+			}else if(featureMap.containsKey("freeAnswer")) {
+
+				//フリー回答
+				String freeAnswer = featureMap.get("freeAnswer").toString();
+
+				KarteFeatureBeautyDiagnosisDto karteFeatureBeautyDiagnosis = new KarteFeatureBeautyDiagnosisDto();
+				karteFeatureBeautyDiagnosis.setCompanyCd(companyCd);
+				karteFeatureBeautyDiagnosis.setOfficeCd(officeCd);
+				karteFeatureBeautyDiagnosis.setTermId(termId);
+				karteFeatureBeautyDiagnosis.setReservationCd(reservationCd);
+				karteFeatureBeautyDiagnosis.setTitleCategoryCd(titleCd);
+				karteFeatureBeautyDiagnosis.setDetailsCategoryCd(0);
+				karteFeatureBeautyDiagnosis.setDetailsTextFreeAnswer(freeAnswer);
+				karteFeatureBeautyDiagnosis.setRegUser(userId);
+				karteFeatureBeautyDiagnosis.setRegDate(GrDate.getSysTimestamp());
+				karteFeatureBeautyDiagnosis.setUpdUser(userId);
+				karteFeatureBeautyDiagnosis.setTimestamp(GrDate.getSysTimestamp());
+
+				this.karteFeatureBeautyDiagnosisDao.insert(karteFeatureBeautyDiagnosis);
+
 			}
-
-			KarteFeatureDto karteFeature = new KarteFeatureDto();
-			karteFeature.setCompanyCd(companyCd);
-			karteFeature.setOfficeCd(officeCd);
-			karteFeature.setTermId(termId);
-			karteFeature.setReservationCd(reservationCd);
-			karteFeature.setTitleCategoryCd(titleCd);
-			karteFeature.setDetailsCategoryCd(detailsCd);
-			karteFeature.setRegUser(userId);
-			karteFeature.setRegDate(GrDate.getSysTimestamp());
-			karteFeature.setUpdUser(userId);
-			karteFeature.setTimestamp(GrDate.getSysTimestamp());
-
-			this.karteFeatureDao.insert(karteFeature);
 
 		}
 

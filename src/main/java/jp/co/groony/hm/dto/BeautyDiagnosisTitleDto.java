@@ -91,6 +91,11 @@ public class BeautyDiagnosisTitleDto implements Serializable {
 	public boolean catalogNameUseKbn;
 
 	/**
+	 * 回答区分、0:単一回答、1:複数回答、2:自由回答
+	 */
+	private String titleKbn;
+
+	/**
 	 * 登録ユーザ
 	 */
 	private String regUser;
@@ -342,6 +347,19 @@ public class BeautyDiagnosisTitleDto implements Serializable {
 	 */
 	public void setUpdDate(Timestamp updDate) {
 	    this.updDate = updDate;
+	}
+
+	/**
+	 * @return titleKbn
+	 */
+	public String getTitleKbn() {
+		return titleKbn;
+	}
+	/**
+	 * @param titleKbn セットする titleKbn
+	 */
+	public void setTitleKbn(String titleKbn) {
+		this.titleKbn = titleKbn;
 	}
 
 }

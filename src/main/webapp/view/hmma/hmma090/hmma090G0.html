@@ -105,6 +105,18 @@ xml:lang="ja" lang="ja">
 							&nbsp;&nbsp;<label><input type="radio" name="kobetuTitleDspKbnForIns" value="false" checked="checked" />表示しない</label>
 					</td>
 				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>回答区分<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<span id="titleKbnForIns">
+							&nbsp;&nbsp;<label><input type="radio" name="titleKbnForIns" value="0" />単一回答</label>&nbsp;／
+							&nbsp;&nbsp;<label><input type="radio" name="titleKbnForIns" value="1" />複数回答</label>&nbsp;／
+							&nbsp;&nbsp;<label><input type="radio" name="titleKbnForIns" value="2" />フリー回答</label>
+						</span>
+					</td>
+				</tr>
 				<tr style="display: none;">
 					<th class="nowrap" width="10%">
 						<p>カタログの使用有無<span class="hissu"></span></p>
@@ -151,6 +163,9 @@ xml:lang="ja" lang="ja">
 						<td class="nowrap">
 							<p>タイトルの表示</p>
 						</td>
+						<td class="nowrap">
+							<p>回答区分</p>
+						</td>
 						<td class="nowrap" style="display: none;">
 							<p>カタログの使用</p>
 						</td>
@@ -188,6 +203,13 @@ xml:lang="ja" lang="ja">
 								&nbsp;&nbsp;<label><input type="radio" name="dspUseKbn" value="false"/>&nbsp;表示しない</label>
 							</span>
 							<input type="hidden" id="dspUseKbn" />
+						</td>
+						<td class="nowrap" style="padding-left:0;" width="15%" >
+							<span id="titleKbn">
+								&nbsp;&nbsp;<label><input type="radio" name="titleKbn" value="0"/>&nbsp;単一回答</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="titleKbn" value="1"/>&nbsp;複数回答</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="titleKbn" value="2"/>&nbsp;フリー回答</label>
+							</span>
 						</td>
 						<td class="nowrap" style="padding-left:0;display: none;" width="15%">
 							<span id="catalogNameUseKbn">
