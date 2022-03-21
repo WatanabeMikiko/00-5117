@@ -8941,6 +8941,11 @@ public class HmConst {
 	 */
 	public static final String HMML02004_MAINTENANCEMESSAGE = "hmml02004.MaintenanceMessage";
 
+	/**
+	 * メンテナンスメッセージ(hmml01006)
+	 */
+	public static final String HMML01006_MAINTENANCEMESSAGE = "hmml01006.MaintenanceMessage";
+
 	/*----------------------------------------------*/
 /* 請求統計集計バッチ制御							*/
 /*----------------------------------------------*/

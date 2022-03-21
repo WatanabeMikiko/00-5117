@@ -225,6 +225,12 @@ public class Hmml01006Page extends Hmml010Page {
 	public int scrollval;
 	//public String scrollval;
 
+	/**
+	 * メンテナンスメッセージ
+	 */
+	@PageScope
+	public String maintenanceMsg;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -329,6 +335,12 @@ public class Hmml01006Page extends Hmml010Page {
 
 		// OMGカスタマイズ適用判定
 		this.omgFlg = this.isCustomizeOMG();
+
+		// メンテナンスメッセージ取得
+		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
+		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
+			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML01006_MAINTENANCEMESSAGE);
+		}
 
 		return null;
 	}
