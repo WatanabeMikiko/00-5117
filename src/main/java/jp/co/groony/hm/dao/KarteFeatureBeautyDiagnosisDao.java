@@ -246,7 +246,7 @@ public interface KarteFeatureBeautyDiagnosisDao {
 	 */
 	@Sql(	"DELETE " +
 			"FROM " +
-				"karte_feature " +
+				"karte_feature_beauty_diagnosis " +
 			"WHERE " +
 				"company_cd = /*companyCd*/ " +
 				"AND office_cd = /*officeCd*/ " +
