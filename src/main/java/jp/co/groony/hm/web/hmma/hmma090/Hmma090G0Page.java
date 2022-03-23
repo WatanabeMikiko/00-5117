@@ -515,6 +515,8 @@ public class Hmma090G0Page extends Hmma090Page {
 		//奇数行
 		if((beautyDiagnosisTitleDtoIndex + 1) % 2 == 0)ret += HmConst.CLASS_TABLE_ALT;
 
+		ret += "sgrow ";
+
 		return ret;
 	}
 

@@ -551,14 +551,20 @@ public class Hmms08200Logic extends Hmms082Logic {
 
 		List<KarteFeatureBeautyDiagnosisDto> featureList = null;
 
-		//if(karteExists) {
-			//電子カルテデータがある場合はそのデータを使用する
+		if(karteExists) {
+			//電子カルテデータがある場合はそのデータからビューティー診断情報を取得する
 			featureList = this.karteFeatureBeautyDiagnosisDao.selectKarteFeatureBeautyDiagnosisList(companyCd, officeCd, termId, reservationCd);
-		//}else {
-			//
-		//}
-
-		/*List<KarteFeatureDto> */
+		}else {
+			//電子カルテデータがない場合は予約日が一番新しい電子カルテデータを取得する
+			KarteDto lastKarte = this.karteDao.selectLastKarteByKaiinNo(companyCd, officeCd, karte.getKaiinNo());
+			if(lastKarte != null) {
+				//予約日が一番新しい電子カルテデータからビューティー診断情報を取得する
+				featureList = this.karteFeatureBeautyDiagnosisDao.selectKarteFeatureBeautyDiagnosisList(companyCd, officeCd, lastKarte.getTermId(), lastKarte.getReservationCd());
+			}else {
+				//予約日が一番新しい電子カルテデータもない場合は、該当する電子カルテデータでビューティー診断情報を取得する（ビューティー診断情報は初期状態）
+				featureList = this.karteFeatureBeautyDiagnosisDao.selectKarteFeatureBeautyDiagnosisList(companyCd, officeCd, termId, reservationCd);
+			}
+		}
 
 		for(KarteFeatureBeautyDiagnosisDto feature : featureList){
 

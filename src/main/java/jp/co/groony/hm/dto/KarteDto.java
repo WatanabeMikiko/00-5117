@@ -682,6 +682,11 @@ public class KarteDto implements Serializable {
 	private Integer dispOrder;
 
 	/**
+	 * 会員番号
+	 */
+	private String kaiinNo;
+
+	/**
 	 * @return companyCd
 	 */
 	@Column("company_cd")
@@ -3479,4 +3484,19 @@ public class KarteDto implements Serializable {
 	public void setDispOrder(Integer dispOrder) {
 		this.dispOrder = dispOrder;
 	}
+
+	/**
+	 * @return kaiinNo
+	 */
+	public String getKaiinNo() {
+		return kaiinNo;
+	}
+
+	/**
+	 * @param kaiinNo セットする kaiinNo
+	 */
+	public void setKaiinNo(String kaiinNo) {
+		this.kaiinNo = kaiinNo;
+	}
+
 }

@@ -90,7 +90,8 @@ public interface KarteDao {
 				"k.upd_date, " +
 				"r.reservation_date, " +
 				"COALESCE(ko.kya_sex, r.kya_sex) AS kya_sex, " +
-				"o.of_name " +
+				"o.of_name, " +
+				"r.kaiin_no " +
 			"FROM " +
 				"reservation r " +
 			"LEFT JOIN " +
@@ -321,6 +322,34 @@ public interface KarteDao {
 				") ")
 	@Arguments({"companyCd", "officeCd", "termId", "reservationCd"})
 	public boolean selectExistsKarte(Integer companyCd, Integer officeCd, String termId, Long reservationCd);
+
+	/**
+	 * 顧客の予約日が一番最後の電子カルテデータを取得する
+	 * @param companyCd
+	 * @param officeCd
+	 * @param kaiinNo
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"k.* " +
+			"FROM " +
+				"reservation r " +
+			"INNER JOIN " +
+				"karte k " +
+			"ON " +
+				"r.company_cd =  k.company_cd " +
+				"AND r.office_cd = k.office_cd " +
+				"AND r.term_id =  k.term_id " +
+				"AND r.reservation_cd =  k.reservation_cd " +
+			"WHERE " +
+				"r.company_cd = /*companyCd*/ " +
+				"AND r.office_cd = /*officeCd*/ " +
+				"AND r.kaiin_no = /*kaiinNo*/ " +
+			"ORDER BY " +
+				"r.reservation_date DESC, k.upd_date DESC " +
+			"LIMIT 1 ")
+	@Arguments({"companyCd", "officeCd", "kaiinNo"})
+	public KarteDto selectLastKarteByKaiinNo(Integer companyCd, Integer officeCd, String kaiinNo);
 
 	/**
 	 * @param karteDto
