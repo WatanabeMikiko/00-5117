@@ -219,6 +219,65 @@ public interface KarteFeatureBeautyDiagnosisDao {
 	public List<KarteFeatureBeautyDiagnosisDto> selectKarteFeatureBeautyDiagnosisList(Integer companyCd, Integer officeCd, String termId, Long reservationCd);
 
 	/**
+	 * カルテ特徴情報一覧取得（表示用）
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"bdt.title_category_cd, " +
+				"bdt.title_category_name, " +
+				"bdt.title_dsp_order, " +
+				"bdt.title_kbn, " +
+				"kfbd.details_category_cd, " +
+				"bdd.details_category_name, " +
+				"bdd.details_dsp_order, " +
+				"kfbd.details_text_free_answer " +
+			"FROM " +
+				"reservation r " +
+			"LEFT JOIN " +
+				"karte k " +
+			"ON " +
+				"r.company_cd =  k.company_cd " +
+				"AND r.office_cd = k.office_cd " +
+				"AND r.term_id =  k.term_id " +
+				"AND r.reservation_cd =  k.reservation_cd " +
+			"INNER JOIN " +
+				"beauty_diagnosis_title bdt " +
+			"ON " +
+				"r.company_cd = bdt.company_cd " +
+				"AND r.office_cd = bdt.office_cd " +
+				"AND bdt.title_dsp_kbn = '" + HmConst.BEAUTY_TITLE_USEKBN_01 + "' " +
+			"LEFT JOIN " +
+				"karte_feature_beauty_diagnosis kfbd " +
+			"ON " +
+				"k.company_cd = kfbd.company_cd " +
+				"AND k.office_cd = kfbd.office_cd " +
+				"AND k.term_id = kfbd.term_id " +
+				"AND k.reservation_cd = kfbd.reservation_cd " +
+				"AND bdt.title_category_cd = kfbd.title_category_cd " +
+			"LEFT JOIN " +
+				"beauty_diagnosis_details bdd " +
+			"ON " +
+				"bdt.company_cd = bdd.company_cd " +
+				"AND bdt.office_cd = bdd.office_cd " +
+				"AND bdt.title_category_cd = bdd.title_category_cd " +
+				"AND bdd.details_dsp_kbn = '" + HmConst.BEAUTY_DETAILS_USEKBN_01 + "' " +
+				"AND kfbd.details_category_cd = bdd.details_category_cd " +
+			"WHERE " +
+				"r.company_cd = /*companyCd*/ " +
+				"AND r.office_cd = /*officeCd*/ " +
+				"AND r.term_id = /*termId*/ " +
+				"AND r.reservation_cd = /*reservationCd*/ " +
+				"AND NOT r.delete_flag " +
+			"ORDER BY " +
+				"bdt.title_dsp_order ASC, details_dsp_order ASC ")
+	@Arguments({ "companyCd", "officeCd", "termId", "reservationCd" })
+	public List<KarteFeatureBeautyDiagnosisDto> selectKarteFeatureBeautyDiagnosisDispList(Integer companyCd, Integer officeCd, String termId, Long reservationCd);
+
+	/**
 	 * @param karteFeatureBeautyDiagnosisDto
 	 * @return
 	 */

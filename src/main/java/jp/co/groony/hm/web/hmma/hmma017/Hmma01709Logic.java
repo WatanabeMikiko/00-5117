@@ -7,13 +7,13 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.KarteDao;
-import jp.co.groony.hm.dao.KarteFeatureDao;
+import jp.co.groony.hm.dao.KarteFeatureBeautyDiagnosisDao;
 import jp.co.groony.hm.dao.KarteSettingDao;
 import jp.co.groony.hm.dao.ReservationDetailsDao;
 import jp.co.groony.hm.dto.DisKojinKokyakuItemDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KarteDto;
-import jp.co.groony.hm.dto.KarteFeatureDto;
+import jp.co.groony.hm.dto.KarteFeatureBeautyDiagnosisDto;
 import jp.co.groony.hm.dto.KarteSettingDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
@@ -49,9 +49,9 @@ public class Hmma01709Logic extends Hmma017Logic {
 	public KarteDao karteDao;
 
 	/**
-	 * カルテ特徴情報 DAO
+	 * 電子カルテビューティー診断情報Dao
 	 */
-	public KarteFeatureDao karteFeatureDao;
+	public KarteFeatureBeautyDiagnosisDao karteFeatureBeautyDiagnosisDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -201,15 +201,52 @@ public class Hmma01709Logic extends Hmma017Logic {
 	}
 
 	/**
-	 * カルテの特徴一覧を取得する
+	 * 電子カルテビューティー診断一覧を取得する
 	 * @param companyCd
 	 * @param officeCd
 	 * @param termId
 	 * @param reservationCd
 	 * @return
 	 */
-	public List<KarteFeatureDto> selectKarteFeature(Integer companyCd, Integer officeCd, String termId, Long reservationCd){
-		return this.karteFeatureDao.selectKarteFeatureDisp(companyCd, officeCd, termId, reservationCd);
+	public List<KarteFeatureBeautyDiagnosisDto> selectKarteFeatureBeautyDiagnosis(Integer companyCd, Integer officeCd, String termId, Long reservationCd){
+
+		//ベースにするデータを取得
+		List<KarteFeatureBeautyDiagnosisDto> baseList = this.karteFeatureBeautyDiagnosisDao.selectKarteFeatureBeautyDiagnosisDispList(companyCd, officeCd, termId, reservationCd);
+
+		//回答用リスト
+		List<KarteFeatureBeautyDiagnosisDto> retList = new ArrayList<KarteFeatureBeautyDiagnosisDto>();
+
+		for(KarteFeatureBeautyDiagnosisDto baseDto : baseList) {
+
+			if(baseDto.getDetailsCategoryCd() != null) {
+				if(baseDto.getDetailsCategoryCd() == 0) {
+					//フリー回答の場合
+					baseDto.setDetailsDisplay(replaceNewLineToBrTag(baseDto.getDetailsTextFreeAnswer()));
+				}else {
+					//フリー回答以外の場合
+					baseDto.setDetailsDisplay(baseDto.getDetailsCategoryName());
+				}
+			}
+
+			//回答用リストに追加済みか調べる
+			boolean existFlag = false;
+			for(KarteFeatureBeautyDiagnosisDto retDto : retList) {
+				if(baseDto.getTitleCategoryCd().equals(retDto.getTitleCategoryCd())) {
+					//回答用リストに追加済みの場合、小項目表示用に今回の値を追記する
+					existFlag = true;
+					retDto.setDetailsDisplay(retDto.getDetailsDisplay() + "、" + baseDto.getDetailsDisplay());
+					break;
+				}
+			}
+
+			//回答用リストに存在しなかった場合追加する
+			if(!existFlag) {
+				retList.add(baseDto);
+			}
+
+		}
+
+		return retList;
 	}
 
 	/**

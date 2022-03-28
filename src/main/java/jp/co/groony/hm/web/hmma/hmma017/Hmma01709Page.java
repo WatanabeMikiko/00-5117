@@ -1,19 +1,25 @@
 package jp.co.groony.hm.web.hmma.hmma017;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+
+import org.apache.commons.lang.math.NumberUtils;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.RedirectScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.DisKojinKokyakuItemDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KarteDto;
-import jp.co.groony.hm.dto.KarteFeatureDto;
+import jp.co.groony.hm.dto.KarteFeatureBeautyDiagnosisDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.KokyakuKanriGroupDto;
 import jp.co.groony.hm.dto.KokyakuKanriGroupLinkDto;
@@ -25,14 +31,6 @@ import jp.co.groony.hm.logic.TenpoGroupLogic;
 import jp.co.groony.hm.web.hmma.hmma021.Hmma021E1Page;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.apache.commons.lang.math.NumberUtils;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.RedirectScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * 顧客個人詳細（電子カルテ）
@@ -253,22 +251,22 @@ public class Hmma01709Page extends Hmma017Page{
 	 * 選択中カルテの特徴一覧
 	 */
 	@PageScope
-	public List<KarteFeatureDto> selectKarteFeatureItems;
+	public List<KarteFeatureBeautyDiagnosisDto> selectKarteFeatureBeautyDiagnosisItems;
 	/**
 	 * 選択中カルテの特徴インデックス
 	 */
 	@PageScope
-	public int selectKarteFeatureIndex;
+	public int selectKarteFeatureBeautyDiagnosisIndex;
 	/**
 	 * 選択中カルテの特徴一覧の大項目名称
 	 */
 	@PageScope
 	public String titleCategoryName;
 	/**
-	 * 選択中カルテの特徴一覧の小項目名称
+	 * 選択中カルテの特徴一覧の小項目表示用
 	 */
 	@PageScope
-	public String detailsCategoryName;
+	public String detailsDisplay;
 	/**
 	 * 選択中カルテの画像情報一覧
 	 */
@@ -811,7 +809,7 @@ public class Hmma01709Page extends Hmma017Page{
 			this.selectImage4LiveMembersDispFlag = karte.isImage4LiveMembersDispFlag();
 			this.selectMemoText = this.hmma01709Logic.replaceNewLineToBrTag(karte.getMemoText());
 			this.selectKyaSex  = karte.getKyaSex();
-			this.selectKarteFeatureItems = this.hmma01709Logic.selectKarteFeature(this.getHansokuUserDto().getCompanyCd(), this.selectOfficeCd, this.selectTermId, this.selectReservationCd);
+			this.selectKarteFeatureBeautyDiagnosisItems = this.hmma01709Logic.selectKarteFeatureBeautyDiagnosis(this.getHansokuUserDto().getCompanyCd(), this.selectOfficeCd, this.selectTermId, this.selectReservationCd);
 			//カスタマイズ有りのときカルテパス取得
 			if(isKarteDispCountFlag()){
 				//カルテ画像一覧情報をリストで取得
@@ -1101,7 +1099,7 @@ public class Hmma01709Page extends Hmma017Page{
 	 */
 	public String getSelectKarteFeatureTrOpenTag(){
 		//奇数行の場合はtrの開始タグを表示する
-		if((this.selectKarteFeatureIndex + 1) % 2 == 0){
+		if((this.selectKarteFeatureBeautyDiagnosisIndex + 1) % 2 == 0){
 			return "";
 		}else{
 			return "<tr>";
@@ -1114,9 +1112,9 @@ public class Hmma01709Page extends Hmma017Page{
 	 */
 	public String getSelectKarteFeatureTrCloseTag(){
 		//最後の場合か偶数行の場合はtr終了タグを表示する
-		if(this.selectKarteFeatureIndex == this.selectKarteFeatureItems.size() - 1){
+		if(this.selectKarteFeatureBeautyDiagnosisIndex == this.selectKarteFeatureBeautyDiagnosisItems.size() - 1){
 			return "</tr>";
-		}else if((this.selectKarteFeatureIndex + 1) % 2 == 0){
+		}else if((this.selectKarteFeatureBeautyDiagnosisIndex + 1) % 2 == 0){
 			return "</tr>";
 		}else{
 			return "";

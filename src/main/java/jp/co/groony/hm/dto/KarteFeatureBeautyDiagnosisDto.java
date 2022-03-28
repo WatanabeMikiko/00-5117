@@ -89,6 +89,11 @@ public class KarteFeatureBeautyDiagnosisDto implements Serializable {
 	private boolean detailsSelected;
 
 	/**
+	 * 小項目表示用
+	 */
+	private String detailsDisplay;
+
+	/**
 	 * @return companyCd
 	 */
 	@Column("company_cd")
@@ -335,6 +340,20 @@ public class KarteFeatureBeautyDiagnosisDto implements Serializable {
 	 */
 	public void setDetailsSelected(boolean detailsSelected) {
 		this.detailsSelected = detailsSelected;
+	}
+
+	/**
+	 * @return detailsDisplay
+	 */
+	public String getDetailsDisplay() {
+		return detailsDisplay;
+	}
+
+	/**
+	 * @param detailsDisplay セットする detailsDisplay
+	 */
+	public void setDetailsDisplay(String detailsDisplay) {
+		this.detailsDisplay = detailsDisplay;
 	}
 
 }
