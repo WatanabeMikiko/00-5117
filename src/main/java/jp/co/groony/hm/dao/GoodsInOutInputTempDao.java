@@ -224,7 +224,7 @@ public interface GoodsInOutInputTempDao {
 			"AND gt.office_cd = /*officeCd*/ " +
 			"/*IF goodsSalesKbn != null*/AND gt.goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
 			"/*IF schGoodsName != null*/AND (gt.goods_name LIKE '%' || /*schGoodsName*/ || '%' OR gt.goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
-			"/*IF schGoodsGroup != null*/AND gt.goods_group = /*schGoodsGroup*/ /*END*/ " +
+			"/*IF schGoodsGroupName != null*/AND gt.goods_group_name = /*schGoodsGroupName*/ /*END*/ " +
 			"/*IF schSupplierCd != null*/AND gt.supplier_cd = /*schSupplierCd*/ /*END*/ " +
 			"/*IF goodsOrderTarget != null*/AND gt.goods_order_target = /*goodsOrderTarget*/ /*END*/ " +
 		"ORDER BY " +
@@ -242,8 +242,8 @@ public interface GoodsInOutInputTempDao {
 			"gt.goods_group ASC, " +
 			"gt.goods_id ASC " +
 		"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
-	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn", "schGoodsName", "schGoodsGroup", "schSupplierCd", "sortType", "dispCntFrom", "dispCnt", "goodsOrderTarget" })
-	public List<GoodsInOutInputTempDto> selectBySessionIdOfficeGroupCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String schGoodsGroup, Integer schSupplierCd,
+	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn", "schGoodsName", "schGoodsGroupName", "schSupplierCd", "sortType", "dispCntFrom", "dispCnt", "goodsOrderTarget" })
+	public List<GoodsInOutInputTempDto> selectBySessionIdOfficeGroupCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd,
 			String sortType, int dispCntFrom, int dispCnt, String goodsOrderTarget);
 
 	/**
