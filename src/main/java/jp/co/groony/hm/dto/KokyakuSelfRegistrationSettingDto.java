@@ -67,6 +67,10 @@ public class KokyakuSelfRegistrationSettingDto implements Serializable{
 	 */
 	private boolean ksrsKyaMTel1Required;
 	/**
+	 * 来店動機表示
+	 */
+	private boolean ksrsKyaDoukiVisibled;
+	/**
 	 * 登録ユーザ
 	 */
 	private String regUser;
@@ -263,6 +267,21 @@ public class KokyakuSelfRegistrationSettingDto implements Serializable{
 		this.ksrsKyaMTel1Required = ksrsKyaMTel1Required;
 	}
 
+	/**
+	 * @param ksrskyadoukivisibled セットする ksrskyadoukivisibled
+	 */
+	public void setKsrsKyaDoukiVisibled(boolean ksrsKyaDoukiVisibled) {
+		this.ksrsKyaDoukiVisibled = ksrsKyaDoukiVisibled;
+	}
+
+	/**
+	 * @return ksrskyadoukivisibled
+	 */
+	@Column("ksrs_kya_douki_visibled")
+	public boolean isKsrsKyaDoukiVisibled() {
+		return ksrsKyaDoukiVisibled;
+	}
+	
 	/**
 	 * @return regUser
 	 */

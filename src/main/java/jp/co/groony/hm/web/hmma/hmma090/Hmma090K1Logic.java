@@ -56,6 +56,7 @@ public class Hmma090K1Logic extends Hmma090Logic {
 		kokyakuSelfRegistrationSettingDto.setKsrsKyaAddress3Required(page.ksrsKyaAddress3Required);
 		kokyakuSelfRegistrationSettingDto.setKsrsKyaTel1Required(page.ksrsKyaTel1Required);
 		kokyakuSelfRegistrationSettingDto.setKsrsKyaMTel1Required(page.ksrsKyaMTel1Required);
+		kokyakuSelfRegistrationSettingDto.setKsrsKyaDoukiVisibled(page.ksrsKyaDoukiVisibled);
 
 		kokyakuSelfRegistrationSettingDto.setRegUser(page.getHansokuUserDto().getHaUserId());
 		kokyakuSelfRegistrationSettingDto.setRegDate(GrDate.getSysTimestamp());
@@ -92,6 +93,7 @@ public class Hmma090K1Logic extends Hmma090Logic {
 		kokyakuSelfRegistrationSettingDto.setKsrsKyaTel1Required(page.ksrsKyaTel1Required);
 		kokyakuSelfRegistrationSettingDto.setKsrsKyaMTel1Required(page.ksrsKyaMTel1Required);
 
+		kokyakuSelfRegistrationSettingDto.setKsrsKyaDoukiVisibled(page.ksrsKyaDoukiVisibled);
 		kokyakuSelfRegistrationSettingDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
 
 		return this.kokyakuSelfRegistrationSettingDao.update(kokyakuSelfRegistrationSettingDto);
@@ -135,6 +137,7 @@ public class Hmma090K1Logic extends Hmma090Logic {
 			kokyakuSelfRegistrationSettingDto.setKsrsKyaAddress3Required(page.ksrsKyaAddress3Required);
 			kokyakuSelfRegistrationSettingDto.setKsrsKyaTel1Required(page.ksrsKyaTel1Required);
 			kokyakuSelfRegistrationSettingDto.setKsrsKyaMTel1Required(page.ksrsKyaMTel1Required);
+			kokyakuSelfRegistrationSettingDto.setKsrsKyaDoukiVisibled(page.ksrsKyaDoukiVisibled);
 
 			if(insertFlag){
 				kokyakuSelfRegistrationSettingDto.setRegUser(page.getHansokuUserDto().getHaUserId());

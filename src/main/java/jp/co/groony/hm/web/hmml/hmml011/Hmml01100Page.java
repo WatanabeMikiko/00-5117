@@ -61,6 +61,7 @@ public class Hmml01100Page extends Hmml011Page {
 				this.kokyakuDto = null;
 				return null;
 			}
+			this.ksrsKyaDoukiVisibledFlag = kokyakuSelfRegistrationSettingDto.isKsrsKyaDoukiVisibled();
 			this.kaiinRecruitFlag = this.hmml01100Logic.isKaiinRecruit(this.companyCd, this.officeCd);
 			if(!this.kaiinRecruitFlag)return this.doRegistration();
 		}
@@ -86,6 +87,7 @@ public class Hmml01100Page extends Hmml011Page {
 		if(!GrStr.isBlank(this.kokyakuDto.getKyaPass())){
 			this.kokyakuDto.setKyaPass(null);
 		}
+		this.doConfirmFlag = !this.liveMembersFlag && !this.ksrsKyaDoukiVisibledFlag;
 		return Hmml01101Page.class;
 	}
 
@@ -95,7 +97,7 @@ public class Hmml01100Page extends Hmml011Page {
 	 */
 	public Class<?> doRegistrationLiveMembers(){
 		this.liveMembersFlag = true;
+		this.doConfirmFlag = !this.liveMembersFlag && !this.ksrsKyaDoukiVisibledFlag;
 		return Hmml01101Page.class;
 	}
-
 }

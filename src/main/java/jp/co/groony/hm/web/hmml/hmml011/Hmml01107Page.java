@@ -111,22 +111,10 @@ public class Hmml01107Page extends Hmml011Page {
 			return null;
 		}
 
-		return Hmml01108Page.class;
-	}
-
-	/**
-	 * 登録内容確認
-	 * @return
-	 */
-	public Class<?> doConfirm(){
-
-		this.kokyakuDto.setKyaMailAddress(this.kyaMailAddress);
-		this.kokyakuDto.setMakKbn(this.makKbn);
-
-		if(!GrStr.isBlank(this.kokyakuDto.getKyaMailAddress())
-				&& this.hmml01107Logic.isExistsKyaMailAddress(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKyaMailAddress(), this.kokyakuDto.getKokyakuCd())){
-			FacesMessageUtil.addWarnComponentMessage(FacesContext.getCurrentInstance(), "hmml01107Form:kyaMailAddress", "Wapp5016");
-			return null;
+		if (this.ksrsKyaDoukiVisibledFlag) {
+			return Hmml01113Page.class;
+		} else if (this.liveMembersFlag) {
+			return Hmml01108Page.class;
 		}
 
 		return Hmml01109Page.class;

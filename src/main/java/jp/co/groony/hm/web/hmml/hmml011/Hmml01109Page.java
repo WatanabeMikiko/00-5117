@@ -82,6 +82,12 @@ public class Hmml01109Page extends Hmml011Page {
 	public String makKbnDisp;
 
 	/**
+	 * 初回来店動機(表示用)
+	 */
+	@PageScope
+	public String kyaDoukiDsp;
+
+	/**
 	 * 顧客 パスワード
 	 */
 	@PageScope
@@ -160,8 +166,10 @@ public class Hmml01109Page extends Hmml011Page {
 		this.kyaPass = this.kokyakuDto.getKyaPass();
 
 		String hmml01109AutoPublicKaiinNo = this.hmCommonLogic.getStrParam(this.kokyakuDto.getCompanyCd(), null, HmConst.HMML01109_AUTO_PUBLIC_KAIINNO);
-		this.autoPublicKaiinNo = (null == hmml01109AutoPublicKaiinNo || ! hmml01109AutoPublicKaiinNo.equals(HmConst.PARAM_ON)) ? false : true;
+		this.autoPublicKaiinNo = (null == hmml01109AutoPublicKaiinNo || ! hmml01109AutoPublicKaiinNo.equals(HmConst.PARAM_ON)) ? false : true;		
 
+		this.kyaDoukiDsp = this.hmml01109Logic.getRaitenDoukiDisp(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKyaDouki());
+		
 		return null;
 	}
 
@@ -241,7 +249,11 @@ public class Hmml01109Page extends Hmml011Page {
 
 //		this.kokyakuDto = null;
 
-		return Hmml01110Page.class;
+		if (this.hmml01109Logic.isExistsQuestions(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKokyakuCd())) {
+			return Hmml01111Page.class;
+		} else {
+			return Hmml01110Page.class;
+		}
 	}
 
 	/**

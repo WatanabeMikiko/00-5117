@@ -31,7 +31,7 @@ xml:lang="ja" lang="ja">
 </h2>
 
 <h3 class="noBorder">
-	<span id="isNotAllConfigurationFlag-1" te:omittag="true"><span id="officeName-1" te:omittag="true"/>の</span>セルフ属性登録必須設定
+	<span id="isNotAllConfigurationFlag-1" te:omittag="true"><span id="officeName-1" te:omittag="true"/>の</span>セルフ属性登録設定
 </h3>
 
 <div class="pt10 pb10 pl15 pr15">
@@ -82,9 +82,18 @@ xml:lang="ja" lang="ja">
 			</tr>
 		</table>
 	</div>
-
-
-	<div class="pt10 pb10">
+	<div class="pt10 pb10 pl15 pr15">
+		<table class="normalTable" width="100%">
+			<tr>
+				<p>セルフ属性登録のみに適用されます。</p>
+					<th class="nowrap" width="10"><p>初回来店動機</p></th>
+					<td>
+						<span class="displayBlock mb3"><input type="checkbox" id="ksrsKyaDoukiVisibled"/><label for="ksrsKyaDoukiVisibled" class="pl3">表示</label></span>
+					</td>
+			</tr>
+		</table>
+	</div>
+	<div class="tableBackBottom pt10 pb10">
 		<a class="btn btn_4c centerAuto" onclick="linkSubmit('doSetting');">保存</a>
 		<input type="submit" id="doSetting" style="display:none;" onclick="return saveConfirm();"/>
 	</div>

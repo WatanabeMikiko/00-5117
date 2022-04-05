@@ -620,6 +620,22 @@ public abstract class Hmma017Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public String pageLimit01780;
+	
+	/**
+	 *顧客グループ一覧画面のページ番号
+	 */
+	@SubapplicationScope
+	public int pageNum01710;
+	/**
+	 * 顧客グループ一覧画面のソートタイプ
+	 */
+	@SubapplicationScope
+	public String sortType01710;
+	/**
+	 * 顧客グループ一覧画面の１ページのデータ表示件数
+	 */
+	@SubapplicationScope
+	public String pageLimit01710;
 
 /*----------------------------------------------*/
 /* 一覧項目							Hmma0178用	*/
@@ -962,6 +978,16 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
+	public Class doHmma01710() {
+
+		return Hmma01710Page.class;
+	}
+	
+	/**
+	 *
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
 	public Class doHmma01704() {
 
 		//新規登録画面（企業）に遷移
@@ -1175,6 +1201,13 @@ public abstract class Hmma017Page extends HmmaPage{
 		return this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, "hmma_hmma017_hmma01703", "hmma_hmma017_hmma01703");
 	}
 
+	/**
+	 * 顧客個人詳細の権限フラグ
+	 */
+	public boolean isHmma01710AuthFlg(){
+		return this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, "hmma_hmma017_hmma01710", "hmma_hmma017_hmma01710");
+	}
+	
 	/**
 	 * 顧客管理の検索条件制限月数を取得（未設定＝「3」ヶ月）
 	 *

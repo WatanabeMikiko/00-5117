@@ -1415,6 +1415,17 @@ public abstract class Hmma090Page extends HmmaPage{
 	}
 
 	/**
+	 * セルフ属性問診票のメンテナンス
+	 * 
+	 * @author Nidhi 2022/03
+	 * @return
+	 */
+	public Class<?> doHmma090O0() {
+
+		return Hmma090O0Page.class;
+	}
+
+	/**
 	 * 与えられた時間の値が正常値がチェックする
 	 * @param tsStart 開始
 	 * @param tsEnd   終了

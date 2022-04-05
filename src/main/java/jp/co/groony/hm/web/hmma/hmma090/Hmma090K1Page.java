@@ -71,6 +71,11 @@ public class Hmma090K1Page extends Hmma090Page{
 	 */
 	@PageScope
 	public boolean ksrsKyaMTel1Required;
+	/**
+	 * 来店動機表示
+	 */
+	@PageScope
+	public boolean ksrsKyaDoukiVisibled;
 
 /*----------------------------------------------*/
 /* 画面表示項目									*/
@@ -202,6 +207,7 @@ public class Hmma090K1Page extends Hmma090Page{
 			this.ksrsKyaAddress3Required = false;
 			this.ksrsKyaTel1Required = false;
 			this.ksrsKyaMTel1Required = false;
+			this.ksrsKyaDoukiVisibled = false;
 			this.insertFlag = true;
 		}else{
 			this.ksrsKyaNameMeiRequired = this.kokyakuSelfRegistrationSettingDto.isKsrsKyaNameMeiRequired();
@@ -214,6 +220,7 @@ public class Hmma090K1Page extends Hmma090Page{
 			this.ksrsKyaAddress3Required = this.kokyakuSelfRegistrationSettingDto.isKsrsKyaAddress3Required();
 			this.ksrsKyaTel1Required = this.kokyakuSelfRegistrationSettingDto.isKsrsKyaTel1Required();
 			this.ksrsKyaMTel1Required = this.kokyakuSelfRegistrationSettingDto.isKsrsKyaMTel1Required();
+			this.ksrsKyaDoukiVisibled = this.kokyakuSelfRegistrationSettingDto.isKsrsKyaDoukiVisibled();
 			this.insertFlag = false;
 		}
 

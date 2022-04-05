@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+        <link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet" />
+        <link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/master_Tablet2.css" />
+
+        <script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+        <script language="javascript" src="../../../js/hm.js"></script>
+        <script language="javascript" src="../../../js/hmml/hmml011/hmml01111.js"></script>
+
+        <!-- 2重サブミット防止制御 -->
+        <script language="JavaScript">
+            var submitcount = 0;
+            function doubleSubmitChk() {
+                if (submitcount > 0) {
+                    alert("処理中です。しばらくお待ちください。");
+                    return false;
+                } else {
+                    submitcount++;
+                    return true;
+                }
+            }
+
+            window.onunload = function (e) {
+                submitcount = 0;
+            };
+        </script>
+        <title>問診票</title>
+    </head>
+    <body class="hmml01112">
+        <form id="hmml01112Form" onSubmit="return doubleSubmitChk()" autocomplete="off">
+            <div class="wrapper footer_fixed">
+                <header></header>
+                <main class="container monsin">
+                    <!-- 標準メッセージ -->
+                    <span id="messages" class="alert2 tcenter" style="display: none;" />
+                    <h5 class="kaintitle">問診票をご確認ください<span>Please check the your Medical questionnaire</span></h5>
+                    <span id="isMultiPageFlag" te:omittag="true">
+                    <div class="pager">
+                        <div class="group">
+                            <p><span id="curPageNo-1" class="unit" te:omittag="true"></span><span class="slash">/</span><span class="unit" id="totalPageCnt-1"></span>ページ</p>
+                        </div>
+                    </div>
+                    </span>
+                    <article>
+                        <ul>
+                            <li>
+                                <span id="dispInterviewSheetAnswerDtoItems" te:omittag="true">
+                                <input type="hidden" id="dispInterviewSheetAnswerDtoIndex" /><!-- ボタン押したときにIndexが設定される -->
+                                    <section>
+                                        <div class="area_notice">
+                                            <span id="isrequiredFlag" te:omittag="true" te:escape="false">
+                                                <div class="item_req">必須</div>
+                                            </span>
+                                        </div>
+                                        <div class="area_question">
+                                            <td class="nowrap">
+                                                <p align="left">
+                                                    <span id="questionText" te:omittag="true" />
+                                                </p>
+                                            </td>
+                                        </div>
+                                        <div class="area_answer">
+                                            <tr id="sgrow" class="dummy">
+                                                <td class="nowrap" width="30%">
+                                                </td>
+                                                <td class="nowrap">
+                                                    <p align="left">
+                                                        <span id="choicesTextFreeAnswer" te:omittag="true" />
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </div>
+                                    </section>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+                </main>
+                <footer>
+                    <div class="inner">
+                        <div class="box_left">
+                            <span id="isdspPrevFlg">
+                                <div>
+                                    <a id="prevPageLinksBottom" onclick="movePage011('01112','doMoveSelfPage',0,true,false,false,0);return false;" class="btn glay"><span>戻る</span></a>
+                                </div>
+                            </span>
+                            <span id="isNotdspPrevFlg">
+                            <div>
+                                <a onclick="linkSubmit('doBack');" class="btn glay"><span>戻る</span></a>
+                                <input type="submit" id="doBack" style="display: none;" />
+                            </div>
+                            </span>
+                        </div>
+                        <div class="box_center">
+                        <span id="isdspNextFlg">
+                                <div>
+                                    <a id="nextPageLinksBottom" onclick="movePage011('01112','doMoveSelfPage',0,false,true,false,0);return false;" class="btn glay w_m"><span>登録完了</span><span class="pager"><span id="curPageNo-2" class="unit" te:omittag="true"></span><span class="slash">/</span><span class="unit" id="totalPageCnt-2"></span></span></a>
+                                </div>
+                            </span>
+                            <span id="isNotdspNextFlg">
+                                <div>
+                                	<a onclick="linkSubmit('doUpdate');" class="btn blue w_m">
+                                    	<span>登録完了</span><span class="pager"><span id="curPageNo-3" class="unit" te:omittag="true"></span><span class="slash">/</span><span class="unit" id="totalPageCnt-3"></span></span>
+                                	</a>
+                                	<input type="submit" id="doUpdate" style="display: none;" />
+                            	</div>
+                            </span>
+                        </div>
+                        <div class="box_right">
+                            <div></div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <!-- /wrapper -->
+            <input type="submit" id="doMoveSelfPage" style="display: none;" />
+            <input type="hidden" id="questionItemsSave" />
+            <input type="hidden" id="pageLimit01112ItemsSave" />
+            <input type="hidden" id="page01112" />
+            <input type="hidden" id="clkPrevFlg01112" />
+            <input type="hidden" id="clkNextFlg01112" />
+            <input type="hidden" id="clkLastFlg01112" />
+            <input type="hidden" id="lastPageNum01112" />
+        </form>
+    </body>
+</html>

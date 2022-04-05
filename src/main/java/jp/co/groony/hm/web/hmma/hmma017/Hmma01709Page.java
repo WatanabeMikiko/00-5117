@@ -570,6 +570,16 @@ public class Hmma01709Page extends Hmma017Page{
 	}
 
 	/**
+	 *顧客詳細画面（個人）に遷移
+	 * @return
+	 */
+	@Override
+	public Class<?> doHmma01710() {
+
+		return Hmma01710Page.class;
+	}
+	
+	/**
 	 * クレジットカード消込画面遷移
 	 * @return
 	 */

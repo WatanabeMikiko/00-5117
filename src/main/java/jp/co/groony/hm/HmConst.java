@@ -9183,5 +9183,20 @@ public class HmConst {
 	 *削除されたユーザ
 	 */
 	public static final String DELETED_USER = "削除されたユーザ";
+	/*----------------------------------------------*/
+	/* 問診票設問:回答区分 */
+	/*----------------------------------------------*/
+	/**
+	 * 回答区分、0:単一回答
+	 */
+	public static final String INTERVIEW_ANS_CHOICE_SINGLE = "0";
+	/**
+	 * 回答区分、1:複数回答
+	 */
+	public static final String INTERVIEW_ANS_CHOICE_MULTIPLE = "1";
+	/**
+	 * 回答区分、2:自由回答
+	 */
+	public static final String INTERVIEW_ANS_CHOICE_FREE = "2";
 
 }

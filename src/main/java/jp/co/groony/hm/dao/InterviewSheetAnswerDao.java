@@ -1,0 +1,227 @@
+package jp.co.groony.hm.dao;
+
+import java.util.List;
+
+import org.seasar.dao.annotation.tiger.Arguments;
+import org.seasar.dao.annotation.tiger.S2Dao;
+import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.InterviewSheetAnswerDto;
+
+/**
+ * 問診票回答 DAO
+ * 
+ * @author Sumukha
+ *
+ */
+@S2Dao(bean = InterviewSheetAnswerDto.class)
+public interface InterviewSheetAnswerDao {
+
+	/**
+	 * 全件検索
+	 * 
+	 * @return
+	 */
+	public List<InterviewSheetAnswerDto> selectAll();
+
+	/**
+	 * 会社コードによる件数検索
+	 * 
+	 * @param companyCd
+	 * @return
+	 * @author Sumukha
+	 */
+	@Sql("SELECT " + "count(1) " + "FROM " + "interview_sheet_answer " + "WHERE " + "company_cd = /*companyCd*/ ")
+	@Arguments({ "companyCd" })
+	public int selectInterviewSheetAnswerCntByCompanyCd(Integer companyCd);
+
+	/**
+	 * 会社コードによる検索
+	 * 
+	 * @param companyCd
+	 * @return
+	 * @author Sumukha
+	 */
+	@Sql(
+			" SELECT company_cd, " +
+			"        kokyaku_cd, " +
+			"        interview_sheet_question_cd, " +
+			"        question_text, " +
+			"        interview_sheet_question_dsp_order, " +
+			"        CASE " +
+			"            WHEN question_kbn = '0' THEN array_to_string(array_agg(choices_text), ' ') " +
+			"            WHEN question_kbn = '1' THEN array_to_string(array_agg(choices_text), ', ') " +
+			"            WHEN question_kbn = '2' THEN array_to_string(array_agg(choices_text_free_answer), ' ') " +
+			"            ELSE array_to_string(array_agg(choices_text), ' ') " +
+			"        END AS choices_text_free_answer " +
+			" FROM " +
+			"   (SELECT isa.company_cd, " +
+			"           isa.kokyaku_cd, " +
+			"           isa.interview_sheet_question_cd, " +
+			"           isa.interview_sheet_choices_cd, " +
+			"           isa.choices_text_free_answer, " +
+			"           isq.dsp_order AS interview_sheet_question_dsp_order, " +
+			"           isq.question_kbn, " +
+			"           isq.question_text, " +
+			"           isc.dsp_order AS interview_sheet_choices_dsp_order, " +
+			"           isc.choices_text " +
+			"    FROM interview_sheet_answer isa " +
+			"    LEFT JOIN interview_sheet_question isq ON isq.company_cd = isa.company_cd " +
+			"    AND isq.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
+			"    AND isq.delete_flg = FALSE " +
+			"    LEFT JOIN interview_sheet_choices isc ON isc.company_cd = isa.company_cd " +
+			"    AND isc.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
+			"    AND isc.interview_sheet_choices_cd = isa.interview_sheet_choices_cd " +
+			"    AND isc.delete_flg = FALSE " +
+			"    WHERE isa.company_cd = /*companyCd*/ " +
+			"      AND isa.kokyaku_cd = /*kokyakuCd*/ " +
+			"      AND isa.delete_flg = FALSE ) a " +
+			" GROUP BY company_cd, " +
+			"          kokyaku_cd, " +
+			"          interview_sheet_question_cd, " +
+			"          question_text, " +
+			"          interview_sheet_question_dsp_order, " +
+			"          question_kbn " +
+			" ORDER BY company_cd, " +
+			"          kokyaku_cd, " +
+			"          interview_sheet_question_dsp_order "
+			)
+	@Arguments({ "companyCd", "kokyakuCd", "sortType", "dispCntFrom", "dispCnt" })
+	public List<InterviewSheetAnswerDto> selectInterviewSheetAnswerByCompanyCd(Integer companyCd, Integer kokyakuCd, String sortType,
+			int dispCntFrom, int dispCnt);
+
+	/**
+	 * @param companyCd
+	 * @param kokyakuCd
+	 * @return
+	 */
+	@Sql(
+		"SELECT " +
+			"  answer.company_cd " +
+			", answer.kokyaku_cd " +
+			", answer.interview_sheet_question_cd " +
+			", answer.interview_sheet_choices_cd " +
+			", answer.choices_text_free_answer " +
+		"FROM " +
+			"interview_sheet_answer answer " +
+		"WHERE " +
+			"answer.company_cd = /*companyCd*/ " +
+	        "AND answer.kokyaku_cd = /*kokyakuCd*/  " +
+			"AND answer.delete_flg = false " +
+		"ORDER BY answer.company_cd, answer.kokyaku_cd, answer.interview_sheet_question_cd, answer.interview_sheet_choices_cd "
+			)
+	@Arguments({ "companyCd", "kokyakuCd" })
+	public List<InterviewSheetAnswerDto> selectAnswersForUser(Integer companyCd, Integer kokyakuCd);
+
+	/**
+	 * 会社コードによる件数検索
+	 * 
+	 * @param companyCd
+	 * @param kokyakuCd
+	 * @param interviewSheetQuestionCd
+	 * @return
+	 */
+	@Sql(
+			" SELECT count(1) " +
+			" FROM interview_sheet_answer " +
+			" WHERE company_cd = /*companyCd*/ " +
+			" 	AND kokyaku_cd = /*kokyakuCd*/ " +
+			" 	AND interview_sheet_question_cd = /*interviewSheetQuestionCd*/ " 
+			)
+	@Arguments({ "companyCd", "kokyakuCd", "interviewSheetQuestionCd" })
+	public int answersCountForQuestion(Integer companyCd, Integer kokyakuCd, Integer interviewSheetQuestionCd);
+
+	/**
+	 * 登録
+	 * 
+	 * @param dto
+	 * @return
+	 */
+	public int insert(InterviewSheetAnswerDto dto);
+
+	/**
+	 * 更新
+	 * 
+	 * @param dto
+	 * @return
+	 */
+	public int update(InterviewSheetAnswerDto dto);
+
+	/**
+	 * 削除フラグの更新
+	 * @param companyCd		会社コード
+	 * @param kokyakuCd		顧客コード
+	 * @param interviewSheetQuestionCd		問診票設問コード
+	 * @param interviewSheetChoicesCd		問診票選択肢コード(問診票選択肢コード:0は自由回答)
+	 * @param choicesTextFreeAnswer		自由回答
+	 * @return count
+	 * @author nidhi
+	 */
+	@Sql(
+			"UPDATE " +
+				"interview_sheet_answer " +
+			"SET " +
+				"interview_sheet_choices_cd = /*interviewSheetChoicesCd*/, " +
+				"choices_text_free_answer = /*choicesTextFreeAnswer*/, " +
+				"upd_date = CURRENT_TIMESTAMP " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND kokyaku_cd = /*kokyakuCd*/ " +
+				"AND interview_sheet_question_cd = /*interviewSheetQuestionCd*/ "
+			)
+	@Arguments({ "companyCd", "kokyakuCd", "interviewSheetQuestionCd", "interviewSheetChoicesCd", "choicesTextFreeAnswer"})
+	public int updateAnswer(Integer companyCd, Integer kokyakuCd, Integer interviewSheetQuestionCd, Integer interviewSheetChoicesCd, String choicesTextFreeAnswer );
+
+	/**
+	 * 削除フラグの更新
+	 * @param companyCd		会社コード
+	 * @param kokyakuCd		顧客コード
+	 * @param interviewSheetQuestionCd		問診票設問コード
+	 * @param deleteFlg		削除フラグ
+	 * @param userId		更新ユーザ
+	 * @return count
+	 * @author nidhi
+	 */
+	@Sql(
+			"UPDATE " +
+				"interview_sheet_answer " +
+			"SET " +
+				"delete_flg = /*deleteFlg*/, " +
+				"upd_user = /*userId*/, " +
+				"upd_date = CURRENT_TIMESTAMP " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND kokyaku_cd = /*kokyakuCd*/ " +
+				"AND interview_sheet_question_cd = /*interviewSheetQuestionCd*/ "
+			)
+	@Arguments({ "companyCd", "kokyakuCd", "interviewSheetQuestionCd", "deleteFlg", "userId"})
+	public int updateDeleteFlg(Integer companyCd, Integer kokyakuCd, Integer interviewSheetQuestionCd, boolean deleteFlg, String userId );
+
+	/**
+	 * 削除
+	 * 
+	 * @param dto
+	 * @return
+	 */
+	public int delete(InterviewSheetAnswerDto dto);
+
+	/**
+	 * 削除
+	 * @param companyCd		会社コード
+	 * @param kokyakuCd		顧客コード
+	 * @param interviewSheetQuestionCd		問診票設問コード
+	 * @return count
+	 * @author nidhi
+	 */
+	@Sql(
+			"DELETE FROM " +
+				"interview_sheet_answer " +
+			"WHERE " +
+				"company_cd = /*companyCd*/ " +
+				"AND kokyaku_cd = /*kokyakuCd*/ " +
+				"AND interview_sheet_question_cd = /*interviewSheetQuestionCd*/ "
+			)
+	@Arguments({ "companyCd", "kokyakuCd", "interviewSheetQuestionCd" })
+	public int deleteQuestion(Integer companyCd, Integer kokyakuCd, Integer interviewSheetQuestionCd );
+
+}

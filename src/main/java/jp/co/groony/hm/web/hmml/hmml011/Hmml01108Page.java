@@ -82,7 +82,7 @@ public class Hmml01108Page extends Hmml011Page {
 
 		this.kokyakuDto.setKyaPass(this.kyaPass);
 
-		return Hmml01107Page.class;
+		return Hmml01113Page.class;
 	}
 
 }

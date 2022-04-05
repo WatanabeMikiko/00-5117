@@ -201,6 +201,14 @@ public class Hmma01793Page extends Hmma01790Page {
 		return Hmma01709Page.class;
 	}
 
+	/**
+	 * 電子カルテ画面遷移
+	 * @return
+	 */
+	public Class doHmma01710() {
+		
+		return Hmma01710Page.class;
+	}
 /*----------------------------------------------*/
 /* プロパティ								　　*/
 /*----------------------------------------------*/

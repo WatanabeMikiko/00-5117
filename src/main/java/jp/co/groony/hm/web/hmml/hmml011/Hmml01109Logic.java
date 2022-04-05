@@ -6,9 +6,12 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmMailSender;
+import jp.co.groony.hm.dao.CHanyouMastDao;
 import jp.co.groony.hm.dao.CompanyDao;
+import jp.co.groony.hm.dao.InterviewSheetQuestionDao;
 import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.OfficeDao;
+import jp.co.groony.hm.dto.CHanyouMastDto;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.OfficeDto;
@@ -39,6 +42,16 @@ public class Hmml01109Logic extends Hmml011Logic {
 	public KokyakuDao kokyakuDao;
 
 	/**
+	 * 汎用マスタ（会社単位）DAO
+	 */
+	public CHanyouMastDao cHanyouMastDao;
+
+	/**
+	 * 問診票設問DAO
+	 */
+	public InterviewSheetQuestionDao interviewSheetQuestionDao;
+
+	/**
 	 * メール送信クラス
 	 */
 	public HmMailSender hmMailSender;
@@ -51,6 +64,17 @@ public class Hmml01109Logic extends Hmml011Logic {
 	 */
 	public boolean isExistsKyaMailAddress(Integer companyCd, String kyaMailAddress, Integer notKokyakuCd){
 		return this.kokyakuDao.isExistsKyaMailAddress(companyCd, kyaMailAddress, notKokyakuCd);
+	}
+
+	/**
+	 * Does questions exists
+	 * 
+	 * @param companyCd
+	 * @param kokyakuCd
+	 * @return
+	 */
+	public boolean isExistsQuestions(Integer companyCd, Integer kokyakuCd) {
+		return this.interviewSheetQuestionDao.selectByCount(companyCd, kokyakuCd) > 0;
 	}
 
 	/**
@@ -211,4 +235,17 @@ public class Hmml01109Logic extends Hmml011Logic {
 
 		return (companyDto == null || GrStr.isBlank(companyDto.getCoKaiinSyaMei()) ) ? companyDto.getCoSyaMei() : companyDto.getCoKaiinSyaMei();
 	}
+
+	//来店動機コードから来店動機名を取得する
+	public String getRaitenDoukiDisp(Integer companyCd, String doukiCd) {
+		String str = "";
+		if (doukiCd == null) return str;
+
+		CHanyouMastDto dto = this.cHanyouMastDao.selectById(companyCd, HmConst.HCD_RAITEN_CD, doukiCd);
+		if (dto != null) {
+			str = dto.getItemName();
+		}
+		return str;
+	}
+
 }

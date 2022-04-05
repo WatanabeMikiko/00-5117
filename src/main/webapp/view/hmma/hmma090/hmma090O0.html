@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>マスタメンテTOP >セルフ属性問診票のメンテナンス</title>
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090O0.js"></script>
+</head>
+<body>
+<form id="hmma090O0Form" onSubmit="return doubleSubmitChk()">
+
+<div id="subMenu">
+	<div id="subMenuRight" class="subMenuLinks">
+		<a onclick="linkSubmit('doHmma09000')" class="subMenuLink"><img src="../../../img/hmma/icon/mastermente.png" alt="" />マスタメンテトップ</a>
+		<input type="submit" id="doHmma09000" style="display:none;"/>
+	</div><!-- subMenuRight -->
+</div><!-- subMenu -->
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<p>
+		セルフ属性登録に表示する問診票の設問を設定します。
+	</p>
+</div>
+
+<!-- 標準メッセージ -->
+<div id="messageDisp" style="dummy">
+	<div class="warning tableBack fRed">
+		<span id="messages" class="stames"/>
+	</div>
+</div>
+
+<table width="100%">
+
+	<tr>
+		<td class="">
+			<h3><img src="../../../img/hmma/icon/plus2.gif" />設問の新規追加</h3>
+
+			<div class="pl15 pr15 mb0">
+				<table class="normalTable" width="100%">
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>順序<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="dspOrderForIns" title="順序" style="ime-mode: disabled; width:54px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="dspOrderForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>設問<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						<input type="text" class="inputText" id="questionTextForIns" title="設問" style="ime-mode: active; width:284px;" onkeypress="enterCancel(event||window.event,'');"/>
+						<span id="questionTextForInsMessage" class="valimes"/>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>表示<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						&nbsp;<label><input type="radio" name="dspKbnForIns" value="0" checked="checked" />&nbsp;表示する</label>&nbsp;／
+						&nbsp;<label><input type="radio" name="dspKbnForIns" value="1" />&nbsp;表示しない</label>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>回答区分<span class="hissu">(※)</span></p>
+					</th>
+					<td>
+						&nbsp;<label><input type="radio" name="questionKbnForIns" value="0" checked="checked" />&nbsp;単一回答</label>&nbsp;／
+						&nbsp;<label><input type="radio" name="questionKbnForIns" value="1" />&nbsp;複数回答</label>&nbsp;／
+						&nbsp;<label><input type="radio" name="questionKbnForIns" value="2" />&nbsp;自由回答</label>
+					</td>
+				</tr>
+				<tr>
+					<th class="nowrap" width="10%">
+						<p>必須</p>
+					</th>
+					<td>
+						&nbsp;<input type="checkbox" id="requiredFlagForIns"/><label for="requiredFlagForIns" class="pl3">&nbsp;必須</label>
+					</td>
+				</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td align="left" class="tableBackBottom pb10 pt5">
+			<a onclick="linkSubmit('doInsert');" class="btn btn_13c centerAuto"><img src="../../../img/hmma/icon/plus2.gif" />新しく設問を追加</a>
+			<input type="submit" id="doInsert" style="display:none"/>
+		</td>
+	</tr>
+
+	<!-- =======================一覧======================= -->
+	<tr>
+		<td align="left" class="tableBackTop">
+			<h3 class="mb0 bottomBorder">設問一覧</h3>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+
+			<div class="tableBackBottom">
+				<table width="100%" class="maillist" id="tablelist">
+					<tr class="maillist_title">
+						<td class="nowrap" width="5%">
+							<p>順序</p>
+						</td>
+						<td class="nowrap">
+							<p>設問</p>
+						</td>
+						<td class="nowrap">
+							<p>表示</p>
+						</td>
+						<td class="nowrap">
+							<p>回答区分</p>
+						</td>
+						<td class="nowrap">
+							<p>必須</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>編集</p>
+						</td>
+						<td width="8%" class="end nowrap">
+							<p>削除</p>
+						</td>
+					</tr>
+					<input type="hidden" id="interviewSheetQuestionDtoItemsSave"/>
+					<span id="interviewSheetQuestionDtoItems" te:omittag="true">
+					<tr id="sgrow" class="dummy">
+						<td class="nowrap" width="3%">
+							<input type="hidden" id="companyCd" />
+				  			<input type="hidden" id="interviewSheetQuestionDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+					  		<input type="text" class="inputText" id="dspOrder" title="順序" onkeypress="enterCancel(event||window.event);" style="width:30px; ime-mode: disabled;"/><br/>
+					  		<span id="dspOrderMessage" class="valimes"/>
+				  			<input type="hidden" id="interviewSheetQuestionDtoIndex"/><!-- ボタン押したときにIndexが設定される -->
+					  	</td>
+					  	<td>
+					  		<input type="text" class="inputText" id="questionText" title="設問" onkeypress="enterCancel(event||window.event);" style="width:100%;"/><br/>
+					  		<span id="questionTextMessage" class="valimes"/>
+							<input type="hidden" id="interviewSheetQuestionCd" />
+					  	</td>
+						<td class="nowrap" style="padding-left:0;" width="10%" >
+ 							<span id="dspKbn">
+								&nbsp;&nbsp;<label><input type="radio" name="dspKbn" value="0"/>&nbsp;表示する</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="dspKbn" value="1"/>&nbsp;表示しない</label>
+							</span>
+							<input type="hidden" id="dspKbn" />
+						</td>
+						<td class="nowrap" style="padding-left:0;" width="12%">
+							<span id="questionKbn">
+								&nbsp;&nbsp;<label><input type="radio" name="questionKbn" value="0" />&nbsp;単一回答</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="questionKbn" value="1" />&nbsp;複数回答</label>&nbsp;／
+								&nbsp;&nbsp;<label><input type="radio" name="questionKbn" value="2" />&nbsp;自由回答</label>
+							</span>
+							<input type="hidden" id="questionKbn" />
+						</td>
+						<td class="nowrap" style="padding-left:0;" width="3%" >
+							<input type="checkbox" id="requiredFlag"/><label for="requiredFlag" class="pl3">&nbsp;必須</label>
+							<input type="hidden" id="requiredFlag" />
+						</td>
+						<td class="nowrap" width="5%">
+							<a class="btn btn_6c mr10" id="doHmma090O1Link" onclick="dummy"><img src="../../../img/hmma/icon/edit.gif" />編集する</a>
+							<input type="submit" id="doHmma090O1" style="display:none;" disabled="dummy"/>
+							<input type="hidden" id="interviewSheetQuestionDtoIndex-x"/>
+						</td>
+					  	<td width="60">
+					  		<a id="questionDelLink" onclick="dummy" class="btn btn_4c mr10"><img src="../../../img/hmma/icon/delete.png" />削除</a>
+					  		<input type="submit" class="btn" id="doDelete" value="delbtnLabel" onclick="return deleteConfirm();" style="display:none"/>
+						</td>
+					</tr>
+					</span>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div class="tableBack pt10 pb10 pl15 pr15">
+	<a class="centerAuto btn btn_5c" onclick="linkSubmit('doUpdate');">保存</a>
+	<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+</div>
+
+<div class="tableBack pt10 pl15 pr15 pb10">
+ <a onclick="linkSubmit('doHmma09000');" class="backSamePage">マスタメンテに戻る</a>
+ <input type="submit" id="doHmma09000" style="display:none;" />
+</div>
+
+</form>
+</body></html>

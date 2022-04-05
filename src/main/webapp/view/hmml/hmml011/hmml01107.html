@@ -67,16 +67,17 @@
 						<span>●</span>
 						<span>●</span>
 						<span class="here">●</span>
+						<span id="isksrsKyaDoukiVisibledFlag-1" te:omittag="true"><span>●</span></span>
 						<span id="isLiveMembersFlag-10" te:omittag="true"><span>●</span></span>
 					</td>
 					<td>
-						<span id="isLiveMembersFlag-1" te:omittag="true">
+						<span id="isNotdoConfirmFlag" te:omittag="true">
 							<a class="tap" onclick="setInputItems();linkSubmit('doNext');">進む<img src="../../../img/hmml/hmml011/common/icon_arrow_next_light.png"  /></a>
 							<input type="submit" id="doNext" style="display:none;"/>
 						</span>
-						<span id="isNotLiveMembersFlag-2" te:omittag="true">
-							<a class="tap" onclick="setInputItems();linkSubmit('doConfirm');">登録内容確認<img src="../../../img/hmml/hmml011/common/icon_arrow_next_light.png"  /></a>
-							<input type="submit" id="doConfirm" style="display:none;"/>
+						<span id="isdoConfirmFlag" te:omittag="true">
+							<a class="tap" onclick="setInputItems();linkSubmit('doNext');">登録内容確認<img src="../../../img/hmml/hmml011/common/icon_arrow_next_light.png"  /></a>
+							<input type="submit" id="doNext" style="display:none;"/>
 						</span>
 					</td>
 				</tr>
@@ -89,6 +90,7 @@
 	<input type="hidden" id="officeCd" />
 	<input type="hidden" id="kokyakuSelfRegistrationSettingDtoSave" />
 	<input type="hidden" id="liveMembersFlag" />
+	<input type="hidden" id="ksrsKyaDoukiVisibledFlag" />
 	<input type="hidden" id="kaiinRecruitFlag" />
 	<input type="hidden" id="makKbnItemsSave" />
 

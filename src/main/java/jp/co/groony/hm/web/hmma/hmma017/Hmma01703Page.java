@@ -2023,6 +2023,15 @@ public class Hmma01703Page extends Hmma017Page{
 	}
 
 	/**
+	 * 顧客グループタブ項目
+	 * @return
+	 */
+	public Class<?> doHmma01710() {
+		
+		return Hmma01710Page.class;
+	}
+	
+	/**
 	 * 施術履歴画面へ遷移
 	 * @return
 	 */

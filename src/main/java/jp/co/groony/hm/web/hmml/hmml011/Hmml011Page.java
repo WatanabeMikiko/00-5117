@@ -1,8 +1,12 @@
 package jp.co.groony.hm.web.hmml.hmml011;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.InterviewSheetAnswerDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.KokyakuSelfRegistrationSettingDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
@@ -44,11 +48,29 @@ public class Hmml011Page extends HmmlPage {
 	public KokyakuSelfRegistrationSettingDto kokyakuSelfRegistrationSettingDto;
 
 	/**
+	 * 顧客セルフ属性登録設定
+	 */
+	@SubapplicationScope
+	public List<InterviewSheetAnswerDto> interviewSheetAnswerDtoItems = new ArrayList<InterviewSheetAnswerDto>();
+
+	/**
 	 * LiveMembers登録フラグ
 	 */
 	@SubapplicationScope
 	public boolean liveMembersFlag;
+	
+	/**
+	 * LiveMembers登録フラグ
+	 */
+	@SubapplicationScope
+	public boolean ksrsKyaDoukiVisibledFlag;
 
+	/**
+	 * LiveMembers登録フラグ
+	 */
+	@SubapplicationScope
+	public boolean doConfirmFlag;
+	
 	/**
 	 * 会員募集設定フラグ
 	 */
