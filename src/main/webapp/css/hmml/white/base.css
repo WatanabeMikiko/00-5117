@@ -116,27 +116,37 @@ input:-moz-placeholder 					{ color:#b4b4b4; font-size:12px; }
 #headerContainer #logo img						{ max-height: 90px;}
 
 #headerContainer #loginMenuContainer			{ float:right; }
-#headerContainer #loginMenuContainer a						{ height:36px; line-height:36px; display:block; float:right;}
+#headerContainer #loginMenuContainer a						{ height:26px; line-height:26px; display:block; float:right; margin-top:6px;}
+#headerContainer #loginMenuContainer a						{padding:0 12px; border-right:1px solid #ececec; font-size:12px;}
+#headerContainer #loginMenuContainer a:hover				{color:#07bb8f;}
+#headerContainer #loginMenuContainer a:active				{color:#079673;}
+#headerContainer #loginMenuContainer a:nth-of-type(1)		{border-right:none;}
 #headerContainer #loginMenuContainer div					{ display:inline; }
-#headerContainer #loginMenuContainer div.myname				{ display:block; width:100%; line-height:25px; vertical-align: bottom; text-align:right; box-sizing:border-box;}
+#headerContainer #loginMenuContainer div.myname				{ display:block; width:100%; line-height:25px; vertical-align: bottom; text-align:right; box-sizing:border-box; margin-top:8px;}
 #headerContainer #loginMenuContainer div.myname p.rireki	{ color:#7D7D7D; padding:5px 0 0 0; }
 #headerContainer #loginMenuContainer div.myname p.profile	{ display:inline; }
-#headerContainer #loginMenuContainer div.myname p.profile a	{ display:block; border: 1px solid #E2E2E2; font-size:11px; padding: 5px; line-height: 12px; height: 12px; background: #FBFBFB; }
+#headerContainer #loginMenuContainer div.myname p.profile a	{ display:block; border: 1px solid #E2E2E2; font-size:11px; padding: 5px; margin-top:0; line-height: 12px; height: 12px; background: #FBFBFB; }
 #headerContainer #loginMenuContainer div.myname p.profile a:hover	{text-decoration:none; color:#47D2B0;}
-
 #headerContainer #loginMenuContainer div.pt					{ padding:5px; }
-#headerContainer #loginMenuContainer a.login				{ background:url(../../../img/hmml/white/btn/btnLoginHeader.png) no-repeat; width:54px; text-indent:-9999px;  margin-right:12px;  }
-#headerContainer #loginMenuContainer a.login:hover			{ background-position:0 -36px; }
-#headerContainer #loginMenuContainer a.login:active			{ background-position:0 -72px; }
-#headerContainer #loginMenuContainer a.top					{ background:url(../../../img/hmml/white/btn/btnTopHead.png) no-repeat; width:65px; text-indent:-9999px;  margin-right:12px;  }
-#headerContainer #loginMenuContainer a.top:hover			{ background-position:0 -36px; }
-#headerContainer #loginMenuContainer a.top:active			{ background-position:0 -72px; }
-#headerContainer #loginMenuContainer a.logined				{ background:url(../../../img/hmml/white/btn/btnLogoutHeader.png) no-repeat; width:64px; text-indent:-9999px;  margin-right:12px;  }
-#headerContainer #loginMenuContainer a.logined:hover		{ background-position:0 -36px; }
-#headerContainer #loginMenuContainer a.logined:active		{ background-position:0 -72px; }
-#headerContainer #loginMenuContainer a.changeShop			{ padding-right:16px; background:url(../../../img/hmml/white/btn/btnChooseShop.png) no-repeat right 11px; height:36px; }
-#headerContainer #loginMenuContainer a.changeShop:hover	{ color:#2bd3aa; background-position:right -25px; }
-#headerContainer #loginMenuContainer a.changeShop:active	{ background-position:right -61px; }
+/*#headerContainer #loginMenuContainer a.login				{ background:url(../../../img/hmml/white/btn/btnLoginHeader.png) no-repeat; width:54px; text-indent:-9999px;  margin-right:12px;  }*/
+/*#headerContainer #loginMenuContainer a.login:hover		{ background-position:0 -36px; }*/
+/*#headerContainer #loginMenuContainer a.login:active		{ background-position:0 -72px; }*/
+/*#headerContainer #loginMenuContainer a.top				{ background:url(../../../img/hmml/white/btn/btnTopHead.png) no-repeat; width:65px; text-indent:-9999px;  margin-right:12px;  }*/
+/*#headerContainer #loginMenuContainer a.top:hover			{ background-position:0 -36px; }*/
+/*#headerContainer #loginMenuContainer a.top:active			{ background-position:0 -72px; }*/
+#headerContainer #loginMenuContainer a.top					{ background:url(../../../img/hmml/white/btn/btnTopHead2.png) no-repeat left -5px;}
+#headerContainer #loginMenuContainer a.top:hover			{ background-position:0 -41px; }
+#headerContainer #loginMenuContainer a.top:active			{ background-position:0 -77px; }
+/*#headerContainer #loginMenuContainer a.logined			{ background:url(../../../img/hmml/white/btn/btnLogoutHeader.png) no-repeat; width:64px; text-indent:-9999px;  margin-right:12px;  }*/
+/*#headerContainer #loginMenuContainer a.logined:hover		{ background-position:0 -36px; }*/
+/*#headerContainer #loginMenuContainer a.logined:active		{ background-position:0 -72px; }*/
+#headerContainer #loginMenuContainer a.changeShop			{ padding-right:16px; border-right:none; background:url(../../../img/hmml/white/btn/btnChooseShop.png) no-repeat right 6px; height:26px; }
+#headerContainer #loginMenuContainer a.changeShop:hover		{ color:#2bd3aa; background-position:right -30px; }
+#headerContainer #loginMenuContainer a.changeShop:active	{ background-position:right -66px; }
+
+
+
+
 
 /* Title */
 #titleContainer							{  }
