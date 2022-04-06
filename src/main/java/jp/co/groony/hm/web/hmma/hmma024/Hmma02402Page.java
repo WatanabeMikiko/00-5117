@@ -9,6 +9,15 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.dao.ProcessDetailsDao;
@@ -30,15 +39,6 @@ import jp.co.groony.hm.dto.ReceiptGroupingGoodsDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.apache.commons.lang.StringUtils;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * 商品詳細
@@ -621,6 +621,8 @@ public class Hmma02402Page extends Hmma024Page {
 					chargeLimitDaysFlg = false;
 					chargeLimitDays = null;
 				}
+				chargeInitialGoodsPrice = chargeTicketsDto.getInitialGoodsPrice();
+				chargeInitialAvailablePrice = chargeTicketsDto.getInitialAvailablePrice();
 			}
 
 		}

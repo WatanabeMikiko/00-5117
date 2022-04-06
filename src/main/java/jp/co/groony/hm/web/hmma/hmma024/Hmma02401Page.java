@@ -13,6 +13,16 @@ import java.util.List;
 import javax.faces.context.FacesContext;
 import javax.faces.internal.FacesMessageUtil;
 
+import org.apache.commons.lang.StringUtils;
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.StringUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -28,16 +38,6 @@ import jp.co.groony.hm.logic.PublicGoodsCdLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.apache.commons.lang.StringUtils;
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.framework.util.StringUtil;
-import org.seasar.teeda.core.exception.AppFacesException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
 /**
  * 商品の新規登録
@@ -837,6 +837,16 @@ public class Hmma02401Page extends Hmma024Page {
     	//チャージチケット頭金最低金額
     	if (chargeGdsHandselMin == null) {
     		chargeGdsHandselMin = 0;
+    	}
+
+    	//チャージチケット チケット販売金額
+    	if (chargeInitialGoodsPrice == null) {
+    		chargeInitialGoodsPrice = 0;
+    	}
+
+    	//チャージチケット チャージ(入金)金額
+    	if (chargeInitialAvailablePrice == null) {
+    		chargeInitialAvailablePrice = 0;
     	}
 
     	//一括アプローチ商品

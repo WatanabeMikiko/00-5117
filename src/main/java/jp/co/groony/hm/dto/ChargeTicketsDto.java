@@ -50,6 +50,15 @@ public class ChargeTicketsDto implements Serializable {
 	private Timestamp timestamp;
 
 	/**
+	 * 商品金額（チケット販売金額）初期値
+	 */
+	private Integer initialGoodsPrice;
+	/**
+	 * 利用可能金額（チャージ(入金)金額）初期値
+	 */
+	private Integer initialAvailablePrice;
+
+	/**
 	 * @return companyCd
 	 */
 	@Column("company_cd")
@@ -154,5 +163,34 @@ public class ChargeTicketsDto implements Serializable {
 		this.timestamp = timestamp;
 	}
 
+	/**
+	 * @return initialGoodsPrice
+	 */
+	@Column("initial_goods_price")
+	public Integer getInitialGoodsPrice() {
+		return initialGoodsPrice;
+	}
+
+	/**
+	 * @param initialGoodsPrice セットする initialGoodsPrice
+	 */
+	public void setInitialGoodsPrice(Integer initialGoodsPrice) {
+		this.initialGoodsPrice = initialGoodsPrice;
+	}
+
+	/**
+	 * @return initialAvailablePrice
+	 */
+	@Column("initial_available_price")
+	public Integer getInitialAvailablePrice() {
+		return initialAvailablePrice;
+	}
+
+	/**
+	 * @param initialAvailablePrice セットする initialAvailablePrice
+	 */
+	public void setInitialAvailablePrice(Integer initialAvailablePrice) {
+		this.initialAvailablePrice = initialAvailablePrice;
+	}
 
 }

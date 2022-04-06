@@ -941,6 +941,8 @@ public class Hmma02401Logic extends Hmma024Logic {
     	} else {
     		chargeTicketsDto.setLimitDays(0);
     	}
+    	chargeTicketsDto.setInitialGoodsPrice(page.chargeInitialGoodsPrice);
+    	chargeTicketsDto.setInitialAvailablePrice(page.chargeInitialAvailablePrice);
     	chargeTicketsDto.setRegUser(page.getHansokuUserDto().getHaUserId());
     	chargeTicketsDto.setRegDate(GrDate.getSysTimestamp());
     	chargeTicketsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());

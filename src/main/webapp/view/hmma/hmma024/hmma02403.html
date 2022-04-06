@@ -474,6 +474,28 @@ function saveConfirm(){
 										</div>
 									</td>
 								</tr>
+								<tr>
+									<th class="nowrap" style="width:90px; padding-right:0;">
+										<p><span class="bold">チケット販売金額</span><span class="hissu">(※)</span></p>
+									</th>
+									<td>
+										<div>
+											<input type="text" class="T_currency inputText mr2" id="chargeInitialGoodsPrice" title="チケット販売金額" style="width:200px;" onkeypress="enterCancel(event||window.event);"/>円
+											<span id="chargeInitialGoodsPriceMessage" class="valimes"/>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th class="nowrap" style="width:90px; padding-right:0;">
+										<p><span class="bold">チャージ(入金)金額</span><span class="hissu">(※)</span></p>
+									</th>
+									<td>
+										<div>
+											<input type="text" class="T_currency inputText mr2" id="chargeInitialAvailablePrice" title="チャージ(入金)金額" style="width:200px;" onkeypress="enterCancel(event||window.event);"/>円
+											<span id="chargeInitialAvailablePriceMessage" class="valimes"/>
+										</div>
+									</td>
+								</tr>
 							</table>
 						 	<p>※商品金額の設定範囲は「一括」、金額は会計時に入力してください。</p>
 						</td>

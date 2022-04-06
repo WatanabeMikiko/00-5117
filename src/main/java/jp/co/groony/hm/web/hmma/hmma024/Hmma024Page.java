@@ -928,6 +928,20 @@ public abstract class Hmma024Page extends HmmaPage{
 	public Integer chargeGdsHandselMin;
 
 	/**
+	 * チャージチケット チケット販売金額
+	 */
+	@SubapplicationScope
+	@NumberConverter(pattern="#,###")
+	public Integer chargeInitialGoodsPrice;
+
+	/**
+	 * チャージチケット チャージ(入金)金額
+	 */
+	@SubapplicationScope
+	@NumberConverter(pattern="#,###")
+	public Integer chargeInitialAvailablePrice;
+
+	/**
 	 * Live Membersへの表示設定フラグ（0：一括、1：店舗ごと）
 	 */
 	@SubapplicationScope
@@ -1076,7 +1090,7 @@ public abstract class Hmma024Page extends HmmaPage{
 		"gwSupplierFlg,gwdSupplierCd,gwdSupplierName,goodsWorkDto4Upd" +
 		",gwGoodsCostFlg,gwdGoodsCost" +
 		//チケット
-		",gdsTicketKbn,limitDays,limitDaysFlg,courseTicketsDetailsDtoItems,chargeLimitDays,chargeLimitDaysFlg,courseGdsHandselMin,chargeGdsHandselMin" +
+		",gdsTicketKbn,limitDays,limitDaysFlg,courseTicketsDetailsDtoItems,chargeLimitDays,chargeLimitDaysFlg,courseGdsHandselMin,chargeGdsHandselMin,chargeInitialGoodsPrice,chargeInitialAvailablePrice" +
 		//指名料、入会金
 		",gdsServiceDispKbn,gdsReportKbn" +
 		//選択したタブ
@@ -1873,6 +1887,34 @@ public abstract class Hmma024Page extends HmmaPage{
 				//6桁以内
     			if ((chargeGdsHandselMin.toString()).length() > 6) {
     	    		this.facesMessageHelper.addWarnMessage("Eapp1252");
+    				retflg = true;
+    			}
+			}
+		}
+
+		//チャージチケット チケット販売金額
+		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(gdsTicketKbn)) {
+			if (chargeInitialGoodsPrice == null) {
+	    		this.facesMessageHelper.addWarnMessage("Eapp1318");
+	    		retflg = true;
+			} else {
+				//6桁以内
+    			if ((chargeInitialGoodsPrice.toString()).length() > 6) {
+    	    		this.facesMessageHelper.addWarnMessage("Eapp1319");
+    				retflg = true;
+    			}
+			}
+		}
+
+		//チャージチケット チャージ(入金)金額
+		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(gdsTicketKbn)) {
+			if (chargeInitialAvailablePrice == null) {
+	    		this.facesMessageHelper.addWarnMessage("Eapp1320");
+	    		retflg = true;
+			} else {
+				//6桁以内
+    			if ((chargeInitialAvailablePrice.toString()).length() > 6) {
+    	    		this.facesMessageHelper.addWarnMessage("Eapp1321");
     				retflg = true;
     			}
 			}
