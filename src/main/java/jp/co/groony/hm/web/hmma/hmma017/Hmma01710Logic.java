@@ -50,9 +50,9 @@ public class Hmma01710Logic extends Hmma017Logic {
 	 * 
 	 * @return
 	 */
-	public int selectInterviewSheetAnswerCnt(final Integer companyCd) {
+	public int selectInterviewSheetAnswerCnt(final Integer companyCd, final Integer kokyakuCd) {
 
-		return this.interviewSheetAnswerDao.selectInterviewSheetAnswerCntByCompanyCd(companyCd);
+		return this.interviewSheetAnswerDao.countByCompanyKokyaku(companyCd, kokyakuCd);
 	}
 
 	/**
@@ -61,11 +61,12 @@ public class Hmma01710Logic extends Hmma017Logic {
 	 * @param
 	 * @return
 	 */
-	public List<InterviewSheetAnswerDto> selectInterviewSheetAnswer(final Hmma01710Page page, final Integer companyCd, final Integer kokyakuCd) {
+	public List<InterviewSheetAnswerDto> selectInterviewSheetAnswer(final Hmma01710Page page, final Integer companyCd,
+			final Integer kokyakuCd) {
 
 		int cntFrom = (page.dispCntTo - page.dispCntFrom + 1);
 
-		return this.interviewSheetAnswerDao.selectInterviewSheetAnswerByCompanyCd(companyCd, kokyakuCd, page.sortType01710,
-				page.dispCntFrom - 1, cntFrom);
+		return this.interviewSheetAnswerDao.selectInterviewSheetAnswerByCompanyCd(companyCd, kokyakuCd,
+				page.sortType01710, page.dispCntFrom - 1, cntFrom);
 	}
 }

@@ -36,6 +36,58 @@ public interface InterviewSheetAnswerDao {
 	public int selectInterviewSheetAnswerCntByCompanyCd(Integer companyCd);
 
 	/**
+	 * 会社コードによる件数検索
+	 * 
+	 * @param companyCd
+	 * @param kokyakuCd
+	 * @return
+	 * @author Nidhi
+	 */
+	@Sql(
+			" SELECT " +
+			"   Count(1) AS cnt " +
+			" FROM " +
+			"   ( " +
+			"     SELECT " +
+			"       Count(1) AS cnt " +
+			"     FROM " +
+			"       ( " +
+			"         SELECT " +
+			"           isa.company_cd, " +
+			"           isa.kokyaku_cd, " +
+			"           isa.interview_sheet_question_cd, " +
+			"           isq.dsp_order AS interview_sheet_question_dsp_order, " +
+			"           isq.question_kbn, " +
+			"           isq.question_text, " +
+			"           isc.choices_text " +
+			"         FROM " +
+			"           interview_sheet_answer isa " +
+			"           LEFT JOIN interview_sheet_question isq ON isq.company_cd = isa.company_cd " +
+			"           AND isq.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
+			"           AND isq.delete_flg = false " +
+			"           LEFT JOIN interview_sheet_choices isc ON isc.company_cd = isa.company_cd " +
+			"           AND isc.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
+			"           AND isc.interview_sheet_choices_cd = isa.interview_sheet_choices_cd " +
+			"           AND isc.delete_flg = false " +
+			"         WHERE " +
+			"           isa.company_cd = /*companyCd*/ " +
+			"           AND isa.kokyaku_cd = /*kokyakuCd*/ " +
+			"           AND isa.delete_flg = false " +
+			"       ) a " +
+			"     GROUP BY " +
+			"       company_cd, " +
+			"       kokyaku_cd, " +
+			"       interview_sheet_question_cd, " +
+			"       question_text, " +
+			"       interview_sheet_question_dsp_order, " +
+			"       question_kbn " +
+			"   ) b " 
+
+			)
+	@Arguments({ "companyCd","kokyakuCd" })
+	public int countByCompanyKokyaku(Integer companyCd, Integer kokyakuCd);
+
+	/**
 	 * 会社コードによる検索
 	 * 
 	 * @param companyCd
@@ -84,7 +136,8 @@ public interface InterviewSheetAnswerDao {
 			"          question_kbn " +
 			" ORDER BY company_cd, " +
 			"          kokyaku_cd, " +
-			"          interview_sheet_question_dsp_order "
+			"          interview_sheet_question_dsp_order " +
+			"/*IF dispCntFrom > -1 && dispCnt > -1*/OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/10/*END*/ "
 			)
 	@Arguments({ "companyCd", "kokyakuCd", "sortType", "dispCntFrom", "dispCnt" })
 	public List<InterviewSheetAnswerDto> selectInterviewSheetAnswerByCompanyCd(Integer companyCd, Integer kokyakuCd, String sortType,

@@ -64,7 +64,7 @@
           <!-- インターセプター除外クラスの指定 -->
           <initMethod name="addIgnoreClassPattern">
             <arg>"jp.co.groony.hm.web"</arg>
-<arg>"HmmlLayoutPage,Hmml00000Page,Hmml00100Page,Hmml00101Page,Hmml00102Page,Hmml00200Page,Hmml00210Page,Hmml00230Page,Hmml00400Page,Hmml00401Page,Hmml00700Page,Hmml00701Page,Hmml00900Page,Hmml00910Page,ErrorPage,Hmml01000Page,Hmml01001Page,Hmml01002Page,Hmml01005Page,Hmml01006Page,Hmml01007Page,Hmml01030Page,Hmml01031Page,Hmml01090Page,Hmml01100Page,Hmml01101Page,Hmml01102Page,Hmml01103Page,Hmml01104Page,Hmml01105Page,Hmml01106Page,Hmml01107Page,Hmml01108Page,Hmml01109Page,Hmml01110Page,HmmlAppLayoutPage,Hmml02000Page,Hmml02001Page,Hmml02002Page,Hmml02003Page,Hmml02004Page,Hmml02005Page,Hmml02006Page,Hmml02007Page,Hmml02008Page,Hmml02009Page,Hmml02010Page,Hmml02011Page,Hmml02012Page,Hmml02013Page,Hmml02090Page,Hmml03000Page,Hmml03001Page,Hmml03002Page,Hmml03030Page,Hmml03090Page,Hmml01009Page,Hmml01010Page,Hmml01011Page,Hmml01012Page,Hmml01013Page,Hmml01014Page"</arg>
+<arg>"HmmlLayoutPage,Hmml00000Page,Hmml00100Page,Hmml00101Page,Hmml00102Page,Hmml00200Page,Hmml00210Page,Hmml00230Page,Hmml00400Page,Hmml00401Page,Hmml00700Page,Hmml00701Page,Hmml00900Page,Hmml00910Page,ErrorPage,Hmml01000Page,Hmml01001Page,Hmml01002Page,Hmml01005Page,Hmml01006Page,Hmml01007Page,Hmml01030Page,Hmml01031Page,Hmml01090Page,Hmml01100Page,Hmml01101Page,Hmml01102Page,Hmml01103Page,Hmml01104Page,Hmml01105Page,Hmml01106Page,Hmml01107Page,Hmml01108Page,Hmml01109Page,Hmml01110Page,Hmml01111Page,Hmml01112Page,Hmml01113Page,HmmlAppLayoutPage,Hmml02000Page,Hmml02001Page,Hmml02002Page,Hmml02003Page,Hmml02004Page,Hmml02005Page,Hmml02006Page,Hmml02007Page,Hmml02008Page,Hmml02009Page,Hmml02010Page,Hmml02011Page,Hmml02012Page,Hmml02013Page,Hmml02090Page,Hmml03000Page,Hmml03001Page,Hmml03002Page,Hmml03030Page,Hmml03090Page,Hmml01009Page,Hmml01010Page,Hmml01011Page,Hmml01012Page,Hmml01013Page,Hmml01014Page"</arg>
           </initMethod>
           <!-- インターセプターを適用するメソッド -->
           <property name="pointcut">"do.*, initialize, prerender"</property>
@@ -93,6 +93,7 @@
         </component>
       </arg>
     </initMethod>
+
     <!-- HMMEログインインターセプターの定義 -->
     <initMethod name="addCustomizer">
       <arg>

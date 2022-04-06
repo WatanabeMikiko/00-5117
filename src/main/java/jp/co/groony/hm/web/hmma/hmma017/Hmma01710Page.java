@@ -519,7 +519,7 @@ public class Hmma01710Page extends Hmma017Page {
 		// ページ遷移操作情報セット
 		this.settingPageNumInfo();
 		// 全件数取得
-		this.allDataCnt = this.hmma01710Logic.selectInterviewSheetAnswerCnt(this.hansokuUserDto.getCompanyCd());
+		this.allDataCnt = this.hmma01710Logic.selectInterviewSheetAnswerCnt(this.hansokuUserDto.getCompanyCd(), this.kokyakuCd);
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
