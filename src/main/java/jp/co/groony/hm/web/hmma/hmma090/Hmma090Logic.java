@@ -979,6 +979,7 @@ public class Hmma090Logic extends HmmaLogic {
         			//権限(新規予約フォーム 閲覧)
         			} else if ("21".equals(userGrpServicePartDto.getFuncCd())) {
         				page.newReservationFormBtnFlg = true;
+        				page.newReservationFormFlg = true;
 
         			//権限(デジタル診察券 閲覧)
         			} else if ("24".equals(userGrpServicePartDto.getFuncCd())) {
@@ -1037,6 +1038,7 @@ public class Hmma090Logic extends HmmaLogic {
         			//権限(新規予約フォーム 閲覧)
         			} else if ("21".equals(userServicePartDto.getFuncCd())) {
         				page.newReservationFormBtnFlg = true;
+        				page.newReservationFormFlg = true;
 
             		//権限(デジタル診察券 閲覧)
             		} else if ("24".equals(userServicePartDto.getFuncCd())) {
