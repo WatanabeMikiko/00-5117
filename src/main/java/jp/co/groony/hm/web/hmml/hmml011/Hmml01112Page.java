@@ -161,6 +161,7 @@ public class Hmml01112Page extends Hmml011Page {
 	/*----------------------------------------------*/
 
 	public Class<?> initialize() {
+
 		this.search(false);
 
 		return null;
@@ -188,11 +189,17 @@ public class Hmml01112Page extends Hmml011Page {
 		this.settingPageNumInfo();
 
 		this.allAnswersList = this.hmml01112Logic.getQuestionsAnswers(this.interviewSheetAnswerDtoItems);
+		if (this.allAnswersList != null) {
+			this.allDataCnt = this.allAnswersList.size();
+		} else {
+			this.allDataCnt = 0;
+		}
 
-		this.allDataCnt = this.allAnswersList.size();
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
+
 		if (this.allDataCnt > 0) {
+
 			this.dispInterviewSheetAnswerDtoItems = this.allAnswersList.subList(this.dispCntFrom - 1, this.dispCntTo);
 
 			// ページ遷移情報を設定
@@ -200,9 +207,7 @@ public class Hmml01112Page extends Hmml011Page {
 
 			this.multiPageFlag = this.allDataCnt > 10;
 			this.curPageNo = this.pageNum01112;
-			if (multiPageFlag) {
-				this.totalPageCnt = this.pageItems.get(pageItems.size() - 1).getPage();
-			}
+			this.totalPageCnt = this.lastPageNum;
 		}
 	}
 

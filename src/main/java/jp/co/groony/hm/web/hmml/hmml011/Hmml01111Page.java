@@ -476,7 +476,7 @@ public class Hmml01111Page extends Hmml011Page {
 		if (!this.saveAnswers()) {
 			return Hmml01111Page.class;
 		}
-
+		this.setPageNum(0);
 		return Hmml01112Page.class;
 	}
 
