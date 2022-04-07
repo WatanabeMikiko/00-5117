@@ -5,11 +5,6 @@ import java.util.Map;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.BeautyDiagnosisDetailsDto;
-import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
-import jp.co.groony.hm.dto.FormListDto;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -17,6 +12,11 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.BeautyDiagnosisDetailsDto;
+import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
+import jp.co.groony.hm.dto.FormListDto;
 
 /**
  * Beauty診断項目　設定
@@ -71,7 +71,7 @@ public class Hmma090G1Page extends Hmma090Page{
 	 * Beauty診断項目名（追加用）
 	 */
 	@Required(target="doInsert")
-	@Length(maximum=100, target="doInsert")
+	@Length(maximum=30, target="doInsert")
 	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doInsert")
 	@PageScope
 
@@ -148,7 +148,7 @@ public class Hmma090G1Page extends Hmma090Page{
 	 * Beauty診断項目（項目名:一覧）
 	 */
 	@Required(target="doUpdate")
-	@Length(maximum=100, target="doUpdate")
+	@Length(maximum=30, target="doUpdate")
 	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doUpdate")
 	@PageScope
 	public String detailsCategoryName;
