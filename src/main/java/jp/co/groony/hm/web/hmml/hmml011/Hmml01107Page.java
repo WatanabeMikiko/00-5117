@@ -54,6 +54,12 @@ public class Hmml01107Page extends Hmml011Page {
 	@PageScope
 	public String makKbn;
 
+	/**
+	 * メールアドレス必須
+	 */
+	@PageScope
+	public boolean mailRequiredFlag;
+
 /*----------------------------------------------*/
 /* 画面保持項目									*/
 /*----------------------------------------------*/
@@ -83,6 +89,8 @@ public class Hmml01107Page extends Hmml011Page {
 
 		this.kyaMailAddress = this.kokyakuDto.getKyaMailAddress();
 		this.makKbn = this.kokyakuDto.getMakKbn();
+
+		this.mailRequiredFlag = this.registeredFlag || this.liveMembersFlag;
 
 		return null;
 	}
@@ -150,7 +158,7 @@ public class Hmml01107Page extends Hmml011Page {
 		email.setMessageId("Wapp5015");
 		validatorChain.add(email);
 
-		if(this.liveMembersFlag){
+		if(this.mailRequiredFlag){
 			TRequiredValidator required = new TRequiredValidator();
 			required.setTarget("doNext,doConfirm");
 			required.setMessageId("Wapp5008");
@@ -169,7 +177,7 @@ public class Hmml01107Page extends Hmml011Page {
 		ValidatorChain validatorChain = new ValidatorChain();
 
 		TRequiredValidator required;
-		if(this.liveMembersFlag){
+		if(this.mailRequiredFlag){
 			//LiveMembers登録する時、常に必須。
 			required = new TRequiredValidator();
 		}else{

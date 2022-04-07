@@ -56,8 +56,9 @@ public class Hmml01112Logic extends Hmml011Logic {
 					if (!GrStr.isBlank(ansText.toString())) {
 						ansText.append(", ");
 					}
-
-					ansText.append("" + answer.getChoicesTextFreeAnswer());
+					if (!GrStr.isBlank(answer.getChoicesTextFreeAnswer())) {
+						ansText.append(answer.getChoicesTextFreeAnswer());
+					}
 				} else {
 
 					if (HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(prevQuestionKbn)) {
@@ -69,14 +70,18 @@ public class Hmml01112Logic extends Hmml011Logic {
 						interviewSheetAnswerDto.setQuestionText(prevQuestionText);
 						interviewSheetAnswerDto.setQuestionKbn(HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE);
 						interviewSheetAnswerDto.setRequiredFlag(prevReqFlag);
-						interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
+						if (null != ansText && !GrStr.isBlank(ansText.toString())) {
+							interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
+						}
 
 						answers.add(interviewSheetAnswerDto);
 
 						ansText = new StringBuilder();
 					}
 
-					ansText.append("" + answer.getChoicesTextFreeAnswer());
+					if (!GrStr.isBlank(answer.getChoicesTextFreeAnswer())) {
+						ansText.append(answer.getChoicesTextFreeAnswer());
+					}
 				}
 			} else {
 
@@ -90,7 +95,9 @@ public class Hmml01112Logic extends Hmml011Logic {
 					interviewSheetAnswerDto.setQuestionText(prevQuestionText);
 					interviewSheetAnswerDto.setQuestionKbn(HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE);
 					interviewSheetAnswerDto.setRequiredFlag(prevReqFlag);
-					interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
+					if (null != ansText && !GrStr.isBlank(ansText.toString())) {
+						interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
+					}
 
 					answers.add(interviewSheetAnswerDto);
 					ansText = new StringBuilder();

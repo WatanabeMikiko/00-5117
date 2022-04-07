@@ -132,13 +132,9 @@ function callBackKokyakuDetailDialog() {
 /**
  * セルフ属性登録
  */
-function selfRegistration(){
-	if($("#liveMembersRegisterFlag-1").val() == "false"){
-		if(confirm($("#selfRegistrationOfficeName").val() + "で登録します。よろしいですか？")){
-			window.open($("#selfRegistrationUrl").val());
-			location.href = $("#jumpHmma00000").attr("href");
-		}
-	}else{
-		window.alert("すでにLive Members登録があるため、セルフ属性登録はご利用頂けません。");
+function selfRegistration() {
+	if (confirm($("#selfRegistrationOfficeName").val() + "で登録します。よろしいですか？")) {
+		window.open($("#selfRegistrationUrl").val());
+		location.href = $("#jumpHmma00000").attr("href");
 	}
 }

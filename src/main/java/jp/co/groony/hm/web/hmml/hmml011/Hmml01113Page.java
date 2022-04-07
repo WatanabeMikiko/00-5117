@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
@@ -20,7 +21,7 @@ public class Hmml01113Page extends Hmml011Page {
 	/*----------------------------------------------*/
 
 	/**
-	 * メールアドレス区分リスト
+	 * 来店動機コードリスト
 	 */
 	@PageScope
 	public List<FormListDto> kyaDoukiCdItems;
@@ -30,15 +31,10 @@ public class Hmml01113Page extends Hmml011Page {
 	/*----------------------------------------------*/
 
 	/**
-	 * メールアドレス区分 バリデータはダイナミックバリデータで設定する
+	 * 初回来店動機コード
 	 */
 	@PageScope
-	public String makKbn;
-
-	/**
-	 * 来店動機コード
-	 */
-	@PageScope
+	@Required(target = "doNext,doConfirm", messageId = "Wapp5008")
 	public String kyaDoukiCd;
 
 	/*----------------------------------------------*/
@@ -65,6 +61,7 @@ public class Hmml01113Page extends Hmml011Page {
 	public Class<?> initialize() {
 
 		this.kyaDoukiCdItems = this.hmCommonLogic.getFormList(this.kokyakuDto.getCompanyCd(), HmConst.HCD_RAITEN_CD);
+		this.kyaDoukiCdItems.add(0, new FormListDto("選択してください", ""));
 		this.kyaDoukiCd = this.kokyakuDto.getKyaDouki();
 
 		return null;
@@ -110,9 +107,6 @@ public class Hmml01113Page extends Hmml011Page {
 	 */
 	public Class<?> doBack() {
 
-		this.kokyakuDto.setMakKbn(this.makKbn);
-
 		return Hmml01107Page.class;
 	}
-
 }

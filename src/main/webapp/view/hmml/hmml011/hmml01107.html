@@ -36,13 +36,13 @@
 				<table class="table_form address01106">
 					<tr>
 						<td class="wmail">
-							<span class="input_title">メールアドレス<span id="isLiveMembersFlag-3" te:omittag="true"><span class="required">(必須)</span></span></span>
+							<span class="input_title">メールアドレス<span id="isMailRequiredFlag-3" te:omittag="true"><span class="required">(必須)</span></span></span>
 							<input type="email" id="kyaMailAddressInputArea" title="メールアドレス" onkeypress="enterCancel(event||window.event);" autocomplete="off"/>
 							<input type="hidden" id="kyaMailAddress" title="メールアドレス" />
 							<span id="kyaMailAddressMessage" class="alert2_r"/>
 						</td>
 						<td class="wmailselect">
-							<span class="input_title">メールアドレス区分<span id="isLiveMembersFlag-4" te:omittag="true"><span class="required">(必須)</span></span><span id="isNotLiveMembersFlag-5" te:omittag="true"><span id="makKbnRequired" class="required">(必須)</span></span></span><select id="makKbn" title="メールアドレス区分"/>
+							<span class="input_title">メールアドレス区分<span id="isMailRequiredFlag-4" te:omittag="true"><span class="required">(必須)</span></span><span id="isNotMailRequiredFlag-5" te:omittag="true"><span id="makKbnRequired" class="required">(必須)</span></span></span><select id="makKbn" title="メールアドレス区分"/>
 							<span id="makKbnMessage" class="alert2_r"/>
 						</td>
 					</tr>
@@ -92,6 +92,7 @@
 	<input type="hidden" id="liveMembersFlag" />
 	<input type="hidden" id="ksrsKyaDoukiVisibledFlag" />
 	<input type="hidden" id="kaiinRecruitFlag" />
+	<input type="hidden" id="mailRequiredFlag" />
 	<input type="hidden" id="makKbnItemsSave" />
 
 </form>

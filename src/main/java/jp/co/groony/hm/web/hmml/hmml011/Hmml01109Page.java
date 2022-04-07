@@ -262,8 +262,12 @@ public class Hmml01109Page extends Hmml011Page {
 	 */
 	public Class<?> doBack(){
 
-		if(this.liveMembersFlag) return Hmml01108Page.class;
-		else return Hmml01107Page.class;
+		if (this.liveMembersFlag)
+			return Hmml01108Page.class;
+		else if (this.ksrsKyaDoukiVisibledFlag)
+			return Hmml01113Page.class;
+
+		return Hmml01107Page.class;
 	}
 
 }

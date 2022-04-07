@@ -1701,7 +1701,7 @@ public class Hmma01703Page extends Hmma017Page{
 		OfficeDto selfRegistrationOffice = this.hmma01703Logic.getSelfRegistrationOffice(this.getHansokuUserDto(), this.kyaDtoForUpd);
 
 		//セルフ属性登録URL
-		if(selfRegistrationOffice != null && !this.liveMembersRegisterFlag){
+		if(selfRegistrationOffice != null){
 			this.selfRegistrationOfficeName = selfRegistrationOffice.getOfNameDisp();
 			this.selfRegistrationUrl = this.hmProp.rPropStr( HmConst.HMML_WEBAPP_ROOT_PROPKEY ) + "view/hmml/hmml011/hmml01100.html" +
 					"?companyCd=" + this.getHansokuUserDto().getCompanyCd().toString() +

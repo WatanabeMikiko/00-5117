@@ -66,7 +66,7 @@ public class Hmml011Page extends HmmlPage {
 	public boolean ksrsKyaDoukiVisibledFlag;
 
 	/**
-	 * LiveMembers登録フラグ
+	 * Confirm button display flag
 	 */
 	@SubapplicationScope
 	public boolean doConfirmFlag;
@@ -76,6 +76,12 @@ public class Hmml011Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public boolean kaiinRecruitFlag;
+
+	/**
+	 * Already registered
+	 */
+	@SubapplicationScope
+	public boolean registeredFlag;
 
 /*----------------------------------------------*/
 /* 画面制御項目									*/

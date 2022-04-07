@@ -56,14 +56,14 @@ public class Hmml01100Page extends Hmml011Page {
 		if(this.companyCd != null && this.officeCd != null && this.kokyakuCd != null){
 			this.kokyakuDto = this.hmml01100Logic.getKokyaku(this.companyCd, this.kokyakuCd);
 			this.kokyakuSelfRegistrationSettingDto = this.hmml01100Logic.getKokyakuSelfRegistrationSetting(this.kokyakuDto.getCompanyCd(), this.officeCd);
-			//LiveMembers登録済みの場合、セルフ属性登録しない
-			if(!GrStr.isBlank(this.kokyakuDto.getKyaPass())){
-				this.kokyakuDto = null;
-				return null;
-			}
 			this.ksrsKyaDoukiVisibledFlag = kokyakuSelfRegistrationSettingDto.isKsrsKyaDoukiVisibled();
 			this.kaiinRecruitFlag = this.hmml01100Logic.isKaiinRecruit(this.companyCd, this.officeCd);
-			if(!this.kaiinRecruitFlag)return this.doRegistration();
+			// LiveMembers登録済み
+			this.registeredFlag = (!GrStr.isBlank(this.kokyakuDto.getKyaPass()));
+			if (!this.kaiinRecruitFlag)
+				return this.doRegistration();
+			if (this.registeredFlag)
+				return this.doRegistration();
 		}
 
 		return null;
@@ -84,9 +84,6 @@ public class Hmml01100Page extends Hmml011Page {
 	 */
 	public Class<?> doRegistration(){
 		this.liveMembersFlag = false;
-		if(!GrStr.isBlank(this.kokyakuDto.getKyaPass())){
-			this.kokyakuDto.setKyaPass(null);
-		}
 		this.doConfirmFlag = !this.liveMembersFlag && !this.ksrsKyaDoukiVisibledFlag;
 		return Hmml01101Page.class;
 	}

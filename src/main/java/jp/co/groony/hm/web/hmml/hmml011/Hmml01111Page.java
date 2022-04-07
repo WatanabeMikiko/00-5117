@@ -331,11 +331,6 @@ public class Hmml01111Page extends Hmml011Page {
 						this.questionItems.get(i).setErrorFlag(true);
 						errorCnt++;
 						break;
-						// throw new SRuntimeException("Wapp5022");
-					} else if (!this.questionItems.get(i).isRequiredFlag()
-							&& (null == this.questionItems.get(i).getChoice()
-									|| this.questionItems.get(i).getChoice() <= 0)) {
-						continue;
 					}
 
 					interviewSheetAnswerDto.setInterviewSheetChoicesCd(this.questionItems.get(i).getChoice());
@@ -347,10 +342,6 @@ public class Hmml01111Page extends Hmml011Page {
 						this.questionItems.get(i).setErrorFlag(true);
 						errorCnt++;
 						break;
-						// throw new SRuntimeException("Wapp5022");
-					} else if (!this.questionItems.get(i).isRequiredFlag()
-							&& GrStr.isBlank(this.questionItems.get(i).getChoicesTextFreeAnswer())) {
-						continue;
 					}
 
 					interviewSheetAnswerDto.setInterviewSheetChoicesCd(0);
@@ -383,11 +374,24 @@ public class Hmml01111Page extends Hmml011Page {
 					}
 				}
 
+				if (tickCnt <= 0) {
+					interviewSheetAnswerDto = new InterviewSheetAnswerDto();
+
+					interviewSheetAnswerDto.setCompanyCd(this.questionItems.get(i).getCompanyCd());
+					interviewSheetAnswerDto.setKokyakuCd(this.kokyakuDto.getKokyakuCd());
+					interviewSheetAnswerDto
+							.setInterviewSheetQuestionCd(this.questionItems.get(i).getInterviewSheetQuestionCd());
+					interviewSheetAnswerDto.setQuestionText(this.questionItems.get(i).getQuestionText());
+					interviewSheetAnswerDto.setQuestionKbn(this.questionItems.get(i).getQuestionKbn());
+					interviewSheetAnswerDto.setRequiredFlag(this.questionItems.get(i).isRequiredFlag());
+
+					isaDtoItems.add(interviewSheetAnswerDto);
+				}
+
 				if (this.questionItems.get(i).isRequiredFlag() && tickCnt <= 0) {
 					this.questionItems.get(i).setErrorFlag(true);
 					errorCnt++;
 					break;
-					// throw new SRuntimeException("Wapp5022");
 				}
 			}
 		}
@@ -476,7 +480,7 @@ public class Hmml01111Page extends Hmml011Page {
 		if (!this.saveAnswers()) {
 			return Hmml01111Page.class;
 		}
-		this.setPageNum(0);
+
 		return Hmml01112Page.class;
 	}
 
