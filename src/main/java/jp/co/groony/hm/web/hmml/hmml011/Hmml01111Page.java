@@ -1,6 +1,7 @@
 package jp.co.groony.hm.web.hmml.hmml011;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
@@ -237,7 +238,7 @@ public class Hmml01111Page extends Hmml011Page {
 	/*----------------------------------------------*/
 
 	public Class<?> initialize() {
-		this.search(false);
+		this.search(true);
 
 		return null;
 	}
@@ -330,7 +331,7 @@ public class Hmml01111Page extends Hmml011Page {
 							|| this.questionItems.get(i).getChoice() <= 0)) {
 						this.questionItems.get(i).setErrorFlag(true);
 						errorCnt++;
-						break;
+						continue;
 					}
 
 					interviewSheetAnswerDto.setInterviewSheetChoicesCd(this.questionItems.get(i).getChoice());
@@ -341,7 +342,7 @@ public class Hmml01111Page extends Hmml011Page {
 							&& GrStr.isBlank(this.questionItems.get(i).getChoicesTextFreeAnswer())) {
 						this.questionItems.get(i).setErrorFlag(true);
 						errorCnt++;
-						break;
+						continue;
 					}
 
 					interviewSheetAnswerDto.setInterviewSheetChoicesCd(0);
@@ -391,19 +392,22 @@ public class Hmml01111Page extends Hmml011Page {
 				if (this.questionItems.get(i).isRequiredFlag() && tickCnt <= 0) {
 					this.questionItems.get(i).setErrorFlag(true);
 					errorCnt++;
-					break;
+					continue;
 				}
 			}
 		}
 
-		for (int i = 0; i < isaDtoItems.size(); i++) {
-			for (int j = 0; j < this.interviewSheetAnswerDtoItems.size(); j++) {
-				if (isaDtoItems.get(i).getCompanyCd().equals(this.interviewSheetAnswerDtoItems.get(j).getCompanyCd())
-						&& isaDtoItems.get(i).getKokyakuCd()
-								.equals(this.interviewSheetAnswerDtoItems.get(j).getKokyakuCd())
-						&& isaDtoItems.get(i).getInterviewSheetQuestionCd()
-								.equals(this.interviewSheetAnswerDtoItems.get(j).getInterviewSheetQuestionCd())) {
-					this.interviewSheetAnswerDtoItems.remove(j);
+		Iterator<InterviewSheetAnswerDto> userAns = isaDtoItems.iterator();
+		while (userAns.hasNext()) {
+			InterviewSheetAnswerDto ans = userAns.next();
+
+			Iterator<InterviewSheetAnswerDto> oldUserAns = interviewSheetAnswerDtoItems.iterator();
+			while (oldUserAns.hasNext()) {
+				InterviewSheetAnswerDto oldAns = oldUserAns.next();
+				if (ans.getCompanyCd().equals(oldAns.getCompanyCd()) && ans.getKokyakuCd().equals(oldAns.getKokyakuCd())
+						&& ans.getInterviewSheetQuestionCd().equals(oldAns.getInterviewSheetQuestionCd())) {
+
+					oldUserAns.remove();
 				}
 			}
 		}
@@ -450,7 +454,7 @@ public class Hmml01111Page extends Hmml011Page {
 		}
 
 		if (errorCnt > 0) {
-			throw new SRuntimeException("Wapp5022");
+			throw new SRuntimeException("Wapp5023");
 		}
 
 		return true;
@@ -467,7 +471,9 @@ public class Hmml01111Page extends Hmml011Page {
 			this.saveAnswers();
 		}
 
-		return Hmml01111Page.class;
+		this.search(false);
+
+		return null;
 	}
 
 	/**

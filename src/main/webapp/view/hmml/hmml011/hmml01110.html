@@ -1,37 +1,43 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="format-detection" content="telephone=no" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
-<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+		<link rel="icon" type="image/x-icon" href="../../../img/hmml/favicon.ico" />
 
-<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css"/>
-<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/master_Tablet.css"/>
-<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/hmml011_Tablet.css"/>
+		<link type="text/css" rel="stylesheet" href="../../../css/hmma/common/reset.css" />
+		<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/master_Tablet.css" />
+		<link type="text/css" rel="stylesheet" href="../../../css/hmml/hmml011/hmml011_Tablet.css" />
 
-<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
-<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
-<script LANGUAGE="javascript" src="../../../js/hmml/hmml011/master_Tablet.js"></script>
-<script LANGUAGE="javascript" src="../../../js/hmml/hmml011/hmml011_Tablet.js"></script>
+		<script type="text/javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+		<script language="javascript" src="../../../js/hm.js"></script>
+		<script language="javascript" src="../../../js/hmml/hmml011/master_Tablet.js"></script>
+		<script language="javascript" src="../../../js/hmml/hmml011/hmml011_Tablet.js"></script>
 
-
-<title>会員登録</title>
-</head>
-<body>
-<form  id="hmml01110Form"  onSubmit="return doubleSubmitChk()" autocomplete="off">
-
-	<div class="LM_finish">
-		<h5>ご協力ありがとうございました。</h5>
-		<!-- <span id="isNotCustomizeLmAppRegQrDisp-1" te:omittag="true"><h5>ご協力ありがとうございました。</h5></span> -->
-		<!-- <span id="isCustomizeLmAppRegQrDisp-2" te:omittag="true"><h5>QRコードからLiveMembersアプリ登録をお願いします。</h5>
-		<p><img id="lmAppRegQrUrl" src="dummy"/></p></span> -->
-		<p>このタブレットをお近くのスタッフへお渡しください。</p>
-		<p>Thank you for your cooperation!</p>
-		<!-- <span id="isNotCustomizeLmAppRegQrDisp-3" te:omittag="true"><p>Thank you for your cooperation!</p></span> -->
-		<!-- <span id="isCustomizeLmAppRegQrDisp-4" te:omittag="true"><p>Please register the Live Members app from the QR code.</p></span> -->
-		<p>Please pass to staff this computer</p>
-	</div>
-
-</form>
-</body></html>
+		<title>会員登録</title>
+	</head>
+	<body>
+		<form id="hmml01110Form" onSubmit="return doubleSubmitChk()" autocomplete="off">
+			<div class="LM_finish">
+				<span id="isRegisteredFlag" te:omittag="true">
+					<h5>ご協力ありがとうございました。</h5>
+					<p>このタブレットをお近くのスタッフへお渡しください。</p>
+					<p>Thank you for your cooperation!</p>
+					<p>Please pass to staff this computer</p>
+				</span>
+				<span id="isNotRegisteredFlag" te:omittag="true">
+					<span id="isNotCustomizeLmAppRegQrDisp-1" te:omittag="true"><h5>ご協力ありがとうございました。</h5></span>
+					<span id="isCustomizeLmAppRegQrDisp-2" te:omittag="true">
+						<h5>QRコードからLiveMembersアプリ登録をお願いします。</h5>
+						<p><img id="lmAppRegQrUrl" src="dummy" /></p>
+					</span>
+					<p>このタブレットをお近くのスタッフへお渡しください。</p>
+					<span id="isNotCustomizeLmAppRegQrDisp-3" te:omittag="true"><p>Thank you for your cooperation!</p></span>
+					<span id="isCustomizeLmAppRegQrDisp-4" te:omittag="true"><p>Please register the Live Members app from the QR code.</p></span>
+					<p>Please pass to staff this computer</p>
+				</span>
+			</div>
+		</form>
+	</body>
+</html>

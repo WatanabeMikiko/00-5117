@@ -3,6 +3,7 @@ package jp.co.groony.hm.web.hmml.hmml011;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -267,55 +268,59 @@ public class Hmml01112Page extends Hmml011Page {
 			}
 		}
 
-		for (InterviewSheetAnswerDto answer : this.interviewSheetAnswerDtoItems) {
-			if (null != answer.getInterviewSheetChoicesCd()) {
+		try {
+			for (InterviewSheetAnswerDto answer : this.interviewSheetAnswerDtoItems) {
+				if (null != answer.getInterviewSheetChoicesCd()) {
 
-				if (!HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(answer.getQuestionKbn())) {
+					if (!HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(answer.getQuestionKbn())) {
 
-					interviewSheetAnswerDto = new InterviewSheetAnswerDto();
-					interviewSheetAnswerDto.setCompanyCd(answer.getCompanyCd());
-					interviewSheetAnswerDto.setKokyakuCd(answer.getKokyakuCd());
-					interviewSheetAnswerDto.setInterviewSheetQuestionCd(answer.getInterviewSheetQuestionCd());
-					interviewSheetAnswerDto.setUpdUser(String.valueOf(answer.getKokyakuCd()));
-					interviewSheetAnswerDto.setTimestamp(GrDate.getSysTimestamp());
+						interviewSheetAnswerDto = new InterviewSheetAnswerDto();
+						interviewSheetAnswerDto.setCompanyCd(answer.getCompanyCd());
+						interviewSheetAnswerDto.setKokyakuCd(answer.getKokyakuCd());
+						interviewSheetAnswerDto.setInterviewSheetQuestionCd(answer.getInterviewSheetQuestionCd());
+						interviewSheetAnswerDto.setUpdUser(String.valueOf(answer.getKokyakuCd()));
+						interviewSheetAnswerDto.setTimestamp(GrDate.getSysTimestamp());
 
-					if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(answer.getQuestionKbn())) {
+						if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(answer.getQuestionKbn())) {
+							interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
+						} else if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(answer.getQuestionKbn())) {
+							interviewSheetAnswerDto.setInterviewSheetChoicesCd(0);
+							interviewSheetAnswerDto.setChoicesTextFreeAnswer(answer.getChoicesTextFreeAnswer());
+						}
+						// Check if answer exists
+						if (this.hmml01112Logic.getAnswerUpdateCount(answer.getCompanyCd(), answer.getKokyakuCd(),
+								answer.getInterviewSheetQuestionCd()) > 0) {
+
+							// Update
+							this.hmml01112Logic.updInterviewSheetAnswer(interviewSheetAnswerDto);
+						} else {
+
+							// Insert
+							interviewSheetAnswerDto.setRegUser(String.valueOf(answer.getKokyakuCd()));
+							interviewSheetAnswerDto.setRegDate(GrDate.getSysTimestamp());
+
+							this.hmml01112Logic.insInterviewSheetAnswer(interviewSheetAnswerDto);
+						}
+					} else if (HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(answer.getQuestionKbn())) {
+
+						interviewSheetAnswerDto = new InterviewSheetAnswerDto();
+						interviewSheetAnswerDto.setCompanyCd(answer.getCompanyCd());
+						interviewSheetAnswerDto.setKokyakuCd(answer.getKokyakuCd());
+						interviewSheetAnswerDto.setInterviewSheetQuestionCd(answer.getInterviewSheetQuestionCd());
+
 						interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
-					} else if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(answer.getQuestionKbn())) {
-						interviewSheetAnswerDto.setInterviewSheetChoicesCd(0);
-						interviewSheetAnswerDto.setChoicesTextFreeAnswer(answer.getChoicesTextFreeAnswer());
-					}
-					// Check if answer exists
-					if (this.hmml01112Logic.getAnswerUpdateCount(answer.getCompanyCd(), answer.getKokyakuCd(),
-							answer.getInterviewSheetQuestionCd()) > 0) {
 
-						// Update
-						this.hmml01112Logic.updInterviewSheetAnswer(interviewSheetAnswerDto);
-					} else {
-
-						// Insert
 						interviewSheetAnswerDto.setRegUser(String.valueOf(answer.getKokyakuCd()));
 						interviewSheetAnswerDto.setRegDate(GrDate.getSysTimestamp());
+						interviewSheetAnswerDto.setUpdUser(String.valueOf(answer.getKokyakuCd()));
+						interviewSheetAnswerDto.setTimestamp(GrDate.getSysTimestamp());
 
 						this.hmml01112Logic.insInterviewSheetAnswer(interviewSheetAnswerDto);
 					}
-				} else if (HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(answer.getQuestionKbn())) {
-
-					interviewSheetAnswerDto = new InterviewSheetAnswerDto();
-					interviewSheetAnswerDto.setCompanyCd(answer.getCompanyCd());
-					interviewSheetAnswerDto.setKokyakuCd(answer.getKokyakuCd());
-					interviewSheetAnswerDto.setInterviewSheetQuestionCd(answer.getInterviewSheetQuestionCd());
-
-					interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
-
-					interviewSheetAnswerDto.setRegUser(String.valueOf(answer.getKokyakuCd()));
-					interviewSheetAnswerDto.setRegDate(GrDate.getSysTimestamp());
-					interviewSheetAnswerDto.setUpdUser(String.valueOf(answer.getKokyakuCd()));
-					interviewSheetAnswerDto.setTimestamp(GrDate.getSysTimestamp());
-
-					this.hmml01112Logic.insInterviewSheetAnswer(interviewSheetAnswerDto);
 				}
 			}
+		} catch (NotSingleRowUpdatedRuntimeException e) {
+			throw new SRuntimeException("Wapp0001");
 		}
 
 		return Hmml01110Page.class;

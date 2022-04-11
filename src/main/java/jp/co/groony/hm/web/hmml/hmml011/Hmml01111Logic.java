@@ -11,6 +11,7 @@ import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dto.InterviewSheetAnswerDto;
 import jp.co.groony.hm.dto.InterviewSheetChoicesAnswersDto;
 import jp.co.groony.hm.dto.InterviewSheetQuestionChoicesDto;
+import jp.co.groony.util.GrStr;
 
 /**
  * セルフ属性登録 顧客メールアドレス編集 ロジック
@@ -89,6 +90,7 @@ public class Hmml01111Logic extends Hmml011Logic {
 		}
 		answers = page.interviewSheetAnswerDtoItems;
 		List<InterviewSheetQuestionChoicesDto> questions = new ArrayList<InterviewSheetQuestionChoicesDto>();
+		InterviewSheetChoicesAnswersDto choiceAns = new InterviewSheetChoicesAnswersDto();
 		for (InterviewSheetQuestionChoicesDto questionAnswerDto : questionAnswerDtoList) {
 			// Choices
 			List<InterviewSheetChoicesAnswersDto> choices = this.interviewSheetChoicesDao.selectChoicesByQuestion(
@@ -97,41 +99,43 @@ public class Hmml01111Logic extends Hmml011Logic {
 			// Answers
 			for (InterviewSheetAnswerDto answer : answers) {
 
-				// if
-				// (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(questionAnswerDto.getQuestionKbn()))
-				// {
-				// questionAnswerDto.setChoice(answer.getInterviewSheetChoicesCd());
-				// } else
-				if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(questionAnswerDto.getQuestionKbn())) {
-					if (answer.getCompanyCd().equals(questionAnswerDto.getCompanyCd())
-							&& answer.getKokyakuCd().equals(kokyakuCd) && answer.getInterviewSheetQuestionCd()
-									.equals(questionAnswerDto.getInterviewSheetQuestionCd())) {
+				if (answer.getCompanyCd().equals(questionAnswerDto.getCompanyCd())
+						&& answer.getKokyakuCd().equals(kokyakuCd) && answer.getInterviewSheetQuestionCd()
+								.equals(questionAnswerDto.getInterviewSheetQuestionCd())) {
+					if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(questionAnswerDto.getQuestionKbn())
+							&& !GrStr.isBlank(answer.getChoicesTextFreeAnswer())) {
+
 						questionAnswerDto.setChoicesTextFreeAnswer(answer.getChoicesTextFreeAnswer());
-					}
-				} else
-				// if
-				// (HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(questionAnswerDto.getQuestionKbn()))
-				{
-					for (int i = 0; i < choices.size(); i++) {
-						if (answer.getCompanyCd().equals(choices.get(i).getCompanyCd())
-								&& answer.getKokyakuCd().equals(kokyakuCd)
-								&& answer.getInterviewSheetQuestionCd()
-										.equals(choices.get(i).getInterviewSheetQuestionCd())
-								&& choices.get(i).getInterviewSheetChoicesCd()
-										.equals(answer.getInterviewSheetChoicesCd())) {
 
-							InterviewSheetChoicesAnswersDto choiceAns = new InterviewSheetChoicesAnswersDto();
+					} else {
+						for (int i = 0; i < choices.size(); i++) {
+							if (answer.getCompanyCd().equals(choices.get(i).getCompanyCd())
+									&& answer.getKokyakuCd().equals(kokyakuCd)
+									&& answer.getInterviewSheetQuestionCd()
+											.equals(choices.get(i).getInterviewSheetQuestionCd())
+									&& choices.get(i).getInterviewSheetChoicesCd()
+											.equals(answer.getInterviewSheetChoicesCd())) {
 
-							choiceAns.setCompanyCd(choices.get(i).getCompanyCd());
-							choiceAns.setKokyakuCd(choices.get(i).getKokyakuCd());
-							choiceAns.setInterviewSheetQuestionCd(choices.get(i).getInterviewSheetQuestionCd());
-							choiceAns.setInterviewSheetChoicesCd(choices.get(i).getInterviewSheetChoicesCd());
-							choiceAns.setRdoBtnValue(choices.get(i).getRdoBtnValue());
-							choiceAns.setChoicesText(choices.get(i).getChoicesText());
-							choiceAns.setChoice(answer.getInterviewSheetChoicesCd());
-							choiceAns.setAnswerMultiChoiceChecked(true);
+								choiceAns = new InterviewSheetChoicesAnswersDto();
 
-							choices.set(i, choiceAns);
+								choiceAns.setCompanyCd(choices.get(i).getCompanyCd());
+								choiceAns.setKokyakuCd(choices.get(i).getKokyakuCd());
+								choiceAns.setInterviewSheetQuestionCd(choices.get(i).getInterviewSheetQuestionCd());
+								choiceAns.setInterviewSheetChoicesCd(choices.get(i).getInterviewSheetChoicesCd());
+								choiceAns.setRdoBtnValue(choices.get(i).getRdoBtnValue());
+								choiceAns.setChoicesText(choices.get(i).getChoicesText());
+								choiceAns.setChoice(answer.getInterviewSheetChoicesCd());
+								choiceAns.setAnswerMultiChoiceChecked(true);
+
+								choices.set(i, choiceAns);
+							}
+						}
+
+						if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(questionAnswerDto.getQuestionKbn())) {
+							break;
+						} else if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(questionAnswerDto.getQuestionKbn())) {
+							questionAnswerDto.setChoicesTextFreeAnswer(choiceAns.getChoicesText());
+							break;
 						}
 					}
 				}
