@@ -626,11 +626,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public int pageNum01710;
-	/**
-	 * 顧客グループ一覧画面のソートタイプ
-	 */
-	@SubapplicationScope
-	public String sortType01710;
+
 	/**
 	 * 顧客グループ一覧画面の１ページのデータ表示件数
 	 */

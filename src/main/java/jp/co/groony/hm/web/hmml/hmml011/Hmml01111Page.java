@@ -397,6 +397,7 @@ public class Hmml01111Page extends Hmml011Page {
 			}
 		}
 
+		// Remove existing answers
 		Iterator<InterviewSheetAnswerDto> userAns = isaDtoItems.iterator();
 		while (userAns.hasNext()) {
 			InterviewSheetAnswerDto ans = userAns.next();
@@ -412,6 +413,7 @@ public class Hmml01111Page extends Hmml011Page {
 			}
 		}
 
+		// Replace with user answers
 		this.interviewSheetAnswerDtoItems.addAll(isaDtoItems);
 
 		// Update question list

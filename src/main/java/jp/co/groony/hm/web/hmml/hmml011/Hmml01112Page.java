@@ -283,10 +283,18 @@ public class Hmml01112Page extends Hmml011Page {
 
 						if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(answer.getQuestionKbn())) {
 							interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
+							interviewSheetAnswerDto.setChoicesTextFreeAnswer(null);
 						} else if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(answer.getQuestionKbn())) {
 							interviewSheetAnswerDto.setInterviewSheetChoicesCd(0);
 							interviewSheetAnswerDto.setChoicesTextFreeAnswer(answer.getChoicesTextFreeAnswer());
 						}
+
+						// Delete if multiple answers exists for the question
+						if (this.hmml01112Logic.getAnswerUpdateCount(answer.getCompanyCd(), answer.getKokyakuCd(),
+								answer.getInterviewSheetQuestionCd()) > 1) {
+							this.hmml01112Logic.delInterviewSheetAnswer(interviewSheetAnswerDto);
+						}
+
 						// Check if answer exists
 						if (this.hmml01112Logic.getAnswerUpdateCount(answer.getCompanyCd(), answer.getKokyakuCd(),
 								answer.getInterviewSheetQuestionCd()) > 0) {

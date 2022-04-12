@@ -48,7 +48,8 @@ public class Hmml01112Logic extends Hmml011Logic {
 		String prevQuestionText = "", prevQuestionKbn = "";
 		StringBuilder ansText = new StringBuilder();
 
-		for (InterviewSheetAnswerDto answer : interviewSheetAnswerDtoItems) {
+		for (int i = 0; i < interviewSheetAnswerDtoItems.size(); i++) {
+			InterviewSheetAnswerDto answer = interviewSheetAnswerDtoItems.get(i);
 
 			if (HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(answer.getQuestionKbn())) {
 				if (answer.getCompanyCd().equals(prevCompanyCd) && answer.getKokyakuCd().equals(prevKokyakuCd)
@@ -126,6 +127,25 @@ public class Hmml01112Logic extends Hmml011Logic {
 
 					answers.add(interviewSheetAnswerDto);
 				}
+			}
+
+			// add last multiple choice answer
+			if (i == (interviewSheetAnswerDtoItems.size() - 1)
+					&& HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE.equals(answer.getQuestionKbn())) {
+				interviewSheetAnswerDto = new InterviewSheetAnswerDto();
+
+				interviewSheetAnswerDto.setCompanyCd(answer.getCompanyCd());
+				interviewSheetAnswerDto.setKokyakuCd(answer.getKokyakuCd());
+				interviewSheetAnswerDto.setInterviewSheetQuestionCd(answer.getInterviewSheetQuestionCd());
+				interviewSheetAnswerDto.setQuestionText(answer.getQuestionText());
+				interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
+				interviewSheetAnswerDto.setQuestionKbn(answer.getQuestionKbn());
+				interviewSheetAnswerDto.setRequiredFlag(answer.isRequiredFlag());
+				if (null != ansText && !GrStr.isBlank(ansText.toString())) {
+					interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
+				}
+
+				answers.add(interviewSheetAnswerDto);
 			}
 
 			prevCompanyCd = answer.getCompanyCd();

@@ -67,6 +67,6 @@ public class Hmma01710Logic extends Hmma017Logic {
 		int cntFrom = (page.dispCntTo - page.dispCntFrom + 1);
 
 		return this.interviewSheetAnswerDao.selectInterviewSheetAnswerByCompanyCd(companyCd, kokyakuCd,
-				page.sortType01710, page.dispCntFrom - 1, cntFrom);
+				page.dispCntFrom - 1, cntFrom);
 	}
 }

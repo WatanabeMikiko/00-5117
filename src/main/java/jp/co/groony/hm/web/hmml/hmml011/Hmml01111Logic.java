@@ -134,8 +134,20 @@ public class Hmml01111Logic extends Hmml011Logic {
 						if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(questionAnswerDto.getQuestionKbn())) {
 							break;
 						} else if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(questionAnswerDto.getQuestionKbn())) {
-							questionAnswerDto.setChoicesTextFreeAnswer(choiceAns.getChoicesText());
-							break;
+							String text = "";
+							if (!GrStr.isBlank(questionAnswerDto.getChoicesTextFreeAnswer())) {
+								text = text + questionAnswerDto.getChoicesTextFreeAnswer();
+							}
+
+							if (!GrStr.isBlank(text)) {
+								text = text + ", ";
+							}
+
+							if (!GrStr.isBlank(choiceAns.getChoicesText())) {
+								text = text + choiceAns.getChoicesText();
+							}
+
+							questionAnswerDto.setChoicesTextFreeAnswer(text);
 						}
 					}
 				}

@@ -64,11 +64,9 @@ public interface InterviewSheetAnswerDao {
 			"           interview_sheet_answer isa " +
 			"           LEFT JOIN interview_sheet_question isq ON isq.company_cd = isa.company_cd " +
 			"           AND isq.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
-			"           AND isq.delete_flg = false " +
 			"           LEFT JOIN interview_sheet_choices isc ON isc.company_cd = isa.company_cd " +
 			"           AND isc.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
 			"           AND isc.interview_sheet_choices_cd = isa.interview_sheet_choices_cd " +
-			"           AND isc.delete_flg = false " +
 			"         WHERE " +
 			"           isa.company_cd = /*companyCd*/ " +
 			"           AND isa.kokyaku_cd = /*kokyakuCd*/ " +
@@ -92,56 +90,91 @@ public interface InterviewSheetAnswerDao {
 	 * 
 	 * @param companyCd
 	 * @return
-	 * @author Sumukha
+	 * @author Nidhi
 	 */
 	@Sql(
-			" SELECT company_cd, " +
-			"        kokyaku_cd, " +
-			"        interview_sheet_question_cd, " +
-			"        question_text, " +
-			"        interview_sheet_question_dsp_order, " +
-			"        CASE " +
-			"            WHEN question_kbn = '0' THEN array_to_string(array_agg(choices_text), ' ') " +
-			"            WHEN question_kbn = '1' THEN array_to_string(array_agg(choices_text), ', ') " +
-			"            WHEN question_kbn = '2' THEN array_to_string(array_agg(choices_text_free_answer), ' ') " +
-			"            ELSE array_to_string(array_agg(choices_text), ' ') " +
-			"        END AS choices_text_free_answer " +
-			" FROM " +
-			"   (SELECT isa.company_cd, " +
-			"           isa.kokyaku_cd, " +
-			"           isa.interview_sheet_question_cd, " +
-			"           isa.interview_sheet_choices_cd, " +
-			"           isa.choices_text_free_answer, " +
-			"           isq.dsp_order AS interview_sheet_question_dsp_order, " +
-			"           isq.question_kbn, " +
-			"           isq.question_text, " +
-			"           isc.dsp_order AS interview_sheet_choices_dsp_order, " +
-			"           isc.choices_text " +
-			"    FROM interview_sheet_answer isa " +
-			"    LEFT JOIN interview_sheet_question isq ON isq.company_cd = isa.company_cd " +
-			"    AND isq.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
-			"    AND isq.delete_flg = FALSE " +
-			"    LEFT JOIN interview_sheet_choices isc ON isc.company_cd = isa.company_cd " +
-			"    AND isc.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
-			"    AND isc.interview_sheet_choices_cd = isa.interview_sheet_choices_cd " +
-			"    AND isc.delete_flg = FALSE " +
-			"    WHERE isa.company_cd = /*companyCd*/ " +
-			"      AND isa.kokyaku_cd = /*kokyakuCd*/ " +
-			"      AND isa.delete_flg = FALSE ) a " +
-			" GROUP BY company_cd, " +
-			"          kokyaku_cd, " +
-			"          interview_sheet_question_cd, " +
-			"          question_text, " +
-			"          interview_sheet_question_dsp_order, " +
-			"          question_kbn " +
-			" ORDER BY company_cd, " +
-			"          kokyaku_cd, " +
-			"          interview_sheet_question_dsp_order " +
+			"SELECT company_cd " +
+			"	,kokyaku_cd " +
+			"	,interview_sheet_question_cd " +
+			"	,question_text " +
+			"	,interview_sheet_question_dsp_order " +
+			"	,CASE " +
+			"		WHEN question_kbn = '0' " +
+			"			AND COUNT(interview_sheet_choices_cd) > 1 " +
+			"			THEN ( " +
+			"					SELECT choices_text " +
+			"					FROM interview_sheet_choices " +
+			"					WHERE interview_sheet_choices_cd = MIN(a.interview_sheet_choices_cd) " +
+			"					) " +
+			"		WHEN question_kbn = '0' " +
+			"			AND ( " +
+			"				MIN(interview_sheet_choices_cd) IS NULL " +
+			"				OR MIN(interview_sheet_choices_cd) = 0 " +
+			"				) " +
+			"			THEN array_to_string(array_agg(choices_text_free_answer), ' ') " +
+			"		WHEN question_kbn = '0' " +
+			"			THEN array_to_string(array_agg(choices_text), ' ') " +
+			"		WHEN question_kbn = '1' " +
+			"			AND ( " +
+			"				MIN(interview_sheet_choices_cd) IS NULL " +
+			"				OR MIN(interview_sheet_choices_cd) = 0 " +
+			"				) " +
+			"			THEN array_to_string(array_agg(choices_text_free_answer), ' ') " +
+			"		WHEN question_kbn = '1' " +
+			"			THEN array_to_string(array_agg(choices_text), ', ') " +
+			"		WHEN question_kbn = '2' " +
+			"			AND MIN(choices_text_free_answer) IS NULL " +
+			"			AND COUNT(interview_sheet_choices_cd) > 1 " +
+			"			THEN array_to_string(array_agg(choices_text), ', ') " +
+			"		WHEN question_kbn = '2' " +
+			"			AND MIN(choices_text_free_answer) IS NULL " +
+			"			AND ( " +
+			"				MIN(interview_sheet_choices_cd) IS NOT NULL " +
+			"				OR MIN(interview_sheet_choices_cd) != 0 " +
+			"				) " +
+			"			THEN array_to_string(array_agg(choices_text), ' ') " +
+			"		WHEN question_kbn = '2' " +
+			"			THEN array_to_string(array_agg(choices_text_free_answer), ' ') " +
+			"		ELSE array_to_string(array_agg(choices_text), ' ') " +
+			"		END AS choices_text_free_answer " +
+			"FROM ( " +
+			"	SELECT isa.company_cd " +
+			"		,isa.kokyaku_cd " +
+			"		,isa.interview_sheet_question_cd " +
+			"		,isa.interview_sheet_choices_cd " +
+			"		,isa.choices_text_free_answer " +
+			"		,isq.dsp_order AS interview_sheet_question_dsp_order " +
+			"		,isq.question_kbn " +
+			"		,isq.question_text " +
+			"		,isc.dsp_order AS interview_sheet_choices_dsp_order " +
+			"		,isc.choices_text " +
+			"	FROM interview_sheet_answer isa " +
+			"	LEFT JOIN interview_sheet_question isq ON isq.company_cd = isa.company_cd " +
+			"		AND isq.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
+			"	LEFT JOIN interview_sheet_choices isc ON isc.company_cd = isa.company_cd " +
+			"		AND isc.interview_sheet_question_cd = isa.interview_sheet_question_cd " +
+			"		AND isc.interview_sheet_choices_cd = isa.interview_sheet_choices_cd " +
+			"	WHERE isa.company_cd = /*companyCd*/ " +
+			"		AND isa.kokyaku_cd = /*kokyakuCd*/ " +
+			"		AND isa.delete_flg = FALSE " +
+			"	ORDER BY isa.company_cd " +
+			"		, isa.kokyaku_cd " +
+			"		, isa.interview_sheet_question_cd " +
+			"		, isc.dsp_order " +
+			"	) a " +
+			"GROUP BY company_cd " +
+			"	,kokyaku_cd " +
+			"	,interview_sheet_question_cd " +
+			"	,question_text " +
+			"	,interview_sheet_question_dsp_order " +
+			"	,question_kbn " +
+			"ORDER BY company_cd " +
+			"	,kokyaku_cd " +
+			"	,interview_sheet_question_dsp_order " +
 			"/*IF dispCntFrom > -1 && dispCnt > -1*/OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/10/*END*/ "
 			)
-	@Arguments({ "companyCd", "kokyakuCd", "sortType", "dispCntFrom", "dispCnt" })
-	public List<InterviewSheetAnswerDto> selectInterviewSheetAnswerByCompanyCd(Integer companyCd, Integer kokyakuCd, String sortType,
-			int dispCntFrom, int dispCnt);
+	@Arguments({ "companyCd", "kokyakuCd", "dispCntFrom", "dispCnt" })
+	public List<InterviewSheetAnswerDto> selectInterviewSheetAnswerByCompanyCd(Integer companyCd, Integer kokyakuCd, int dispCntFrom, int dispCnt);
 
 	/**
 	 * @param companyCd
@@ -157,10 +190,24 @@ public interface InterviewSheetAnswerDao {
 			", answer.choices_text_free_answer " +
 		"FROM " +
 			"interview_sheet_answer answer " +
+		"LEFT JOIN interview_sheet_question question ON question.company_cd = answer.company_cd " +
+			"AND question.interview_sheet_question_cd = answer.interview_sheet_question_cd " +
 		"WHERE " +
 			"answer.company_cd = /*companyCd*/ " +
 	        "AND answer.kokyaku_cd = /*kokyakuCd*/  " +
 			"AND answer.delete_flg = false " +
+			"AND ( " +
+			"	CASE " +
+			"		WHEN question.question_kbn = '0' " +
+			"			or question.question_kbn = '1' THEN ( " +
+			"			SELECT " +
+			"				COUNT(interview_sheet_question_cd) " +
+			"			FROM " +
+			"				interview_sheet_choices " +
+			"			WHERE company_cd = answer.company_cd " +
+			"			AND interview_sheet_question_cd = answer.interview_sheet_question_cd) " +
+			"		ELSE 1 " +
+			"	END ) > 0 " +
 		"ORDER BY answer.company_cd, answer.kokyaku_cd, answer.interview_sheet_question_cd, answer.interview_sheet_choices_cd "
 			)
 	@Arguments({ "companyCd", "kokyakuCd" })
