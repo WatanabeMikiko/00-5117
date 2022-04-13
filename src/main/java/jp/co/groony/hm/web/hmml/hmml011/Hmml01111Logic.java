@@ -108,15 +108,16 @@ public class Hmml01111Logic extends Hmml011Logic {
 						questionAnswerDto.setChoicesTextFreeAnswer(answer.getChoicesTextFreeAnswer());
 
 					} else {
+						choiceAns = new InterviewSheetChoicesAnswersDto();
+
 						for (int i = 0; i < choices.size(); i++) {
+
 							if (answer.getCompanyCd().equals(choices.get(i).getCompanyCd())
 									&& answer.getKokyakuCd().equals(kokyakuCd)
 									&& answer.getInterviewSheetQuestionCd()
 											.equals(choices.get(i).getInterviewSheetQuestionCd())
 									&& choices.get(i).getInterviewSheetChoicesCd()
 											.equals(answer.getInterviewSheetChoicesCd())) {
-
-								choiceAns = new InterviewSheetChoicesAnswersDto();
 
 								choiceAns.setCompanyCd(choices.get(i).getCompanyCd());
 								choiceAns.setKokyakuCd(choices.get(i).getKokyakuCd());
