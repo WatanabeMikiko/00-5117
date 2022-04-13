@@ -61,6 +61,7 @@ public interface InterviewSheetQuestionDao {
 			"	question.interview_sheet_question_cd , " +
 			"	question.question_text , " +
 			"	question.question_kbn , " +
+			"	question.dsp_order , " +
 			"	question.required_flag " +
 			"from " +
 			"	interview_sheet_question question " +
@@ -82,8 +83,8 @@ public interface InterviewSheetQuestionDao {
 			"			else 1 " +
 			"		end ) > 0 " +
 			"order by " +
-			"	question.company_cd, " +
 			"	question.dsp_order, " +
+			"	question.company_cd, " +
 			"	question.interview_sheet_question_cd " +
 			"offset /*fromCnt*/ limit /*toCnt*/ "
 			)

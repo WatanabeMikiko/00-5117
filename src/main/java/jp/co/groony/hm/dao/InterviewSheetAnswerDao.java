@@ -188,6 +188,7 @@ public interface InterviewSheetAnswerDao {
 			", answer.interview_sheet_question_cd " +
 			", answer.interview_sheet_choices_cd " +
 			", answer.choices_text_free_answer " +
+			", question.dsp_order " +
 		"FROM " +
 			"interview_sheet_answer answer " +
 		"LEFT JOIN interview_sheet_question question ON question.company_cd = answer.company_cd " +
@@ -208,7 +209,7 @@ public interface InterviewSheetAnswerDao {
 			"			AND interview_sheet_question_cd = answer.interview_sheet_question_cd) " +
 			"		ELSE 1 " +
 			"	END ) > 0 " +
-		"ORDER BY answer.company_cd, answer.kokyaku_cd, answer.interview_sheet_question_cd, answer.interview_sheet_choices_cd "
+		"ORDER BY question.dsp_order, answer.company_cd, answer.kokyaku_cd, answer.interview_sheet_question_cd"
 			)
 	@Arguments({ "companyCd", "kokyakuCd" })
 	public List<InterviewSheetAnswerDto> selectAnswersForUser(Integer companyCd, Integer kokyakuCd);

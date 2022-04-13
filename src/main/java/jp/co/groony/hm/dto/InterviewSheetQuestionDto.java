@@ -49,7 +49,7 @@ public class InterviewSheetQuestionDto implements Serializable {
 	/**
 	 * 表示順序
 	 */
-	private Integer dspOrder;
+	public Integer dspOrder;
 
 	/**
 	 * 表示区分、0:表示、1:非表示
@@ -64,20 +64,20 @@ public class InterviewSheetQuestionDto implements Serializable {
 	/**
 	 * 登録ユーザ
 	 */
-	private String regUser;
+	public String regUser;
 	/**
 	 * 登録日付
 	 */
-	private Timestamp regDate;
+	public Timestamp regDate;
 	/**
 	 * 更新ユーザ
 	 */
-	private String updUser;
+	public String updUser;
 
 	/**
 	 * 更新日付
 	 */
-	private Timestamp timestamp;
+	public Timestamp timestamp;
 
 	/**
 	 * 会社コードを取得します。

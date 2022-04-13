@@ -60,6 +60,11 @@ public class InterviewSheetAnswerDto implements Serializable {
 	public String questionKbn;
 
 	/**
+	 * 表示順序
+	 */
+	public Integer dspOrder;
+
+	/**
 	 * 必須フラグ、true:必須、false:任意
 	 */
 	public boolean requiredFlag;
@@ -192,6 +197,21 @@ public class InterviewSheetAnswerDto implements Serializable {
 	 */
 	public void setQuestionKbn(String questionKbn) {
 		this.questionKbn = questionKbn;
+	}
+
+	/**
+	 * @return the dspOrder
+	 */
+	@Column("dsp_order")
+	public Integer getDspOrder() {
+		return dspOrder;
+	}
+
+	/**
+	 * @param dspOrder the dspOrder to set
+	 */
+	public void setDspOrder(Integer dspOrder) {
+		this.dspOrder = dspOrder;
 	}
 
 	/**

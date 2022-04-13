@@ -324,6 +324,7 @@ public class Hmml01111Page extends Hmml011Page {
 						.setInterviewSheetQuestionCd(this.questionItems.get(i).getInterviewSheetQuestionCd());
 				interviewSheetAnswerDto.setQuestionText(this.questionItems.get(i).getQuestionText());
 				interviewSheetAnswerDto.setQuestionKbn(this.questionItems.get(i).getQuestionKbn());
+				interviewSheetAnswerDto.setDspOrder(this.questionItems.get(i).getDspOrder());
 				interviewSheetAnswerDto.setRequiredFlag(this.questionItems.get(i).isRequiredFlag());
 
 				if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(this.questionItems.get(i).getQuestionKbn())) {
@@ -368,6 +369,7 @@ public class Hmml01111Page extends Hmml011Page {
 						interviewSheetAnswerDto.setQuestionText(this.questionItems.get(i).getQuestionText());
 						interviewSheetAnswerDto.setInterviewSheetChoicesCd(choice.getInterviewSheetChoicesCd());
 						interviewSheetAnswerDto.setQuestionKbn(this.questionItems.get(i).getQuestionKbn());
+						interviewSheetAnswerDto.setDspOrder(this.questionItems.get(i).getDspOrder());
 						interviewSheetAnswerDto.setRequiredFlag(this.questionItems.get(i).isRequiredFlag());
 						interviewSheetAnswerDto.setChoicesTextFreeAnswer(choice.getChoicesText());
 
@@ -384,6 +386,7 @@ public class Hmml01111Page extends Hmml011Page {
 							.setInterviewSheetQuestionCd(this.questionItems.get(i).getInterviewSheetQuestionCd());
 					interviewSheetAnswerDto.setQuestionText(this.questionItems.get(i).getQuestionText());
 					interviewSheetAnswerDto.setQuestionKbn(this.questionItems.get(i).getQuestionKbn());
+					interviewSheetAnswerDto.setDspOrder(this.questionItems.get(i).getDspOrder());
 					interviewSheetAnswerDto.setRequiredFlag(this.questionItems.get(i).isRequiredFlag());
 
 					isaDtoItems.add(interviewSheetAnswerDto);

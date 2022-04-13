@@ -43,7 +43,7 @@ public class Hmml01112Logic extends Hmml011Logic {
 		interviewSheetAnswerDtoItems = sortAnswers(interviewSheetAnswerDtoItems);
 
 		InterviewSheetAnswerDto interviewSheetAnswerDto = new InterviewSheetAnswerDto();
-		Integer prevCompanyCd = 0, prevKokyakuCd = 0, prevInterviewSheetQuestionCd = 0;
+		Integer prevCompanyCd = 0, prevKokyakuCd = 0, prevInterviewSheetQuestionCd = 0, prevDspOrder = 0;
 		boolean prevReqFlag = false;
 		String prevQuestionText = "", prevQuestionKbn = "";
 		StringBuilder ansText = new StringBuilder();
@@ -70,6 +70,7 @@ public class Hmml01112Logic extends Hmml011Logic {
 						interviewSheetAnswerDto.setInterviewSheetQuestionCd(prevInterviewSheetQuestionCd);
 						interviewSheetAnswerDto.setQuestionText(prevQuestionText);
 						interviewSheetAnswerDto.setQuestionKbn(HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE);
+						interviewSheetAnswerDto.setDspOrder(prevDspOrder);
 						interviewSheetAnswerDto.setRequiredFlag(prevReqFlag);
 						if (null != ansText && !GrStr.isBlank(ansText.toString())) {
 							interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
@@ -95,6 +96,7 @@ public class Hmml01112Logic extends Hmml011Logic {
 					interviewSheetAnswerDto.setInterviewSheetQuestionCd(prevInterviewSheetQuestionCd);
 					interviewSheetAnswerDto.setQuestionText(prevQuestionText);
 					interviewSheetAnswerDto.setQuestionKbn(HmConst.INTERVIEW_ANS_CHOICE_MULTIPLE);
+					interviewSheetAnswerDto.setDspOrder(prevDspOrder);
 					interviewSheetAnswerDto.setRequiredFlag(prevReqFlag);
 					if (null != ansText && !GrStr.isBlank(ansText.toString())) {
 						interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
@@ -113,6 +115,7 @@ public class Hmml01112Logic extends Hmml011Logic {
 					interviewSheetAnswerDto.setQuestionText(answer.getQuestionText());
 					interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
 					interviewSheetAnswerDto.setQuestionKbn(answer.getQuestionKbn());
+					interviewSheetAnswerDto.setDspOrder(answer.getDspOrder());
 					interviewSheetAnswerDto.setRequiredFlag(answer.isRequiredFlag());
 
 					if (HmConst.INTERVIEW_ANS_CHOICE_SINGLE.equals(answer.getQuestionKbn())) {
@@ -140,6 +143,7 @@ public class Hmml01112Logic extends Hmml011Logic {
 				interviewSheetAnswerDto.setQuestionText(answer.getQuestionText());
 				interviewSheetAnswerDto.setInterviewSheetChoicesCd(answer.getInterviewSheetChoicesCd());
 				interviewSheetAnswerDto.setQuestionKbn(answer.getQuestionKbn());
+				interviewSheetAnswerDto.setDspOrder(answer.getDspOrder());
 				interviewSheetAnswerDto.setRequiredFlag(answer.isRequiredFlag());
 				if (null != ansText && !GrStr.isBlank(ansText.toString())) {
 					interviewSheetAnswerDto.setChoicesTextFreeAnswer(ansText.toString());
@@ -154,6 +158,7 @@ public class Hmml01112Logic extends Hmml011Logic {
 			prevQuestionText = answer.getQuestionText();
 			prevReqFlag = answer.isRequiredFlag();
 			prevQuestionKbn = answer.getQuestionKbn();
+			prevDspOrder = answer.getDspOrder();
 		}
 
 		answers = sortAnswers(answers);
@@ -165,11 +170,16 @@ public class Hmml01112Logic extends Hmml011Logic {
 		Collections.sort(interviewSheetAnswers, new Comparator<InterviewSheetAnswerDto>() {
 			@Override
 			public int compare(InterviewSheetAnswerDto lhs, InterviewSheetAnswerDto rhs) {
-				int compRes1 = lhs.getCompanyCd().compareTo(rhs.getCompanyCd());
+				int compRes1 = lhs.getDspOrder().compareTo(rhs.getDspOrder());
 				if (compRes1 == 0) {
-					int compRes2 = lhs.getKokyakuCd().compareTo(rhs.getKokyakuCd());
+					int compRes2 = lhs.getCompanyCd().compareTo(rhs.getCompanyCd());
 					if (compRes2 == 0) {
-						return lhs.getInterviewSheetQuestionCd().compareTo(rhs.getInterviewSheetQuestionCd());
+						int compRes3 = lhs.getKokyakuCd().compareTo(rhs.getKokyakuCd());
+						if (compRes3 == 0) {
+							return lhs.getInterviewSheetQuestionCd().compareTo(rhs.getInterviewSheetQuestionCd());
+						} else {
+							return compRes3;
+						}
 					} else {
 						return compRes2;
 					}
