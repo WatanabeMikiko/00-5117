@@ -197,6 +197,8 @@ public interface InterviewSheetAnswerDao {
 			"answer.company_cd = /*companyCd*/ " +
 	        "AND answer.kokyaku_cd = /*kokyakuCd*/  " +
 			"AND answer.delete_flg = false " +
+			"AND question.delete_flg = false " +
+			"AND question.dsp_kbn = '0' " +
 			"AND ( " +
 			"	CASE " +
 			"		WHEN question.question_kbn = '0' " +
