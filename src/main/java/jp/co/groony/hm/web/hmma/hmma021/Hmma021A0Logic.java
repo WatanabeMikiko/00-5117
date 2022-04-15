@@ -52,7 +52,7 @@ public class Hmma021A0Logic extends Hmma021Logic {
 	 */
 	public List<TenpoJissekiDto> selectJisseki(
 			final Hmma021A0Page page, final HansokuUserDto huDto, boolean allFlg, boolean isZeinuki
-			,List<GoodsSectionDto> gsItems){
+			,List<GoodsSectionDto> gsItems, boolean dispTicketUsed){
 
 		Timestamp jissekiDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(GrDate.dateToTimestamp(page.kijyunDate)), "HOUR");
 
@@ -140,7 +140,7 @@ public class Hmma021A0Logic extends Hmma021Logic {
 					huDto.getCompanyCd()
 					, Integer.valueOf(page.schTenpoGroup)
 					, GrDate.timestampToStr(jissekiDate, "yyyyMMdd"), GrDate.timestampToStr(jissekiDate, "yyyyMMdd")
-					, isZeinuki);
+					, isZeinuki, dispTicketUsed);
 
 			// 部門ごとの売上を取得する
 			lstJissekiGroupDto = tenpoJissekiGroupDao.selectSectionJissekiSummary(

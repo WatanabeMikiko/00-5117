@@ -6,11 +6,11 @@ package jp.co.groony.hm.web.hmma.hmma021;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
 
 /**
  * 店舗比較表DAO
@@ -944,7 +944,9 @@ public interface TenpoJissekiDao {
 			",COALESCE(SUM(sds.sex_other_count), 0) AS sexOtherCount " +
 			", COALESCE(SUM(sds.again_count), 0) AS againCount " +
 			", COALESCE(SUM(sds.cancel_count), 0) AS cancelCount " +
+			"/*IF dispTicketUsed*/ " +
 			", COALESCE(SUM(sds.use_ticket), 0) + COALESCE(SUM(studs.used_ticket_price), 0) AS ticketUsed " +
+			"/*END*/ " +
 			", CASE WHEN /*isZeinuki*/ THEN " +
 			"    COALESCE(SUM(sds.cash_sales), 0) - COALESCE(SUM(sds.cash_sales_tax), 0)  " +
 			"ELSE " +
@@ -1008,6 +1010,7 @@ public interface TenpoJissekiDao {
 		"LEFT OUTER JOIN consumption_tax_rate ctr ON " +
 			"ctr.company_cd = sds.company_cd " +
 			"AND sds.open_date BETWEEN to_char(ctr.ctr_start_date, 'YYYYMMDD') AND to_char(ctr.ctr_end_date, 'YYYYMMDD') " +
+		"/*IF dispTicketUsed*/ " +
 		"LEFT JOIN (" +
 			"SELECT " +
 				" company_cd " +
@@ -1026,6 +1029,7 @@ public interface TenpoJissekiDao {
 			" sds.company_cd = studs.company_cd " +
 			"AND sds.office_cd = studs.office_cd " +
 			"AND sds.open_date = studs.open_date " +
+		"/*END*/ " +
 		"LEFT JOIN " +
 		"( " +
 			"select " +
@@ -1109,8 +1113,8 @@ public interface TenpoJissekiDao {
 	@Sql(
 		SELECT_TENPO_JISSEKI_2 +
 		"ORDER BY of_sort_no ASC, thOfficeCd ASC ")
-	@Arguments( { "companyCd", "tenpoGroupNo", "startOpenDate", "endOpenDate", "isZeinuki" })
-	public List<TenpoJissekiDto> selectTenpoJisseki2(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki);
+	@Arguments( { "companyCd", "tenpoGroupNo", "startOpenDate", "endOpenDate", "isZeinuki", "dispTicketUsed" })
+	public List<TenpoJissekiDto> selectTenpoJisseki2(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean dispTicketUsed);
 
 	/**
 	 * 店舗別売上実績取得 集計テーブル使用 （モック様用）
@@ -1123,7 +1127,7 @@ public interface TenpoJissekiDao {
 	@Sql(
 		SELECT_TENPO_JISSEKI_2 +
 		"ORDER BY total_sales_order DESC, thOfficeCd ASC ")
-	@Arguments( { "companyCd", "tenpoGroupNo", "startOpenDate", "endOpenDate", "isZeinuki" })
-	public List<TenpoJissekiDto> selectTenpoJisseki2Mok(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki);
+	@Arguments( { "companyCd", "tenpoGroupNo", "startOpenDate", "endOpenDate", "isZeinuki", "dispTicketUsed" })
+	public List<TenpoJissekiDto> selectTenpoJisseki2Mok(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean dispTicketUsed);
 
 }

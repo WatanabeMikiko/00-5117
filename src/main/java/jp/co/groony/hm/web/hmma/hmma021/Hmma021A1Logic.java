@@ -14,14 +14,13 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+
+import au.com.bytecode.opencsv.CSVReader;
 import jp.co.groony.hm.dto.GoodsSectionDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.apache.log4j.Logger;
-
-import au.com.bytecode.opencsv.CSVReader;
 
 /**
  * 月別売上実績集計表 ロジック
@@ -60,7 +59,7 @@ public class Hmma021A1Logic extends Hmma021Logic {
 	 * 月別売上実績取得
 	 */
 	public List<TenpoJissekiDto> selectJisseki(final Hmma021A1Page page, final HansokuUserDto huDto, boolean allFlg,
-			boolean isZeinuki, List<GoodsSectionDto> gsItems) throws ParseException {
+			boolean isZeinuki, List<GoodsSectionDto> gsItems, boolean dispTicketUsed) throws ParseException {
 
 		// 集計月作成（1日）
 		Timestamp firstDate = GrDate
@@ -161,7 +160,7 @@ public class Hmma021A1Logic extends Hmma021Logic {
 			// 月別売上実績取得
 			tjItems = this.tenpoJissekiDao.selectTenpoJisseki2(huDto.getCompanyCd(),
 					Integer.valueOf(page.schTenpoGroup), GrDate.timestampToStr(firstDate, "yyyyMMdd"),
-					GrDate.timestampToStr(lastDate, "yyyyMMdd"), isZeinuki);
+					GrDate.timestampToStr(lastDate, "yyyyMMdd"), isZeinuki, dispTicketUsed);
 
 			// 部門ごとの売上を取得する
 			lstJissekiGroupDto = tenpoJissekiGroupDao.selectSectionJissekiSummary(huDto.getCompanyCd(),

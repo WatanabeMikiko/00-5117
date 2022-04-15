@@ -9,14 +9,6 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.GoodsSectionDto;
-import jp.co.groony.hm.dto.KounyuServiceDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -24,6 +16,14 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsSectionDto;
+import jp.co.groony.hm.dto.KounyuServiceDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 日別店舗実績集計表
@@ -595,7 +595,7 @@ public class Hmma021A0Page extends Hmma021Page {
 
 		//日別店舗実績取得
 		this.tjItems = this.hmma021A0Logic.selectJisseki(
-				this, this.hansokuUserDto, false, this.dispZeinuki, this.gsItems);
+				this, this.hansokuUserDto, false, this.dispZeinuki, this.gsItems, this.isDispTicketUsed());
 
 		//店舗略称が設定されている場合は店舗名称を上書
 		for (TenpoJissekiDto dto: this.tjItems){
@@ -643,7 +643,7 @@ public class Hmma021A0Page extends Hmma021Page {
 	public void doExport() throws IOException {
 
 		List<TenpoJissekiDto> tjItem = this.hmma021A0Logic.selectJisseki(
-				this, this.hansokuUserDto, true, this.dispZeinuki, this.gsItems);
+				this, this.hansokuUserDto, true, this.dispZeinuki, this.gsItems, this.isDispTicketUsed());
 		this.exportCSV(this.tmpFolder,tjItem, this.ecSiteAble, this.gsItems);
 	}
 

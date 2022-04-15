@@ -139,13 +139,13 @@ public class Hmma021A2Logic extends Hmma021Logic {
 			//売上集計作成
 			//this.createSalesDailySummary(huDto.getCompanyCd(), null, GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"), huDto.getHaUserId());
 
-			//月別売上実績取得
+			//月別売上実績取得 Hmma021A2PageにticketUsedがないためdispTicketUsedはfalse固定にする
 			tjItems = this.tenpoJissekiDao.selectTenpoJisseki2(
 					huDto.getCompanyCd()
 					, Integer.valueOf(page.schTenpoGroup)
 					, GrDate.timestampToStr(startDate, "yyyyMMdd")
 					, GrDate.timestampToStr(endDate, "yyyyMMdd")
-					, isZeinuki);
+					, isZeinuki, false);
 
 			// 部門ごとの売上を取得する
 			lstJissekiGroupDto = tenpoJissekiGroupDao.selectSectionJissekiSummary(

@@ -601,7 +601,7 @@ public class Hmma021A1Page extends Hmma021Page {
 
 			// 月別売上実績取得
 			this.tjItems = this.hmma021A1Logic.selectJisseki(this, this.hansokuUserDto, false, this.dispZeinuki,
-					this.gsItems);
+					this.gsItems, this.isDispTicketUsed());
 
 			// 店舗略称が設定されている場合は店舗名称を上書
 			for (TenpoJissekiDto dto : this.tjItems) {
@@ -667,7 +667,7 @@ public class Hmma021A1Page extends Hmma021Page {
 	public void doExport() throws IOException, ParseException {
 
 		List<TenpoJissekiDto> tjItem = this.hmma021A1Logic.selectJisseki(this, this.hansokuUserDto, true,
-				this.dispZeinuki, this.gsItems);
+				this.dispZeinuki, this.gsItems, this.isDispTicketUsed());
 		this.exportCSV(this.tmpFolder, tjItem, ecSiteAble, this.gsItems);
 	}
 

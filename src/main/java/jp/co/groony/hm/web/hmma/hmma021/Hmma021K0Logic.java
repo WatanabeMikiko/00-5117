@@ -42,12 +42,12 @@ public class Hmma021K0Logic extends Hmma021Logic {
 
 		List<TenpoJissekiDto> tjItems;
 
-		//月別売上実績取得
+		//月別売上実績取得 Hmma021K0PageにticketUsedがないためdispTicketUsedはfalse固定にする
 		tjItems = this.tenpoJissekiDao.selectTenpoJisseki2Mok(
 				huDto.getCompanyCd()
 				, Integer.valueOf(page.schTenpoGroup)
 				, GrDate.timestampToStr(page.analyzeSta, "yyyyMMdd"), GrDate.timestampToStr(page.analyzeEnd, "yyyyMMdd")
-				, isZeinuki);
+				, isZeinuki, false);
 
 		for (TenpoJissekiDto dto : tjItems) {
 

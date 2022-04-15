@@ -67,13 +67,13 @@ public class Hmma021K1Logic extends Hmma021Logic {
 	    cal.set(page.year,page.month-1,last);
 	    Timestamp lastDate = new Timestamp(cal.getTimeInMillis());
 
-		//月別売上実績取得
+		//月別売上実績取得 Hmma021K1PageにticketUsedがないためdispTicketUsedはfalse固定にする
 		List<TenpoJissekiDto> tjItems = this.tenpoJissekiDao.selectTenpoJisseki2Mok(
 				huDto.getCompanyCd()
 				, Integer.valueOf(page.schTenpoGroup)
 				, GrDate.timestampToStr(firstDate, "yyyyMMdd")
 				, GrDate.timestampToStr(lastDate, "yyyyMMdd")
-				, isZeinuki);
+				, isZeinuki, false);
 
 		Date startDate = GrDate.addMonth(GrDate.timestampToDate(firstDate), -2);
 		Date endDate = GrDate.timestampToDate(lastDate);
