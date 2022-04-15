@@ -253,7 +253,7 @@ public class Hmml01109Page extends Hmml011Page {
 
 		if (this.hmml01109Logic.isExistsQuestions(this.kokyakuDto.getCompanyCd(), this.kokyakuDto.getKokyakuCd())) {
 			this.interviewSheetAnswerDtoItems = new ArrayList<InterviewSheetAnswerDto>();
-
+			this.goBackToFirstPage = true;
 			return Hmml01111Page.class;
 		} else {
 			return Hmml01110Page.class;

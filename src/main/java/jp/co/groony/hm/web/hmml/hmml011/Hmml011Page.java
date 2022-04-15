@@ -83,6 +83,12 @@ public class Hmml011Page extends HmmlPage {
 	@SubapplicationScope
 	public boolean registeredFlag;
 
+	/**
+	 * Back to first page of questions
+	 */
+	@SubapplicationScope
+	public boolean goBackToFirstPage = true;
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/

@@ -299,14 +299,14 @@ public class Hmml01112Page extends Hmml011Page {
 						// Check if answer exists
 						if (this.hmml01112Logic.getAnswerUpdateCount(answer.getCompanyCd(), answer.getKokyakuCd(),
 								answer.getInterviewSheetQuestionCd()) > 0) {
-							
+
 							// Delete if blank free answer
 							if (HmConst.INTERVIEW_ANS_CHOICE_FREE.equals(answer.getQuestionKbn())
 									&& GrStr.isBlank(answer.getChoicesTextFreeAnswer())) {
 								this.hmml01112Logic.delInterviewSheetAnswer(interviewSheetAnswerDto);
 								continue;
 							}
-							
+
 							// Update
 							this.hmml01112Logic.updInterviewSheetAnswer(interviewSheetAnswerDto);
 						} else {
@@ -354,6 +354,8 @@ public class Hmml01112Page extends Hmml011Page {
 	 * @return
 	 */
 	public Class<?> doBack() {
+
+		this.goBackToFirstPage = false;
 
 		return Hmml01111Page.class;
 	}

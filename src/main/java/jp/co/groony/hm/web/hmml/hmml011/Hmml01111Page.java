@@ -238,7 +238,12 @@ public class Hmml01111Page extends Hmml011Page {
 	/*----------------------------------------------*/
 
 	public Class<?> initialize() {
-		this.search(true);
+		if (this.goBackToFirstPage)
+			this.search(true);
+		else
+			this.search(false);
+
+		this.goBackToFirstPage = true;
 
 		return null;
 	}
