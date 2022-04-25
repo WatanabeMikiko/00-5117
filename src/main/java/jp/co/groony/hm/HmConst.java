@@ -8547,6 +8547,11 @@ public class HmConst {
 	 */
 	public static final String HMML03000_CUSTOMIZE_DEFAULT_MENU_CLOSE = "hmml03000.customize.default_menu_close";
 
+	/**
+	 * ビューティーラッシュ様カスタマイズ Hmma02804に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02804
+	 */
+	public static final String HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02804.customize.disp.customers.hp.link";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/
