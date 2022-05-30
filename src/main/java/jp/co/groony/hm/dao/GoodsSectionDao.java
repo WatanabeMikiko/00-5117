@@ -5,13 +5,13 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.GoodsSectionDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.CheckSingleRowUpdate;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.GoodsSectionDto;
 
 /**
  * 商品部門Dao
@@ -48,7 +48,7 @@ public interface GoodsSectionDao {
 			"   AND gs.section_cd = gg.section_cd " +
 			" ) " +
 			" ORDER BY " +
-			"  gs.dsp_order ASC")
+			"  gs.dsp_order ASC, gs.reg_date ")
 	@Arguments( { "company_cd" })
 	public List<GoodsSectionDto> selectListByExistGoodsGroup(Integer companyCd);
 

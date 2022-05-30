@@ -11,6 +11,15 @@ import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.List;
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.takeover.TakeOver;
+import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+import org.seasar.teeda.extension.annotation.validator.Required;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.AccountingPeriodDto;
 import jp.co.groony.hm.dto.GoodsGroupDto;
@@ -24,15 +33,6 @@ import jp.co.groony.hm.logic.HmCsvLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrNumeric;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.takeover.TakeOver;
-import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * 会計別予算実績－月別
@@ -1782,7 +1782,7 @@ public class Hmma02184Page extends Hmma021Page {
 	 */
 	public boolean isPrevDate() {
 
-		if (this.periodNo <= this.accountingPeriodItemsItems.get(0).get(0).getPeriod()) {
+		if (this.periodNo ==null || this.periodNo <= this.accountingPeriodItemsItems.get(0).get(0).getPeriod()) {
 			return false;
 		} else {
 			return true;
@@ -1797,7 +1797,7 @@ public class Hmma02184Page extends Hmma021Page {
 	 */
 	public boolean isNextDate() {
 
-		if (this.periodNo >= this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1)
+		if (this.periodNo ==null || this.periodNo >= this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1)
 				.get(this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1).size() - 1).getPeriod()) {
 			return false;
 		} else {
