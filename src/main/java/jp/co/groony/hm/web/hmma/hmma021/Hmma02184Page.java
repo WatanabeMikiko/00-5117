@@ -11,6 +11,8 @@ import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.List;
 
+import javax.faces.internal.FacesMessageUtil;
+
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
@@ -900,11 +902,17 @@ public class Hmma02184Page extends Hmma021Page {
 		// 店舗グループセット
 		this.initTenpoGroup(true);
 
-		// 売上実績作成
-		this.createSalesResults();
+		if (this.accountingPeriod == null || this.accountingPeriod == 0) {
+			this.accountingPeriod = 0;
+			FacesMessageUtil.addInfoMessage("Iapp1213");
+		} else {
 
-		// 比較表作成
-		this.createHikaku();
+			// 売上実績作成
+			this.createSalesResults();
+
+			// 比較表作成
+			this.createHikaku();
+		}
 
 		// テンポラリフォルダ(tmpFolder)にパスを設定
 		this.setTmpFolder();
@@ -1583,6 +1591,16 @@ public class Hmma02184Page extends Hmma021Page {
 	}
 
 	/**
+	 * 商品グループの有無
+	 *
+	 * @return
+	 */
+	public boolean isExistGoodsGroup() {
+		if (this.ggItems != null && this.ggItems.size() > 0) return true;
+		return false;
+	}
+
+	/**
 	 * 商品グループ別売上のColspan数設定
 	 *
 	 * @return
@@ -1722,8 +1740,7 @@ public class Hmma02184Page extends Hmma021Page {
 	 * @return
 	 */
 	public boolean isExistGoodsSection() {
-		if (this.gsItems.size() > 0)
-			return true;
+		if (this.gsItems != null && this.gsItems.size() > 0) return true;
 		return false;
 	}
 
