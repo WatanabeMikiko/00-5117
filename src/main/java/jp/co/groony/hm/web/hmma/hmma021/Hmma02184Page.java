@@ -919,7 +919,9 @@ public class Hmma02184Page extends Hmma021Page {
 
 		this.listNo = this.accountingPeriodItemsItems.size()-1;
 		this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size()-1;
-		this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex).getPeriod();
+		if (this.accountingPeriodItemIndex >= 0) {
+			this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex).getPeriod();
+		}
 
 		return null;
 	}
