@@ -5596,6 +5596,11 @@ public class HmConst {
 	 */
 	public static final String POWERK_COMPANY_INFO = "5gAG4ger5";
 
+	/**
+	 * 商品の最大個数
+	 */
+	public static final int GOODS_AMOUNT_MAX = 9999;
+
 /*----------------------------------------------*/
 /* 売上集計に関する定数							*/
 /*----------------------------------------------*/

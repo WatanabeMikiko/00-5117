@@ -667,7 +667,7 @@ public class Hmma02812Page extends Hmma028Page {
    						//・チャージ商品ではない
    						Integer amount = reservationDetailsDto.getReservationGoodsAmount();
    						GoodsDto goodsDto = this.hmma02812Logic.getGoodsDto(this.getHansokuUserDto().getCompanyCd(), goodsId);
-   						if (amount.intValue() < 99 && !("2".equals(goodsDto.getGdsTicketKbn()))) {
+   						if (amount.intValue() < HmConst.GOODS_AMOUNT_MAX && !("2".equals(goodsDto.getGdsTicketKbn()))) {
    	   						reservationDetailsDto.setReservationGoodsAmount(amount+1);
 
    	   						//特定機材の使用終了時間を「施術時間×個数」で設定
