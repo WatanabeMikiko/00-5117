@@ -34,6 +34,10 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeUtility;
 import javax.mail.internet.ParseException;
 
+import org.apache.log4j.Logger;
+
+import com.sun.mail.pop3.POP3Folder;
+
 import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupDao;
 import jp.co.groony.hm.dao.MailProAppDao;
@@ -62,10 +66,6 @@ import jp.co.groony.mail.MultipartUtility;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.apache.log4j.Logger;
-
-import com.sun.mail.pop3.POP3Folder;
 
 /**
  * メール受信クラスのシステム階層スーパークラス
@@ -406,14 +406,14 @@ public class HmMailReceiver extends GrMailReceiver {
 //			}
 //
 //			return folder.getMessages( recStartPoint, folder.getMessageCount() );
-			
+
 			// 10/12/24 ootsubo ↑の処理は途中からサーバにメールを残さない設定にすると、
 			// 全メールを受信済みかどうか判断処理させてしまう為、修正。
 			// DBから削除してサーバに残したメールを再び受信してしまうのを回避する為、
 			// サーバに残すメールをアプリから削除した場合は、論理削除にし、DBにデータを残して受信済みの判断に使用する。
 			int recStartPoint = 1;
 			for( int i=folder.getMessageCount(); i > 0; i-- ) {
-				
+
 				Message message = folder.getMessage( i );
 		    	POP3Folder pFolder = (POP3Folder)folder;
 		    	String uid = pFolder.getUID( message );
@@ -609,14 +609,14 @@ public class HmMailReceiver extends GrMailReceiver {
 	throws MessagingException, IOException {
 
        	// メール送受信情報取得
-		
+
 		// 受信日付
 		Timestamp rmdReceptDate =
-			GrDate.dateToTimestamp( this.recDate );								
+			GrDate.dateToTimestamp( this.recDate );
 
 		// 件名
 		this.subjectInfo( message );
-		String rmdSubject = this.getSubject();												
+		String rmdSubject = this.getSubject();
 
 	   	// 差出人
 	   	this.fromInfo( message );
@@ -1128,7 +1128,42 @@ public class HmMailReceiver extends GrMailReceiver {
         	return null;
         }
 
-        this.receiptMailDataDao.insert( rmdDto );
+		try {
+			this.receiptMailDataDao.insert( rmdDto );
+		} catch(RuntimeException e) {
+			logger.error( "-----------------------[エラー]" + "会社コード：" + this.mpaDto.getCompanyCd() + "　アプリ：" + this.mpaDto.getMpaName() + "(" + this.mpaDto.getMpaNo() + ")" );
+			logger.error( "-----------------------受信メール保存（インサート）失敗。" );
+			logger.error("パラメータ 受信日付(rmdReceptDate)：" + rmdReceptDate);
+			logger.error("パラメータ 差出人アドレス(rmdFromAdd)：" + rmdFromAdd);
+			logger.error("パラメータ 差出人名(rmdFromName)：" + rmdFromName);
+			logger.error("パラメータ 添付ファイル有無フラグ(appendFlg)：" + appendFlg);
+			logger.error("パラメータ 開封確認返信先アドレス(dispositionNotificationTo)：" + dispositionNotificationTo);
+			logger.error("パラメータ オリジナルメッセージID(messageId)：" + messageId);
+			logger.error("会社コード：" + rmdDto.getCompanyCd());
+			logger.error("受信日付：" + rmdDto.getRmdReceptDate());
+			logger.error("件名：" + rmdDto.getRmdSubject());
+			logger.error("差出人アドレス：" + rmdDto.getRmdFromAdd());
+			logger.error("差出人名：" + rmdDto.getRmdFromName());
+			logger.error("メールPROアプリ番号：" + rmdDto.getMpaNo());
+			logger.error("メールPRO状態番号：" + rmdDto.getMpsNo());
+			logger.error("メールPROフォルダ番号：" + rmdDto.getMpfNo());
+			logger.error("受信メールデータ保存先フォルダ名：" + rmdDto.getRmdStorageRecvName());
+			logger.error("ユーザID：" + rmdDto.getHaUserId());
+			logger.error("添付ファイル有無フラグ：" + rmdDto.isRmdAppendFlg());
+			logger.error("コメント：" + rmdDto.getRmdComment());
+			logger.error("削除フラグ：" + rmdDto.isRmdDelFlg());
+			logger.error("緊急フラグ：" + rmdDto.isRmdEmgFlg());
+			logger.error("メール情報を一意に識別するID：" + rmdDto.getRmdUid());
+			logger.error("開封確認要求フラグ：" + rmdDto.isRmdConfirmOpenFlg());
+			logger.error("開封確認要求処理ステータス：" + rmdDto.getRmdConfirmOpenStatus());
+			logger.error("開封確認返信先アドレス：" + rmdDto.getRmdConfirmOpenToAddress());
+			logger.error("オリジナルメッセージID：" + rmdDto.getRmdOriginalMessageId());
+			logger.error("登録ユーザ：" + rmdDto.getRegUser());
+			logger.error("登録日付：" + rmdDto.getRegDate());
+			logger.error("更新ユーザ：" + rmdDto.getUpdUser());
+			logger.error("更新日付：" + rmdDto.getTimestamp());
+			throw e;
+		}
 
     	return rmdDto;
     }
@@ -1211,7 +1246,7 @@ public class HmMailReceiver extends GrMailReceiver {
 		String bodyHtml = this.getBodyHtml();
 		// Gmailでは添付ファイルにもContent-IDが設定されるのでcidでは添付ファイルか判別がつかなくなったので本文中にcidがあるときにHTMLメールの画像と判断する。
 		if (!GrStr.isBlank(cid) && bodyHtml != null && bodyHtml.indexOf("\"" + cid + "\"") > -1) {
-			folderName = HmConst.MAIL_HTML_IMG_FOLDER_NAME;			
+			folderName = HmConst.MAIL_HTML_IMG_FOLDER_NAME;
 		}
 
 		try {
@@ -1253,9 +1288,9 @@ public class HmMailReceiver extends GrMailReceiver {
 	throws IOException, ParseException {
 
 		// encode後のバイト数を50バイト(UrlEncodeかけてない生の文字列)以内に編集する。
-		String retStr = 
-			this.getAttachFileName( 
-					URLEncoder.encode( GrFile.cutFileNameByByteLength( attachFileName, 50 ), "utf-8" ), 
+		String retStr =
+			this.getAttachFileName(
+					URLEncoder.encode( GrFile.cutFileNameByByteLength( attachFileName, 50 ), "utf-8" ),
 					this.attachFileNameList );
 		retStr = GrStr.convForSomeEncode( MailUtility.decodeText( retStr ) );
 		this.attachFileNameList.add( retStr );
@@ -1765,7 +1800,7 @@ public class HmMailReceiver extends GrMailReceiver {
         }
         logger.error("############################################################");
     }
-    
+
     /**
      * 例外ログ出力
      */
@@ -1774,7 +1809,7 @@ public class HmMailReceiver extends GrMailReceiver {
     		logger.error( "-----------------------[エラー]" + "会社コード：" + this.mpaDto.getCompanyCd() + "　アプリ：" + this.mpaDto.getMpaName() + "(" + this.mpaDto.getMpaNo() + ")" );
     	}
     }
-    
+
     /**
      * 例外ログ出力(差出人名取得時エラー)
      */
@@ -1783,7 +1818,7 @@ public class HmMailReceiver extends GrMailReceiver {
    		logger.error( "-----------------------ヘッダからの差出人名取得に失敗。" );
     	this.exceptionPrint( e );
     }
-    
+
     /**
      * 例外ログ出力(件名取得時エラー)
      */
@@ -1793,7 +1828,7 @@ public class HmMailReceiver extends GrMailReceiver {
 		this.exceptionPrint( e );
 		logger.error( "-----------------------javax.mail.Message.getSubject()によりsubject取得。" );
     }
-    
+
     /**
      * 例外ログ出力(本文取得時エラー)
      */
