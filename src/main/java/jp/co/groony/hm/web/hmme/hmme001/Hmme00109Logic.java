@@ -940,11 +940,16 @@ public class Hmme00109Logic extends HmmeLogic {
 			Integer total = 0;
 			Integer tax = 0;
 			for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
-				total += buyGoodsDto.getKgaGoodsPrice();
+				total += buyGoodsDto.getKgaGoodsPrice() * buyGoodsDto.getAmount();
 				if (HmConst.TAX_KBN_ZEINUKI.equals(buyGoodsDto.getConsumptionTaxKbn())) {
 					tax += buyGoodsDto.getConsumptionTax();
 				}
 			}
+	        if (false == page.isNullCsfFee() && false == page.csfFeeFreeFlg && page.csfFee > 0) {
+	        	// 手数料が発生する場合、手数料を総額に加算する
+	        	total += page.csfFee;
+	        }
+
 			// 商品金額
 			params.put("am", total.toString());
 			// 税金

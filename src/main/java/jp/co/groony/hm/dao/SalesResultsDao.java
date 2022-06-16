@@ -95,116 +95,62 @@ public interface SalesResultsDao {
 						"end " +
 			") AS day " +
 			"LEFT JOIN ( " +
-				"SELECT " +
-					"tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMMDD + "') AS open_date, " +
-					"SUM(sal.sal_goods_subtotal) AS srSalGoodsSubtotal, " +
-// sal_total は 利用ポイント が減算されていない金額であるため sal_sale_proceeds を使用する。
-//					"SUM(sal.sal_total) - SUM(sal.sal_goods_subtotal) AS srDiscount, " +
-//					"SUM(sal.sal_total) AS srSalTotal, " +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-					" SUM(ROUND(CAST(sal.sal_discount_all - (sal.sal_discount_all/(1 + sal_consumption_tax_rate)) AS decimal), 0)) AS srDiscount," +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-					"SUM(sal.sal_discount_all) AS srDiscount, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE(SUM(sal.sal_sale_proceeds), 0) - COALESCE(SUM(sal.sal_consumption_tax), 0) AS srSalTotal, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds) AS srSalTotal, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_cash), 0 ) - COALESCE( SUM(st.cash_consumption_tax), 0 ) AS salSaleProceedsCash, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_cash) AS salSaleProceedsCash, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_credit), 0 ) - COALESCE( SUM(st.credit_consumption_tax), 0 ) AS salSaleProceedsCredit, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_credit) AS salSaleProceedsCredit, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_ticket), 0 ) - COALESCE( SUM(st.ticket_consumption_tax), 0 ) AS salSaleProceedsTicket, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_ticket) AS salSaleProceedsTicket, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_receivable), 0 ) - COALESCE( SUM(st.receivable_consumption_tax), 0 ) AS salSaleProceedsReceivable, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_receivable) AS salSaleProceedsReceivable, " +
-					"/*END*/" +
-					"SUM(sal.sal_head_count) AS srHeadCount, " +
-					"COUNT( DISTINCT sal.office_cd || '-' || sal.sal_term_id || '-' || sal.sal_group_no ) AS srGroupCount, " +
-					"SUM(CASE WHEN sal.first_visit_flg AND NOT sal.sal_company_sales_flag THEN COALESCE(sal.sal_head_count,0) ELSE 0 END) AS srFirstHeadCount, " +
-					"SUM(CASE WHEN NOT sal.first_visit_flg AND NOT sal.sal_company_sales_flag THEN COALESCE(sal.sal_head_count,0) ELSE 0 END) AS srRepeaterHeadCount, " +
-					"SUM(sal.sal_settlement_fee) AS sal_settlement_fee, " +
-					"SUM(sal.sal_postage) AS sal_postage " +
-				"FROM ( " +
-					"SELECT " +
-						"sal1.*, " +
-						//新規売上true、リピーター売上false、非会員売上nullとなる
-						"is_first_visit(sal1.company_cd, sal1.office_cd, sal1.sal_term_id, sal1.sales_no, sal1.sal_kaiin_no, sal1.sal_open_date) AS first_visit_flg " +
-					"FROM sales sal1 " +
-
-// 売上明細の存在しない売上は除外しなければならない(購入品無し、全商品返品)
-					"INNER JOIN ( " +
-							// 売上
-							"SELECT " +
-								"sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-							"FROM sales sa " +
-
-							"INNER JOIN sales_details sd " +
-							"ON sd.company_cd = sa.company_cd " +
-							"AND sd.office_cd = sa.office_cd " +
-							"AND sd.sad_term_id = sa.sal_term_id " +
-							"AND sd.sales_no = sa.sales_no " +
-							"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-
-							"UNION " +
-
-							// コースチケット利用
-							"SELECT " +
-								"sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-							"FROM sales sa " +
-
-							"INNER JOIN sales_course_tickets_details sctd " +
-							"ON sctd.company_cd = sa.company_cd " +
-							"AND sctd.used_office_cd = sa.office_cd " +
-							"AND sctd.used_term_id = sa.sal_term_id " +
-							"AND sctd.used_sales_no = sa.sales_no " +
-							"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
-
-							"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-						") sad " +
-						"ON sad.company_cd = sal1.company_cd " +
-						"AND sad.office_cd = sal1.office_cd " +
-						"AND sad.sal_term_id = sal1.sal_term_id " +
-						"AND sad.sales_no = sal1.sales_no " +
-
-					"WHERE sal1.company_cd = /*companyCd*/ " +
-					"AND sal1.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
-					"AND tochar(sal1.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') = to_char(to_date(/*date*/,'" + HmConst.FORMAT_YYYYMMDD + "'),'" + HmConst.FORMAT_YYYYMM + "') " +
-					"AND EXISTS ( " +
-						"SELECT " +
-							"* " +
-						"FROM tenpo_group_mapping tgm " +
-						"WHERE tgm.company_cd = /*companyCd*/ " +
-						"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
-						"AND tgm.office_cd = sal1.office_cd " +
-					") " +
-				")sal " +
-
-				"LEFT OUTER JOIN sales_tax st " +
-				"ON sal.company_cd = st.company_cd " +
-				"AND sal.office_cd = st.office_cd " +
-				"AND sal.sal_term_id = st.term_id " +
-				"AND sal.sales_no = st.sales_no " +
-
-				"GROUP BY tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMMDD + "') " +
+			"	SELECT " +
+			"		sr.open_date, " +
+			"		SUM(sr.srSalGoodsSubtotal) AS srSalGoodsSubtotal, " +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.srDiscountZn) AS srDiscount, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.srDiscount) AS srDiscount, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.srSalTotalZn) AS srSalTotal, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.srSalTotal) AS srSalTotal, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCashZn) AS salSaleProceedsCash, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCash) AS salSaleProceedsCash, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCreditZn) AS salSaleProceedsCredit, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCredit) AS salSaleProceedsCredit, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsTicketZn) AS salSaleProceedsTicket, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsTicket) AS salSaleProceedsTicket, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsReceivableZn) AS salSaleProceedsReceivable, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsReceivable) AS salSaleProceedsReceivable, " +
+			"/*END*/" +
+			"		SUM(sr.srHeadCount) AS srHeadCount, " +
+			"		SUM(sr.srGroupCount) AS srGroupCount, " +
+			"		SUM(sr.srFirstHeadCount) AS srFirstHeadCount, " +
+			"		SUM(sr.srRepeaterHeadCount) AS srRepeaterHeadCount, " +
+			"		SUM(sr.sal_settlement_fee) AS sal_settlement_fee, " +
+			"		SUM(sr.sal_postage) AS sal_postage " +
+			"	FROM sales_results sr " +
+			"	WHERE sr.company_cd = /*companyCd*/ " +
+			"	AND tochar(sr.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') = to_char(to_date(/*date*/,'" + HmConst.FORMAT_YYYYMMDD + "'),'" + HmConst.FORMAT_YYYYMM + "') " +
+			"	AND EXISTS ( " +
+			"		SELECT 1 " +
+			"		FROM tenpo_group_mapping tgm " +
+			"		WHERE tgm.company_cd = /*companyCd*/ " +
+			"		AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"		AND tgm.office_cd = sr.office_cd " +
+			"	) " +
+			"	GROUP BY sr.open_date " +
 			") salt " +
 			"ON day.open_date = salt.open_date " +
 
@@ -337,110 +283,62 @@ public interface SalesResultsDao {
 			") AS day " +
 
 			"LEFT JOIN ( " +
-				"SELECT " +
-					"tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') AS open_date, " +
-					"SUM(sal.sal_goods_subtotal) AS srSalGoodsSubtotal, " +
-// sal_total は 利用ポイント が減算されていない金額であるため sal_sale_proceeds を使用する。
-//					"SUM(sal.sal_total) - SUM(sal.sal_goods_subtotal) AS srDiscount, " +
-//					"SUM(sal.sal_total) AS srSalTotal, " +
-					//"SUM(sal.sal_discount_all) AS srDiscount, " +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-					" SUM(ROUND(CAST(sal.sal_discount_all - (sal.sal_discount_all/(1 + sal_consumption_tax_rate)) AS decimal), 0)) AS srDiscount," +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-					"SUM(sal.sal_discount_all) AS srDiscount, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds) - SUM(sal.sal_consumption_tax) AS srSalTotal, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds) AS srSalTotal, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_cash), 0 ) - COALESCE( SUM(st.cash_consumption_tax), 0 ) AS salSaleProceedsCash, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_cash) AS salSaleProceedsCash, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_credit), 0 ) - COALESCE( SUM(st.credit_consumption_tax), 0 ) AS salSaleProceedsCredit, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_credit) AS salSaleProceedsCredit, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_ticket), 0 ) - COALESCE( SUM(st.ticket_consumption_tax), 0 ) AS salSaleProceedsTicket, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_ticket) AS salSaleProceedsTicket, " +
-					"/*END*/" +
-					"/*IF isZeinuki != null && isZeinuki*/" +
-						"COALESCE( SUM(sal.sal_sale_proceeds_receivable), 0 ) - COALESCE( SUM(st.receivable_consumption_tax), 0 ) AS salSaleProceedsReceivable, " +
-					"/*END*/" +
-					"/*IF isZeinuki == null || !isZeinuki*/" +
-						"SUM(sal.sal_sale_proceeds_receivable) AS salSaleProceedsReceivable, " +
-					"/*END*/" +
-					"SUM(sal.sal_head_count) AS srHeadCount, " +
-					"COUNT( DISTINCT sal.office_cd || '-' || sal.sal_term_id || '-' || sal.sal_group_no ) AS srGroupCount, " +
-					"SUM(CASE WHEN sal.first_visit_flg AND NOT sal.sal_company_sales_flag THEN COALESCE(sal.sal_head_count,0) ELSE 0 END) AS srFirstHeadCount, " +
-					"SUM(CASE WHEN NOT sal.first_visit_flg AND NOT sal.sal_company_sales_flag THEN COALESCE(sal.sal_head_count,0) ELSE 0 END) AS srRepeaterHeadCount, " +
-					"SUM(sal.sal_settlement_fee) AS sal_settlement_fee, " +
-					"SUM(sal.sal_postage) AS sal_postage " +
-				"FROM ( " +
-					"SELECT " +
-						"sal1.*, " +
-						//新規売上true、リピーター売上false、非会員売上nullとなる
-						"is_first_visit(sal1.company_cd, sal1.office_cd, sal1.sal_term_id, sal1.sales_no, sal1.sal_kaiin_no, sal1.sal_open_date) AS first_visit_flg " +
-					"FROM sales sal1 " +
-					"INNER JOIN tenpo_group_mapping tgm " +
-					"ON tgm.company_cd = /*companyCd*/ " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
-					"AND tgm.office_cd = sal1.office_cd " +
-
-// 売上明細の存在しない売上は除外しなければならない(購入品無し、全商品返品)
-					"INNER JOIN ( " +
-							// 売上
-							"SELECT " +
-								"sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-							"FROM sales sa " +
-							"INNER JOIN sales_details sd " +
-								"ON sd.company_cd = sa.company_cd " +
-								"AND sd.office_cd = sa.office_cd " +
-								"AND sd.sad_term_id = sa.sal_term_id " +
-								"AND sd.sales_no = sa.sales_no " +
-							"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-
-							"UNION " +
-
-							// コースチケット利用
-							"SELECT " +
-								"sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-							"FROM sales sa " +
-							"INNER JOIN sales_course_tickets_details sctd " +
-								"ON sctd.company_cd = sa.company_cd " +
-								"AND sctd.used_office_cd = sa.office_cd " +
-								"AND sctd.used_term_id = sa.sal_term_id " +
-								"AND sctd.used_sales_no = sa.sales_no " +
-								"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
-							"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
-						") sad " +
-						"ON sad.company_cd = sal1.company_cd " +
-						"AND sad.office_cd = sal1.office_cd " +
-						"AND sad.sal_term_id = sal1.sal_term_id " +
-						"AND sad.sales_no = sal1.sales_no " +
-
-					"WHERE sal1.company_cd = /*companyCd*/ " +
-					"AND sal1.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
-					"AND cast(sal1.sal_open_date AS date) >= cast(/*startOpenDate*/ AS date) " +
-					"AND cast(sal1.sal_open_date AS date) <= cast(/*endOpenDate*/ AS date) " +
-				")sal " +
-
-				"LEFT OUTER JOIN sales_tax st " +
-				"ON sal.company_cd = st.company_cd " +
-				"AND sal.office_cd = st.office_cd " +
-				"AND sal.sal_term_id = st.term_id " +
-				"AND sal.sales_no = st.sales_no " +
-				"GROUP BY tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') " +
+			"	SELECT " +
+			"		sr.open_date, " +
+			"		SUM(sr.srSalGoodsSubtotal) AS srSalGoodsSubtotal, " +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.srDiscountZn) AS srDiscount, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.srDiscount) AS srDiscount, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.srSalTotalZn) AS srSalTotal, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.srSalTotal) AS srSalTotal, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCashZn) AS salSaleProceedsCash, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCash) AS salSaleProceedsCash, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCreditZn) AS salSaleProceedsCredit, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsCredit) AS salSaleProceedsCredit, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsTicketZn) AS salSaleProceedsTicket, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsTicket) AS salSaleProceedsTicket, " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsReceivableZn) AS salSaleProceedsReceivable, " +
+			"/*END*/" +
+			"/*IF isZeinuki == null || !isZeinuki*/" +
+			"		SUM(sr.salSaleProceedsReceivable) AS salSaleProceedsReceivable, " +
+			"/*END*/" +
+			"		SUM(sr.srHeadCount) AS srHeadCount, " +
+			"		SUM(sr.srGroupCount) AS srGroupCount, " +
+			"		SUM(sr.srFirstHeadCount) AS srFirstHeadCount, " +
+			"		SUM(sr.srRepeaterHeadCount) AS srRepeaterHeadCount, " +
+			"		SUM(sr.sal_settlement_fee) AS sal_settlement_fee, " +
+			"		SUM(sr.sal_postage) AS sal_postage " +
+			"	FROM sales_results_yyyymm sr " +
+			"	WHERE sr.company_cd = /*companyCd*/ " +
+			"	AND sr.open_date BETWEEN to_char(cast(/*startOpenDate*/ AS date), '" + HmConst.FORMAT_YYYYMM + "') AND to_char(cast(/*endOpenDate*/ AS date), '" + HmConst.FORMAT_YYYYMM + "') " +
+			"	AND EXISTS ( " +
+			"		SELECT 1 " +
+			"		FROM tenpo_group_mapping tgm " +
+			"		WHERE tgm.company_cd = /*companyCd*/ " +
+			"		AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"		AND tgm.office_cd = sr.office_cd " +
+			"	) " +
+			"	GROUP BY sr.open_date " +
 			") salt " +
 			"ON day.open_date = salt.open_date " +
 

@@ -212,6 +212,12 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	@SubapplicationScope
 	public boolean multiReservationBtnFlg;
 
+	/**
+	 * 顧客HPアドレス
+	 */
+	@PageScope
+	public String kyaHpUrl;
+
 
 
 /*----------------------------------------------*/
@@ -493,6 +499,9 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
    			}else{
    				this.insuranceKbn = "0";
    			}
+
+   			// 顧客のHPアドレスを保持する
+   			this.kyaHpUrl = kokyakuDto.getKyaHpUrl();
 		}
 		//予約編集
 		else if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn)){
@@ -580,6 +589,8 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 				this.kyaKarte = this.originalKyaKarte;
 			}
 
+			// 顧客のHPアドレスを保持する
+			this.kyaHpUrl = kokyakuDto.getKyaHpUrl();
 
 			//施術履歴設定
 			this.salesItems = this.hmma02804Logic.selectSalesHistoryByKaiinNo(this.getHansokuUserDto().getCompanyCd(), this.officeCd, reservationDto.getKaiinNo(), true);
@@ -1416,4 +1427,37 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 		}
 	}
 
+	/**
+	 * 顧客HPアドレスが設定されているか否か
+	 * @return
+	 */
+	public boolean isKyaHpUrl() {
+		if (null == this.kyaHpUrl) {
+			return false;
+		} else if (0 == this.kyaHpUrl.length() ) {
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	/**
+	 * 顧客HPアドレス取得(ダイナミックプロパティ)
+	 * @return 顧客HPアドレス文字列
+	 */
+	public String getKyaHpUrlLinkHref() {
+		return this.kyaHpUrl;
+	}
+
+	/**
+	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
+	 * @return カスタマイズ設定有無
+	 */
+	public boolean isDispCustomerHpLink() {
+		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
+		if (null == param_value || ! HmConst.PARAM_ON.equals(param_value) ) {
+			return false;
+		}
+		return true;
+	}
 }

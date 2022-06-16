@@ -224,7 +224,7 @@ public class Hmma09081Page extends Hmma090Page {
 	 * WEB予約優先順位
 	 */
 	@PageScope
-	@LongRange(minimum = 1, maximum = 999)
+	@LongRange(minimum = 1, maximum = 99999)
 	public Integer reservationWebPriority;
 
 	/**

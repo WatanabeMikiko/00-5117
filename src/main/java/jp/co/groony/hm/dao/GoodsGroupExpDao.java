@@ -28,6 +28,20 @@ public interface GoodsGroupExpDao {
 	 * @return
 	 */
 	@Sql(
+			"WITH s1 AS ( " +
+			"	SELECT company_cd, office_cd, sal_term_id, sales_no, sal_open_date " +
+			"	FROM sales sal " +
+			"	WHERE sal.company_cd = /*companyCd*/ " +
+			"	AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+			"	AND tochar(sal.sal_open_date, '" + HmConst.FORMAT_YYYYMM + "') = to_char(to_date(/*date*/, '" + HmConst.FORMAT_YYYYMMDD + "'), '" + HmConst.FORMAT_YYYYMM + "') " +
+			"	AND EXISTS ( " +
+			"		SELECT 1 " +
+			"		FROM tenpo_group_mapping tgm " +
+			"		WHERE tgm.company_cd = /*companyCd*/ " +
+			"		AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"		AND tgm.office_cd = sal.office_cd " +
+			"	) " +
+			")" +
 			"SELECT " +
 				"gg.goods_group, " +
 				"gg.dsp_order, " +
@@ -42,7 +56,7 @@ public interface GoodsGroupExpDao {
 				", COALESCE(uc.goodsGroupChargeTicketsUsed, 0) AS goodsGroupChargeTicketsUsed " +
 			"FROM (" +
 				"SELECT " +
-					"gg1.goods_group,gg1.dsp_order " +
+					"gg1.goods_group,gg1.dsp_order, gg1.reg_date " +
 				"FROM goods_group gg1 " +
 				"WHERE gg1.company_cd = /*companyCd*/ " +
 				"AND EXISTS( " +
@@ -85,66 +99,23 @@ public interface GoodsGroupExpDao {
 						"end " +
 			") AS day " +
 
-			"LEFT JOIN (" +
-				"SELECT " +
-					"tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMMDD + "') AS open_date, " +
-					"sag.goods_group, " +
-					"SUM(sag.sag_goods_group_subtotal) AS goods_total " +
-					", SUM(sag.consumption_tax) AS consumption_tax " +
-				"FROM sales sal " +
-
-				"INNER JOIN (" +
-					"SELECT  " +
-						"sd.company_cd " +
-						",sd.office_cd " +
-						",sd.sad_term_id as term_id " +
-						",sd.sales_no " +
-						",g.gds_goods_group AS goods_group " +
-						",sd.sad_sale_proceeds AS sag_goods_group_subtotal " +
-						",sdt.consumption_tax " +
-					"FROM sales_details sd " +
-
-					"INNER JOIN sales_details_tax sdt " +
-					"ON sd.company_cd = sdt.company_cd " +
-					"AND sd.office_cd = sdt.office_cd " +
-					"AND sd.sad_term_id = sdt.term_id " +
-					"AND sd.sales_no = sdt.sales_no " +
-					"AND sd.sales_details_no = sdt.sales_details_no " +
-
-					"INNER JOIN (" +
-						"SELECT gop1.* " +
-						"FROM goods_of_period gop1 " +
-
-						"INNER JOIN (" +
-							"SELECT company_cd,gds_goods_id,MAX(op_start_date) AS op_start_date " +
-							"FROM goods_of_period " +
-							"WHERE company_cd = /*companyCd*/ " +
-							"GROUP BY company_cd,gds_goods_id " +
-						") gop2 " +
-						"ON gop1.company_cd = gop2.company_cd " +
-						"AND gop1.gds_goods_id = gop2.gds_goods_id " +
-						"AND gop1.op_start_date = gop2.op_start_date " +
-					") g " +
-					"ON sd.sad_goods_id = g.gds_goods_id " +
-				") sag " +
-				"ON sal.company_cd = sag.company_cd " +
-				"AND sal.sales_no = sag.sales_no " +
-				"AND sal.office_cd = sag.office_cd " +
-				"AND sal.sal_term_id = sag.term_id " +
-
-				"WHERE sal.company_cd = /*companyCd*/ " +
-				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
-//// 来店人数(sal_head_count)0人は購入全品を返品した際に作成されるデータであるため除外する。
-//					"AND sal.sal_head_count <> 0 "+
-				"AND tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') = to_char(to_date(/*date*/,'" + HmConst.FORMAT_YYYYMMDD + "'),'" + HmConst.FORMAT_YYYYMM + "') " +
-				"AND EXISTS ( " +
-					"SELECT 1 " +
-					"FROM tenpo_group_mapping tgm " +
-					"WHERE tgm.company_cd = /*companyCd*/ " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
-					"AND tgm.office_cd = sal.office_cd " +
-				") " +
-				"GROUP BY tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMMDD + "'),sag.goods_group " +
+			"LEFT JOIN ( " +
+			"	SELECT " +
+			"	    sgs.open_date, " +
+			"	    sgs.goods_group, " +
+			"	    sum(sgs.goods_total) AS goods_total, " +
+			"	    sum(sgs.consumption_tax) AS consumption_tax " +
+			"	FROM sales_group_summary sgs " +
+			"	WHERE sgs.company_cd = /*companyCd*/ " +
+			"	AND tochar(sgs.sal_open_date, '" + HmConst.FORMAT_YYYYMM + "') = to_char(to_date(/*date*/, '" + HmConst.FORMAT_YYYYMMDD + "'), '" + HmConst.FORMAT_YYYYMM + "') " +
+			"	AND EXISTS ( " +
+			"		SELECT 1 " +
+			"		FROM tenpo_group_mapping tgm " +
+			"		WHERE tgm.company_cd = /*companyCd*/ " +
+			"		AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"		AND tgm.office_cd = sgs.office_cd " +
+			"	) " +
+			"	GROUP BY sgs.open_date, sgs.goods_group " +
 			") salg " +
 			"ON salg.goods_group = gg.goods_group " +
 			"AND salg.open_date = day.open_date " +
@@ -153,31 +124,21 @@ public interface GoodsGroupExpDao {
 					"sd.sad_goods_group AS goods_group " +
 					",TO_CHAR(s.sal_open_date, '" + HmConst.FORMAT_YYYYMMDD + "' ) AS open_date " +
 					",SUM(COALESCE(sd.sad_use_charge, 0)) AS goodsGroupChargeTicketsUsed " +	// チャージチケット利用
-				"FROM sales s " +
+				"FROM s1 s " +
 
 				"INNER JOIN sales_details sd " +
-				"ON sd.company_cd = s.company_cd " +
+				"ON sd.company_cd = /*companyCd*/ " +
+				"AND sd.company_cd = s.company_cd " +
 				"AND sd.office_cd = s.office_cd " +
 				"AND sd.sad_term_id = s.sal_term_id " +
 				"AND sd.sales_no = s.sales_no " +
-
-				"WHERE s.company_cd = /*companyCd*/327 " +
-				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +		// 返品伝票区分(購入データ) 返品は除く
-				"AND TO_CHAR(s.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') = TO_CHAR(TO_DATE(/*date*/'2016/12/26', '" + HmConst.FORMAT_YYYYMMDD + "'), '" + HmConst.FORMAT_YYYYMM + "') " +
-				"AND EXISTS ( " +
-					"SELECT 1 " +
-					"FROM tenpo_group_mapping tgm " +
-					"WHERE tgm.company_cd = /*companyCd*/327 " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/929 " +
-					"AND tgm.office_cd = s.office_cd " +
-				") " +
 
 				"GROUP BY sd.sad_goods_group, s.sal_open_date " +
 			") uc " +
 			"ON uc.goods_group = gg.goods_group " +
 			"AND uc.open_date = day.open_date " +
 
-			"ORDER BY day.open_date ASC,gg.dsp_order ASC "
+			"ORDER BY day.open_date ASC,gg.dsp_order ASC, gg.reg_date "
 			)
 	@Arguments( { "companyCd", "tenpoGroupNo", "date", "isZeinuki" })
 	public List<GoodsGroupExpDto> selectGoodsGroupSalesMonth( Integer companyCd,Integer tenpoGroupNo, Timestamp date, Boolean isZeinuki );
@@ -188,6 +149,20 @@ public interface GoodsGroupExpDao {
 	 * @return
 	 */
 	@Sql(
+			"WITH s1 AS ( " +
+			"	SELECT * " +
+			"	FROM sales sal " +
+			"	WHERE sal.company_cd = /*companyCd*/ " +
+			"	AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+			"	AND sal.sal_open_date BETWEEN /*startOpenDate*/ AND /*endOpenDate*/ " +
+			"	AND EXISTS ( " +
+			"		SELECT 1 " +
+			"		FROM tenpo_group_mapping tgm " +
+			"		WHERE tgm.company_cd = /*companyCd*/ " +
+			"		AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"		AND tgm.office_cd = sal.office_cd " +
+			"	) " +
+			") " +
 			"SELECT " +
 				"gg.goods_group, " +
 				"gg.dsp_order, " +
@@ -201,7 +176,7 @@ public interface GoodsGroupExpDao {
 				", COALESCE(uc.goodsGroupChargeTicketsUsed, 0) AS goodsGroupChargeTicketsUsed " +
 			"FROM (" +
 				"SELECT " +
-					"gg1.goods_group,gg1.dsp_order " +
+					"gg1.goods_group,gg1.dsp_order, gg1.reg_date " +
 				"FROM goods_group gg1 " +
 				"WHERE gg1.company_cd = /*companyCd*/ " +
 				"AND EXISTS( " +
@@ -221,77 +196,29 @@ public interface GoodsGroupExpDao {
 			"CROSS JOIN (" +
 				"SELECT " +
 					"to_char(cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days_count),'" + HmConst.FORMAT_YYYYMM + "') AS open_date " +
-				"FROM " +
-					"days " +
-				"WHERE " +
-					"cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days_count) <= cast(/*endOpenDate*/ AS date) " +
-				"GROUP BY " +
-					"open_date " +
-				"ORDER BY " +
-					"open_date ASC " +
+				"FROM days " +
+				"WHERE cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days_count) <= cast(/*endOpenDate*/ AS date) " +
+				"GROUP BY open_date " +
+				"ORDER BY open_date ASC " +
 			") AS day " +
 
-			"LEFT JOIN (" +
-				"SELECT " +
-					"tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "') AS open_date, " +
-					"sag.goods_group, " +
-					"SUM(sag.sag_goods_group_subtotal) AS goods_total " +
-					", SUM(sag.consumption_tax) AS consumption_tax " +
-				"FROM sales sal " +
-
-				"INNER JOIN (" +
-					" SELECT  " +
-						"sd.company_cd " +
-						",sd.office_cd " +
-						",sd.sad_term_id as term_id " +
-						",sd.sales_no " +
-						",g.gds_goods_group AS goods_group " +
-						",sd.sad_sale_proceeds AS sag_goods_group_subtotal " +
-						",sdt.consumption_tax " +
-					"FROM sales_details sd " +
-
-					"INNER JOIN sales_details_tax sdt " +
-					"ON sd.company_cd = sdt.company_cd " +
-					"AND sd.office_cd = sdt.office_cd " +
-					"AND sd.sad_term_id = sdt.term_id " +
-					"AND sd.sales_no = sdt.sales_no " +
-					"AND sd.sales_details_no = sdt.sales_details_no " +
-
-					"INNER JOIN (" +
-						"SELECT gop1.* " +
-						"FROM goods_of_period gop1 " +
-
-						"INNER JOIN (" +
-							"SELECT company_cd,gds_goods_id,MAX(op_start_date) AS op_start_date " +
-							"FROM goods_of_period " +
-							"WHERE company_cd = /*companyCd*/ " +
-							"GROUP BY company_cd,gds_goods_id " +
-						") gop2 " +
-						"ON gop1.company_cd = gop2.company_cd " +
-						"AND gop1.gds_goods_id = gop2.gds_goods_id " +
-						"AND gop1.op_start_date = gop2.op_start_date " +
-					") g " +
-					"ON sd.sad_goods_id = g.gds_goods_id " +
-				") sag " +
-				"ON sal.company_cd = sag.company_cd " +
-				"AND sal.sales_no = sag.sales_no " +
-				"AND sal.office_cd = sag.office_cd " +
-				"AND sal.sal_term_id = sag.term_id " +
-
-				"WHERE sal.company_cd = /*companyCd*/ " +
-				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
-//// 来店人数(sal_head_count)0人は購入全品を返品した際に作成されるデータであるため除外する。
-//					"AND sal.sal_head_count <> 0 "+
-				"AND cast(sal.sal_open_date AS date) >= cast(/*startOpenDate*/ AS date) " +
-				"AND cast(sal.sal_open_date AS date) <= cast(/*endOpenDate*/ AS date) " +
-				"AND EXISTS ( " +
-					"SELECT 1 " +
-					"FROM tenpo_group_mapping tgm " +
-					"WHERE tgm.company_cd = /*companyCd*/ " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
-					"AND tgm.office_cd = sal.office_cd " +
-				") " +
-				"GROUP BY tochar(sal.sal_open_date,'" + HmConst.FORMAT_YYYYMM + "'),sag.goods_group " +
+			"LEFT JOIN ( " +
+			"	SELECT " +
+			"	    sgs.open_date, " +
+			"	    sgs.goods_group, " +
+			"	    sum(sgs.goods_total) AS goods_total, " +
+			"	    sum(sgs.consumption_tax) AS consumption_tax " +
+			"	FROM sales_group_summary_yyyymm sgs " +
+			"	WHERE sgs.company_cd = /*companyCd*/ " +
+			"	AND sgs.open_date BETWEEN to_char(cast(/*startOpenDate*/ AS date), '" + HmConst.FORMAT_YYYYMM + "') AND to_char(cast(/*endOpenDate*/ AS date), '" + HmConst.FORMAT_YYYYMM + "') " +
+			"	AND EXISTS ( " +
+			"		SELECT 1 " +
+			"		FROM tenpo_group_mapping tgm " +
+			"		WHERE tgm.company_cd = /*companyCd*/ " +
+			"		AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"		AND tgm.office_cd = sgs.office_cd " +
+			"	) " +
+			"	GROUP BY sgs.open_date, sgs.goods_group " +
 			") salg " +
 			"ON salg.goods_group = gg.goods_group " +
 			"AND salg.open_date = day.open_date " +
@@ -299,34 +226,23 @@ public interface GoodsGroupExpDao {
 			"LEFT JOIN (" +
 				"SELECT " +
 					"sd.sad_goods_group AS goods_group " +
-					",TO_CHAR(s.sal_open_date, '" + HmConst.FORMAT_YYYYMM + "' ) AS open_date " +
+					",tochar(s.sal_open_date, '" + HmConst.FORMAT_YYYYMM + "' ) AS open_date " +
 					",SUM(COALESCE(sd.sad_use_charge, 0)) AS goodsGroupChargeTicketsUsed " +	// チャージチケット利用
-				"FROM sales s " +
+				"FROM s1 s " +
 
 				"INNER JOIN sales_details sd " +
-				"ON sd.company_cd = s.company_cd " +
+				"ON sd.company_cd = /*companyCd*/ " +
+				"AND sd.company_cd = s.company_cd " +
 				"AND sd.office_cd = s.office_cd " +
 				"AND sd.sad_term_id = s.sal_term_id " +
 				"AND sd.sales_no = s.sales_no " +
 
-				"WHERE s.company_cd = /*companyCd*/327 " +
-				"AND s.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +		// 返品伝票区分(購入データ) 返品は除く
-				"AND cast(s.sal_open_date AS date) >= cast(/*startOpenDate*/'2016/12/01' AS date) " +
-				"AND cast(s.sal_open_date AS date) <= cast(/*endOpenDate*/'2016/12/31' AS date) " +
-				"AND EXISTS ( " +
-					"SELECT 1 " +
-					"FROM tenpo_group_mapping tgm " +
-					"WHERE tgm.company_cd = /*companyCd*/327 " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/929 " +
-					"AND tgm.office_cd = s.office_cd " +
-				") " +
-
-				"GROUP BY sd.sad_goods_group, TO_CHAR(s.sal_open_date, 'yyyy/MM') " +
+				"GROUP BY sd.sad_goods_group, tochar(s.sal_open_date, 'yyyy/MM') " +
 			") uc " +
 			"ON uc.goods_group = gg.goods_group " +
 			"AND uc.open_date = day.open_date " +
 
-			"ORDER BY day.open_date ASC,gg.dsp_order ASC "
+			"ORDER BY day.open_date ASC,gg.dsp_order ASC, gg.reg_date "
 			)
 	@Arguments( { "companyCd", "tenpoGroupNo", "startOpenDate", "endOpenDate", "isZeinuki"})
 	public List<GoodsGroupExpDto> selectGoodsGroupSalesYear( Integer companyCd,Integer tenpoGroupNo, Date startOpenDate, Date endOpenDate, Boolean isZeinuki);
@@ -354,7 +270,7 @@ public interface GoodsGroupExpDao {
 				", COALESCE(salg.goodsGroupChargeTicketsUsed, 0) AS goodsGroupChargeTicketsUsed " +
 			"FROM (" +
 				"SELECT " +
-					"gg1.goods_group,gg1.dsp_order " +
+					"gg1.goods_group,gg1.dsp_order, gg1.reg_date " +
 				"FROM goods_group gg1 " +
 				"WHERE gg1.company_cd = /*companyCd*/ " +
 				"AND EXISTS( " +
@@ -405,7 +321,7 @@ public interface GoodsGroupExpDao {
 			") salg " +
 			"ON salg.goods_group = gg.goods_group " +
 			"AND salg.ggeopendate = to_timestamp(day.open_date, 'yyyy/MM') " +
-			"ORDER BY day.open_date ASC, gg.dsp_order ASC ")
+			"ORDER BY day.open_date ASC, gg.dsp_order ASC, gg.reg_date ")
 	@Arguments( { "companyCd", "tenpoGroupNo", "startOpenDate", "endOpenDate", "isZeinuki"})
 	public List<GoodsGroupExpDto> selectGoodsGroupSalesYearDelay(Integer companyCd, Integer tenpoGroupNo, Date startOpenDate, Date endOpenDate, Boolean isZeinuki);
 
@@ -511,7 +427,7 @@ public interface GoodsGroupExpDao {
 						",sd.office_cd " +
 						",sd.sad_term_id as term_id " +
 						",sd.sales_no " +
-						",g.gds_goods_group AS goods_group " +
+						",COALESCE(g.gds_goods_group, sd.sad_goods_group) AS goods_group " +
 						",sd.sad_sale_proceeds AS sag_goods_group_subtotal " +
 						",sdt.consumption_tax " +
 					"FROM sales_details sd " +

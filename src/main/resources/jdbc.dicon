@@ -108,7 +108,7 @@
 			"org.postgresql.Driver"
 		</property>
 		<property name="URL">
-			"jdbc:postgresql://localhost:10048/hmdb_t?protocolVersion=2"
+			"jdbc:postgresql://localhost:10042/hmdb"
 		</property>
 		<property name="user">"postgres"</property>
 		<property name="password">""</property>

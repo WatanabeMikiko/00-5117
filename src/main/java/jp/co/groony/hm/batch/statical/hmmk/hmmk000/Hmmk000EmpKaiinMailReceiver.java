@@ -151,10 +151,12 @@ public class Hmmk000EmpKaiinMailReceiver extends GrMailReceiver {
 			this.hmCommonLogic.getStrParam( null, null, "pop3.connection.timeout" );		// POP3コネクションタイムアウト
 		this.pop3Timeout = this.hmCommonLogic.getStrParam( null, null, "pop3.timeout" );	// POP3タイムアウト
 		this.authFlg = "true";																// 認証必要の有無
-		this.debugFlg = "false";															// デバッグの有無
 		this.rcvFolderName =
 			this.hmCommonLogic.getStrParam( null, null, "pop3.rcv.folder.name" );			// POP3受信フォルダ名
 		this.mailEncode = this.hmCommonLogic.getStrParam( null, null, "mail.encode" );	// 文字エンコード
+
+		this.pop3sFlg = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam( null, null, "pop3.using.pop3s"));	// POP3Sフラグ
+		this.debugFlg = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam( null, null, "Hmmk010HtbMailReceiver.debugflg" )) ? "true" : "false";	// デバッグの有無
 
 		//本システムのSMTPサーバ情報を設定
 		this.hmMailSender.setSmtpSvrInfo();

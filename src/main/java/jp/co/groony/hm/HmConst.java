@@ -5596,6 +5596,11 @@ public class HmConst {
 	 */
 	public static final String POWERK_COMPANY_INFO = "5gAG4ger5";
 
+	/**
+	 * 商品の最大個数
+	 */
+	public static final int GOODS_AMOUNT_MAX = 9999;
+
 /*----------------------------------------------*/
 /* 売上集計に関する定数							*/
 /*----------------------------------------------*/
@@ -8546,6 +8551,11 @@ public class HmConst {
 	 * アプリ版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
 	 */
 	public static final String HMML03000_CUSTOMIZE_DEFAULT_MENU_CLOSE = "hmml03000.customize.default_menu_close";
+
+	/**
+	 * ビューティーラッシュ様カスタマイズ Hmma02804に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02804
+	 */
+	public static final String HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02804.customize.disp.customers.hp.link";
 
 /*----------------------------------------------*/
 /* 環境変数名									*/
