@@ -12,6 +12,11 @@ import java.text.ParseException;
 import java.util.Calendar;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.DiscountTicketDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -22,11 +27,6 @@ import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketTotalDto;
 import jp.co.groony.hm.logic.HmHaUserGroupLogic;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * 担当別売上集計表－月別 ページ
@@ -1087,6 +1087,7 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 		//[対応可能人数0のスタッフは非表示]からの呼び出し
 		} else if (this.callDoCapacity0NonDisplayFlg) {
 			this.createHikaku(true);
+			this.callDoCapacity0NonDisplayFlg = false;
 
 		} else {
 			this.createHikaku(false);
@@ -1802,7 +1803,8 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 		this.pageLimit02182 = formListDto.getValue();
 
 		//再検索
-		this.createHikaku(true);
+//		this.createHikaku(true);
+		this.callDoCapacity0NonDisplayFlg = true;
 
 		return null;
 	}

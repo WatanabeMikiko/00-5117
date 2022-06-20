@@ -2,12 +2,12 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.SalesStaffGroupDailySummaryDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.SalesStaffGroupDailySummaryDto;
 
 /**
  * 日別担当別商品グループ売上集計DAO
@@ -148,6 +148,65 @@ public interface SalesStaffGroupDailySummaryDao {
 	@Arguments({ "company_cd", "tenpo_group_no", "openDateStart", "openDateEnd", "ha_user_id", "isZeinuki" })
 	public List<SalesStaffGroupDailySummaryDto> selectByTenpoGroupNo(Integer companyCd,
 			Integer tenpGroupNo, String openDateStart, String openDateEnd, String haUserId, Boolean isZeinuki);
+
+	/**
+	 * 店舗グループ番号で集計した値を取得する
+	 * @param companyCd
+	 * @param tenpGroupNo
+	 * @param openDateStart
+	 * @param openDateEnd
+	 * @param haUserId
+	 * @return
+	 */
+	@Sql(
+		"SELECT " +
+			"ssgds.ha_user_id " +
+			",ssgds.goods_group " +
+			",max(ssgds.sell_group_name) AS sell_group_name " +
+			"/*IF isZeinuki == null || !isZeinuki*/ " +
+			",COALESCE(sum(ssgds.sell_group_sales), 0) AS sell_group_sales " +
+			"/*END*/" +
+			"/*IF isZeinuki != null && isZeinuki*/ " +
+			",COALESCE(sum(ssgds.sell_group_sales), 0) - COALESCE(sum(ssgds.sell_group_sales_tax), 0) AS sell_group_sales " +
+			"/*END*/" +
+			",sum(ssgds.sell_group_count) sell_group_count " +	//客数
+			",sum(ssgds.sell_group_kumi_count) sell_group_kumi_count " +	//組数
+			",SUM(ssgds.sell_group_charge_tickets_used) AS sell_group_charge_tickets_used " +	//チャージチケット利用額
+			",SUM(ssgds.sell_group_course_tickets_used) AS sell_group_course_tickets_used " +	//コースチケット利用額
+		"FROM sales_staff_group_daily_summary ssgds  " +
+
+		"INNER JOIN ( " +
+			"SELECT " +
+				"company_cd " +
+				",office_cd " +
+			"FROM tenpo_group_mapping tgm " +
+			"WHERE tenpo_group_no = /*tenpo_group_no*/ " +
+
+			"UNION " +
+			"SELECT " +
+				"tgm.company_cd " +
+				",tgm.office_cd " +
+			"FROM tenpo_group_mapping tgm  " +
+
+			"INNER JOIN tenpo_group tg " +
+			"ON  tgm.company_cd = tg.company_cd " +
+			"AND tgm.tenpo_group_no = tg.tenpo_group_no     " +
+			"AND tg.tenpo_group_kbn = '" + HmConst.TENPO_GROUP_KBN_ALL + "' " +
+		") tgm " +
+		"ON ssgds.company_cd = tgm.company_cd " +
+		"AND ssgds.office_cd = tgm.office_cd " +
+
+		"WHERE ssgds.company_cd = /*company_cd*/ " +
+		"AND ssgds.open_date >= /*openDateStart*/ " +
+		"AND ssgds.open_date <= /*openDateEnd*/ " +
+		"AND ssgds.ha_user_id IN /*ha_user_id*/('a') " +
+
+		"GROUP BY ssgds.ha_user_id, ssgds.goods_group " +
+		"ORDER BY ssgds.ha_user_id, ssgds.goods_group ASC "
+	)
+	@Arguments({ "company_cd", "tenpo_group_no", "openDateStart", "openDateEnd", "ha_user_id", "isZeinuki" })
+	public List<SalesStaffGroupDailySummaryDto> selectByTenpoGroupNo2(Integer companyCd,
+			Integer tenpGroupNo, String openDateStart, String openDateEnd, List<String> haUserId, Boolean isZeinuki);
 
 	/**
 	 * 部門ごとの金額を取得する

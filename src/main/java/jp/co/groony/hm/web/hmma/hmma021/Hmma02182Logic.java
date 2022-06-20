@@ -11,6 +11,7 @@ import java.text.FieldPosition;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +23,7 @@ import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.SalesStaffGroupDailySummaryDao;
 import jp.co.groony.hm.dto.GoodsGroupDto;
 import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.dto.SalesStaffGroupDailySummaryDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HmTenpoGroupLogic;
@@ -181,81 +183,11 @@ public class Hmma02182Logic extends Hmma021Logic {
 		TenpoGroupDto tgDto = this.tenpoGroupDao.selectByCompanyCdTenpoGroupNo(companyCd, tenpoGroupNo);
 
 		List<SalesResultsTantouHikakuDto> srthItems = null;
-/*
-		if(realTimeSummaryFlg){
 
-			this.salesResultsTantouHikakuDao.createSalesTemp(companyCd, null, true, startDate, endDate);
-			this.salesResultsTantouHikakuDao.createSalesTempPkey();
-			this.salesResultsTantouHikakuDao.createIdxSalesTemp1();
-
-			this.salesResultsTantouHikakuDao.createGoodsOfPeriodTemp(companyCd);
-			this.salesResultsTantouHikakuDao.createGoodsOfPeriodTempPkey();
-
-			this.salesResultsTantouHikakuDao.createSalesDetailsTemp();
-			this.salesResultsTantouHikakuDao.createSalesDetailsTempPkey();
-			this.salesResultsTantouHikakuDao.createIdxSalesDetailsTemp1();
-
-			this.salesResultsTantouHikakuDao.createSalesStaffTemp();
-			this.salesResultsTantouHikakuDao.createSalesStaffTempPkey();
-
-			this.salesResultsTantouHikakuDao.createReservationTemp();
-			this.salesResultsTantouHikakuDao.createReservationTempPkey();
-
-			this.salesResultsTantouHikakuDao.createReservationStaffTemp();
-			this.salesResultsTantouHikakuDao.createReservationStaffTempPkey();
-			this.salesResultsTantouHikakuDao.createIdxReservationStaffTemp1();
-
-			this.salesResultsTantouHikakuDao.createSalesSalesDetailsSalesStaffTemp();
-			this.salesResultsTantouHikakuDao.createSalesSalesDetailsSalesStaffTempPkey();
-
-			this.salesResultsTantouHikakuDao.createSalesDetailsStaffTemp();
-			this.salesResultsTantouHikakuDao.createSalesDetailsStaffTempPkey();
-
-			this.salesResultsTantouHikakuDao.createSalesCourseTicketsDetailsStaffTemp();
-			this.salesResultsTantouHikakuDao.createSalesCourseTicketsDetailsStaffTempPkey();
-
-//			this.salesResultsTantouHikakuDao.createStafTemp();
-//			this.salesResultsTantouHikakuDao.createStafTempPkey();
-
-			this.salesResultsTantouHikakuDao.createSdSalProceedsTemp();
-			this.salesResultsTantouHikakuDao.createSdSalProceedsTempPkey();
-
-			this.salesResultsTantouHikakuDao.createSortSelectTemp(
-					companyCd, tenpoGroupNo, cutHaUserNameSize, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn(),
-					(dispCntFrom-1), (dispCntTo-dispCntFrom+1));
-			this.salesResultsTantouHikakuDao.createTotalSalesFreeTemp();
-
-			this.salesResultsTantouHikakuDao.createHaUserAttendanceTemp(companyCd, null, true, startDate, endDate);
-			this.salesResultsTantouHikakuDao.createHaUserAttendanceTempPkey();
-
-		    // 店舗別担当一覧
-			srthItems = this.salesResultsTantouHikakuDao.selectSalesResultsTantouList();
-
-			this.salesResultsTantouHikakuDao.deleteSalesTemp();
-			this.salesResultsTantouHikakuDao.deleteGoodsOfPeriodTemp();
-			this.salesResultsTantouHikakuDao.deleteSalesDetailsTemp();
-			this.salesResultsTantouHikakuDao.deleteSalesStaffTemp();
-			this.salesResultsTantouHikakuDao.deleteReservationTemp();
-			this.salesResultsTantouHikakuDao.deleteReservationStaffTemp();
-			this.salesResultsTantouHikakuDao.deleteSalesSalesDetailsSalesStaffTemp();
-			this.salesResultsTantouHikakuDao.deleteSalesDetailsStaffTemp();
-			this.salesResultsTantouHikakuDao.deleteSalesCourseTicketsDetailsStaffTemp();
-			this.salesResultsTantouHikakuDao.deleteSdSalProceedsTemp();
-			this.salesResultsTantouHikakuDao.deleteSortSelectTemp();
-			this.salesResultsTantouHikakuDao.deleteTotalSalesFreeTemp();
-//			this.salesResultsTantouHikakuDao.deleteStafTemp();
-			this.salesResultsTantouHikakuDao.deleteHaUserAttendanceTemp();
-
-		}else{
-*/
-			//売上集計作成
-			//this.createSalesDailySummary(companyCd, null, GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"), haUserId);
-
-			srthItems = this.salesResultsTantouHikakuDao.selectSalesResultsTantouList2(
-					companyCd, tenpoGroupNo, cutHaUserNameSize, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn(), GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"),
-					(dispCntFrom-1), (dispCntTo-dispCntFrom+1), isZeinuki);
-
-//		}
+		//売上集計作成
+		srthItems = this.salesResultsTantouHikakuDao.selectSalesResultsTantouList2(
+				companyCd, tenpoGroupNo, cutHaUserNameSize, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn(), GrDate.timestampToStr(startDate, "yyyyMMdd"), GrDate.timestampToStr(endDate, "yyyyMMdd"),
+				(dispCntFrom-1), (dispCntTo-dispCntFrom+1), isZeinuki);
 
 		// 商品グループを取得する
 		List<GoodsGroupDto> lstGoodsGroupDto = goodsGroupDao.selectByTenpoGroupNoWithAll(companyCd, tenpoGroupNo);
@@ -278,6 +210,8 @@ public class Hmma02182Logic extends Hmma021Logic {
 		for(SalesResultsTantouHikakuDto dto : srthItems) haUserIdList.add(dto.getSrthHaUserId());
 
 		List<Map<String, Object>> rivisitList = null;
+		Map<String, List<SalesStaffGroupDailySummaryDto>> ssgdsMap = new HashMap<String, List<SalesStaffGroupDailySummaryDto>>();
+		Map<String, Integer> mtcMap = new HashMap<String, Integer>();
 		if (haUserIdList != null && haUserIdList.size() > 0) {
 			this.salesResultsTantouHikakuDao.createTableSalesStaffTempRivisitMonths2(companyCd, haUserIdList);
 			this.salesResultsTantouHikakuDao.createIndexSalesStaffTempRivisitMonths2();
@@ -285,6 +219,30 @@ public class Hmma02182Logic extends Hmma021Logic {
 
 			rivisitList = this.salesResultsTantouHikakuDao.selectRivisitMonths2(companyCd, startMonths, endMonths, haUserIdList);
 			this.salesResultsTantouHikakuDao.deleteTableSalesStaffTempRivisitMonths2();
+
+			// 担当別商品グループ集計を取得する。
+			List<SalesStaffGroupDailySummaryDto> ssgdsList =
+					this.salesStaffGroupDailySummaryDao.selectByTenpoGroupNo2(
+					companyCd, tenpoGroupNo, GrDate.timestampToStr(startDate, "yyyyMMdd"),
+					GrDate.timestampToStr(endDate, "yyyyMMdd"), haUserIdList, isZeinuki);
+
+			String ssgdsHaUserId = null;
+			List<SalesStaffGroupDailySummaryDto> ssgdsList2 = null;
+			for (SalesStaffGroupDailySummaryDto ssgdsDto : ssgdsList) {
+				if (!ssgdsDto.getHaUserId().equals(ssgdsHaUserId)) {
+					ssgdsHaUserId = ssgdsDto.getHaUserId();
+					ssgdsList2 = new ArrayList<SalesStaffGroupDailySummaryDto>();
+					ssgdsMap.put(ssgdsHaUserId, ssgdsList2);
+				}
+				ssgdsList2.add(ssgdsDto);
+			}
+
+			// 主担当者数を取得する。
+			List<SalesDto> mtcntList = this.salesResultsTantouHikakuDao.selectMainTantouCount2(
+					companyCd, haUserIdList, null, true, startDate, endDate);
+			for (SalesDto sDto : mtcntList) {
+				mtcMap.put(sDto.getSalHaUserId(), sDto.getSalHeadCount());
+			}
 		} else {
 			rivisitList = new ArrayList<Map<String, Object>>();
 		}
@@ -314,11 +272,6 @@ public class Hmma02182Logic extends Hmma021Logic {
 				this.salesDailySummaryDao.createHmma02103STaskSalesTempPkey();
 				this.salesDailySummaryDao.createIdxHmma02103StaskSalesTempOpenDate();
 				this.salesDailySummaryDao.createVacuumAnalyzeHmma02103StaskSalesTemp();
-
-//			//	this.firstVisitOpenDateDao.deleteOpenDateReturned(companyCd, startOpenDate, endOpenDate);
-//				this.firstVisitOpenDateDao.insertOpenDateRange(companyCd, officeCd, startOpenDate, endOpenDate);
-//				this.firstVisitOpenDateDao.deleteOpenDateRange(companyCd, officeCd, startOpenDate, endOpenDate);
-//				this.firstVisitOpenDateDao.updateOpenDateRange(companyCd, officeCd, startOpenDate, endOpenDate);
 
 				raitenUriageList = this.salesResultsTantouHikakuDao.selectRaitenUriage(companyCd, officeCd, startOpenDate, endOpenDate, isZeinuki);
 
@@ -509,32 +462,18 @@ public class Hmma02182Logic extends Hmma021Logic {
 			// 総再来客率表示用
 			srthItems.get(cnt).setVisitTotal3MonthDisp(this.roundHalfUp(String.valueOf(srthItems.get(cnt).getVisitTotal3Month().multiply(new BigDecimal(100)).floatValue()), 1));
 
-//			// スコア
-//			srthItems.get(cnt).setScore(
-//				this.salesResultsTantouHikakuDao.selectTantouScore(
-//						companyCd,
-//						dto.getSrthHaUserId(),
-//						null,
-//						true,
-//						startDate,
-//						endDate));
+//			// 担当別商品グループ集計を取得する
+//			List<SalesStaffGroupDailySummaryDto> lstSsgdsDto = this.salesStaffGroupDailySummaryDao.selectByTenpoGroupNo(
+//					companyCd, tenpoGroupNo, GrDate.timestampToStr(startDate, "yyyyMMdd"),
+//					GrDate.timestampToStr(endDate, "yyyyMMdd"), dto.getSrthHaUserId(), isZeinuki);
 
 			// 担当別商品グループ集計を取得する
-//			this.salesStaffGroupDailySummaryDao.createTableSalGroupCountTemp(companyCd,
-//					GrDate.timestampToStr(startDate, "yyyy-MM-dd"), GrDate.timestampToStr(endDate, "yyyy-MM-dd"));
-//			this.salesStaffGroupDailySummaryDao.createTableSalGroupCountTempPkey();
-//			this.salesStaffGroupDailySummaryDao.deleteTableSalGroupCountTempReturnedDest();
-//			this.salesStaffGroupDailySummaryDao.deleteTableSalGroupCountTempReturnedSrc();
-//			this.salesStaffGroupDailySummaryDao.createTableSadGroupCountTemp();
-//			this.salesStaffGroupDailySummaryDao.createTableSadGroupCountTempPkey();
-//			this.salesStaffGroupDailySummaryDao.createTableSasGroupCountTemp();
-//			this.salesStaffGroupDailySummaryDao.createTableSasGroupCountTempPkey();
-			List<SalesStaffGroupDailySummaryDto> lstSsgdsDto = this.salesStaffGroupDailySummaryDao.selectByTenpoGroupNo(
-					companyCd, tenpoGroupNo, GrDate.timestampToStr(startDate, "yyyyMMdd"),
-					GrDate.timestampToStr(endDate, "yyyyMMdd"), dto.getSrthHaUserId(), isZeinuki);
-//			this.salesStaffGroupDailySummaryDao.deleteTableSalGroupCountTemp();
-//			this.salesStaffGroupDailySummaryDao.deleteTableSadGroupCountTemp();
-//			this.salesStaffGroupDailySummaryDao.deleteTableSasGroupCountTemp();
+			List<SalesStaffGroupDailySummaryDto> lstSsgdsDto = null;
+			if (ssgdsMap.containsKey(dto.getSrthHaUserId())) {
+				lstSsgdsDto = ssgdsMap.get(dto.getSrthHaUserId());
+			} else {
+				lstSsgdsDto = new ArrayList<SalesStaffGroupDailySummaryDto>();
+			}
 
 			Float workTimeHour = Float.valueOf(srthItems.get(cnt).getWorkTimeHourDisp());
 			Float workTimeMinute = Float.valueOf(srthItems.get(cnt).getWorkTimeMinuteDisp());
@@ -552,17 +491,22 @@ public class Hmma02182Logic extends Hmma021Logic {
 			dto.calculateAverageTime();
 
 			//TODO:暫定処理 集計テーブルに存在しないためここで値を設定する 集計テーブルに追加されたら消す
-			//if(!realTimeSummaryFlg){
-				// 主担当者数
-				srthItems.get(cnt).setMainTantouCount(
-						this.salesResultsTantouHikakuDao.selectMainTantouCount(
-								companyCd,
-								dto.getSrthHaUserId(),
-								null,
-								true,
-								startDate,
-								endDate));
-			//}
+//			// 主担当者数
+//			srthItems.get(cnt).setMainTantouCount(
+//					this.salesResultsTantouHikakuDao.selectMainTantouCount(
+//							companyCd,
+//							dto.getSrthHaUserId(),
+//							null,
+//							true,
+//							startDate,
+//							endDate));
+
+			// 主担当者数
+			if (mtcMap.containsKey(dto.getSrthHaUserId())) {
+				srthItems.get(cnt).setMainTantouCount(mtcMap.get(dto.getSrthHaUserId()));
+			} else {
+				srthItems.get(cnt).setMainTantouCount(0);
+			}
 
 			if (customizeImagineFlg) {
 				// 新規 売上
@@ -633,19 +577,6 @@ public class Hmma02182Logic extends Hmma021Logic {
 				lstSrthGroup.add(dtoSrthGroup);
 			}
 			dto.setGoodsGroupJissekiItems(lstSrthGroup);
-
-
-			// スタッフ稼働率を取得
-			// バッチ集計時はsales_staff_daily_summaryからデータを取得済みのため、リアルタイム集計時のみ実施.
-			/*
-			if (realTimeSummaryFlg) {
-				// 実働時間を算出.
-				dto.setWorkTime(workTimeHour.intValue() * 60 + workTimeMinute.intValue());
-
-				// 施術時間を取得.
-				dto.setWorkingMins(this.selectStandardStayTimeRange(companyCd, dto.getSrthHaUserId(), officeCd, startDate, endDate));
-			}
-			*/
 
 			// スタッフ稼働率を計算.
 			dto.calculateStaffOccupancyRate(1);

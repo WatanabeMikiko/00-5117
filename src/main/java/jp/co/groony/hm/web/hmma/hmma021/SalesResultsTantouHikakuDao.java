@@ -14,6 +14,7 @@ import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.DiscountTicketDto;
+import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketGoodsExpDto;
 import jp.co.groony.hm.dto.SalesReportDiscountTicketTotalDto;
 import jp.co.groony.hm.dto.SalesReportTantouDto;
@@ -870,6 +871,109 @@ public interface SalesResultsTantouHikakuDao {
 			)
 	@Arguments( { "companyCd", "tantouId", "date", "rangeFlg", "startDate", "endDate" })
 	public int selectMainTantouCount( Integer companyCd, String tantouId, Timestamp date,  boolean rangeFlg, Timestamp startDate, Timestamp endDate);
+
+	/**
+	 * 主担当者数取得
+	 * @param companyCd 会社コード
+	 * @param tantouId 販促ユーザID
+	 * @param date 売上計上日
+	 * @param rangeFlg 範囲指定フラグ
+	 * @param startDate 売上計上開始日
+	 * @param endDate 売上計上終了日
+	 * @return 主担当者数
+	 */
+	@Sql(
+		"SELECT " +
+			"sa.ha_user_id AS sal_ha_user_id, COALESCE(SUM(sa.head_count), 0) AS sal_head_count " +
+		"FROM " +
+		"( " +
+			// 売上客数(社販を除く)
+			"SELECT " +
+				"salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, salkey.ha_user_id, " +
+				"COALESCE(SUM(sa.sal_head_count),0) AS head_count " +
+			"FROM " +
+			"( " +
+				// 一般売上(社販以外)
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sas.ha_user_id " +
+				"FROM " +
+					"sales sal " +
+				"INNER JOIN sales_details sd " +
+					"ON sd.company_cd = sal.company_cd " +
+					"AND sd.office_cd = sal.office_cd  " +
+					"AND sd.sad_term_id = sal.sal_term_id " +
+					"AND sd.sales_no = sal.sales_no " +
+				"INNER JOIN sales_staff sas " +
+					"ON sas.company_cd = sal.company_cd " +
+					"AND sas.office_cd = sal.office_cd " +
+					"AND sas.term_id = sal.sal_term_id " +
+					"AND sas.sales_no = sal.sales_no " +
+					"AND sas.ha_user_id IN /*tantouId*/('a') " +
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"/*IF rangeFlg == true*/" +		// 範囲指定（月別 ）
+					"AND sal.sal_open_date>=/*startDate*/ " +
+					"AND sal.sal_open_date<=/*endDate*/ " +
+					"--ELSE" +			// 日別
+					"AND sal.sal_open_date=/*date*/ " +
+					"/*END*/" +
+
+				"UNION " +	// 一般売上とコースチケット利用の重複分は取り除く
+
+				// コースチケット利用
+				"SELECT " +
+					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, staf.ha_user_id " +
+				"FROM " +
+					"sales sal " +
+				"INNER JOIN sales_course_tickets_details sctd " +
+					"ON sctd.company_cd = sal.company_cd " +
+					"AND sctd.used_office_cd = sal.office_cd " +
+					"AND sctd.used_term_id = sal.sal_term_id " +
+					"AND sctd.used_sales_no = sal.sales_no " +
+					"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+					"AND date_trunc('day', sctd.used_date) = date_trunc('day', sal.sal_open_date) " +
+				"INNER JOIN sales_staff staf " +
+					"ON staf.company_cd = sal.company_cd " +
+					"AND staf.office_cd = sal.office_cd " +
+					"AND staf.term_id = sal.sal_term_id " +
+					"AND staf.sales_no = sal.sales_no " +
+					"AND staf.ha_user_id IN /*tantouId*/('a') " +
+				"WHERE " +
+					"sal.company_cd = /*companyCd*/ " +
+					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+					"/*IF rangeFlg == true*/" +		// 範囲指定（月別 ）
+					"AND sal.sal_open_date>=/*startDate*/ " +
+					"AND sal.sal_open_date<=/*endDate*/ " +
+					"--ELSE" +			// 日別
+					"AND sal.sal_open_date=/*date*/ " +
+					"/*END*/" +
+			") salkey " +
+			"INNER JOIN sales sa " +							//他店舗での売上も含める
+				"ON sa.company_cd = salkey.company_cd " +
+				"AND sa.office_cd = salkey.office_cd " +
+				"AND sa.sal_term_id = salkey.sal_term_id " +
+				"AND sa.sales_no = salkey.sales_no " +
+			"GROUP BY salkey.company_cd, salkey.office_cd, salkey.sal_term_id, salkey.sales_no, salkey.ha_user_id " +
+		") sa " +
+		"INNER JOIN reservation r " +
+		"ON sa.company_cd = r.company_cd " +
+		"AND sa.office_cd = r.sal_office_cd " +
+		"AND sa.sal_term_id = r.sal_term_id " +
+		"AND sa.sales_no = r.sales_no " +
+		"AND sa.ha_user_id = r.tantou_id " +
+		"AND r.tantou_id IN /*tantouId*/('a') " +
+		"/*IF rangeFlg == true*/" +		// 範囲指定（月別 ）
+			"AND r.reservation_date>=/*startDate*/ " +
+			"AND r.reservation_date<=/*endDate*/ " +
+		"--ELSE" +			// 日別
+			"AND r.reservation_date=/*date*/ " +
+		"/*END*/" +
+		"AND delete_flag = false " +
+		"GROUP BY sa.ha_user_id "
+			)
+	@Arguments( { "companyCd", "tantouId", "date", "rangeFlg", "startDate", "endDate" })
+	public List<SalesDto> selectMainTantouCount2( Integer companyCd, List<String> tantouId, Timestamp date,  boolean rangeFlg, Timestamp startDate, Timestamp endDate);
 
 	/**
 	 * 主担当者数取得(店舗指定)
@@ -3238,6 +3342,67 @@ public interface SalesResultsTantouHikakuDao {
 	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "haUserIdList", "discountTicketIdList" ,"dispZeinuki"})
 	public List<SalesReportDiscountTicketGoodsExpDto> selectDiscountTicketGoodsCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate, List<String> haUserIdList, List<Integer> discountTicketIdList,boolean dispZeinuki);
 
+
+	/**
+	 * 指定期間で使用された割引券(商品)の件数・金額(集計)
+	 * @param companyCd			会社コード
+	 * @param startOpenDate		開始営業日
+	 * @param endOpenDate		終了営業日
+	 * @param haUserId			販促ユーザーID
+	 * @param discountTicketId	割引券ID
+	 * @return 使用割引券(合計)の件数・金額
+	 */
+	@Sql(
+			"SELECT " +
+			"  hu.ha_user_id AS srdtg_ha_user_id, " +
+			"  pdtb.discount_ticket_id, " +
+			"  COALESCE(tbl.discount_ticket_goods_sum_cnt, 0) AS discount_ticket_goods_sum_cnt, " +
+			"  COALESCE(tbl.discount_ticket_goods_sum_price, 0) AS discount_ticket_goods_sum_price " +
+			"FROM hansoku_user hu " +
+			"LEFT JOIN ( " +
+			"  SELECT " +
+			"    s.company_cd, " +
+			"    pdt.discount_ticket_id, " +
+			"    tochar(s.sal_open_date, 'yyyyMM01') AS sal_open_date " +
+			"  FROM sales s   " +
+			"  INNER JOIN p_discount_ticket pdt   " +
+			"  ON s.company_cd = pdt.company_cd " +
+			"  AND s.office_cd = pdt.office_cd " +
+			"  AND s.sal_term_id = pdt.term_id " +
+			"  AND s.sales_no = pdt.sales_no " +
+			"  GROUP BY s.company_cd, pdt.discount_ticket_id, tochar(s.sal_open_date, 'yyyyMM01') " +
+			") pdtb " +
+			"ON hu.company_cd = pdtb.company_cd " +
+			"AND pdtb.company_cd = /*companyCd*/ " +
+			"AND pdtb.sal_open_date = /*openMonth*/ " +
+			"/*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
+			"AND pdtb.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
+			"--ELSE " +
+			"AND pdtb.discount_ticket_id IN ( 0 ) " +
+			"/*END*/ " +
+			"LEFT JOIN v_discount_ticket_goods_sum tbl " +
+			"ON tbl.company_cd = hu.company_cd " +
+			"AND tbl.srdtg_ha_user_id = hu.ha_user_id " +
+			"AND tbl.discount_ticket_id = pdtb.discount_ticket_id " +
+			"AND tbl.company_cd = /*companyCd*/ " +
+			"AND tbl.sal_open_date = /*openMonth*/ " +
+			"/*IF haUserIdList != null && haUserIdList.size() > 0*/ " +
+			"AND tbl.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
+			"--ELSE " +
+			"AND tbl.discount_ticket_id IN ( 0 ) " +
+			"/*END*/ " +
+			"WHERE hu.company_cd = /*companyCd*/ " +
+			"/*IF haUserIdList != null && haUserIdList.size() > 0*/ " +
+			"AND hu.ha_user_id IN /*haUserIdList*/('user1', 'user2') " +
+			"--ELSE " +
+			"AND hu.ha_user_id IN ('') " +
+			"/*END*/ " +
+			"AND pdtb.discount_ticket_id IS NOT NULL " +
+			"ORDER BY  srdtg_ha_user_id, discount_ticket_id "
+		)
+	@Arguments( { "companyCd", "openMonth", "haUserIdList", "discountTicketIdList" ,"dispZeinuki"})
+	public List<SalesReportDiscountTicketGoodsExpDto> selectDiscountTicketGoodsCountAndPriceMonth(Integer companyCd, String openMonth, List<String> haUserIdList, List<Integer> discountTicketIdList,boolean dispZeinuki);
+
 	/**
 	 * 指定期間で使用された割引券(合計)の件数・金額(集計)
 	 * @param companyCd			会社コード
@@ -3591,6 +3756,32 @@ public interface SalesResultsTantouHikakuDao {
 		)
 	@Arguments( { "companyCd", "startOpenDate", "endOpenDate", "dispZeinuki" })
 	public void createTableDiscountTicketTotalCountAndPrice(Integer companyCd, String startOpenDate,String endOpenDate,boolean dispZeinuki);
+
+	/**
+	 * 指定期間で使用された割引券(合計)の件数・金額(集計)：一時テーブルを生成
+	 *
+	 * @param companyCd		会社コード
+	 * @param startOpenDate	営業月（書式：YYYY/MM/01）index利用のためこの書式
+	 * @param dispZeinuki		true：税抜き、false：税込み
+	 */
+	@Sql(
+			"CREATE TEMPORARY TABLE discount_ticket_total_count_and_price AS " +
+			"SELECT " +
+			"	ha_user_id, " +
+			"	discount_ticket_id, " +
+			"	discount_ticket_total_sum_cnt, " +
+			"/*IF dispZeinuki == null || !dispZeinuki*/" +
+			"	discount_ticket_total_sum_price " +
+			"/*END*/" +
+			"/*IF dispZeinuki != null && dispZeinuki*/" +
+			"	discount_ticket_total_sum_price_zn " +
+			"/*END*/" +
+			"FROM v_discount_ticket_total_count_and_price " +
+			"WHERE company_cd = /*companyCd*/ " +
+			"AND sal_open_date = /*openMonth*/ "
+		)
+	@Arguments( { "companyCd", "openMonth", "dispZeinuki" })
+	public void createTableDiscountTicketTotalCountAndPriceMonth(Integer companyCd, String openMonth, boolean dispZeinuki);
 
 	/**
 	 * 指定期間で使用された割引券(合計)の件数・金額(集計)：永続化テーブル→一時テーブルを生成

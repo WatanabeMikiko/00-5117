@@ -3633,9 +3633,14 @@ public class Hmma021Logic extends HmmaLogic {
 							GrDate.dateToStr(GrDate.strToDate3(kijyunDateFrom, "yyyyMMdd"), "yyyy-MM-dd"),
 							GrDate.dateToStr(GrDate.strToDate3(kijyunDateTo, "yyyyMMdd"), "yyyy-MM-dd"));
 				} else {
-					srth.createTableDiscountTicketTotalCountAndPrice(companyCd,
-							GrDate.dateToStr(GrDate.strToDate3(kijyunDateFrom, "yyyyMMdd"), "yyyy/MM/dd"),
-							GrDate.dateToStr(GrDate.strToDate3(kijyunDateTo, "yyyyMMdd"), "yyyy/MM/dd"),dispZeinuki);
+					if (kijyunDateFrom.equals(kijyunDateTo)) {
+						srth.createTableDiscountTicketTotalCountAndPrice(companyCd,
+								GrDate.dateToStr(GrDate.strToDate3(kijyunDateFrom, "yyyyMMdd"), "yyyy/MM/dd"),
+								GrDate.dateToStr(GrDate.strToDate3(kijyunDateTo, "yyyyMMdd"), "yyyy/MM/dd"),dispZeinuki);
+					} else {
+						srth.createTableDiscountTicketTotalCountAndPriceMonth(companyCd,
+								GrDate.dateToStr(GrDate.strToDate3(kijyunDateFrom, "yyyyMMdd"), "yyyy/MM/dd"), dispZeinuki);
+					}
 				}
 			} catch (ParseException e) {	// 自動生成された catch ブロック
 				e.printStackTrace();
@@ -3656,7 +3661,12 @@ public class Hmma021Logic extends HmmaLogic {
 			}
 
 			//取得した使用割引券IDより件数・金額を取得
-			List<SalesReportDiscountTicketGoodsExpDto> tmpGoodsList = srth.selectDiscountTicketGoodsCountAndPrice(companyCd, kijyunDateFrom, kijyunDateTo, srthHaUserIds, discountTicketIds,dispZeinuki);
+			List<SalesReportDiscountTicketGoodsExpDto> tmpGoodsList = null;
+			if (kijyunDateFrom.equals(kijyunDateTo)) {
+				tmpGoodsList = srth.selectDiscountTicketGoodsCountAndPrice(companyCd, kijyunDateFrom, kijyunDateTo, srthHaUserIds, discountTicketIds,dispZeinuki);
+			} else {
+				tmpGoodsList = srth.selectDiscountTicketGoodsCountAndPriceMonth(companyCd, kijyunDateFrom, srthHaUserIds, discountTicketIds,dispZeinuki);
+			}
 			if (null == tmpGoodsList) {
 				tmpGoodsList = new ArrayList<SalesReportDiscountTicketGoodsExpDto>();
 			}
