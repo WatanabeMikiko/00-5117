@@ -199,12 +199,16 @@ public interface SalesStaffGroupDailySummaryDao {
 		"WHERE ssgds.company_cd = /*company_cd*/ " +
 		"AND ssgds.open_date >= /*openDateStart*/ " +
 		"AND ssgds.open_date <= /*openDateEnd*/ " +
-		"AND ssgds.ha_user_id IN /*ha_user_id*/('a') " +
+		"/*IF haUserId != null && haUserId.size() > 0*/ " +
+		"AND ssgds.ha_user_id IN /*haUserId*/('a') " +
+		"--ELSE " +
+		"AND ssgds.ha_user_id IN ('') " +
+		"/*END*/ " +
 
 		"GROUP BY ssgds.ha_user_id, ssgds.goods_group " +
 		"ORDER BY ssgds.ha_user_id, ssgds.goods_group ASC "
 	)
-	@Arguments({ "company_cd", "tenpo_group_no", "openDateStart", "openDateEnd", "ha_user_id", "isZeinuki" })
+	@Arguments({ "company_cd", "tenpo_group_no", "openDateStart", "openDateEnd", "haUserId", "isZeinuki" })
 	public List<SalesStaffGroupDailySummaryDto> selectByTenpoGroupNo2(Integer companyCd,
 			Integer tenpGroupNo, String openDateStart, String openDateEnd, List<String> haUserId, Boolean isZeinuki);
 

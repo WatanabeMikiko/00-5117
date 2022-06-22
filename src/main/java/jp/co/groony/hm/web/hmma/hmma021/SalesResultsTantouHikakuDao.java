@@ -908,7 +908,11 @@ public interface SalesResultsTantouHikakuDao {
 					"AND sas.office_cd = sal.office_cd " +
 					"AND sas.term_id = sal.sal_term_id " +
 					"AND sas.sales_no = sal.sales_no " +
+					"/*IF tantouId != null && tantouId.size() > 0*/ " +
 					"AND sas.ha_user_id IN /*tantouId*/('a') " +
+					"--ELSE " +
+					"AND sas.ha_user_id IN ('') " +
+					"/*END*/ " +
 				"WHERE " +
 					"sal.company_cd = /*companyCd*/ " +
 					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
@@ -938,7 +942,11 @@ public interface SalesResultsTantouHikakuDao {
 					"AND staf.office_cd = sal.office_cd " +
 					"AND staf.term_id = sal.sal_term_id " +
 					"AND staf.sales_no = sal.sales_no " +
+					"/*IF tantouId != null && tantouId.size() > 0*/ " +
 					"AND staf.ha_user_id IN /*tantouId*/('a') " +
+					"--ELSE " +
+					"AND staf.ha_user_id IN ('') " +
+					"/*END*/ " +
 				"WHERE " +
 					"sal.company_cd = /*companyCd*/ " +
 					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
@@ -3386,7 +3394,7 @@ public interface SalesResultsTantouHikakuDao {
 			"AND tbl.discount_ticket_id = pdtb.discount_ticket_id " +
 			"AND tbl.company_cd = /*companyCd*/ " +
 			"AND tbl.sal_open_date = /*openMonth*/ " +
-			"/*IF haUserIdList != null && haUserIdList.size() > 0*/ " +
+			"/*IF discountTicketIdList != null && discountTicketIdList.size() > 0*/ " +
 			"AND tbl.discount_ticket_id IN /*discountTicketIdList*/(0, 1) " +
 			"--ELSE " +
 			"AND tbl.discount_ticket_id IN ( 0 ) " +
