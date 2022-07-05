@@ -82,10 +82,10 @@ public interface GoodsInOutInputTempDao {
 				"AND office_cd = /*officeCd*/ " +
 				"/*IF goodsSalesKbn != null*/AND goods_sales_kbn = /*goodsSalesKbn*/ /*END*/ " +
 				"/*IF schGoodsName != null*/AND (goods_name LIKE '%' || /*schGoodsName*/ || '%' OR goods_name_kana LIKE '%' || /*schGoodsName*/ || '%') /*END*/ " +
-				"/*IF schGoodsGroupName != null*/AND goods_group_name = /*schGoodsGroupName*/ /*END*/ " +
+				"/*IF schGoodsGroup != null*/AND goods_group = /*schGoodsGroup*/ /*END*/ " +
 				"/*IF schSupplierCd != null*/AND supplier_cd = /*schSupplierCd*/ /*END*/ ")
-	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn" , "schGoodsName", "schGoodsGroupName", "schSupplierCd" })
-	public int selectCountBySessionIdOfficeGroupCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd);
+	@Arguments({ "sessionId", "companyCd", "officeCd", "goodsSalesKbn" , "schGoodsName", "schGoodsGroup", "schSupplierCd" })
+	public int selectCountBySessionIdOfficeGroupCd(String sessionId,Integer companyCd, Integer officeCd, String goodsSalesKbn, String schGoodsName, String schGoodsGroup, Integer schSupplierCd);
 
 
 	/**

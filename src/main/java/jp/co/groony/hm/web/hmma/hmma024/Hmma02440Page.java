@@ -268,19 +268,19 @@ public class Hmma02440Page extends Hmma024Page{
 	 * 一覧画面の検索　商品グループ名
 	 */
 	@PageScope
-	public String schGoodsGroupName;
+	public String schGoodsGroup;
 
 	/**
 	 * 検索用　商品グループ名
 	 */
 	@PageScope
-	public List<FormListDto> schGoodsGroupNameItems;
+	public List<FormListDto> schGoodsGroupItems;
 
 	/**
 	 * 検索用　商品グループ名
 	 */
 	@PageScope
-	public Integer schGoodsGroupNameIndexs;
+	public Integer schGoodsGroupIndexs;
 
 /*----------------------------------------------*/
 /* 画面表示項目									*/
@@ -1423,24 +1423,24 @@ public class Hmma02440Page extends Hmma024Page{
 		this.settingPageNumInfo();
 
 		// 全件数取得
-		this.allDataCnt = this.hmma02440Logic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440,this.schGoodsGroupName, this.schSupplierCd);
+		this.allDataCnt = this.hmma02440Logic.selectCntInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440,this.schGoodsGroup, this.schSupplierCd);
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);
 
 		// 商品グループ名の取得
-		this.schGoodsGroupNameItems = new ArrayList<FormListDto>();
+		this.schGoodsGroupItems = new ArrayList<FormListDto>();
 		List<Map<String, String>> columnInfoList = this.hmma02440Logic.selectGroupName(this.request.getRequestedSessionId(), this.getHansokuUserDto().getCompanyCd(), this.getOfficeCd());
 		for (int i = 0 ; i < columnInfoList.size() ; i++) {
 			Map<String, String> columnInfo	= columnInfoList.get(i) ;
 			String columnName	= columnInfo.get("groupcd");
 			String columnComment	= columnInfo.get("groupname");
 			if( columnName == null || columnComment == null ) continue;
-			this.schGoodsGroupNameItems.add(new FormListDto(columnComment, columnName));
+			this.schGoodsGroupItems.add(new FormListDto(columnComment, columnName));
 		}
 
 		// 商品一覧の取得（ページ単位）
-		this.goodsInOutInputTempItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schGoodsGroupName,this.schSupplierCd, this.sortType02440, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1, null);
+		this.goodsInOutInputTempItems = this.hmma02440Logic.selectInputList(sessionId, this.getHansokuUserDto().getCompanyCd(), officeCd, this.selectSalesKbnTab02440, this.schGoodsName02440, this.schGoodsGroup,this.schSupplierCd, this.sortType02440, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1, null);
 		for( int n = 0; n < this.goodsInOutInputTempItems.size(); n++ ) {
 			if( this.goodsInOutInputTempItems.get(n) == null ) continue;
 			if( this.goodsInOutInputTempItems.get(n).isMoveGoodsFlag() != this.goodsInOutInputTempItems.get(n).getSaveMoveGoodsFlag() ) {

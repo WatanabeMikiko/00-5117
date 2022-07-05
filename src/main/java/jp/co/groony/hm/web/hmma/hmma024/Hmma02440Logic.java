@@ -218,7 +218,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 	 * @param officeCd
 	 * @return
 	 */
-	public int selectCntInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String schGoodsGroupName, Integer schSupplierCd){
+	public int selectCntInputList(String sessionId, Integer companyCd, Integer officeCd, String selectSalesKbnTab, String schGoodsName, String schGoodsGroup, Integer schSupplierCd){
 
 		String goodsSalesKbn = "";
 
@@ -233,7 +233,7 @@ public class Hmma02440Logic extends Hmma024Logic {
 		}
 
 		saveGoodsSalesKbn = goodsSalesKbn;
-		return this.goodsInOutInputTempDao.selectCountBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName,  schGoodsGroupName, schSupplierCd);
+		return this.goodsInOutInputTempDao.selectCountBySessionIdOfficeGroupCd(sessionId, companyCd, officeCd, goodsSalesKbn, schGoodsName,  schGoodsGroup, schSupplierCd);
 	}
 
 	/**
