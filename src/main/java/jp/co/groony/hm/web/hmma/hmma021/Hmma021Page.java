@@ -34,6 +34,7 @@ import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CardReconciliationDao;
 import jp.co.groony.hm.dto.CardReconciliationDto;
+import jp.co.groony.hm.dto.CardReconciliationForExportDto;
 import jp.co.groony.hm.dto.DiscountTicketDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsGroupDto;
@@ -1729,7 +1730,7 @@ public abstract class Hmma021Page extends HmmaPage{
 	 * @return
 	 * @throws IOException
 	 */
-	protected void exportCardReconciliationCSV(String tmpFolder, List<CardReconciliationDto> exItems) throws IOException, ParseException {
+	protected void exportCardReconciliationCSV(String tmpFolder, List<CardReconciliationForExportDto> exItems) throws IOException, ParseException {
 
 		if (exItems == null || exItems.size() <= 0) {
 			return;
@@ -1777,7 +1778,7 @@ public abstract class Hmma021Page extends HmmaPage{
 	 * @throws IOException
 	 */
 	private void createCardReconciliationExportFile(
-			String tmpFolder,  List<CardReconciliationDto> exItems) throws IOException, ParseException {
+			String tmpFolder,  List<CardReconciliationForExportDto> exItems) throws IOException, ParseException {
 
 		//ファイル削除
 		String dir = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -1819,7 +1820,7 @@ public abstract class Hmma021Page extends HmmaPage{
 
 		List<String> tmpLine = null;
 
-		for( CardReconciliationDto dto : exItems ) {
+		for( CardReconciliationForExportDto dto : exItems ) {
 
 			// CSVに出力する1行を作成（順番はエクスポートファイル仕様書に従う）
 			tmpLine = new ArrayList<String>();	//1行
@@ -1841,13 +1842,12 @@ public abstract class Hmma021Page extends HmmaPage{
 			salesDiv = this.salesDivisionToString( dto );
 			tmpLine.add(GrStr.trim(salesDiv));
 			// 店舗名
-			String shopName = this.getOfficeName(dto.getCompanyCd(), dto.getOfficeCd());
-			if( shopName == null ) shopName = "該当店舗名なし";	//CompanyCdとOfficeCdで店舗名が返らない事があるのか？null表示防止
-			tmpLine.add(GrStr.trim(shopName));
+			String shopName = dto.getOfName();
+			tmpLine.add(GrStr.trim(null == shopName ? "該当店舗名なし" : shopName));
 			// レジ担当
 			tmpLine.add(GrStr.trim(String.valueOf(dto.getShopOperator())));
 			// カード会社
-			String cardName = this.getCardTypeName(dto.getCompanyCd(), dto.getCardTypeCd());
+			String cardName = dto.getCardName();
 			tmpLine.add(GrStr.trim(cardName));
 			// 利用金額
 			tmpLine.add(String.valueOf(dto.getPaidAmount()));

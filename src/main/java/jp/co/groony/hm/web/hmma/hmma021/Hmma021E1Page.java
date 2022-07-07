@@ -26,6 +26,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CardReconciliationDao;
 import jp.co.groony.hm.dao.CardTypeDao;
 import jp.co.groony.hm.dto.CardReconciliationDto;
+import jp.co.groony.hm.dto.CardReconciliationForExportDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.logic.KokyakuLogic;
@@ -870,7 +871,7 @@ public class Hmma021E1Page extends Hmma021Page {
 		GrFile.del(dir);
 
 		//全件取得
-		List<CardReconciliationDto> exList =
+		List<CardReconciliationForExportDto> exList =
 			this.hmma021E1Logic.selectListsBySkeyForExport(this, this.hansokuUserDto.getCompanyCd());
 
 		Integer sumPa = this.hmma021E1Logic.getSumPaidAmount(this, this.hansokuUserDto.getCompanyCd());
@@ -1155,7 +1156,7 @@ public class Hmma021E1Page extends Hmma021Page {
 		}
 
 		//全件取得
-		List<CardReconciliationDto> exList =
+		List<CardReconciliationForExportDto> exList =
 			this.hmma021E1Logic.selectListsBySkeyForExport(this, this.hansokuUserDto.getCompanyCd());
 
 		this.exportCardReconciliationCSV(

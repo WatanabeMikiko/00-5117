@@ -8,6 +8,7 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CardReconciliationDto;
+import jp.co.groony.hm.dto.CardReconciliationForExportDto;
 
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
@@ -676,7 +677,7 @@ public interface CardReconciliationDao {
 	 */
 	@Sql(
 		"SELECT " +
-		"    * " +
+		"    sub.*, ct.card_name, o.of_name " +
 		"FROM " +
 		"( " +
 		"SELECT " +
@@ -779,6 +780,12 @@ public interface CardReconciliationDao {
 			"/*IF kyaNameCond!=null*/AND ( ( kname.kya_name LIKE '%' || /*kyaNameCond*/ || '%' ) OR " +
 			"( kname.kya_furigana LIKE '%' || /*kyaNameCond*/ || '%' ) )/*END*/ " +
 		") sub " +
+		"LEFT OUTER JOIN card_type ct " +
+		"ON sub.company_cd = ct.company_cd " +
+		"AND sub.card_type_cd = ct.card_type_cd " +
+		"LEFT OUTER JOIN office o " +
+		"ON sub.company_cd = o.company_cd " +
+		"AND sub.office_cd = o.office_cd " +
 		"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_NO_DESC*/ORDER BY office_cd DESC,cr_term_id DESC,sales_no DESC/*END*/" +
 		"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_NO_ASC*/ORDER BY office_cd ASC,cr_term_id ASC,sales_no ASC/*END*/" +
 		"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_PAYMENT_DATE_DESC*/ORDER BY paid_date DESC/*END*/" +
@@ -798,7 +805,7 @@ public interface CardReconciliationDao {
 					"sortType"
 				}
 			)
-	public List<CardReconciliationDto> selectListsBySkeyForExport(
+	public List<CardReconciliationForExportDto> selectListsBySkeyForExport(
 					Integer companyCd,
 					Integer officeCd,
 					Timestamp paymentDateSta,

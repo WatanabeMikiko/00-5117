@@ -20,6 +20,7 @@ import jp.co.groony.hm.dao.CardReconciliationDao;
 import jp.co.groony.hm.dao.CardTypeDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dto.CardReconciliationDto;
+import jp.co.groony.hm.dto.CardReconciliationForExportDto;
 import jp.co.groony.hm.dto.CardTypeDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.OfficeDto;
@@ -465,7 +466,7 @@ public class Hmma021E1Logic extends Hmma021Logic {
 	 * @param companyCd
 	 * @return
 	 */
-	public List<CardReconciliationDto> selectListsBySkeyForExport(final Hmma021E1Page page, Integer companyCd ) {
+	public List<CardReconciliationForExportDto> selectListsBySkeyForExport(final Hmma021E1Page page, Integer companyCd ) {
 
 		Integer rf = 0;
 		Integer sd = 0;
@@ -590,7 +591,7 @@ public class Hmma021E1Logic extends Hmma021Logic {
 			String title ,
 			Integer sumPaidAmount,
 			Integer sumDepositAmount,
-			List<CardReconciliationDto> crItems
+			List<CardReconciliationForExportDto> crItems
 			) throws Exception{
 
 		//A4横で指定
@@ -782,7 +783,7 @@ public class Hmma021E1Logic extends Hmma021Logic {
         table.setTotalWidth(700f);
 
 		//テーブル内データ作成
-		for( CardReconciliationDto crDto : (List<CardReconciliationDto>) crItems ){
+		for( CardReconciliationForExportDto crDto : (List<CardReconciliationForExportDto>) crItems ){
 			this.divRow = 0;
 			if(pageCnt == 0) {
 				gCnt = 40;		//１ページ目で合計が表示されてたら、４行分調整
@@ -806,12 +807,12 @@ public class Hmma021E1Logic extends Hmma021Logic {
 			//売上区分/店舗/レジ担当者
             String salesDiv = null;
             salesDiv = salesDivisionToString( crDto );
-            String shopName = this.getOfficeName(crDto.getCompanyCd(), crDto.getOfficeCd());
+            String shopName = crDto.getOfName();
             if( shopName == null ) shopName = "該当店舗名なし";							//CompanyCdとOfficeCdで店舗名が返らない事があるのか？null表示防止
             PdfPCell cell4 = new PdfPCell(new Phrase(GrStr.trim(salesDiv)+GrStr.trim(shopName)+"\n"+GrStr.trim(crDto.getShopOperator()), font_gm));
             cell4.setHorizontalAlignment(Element.ALIGN_LEFT);
 			//カード会社
-            String cardName = this.getCardTypeName( crDto.getCompanyCd(), crDto.getCardTypeCd() );
+            String cardName = crDto.getCardName();
             PdfPCell cell5 = new PdfPCell(new Phrase(GrStr.trim(cardName), font_gm));
             cell5.setHorizontalAlignment(Element.ALIGN_LEFT);
 			//支払金額
