@@ -1293,18 +1293,6 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		return false;
 	}
-	/**
-	 * 会計済みない
-	 * @return
-	 */
-	public boolean isNotCompleted() {
-
-		if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn) && completedFlag){
-			return false;
-		}
-
-		return true;
-	}
 
 	/**
 	 * 削除ボタン
@@ -1340,7 +1328,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	 */
 	public String getdoUpdateLnkClass() {
 
+		if (iscompleted()) {
+			return "btn btn_large1_disabled bold";
+		} else {
 			return "btn btn_large1 bold";
+		}
 	}
 
 	/**
@@ -1349,7 +1341,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	 */
 	public String getdoUpdateLnkOnclick() {
 
+		if (iscompleted()) {
+			return "";
+		} else {
 			return "registUpdate();";
+		}
 	}
 
 	/**
