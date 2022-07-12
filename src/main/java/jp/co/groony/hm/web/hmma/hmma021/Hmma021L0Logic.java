@@ -22,10 +22,10 @@ public class Hmma021L0Logic extends Hmma021Logic {
 /* メンバ変数									*/
 /*----------------------------------------------*/
 
-	/**
-	 * 担当別売上実績Dao
-	 */
-	public SalesResultsTantouHikakuDao salesResultsTantouHikakuDao;
+//	/**
+//	 * 担当別売上実績Dao
+//	 */
+//	public SalesResultsTantouHikakuDao salesResultsTantouHikakuDao;
 
 //	/**
 //	 * 店舗グループDAO

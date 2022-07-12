@@ -1063,8 +1063,10 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	/**
 	 * 描画前処理
 	 * @return
+	 * @throws InterruptedException
+	 * @throws NumberFormatException
 	 */
-	public Class<?> prerender()throws ParseException{
+	public Class<?> prerender()throws ParseException, NumberFormatException, InterruptedException{
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -1106,8 +1108,9 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	 * 比較表作成
 	 * @throws ParseException
 	 * @throws NumberFormatException
+	 * @throws InterruptedException
 	 */
-	public void createHikaku(final boolean initPageFlg) throws NumberFormatException, ParseException{
+	public void createHikaku(final boolean initPageFlg) throws NumberFormatException, ParseException, InterruptedException{
 
 		//this.realTimeSummaryFlg = this.hmma02182Logic.isRealTimeSummary(this.hansokuUserDto.getCompanyCd(), GrDate.timestampToStr(GrDate.dateToTimestamp(GrDate.strToDate3(this.year+ "/" + this.month + "/1" , "yyyy/MM/dd")), "yyyyMMdd"));
 
@@ -1235,8 +1238,10 @@ public class Hmma02182Page extends Hmma21ComScissorsPage {
 	/**
 	 * 表作成ボタン（非表示、年・月・店舗変更時押される）
 	 * @return
+	 * @throws InterruptedException
+	 * @throws NumberFormatException
 	 */
-	private Class<?> create()throws ParseException{
+	private Class<?> create()throws ParseException, NumberFormatException, InterruptedException{
 
 		//選択店舗グループ名取得
 		this.setTenpoGroupName();

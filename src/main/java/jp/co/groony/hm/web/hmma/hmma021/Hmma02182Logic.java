@@ -40,10 +40,10 @@ public class Hmma02182Logic extends Hmma021Logic {
 /* メンバ変数									*/
 /*----------------------------------------------*/
 
-	/**
-	 * 担当別売上実績Dao
-	 */
-	public SalesResultsTantouHikakuDao salesResultsTantouHikakuDao;
+//	/**
+//	 * 担当別売上実績Dao
+//	 */
+//	public SalesResultsTantouHikakuDao salesResultsTantouHikakuDao;
 
 //	/**
 //	 * 店舗グループDAO
@@ -84,55 +84,61 @@ public class Hmma02182Logic extends Hmma021Logic {
 /* メソッド										*/
 /*----------------------------------------------*/
 
-	/**
-	 * 月別担当別売上実績件数取得
-	 *
-	 * @param companyCd
-	 *            会社コード
-	 * @param tenpoGroupNo
-	 *            店舗グループコード
-	 * @param year
-	 *            年
-	 * @param month
-	 *            月
-	 * @param haUserGrpCd
-	 *            販促ユーザグループコード
-	 * @param capacity0NonDisplayFlg
-	 *            対応人数0を表示しないフラグ
-	 * @return
-	 * @throws ParseException
-	 */
-	public int selectMonthlyHikakuCnt(Integer companyCd, Integer tenpoGroupNo, Integer year, Integer month,
-			String haUserGrpCd, boolean capacity0NonDisplayFlg) throws ParseException{
-
-		//集計月作成
-		Timestamp startDate = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
-		Calendar cal = Calendar.getInstance();
-		cal.set(year,month-1,1);
-		int last;
-		if(this.isThisMonth(year,month)){
-			last = Integer.parseInt(GrDate.dateToStr(GrDate.addDate(GrDate.getSysDate(), -1), "dd"));//昨日
-		}else{
-			last = cal.getActualMaximum(Calendar.DATE);//月末
-		}
-		cal.set(year,month-1,last);
-		Timestamp endDate = new Timestamp(cal.getTimeInMillis());
-
-		startDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
-		endDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
-
-		TenpoGroupDto tgDto = this.tenpoGroupDao.selectByCompanyCdTenpoGroupNo(companyCd, tenpoGroupNo);
-
-		this.salesResultsTantouHikakuDao.createSalBetweenTemp(companyCd, startDate, endDate);
-		this.salesResultsTantouHikakuDao.createSalBetweenTempPkey();
-		//this.salesResultsTantouHikakuDao.createVacuumAnalyzeTempSalBetween();
-
-		int cnt = this.salesResultsTantouHikakuDao.selectSalesResultsTantouCntTemp(companyCd, tenpoGroupNo, null,
-			true, startDate, endDate, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn());
-		this.salesResultsTantouHikakuDao.deleteSalBetweenTemp();
-
-		return cnt;
-	}
+//	/**
+//	 * 月別担当別売上実績件数取得
+//	 *
+//	 * @param companyCd
+//	 *            会社コード
+//	 * @param tenpoGroupNo
+//	 *            店舗グループコード
+//	 * @param year
+//	 *            年
+//	 * @param month
+//	 *            月
+//	 * @param haUserGrpCd
+//	 *            販促ユーザグループコード
+//	 * @param capacity0NonDisplayFlg
+//	 *            対応人数0を表示しないフラグ
+//	 * @return
+//	 * @throws ParseException
+//	 * @throws InterruptedException
+//	 */
+//	public int selectMonthlyHikakuCnt(Integer companyCd, Integer tenpoGroupNo, Integer year, Integer month,
+//			String haUserGrpCd, boolean capacity0NonDisplayFlg) throws ParseException, InterruptedException{
+//
+//		//集計月作成
+//		Timestamp startDate = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
+//		Calendar cal = Calendar.getInstance();
+//		cal.set(year,month-1,1);
+//		int last;
+//		if(this.isThisMonth(year,month)){
+//			last = Integer.parseInt(GrDate.dateToStr(GrDate.addDate(GrDate.getSysDate(), -1), "dd"));//昨日
+//		}else{
+//			last = cal.getActualMaximum(Calendar.DATE);//月末
+//		}
+//		cal.set(year,month-1,last);
+//		Timestamp endDate = new Timestamp(cal.getTimeInMillis());
+//
+//		startDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(startDate), "HOUR");
+//		endDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(endDate), "HOUR");
+//
+//		TenpoGroupDto tgDto = this.tenpoGroupDao.selectByCompanyCdTenpoGroupNo(companyCd, tenpoGroupNo);
+//
+//		int cnt = 0;
+//		try {
+//			this.salesResultsTantouHikakuDao.createSalBetweenTemp(companyCd, startDate, endDate);
+//			Thread.sleep(100);
+//			this.salesResultsTantouHikakuDao.createSalBetweenTempPkey();
+//			Thread.sleep(100);
+//			cnt = this.salesResultsTantouHikakuDao.selectSalesResultsTantouCntTemp(companyCd, tenpoGroupNo, null,
+//				true, startDate, endDate, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn());
+//		} finally {
+//			this.salesResultsTantouHikakuDao.deleteSalBetweenTemp();
+//			Thread.sleep(100);
+//		}
+//
+//		return cnt;
+//	}
 
 	/**
 	 * 月別担当別売上実績取得

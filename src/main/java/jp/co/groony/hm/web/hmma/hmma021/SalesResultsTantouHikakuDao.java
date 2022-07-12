@@ -3897,7 +3897,7 @@ public interface SalesResultsTantouHikakuDao {
 	 * 期間売上テンポラリ削除 (temp_sal_between)
 	 *
 	 */
-	@Sql("DROP TABLE temp_sal_between ")
+	@Sql("DROP TABLE IF EXISTS temp_sal_between ")
 	public void deleteSalBetweenTemp();
 
 	/**
