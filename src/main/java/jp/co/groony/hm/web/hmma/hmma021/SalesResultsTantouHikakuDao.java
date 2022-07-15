@@ -3782,7 +3782,7 @@ public interface SalesResultsTantouHikakuDao {
 			"	discount_ticket_total_sum_price " +
 			"/*END*/" +
 			"/*IF dispZeinuki != null && dispZeinuki*/" +
-			"	discount_ticket_total_sum_price_zn " +
+			"	discount_ticket_total_sum_price_zn AS discount_ticket_total_sum_price " +
 			"/*END*/" +
 			"FROM v_discount_ticket_total_count_and_price " +
 			"WHERE company_cd = /*companyCd*/ " +
