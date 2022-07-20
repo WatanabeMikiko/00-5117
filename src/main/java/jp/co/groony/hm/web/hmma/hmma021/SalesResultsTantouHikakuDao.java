@@ -3284,10 +3284,10 @@ public interface SalesResultsTantouHikakuDao {
 			"  pdt.discount_ticket_id, " +
 			"  SUM(c.sal_head_count) AS discount_ticket_goods_sum_cnt, " +
 			"/*IF dispZeinuki == null || !dispZeinuki*/" +
-			"  SUM(ROUND(CAST(pdt.discount_ticket_all * b.allotment_rate AS decimal), 0)) AS discount_ticket_goods_sum_price " +
+			"  SUM(ROUND(pdt.discount_ticket_all::DECIMAL * b.allotment_rate::DECIMAL, 0)) AS discount_ticket_goods_sum_price " +
 			"/*END*/ " +
 			"/*IF dispZeinuki != null && dispZeinuki*/" +
-			"SUM(ROUND(CAST(pdt.discount_ticket_all - (pdt.discount_ticket_all/(1 + b.sal_consumption_tax_rate)) AS decimal), 0)) " +
+			"  SUM(ROUND((pdt.discount_ticket_all::DECIMAL - (pdt.discount_ticket_all::DECIMAL / (1 + b.sal_consumption_tax_rate::DECIMAL))) * b.allotment_rate::DECIMAL, 0)) " +
 			"AS discount_ticket_goods_sum_price " +
 			"/*END*/" +
 			"FROM " +
@@ -3365,7 +3365,12 @@ public interface SalesResultsTantouHikakuDao {
 			"  hu.ha_user_id AS srdtg_ha_user_id, " +
 			"  pdtb.discount_ticket_id, " +
 			"  COALESCE(tbl.discount_ticket_goods_sum_cnt, 0) AS discount_ticket_goods_sum_cnt, " +
+			"  /*IF dispZeinuki == null || !dispZeinuki*/" +
 			"  COALESCE(tbl.discount_ticket_goods_sum_price, 0) AS discount_ticket_goods_sum_price " +
+			"  /*END*/ " +
+			"  /*IF dispZeinuki != null && dispZeinuki*/" +
+			"  COALESCE(tbl.discount_ticket_goods_sum_price_zn, 0) AS discount_ticket_goods_sum_price " +
+			"  /*END*/" +
 			"FROM hansoku_user hu " +
 			"LEFT JOIN ( " +
 			"  SELECT " +
@@ -3728,11 +3733,10 @@ public interface SalesResultsTantouHikakuDao {
 			"                   DECIMAL) / CAST(SumGrp.sum_grp AS DECIMAL))), 0) <> 0 THEN SUM(c.sal_head_count) " +
 			"   ELSE 0 END AS discount_ticket_total_sum_cnt, " +
 			"/*IF dispZeinuki == null || !dispZeinuki*/" +
-			"   ROUND(SUM(dt.discount_ticket_all * (CAST(SumGrpUsr.sum_grp_usr AS DECIMAL) / " +
-			"               CAST(SumGrp.sum_grp AS DECIMAL))), 0) AS discount_ticket_total_sum_price " +
+			"   ROUND(SUM(dt.discount_ticket_all::DECIMAL * (SumGrpUsr.sum_grp_usr::DECIMAL / SumGrp.sum_grp::DECIMAL)), 0) AS discount_ticket_total_sum_price " +
 			"/*END*/" +
 			"/*IF dispZeinuki != null && dispZeinuki*/" +
-			" SUM(ROUND(CAST(dt.discount_ticket_all - (dt.discount_ticket_all/(1 + c.sal_consumption_tax_rate)) AS decimal), 0))" +
+			"   ROUND(SUM((dt.discount_ticket_all::DECIMAL - (dt.discount_ticket_all::DECIMAL / (1 + c.sal_consumption_tax_rate::DECIMAL))) * (SumGrpUsr.sum_grp_usr::DECIMAL / SumGrp.sum_grp::DECIMAL)), 0)" +
 			" AS discount_ticket_total_sum_price " +
 			"/*END*/" +
 			"FROM SumGrpUsr " +
