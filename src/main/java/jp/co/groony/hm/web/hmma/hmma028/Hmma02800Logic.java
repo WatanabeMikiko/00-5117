@@ -721,7 +721,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 				if (maxManageLine <= viewSize - reservationCapacityWeb) {
 					nomalFrameLine = viewSize - reservationCapacityWeb;
 				} else {
-					nomalFrameLine = maxManageLine-1;
+					nomalFrameLine = maxManageLine;
 				}
 
 				// 通常予約はWEB予約の下に表示
@@ -796,9 +796,6 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			int lines = 0;
 			for (ReservationDto reDto : trDto.getReservationItems()) {
 				if (reDto.getDispLine() != null && lines < reDto.getDispLine() + 1) {
-					// フレームをリセットするには
-					Integer newcount = 0;
-					reDto.setDispLine(newcount);
 					lines = reDto.getDispLine() + 1;
 				}
 			}

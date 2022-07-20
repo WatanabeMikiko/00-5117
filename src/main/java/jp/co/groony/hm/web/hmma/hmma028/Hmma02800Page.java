@@ -3194,17 +3194,15 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 			// キャンセル待ち予約の本登録を行うためのフラグを立てる
 			isCreateNewReservation = true;
 		}
-		
-		reservationDto.setWebRegFlg(true);
 
-//		// WEB予約枠にドロップ 
-//		if ("timelyJustWebSelect".equals(this.dropTimeFrameId) || "timelyHalfWebSelect".equals(this.dropTimeFrameId) ) {
-//            reservationDto.setWebRegFlg(true);
-//            this.reservationFrameKbn = Hmma028Page.RESERVATION_FRAME_KBN_WEB;
-//        } else {
-//            reservationDto.setWebRegFlg(false);
-//            this.reservationFrameKbn = Hmma028Page.RESERVATION_FRAME_KBN_MANAGER;
-//        }
+		// WEB予約枠にドロップ
+		if ("timelyJustWebSelect".equals(this.dropTimeFrameId) || "timelyHalfWebSelect".equals(this.dropTimeFrameId)) {
+			reservationDto.setWebRegFlg(true);
+			this.reservationFrameKbn = Hmma028Page.RESERVATION_FRAME_KBN_WEB;
+		} else {
+			reservationDto.setWebRegFlg(false);
+			this.reservationFrameKbn = Hmma028Page.RESERVATION_FRAME_KBN_MANAGER;
+		}
 
 		// 以下、予約チェック validate()を実行するための変数に値を設定
 		// 予約明細に特定機材を設定
