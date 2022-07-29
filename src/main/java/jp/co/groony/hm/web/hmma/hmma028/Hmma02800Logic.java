@@ -527,6 +527,10 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 					if (rDto.isTentativeFlg()) {
 						trDto.setTentativeCnt(trDto.getTentativeCnt() + 1);
 					}
+					//対応可能人数 = LiveMembers予約可能人数 の場合にWEB予約フラグをtrueにする。00-3920
+					if (trDto.getReservationCapacity() != null && trDto.getReservationCapacity().equals(trDto.getReservationCapacityWeb())) {
+						rDto.setWebRegFlg(true);
+					}
 					trDto.addReservation(rDto);
 					tantouFlg = true;
 					break;
