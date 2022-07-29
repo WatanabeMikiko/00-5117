@@ -3270,7 +3270,6 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		this.tantouIdItems = new ArrayList<HansokuUserExpReservationDto>();
 		HansokuUserExpReservationDto hansokuUserExpReservationDto = null;
 		for (ReservationStaffDto reservationStaffDto : reservationStaffDtoList) {
-			//ドラッグした予約のみ追加する。
 			if (!reservationStaffDto.getDeleteFlg()) {
 				hansokuUserExpReservationDto = new HansokuUserExpReservationDto();
 				hansokuUserExpReservationDto.setHaUserId(reservationStaffDto.getHaUserId());
