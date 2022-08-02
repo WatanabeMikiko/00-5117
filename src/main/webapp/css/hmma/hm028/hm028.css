@@ -271,6 +271,10 @@ tr.disableReserve td	{ background:#eff0e8 url(../../../img/hmma028/disable_td.pn
 .unitTime5 tr.normalReserve td,
 .unitTime5 tr.disableReserve td
 			{ background-image:url(../../../img/hmma028/chart05min_td.png); }
+.unitTime10 tr.misettei td,
+.unitTime10 tr.normalReserve td,
+.unitTime10 tr.disableReserve td
+			{ background-image:url(../../../img/hmma028/chart10min_td.png); }
 .unitTime15 tr.misettei td,
 .unitTime15 tr.normalReserve td,
 .unitTime15 tr.disableReserve td

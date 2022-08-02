@@ -5581,6 +5581,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		switch (reservationUnitTime) {
 			case 5:
 				return "unitTime5";
+			case 10:
+				return "unitTime10";
 			case 15:
 				return "unitTime15";
 			case 20:
