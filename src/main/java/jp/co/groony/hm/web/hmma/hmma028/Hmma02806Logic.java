@@ -1,9 +1,13 @@
 package jp.co.groony.hm.web.hmma.hmma028;
 
+import java.util.List;
+
 import jp.co.groony.hm.dao.KarteDao;
+import jp.co.groony.hm.dao.KarteFeatureBeautyDiagnosisDao;
 import jp.co.groony.hm.dao.SalesDao;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.KarteDto;
+import jp.co.groony.hm.dto.KarteFeatureBeautyDiagnosisDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.util.GrDate;
@@ -28,6 +32,11 @@ public class Hmma02806Logic extends Hmma028Logic {
 	 * 商品グループDAO
 	 */
 	public SalesDao salesDao;
+
+	/**
+	 * 電子カルテビューティー診断情報Dao
+	 */
+	public KarteFeatureBeautyDiagnosisDao karteFeatureBeautyDiagnosisDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -92,6 +101,27 @@ public class Hmma02806Logic extends Hmma028Logic {
 			karteDto.setUpdUser(userId);
 			karteDto.setTimestamp(GrDate.getSysTimestamp());
 			this.karteDao.insert(karteDto);
+
+			//電子カルテデータがない場合は予約日が一番新しい電子カルテデータを取得する
+			KarteDto lastKarte = this.karteDao.selectLastKarteByKaiinNo2(reservationDto.getCompanyCd(),
+					reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd(),
+					reservationDto.getKaiinNo());
+			List<KarteFeatureBeautyDiagnosisDto> featureList = null;
+			if(lastKarte != null) {
+				//予約日が一番新しい電子カルテデータからビューティー診断情報を取得する
+				featureList = this.karteFeatureBeautyDiagnosisDao.selectByReservationCd(lastKarte.getCompanyCd(),
+						lastKarte.getOfficeCd(), lastKarte.getTermId(), lastKarte.getReservationCd());
+				for (KarteFeatureBeautyDiagnosisDto kfbdDto: featureList) {
+					kfbdDto.setTermId(reservationDto.getTermId());
+					kfbdDto.setReservationCd(reservationDto.getReservationCd());
+					kfbdDto.setRegUser(userId);
+					kfbdDto.setRegDate(GrDate.getSysTimestamp());
+					kfbdDto.setUpdUser(userId);
+					kfbdDto.setTimestamp(GrDate.getSysTimestamp());
+					this.karteFeatureBeautyDiagnosisDao.insert(kfbdDto);
+				}
+			}
+
 		}else{
 			karteDto.setMemoText(memo);
 			karteDto.setUpdUser(userId);

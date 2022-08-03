@@ -35,6 +35,26 @@ public interface KarteFeatureBeautyDiagnosisDao {
 			Long reservationCd, Integer titleCategoryCd, Integer detailsCategoryCd);
 
 	/**
+	 * 予約コードをキーに取得する。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return
+	 */
+	@Sql(
+		"SELECT * " +
+		"FROM karte_feature_beauty_diagnosis " +
+		"WHERE company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND term_id = /*termId*/ " +
+		"AND reservation_cd = /*reservationCd*/ "
+		)
+	@Arguments({ "companyCd", "officeCd", "termId", "reservationCd" })
+	public List<KarteFeatureBeautyDiagnosisDto> selectByReservationCd(Integer companyCd, Integer officeCd,
+			String termId, Long reservationCd);
+
+	/**
 	 * カルテ特徴情報一覧取得（電子カルテアプリ送信用）
 	 * @param companyCd
 	 * @param officeCd
