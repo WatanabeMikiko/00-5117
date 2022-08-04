@@ -8562,6 +8562,11 @@ public class HmConst {
 	 * ビューティーラッシュ様カスタマイズ Hmma02804に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02804
 	 */
 	public static final String HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02804.customize.disp.customers.hp.link";
+	
+	/**
+	 * シナジージャパン様カスタマイズ Hmml01106にメッセージ追加 add custom message for SYNERGY-JAPAN
+	 */
+	public static final String SYNERGYJAPAN_HMML01106_ADDITIONAL_MESSAGE = "synergyjapan_hmml01106_additional_message";
 
 /*----------------------------------------------*/
 /* 環境変数名									*/

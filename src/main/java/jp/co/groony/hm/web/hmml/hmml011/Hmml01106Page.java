@@ -7,16 +7,16 @@ import javax.faces.internal.FacesMessageUtil;
 import javax.faces.internal.ValidatorChain;
 import javax.faces.validator.Validator;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.validator.TLengthValidator;
 import org.seasar.teeda.extension.validator.TRegularExpressionValidator;
 import org.seasar.teeda.extension.validator.TRequiredValidator;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.util.GrStr;
 
 /**
  * セルフ属性登録 顧客住所編集
@@ -73,6 +73,9 @@ public class Hmml01106Page extends Hmml011Page {
 	 */
 	@PageScope
 	public String kyaAddress3;
+	
+	@PageScope
+	public boolean sjAdditionalMessage ;
 
 /*----------------------------------------------*/
 /* 画面保持項目									*/
@@ -101,6 +104,8 @@ public class Hmml01106Page extends Hmml011Page {
 			this.kokyakuSelfRegistrationSettingDto = this.hmml01106Logic.getKokyakuSelfRegistrationSetting(this.kokyakuDto.getCompanyCd(), this.officeCd);
 		}
 
+		this.sjAdditionalMessage = hmml01106Logic.isHmml01106AdditionalMessage(this.kokyakuDto.getCompanyCd());
+		
 		this.kyaAddCdItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_AREA_CD);
 
 		this.kyaPostNo1 = this.kokyakuDto.getKyaPostNo1();
