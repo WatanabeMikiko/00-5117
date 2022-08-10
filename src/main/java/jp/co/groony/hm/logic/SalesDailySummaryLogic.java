@@ -1825,7 +1825,20 @@ public class SalesDailySummaryLogic {
 
 		//Thread.sleep(100);
 
-		Map<String, Long> map = null;
+		//チケット売上、チケット売上消費税
+		List<SalesTicketDailySummaryDto> ticketSalesGoodsTaxList = this.salesTicketDailySummaryDao.selectTicketSalesGoodsTax(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate);
+
+		//チケット販売売上(金種別)
+		List<SalesTicketDailySummaryDto> ticketSalesGoodsMoneyTypeList = this.salesTicketDailySummaryDao.selectTicketSalesGoodsMoneyType(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate);
+
+		//新規客売上、リピート客売上
+		List<SalesTicketDailySummaryDto> ticketSalesGoodsRepeatList = this.salesTicketDailySummaryDao.selectTicketSalesGoodsRepeat(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate);
+
+		//性別売上
+		List<SalesTicketDailySummaryDto> ticketSalesGoodsSexList = this.salesTicketDailySummaryDao.selectTicketSalesGoodsSex(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate);
+
+		//性別不明客(売上)
+		List<SalesTicketDailySummaryDto> ticketSalesGoodsSexOtherList = this.salesTicketDailySummaryDao.selectTicketSalesGoodsSexOther(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate);
 
 		SalesTicketDailySummaryDto salesTicketDailySummaryDto = null;
 		for(GoodsDto gdsDto : goodsDtoList) {
@@ -1845,61 +1858,87 @@ public class SalesDailySummaryLogic {
 			//チケット名
 			salesTicketDailySummaryDto.setSellTicketName(gdsDto.getGdsGoodsName());
 
-			map = this.salesReportTenpoDao.selectTicketSalesGoodsTax(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate, gdsDto.getGdsGoodsId());
-			if (map != null) {
+			//チケット売上、チケット売上消費税
+			salesTicketDailySummaryDto.setSellTicketSales(0L);
+			salesTicketDailySummaryDto.setSellTicketSalesTax(0);
 
-				//チケット売上
-				salesTicketDailySummaryDto.setSellTicketSales(map.get("ticketsales"));
+			for(SalesTicketDailySummaryDto ticketSalesGoodsTax : ticketSalesGoodsTaxList) {
+				if(gdsDto.getGdsGoodsId().equals(ticketSalesGoodsTax.getGoodsId())) {
 
-				//チケット売上消費税
-				if (map.get("ticketsalestax") != null) {
-					salesTicketDailySummaryDto.setSellTicketSalesTax(map.get("ticketsalestax").intValue());
+					//チケット売上
+					salesTicketDailySummaryDto.setSellTicketSales(ticketSalesGoodsTax.getSellTicketSales());
+
+					//チケット売上消費税
+					salesTicketDailySummaryDto.setSellTicketSalesTax(ticketSalesGoodsTax.getSellTicketSalesTax());
+
+					break;
 				}
-
-				map.clear();
-				map = null;
 			}
 
 			//チケット販売売上(金種別)
-			map = this.salesReportTenpoDao.selectTicketSalesGoodsMoneyType(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate, gdsDto.getGdsGoodsId());
-			if (map != null) {
+			salesTicketDailySummaryDto.setCashSales(0L);
+			salesTicketDailySummaryDto.setCreditSales(0L);
+			salesTicketDailySummaryDto.setTicketSellSales(0L);
 
-				//現金売上
-				salesTicketDailySummaryDto.setCashSales(map.get("cash"));
-				//クレジット売上
-				salesTicketDailySummaryDto.setCreditSales(map.get("credit"));
-				//商品券売上
-				salesTicketDailySummaryDto.setTicketSellSales(map.get("ticket"));
+			for(SalesTicketDailySummaryDto ticketSalesGoodsMoneyType : ticketSalesGoodsMoneyTypeList) {
+				if(gdsDto.getGdsGoodsId().equals(ticketSalesGoodsMoneyType.getGoodsId())) {
 
-				map.clear();
-				map = null;
+					//現金売上
+					salesTicketDailySummaryDto.setCashSales(ticketSalesGoodsMoneyType.getCashSales());
+					//クレジット売上
+					salesTicketDailySummaryDto.setCreditSales(ticketSalesGoodsMoneyType.getCreditSales());
+					//商品券売上
+					salesTicketDailySummaryDto.setTicketSellSales(ticketSalesGoodsMoneyType.getTicketSellSales());
+
+					break;
+				}
 			}
 
-			Thread.sleep(10);
+			//新規客売上、リピート客売上
+			salesTicketDailySummaryDto.setNewCustomertSales(0L);
+			salesTicketDailySummaryDto.setRepeatCustomertSales(0L);
 
-			//新規顧客、リピート顧客売上（日単位）取得
-			SalesReportTenpoDto salesReportTenpoDto = this.salesReportTenpoDao.selectTicketSalesGoodsRepeat(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate, gdsDto.getGdsGoodsId());
-			//新規客売上
-			salesTicketDailySummaryDto.setNewCustomertSales(salesReportTenpoDto.getFirstCustomerSales());
-			//リピート客売上
-			salesTicketDailySummaryDto.setRepeatCustomertSales(salesReportTenpoDto.getRepeatCustomerSales());
+			for(SalesTicketDailySummaryDto ticketSalesGoodsRepeat : ticketSalesGoodsRepeatList) {
+				if(gdsDto.getGdsGoodsId().equals(ticketSalesGoodsRepeat.getGoodsId())) {
+
+					//新規客売上
+					salesTicketDailySummaryDto.setNewCustomertSales(ticketSalesGoodsRepeat.getNewCustomertSales());
+					//リピート客売上
+					salesTicketDailySummaryDto.setRepeatCustomertSales(ticketSalesGoodsRepeat.getRepeatCustomertSales());
+
+					break;
+				}
+			}
 
 			//性別売上
-			map = this.salesReportTenpoDao.selectTicketSalesGoodsSex(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate, gdsDto.getGdsGoodsId());
-			if (map != null) {
+			salesTicketDailySummaryDto.setSexFemaleSales(0L);
+			salesTicketDailySummaryDto.setSexManSales(0L);
 
-				//女性客(売上)
-				salesTicketDailySummaryDto.setSexFemaleSales(map.get("sexfemalesales"));
+			for(SalesTicketDailySummaryDto ticketSalesGoodsSex : ticketSalesGoodsSexList) {
+				if(gdsDto.getGdsGoodsId().equals(ticketSalesGoodsSex.getGoodsId())) {
 
-				//男性客(売上)
-				salesTicketDailySummaryDto.setSexManSales(map.get("sexmansales"));
+					//女性客(売上)
+					salesTicketDailySummaryDto.setSexFemaleSales(ticketSalesGoodsSex.getSexFemaleSales());
 
-				map.clear();
-				map = null;
+					//男性客(売上)
+					salesTicketDailySummaryDto.setSexManSales(ticketSalesGoodsSex.getSexManSales());
+
+					break;
+				}
 			}
 
 			//性別不明客(売上)
-			salesTicketDailySummaryDto.setSexOtherSales(this.salesReportTenpoDao.selectTicketSalesGoodsSexOther(task.getCompanyCd(), task.getOfficeCd(), tsOpenDate, gdsDto.getGdsGoodsId()));
+			salesTicketDailySummaryDto.setSexOtherSales(0L);
+
+			for(SalesTicketDailySummaryDto ticketSalesGoodsSexOther : ticketSalesGoodsSexOtherList) {
+				if(gdsDto.getGdsGoodsId().equals(ticketSalesGoodsSexOther.getGoodsId())) {
+
+					//性別不明客(売上)
+					salesTicketDailySummaryDto.setSexOtherSales(ticketSalesGoodsSexOther.getSexOtherSales());
+
+					break;
+				}
+			}
 
 			salesTicketDailySummaryDto.setRegUser(haUserId);
 			salesTicketDailySummaryDto.setRegDate(GrDate.getSysTimestamp());
@@ -1909,7 +1948,7 @@ public class SalesDailySummaryLogic {
 			this.salesTicketDailySummaryDao.insert(salesTicketDailySummaryDto);
 			salesTicketDailySummaryDto = null;
 
-			Thread.sleep(100);
+			Thread.yield();
 
 		}
 		goodsDtoList.clear();
