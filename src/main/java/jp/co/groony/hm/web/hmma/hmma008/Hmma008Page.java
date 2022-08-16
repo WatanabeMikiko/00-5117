@@ -10,6 +10,7 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.logic.HmKokyakuDataIOLogic;
 import jp.co.groony.hm.logic.HmKokyakuKanriGroupLogic;
 import jp.co.groony.hm.web.hmma.HmmaPage;
@@ -88,6 +89,20 @@ public abstract class Hmma008Page extends HmmaPage{
 	 */
 	@PageScope
 	public boolean goHmma00820999AuthFlg;
+
+	/**
+	 * ImageMagickをAPサーバで動作させるフラグ
+	 */
+	@PageScope
+	public boolean imageMagickRunOnApsrvFlg;
+
+	/**
+	 *
+	 */
+	protected boolean getImageMagickRunOnApsvrFlg() {
+		// ImageMagickを動かすサーバの設定パラメータ取得
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(null, null, HmConst.HMMA_IMAGEMAGICK_RUN_ON_APSVR));
+	}
 
 	/**
 	 * 権限設定

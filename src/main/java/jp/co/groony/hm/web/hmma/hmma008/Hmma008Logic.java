@@ -3,8 +3,12 @@
  */
 package jp.co.groony.hm.web.hmma.hmma008;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Timer;
+import java.util.TimerTask;
+import java.util.concurrent.TimeUnit;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.DmSenderDao;
@@ -370,4 +374,44 @@ public class Hmma008Logic extends HmmaLogic {
 		return printUserSeal;
 	}
 
+	/**
+	 * シェルコマンド実行完了待ち用タイマータスククラス
+	 */
+	class TimeOutTimerTask extends TimerTask {
+		private Process process;
+		public boolean isTimeout = false;
+
+		public TimeOutTimerTask(Process process) {
+			this.process = process;
+		}
+
+		@Override
+		public void run() {
+			isTimeout = true;
+			process.destroy();
+		}
+	}
+
+	/**
+	 * APサーバでシェルコマンドを実行する
+	 * 実行完了をタイマーで待つ
+	 * @param cmdline
+	 * @param timeoutSec
+	 * @return コマンド実行結果値
+	 */
+    public Integer doProcOnApSvr(String cmdline, Integer timeoutSec) throws IOException, InterruptedException {
+		Process process = Runtime.getRuntime().exec(cmdline);
+		TimeOutTimerTask tott = new TimeOutTimerTask(process);
+		Timer timer = new Timer();
+		timer.schedule(tott, TimeUnit.SECONDS.toMillis(10));
+		Integer result = 0;
+		try {
+			result = process.waitFor();
+		} catch(InterruptedException e) {
+			throw(e);
+		} finally {
+			timer.cancel();
+		}
+		return result;
+    }
 }

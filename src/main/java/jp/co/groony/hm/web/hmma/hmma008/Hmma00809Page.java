@@ -942,6 +942,9 @@ public class Hmma00809Page extends Hmma008Page {
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
 
+		// ImageMagickを動かすサーバの設定パラメータ取得
+		this.imageMagickRunOnApsrvFlg = getImageMagickRunOnApsvrFlg();
+
 		stepLevel2 = true;
 
 		//印刷の種類１が「宛名シール」の場合
@@ -1358,26 +1361,48 @@ public class Hmma00809Page extends Hmma008Page {
 
 		// ファイル名の後ろの[No]がページ指定、指定しない場合で変換元が複数ページの場合filename_1のようにファイル名の後に番号が付く
 
+		String cmdline = null;
 		if (hmProp.rPropStr(HmConst.HM_LOGIN_ROOT_PROPKEY).equals("http://localhost:8080/")) {
 			// Windows環境下でのテスト用
-			@SuppressWarnings("unused")
-			Process process = Runtime.getRuntime().exec(hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2);
+			cmdline = hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2;
+			try {
+				Integer result = hmma00809Logic.doProcOnApSvr(cmdline, 10);
+				if (result != 0) {
+					clog.error("■■■Shell Command returns error (" + cmdline + ") = " + result.toString());
+				}
+			} catch(Exception e) {
+				clog.error("■■■doProcOnApSvr() throws " + e.getClass().getSimpleName());
+			}
 		} else {
 			// Linux環境下
-			hmma00809Logic.doProc(hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2);
+			cmdline = hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2;
+			if (true == this.imageMagickRunOnApsrvFlg) {
+				// APサーバでImageMagickを実行する
+				try {
+					Integer result = hmma00809Logic.doProcOnApSvr(cmdline, 10);
+					if (result != 0) {
+						clog.error("■■■Shell Command returns error (" + cmdline + ") = " + result.toString());
+					}
+				} catch(Exception e) {
+					clog.error("■■■doProcOnApSvr() throws " + e.getClass().getSimpleName());
+				}
+			} else {
+				// NFSサーバでImageMagickを実行する
+				hmma00809Logic.doProc(cmdline);
+				intLoop = 0;
+		    	//HTML表示時に画像生成が追いついてないことがあったので読み込み可能になるまでループ
+		    	file = new File(this.wFilePath2);
+		    	do {
+		    		// 規定回数に達した場合ループを抜ける
+					if (intLoop == 1000000) {
+						clog.error("■■■ループ回数が1000000に到達");
+						break;
+					}
+					intLoop++;
+				} while (file.canRead() == false);
+			}
 		}
 		//clog.error("■■■ImageMagick実行コマンド" + hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2);
-		intLoop = 0;
-    	//HTML表示時に画像生成が追いついてないことがあったので読み込み可能になるまでループ
-    	file = new File(this.wFilePath2);
-    	do {
-    		// 規定回数に達した場合ループを抜ける
-			if (intLoop == 1000000) {
-				clog.error("■■■ループ回数が1000000に到達");
-				break;
-			}
-			intLoop++;
-		} while (file.canRead() == false);
 
 		file = new File(wFilePath);
 		if (file.exists()){

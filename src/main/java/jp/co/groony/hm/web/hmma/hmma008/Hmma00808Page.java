@@ -1100,7 +1100,8 @@ public class Hmma00808Page extends Hmma008Page {
 		//１ページのデータ件数リスト（プルダウン）の設定
 		this.pageLimit00808Items = this.hmCommonLogic.getFormList(null, HmConst.HCD_LISTNUM_CD);
 
-
+		// ImageMagickを動かすサーバの設定パラメータ取得
+		this.imageMagickRunOnApsrvFlg = getImageMagickRunOnApsvrFlg();
 
 		this.doSerch(false);
 
@@ -1776,28 +1777,49 @@ public class Hmma00808Page extends Hmma008Page {
 
 		// ファイル名の後ろの[No]がページ指定、指定しない場合で変換元が複数ページの場合filename_1のようにファイル名の後に番号が付く
 
+		String cmdline = null;
 		if (hmProp.rPropStr(HmConst.HM_LOGIN_ROOT_PROPKEY).equals("http://localhost:8080/")) {
 			// Windows環境下でのテスト用
-			@SuppressWarnings("unused")
-			Process process = Runtime.getRuntime().exec(hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " -quality 100 -resize 100% " + this.wFilePath + " " + this.wFilePath2);
+			cmdline = hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " -quality 100 -resize 100% " + this.wFilePath + " " + this.wFilePath2;
+			try {
+				Integer result = hmma00808Logic.doProcOnApSvr(cmdline, 10);
+				if (result != 0) {
+					clog.error("■■■Shell Command returns error (" + cmdline + ") = " + result.toString());
+				}
+			} catch(Exception e) {
+				clog.error("■■■doProcOnApSvr() throws " + e.getClass().getSimpleName());
+			}
 		} else {
 			// Linux環境下
-			hmma00808Logic.doProc(hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2);
-		}
-
-		//clog.error("■■■ImageMagick実行コマンド" + hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2);
-		intLoop = 0;
-    	//HTML表示時に画像生成が追いついてないことがあったので読み込み可能になるまでループ
-    	file = new File(this.wFilePath2);
-    	do {
-    		// 規定回数に達した場合ループを抜ける
-			if (intLoop >= 100) {
-				clog.error("「convimage.jpg」の読込可能待ちでタイムアウト(10秒)");
-				break;
+			cmdline = hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2;
+			if (true == this.imageMagickRunOnApsrvFlg) {
+				// APサーバでImageMagickを実行する
+				try {
+					Integer result = hmma00808Logic.doProcOnApSvr(cmdline, 10);
+					if (result != 0) {
+						clog.error("■■■Shell Command returns error (" + cmdline + ") = " + result.toString());
+					}
+				} catch(Exception e) {
+					clog.error("■■■doProcOnApSvr() throws " + e.getClass().getSimpleName());
+				}
+			} else {
+				// NFSサーバでImageMagickを実行する
+				hmma00808Logic.doProc(cmdline);
+				intLoop = 0;
+		    	//HTML表示時に画像生成が追いついてないことがあったので読み込み可能になるまでループ
+		    	file = new File(this.wFilePath2);
+		    	do {
+		    		// 規定回数に達した場合ループを抜ける
+					if (intLoop >= 100) {
+						clog.error("「convimage.jpg」の読込可能待ちでタイムアウト(10秒)");
+						break;
+					}
+					Thread.sleep(100);
+					intLoop++;
+				} while (file.canRead() == false);
 			}
-			Thread.sleep(100);
-			intLoop++;
-		} while (file.canRead() == false);
+		}
+		//clog.error("■■■ImageMagick実行コマンド" + hmProp.rPropStr(HmConst.HMMA_IMAGEMAGICK_PATH) + " " + this.wFilePath + " " + this.wFilePath2);
 
 		file = new File(wFilePath);
 		if (file.exists()){

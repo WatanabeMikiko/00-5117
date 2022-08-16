@@ -1465,6 +1465,12 @@ public class HmConst {
 	 */
 	public static final String HMMA_IMAGEMAGICK_PASS = "hmma.imagemagick.password";
 
+	/**
+	 * APサーバでImageMagickを動作させるフラグ
+	 * AWS上の環境でonにする（合わせてAPサーバにImageMagickのインストールが必要）
+	 * 旧来のさくら環境ではoffにする（従来通りNFSサーバのImageMagickが起動される）
+	 */
+	public static final String HMMA_IMAGEMAGICK_RUN_ON_APSVR = "hmma.imagemagick.run.on.apsvr";
 
 	/**
 	 * DMゴシックフォント
