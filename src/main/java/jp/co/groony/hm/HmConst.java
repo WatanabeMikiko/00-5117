@@ -8562,7 +8562,7 @@ public class HmConst {
 	 * ビューティーラッシュ様カスタマイズ Hmma02804に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02804
 	 */
 	public static final String HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02804.customize.disp.customers.hp.link";
-	
+
 	/**
 	 * シナジージャパン様カスタマイズ Hmml01106にメッセージ追加 add custom message for SYNERGY-JAPAN
 	 */
@@ -8980,6 +8980,16 @@ public class HmConst {
 	 */
 	public static final String HMML01006_MAINTENANCEMESSAGE = "hmml01006.MaintenanceMessage";
 
+	/**
+	 * サポートデスクのお知らせメッセージ（HTML）表示非表示切り替えフラグ
+	 */
+	public static final String HMSUPPORTDESKMESSAGE_DISP_FLG = "hmSupportDeskMessage.disp.flg";
+
+	/**
+	 * サポートデスクメッセージ(Main)
+	 */
+	public static final String HMMA00000_SUPPORTDESKMESSAGE = "hmma00000.SupportDeskMessage";
+
 	/*----------------------------------------------*/
 /* 請求統計集計バッチ制御							*/
 /*----------------------------------------------*/
@@ -9232,5 +9242,5 @@ public class HmConst {
 	 * 回答区分、2:自由回答
 	 */
 	public static final String INTERVIEW_ANS_CHOICE_FREE = "2";
-	
+
 }

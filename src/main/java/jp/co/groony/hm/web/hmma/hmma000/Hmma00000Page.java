@@ -118,6 +118,12 @@ public class Hmma00000Page extends HmmaPage{
 	@PageScope
 	public String maintenanceMsg;
 
+	/**
+	 * サポートデスクメッセージ
+	 */
+	@PageScope
+	public String supportDeskMsg;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -219,6 +225,11 @@ public class Hmma00000Page extends HmmaPage{
 		String mntMsgDispFlg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMAINTENANCEMESSAGE_DISP_FLG);
 		if (HmConst.PARAM_ON.equals(mntMsgDispFlg)) {
 			this.maintenanceMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMA00000_MAINTENANCEMESSAGE);
+		}
+
+		// サポートデスクメッセージ取得
+		if (HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(null, null, HmConst.HMSUPPORTDESKMESSAGE_DISP_FLG))) {
+		    this.supportDeskMsg = this.hmCommonLogic.getStrParam(null, null, HmConst.HMMA00000_SUPPORTDESKMESSAGE);
 		}
 
 		if( false == this.autoLogin ) {
