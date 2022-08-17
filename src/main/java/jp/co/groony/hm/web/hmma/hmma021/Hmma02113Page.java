@@ -1119,6 +1119,26 @@ public class Hmma02113Page extends Hmma021Page {
 					, this.sortType02113, tabSelNo, this.dispZeinuki
 					, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1);
 
+	}
+
+	/**
+	 * 比較日付をセット(エクスポート)
+	 */
+	public void hikakuExpSet(){
+
+		//選択中の単独店舗グループコードから店舗コード取得
+		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+
+		//選択中タブにより売上区分のフラグを設定
+		String tabSelNo = new String("0");
+		if(this.selectSalesKbnTab02113 == null || this.selectSalesKbnTab02113.equals(Hmma02113Page.SALES_KBN_TAB_ALL)){
+			tabSelNo = "0";
+		}else if(this.selectSalesKbnTab02113.equals(Hmma02113Page.SALES_KBN_TAB_TECH)){
+			tabSelNo = "1";
+		}else if(this.selectSalesKbnTab02113.equals(Hmma02113Page.SALES_KBN_TAB_SELL)){
+			tabSelNo = "2";
+		}
+
 		this.hikakuExpItems = new ArrayList<HikakuDto>();
 
 		//---------エクスポート用比較表(リミットなし)データセット-----------
@@ -1130,6 +1150,7 @@ public class Hmma02113Page extends Hmma021Page {
 					cutGdsGoodsNameSize,
 					skey1, skey2, skey3, null, skey5
 					, this.sortType02113, tabSelNo, this.dispZeinuki);
+
 	}
 
 	/**
@@ -1139,6 +1160,9 @@ public class Hmma02113Page extends Hmma021Page {
 	 */
 	@TakeOver(type = TakeOverType.NEVER)
 	public void doExport() throws Exception {
+
+		//エクスポート用比較表データセット
+		this.hikakuExpSet();
 
 		if (this.hikakuExpItems != null && !this.hikakuExpItems.isEmpty()) {
 

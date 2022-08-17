@@ -1347,18 +1347,6 @@ public class Hmma02115Page extends Hmma021Page {
 					, this.sortType02115, tabSelNo, this.dispZeinuki
 					, this.dispCntFrom-1, this.dispCntTo-this.dispCntFrom+1);
 
-		this.hikakuExpItems = new ArrayList<HikakuDto>();
-
-		//---------エクスポート用比較表(リミットなし)データセット-----------
-		this.hikakuExpItems =
-		this.hmma02115Logic.goodsHikakuListExpDataSet(
-				this.getHansokuUserDto().getCompanyCd(),
-				officeCd,
-				schGoodsGroup,
-				cutGdsGoodsNameSize,
-				skey1, skey2, skey3, null, skey5
-				, this.sortType02115, tabSelNo, this.dispZeinuki);
-
 		this.max1 = this.hmma02115Logic.getMax1();
 		this.max2 = this.hmma02115Logic.getMax2();
 		this.max3 = this.hmma02115Logic.getMax3();
@@ -1377,6 +1365,43 @@ public class Hmma02115Page extends Hmma021Page {
 		this.day29DispOn = daysOfMonthVo.day29DispOn;
 		this.day30DispOn = daysOfMonthVo.day30DispOn;
 		this.day31DispOn = daysOfMonthVo.day31DispOn;
+
+
+	}
+
+	/**
+	 * 比較日付をセット(エクスポート)
+	 * @throws ParseException
+	 */
+	public void hikakuExpSet() throws ParseException{
+
+		//選択中の単独店舗グループコードから店舗コード取得
+		Integer officeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+
+		// 20140404 T.Ohuchi ADD
+		//選択中タブにより売上区分のフラグを設定
+		String tabSelNo = new String("0");
+		if(this.selectSalesKbnTab02113 == null || this.selectSalesKbnTab02113.equals(Hmma02115Page.SALES_KBN_TAB_ALL)){
+			tabSelNo = "0";
+		}else if(this.selectSalesKbnTab02113.equals(Hmma02115Page.SALES_KBN_TAB_TECH)){
+			tabSelNo = "1";
+		}else if(this.selectSalesKbnTab02113.equals(Hmma02115Page.SALES_KBN_TAB_SELL)){
+			tabSelNo = "2";
+		}
+
+		this.hikakuExpItems = new ArrayList<HikakuDto>();
+
+		//---------エクスポート用比較表(リミットなし)データセット-----------
+		this.hikakuExpItems =
+		this.hmma02115Logic.goodsHikakuListExpDataSet(
+				this.getHansokuUserDto().getCompanyCd(),
+				officeCd,
+				schGoodsGroup,
+				cutGdsGoodsNameSize,
+				skey1, skey2, skey3, null, skey5
+				, this.sortType02115, tabSelNo, this.dispZeinuki);
+
+
 	}
 
 	/**
@@ -1386,6 +1411,9 @@ public class Hmma02115Page extends Hmma021Page {
 	 */
 	@TakeOver(type = TakeOverType.NEVER)
 	public void doExport() throws Exception {
+
+		//エクスポート用比較表データセット
+		this.hikakuExpSet();
 
 		if (this.hikakuExpItems != null && !this.hikakuExpItems.isEmpty()) {
 

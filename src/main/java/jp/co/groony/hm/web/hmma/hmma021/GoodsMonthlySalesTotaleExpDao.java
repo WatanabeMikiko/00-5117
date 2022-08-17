@@ -126,7 +126,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"from " +
         "(select " +
         "gds_goods_group, " +
-        "gds_goods_id as kbnCd, " +
+        "gop.gds_goods_id as kbnCd, " +
         "gds_goods_name as kbnName, " +
         "gds_goods_name_kana, " +
 		"/*IF cutGdsGoodsNameSize!=null */ " +
@@ -138,79 +138,79 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"/*IF cutGdsGoodsNameSize==null */ " +
 			"gds_goods_name as kbnCutNameDsp, " +
 		"/*END*/" +
-        "goods_monthly_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth1*/, /*schGoodsGroup*/) as salCnt1, " +
-        "goods_monthly_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth1*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal1, " +
-        "goods_monthly_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth2*/, /*schGoodsGroup*/) as salCnt2, " +
-        "goods_monthly_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth2*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal2, " +
-        "goods_monthly_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth3*/, /*schGoodsGroup*/) as salCnt3, " +
-        "goods_monthly_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth3*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal3, " +
-        "goods_daily_sales_total_period_amount(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate4*/, /*endOpenDate4*/) as salCnt4, " +
-        "goods_daily_sales_total_period_price(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate4*/, /*endOpenDate4*/, /*isZeinuki*/) as salTotal4, " +
-        "goods_daily_sales_total_period_amount(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate5*/, /*endOpenDate5*/) as salCnt5, " +
-        "goods_daily_sales_total_period_price(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate5*/, /*endOpenDate5*/, /*isZeinuki*/) as salTotal5, " +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._1st*/, /*schGoodsGroup*/) as salCntDay1," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._1st*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay1," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._2nd*/, /*schGoodsGroup*/) as salCntDay2," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._2nd*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay2," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._3rd*/, /*schGoodsGroup*/) as salCntDay3," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._3rd*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay3," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._4th*/, /*schGoodsGroup*/) as salCntDay4," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._4th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay4," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._5th*/, /*schGoodsGroup*/) as salCntDay5," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._5th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay5," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._6th*/, /*schGoodsGroup*/) as salCntDay6," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._6th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay6," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._7th*/, /*schGoodsGroup*/) as salCntDay7," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._7th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay7," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._8th*/, /*schGoodsGroup*/) as salCntDay8," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._8th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay8," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._9th*/, /*schGoodsGroup*/) as salCntDay9," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._9th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay9," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._10th*/, /*schGoodsGroup*/) as salCntDay10," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._10th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay10," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._11th*/, /*schGoodsGroup*/) as salCntDay11," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._11th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay11," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._12th*/, /*schGoodsGroup*/) as salCntDay12," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._12th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay12," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._13th*/, /*schGoodsGroup*/) as salCntDay13," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._13th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay13," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._14th*/, /*schGoodsGroup*/) as salCntDay14," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._14th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay14," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._15th*/, /*schGoodsGroup*/) as salCntDay15," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._15th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay15," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._16th*/, /*schGoodsGroup*/) as salCntDay16," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._16th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay16," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._17th*/, /*schGoodsGroup*/) as salCntDay17," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._17th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay17," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._18th*/, /*schGoodsGroup*/) as salCntDay18," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._18th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay18," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._19th*/, /*schGoodsGroup*/) as salCntDay19," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._19th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay19," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._20th*/, /*schGoodsGroup*/) as salCntDay20," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._20th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay20," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._21th*/, /*schGoodsGroup*/) as salCntDay21," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._21th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay21," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._22th*/, /*schGoodsGroup*/) as salCntDay22," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._22th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay22," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._23th*/, /*schGoodsGroup*/) as salCntDay23," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._23th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay23," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._24th*/, /*schGoodsGroup*/) as salCntDay24," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._24th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay24," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._25th*/, /*schGoodsGroup*/) as salCntDay25," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._25th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay25," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._26th*/, /*schGoodsGroup*/) as salCntDay26," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._26th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay26," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._27th*/, /*schGoodsGroup*/) as salCntDay27," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._27th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay27," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._28th*/, /*schGoodsGroup*/) as salCntDay28," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._28th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay28," +
-        "/*IF daysOfMonth._29th != null*/goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._29th*/, /*schGoodsGroup*/) as salCntDay29, /*END*/" +
-        "/*IF daysOfMonth._29th != null*/goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._29th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay29, /*END*/" +
-        "/*IF daysOfMonth._30th != null*/goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._30th*/, /*schGoodsGroup*/) as salCntDay30, /*END*/" +
-        "/*IF daysOfMonth._30th != null*/goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._30th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay30, /*END*/" +
-        "/*IF daysOfMonth._31th != null*/goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._31th*/, /*schGoodsGroup*/) as salCntDay31, /*END*/" +
-        "/*IF daysOfMonth._31th != null*/goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._31th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay31, /*END*/" +
-        "1=1 " +
+		"coalesce(gmt1.s_gmt_amount, 0) as salCnt1, " +
+		"coalesce(gmt1.s_gmt_price, 0) as salTotal1, " +
+		"coalesce(gmt2.s_gmt_amount, 0) as salCnt2, " +
+		"coalesce(gmt2.s_gmt_price, 0) as salTotal2, " +
+		"coalesce(gmt3.s_gmt_amount, 0) as salCnt3, " +
+		"coalesce(gmt3.s_gmt_price, 0) as salTotal3, " +
+		"coalesce(gdt1.s_gdt_amount, 0) as salCnt4, " +
+		"coalesce(gdt1.s_gdt_price, 0) as salTotal4, " +
+		"coalesce(gdt2.s_gdt_amount, 0) as salCnt5, " +
+		"coalesce(gdt2.s_gdt_price, 0) as salTotal5, " +
+		"coalesce(gdt3.salCntDay1,0) as salCntDay1, " +
+		"coalesce(gdt3.salTotalDay1,0) as salTotalDay1, " +
+		"coalesce(gdt3.salCntDay2,0) as salCntDay2, " +
+		"coalesce(gdt3.salTotalDay2,0) as salTotalDay2, " +
+		"coalesce(gdt3.salCntDay3,0) as salCntDay3, " +
+		"coalesce(gdt3.salTotalDay3,0) as salTotalDay3, " +
+		"coalesce(gdt3.salCntDay4,0) as salCntDay4, " +
+		"coalesce(gdt3.salTotalDay4,0) as salTotalDay4, " +
+		"coalesce(gdt3.salCntDay5,0) as salCntDay5, " +
+		"coalesce(gdt3.salTotalDay5,0) as salTotalDay5, " +
+		"coalesce(gdt3.salCntDay6,0) as salCntDay6, " +
+		"coalesce(gdt3.salTotalDay6,0) as salTotalDay6, " +
+		"coalesce(gdt3.salCntDay7,0) as salCntDay7, " +
+		"coalesce(gdt3.salTotalDay7,0) as salTotalDay7, " +
+		"coalesce(gdt3.salCntDay8,0) as salCntDay8, " +
+		"coalesce(gdt3.salTotalDay8,0) as salTotalDay8, " +
+		"coalesce(gdt3.salCntDay9,0) as salCntDay9, " +
+		"coalesce(gdt3.salTotalDay9,0) as salTotalDay9, " +
+		"coalesce(gdt3.salCntDay10,0) as salCntDay10, " +
+		"coalesce(gdt3.salTotalDay10,0) as salTotalDay10, " +
+		"coalesce(gdt3.salCntDay11,0) as salCntDay11, " +
+		"coalesce(gdt3.salTotalDay11,0) as salTotalDay11, " +
+		"coalesce(gdt3.salCntDay12,0) as salCntDay12, " +
+		"coalesce(gdt3.salTotalDay12,0) as salTotalDay12, " +
+		"coalesce(gdt3.salCntDay13,0) as salCntDay13, " +
+		"coalesce(gdt3.salTotalDay13,0) as salTotalDay13, " +
+		"coalesce(gdt3.salCntDay14,0) as salCntDay14, " +
+		"coalesce(gdt3.salTotalDay14,0) as salTotalDay14, " +
+		"coalesce(gdt3.salCntDay15,0) as salCntDay15, " +
+		"coalesce(gdt3.salTotalDay15,0) as salTotalDay15, " +
+		"coalesce(gdt3.salCntDay16,0) as salCntDay16, " +
+		"coalesce(gdt3.salTotalDay16,0) as salTotalDay16, " +
+		"coalesce(gdt3.salCntDay17,0) as salCntDay17, " +
+		"coalesce(gdt3.salTotalDay17,0) as salTotalDay17, " +
+		"coalesce(gdt3.salCntDay18,0) as salCntDay18, " +
+		"coalesce(gdt3.salTotalDay18,0) as salTotalDay18, " +
+		"coalesce(gdt3.salCntDay19,0) as salCntDay19, " +
+		"coalesce(gdt3.salTotalDay19,0) as salTotalDay19, " +
+		"coalesce(gdt3.salCntDay20,0) as salCntDay20, " +
+		"coalesce(gdt3.salTotalDay20,0,0) as salTotalDay20, " +
+		"coalesce(gdt3.salCntDay21,0) as salCntDay21, " +
+		"coalesce(gdt3.salTotalDay21,0) as salTotalDay21, " +
+		"coalesce(gdt3.salCntDay22,0) as salCntDay22, " +
+		"coalesce(gdt3.salTotalDay22,0) as salTotalDay22, " +
+		"coalesce(gdt3.salCntDay23,0) as salCntDay23, " +
+		"coalesce(gdt3.salTotalDay23,0) as salTotalDay23, " +
+		"coalesce(gdt3.salCntDay24,0) as salCntDay24, " +
+		"coalesce(gdt3.salTotalDay24,0) as salTotalDay24, " +
+		"coalesce(gdt3.salCntDay25,0) as salCntDay25, " +
+		"coalesce(gdt3.salTotalDay25,0) as salTotalDay25, " +
+		"coalesce(gdt3.salCntDay26,0) as salCntDay26, " +
+		"coalesce(gdt3.salTotalDay26,0) as salTotalDay26, " +
+		"coalesce(gdt3.salCntDay27,0) as salCntDay27, " +
+		"coalesce(gdt3.salTotalDay27,0) as salTotalDay27, " +
+		"coalesce(gdt3.salCntDay28,0) as salCntDay28, " +
+		"coalesce(gdt3.salTotalDay28,0) as salTotalDay28 " +
+		"/*IF daysOfMonth._29th != null*/,COALESCE(gdt3.salCntDay29,0) as salCntDay29 /*END*/ " +
+		"/*IF daysOfMonth._29th != null*/,COALESCE(gdt3.salTotalDay29,0) as salTotalDay29 /*END*/ " +
+		"/*IF daysOfMonth._30th != null*/,COALESCE(gdt3.salCntDay30,0) as salCntDay30 /*END*/ " +
+		"/*IF daysOfMonth._30th != null*/,COALESCE(gdt3.salTotalDay30,0) as salTotalDay30 /*END*/ " +
+		"/*IF daysOfMonth._31th != null*/,COALESCE(gdt3.salCntDay31,0) as salCntDay31 /*END*/ " +
+		"/*IF daysOfMonth._31th != null*/,COALESCE(gdt3.salTotalDay31,0) as salTotalDay31 /*END*/ " +
+
         "from " +
         "(" +
 		"  SELECT gop1.* " +
@@ -238,8 +238,101 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
 		"  AND gop1.op_start_date = gop2.op_start_date" +
 		") gop " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gmt_goods_id, gmt_month, coalesce(SUM(gmt_amount), 0) s_gmt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gmt_sale_price), 0) - coalesce(SUM(gmt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gmt_sale_price), 0) END as s_gmt_price " +
+		"FROM goods_monthly_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND gmt_month = /*targetMonth1*/ " +
+		"GROUP BY company_cd, office_cd, gmt_goods_id, gmt_month " +
+		") gmt1 " +
+		"ON " +
+		"gop.company_cd = gmt1.company_cd " +
+		"AND gop.gds_goods_id = gmt1.gmt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gmt_goods_id, gmt_month, coalesce(SUM(gmt_amount), 0) s_gmt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gmt_sale_price), 0) - coalesce(SUM(gmt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gmt_sale_price), 0) END as s_gmt_price " +
+		"FROM goods_monthly_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND gmt_month = /*targetMonth2*/ " +
+		"GROUP BY company_cd, office_cd, gmt_goods_id, gmt_month " +
+		") gmt2 " +
+		"ON " +
+		"gop.company_cd = gmt2.company_cd " +
+		"AND gop.gds_goods_id = gmt2.gmt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gmt_goods_id, gmt_month, coalesce(SUM(gmt_amount), 0) s_gmt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gmt_sale_price), 0) - coalesce(SUM(gmt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gmt_sale_price), 0) END as s_gmt_price " +
+		"FROM goods_monthly_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND gmt_month = /*targetMonth3*/ " +
+		"GROUP BY company_cd, office_cd, gmt_goods_id, gmt_month " +
+		") gmt3 " +
+		"ON " +
+		"gop.company_cd = gmt3.company_cd " +
+		"AND gop.gds_goods_id = gmt3.gmt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+		"FROM goods_daily_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate4*/ and /*endOpenDate4*/ " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt1 " +
+		"ON " +
+		"gop.company_cd = gdt1.company_cd " +
+		"AND gop.gds_goods_id = gdt1.gdt_goods_id " +
+
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+		"FROM goods_daily_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate5*/ and /*endOpenDate5*/ " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt2 " +
+		"ON " +
+		"gop.company_cd = gdt2.company_cd " +
+		"AND gop.gds_goods_id = gdt2.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"select company_cd, office_cd, gdt_goods_id " +
+		//月の日別売上を１レコードにまとめる
+		SELECT_GOODS_DAILY_SALES +
+
+		"from goods_daily_sales_totale " +
+		"where  " +
+		"company_cd = /*companyCd*/  " +
+		"and office_cd = /*officeCd*/ " +
+		"AND date_trunc('month', gdt_date) = /*daysOfMonth._1st*/ " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id " +
+		") gdt3 " +
+		"ON " +
+		"gop.company_cd = gdt3.company_cd " +
+		"AND gop.gds_goods_id = gdt3.gdt_goods_id " +
+
         "where " +
-        "company_cd = /*companyCd*/ " +
+        "gop.company_cd = /*companyCd*/ " +
         "/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
         "and gds_goods_group = /*schGoodsGroup*/ " +
 		"/*END*/" +
@@ -337,7 +430,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"from " +
         "(select " +
         "gds_goods_group, " +
-        "gds_goods_id as kbnCd, " +
+        "gop.gds_goods_id as kbnCd, " +
         "gds_goods_name as kbnName, " +
         "gds_goods_name_kana, " +
 		"/*IF cutGdsGoodsNameSize!=null */ " +
@@ -349,79 +442,79 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"/*IF cutGdsGoodsNameSize==null */ " +
 			"gds_goods_name as kbnCutNameDsp, " +
 		"/*END*/" +
-        "goods_monthly_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth1*/, /*schGoodsGroup*/) as salCnt1, " +
-        "goods_monthly_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth1*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal1, " +
-        "goods_monthly_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth2*/, /*schGoodsGroup*/) as salCnt2, " +
-        "goods_monthly_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth2*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal2, " +
-        "goods_monthly_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth3*/, /*schGoodsGroup*/) as salCnt3, " +
-        "goods_monthly_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetMonth3*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal3, " +
-        "goods_daily_sales_total_period_amount(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate4*/, /*endOpenDate4*/) as salCnt4, " +
-        "goods_daily_sales_total_period_price(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate4*/, /*endOpenDate4*/, /*isZeinuki*/) as salTotal4, " +
-        "goods_daily_sales_total_period_amount(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate5*/, /*endOpenDate5*/) as salCnt5, " +
-        "goods_daily_sales_total_period_price(company_cd, gds_goods_id, /*officeCd*/, /*startOpenDate5*/, /*endOpenDate5*/, /*isZeinuki*/) as salTotal5, " +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._1st*/, /*schGoodsGroup*/) as salCntDay1," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._1st*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay1," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._2nd*/, /*schGoodsGroup*/) as salCntDay2," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._2nd*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay2," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._3rd*/, /*schGoodsGroup*/) as salCntDay3," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._3rd*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay3," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._4th*/, /*schGoodsGroup*/) as salCntDay4," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._4th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay4," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._5th*/, /*schGoodsGroup*/) as salCntDay5," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._5th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay5," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._6th*/, /*schGoodsGroup*/) as salCntDay6," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._6th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay6," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._7th*/, /*schGoodsGroup*/) as salCntDay7," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._7th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay7," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._8th*/, /*schGoodsGroup*/) as salCntDay8," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._8th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay8," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._9th*/, /*schGoodsGroup*/) as salCntDay9," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._9th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay9," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._10th*/, /*schGoodsGroup*/) as salCntDay10," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._10th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay10," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._11th*/, /*schGoodsGroup*/) as salCntDay11," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._11th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay11," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._12th*/, /*schGoodsGroup*/) as salCntDay12," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._12th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay12," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._13th*/, /*schGoodsGroup*/) as salCntDay13," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._13th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay13," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._14th*/, /*schGoodsGroup*/) as salCntDay14," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._14th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay14," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._15th*/, /*schGoodsGroup*/) as salCntDay15," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._15th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay15," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._16th*/, /*schGoodsGroup*/) as salCntDay16," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._16th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay16," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._17th*/, /*schGoodsGroup*/) as salCntDay17," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._17th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay17," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._18th*/, /*schGoodsGroup*/) as salCntDay18," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._18th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay18," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._19th*/, /*schGoodsGroup*/) as salCntDay19," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._19th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay19," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._20th*/, /*schGoodsGroup*/) as salCntDay20," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._20th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay20," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._21th*/, /*schGoodsGroup*/) as salCntDay21," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._21th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay21," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._22th*/, /*schGoodsGroup*/) as salCntDay22," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._22th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay22," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._23th*/, /*schGoodsGroup*/) as salCntDay23," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._23th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay23," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._24th*/, /*schGoodsGroup*/) as salCntDay24," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._24th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay24," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._25th*/, /*schGoodsGroup*/) as salCntDay25," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._25th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay25," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._26th*/, /*schGoodsGroup*/) as salCntDay26," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._26th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay26," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._27th*/, /*schGoodsGroup*/) as salCntDay27," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._27th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay27," +
-        "goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._28th*/, /*schGoodsGroup*/) as salCntDay28," +
-        "goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._28th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay28," +
-        "/*IF daysOfMonth._29th != null*/goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._29th*/, /*schGoodsGroup*/) as salCntDay29, /*END*/" +
-        "/*IF daysOfMonth._29th != null*/goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._29th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay29, /*END*/" +
-        "/*IF daysOfMonth._30th != null*/goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._30th*/, /*schGoodsGroup*/) as salCntDay30, /*END*/" +
-        "/*IF daysOfMonth._30th != null*/goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._30th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay30, /*END*/" +
-        "/*IF daysOfMonth._31th != null*/goods_daily_sales_amount2(company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._31th*/, /*schGoodsGroup*/) as salCntDay31, /*END*/" +
-        "/*IF daysOfMonth._31th != null*/goods_daily_sales_price2 (company_cd, gds_goods_id, /*officeCd*/, /*daysOfMonth._31th*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotalDay31, /*END*/" +
-        "1=1 " +
+		"coalesce(gmt1.s_gmt_amount, 0) as salCnt1, " +
+		"coalesce(gmt1.s_gmt_price, 0) as salTotal1, " +
+		"coalesce(gmt2.s_gmt_amount, 0) as salCnt2, " +
+		"coalesce(gmt2.s_gmt_price, 0) as salTotal2, " +
+		"coalesce(gmt3.s_gmt_amount, 0) as salCnt3, " +
+		"coalesce(gmt3.s_gmt_price, 0) as salTotal3, " +
+		"coalesce(gdt1.s_gdt_amount, 0) as salCnt4, " +
+		"coalesce(gdt1.s_gdt_price, 0) as salTotal4, " +
+		"coalesce(gdt2.s_gdt_amount, 0) as salCnt5, " +
+		"coalesce(gdt2.s_gdt_price, 0) as salTotal5, " +
+		"coalesce(gdt3.salCntDay1,0) as salCntDay1, " +
+		"coalesce(gdt3.salTotalDay1,0) as salTotalDay1, " +
+		"coalesce(gdt3.salCntDay2,0) as salCntDay2, " +
+		"coalesce(gdt3.salTotalDay2,0) as salTotalDay2, " +
+		"coalesce(gdt3.salCntDay3,0) as salCntDay3, " +
+		"coalesce(gdt3.salTotalDay3,0) as salTotalDay3, " +
+		"coalesce(gdt3.salCntDay4,0) as salCntDay4, " +
+		"coalesce(gdt3.salTotalDay4,0) as salTotalDay4, " +
+		"coalesce(gdt3.salCntDay5,0) as salCntDay5, " +
+		"coalesce(gdt3.salTotalDay5,0) as salTotalDay5, " +
+		"coalesce(gdt3.salCntDay6,0) as salCntDay6, " +
+		"coalesce(gdt3.salTotalDay6,0) as salTotalDay6, " +
+		"coalesce(gdt3.salCntDay7,0) as salCntDay7, " +
+		"coalesce(gdt3.salTotalDay7,0) as salTotalDay7, " +
+		"coalesce(gdt3.salCntDay8,0) as salCntDay8, " +
+		"coalesce(gdt3.salTotalDay8,0) as salTotalDay8, " +
+		"coalesce(gdt3.salCntDay9,0) as salCntDay9, " +
+		"coalesce(gdt3.salTotalDay9,0) as salTotalDay9, " +
+		"coalesce(gdt3.salCntDay10,0) as salCntDay10, " +
+		"coalesce(gdt3.salTotalDay10,0) as salTotalDay10, " +
+		"coalesce(gdt3.salCntDay11,0) as salCntDay11, " +
+		"coalesce(gdt3.salTotalDay11,0) as salTotalDay11, " +
+		"coalesce(gdt3.salCntDay12,0) as salCntDay12, " +
+		"coalesce(gdt3.salTotalDay12,0) as salTotalDay12, " +
+		"coalesce(gdt3.salCntDay13,0) as salCntDay13, " +
+		"coalesce(gdt3.salTotalDay13,0) as salTotalDay13, " +
+		"coalesce(gdt3.salCntDay14,0) as salCntDay14, " +
+		"coalesce(gdt3.salTotalDay14,0) as salTotalDay14, " +
+		"coalesce(gdt3.salCntDay15,0) as salCntDay15, " +
+		"coalesce(gdt3.salTotalDay15,0) as salTotalDay15, " +
+		"coalesce(gdt3.salCntDay16,0) as salCntDay16, " +
+		"coalesce(gdt3.salTotalDay16,0) as salTotalDay16, " +
+		"coalesce(gdt3.salCntDay17,0) as salCntDay17, " +
+		"coalesce(gdt3.salTotalDay17,0) as salTotalDay17, " +
+		"coalesce(gdt3.salCntDay18,0) as salCntDay18, " +
+		"coalesce(gdt3.salTotalDay18,0) as salTotalDay18, " +
+		"coalesce(gdt3.salCntDay19,0) as salCntDay19, " +
+		"coalesce(gdt3.salTotalDay19,0) as salTotalDay19, " +
+		"coalesce(gdt3.salCntDay20,0) as salCntDay20, " +
+		"coalesce(gdt3.salTotalDay20,0,0) as salTotalDay20, " +
+		"coalesce(gdt3.salCntDay21,0) as salCntDay21, " +
+		"coalesce(gdt3.salTotalDay21,0) as salTotalDay21, " +
+		"coalesce(gdt3.salCntDay22,0) as salCntDay22, " +
+		"coalesce(gdt3.salTotalDay22,0) as salTotalDay22, " +
+		"coalesce(gdt3.salCntDay23,0) as salCntDay23, " +
+		"coalesce(gdt3.salTotalDay23,0) as salTotalDay23, " +
+		"coalesce(gdt3.salCntDay24,0) as salCntDay24, " +
+		"coalesce(gdt3.salTotalDay24,0) as salTotalDay24, " +
+		"coalesce(gdt3.salCntDay25,0) as salCntDay25, " +
+		"coalesce(gdt3.salTotalDay25,0) as salTotalDay25, " +
+		"coalesce(gdt3.salCntDay26,0) as salCntDay26, " +
+		"coalesce(gdt3.salTotalDay26,0) as salTotalDay26, " +
+		"coalesce(gdt3.salCntDay27,0) as salCntDay27, " +
+		"coalesce(gdt3.salTotalDay27,0) as salTotalDay27, " +
+		"coalesce(gdt3.salCntDay28,0) as salCntDay28, " +
+		"coalesce(gdt3.salTotalDay28,0) as salTotalDay28 " +
+		"/*IF daysOfMonth._29th != null*/,COALESCE(gdt3.salCntDay29,0) as salCntDay29 /*END*/ " +
+		"/*IF daysOfMonth._29th != null*/,COALESCE(gdt3.salTotalDay29,0) as salTotalDay29 /*END*/ " +
+		"/*IF daysOfMonth._30th != null*/,COALESCE(gdt3.salCntDay30,0) as salCntDay30 /*END*/ " +
+		"/*IF daysOfMonth._30th != null*/,COALESCE(gdt3.salTotalDay30,0) as salTotalDay30 /*END*/ " +
+		"/*IF daysOfMonth._31th != null*/,COALESCE(gdt3.salCntDay31,0) as salCntDay31 /*END*/ " +
+		"/*IF daysOfMonth._31th != null*/,COALESCE(gdt3.salTotalDay31,0) as salTotalDay31 /*END*/ " +
+
         "from " +
         "(" +
 		"  SELECT gop1.* " +
@@ -449,8 +542,101 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
 		"  AND gop1.op_start_date = gop2.op_start_date" +
 		") gop " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gmt_goods_id, gmt_month, coalesce(SUM(gmt_amount), 0) s_gmt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gmt_sale_price), 0) - coalesce(SUM(gmt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gmt_sale_price), 0) END as s_gmt_price " +
+		"FROM goods_monthly_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND gmt_month = /*targetMonth1*/ " +
+		"GROUP BY company_cd, office_cd, gmt_goods_id, gmt_month " +
+		") gmt1 " +
+		"ON " +
+		"gop.company_cd = gmt1.company_cd " +
+		"AND gop.gds_goods_id = gmt1.gmt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gmt_goods_id, gmt_month, coalesce(SUM(gmt_amount), 0) s_gmt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gmt_sale_price), 0) - coalesce(SUM(gmt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gmt_sale_price), 0) END as s_gmt_price " +
+		"FROM goods_monthly_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND gmt_month = /*targetMonth2*/ " +
+		"GROUP BY company_cd, office_cd, gmt_goods_id, gmt_month " +
+		") gmt2 " +
+		"ON " +
+		"gop.company_cd = gmt2.company_cd " +
+		"AND gop.gds_goods_id = gmt2.gmt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gmt_goods_id, gmt_month, coalesce(SUM(gmt_amount), 0) s_gmt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gmt_sale_price), 0) - coalesce(SUM(gmt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gmt_sale_price), 0) END as s_gmt_price " +
+		"FROM goods_monthly_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND gmt_month = /*targetMonth3*/ " +
+		"GROUP BY company_cd, office_cd, gmt_goods_id, gmt_month " +
+		") gmt3 " +
+		"ON " +
+		"gop.company_cd = gmt3.company_cd " +
+		"AND gop.gds_goods_id = gmt3.gmt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+		"FROM goods_daily_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate4*/ and /*endOpenDate4*/ " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt1 " +
+		"ON " +
+		"gop.company_cd = gdt1.company_cd " +
+		"AND gop.gds_goods_id = gdt1.gdt_goods_id " +
+
+
+		"LEFT JOIN ( " +
+		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+		"FROM goods_daily_sales_totale " +
+		"WHERE  " +
+		"company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate5*/ and /*endOpenDate5*/ " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt2 " +
+		"ON " +
+		"gop.company_cd = gdt2.company_cd " +
+		"AND gop.gds_goods_id = gdt2.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+		"select company_cd, office_cd, gdt_goods_id " +
+		//月の日別売上を１レコードにまとめる
+		SELECT_GOODS_DAILY_SALES +
+
+		"from goods_daily_sales_totale " +
+		"where  " +
+		"company_cd = /*companyCd*/  " +
+		"and office_cd = /*officeCd*/ " +
+		"AND date_trunc('month', gdt_date) = /*daysOfMonth._1st*/ " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id " +
+		") gdt3 " +
+		"ON " +
+		"gop.company_cd = gdt3.company_cd " +
+		"AND gop.gds_goods_id = gdt3.gdt_goods_id " +
+
         "where " +
-        "company_cd = /*companyCd*/ " +
+        "gop.company_cd = /*companyCd*/ " +
         "/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
         "and gds_goods_group = /*schGoodsGroup*/ " +
 		"/*END*/" +
@@ -679,20 +865,16 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"/*IF cutGdsGoodsNameSize==null */ " +
 			"gds_goods_name as kbnCutNameDsp, " +
 		"/*END*/" +
-        "goods_monthly_sales_amount_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth1*/, /*endTargetMonth1*/, /*schGoodsGroup*/) as salCnt1, " +
-        "goods_monthly_sales_price_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth1*/, /*endTargetMonth1*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal1, " +
-        "goods_monthly_sales_amount_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth2*/, /*endTargetMonth2*/, /*schGoodsGroup*/) as salCnt2, " +
-        "goods_monthly_sales_price_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth2*/, /*endTargetMonth2*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal2, " +
-        "goods_monthly_sales_amount_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth3*/, /*endTargetMonth3*/, /*schGoodsGroup*/) as salCnt3, " +
-        "goods_monthly_sales_price_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth3*/, /*endTargetMonth3*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal3, " +
-        "goods_monthly_sales_amount_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth4*/, /*endTargetMonth4*/, /*schGoodsGroup*/) " +
-        "+ goods_daily_sales_total_period_amount(company_cd, gds_goods_id, /*officeCd*/, /*startTargetDate4*/, /*endTargetDate4*/) as salCnt4, " +
-        "goods_monthly_sales_price_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth4*/, /*endTargetMonth4*/, /*schGoodsGroup*/, /*isZeinuki*/) " +
-        "+ goods_daily_sales_total_period_price(company_cd, gds_goods_id, /*officeCd*/, /*startTargetDate4*/, /*endTargetDate4*/, /*isZeinuki*/) as salTotal4, " +
-        "goods_monthly_sales_amount_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth5*/, /*endTargetMonth5*/, /*schGoodsGroup*/) " +
-        "+ goods_daily_sales_total_period_amount(company_cd, gds_goods_id, /*officeCd*/, /*startTargetDate5*/, /*endTargetDate5*/) as salCnt5, " +
-        "goods_monthly_sales_price_term(company_cd, gds_goods_id, /*officeCd*/, /*startTargetMonth5*/, /*endTargetMonth5*/, /*schGoodsGroup*/, /*isZeinuki*/) " +
-        "+ goods_daily_sales_total_period_price(company_cd, gds_goods_id, /*officeCd*/, /*startTargetDate5*/, /*endTargetDate5*/, /*isZeinuki*/) as salTotal5 " +
+		"coalesce(gmt1.s_gmt_amount, 0) as salCnt1, " +
+		"coalesce(gmt1.s_gmt_price, 0) as salTotal1, " +
+		"coalesce(gmt2.s_gmt_amount, 0) as salCnt2, " +
+		"coalesce(gmt2.s_gmt_price, 0) as salTotal2, " +
+		"coalesce(gmt3.s_gmt_amount, 0) as salCnt3, " +
+		"coalesce(gmt3.s_gmt_price, 0) as salTotal3, " +
+		"coalesce(gmt4.s_gmt_amount, 0) as salCnt4, " +
+		"coalesce(gmt4.s_gmt_price, 0) as salTotal4, " +
+		"coalesce(gmt5.s_gmt_amount, 0) as salCnt5, " +
+		"coalesce(gmt5.s_gmt_price, 0) as salTotal5 " +
         "from " +
         "(" +
 		"  SELECT gop1.* " +
@@ -720,8 +902,145 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
 		"  AND gop1.op_start_date = gop2.op_start_date" +
 		") gop " +
+
+		"LEFT JOIN (  " +
+			"SELECT " +
+			"company_cd, office_cd, gmt_goods_id, " +
+			"coalesce(sum(gmt_amount), 0) as s_gmt_amount, " +
+			"case " +
+				"when /*isZeinuki*/ then coalesce(sum(gmt_sale_price), 0) - coalesce(sum(gmt_consumption_tax), 0) " +
+				"else coalesce(sum(gmt_sale_price), 0) " +
+			"end as s_gmt_price " +
+			"FROM goods_monthly_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"and office_cd = /*officeCd*/ " +
+			"and gmt_month >= /*startTargetMonth1*/ " +
+			"and gmt_month <= /*endTargetMonth1*/ " +
+			"GROUP BY company_cd, office_cd, gmt_goods_id " +
+		") gmt1 " +
+		"ON " +
+		"gop.company_cd = gmt1.company_cd " +
+		"AND gop.gds_goods_id = gmt1.gmt_goods_id " +
+
+		"LEFT JOIN (  " +
+			"SELECT " +
+			"company_cd, office_cd, gmt_goods_id, " +
+			"coalesce(sum(gmt_amount), 0) as s_gmt_amount,  " +
+			"case " +
+				"when /*isZeinuki*/ then coalesce(sum(gmt_sale_price), 0) - coalesce(sum(gmt_consumption_tax), 0) " +
+				"else coalesce(sum(gmt_sale_price), 0) " +
+			"end as s_gmt_price " +
+			"FROM goods_monthly_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"and office_cd = /*officeCd*/ " +
+			"and gmt_month >= /*startTargetMonth2*/ " +
+			"and gmt_month <= /*endTargetMonth2*/ " +
+			"GROUP BY company_cd, office_cd, gmt_goods_id " +
+		") gmt2 " +
+		"ON " +
+		"gop.company_cd = gmt2.company_cd " +
+		"AND gop.gds_goods_id = gmt2.gmt_goods_id " +
+
+		"LEFT JOIN (  " +
+			"SELECT " +
+			"company_cd, office_cd, gmt_goods_id, " +
+			"coalesce(sum(gmt_amount), 0) as s_gmt_amount,  " +
+			"case " +
+				"when /*isZeinuki*/ then coalesce(sum(gmt_sale_price), 0) - coalesce(sum(gmt_consumption_tax), 0) " +
+				"else coalesce(sum(gmt_sale_price), 0) " +
+			"end as s_gmt_price " +
+			"FROM goods_monthly_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"and office_cd = /*officeCd*/ " +
+			"and gmt_month >= /*startTargetMonth3*/ " +
+			"and gmt_month <= /*endTargetMonth3*/ " +
+			"GROUP BY company_cd, office_cd, gmt_goods_id " +
+		") gmt3 " +
+		"ON " +
+		"gop.company_cd = gmt3.company_cd " +
+		"AND gop.gds_goods_id = gmt3.gmt_goods_id " +
+
+		"LEFT JOIN (  " +
+			"SELECT " +
+			"gmt.company_cd, gmt.office_cd, gmt.gmt_goods_id, " +
+			"coalesce(sum(gmt_amount), 0) + coalesce(s_gdt_amount, 0) as s_gmt_amount, " +
+			"case " +
+				"when /*isZeinuki*/ then coalesce(sum(gmt_sale_price), 0) - coalesce(sum(gmt_consumption_tax), 0) " +
+				"else coalesce(sum(gmt_sale_price), 0) " +
+			"end  + coalesce(s_gdt_price, 0) as s_gmt_price " +
+			"FROM goods_monthly_sales_totale gmt " +
+			"LEFT JOIN( " +
+				"SELECT  " +
+				"company_cd, office_cd, gdt_goods_id, " +
+				"coalesce(SUM(gdt_amount), 0) as s_gdt_amount,  " +
+				"case " +
+				"	when /*isZeinuki*/ then coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"	else coalesce(SUM(gdt_sale_price), 0) " +
+				"end as s_gdt_price " +
+				"from goods_daily_sales_totale " +
+				"where  " +
+				"company_cd = /*companyCd*/ " +
+				"and office_cd = /*officeCd*/ " +
+				"and to_char(gdt_date, 'yyyymmdd') between /*startTargetDate4*/ and /*endTargetDate4*/ " +
+				"GROUP BY company_cd, office_cd, gdt_goods_id " +
+			") gdt " +
+			"ON " +
+			"gmt.company_cd = gdt.company_cd  " +
+			"AND gmt.gmt_goods_id = gdt.gdt_goods_id  " +
+			"WHERE  " +
+			"gmt.company_cd = /*companyCd*/ " +
+			"and gmt.office_cd = /*officeCd*/ " +
+			"and gmt_month >= /*startTargetMonth4*/ " +
+			"and gmt_month <= /*endTargetMonth4*/ " +
+			"GROUP BY gmt.company_cd, gmt.office_cd, gmt_goods_id, s_gdt_amount, s_gdt_price " +
+		") gmt4 " +
+		"ON " +
+		"gop.company_cd = gmt4.company_cd " +
+		"AND gop.gds_goods_id = gmt4.gmt_goods_id " +
+
+		"LEFT JOIN (  " +
+			"SELECT " +
+			"gmt.company_cd, gmt.office_cd, gmt.gmt_goods_id, " +
+			"coalesce(sum(gmt_amount), 0) + coalesce(s_gdt_amount, 0) as s_gmt_amount, " +
+			"case " +
+				"when /*isZeinuki*/ then coalesce(sum(gmt_sale_price), 0) - coalesce(sum(gmt_consumption_tax), 0) " +
+				"else coalesce(sum(gmt_sale_price), 0) " +
+			"end  + coalesce(s_gdt_price, 0) as s_gmt_price " +
+			"FROM goods_monthly_sales_totale gmt " +
+			"LEFT JOIN( " +
+				"SELECT  " +
+				"company_cd, office_cd, gdt_goods_id, " +
+				"coalesce(SUM(gdt_amount), 0) as s_gdt_amount,  " +
+				"case " +
+				"	when /*isZeinuki*/ then coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"	else coalesce(SUM(gdt_sale_price), 0) " +
+				"end as s_gdt_price " +
+				"from goods_daily_sales_totale " +
+				"where  " +
+				"company_cd = /*companyCd*/ " +
+				"and office_cd = /*officeCd*/ " +
+				"and to_char(gdt_date, 'yyyymmdd') between /*startTargetDate5*/ and /*endTargetDate5*/ " +
+				"GROUP BY company_cd, office_cd, gdt_goods_id " +
+			") gdt " +
+			"ON " +
+			"gmt.company_cd = gdt.company_cd  " +
+			"AND gmt.gmt_goods_id = gdt.gdt_goods_id  " +
+			"WHERE  " +
+			"gmt.company_cd = /*companyCd*/ " +
+			"and gmt.office_cd = /*officeCd*/ " +
+			"and gmt_month >= /*startTargetMonth5*/ " +
+			"and gmt_month <= /*endTargetMonth5*/ " +
+			"GROUP BY gmt.company_cd, gmt.office_cd, gmt_goods_id, s_gdt_amount, s_gdt_price " +
+		") gmt5 " +
+		"ON " +
+		"gop.company_cd = gmt5.company_cd " +
+		"AND gop.gds_goods_id = gmt5.gmt_goods_id " +
+
         "where " +
-        "company_cd = /*companyCd*/ " +
+        "gop.company_cd = /*companyCd*/ " +
 		"/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
         "and gds_goods_group = /*schGoodsGroup*/ " +
 		"/*END*/" +
@@ -1076,4 +1395,75 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		, "isZeinuki" })
 	public int selectTotal2Count(Integer companyCd, Integer officeCd, String schGoodsGroup, Integer cutGdsGoodsNameSize, String targetMonth1, String targetMonth2, String targetMonth3
 									, String sortType02115, String selTabNo, Boolean isZeinuki );
+
+
+	/** 月の日別売上を１レコードにまとめるSELECT項目 **/
+	public static final String SELECT_GOODS_DAILY_SALES =
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._1st*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay1 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._1st*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay1 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._2nd*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay2 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._2nd*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay2 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._3rd*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay3 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._3rd*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay3 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._4th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay4 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._4th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay4 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._5th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay5 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._5th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay5 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._6th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay6 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._6th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay6 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._7th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay7 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._7th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay7 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._8th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay8 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._8th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay8 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._9th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay9 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._9th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay9 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._10th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay10 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._10th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay10 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._11th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay11 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._11th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay11 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._12th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay12 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._12th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay12 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._13th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay13 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._13th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay13 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._14th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay14 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._14th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay14 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._15th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay15 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._15th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay15 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._16th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay16 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._16th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay16 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._17th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay17 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._17th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay17 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._18th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay18 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._18th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay18 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._19th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay19 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._19th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay19 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._20th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay20 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._20th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay20 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._21th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay21 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._21th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay21 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._22th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay22 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._22th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay22 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._23th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay23 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._23th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay23 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._24th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay24 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._24th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay24 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._25th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay25 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._25th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay25 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._26th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay26 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._26th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay26 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._27th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay27 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._27th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay27 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._28th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay28 " +
+	",SUM(CASE WHEN gdt_date = /*daysOfMonth._28th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay28 " +
+	"/*IF daysOfMonth._29th != null*/,SUM(CASE WHEN gdt_date = /*daysOfMonth._29th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay29 /*END*/ " +
+	"/*IF daysOfMonth._29th != null*/,SUM(CASE WHEN gdt_date = /*daysOfMonth._29th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay29 /*END*/ " +
+	"/*IF daysOfMonth._30th != null*/,SUM(CASE WHEN gdt_date = /*daysOfMonth._30th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay30 /*END*/ " +
+	"/*IF daysOfMonth._30th != null*/,SUM(CASE WHEN gdt_date = /*daysOfMonth._30th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay30 /*END*/ " +
+	"/*IF daysOfMonth._31th != null*/,SUM(CASE WHEN gdt_date = /*daysOfMonth._31th*/ THEN coalesce((gdt_amount), 0) else 0 END) as salCntDay31 /*END*/ " +
+	"/*IF daysOfMonth._31th != null*/,SUM(CASE WHEN gdt_date = /*daysOfMonth._31th*/ THEN CASE WHEN /*isZeinuki*/ THEN coalesce((gdt_sale_price), 0) - coalesce((gdt_consumption_tax), 0) ELSE coalesce((gdt_sale_price), 0) END ELSE 0 END) as salTotalDay31 /*END*/ "
+
+	;
+
+
+
 }

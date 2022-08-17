@@ -42,15 +42,14 @@ public interface GoodsDailySalesTotaleExpDao {
 		"/*IF cutGdsGoodsNameSize==null */ " +
 			"gds_goods_name as kbnCutNameDsp, " +
 		"/*END*/" +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate1*/, /*schGoodsGroup*/) as salCnt1, " +
-    	"goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate1*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal1, " +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate2*/, /*schGoodsGroup*/) as salCnt2, " +
-        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate2*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal2, " +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate3*/, /*schGoodsGroup*/) as salCnt3, " +
-        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate3*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal3, " +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate5*/, /*schGoodsGroup*/) as salCnt5, " +
-        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate5*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal5 " +
-		"/*END*/" +
+		"coalesce(gdt1.s_gdt_amount, 0) as salCnt1, " +
+		"coalesce(gdt1.s_gdt_price, 0) as salTotal1, " +
+		"coalesce(gdt2.s_gdt_amount, 0) as salCnt2, " +
+		"coalesce(gdt2.s_gdt_price, 0) as salTotal2, " +
+		"coalesce(gdt3.s_gdt_amount, 0) as salCnt3, " +
+		"coalesce(gdt3.s_gdt_price, 0) as salTotal3, " +
+		"coalesce(gdt5.s_gdt_amount, 0) as salCnt5, " +
+		"coalesce(gdt5.s_gdt_price, 0) as salTotal5 "+
         "from " +
         "(" +
 		"  SELECT gop1.* " +
@@ -78,13 +77,74 @@ public interface GoodsDailySalesTotaleExpDao {
 		"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
 		"  AND gop1.op_start_date = gop2.op_start_date" +
 		") gop " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate1*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt1 " +
+		"ON " +
+		"gop.company_cd = gdt1.company_cd " +
+		"AND gop.gds_goods_id = gdt1.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate2*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt2 " +
+		"ON " +
+		"gop.company_cd = gdt2.company_cd " +
+		"AND gop.gds_goods_id = gdt2.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate3*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt3 " +
+		"ON " +
+		"gop.company_cd = gdt3.company_cd " +
+		"AND gop.gds_goods_id = gdt3.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate5*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt5 " +
+		"ON " +
+		"gop.company_cd = gdt5.company_cd " +
+		"AND gop.gds_goods_id = gdt5.gdt_goods_id " +
+
         "where " +
-        "company_cd = /*companyCd*/ " +
+        "gop.company_cd = /*companyCd*/ " +
 		"/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
-        "and gds_goods_group = /*schGoodsGroup*/ " +
+        "and gop.gds_goods_group = /*schGoodsGroup*/ " +
 		"/*END*/" +
 		"/*IF selTabNo != null && 0 != selTabNo*/" +
-        "and gds_sales_kbn = /*selTabNo*/ " +
+        "and gop.gds_sales_kbn = /*selTabNo*/ " +
         "/*END*/" +
         ") as slt " +
 		"/*IF sortType02113 != null*/" +
@@ -185,15 +245,15 @@ public interface GoodsDailySalesTotaleExpDao {
 		"/*IF cutGdsGoodsNameSize==null */ " +
 			"gds_goods_name as kbnCutNameDsp, " +
 		"/*END*/" +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate1*/, /*schGoodsGroup*/) as salCnt1, " +
-    	"goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate1*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal1, " +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate2*/, /*schGoodsGroup*/) as salCnt2, " +
-        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate2*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal2, " +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate3*/, /*schGoodsGroup*/) as salCnt3, " +
-        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate3*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal3, " +
-        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate5*/, /*schGoodsGroup*/) as salCnt5, " +
-        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate5*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal5 " +
-		"/*END*/" +
+		"coalesce(gdt1.s_gdt_amount, 0) as salCnt1, " +
+		"coalesce(gdt1.s_gdt_price, 0) as salTotal1, " +
+		"coalesce(gdt2.s_gdt_amount, 0) as salCnt2, " +
+		"coalesce(gdt2.s_gdt_price, 0) as salTotal2, " +
+		"coalesce(gdt3.s_gdt_amount, 0) as salCnt3, " +
+		"coalesce(gdt3.s_gdt_price, 0) as salTotal3, " +
+		"coalesce(gdt5.s_gdt_amount, 0) as salCnt5, " +
+		"coalesce(gdt5.s_gdt_price, 0) as salTotal5 "+
+
         "from " +
         "(" +
 		"  SELECT gop1.* " +
@@ -221,13 +281,74 @@ public interface GoodsDailySalesTotaleExpDao {
 		"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
 		"  AND gop1.op_start_date = gop2.op_start_date" +
 		") gop " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate1*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt1 " +
+		"ON " +
+		"gop.company_cd = gdt1.company_cd " +
+		"AND gop.gds_goods_id = gdt1.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate2*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt2 " +
+		"ON " +
+		"gop.company_cd = gdt2.company_cd " +
+		"AND gop.gds_goods_id = gdt2.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate3*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt3 " +
+		"ON " +
+		"gop.company_cd = gdt3.company_cd " +
+		"AND gop.gds_goods_id = gdt3.gdt_goods_id " +
+
+		"LEFT JOIN ( " +
+			"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+			",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
+				"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
+			"FROM goods_daily_sales_totale " +
+			"WHERE  " +
+			"company_cd = /*companyCd*/ " +
+			"AND office_cd = /*officeCd*/ " +
+			"AND to_char(gdt_date, 'yyyymmdd') = /*targetDate5*/ " +
+			"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		") gdt5 " +
+		"ON " +
+		"gop.company_cd = gdt5.company_cd " +
+		"AND gop.gds_goods_id = gdt5.gdt_goods_id " +
+
         "where " +
-        "company_cd = /*companyCd*/ " +
+        "gop.company_cd = /*companyCd*/ " +
         "/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
-        "and gds_goods_group = /*schGoodsGroup*/ " +
+        "and gop.gds_goods_group = /*schGoodsGroup*/ " +
 		"/*END*/" +
 		"/*IF selTabNo != null && 0 != selTabNo*/" +
-        "and gds_sales_kbn = /*selTabNo*/ " +
+        "and gop.gds_sales_kbn = /*selTabNo*/ " +
         "/*END*/" +
         ") as slt " +
 		"/*IF sortType02113 != null*/" +
@@ -376,129 +497,66 @@ public interface GoodsDailySalesTotaleExpDao {
 	 */
 	@Sql(
 		"select count(*) " +
-				"from ( " +
-			"select *, " +
-			"case when (salCnt1 + salCnt2 + salCnt3 + salCnt5) > 0 then true else false end as dataFlg," +
-			"case when salTotal1 > 0 and salTotal2 > 0 then round((cast(salTotal1 as real)/cast(salTotal2 as real)) *100) else null end as salPercent2, " +
-			"case when salTotal1 > 0 and salTotal3 > 0 then round((cast(salTotal1 as real)/cast(salTotal3 as real)) *100) else null end as salPercent3, " +
-			"case when salTotal1 > 0 and salTotal5 > 0 then round((cast(salTotal1 as real)/cast(salTotal5 as real)) *100) else null end as salPercent5 " +
+		"from ( " +
+			"select * " +
 			"from " +
-	        "(select " +
-	        "gds_goods_group, " +
-	        "gds_goods_id as kbnCd, " +
-	        "gds_goods_name as kbnName, " +
-	        "gds_goods_name_kana, " +
-			"/*IF cutGdsGoodsNameSize!=null */ " +
-			"CASE WHEN /*cutGdsGoodsNameSize*/15 < CHAR_LENGTH( gds_goods_name ) " +
-			"     THEN SUBSTR( gds_goods_name,1,/*cutGdsGoodsNameSize*/15) || '...' " +
-			"     ELSE COALESCE(gds_goods_name, '　') " +
-			"END AS kbnCutNameDsp, " +
-			"/*END*/" +
-			"/*IF cutGdsGoodsNameSize==null */ " +
-				"gds_goods_name as kbnCutNameDsp, " +
-			"/*END*/" +
-	        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate1*/, /*schGoodsGroup*/) as salCnt1, " +
-	    	"goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate1*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal1, " +
-	        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate2*/, /*schGoodsGroup*/) as salCnt2, " +
-	        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate2*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal2, " +
-	        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate3*/, /*schGoodsGroup*/) as salCnt3, " +
-	        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate3*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal3, " +
-	        "goods_daily_sales_amount(company_cd, gds_goods_id, /*officeCd*/, /*targetDate5*/, /*schGoodsGroup*/) as salCnt5, " +
-	        "goods_daily_sales_price(company_cd, gds_goods_id, /*officeCd*/, /*targetDate5*/, /*schGoodsGroup*/, /*isZeinuki*/) as salTotal5 " +
-			"/*END*/" +
-	        "from " +
-	        "(" +
-			"  SELECT gop1.* " +
-			"  FROM goods_of_period gop1 " +
-
-			"  INNER JOIN ( " +
-			"    SELECT company_cd, gds_goods_id, MAX(op_start_date) AS op_start_date " +
-			"    FROM goods_of_period " +
-			"    WHERE company_cd = /*companyCd*/ " +
-
-			// 2018/9/4 追加（下記）
-			"    AND EXISTS (" +
-			"        SELECT 1 " +
-			"          FROM tenpo_group_mapping tgm" +
-			"         WHERE tgm.company_cd = /*companyCd*/ " +
-			"           AND tgm.tenpo_group_no = goods_of_period.tenpo_group_no " +
-			"           AND tgm.office_cd = /*officeCd*/ " +
-			"    ) " +
-
-			"    AND TO_CHAR(op_start_date, 'YYYYMMDD') <= /*targetDate1*/ " +
-			"    AND (TO_CHAR(op_end_date, 'YYYYMMDD') >= /*targetDate1*/ OR op_end_date = '9999-12-31 00:00:00') " +
-			"    GROUP BY company_cd, gds_goods_id " +
-			"  ) gop2 " +
-			"  ON gop1.company_cd = gop2.company_cd " +
-			"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
-			"  AND gop1.op_start_date = gop2.op_start_date" +
-			") gop " +
-	        "where " +
-		        "company_cd = /*companyCd*/ " +
-				"/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
-		        "and gds_goods_group = /*schGoodsGroup*/ " +
-				"/*END*/" +
-				"/*IF selTabNo != null && 0 != selTabNo*/" +
-		        "and gds_sales_kbn = /*selTabNo*/ " +
-		        "/*END*/" +
-		        "group by " +
-		        "salCnt1, " +
+		        "(select " +
 		        "gds_goods_group, " +
-		        "kbnCd,  " +
-		        "kbnName,  " +
+		        "gds_goods_id as kbnCd, " +
+		        "gds_goods_name as kbnName, " +
 		        "gds_goods_name_kana, " +
-		        "salTotal1,  " +
-		        "salCnt2,  " +
-		        "salTotal2,  " +
-		        "salCnt3,  " +
-		        "salTotal3,  " +
-		        "salCnt5,  " +
-		        "salTotal5  " +
-        ") as slt " +
-        "/*IF sortType02113 != null*/" +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_KBN_NAME_ASC*/ " +
-			"order by gds_goods_name_kana asc ,  kbnCd asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_KBN_NAME_DESC*/ " +
-			"order by gds_goods_name_kana desc , kbnCd desc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT1_ASC*/ " +
-			"order by salCnt1 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT1_DESC*/ " +
-			"order by salCnt1 desc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL1_ASC*/ " +
-			"order by salTotal1 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL1_DESC*/ " +
-			"order by salTotal1 desc ) v /*END*/ " +
+				"/*IF cutGdsGoodsNameSize!=null */ " +
+				"CASE WHEN /*cutGdsGoodsNameSize*/15 < CHAR_LENGTH( gds_goods_name ) " +
+				"     THEN SUBSTR( gds_goods_name,1,/*cutGdsGoodsNameSize*/15) || '...' " +
+				"     ELSE COALESCE(gds_goods_name, '　') " +
+				"END AS kbnCutNameDsp " +
+				"/*END*/" +
+				"/*IF cutGdsGoodsNameSize==null */ " +
+					",gds_goods_name as kbnCutNameDsp " +
+				"/*END*/" +
+				"/*END*/" +
+		        "from " +
+		        "(" +
+				"  SELECT gop1.* " +
+				"  FROM goods_of_period gop1 " +
 
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT2_ASC*/ " +
-			"order by salCnt2 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT2_DESC*/ " +
-			"order by salCnt2 desc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL2_ASC*/ " +
-			"order by salTotal2 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL2_DESC*/ " +
-			"order by salTotal2 desc ) v /*END*/ " +
+				"  INNER JOIN ( " +
+				"    SELECT company_cd, gds_goods_id, MAX(op_start_date) AS op_start_date " +
+				"    FROM goods_of_period " +
+				"    WHERE company_cd = /*companyCd*/ " +
 
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT3_ASC*/ " +
-			"order by salCnt3 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT3_DESC*/ " +
-			"order by salCnt3 desc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL3_ASC*/ " +
-			"order by salTotal3 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL3_DESC*/ " +
-			"order by salTotal3 desc ) v /*END*/ " +
+				// 2018/9/4 追加（下記）
+				"    AND EXISTS (" +
+				"        SELECT 1 " +
+				"          FROM tenpo_group_mapping tgm" +
+				"         WHERE tgm.company_cd = /*companyCd*/ " +
+				"           AND tgm.tenpo_group_no = goods_of_period.tenpo_group_no " +
+				"           AND tgm.office_cd = /*officeCd*/ " +
+				"    ) " +
 
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT4_ASC*/ " +
-			"order by salCnt5 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALCNT4_DESC*/ " +
-			"order by salCnt5 desc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL4_ASC*/ " +
-			"order by salTotal5 asc ) v /*END*/ " +
-		"/*IF sortType02113==@jp.co.groony.hm.HmConst@SORT_SALTOTAL4_DESC*/ " +
-			"order by salTotal5 desc ) v /*END*/ " +
-
-	"-- ELSE " +
-    	"order by  gds_goods_name_kana asc , kbnCd asc ) v " +
-	"/*END*/"
+				"    AND TO_CHAR(op_start_date, 'YYYYMMDD') <= /*targetDate1*/ " +
+				"    AND (TO_CHAR(op_end_date, 'YYYYMMDD') >= /*targetDate1*/ OR op_end_date = '9999-12-31 00:00:00') " +
+				"    GROUP BY company_cd, gds_goods_id " +
+				"  ) gop2 " +
+				"  ON gop1.company_cd = gop2.company_cd " +
+				"  AND gop1.gds_goods_id = gop2.gds_goods_id " +
+				"  AND gop1.op_start_date = gop2.op_start_date" +
+				") gop " +
+		        "where " +
+			        "company_cd = /*companyCd*/ " +
+					"/*IF schGoodsGroup!=null && !\"0\".equals(schGoodsGroup)*/ " +
+			        "and gds_goods_group = /*schGoodsGroup*/ " +
+					"/*END*/" +
+					"/*IF selTabNo != null && 0 != selTabNo*/" +
+			        "and gds_sales_kbn = /*selTabNo*/ " +
+			        "/*END*/" +
+			        "group by " +
+			        "gds_goods_group, " +
+			        "kbnCd,  " +
+			        "kbnName,  " +
+			        "gds_goods_name_kana " +
+			 ") as slt " +
+    	") v "
 		)
 	@Arguments( { "companyCd", "officeCd", "schGoodsGroup", "cutGdsGoodsNameSize", "targetDate1", "targetDate2", "targetDate3", "targetDate5","sortType02113", "selTabNo", "isZeinuki"  })
 	public int selectTotalCount(Integer companyCd, Integer officeCd, String schGoodsGroup, Integer cutGdsGoodsNameSize, String targetDate1, String targetDate2, String targetDate3, String targetDate5
