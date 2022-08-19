@@ -203,7 +203,16 @@ public class hmmk010STask extends HmSTask {
 
 			message = message.replace("{reservationStartTime}", reservationStartTime);
 			message = message.replace("{reservationEndTime}", GrDate.timestampToStr(reservationDto.getReservationEndTime(), "H:mm"));
-			message = message.replace("{tantouName}", GrStr.nullChanged(reservationDto.getTantouName(), "指名なし") );
+
+			//LiveMembers文言変更カスタマイズフラグ
+			boolean shopMessageConvertFlg = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(reservationDto.getCompanyCd(), null, HmConst.LM_CUSTOMIZE_SHOP_MESSAGE_CONVERT));
+			if(shopMessageConvertFlg) {
+				//カスタマイズ：担当名の削除 改行コード２パターン
+				message = message.replace("■担当：\n{tantouName}\n\n", "");
+				message = message.replace("■担当：\r\n{tantouName}\r\n\r\n", "");
+			} else {
+				message = message.replace("{tantouName}", GrStr.nullChanged(reservationDto.getTantouName(), "指名なし") );
+			}
 		}
 
 		if(reservationDetailsList != null){

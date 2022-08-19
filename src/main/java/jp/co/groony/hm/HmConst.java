@@ -8574,6 +8574,11 @@ public class HmConst {
 	 */
 	public static final String SYNERGYJAPAN_HMML01106_ADDITIONAL_MESSAGE = "synergyjapan_hmml01106_additional_message";
 
+	/**
+	 * LiveMembers文言変更カスタマイズ 「担当」表記を「店舗」表記へ切替
+	 */
+	public static final String LM_CUSTOMIZE_SHOP_MESSAGE_CONVERT = "lm.customize.shop.message.convert";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

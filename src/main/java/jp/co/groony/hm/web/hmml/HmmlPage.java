@@ -13,6 +13,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.seasar.framework.aop.annotation.RemoveSession;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.RedirectScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.Required;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPage;
 import jp.co.groony.hm.HmPreView;
@@ -41,12 +47,6 @@ import jp.co.groony.hm.web.hmml.hmml030.Hmml03030Page;
 import jp.co.groony.hm.web.hmml.hmml030.Hmml03090Page;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.aop.annotation.RemoveSession;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.RedirectScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * ページクラスの抽象クラス
@@ -733,6 +733,19 @@ public abstract class HmmlPage extends HmPage {
 	 */
 	public boolean isLmappMultiLogin() {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(null, null, HmConst.PARAM_LMAPP_MULTI_LOGIN));
+	}
+
+	/**
+	 * LiveMembers文言変更カスタマイズ 「担当」表記を「店舗」表記へ切替
+	 * @return
+	 */
+	public boolean isShopMessageConvert() {
+
+		if(HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.LM_CUSTOMIZE_SHOP_MESSAGE_CONVERT))){
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 }
