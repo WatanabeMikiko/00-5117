@@ -233,16 +233,17 @@ public class Hmml00501Logic extends HmmlLogic {
 			break;
 		}
 
+		boolean shopMessageConvertFlg = page.isShopMessageConvert();
 
 		try {
 			//予約取消メール送信（店舗向け）
-			this.sendMailTenpo(officeDto,  kokyakuDto, reservationDto, reservationDetailsList, courseTicketList, page.displayServicePriceFlg, page.rsvDataDto, shopName);
+			this.sendMailTenpo(officeDto,  kokyakuDto, reservationDto, reservationDetailsList, courseTicketList, page.displayServicePriceFlg, page.rsvDataDto, shopName,shopMessageConvertFlg);
 		} catch (Exception ex) {
 			Hmml00501Page.clog.error("店舗への予約確認メール送信でException発生", ex);
 		}
 		//予約取消メール送信（会員向け）
 		this.sendMailKaiin(officeDto,  kokyakuDto, reservationDto, reservationDetailsList, courseTicketList,
-				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.rsvDataDto, shopName, page.lmGoodsDispTaxKbn);
+				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.rsvDataDto, shopName, page.lmGoodsDispTaxKbn, shopMessageConvertFlg);
 
 	}
 
@@ -279,7 +280,8 @@ public class Hmml00501Logic extends HmmlLogic {
 													, List<ReservationDetailsDto> reservationDetailsList
 													,List<SalesCourseTicketsDetailsDto> courseTicketList
 													,boolean displayServiceTimeFlg, boolean displayServicePriceFlg
-													, ReservationDataDto rsvDataDto, String shopName, String lmGoodsDispTaxKbn) {
+													, ReservationDataDto rsvDataDto, String shopName, String lmGoodsDispTaxKbn
+													, boolean shopMessageConvertFlg) {
 
 		if (message == null) {
 			return null;
@@ -337,6 +339,10 @@ public class Hmml00501Logic extends HmmlLogic {
 
 			message = message.replace("{reservationStartTime}", reservationStartTime);
 			message = message.replace("{reservationEndTime}", GrStr.nullChanged(GrDate.timestampToStr(reservationDto.getReservationEndTime(), "H:mm"),""));
+			if(shopMessageConvertFlg) {
+				//カスタマイズ：担当名の削除
+				message = message.replace("■担当：\n{tantouName}\n\n", "");
+			}
 			message = message.replace("{tantouName}", GrStr.nullChanged(reservationDto.getTantouName(), HmConst.NONE_STAFF_NAME) );
 		}
 
@@ -375,7 +381,7 @@ public class Hmml00501Logic extends HmmlLogic {
 			, ReservationDto reservationDto, List<ReservationDetailsDto> reservationDetailsList
 			, List<SalesCourseTicketsDetailsDto> courseTicketList
 			,boolean displayServiceTimeFlg, boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName,
-			String lmGoodsDispTaxKbn) {
+			String lmGoodsDispTaxKbn, boolean shopMessageConvertFlg) {
 
 		if (GrStr.isBlank(kokyakuDto.getKyaMailAddress())) return;
 
@@ -398,7 +404,7 @@ public class Hmml00501Logic extends HmmlLogic {
 		//本文
 		String text = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_BODY); //hmml00501.mail.body
 		text = this.replaceMessage(text, officeDto, kokyakuDto, reservationDto, reservationDetailsList, courseTicketList,
-				displayServiceTimeFlg, displayServicePriceFlg, rsvDataDto, shopName, lmGoodsDispTaxKbn);
+				displayServiceTimeFlg, displayServicePriceFlg, rsvDataDto, shopName, lmGoodsDispTaxKbn, shopMessageConvertFlg);
 
 		//送信者アドレス
 		String fromMadd = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_FROM_ADDRESS); //hmml00501.mail.from.address
@@ -431,7 +437,8 @@ public class Hmml00501Logic extends HmmlLogic {
 	protected String replaceTenpoMessage(String text, OfficeDto officeDto
 			, ReservationDto reservationDto, List<ReservationDetailsDto> reservationDetailsList
 			, List<SalesCourseTicketsDetailsDto> courseTicketList,
-			KokyakuDto kokyakuDto, boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName) {
+			KokyakuDto kokyakuDto, boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName,
+			boolean shopMessageConvertFlg) {
 
 		text = text.replace("{shopName}", shopName);
 
@@ -465,6 +472,10 @@ public class Hmml00501Logic extends HmmlLogic {
 		String tantouName = reservationDto.getTantouName();
 		if(GrStr.isBlank(tantouName))
 			tantouName = HmConst.NONE_STAFF_NAME;	// 指名なし
+		if(shopMessageConvertFlg) {
+			//カスタマイズ：担当名の削除
+			text = text.replace("担当者：\n{tantouName}\n", "");
+		}
 		text = text.replace("{tantouName}", tantouName);
 		//会員番号
 		text = text.replace("{kaiinNo}",  GrStr.nullChanged(kokyakuDto.getKyaPublicKaiinNo(), ""));
@@ -502,7 +513,8 @@ public class Hmml00501Logic extends HmmlLogic {
 		OfficeDto officeDto, KokyakuDto kokyakuDto,
 		ReservationDto reservationDto, List<ReservationDetailsDto> reservationDetailsList
 		,List<SalesCourseTicketsDetailsDto> courseTicketList
-		,boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName) {
+		,boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName,
+		boolean shopMessageConvertFlg) {
 
 		if (GrStr.isBlank(officeDto.getOfMail())) return;
 
@@ -519,7 +531,7 @@ public class Hmml00501Logic extends HmmlLogic {
 
 		//本文
 		String text = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_TENPO_BODY); //hmml00501.mail.tenpo.body
-		text = this.replaceTenpoMessage(text, officeDto, reservationDto, reservationDetailsList, courseTicketList, kokyakuDto, displayServicePriceFlg, rsvDataDto, shopName);
+		text = this.replaceTenpoMessage(text, officeDto, reservationDto, reservationDetailsList, courseTicketList, kokyakuDto, displayServicePriceFlg, rsvDataDto, shopName,shopMessageConvertFlg);
 		//送信者アドレス
 		String fromMadd = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_TENPO_FROM_ADDRESS); //hmml00501.mail.tenpo.from.address
 		//送信者表示名
