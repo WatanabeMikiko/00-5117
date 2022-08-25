@@ -96,6 +96,11 @@ public abstract class Hmmk01013STask extends HmSTask {
 					clog.info("□□□□□処理対象外 ( " + posTermDto.getCompanyCd().toString() + " ) SKIP□□□□□");
 					continue;
 				}
+				// 外部予約を使用していないPOSはスキップする
+				if (false == posTermDto.getUsingHpbReservationImportMail() ) {
+					clog.info("■■■■■外部予約未使用 ( " + posTermDto.getCompanyCd().toString() + "_" + posTermDto.getOfficeCd().toString() + "_" + posTermDto.getPotTermId() + " ) SKIP■■■■■");
+					continue;
+				}
 
 				sbMailAddr = new StringBuffer();
 				sbMailAddr.append(system);

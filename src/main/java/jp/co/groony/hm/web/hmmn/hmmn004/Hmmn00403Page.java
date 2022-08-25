@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.web.hmmn.hmmn004;
 
@@ -23,13 +23,13 @@ import jp.co.groony.hm.web.hmmn.HmmnPage;
  */
 public class Hmmn00403Page extends HmmnPage{
 
-	
+
 /*----------------------------------------------*/
 /* 画面入力項目									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 /*----------------------------------------------*/
 /* 画面表示項目									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * 会社コード
 	 */
@@ -113,6 +113,11 @@ public class Hmmn00403Page extends HmmnPage{
 	 */
 	@PageScope
 	public boolean testModeFlag;
+	/**
+	 * 外部予約利用(true:利用あり、false:利用なし)
+	 */
+	@PageScope
+	public boolean usingHpbReservationImportMail;
 
 	/**
 	 * POSレジ情報一覧Index
@@ -132,23 +137,23 @@ public class Hmmn00403Page extends HmmnPage{
 /*----------------------------------------------*/
 /*----------------------------------------------*/
 /* メンバ変数									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * 画面ロジック
 	 */
 	public transient PosTermDao posTermDao;
-		
+
 /*----------------------------------------------*/
 /* メソッド										*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * @return
 	 */
 	public Class<?> initialize() {
-	
+
 		return null;
 	}
-	
+
 	/**
 	 * @return
 	 */
@@ -156,10 +161,10 @@ public class Hmmn00403Page extends HmmnPage{
 
 		//POSレジ情報一覧取得
 		this.ptItems = this.posTermDao.selectPosSyncDownManagement();
-		
+
 		//レイアウト情報設定
 		this.setInfoForLayout();
-		  
+
 		return null;
 	}
 
@@ -176,13 +181,13 @@ public class Hmmn00403Page extends HmmnPage{
 	 * @return
 	 */
 	public String getLayout(){
-		
+
 		return HmConst.HMMN_LAYOUT_HTML;
 	}
 
 	/**
 	 * 更新
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doUpdate() {
@@ -192,6 +197,7 @@ public class Hmmn00403Page extends HmmnPage{
 		posTermDto.setOsVersionCheckFlag(ptDto.isOsVersionCheckFlag());
 		posTermDto.setSyncDateCheckFlag(ptDto.isSyncDateCheckFlag());
 		posTermDto.setTestModeFlag(ptDto.isTestModeFlag());
+		posTermDto.setUsingHpbReservationImportMail(ptDto.getUsingHpbReservationImportMail());
 		int cnt = this.posTermDao.update(posTermDto);
 		List<Object> olist = new ArrayList<Object>();
 		olist.add(cnt);

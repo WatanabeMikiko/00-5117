@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" 
- xmlns:te="http://www.seasar.org/teeda/extension" 
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
 xml:lang="ja" lang="ja">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -92,6 +92,7 @@ window.onload = function() {
 		<th style="width:100px;">OSバージョン<br/>チェック</th>
 		<th style="width:100px;">未同期<br/>チェック</th>
 		<th style="width:100px;">テストモード</th>
+		<th style="width:100px;">外部予約利用</th>
 		<th style="width:80px;">操作</th>
 	</thead>
 	<!-- 繰り返し -->
@@ -144,6 +145,9 @@ window.onload = function() {
 		</td>
 		<td style="text-align:center;">
 			<input type="checkbox" id="testModeFlag" />
+		</td>
+		<td style="text-align:center;">
+			<input type="checkbox" id="usingHpbReservationImportMail" />
 		</td>
 		<td style="text-align:center;">
 			<input type="submit" id="doUpdate" value="更新" />

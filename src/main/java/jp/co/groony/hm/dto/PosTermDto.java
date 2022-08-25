@@ -174,6 +174,10 @@ public class PosTermDto implements Serializable {
 	 * 顧客マッピングステータス
 	 */
 	private Integer kokyakuMappingStatus;
+	/**
+	 * 外部予約メール取り込み利用有無
+	 */
+	private boolean usingHpbReservationImportMail;
 
 	/*-------------------------------------------------------*/
 	/*-	更新用画面保持項目									-*/
@@ -627,6 +631,20 @@ public class PosTermDto implements Serializable {
 	 */
 	public void setCancelReceivableApplyFlag(boolean cancelReceivableApplyFlag) {
 		this.cancelReceivableApplyFlag = cancelReceivableApplyFlag;
+	}
+
+	/**
+	 * @return usingHpbReservationImportMail
+	 */
+	public boolean getUsingHpbReservationImportMail() {
+		return usingHpbReservationImportMail;
+	}
+
+	/**
+	 * @param usingHpbReservationImportMail セットする usingHpbReservationImportMail
+	 */
+	public void setUsingHpbReservationImportMail(boolean usingHpbReservationImportMail) {
+		this.usingHpbReservationImportMail = usingHpbReservationImportMail;
 	}
 
 }
