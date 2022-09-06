@@ -285,7 +285,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"AND gop.gds_goods_id = gmt3.gmt_goods_id " +
 
 		"LEFT JOIN ( " +
-		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		"SELECT company_cd, office_cd, gdt_goods_id, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
 		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
 			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
 		"FROM goods_daily_sales_totale " +
@@ -293,7 +293,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"company_cd = /*companyCd*/ " +
 		"AND office_cd = /*officeCd*/ " +
 		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate4*/ and /*endOpenDate4*/ " +
-		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id " +
 		") gdt1 " +
 		"ON " +
 		"gop.company_cd = gdt1.company_cd " +
@@ -301,7 +301,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 
 
 		"LEFT JOIN ( " +
-		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		"SELECT company_cd, office_cd, gdt_goods_id, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
 		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
 			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
 		"FROM goods_daily_sales_totale " +
@@ -309,7 +309,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"company_cd = /*companyCd*/ " +
 		"AND office_cd = /*officeCd*/ " +
 		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate5*/ and /*endOpenDate5*/ " +
-		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id " +
 		") gdt2 " +
 		"ON " +
 		"gop.company_cd = gdt2.company_cd " +
@@ -589,7 +589,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"AND gop.gds_goods_id = gmt3.gmt_goods_id " +
 
 		"LEFT JOIN ( " +
-		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		"SELECT company_cd, office_cd, gdt_goods_id, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
 		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
 			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
 		"FROM goods_daily_sales_totale " +
@@ -597,7 +597,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"company_cd = /*companyCd*/ " +
 		"AND office_cd = /*officeCd*/ " +
 		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate4*/ and /*endOpenDate4*/ " +
-		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id " +
 		") gdt1 " +
 		"ON " +
 		"gop.company_cd = gdt1.company_cd " +
@@ -605,7 +605,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 
 
 		"LEFT JOIN ( " +
-		"SELECT company_cd, office_cd, gdt_goods_id, gdt_date, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
+		"SELECT company_cd, office_cd, gdt_goods_id, coalesce(SUM(gdt_amount), 0) s_gdt_amount " +
 		",CASE WHEN /*isZeinuki*/ THEN coalesce(SUM(gdt_sale_price), 0) - coalesce(SUM(gdt_consumption_tax), 0) " +
 			"ELSE coalesce(SUM(gdt_sale_price), 0) END as s_gdt_price " +
 		"FROM goods_daily_sales_totale " +
@@ -613,7 +613,7 @@ public interface GoodsMonthlySalesTotaleExpDao {
 		"company_cd = /*companyCd*/ " +
 		"AND office_cd = /*officeCd*/ " +
 		"AND to_char(gdt_date, 'yyyymmdd') between /*startOpenDate5*/ and /*endOpenDate5*/ " +
-		"GROUP BY company_cd, office_cd, gdt_goods_id, gdt_date " +
+		"GROUP BY company_cd, office_cd, gdt_goods_id " +
 		") gdt2 " +
 		"ON " +
 		"gop.company_cd = gdt2.company_cd " +
