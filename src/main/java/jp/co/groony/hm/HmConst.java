@@ -8035,11 +8035,6 @@ public class HmConst {
 	 */
 	public static final String SEIKYU_TOUKEI_RECEIPT_API_URL = "seikyu.toukei.receipt.api.url";
 
-	/**
-	 * 月別担当別売上実績件数取得のスリープ時間（ms）
-	 */
-	public static final String HMMA021LOGIC_SELECTMONTHLYHIKAKUCNT_THREAD_SLEEP = "Hmma021Logic.selectMonthlyHikakuCnt.thread.sleep";
-
 /*----------------------------------------------*/
 /* 売掛管理機能									*/
 /*----------------------------------------------*/

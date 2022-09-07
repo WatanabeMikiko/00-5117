@@ -219,12 +219,7 @@ public class Hmma02182Logic extends Hmma021Logic {
 		Map<String, List<SalesStaffGroupDailySummaryDto>> ssgdsMap = new HashMap<String, List<SalesStaffGroupDailySummaryDto>>();
 		Map<String, Integer> mtcMap = new HashMap<String, Integer>();
 		if (haUserIdList != null && haUserIdList.size() > 0) {
-			this.salesResultsTantouHikakuDao.createTableSalesStaffTempRivisitMonths2(companyCd, haUserIdList);
-			this.salesResultsTantouHikakuDao.createIndexSalesStaffTempRivisitMonths2();
-			//this.salesResultsTantouHikakuDao.createVacuumAnalyzeSalesStaffTempRivisitMonths2();
-
 			rivisitList = this.salesResultsTantouHikakuDao.selectRivisitMonths2(companyCd, startMonths, endMonths, haUserIdList);
-			this.salesResultsTantouHikakuDao.deleteTableSalesStaffTempRivisitMonths2();
 
 			// 担当別商品グループ集計を取得する。
 			List<SalesStaffGroupDailySummaryDto> ssgdsList =

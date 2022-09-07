@@ -4118,14 +4118,6 @@ public class Hmma021Logic extends HmmaLogic {
 	public int selectMonthlyHikakuCnt(Integer companyCd, Integer tenpoGroupNo, Integer year, Integer month,
 			String haUserGrpCd, boolean capacity0NonDisplayFlg) throws ParseException, InterruptedException{
 
-		long millis = 100L;
-		try {
-			millis = this.hmCommonLogic.getIntegerParam(companyCd, null,
-					HmConst.HMMA021LOGIC_SELECTMONTHLYHIKAKUCNT_THREAD_SLEEP).longValue();
-		} catch (Exception e) {
-			clog.error("パラメータ取得エラー", e);
-		}
-
 		//集計月作成
 		Timestamp startDate = GrDate.dateToTimestamp(GrDate.strToDate3(year+ "/" + month + "/1" , "yyyy/MM/dd"));
 		Calendar cal = Calendar.getInstance();
@@ -4144,18 +4136,8 @@ public class Hmma021Logic extends HmmaLogic {
 
 		TenpoGroupDto tgDto = this.tenpoGroupDao.selectByCompanyCdTenpoGroupNo(companyCd, tenpoGroupNo);
 
-		int cnt = 0;
-		try {
-			this.salesResultsTantouHikakuDao.createSalBetweenTemp(companyCd, startDate, endDate);
-			Thread.sleep(millis);
-			this.salesResultsTantouHikakuDao.createSalBetweenTempPkey();
-			Thread.sleep(millis);
-			cnt = this.salesResultsTantouHikakuDao.selectSalesResultsTantouCntTemp(companyCd, tenpoGroupNo, null,
+		int cnt = this.salesResultsTantouHikakuDao.selectSalesResultsTantouCntTemp(companyCd, tenpoGroupNo, null,
 				true, startDate, endDate, haUserGrpCd, capacity0NonDisplayFlg, tgDto.getTenpoGroupKbn());
-		} finally {
-			this.salesResultsTantouHikakuDao.deleteSalBetweenTemp();
-			Thread.sleep(millis);
-		}
 
 		return cnt;
 	}

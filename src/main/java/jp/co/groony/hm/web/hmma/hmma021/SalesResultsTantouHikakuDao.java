@@ -1283,7 +1283,12 @@ public interface SalesResultsTantouHikakuDao {
 	 * @param haUserId		販促ユーザID
 	 * @return 再来店分析データ
 	 */
-	@Sql(	"SELECT " +
+	@Sql(
+			"WITH sales_staff_temp_rivisit_months2 AS (" +
+			"SELECT company_cd, office_cd, term_id, sales_no, ha_user_id FROM sales_staff " +
+			"WHERE company_cd = /*companyCd*/ AND ha_user_id IN /*haUserId*/('a') " +
+			") " +
+			"SELECT " +
 				"revisit.ha_user_id, " +
 				"revisit.visit_kbn, " +
 				"SUM(revisit.visit) AS visit_cnt, " +
@@ -1365,39 +1370,6 @@ public interface SalesResultsTantouHikakuDao {
 				"revisit.visit_kbn ")
 	@Arguments( { "companyCd", "startMonth", "endMonth", "haUserId" })
 	public List<Map<String, Object>> selectRivisitMonths2(Integer companyCd, String startMonth, String endMonth, List<String> haUserId);
-
-	/**
-	 * 担当別売上テンポラリ作成
-	 *
-	 * @param companyCd 会社コード
-	 * @param haUserId  販促ユーザID
-	 */
-	@Sql("CREATE TEMPORARY TABLE sales_staff_temp_rivisit_months2 AS "
-			+ "SELECT company_cd, office_cd, term_id, sales_no, ha_user_id FROM sales_staff "
-			+ "WHERE company_cd = /*companyCd*/ AND ha_user_id IN /*haUserId*/('a') ")
-	@Arguments( { "companyCd", "haUserId" })
-	public void createTableSalesStaffTempRivisitMonths2(Integer companyCd, List<String> haUserId);
-
-	/**
-	 * 担当別売上テンポラリインデックス作成
-	 */
-	@Sql("CREATE INDEX idx_sales_staff_temp_idx_rivisit_months2 " + "ON sales_staff_temp_rivisit_months2 "
-			+ "USING btree(company_cd, office_cd, term_id, sales_no) ")
-	public void createIndexSalesStaffTempRivisitMonths2();
-
-	/**
-	 * 担当別売上テンポラリ VACUUM ANALYZE
-	 */
-	@Sql(
-			"VACUUM ANALYZE sales_staff_temp_rivisit_months2"
-			)
-	public void createVacuumAnalyzeSalesStaffTempRivisitMonths2();
-
-	/**
-	 * 担当別売上テンポラリ削除
-	 */
-	@Sql("DROP TABLE IF EXISTS sales_staff_temp_rivisit_months2;")
-	public void deleteTableSalesStaffTempRivisitMonths2();
 
 	/**
 	 * リピート客数 取得
@@ -3857,54 +3829,6 @@ public interface SalesResultsTantouHikakuDao {
 	public void deleteTableDiscountTicketTotalCountAndPrice();
 
 	/**
-	 * 期間売上テンポラリ作成 (temp_sal_between)
-	 *
-	 * @param companyCd
-	 *            会社コード
-	 * @param startDate
-	 *            開始日
-	 * @param endDate
-	 *            終了日
-	 */
-	@Sql(	"CREATE TEMPORARY TABLE " +
-				"temp_sal_between AS " +
-			"SELECT " +
-				"* " +
-			"FROM " +
-				"sales " +
-			"WHERE " +
-				"company_cd = /*companyCd*/ " +
-			"AND " +
-				"sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ ")
-	@Arguments({ "companyCd", "startDate", "endDate" })
-	public void createSalBetweenTemp(Integer companyCd, Timestamp startDate, Timestamp endDate);
-
-	/**
-	 * 期間売上テンポラリ主キー作成 (temp_sal_between)
-	 *
-	 */
-	@Sql(	"ALTER TABLE temp_sal_between " +
-			"ADD CONSTRAINT temp_sal_between_pkey " +
-			"PRIMARY KEY(company_cd, office_cd, sal_term_id, sales_no) ")
-	public void createSalBetweenTempPkey();
-
-	/**
-	 * temp_sal_between VACUUM ANALYZE
-	 */
-	@Sql(
-			"VACUUM ANALYZE temp_sal_between"
-			)
-	public void createVacuumAnalyzeTempSalBetween();
-
-
-	/**
-	 * 期間売上テンポラリ削除 (temp_sal_between)
-	 *
-	 */
-	@Sql("DROP TABLE IF EXISTS temp_sal_between ")
-	public void deleteSalBetweenTemp();
-
-	/**
 	 * 店舗別担当件数取得（中間テーブル対応）
 	 *
 	 * @param companyCd
@@ -3918,7 +3842,18 @@ public interface SalesResultsTantouHikakuDao {
 	 * @param tenpoGroupKbn
 	 * @return
 	 */
-	@Sql(	"SELECT " +
+	@Sql(
+			"WITH temp_sal_between AS (" +
+			"SELECT " +
+					"* " +
+				"FROM " +
+					"sales " +
+				"WHERE " +
+					"company_cd = /*companyCd*/ " +
+				"AND " +
+					"sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+			") " +
+			"SELECT " +
 				"COUNT(1) " +
 			"FROM ( " +
 				"SELECT DISTINCT " +
