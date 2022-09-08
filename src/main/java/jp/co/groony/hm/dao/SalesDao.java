@@ -352,6 +352,68 @@ public interface SalesDao {
 	@Arguments( { "companyCd", "officeCd", "kaiinNo", "under9" })
 	public List<SalesDto> selectLastSales( Integer companyCd, Integer officeCd, String kaiinNo, boolean under9 );
 
+//	/**
+//	 * 指定顧客の最新から1つ前の売上を取得
+//	 * @param sales
+//	 * @return
+//	 */
+//	@Sql(
+//			"SELECT " +
+//				"sal.company_cd, " +
+//				"sal.office_cd, " +
+//				"sal.sal_term_id, " +
+//				"sal.sales_no, " +
+//				"sal.sales_date AS sal_sales_date, " +
+//				"sal.sal_group_no, " +
+//				"COALESCE(hu.ha_user_id,sal.sal_ha_user_id) AS sal_ha_user_id, " +
+//				"COALESCE(hu.ha_user_name,sal.sal_ha_user_name) AS sal_ha_user_name, " +
+//				"sal_kaiin_no, " +
+//				"sal.sales_date, " +
+//				"sal.sal_total " +
+//			"FROM ( " +
+//				"SELECT " +
+//					"company_cd, " +
+//					"office_cd, " +
+//					"sal_term_id, " +
+//					"sales_no, " +
+//					"sal_group_no, " +
+//					"sal_ha_user_id, " +
+//					"sal_ha_user_name, " +
+//					"sal_kaiin_no, " +
+//					"MAX(sal_sales_date) AS sales_date, " +
+//					"SUM(sal_total) AS sal_total " +
+//				"FROM " +
+//					"/*IF under9 ==  true*/sales/*companyCd*/ /*END*/" +
+//					"/*IF under9 == false*/sales              /*END*/" +
+//				"WHERE " +
+//					"company_cd = /*companyCd*/ " +
+//					"AND office_cd = /*officeCd*/ " +
+//					"AND sal_kaiin_no = /*kaiinNo*/ " +
+//					"AND sal_returned_flg = '"+HmConst.POS_RETURNED_SAL+"' " +
+//				"GROUP BY " +
+//					"company_cd, " +
+//					"office_cd, " +
+//					"sal_term_id, " +
+//					"sales_no, " +
+//					"sal_group_no, " +
+//					"sal_ha_user_id, " +
+//					"sal_ha_user_name, " +
+//					"sal_kaiin_no " +
+//				"ORDER BY " +
+//					"sales_date DESC " +
+//				"LIMIT 2 " +
+//			") sal " +
+//			"LEFT JOIN " +
+//				"hansoku_user hu " +
+//			"ON " +
+//				"hu.company_cd = /*companyCd*/ " +
+//				"AND hu.ha_user_id = sal.sal_ha_user_id " +
+//			"ORDER BY " +
+//				"sal.sales_date ASC LIMIT 1"
+//			)
+//	@Arguments( { "companyCd", "officeCd", "kaiinNo", "under9" })
+//	public SalesDto selectOnePreviousSales( Integer companyCd, Integer officeCd, String kaiinNo, boolean under9 );
+
 	/**
 	 * 休日に売上があるかチェック
 	 * @author shimajiri;2010/12/09

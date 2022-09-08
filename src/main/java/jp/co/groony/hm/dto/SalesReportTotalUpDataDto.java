@@ -156,6 +156,10 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	 */
 	private String kya_name;
 	/**
+	 * 初回来店日
+	 */
+	private Date fv_open_date;
+	/**
 	 * 社販
 	 */
 	private Boolean sal_company_sales_flag;
@@ -998,5 +1002,17 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	 */
 	public void setKya_public_kaiin_no(String kya_public_kaiin_no) {
 		this.kya_public_kaiin_no = kya_public_kaiin_no;
+	}
+	/**
+	 * @return fv_open_Date
+	 */
+	public Date getFv_open_date() {
+		return fv_open_date;
+	}
+	/**
+	 * @param fv_open_Date セットする fv_open_Date
+	 */
+	public void setFv_open_date(Date fv_open_Date) {
+		this.fv_open_date = fv_open_Date;
 	}
 }

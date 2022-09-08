@@ -661,6 +661,12 @@ public class Hmma021C9Page extends Hmma021Page {
 	@PageScope
 	public Boolean ventureBankHmma021c9Csv;
 
+	/**
+	 * シナジージャパン様CSVカスタマイズフラグ
+	 */
+	@PageScope
+	public Boolean synergyJapanHmma021c9Csv;
+
 	/*----------------------------------------------*/
 	/* メソッド 									*/
 	/*----------------------------------------------*/
@@ -745,6 +751,14 @@ public class Hmma021C9Page extends Hmma021Page {
 			this.ventureBankHmma021c9Csv = false;
 		} else {
 			this.ventureBankHmma021c9Csv = true;
+		}
+
+		// シナジージャパン様CSVカスタマイズ有無
+		String sjparam = this.hmCommonLogic.getStrParam( this.hansokuUserDto.getCompanyCd(), null, HmConst.SYNERGYJAPAN_HMMA021C9_CUSTOM_CSV);
+		if (sjparam == null || !sjparam.equals(HmConst.PARAM_ON)) {
+			this.synergyJapanHmma021c9Csv = false;
+		} else {
+			this.synergyJapanHmma021c9Csv = true;
 		}
 
 		return null;
@@ -1065,6 +1079,63 @@ public class Hmma021C9Page extends Hmma021Page {
 		this.csvExportFlg = false;
 
 		this.hmma021C9Logic.createExportFileLtv(this.tmpFolder, this.ecSiteAble, this.hansokuUserDto.getCompanyCd(), Integer.valueOf(this.schTenpoGroup),
+				this.analyzeSta, this.analyzeEnd, this.showAccountReceivable, this.targetSalesNo);
+
+		String filename = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+			HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + this.tmpFolder +
+			File.separator + HmConst.EXPDATA_CSV_PATH;
+
+		final File file = new File(filename);
+		this.response.setContentType( "binary/octet-stream" );
+
+		String disHeader = "Attachment;Filename=\"" + file.getName();
+		String ret = this.getEncodedStringByBrowser( file.getName() );
+		if( false == GrStr.isBlank( ret ) ) {
+			disHeader = "Attachment;Filename=\"" + ret + "\"";
+		}
+		this.response.setHeader( "Content-Disposition", disHeader );
+		OutputStream os = null;
+		try {
+			os = response.getOutputStream();
+			os.write(FileUtil.getBytes(file));
+		} catch (IOException e) {
+			Throwable cause = e.getCause();
+			if (!CancelUtil.isCancelled(cause)) {
+				throw new AppFacesException("E0000002");
+			} else {
+//					System.out.println("user cancelled....");
+			}
+		} finally {
+			try {
+				os.close();
+			} catch (final IOException e) {
+			}
+		}
+		this.facesContext.responseComplete();
+
+		this.csvExportFlg = true;
+	}
+
+	/**
+	 * CSVデータのエクスポート(シナジージャパンカスタマイズ)
+	 *
+	 * @throws IOException
+	 */
+	public void doExportSynergyJapan() throws IOException {
+
+//		Integer limit = this.hmCommonLogic.getIntegerParam( this.hansokuUserDto.getCompanyCd(), null, "hmma021C9.pdf_export.limit.count");
+//		if(limit == null)limit = 1000;
+//
+//		if(this.allDataCnt > limit){
+//			final List<Object> li = new ArrayList<Object>();
+//			li.add(Integer.valueOf(limit + 1));
+//			li.add(limit);
+//			throw new SRuntimeException("Iapp1219", li.toArray());
+//		}
+
+		this.csvExportFlg = false;
+
+		this.hmma021C9Logic.createExportFileSynergyJapan(this.tmpFolder, this.ecSiteAble, this.hansokuUserDto.getCompanyCd(), Integer.valueOf(this.schTenpoGroup),
 				this.analyzeSta, this.analyzeEnd, this.showAccountReceivable, this.targetSalesNo);
 
 		String filename = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +

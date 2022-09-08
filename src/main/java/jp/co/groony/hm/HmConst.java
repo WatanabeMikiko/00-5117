@@ -8570,6 +8570,11 @@ public class HmConst {
 	public static final String SYNERGYJAPAN_HMML01106_ADDITIONAL_MESSAGE = "synergyjapan_hmml01106_additional_message";
 
 	/**
+	 * シナジージャパン様カスタマイズ 会計詳細CSVエクスポート hmma021C9 export csv for SYNERGY-JAPAN
+	 */
+	public static final String SYNERGYJAPAN_HMMA021C9_CUSTOM_CSV = "synergyjapan_hmma021c9_custom_csv";
+
+	/**
 	 * LiveMembers文言変更カスタマイズ 「担当」表記を「店舗」表記へ切替
 	 */
 	public static final String LM_CUSTOMIZE_SHOP_MESSAGE_CONVERT = "lm.customize.shop.message.convert";

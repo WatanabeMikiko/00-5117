@@ -176,6 +176,8 @@ public class SalesReportTotalUpLogic {
 
 				dstDto.setKya_public_kaiin_no(srcDto.getKya_public_kaiin_no());
 
+				dstDto.setFv_open_date(srcDto.getFv_open_date());
+
 				if(!srcDto.isNoneDetailsFlag()){
 					//明細がある場合
 

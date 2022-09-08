@@ -653,6 +653,7 @@ public interface SalesReportTotalUpDao {
 				"sal.sal_open_date, " +	//売上営業日
 				"sal.sal_kaiin_no, " +	//会員番号
 				"COALESCE(kya.kya_name, sal.sal_kya_name) AS kya_name, " +//顧客名
+				"fvod.fv_open_date, " + //初回来店日
 				"sal.sal_company_sales_flag, " +//社販フラグ
 				"sal.sal_ha_user_name, " +		//担当者名
 				"sal.sal_nominate_flg, " +		//指名フラグ
@@ -670,6 +671,7 @@ public interface SalesReportTotalUpDao {
 				"COALESCE(sal.sal_sale_proceeds_receivable,0) AS sal_sale_proceeds_receivable, " +//売上[売掛]
 				"sal.sal_use_charge, " +						//利用チャージ
 				"huop_sal.ha_user_name AS reg_user_name, " +	//レジ担当
+				"huop_sal.ha_user_id AS reg_user_id, " + 		//レジ担当ID
 				"sal.sal_sale_proceeds_taxfree, " +				//売上金額[非課税商品券売上]
 				"skt.sal_group_sales_no, " +					//組客のレシート番号
 				"CASE WHEN NOT course_flag.course_flag " +		//売上明細番号
@@ -711,7 +713,7 @@ public interface SalesReportTotalUpDao {
 				// "COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) AS sad_working_mins, " +	//商品ごと施術時間
 				"CASE WHEN NOT course_flag.course_flag THEN COALESCE(EXTRACT(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) " +
 				"ELSE COALESCE(EXTRACT(EPOCH from CAST(ss.working_mins as timestamp with time zone)) / 60, 0) " +
-				"END as sad_working_mins, " + 
+				"END as sad_working_mins, " +
 				"COALESCE(rss.nominate_flg, false) AS sad_nominate_flg, " +						//商品ごと指名フラグ
 				"CASE WHEN NOT course_flag.course_flag AND sad.sad_ticket_kbn <> '0' " +//前受け金
 					"THEN sad.sad_sale_proceeds " +
@@ -886,6 +888,12 @@ public interface SalesReportTotalUpDao {
 				"AND oop.office_cd = sal.office_cd " +
 				"AND oop.op_start_date <= sal.sal_sales_date " +//売上日時 が 期間化開始日時 より後
 				"AND oop.op_end_date > sal.sal_sales_date " +	//売上日時 が 期間化終了日時 より前
+			"LEFT JOIN " +
+				"first_visit_open_date fvod " +
+			"ON " +
+				"fvod.company_cd = /*companyCd*/ " +
+				"AND fvod.office_cd = sal.office_cd " +
+				"AND fvod.kaiin_no = sal.sal_kaiin_no " +
 
 			//コースチケット解約
 			"LEFT JOIN " +
@@ -1040,6 +1048,7 @@ public interface SalesReportTotalUpDao {
 			"   , sadt.vat_relief_flag " +
 			"   , sat.gds_public_goods_cd " +
 			"   , sat.kya_public_kaiin_no " +
+			"   , sat.fv_open_date " +
 			" FROM " +
 			"   sales_data_temp sat  " +
 			"   LEFT JOIN sales_details_tax sadt  " +

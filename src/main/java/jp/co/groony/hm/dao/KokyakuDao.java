@@ -623,6 +623,20 @@ public interface KokyakuDao {
 	public int selCntBySchKey(KokyakuSKey skey, List<Integer> kokyakuCdList);
 
 	/**
+	 * 会員番号リストから顧客データを取得する
+	 * @param companyCd
+	 * @param kyaKaiinNoList
+	 * @return
+	 */
+	@Sql(
+			"SELECT * FROM kokyaku ko " +
+					"WHERE ko.company_cd = /*companyCd*/ " +
+					"AND ko.kya_kaiin_no IN /*kyaKaiinNoList*/(1)"
+		)
+	@Arguments( {"companyCd", "kyaKaiinNoList"})
+	public List<KokyakuDto> selectBySalKaiinNoList(Integer companyCd, List<String> kyaKaiinNoList);
+
+	/**
 	 * 上記、selCntBySchKeyに顧客グループ項目での検索条件を追加
 	 * @param skey
 	 * @param kokyakuCdList
