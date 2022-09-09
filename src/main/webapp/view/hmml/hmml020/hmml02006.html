@@ -120,7 +120,14 @@ function clickBackButton() {
 				<span class="slash">|</span>
 				<span class="sortname slidebar_right3">
 					<span id="isNotNullSchToukouUserName" te:omittag="true"><span id="schToukouUserName" te:omittag="true"/></span>
-					<span id="isNullSchToukouUserName" te:omittag="true">全スタッフ</span>
+					<span id="isNullSchToukouUserName" te:omittag="true">
+						<span id="isNotShopMessageConvert-1" te:omittag="true">
+							全スタッフ
+						</span>
+						<span id="isShopMessageConvert-1" te:omittag="true">
+							全店
+						</span>
+					</span>
 				</span>
 			</div>
 		</div>
@@ -356,7 +363,14 @@ function clickBackButton() {
 						<div class="displaytable">
 							<div class="slidesorttitle">
 								<div>
-									<h4>スタッフ</h4>
+									<h4>
+										<span id="isNotShopMessageConvert-2" te:omittag="true">
+											スタッフ
+										</span>
+										<span id="isShopMessageConvert-2" te:omittag="true">
+											店舗
+										</span>
+									</h4>
 								</div>
 							</div>
 							<div class="w70">
@@ -370,10 +384,26 @@ function clickBackButton() {
 						<ul>
 
 							<li>
-								<label onclick="selectToukouUserId(null, '全スタッフ');">
+								<span id="isNotShopMessageConvert-3" te:omittag="true">
+									<label onclick="selectToukouUserId(null, '全スタッフ');">
+										<div class="displaytable">
+											<div>
+												<p>全スタッフ<span class="sortnumber">(<span id="allOshiraseCntToukouUser" te:omittag="true"/>)</span></p>
+											</div>
+											<div>
+												<span id="isNotSelectToukouUserFlg" te:omittag="true">
+													<input type="radio" name="sort3" value="" checked="checked" />
+													<span class="lmradio"></span>
+												</span>
+											</div>
+										</div>
+									</label>
+								</span>
+								<span id="isShopMessageConvert-3" te:omittag="true">
+								<label onclick="selectToukouUserId(null, '全店');">
 									<div class="displaytable">
 										<div>
-											<p>全スタッフ<span class="sortnumber">(<span id="allOshiraseCntToukouUser" te:omittag="true"/>)</span></p>
+											<p>全店<span class="sortnumber">(<span id="allOshiraseCntToukouUser" te:omittag="true"/>)</span></p>
 										</div>
 										<div>
 											<span id="isNotSelectToukouUserFlg" te:omittag="true">
@@ -383,6 +413,7 @@ function clickBackButton() {
 										</div>
 									</div>
 								</label>
+								</span>
 							</li>
 
 							<span id="toukouUserNameItems" te:omittag="true">
