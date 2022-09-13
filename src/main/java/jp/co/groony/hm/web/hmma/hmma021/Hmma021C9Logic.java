@@ -1950,6 +1950,21 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		for (KokyakuDto ko : kokyakuDtoList) {
 			kokyakuDtoMap.put(ko.getKyaKaiinNo(), ko);
 		}
+		List<SalesDto> onePrevSalesList = this.salesDao.selectOnePreviousSales2(companyCd, kyaKaiinNoList, isDbVerUnder9());
+		// 売上データは店舗毎のデータになるので、会員番号とDtoListのMapに詰める
+		// データを使うときにリストから店舗コードで該当レコードを探す
+		HashMap<String, List<SalesDto>> onePrevSalesMap = new HashMap<String, List<SalesDto>>();
+		for (SalesDto sa : onePrevSalesList) {
+			List<SalesDto> sl = null;
+			String skn = sa.getSalKaiinNo();
+			if (onePrevSalesMap.containsKey(skn)) {
+				sl = onePrevSalesMap.get(skn);
+			} else {
+				sl = new ArrayList<SalesDto>();
+				onePrevSalesMap.put(skn, sl);
+			}
+			sl.add(sa);
+		}
 
 		// ファイル削除
 		String dir = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
@@ -1974,7 +1989,7 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		titleLine.add( "顧客名" );
 		titleLine.add( "顧客コード" );
 		titleLine.add( "初回来院日" );
-//		titleLine.add( "最終来院日" );
+		titleLine.add( "最終来院日" );
 
 		//EC有り
 //		if (ecSiteAble) {
@@ -2053,10 +2068,19 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			Date fvOpenDate = srcDto.getFv_open_date();
 			String fvOpenDateStr = null != fvOpenDate ? GrDate.dateToStr(fvOpenDate, "yyyy/MM/dd") : "";
 			oneLineData.add( fvOpenDateStr );
-//			// 最終来院日(最新の1つ前の来院日)
-//			SalesDto salesDto = salesDao.selectOnePreviousSales(companyCd, srcDto.getOffice_cd(), srcDto.getSal_kaiin_no(), isDbVerUnder9());
-//			String kyaOnePreviousPurchaseDate = GrDate.dateToStr(salesDto.getSalSalesDate(), "yyyy/MM/dd");
-//			oneLineData.add( kyaOnePreviousPurchaseDate );
+			// 最終来院日(最新の1つ前の来院日)
+			List<SalesDto> salDtoList = onePrevSalesMap.get(srcDto.getSal_kaiin_no());
+			SalesDto salDto = null;
+			if (null != salDtoList) {
+				for (SalesDto sd : salDtoList) {
+					if (sd.getOfficeCd().equals(srcDto.getOffice_cd())) {
+						salDto = sd;
+						break;
+					}
+				}
+			}
+			String kyaOnePreviousPurchaseDate2 = null != salDto ? GrDate.dateToStr(salDto.getSalSalesDate(), "yyyy/MM/dd") : "";
+			oneLineData.add( kyaOnePreviousPurchaseDate2 );
 
 //			if (ecSiteAble) {
 //    			// 送料

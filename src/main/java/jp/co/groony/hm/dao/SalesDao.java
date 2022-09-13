@@ -415,6 +415,109 @@ public interface SalesDao {
 //	public SalesDto selectOnePreviousSales( Integer companyCd, Integer officeCd, String kaiinNo, boolean under9 );
 
 	/**
+	 * コードリストで指定した顧客の最新から1つ前の売上リストを取得する
+	 * 店舗毎に1つ前の売上が出力されるので該当店舗を選び出すのはJava側で処理すること
+	 * @param sales
+	 * @return
+	 */
+	@Sql(
+			"WITH sal_1_2 AS( " +
+				"SELECT " +
+					"sal.company_cd, " +
+					"sal.office_cd, " +
+					"sal.sal_term_id, " +
+					"sal.sales_no, " +
+					"sal.sal_group_no, " +
+					"sal.sal_kaiin_no, " +
+					"coalesce(hu.ha_user_id, sal.sal_ha_user_id) AS sal_ha_user_id, " +
+					"coalesce(hu.ha_user_name, sal.sal_ha_user_name) AS sal_ha_user_name, " +
+					"sal.sales_date, " +
+					"sal.sal_total, " +
+					"sal.rownum " +
+				"FROM " +
+					"( " +
+						"SELECT " +
+							"company_cd, " +
+							"office_cd, " +
+							"sal_term_id, " +
+							"sales_no, " +
+							"sal_group_no, " +
+							"sal_ha_user_id, " +
+							"sal_ha_user_name, " +
+							"sal_kaiin_no, " +
+							"MAX(sal_sales_date) AS sales_date, " +
+							"SUM(sal_total) AS sal_total, " +
+							"row_number() OVER(PARTITION BY office_cd, sal_kaiin_no ORDER BY sal_sales_date DESC) AS rownum " +
+						"FROM " +
+							"/*IF under9 ==  true*/sales/*companyCd*/ /*END*/" +
+							"/*IF under9 == false*/sales              /*END*/" +
+						"WHERE " +
+							"company_cd = /*companyCd*/ " +
+						"AND sal_kaiin_no IN /*salKaiinNoList*/(1) " +
+						"AND sal_returned_flg = '0' " +
+						"GROUP BY " +
+							"company_cd, " +
+							"office_cd, " +
+							"sal_term_id, " +
+							"sales_no, " +
+							"sal_group_no, " +
+							"sal_ha_user_id, " +
+							"sal_ha_user_name, " +
+							"sal_kaiin_no " +
+						"ORDER BY " +
+							"sal_kaiin_no, " +
+							"sales_date DESC " +
+					") sal " +
+				"LEFT JOIN " +
+					"hansoku_user hu " +
+				"ON  hu.company_cd = /*companyCd*/ " +
+				"AND hu.ha_user_id = sal.sal_ha_user_id " +
+				"WHERE " +
+					"sal.rownum <= 2 " +
+				"ORDER BY " +
+					"sal.sal_kaiin_no, " +
+					"sal.office_cd, " +
+					"sal.rownum " +
+				") " +
+			"SELECT " +
+				"sal12.company_cd, " +
+				"sal12.office_cd, " +
+				"sal12.sal_term_id, " +
+				"sal12.sales_no, " +
+				"sal12.sales_date AS sal_sales_date, " +
+				"sal12.sal_group_no, " +
+				"sal12.sal_ha_user_id, " +
+				"sal12.sal_ha_user_name, " +
+				"sal12.sal_kaiin_no, " +
+//				"kya.kokyaku_cd, " +	// デバッグ用
+				"sal12.sales_date, " +
+				"sal12.sal_total, " +
+				"sal12.rownum " +
+			"FROM " +
+				"sal_1_2 sal12 " +
+//			"LEFT OUTER JOIN " +	// INNER JOINだと削除された顧客の会計行が出力されない
+//				"kokyaku kya " +
+//			"ON  kya.company_cd = sal12.company_cd " +
+//			"AND kya.kya_kaiin_no = sal12.sal_kaiin_no " +
+			"WHERE " +
+				"NOT EXISTS( " +
+					"SELECT " +
+						"1 " +
+					"FROM " +
+						"sal_1_2 s " +
+					"WHERE " +
+						"s.sal_kaiin_no = sal12.sal_kaiin_no " +
+					"AND s.office_cd = sal12.office_cd " +
+					"AND s.rownum > sal12.rownum " +
+				") " +
+			"ORDER BY " +
+				"sal12.sal_kaiin_no, " +
+				"sal12.office_cd "
+			)
+	@Arguments( { "companyCd", "salKaiinNoList", "under9" })
+	public List<SalesDto> selectOnePreviousSales2( Integer companyCd, List<String> salKaiinNoList, boolean under9 );
+
+	/**
 	 * 休日に売上があるかチェック
 	 * @author shimajiri;2010/12/09
 	 * @param companyCd
