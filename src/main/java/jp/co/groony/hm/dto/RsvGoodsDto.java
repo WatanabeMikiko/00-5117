@@ -108,6 +108,16 @@ public class RsvGoodsDto implements Serializable {
 	 */
 	private String goodsImage;
 
+	/**
+	 * 販売チケットの端末ID
+	 */
+	private String sctTermId;
+
+	/**
+	 * 販売チケット番号
+	 */
+	private Integer salesCourseTicketsNo;
+
 	/*----------------------------------------------*/
 	/* 入力項目										*/
 	/*----------------------------------------------*/
@@ -458,6 +468,34 @@ public class RsvGoodsDto implements Serializable {
 	 */
 	public void setGoodsPriceIncludeTaxDisp(int goodsPriceIncludeTaxDisp) {
 		this.goodsPriceIncludeTaxDisp = goodsPriceIncludeTaxDisp;
+	}
+
+	/**
+	 * @return sctTermId
+	 */
+	public String getSctTermId() {
+		return sctTermId;
+	}
+
+	/**
+	 * @param sctTermId セットする sctTermId
+	 */
+	public void setSctTermId(String sctTermId) {
+		this.sctTermId = sctTermId;
+	}
+
+	/**
+	 * @return salesCourseTicketsNo
+	 */
+	public Integer getSalesCourseTicketsNo() {
+		return salesCourseTicketsNo;
+	}
+
+	/**
+	 * @param salesCourseTicketsNo 設定する salesCourseTicketsNo
+	 */
+	public void setSalesCourseTicketsNo(Integer salesCourseTicketsNo) {
+		this.salesCourseTicketsNo = salesCourseTicketsNo;
 	}
 
 

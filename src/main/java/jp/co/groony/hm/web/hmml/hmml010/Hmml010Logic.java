@@ -510,6 +510,8 @@ public abstract class Hmml010Logic extends HmmlLogic {
 						RsvGoodsDto rsvGdsDto = new RsvGoodsDto();
 						rsvGdsDto.setGoodsId(sctdDto.getSalesRoundNo().toString());
 						rsvGdsDto.setGoodsName(sctdDto.getCtdName());
+						rsvGdsDto.setSctTermId(sctDto.getTermId());
+						rsvGdsDto.setSalesCourseTicketsNo(sctDto.getSalesCourseTicketsNo());
 						if(sctdDto.getReservationCd() != null){
 							rsvGdsDto.setReservationCd(sctdDto.getReservationCd());
 						}
@@ -585,7 +587,10 @@ public abstract class Hmml010Logic extends HmmlLogic {
 											&& sctDto.getSalesCourseTicketsNo().equals(sctdDto.getSalesCourseTicketsNo())
 											&& sctdDto.getSalesRoundNo().toString().equals(rsvGdsDto.getGoodsId())
 											&& rsvGdsDto.getGoodsName() != null
-											&& rsvGdsDto.getGoodsName().equals(sctdDto.getCtdName())) {
+											&& rsvGdsDto.getGoodsName().equals(sctdDto.getCtdName())
+											&& rsvGdsDto.getSctTermId().equals(sctdDto.getTermId())
+											&& rsvGdsDto.getSalesCourseTicketsNo().equals(sctdDto.getSalesCourseTicketsNo())
+											) {
 										if (sctdCnt.equals(0)) {
 											// インスタンス生成
 											selectedSalesCourseTicketsDetailsDtoItems = new ArrayList<SalesCourseTicketsDetailsDto>();

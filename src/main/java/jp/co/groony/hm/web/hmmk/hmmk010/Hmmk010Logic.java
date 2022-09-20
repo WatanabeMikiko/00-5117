@@ -1241,6 +1241,8 @@ public class Hmmk010Logic extends HmmkLogic {
 						rsvGdsDto.setSalesRoundId(sctdDto.getSalesRoundNo());
 						rsvGdsDto.setGoodsId(sctdDto.getGoodsId());
 						rsvGdsDto.setGoodsName(sctdDto.getCtdName());
+						rsvGdsDto.setSctTermId(sctDto.getTermId());
+						rsvGdsDto.setSalesCourseTicketsNo(sctDto.getSalesCourseTicketsNo());
 						if (sctdDto.getWorkingMins() != null) {
 							calcMinute = calcMinute + GrDate.TimestampToMinute(sctdDto.getWorkingMins());
 							rsvGdsDto.setWorkingHours(GrDate.TimestampToUTC(sctdDto.getWorkingMins()));
@@ -1307,7 +1309,9 @@ public class Hmmk010Logic extends HmmkLogic {
 											&& sctDto.getSalesCourseTicketsNo().equals(sctdDto.getSalesCourseTicketsNo())
 											&& sctdDto.getSalesRoundNo().equals(rsvGdsDto.getSalesRoundId())
 											&& rsvGdsDto.getGoodsName() != null
-											&& rsvGdsDto.getGoodsName().equals(sctdDto.getCtdName())) {
+											&& rsvGdsDto.getGoodsName().equals(sctdDto.getCtdName())
+											&& rsvGdsDto.getSctTermId().equals(sctdDto.getTermId())
+											&& rsvGdsDto.getSalesCourseTicketsNo().equals(sctdDto.getSalesCourseTicketsNo())) {
 										sctdDto.setLimitDate(sctDto.getLimitDate());
 										// セッションに格納
 										selectedSalesCourseTicketsDetailsDtoItems.add(sctdDto);
