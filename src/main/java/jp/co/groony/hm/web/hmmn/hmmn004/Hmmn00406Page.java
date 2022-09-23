@@ -71,13 +71,11 @@ public class Hmmn00406Page extends HmmnPage {
 	 * パラメータ値
 	 */
 	@PageScope
-	@Required(target = "doUpdate")
 	public String paramValue;
 	/**
 	 * 備考
 	 */
 	@PageScope
-	@Required(target = "doUpdate")
 	public String note;
 
 	/*----------------------------------------------*/
@@ -143,6 +141,7 @@ public class Hmmn00406Page extends HmmnPage {
 		pmDto.setNote(GrStr.trimHZT(noteIns));
 
 		this.hmmn00406Logic.doInsert(pmDto);
+		FacesMessageUtil.addInfoMessage("Iapp000a");
 
 		// 初期表示
 		this.initialize();
@@ -160,6 +159,10 @@ public class Hmmn00406Page extends HmmnPage {
 
 		ParamMastDto pmDto = pmItems.get(pmIndex);
 		this.hmmn00406Logic.doDelete(pmDto);
+		List<Object> olist = new ArrayList<Object>();
+		olist.add(new Integer(1));
+		FacesMessageUtil.addInfoMessage("Iapp0001", olist.toArray());
+
 
 		// 初期表示
 		this.initialize();
@@ -176,9 +179,14 @@ public class Hmmn00406Page extends HmmnPage {
 
 		ParamMastDto pmDto = pmItems.get(pmIndex);
 		pmDto.setParamCd(GrStr.trimHZT(pmDto.getParamCd()));
+		// paramValue と note は空文字列は許容される。
+		// GrStr.trimHZT()によってnullは空文字列に変換されるためバリデーションは不要
 		pmDto.setParamValue(GrStr.trimHZT(pmDto.getParamValue()));
 		pmDto.setNote(GrStr.trimHZT(pmDto.getNote()));
 		this.hmmn00406Logic.doUpdate(pmDto);
+		List<Object> olist = new ArrayList<Object>();
+		olist.add(new Integer(1));
+		FacesMessageUtil.addInfoMessage("Iapp0002", olist.toArray());
 		// 初期表示
 		this.initialize();
 
