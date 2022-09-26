@@ -316,11 +316,18 @@ public interface TenpoSummaryDao {
 		"AND " +
 			"gg.sales_grouping_cd = pco.sales_grouping_cd " +
 		"AND " +
-			"pco.company_cd = /*companyCd*/ "
+			"pco.company_cd = /*companyCd*/ " +
+		"WHERE sd.company_cd = /*companyCd*/ " +
+		"AND ((sd.sad_open_date >= /*startDate*/ AND sd.sad_open_date <= /*endDate*/) " +
+		//前年同月の条件
+		"/*IF lastYearStartDate != null && lastYearEndDate != null*/" +
+		"OR (sd.sad_open_date >= /*lastYearStartDate*/ AND sd.sad_open_date <= /*lastYearEndDate*/)" +
+		"/*END*/" +
+		") "
 
 	)
-	@Arguments( { "companyCd" })
-	public void createSalesDetailsTemp(Integer companyCd);
+	@Arguments( { "companyCd", "startDate", "endDate", "lastYearStartDate", "lastYearEndDate" })
+	public void createSalesDetailsTemp(Integer companyCd, Date startDate, Date endDate, Date lastYearStartDate, Date lastYearEndDate);
 
 	/**
 	 * 売上明細テンポラリ主キー作成

@@ -237,7 +237,8 @@ public class Hmma021J0Logic extends Hmma021Logic {
 		this.tenpoSummaryDao.createSalRsvTempIndex(); // 追加
 
 		// 売上明細テンポラリ作成
-		this.tenpoSummaryDao.createSalesDetailsTemp(huDto.getCompanyCd());
+		this.tenpoSummaryDao.createSalesDetailsTemp(huDto.getCompanyCd(), lastMonthStartDate, currentDate,
+				lastYearMonthStartDate, lastYearMonthEndDate);
 		this.tenpoSummaryDao.createSalesDetailsTempPkey();
 
 		// 新患抽出テンポラリ作成
