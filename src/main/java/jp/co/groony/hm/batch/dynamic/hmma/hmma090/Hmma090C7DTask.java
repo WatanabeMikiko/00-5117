@@ -182,30 +182,26 @@ public class Hmma090C7DTask extends HmDTask{
 				String[] colNum = this.pColRefStr.split(",");
 
 
-				//インポートCSVファイルの行数を取得
-				allcnt = GrFile.getTextLine(this.shiftPatternLogic.getImportFilePath(this.pCompanyCd), this.pImpCharset);
-				writeResultFile("予定件数 = " + String.valueOf(allcnt) + "件");
-				this.shiftPatternTransitionDao.updateImportAllcnt(this.pCompanyCd, Integer.valueOf(allcnt), HmConst.BATCH_SYSTEM_USERID);		//コミットでOK
-
 				//インポートCSVファイルリーダーの生成
 				csvReader = new CSVReader(new InputStreamReader(new FileInputStream(this.shiftPatternLogic.getImportFilePath(this.pCompanyCd)), this.pImpCharset));
 
 				//////////////////////////////////////////////////////////////
 				// インポートループ
 				//////////////////////////////////////////////////////////////
-				String [] csvline;	//CSVの1行
-				while (null != (csvline = csvReader.readNext())) {
+				List<String[]> csvLines = null;
+				if(null != csvReader){
+					csvReader.readNext();	// 先頭1行を読み捨てる
+					csvLines = csvReader.readAll();
+					csvReader.close();
+				}
+				allcnt = csvLines == null ? 0 : csvLines.size();
+				writeResultFile("予定件数 = " + String.valueOf(allcnt) + "件");
+				this.shiftPatternTransitionDao.updateImportAllcnt(this.pCompanyCd, Integer.valueOf(allcnt), HmConst.BATCH_SYSTEM_USERID);		//コミットでOK
+				for( String[] line : csvLines ) {
 					try{
 
-						//テンプレートチェック
-						if(0 == Arrays.asList( csvline ).get(0).compareTo("スタッフ名")){
-			        		writeResultFile("テンプレート[行番号=" + String.valueOf(endcnt+1) + "]");
-							errcnt += 1;
-							continue;
-						}
-
 						//1レコードのカラム単位でリスト作成。
-						List<String> shiftColumns = this.reOrderColumns(Arrays.asList( csvline ), colNum[stfcnt]);
+						List<String> shiftColumns = this.reOrderColumns(Arrays.asList( line ), colNum[stfcnt]);
 
 						//スタッフカウンタ
 						stfcnt++;
@@ -220,7 +216,7 @@ public class Hmma090C7DTask extends HmDTask{
 						}
 
 						//レコード処理
-						this.impotrShiftRecode(shiftColumns);
+						this.importShiftRecord(shiftColumns);
 
 		        	}catch(NotSingleRowUpdatedRuntimeException e){
 						this.exceptionPrint(e);
@@ -280,9 +276,6 @@ public class Hmma090C7DTask extends HmDTask{
 				clog.info("[executeTask]シフトパターンインポートタスクを終了します。（正常）-------------------------------------");
 			}
 
-			if(null != csvReader){
-				csvReader.close();	//インポートCSVファイルのクローズ
-			}
 			if(null != this.resultWriter){
 				this.resultWriter.close();	//処理結果ファイルのクローズ
 			}
@@ -393,9 +386,7 @@ public class Hmma090C7DTask extends HmDTask{
 	 * ※トランザクション
 	 * @throws IOException
 	 */
-	public void impotrShiftRecode(List<String> shiftColumns) throws IOException,NotSingleRowUpdatedRuntimeException{
-
-		HaUserHolidayTimeDto haUserHolidayTimeDto = new HaUserHolidayTimeDto();
+	public void importShiftRecord(List<String> shiftColumns) throws IOException,NotSingleRowUpdatedRuntimeException{
 
 		Date startDate = this.shiftPatternLogic.getDay(Integer.parseInt(this.pYear), Integer.parseInt(this.pMonth), 1);
 		Date endDate = this.shiftPatternLogic.getDay(Integer.parseInt(this.pYear), Integer.parseInt(this.pMonth), this.lastDay);
@@ -495,6 +486,7 @@ public class Hmma090C7DTask extends HmDTask{
 				}
 			}
 
+			HaUserHolidayTimeDto haUserHolidayTimeDto = new HaUserHolidayTimeDto();
 			if(0 == shiftColumns.get(day).compareTo("休日")){
 				//「休日」の場合
 
