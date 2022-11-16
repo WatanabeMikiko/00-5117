@@ -8,14 +8,14 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.SalesDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.CheckSingleRowUpdate;
 import org.seasar.dao.annotation.tiger.NoPersistentProperty;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.SalesDto;
 
 /**
  * 売上テーブルDAO
@@ -1817,4 +1817,64 @@ public interface SalesDao {
 	@Arguments({"companyCd", "officeCd", "termId", "salesNo"})
 	public Integer selectReceiptNo(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
 
+	/**
+	 * 売上ごとの前回来店を取得
+	 * @return
+	 */
+	@Sql("SELECT " +
+			"	last_s.company_cd, " +
+			"	last_s.office_cd, " +
+			"	last_s.sal_term_id, " +
+			"	last_s.sales_no, " +
+			"	last_s.sal_kaiin_no, " +
+//			"	last_s.sal_open_date," +
+			"	last_s.last_open_date AS sal_open_date " +
+			"FROM ( " +
+			"	SELECT " +
+			"		s.company_cd, " +
+			"		s.office_cd, " +
+			"		s.sal_term_id, " +
+			"		s.sales_no, " +
+			"		s.sal_kaiin_no, " +
+			"		s.sal_open_date, " +
+			"		past_s.sal_open_date AS last_open_date, " +
+			"		ROW_NUMBER() OVER(PARTITION BY past_s.office_cd, past_s.sal_kaiin_no, s.sales_no ORDER BY past_s.sal_open_date DESC,past_s.sal_sales_date DESC) as past_open_date_round_no " +
+			"	FROM " +
+			"		sales s " +
+			"	LEFT JOIN " +
+			"		(SELECT sa.* FROM sales sa" +
+			"		LEFT JOIN sales return_s " +
+			"		ON " +
+			"		sa.company_cd = return_s.company_cd " +
+			"		AND sa.office_cd = return_s.sal_returned_office_cd " +
+			"		AND sa.sal_term_id  = return_s.sal_returned_term_id " +
+			"		AND sa.sales_no = return_s.sal_returned_resheet_no " +
+			"		WHERE " +
+			"		sa.company_cd = /*companyCd*/ " +
+			"		AND sa.sal_open_date <= /*endDate*/ " +
+			"		AND sa.sal_returned_flg = '"+HmConst.POS_RETURNED_SAL+"' " +
+			"		AND return_s.company_cd is null " +
+			"		AND sa.sal_returned_open_date is null " +
+			"		) past_s " +
+			"	ON " +
+			"	s.company_cd = past_s.company_cd " +
+			"	AND s.office_cd = past_s.office_cd " +
+			"	AND s.sal_kaiin_no = past_s.sal_kaiin_no " +
+			"	AND past_s.sal_open_date < s.sal_open_date " +
+			"	LEFT JOIN " +
+			"		tenpo_group_mapping tgm " +
+			"	ON " +
+			"	s.company_cd = tgm.company_cd " +
+			"	AND s.office_cd = tgm.office_cd " +
+			"	WHERE " +
+			"	s.company_cd = /*companyCd*/ " +
+			"	AND s.sal_open_date BETWEEN /*startDate*/ AND /*endDate*/ " +
+			"	AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+//			"	/*IF salesNo != null*/AND s.sales_no = /*salesNo*//*END*/" +
+			") last_s " +
+			"WHERE " +
+			"past_open_date_round_no <= 1 "
+		)
+	@Arguments( {"companyCd", "tenpoGroupNo", "startDate", "endDate", "salesNo"})
+	public List<SalesDto> selectLastOpenDate(Integer companyCd, Integer tenpoGroupNo, Timestamp startDate, Timestamp endDate);
 }

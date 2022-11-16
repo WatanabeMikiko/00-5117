@@ -15,21 +15,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.KokyakuDao;
-import jp.co.groony.hm.dao.SalesDao;
-import jp.co.groony.hm.dao.SalesReportTotalUpDao;
-import jp.co.groony.hm.dto.KokyakuDto;
-import jp.co.groony.hm.dto.SalesDto;
-import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
-import jp.co.groony.hm.dto.SalesReportTotalUpGoodsDto;
-import jp.co.groony.hm.logic.SalesReportTotalUpLogic;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrNumeric;
-import jp.co.groony.util.GrStr;
-import au.com.bytecode.opencsv.CSVWriter;
-
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.Element;
@@ -43,6 +28,21 @@ import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfPageEventHelper;
 import com.itextpdf.text.pdf.PdfWriter;
+
+import au.com.bytecode.opencsv.CSVWriter;
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.KokyakuDao;
+import jp.co.groony.hm.dao.SalesDao;
+import jp.co.groony.hm.dao.SalesReportTotalUpDao;
+import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.SalesDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpGoodsDto;
+import jp.co.groony.hm.logic.SalesReportTotalUpLogic;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrNumeric;
+import jp.co.groony.util.GrStr;
 
 /**
  * 集計帳票 店舗別 ロジック
@@ -1939,6 +1939,9 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		List<SalesReportTotalUpDataDto> salReportTotalUpDtoItems = this.selectSalesReportTotalUpData(companyCd, tenpoGroupNo, startDate, endDate,
 				null, null, showAccountReceivable, salesNo);
 
+		//売上ごとの最終来院日取得
+		List<SalesDto> lastOpenDateList = this.salesDao.selectLastOpenDate(companyCd, tenpoGroupNo, startDate, endDate);
+
 		List<String> kyaKaiinNoList = new ArrayList<String>(salReportTotalUpDtoItems.size());
 		for (SalesReportTotalUpDataDto srcDto : salReportTotalUpDtoItems ) {
 			if (!kyaKaiinNoList.contains(srcDto.getSal_kaiin_no())) {
@@ -1954,7 +1957,7 @@ public class Hmma021C9Logic extends Hmma021Logic {
 		// 売上データは店舗毎のデータになるので、会員番号とDtoListのMapに詰める
 		// データを使うときにリストから店舗コードで該当レコードを探す
 		HashMap<String, List<SalesDto>> onePrevSalesMap = new HashMap<String, List<SalesDto>>();
-		for (SalesDto sa : onePrevSalesList) {
+		for (SalesDto sa : lastOpenDateList) {
 			List<SalesDto> sl = null;
 			String skn = sa.getSalKaiinNo();
 			if (onePrevSalesMap.containsKey(skn)) {
@@ -2073,13 +2076,15 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			SalesDto salDto = null;
 			if (null != salDtoList) {
 				for (SalesDto sd : salDtoList) {
-					if (sd.getOfficeCd().equals(srcDto.getOffice_cd())) {
+					if (sd.getCompanyCd().equals(srcDto.getCompany_cd()) && sd.getOfficeCd().equals(srcDto.getOffice_cd()) &&
+							sd.getSalTermId().equals(srcDto.getSal_term_id()) && sd.getSalesNo().equals(srcDto.getSales_no())
+					) {
 						salDto = sd;
 						break;
 					}
 				}
 			}
-			String kyaOnePreviousPurchaseDate2 = null != salDto ? GrDate.dateToStr(salDto.getSalSalesDate(), "yyyy/MM/dd") : "";
+			String kyaOnePreviousPurchaseDate2 = null != salDto ? GrDate.dateToStr(salDto.getSalOpenDate(), "yyyy/MM/dd") : "";
 			oneLineData.add( kyaOnePreviousPurchaseDate2 );
 
 //			if (ecSiteAble) {
