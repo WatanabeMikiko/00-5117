@@ -935,6 +935,7 @@ public class Hmma02401Logic extends Hmma024Logic {
     	chargeTicketsDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
     	//商品コード
     	chargeTicketsDto.setGoodsId(this.insGoodsId);
+ 	    chargeTicketsDto.setInsuranceFlag(page.insuranceFlag);
     	//利用可能日数
     	if (page.chargeLimitDaysFlg) {
     		chargeTicketsDto.setLimitDays(page.chargeLimitDays);

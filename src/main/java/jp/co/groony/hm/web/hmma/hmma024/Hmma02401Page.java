@@ -166,6 +166,11 @@ public class Hmma02401Page extends Hmma024Page {
 	public int goodsImageIndex;
 
 	/**
+	 * 保険商品支払
+	 */
+	@PageScope
+	public String  insuranceFlag;
+	/**
 	 * チケット合計回数
 	 */
 	@PageScope

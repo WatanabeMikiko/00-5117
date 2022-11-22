@@ -48,6 +48,11 @@ public class ChargeTicketsDto implements Serializable {
 	 *
 	 */
 	private Timestamp timestamp;
+	
+	/**
+	 *
+	 */
+	private String insuranceFlag;
 
 	/**
 	 * 商品金額（チケット販売金額）初期値
@@ -87,7 +92,21 @@ public class ChargeTicketsDto implements Serializable {
 	public void setGoodsId(String goodsId) {
 		this.goodsId = goodsId;
 	}
+	/**
+	 * @return insuranceFlag
+	 */
+	@Column("insurance_flag")
+	public String getInsuranceFlag() {
+		return insuranceFlag;
+	}
 
+	/**
+	 * @param insuranceFlag セットする insuranceFlag
+	 */
+	public void setInsuranceFlag(String insuranceFlag) {
+		this.insuranceFlag = insuranceFlag;
+	}
+	
 	/**
 	 * @return limitDays
 	 */

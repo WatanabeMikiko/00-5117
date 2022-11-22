@@ -1068,6 +1068,7 @@ public class Hmma02403Logic extends Hmma024Logic {
     	chargeTicketsDto.setInitialGoodsPrice(page.chargeInitialGoodsPrice);
     	chargeTicketsDto.setInitialAvailablePrice(page.chargeInitialAvailablePrice);
     	chargeTicketsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+    	chargeTicketsDto.setInsuranceFlag(page.insuranceFlag);
 
     	if (ticketsInsFlg) {
         	//会社コード
@@ -1598,6 +1599,24 @@ public class Hmma02403Logic extends Hmma024Logic {
 		} else {
 			return false;
 		}
+	}
+
+	/**
+	 * 保険商品支払の有無
+	 *
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	public String getChargeTicketInsFlag(Integer companyCd, String goodsId) {
+
+		ChargeTicketsDto chargeTicketsDto = chargeTicketsDao.selectById(companyCd, goodsId);
+
+		if (null != chargeTicketsDto) {
+			return chargeTicketsDto.getInsuranceFlag();
+		}
+
+		return null;
 	}
 
 	/**

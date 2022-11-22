@@ -1,6 +1,12 @@
 $(document).ready(function(){
 	checkOptionGoods()
 
+	
+		if($("#insuranceFlag").text() == "0"){
+		$("#insuranceFlag").text("可");
+	}else{
+		$("#insuranceFlag").text("不可");
+	}
 });
 
 /**

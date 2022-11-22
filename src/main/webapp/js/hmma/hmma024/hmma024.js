@@ -579,6 +579,7 @@ var changeGdsTicketKbn = function(){
 	if(GOODS_SALES_KBN_TECH != $("#goodsSalesKbn").val()){
 			$("#courseTicketsDisp").css("display", "none");
 			$("#chargeTicketsDisp").css("display", "none");
+			$("#insuranceStatus").css("display", "none");
 			return;
 	}
 
@@ -816,6 +817,7 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#ticket_kbn_other").addClass("stay");
 		$("#ticket_kbn_course").removeClass("stay");
 		$("#ticket_kbn_charge").removeClass("stay");
+		$("#insuranceStatus").css("display", "none");
 		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");
@@ -842,6 +844,7 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#ticket_kbn_other").removeClass("stay");
 		$("#ticket_kbn_course").addClass("stay");
 		$("#ticket_kbn_charge").removeClass("stay");
+		$("#insuranceStatus").css("display", "none");
 		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");
@@ -868,6 +871,7 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#ticket_kbn_other").removeClass("stay");
 		$("#ticket_kbn_course").removeClass("stay");
 		$("#ticket_kbn_charge").addClass("stay");
+		$("#insuranceStatus").css("display", "table-row");
 		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");

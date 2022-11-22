@@ -136,6 +136,12 @@ public class Hmma02403Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String matMaterialName;
+	
+	/**
+	 * 保険商品支払
+	 */
+	@PageScope
+	public String insuranceFlag;
 	/**
 	 * 仕入先リスト
 	 */
@@ -1209,6 +1215,7 @@ public class Hmma02403Page extends Hmma024Page {
 		} else if (HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(gdsTicketKbn)) {
 
 			chargeGdsHandselMin = goodsDto4Upd.getGdsHandselMin();
+			this.insuranceFlag = this.hmma02403Logic.getChargeTicketInsFlag(this.getHansokuUserDto().getCompanyCd(), this.goodsId); // 保険商品支払
 		}
 
 		// LiveMembersへの表示設定

@@ -313,6 +313,12 @@ public class Hmma02402Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String sectionName;
+	
+	/**
+	 * 保険商品支払
+	 */
+	@PageScope
+	public String insuranceFlag;
 
 	/**
 	 * 業務商品一覧インデックス
@@ -621,6 +627,7 @@ public class Hmma02402Page extends Hmma024Page {
 					chargeLimitDaysFlg = false;
 					chargeLimitDays = null;
 				}
+				insuranceFlag=chargeTicketsDto.getInsuranceFlag();
 				chargeInitialGoodsPrice = chargeTicketsDto.getInitialGoodsPrice();
 				chargeInitialAvailablePrice = chargeTicketsDto.getInitialAvailablePrice();
 			}
