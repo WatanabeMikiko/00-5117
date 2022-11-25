@@ -2076,6 +2076,14 @@ public class Hmma021C9Logic extends Hmma021Logic {
 			SalesDto salDto = null;
 			if (null != salDtoList) {
 				for (SalesDto sd : salDtoList) {
+					if (srcDto.getSal_group_sales_no() != null) {
+						if (sd.getCompanyCd().equals(srcDto.getCompany_cd()) && sd.getOfficeCd().equals(srcDto.getOffice_cd()) &&
+								sd.getSalTermId().equals(srcDto.getSal_term_id()) && sd.getSalGroupNo().equals(srcDto.getSalGroupNo())
+						) {
+							salDto = sd;
+							break;
+						}
+					}
 					if (sd.getCompanyCd().equals(srcDto.getCompany_cd()) && sd.getOfficeCd().equals(srcDto.getOffice_cd()) &&
 							sd.getSalTermId().equals(srcDto.getSal_term_id()) && sd.getSalesNo().equals(srcDto.getSales_no())
 					) {

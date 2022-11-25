@@ -1827,6 +1827,7 @@ public interface SalesDao {
 			"	last_s.sal_term_id, " +
 			"	last_s.sales_no, " +
 			"	last_s.sal_kaiin_no, " +
+			"	last_s.sal_group_no, " +
 //			"	last_s.sal_open_date," +
 			"	last_s.last_open_date AS sal_open_date " +
 			"FROM ( " +
@@ -1837,6 +1838,7 @@ public interface SalesDao {
 			"		s.sales_no, " +
 			"		s.sal_kaiin_no, " +
 			"		s.sal_open_date, " +
+			"		s.sal_group_no, " +
 			"		past_s.sal_open_date AS last_open_date, " +
 			"		ROW_NUMBER() OVER(PARTITION BY past_s.office_cd, past_s.sal_kaiin_no, s.sales_no ORDER BY past_s.sal_open_date DESC,past_s.sal_sales_date DESC) as past_open_date_round_no " +
 			"	FROM " +
