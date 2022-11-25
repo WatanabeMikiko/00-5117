@@ -19,6 +19,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HaUserHelpDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationGoodsProcessChargeDto;
@@ -101,6 +102,12 @@ public class Hmma02816Page extends Hmma028Page {
 	 */
 	@PageScope
 	public String alertMessage;
+	
+	/**
+	 * 顧客HPアドレス
+	 */
+	@PageScope
+	public String kyaHpUrl;
 
 	/**
 	 * 予約詳細リスト（商品工程担当者が入ってる）
@@ -533,6 +540,18 @@ public class Hmma02816Page extends Hmma028Page {
 				this.bkReservationDetailsDtoItems.add(bkReservationDetailsDto);
 			}
 		}
+		
+		// 顧客取得
+		KokyakuDto kokyakuDto = this.hmma02816Logic.selectKokyaku(this.getHansokuUserDto().getCompanyCd(),
+				this.kokyakuCd);
+		// 顧客取得できなかった場合（基本的にありえないはず）
+		if (kokyakuDto == null) {
+			// ダイアログウィンドウを閉じる
+			this.windowCloseFlg = true;
+			return null;
+		}
+		// 顧客のHPアドレスを保持する
+		this.kyaHpUrl = kokyakuDto.getKyaHpUrl();
 
 		//スタッフのselect用リスト作成
 		this.reservationGoodsTantouIdItems = new ArrayList<FormListDto>();
@@ -1309,6 +1328,26 @@ public class Hmma02816Page extends Hmma028Page {
 		} else {
 			return false;
 		}
+	}
+
+	/**
+	 * 顧客HPアドレス取得(ダイナミックプロパティ)
+	 * @return 顧客HPアドレス文字列
+	 */
+	public String getKyaHpUrlLinkHref() {
+		return this.kyaHpUrl;
+	}
+	
+	/**
+	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
+	 * @return カスタマイズ設定有無
+	 */
+	public boolean isDispCustomerHpLink() {
+		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
+		if (null == param_value || ! HmConst.PARAM_ON.equals(param_value) ) {
+			return false;
+		}
+		return true;
 	}
 
 }

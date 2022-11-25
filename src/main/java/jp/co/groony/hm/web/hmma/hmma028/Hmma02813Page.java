@@ -10,6 +10,7 @@ import java.util.List;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ChangeDateTimeDto;
+import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.util.GrCopy;
@@ -281,6 +282,12 @@ public class Hmma02813Page extends Hmma028Page {
 	 */
 	@SubapplicationScope
 	public boolean completedFlag;
+	
+	/**
+	 * 顧客HPアドレス
+	 */
+	@PageScope
+	public String kyaHpUrl;
 
 	/**
 	 * 選択したチケット詳細
@@ -365,6 +372,18 @@ public class Hmma02813Page extends Hmma028Page {
 		} else {
 			timelytemsCnt = 0;
 		}
+		
+		// 顧客取得
+		KokyakuDto kokyakuDto = this.hmma02813Logic.selectKokyaku(this.getHansokuUserDto().getCompanyCd(),
+				this.kokyakuCd);
+		// 顧客取得できなかった場合（基本的にありえないはず）
+		if (kokyakuDto == null) {
+			// ダイアログウィンドウを閉じる
+			this.windowCloseFlg = true;
+			return null;
+		}
+		// 顧客のHPアドレスを保持する
+		this.kyaHpUrl = kokyakuDto.getKyaHpUrl();
 
 		//施術担当者の指名設定
 		this.reservationNominateFlg = this.hmma02813Logic.getReservationNominateFlg(this.getHansokuUserDto().getCompanyCd());
@@ -745,6 +764,26 @@ public class Hmma02813Page extends Hmma028Page {
 	 */
 	public void setnominateFlg02813(Boolean nominateFlg02813) {
 		tantouIdItems.get(tantouIdIndex).setNominateFlg(nominateFlg02813);
+	}
+
+	/**
+	 * 顧客HPアドレス取得(ダイナミックプロパティ)
+	 * @return 顧客HPアドレス文字列
+	 */
+	public String getKyaHpUrlLinkHref() {
+		return this.kyaHpUrl;
+	}
+	
+	/**
+	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
+	 * @return カスタマイズ設定有無
+	 */
+	public boolean isDispCustomerHpLink() {
+		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
+		if (null == param_value || ! HmConst.PARAM_ON.equals(param_value) ) {
+			return false;
+		}
+		return true;
 	}
 
 }

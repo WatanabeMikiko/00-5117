@@ -8563,6 +8563,21 @@ public class HmConst {
 	 * ビューティーラッシュ様カスタマイズ Hmma02804に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02804
 	 */
 	public static final String HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02804.customize.disp.customers.hp.link";
+	
+	/**
+	 * ビューティーラッシュ様カスタマイズ Hmma02813に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02813
+	 */
+	public static final String HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02813.customize.disp.customers.hp.link";
+	
+	/**
+	 * ビューティーラッシュ様カスタマイズ Hmma02816に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02816
+	 */
+	public static final String HMMA02816_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02816.customize.disp.customers.hp.link";
+	
+	/**
+	 * ビューティーラッシュ様カスタマイズ Hmma02840に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02840
+	 */
+	public static final String HMMA02840_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02840.customize.disp.customers.hp.link";
 
 	/**
 	 * シナジージャパン様カスタマイズ Hmml01106にメッセージ追加 add custom message for SYNERGY-JAPAN

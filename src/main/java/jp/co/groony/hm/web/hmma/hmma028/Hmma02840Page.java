@@ -248,6 +248,12 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 	 */
 	@PageScope
 	public Integer ajaxListLimit;
+	
+	/**
+	 * 顧客HPアドレス
+	 */
+	@PageScope
+	public String kyaHpUrl;
 
 	/**
 	 * 表示一覧月数（ajaxパラメータ）
@@ -1079,6 +1085,19 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 			    }
 			}
 		}
+		
+		// 顧客取得
+		KokyakuDto kokyakuDto = this.hmma02840Logic.selectKokyaku(this.getHansokuUserDto().getCompanyCd(),
+				this.kokyakuCd);
+		// 顧客取得できなかった場合（基本的にありえないはず）
+		if (kokyakuDto == null) {
+			// ダイアログウィンドウを閉じる
+			this.windowCloseFlg = true;
+			this.specificEquipmentUseFlg = false;
+			return;
+		}
+		// 顧客のHPアドレスを保持する
+		this.kyaHpUrl = kokyakuDto.getKyaHpUrl();
 
 		// 2019/7/12 変更(end)
 
@@ -2898,6 +2917,29 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 				this.ajaxListMonth, this.ajaxListLimit);
 				// this.getHansokuUserDto().getHaUserId(), Integer.valueOf(this.ajaxOpenDateYear), Integer.valueOf(this.ajaxOpenDateMonth), 3, 100);
 
+	}
+
+	/**
+	 * 顧客HPアドレス取得(ダイナミックプロパティ)
+	 * 
+	 * @return 顧客HPアドレス文字列
+	 */
+	public String getKyaHpUrlLinkHref() {
+		return this.kyaHpUrl;
+	}
+
+	/**
+	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
+	 * 
+	 * @return カスタマイズ設定有無
+	 */
+	public boolean isDispCustomerHpLink() {
+		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null,
+				HmConst.HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
+		if (null == param_value || !HmConst.PARAM_ON.equals(param_value)) {
+			return false;
+		}
+		return true;
 	}
 
 }
