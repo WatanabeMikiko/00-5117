@@ -10,6 +10,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
 import jp.co.groony.hm.dto.FormListDto;
 
+import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.validator.Length;
@@ -172,6 +173,21 @@ public class Hmma09072Page extends Hmma090Page {
 	@PageScope
 	@Length(maximum=100, target="doInsert")
 	public String csaivPopClientKey;
+	/**
+	 * ベリトランス 3Dセキュア利用契約有無
+	 */
+	@PageScope
+	public Boolean csaivUse3dsecure;
+	/**
+	 * ベリトランス 3Dセキュアバージョン
+	 */
+	@PageScope
+	public String csaiv3dsecureVersion;
+	/**
+	 * ベリトランス 3Dセキュアバージョンリスト
+	 */
+	@PageScope
+	public List<FormListDto> csaiv3dsecureVersionItems;
 
 	/**
 	 * (ROBOTPAYMENT)決済URL
@@ -254,6 +270,9 @@ public class Hmma09072Page extends Hmma090Page {
         csairpUpperLimitTotalAmount = 100000;
         csairpLowerLimitTotalAmount = 1000;
 
+        // ベリトランス 3Dセキュアバージョンリスト
+        this.csaiv3dsecureVersionItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_3DSECURE_VERSION_VERITRANS);
+
 		return null;
 	}
 
@@ -301,6 +320,9 @@ public class Hmma09072Page extends Hmma090Page {
 	 */
 	public Class doInsert() {
 
+		if (false == validate3dsecureParamVeritrans(this.csaivUse3dsecure, this.csaiv3dsecureVersion)) {
+			throw new SRuntimeException("Eapp1995");
+		}
 		hmma09072Logic.doInsert(this);
 
 		return Hmma09071Page.class;

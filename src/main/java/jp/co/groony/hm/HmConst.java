@@ -2554,6 +2554,11 @@ public class HmConst {
 	 */
 	public static final String HCD_CREDIT_CARD_READER_TYPE = "090D700001";
 
+	/**
+	 * 3Dセキュアバージョン(ベリトランス)
+	 */
+	public static final String HCD_3DSECURE_VERSION_VERITRANS = "0900000001";
+
 	/*----------------------------------------------*/
 	/* 汎用マスタ　アイテムコード（共通）			*/
 	/*----------------------------------------------*/
@@ -4064,6 +4069,18 @@ public class HmConst {
 	 * ジョイントメールデータ 検索対象項目コード(コメント)
 	 */
 	public static final String MAIL_SEARCH_CONDITION_CD_COMMENT = "5";
+
+	/*--------------------------------------------------------*/
+	/* 汎用マスタ　アイテムコード（支払方法別手数料編集画面） */
+	/*--------------------------------------------------------*/
+	/*
+	 * 3Dセキュア バージョン1.0(ベリトランス)
+	 */
+	public static final String CODE_HMMA090_3DSECURE_VERSION_1_VERITRANS = "1";
+	/*
+	 * 3Dセキュア バージョン2.0(ベリトランス)
+	 */
+	public static final String CODE_HMMA090_3DSECURE_VERSION_2_VERITRANS = "2";
 
 /*----------------------------------------------*/
 /* データフォルダ名								*/

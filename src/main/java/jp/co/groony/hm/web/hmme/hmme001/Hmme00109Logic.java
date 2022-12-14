@@ -779,6 +779,18 @@ public class Hmme00109Logic extends HmmeLogic {
 	        	params.put("shipping_amount", "0");
 	        }
 
+	        // 3Dセキュア
+	        String csaivUse3dsecure = creditSettleActingInfoVeritransDto.getCsaivUse3dsecure().toString(); // non null
+	        String csaiv3dsecureVersion = creditSettleActingInfoVeritransDto.getCsaiv3dsecureVersion();
+	        StringBuilder card = new StringBuilder();
+	        card.append("{ ");
+	        card.append("\"mpi\": \"" + csaivUse3dsecure + "\"");
+	        if (null != csaiv3dsecureVersion) {
+	        	card.append(", \"3ds_version\": \"" + csaiv3dsecureVersion + "\"");
+	        }
+	        card.append(" }");
+	        params.put("card", card.toString());
+
 	        String strRequestJson = JSON.encode(params);
 	        post.setEntity(new StringEntity(strRequestJson, ContentType.APPLICATION_JSON));
 

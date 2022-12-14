@@ -188,6 +188,8 @@ public class Hmma09073Logic extends Hmma090Logic {
     		creditSettleActingInfoVeritransDto.setCsaivSettleUrl(page.csaivSettleUrl);
     		creditSettleActingInfoVeritransDto.setCsaivPopServerKey(page.csaivPopServerKey);
     		creditSettleActingInfoVeritransDto.setCsaivPopClientKey(page.csaivPopClientKey);
+    		creditSettleActingInfoVeritransDto.setCsaivUse3dsecure(page.csaivUse3dsecure);
+    		creditSettleActingInfoVeritransDto.setCsaiv3dsecureVersion(page.csaiv3dsecureVersion);
     		if (null == creditSettleActingInfoVeritransDao.selectById(page.getHansokuUserDto().getCompanyCd())) {
     			creditSettleActingInfoVeritransDao.insert(creditSettleActingInfoVeritransDto);
     		} else {

@@ -35,6 +35,14 @@ public class CreditSettleActingInfoVeritransDto implements Serializable {
 	 * ベリトランス社から割り当てられたPOP CLIENT KEY
 	 */
 	private String csaivPopClientKey;
+	/**
+	 * 3Dセキュア利用
+	 */
+	private Boolean csaivUse3dsecure;
+	/**
+	 * 3Dセキュアバージョン
+	 */
+	private String csaiv3dsecureVersion;
 
 	/**
 	 * @return companyCd
@@ -94,6 +102,34 @@ public class CreditSettleActingInfoVeritransDto implements Serializable {
 	 */
 	public void setCsaivPopClientKey(String csaivPopClientKey) {
 		this.csaivPopClientKey = csaivPopClientKey;
+	}
+
+	/**
+	 * @return csaivUse3dsecure
+	 */
+	public Boolean getCsaivUse3dsecure() {
+		return csaivUse3dsecure;
+	}
+
+	/**
+	 * @param csaivUse3dsecure セットする csaivUse3dsecure
+	 */
+	public void setCsaivUse3dsecure(Boolean csaivUse3dsecure) {
+		this.csaivUse3dsecure = csaivUse3dsecure;
+	}
+
+	/**
+	 * @return csaiv3dsecureVersion
+	 */
+	public String getCsaiv3dsecureVersion() {
+		return csaiv3dsecureVersion;
+	}
+
+	/**
+	 * @param csaiv3dsecureVersion セットする csaiv3dsecureVersion
+	 */
+	public void setCsaiv3dsecureVersion(String csaiv3dsecureVersion) {
+		this.csaiv3dsecureVersion = csaiv3dsecureVersion;
 	}
 
 }

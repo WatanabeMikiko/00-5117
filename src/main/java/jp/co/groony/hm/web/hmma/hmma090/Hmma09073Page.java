@@ -12,7 +12,9 @@ import jp.co.groony.hm.dto.CreditSettleActingInfoVeritransDto;
 import jp.co.groony.hm.dto.CreditSettleActingInfoRobotPaymentDto;
 import jp.co.groony.hm.dto.CreditSettleFeeDto;
 import jp.co.groony.hm.dto.CreditSettleFeeRangeDto;
+import jp.co.groony.hm.dto.FormListDto;
 
+import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -180,6 +182,21 @@ public class Hmma09073Page extends Hmma090Page {
 	@PageScope
 	@Length(maximum=100, target="doUpdate")
 	public String csaivPopClientKey;
+	/**
+	 * ベリトランス 3Dセキュア利用契約
+	 */
+	@PageScope
+	public Boolean csaivUse3dsecure;
+	/**
+	 * ベリトランス 3Dセキュアバージョン
+	 */
+	@PageScope
+	public String csaiv3dsecureVersion;
+	/**
+	 * ベリトランス 3Dセキュアバージョンリスト
+	 */
+	@PageScope
+	public List<FormListDto> csaiv3dsecureVersionItems;
 
 	/**
 	 * (ROBOTPAYMENT)決済URL
@@ -301,6 +318,8 @@ public class Hmma09073Page extends Hmma090Page {
 			csaivSettleUrl = creditSettleActingInfoVeritransDto.getCsaivSettleUrl();
 			csaivPopServerKey = creditSettleActingInfoVeritransDto.getCsaivPopServerKey();
 			csaivPopClientKey = creditSettleActingInfoVeritransDto.getCsaivPopClientKey();
+			csaivUse3dsecure = creditSettleActingInfoVeritransDto.getCsaivUse3dsecure();
+			csaiv3dsecureVersion = creditSettleActingInfoVeritransDto.getCsaiv3dsecureVersion();
 		}
 
 		CreditSettleActingInfoRobotPaymentDto creditSettleActingInfoRobotPaymentDto = hmma09073Logic.getCreditSettleActingInfoRobotPaymentDto(this.getHansokuUserDto().getCompanyCd());
@@ -316,6 +335,9 @@ public class Hmma09073Page extends Hmma090Page {
 			csairpUpperLimitTotalAmount = 100000;
 			csairpLowerLimitTotalAmount = 1000;
 		}
+
+		// ベリトランス 3Dセキュアバージョンリスト
+		this.csaiv3dsecureVersionItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_3DSECURE_VERSION_VERITRANS);
 
 		return null;
 	}
@@ -364,6 +386,9 @@ public class Hmma09073Page extends Hmma090Page {
 	 */
 	public Class doUpdate() {
 
+		if (false == validate3dsecureParamVeritrans(this.csaivUse3dsecure, this.csaiv3dsecureVersion)) {
+			throw new SRuntimeException("Eapp1995");
+		}
 		hmma09073Logic.doUpdate(this);
 
 		return Hmma09071Page.class;

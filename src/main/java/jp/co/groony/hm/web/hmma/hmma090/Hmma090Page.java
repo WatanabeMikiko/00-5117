@@ -11,6 +11,7 @@ import java.util.Calendar;
 import java.util.List;
 
 import org.apache.commons.lang.ArrayUtils;
+import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
@@ -1614,4 +1615,15 @@ public abstract class Hmma090Page extends HmmaPage{
 		return false;
 	}
 
+	/**
+	 * ベリトランスの3Dセキュア設定値バリデーションを行う
+	 * @param csaivUse3dsecure
+	 * @param csaiv3dsecureVersion
+	 */
+	protected Boolean validate3dsecureParamVeritrans(Boolean csaivUse3dsecure, String csaiv3dsecureVersion) {
+		if (true == csaivUse3dsecure && null == csaiv3dsecureVersion) {
+			return false;
+		}
+		return true;
+	}
 }
