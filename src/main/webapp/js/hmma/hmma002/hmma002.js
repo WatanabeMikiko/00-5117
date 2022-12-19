@@ -75,3 +75,8 @@ function movePage002( appId, btnId, page, clkPrevFlg, clkNextFlg, clkLastFlg, la
 	document.getElementById( 'lastPageNum' + appId ).value = lastPageNum;
 	document.getElementById(btnId).click();
 }
+
+//削除確認ダイアログ表示
+function deleteConfirm(){
+	return window.confirm('削除します。よろしいですか？\r\n店舗を削除するとその店舗の売上データや予約情報が全て削除されます。\r\n復元することは出来ません。');
+}
