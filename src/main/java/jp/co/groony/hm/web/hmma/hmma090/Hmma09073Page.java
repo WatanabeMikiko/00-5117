@@ -149,7 +149,7 @@ public class Hmma09073Page extends Hmma090Page {
 	public String csfExceptionText;
 
 	/**
-	 * 決済画面URL
+	 * イプシロン 決済画面URL
 	 */
 	@PageScope
 	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doUpdate")
@@ -157,11 +157,28 @@ public class Hmma09073Page extends Hmma090Page {
 	public String csaiSettleUrl;
 
 	/**
-	 * 契約コード
+	 * イプシロン 契約コード
 	 */
 	@PageScope
 	@Length(maximum=100, target="doUpdate")
 	public String csaiContractCode;
+
+	/**
+	 * イプシロン 3Dセキュア利用契約有無
+	 */
+	@PageScope
+	public Boolean csaiUse3dsecure;
+	/**
+	 * イプシロン 3Dセキュアバージョン
+	 */
+	@PageScope
+	public String csai3dsecureVersion;
+	/**
+	 * イプシロン 3Dセキュアバージョンリスト
+	 */
+	@PageScope
+	public List<FormListDto> csai3dsecureVersionItems;
+
 
 	/**
 	 * 決済画面URL（ベリトランス）
@@ -304,13 +321,17 @@ public class Hmma09073Page extends Hmma090Page {
         //備考
         csfExceptionText = creditSettleFeeDto.getCsfExceptionText();
 
-		CreditSettleActingInfoDto CreditSettleActingInfoDto = hmma09073Logic.getCreditSettleActingInfoDto(this.getHansokuUserDto().getCompanyCd());
-		if (CreditSettleActingInfoDto != null) {
+		CreditSettleActingInfoDto creditSettleActingInfoDto = hmma09073Logic.getCreditSettleActingInfoDto(this.getHansokuUserDto().getCompanyCd());
+		if (creditSettleActingInfoDto != null) {
 
         	//決済画面URL
-        	csaiSettleUrl = CreditSettleActingInfoDto.getCsaiSettleUrl();
+        	csaiSettleUrl = creditSettleActingInfoDto.getCsaiSettleUrl();
         	//契約コード
-        	csaiContractCode = CreditSettleActingInfoDto.getCsaiContractCode();
+        	csaiContractCode = creditSettleActingInfoDto.getCsaiContractCode();
+        	// 3Dセキュア利用
+        	csaiUse3dsecure = creditSettleActingInfoDto.getCsaiUse3dsecure();
+        	// 3Dセキュアバージョン
+        	csai3dsecureVersion = creditSettleActingInfoDto.getCsai3dsecureVersion();
 		}
 
 		CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmma09073Logic.getCreditSettleActingInfoVeritransDto(this.getHansokuUserDto().getCompanyCd());
@@ -338,6 +359,9 @@ public class Hmma09073Page extends Hmma090Page {
 
 		// ベリトランス 3Dセキュアバージョンリスト
 		this.csaiv3dsecureVersionItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_3DSECURE_VERSION_VERITRANS);
+
+		// イプシロン 3Dセキュアバージョンリスト
+		this.csai3dsecureVersionItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_3DSECURE_VERSION_EPSILON);
 
 		return null;
 	}
@@ -386,9 +410,6 @@ public class Hmma09073Page extends Hmma090Page {
 	 */
 	public Class doUpdate() {
 
-		if (false == validate3dsecureParamVeritrans(this.csaivUse3dsecure, this.csaiv3dsecureVersion)) {
-			throw new SRuntimeException("Eapp1995");
-		}
 		hmma09073Logic.doUpdate(this);
 
 		return Hmma09071Page.class;

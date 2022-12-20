@@ -1417,7 +1417,7 @@ public abstract class Hmma090Page extends HmmaPage{
 
 	/**
 	 * セルフ属性問診票のメンテナンス
-	 * 
+	 *
 	 * @author Nidhi 2022/03
 	 * @return
 	 */
@@ -1615,15 +1615,4 @@ public abstract class Hmma090Page extends HmmaPage{
 		return false;
 	}
 
-	/**
-	 * ベリトランスの3Dセキュア設定値バリデーションを行う
-	 * @param csaivUse3dsecure
-	 * @param csaiv3dsecureVersion
-	 */
-	protected Boolean validate3dsecureParamVeritrans(Boolean csaivUse3dsecure, String csaiv3dsecureVersion) {
-		if (true == csaivUse3dsecure && null == csaiv3dsecureVersion) {
-			return false;
-		}
-		return true;
-	}
 }

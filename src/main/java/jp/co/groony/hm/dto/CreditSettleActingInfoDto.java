@@ -33,6 +33,14 @@ public class CreditSettleActingInfoDto implements Serializable {
 	 *
 	 */
 	private String csaiContractCode;
+	/**
+	 * 3Dセキュア利用(イプシロン)
+	 */
+	private Boolean csaiUse3dsecure;
+	/**
+	 * 3Dセキュアバージョン(イプシロン)
+	 */
+	private String csai3dsecureVersion;
 
 	/**
 	 * @return companyCd
@@ -76,6 +84,34 @@ public class CreditSettleActingInfoDto implements Serializable {
 	 */
 	public void setCsaiContractCode(String csaiContractCode) {
 		this.csaiContractCode = csaiContractCode;
+	}
+
+	/**
+	 * @return csaiUseSecure
+	 */
+	public Boolean getCsaiUse3dsecure() {
+		return csaiUse3dsecure;
+	}
+
+	/**
+	 * @param csaiUseSecure セットする csaiUseSecure
+	 */
+	public void setCsaiUse3dsecure(Boolean csaiUse3dsecure) {
+		this.csaiUse3dsecure = csaiUse3dsecure;
+	}
+
+	/**
+	 * @return csai3dsecureVersion
+	 */
+	public String getCsai3dsecureVersion() {
+		return csai3dsecureVersion;
+	}
+
+	/**
+	 * @param csai3dsecureVersion セットする csai3dsecureVersion
+	 */
+	public void setCsai3dsecureVersion(String csai3dsecureVersion) {
+		this.csai3dsecureVersion = csai3dsecureVersion;
 	}
 
 }

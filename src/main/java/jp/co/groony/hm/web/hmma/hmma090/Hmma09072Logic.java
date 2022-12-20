@@ -194,6 +194,8 @@ public class Hmma09072Logic extends Hmma090Logic {
     		creditSettleActingInfoDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
     		creditSettleActingInfoDto.setCsaiSettleUrl(page.csaiSettleUrl);
     		creditSettleActingInfoDto.setCsaiContractCode(page.csaiContractCode);
+    		creditSettleActingInfoDto.setCsaiUse3dsecure(page.csaiUse3dsecure);
+    		creditSettleActingInfoDto.setCsai3dsecureVersion(page.csai3dsecureVersion);
 
     		if (creditSettleActingInfoDao.selectById(page.getHansokuUserDto().getCompanyCd()) == null) {
 
@@ -373,6 +375,9 @@ public class Hmma09072Logic extends Hmma090Logic {
 			if (GrStr.isBlank(page.csaiContractCode)) {
 				throw new SRuntimeException("Eapp1926");
 			}
+			if (false == validate3dsecureParamEpsilon(page.csaiUse3dsecure, page.csai3dsecureVersion)) {
+				throw new SRuntimeException("Eapp1996");
+			}
 		}
 		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd)) {
 			if (GrStr.isBlank(page.csaivSettleUrl)) {
@@ -383,6 +388,9 @@ public class Hmma09072Logic extends Hmma090Logic {
 			}
 			if (GrStr.isBlank(page.csaivPopClientKey)) {
 				throw new SRuntimeException("Eapp1990");
+			}
+			if (false == validate3dsecureParamVeritrans(page.csaivUse3dsecure, page.csaiv3dsecureVersion)) {
+				throw new SRuntimeException("Eapp1995");
 			}
 		}
 		if (HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(page.csfMethodCd)) {

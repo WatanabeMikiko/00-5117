@@ -1142,4 +1142,27 @@ public class Hmma090Logic extends HmmaLogic {
 		return creditCardReaderTypeDao.selectByOfficeCd(companyCd, officeCd);
 	}
 
+	/**
+	 * ベリトランスの3Dセキュア設定値バリデーションを行う
+	 * @param csaivUse3dsecure
+	 * @param csaiv3dsecureVersion
+	 */
+	protected Boolean validate3dsecureParamVeritrans(Boolean csaivUse3dsecure, String csaiv3dsecureVersion) {
+		if (true == csaivUse3dsecure && null == csaiv3dsecureVersion) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * イプシロンの3Dセキュア設定値バリデーションを行う
+	 * @param csaiUse3dsecure
+	 * @param csai3dsecureVersion
+	 */
+	protected Boolean validate3dsecureParamEpsilon(Boolean csaiUse3dsecure, String csai3dsecureVersion) {
+		if (true == csaiUse3dsecure && null == csai3dsecureVersion) {
+			return false;
+		}
+		return true;
+	}
 }

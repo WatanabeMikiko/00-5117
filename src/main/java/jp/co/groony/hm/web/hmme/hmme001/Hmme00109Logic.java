@@ -464,23 +464,6 @@ public class Hmme00109Logic extends HmmeLogic {
         CreditSettleActingInfoDto creditSettleActingInfoDto = creditSettleActingInfoDao.selectById(page.eCompanyCd);
 
         try {
-/*
-        	//サーバー証明書の検証を行わない
-        	TrustStrategy trustStrategy = new TrustStrategy() {
-				@Override
-				public boolean isTrusted(X509Certificate[] chain, String authType)
-						throws CertificateException {
-					return true;
-				}
-			};
-			X509HostnameVerifier hostnameVerifier = new AllowAllHostnameVerifier();
-	        SSLSocketFactory sslSf = new SSLSocketFactory(trustStrategy, hostnameVerifier);
-	        SchemeRegistry schemeRegistry = new SchemeRegistry();
-	        schemeRegistry.register(new Scheme("https", 443, sslSf));
-	        ClientConnectionManager connection = new ThreadSafeClientConnManager(schemeRegistry);
-
-        	httpclient = new DefaultHttpClient(connection);
-*/
 
         	httpclient = new DefaultHttpClient();
 
@@ -539,12 +522,22 @@ public class Hmme00109Logic extends HmmeLogic {
             	params.add(new BasicNameValuePair("item_name", itemName));
             }
             params.add(new BasicNameValuePair("order_number", orderNo.toString()));
-            params.add(new BasicNameValuePair("st_code", "10000-0000-00000"));
+            params.add(new BasicNameValuePair("st_code", "10000-0000-00000-00000-00000-00000-00000"));
 
             params.add(new BasicNameValuePair("mission_code", "1"));
             params.add(new BasicNameValuePair("item_price", page.total.toString()));
             params.add(new BasicNameValuePair("process_code", "1"));
             params.add(new BasicNameValuePair("xml", "1"));
+
+            // 3Dセキュア
+            if (true == creditSettleActingInfoDto.getCsaiUse3dsecure()) {
+            	String tds_flag = creditSettleActingInfoDto.getCsai3dsecureVersion();
+            	if (null != tds_flag && false == tds_flag.isEmpty()) {
+            		params.add(new BasicNameValuePair("tds_flag", tds_flag));
+            	}
+            }
+            // CGIバージョン
+            params.add(new BasicNameValuePair("version", "1"));
 
 	    	post.setEntity(new UrlEncodedFormEntity(params, "EUC-JP"));
 

@@ -2559,6 +2559,11 @@ public class HmConst {
 	 */
 	public static final String HCD_3DSECURE_VERSION_VERITRANS = "0900000001";
 
+	/**
+	 * 3Dセキュアバージョン(イプシロン)
+	 */
+	public static final String HCD_3DSECURE_VERSION_EPSILON = "0900000002";
+
 	/*----------------------------------------------*/
 	/* 汎用マスタ　アイテムコード（共通）			*/
 	/*----------------------------------------------*/
@@ -4081,6 +4086,14 @@ public class HmConst {
 	 * 3Dセキュア バージョン2.0(ベリトランス)
 	 */
 	public static final String CODE_HMMA090_3DSECURE_VERSION_2_VERITRANS = "2";
+	/*
+	 * 3Dセキュア バージョン1.0(イプシロン)
+	 */
+	public static final String CODE_HMMA090_3DSECURE_VERSION_1_EPSILON = "21";
+	/*
+	 * 3Dセキュア バージョン2.0(イプシロン)
+	 */
+	public static final String CODE_HMMA090_3DSECURE_VERSION_2_EPSILON = "22";
 
 /*----------------------------------------------*/
 /* データフォルダ名								*/
@@ -8601,17 +8614,17 @@ public class HmConst {
 	 * ビューティーラッシュ様カスタマイズ Hmma02804に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02804
 	 */
 	public static final String HMMA02804_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02804.customize.disp.customers.hp.link";
-	
+
 	/**
 	 * ビューティーラッシュ様カスタマイズ Hmma02813に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02813
 	 */
 	public static final String HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02813.customize.disp.customers.hp.link";
-	
+
 	/**
 	 * ビューティーラッシュ様カスタマイズ Hmma02816に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02816
 	 */
 	public static final String HMMA02816_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK = "hmma02816.customize.disp.customers.hp.link";
-	
+
 	/**
 	 * ビューティーラッシュ様カスタマイズ Hmma02840に顧客HPアドレスへのリンクを表示する disp customer's HP link on Hmma02840
 	 */

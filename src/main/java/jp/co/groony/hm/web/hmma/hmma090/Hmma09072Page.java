@@ -140,7 +140,7 @@ public class Hmma09072Page extends Hmma090Page {
 	public String csfExceptionText;
 
 	/**
-	 * 決済画面URL
+	 * イプシロン 決済画面URL
 	 */
 	@PageScope
 	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doInsert")
@@ -148,11 +148,27 @@ public class Hmma09072Page extends Hmma090Page {
 	public String csaiSettleUrl;
 
 	/**
-	 * 契約コード
+	 * イプシロン 契約コード
 	 */
 	@PageScope
 	@Length(maximum=100, target="doInsert")
 	public String csaiContractCode;
+
+	/**
+	 * イプシロン 3Dセキュア利用契約有無
+	 */
+	@PageScope
+	public Boolean csaiUse3dsecure;
+	/**
+	 * イプシロン 3Dセキュアバージョン
+	 */
+	@PageScope
+	public String csai3dsecureVersion;
+	/**
+	 * イプシロン 3Dセキュアバージョンリスト
+	 */
+	@PageScope
+	public List<FormListDto> csai3dsecureVersionItems;
 
 	/**
 	 * 決済画面URL（ベリトランス）
@@ -273,6 +289,9 @@ public class Hmma09072Page extends Hmma090Page {
         // ベリトランス 3Dセキュアバージョンリスト
         this.csaiv3dsecureVersionItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_3DSECURE_VERSION_VERITRANS);
 
+        // イプシロン 3Dセキュアバージョンリスト
+        this.csai3dsecureVersionItems = this.hmCommonLogic.getFormList(null, HmConst.HCD_3DSECURE_VERSION_EPSILON);
+
 		return null;
 	}
 
@@ -320,9 +339,6 @@ public class Hmma09072Page extends Hmma090Page {
 	 */
 	public Class doInsert() {
 
-		if (false == validate3dsecureParamVeritrans(this.csaivUse3dsecure, this.csaiv3dsecureVersion)) {
-			throw new SRuntimeException("Eapp1995");
-		}
 		hmma09072Logic.doInsert(this);
 
 		return Hmma09071Page.class;
