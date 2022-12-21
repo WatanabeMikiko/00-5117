@@ -833,5 +833,21 @@
 	<component name="AttendanceRoundoffDao" class="jp.co.groony.hm.dao.AttendanceRoundoffDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
+	<!-- 問診票設問DAO -->
+	<component name="InterviewSheetQuestionDao" class="jp.co.groony.hm.dao.InterviewSheetQuestionDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 問診票回答DAO -->
+	<component name="InterviewSheetAnswerDao" class="jp.co.groony.hm.dao.InterviewSheetAnswerDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- カルテ大項目DAO -->
+	<component name="BeautyDiagnosisTitleDao" class="jp.co.groony.hm.dao.BeautyDiagnosisTitleDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 電子カルテビューティー診断情報DAO -->
+	<component name="KarteFeatureBeautyDiagnosisDao" class="jp.co.groony.hm.dao.KarteFeatureBeautyDiagnosisDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
 
 </components>
