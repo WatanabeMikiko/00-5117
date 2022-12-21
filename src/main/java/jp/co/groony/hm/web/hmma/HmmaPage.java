@@ -1225,4 +1225,23 @@ public abstract class HmmaPage extends HmPage {
 	public boolean isDeemedOvertime() {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_DEEMED_OVERTIME));
 	}
+	
+	/**
+	 * 問診票回答CSVエクスポート(表示：on、非表示：on以外)
+	 * シナジージャパン様
+	 * @return
+	 */
+	public boolean isInterviewSheetAnswerCsvExportEnabled() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HM_INTERVIEW_ANSWER_SHEET_EXPORT));
+	}
+	
+	/**
+	 * 電子カルテビューティー診断情報CSVエクスポート(表示：on、非表示：on以外)
+	 * シナジージャパン様
+	 * @return
+	 */
+	public boolean isBeautyDiagnosisCsvExportEnabled() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HM_BEAUTY_DIAGNOSIS_SHEET_EXPORT));
+	}
+	
 }

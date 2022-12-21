@@ -11,6 +11,7 @@ import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.dto.BeautyDiagnosisTitleDto;
+import jp.co.groony.hm.dto.InterviewSheetQuestionDto;
 
 /**
  * @author T.Ohuchi
@@ -218,5 +219,32 @@ public interface BeautyDiagnosisTitleDao {
 	 * @return
 	 */
 	public int delete(BeautyDiagnosisTitleDto beautyDiagnosisTitleDto);
+	
+	
+	/**
+	 * 美容診断輸出の質問
+	 * @param companyCd 会社コード
+	 * @param separator
+	 * author Amit
+	 */
+	@Sql("select  "
+			+ "q.title_category_cd,  "
+			+ "q.title_category_name ,  "
+			+ "string_agg(c.details_category_cd ::text,/*separator*/) as choiceCds,  "
+			+ "string_agg(c.details_category_name ::text,/*separator*/) as choiceTexts  "
+			+ "from   "
+			+ "beauty_diagnosis_title q   "
+			+ "left join beauty_diagnosis_details c on c.title_category_cd  = q.title_category_cd "
+			+ "where /*IF companyCd != null*/ q.company_cd = /*companyCd*/ /*END*/"
+			+ "group by q.title_category_cd,q.title_category_name, q.company_cd  "
+			+ "order by q.title_category_cd;"
+			)
+	@Arguments({ "companyCd","separator"})
+	public List<BeautyDiagnosisTitleDto> getBeautyDiagnosisQuestionsWIthChoices(Integer companyCd, String separator );
+	
+	
+	
+	
+	
 
 }

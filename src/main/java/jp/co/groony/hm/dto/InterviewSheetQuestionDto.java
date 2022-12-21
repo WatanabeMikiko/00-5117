@@ -78,6 +78,16 @@ public class InterviewSheetQuestionDto implements Serializable {
 	 * 更新日付
 	 */
 	public Timestamp timestamp;
+	
+	/**
+	 * group choice cds
+	 */
+	public String choiceCds;
+	
+	/**
+	 *  group choice texts
+	 */
+	public String choiceTexts;
 
 	/**
 	 * 会社コードを取得します。
@@ -274,4 +284,36 @@ public class InterviewSheetQuestionDto implements Serializable {
 	public void setTimestamp(Timestamp timestamp) {
 		this.timestamp = timestamp;
 	}
+	
+	
+	
+	/**
+	 * @return group choice cds
+	 */
+	public String getChoiceCds() {
+		return choiceCds;
+	}
+
+	/**
+	 * @param group choice cds
+	 */
+	public void setChoiceCds(String choiceCds) {
+		this.choiceCds = choiceCds;
+	}
+	
+	/**
+	 * @return group choice texts
+	 */
+	public String getChoiceTexts() {
+		return choiceTexts;
+	}
+
+	/**
+	 * @param group choice texts
+	 */
+	public void setChoiceTexts(String choiceTexts) {
+		this.choiceTexts = choiceTexts;
+	}
+	//for interview answer sheet 
+	
 }

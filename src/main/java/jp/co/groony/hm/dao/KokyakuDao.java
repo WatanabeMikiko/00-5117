@@ -4428,6 +4428,53 @@ public interface KokyakuDao {
 		)
 	@Arguments({"companyCd", "kokyakuCd", "lmAppUseFlag"})
 	public boolean updateLmAppUseFlag(Integer companyCd, Integer kokyakuCd, boolean lmAppUseFlag);
+	
+	
+	
+	
+	//SQL for getting the interview questions and the answers
+	
+	/**
+	 * 会計データ移行の顧客一覧
+	 * @param companyCd
+	 * @param fromDate
+	 * @param toDate
+	 * @param separator
+	 * @param dispCntFrom
+	 * @param dispCnt
+	 * @author Amit
+	 * @return
+	 */
+	@Sql("select  "
+			+ "k.kokyaku_cd,  "
+			+ "k.kya_name,  "
+			+ "k.company_cd,  "
+			+ "coalesce((select to_char(max(isa2.upd_date),'DD-MM-YYYY') from interview_sheet_answer isa2 where isa2.kokyaku_cd = k.kokyaku_cd and isa2.delete_flg is false)::text,'') as lastInputDateString, "
+			+ "coalesce(string_agg(kom.office_cd::text,/*separator*/),'') as officeCds,  "
+			+ "coalesce(string_agg(o.of_name::text,/*separator*/),'') as officeNames,  "
+			+ "(select json_agg(to_json(iaa.*))  "
+			+ "from (select   "
+			+ "isq.interview_sheet_question_cd::text as q_cd,  "
+			+ "question_text as q_text,  "
+			+ "coalesce(string_agg(isa.interview_sheet_choices_cd::text, /*separator*/),'') as answerChoiceCds,  "
+			+ "(case    "
+			+ "	when coalesce(string_agg(isc.choices_text::text,/*separator*/),'') = '' then coalesce(isa.choices_text_free_answer,'') "
+			+ "	else coalesce(string_agg(isc.choices_text::text,/*separator*/),'')   "
+			+ "end) as answerChoiceTexts   "
+			+ "from interview_sheet_answer isa   "
+			+ "left join interview_sheet_question isq  on isq.interview_sheet_question_cd = isa.interview_sheet_question_cd   "
+			+ "left join interview_sheet_choices isc on isc.interview_sheet_choices_cd  = isa.interview_sheet_choices_cd    "
+			+ "where isa.kokyaku_cd = k.kokyaku_cd   "
+			+ "group by isq.interview_sheet_question_cd, isq.question_text,isa.choices_text_free_answer) as iaa) as interviewAnswerJSON "
+			+ "from kokyaku k  "
+			+ "inner join company c on c.company_cd  = k.company_cd   "
+			+ "left join kokyaku_office_mapping kom on kom.kokyaku_cd  = k.kokyaku_cd  "
+			+ "left join office o on o.office_cd = kom.office_cd  "
+			+ "where k.company_cd = /*companyCd*/ and k.kokyaku_cd in (select distinct(isa.kokyaku_cd) from interview_sheet_answer isa where isa.company_cd = /*companyCd*/ and DATE_TRUNC('day', isa.upd_date) BETWEEN /*fromDate*/ AND /*toDate*/ AND isa.delete_flg = FALSE) "
+			+ "group by k.kokyaku_cd "
+			+ "/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
+	@Arguments({"companyCd", "fromDate", "toDate", "separator", "dispCntFrom","dispCnt"})
+	public List<KokyakuDto> getKokyakuInterviewAnswerSheetForCSVExport(Integer companyCd, String fromDate, String toDate,String separator,Integer dispCntFrom, Integer dispCnt);
 
 }
 

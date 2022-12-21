@@ -86,6 +86,22 @@
     	<!-- トランザクションの設定 -->
         <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
     </component>
+    
+    
+ 	<!--顧客データエクスポートタスク -->
+    <component name="hmma017E3" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma017E3DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+    
+    <!--顧客データエクスポートタスク -->
+    <component name="hmma017E4" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma017E4DTask" instance="prototype">
+    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
+    </component>
+    
     <!--顧客データインポートタスク -->
     <component name="hmma01791" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01791DTask" instance="prototype">
     	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->

@@ -4311,10 +4311,31 @@ public class HmConst {
 	 * 顧客管理フォルダ名
 	 */
 	public static final String KKANRI_FOLDER_NAME = "kkanri";
+	
 	/**
 	 * 顧客エクスポート検索条件
 	 */
 	public static final String KKANRI_SEARCH_CRITERIA_FOLDER_NAME = "kkanri_search_criteria";
+	
+
+	/**
+	 * 問診票フォルダの書き出し
+	 */
+	public static final String INTERVIEW_SHEET_FOLDER_NAME = "interview_sheet";
+	
+	/**
+	 * 美容診断エクスポートフォルダ
+	 */
+	public static final String BEAUTY_DIAGNOSIS_FOLDER_NAME = "beauty_diagnosis";
+	
+	
+	/**
+	 * #セパレータ
+	 */
+	public static final String HASH_SEPARATOR = "#";
+	
+	
+	
 	/**
 	 * 売掛金管理フォルダ名
 	 */
@@ -8954,6 +8975,16 @@ public class HmConst {
 	 * みなし残業（有:on、無:on以外）
 	 */
 	public static final String HMMA_DEEMED_OVERTIME = "deemed_overtime";
+	
+	/**
+	 * みなし残業（有:on、無:on以外）
+	 */
+	public static final String HM_INTERVIEW_ANSWER_SHEET_EXPORT = "interview.sheet.answer.csv.export";
+	
+	/**
+	 * みなし残業（有:on、無:on以外）
+	 */
+	public static final String HM_BEAUTY_DIAGNOSIS_SHEET_EXPORT = "karte.feature.beauty.diagnosis.csv.export";
 
 /*----------------------------------------------*/
 /* 新規予約フォームカスタマイズトラッキングタグ */

@@ -620,7 +620,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public String pageLimit01780;
-	
+
 	/**
 	 *顧客グループ一覧画面のページ番号
 	 */
@@ -858,6 +858,52 @@ public abstract class Hmma017Page extends HmmaPage{
 
 		return kokyakuDataIoDto;
 	}
+	
+	
+	/**
+	 * progress bar ajax request for interview sheet export to csv
+	 * ※Ajax関数
+	 * @throws IOException
+	 */
+	public KokyakuDataIoDto ajaxGetProgressIsa() throws IOException{
+
+		CompanyDto comDto = this.hmKokyakuDataIOLogic.selectKokyakuDataTransitionIsa( this.getHansokuUserDto().getCompanyCd() );
+
+		KokyakuDataIoDto kokyakuDataIoDto =
+			new KokyakuDataIoDto(
+					comDto.getKokyakuExportStatusName(),
+					comDto.getKokyakuExportResult(),
+					comDto.isKokyakuExportExist(),
+					comDto.getIsaExPercent(),
+					comDto.getIsaExportDatetime()
+					);
+
+		return kokyakuDataIoDto;
+	}
+	
+	/**
+	 * progress bar ajax request for beauty diagnosis to export csv
+	 * ※Ajax関数
+	 * @throws IOException
+	 */
+	public KokyakuDataIoDto ajaxGetProgressKfbd() throws IOException{
+
+		CompanyDto comDto = this.hmKokyakuDataIOLogic.selectKokyakuDataTransitionKfbd( this.getHansokuUserDto().getCompanyCd() );
+
+		KokyakuDataIoDto kokyakuDataIoDto =
+			new KokyakuDataIoDto(
+					comDto.getKokyakuExportStatusName(),
+					comDto.getKokyakuExportResult(),
+					comDto.isKokyakuExportExist(),
+					comDto.getKfbdExPercent(),
+					comDto.getKfbdExportDatetime()					
+					);
+
+		return kokyakuDataIoDto;
+	}
+	
+	
+	
 
 	/**
 	 * インポート／エクスポート進捗状況取得
@@ -978,7 +1024,7 @@ public abstract class Hmma017Page extends HmmaPage{
 
 		return Hmma01710Page.class;
 	}
-	
+
 	/**
 	 *
 	 * @return
@@ -1203,7 +1249,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	public boolean isHmma01710AuthFlg(){
 		return this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, "hmma_hmma017_hmma01710", "hmma_hmma017_hmma01710");
 	}
-	
+
 	/**
 	 * 顧客管理の検索条件制限月数を取得（未設定＝「3」ヶ月）
 	 *
@@ -1240,6 +1286,25 @@ public abstract class Hmma017Page extends HmmaPage{
 	public Class doHmma01770() {
 		return Hmma01770Page.class;
 	}
+
+	/**
+	 * 未連携顧客をレセコンへ出力
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
+	public Class doHmma017E1() {
+		return Hmma017E1Page.class;
+	}
+	
+	/**
+	 * Beauty診断のエクスポート
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
+	public Class doHmma017E2() {
+		return Hmma017E2Page.class;
+	}
+
 
 	/**
 	 * 未連携顧客をレセコンへ出力

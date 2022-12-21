@@ -215,5 +215,33 @@ public interface InterviewSheetQuestionDao {
 	 * @return
 	 */
 	public int delete(InterviewSheetQuestionDto interviewSheetQuestionDto);
+	
+	
+	
+	/**
+	 * インタビューシート質問と回答
+	 * @param companyCd 会社コード
+	 * @param  separator 
+	 * author Amit
+	 */
+	@Sql("select "
+			+ "isq.interview_sheet_question_cd, "
+			+ "isq.question_text, "
+			+ "isq.question_kbn, "
+			+ "string_agg(isc.interview_sheet_choices_cd::text,/*separator*/) as choiceCds, "
+			+ "string_agg(isc.choices_text::text,/*separator*/) as choiceTexts "
+			+ "from  "
+			+ "interview_sheet_question isq  "
+			+ "left join interview_sheet_choices isc on isc.interview_sheet_question_cd = isq.interview_sheet_question_cd and isc.delete_flg is false "
+			+ "where /*IF companyCd != null*/ isq.company_cd = /*companyCd*/ /*END*/"
+			+ "group by isq.interview_sheet_question_cd, isq.company_cd order by isq.interview_sheet_question_cd;"
+			)
+	@Arguments({ "companyCd", "separator"})
+	public List<InterviewSheetQuestionDto> getGroupedInterviewQuestionWIthChoices(Integer companyCd, String separator );
+	
+	
+	
+	
+	
 
 }

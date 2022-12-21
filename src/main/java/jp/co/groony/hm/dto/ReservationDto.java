@@ -449,6 +449,16 @@ public class ReservationDto implements Serializable, Cloneable {
 	 */
 	private Integer kokyakuCd;
 
+	private String officeCds;
+
+	private String officeNames;
+
+	private String diagnosisAnswerJSON;
+
+	private String lastInputDateString;
+
+	private String reservationDateString;
+
 	/*-------------------------------------------------------*/
 	/*-	メソッド											-*/
 	/*-------------------------------------------------------*/
@@ -1677,5 +1687,92 @@ public class ReservationDto implements Serializable, Cloneable {
 	public void setNewReservationFormFlag(boolean newReservationFormFlag) {
 		this.newReservationFormFlag = newReservationFormFlag;
 	}
+	
+	
+	
+	//added by amit for interview sheet questions customer data export
+	/**
+	 *
+	 * @return grpOfficeCds
+	 */
+	public String getOfficeCds() {
+		return officeCds;
+	}
+
+	/**
+	 *
+	 * @param grpOfficeCds
+	 */
+	public void setOfficeCds(String officeCds) {
+		this.officeCds = officeCds;
+	}
+	
+	/**
+	 *
+	 * @return grpOfficeNames
+	 */
+	public String getOfficeNames() {
+		return officeNames;
+	}
+
+	/**
+	 *
+	 * @param grpOfficeNames
+	 */
+	public void setOfficeNames(String officeNames) {
+		this.officeNames = officeNames;
+	}
+	
+	/**
+	 *
+	 * @return grpOfficeCds
+	 */
+	public String getDiagnosisAnswerJSON() {
+		return diagnosisAnswerJSON;
+	}
+
+	/**
+	 *
+	 * @param grpOfficeCds
+	 */
+	public void setDiagnosisAnswerJSON(String diagnosisAnswerJSON) {
+		this.diagnosisAnswerJSON = diagnosisAnswerJSON;
+	}
+	
+	/**
+	 *
+	 * @return last update date time
+	 */
+	public String getLastInputDateString() {
+		return lastInputDateString;
+	}
+
+	/**
+	 *
+	 * @param last update date time
+	 */
+	public void setLastInputDateString(String lastInputDateString) {
+		this.lastInputDateString = lastInputDateString;
+	}
+	
+	/**
+	 *
+	 * @return last update date time
+	 */
+	public String getReservationDateString() {
+		return reservationDateString;
+	}
+
+	/**
+	 *
+	 * @param last update date time
+	 */
+	public void setReservationDateString(String reservationDateString) {
+		this.reservationDateString = reservationDateString;
+	}
+	
+	//added by amit for interview sheet questions customer data export
+	
+	
 
 }

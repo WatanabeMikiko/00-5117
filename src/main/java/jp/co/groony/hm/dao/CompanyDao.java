@@ -390,6 +390,42 @@ public interface CompanyDao {
 			)
 	@Arguments("companyCd")
 	public CompanyDto selectKokyakuIoData(Integer companyCd);
+	
+	/**
+	 * 顧客インポート・エクスポート情報取得
+	 * @param companyCd
+	 * @return
+	 */
+	@Sql(
+			"SELECT " +
+				"*, " +
+				"get_item_name('"+HmConst.HCD_KOKYAKU_INPORT_STATUS+"', inport_status) AS kokyakuImportStatusName, " +
+				"get_item_name('"+HmConst.HCD_KOKYAKU_EXPORT_STATUS + "', isa_export_status) AS kokyakuExportStatusName " +
+			"FROM " +
+				"company " +
+			"WHERE " +
+				"company_cd = /*companyCd*/"
+			)
+	@Arguments("companyCd")
+	public CompanyDto selectKokyakuIoDataIsaCsv(Integer companyCd);
+	
+	/**
+	 * 顧客インポート・エクスポート情報取得
+	 * @param companyCd
+	 * @return
+	 */
+	@Sql(
+			"SELECT " +
+				"*, " +
+				"get_item_name('"+HmConst.HCD_KOKYAKU_INPORT_STATUS+"', inport_status) AS kokyakuImportStatusName, " +
+				"get_item_name('"+HmConst.HCD_KOKYAKU_EXPORT_STATUS + "', kfbd_export_status) AS kokyakuExportStatusName " +
+			"FROM " +
+				"company " +
+			"WHERE " +
+				"company_cd = /*companyCd*/"
+			)
+	@Arguments("companyCd")
+	public CompanyDto selectKokyakuIoDataKfbdCsv(Integer companyCd);
 
 	/**
 	 * POS契約可能台数取得
@@ -653,5 +689,85 @@ public interface CompanyDao {
 		)
 	@Arguments( { "companyCd" })
 	public String getCoLoginUrl(Integer companyCd);
+	
+	
+	/**
+	 * this will update the export percentage for ISA
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET isa_ex_percent = /*exPercent*/, upd_user = /*updUser*/, upd_date = CURRENT_TIMESTAMP WHERE company_cd = /*companyCd*/")
+	@Arguments( {"companyCd", "exPercent", "updUser"})
+	public int updateIsaExPercent(Integer companyCd, int exPercent, String updUser);
+	
+	
+	/**
+	 * this will update the export status for ISA
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET isa_export_status=/*exportStatus*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/")
+	@Arguments( { "companyCd", "exportStatus", "updUser"})
+	public int updateIsaExportStatus(Integer companyCd, String exportStatus, String updUser);
+	
+	/**
+	 * this will update the export date and time for ISA
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET isa_export_datetime=/*exportDatetime*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/")
+	@Arguments( {"companyCd", "exportDatetime", "updUser"})
+	public int updateIsaExportDatetime(Integer companyCd, Timestamp exportDatetime, String updUser);
 
+	/**
+	 * this will update the export error count for ISA
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET isa_export_errcnt=/*exportErrcnt*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/")
+	@Arguments( {"companyCd", "exportErrcnt", "updUser"})
+	public int updateIsaExportErrCnt(Integer companyCd, int exportErrcnt, String updUser);
+	
+	
+	
+	
+	
+	
+	/**
+	 * this will update the export percentage for Beauty Diagnosis
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET kfbd_ex_percent = /*exPercent*/, upd_user = /*updUser*/, upd_date = CURRENT_TIMESTAMP WHERE company_cd = /*companyCd*/")
+	@Arguments( {"companyCd", "exPercent", "updUser"})
+	public int updateKfbdExPercent(Integer companyCd, int exPercent, String updUser);
+	
+	
+	/**
+	 * this will update the export status for Beauty Diagnosis
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET kfbd_export_status=/*exportStatus*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/")
+	@Arguments( { "companyCd", "exportStatus", "updUser"})
+	public int updateKfbdExportStatus(Integer companyCd, String exportStatus, String updUser);
+	
+	/**
+	 * this will update the export date and time for Beauty Diagnosis
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET kfbd_export_datetime=/*exportDatetime*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/")
+	@Arguments( {"companyCd", "exportDatetime", "updUser"})
+	public int updateKfbdExportDatetime(Integer companyCd, Timestamp exportDatetime, String updUser);
+
+	/**
+	 * this will update the export error count for Beauty Diagnosis
+	 * @param
+	 * @return
+	 */
+	@Sql("UPDATE company SET kfbd_export_errcnt=/*exportErrcnt*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/")
+	@Arguments( {"companyCd", "exportErrcnt", "updUser"})
+	public int updateKfbdExportErrCnt(Integer companyCd, int exportErrcnt, String updUser);
+	
 }

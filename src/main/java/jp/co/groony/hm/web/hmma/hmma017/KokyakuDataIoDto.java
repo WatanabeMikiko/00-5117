@@ -113,6 +113,24 @@ public class KokyakuDataIoDto implements Serializable {
 		this.exportDatetimeStr = GrDate.timestampToStr( this.exportDatetime, "yyyy年MM月dd日 HH時mm分" );
 		this.importFile = importFile;
 	}
+	
+	/**
+	 * For ISA and KFBD export strings
+	 * @param kokyakuExportStatusName
+	 * @param kokyakuExportResult
+	 * @param kokyakuExportExist
+	 * @param exPercent
+	 * @param exportDatetime
+	 */
+	public KokyakuDataIoDto(  String kokyakuExportStatusName,String kokyakuExportResult,boolean kokyakuExportExist, Integer exPercent, Timestamp exportDatetime
+			 ) {		
+		this.kokyakuExportStatusName = kokyakuExportStatusName;
+		this.kokyakuExportResult = kokyakuExportResult;
+		this.kokyakuExportExist = kokyakuExportExist;
+		this.exPercent = exPercent;
+		this.exportDatetime = exportDatetime;
+		this.exportDatetimeStr = GrDate.timestampToStr( this.exportDatetime, "yyyy/MM/dd HH:mm" );		
+	}
 
 	/**
 	 * @return kokyakuExportExist

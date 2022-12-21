@@ -1719,4 +1719,64 @@ public interface ReservationDao {
 			)
 	@Arguments( { "companyCd", "officeCd", "haUserId", "fromYMD", "toYMD", "limitCnt" })
 	public List<String> selectReservationFromThisMonth(Integer companyCd, Integer officeCd,  String haUserId, String fromYMD, String toYMD, Integer limitCnt);
+	
+	
+	
+	//SQL for getting the interview questions and the answers
+	
+		/**
+		 * 会計データ移行の顧客一覧
+		 * @param companyCd
+		 * @param fromDate
+		 * @param toDate
+		 * @param seoarator
+		 * @param dispCntFrom
+		 * @param dispCnt
+		 * @author Amit
+		 * @return
+		 */
+		@Sql("select "
+				+ "r.reservation_cd , "
+				+ "k.kya_kaiin_no , "
+				+ "coalesce(string_agg(distinct(o.office_cd)::text,/*separator*/),'') as officeCds,   "
+				+ "coalesce(string_agg(distinct(o.of_name)::text,/*separator*/),'') as officeNames,  "
+				+ "to_char(max(kfbd.upd_date),'DD-MM-YYYY') as lastInputDateString, "
+				+ "to_char(r.reservation_date,'DD-MM-YYYY') as reservationDateString , "
+				+ "k.kokyaku_cd , "
+				+ "k.kya_name, "
+				+ "(select json_agg(to_json(daa.*))   "
+				+ "from (select  "
+				+ "q.title_category_cd::text  as q_cd, "
+				+ "q.title_category_name as q_text, "
+				+ "coalesce(string_agg(a.details_category_cd::text, /*separator*/),'') as answerChoiceCds, "
+				+ "(case    "
+				+ "	when coalesce(string_agg(c.details_category_name ::text,/*separator*/),'') = '' then coalesce(a.details_text_free_answer,'')  "
+				+ "	else coalesce(string_agg(c.details_category_name::text,/*separator*/),'')   "
+				+ "end) as answerChoiceTexts    "
+				+ "from "
+				+ "karte_feature_beauty_diagnosis a "
+				+ "inner join beauty_diagnosis_title q on q.title_category_cd = a.title_category_cd  "
+				+ "left join beauty_diagnosis_details c on a.details_category_cd = c.details_category_cd  "
+				+ "where a.reservation_cd = r.reservation_cd and a.company_cd = r.company_cd and a.term_id = r.term_id and a.office_cd = r.office_cd  "
+				+ "group by q.title_category_cd,q.title_category_name,q.title_kbn,a.details_text_free_answer) as daa) as diagnosisAnswerJSON   "
+				+ "from  "
+				+ "reservation r "
+				+ "inner join kokyaku k on k.kya_kaiin_no = r.kaiin_no and r.company_cd = k.company_cd  "
+				+ "left join office o on o.office_cd = r.office_cd "
+				+ "inner JOIN karte_feature_beauty_diagnosis kfbd "
+				+ "ON r.company_cd = kfbd.company_cd "
+				+ "AND r.office_cd = kfbd.office_cd "
+				+ "AND r.term_id = kfbd.term_id "
+				+ "AND r.reservation_cd = kfbd.reservation_cd "
+				+ "AND NOT r.delete_flag "
+				+ "and kfbd.company_cd = /*companyCd*/ and not r.delete_flag AND DATE_TRUNC('day', kfbd.upd_date) BETWEEN /*fromDate*/ AND /*toDate*/ "
+				+ "group by r.reservation_cd, k.kokyaku_cd , r.reservation_date,r.company_cd,r.term_id,r.office_cd  "
+				+ "order by r.reservation_cd "
+				+ "/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
+		@Arguments({"companyCd", "fromDate", "toDate", "separator", "dispCntFrom","dispCnt"})
+		public List<ReservationDto> getBeautyDiagnosisAnswersForCSVExport(Integer companyCd, String fromDate, String toDate,String separator, Integer dispCntFrom, Integer dispCnt);
+	
+	
+	
+	
 }

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>顧客データのエクスポート</title>
+		<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma017/hmma017.css" />
+		<script language="JavaScript" src="../../../js/ajax.js"></script>
+		<script language="JavaScript" src="../../../js/kumu.js"></script>
+		<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+		<script language="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
+		<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+		<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+		<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+		<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+		<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+		<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma017/datepicker.js"></script>
+	</head>
+	<body>
+		<form id="hmma017E2Form" enctype="multipart/form-data">
+		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<div id="subMenu">
+			<div id="subMenuCenter" class="pl15">
+				<table>
+					<tr>
+						<td class="off">
+							<a onclick="linkSubmit('doHmma01700');">顧客</a>
+							<input type="submit" id="doHmma01700" value="顧客一覧" class="btn" style="display:none;" />
+						</td>
+						<td class="off">
+							<a onclick="linkSubmit('doHmma01780');">顧客グループ</a>
+					    <input type="submit" id="doHmma01780" value="顧客グループ一覧" class="btn" style="display:none;" />
+						</td>
+					</tr>
+				</table>
+			</div><!-- subMenuCenter -->
+			<div id="subMenuRight" class="subMenuLinks">
+
+				<span id="isoutsideRezeptLinkFlg-1">
+					<a onclick="linkSubmit('doHmma01770');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />未連携顧客をレセコンから取込</a>
+					<input type="submit" id="doHmma01770" class="btn" style="display:none;" />
+
+					<a onclick="linkSubmit('doHmma01771');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />未連携顧客をレセコンへ出力</a>
+					<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
+				</span>
+
+				<span id="isInterviewSheetAnswerCsvExportEnabled">
+	    			<a onclick="linkSubmit('doHmma017E1');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />問診票のエクスポート</a>
+	    			<input type="submit" id="doHmma017E1" value="問診票のエクスポート" class="btn" style="display:none;" />
+				</span>
+				<span id="isBeautyDiagnosisCsvExportEnabled">
+	    			<a onclick="linkSubmit('doHmma017E2');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />Beauty診断のエクスポート</a>
+	    			<input type="submit" id="doHmma017E2" value="Beauty診断のエクスポート" class="btn" style="display:none;" />
+				</span>
+
+				<span id="isdoHmma017CstmImpAuthFlg">
+					<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
+					<input type="submit" id="doHmma01783" value="インポート" class="btn" style="display:none;" />
+				</span>
+				<span id="isdoHmma017CstmExpAuthFlg">
+				<span id="isNotDataExportDisableFlg">
+					<a onclick="linkSubmit('doHmma01708');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />顧客データのエクスポート</a>
+					<input type="submit" id="doHmma01708" value="エクスポート" class="btn" style="display:none;" />
+				</span>
+				</span>
+
+			</div><!-- subMenuRight -->
+		</div><!-- subMenu -->
+		<h2>
+			&nbsp;Beauty診断のエクスポート
+		</h2>
+		<input type="hidden" id="doHmma01701999AuthFlg" /><!-- JavaScriptで権限参照 -->
+		<input type="hidden" id="doHmma01702999AuthFlg" /><!-- JavaScriptで権限参照 -->
+		<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+		<input type="hidden" id="exportFileName" />
+		<input type="hidden" id="outsideRezeptLinkFlg" />
+
+		<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+
+		<div class="tableBackBottom pl15 pr15 pt5">
+			<p class="mb5">
+				最終入力日時期間を入力して「エクスポート」ボタンをクリックしてください。
+			</p>
+
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:140px;">
+						最終入力日時期間 <span class="hissu">(※)</span>
+					</th>
+					<td colspan="3" style="width:400px;">
+						<div class="pr15 pt10 pb10">
+						<input type="text" id="exportFromDate" title="表示開始年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+						～
+						<input type="text" id="exportToDate"   title="表示終了年月日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);"/>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+
+					</th>
+					<td colspan="3" style="width:1060px;">
+						<a name="htmlImg"/>
+						<a name="expResult"/>
+						<a id="doExportLink" onclick="linkSubmit('doExport');" class="btn btn_6c">エクスポート</a>
+						<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();"/>
+						<input type="hidden" id="OffsetTop"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="tableBack pr15 pl15 pt10 pb10">
+
+	    	<div id="exportMsg" style="display:none;">
+	    		<span class="bold">≫ </span>エクスポート中です。しばらくお待ちください。
+	    	</div>
+
+			<table width="100%" class="normalTable">
+				<tr>
+					<th colspan="4" style="width:120px;">
+						<div class="c_title">エクスポート結果</div>
+					</th>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポートファイル
+					</th>
+					<td colspan="3" style="width:auto;">
+						<a id="doDownloadLink" onclick="linkSubmit('doDownload');" class="btn btn_6c" disabled="dummy">ダウンロード</a>
+						<input type="submit" id="doDownload" value="ダウンロード" class="btn" style="display:none;"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポート日時<br/>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportDatetime" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						ステータス／進捗
+					</th>
+					<td style="width:auto;">
+						<input type="text" id="exportStatusName" class="tsb" readonly="true" style="background:#EEEEEE;"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+						<br/>
+						<span id="isexpProgressDspFlg" te:omittag="true">
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<div id="progressBar"></div>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						処理結果
+					</th>
+					<td colspan="3" style="width:auto;">
+						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
+					</td>
+				</tr>
+	    		<tr>
+	    			<td colspan="2" align="center" class="tableBack padding1015">
+	    				<a onclick="linkSubmit('doHmma01700');" class="btn btn_7c centerAuto">戻る</a>
+	    			</td>
+	    		</tr>
+			</table>
+		</div>
+
+		<script language="javascript" type="text/javascript">
+			if (document.getElementById("OffsetTop").value == "true") {
+			}
+		</script>
+		<input type="hidden" id="salesImportAuth" />
+	</form>
+<script language="javascript" src="../../../js/hmma/hmma017/hmma017E2.js"></script>
+</body>
+</html>

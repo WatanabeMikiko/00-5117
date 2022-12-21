@@ -7,6 +7,7 @@ import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.dto.InterviewSheetAnswerDto;
+import jp.co.groony.hm.dto.KokyakuDto;
 
 /**
  * 問診票回答 DAO
@@ -326,5 +327,21 @@ public interface InterviewSheetAnswerDao {
 			)
 	@Arguments({ "companyCd", "kokyakuCd", "interviewSheetQuestionCd" })
 	public int deleteQuestion(Integer companyCd, Integer kokyakuCd, Integer interviewSheetQuestionCd );
+	
+	
+	/**
+	 * 
+	 * @param companyCd
+	 * @param fromDate
+	 * @param toDate
+	 * @return
+	 */
+	@Sql(	"select count(distinct(kokyaku_cd)) "
+			+ "from interview_sheet_answer isa where company_cd = /*companyCd*/ and DATE_TRUNC('day', isa.upd_date) BETWEEN /*fromDate*/ AND /*toDate*/ AND isa.delete_flg = FALSE;"
+		)
+	@Arguments({"companyCd", "fromDate", "toDate"})
+	public int getAllKokyakuInterviewAnswerSheetCount(Integer companyCd, String fromDate, String toDate);
+	
+	
 
 }

@@ -111,6 +111,20 @@ public class BeautyDiagnosisTitleDto implements Serializable {
 	 * 更新日付
 	 */
 	private Timestamp updDate;
+	
+	
+	
+	/**
+	 * group choice cds
+	 */
+	public String choiceCds;
+	
+	/**
+	 *  group choice texts
+	 */
+	public String choiceTexts;
+	
+	
 
 	/**
 	 * 会社コードを取得します。
@@ -362,4 +376,39 @@ public class BeautyDiagnosisTitleDto implements Serializable {
 		this.titleKbn = titleKbn;
 	}
 
+	
+	
+	//for interview answer sheet 
+	/**
+	 * @return group choice cds
+	 */
+	public String getChoiceCds() {
+		return choiceCds;
+	}
+
+	/**
+	 * @param group choice cds
+	 */
+	public void setChoiceCds(String choiceCds) {
+		this.choiceCds = choiceCds;
+	}
+	
+	/**
+	 * @return group choice texts
+	 */
+	public String getChoiceTexts() {
+		return choiceTexts;
+	}
+
+	/**
+	 * @param group choice texts
+	 */
+	public void setChoiceTexts(String choiceTexts) {
+		this.choiceTexts = choiceTexts;
+	}
+	//for interview answer sheet 
+	
+	
+	
+	
 }

@@ -33,6 +33,7 @@ public class KokyakuDto implements Serializable {
 	 * 顧客コード
 	 */
 	private Integer kokyakuCd;
+	
 
 	/**
 	 * 会社コード
@@ -1107,6 +1108,21 @@ public class KokyakuDto implements Serializable {
      *facePhotoSaveDestination
      */
     private String facePhotoSaveDestination;
+    
+    
+    //group office cds separated by '/' used in Hmma017E3DTask / Hmma017E1
+    private String officeCds;
+    
+    //group office names separated by '/' used in Hmma017E3DTask / Hmma017E1
+    private String officeNames;
+    
+    //group interview sheet answers JSON used in Hmma017E3DTask / Hmma017E1
+    private String interviewAnswerJSON;
+    
+    //interview sheet answers last update date used in Hmma017E3DTask / Hmma017E1
+    private String lastInputDateString;
+    
+    
 	//ビューティーラッシュ add 2021/02/10 end
 	/*----------------------------------------------*/
 /* メソッド										*/
@@ -4373,5 +4389,74 @@ public class KokyakuDto implements Serializable {
 		this.facePhotoSaveDestination = facePhotoSaveDestination;
 	}
 	//ビューティーラッシュ add 2021/02/08 end
+	
+	
+	
+	//added by amit for interview sheet questions customer data export
+	/**
+	 *
+	 * @return grpOfficeCds
+	 */
+	public String getOfficeCds() {
+		return officeCds;
+	}
+
+	/**
+	 *
+	 * @param grpOfficeCds
+	 */
+	public void setOfficeCds(String officeCds) {
+		this.officeCds = officeCds;
+	}
+	
+	/**
+	 *
+	 * @return grpOfficeNames
+	 */
+	public String getOfficeNames() {
+		return officeNames;
+	}
+
+	/**
+	 *
+	 * @param grpOfficeNames
+	 */
+	public void setOfficeNames(String officeNames) {
+		this.officeNames = officeNames;
+	}
+	
+	/**
+	 *
+	 * @return grpOfficeCds
+	 */
+	public String getInterviewAnswerJSON() {
+		return interviewAnswerJSON;
+	}
+
+	/**
+	 *
+	 * @param grpOfficeCds
+	 */
+	public void setInterviewAnswerJSON(String interviewAnswerJSON) {
+		this.interviewAnswerJSON = interviewAnswerJSON;
+	}
+	
+	/**
+	 *
+	 * @return last update date time
+	 */
+	public String getLastInputDateString() {
+		return lastInputDateString;
+	}
+
+	/**
+	 *
+	 * @param last update date time
+	 */
+	public void setLastInputDateString(String lastInputDateString) {
+		this.lastInputDateString = lastInputDateString;
+	}
+	
+	//added by amit for interview sheet questions customer data export
 
 }

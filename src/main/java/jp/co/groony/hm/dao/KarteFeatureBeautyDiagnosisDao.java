@@ -333,5 +333,40 @@ public interface KarteFeatureBeautyDiagnosisDao {
 				"AND reservation_cd = /*reservationCd*/ ")
 	@Arguments({ "companyCd", "officeCd", "termId", "reservationCd" })
 	public int deleteByReservationCd(Integer companyCd, Integer officeCd, String termId, Long reservationCd);
+	
+	
+	/**
+	 * 
+	 * @param companyCd
+	 * @param fromDate
+	 * @param toDate
+	 * @return
+	 */
+	@Sql(	"select count(*) from  "
+			+ "(select  "
+			+ "r.reservation_cd , "
+			+ "k.kya_kaiin_no , "
+			+ "coalesce(string_agg(distinct(o.office_cd)::text,'/'),'') as officeCds,   "
+			+ "coalesce(string_agg(distinct(o.of_name)::text,'/'),'') as officeNames,  "
+			+ "to_char(r.reservation_date,'DD-MM-YYYY') as reservation_date , "
+			+ "k.kokyaku_cd , "
+			+ "k.kya_name "
+			+ "from  "
+			+ "reservation r "
+			+ "inner join kokyaku k on k.kya_kaiin_no = r.kaiin_no and r.company_cd = k.company_cd  "
+			+ "left join office o on o.office_cd = r.office_cd "
+			+ "inner JOIN karte_feature_beauty_diagnosis kfbd					 "
+			+ "ON r.company_cd = kfbd.company_cd 				 "
+			+ "AND r.office_cd = kfbd.office_cd 				 "
+			+ "AND r.term_id = kfbd.term_id 				 "
+			+ "AND r.reservation_cd = kfbd.reservation_cd 				 "
+			+ "AND NOT r.delete_flag "
+			+ "and kfbd.company_cd = /*companyCd*/  and not r.delete_flag AND DATE_TRUNC('day', kfbd.upd_date) BETWEEN /*fromDate*/ AND /*toDate*/ "
+			+ "group by r.reservation_cd, k.kokyaku_cd , r.reservation_date,r.company_cd,r.term_id,r.office_cd ) as aa"
+			)
+	@Arguments({"companyCd", "fromDate", "toDate"})
+	public int getAllKokyakuDiagnosisAnswerCount(Integer companyCd, String fromDate, String toDate);
+	
+	
 
 }

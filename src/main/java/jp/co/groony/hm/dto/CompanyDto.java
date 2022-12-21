@@ -624,6 +624,33 @@ public class CompanyDto implements Serializable {
 	 */
 	private boolean applyNewPriceDateSetFlag;
 
+	
+	//interview sheet export export status
+	private String isaExportStatus;
+
+	//beauty diagnosis export status
+	private String kfbdExportStatus;
+
+	private Integer isaExportAllcnt;
+
+	private Integer isaExportCnt;
+
+	private Integer isaExportErrcnt;
+
+	private Integer isaExPercent;
+
+	private Timestamp isaExportDatetime;
+
+	private Integer kfbdExportAllcnt;
+
+	private Integer kfbdExportCnt;
+
+	private Integer kfbdExportErrcnt;
+
+	private Integer kfbdExPercent;
+
+	private Timestamp kfbdExportDatetime;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -693,6 +720,21 @@ public class CompanyDto implements Serializable {
 		cloneDto.exportErrcnt = this.exportErrcnt;
 		cloneDto.exPercent = this.exPercent;
 		cloneDto.exportDatetime = this.exportDatetime;
+		
+		cloneDto.isaExportStatus = this.isaExportStatus;
+		cloneDto.isaExportAllcnt = this.isaExportAllcnt;
+		cloneDto.isaExportCnt = this.isaExportCnt;
+		cloneDto.isaExportErrcnt = this.isaExportErrcnt;
+		cloneDto.isaExPercent = this.isaExPercent;
+		cloneDto.isaExportDatetime = this.isaExportDatetime;
+		
+		cloneDto.kfbdExportStatus = this.kfbdExportStatus;
+		cloneDto.kfbdExportAllcnt = this.kfbdExportAllcnt;
+		cloneDto.kfbdExportCnt = this.kfbdExportCnt;
+		cloneDto.kfbdExportErrcnt = this.kfbdExportErrcnt;
+		cloneDto.kfbdExPercent = this.kfbdExPercent;
+		cloneDto.kfbdExportDatetime = this.kfbdExportDatetime;
+		
 		cloneDto.inportStatus = this.inportStatus;
 		cloneDto.inportAllcnt = this.inportAllcnt;
 		cloneDto.inportCnt = this.inportCnt;
@@ -1633,6 +1675,8 @@ public class CompanyDto implements Serializable {
 	public String getExportStatus() {
 		return exportStatus;
 	}
+	
+	
 	/**
 	 * @return coAddressCut
 	 */
@@ -2257,7 +2301,169 @@ public class CompanyDto implements Serializable {
 		this.outsideOcrFlg = outsideOcrFlg;
 	}
 
+	
+	
 
+	/**
+	 * @return isaExportStatus
+	 */
+	@Column("isa_export_status")
+	public String getIsaExportStatus() {
+		return isaExportStatus;
+	}
+	
+	public void setIsaExportStatus(String isaExportStatus) {
+		this.isaExportStatus = isaExportStatus;
+	}
+	
+	/**
+	 * @return isaExportDatetime
+	 */
+	@Column("isa_export_datetime")
+	public Timestamp getIsaExportDatetime() {
+		return isaExportDatetime;
+	}
+	
+	public void setIsaExportDatetime(Timestamp isaExportDatetime) {
+		this.isaExportDatetime = isaExportDatetime;
+	}
+	
+	/**
+	 * @return isaExportAllcnt
+	 */
+	@Column("isa_export_allcnt")
+	public Integer getIsaExportAllcnt() {
+		return isaExportAllcnt;
+	}
+	
+	public void setIsaExportAllcnt(Integer isaExportAllcnt) {
+		this.isaExportAllcnt = isaExportAllcnt;
+	}
+	
+	/**
+	 * @return isaExportCnt
+	 */
+	@Column("isa_export_cnt")
+	public Integer getIsaExportCnt() {
+		return isaExportCnt;
+	}
+	
+	public void setIsaExportCnt(Integer isaExportCnt) {
+		this.isaExportCnt = isaExportCnt;
+	}
+	
+	/**
+	 * @return isaExportErrcnt
+	 */
+	@Column("isa_export_errcnt")
+	public Integer getIsaExportErrcnt() {
+		return isaExportErrcnt;
+	}
+	
+	public void setIsaExportErrcnt(Integer isaExportErrcnt) {
+		this.isaExportErrcnt = isaExportErrcnt;
+	}
+	
+	/**
+	 * @return isaExPercent
+	 */
+	@Column("isa_ex_percent")
+	public Integer getIsaExPercent() {
+		return isaExPercent;
+	}
+	
+	public void setIsaExPercent(Integer isaExPercent) {
+		this.isaExPercent = isaExPercent;
+	}
+	
+	/**
+	 * @return kfbdExportDatetimeStr
+	 */
+	public String getIsaExportDatetimeStr() {
+		this.exportDatetimeStr = GrDate.timestampToStr( this.isaExportDatetime, "yyyy年MM月dd日 HH時mm分" );
+		return this.exportDatetimeStr;
+	}
+
+	
+	/**
+	 * @return kfbdExportStatus
+	 */
+	@Column("kfbd_export_status")
+	public String getKfbdExportStatus() {
+		return kfbdExportStatus;
+	}
+	
+	public void setKfbdExportStatus(String kfbdExportStatus) {
+		this.kfbdExportStatus = kfbdExportStatus;
+	}
+	
+	/**
+	 * @return kfbdExportDatetime
+	 */
+	@Column("kfbd_export_datetime")
+	public Timestamp getKfbdExportDatetime() {
+		return kfbdExportDatetime;
+	}
+	
+	public void setKfbdExportDatetime(Timestamp kfbdExportDatetime) {
+		this.kfbdExportDatetime = kfbdExportDatetime;
+	}
+	
+	/**
+	 * @return kfbdExportAllcnt
+	 */
+	@Column("kfbd_export_allcnt")
+	public Integer getKfbdExportAllcnt() {
+		return kfbdExportAllcnt;
+	}
+	
+	public void setKfbdExportAllcnt(Integer kfbdExportAllcnt) {
+		this.kfbdExportAllcnt = kfbdExportAllcnt;
+	}
+	
+	/**
+	 * @return kfbdExportCnt
+	 */
+	@Column("kfbd_export_cnt")
+	public Integer getKfbdExportCnt() {
+		return kfbdExportCnt;
+	}
+	
+	public void setKfbdExportCnt(Integer kfbdExportCnt) {
+		this.kfbdExportCnt = kfbdExportCnt;
+	}
+	
+	/**
+	 * @return kfbdExportErrcnt
+	 */
+	@Column("kfbd_export_errcnt")
+	public Integer getKfbdExportErrcnt() {
+		return kfbdExportErrcnt;
+	}
+	
+	public void setKfbdExportErrcnt(Integer kfbdExportErrcnt) {
+		this.kfbdExportErrcnt = kfbdExportErrcnt;
+	}
+	
+	/**
+	 * @return kfbdExPercent
+	 */
+	@Column("kfbd_ex_percent")
+	public Integer getKfbdExPercent() {
+		return kfbdExPercent;
+	}
+	
+	public void setKfbdExPercent(Integer kfbdExPercent) {
+		this.kfbdExPercent = kfbdExPercent;
+	}
+	
+	/**
+	 * @return kfbdExportDatetimeStr
+	 */
+	public String getKfbdExportDatetimeStr() {
+		this.exportDatetimeStr = GrDate.timestampToStr( this.kfbdExportDatetime, "yyyy年MM月dd日 HH時mm分" );
+		return this.exportDatetimeStr;
+	}
 
 
 }

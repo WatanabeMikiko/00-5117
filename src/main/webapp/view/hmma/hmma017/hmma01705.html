@@ -173,6 +173,15 @@ $(document).ready( function() {
 				<input type="submit" id="doHmma01771" class="btn" style="display:none;" />
 			</span>
 
+			<span id="isInterviewSheetAnswerCsvExportEnabled">
+    			<a onclick="linkSubmit('doHmma017E1');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />問診票のエクスポート</a>
+    			<input type="submit" id="doHmma017E1" value="問診票のエクスポート" class="btn" style="display:none;" />
+			</span>
+			<span id="isBeautyDiagnosisCsvExportEnabled">
+    			<a onclick="linkSubmit('doHmma017E2');" class="subMenuLink"><img src="../../../img/hmma/icon/export_book.png" class="mr2" />Beauty診断のエクスポート</a>
+    			<input type="submit" id="doHmma017E2" value="Beauty診断のエクスポート" class="btn" style="display:none;" />
+			</span>
+
 			<span id="isdoHmma017CstmImpAuthFlg">
 			<span id="iscustomersDataImportEnableFlg-1">
 				<a onclick="linkSubmit('doHmma01783');" class="subMenuLink"><img src="../../../img/hmma/icon/import_book.png" class="mr2" />顧客データのインポート</a>
@@ -663,7 +672,7 @@ $(document).ready( function() {
 						<span id="dmAddressKbn-hoge">個人<input type="radio" name="dmAddressKbn" value="1"/>&nbsp;／&nbsp;勤務先<input type="radio" name="dmAddressKbn" value="2"/></span>
 					</td>
 				</tr>
-				<tr>					
+				<tr>
 					<th style="width:120px;">DM宛先表示項目</th>
 					<td style="width:400px;">
 						<input type="checkbox" id="kyaKinmuSakiDmFlg"/>勤務先名&nbsp;
@@ -680,7 +689,7 @@ $(document).ready( function() {
 						<input type="checkbox" id="mgFlg" disabled="false"/>メルマガ配信の対象者とする<br/>
 					</td>
 				</tr>
-				<tr>					
+				<tr>
 				</tr>
 				<tr>
 					<th style="width:120px;">初回来店動機</th>
