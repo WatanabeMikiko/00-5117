@@ -858,8 +858,8 @@ public abstract class Hmma017Page extends HmmaPage{
 
 		return kokyakuDataIoDto;
 	}
-	
-	
+
+
 	/**
 	 * progress bar ajax request for interview sheet export to csv
 	 * ※Ajax関数
@@ -880,7 +880,7 @@ public abstract class Hmma017Page extends HmmaPage{
 
 		return kokyakuDataIoDto;
 	}
-	
+
 	/**
 	 * progress bar ajax request for beauty diagnosis to export csv
 	 * ※Ajax関数
@@ -896,14 +896,14 @@ public abstract class Hmma017Page extends HmmaPage{
 					comDto.getKokyakuExportResult(),
 					comDto.isKokyakuExportExist(),
 					comDto.getKfbdExPercent(),
-					comDto.getKfbdExportDatetime()					
+					comDto.getKfbdExportDatetime()
 					);
 
 		return kokyakuDataIoDto;
 	}
-	
-	
-	
+
+
+
 
 	/**
 	 * インポート／エクスポート進捗状況取得
@@ -976,7 +976,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01700() {
+	public Class<?> doHmma01700() {
 
 		//一覧画面に遷移
 		return Hmma01700Page.class;
@@ -987,7 +987,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01701() {
+	public Class<?> doHmma01701() {
 
 		// 新規登録画面(個人)に遷移
 		return Hmma01701Page.class;
@@ -998,7 +998,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01702() {
+	public Class<?> doHmma01702() {
 
 		//新規登録画面（企業）に遷移
 		return Hmma01702Page.class;
@@ -1009,7 +1009,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01703() {
+	public Class<?> doHmma01703() {
 
 		//新規登録画面（企業）に遷移
 		return Hmma01703Page.class;
@@ -1020,7 +1020,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01710() {
+	public Class<?> doHmma01710() {
 
 		return Hmma01710Page.class;
 	}
@@ -1030,7 +1030,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01704() {
+	public Class<?> doHmma01704() {
 
 		//新規登録画面（企業）に遷移
 		return Hmma01704Page.class;
@@ -1041,7 +1041,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * 一括登録画面遷移
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01707() {
+	public Class<?> doHmma01707() {
 
 		//一括登録画面に遷移
 		return Hmma01707Page.class;
@@ -1052,7 +1052,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01708() {
+	public Class<?> doHmma01708() {
 
 		//顧客グループ画面に遷移
 		return Hmma01708Page.class;
@@ -1063,7 +1063,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01780() {
+	public Class<?> doHmma01780() {
 
 		//顧客グループ画面に遷移
 		return Hmma01780Page.class;
@@ -1074,7 +1074,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01781() {
+	public Class<?> doHmma01781() {
 
 		//顧客グループ画面に遷移
 		return Hmma01781Page.class;
@@ -1085,7 +1085,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01783() {
+	public Class<?> doHmma01783() {
 
 		//顧客グループ画面に遷移
 		return Hmma01783Page.class;
@@ -1096,7 +1096,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017 + ",salesImportAuth")
-	public Class doHmma01787() {
+	public Class<?> doHmma01787() {
 
 		//顧客グループ画面に遷移
 		return Hmma01787Page.class;
@@ -1107,7 +1107,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma017A0() {
+	public Class<?> doHmma017A0() {
 
 		//初期表示100件にSET
 //		this.setPageLimit("100");
@@ -1134,7 +1134,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma017B1() {
+	public Class<?> doHmma017B1() {
 
 		//マイレージ管理画面に遷移
 		return Hmma017B1Page.class;
@@ -1283,25 +1283,25 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01770() {
+	public Class<?> doHmma01770() {
 		return Hmma01770Page.class;
 	}
 
 	/**
-	 * 未連携顧客をレセコンへ出力
+	 * 問診票のエクスポート
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma017E1() {
+	public Class<?> doHmma017E1() {
 		return Hmma017E1Page.class;
 	}
-	
+
 	/**
 	 * Beauty診断のエクスポート
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma017E2() {
+	public Class<?> doHmma017E2() {
 		return Hmma017E2Page.class;
 	}
 
@@ -1311,7 +1311,7 @@ public abstract class Hmma017Page extends HmmaPage{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01771() {
+	public Class<?> doHmma01771() {
 		return Hmma01771Page.class;
 	}
 
