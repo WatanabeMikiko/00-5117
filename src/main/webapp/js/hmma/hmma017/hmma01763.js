@@ -54,7 +54,6 @@ var setProgress = function() {
 				
 				//エクスポート中メッセージを出す
 				document.getElementById("exportMsg").style.display = "";
-				document.getElementById("initMsg").style.display = "none";
 			}else{
 				//エクスポートボタンを有効に
 				document.getElementById('doExportLink').disabled = false;
@@ -64,12 +63,9 @@ var setProgress = function() {
 					
     			//エクスポート中メッセージを消す
     			document.getElementById("exportMsg").style.display = "none";
-					document.getElementById("initMsg").style.display = "";
     			
 					//ダウンロードボタンを有効に
-					document.getElementById('exportFileName').value = 'expdata.csv';
 					document.getElementById('exportDatetime').value = res.exportDatetimeStr;
-					//document.getElementById('exportFileName').value = 'expdata.csv';
 				}
 			}
 		}

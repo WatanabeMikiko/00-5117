@@ -109,8 +109,8 @@ public class KokyakuDataIoDto implements Serializable {
 		this.exportDatetime = exportDatetime;
 		this.imPercent = imPercent;
 		this.importDatetime = importDatetime;
-		this.inportDatetimeStr = GrDate.timestampToStr( this.importDatetime, "yyyy年MM月dd日 HH時mm分" );
-		this.exportDatetimeStr = GrDate.timestampToStr( this.exportDatetime, "yyyy年MM月dd日 HH時mm分" );
+		this.inportDatetimeStr = GrDate.timestampToStr( this.importDatetime, "yyyy/MM/dd HH:mm" );	//previous date string format used was yyyy年MM月dd日 HH時mm分. changed to yyyy/MM/dd HH:mm
+		this.exportDatetimeStr = GrDate.timestampToStr( this.exportDatetime, "yyyy/MM/dd HH:mm" ); 	//previous date string format used was yyyy年MM月dd日 HH時mm分. changed to yyyy/MM/dd HH:mm
 		this.importFile = importFile;
 	}
 	
