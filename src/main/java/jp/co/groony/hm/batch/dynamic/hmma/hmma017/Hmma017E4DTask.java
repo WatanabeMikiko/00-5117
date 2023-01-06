@@ -98,17 +98,6 @@ public class Hmma017E4DTask extends HmDTask {
 
 	private List<ReservationDto> beautyDiagnosisAnswers;
 
-	// this is for the export percentage
-	final private String EXPORT_PERCENTAGE_COLUMN_NAME = "kfbd_ex_percent";
-
-	// this is for the export status text
-	final private String EXPORT_STATUS_COLUMN_NAME = "kfbd_ex_percent";
-	
-	// this is for the export status text
-	final private String EXPORT_DATE_TIME_COLUMN_NAME = "kfbd_export_datetime";
-	
-	// this is for the export status text
-	final private String EXPORT_ERR_CNT_COLUMN_NAME = "kfbd_export_errcnt";
 
 	/**
 	 * コンストラクタ ※S2コンテナからタスクコンポーネントを取得する際にコールされます。自分でコールしないで下さい。
@@ -323,7 +312,7 @@ public class Hmma017E4DTask extends HmDTask {
 						column.add(x.getKyaName()); // 顧客名
 						column.add(x.getKokyakuCd().toString()); // 顧客ID
 						column.add(x.getLastInputDateString()); // 最終入力日時
-						column.add(x.getReservationDateString() + " ( reservation cd : " + x.getReservationCd() + ")"); // 予約日時
+						column.add(x.getReservationDateString()); // 予約日時
 
 						ArrayList<Object> diagnosisAnsArr = JSON.decode(x.getDiagnosisAnswerJSON());
 						Map<String, String> map = new HashMap<String, String>();

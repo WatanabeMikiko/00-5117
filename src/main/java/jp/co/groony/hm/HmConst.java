@@ -9329,5 +9329,14 @@ public class HmConst {
 	 * 回答区分、2:自由回答
 	 */
 	public static final String INTERVIEW_ANS_CHOICE_FREE = "2";
+	
+	
+	//constant for the maximum days allowed for selecting the date range for interview sheet csv export
+	public static final String INTERVIEW_ANSWER_SHEET_EXPORT_DATE_MAX_PERIOD = "interview.sheet.answer.csv.export.period";
+	
+	//constant for the maximum days allowed for selecting the date range for beauty diagnosis csv export
+	public static final String BEAUTY_DIAGNOSIS_EXPORT_DATE_MAX_PERIOD = "karte.feature.beauty.diagnosis.csv.export.period";
+	
+	
 
 }

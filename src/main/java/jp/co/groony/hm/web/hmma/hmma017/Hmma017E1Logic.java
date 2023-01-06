@@ -68,8 +68,12 @@ public class Hmma017E1Logic extends Hmma017Logic  {
 		//check that start date and end date are not more than a month apart
 		long diff = page.exportToDate.getTime() - page.exportFromDate.getTime();
 		long diffInDays = TimeUnit.MILLISECONDS.toDays(diff);
-		if(diffInDays > 31) {
-			FacesMessageUtil.addErrorMessage("Eapp11702"); // ERR: Dates cannot be more than 1 month apart
+		int maximumDaysAllowed = this.hmCommonLogic.getIntegerParam(page.getHansokuUserDto().getCompanyCd(), null,
+				HmConst.INTERVIEW_ANSWER_SHEET_EXPORT_DATE_MAX_PERIOD);
+		if(diffInDays > maximumDaysAllowed) {
+			List<Object> olist = new ArrayList<Object>();
+			olist.add(maximumDaysAllowed);
+			FacesMessageUtil.addErrorMessage("Eapp11702",olist.toArray()); // ERR: Dates cannot be more than what is defined in the param
 			return 0 ;
 		}
 		return 1;

@@ -336,8 +336,12 @@ public interface InterviewSheetAnswerDao {
 	 * @param toDate
 	 * @return
 	 */
-	@Sql(	"select count(distinct(kokyaku_cd)) "
-			+ "from interview_sheet_answer isa where company_cd = /*companyCd*/ and DATE_TRUNC('day', isa.upd_date) BETWEEN /*fromDate*/ AND /*toDate*/ AND isa.delete_flg = FALSE;"
+	@Sql( 	"select count(*) from (select isa.kokyaku_cd "
+			+ "from interview_sheet_answer isa "
+			+ "where isa.company_cd = /*companyCd*/38 "
+			+ "and isa.delete_flg = false "
+			+ "group by isa.kokyaku_cd "
+			+ "having MAX(DATE_TRUNC('day', isa.upd_date)) between /*fromDate*/ AND /*toDate*/) as a "
 		)
 	@Arguments({"companyCd", "fromDate", "toDate"})
 	public int getAllKokyakuInterviewAnswerSheetCount(Integer companyCd, String fromDate, String toDate);
