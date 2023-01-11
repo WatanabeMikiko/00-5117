@@ -4428,12 +4428,12 @@ public interface KokyakuDao {
 		)
 	@Arguments({"companyCd", "kokyakuCd", "lmAppUseFlag"})
 	public boolean updateLmAppUseFlag(Integer companyCd, Integer kokyakuCd, boolean lmAppUseFlag);
-	
-	
-	
-	
+
+
+
+
 	//SQL for getting the interview questions and the answers
-	
+
 	/**
 	 * 会計データ移行の顧客一覧
 	 * @param companyCd
@@ -4449,7 +4449,7 @@ public interface KokyakuDao {
 			+ "k.kokyaku_cd, "
 			+ "k.kya_name, "
 			+ "k.company_cd, "
-			+ "coalesce(to_char(max(isa2.upd_date),'yyyy/MM/DD HH24:mm:ss')::text,'') as lastInputDateString, "
+			+ "coalesce(to_char(max(isa2.upd_date),'YYYY/MM/DD HH24:MI:SS')::text,'') as lastInputDateString, "
 			+ "coalesce(string_agg(distinct(kom.office_cd)::text,/*separator*/),'') as officeCds, "
 			+ "coalesce(string_agg(distinct(o.of_name)::text,/*separator*/),'') as officeNames, "
 			+ "(select json_agg(to_json(iaa.*)) "

@@ -1719,11 +1719,11 @@ public interface ReservationDao {
 			)
 	@Arguments( { "companyCd", "officeCd", "haUserId", "fromYMD", "toYMD", "limitCnt" })
 	public List<String> selectReservationFromThisMonth(Integer companyCd, Integer officeCd,  String haUserId, String fromYMD, String toYMD, Integer limitCnt);
-	
-	
-	
+
+
+
 	//SQL for getting the interview questions and the answers
-	
+
 		/**
 		 * 会計データ移行の顧客一覧
 		 * @param companyCd
@@ -1740,8 +1740,8 @@ public interface ReservationDao {
 				+ "k.kya_kaiin_no , "
 				+ "coalesce(string_agg(distinct(o.office_cd)::text,/*separator*/),'') as officeCds,   "
 				+ "coalesce(string_agg(distinct(o.of_name)::text,/*separator*/),'') as officeNames,  "
-				+ "to_char(max(kfbd.upd_date),'yyyy/MM/DD HH24:mm:ss') as lastInputDateString, "
-				+ "to_char(r.reservation_date,'yyyy/MM/DD HH24:mm:ss') as reservationDateString , "
+				+ "to_char(max(kfbd.upd_date),'YYYY/MM/DD HH24:MI:SS') as lastInputDateString, "
+				+ "to_char(r.reservation_start_time,'YYYY/MM/DD HH24:MI') as reservationDateString , "
 				+ "k.kokyaku_cd , "
 				+ "k.kya_name, "
 				+ "(select json_agg(to_json(daa.*))   "
@@ -1770,15 +1770,15 @@ public interface ReservationDao {
 				+ "AND r.term_id = kfbd.term_id "
 				+ "AND r.reservation_cd = kfbd.reservation_cd "
 				+ "AND NOT r.delete_flag "
-				+ "and kfbd.company_cd = /*companyCd*/ and not r.delete_flag "			
+				+ "and kfbd.company_cd = /*companyCd*/ and not r.delete_flag "
 				+ "group by r.reservation_cd, k.kokyaku_cd , r.reservation_date,r.company_cd,r.term_id,r.office_cd  "
 				+ "having DATE_TRUNC('day', max(kfbd.upd_date)) BETWEEN /*fromDate*/ AND /*toDate*/ "
 				+ "order by r.reservation_cd "
 				+ "/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
 		@Arguments({"companyCd", "fromDate", "toDate", "separator", "dispCntFrom","dispCnt"})
 		public List<ReservationDto> getBeautyDiagnosisAnswersForCSVExport(Integer companyCd, String fromDate, String toDate,String separator, Integer dispCntFrom, Integer dispCnt);
-	
-	
-	
-	
+
+
+
+
 }
