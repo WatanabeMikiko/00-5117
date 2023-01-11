@@ -453,7 +453,11 @@ public interface SalesDao {
 							"/*IF under9 == false*/sales              /*END*/" +
 						"WHERE " +
 							"company_cd = /*companyCd*/ " +
-						"AND sal_kaiin_no IN /*salKaiinNoList*/(1) " +
+						"/*IF salKaiinNoList != null && salKaiinNoList.size() > 0*/ " +
+						"AND sal_kaiin_no IN /*salKaiinNoList*/('a') " +
+						"--ELSE " +
+						"AND sal_kaiin_no IN ('') " +
+						"/*END*/ " +
 						"AND sal_returned_flg = '0' " +
 						"GROUP BY " +
 							"company_cd, " +

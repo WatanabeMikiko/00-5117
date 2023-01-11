@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>会計詳細のエクスポート</title>
+		<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma021/hmma021.css" />
+		<script language="JavaScript" src="../../../js/ajax.js"></script>
+		<script language="JavaScript" src="../../../js/kumu.js"></script>
+		<script type="text/javascript" src="../../../js/hmma/html5jp/progress.js"></script>
+		<script language="javascript" src="../../../js/hmma/hmma021/hmma021.js"></script>
+		<link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
+		<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+		<script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
+		<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+		<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+	</head>
+	<body>
+		<form id="hmma021P0E1Form" enctype="multipart/form-data">
+		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+		<h2><a onclick="linkSubmit('doHmma021C9');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/import_book.png" />
+			&nbsp;会計詳細のエクスポート
+		</h2>		
+		<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
+		<input type="hidden" id="exportFileName" />
+		<input type="submit" id="doHmma021C9" style="display:none;"/>
+
+		<!-- ::: Buttons Line ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
+
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+
+		<div class="tableBackBottom pl15 pr15 pt5">
+
+			<table width="100%" class="normalTable mb10">
+				<tr>
+					<th style="width:50px;">
+						店舗・店舗グループ
+					</th>
+					<td colspan="2" style="width:400px;">
+						<div class="pr15 pt10 pb10">
+							<span id="selectTenpoGroupName"></span>
+						</div>
+					</td>
+					
+					<th style="width:50px;">
+						レシート番号
+					</th>
+					<td colspan="2" style="width:400px;">
+						<div class="pr15 pt10 pb10">
+							<span id="targetSalesNo"></span>
+						</div>
+					</td>
+					
+					<th style="width:50px;">
+						出力期間
+					</th>
+					<td colspan="2" style="width:400px;">
+						<div class="pr15 pt10 pb10">
+							<span id="dateRangeDisp"></span>
+						</div>
+					</td>
+					
+					<th style="width:50px;">
+						売掛金入金
+					</th>
+					<td colspan="2" style="width:400px;">
+						<div class="pr15 pt10 pb10">
+							<span id="showAccountReceivableDisp"></span>
+						</div>
+					</td>
+				</tr>	
+				<tr>
+					<th style="width:120px;">
+
+					</th>
+					<td colspan="10" style="width:1060px;">
+						<a name="htmlImg"/>
+						<a name="expResult"/>
+						<a id="doExportLink" onclick="linkSubmit('doExport');" class="btn btn_6c">エクスポート</a>
+						<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();"/>
+						<input type="hidden" id="OffsetTop"/>
+					</td>
+				</tr>			
+			</table>
+		</div>
+
+		<div class="tableBack pr15 pl15 pt10 pb10">
+
+	    	<div id="exportMsg" style="display:none;">
+	    		<span class="bold">≫ </span>エクスポート中です。しばらくお待ちください。
+	    	</div>
+
+			<table width="100%" class="normalTable">
+				<tr>
+					<th colspan="4" style="width:120px;">
+						<div class="c_title">エクスポート結果</div>
+					</th>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポートファイル
+					</th>
+					<td colspan="3" style="width:auto;">
+						<a id="doDownloadLink" onclick="linkSubmit('doDownload');" class="btn btn_6c" disabled="dummy">ダウンロード</a>
+						<input type="submit" id="doDownload" value="ダウンロード" class="btn" style="display:none;"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						最終エクスポート日時<br/>
+					</th>
+					<td colspan="3" style="width:auto;">
+						<input type="text" id="exportDatetime" class="tsb" readonly="true" style="background:#EEEEEE;" size="100"/>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:140px;">
+						ステータス／進捗
+					</th>
+					<td style="width:auto;">
+						<input type="text" id="exportStatusName" class="tsb" readonly="true" style="background:#EEEEEE;"/><!-- JSで書き換えるためにreadonlyのinputにしてます -->
+						<br/>
+						<span id="isexpProgressDspFlg" te:omittag="true">
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<div id="progressBar"></div>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<th style="width:120px;">
+						処理結果
+					</th>
+					<td colspan="3" style="width:auto;">
+						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
+					</td>
+				</tr>
+	    		<tr>
+	    			<td colspan="2" align="center" class="tableBack padding1015">	
+	    				<a onclick="linkSubmit('doHmma021C9');" class="btn btn_7c centerAuto">戻る</a>
+	    			</td>
+	    		</tr>
+			</table>
+		</div>
+
+		<script language="javascript" type="text/javascript">
+			if (document.getElementById("OffsetTop").value == "true") {
+			}
+		</script>
+	</form>
+<script language="javascript" src="../../../js/hmma/hmma021/hmma021P0.js"></script>
+</body>
+</html>
