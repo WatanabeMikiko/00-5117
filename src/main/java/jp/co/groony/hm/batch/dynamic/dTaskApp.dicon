@@ -236,12 +236,6 @@
 		<!-- トランザクションの設定 -->
 		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
 	</component>
-	
-	<component name="hmma021P1" class="jp.co.groony.hm.batch.dynamic.hmma.hmma021.Hmma021P1DTask" instance="prototype">
-    	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
-    	<!-- トランザクションの設定 -->
-        <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
-    </component>
 
 	<!--会計データ移行タスク -->
 	<component name="hmma09003" class="jp.co.groony.hm.batch.dynamic.hmma.hmma090.Hmma09003DTask" instance="prototype">

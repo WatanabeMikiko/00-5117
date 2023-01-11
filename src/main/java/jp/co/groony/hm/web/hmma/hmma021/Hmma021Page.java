@@ -33,10 +33,8 @@ import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CardReconciliationDao;
-import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dto.CardReconciliationDto;
 import jp.co.groony.hm.dto.CardReconciliationForExportDto;
-import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.DiscountTicketDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsGroupDto;
@@ -53,11 +51,9 @@ import jp.co.groony.hm.dto.SalesResultsSummaryDto;
 import jp.co.groony.hm.dto.SalesStaffDailySummarySecondDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HaUserAttendanceLogic;
-import jp.co.groony.hm.logic.HmKokyakuDataIOLogic;
 import jp.co.groony.hm.logic.TenpoGroupLogic;
 import jp.co.groony.hm.web.hmma.HmmaPage;
 import jp.co.groony.hm.web.hmma.hmma017.Hmma017A0Page;
-import jp.co.groony.hm.web.hmma.hmma017.KokyakuDataIoDto;
 import jp.co.groony.hm.web.hmma.hmma021.Hmma21CommonLogic.Create;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
@@ -119,44 +115,6 @@ public abstract class Hmma021Page extends HmmaPage{
 	@PageScope
 	@TimestampConverter(pattern = "yyyy/MM")
 	public Timestamp outputEndMonth;
-	
-	
-	/**
-	 * 顧客移行処理共通ロジック
-	 */
-	public transient HmKokyakuDataIOLogic hmKokyakuDataIOLogic;
-	
-	//for the csv export, data has to be sent from hmma021C9 to hmma021P0
-	
-	
-	/**
-	 * レシート番号
-	 */
-	@SubapplicationScope
-	public String targetSalesNo;
-	
-	/**
-	 * 出力開始年月日
-	 */
-	@SubapplicationScope
-	@TimestampConverter(pattern="yyyy/MM/dd")
-	public Timestamp analyzeSta;
-	
-	/**
-	 * 出力終了年月日
-	 */
-	@SubapplicationScope
-	@TimestampConverter(pattern="yyyy/MM/dd")
-	public Timestamp analyzeEnd;
-	
-	/**
-	 * 売掛入金表示切替フラグ
-	 */
-	@SubapplicationScope
-	public String showAccountReceivable = HmConst.DSP_KBN_ON;
-	
-	//for the csv export, data has to be sent from hmma021C9 to hmma021P0
-	
 
 	/**
 	 * 出力期間を指定したことを示すフラグ(日、月兼用)
@@ -4787,23 +4745,4 @@ public abstract class Hmma021Page extends HmmaPage{
 	public Class<?> doHmma021N0() {
 		return Hmma021N0Page.class;
 	}
-	
-	
-	/**
-	 * progress bar ajax request for accounting details sales export to csv
-	 * ※Ajax関数
-	 * @throws IOException
-	 */
-	public KokyakuDataIoDto ajaxGetProgressSales() throws IOException{
-		CompanyDto comDto = this.hmKokyakuDataIOLogic.selectKokyakuDataTransitionSalesDetails( this.getHansokuUserDto().getCompanyCd() );
-		KokyakuDataIoDto kokyakuDataIoDto =
-			new KokyakuDataIoDto(
-					comDto.getKokyakuExportStatusName(),
-					comDto.getKokyakuExportResult(),
-					comDto.isKokyakuExportExist(),
-					comDto.getSalesExPercent(),
-					comDto.getSalesExportDatetime()
-					);
-		return kokyakuDataIoDto;
-	}	
 }

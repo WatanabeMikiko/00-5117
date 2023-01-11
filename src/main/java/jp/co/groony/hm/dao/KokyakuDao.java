@@ -631,11 +631,7 @@ public interface KokyakuDao {
 	@Sql(
 			"SELECT * FROM kokyaku ko " +
 					"WHERE ko.company_cd = /*companyCd*/ " +
-					"/*IF kyaKaiinNoList != null && kyaKaiinNoList.size() > 0*/ " +
-					"AND ko.kya_kaiin_no IN /*kyaKaiinNoList*/('a')" +
-					"--ELSE " +
-					"AND ko.kya_kaiin_no IN ('')" +
-					"/*END*/ "
+					"AND ko.kya_kaiin_no IN /*kyaKaiinNoList*/(1)"
 		)
 	@Arguments( {"companyCd", "kyaKaiinNoList"})
 	public List<KokyakuDto> selectBySalKaiinNoList(Integer companyCd, List<String> kyaKaiinNoList);
@@ -4432,6 +4428,9 @@ public interface KokyakuDao {
 		)
 	@Arguments({"companyCd", "kokyakuCd", "lmAppUseFlag"})
 	public boolean updateLmAppUseFlag(Integer companyCd, Integer kokyakuCd, boolean lmAppUseFlag);
+
+
+
 
 	//SQL for getting the interview questions and the answers
 

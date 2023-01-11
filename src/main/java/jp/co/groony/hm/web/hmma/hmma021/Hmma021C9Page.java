@@ -1,4 +1,5 @@
 /**
+ * 売上管理
  * 集計帳票 画面
  */
 package jp.co.groony.hm.web.hmma.hmma021;
@@ -11,6 +12,19 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsDto;
+import jp.co.groony.hm.dto.KounyuServiceDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpDataDto.TaxGroupDataDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpDto;
+import jp.co.groony.hm.dto.SalesReportTotalUpGoodsDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.framework.util.FileUtil;
@@ -25,18 +39,6 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
-
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.KounyuServiceDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
-import jp.co.groony.hm.dto.SalesReportTotalUpDataDto.TaxGroupDataDto;
-import jp.co.groony.hm.dto.SalesReportTotalUpDto;
-import jp.co.groony.hm.dto.SalesReportTotalUpGoodsDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
 
 
 /**
@@ -55,12 +57,6 @@ public class Hmma021C9Page extends Hmma021Page {
 	 */
 	@PageScope
 	private static final String PAGE_ID = "hmma_hmma021_hmma021C9";
-
-	/**
-	 * 画面ロジック
-	 * this will be used for the validation method
-	 */
-	public transient Hmma021P0Logic Hmma021P0Logic;
 
 	/**
 	 * 画面ロジック
@@ -91,7 +87,12 @@ public class Hmma021C9Page extends Hmma021Page {
 //	@SubapplicationScope
 //	public String schTenpoGroup;
 
-
+	/**
+	 * 出力開始年月日
+	 */
+	@SubapplicationScope
+	@TimestampConverter(pattern="yyyy/MM/dd",target="doCreate")
+	public Timestamp analyzeSta;
 
 	/**
 	 * 出力開始年月日2
@@ -107,7 +108,12 @@ public class Hmma021C9Page extends Hmma021Page {
 	@TimestampConverter(pattern="yyyy/MM/dd",target="doCreate")
 	public Timestamp analyzeSta_3;
 
-
+	/**
+	 * 出力終了年月日
+	 */
+	@SubapplicationScope
+	@TimestampConverter(pattern="yyyy/MM/dd",target="doCreate")
+	public Timestamp analyzeEnd;
 
 	/**
 	 * 出力終了年月日2
@@ -123,7 +129,11 @@ public class Hmma021C9Page extends Hmma021Page {
 	@TimestampConverter(pattern="yyyy/MM/dd",target="doCreate")
 	public Timestamp analyzeEnd_3;
 
-
+	/**
+	 * レシート番号
+	 */
+	@SubapplicationScope
+	public String targetSalesNo;
 
 	/**
 	 * 出力開始日の曜日
@@ -137,7 +147,11 @@ public class Hmma021C9Page extends Hmma021Page {
 	@PageScope
 	public String endWeekCd;
 
-
+	/**
+	 * 売掛入金表示切替フラグ
+	 */
+	@SubapplicationScope
+	public String showAccountReceivable = HmConst.DSP_KBN_ON;
 
 	/*----------------------------------------------*/
 	/* PDF印刷										*/
@@ -677,26 +691,24 @@ public class Hmma021C9Page extends Hmma021Page {
 		this.initTenpoGroup(true);
 
 		// 日付引継ぎ処理
-		if (this.targetSalesNo == null && this.analyzeEnd != null) {
-			if(this.month == Integer.valueOf(GrDate.timestampToStr(this.analyzeEnd,"MM"))){
-				this.analyzeEnd_3 = this.analyzeEnd_2;
-			}
+		if( this.month == Integer.valueOf(GrDate.timestampToStr(this.analyzeEnd,"MM"))){
+			this.analyzeEnd_3 = this.analyzeEnd_2;
+		}
 
-			if(this.analyzeEnd_3 != null){
-				if(this.analyzeEnd_2 != this.analyzeEnd_3 && this.analyzeSta == this.analyzeEnd) {
-					if(this.analyzeSta_2 != this.analyzeSta_3){
-						this.analyzeEnd = this.analyzeEnd_2;
-					}
-					else if(this.analyzeSta_2 == this.analyzeSta && this.analyzeEnd_2 == this.analyzeEnd_3){
-						this.analyzeEnd = this.analyzeSta;
-					}
-					else {
-						this.analyzeEnd = this.analyzeEnd_3;
-					}
+		if(this.analyzeEnd_3 != null){
+			if(this.analyzeEnd_2 != this.analyzeEnd_3 && this.analyzeSta == this.analyzeEnd) {
+				if(this.analyzeSta_2 != this.analyzeSta_3){
+					this.analyzeEnd = this.analyzeEnd_2;
+				}
+				else if(this.analyzeSta_2 == this.analyzeSta && this.analyzeEnd_2 == this.analyzeEnd_3){
+					this.analyzeEnd = this.analyzeSta;
 				}
 				else {
 					this.analyzeEnd = this.analyzeEnd_3;
 				}
+			}
+			else {
+				this.analyzeEnd = this.analyzeEnd_3;
 			}
 		}
 // 出力対象月の開始、終了日付のDefault値の取得はしないため削除
@@ -1109,16 +1121,56 @@ public class Hmma021C9Page extends Hmma021Page {
 	 *
 	 * @throws IOException
 	 */
-	public Class<?>  doExportSynergyJapan() throws IOException {
-		// 出力期間チェック
-		if(this.targetSalesNo == null) {
+	public void doExportSynergyJapan() throws IOException {
+
+//		Integer limit = this.hmCommonLogic.getIntegerParam( this.hansokuUserDto.getCompanyCd(), null, "hmma021C9.pdf_export.limit.count");
+//		if(limit == null)limit = 1000;
+//
+//		if(this.allDataCnt > limit){
+//			final List<Object> li = new ArrayList<Object>();
+//			li.add(Integer.valueOf(limit + 1));
+//			li.add(limit);
+//			throw new SRuntimeException("Iapp1219", li.toArray());
+//		}
+
+		this.csvExportFlg = false;
+
+		this.hmma021C9Logic.createExportFileSynergyJapan(this.tmpFolder, this.ecSiteAble, this.hansokuUserDto.getCompanyCd(), Integer.valueOf(this.schTenpoGroup),
+				this.analyzeSta, this.analyzeEnd, this.showAccountReceivable, this.targetSalesNo);
+
+		String filename = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
+			HmConst.SALES_TOTAL_CHART_FOLDER_NAME + File.separator + this.tmpFolder +
+			File.separator + HmConst.EXPDATA_CSV_PATH;
+
+		final File file = new File(filename);
+		this.response.setContentType( "binary/octet-stream" );
+
+		String disHeader = "Attachment;Filename=\"" + file.getName();
+		String ret = this.getEncodedStringByBrowser( file.getName() );
+		if( false == GrStr.isBlank( ret ) ) {
+			disHeader = "Attachment;Filename=\"" + ret + "\"";
+		}
+		this.response.setHeader( "Content-Disposition", disHeader );
+		OutputStream os = null;
+		try {
+			os = response.getOutputStream();
+			os.write(FileUtil.getBytes(file));
+		} catch (IOException e) {
+			Throwable cause = e.getCause();
+			if (!CancelUtil.isCancelled(cause)) {
+				throw new AppFacesException("E0000002");
+			} else {
+//					System.out.println("user cancelled....");
+			}
+		} finally {
 			try {
-				this.analyzeValidation(this.analyzeSta, this.analyzeEnd);
-			} catch (Exception e) {
-				return null;
+				os.close();
+			} catch (final IOException e) {
 			}
 		}
-		return Hmma021P0Page.class;
+		this.facesContext.responseComplete();
+
+		this.csvExportFlg = true;
 	}
 
 	/**

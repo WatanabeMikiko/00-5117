@@ -627,7 +627,10 @@ public class CompanyDto implements Serializable {
 	
 	//interview sheet export export status
 	private String isaExportStatus;
-	
+
+	//beauty diagnosis export status
+	private String kfbdExportStatus;
+
 	private Integer isaExportAllcnt;
 
 	private Integer isaExportCnt;
@@ -637,10 +640,7 @@ public class CompanyDto implements Serializable {
 	private Integer isaExPercent;
 
 	private Timestamp isaExportDatetime;
-	
-	//beauty diagnosis export status
-	private String kfbdExportStatus;
-	
+
 	private Integer kfbdExportAllcnt;
 
 	private Integer kfbdExportCnt;
@@ -650,19 +650,6 @@ public class CompanyDto implements Serializable {
 	private Integer kfbdExPercent;
 
 	private Timestamp kfbdExportDatetime;
-	
-	//accounting details sales status
-	private String salesExportStatus;
-	
-	private Integer salesExportAllcnt;
-
-	private Integer salesExportCnt;
-
-	private Integer salesExportErrcnt;
-
-	private Integer salesExPercent;
-
-	private Timestamp salesExportDatetime;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -2477,89 +2464,6 @@ public class CompanyDto implements Serializable {
 		this.exportDatetimeStr = GrDate.timestampToStr( this.kfbdExportDatetime, "yyyy年MM月dd日 HH時mm分" );
 		return this.exportDatetimeStr;
 	}
-	
-	
-	/**
-	 * @return salesExportStatus
-	 */
-	@Column("s_export_status")
-	public String getSalesExportStatus() {
-		return salesExportStatus;
-	}
-	
-	public void setSalesExportStatus(String salesExportStatus) {
-		this.salesExportStatus = salesExportStatus;
-	}
-	
-	/**
-	 * @return salesExportDatetime
-	 */
-	@Column("s_export_datetime")
-	public Timestamp getSalesExportDatetime() {
-		return salesExportDatetime;
-	}
-	
-	public void setSalesExportDatetime(Timestamp salesExportDatetime) {
-		this.salesExportDatetime = salesExportDatetime;
-	}
-	
-	/**
-	 * @return salesExportAllcnt
-	 */
-	@Column("s_export_allcnt")
-	public Integer getSalesExportAllcnt() {
-		return salesExportAllcnt;
-	}
-	
-	public void setSalesExportAllcnt(Integer salesExportAllcnt) {
-		this.salesExportAllcnt = salesExportAllcnt;
-	}
-	
-	/**
-	 * @return salesExportCnt
-	 */
-	@Column("s_export_cnt")
-	public Integer getSalesExportCnt() {
-		return salesExportCnt;
-	}
-	
-	public void setSalesExportCnt(Integer salesExportCnt) {
-		this.salesExportCnt = salesExportCnt;
-	}
-	
-	/**
-	 * @return salesExportErrcnt
-	 */
-	@Column("s_export_errcnt")
-	public Integer getSalesExportErrcnt() {
-		return salesExportErrcnt;
-	}
-	
-	public void setSalesExportErrcnt(Integer salesExportErrcnt) {
-		this.salesExportErrcnt = salesExportErrcnt;
-	}
-	
-	/**
-	 * @return salesExPercent
-	 */
-	@Column("s_ex_percent")
-	public Integer getSalesExPercent() {
-		return salesExPercent;
-	}
-	
-	public void setSalesExPercent(Integer salesExPercent) {
-		this.salesExPercent = salesExPercent;
-	}
-	
-	/**
-	 * @return salesExportDatetimeStr
-	 */
-	public String getSalesExportDatetimeStr() {
-		this.exportDatetimeStr = GrDate.timestampToStr( this.salesExportDatetime, "yyyy年MM月dd日 HH時mm分" );
-		return this.exportDatetimeStr;
-	}
-	
-	
 
 
 }

@@ -27,7 +27,6 @@ import au.com.bytecode.opencsv.CSVReader;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.AccountingPeriodDao;
 import jp.co.groony.hm.dao.ChangeDateTimeDao;
-import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.ConsumerKbnDao;
 import jp.co.groony.hm.dao.DynamicTaskDao;
 import jp.co.groony.hm.dao.GoodsDao;
@@ -418,13 +417,6 @@ public class Hmma021Logic extends HmmaLogic {
 	 * 請求統計表集計計作成ロジック
 	 */
 	public SeikyuToukeiSummaryLogic seikyuToukeiSummaryLogic;
-	
-
-	/**
-	 * アプリ利用会社DAO
-	 */
-	public CompanyDao companyDao;
-	
 
 /*----------------------------------------------*/
 /* メソッド										*/

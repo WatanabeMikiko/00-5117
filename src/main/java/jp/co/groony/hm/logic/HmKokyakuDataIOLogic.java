@@ -99,28 +99,6 @@ public class HmKokyakuDataIOLogic {
 		companyDto.setKokyakuExportExist(this.isExistKfbdExportFile(companyCd)); //return the export file path if it exists
 		return companyDto;
 	}
-	
-	/**
-	 * get the previous export details of the accounting details synergy japan
-	 * 
-	 * @throws IOException
-	 */
-	public CompanyDto selectKokyakuDataTransitionSalesDetails(final Integer companyCd) throws IOException {
-		CompanyDto companyDto = this.companyDao.selectKokyakuIoDataSalesDetailsCsv(companyCd);
-		if (null == companyDto) {
-			companyDto = new CompanyDto();
-		}
-		// インポート・エクスポート処理結果ファイルの内容を設定
-		String expRet = GrFile.readTextFile(this.getSalesExportResultFilePath(companyCd), "UTF-8", true, 1000);
-		companyDto.setKokyakuExportResult(expRet);
-		// エクスポートファイル有無の設定
-		companyDto.setKokyakuExportExist(this.isExistSalesExportFile(companyCd)); //return the export file path if it exists
-		return companyDto;
-	}
-	
-	
-	
-	
 
 	/**
 	 * 顧客情報エクスポートファイルの有無
@@ -139,11 +117,6 @@ public class HmKokyakuDataIOLogic {
 	//check if export file exists for beauty diagnosis
 	public boolean isExistKfbdExportFile(final Integer companyCd) throws IOException {
 		return GrFile.isExistFile(this.getKfbdExportFilePath(companyCd));
-	}
-	
-	//check if export file exists for account details sales total
-	public boolean isExistSalesExportFile(final Integer companyCd) throws IOException {
-		return GrFile.isExistFile(this.getSalesExportFilePath(companyCd));
 	}
 
 	/**
@@ -216,35 +189,6 @@ public class HmKokyakuDataIOLogic {
 
 		return ret;
 	}
-	
-	/**
-	 * get export csv filepath for beauty diagnosis
-	 * 
-	 * @throws IOException
-	 */
-	public String getSalesExportFilePath(final Integer companyCd) throws IOException {
-		HmProp hmProp = new HmProp();
-		String ret = hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator + HmConst.COMPANY_FOLDER_NAME
-				+ File.separator + companyCd + File.separator + HmConst.SALES_FOLDER_NAME + File.separator
-				+ HmConst.EXPORT_DATA_FOLDER_NAME + File.separator + HmConst.EXPDATA_CSV_PATH;
-		return ret;
-	}
-	
-	/**
-	 * get export result txt filepath for Account Details sales report export
-	 * @throws IOException
-	 */
-	public String getSalesExportResultFilePath(final Integer companyCd) throws IOException {
-
-		HmProp hmProp = new HmProp();
-		String ret = hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator + HmConst.COMPANY_FOLDER_NAME
-				+ File.separator + companyCd + File.separator + HmConst.SALES_FOLDER_NAME + File.separator
-				+ HmConst.EXPORT_DATA_FOLDER_NAME + File.separator + HmConst.RESULT_TXT_PATH;
-		return ret;
-	}
-	
-	
-	
 
 	/**
 	 * 顧客情報エクスポート処理結果ファイルパスの取得
