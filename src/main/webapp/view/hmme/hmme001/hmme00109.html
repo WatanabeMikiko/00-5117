@@ -16,6 +16,7 @@
 <!-- ROBOTPAYMENTのスクリプト -->
 <script type="text/javascript" src="https://credit.j-payment.co.jp/gateway/js/jquery.js"></script>
 <script type="text/javascript" src="https://credit.j-payment.co.jp/gateway/js/CPToken.js"></script>
+<script type="text/javascript" src="https://credit.j-payment.co.jp/gateway/js/EMV3DSAdapter.js"></script>
 <script type="text/javascript" src="../../../js/hmme/hmme001/hmme00109.js"></script>
 
 <title id="title"/>
@@ -270,8 +271,13 @@ window.onunload=function(e){
 		<input type="button" id="doDecision" onClick="pop.show();" value="注文を確定する" class="BtnOder" />
 		</span>
 		<span id="isCsfMethodTypeRobotpayment" te:omittag="true">
-		<input type="button" onClick="doPurchase();" value="注文を確定する" class="BtnOder" />
-		<input type="submit" id="doDecision" style="display:none;" />
+			<div id="isNotCsairpUse3dsecure" te:omittag="true">
+				<input type="button" onClick="doPurchase();" value="注文を確定する" class="BtnOder" />
+			</div>
+			<div id="isCsairpUse3dsecure" te:omittag="true">
+				<input type="button" onClick="doPurchase3ds();" value="注文を確定する." class="BtnOder" />
+			</div>
+			<input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<span id="isCsfMethodTypeEpsilonOrNotCreditCard" te:omittag="true">
 		<input type="submit" id="doDecision" value="注文を確定する" class="BtnOder" />
@@ -473,7 +479,13 @@ window.onunload=function(e){
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="pop.show();linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<span id="isCsfMethodTypeRobotpayment" te:omittag="true">
-		<input type="button" value="この内容で注文を確定" class="buy" onclick="doPurchase();"/><input type="submit" id="doDecision" style="display:none;" />
+			<div id="isNotCsairpUse3dsecure" te:omittag="true">
+				<input type="button" onClick="doPurchase();" value="この内容で注文を確定" class="BtnOder" />
+			</div>
+			<div id="isCsairpUse3dsecure" te:omittag="true">
+				<input type="button" onClick="doPurchase3ds();" value="この内容で注文を確定" class="BtnOder" />
+			</div>
+			<input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<span id="isCsfMethodTypeEpsilonOrNotCreditCard" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
@@ -669,7 +681,13 @@ window.onunload=function(e){
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="pop.show();linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<span id="isCsfMethodTypeRobotpayment" te:omittag="true">
-		<input type="button" value="この内容で注文を確定" class="buy" onclick="doPurchase();"/><input type="submit" id="doDecision" style="display:none;" />
+			<div id="isNotCsairpUse3dsecure" te:omittag="true">
+				<input type="button" onClick="doPurchase();" value="この内容で注文を確定" class="BtnOder" />
+			</div>
+			<div id="isCsairpUse3dsecure" te:omittag="true">
+				<input type="button" onClick="doPurchase3ds();" value="この内容で注文を確定" class="BtnOder" />
+			</div>
+			<input type="submit" id="doDecision" style="display:none;" />
 		</span>
 		<span id="isCsfMethodTypeEpsilonOrNotCreditCard" te:omittag="true">
 		<input type="button" value="この内容で注文を確定" class="buy" onclick="linkSubmit('doDecision');"/><input type="submit" id="doDecision" style="display:none;" />
@@ -735,6 +753,10 @@ window.onunload=function(e){
 <input type="hidden" id="aid"/>
 <div id="CARD_INPUT_FORM"></div>
 <input id="tkn" name="tkn" type="hidden" value="" />
+<input type="hidden" id="am"/>
+<input type="hidden" id="tx"/>
+<input type="hidden" id="sf"/>
+<div id="EMV3DS_INPUT_FORM"></div>
 </form>
 </body>
 </html>

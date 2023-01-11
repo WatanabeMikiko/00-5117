@@ -240,6 +240,7 @@ public class Hmma09072Logic extends Hmma090Logic {
     		creditSettleActingInfoRobotpaymentDto.setCsairpContractCode(page.csairpContractCode);
     		creditSettleActingInfoRobotpaymentDto.setUpperLimitTotalAmount(page.csairpUpperLimitTotalAmount);
     		creditSettleActingInfoRobotpaymentDto.setLowerLimitTotalAmount(page.csairpLowerLimitTotalAmount);
+    		creditSettleActingInfoRobotpaymentDto.setCsairpUse3dsecure(page.csairpUse3dsecure);
 
     		if (null == creditSettleActingInfoRobotPaymentDao.selectById(page.getHansokuUserDto().getCompanyCd())) {
     			creditSettleActingInfoRobotPaymentDao.insert(creditSettleActingInfoRobotpaymentDto);

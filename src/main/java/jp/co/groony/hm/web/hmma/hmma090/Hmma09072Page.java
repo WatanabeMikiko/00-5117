@@ -232,6 +232,12 @@ public class Hmma09072Page extends Hmma090Page {
 	@PageScope
 	public Integer csairpLowerLimitTotalAmount;
 
+	/**
+	 * (ROBOTPAYMENT)3Dセキュア利用
+	 */
+	@PageScope
+	public Boolean csairpUse3dsecure;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/

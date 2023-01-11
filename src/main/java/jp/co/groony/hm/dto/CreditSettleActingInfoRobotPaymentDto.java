@@ -39,6 +39,10 @@ public class CreditSettleActingInfoRobotPaymentDto implements Serializable {
 	 * 決済金額下限(契約時指定なければ1000円)
 	 */
 	private Integer LowerLimitTotalAmount;
+	/**
+	 * 3Dセキュア利用（ROBOTPAYMENT）
+	 */
+	private Boolean csairpUse3dsecure;
 
 	/**
 	 * @return companyCd
@@ -113,5 +117,19 @@ public class CreditSettleActingInfoRobotPaymentDto implements Serializable {
 	 */
 	public void setLowerLimitTotalAmount(Integer lowerLimitTotalAmount) {
 		LowerLimitTotalAmount = lowerLimitTotalAmount;
+	}
+
+	/**
+	 * @return csairpUse3dsecure
+	 */
+	public Boolean getCsairpUse3dsecure() {
+		return csairpUse3dsecure;
+	}
+
+	/**
+	 * @param csairpUse3dsecure セットする csairpUse3dsecure
+	 */
+	public void setCsairpUse3dsecure(Boolean csairpUse3dsecure) {
+		this.csairpUse3dsecure = csairpUse3dsecure;
 	}
 }

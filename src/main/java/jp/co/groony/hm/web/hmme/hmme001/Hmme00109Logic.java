@@ -942,29 +942,10 @@ public class Hmme00109Logic extends HmmeLogic {
 				params.put("em", page.getEcKokyakuLoginDto().getKyaMailAddress());
 			}
 
-			Integer total = 0;
-			Integer tax = 0;
-			for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
-				total += buyGoodsDto.getKgaGoodsPrice() * buyGoodsDto.getAmount();
-				if (HmConst.TAX_KBN_ZEINUKI.equals(buyGoodsDto.getConsumptionTaxKbn())) {
-					tax += buyGoodsDto.getConsumptionTax();
-				}
-			}
-	        if (false == page.isNullCsfFee() && false == page.csfFeeFreeFlg && page.csfFee > 0) {
-	        	// 手数料が発生する場合、手数料を総額に加算する
-	        	total += page.csfFee;
-	        }
-
-			// 商品金額
-			params.put("am", total.toString());
-			// 税金
-			params.put("tx", tax.toString());
-	        // 送料
-	        if (false == page.cspPostageFreeFlg && null != page.cspPostage) {
-	        	params.put("sf", page.cspPostage.toString());
-	        } else {
-	        	params.put("sf", "0");
-	        }
+			HashMap<String, Integer> amTxSf = this.getAmTxSf(page);
+			params.put("am", amTxSf.get("am").toString());
+			params.put("tx", amTxSf.get("tx").toString());
+			params.put("sf", amTxSf.get("sf").toString());
 
 	        String strRequestJson = JSON.encode(params);
 	        post.setEntity(new StringEntity(strRequestJson, ContentType.APPLICATION_JSON));
@@ -1091,6 +1072,44 @@ public class Hmme00109Logic extends HmmeLogic {
 		return resultRobotPaymentDto;
 	}
 
+	/**
+	 * ROBOTPAYMENT決済時の合計金額・消費税額・送料を算出しMapで返す
+	 * @param page
+	 * @return
+	 */
+	public HashMap<String, Integer> getAmTxSf(Hmme00109Page page) {
+
+	    HashMap<String, Integer> params = new HashMap<String, Integer>();
+
+	    Integer total = 0;
+	    Integer tax = 0;
+	    for (BuyGoodsDto buyGoodsDto : page.buyGoodsDtoItems) {
+	        total += buyGoodsDto.getKgaGoodsPrice() * buyGoodsDto.getAmount();
+	        if (HmConst.TAX_KBN_ZEINUKI.equals(buyGoodsDto.getConsumptionTaxKbn())) {
+	        	// PowerECでは、店舗の消費税設定が税込か税抜かにかかわらず税込価格として処理している
+	        	// (税抜の場合、Hmme00101Logic.getGoodsDtoList()で税込価格に直して画面上に表示している)
+	        	// 画面レイアウト上も常に税込表示となるよう作られており、事実上PowerECの商品価格は税込固定である
+	        	// そのため、ROBOTPAYMENTではパラメータとして消費税額(tx)が存在するが、これは常に0を入れる作りとする(taxには何も加算しない)
+	        }
+	    }
+	    if (false == page.isNullCsfFee() && false == page.csfFeeFreeFlg && page.csfFee > 0) {
+	        // 手数料が発生する場合、手数料を総額に加算する
+	        total += page.csfFee;
+	    }
+
+	    // 商品金額
+	    params.put("am", total);
+	    // 税金
+	    params.put("tx", tax);
+	    // 送料
+	    if (false == page.cspPostageFreeFlg && null != page.cspPostage) {
+	        params.put("sf", page.cspPostage);
+	    } else {
+	        params.put("sf", 0);
+	    }
+
+	    return params;
+	}
 
 
 	/**

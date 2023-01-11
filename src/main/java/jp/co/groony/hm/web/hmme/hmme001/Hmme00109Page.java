@@ -7,6 +7,7 @@ import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.UnrecoverableKeyException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -343,6 +344,30 @@ public class Hmme00109Page extends HmmePage {
 	@PageScope
 	public String aid;
 
+	/**
+	 * ROBOTPAYMENT 3Dセキュア利用
+	 */
+	@PageScope
+	public Boolean csairpUse3dsecure;
+
+	/**
+	 * ROBOTPAYMENT 3Dセキュア利用時用合計金額
+	 */
+	@PageScope
+	public Integer am;
+
+	/**
+	 * ROBOTPAYMENT 3Dセキュア利用時用消費税額
+	 */
+	@PageScope
+	public Integer tx;
+
+	/**
+	 * ROBOTPAYMENT 3Dセキュア利用時用送料金額
+	 */
+	@PageScope
+	public Integer sf;
+
 	/*----------------------------------------------*/
 	/* 画面入力パラメータ							*/
 	/*----------------------------------------------*/
@@ -554,6 +579,15 @@ public class Hmme00109Page extends HmmePage {
     	}
     	else {
     		aid = "none";
+    	}
+
+    	// ROBOTPAYMENT 3Dセキュア利用情報
+    	if (null != csairDto) {
+    		csairpUse3dsecure = csairDto.getCsairpUse3dsecure();
+    	    HashMap<String, Integer> amTxSf = hmme00109Logic.getAmTxSf(this);
+    	    this.am = amTxSf.get("am");
+    	    this.tx = amTxSf.get("tx");
+    	    this.sf = amTxSf.get("sf");
     	}
 
 		return null;

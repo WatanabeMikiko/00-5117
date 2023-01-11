@@ -242,6 +242,12 @@ public class Hmma09073Page extends Hmma090Page {
 	@PageScope
 	public Integer csairpLowerLimitTotalAmount;
 
+	/**
+	 * (ROBOTPAYMENT)3Dセキュア利用
+	 */
+	@PageScope
+	public Boolean csairpUse3dsecure;
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -349,6 +355,7 @@ public class Hmma09073Page extends Hmma090Page {
 			csairpContractCode = creditSettleActingInfoRobotPaymentDto.getCsairpContractCode();
 			csairpUpperLimitTotalAmount = creditSettleActingInfoRobotPaymentDto.getUpperLimitTotalAmount();
 			csairpLowerLimitTotalAmount = creditSettleActingInfoRobotPaymentDto.getLowerLimitTotalAmount();
+			csairpUse3dsecure = creditSettleActingInfoRobotPaymentDto.getCsairpUse3dsecure();
 		}
 		else {
 			// ROBOTPAYMENTの決済金額上限／下限のデフォルト値を設定する
