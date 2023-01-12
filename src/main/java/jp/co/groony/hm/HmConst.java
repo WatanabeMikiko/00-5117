@@ -4343,6 +4343,12 @@ public class HmConst {
 	
 	
 	/**
+	 * 会計詳細エクスポートフォルダ
+	 */
+	public static final String SALES_FOLDER_NAME = "sales_total";
+	
+	
+	/**
 	 * #セパレータ
 	 */
 	public static final String HASH_SEPARATOR = "#";
