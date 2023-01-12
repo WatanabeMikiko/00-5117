@@ -86,22 +86,22 @@
     	<!-- トランザクションの設定 -->
         <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
     </component>
-    
-    
+
+
  	<!--顧客データエクスポートタスク -->
     <component name="hmma017E3" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma017E3DTask" instance="prototype">
     	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
     	<!-- トランザクションの設定 -->
         <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
     </component>
-    
+
     <!--顧客データエクスポートタスク -->
     <component name="hmma017E4" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma017E4DTask" instance="prototype">
     	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
     	<!-- トランザクションの設定 -->
         <aspect pointcut="initProc,endProc">j2ee.requiredTx</aspect>
     </component>
-    
+
     <!--顧客データインポートタスク -->
     <component name="hmma01791" class="jp.co.groony.hm.batch.dynamic.hmma.hmma017.Hmma01791DTask" instance="prototype">
     	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
@@ -236,7 +236,7 @@
 		<!-- トランザクションの設定 -->
 		<aspect pointcut="initProc">j2ee.requiredTx</aspect>
 	</component>
-	
+
 	<component name="hmma021P1" class="jp.co.groony.hm.batch.dynamic.hmma.hmma021.Hmma021P1DTask" instance="prototype">
     	<arg>"dummyName"</arg> <!-- スレッド名称（ダミー） -->
     	<!-- トランザクションの設定 -->
@@ -355,5 +355,8 @@
 	<component name="HmTenpoGroupLogic" class="jp.co.groony.hm.logic.HmTenpoGroupLogic"/>
 	<!-- 販促ユーザ勤怠管理集計ロジック  -->
 	<component name="HaUserAttendanceAgrregateLogic" class="jp.co.groony.hm.logic.HaUserAttendanceAgrregateLogic" instance="prototype"/>
+
+	<!-- 会計詳細ロジック  -->
+	<component name="SalesReportTotalUpLogic" class="jp.co.groony.hm.logic.SalesReportTotalUpLogic" instance="prototype"/>
 
 </components>

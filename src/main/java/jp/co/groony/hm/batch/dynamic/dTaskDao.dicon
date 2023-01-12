@@ -850,4 +850,9 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
+	<!-- 集計帳票DAO -->
+	<component name="SalesReportTotalUpDao" class="jp.co.groony.hm.dao.SalesReportTotalUpDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
 </components>
