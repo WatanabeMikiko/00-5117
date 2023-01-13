@@ -485,16 +485,20 @@ public class Hmml01000Page extends Hmml010Page {
 		//HMML共通データ設定
 		this.initHmmlDataDto();
 
+		//選択商品IDリスト
+		List<String> selectedGoodsIdList = new ArrayList<String>();
+		if(this.rsvGoodsGroupDtoItems != null){
+			selectedGoodsIdList = this.hmml01000Logic.getSelectedGoodsID(rsvGoodsGroupDtoItems); // 選択商品IDリスト取得
+		}
+
 		if (this.rsvMiteiItems == null &&
 				this.isCustomizeHotyoga() == false) {
 			// 未定の商品リストを取得
 			this.rsvMiteiItems = this.hmml01000Logic.getMiteiList(this.sCompanyCd);
 		}
 
-		if(this.rsvGoodsGroupDtoItems == null){
-			// 商品グループ単位の商品リストを取得
-			this.rsvGoodsGroupDtoItems = this.hmml01000Logic.getGoodsGroupIdList(this.sCompanyCd, this.sOfficeCd);
-		}
+		// 商品グループ単位の商品リストを取得
+		this.rsvGoodsGroupDtoItems = this.hmml01000Logic.getGoodsGroupIdList(this.sCompanyCd, this.sOfficeCd);
 
 
 		this.hasMessages = FacesMessageUtil.hasMessages();
@@ -518,11 +522,9 @@ public class Hmml01000Page extends Hmml010Page {
 					// コースチケット情報の表示
 					this.courseTicketFlg = true;
 
-					if (this.rsvCourseTicketItems == null) {
 						//顧客が所有するコースチケットの取得
-						if (salesCourseTicketsDtoItems == null) {
 							salesCourseTicketsDtoItems = hmml01000Logic.getSalesCourseTicketsDtoListByKaiinNo(this.sCompanyCd, this.kaiinNo);
-						}
+
 						//チケット詳細の取得
 						if (salesCourseTicketsDetailsDtoItemsList == null &&
 								salesCourseTicketsDtoItems != null && salesCourseTicketsDtoItems.size() > 0 ) {
@@ -552,10 +554,44 @@ public class Hmml01000Page extends Hmml010Page {
 						// コースチケット単位の商品リストを取得
 						this.rsvCourseTicketItems = this.hmml01000Logic.getCourseTicketList(this.sCompanyCd, this.sOfficeCd,
 								salesCourseTicketsDtoItems, salesCourseTicketsDetailsDtoItemsList);
+				}
+			}
+		}
+
+		//選択済み商品があれば、取得した商品グループ単位の商品リストの同商品を選択済みにする。
+		if(selectedGoodsIdList != null && this.rsvGoodsGroupDtoItems != null){
+			//選択された商品IDリストを基に合致する商品を探査
+			for(String selectedGoodsId : selectedGoodsIdList){
+				breakPoint : for(RsvGoodsGroupDto rGdsGrpDto : this.rsvGoodsGroupDtoItems){
+					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
+					for(RsvGoodsDto rGdsDto : rGdsItems){
+						// 商品リストで選択済みの商品
+						if(rGdsDto.getGoodsId().equals(selectedGoodsId)) {
+							rGdsDto.setGoodsCheck(true);
+							break breakPoint;
+						}
 					}
 				}
 			}
 		}
+		//選択済みコースチケットがあれば、取得したコースチケットリストの同コースチケットを選択済みにする。
+		if(this.selectedSalesCourseTicketsDetailsDtoItems != null && this.rsvCourseTicketItems != null ){
+			//選択されたコースチケットリストを基に合致するコースチケットを探査
+			for(SalesCourseTicketsDetailsDto selectedSctdDto :this.selectedSalesCourseTicketsDetailsDtoItems){
+				breakPoint : for(RsvGoodsGroupDto rGdsGrpDto : this.rsvCourseTicketItems){
+					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
+					for(RsvGoodsDto rGdsDto : rGdsItems){
+						// コースチケットリストで選択済みの商品
+						if(selectedSctdDto.getSalesRoundNo().toString().equals(rGdsDto.getGoodsId()) //rGdsDto.getGoodsId()にsalesRoundNoが格納されている
+								&& selectedSctdDto.getSalesCourseTicketsNo().equals(rGdsDto.getSalesCourseTicketsNo())) {
+							rGdsDto.setGoodsCheck(true);
+							break breakPoint;
+						}
+					}
+				}
+			}
+		}
+
 
 		return null;
 	}

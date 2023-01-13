@@ -6,15 +6,16 @@ package jp.co.groony.hm.web.hmmk.hmmk010;
 import java.sql.Timestamp;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
+import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * ご予約 コースチケットの選択 ページクラス
@@ -171,6 +172,25 @@ public class Hmmk01027Page extends Hmmk010Page {
 		this.JudgmentCustomizeCompany();
 
 		this.addUrlParam();
+
+		//選択済みコースチケットがあれば、取得したコースチケットリストの同コースチケットを選択済みにする。
+		if(this.selectedSalesCourseTicketsDetailsDtoItems != null && this.rsvCourseTicketItems != null ){
+			//選択されたコースチケットリストを基に合致するコースチケットを探査
+			for(SalesCourseTicketsDetailsDto selectedSctdDto :this.selectedSalesCourseTicketsDetailsDtoItems){
+				breakPoint : for(RsvGoodsGroupDto rGdsGrpDto : this.rsvCourseTicketItems){
+					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
+					for(RsvGoodsDto rGdsDto : rGdsItems){
+						// コースチケットリストで選択済みの商品
+						if(selectedSctdDto.getSalesRoundNo().equals(rGdsDto.getSalesRoundId()) //rGdsDto.getGoodsId()にsalesRoundNoが格納されている
+								&& selectedSctdDto.getSalesCourseTicketsNo().equals(rGdsDto.getSalesCourseTicketsNo())
+								) {
+							rGdsDto.setGoodsCheck(true);
+							break breakPoint;
+						}
+					}
+				}
+			}
+		}
 
 		return null;
 	}

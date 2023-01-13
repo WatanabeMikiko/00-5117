@@ -16,6 +16,7 @@ import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.KokyakuLoginDto;
+import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
@@ -202,9 +203,6 @@ public class Hmmk01014Page extends Hmmk010Page {
 
 		if ("".equals(this.tantouId)) this.tantouId = null;
 
-		if (this.rsvGoodsGroupDtoItems == null)
-			this.rsvGoodsGroupDtoItems = this.hmmk01014Logic.getGoodsGroupIdList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd);
-
 		// コースチケット
 		if(null != this.selectedSalesCourseTicketsDetailsDtoItems
 				&& 0 != this.selectedSalesCourseTicketsDetailsDtoItems.size()) {
@@ -246,6 +244,31 @@ public class Hmmk01014Page extends Hmmk010Page {
 		this.JudgmentCustomizeCompany();
 
 		this.addUrlParam();
+
+		//選択商品IDリスト
+		List<ReservationDetailsDto> selectedGoodsIdList = new ArrayList<ReservationDetailsDto>();
+		if(this.rsvGoodsGroupDtoItems != null){
+			selectedGoodsIdList = this.hmmk01014Logic.getServiceItemList(null, this.rsvGoodsGroupDtoItems); // 選択商品IDリスト取得
+		}
+
+		this.rsvGoodsGroupDtoItems = this.hmmk01014Logic.getGoodsGroupIdList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd);
+
+		//選択済み商品があれば、取得した商品グループ単位の商品リストの同商品を選択済みにする。
+		if(selectedGoodsIdList != null && this.rsvGoodsGroupDtoItems != null){
+			//選択された商品IDリストを基に合致する商品を探査
+			for(ReservationDetailsDto selectedRdDto :selectedGoodsIdList){
+				breakPoint : for(RsvGoodsGroupDto rGdsGrpDto : this.rsvGoodsGroupDtoItems){
+					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
+					for(RsvGoodsDto rGdsDto : rGdsItems){
+						// 商品リストで選択済みの商品
+						if(rGdsDto.getGoodsId().equals(selectedRdDto.getGoodsId())) {
+							rGdsDto.setGoodsCheck(true);
+							break breakPoint;
+						}
+					}
+				}
+			}
+		}
 
 		return null;
 	}
