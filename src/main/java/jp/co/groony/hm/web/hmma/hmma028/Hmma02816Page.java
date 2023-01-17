@@ -6,7 +6,6 @@ package jp.co.groony.hm.web.hmma.hmma028;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
@@ -1337,17 +1336,4 @@ public class Hmma02816Page extends Hmma028Page {
 	public String getKyaHpUrlLinkHref() {
 		return this.kyaHpUrl;
 	}
-	
-	/**
-	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
-	 * @return カスタマイズ設定有無
-	 */
-	public boolean isDispCustomerHpLink() {
-		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
-		if (null == param_value || ! HmConst.PARAM_ON.equals(param_value) ) {
-			return false;
-		}
-		return true;
-	}
-
 }

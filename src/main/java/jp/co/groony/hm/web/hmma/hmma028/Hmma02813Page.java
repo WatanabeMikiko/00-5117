@@ -8,6 +8,10 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ChangeDateTimeDto;
 import jp.co.groony.hm.dto.KokyakuDto;
@@ -16,10 +20,6 @@ import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.util.GrCopy;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * 予約管理-複数担当者選択
@@ -773,17 +773,4 @@ public class Hmma02813Page extends Hmma028Page {
 	public String getKyaHpUrlLinkHref() {
 		return this.kyaHpUrl;
 	}
-	
-	/**
-	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
-	 * @return カスタマイズ設定有無
-	 */
-	public boolean isDispCustomerHpLink() {
-		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
-		if (null == param_value || ! HmConst.PARAM_ON.equals(param_value) ) {
-			return false;
-		}
-		return true;
-	}
-
 }

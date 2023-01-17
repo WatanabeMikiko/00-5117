@@ -2927,19 +2927,4 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 	public String getKyaHpUrlLinkHref() {
 		return this.kyaHpUrl;
 	}
-
-	/**
-	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
-	 * 
-	 * @return カスタマイズ設定有無
-	 */
-	public boolean isDispCustomerHpLink() {
-		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null,
-				HmConst.HMMA02813_CUSTOMIZE_DISP_CUSTOMERS_HP_LINK);
-		if (null == param_value || !HmConst.PARAM_ON.equals(param_value)) {
-			return false;
-		}
-		return true;
-	}
-
 }
