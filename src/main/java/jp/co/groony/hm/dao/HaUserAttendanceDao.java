@@ -283,14 +283,28 @@ public interface HaUserAttendanceDao {
 	 * @return
 	 */
 	@Sql(
-			"SELECT hua.*, huh.huh_work_start_time AS shiftWorkStartTime, huh.huh_work_end_time AS shiftWorkEndTime " +
+			"SELECT " +
+			"    hua.company_cd, hua.ha_user_id, hua.work_day, hua.work_start_time, hua.work_end_time, " +
+			"    hua.rest_start_time, hua.rest_end_time, hua.rest_time, hua.other_start_time, " +
+			"    hua.other_end_time, hua.other_time, hua.overtime_work, hua.reg_user, hua.reg_date, " +
+			"    hua.upd_user, hua.upd_date, hua.overtime_work_edit_flg, " +
+			"    hua.rest_start_time2, hua.rest_end_time2, hua.rest_start_time3, hua.rest_end_time3, " +
+			"    hua.rest_time2, hua.rest_time3, " +
+			"    MIN(huh.huh_work_start_time) AS shiftWorkStartTime, MAX(huh.huh_work_end_time) AS shiftWorkEndTime " +
 			"FROM ha_user_attendance hua " +
 			"LEFT JOIN ha_user_holiday_time huh ON huh.company_cd = hua.company_cd AND huh.huh_day = hua.work_day and " +
 			"huh.huh_user_id = hua.ha_user_id " +
 			"LEFT JOIN shift_pattern sp ON huh.shift_pattern_cd = sp.shift_pattern_cd AND huh.company_cd = sp.company_cd " +
 			"WHERE (hua.work_day >=/*startDate*/ AND hua.work_day <=/*endDate*/) AND hua.ha_user_id=/*haUserId*/ AND hua.company_cd=/*companyCd*/ " +
+			"GROUP BY " +
+			"    hua.company_cd, hua.ha_user_id, hua.work_day, hua.work_start_time, hua.work_end_time, " +
+			"    hua.rest_start_time, hua.rest_end_time, hua.rest_time, hua.other_start_time, " +
+			"    hua.other_end_time, hua.other_time, hua.overtime_work, hua.reg_user, hua.reg_date, " +
+			"    hua.upd_user, hua.upd_date, hua.overtime_work_edit_flg, " +
+			"    hua.rest_start_time2, hua.rest_end_time2, hua.rest_start_time3, hua.rest_end_time3, " +
+			"    hua.rest_time2, hua.rest_time3 " +
 			"ORDER BY " +
-				"hua.work_day ASC "
+			"    hua.work_day ASC "
 			)
 	@Arguments( { "companyCd", "haUserId", "startDate", "endDate"})
 	public List<HaUserAttendanceDto> selectHaUserAttendanceDays( Integer companyCd, String haUserId, Timestamp startDate, Timestamp endDate );
