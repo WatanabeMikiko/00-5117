@@ -346,11 +346,22 @@ public class Hmma021P1DTask extends HmDTask {
 			//this is to write the headers into the csv
 			String[] tentries = (String[]) titleLine.toArray(new String[0]);
 			writer.writeNext(tentries);
-
-			salReportTotalUpDtoItems = this.selectSalesReportTotalUpData(companyCd, tenpoGroupNo, startDate, endDate, null, null, showAccountReceivable, salesNo);
-			Integer subCount = salReportTotalUpDtoItems.size();
-			if(salReportTotalUpDtoItems.size() != 0) {
-
+			
+			//if total data count is more than 5000, then show the export percentage in units of 1000.
+			//if total data count is less than 5000, then show the export percentage in units of 100.
+			int percentageDivision = 100;
+			if(allCnt > 25000)
+				percentageDivision = 5000;
+			else if(allCnt > 5000)
+				percentageDivision = 1000;
+			
+			int currentCnt = 0;
+			int dispCntFrom = 0;
+			int dispCnt = 5000;
+			int loopCnt = 0;
+			if(allCnt !=0)
+			do {
+				this.salReportTotalUpDtoItems = this.selectSalesReportTotalUpData(companyCd, tenpoGroupNo, startDate, endDate, dispCntFrom, dispCnt, showAccountReceivable, salesNo);
 				List<SalesDto> lastOpenDateList = this.salesDao.selectLastOpenDate(companyCd, tenpoGroupNo, startDate, endDate);
 				List<String> kyaKaiinNoList = new ArrayList<String>(salReportTotalUpDtoItems.size());
 				for (SalesReportTotalUpDataDto srcDto : salReportTotalUpDtoItems ) {
@@ -579,45 +590,32 @@ public class Hmma021P1DTask extends HmDTask {
 						// CSV出力
 						writer.writeNext( (String[])oneLineData.toArray( new String[0] ) );
 						oneLineData.clear();
-
 						if(0 < rowSpan)
 							rowSpan--;
 						itemIndex++;
-						if(allCnt != subCount)
-						{
-							if ((0 != syoriCnt && 0 == syoriCnt % 100) || (syoriCnt == allCnt)) {
-								// 処理パーセントセット
-								this.companyDao.updateSalesExPercent(this.companyCd,syoriCnt * 100 / allCnt, HmConst.BATCH_SYSTEM_USERID);
-								writeResultFile("エクスポート中 ： " + syoriCnt + "件完了");
-								try {
-									Thread.sleep(100);
-								} catch (InterruptedException e) {
-									this.exceptionPrint(e);
-									clog.error("[executeTask]スレッドスリープエラー");
-									this.exceptionFlg = true;
-								}
-							}
-							++syoriCnt;
-						}
 					}	// End of for
-					if(allCnt == subCount)
-					{
-						if ((0 != syoriCnt && 0 == syoriCnt % 100) || (syoriCnt == allCnt)) {
-							// 処理パーセントセット
-							this.companyDao.updateSalesExPercent(this.companyCd,syoriCnt * 100 / allCnt, HmConst.BATCH_SYSTEM_USERID);
-							writeResultFile("エクスポート中 ： " + syoriCnt + "件完了");
-							try {
-								Thread.sleep(100);
-							} catch (InterruptedException e) {
-								this.exceptionPrint(e);
-								clog.error("[executeTask]スレッドスリープエラー");
-								this.exceptionFlg = true;
-							}
-						}
-						++syoriCnt;
+					
+					if ((0 != syoriCnt && 0 == syoriCnt % percentageDivision) || (allCnt == syoriCnt)) {
+						// 処理パーセントセット
+						this.companyDao.updateSalesExPercent(this.companyCd, syoriCnt * 100 / allCnt, HmConst.BATCH_SYSTEM_USERID);
+						writeResultFile("エクスポート中 ： " + syoriCnt + "件完了");
 					}
+					++syoriCnt;
 				}
-			}
+				currentCnt += this.salReportTotalUpDtoItems.size();
+				loopCnt++;
+				dispCntFrom = dispCnt * loopCnt;
+				this.salReportTotalUpDtoItems.clear();
+				this.salReportTotalUpDtoItems = null;
+				try {
+					Thread.sleep(100);
+				} catch (InterruptedException e) {
+					this.exceptionPrint(e);
+					clog.error("[executeTask]スレッドスリープエラー");
+					this.exceptionFlg = true;
+				}
+
+			} while (currentCnt < allCnt);
 
 			// 顧客が0件の場合
 			if (allCnt == 0) {
@@ -739,11 +737,6 @@ public class Hmma021P1DTask extends HmDTask {
 	 */
 	public Integer selectCountSalesReportTotalUpData(Integer companyCd, Integer tenpoGroupNo, Timestamp startDate,
 			Timestamp endDate, String showAccountReceivable, String targetSalesNo) {
-		// 経過日数
-		long daysCount = 0;
-		if (startDate != null && endDate != null) {
-			daysCount = ((endDate.getTime() - startDate.getTime()) / 86400000) + 1;	// 86400000 = 1000 * 60 * 60 * 24
-		}
 		Integer officeCd = null;
 		String termId = null;
 		Integer salesNo = null;
@@ -762,8 +755,8 @@ public class Hmma021P1DTask extends HmDTask {
 				}
 			}
 		}
-		return this.salesReportTotalUpDao.selectCountSalesReportTotalUpData( companyCd, tenpoGroupNo, startDate,
-				daysCount, showAccountReceivable, officeCd, termId, salesNo );
+		return this.salesReportTotalUpLogic.selectSalesReportTotalUpDataCountForP1Dtask( companyCd, tenpoGroupNo, startDate,
+				endDate, showAccountReceivable, officeCd, termId, salesNo );
 	}
 
 	/**
@@ -797,6 +790,6 @@ public class Hmma021P1DTask extends HmDTask {
 			}
 		}
 		return this.salesReportTotalUpLogic.selectSalesReportTotalUpData(companyCd, tenpoGroupNo, startDate, endDate,
-				dispCntFrom, dispCntTo, showAccountReceivable, officeCd, termId, salesNo);
+				dispCntFrom + 1, dispCntTo, showAccountReceivable, officeCd, termId, salesNo);
 	}
 }
