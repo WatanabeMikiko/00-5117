@@ -346,7 +346,7 @@ public class Hmma021P1DTask extends HmDTask {
 			//this is to write the headers into the csv
 			String[] tentries = (String[]) titleLine.toArray(new String[0]);
 			writer.writeNext(tentries);
-			
+
 			//if total data count is more than 5000, then show the export percentage in units of 1000.
 			//if total data count is less than 5000, then show the export percentage in units of 100.
 			int percentageDivision = 100;
@@ -354,10 +354,10 @@ public class Hmma021P1DTask extends HmDTask {
 				percentageDivision = 5000;
 			else if(allCnt > 5000)
 				percentageDivision = 1000;
-			
+
 			int currentCnt = 0;
 			int dispCntFrom = 0;
-			int dispCnt = 5000;
+			int dispCnt = this.hmCommonLogic.getIntegerParam(this.companyCd, null, HmConst.SYNERGY_JAPAN_CSV_DISP_CNT);
 			int loopCnt = 0;
 			if(allCnt !=0)
 			do {
@@ -526,7 +526,7 @@ public class Hmma021P1DTask extends HmDTask {
 						if(0 == rowSpan) {
 							for(int i=itemIndex+1; i < gdsDataCnt; i++){
 								SalesReportTotalUpGoodsDto tmpDto = gdsDtoItems.get(i);
-								if(!salesDetailsNo.equals(tmpDto.getSales_details_no())
+								if((salesDetailsNo != null && !salesDetailsNo.equals(tmpDto.getSales_details_no()))
 									|| !GrStr.compareString(sadGoodsName, tmpDto.getSad_goods_name())
 									|| !GrStr.compareString(salesRoundNoCtdName, tmpDto.getSales_round_no_ctd_name())) {
 									break;
@@ -594,7 +594,7 @@ public class Hmma021P1DTask extends HmDTask {
 							rowSpan--;
 						itemIndex++;
 					}	// End of for
-					
+
 					if ((0 != syoriCnt && 0 == syoriCnt % percentageDivision) || (allCnt == syoriCnt)) {
 						// 処理パーセントセット
 						this.companyDao.updateSalesExPercent(this.companyCd, syoriCnt * 100 / allCnt, HmConst.BATCH_SYSTEM_USERID);
@@ -638,9 +638,7 @@ public class Hmma021P1DTask extends HmDTask {
 			sFos.close();
 
 		} catch (Exception ex) {
-			clog.info("[csvFileControl]***************エラー***************");
-			clog.info(ex);
-			clog.info("[csvFileControl]************************************");
+			clog.error("[csvFileControl]", ex);
 		}
 
 		finally {
@@ -653,9 +651,7 @@ public class Hmma021P1DTask extends HmDTask {
 				sOsw.close();
 				sFos.close();
 			} catch (Exception e) {
-				clog.info("[csvFileControl]***************エラー***************");
-				clog.info(e);
-				clog.info("[csvFileControl]************************************");
+				clog.error("[csvFileControl]", e);
 			}
 		}
 	}
@@ -755,8 +751,12 @@ public class Hmma021P1DTask extends HmDTask {
 				}
 			}
 		}
-		return this.salesReportTotalUpLogic.selectSalesReportTotalUpDataCountForP1Dtask( companyCd, tenpoGroupNo, startDate,
-				endDate, showAccountReceivable, officeCd, termId, salesNo );
+		long daysCount = 0;
+		if (startDate != null && endDate != null) {
+			daysCount = ((endDate.getTime() - startDate.getTime()) / 86400000) + 1;	// 86400000 = 1000 * 60 * 60 * 24
+		}
+		return this.salesReportTotalUpDao.selectSalesReportTotalUpDataCount(companyCd, tenpoGroupNo, startDate, daysCount,
+				null, null, showAccountReceivable, officeCd, termId, salesNo);
 	}
 
 	/**

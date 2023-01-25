@@ -4347,6 +4347,11 @@ public class HmConst {
 	 */
 	public static final String SALES_FOLDER_NAME = "sales_total";
 	
+	/*
+	 * This constant is used to change the total number of data to be retrieved from the database for each iteration of the loop	
+	 */
+	public static final String SYNERGY_JAPAN_CSV_DISP_CNT = "synergyjapan_hmma021c9_custom_csv_dispCnt";
+	
 	
 	/**
 	 * #セパレータ

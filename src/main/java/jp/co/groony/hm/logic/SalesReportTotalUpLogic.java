@@ -425,40 +425,5 @@ public class SalesReportTotalUpLogic {
 		return dstDtoItems;
 
 	}
-	
-	/**
-	 * Returns the count of number of sales export for Synergy Japan
-	 * @param companyCd
-	 * @param tenpoGroupNo
-	 * @param startDate
-	 * @param endDate
-	 * @param showAccountReceivable
-	 * @param officeCd
-	 * @param termId
-	 * @param salesNo
-	 * @return Integer
-	 */
-	public Integer selectSalesReportTotalUpDataCountForP1Dtask( Integer companyCd, Integer tenpoGroupNo, Timestamp startDate, Timestamp endDate,
-			String showAccountReceivable, Integer officeCd, String termId, Integer salesNo ) {
-		
-		// 経過日数
-		long daysCount = 0;
-		if (startDate != null && endDate != null) {
-			daysCount = ((endDate.getTime() - startDate.getTime()) / 86400000) + 1;	// 86400000 = 1000 * 60 * 60 * 24
-		}
-
-		List<SalesReportTotalUpDto> srcDtoItems = this.salesReportTotalUpDao.selectSalesReportTotalUpData2(companyCd, tenpoGroupNo, startDate, daysCount,
-				null, null, showAccountReceivable, officeCd, termId, salesNo);	
-		Integer totalCount = 0;
-		// データの詰め替え
-		Integer beforeSalesNo = null;
-		for(SalesReportTotalUpDto srcDto : srcDtoItems) {
-			if(null == beforeSalesNo || false == beforeSalesNo.equals(srcDto.getSales_no())) {
-				totalCount++;
-			}
-			beforeSalesNo = srcDto.getSales_no();
-		}
-		return totalCount;
-	}
 
 }

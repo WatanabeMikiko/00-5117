@@ -75,5 +75,5 @@ var setProgress = function() {
 
 //エクスポート時の確認
 function exportConfirm() {
-	return window.confirm('問診票データをエクスポートします。よろしいですか？');
+	return window.confirm('会計詳細をエクスポートします。よろしいですか？');
 }
