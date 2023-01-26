@@ -5,7 +5,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
 
 import javax.faces.context.FacesContext;
 
@@ -19,6 +18,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.helper.DownloadHelper;
 import jp.co.groony.hm.logic.CompanyLogic;
+import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
 public class Hmma021P0Page extends Hmma021Page {
@@ -137,13 +137,13 @@ public class Hmma021P0Page extends Hmma021Page {
 		String eDate = " - ";
 		this.setTenpoGroupName();
 		if (this.analyzeSta != null)
-			sDate =  new SimpleDateFormat("yyyy-MM-dd").format(this.analyzeSta);		
+			sDate =  GrDate.timestampToStr(this.analyzeSta, HmConst.FORMAT_YYYYMMDD);
 		if(this.analyzeEnd != null)
-			eDate =  new SimpleDateFormat("yyyy-MM-dd").format(this.analyzeEnd);		
-		
-		if(this.analyzeSta != null || this.analyzeEnd != null) this.dateRangeDisp = sDate + " ~ " + eDate;
+			eDate =  GrDate.timestampToStr(this.analyzeEnd, HmConst.FORMAT_YYYYMMDD);
+
+		if(this.analyzeSta != null || this.analyzeEnd != null) this.dateRangeDisp = sDate + " ～ " + eDate;
 		else this.dateRangeDisp = "";
-		this.showAccountReceivableDisp = this.showAccountReceivable == "1" ? "表示" : "非表示";
+		this.showAccountReceivableDisp = HmConst.DSP_KBN_ON.equals(this.showAccountReceivable) ? "表示" : "非表示";
 
 		// 会社情報取得
 		CompanyDto coDto = this.hmKokyakuDataIOLogic.selectKokyakuDataTransitionSalesDetails(this.hansokuUserDto.getCompanyCd());
@@ -152,7 +152,7 @@ public class Hmma021P0Page extends Hmma021Page {
 		this.exportStatusName = coDto.getKokyakuExportStatusName();
 		this.exportDatetime = coDto.getSalesExportDatetime();
 		this.exportResult = coDto.getKokyakuExportResult();
-		
+
 		// プログレスバー表示フラグ設定
 		this.expProgressDspFlg = false;
 		if (null != coDto && (HmConst.EXPORT_STATUS_EXPECTED.equals(coDto.getSalesExportStatus())

@@ -20,7 +20,7 @@
 		<!-- ::: SubMenu ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: -->
 		<h2><a onclick="linkSubmit('doHmma021C9');" class="back">&nbsp;</a><img src="../../../img/hmma/icon/import_book.png" />
 			&nbsp;会計詳細のエクスポート
-		</h2>		
+		</h2>
 		<input type="hidden" id="expProgressDspFlg" /><!-- プログレスバー表示フラグ -->
 		<input type="hidden" id="exportFileName" />
 		<input type="submit" id="doHmma021C9" style="display:none;"/>
@@ -41,51 +41,52 @@
 					<th style="width:50px;">
 						店舗・店舗グループ
 					</th>
-					<td colspan="2" style="width:400px;">
+					<td colspan="2" style="width:100px;">
 						<div class="pr15 pt10 pb10">
 							<span id="selectTenpoGroupName"></span>
 						</div>
 					</td>
-					
+
 					<th style="width:50px;">
 						レシート番号
 					</th>
-					<td colspan="2" style="width:400px;">
+					<td colspan="2" style="width:50px;">
 						<div class="pr15 pt10 pb10">
-							<span id="targetSalesNo"></span>
+							<span id="targetSalesNo"></span>999999-1-999999
 						</div>
 					</td>
-					
+
 					<th style="width:50px;">
 						出力期間
 					</th>
-					<td colspan="2" style="width:400px;">
+					<td colspan="2" style="width:70px;">
 						<div class="pr15 pt10 pb10">
 							<span id="dateRangeDisp"></span>
 						</div>
 					</td>
-					
+					<!--
 					<th style="width:50px;">
 						売掛金入金
 					</th>
-					<td colspan="2" style="width:400px;">
+					<td colspan="2" style="width:100px;">
 						<div class="pr15 pt10 pb10">
 							<span id="showAccountReceivableDisp"></span>
 						</div>
 					</td>
-				</tr>	
+					-->
+				</tr>
 				<tr>
 					<th style="width:120px;">
 
 					</th>
-					<td colspan="10" style="width:1060px;">
+					<td colspan="10">
 						<a name="htmlImg"/>
 						<a name="expResult"/>
 						<a id="doExportLink" onclick="linkSubmit('doExport');" class="btn btn_6c">エクスポート</a>
 						<input type="submit" id="doExport" value="エクスポート" class="btn" style="display:none;" onclick="return exportConfirm();"/>
 						<input type="hidden" id="OffsetTop"/>
 					</td>
-				</tr>			
+				</tr>
 			</table>
 		</div>
 
@@ -97,7 +98,7 @@
 
 			<table width="100%" class="normalTable">
 				<tr>
-					<th colspan="4" style="width:120px;">
+					<th colspan="4">
 						<div class="c_title">エクスポート結果</div>
 					</th>
 				</tr>
@@ -131,15 +132,15 @@
 					</td>
 				</tr>
 				<tr>
-					<th style="width:120px;">
+					<th style="width:140px;">
 						処理結果
 					</th>
 					<td colspan="3" style="width:auto;">
-						<textarea id="exportResult" title="処理結果" rows="20" cols="150" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
+						<textarea id="exportResult" title="処理結果" rows="20" cols="125" class="tsb_a" readonly="true" style="background:#EEEEEE;" /><br/>
 					</td>
 				</tr>
 	    		<tr>
-	    			<td colspan="2" align="center" class="tableBack padding1015">	
+	    			<td colspan="2" align="center" class="tableBack padding1015">
 	    				<a onclick="linkSubmit('doHmma021C9');" class="btn btn_7c centerAuto">戻る</a>
 	    			</td>
 	    		</tr>
