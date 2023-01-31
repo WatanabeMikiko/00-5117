@@ -47,7 +47,7 @@ public class SalesReportTotalUpLogic {
 		}
 
 		if(dispCntFrom != null && dispCntTo != null){
-			return this.selectSalesReportTotalUpDataCommon(companyCd, tenpoGroupNo, startDate, daysCount, (dispCntFrom-1), (dispCntTo-dispCntFrom+1),
+			return this.selectSalesReportTotalUpDataCommon(companyCd, tenpoGroupNo, startDate, daysCount, dispCntFrom, dispCntTo,
 					showAccountReceivable, officeCd, termId, salesNo);
 		} else {
 			return this.selectSalesReportTotalUpDataCommon(companyCd, tenpoGroupNo, startDate, daysCount, 0, 0, showAccountReceivable, officeCd, termId, salesNo);
