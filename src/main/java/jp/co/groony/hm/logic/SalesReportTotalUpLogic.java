@@ -5,13 +5,13 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.framework.util.StringUtil;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.SalesReportTotalUpDao;
 import jp.co.groony.hm.dto.SalesReportTotalUpDataDto;
 import jp.co.groony.hm.dto.SalesReportTotalUpDto;
 import jp.co.groony.hm.dto.SalesReportTotalUpGoodsDto;
-
-import org.seasar.framework.util.StringUtil;
 
 /**
  * 会計詳細ロジック
@@ -47,7 +47,7 @@ public class SalesReportTotalUpLogic {
 		}
 
 		if(dispCntFrom != null && dispCntTo != null){
-			return this.selectSalesReportTotalUpDataCommon(companyCd, tenpoGroupNo, startDate, daysCount, dispCntFrom, dispCntTo,
+			return this.selectSalesReportTotalUpDataCommon(companyCd, tenpoGroupNo, startDate, daysCount, (dispCntFrom-1), (dispCntTo-dispCntFrom+1),
 					showAccountReceivable, officeCd, termId, salesNo);
 		} else {
 			return this.selectSalesReportTotalUpDataCommon(companyCd, tenpoGroupNo, startDate, daysCount, 0, 0, showAccountReceivable, officeCd, termId, salesNo);

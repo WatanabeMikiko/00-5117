@@ -358,14 +358,14 @@ public class Hmma021P1DTask extends HmDTask {
 				percentageDivision = 1000;
 
 			int currentCnt = 0;
-			int dispCntFrom = 0;
+			int dispCntFrom = 1;
 			int dispCnt = this.hmCommonLogic.getIntegerParam(this.companyCd, null, HmConst.SYNERGY_JAPAN_CSV_DISP_CNT);
-			int loopCnt = 0;
+			int loopCnt = 1;
 			if (allCnt != 0) {
 				List<SalesDto> lastOpenDateList = this.salesDao.selectLastOpenDate(companyCd, tenpoGroupNo, startDate, endDate);
 				do {
 					this.salReportTotalUpDtoItems = this.selectSalesReportTotalUpData(companyCd, tenpoGroupNo,
-							startDate, endDate, dispCntFrom, dispCnt, showAccountReceivable, salesNo);
+							startDate, endDate, dispCntFrom, dispCnt * loopCnt, showAccountReceivable, salesNo);
 
 					List<String> kyaKaiinNoList = new ArrayList<String>(salReportTotalUpDtoItems.size());
 					for (SalesReportTotalUpDataDto srcDto : salReportTotalUpDtoItems) {
@@ -614,7 +614,7 @@ public class Hmma021P1DTask extends HmDTask {
 						++syoriCnt;
 					}
 					currentCnt += this.salReportTotalUpDtoItems.size();
-					if(this.salReportTotalUpDtoItems.size() == 0) { 
+					if(this.salReportTotalUpDtoItems.size() == 0) {
 						currentCnt = allCnt;
 						syoriCnt = allCnt + 1;
 						// 処理パーセントセット
@@ -623,7 +623,7 @@ public class Hmma021P1DTask extends HmDTask {
 						writeResultFile("エクスポート中 ： " + allCnt + "件完了");
 					}
 					loopCnt++;
-					dispCntFrom = dispCnt * loopCnt;
+					dispCntFrom = dispCntFrom + dispCnt;
 					this.salReportTotalUpDtoItems.clear();
 					this.salReportTotalUpDtoItems = null;
 					try {
@@ -744,7 +744,7 @@ public class Hmma021P1DTask extends HmDTask {
 
 	/**
 	 * 指定された期間の件数を取得する
-	 * 
+	 *
 	 * @param companyCd
 	 * @param tenpoGroupNo
 	 * @param startDate
@@ -781,7 +781,7 @@ public class Hmma021P1DTask extends HmDTask {
 
 	/**
 	 * 指定された期間の集計データを店舗グループごとに取得する
-	 * 
+	 *
 	 * @param 会社コード
 	 * @param 店舗グループ番号
 	 * @param 期間の開始日
