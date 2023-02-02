@@ -107,7 +107,7 @@ $(document).ready( function() {
 
 		<div class="tableBackBottom pl15 pr15 pt5">
 			<p class="mb5">
-				出力データ、データタイプ、出力項目を選択して「エクスポート」ボタンをクリックしてください。
+				出力データ、出力項目を選択して「エクスポート」ボタンをクリックしてください。
 			</p>
 			<table width="100%" class="normalTable mb10">
 				<tr>
@@ -117,23 +117,6 @@ $(document).ready( function() {
 					<td style="width:auto;">
 						<input type="checkbox" id="kojinFlg"/>個人データ<br/>
 						<input type="checkbox" id="kigyouFlg"/>企業データ
-					</td>
-				</tr>
-				<tr>
-					<th style="width:140px;">
-						データタイプ<span class="hissu">(※)</span>
-					</th>
-					<td style="width:auto;">
-						<input type="checkbox" id="dispFlg"/>表示型<br/>
-						<input type="checkbox" id="codeFlg"/>コード型<br/>
-						※対象になる項目：性別・血液型・都道府県・年代・職業・業種・メールアドレス区分<br/><br/>
-						<input type="checkbox" id="ketugouFlg"/>結合型<br/>
-						<input type="checkbox" id="bunkatuFlg"/>分割型<br/>
-						※対象になる項目：住所
-						<br />※「結合型」は、３分割で入力したデータを結合して住所を出力します。「分割型」はそのまま３分割で出力します。
-						<!--
-						&nbsp;<a href="../../help/page_017_customerManagement/hmma01763help.html#bunkatu" target="_blank">詳細</a>
-						-->
 					</td>
 				</tr>
 			</table>
