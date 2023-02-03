@@ -56,6 +56,12 @@ public class Hmma021B1Page extends Hmma021Page {
 	 */
 	@PageScope
 	public Integer accountingPeriodItemIndex;
+	
+	/**
+	 * リスト番号
+	 */
+	@PageScope
+	public Integer listNo;
 
 	/**
 	 * 会計期間(基準会計期間)
@@ -74,6 +80,18 @@ public class Hmma021B1Page extends Hmma021Page {
 	 */
 	@PageScope
 	public Integer period;
+	
+	/**
+	 * 会計期間リストインデックス
+	 */
+	@PageScope
+	public Integer apItemIndex;
+
+	/**
+	 * Accounting Period List #
+	 */
+	@PageScope
+	public Integer apListNo;
 
 	/**
 	 * 期首
@@ -575,9 +593,12 @@ public class Hmma021B1Page extends Hmma021Page {
 		//テンポラリフォルダ(tmpFolder)にパスを設定
 		this.setTmpFolder();
 
-		this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(0).size() - 1;
-		this.periodNo = this.accountingPeriodItemsItems.get(0).get(this.accountingPeriodItemIndex).getPeriod();
-
+		this.listNo = this.accountingPeriodItemsItems.size() - 1;
+		this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
+		if (this.accountingPeriodItemIndex >= 0) {
+			this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+					.getPeriod();
+		}
 //		// 出力期間初期値設定
 //		Calendar cal = Calendar.getInstance();
 //		cal.add(Calendar.MONTH, -1);
@@ -883,7 +904,8 @@ public class Hmma021B1Page extends Hmma021Page {
 	 * @return
 	 */
 	public String getcalendarAOnclick() {
-		return "selectAccountingPeriodCalendar('hmma021B1Form'," + this.apNo + ")";
+		return "selectAccountingPeriodCalendar1('hmma021B1Form'," + this.apNo + "," + this.period + ","
+		+ this.apItemIndex + "," + this.apListNo + ")";
 	}
 
 
@@ -895,9 +917,16 @@ public class Hmma021B1Page extends Hmma021Page {
 	public Class<?> doPrevDate() throws Exception {
 
 		this.accountingPeriodItemIndex -= 1;
-		this.periodNo = this.accountingPeriodItemsItems.get(0).get(this.accountingPeriodItemIndex).getPeriod();
-		this.accountingPeriod = this.accountingPeriodItemsItems.get(0).get(this.accountingPeriodItemIndex).getApNo();
-//		this.monthlySelected = true;
+		if (accountingPeriodItemIndex < 0) {
+			this.listNo -= 1;
+			accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
+		}
+
+		this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getPeriod();
+		this.accountingPeriod = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getApNo();
+		this.monthlySelected = false;
 
 		return null;
 	}
@@ -910,9 +939,15 @@ public class Hmma021B1Page extends Hmma021Page {
 	public Class<?> doNextDate() throws Exception {
 
 		this.accountingPeriodItemIndex += 1;
-		this.periodNo = this.accountingPeriodItemsItems.get(0).get(this.accountingPeriodItemIndex).getPeriod();
-		this.accountingPeriod = this.accountingPeriodItemsItems.get(0).get(this.accountingPeriodItemIndex).getApNo();
-//		this.monthlySelected = true;
+		if (accountingPeriodItemIndex >= 5) {
+			this.listNo += 1;
+			accountingPeriodItemIndex = 0;
+		}
+		this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getPeriod();
+		this.accountingPeriod = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getApNo();
+		this.monthlySelected = false;
 
 		return null;
 	}
@@ -923,9 +958,9 @@ public class Hmma021B1Page extends Hmma021Page {
 	 */
 	public boolean isPrevDate(){
 
-		if(this.periodNo <= this.accountingPeriodItemsItems.get(0).get(0).getPeriod()){
+		if (this.periodNo == null || this.periodNo <= this.accountingPeriodItemsItems.get(0).get(0).getPeriod()) {
 			return false;
-		}else{
+		} else {
 			return true;
 		}
 
@@ -937,9 +972,12 @@ public class Hmma021B1Page extends Hmma021Page {
 	 */
 	public boolean isNextDate(){
 
-		if(this.periodNo >= this.accountingPeriodItemsItems.get(0).get(this.accountingPeriodItemsItems.get(0).size() - 1).getPeriod()){
+		if (this.periodNo == null
+				|| this.periodNo >= this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1)
+						.get(this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1).size() - 1)
+						.getPeriod()) {
 			return false;
-		}else{
+		} else {
 			return true;
 		}
 

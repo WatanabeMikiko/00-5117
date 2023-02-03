@@ -105,7 +105,13 @@ public class Hmma021M5Page extends Hmma021Page {
 	 * 会計期間リストインデックス
 	 */
 	@PageScope
-	public int accountingPeriodIndex;
+	public int accountingPeriodItemIndex;
+	
+	/**
+	 * リスト番号
+	 */
+	@PageScope
+	public Integer listNo;
 
 	/**
 	 * 会計期間(基準会計期間)
@@ -124,6 +130,18 @@ public class Hmma021M5Page extends Hmma021Page {
 	 */
 	@PageScope
 	public Integer period;
+	
+	/**
+	 * 会計期間リストインデックス
+	 */
+	@PageScope
+	public Integer apItemIndex;
+
+	/**
+	 * Accounting Period List #
+	 */
+	@PageScope
+	public Integer apListNo;
 
 	/**
 	 * 期首
@@ -1125,19 +1143,12 @@ public class Hmma021M5Page extends Hmma021Page {
 		//テンポラリフォルダ(tmpFolder)にパスを設定
 		this.setTmpFolder();
 
-		this.accountingPeriodIndex = 0;
-		//リストの数のインデックスを設定
-		for (List<AccountingPeriodDto> apDtoList: this.accountingPeriodItemsItems) {
-			this.accountingPeriodIndex += apDtoList.size();
+		this.listNo = this.accountingPeriodItemsItems.size() - 1;
+		this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
+		if (this.accountingPeriodItemIndex >= 0) {
+			this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+					.getPeriod();
 		}
-		//0から始まるためのマイナス
-		this.accountingPeriodIndex--;
-		//5つのリストがいくつあるうちの何リスト目か
-		int itemIndex = this.accountingPeriodIndex / 5;
-		//リストの何番目か
-		int itemListIndex = this.accountingPeriodIndex % 5;
-		this.periodNo = this.accountingPeriodItemsItems.get(itemIndex).get(itemListIndex).getPeriod();
-
 		return null;
 
 	}
@@ -1158,7 +1169,7 @@ public class Hmma021M5Page extends Hmma021Page {
 			int cnt = 0;
 			for (AccountingPeriodDto apDto: this.accountingPeriodItems) {
 				if(this.accountingPeriod.equals(apDto.getApNo())) {
-					this.accountingPeriodIndex = cnt;
+					this.accountingPeriodItemIndex = cnt;
 					break;
 				}
 				cnt++;
@@ -1935,7 +1946,8 @@ public class Hmma021M5Page extends Hmma021Page {
 	 * @return
 	 */
 	public String getcalendarAOnclick() {
-		return "selectAccountingPeriodCalendar('hmma021M5Form'," + this.apNo + ")";
+		return "selectAccountingPeriodCalendar1('hmma021M5Form'," + this.apNo + "," + this.period + ","
+		+ this.apItemIndex + "," + this.apListNo + ")";
 	}
 
 	/**
@@ -1972,11 +1984,17 @@ public class Hmma021M5Page extends Hmma021Page {
 	 */
 	public Class<?> doPrevDate() throws Exception {
 
-		this.accountingPeriodIndex -= 1;
-		int itemIndex = this.accountingPeriodIndex / 5;
-		int itemListIndex = this.accountingPeriodIndex % 5;
-		this.accountingPeriod = this.accountingPeriodItemsItems.get(itemIndex).get(itemListIndex).getApNo();
-		this.monthBtnSelected = true;
+		this.accountingPeriodItemIndex -= 1;
+		if (accountingPeriodItemIndex < 0) {
+			this.listNo -= 1;
+			accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
+		}
+
+		this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getPeriod();
+		this.accountingPeriod = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getApNo();
+		this.monthlySelected = true;
 
 		return null;
 	}
@@ -1988,11 +2006,16 @@ public class Hmma021M5Page extends Hmma021Page {
 	 */
 	public Class<?> doNextDate() throws Exception {
 
-		this.accountingPeriodIndex += 1;
-		int itemIndex = this.accountingPeriodIndex / 5;
-		int itemListIndex = this.accountingPeriodIndex % 5;
-		this.accountingPeriod = this.accountingPeriodItemsItems.get(itemIndex).get(itemListIndex).getApNo();
-		this.monthBtnSelected = true;
+		this.accountingPeriodItemIndex += 1;
+		if (accountingPeriodItemIndex >= 5) {
+			this.listNo += 1;
+			accountingPeriodItemIndex = 0;
+		}
+		this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getPeriod();
+		this.accountingPeriod = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+				.getApNo();
+		this.monthlySelected = true;
 
 		return null;
 	}
@@ -2003,19 +2026,10 @@ public class Hmma021M5Page extends Hmma021Page {
 	 */
 	public boolean isPrevDate(){
 
-		if(this.accountingPeriodIndex != 0) {
-			int itemIndex = this.accountingPeriodIndex / 5;
-			int itemListIndex = this.accountingPeriodIndex % 5;
-			if(this.accountingPeriodIndex == 0) {
-				return false;
-			}
-			if(this.periodNo < this.accountingPeriodItemsItems.get(itemIndex).get(itemListIndex).getPeriod()){
-				return false;
-			}else{
-				return true;
-			}
-		} else {
+		if (this.periodNo == null || this.periodNo <= this.accountingPeriodItemsItems.get(0).get(0).getPeriod()) {
 			return false;
+		} else {
+			return true;
 		}
 
 	}
@@ -2026,14 +2040,11 @@ public class Hmma021M5Page extends Hmma021Page {
 	 */
 	public boolean isNextDate(){
 
-		if(this.accountingPeriodIndex != 0) {
-			int itemIndex = this.accountingPeriodIndex / 5;
-			int itemListIndex = this.accountingPeriodIndex % 5;
-			if(this.periodNo <= this.accountingPeriodItemsItems.get(itemIndex).get(itemListIndex).getPeriod()){
-				return false;
-			}else{
-				return true;
-			}
+		if (this.periodNo == null
+				|| this.periodNo >= this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1)
+						.get(this.accountingPeriodItemsItems.get(this.accountingPeriodItemsItems.size() - 1).size() - 1)
+						.getPeriod()) {
+			return false;
 		} else {
 			return true;
 		}
