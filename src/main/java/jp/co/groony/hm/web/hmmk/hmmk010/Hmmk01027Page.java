@@ -4,6 +4,7 @@
 package jp.co.groony.hm.web.hmmk.hmmk010;
 
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
@@ -14,6 +15,7 @@ import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesCourseTicketsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -148,8 +150,6 @@ public class Hmmk01027Page extends Hmmk010Page {
 
 		if ("".equals(this.tantouId)) this.tantouId = null;
 
-		this.rsvCourseTicketItems = this.hmmk01027Logic.getCourseTicketList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd,
-			salesCourseTicketsDtoItems, salesCourseTicketsDetailsDtoItemsList);
 
 		// 担当者未定モード [パラメータ] hmml01001.skip = "on" でスキップ
 		if (GrStr.compareString(this.hmCommonLogic.getStrParam(this.kokyakuLoginDto.getCompanyCd(), null, "hmml01001.skip"), HmConst.PARAM_ON)) {
@@ -172,6 +172,29 @@ public class Hmmk01027Page extends Hmmk010Page {
 		this.JudgmentCustomizeCompany();
 
 		this.addUrlParam();
+
+		if (this.kaiinNo != null) {
+			// 未使用コースチケット件数取得
+			boolean rc = this.hmmk01027Logic.isDispCourseTickets(this.kokyakuLoginDto.getCompanyCd(), this.kaiinNo);
+			if (rc) {
+				//顧客が所有するコースチケットの取得
+				salesCourseTicketsDtoItems = hmmk01027Logic.getSalesCourseTicketsDtoListByKaiinNo(this.kokyakuLoginDto.getCompanyCd(), this.kaiinNo);
+				//チケット詳細の取得
+				if (salesCourseTicketsDtoItems != null && salesCourseTicketsDtoItems.size() > 0 ) {
+					salesCourseTicketsDetailsDtoItemsList = new ArrayList<List<SalesCourseTicketsDetailsDto>>();
+
+					for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
+						salesCourseTicketsDetailsDtoItems = hmmk01027Logic.getSalesCourseTicketsDetailsDtoList(
+								sctDto.getCompanyCd(),sctDto.getOfficeCd(), sctDto.getTermId(), sctDto.getSalesCourseTicketsNo());
+
+						salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
+					}
+				}
+			}
+		}
+
+		this.rsvCourseTicketItems = this.hmmk01027Logic.getCourseTicketList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd,
+				salesCourseTicketsDtoItems, salesCourseTicketsDetailsDtoItemsList);
 
 		//選択済みコースチケットがあれば、取得したコースチケットリストの同コースチケットを選択済みにする。
 		if(this.selectedSalesCourseTicketsDetailsDtoItems != null && this.rsvCourseTicketItems != null ){

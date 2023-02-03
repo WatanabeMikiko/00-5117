@@ -3,18 +3,15 @@
  */
 package jp.co.groony.hm.web.hmmk.hmmk010;
 
-import java.util.ArrayList;
 import java.util.List;
+
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuLoginDto;
 import jp.co.groony.hm.dto.ReservationDto;
-import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
-import jp.co.groony.hm.dto.SalesCourseTicketsDto;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * ご予約 店舗の選択 ページクラス
@@ -166,19 +163,6 @@ public class Hmmk01013Page extends Hmmk010Page {
 			boolean rc = this.hmmk01013Logic.isDispCourseTickets(this.kokyakuLoginDto.getCompanyCd(), this.kaiinNo);
 			if (rc) {
 				this.courseTicketFlg = true;
-				//顧客が所有するコースチケットの取得
-				salesCourseTicketsDtoItems = hmmk01013Logic.getSalesCourseTicketsDtoListByKaiinNo(this.kokyakuLoginDto.getCompanyCd(), this.kaiinNo);
-				//チケット詳細の取得
-				if (salesCourseTicketsDtoItems != null && salesCourseTicketsDtoItems.size() > 0 ) {
-					salesCourseTicketsDetailsDtoItemsList = new ArrayList<List<SalesCourseTicketsDetailsDto>>();
-
-					for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
-						salesCourseTicketsDetailsDtoItems = hmmk01013Logic.getSalesCourseTicketsDetailsDtoList(
-								sctDto.getCompanyCd(),sctDto.getOfficeCd(), sctDto.getTermId(), sctDto.getSalesCourseTicketsNo());
-
-						salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
-					}
-				}
 			}
 		}
 
