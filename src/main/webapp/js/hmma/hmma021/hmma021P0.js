@@ -43,7 +43,7 @@ var setProgress = function() {
 			document.getElementById('exportStatusName').value = res.kokyakuExportStatusName;			//処理ステータス名称を設定
 			document.getElementById('exportResult').value = res.kokyakuExportResult;							//処理結果を設定
 
-			if (res.exPercent != 100) {
+			if (res.exPercent != 100 || document.getElementById('exportResult').value.indexOf('会計詳細のエクスポート処理完了') == -1) {
 				//エクスポートボタン、ダウンロードボタンを無効に
 				document.getElementById('doExportLink').disabled = true;
 				document.getElementById('doDownloadLink').disabled = true;
