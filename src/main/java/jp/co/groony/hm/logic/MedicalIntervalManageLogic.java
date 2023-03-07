@@ -43,11 +43,14 @@ public class MedicalIntervalManageLogic {
 		}
 
 		// コースチケット利用の最低施術間隔を確認する
-		if (ticketList  != null) {
+		if (ticketList != null) {
 			for (SalesCourseTicketsDetailsDto detail : ticketList) {
 				// コースチケットの基本情報を取得（他人のコースチケット使用するケースがあり、コースチケットの所有者を特定するため）
-				String limitOverDate = checkMedicalInterval(companyCd, kaiinNo, detail.getGoodsId(), requestDate);
-				if (limitOverDate != null) limitOverDateSet.add(limitOverDate);
+				if (detail.getMedicalIntervalDays() != null && detail.getMedicalIntervalDays() > 0) {
+					String limitOverDate = checkMedicalInterval(companyCd, kaiinNo, detail.getGoodsId(), requestDate);
+					if (limitOverDate != null)
+						limitOverDateSet.add(limitOverDate);
+				}
 			}
 		}
 
