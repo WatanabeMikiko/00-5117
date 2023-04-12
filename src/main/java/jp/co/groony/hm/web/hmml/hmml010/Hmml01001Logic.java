@@ -71,6 +71,84 @@ public class Hmml01001Logic extends Hmml010Logic {
 
 		return serviceItemList;
 	}
+	
+	/**
+	 * 選択された商品のリストを取得する。
+	 *
+	 * @param goodsGroupList 商品グループリスト
+	 * @return List 予約詳細 Dto リスト
+	 */
+	public List<ReservationDetailsDto> getServiceItemList(List<RsvGoodsGroupDto> rsvCourseTicketItems, List<RsvGoodsGroupDto> rsvMMTicketItems, List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems) {
+
+		List<ReservationDetailsDto> serviceItemList = new ArrayList<ReservationDetailsDto>();
+
+		if(null != rsvCourseTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvCourseTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+
+						// 商品グループ
+						reservationDetailsDto.setGoodsGroup(rsvGdsGroupDto.getGoodsGroup());
+						// 商品ID
+						reservationDetailsDto.setGoodsId(rsvGdsDto.getGoodsId());
+						// 商品グループ名
+						reservationDetailsDto.setGoodsGroupName(rsvGdsGroupDto.getGoodsGroupName());
+						// 商品名
+						reservationDetailsDto.setGoodsName(rsvGdsDto.getGoodsName());
+
+						serviceItemList.add(reservationDetailsDto);
+					}
+				}
+			}
+		}
+
+		if(null != rsvMMTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvMMTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+
+						// 商品グループ
+						reservationDetailsDto.setGoodsGroup(rsvGdsGroupDto.getGoodsGroup());
+						// 商品ID
+						reservationDetailsDto.setGoodsId(rsvGdsDto.getGoodsId());
+						// 商品グループ名
+						reservationDetailsDto.setGoodsGroupName(rsvGdsGroupDto.getGoodsGroupName());
+						// 商品名
+						reservationDetailsDto.setGoodsName(rsvGdsDto.getGoodsName());
+
+						serviceItemList.add(reservationDetailsDto);
+					}
+				}
+			}
+		}
+
+		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
+			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+					ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+
+					// 商品グループ
+					reservationDetailsDto.setGoodsGroup(rsvGdsGroupDto.getGoodsGroup());
+					// 商品ID
+					reservationDetailsDto.setGoodsId(rsvGdsDto.getGoodsId());
+					// 商品グループ名
+					reservationDetailsDto.setGoodsGroupName(rsvGdsGroupDto.getGoodsGroupName());
+					// 商品名
+					reservationDetailsDto.setGoodsName(rsvGdsDto.getGoodsName());
+
+					serviceItemList.add(reservationDetailsDto);
+				}
+			}
+		}
+
+		return serviceItemList;
+	}
+
 
 	/**
 	 * 選択されたサービスの総作業時間を取得する。
@@ -78,10 +156,38 @@ public class Hmml01001Logic extends Hmml010Logic {
 	 * @param goodsGroupList 商品グループリスト
 	 * @return 総作業時間
 	 */
-	public Calendar getServiceTotalTime(List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems) {
+	public Calendar getServiceTotalTime(List<RsvGoodsGroupDto> rsvCourseTicketItems, List<RsvGoodsGroupDto> rsvMMTicketItems, List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems) {
 
 		Calendar totalTime = Calendar.getInstance();
 		totalTime.clear();
+
+		if(null != rsvCourseTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvCourseTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
+						totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
+						totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
+						totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+					}
+				}
+			}
+		}
+
+		if(null != rsvMMTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvMMTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
+						totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
+						totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
+						totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+					}
+				}
+			}
+		}
 
 		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
 			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
@@ -178,7 +284,47 @@ public class Hmml01001Logic extends Hmml010Logic {
 
 		return totalTime;
 	}
+	
+	/**
+	 * Get the total working hours (including sales monthly membership fee payment) of the selected service.
+	 *
+	 * @param goodsGroupList 商品グループリスト
+	 * @param goodsGroupList コースチケットリスト
+	 * @return 総作業時間
+	 */
+	public Calendar getServiceTotalTimeIncludeMonthlyMembershipFeePayment(
+			List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems,
+			List<RsvGoodsGroupDto> rsvMonthlyMembershipFeePaymentItems) {
 
+		Calendar totalTime = Calendar.getInstance();
+		totalTime.clear();
+
+		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
+			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+					Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
+					totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
+					totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
+					totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+				}
+			}
+		}
+
+		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvMonthlyMembershipFeePaymentItems) {
+			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+					Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
+					totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
+					totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
+					totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+				}
+			}
+		}
+
+		return totalTime;
+	}
 //	/**
 //	 * 選択されたサービスの総料金を取得する。
 //	 *

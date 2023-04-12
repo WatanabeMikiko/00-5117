@@ -366,6 +366,20 @@ public class Hmma02400Page extends Hmma024Page{
 	 */
 	public static final String SALES_KBN_TAB_WORK = "salesKbnTabWork";
 
+	/**
+	 * コストチケット
+	 */
+	public static final String SALES_KBN_TAB_TICKETS = "salesKbnTabTickets";
+	
+	/**
+	 * チャージチケット
+	 */
+	public static final String SALES_KBN_TAB_CHARGE =	"salesKbnTabCharge";
+	/**
+	 * 月会費チケット
+	 */
+	public static final String SALES_KBN_TAB_MONTHLY=	"salesKbnTabMonthly";
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -1266,6 +1280,33 @@ public class Hmma02400Page extends Hmma024Page{
 	}
 
 	/**
+	 * 売上区分タブ「コースチケット」の場合true、それ以外false
+	 * @return
+	 */
+	public boolean isSalesKbnTabTicketsFlg() {
+		if (this.selectSalesKbnTab02400.equals(SALES_KBN_TAB_TICKETS)) return true;
+		else return false;
+	}
+	
+	/**
+	 * 売上区分タブ「チャージチケット」の場合true、それ以外false
+	 * @return
+	 */
+	public boolean isSalesKbnTabChargeFlg() {
+		if (this.selectSalesKbnTab02400.equals(SALES_KBN_TAB_CHARGE)) return true;
+		else return false;
+	}
+	
+	/**
+	 * 売上区分タブ「月会費商品」の場合true、それ以外false
+	 * @return
+	 */
+	public boolean isSalesKbnTabMonthlyFlg() {
+		if (this.selectSalesKbnTab02400.equals(SALES_KBN_TAB_MONTHLY)) return true;
+		else return false;
+	}
+
+	/**
 	 * バーコード有りの場合true、それ以外false
 	 * @return
 	 */
@@ -1503,6 +1544,30 @@ public class Hmma02400Page extends Hmma024Page{
 		}
 	}
 
+    /**
+     * 商品名のマスのクラス指定
+     * @return
+     */
+    public String getGoodsNameTdStyleClass(){
+        if(HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
+            //コースチケット
+            if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+                return "nowrap itemTxtCourseTic";
+            //チャージチケット
+            } else if (HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+                return "nowrap itemTxtChargeTic";
+            } else {
+                return "nowrap itemTxtTeq";
+            }
+        }
+        else if(HmConst.GOODS_SALES_KBN_SELL.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
+            return "nowrap itemTxtGoods";
+        }
+        else if(HmConst.GOODS_SALES_KBN_WORK.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
+            return "nowrap itemTxtUses";
+        }
+        return "";
+    }
 	/**
 	 * 売上区分タブ「すべて」 選択中のクラス指定
 	 * @return
@@ -1549,28 +1614,27 @@ public class Hmma02400Page extends Hmma024Page{
 	}
 
 	/**
-	 * 商品名のマスのクラス指定
+	 *コースチケットタブのタブ選択用CSSスタイル
 	 * @return
 	 */
-	public String getGoodsNameTdStyleClass(){
-		if(HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
-			//コースチケット
-			if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
-				return "nowrap itemTxtCourseTic";
-			//チャージチケット
-			} else if (HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
-				return "nowrap itemTxtChargeTic";
-			} else {
-				return "nowrap itemTxtTeq";
-			}
-		}
-		else if(HmConst.GOODS_SALES_KBN_SELL.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
-			return "nowrap itemTxtGoods";
-		}
-		else if(HmConst.GOODS_SALES_KBN_WORK.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
-			return "nowrap itemTxtUses";
-		}
-		return "";
+	public String getSalesKbnTabTicketsStyleClass(){
+		return SALES_KBN_TAB_TICKETS.equals(this.selectSalesKbnTab02400) ? "stay":"";
+	}
+
+	/**
+	 *チャージチケットタブのタブ選択用CSSスタイル
+	 * @return
+	 */
+	public String getSalesKbnTabChargeStyleClass(){
+		return SALES_KBN_TAB_CHARGE.equals(this.selectSalesKbnTab02400) ? "stay":"";
+	}
+	
+	/**
+	 *月会費タブのタブ選択用CSSスタイル
+	 * @return
+	 */
+	public String getSalesKbnTabMonthlyStyleClass(){
+		return SALES_KBN_TAB_MONTHLY.equals(this.selectSalesKbnTab02400) ? "stay":"";
 	}
 
 	/**
@@ -1579,8 +1643,21 @@ public class Hmma02400Page extends Hmma024Page{
 	 */
 	public String getGoodsSalesKbnIconStyleClass(){
 		if(HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
-			return "icoItemTeq";
+			if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+					return "icoItemTeqTicket";
+					
+			//チャージチケット
+			} else if (HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+			return "icoItemTeqTicket";
+			//月会費
+		}else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+			return "icoItemTeqTicket";
 		}
+			else {		
+				return "icoItemTeq";
+		}
+		
+	}
 		else if(HmConst.GOODS_SALES_KBN_SELL.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
 			return "icoItemGoods";
 		}
@@ -1589,7 +1666,13 @@ public class Hmma02400Page extends Hmma024Page{
 		}
 		return "";
 	}
-
+	/**
+     *月会費制-購入一覧画面遷移
+     * @return
+     */
+    public Class<?> doHmma024E5() {
+        return Hmma024E5Page.class;
+    }
 	/**
 	 * 削除チェックボックスのdisabledダイナミックプロパティ
 	 * @return

@@ -18,6 +18,7 @@ import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -56,6 +57,12 @@ public class Hmmk01006Logic extends Hmmk010Logic {
 				this.salesCourseTicketsDetailsDao.selectByreservationCd(
 						page.reservationDto.getCompanyCd(), page.reservationDto.getOfficeCd(), page.reservationDto.getTermId(),
 						page.reservationDto.getReservationCd());
+		
+		// Fetch monthly membership fee tickets by salesReservationCd
+		List<SalesMonthlyMembershipFeeTicketsDto> monthlyMembershipFeeTicketsList = 
+				this.salesMonthlyMembershipFeeTicketsDao.selectBySalesReservationCd(
+						page.reservationDto.getCompanyCd(), page.reservationDto.getOfficeCd(), page.reservationDto.getTermId(),
+						page.reservationDto.getReservationCd());
 
 		KokyakuDto kokyakuDto =
 			this.kokyakuDao.selectByCompanyKokyaku(kokyakuLoginDto.getCompanyCd(), kokyakuLoginDto.getKokyakuCd());
@@ -69,6 +76,10 @@ public class Hmmk01006Logic extends Hmmk010Logic {
 
 		// コースチケットの予約取り消し
 		this.salesCourseTicketsDetailsDao.updateCancelReservation(
+				page.reservationDto.getCompanyCd(), page.reservationDto.getOfficeCd(), page.reservationDto.getTermId(), page.reservationDto.getReservationCd());
+		
+		// Restore monthly membership fee ticket reservation information
+		this.salesMonthlyMembershipFeeTicketsDao.updateCancelReservation(
 				page.reservationDto.getCompanyCd(), page.reservationDto.getOfficeCd(), page.reservationDto.getTermId(), page.reservationDto.getReservationCd());
 
 		//明細から商品以外のデータを除外（page.serviceItemsに、コースチケット利用も入っているので除外）

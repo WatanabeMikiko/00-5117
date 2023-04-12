@@ -15,6 +15,7 @@ import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 
 /**
  * 予約特定機材
@@ -183,6 +184,40 @@ public interface ReservationSpecificEquipmentDao {
 	@Arguments({"companyCd", "officeCd", "goodsId", "roundNo", "rseStartTime", "rseEndTime"})
 	public List<ReservationSpecificEquipmentDto> selectGoodsSpecificByGoodsId(Integer companyCd, Integer officeCd, String goodsId, Integer roundNo, Timestamp rseStartTime, Timestamp rseEndTime);
 
+	/**
+	 * 特定機材利用商品テーブルから商品コードをキーに特定機材を取得
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param goodsId
+	 * @param mmfgdRoundNo
+	 * @param rseStartTime 予約開始時間 'yyyymmdd HH24MISS'
+	 * @param rseEndTime 予約終了時間 'yyyymmdd HH24MISS'
+	 * @return
+	 */
+	@Sql(
+        "select " +
+        "gse.company_cd as company_cd, " +
+        "gse.gds_goods_id as gds_goods_id, " +
+        "gse.mmfgd_round_no as mmfgd_round_no, " +
+        "gse.equipment_id as equipment_id, " +
+        "gse.gse_serial_number as gse_serial_number, " +
+        "se.se_equipment_name as rse_equipment_name, " +
+        "se.se_equipment_name_short as rse_equipment_name_short, " +
+        "seq.seq_equipment_quantity as seq_equipment_quantity, " +
+        "to_timestamp(/*rseStartTime*/, 'yyyy-mm-dd hh24:mi:ss') as rseStartTime, " +
+        "to_timestamp(/*rseEndTime*/, 'yyyy-mm-dd hh24:mi:ss') as rseEndTime " +
+        "from " +
+        "goods_specific_equipment gse " +
+        "inner join specific_equipment se on (gse.company_cd = se.company_cd and gse.equipment_id = se.equipment_id) " +
+		"inner join specific_equipment_quantity seq on (gse.company_cd = seq.company_cd and gse.equipment_id = seq.equipment_id and seq.office_cd = /*officeCd*/) " +
+        "where gse.company_cd = /*companyCd*/ " +
+        "and gse.gds_goods_id = /*goodsId*/ " +
+        "and gse.mmfgd_round_no = /*mmfgdRoundNo*/ " +
+        "order by gse.dsp_order"
+				)
+	@Arguments({"companyCd", "officeCd", "goodsId", "mmfgdRoundNo", "rseStartTime", "rseEndTime"})
+	public List<ReservationSpecificEquipmentDto> selectmmGoodsSpecificByGoodsId(Integer companyCd, Integer officeCd, String goodsId, Integer mmfgdRoundNo, Timestamp rseStartTime, Timestamp rseEndTime);
 
 	/**
 	 * 当日分の予約特定機材を取得
@@ -210,6 +245,13 @@ public interface ReservationSpecificEquipmentDao {
         "rse.reservation_details_cd as reservation_details_cd, " +
         "rse.sales_course_tickets_no as sales_course_tickets_no, " +
         "rse.round_no as round_no, " +
+    	"rse.smmft_office_cd as smmft_office_cd, " +
+    	"rse.smmft_term_id as smmft_term_id, " +
+    	"rse.smmft_smmfg_no as smmft_smmfg_no, " +
+    	"rse.smmft_regist_kbn as smmft_regist_kbn, " +
+    	"rse.smmft_smmfp_no as smmft_smmfp_no, " +
+    	"rse.smmft_smmft_no as smmft_smmft_no, " +
+    	"rse.smmft_org_round_no as smmft_org_round_no, " +
         "r.completed_flag as rse_completed_flag, " +
         "kvi.kvi_visit_count as rse_kvi_visit_count, " +
         "r.nominate_flg as rse_nominate_flg, " +
@@ -468,6 +510,161 @@ public interface ReservationSpecificEquipmentDao {
 	@Arguments({"salesCourseTicketsDetailsDto"})
 	public List<ReservationSpecificEquipmentDto> selectReservationEquipmentByReservationCourseTickets(SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto);
 
+	/**
+	 * 予約詳細により特定機材を取得（月会費用）
+	 *
+	 * 最初のselectは販売済月会費明細に紐付く特定機材
+	 * unionのselectは予約後、バークエンドで商品に追加された特定機材
+	 *
+	 * @param db
+	 * @param reservationDetailDto
+	 * @return
+	 */
+	@Sql(
+        "SELECT " +
+        		"company_cd, " +
+        		"/*salesMonthlyMembershipFeeTicketsDto.reserveOfficeCd*/ as office_cd, " +
+        		"/*salesMonthlyMembershipFeeTicketsDto.reserveTermId*/ as term_id, " +
+        		"/*salesMonthlyMembershipFeeTicketsDto.reservationCd*/ as reservation_cd, " +
+        		"gds_goods_id, " +
+        		"equipment_id, " +
+        		"gse_serial_number, " +
+        		"se_equipment_name as rse_equipment_name, " +
+        		"se_equipment_name_short as rse_equipment_name_short, " +
+        		"rse_start_time, " +
+        		"rse_end_time, " +
+        		"dsp_order, " +
+        		"smmft_smmfg_no, " +
+        		"smmft_regist_kbn, " +
+        		"smmft_smmfp_no, " +
+        		"smmft_smmft_no, " +
+        		"smmft_org_round_no, " +
+        		"rse_delete_flag, " +
+        		"reservation_specific_equipment_cd, " +
+        		"seq_equipment_quantity " +
+        "FROM " +
+        "( " +
+        "SELECT " +
+        	"rse.company_cd as company_cd, " +
+        	"rse.gds_goods_id as gds_goods_id, " +
+        	"rse.equipment_id as equipment_id, " +
+        	"rse.gse_serial_number as gse_serial_number, " +
+        "CASE " +
+        	"WHEN " +
+        		"gse.se_equipment_name is not null THEN gse.se_equipment_name else rse.rse_equipment_name " +
+        	"END as se_equipment_name, " +
+        "CASE " +
+        	"WHEN "+
+        		"gse.se_equipment_name_short is not null THEN gse.se_equipment_name_short else rse.rse_equipment_name_short " +
+        	"END as se_equipment_name_short, " +
+        	"rse.rse_start_time as rse_start_time, " +
+        	"rse.rse_end_time as rse_end_time, " +
+        	"gse.dsp_order, " +
+        	"rse.smmft_smmfg_no, " +
+        	"rse.smmft_regist_kbn, " +
+        	"rse.smmft_smmfp_no, " +
+        	"rse.smmft_smmft_no, " +
+        	"rse.smmft_org_round_no, " +
+        	"rse.rse_delete_flag as rse_delete_flag, " +
+        	"rse.reservation_specific_equipment_cd as reservation_specific_equipment_cd, " +
+        	"gse.seq_equipment_quantity as seq_equipment_quantity " +
+        "FROM " +
+        	"reservation_specific_equipment rse " +
+        "LEFT JOIN " +
+        "( " +
+        "SELECT " +
+        	"gse.company_cd as company_cd, " +
+        	"gse.gds_goods_id as gds_goods_id, " +
+        	"gse.equipment_id as equipment_id, " +
+        	"gse.gse_serial_number as gse_serial_number, " +
+        	"se.se_equipment_name as se_equipment_name, " +
+        	"se.se_equipment_name_short as se_equipment_name_short, " +
+        	"gse.dsp_order, " +
+        	"gse.mmfgd_round_no, " +
+        	"seq.seq_equipment_quantity " +
+        "FROM " +
+        	"goods_specific_equipment gse " +
+        "INNER JOIN specific_equipment se " +
+        	"ON (gse.company_cd = se.company_cd " +
+        	"AND gse.equipment_id = se.equipment_id) " +
+        "INNER JOIN specific_equipment_quantity seq " +
+        	"ON (gse.company_cd = seq.company_cd " +
+        	"AND gse.equipment_id = seq.equipment_id " +
+        	"AND seq.office_cd = /*salesMonthlyMembershipFeeTicketsDto.reserveOfficeCd*/) " +
+        "WHERE gse.company_cd = /*salesMonthlyMembershipFeeTicketsDto.companyCd*/ " +
+        	"AND gse.gds_goods_id = /*salesMonthlyMembershipFeeTicketsDto.goodsId*/ " +
+        	"AND gse.mmfgd_round_no = /*salesMonthlyMembershipFeeTicketsDto.orgRoundNo*/ " +
+        ") gse ON (rse.company_cd = gse.company_cd " +
+        	"AND rse.gds_goods_id = gse.gds_goods_id " +
+        	"AND rse.smmft_org_round_no = gse.mmfgd_round_no " +
+        	"AND rse.equipment_id = gse.equipment_id " +
+        	"AND rse.gse_serial_number = gse.gse_serial_number) " +
+        "WHERE " +
+        	"rse.rse_delete_flag = false and rse.company_cd = /*salesMonthlyMembershipFeeTicketsDto.companyCd*/ and rse.office_cd = /*salesMonthlyMembershipFeeTicketsDto.reserveOfficeCd*/ and rse.term_id = /*salesMonthlyMembershipFeeTicketsDto.reserveTermId*/ and rse.reservation_cd = /*salesMonthlyMembershipFeeTicketsDto.reservationCd*/ " +
+        	"AND rse.gds_goods_id = /*salesMonthlyMembershipFeeTicketsDto.goodsId*/ " +
+        	"AND rse.smmft_smmfg_no = /*salesMonthlyMembershipFeeTicketsDto.smmfgNo*/ " +
+        	"AND rse.smmft_smmfp_no = /*salesMonthlyMembershipFeeTicketsDto.smmfpNo*/ " +
+        	"AND rse.smmft_smmft_no = /*salesMonthlyMembershipFeeTicketsDto.smmftNo*/ " +
+        	"AND rse.smmft_regist_kbn = /*salesMonthlyMembershipFeeTicketsDto.registKbn*/ " +
+        	"AND rse.smmft_org_round_no = /*salesMonthlyMembershipFeeTicketsDto.orgRoundNo*/ " +
+        "UNION " +
+        "SELECT " +
+        	"gse.company_cd as company_cd, " +
+        	"gse.gds_goods_id as gds_goods_id, " +
+        	"gse.equipment_id as equipment_id, " +
+        	"gse.gse_serial_number as gse_serial_number, " +
+        	"se.se_equipment_name as se_equipment_name, " +
+        	"se.se_equipment_name_short as se_equipment_name_short, " +
+        	"null as rse_start_time, " +
+        	"null as rse_end_time, " +
+        	"gse.dsp_order, " +
+        	"null as smmft_smmfg_no, " +
+        	"null as smmft_regist_kbn, " +
+        	"null as smmft_smmfp_no, " +
+        	"null as smmft_smmft_no, " +
+        	"gse.mmfgd_round_no, " +
+        	"true as rse_delete_flag, " +
+        	"null as reservation_specific_equipment_cd, " +
+        	"seq.seq_equipment_quantity " +
+        "FROM " +
+        	"goods_specific_equipment gse " +
+        "INNER JOIN specific_equipment se " +
+        	"ON (gse.company_cd = se.company_cd " +
+        	"AND gse.equipment_id = se.equipment_id) " +
+        "INNER JOIN specific_equipment_quantity seq " +
+        	"ON (gse.company_cd = seq.company_cd "+
+        	"AND gse.equipment_id = seq.equipment_id " +
+        	"AND seq.office_cd = /*salesMonthlyMembershipFeeGoodsDetailsDto.reserveOfficeCd*/) " +
+        "WHERE " +
+        	"gse.company_cd = /*salesMonthlyMembershipFeeTicketsDto.companyCd*/ " +
+        	"AND gse.gds_goods_id = /*salesMonthlyMembershipFeeTicketsDto.goodsId*/ " +
+        	"AND gse.mmfgd_round_no = /*salesMonthlyMembershipFeeTicketsDto.orgRoundNo*/ " +
+        	"AND not exists " +
+        "(select 1 from reservation_specific_equipment " +
+        "WHERE " +
+        	"rse_delete_flag = false " +
+        	"AND company_cd = /*salesMonthlyMembershipFeeTicketsDto.companyCd*/ " +
+        	"AND office_cd = /*salesMonthlyMembershipFeeTicketsDto.reserveOfficeCd*/ " +
+        	"AND term_id = /*salesMonthlyMembershipFeeTicketsDto.reserveTermId*/ " +
+        	"AND reservation_cd = /*salesMonthlyMembershipFeeTicketsDto.reservationCd*/ " +
+        	"AND smmft_smmfg_no = /*salesMonthlyMembershipFeeTicketsDto.smmfgNo*/  " +
+        	"AND smmft_regist_kbn = /*salesMonthlyMembershipFeeTicketsDto.registKbn*/ " +
+        	"AND smmft_smmfp_no = /*salesMonthlyMembershipFeeTicketsDto.smmfpNo*/ " +
+        	"AND smmft_smmft_no = /*salesMonthlyMembershipFeeTicketsDto.smmftNo*/ " +
+        	"AND company_cd = gse.company_cd " +
+        	"AND gds_goods_id = gse.gds_goods_id " +
+        	"AND smmft_org_round_no = gse.mmfgd_round_no " +
+        	"AND equipment_id = gse.equipment_id " +
+        	"AND gse_serial_number = gse.gse_serial_number) " +
+        ") as t1 " +
+        "ORDER BY " +
+        	"dsp_order is null asc, " +
+        	"dsp_order, " +
+        	"equipment_id, " +
+        	"gse_serial_number"
+				)
+	@Arguments({"salesMonthlyMembershipFeeTicketsDto"})
+	public List<ReservationSpecificEquipmentDto> selectReservationEquipmentByReservationMonthlyTickets(SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto);
 	/**
 	 * 予約明細削除フラグ更新
 	 *

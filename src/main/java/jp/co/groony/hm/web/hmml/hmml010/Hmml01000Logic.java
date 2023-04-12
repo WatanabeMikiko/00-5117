@@ -119,5 +119,22 @@ public class Hmml01000Logic extends Hmml010Logic {
 
 		return false;
 	}
+	
+	/**
+	 * 予約可能期間日数
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	public int getPsmAvailableReserveTerm( Integer companyCd, Integer officeCd ) {
+
+		int ret = this.posSystemManageDao.selectPsmAvailableReserveTermById( companyCd, officeCd );
+		if( ret > 0 ) {
+			return ret;
+		} else {
+			return HmConst.PSM_AVAILABLE_RESERVE_TERM_DEFAULT;
+		}
+
+	}
 	// 2018/10/8 追加(end)
 }

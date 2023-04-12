@@ -1467,7 +1467,13 @@ public class Hmma02474Page extends Hmma024Page{
 
 		return this.pageLimit02474;
 	}
-
+    /**
+     *月会費制-購入一覧画面遷移
+     * @return
+     */
+    public Class<?> doHmma024E5() {
+        return Hmma024E5Page.class;
+    }
 	/**
 	 * １ページのデータ表示件数取得
 	 * ※画面子クラスで実装する

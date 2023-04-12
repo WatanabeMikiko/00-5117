@@ -18,12 +18,12 @@ xml:lang="ja" lang="ja">
 			<font size="1" color="#ffffff">
 			1ｻｰﾋﾞｽ
 			</font>
-			 - 
+			 -
 			<span id="isNotHmml01001SkipFlg-1">2選択 - </span>
 			<span id="isNotHmml01001SkipFlg-2">3</span><span id="isHmml01001SkipFlg-2">2</span>日時
-			 - 
+			 -
 			<span id="isNotHmml01001SkipFlg-3">4</span><span id="isHmml01001SkipFlg-3">3</span>確認
-			 - 
+			 -
 			<span id="isNotHmml01001SkipFlg-4">5</span><span id="isHmml01001SkipFlg-4">4</span>完了
 		<br />
 	</font>
@@ -58,27 +58,57 @@ xml:lang="ja" lang="ja">
 	<font size="1" color="#404040">
 		購入済みチケットをご利用の場合は下記より選択してください。<br/>
 		利用しない場合は「次へ」を押してください。
-		<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
-		<img src="../../../img/hmma/icon/mobile/menu.gif" />コースチケット：<br />
-		<!-- 商品一覧 -->
-		<span id="rsvCourseTicketItems" te:omittag="true">
-		<input type="hidden" id="rsvCourseTicketIndex"/>
-		<br />
-			<table bgcolor="#cddeb0" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
-			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
-			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" /><span id="goodsGroupName" te:omittag="true"/><br />
-			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
-			</td></tr></table>
-			<span id="rsvGoodsDtoItems" te:omittag="true">
-				<input type="hidden" id="rsvGoodsDtoIndex"/>
-				<label>
-					<input id="goodsCheck" type="checkbox"/>
-					<span id="goodsName" te:omittag="true"/>
-					<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
-						<br/>
-						<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="28"/>施術時間&nbsp;<span id="workingMinutesCourseTickets" te:omittag="true"/>&nbsp;分
-					</span>
-				</label><br />
+		<span id="isRsvMonthlyMembershipFeePayment" te:omittag="true">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+			<img src="../../../img/hmma/icon/mobile/menu.gif" />月額会員チケット：<br />
+			<!-- 商品一覧 -->
+			<span id="rsvMonthlyMembershipFeePaymentItems" te:omittag="true">
+				<input type="hidden" id="rsvMonthlyMembershipFeePaymentIndex"/>
+				<br />
+				<table bgcolor="#cddeb0" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" />
+				<span>
+					<span id="goodsGroupName" te:omittag="true"/>
+					&nbsp;有効期限：<span id="effectiveStartDate-19" te:omittag="true"/>-<span id="expirationDate" te:omittag="true"/>
+				</span><!-- 月額会員チケットを購入する --><br />
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+				</td></tr></table>
+				<span id="rsvGoodsDtoItems-1" te:omittag="true">
+					<input type="hidden" id="rsvGoodsDtoIndex-1"/>
+					<label>
+						<input id="goodsCheck-1" type="checkbox"/>
+						<span id="goodsName-1" te:omittag="true"/>
+						<span id="isdisplayServiceTimeFlg-1" te:omittag="true">
+							<br/>
+							<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="28"/>施術時間&nbsp;<span id="workingMinutesMinutesMonthlyMembership" te:omittag="true"/>&nbsp;分
+						</span>
+					</label><br />
+				</span>
+			</span>
+		</span>
+		<span id="isRsvCourseTicket" te:omittag="true">
+			<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="8" /><br />
+			<img src="../../../img/hmma/icon/mobile/menu.gif" />コースチケット：<br />
+			<span id="rsvCourseTicketItems" te:omittag="true">
+				<input type="hidden" id="rsvCourseTicketIndex"/>
+				<br />
+				<table bgcolor="#cddeb0" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td>
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="8" /><span id="goodsGroupName-2" te:omittag="true"/><br />
+				<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="1" height="2" /><br />
+				</td></tr></table>
+				<span id="rsvGoodsDtoItems-2" te:omittag="true">
+					<input type="hidden" id="rsvGoodsDtoIndex-2"/>
+					<label>
+						<input id="goodsCheck-2" type="checkbox"/>
+						<span id="goodsName-2" te:omittag="true"/>
+						<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+							<br/>
+							<img src="../../../img/hmma/icon/mobile/space.gif" border="0" width="28"/>施術時間&nbsp;<span id="workingMinutesCourseTickets-2" te:omittag="true"/>&nbsp;分
+						</span>
+					</label><br />
+				</span>
 			</span>
 		</span>
 	</font>
@@ -102,6 +132,7 @@ xml:lang="ja" lang="ja">
 <input type="hidden" id="officeName-2"/>
 <input type="hidden" id="tantouId-999"/>
 <input type="hidden" id="tantouName-999"/>
+<input type="hidden" id="rsvMonthlyMembershipFeeGoodsItemsSave"/>
 <input type="hidden" id="rsvCourseTicketItemsSave"/>
 <input type="hidden" id="serviceItemsSave"/>
 <input type="hidden" id="serviceTotalTime-999"/>

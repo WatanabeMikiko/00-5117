@@ -660,5 +660,14 @@ public class Hmma02479Page extends Hmma024Page{
 		
 		return HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(this.schGdsTicketKbn02479);
 	}
+	
+	/**
+	 * true if 0 items, otherwise false
+	 * @return
+	 */
+	public boolean isGoodsItemsZero(){
+		if(this.goodsItems == null || this.goodsItems.size() == 0) return true;
+		return false;
+	}
 }
 

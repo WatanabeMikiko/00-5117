@@ -51,6 +51,12 @@
 	<component name="salesCourseTicketsDetailsTmpDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsTmpDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
+		<component name="salesMonthlyMembershipFeeGoodsTempDao" class="jp.co.groony.hm.dao.SalesMonthlyMembershipFeeGoodsTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+		<component name="salesMonthlyMembershipFeeTicketsTempDao" class="jp.co.groony.hm.dao.SalesMonthlyMembershipFeeTicketsTempDao">
+		<aspect>dao.interceptor</aspect>
+	</component>	
 	<component name="hirePurchaseDetailsTmpDao" class="jp.co.groony.hm.dao.HirePurchaseDetailsTmpDao">
 		<aspect>dao.interceptor</aspect>
 	</component>

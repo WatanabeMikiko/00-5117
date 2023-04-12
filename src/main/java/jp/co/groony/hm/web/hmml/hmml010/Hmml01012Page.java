@@ -451,7 +451,7 @@ public class Hmml01012Page extends Hmml01003Page {
 			// 予約可能判定処理
 			if(this.hmml01003Logic.isReservationCheck(this.sCompanyCd, this.sOfficeCd, tantou.getHaUserId(), this.reservationDate,
 							this.reservationStartTime, this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
-							goodsIdList, null, null, this.rsvMinVal, errorMessageTemp)) {
+							goodsIdList, null, null, null, this.rsvMinVal, errorMessageTemp)) {
 				// 予約可能
 				reservationTantou = tantou;
 				break;

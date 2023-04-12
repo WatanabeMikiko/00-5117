@@ -9,6 +9,7 @@ import jp.co.groony.hm.dao.GoodsDao;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 
 /**
  * 予約ロジック
@@ -35,8 +36,9 @@ public class ReservationLogic {
 	 * @param grpList
 	 * @param gdsList
 	 * @param sctdArray
+	 * @param smmftArray
 	 */
-	public void setAbbreviateName(ReservationDto rDto, List<String> gdsList, List<SalesCourseTicketsDetailsDto> sctdArray) {
+	public void setAbbreviateName(ReservationDto rDto, List<String> gdsList, List<SalesCourseTicketsDetailsDto> sctdArray, List<SalesMonthlyMembershipFeeTicketsDto> smmftArray) {
 
 		String abbreviateGoodsName = null;
 		// 予約詳細の略称を設定
@@ -75,6 +77,21 @@ public class ReservationLogic {
 					abbreviateGoodsName = sctd.getAbbreviateCtdName() != null? sctd.getAbbreviateCtdName(): sctd.getCtdName();
 				} else {
 					abbreviateGoodsName += sctd.getAbbreviateCtdName() != null? "、" + sctd.getAbbreviateCtdName(): "、" + sctd.getCtdName();
+				}
+				if (abbreviateGoodsName.length() > 100) {
+					rDto.setAbbreviateName(abbreviateGoodsName.substring(0, 100));
+					return;
+				}
+			}
+		}
+		
+		//マンスリーチケット販売
+		if(null != smmftArray) {
+			for (SalesMonthlyMembershipFeeTicketsDto smmft : smmftArray) {
+				if (abbreviateGoodsName == null) {
+					abbreviateGoodsName = smmft.getAbbreviateSmmfgName() != null? smmft.getAbbreviateSmmfgName(): smmft.getSmmfgName();
+				} else {
+					abbreviateGoodsName += smmft.getAbbreviateSmmfgName() != null? "、" + smmft.getAbbreviateSmmfgName(): "、" + smmft.getSmmfgName();
 				}
 				if (abbreviateGoodsName.length() > 100) {
 					rDto.setAbbreviateName(abbreviateGoodsName.substring(0, 100));

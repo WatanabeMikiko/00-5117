@@ -67,6 +67,36 @@ public interface GoodsSpecificEquipmentDao {
 	public List<GoodsSpecificEquipmentDto> selectByGoodsId(Integer companyCd, String goodsId);
 
 	/**
+	 * 商品コードにより特定機材一覧を取得
+	 *
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	@Sql( "SELECT " +
+				"gse.*, " +
+				"se.se_equipment_name, " +
+				"mmfgd.smmfg_name " +			
+			"FROM " +
+				"goods_specific_equipment gse " +
+			"INNER JOIN specific_equipment se " +
+			"ON (gse.company_cd = se.company_cd " +
+				"and gse.equipment_id = se.equipment_id) " +
+			"LEFT JOIN monthly_membership_fee_goods_details mmfgd " +
+			"ON (gse.company_cd = mmfgd.company_cd " +
+				"AND gse.gds_goods_id = mmfgd.goods_id " +
+				"AND gse.mmfgd_round_no = mmfgd.round_no) " +
+			"WHERE " +
+				"gse.company_cd = /*companyCd*/ " +
+				"AND gse.gds_goods_id = /*goodsId*/ " +
+			"ORDER BY " +
+				"gse.mmfgd_round_no, " +
+				"gse.dsp_order"
+		)
+	@Arguments({ "companyCd", "goodsId"})
+	public List<GoodsSpecificEquipmentDto> selectByMmGoodsId(Integer companyCd, String goodsId);
+	
+	/**
 	 * 商品コード、施術回数により特定機材一覧を取得
 	 *
 	 * @param companyCd
@@ -189,6 +219,40 @@ public interface GoodsSpecificEquipmentDao {
 		)
 	@Arguments({"companyCd", "officeCd", "goodsId", "roundNo"})
 	public List<GoodsSpecificEquipmentDto> selectByOfficeCdGoodsIdRoundNo(Integer companyCd, Integer officeCd, String goodsId, Integer roundNo);
+	
+	/**
+	 * 店舗コードと商品コード、施術回数により特定機材一覧を取得
+	 * @param companyCd
+	 * @param officeCd
+	 * @param goodsId
+	 * @param mmfgdRoundNo
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"gse.*, " +
+				"se.se_equipment_name, " +
+				"se.se_equipment_name_short " +
+			"FROM " +
+				"goods_specific_equipment gse " +
+			"INNER JOIN " +
+				"specific_equipment se " +
+			"ON " +
+				"se.company_cd = /*companyCd*/ " +
+				"AND gse.equipment_id = se.equipment_id " +
+			"INNER JOIN " +
+				"specific_equipment_quantity seq " +
+			"ON " +
+				"seq.company_cd = /*companyCd*/ " +
+				"AND seq.office_cd = /*officeCd*/ " +
+				"AND se.equipment_id = seq.equipment_id " +
+			"WHERE " +
+				"gse.company_cd = /*companyCd*/ " +
+				"AND gse.gds_goods_id = /*goodsId*/ " +
+				"AND gse.mmfgd_round_no = /*mmfgdRoundNo*/ "
+		)
+	@Arguments({"companyCd", "officeCd", "goodsId", "mmfgdRoundNo"})
+	public List<GoodsSpecificEquipmentDto> selectByOfficeCdGoodsIdMmfgdRoundNo(Integer companyCd, Integer officeCd, String goodsId, Integer mmfgdRoundNo);
+
 
 	/**
 	 * @param goodsSpecificEquipmentDto
@@ -259,6 +323,26 @@ public interface GoodsSpecificEquipmentDao {
 	@Arguments({ "companyCd", "officeCd", "gdsGoodsId", "roundNo" })
 	public int selectBySalesCourseTicket(Integer companyCd, Integer officeCd, String gdsGoodsId, Integer roundNo);
 
+	/**
+	 * 利用した月額チケットに連動した特定装備の獲得
+	 *
+	 * @param companyCd
+	 * @param gdsGoodsId
+	 * @return
+	 */
+	@Sql(
+        "SELECT count(1) from goods_specific_equipment gse " +
+        "INNER JOIN specific_equipment_quantity seq " +
+        	"ON (gse.company_cd = seq.company_cd " +
+        	"AND gse.equipment_id = seq.equipment_id " +
+        	"AND seq.office_cd = /*officeCd*/) " +
+        "WHERE " +
+        	"gse.company_cd = /*companyCd*/ " +
+        	"AND gse.gds_goods_id = /*gdsGoodsId*/ " +
+        	"AND gse.mmfgd_round_no = /*mmfgdRoundNo*/ "
+		)
+	@Arguments({ "companyCd", "officeCd", "gdsGoodsId", "mmfgdRoundNo" })
+	public int selectBySalesMonthlyTicket(Integer companyCd, Integer officeCd, String gdsGoodsId, Integer mmfgdRoundNo);
 
 
 }

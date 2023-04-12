@@ -131,6 +131,38 @@ public class ReservationSpecificEquipmentDto implements Serializable, Cloneable 
 	 * 使用時間変更画面でアラートOKしたらtrue
 	 */
 	private boolean reserveAlertOKFlg;
+	
+	/**
+	 * smmftOfficeCd
+	 */
+	private Integer smmftOfficeCd;
+	
+	/**
+	 * smmftTermId
+	 */
+	private String smmftTermId;
+	
+	/**
+	 * smmftSmmfgNo
+	 */
+	private Integer smmftSmmfgNo;
+	
+	/**
+	 * smmftRegistKbn
+	 */
+	private String smmftRegistKbn;
+	/**
+	 * smmftSmmfpNo
+	 */
+	private Integer smmftSmmfpNo;
+	/**
+	 * smmftSmmftNo
+	 */
+	private Integer smmftSmmftNo;
+	/**
+	 * smmftOrgRoundNo
+	 */
+	private Integer smmftOrgRoundNo;
 
 	/*-------------------------------------------------------*/
 	/*-	予約表で使用する項目								-*/
@@ -656,4 +688,108 @@ public class ReservationSpecificEquipmentDto implements Serializable, Cloneable 
 		this.reserveAlertOKFlg = reserveAlertOKFlg;
 	}
 
+	/**
+	 * @return the smmftOfficeCd
+	 */
+	@Column("smmft_office_cd")
+	public Integer getSmmftOfficeCd() {
+		return smmftOfficeCd;
+	}
+
+	/**
+	 * @param smmftOfficeCd the smmftOfficeCd to set
+	 */
+	public void setSmmftOfficeCd(Integer smmftOfficeCd) {
+		this.smmftOfficeCd = smmftOfficeCd;
+	}
+
+	/**
+	 * @return the smmftTermId
+	 */
+	@Column("smmft_term_id")
+	public String getSmmftTermId() {
+		return smmftTermId;
+	}
+
+	/**
+	 * @param smmftTermId the smmftTermId to set
+	 */
+	public void setSmmftTermId(String smmftTermId) {
+		this.smmftTermId = smmftTermId;
+	}
+
+	/**
+	 * @return the smmftSmmfgNo
+	 */
+	@Column("smmft_smmfg_no")
+	public Integer getSmmftSmmfgNo() {
+		return smmftSmmfgNo;
+	}
+
+	/**
+	 * @param smmftSmmfgNo the smmftSmmfgNo to set
+	 */
+	public void setSmmftSmmfgNo(Integer smmftSmmfgNo) {
+		this.smmftSmmfgNo = smmftSmmfgNo;
+	}
+
+	/**
+	 * @return the smmftRegistKbn
+	 */
+	@Column("smmft_regist_kbn")
+	public String getSmmftRegistKbn() {
+		return smmftRegistKbn;
+	}
+
+	/**
+	 * @param smmftRegistKbn the smmftRegistKbn to set
+	 */
+	public void setSmmftRegistKbn(String smmftRegistKbn) {
+		this.smmftRegistKbn = smmftRegistKbn;
+	}
+
+	/**
+	 * @return the smmftSmmfpNo
+	 */
+	@Column("smmft_smmfp_no")
+	public Integer getSmmftSmmfpNo() {
+		return smmftSmmfpNo;
+	}
+
+	/**
+	 * @param smmftSmmfpNo the smmftSmmfpNo to set
+	 */
+	public void setSmmftSmmfpNo(Integer smmftSmmfpNo) {
+		this.smmftSmmfpNo = smmftSmmfpNo;
+	}
+
+	/**
+	 * @return the smmftSmmftNo
+	 */
+	@Column("smmft_smmft_no")
+	public Integer getSmmftSmmftNo() {
+		return smmftSmmftNo;
+	}
+
+	/**
+	 * @param smmftSmmftNo the smmftSmmftNo to set
+	 */
+	public void setSmmftSmmftNo(Integer smmftSmmftNo) {
+		this.smmftSmmftNo = smmftSmmftNo;
+	}
+
+	/**
+	 * @return the smmftOrgRoundNo
+	 */
+	@Column("smmft_org_round_no")
+	public Integer getSmmftOrgRoundNo() {
+		return smmftOrgRoundNo;
+	}
+
+	/**
+	 * @param smmftOrgRoundNo the smmftOrgRoundNo to set
+	 */
+	public void setSmmftOrgRoundNo(Integer smmftOrgRoundNo) {
+		this.smmftOrgRoundNo = smmftOrgRoundNo;
+	}
 }

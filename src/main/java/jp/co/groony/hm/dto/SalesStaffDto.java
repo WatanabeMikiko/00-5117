@@ -300,6 +300,36 @@ public class SalesStaffDto implements Serializable {
 	 * 商品担当者
 	 */
 	private String salesGoodsTantouName;
+	
+	/**
+	 * 月会費支払No
+	 */
+	private Integer smmfpNo;
+	
+	/**
+	 * 月会費チケットNo
+	 */
+	private Integer smmftNo;
+	
+	/**
+	 * 月会費チケット店舗コード
+	 */
+	private Integer smmftOfficeCd;
+	
+	/**
+	 * 月会費チケット端末ID
+	 */
+	private String smmftTermId;
+	
+	/**
+	 * 月会費No
+	 */
+	private Integer smmfgNo;
+	
+	/**
+	 * 月会費チケット登録区分
+	 */
+	private String  smmftRegistKbn;
 
 	/**
 	 * @return companyCd
@@ -1175,5 +1205,95 @@ public class SalesStaffDto implements Serializable {
 	public void setDiscountKm(Integer discountKm) {
 		this.discountKm = discountKm;
 	}
+
+	/**
+	 * @return the smmfpNo
+	 */
+	@Column("smmfp_no")
+	public Integer getSmmfpNo() {
+		return smmfpNo;
+	}
+
+	/**
+	 * @param smmfpNo the smmfpNo to set
+	 */
+	public void setSmmfpNo(Integer smmfpNo) {
+		this.smmfpNo = smmfpNo;
+	}
+
+	/**
+	 * @return the smmftNo
+	 */
+	@Column("smmft_no")
+	public Integer getSmmftNo() {
+		return smmftNo;
+	}
+
+	/**
+	 * @param smmftNo the smmftNo to set
+	 */
+	public void setSmmftNo(Integer smmftNo) {
+		this.smmftNo = smmftNo;
+	}
+
+	/**
+	 * @return the smmftOfficeCd
+	 */
+	@Column("smmft_office_cd")
+	public Integer getSmmftOfficeCd() {
+		return smmftOfficeCd;
+	}
+
+	/**
+	 * @param smmftOfficeCd the smmftOfficeCd to set
+	 */
+	public void setSmmftOfficeCd(Integer smmftOfficeCd) {
+		this.smmftOfficeCd = smmftOfficeCd;
+	}
+
+	/**
+	 * @return the smmftTermId
+	 */
+	@Column("smmft_term_id")
+	public String getSmmftTermId() {
+		return smmftTermId;
+	}
+
+	/**
+	 * @param smmftTermId the smmftTermId to set
+	 */
+	public void setSmmftTermId(String smmftTermId) {
+		this.smmftTermId = smmftTermId;
+	}
+
+	/**
+	 * @return the smmfgNo
+	 */
+	@Column("smmfg_no")
+	public Integer getSmmfgNo() {
+		return smmfgNo;
+	}
+
+	/**
+	 * @param smmfgNo the smmfgNo to set
+	 */
+	public void setSmmfgNo(Integer smmfgNo) {
+		this.smmfgNo = smmfgNo;
+	}
+
+	/**
+	 * @return the smmftRegistKbn
+	 */
+	@Column("smmft_regist_kbn")
+	public String getSmmftRegistKbn() {
+		return smmftRegistKbn;
+	}
+
+	/**
+	 * @param smmftRegistKbn the smmftRegistKbn to set
+	 */
+	public void setSmmftRegistKbn(String smmftRegistKbn) {
+		this.smmftRegistKbn = smmftRegistKbn;
+	}	
 
 }

@@ -80,7 +80,7 @@ public class Hmmk01013Page extends Hmmk010Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//OMG
 		this.customizeOMGFlg = this.isCustomizeOMG();
@@ -118,7 +118,7 @@ public class Hmmk01013Page extends Hmmk010Page {
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		this.addUrlParam();
 
@@ -158,12 +158,23 @@ public class Hmmk01013Page extends Hmmk010Page {
 
 		// 未使用コースチケット判定
 		this.courseTicketFlg = false;
+
 		if (this.kaiinNo != null) {
 			// 未使用コースチケット件数取得
 			boolean rc = this.hmmk01013Logic.isDispCourseTickets(this.kokyakuLoginDto.getCompanyCd(), this.kaiinNo);
 			if (rc) {
 				this.courseTicketFlg = true;
 			}
+
+			// 予約可能期間を取得する
+			int psmAvailableReserveTerm = hmmk01013Logic.getPsmAvailableReserveTerm(this.kokyakuLoginDto.getCompanyCd(), officeCd );
+
+			// Get number of unused monthly membership ticket tickets
+			boolean rmmfgt = this.hmmk01013Logic.isDispMonthlyMembershipTickets(this.kokyakuLoginDto.getCompanyCd(), this.kaiinNo, psmAvailableReserveTerm);
+			if (rmmfgt) {
+				this.courseTicketFlg = true;
+			}
+
 		}
 
 		if(this.customizeOMGFlg){

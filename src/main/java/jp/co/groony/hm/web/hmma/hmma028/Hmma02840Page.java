@@ -2109,7 +2109,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 			// 予約登録（複数予約の商品グループ・商品一覧へ変更）→さらに「goodsTantouReservationDetailsDtoItems」よりチケット関連削除
 			// 複数予約のため最後のパラメータ「true」付与
 			this.hmma02804Logic.insertReservation(rDto, this.insGroupIdItems, this.insGoodsIdItems, this.getHansokuUserDto(),
-					this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems,
+					this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,
 					true);
 
 			// 2019/6/10 元に戻す処理(start)
@@ -2220,7 +2220,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 		// 予約登録
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 
 		// 2018/11/15 テスト(start)
@@ -2251,7 +2251,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 		// 予約日のパラメータを変更することで日付変更後も既存変数に影響しない
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		this.startTime = bak_startTime;		// 予約可能開始時間を戻す
 		this.endTime = bak_endTime;			// 予約可能終了時間を戻す
@@ -2381,7 +2381,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 		// 予約登録
 		this.hmma02804Logic.updateReservation(oldRDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
 				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems,
-				this.goodsTantouReservationDetailsDtoItems);
+				this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.goodsTantouReservationDetailsDtoItems);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;

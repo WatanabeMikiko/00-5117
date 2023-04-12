@@ -79,4 +79,43 @@ public interface SalesTaxDao {
 	)
 	@Arguments({})
 	public void updateDataArchiveSyncKbn();
+	
+	/**
+	 * 月額利用券を解約した場合の消費税の合計金額です。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @return
+	 */
+	@Sql( "SELECT  " +
+					"COUNT(1) " +
+				"FROM " +
+					"sales_tax " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
+	public int salesTaxCountSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
+	
+	/**
+	 * 月額券の解約時の消費税の削除について。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @return
+	 */
+	@Sql( "DELETE  " +
+				"FROM " +
+					"sales_tax " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*OfficeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " 
+			)
+	@Arguments({ "companyCd", "OfficeCd", "termId", "salesNo"})
+	public int deleteSalesTaxSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo);
 }

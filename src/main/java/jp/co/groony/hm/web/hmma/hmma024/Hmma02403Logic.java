@@ -29,6 +29,8 @@ import jp.co.groony.hm.dao.GoodsTaxDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
 import jp.co.groony.hm.dao.GoodsWorkDetailsDao;
 import jp.co.groony.hm.dao.MarketingCouponDao;
+import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDao;
+import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDeatailsDao;
 import jp.co.groony.hm.dao.ProcessDetailsDao;
 import jp.co.groony.hm.dto.ApproachGoodsDto;
 import jp.co.groony.hm.dto.ChargeTicketsDto;
@@ -49,6 +51,8 @@ import jp.co.groony.hm.dto.GoodsWorkLinkDto;
 import jp.co.groony.hm.dto.KokyakuGroupGoodsAmountDto;
 import jp.co.groony.hm.dto.MarketingCouponDto;
 import jp.co.groony.hm.dto.MaterialExpDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
@@ -106,6 +110,14 @@ public class Hmma02403Logic extends Hmma024Logic {
 	 * コースチケット詳細TBL DAO
 	 */
 	public CourseTicketsDetailsDao courseTicketsDetailsDao;
+    /**
+     *月会費商品DAO 
+     */
+    public MonthlyMembershipFeeGoodsDao monthlyMembershipFeeGoodsDao;
+    /**
+     * 月会費商品D詳細DAO
+     */
+    public MonthlyMembershipFeeGoodsDeatailsDao  monthlyMembershipFeeGoodsDeatailsDao;
 
 	/**
 	 * チャージチケットTBL DAO
@@ -359,6 +371,19 @@ public class Hmma02403Logic extends Hmma024Logic {
 
 		return goodsDto;
 	}
+
+    /**
+     * 月会費削除
+     * @param  ページクラス
+     *
+     */
+    public void delMonthlySubscription(Hmma02403Page page) {
+
+        MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDto = monthlyMembershipFeeGoodsDao.selectById(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId());
+        if (monthlyMembershipFeeGoodsDto != null) {
+            monthlyMembershipFeeGoodsDao.delete(monthlyMembershipFeeGoodsDto);
+        }
+    }
 
 	/**
 	 * 商品明細編集
@@ -871,8 +896,121 @@ public class Hmma02403Logic extends Hmma024Logic {
 
 		return goodsDetailsItems;
 	}
+		
+	/**
+	 * 月会費更新
+	 * 
+	 * @param  ページクラス
+	 * @throws IOException
+	 *
+	 */
+	public void updateMonthlySubscription(Hmma02403Page page) throws IOException
+	{
+		  MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDto = monthlyMembershipFeeGoodsDao.selectById(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId());
+			boolean ticketsInsFlg = false;
 
+			if (monthlyMembershipFeeGoodsDto == null) {
+				monthlyMembershipFeeGoodsDto = new MonthlyMembershipFeeGoodsDto();
+				//新規登録
+	        	ticketsInsFlg = true;
+			} else {
+				//更新
+	        	ticketsInsFlg = false;
+			}
+	    	//利用回数/月間
+	    	if (page.subscriptionUsageCountFlag) {
+	    		monthlyMembershipFeeGoodsDto.setUsageFrequency(page.usageFrequency);
+	    	} else {
+	    		monthlyMembershipFeeGoodsDto.setUsageFrequency(0);
+	    	}
+	        //更新ユーザ   
+	        monthlyMembershipFeeGoodsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+	       //特定機材設定範囲
+	        monthlyMembershipFeeGoodsDto.setGoodsEquipmentSettingFlg(page.goodsEquipmentSettingFlg);
+	        //期限日
+	        monthlyMembershipFeeGoodsDto.setDeadLine(page.deadLine);
+	        //売上計上日
+	        monthlyMembershipFeeGoodsDto.setSalesPostingDates(page.salesPostingDate);
+	       //合計回数
+	        monthlyMembershipFeeGoodsDto.setTotalRound(page.totalSubscriptionRound);
+	        //合計施術時間(分)
+	        monthlyMembershipFeeGoodsDto.setTotalWorkingMins(page.totalSubscriptionWorkingMins);
+		    //合計利用金額
+	        monthlyMembershipFeeGoodsDto.setTotalAvailablePrice(page.totalSubscriptionAvailablePrice);
+	    	if (ticketsInsFlg) {
+	 		   //会社コード
+		        monthlyMembershipFeeGoodsDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+		       //商品ID
+		        monthlyMembershipFeeGoodsDto.setGoodsId(page.goodsDto4Upd.getGdsGoodsId());
+		        //登録ユーザ
+		        monthlyMembershipFeeGoodsDto.setRegUser(page.getHansokuUserDto().getRegUser());
+		        //登録日付
+		        monthlyMembershipFeeGoodsDto.setRegDate(GrDate.getSysTimestamp());
+		        //更新日付
+		        monthlyMembershipFeeGoodsDto.setTimestamp(GrDate.getSysTimestamp());
+		        monthlyMembershipFeeGoodsDao.insert(monthlyMembershipFeeGoodsDto);
+	    	}
+	    	else {
 
+	    		try {
+	    			monthlyMembershipFeeGoodsDao.update(monthlyMembershipFeeGoodsDto);
+	    		}catch (NotSingleRowUpdatedRuntimeException e){
+	    			//排他エラー
+	    			throw new SRuntimeException("Wapp0001");
+	    		}
+	    	}
+		
+          int roundNo = 1;
+			//月会費更新詳細
+			for(MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto : page.monthlyMembershipFeeGoodsDetailsDtoItems) {
+				MonthlyMembershipFeeGoodsDetailsDto dto =
+						monthlyMembershipFeeGoodsDeatailsDao.selectById(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(), roundNo);
+				if (dto != null) {
+					 //施術名称
+					dto.setSmmfgName(monthlyMembershipFeeGoodsDetailsDto.getSmmfgName());
+                    //施術工程略称
+					dto.setAbbreviateSmmfgName(monthlyMembershipFeeGoodsDetailsDto.getAbbreviateSmmfgName());
+                    //施術時間
+					dto.setWorkingMins(monthlyMembershipFeeGoodsDetailsDto.getWorkingMins());
+                    //利用金額
+					dto.setAvalablePrice(monthlyMembershipFeeGoodsDetailsDto.getAvalablePrice());
+                    //更新ユーザ
+					dto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+                    //最小療期間
+					dto.setMinimumTreatmentInterval(monthlyMembershipFeeGoodsDetailsDto.getMinimumTreatmentInterval());
+                	             
+                    try {
+                    	monthlyMembershipFeeGoodsDeatailsDao.update(dto);
+            		}catch (NotSingleRowUpdatedRuntimeException e){
+            			//排他エラー
+            			throw new SRuntimeException("Wapp0001");
+            		}
+				}
+				else {	   
+				  	   //会社コード
+						monthlyMembershipFeeGoodsDetailsDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+		                    //商品ID
+						monthlyMembershipFeeGoodsDetailsDto.setGoodsId(page.goodsDto4Upd.getGdsGoodsId());
+		                    //回目
+						monthlyMembershipFeeGoodsDetailsDto.setRoundNo(roundNo);
+		                    //登録ユーザ
+						monthlyMembershipFeeGoodsDetailsDto.setRegUser(page.getHansokuUserDto().getHaUserId());
+	                    //登録日付
+	                    monthlyMembershipFeeGoodsDetailsDto.setRegDate(GrDate.getSysTimestamp());
+
+	                    //更新ユーザ
+	                    monthlyMembershipFeeGoodsDetailsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+	                    //更新日付
+	                    monthlyMembershipFeeGoodsDetailsDto.setTimestamp(GrDate.getSysTimestamp());    
+						monthlyMembershipFeeGoodsDeatailsDao.insert(monthlyMembershipFeeGoodsDetailsDto);						
+				}
+				roundNo++;
+			}
+
+		//不要なレコードを削除
+		monthlyMembershipFeeGoodsDeatailsDao.deleteByAfterRoundNo(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(), roundNo);
+	}
+	
 	/**
 	 * コースチケット削除
 	 * @param  ページクラス
@@ -1129,7 +1267,7 @@ public class Hmma02403Logic extends Hmma024Logic {
     			}
 			}
 
-			this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList, goodsId, null);
+			this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList, goodsId, null, null);
 
 		} else if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(page.gdsTicketKbn) ) {
 
@@ -1147,7 +1285,7 @@ public class Hmma02403Logic extends Hmma024Logic {
 
     				for (int i = 0; i < page.courseTicketsDetailsDtoItems.size(); i++) {
 
-    					this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList, goodsId, i+1);
+    					this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList, goodsId, i+1, null);
     				}
 				}
 
@@ -1167,16 +1305,59 @@ public class Hmma02403Logic extends Hmma024Logic {
         					}
     					}
             			//施術回数単位で登録
-            			this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList, goodsId, null);
+            			this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList, goodsId, null, null);
 
         				goodsSpecificEquipmentDtoList = null;
         				goodsSpecificEquipmentDtoList = new ArrayList<GoodsSpecificEquipmentDto>();
-    				}
-    			}
-
-
+					}
+				}
 			}
-		}
+		} else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(page.gdsTicketKbn)) {
+
+			// 一括
+			if (page.mmgoodsEquipmentSettingFlg == 0) {
+				// 全ての施術に対して作成
+				if (page.monthlyMembershipFeeGoodsDetailsDtoItems != null) {
+
+					// 月間チケット施術回数が0のもののみ対象 .
+					for (GoodsSpecificEquipmentDto goodsSpecificEquipmentDto : page.goodsSpecificEquipmentItems) {
+						if (goodsSpecificEquipmentDto.getMmfgdRoundNo() == 0) {
+							goodsSpecificEquipmentDtoList.add(goodsSpecificEquipmentDto);
+						}
+					}
+
+					for (int i = 0; i < page.monthlyMembershipFeeGoodsDetailsDtoItems.size(); i++) {
+
+						this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList,
+								goodsId, null, i + 1);
+					}
+				}
+
+				// 施術ごと
+			} else {
+
+				if (page.monthlyMembershipFeeGoodsDetailsDtoItems != null) {
+
+					// 月間チケット施術回数が0以外のもののみ対象.
+					for (int i = 0; i < page.monthlyMembershipFeeGoodsDetailsDtoItems.size(); i++) {
+
+						for (GoodsSpecificEquipmentDto goodsSpecificEquipmentDto : page.goodsSpecificEquipmentItems) {
+
+							if (i + 1 == goodsSpecificEquipmentDto.getMmfgdRoundNo()) {
+
+								goodsSpecificEquipmentDtoList.add(goodsSpecificEquipmentDto);
+							}
+						}
+						// 施術回数単位で登録
+						this.insertGoodsSpecificEquipmentDtoList(companyCd, hansokuUser, goodsSpecificEquipmentDtoList,
+								goodsId, null, null);
+
+						goodsSpecificEquipmentDtoList = null;
+						goodsSpecificEquipmentDtoList = new ArrayList<GoodsSpecificEquipmentDto>();
+					}
+				}
+			}
+		}		
 		goodsSpecificEquipmentDtoList = null;
 	}
 
@@ -1186,7 +1367,7 @@ public class Hmma02403Logic extends Hmma024Logic {
 	 * @param hansokuUser
 	 * @param goodsSpecificEquipmentDtoList
 	 */
-	private void insertGoodsSpecificEquipmentDtoList(Integer companyCd, String hansokuUser, List<GoodsSpecificEquipmentDto> goodsSpecificEquipmentDtoList, String goodsId, Integer roundNo) {
+	private void insertGoodsSpecificEquipmentDtoList(Integer companyCd, String hansokuUser, List<GoodsSpecificEquipmentDto> goodsSpecificEquipmentDtoList, String goodsId, Integer roundNo, Integer mmfgdRoundNo) {
 
         if (goodsSpecificEquipmentDtoList == null) {
         	return;
@@ -1206,6 +1387,11 @@ public class Hmma02403Logic extends Hmma024Logic {
 			//施術回数が指定されていれば使用
 			if (roundNo != null) {
 				goodsSpecificEquipmentDto.setRoundNo(roundNo);
+			}
+			
+			//施術回数が指定されていれば使用
+			if (mmfgdRoundNo != null) {
+				goodsSpecificEquipmentDto.setMmfgdRoundNo(mmfgdRoundNo);
 			}
 
         	//会社コード

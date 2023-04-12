@@ -50,6 +50,12 @@ public abstract class Hmma028Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public Integer officeCd;
+	
+	/**
+	 * smmfgNo
+	 */
+	@SubapplicationScope
+	public Integer smmfgNo;
 
 	/**
 	 * 選択した担当者のID

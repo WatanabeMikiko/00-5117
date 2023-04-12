@@ -253,6 +253,13 @@ public class Hmma021D9Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Long totalCourseUsed;
+	
+	/**
+	 * 合計値 月会費利用
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0;▲#,##0")
+	public Long totalMonthlyUsed;
 
 	/*----------------------------------------------*/
 	/* Teeda用変数									*/
@@ -318,6 +325,12 @@ public class Hmma021D9Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Long sal_course_used;
+	/**
+	 * 月額チケットを利用する
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0;▲#,##0")
+	public Long sal_monthly_used;
 	/**
 	 * 施術時間
 	 */
@@ -410,6 +423,12 @@ public class Hmma021D9Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Integer sad_course_used;
+	/**
+	 * 月額チケットを利用する
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0;▲#,##0")
+	public Integer sad_monthly_used;
 
 	/**
 	 * 商品ごと単価
@@ -662,6 +681,8 @@ public class Hmma021D9Page extends Hmma021Page {
 		this.totalConsumptionTax = this.totalReportDto.getSal_consumption_tax();
 		// 合計値 コースチケット利用
 		this.totalCourseUsed = this.totalReportDto.getSal_course_used();
+		// 合計値 月会費利用
+		this.totalMonthlyUsed = this.totalReportDto.getSal_monthly_used();
 	}
 
 

@@ -572,7 +572,26 @@ public interface SalesReportTotalUpDao {
 	"		AND sctd.used_term_id = s1.sal_term_id \r\n" +
 	"		AND sctd.used_sales_no = s1.sales_no \r\n" +
 	"		AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' \r\n" +
-	"	) AS none_details_flag \r\n" +
+	"	) AS none_details_flag, \r\n" +
+	"	NOT EXISTS(\r\n" +
+	"		SELECT 1 \r\n" +
+	"		FROM sales_details sad\r\n" +
+	"		WHERE sad.company_cd = /*companyCd*/327\r\n" +
+	"		AND sad.company_cd = s1.company_cd\r\n" +
+	"		AND sad.office_cd = s1.office_cd\r\n" +
+	"		AND sad.sad_term_id = s1.sal_term_id\r\n" +
+	"		AND sad.sales_no = s1.sales_no\r\n" +
+	"	) \r\n" +
+	"	AND NOT EXISTS(\r\n" +
+	"		SELECT 1 \r\n" +
+	"		FROM sales_monthly_membership_fee_tickets smmft1 \r\n" +
+	"		WHERE smmft1.company_cd = /*companyCd*/327 \r\n" +
+	"		AND smmft1.company_cd = s1.company_cd \r\n" +
+	"		AND smmft1.used_office_cd = s1.office_cd \r\n" +
+	"		AND smmft1.used_term_id = s1.sal_term_id \r\n" +
+	"		AND smmft1.used_sales_no = s1.sales_no \r\n" +
+	"		AND smmft1.used_kbn = '" + HmConst.USED_KBN_USED + "' \r\n" +
+	"	) AS none_details_subscription_flag \r\n" +
 	"FROM ( \r\n" +
 	"	SELECT \r\n" +
 	"		s2.company_cd, \r\n" +
@@ -674,30 +693,36 @@ public interface SalesReportTotalUpDao {
 				"huop_sal.ha_user_id AS reg_user_id, " + 		//レジ担当ID
 				"sal.sal_sale_proceeds_taxfree, " +				//売上金額[非課税商品券売上]
 				"skt.sal_group_sales_no, " +					//組客のレシート番号
-				"CASE WHEN NOT course_flag.course_flag " +		//売上明細番号
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +		//売上明細番号
 					"THEN sad.sales_details_no " +
-					"ELSE sctd.sales_course_tickets_no " +
+					"WHEN course_flag.course_flag " +
+					"THEN sctd.sales_course_tickets_no " +
+					"ELSE smmft.smmft_no " +
 				"END AS sales_details_no, " +
-				"CASE WHEN NOT course_flag.course_flag " +		//商品名
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +		//商品名
 					"THEN sad.sad_goods_name " +
-					"ELSE sct.goods_name " +
+					"WHEN course_flag.course_flag THEN sct.goods_name " +
+					"ELSE smmfg.goods_name " +
 				"END AS sad_goods_name, " +
-				"sctd.sales_round_no || '. ' || COALESCE(sctd.ctd_name, '') AS sales_round_no_ctd_name, " +	//回目 + ". " + 販売時施術名称
+				"CASE when course_flag.course_flag " + 
+					"THEN sctd.sales_round_no || '. ' || coalesce(sctd.ctd_name, '') " +
+					"ELSE smmft.round_no || '. ' || coalesce(smmft.smmfg_name, '') " +
+				"END AS sales_round_no_ctd_name, " + //回目 + ". " + 販売時施術名称
 				"COALESCE(sal.sal_settlement_fee, 0) as sal_settlement_fee, " +	//手数料
 				"COALESCE(sal.sal_postage, 0) as sal_postage," +				//送料
-				"CASE WHEN NOT course_flag.course_flag " +//数量
-					"THEN COALESCE(sad.sad_amount, 0) " +
+				"CASE WHEN NOT course_flag.course_flag and NOT monthly_flag.monthly_flag " +//数量
+					"THEN sad.sad_amount " +
 					"ELSE 1 " +
 				"END AS sad_amount, " +
-				"CASE WHEN NOT course_flag.course_flag " +//商品金額
-					"THEN COALESCE(sad.sad_goods_price, 0) " +
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//商品金額
+					"THEN sad.sad_goods_price " +
 					"ELSE 0 " +
 				"END AS sad_goods_price, " +
-				"CASE WHEN NOT course_flag.course_flag " +//商品割引額
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//商品割引額
 					"THEN COALESCE(sad.sad_discount + sad.sad_special_discount_goods + COALESCE(DtGoods.discount_ticket_goods, 0), 0) " +
 					"ELSE 0 " +
 				"END AS sad_discount_all, " +
-				"CASE WHEN NOT course_flag.course_flag " +//商品売上
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//商品売上
 					"THEN COALESCE(sad.sad_goods_price * sad.sad_amount, 0) " +
 					"ELSE 0 " +
 				"END AS sad_goods_total, " +
@@ -705,38 +730,44 @@ public interface SalesReportTotalUpDao {
 					"THEN 0 " +
 					"ELSE COALESCE(sctd.sale_proceeds, 0) " +
 				"END AS sad_course_used, " +
-				"CASE WHEN NOT course_flag.course_flag " +//商品売上区分
+				
+				"CASE WHEN NOT course_flag.course_flag " +//商品ごとコース利用額
+				"THEN coalesce(smmft.sale_proceeds, 0) " +
+				"ELSE 0 " +
+			"END AS sad_monthly_used, " +
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//商品売上区分
 					"THEN COALESCE(sad.sad_sales_kbn, '1') " +
 					"ELSE '1' " +
 				"END AS gds_sales_kbn, " +
-				"COALESCE(huop_ss.ha_user_name, '－') AS sad_ha_user_name, " +					//商品ごと施術担当者名
+				"COALESCE(huop_ss.ha_user_name, sal.sal_ha_user_name) AS sad_ha_user_name, " +					//商品ごと施術担当者名
 				// "COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) AS sad_working_mins, " +	//商品ごと施術時間
-				"CASE WHEN NOT course_flag.course_flag THEN COALESCE(EXTRACT(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) " +
-				"ELSE COALESCE(EXTRACT(EPOCH from CAST(ss.working_mins as timestamp with time zone)) / 60, 0) " +
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag THEN COALESCE(EXTRACT(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) " +  //商品ごと施術時間
+				"WHEN course_flag.course_flag then coalesce(extract(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60, 0) " +
+				"ELSE smmft.working_mins " +
 				"END as sad_working_mins, " +
 				"COALESCE(rss.nominate_flg, false) AS sad_nominate_flg, " +						//商品ごと指名フラグ
-				"CASE WHEN NOT course_flag.course_flag AND sad.sad_ticket_kbn <> '0' " +//前受け金
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag AND sad.sad_ticket_kbn <> '0' " +//前受け金
 					"THEN sad.sad_sale_proceeds " +
 					"ELSE 0 " +
 				"END AS sal_deposit, " +
 				"sal.sal_consumption_tax_rate AS sal_tax_rate, " +//売上時消費税率
-				"CASE WHEN NOT course_flag.course_flag " +//販売時チケット（回数券）区分
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//販売時チケット（回数券）区分
 					"THEN sad.sad_ticket_kbn " +
 					"ELSE '0' " +
 				"END AS sad_tckt_kbn, " +
-				"CASE WHEN NOT course_flag.course_flag " +//総割引額
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//総割引額
 					"THEN sad.sad_discount_all " +
 					"ELSE 0 " +
 				"END AS sad_discount, " +
-				"CASE WHEN NOT course_flag.course_flag " +//売上金額
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//売上金額
 					"THEN sad.sad_sale_proceeds " +
 					"ELSE 0 " +
 				"END AS sad_proceeds, " +
-				"CASE WHEN NOT course_flag.course_flag " +//利用プレミア
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//利用プレミア
 					"THEN sad.sad_use_premium " +
 					"ELSE 0 " +
 				"END AS sad_use_prem, " +
-				"CASE WHEN NOT course_flag.course_flag " +//プレミア控除売上金額
+				"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//プレミア控除売上金額
 					"THEN sad.sad_deduct_premium " +
 					"ELSE 0 " +
 				"END AS sad_ded_prem, " +
@@ -773,7 +804,8 @@ public interface SalesReportTotalUpDao {
 				"cancel_charge_tickets.sales_charge_tickets_no as cancel_sales_charge_tickets_no, " +					//解約販売済チャージチケット番号
 				"accounts_receivable_sales.receivable_sales_resheet_no as accounts_receivable_resheet_no, " +				//売掛金入金レシート番号
 				"accounts_receivable_sales.receivable_receipt_order, " +												//売掛金支払レシート順序
-				"skt.none_details_flag " +
+				"skt.none_details_flag, " +
+				"skt.none_details_subscription_flag " +
 
 			"FROM " +
 				"sales sal " +
@@ -789,6 +821,11 @@ public interface SalesReportTotalUpDao {
 				"UNION " +
 				"SELECT false AS course_flag " +
 			") course_flag " +
+			"CROSS JOIN ( " +
+			"SELECT true AS monthly_flag " +
+			"UNION " +
+			"SELECT false AS monthly_flag " +
+		") monthly_flag " +
 			"LEFT JOIN " +
 				"hansoku_user_of_period huop_sal " +
 			"ON " +
@@ -807,6 +844,7 @@ public interface SalesReportTotalUpDao {
 				"AND sad.sad_term_id = sal.sal_term_id " +
 				"AND sad.sales_no = sal.sales_no " +
 				"AND NOT course_flag.course_flag " +
+				"AND NOT monthly_flag.monthly_flag " +
 			// 商品
 			"LEFT JOIN " +
 			    "goods gds " +
@@ -832,6 +870,38 @@ public interface SalesReportTotalUpDao {
 				"AND sct.office_cd = sctd.office_cd " +
 				"AND sct.term_id = sctd.term_id " +
 				"AND sct.sales_course_tickets_no = sctd.sales_course_tickets_no " +
+				
+
+			"LEFT JOIN " +
+				"sales_monthly_membership_fee_tickets smmft " +
+			"ON " +
+				"smmft.company_cd = /*companyCd*/ " +
+				"AND smmft.company_cd = sal.company_cd " +
+				"AND smmft.used_office_cd = sal.office_cd " +
+				"AND smmft.used_term_id = sal.sal_term_id " +
+				"AND smmft.used_sales_no = sal.sales_no " +
+				"AND smmft.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
+				"AND monthly_flag.monthly_flag " +
+				
+			"LEFT JOIN " +
+				"sales_monthly_membership_fee_payment smmfp " +
+			"ON " +
+				"smmfp.company_cd = /*companyCd*/ " +
+				"AND smmfp.company_cd = smmft.company_cd " +
+				"AND smmfp.office_cd = smmft.office_cd " +
+				"AND smmfp.term_id = smmft.term_id " +
+				"AND smmfp.smmfg_no = smmft.smmfg_no " +
+				"AND smmfp.smmfp_no = smmft.smmfp_no " +
+				"AND smmfp.regist_kbn = smmft.regist_kbn " +
+				
+			"LEFT JOIN " + 
+			"sales_monthly_membership_fee_goods smmfg " +
+			"ON " +
+				"smmfg.company_cd = /*companyCd*/ " +
+				"AND smmfg.company_cd = smmft.company_cd " +
+				"AND smmfg.office_cd = smmft.office_cd " + 
+				"AND smmfg.term_id = smmft.term_id " +
+				"AND smmfg.smmfg_no = smmft.smmfg_no " +
 			//スタッフ売上（売上明細、利用コースチケット共通）
 			"LEFT JOIN " +
 				"sales_staff ss " +
@@ -979,6 +1049,19 @@ public interface SalesReportTotalUpDao {
 								"sctd.company_cd IS NOT NULL " +
 						"END " +
 				"END " +
+				"AND CASE WHEN skt.none_details_subscription_flag " +
+				"THEN " +
+					//明細無しの時は売上明細側の1行を利用する
+					"NOT monthly_flag.monthly_flag " +
+				"ELSE " +
+					//明細有りの時は結合できなかった行を外す
+					"CASE WHEN NOT monthly_flag.monthly_flag " +
+						"THEN " +
+							"sad.company_cd IS NOT NULL " +
+						"ELSE " +
+							"smmft.company_cd IS NOT NULL " +
+					"END " +
+			"END " +
 			"ORDER BY " +
                 "sal.sal_open_date, sal.sal_sales_date, sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sales_details_no, sctd.sales_round_no, ss.sales_staff_no, accounts_receivable_sales.receivable_receipt_order " +
 			" ) " +
@@ -1019,6 +1102,7 @@ public interface SalesReportTotalUpDao {
 			"   , sat.sad_discount_all " +
 			"   , sat.sad_goods_total " +
 			"   , sat.sad_course_used " +
+			"   , sat.sad_monthly_used " +
 			"   , sat.gds_sales_kbn " +
 			"   , sat.sad_ha_user_name " +
 			"   , sat.sad_working_mins " +
@@ -1043,6 +1127,7 @@ public interface SalesReportTotalUpDao {
 			"   , sat.accounts_receivable_resheet_no " +
 			"   , sat.receivable_receipt_order " +
 			"   , sat.none_details_flag " +
+			"   , sat.none_details_subscription_flag " + 
 			"   , sadt.consumption_tax_rate " +
 			"   , sadt.consumption_tax " +
 			"   , sadt.vat_relief_flag " +
@@ -1121,6 +1206,7 @@ public interface SalesReportTotalUpDao {
 			",sal.sad_amount " +						// 数量
 			",sal.sale_proceeds AS sad_goods_price " +	// 売上合計
 			",sal.sad_course_used " +					// チケット利用
+			",sal.sad_monthly_used " +	// チケット利用
 			",sal.discount AS sad_discount_all " +		// 割引
 			",sal.working_mins AS sad_working_mins " +	// 商品ごと施術時間
 			",sal.sal_group_sales_no " +				// 組客のレシート番号
@@ -1180,6 +1266,7 @@ public interface SalesReportTotalUpDao {
 				",gdsdata.sad_amount " +
 				",gdsdata.sale_proceeds " +		// 売上
 				",gdsdata.sad_course_used " +	// チケット利用
+				",gdsdata.sad_monthly_used " +	// チケット利用
 				",gdsdata.discount " +			// 割引
 				",gdsdata.working_mins " +
 				",salkey.sal_group_sales_no " +	// 組客のレシート番号
@@ -1372,6 +1459,7 @@ public interface SalesReportTotalUpDao {
 					",sd.sad_amount " +
 					",ss.sale_proceeds " +		// 売上
 					",0 AS sad_course_used " +	// チケット利用
+					",0 AS sad_monthly_used " +	// チケット利用
 					",ss.discount " + 			// 割引額
 					",COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sd.sad_amount), 0 ), 0) AS working_mins " +
 					// 前受け機能対応にて追加（項目追加）
@@ -1383,7 +1471,11 @@ public interface SalesReportTotalUpDao {
 					",sd.sad_deduct_premium        AS sad_ded_prem " + // 利用プレミア控除
 					",0 AS sales_course_tickets_no " +	//販売チケット番号（コースチケット利用）
 					",0 AS sales_round_no " +			//回目（コースチケット利用）
-					",ss.sale_proceeds_charge " + 		// 売上金額[利用チャージ]
+					",ss.sale_proceeds_charge, " + 		// 売上金額[利用チャージ]
+					"0 as smmfp_no, " + 
+				    "0 as smmft_no, " +
+					"0 as smmfg_no,	 " +
+					"'0' as regist_kbn " +
 				"FROM " +
 					"sales sal " +
 				"INNER JOIN " +
@@ -1475,6 +1567,7 @@ public interface SalesReportTotalUpDao {
 					",sd.sad_amount " +
 					",sd.sad_sale_proceeds AS sale_proceeds " +	// 売上
 					",0 AS sad_course_used " +					// チケット利用
+					",0 AS sad_monthly_used " +		// チケット利用
 					",sd.sad_discount_all AS discount " +	// 総割引額
 					",COALESCE(EXTRACT(EPOCH FROM CAST(sd.sad_working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sd.sad_amount), 0 ), 0) AS working_mins " +
 					// 前受け機能対応にて追加（項目追加）
@@ -1486,7 +1579,11 @@ public interface SalesReportTotalUpDao {
 					",sd.sad_deduct_premium        AS sad_ded_prem " + // 利用プレミア控除
 					",0 AS sales_course_tickets_no " +	//販売チケット番号（コースチケット利用）
 					",0 AS sales_round_no " +			//回目（コースチケット利用）
-					",0 AS sale_proceeds_charge " + 	// 売上金額[利用チャージ]
+					",0 AS sale_proceeds_charge, " + 	// 売上金額[利用チャージ]
+					"0 as smmfp_no, " + 
+				    "0 as smmft_no, " +
+					"0 as smmfg_no,	 " +
+					"'0' as regist_kbn " +
 				"FROM " +
 					"sales sal " +
 				"INNER JOIN " +
@@ -1535,6 +1632,7 @@ public interface SalesReportTotalUpDao {
 					",1 AS sad_amount " +	// 数量
 					",0 AS sale_proceeds " +	// 売上
 					",ss.sale_proceeds AS sad_course_used " +	// チケット利用
+					",0 as sad_monthly_used " +
 					",0 AS discount " +		// 割引額
 					",COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60, 0) AS working_mins " +
 					// 前受け機能対応にて追加（項目追加）
@@ -1546,7 +1644,11 @@ public interface SalesReportTotalUpDao {
 					",0                            AS sad_ded_prem " + // 利用プレミア控除
 					",sctd.sales_course_tickets_no " +	//販売チケット番号（コースチケット利用）
 					",sctd.sales_round_no " +			//回目（コースチケット利用）
-					",0 AS sale_proceeds_charge " + 	// 売上金額[利用チャージ]
+					",0 AS sale_proceeds_charge, " + 	// 売上金額[利用チャージ]
+					"0 as smmfp_no, " + 
+				    "0 as smmft_no, " +
+					"0 as smmfg_no,	 " +
+					"'0' as regist_kbn " +
 				"FROM " +
 					"sales sal " +
 
@@ -1615,6 +1717,103 @@ public interface SalesReportTotalUpDao {
 					"AND sal.sal_open_date >= to_date(/*startDate*/, '" + HmConst.FORMAT_YYYYMMDD + "') " +
 					"AND sal.sal_open_date <= to_date(/*startDate*/, '" + HmConst.FORMAT_YYYYMMDD + "') + (cast('1 days' AS INTERVAL) * /*daysCount*/) - (cast('1 days' AS INTERVAL) * 1) " +
 					"AND sal.sal_company_sales_flag = false " +
+					
+				"UNION " +
+
+				"SELECT " +
+					"sal.company_cd," +
+					"sal.office_cd, " +
+					"sal.sal_term_id," +
+					"sal.sales_no ," +
+					"-1 as sales_details_no ," +
+					"'1' as sad_sales_kbn ," +
+					"sal.sal_group_no ," +
+					"sal.sal_kumikyaku_payer_kaiin_no ," +
+					"sal.sal_combine_add_count ," +
+					"sal.sal_combine_renew_count ," +
+					"rsv.sales_combine_cnt as rsv_sales_combine_cnt ," +
+					"sal.sal_returned_office_cd ," +
+					"sal.sal_returned_term_id ," +
+					"sal.sal_returned_resheet_no ," +
+					"huop.ha_user_name ," +
+					"coalesce(rss.nominate_flg, false) as nominate_flg ," +
+					"smmfg.goods_name as gds_goods_name , " +
+					"smmft.round_no || '. ' || smmft.smmfg_name as sales_round_no_ctd_name ," +
+					"1 as sad_amount ," +
+					"0 as sale_proceeds ," +
+					"0 as sad_course_used , " +
+					"ss.sale_proceeds as sad_monthly_used , " +
+					"0 as discount ," +
+					"coalesce(extract(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60, 0) as working_mins ," +
+					"sal.sal_consumption_tax_rate as sal_tax_rate ," +
+					"'0' as sad_tckt_kbn ," +
+					"NULL as sad_discount ," +
+					"0 as sad_proceeds ," +
+					"0 as sad_use_prem ," +
+					"0 as sad_ded_prem ," +
+					"0 as sales_course_tickets_no , " +
+					"smmft.round_no , " +
+					"0 as sale_proceeds_charge, " +
+					"smmft.smmfp_no as smmfp_no, " + 
+				    "smmft.smmft_no as smmft_no, " +
+					"smmft.smmfg_no as smmfg_no,	 " +
+					"smmft.regist_kbn as regist_kbn " +
+				"from " +
+					"sales sal " +
+				"inner join sales_monthly_membership_fee_tickets smmft on " +
+					"smmft.company_cd = /*companyCd*/ " +
+					"and smmft.company_cd = sal.company_cd " +
+					"and smmft.used_office_cd = sal.office_cd " +
+					"and smmft.used_term_id = sal.sal_term_id " +
+					"and smmft.used_sales_no = sal.sales_no " +
+					"and smmft.used_kbn = '" + HmConst.USE_KBN_COURSE_USED + "' " +
+				"inner join sales_monthly_membership_fee_payment smmfp on " +
+					"smmfp.company_cd = smmft.company_cd " +
+					"AND smmfp.office_cd = smmft.office_cd " +
+					"AND smmfp.term_id = smmft.term_id " +
+					"AND smmfp.smmfg_no = smmft.smmfg_no " +
+					"AND smmfp.smmfp_no = smmft.smmfp_no " +
+					"AND smmfp.regist_kbn = smmft.regist_kbn " +
+				"inner join sales_monthly_membership_fee_goods smmfg  on " +
+					"smmfp.company_cd = smmfg.company_cd " +
+					"AND smmfp.office_cd = smmfg.office_cd " +
+					"AND smmfp.term_id = smmfg.term_id " +
+					"AND smmfp.smmfg_no = smmfg.smmfg_no " +
+				"inner join sales_staff ss on " +
+					"ss.company_cd = sal.company_cd " +
+					"AND ss.smmft_office_cd = sal.office_cd " +
+					"AND ss.smmft_term_id = sal.sal_term_id " +
+					"AND ss.sales_no = sal.sales_no " +
+					"AND ss.smmfp_no = smmft.smmfp_no " +
+					"AND ss.smmft_no = smmft.smmft_no " +
+					"AND ss.smmfg_no = smmft.smmfg_no " +
+					"AND ss.smmft_regist_kbn = smmft.regist_kbn " +
+					"AND ss.sales_details_no is null " +
+					"AND ss.ha_user_id = /*haUserId*/ " +		// 施術担当者ID
+					"AND ss.use_kbn = '" + HmConst.USE_KBN_COURSE_USED + "' " +
+				"inner join hansoku_user_of_period huop on " +
+					"huop.company_cd = sal.company_cd " +
+					"AND huop.ha_user_id = ss.ha_user_id " +
+					"AND huop.op_start_date <= sal.sal_sales_date " +
+					"AND huop.op_end_date > sal.sal_sales_date " +
+				"left join reservation rsv on " +
+					"rsv.company_cd = sal.company_cd " +
+					"AND rsv.sal_office_cd = sal.office_cd " +
+					"AND rsv.sal_term_id = sal.sal_term_id " +
+					"AND rsv.sales_no = sal.sales_no " +
+				"left join reservation_staff rss on " +
+					"rss.company_cd = rsv.company_cd " +
+					"AND rss.office_cd = rsv.office_cd " +
+					"AND rss.term_id = rsv.term_id " +
+					"AND rss.reservation_cd = rsv.reservation_cd " +
+					"AND rss.ha_user_id = /*haUserId*/ " +
+				"WHERE " +
+				"sal.company_cd = /*companyCd*/ " +
+			"AND sal.office_cd = /*officeCd*/ " +
+			"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +
+			"AND sal.sal_open_date >= to_date(/*startDate*/, '" + HmConst.FORMAT_YYYYMMDD + "') " +
+			"AND sal.sal_open_date <= to_date(/*startDate*/, '" + HmConst.FORMAT_YYYYMMDD + "') + (cast('1 days' AS INTERVAL) * /*daysCount*/) - (cast('1 days' AS INTERVAL) * 1) " +
+			"AND sal.sal_company_sales_flag = false " +
 
 			") gdsdata " +
 			"ON " +

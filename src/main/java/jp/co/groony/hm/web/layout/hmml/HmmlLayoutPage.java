@@ -752,6 +752,16 @@ public class HmmlLayoutPage extends HmmlPage {
 		// 相対パス指定でなければ本番リリース前に試験ができないので相対パスを使用する
 		return "../../hmml/hmml010/hmml01080.html" + this.getUrlParam();
 	}
+	
+	/**
+	 * 未使用月会費・回数券 リンク
+	 * @return String
+	 * @throws IOException
+	 */
+	public String getgoMonthlyTicketsHref() throws IOException {
+		// 相対パス指定でなければ本番リリース前に試験ができないので相対パスを使用する
+		return "../../hmml/hmml010/hmml01082.html" + this.getUrlParam();
+	}
 
 	/**
 	 * 未使用コースチケット・回数券 リンク 表示・非表示判定

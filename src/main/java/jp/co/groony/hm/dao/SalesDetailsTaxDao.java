@@ -95,4 +95,47 @@ public interface SalesDetailsTaxDao {
 	)
 	@Arguments({})
 	public void updateDataArchiveSyncKbn();
+	
+	/**
+	 * 月額チケットを解約する場合の売上明細税の合計計算。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql( "SELECT  " +
+					"COUNT(1) " +
+				"FROM " +
+					"sales_details_tax " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
+	public int countSalesDatailsTaxSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
+	
+	/**
+	 * 月額券の解約時の売上明細税の削除。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql( "DELETE  " +
+				"FROM " +
+					"sales_details_tax " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
+	public int deleteSalesDatailsTaxSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 }

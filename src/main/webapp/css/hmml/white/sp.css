@@ -28,6 +28,13 @@ img												{max-width:100%;}
 #navigation .navReserveList,
 #navigation .navProfile							{}
 #navigation li::before							{}
+#navigation li.navMonthlyTickets a				{font-feature-settings:"palt";}
+#navigation li.navMonthlyTickets a				{font-feature-settings:"palt"; letter-spacing:-0.2px;}
+
+#navigation .navReserve,
+#navigation .navReserveList,
+#navigation .navProfile							{}
+#navigation li::before							{}
 #navigation li.navCourseTickets a				{font-feature-settings:"palt";}
 #navigation li.navChargeTickets a				{font-feature-settings:"palt"; letter-spacing:-0.2px;}
 
@@ -403,6 +410,12 @@ table.TimePrice .SP_Price				{padding-left:15px;}
 #hmml01081Form table.formTable td.goodsname							{width:auto;}
 #hmml01081Form table.formTable td.useableprice							{width:90px;}
 #hmml01081Form table.formTable td.limitdate							{width:110px;}
+
+/* hmml01082.html
+--------------------------------------------------------------- */
+#hmml01082Form table.formTable td.ctdnone								{width:20px;}
+#hmml01082Form table.formTable td.smmfgname								{width:auto;}
+#hmml01082Form table.formTable td.ctduse								{width:70px; text-align:right;}
 
 /* hmml01090.html
 --------------------------------------------------------------- */

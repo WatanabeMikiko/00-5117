@@ -137,6 +137,16 @@ public class GoodsDetailsDto implements Serializable {
 	 */
 	private Boolean totalTimeKbn;
 
+	/**
+	 * 税区分(0:税込 1:税抜 2:非課税)
+	 */
+	private String stkTaxKbn;
+
+	/**
+	 * 軽減税率フラグ 軽減税率:true、軽減税率以外:false
+	 */
+	private Boolean vatReliefFlag;
+
 	/*----------------------------------------------*/
 	/* 表示項目等									*/
 	/*----------------------------------------------*/
@@ -958,5 +968,33 @@ public class GoodsDetailsDto implements Serializable {
 	 */
 	public void setLiveMembersDispKbn(String liveMembersDispKbn) {
 		this.liveMembersDispKbn = liveMembersDispKbn;
+	}
+
+	/**
+	 * @return stkTaxKbn
+	 */
+	public String getStkTaxKbn() {
+		return stkTaxKbn;
+	}
+
+	/**
+	 * @param stkTaxKbn セットする stkTaxKbn
+	 */
+	public void setStkTaxKbn(String stkTaxKbn) {
+		this.stkTaxKbn = stkTaxKbn;
+	}
+
+	/**
+	 * @return vatReliefFlag
+	 */
+	public Boolean getVatReliefFlag() {
+		return vatReliefFlag;
+	}
+
+	/**
+	 * @param vatReliefFlag セットする vatReliefFlag
+	 */
+	public void setVatReliefFlag(Boolean vatReliefFlag) {
+		this.vatReliefFlag = vatReliefFlag;
 	}
 }

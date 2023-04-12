@@ -170,22 +170,49 @@ public class Hmma02400Logic extends Hmma024Logic {
 			skey.setSchTechFlg(true);
 			skey.setSchSellFlg(true);
 			skey.setSchWorkFlg(true);
+			skey.setTicketsTab(true);
+			skey.setTicketsTabAll(true);
+			skey.setSchCourse(true);
+			skey.setSchCharge(true);
+			skey.setSchMonthly(true);
 		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_TECH_AND_SELL)){
 			skey.setSchTechFlg(true);
 			skey.setSchSellFlg(true);
 			skey.setSchWorkFlg(false);
+			skey.setTicketsTab(false);
 		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_TECH)){
 			skey.setSchTechFlg(true);
 			skey.setSchSellFlg(false);
 			skey.setSchWorkFlg(false);
+			skey.setTicketsTab(false);
 		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_SELL)){
 			skey.setSchTechFlg(false);
 			skey.setSchSellFlg(true);
 			skey.setSchWorkFlg(false);
+			skey.setTicketsTab(false);
 		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_WORK)){
 			skey.setSchTechFlg(false);
 			skey.setSchSellFlg(false);
 			skey.setSchWorkFlg(true);
+			skey.setTicketsTab(false);
+		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_TICKETS)) {
+			skey.setTicketsTab(true);
+			skey.setTicketsTabAll(false);
+	 		skey.setSchCourse(true);
+	 		skey.setSchCharge(false);
+	 		skey.setSchMonthly(false);
+		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_CHARGE)){
+			skey.setTicketsTab(true);
+			skey.setTicketsTabAll(false);
+	 		skey.setSchCourse(false);
+	 		skey.setSchCharge(true);
+	 		skey.setSchMonthly(false);
+		}else if(page.selectSalesKbnTab02400.equals(Hmma02400Page.SALES_KBN_TAB_MONTHLY)){
+			skey.setTicketsTab(true);
+			skey.setTicketsTabAll(false);
+	 		skey.setSchCourse(false);
+	 		skey.setSchCharge(false);
+	 		skey.setSchMonthly(true);
 		}
 
 		//部門コード

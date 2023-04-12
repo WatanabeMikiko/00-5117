@@ -529,7 +529,13 @@ public class Hmma02495Page extends Hmma024Page{
 	public Class<?> doHmma024A3(){
 		return Hmma024A3Page.class;
 	}
-
+	/**
+     *月会費制-購入一覧画面遷移
+     * @return
+     */
+    public Class<?> doHmma024E5() {
+        return Hmma024E5Page.class;
+    }
 	/**
 	 * 自画面内ページ遷移
 	 * @return

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>月会費制-付与チケット詳細   </title>
+<link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hm.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css" />
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+
+<script language="JavaScript" src="../../../js/ajax.js"></script>
+<script language="JavaScript" src="../../../js/kumu.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024E8.js"></script>
+
+
+<script type="text/javascript">
+
+//カレンダー
+$(document).ready(function(){
+	$('.billTable > table > tbody > tr:odd > td.billStuff').css('background-color', '#f7f7f5');
+	// 日付入力Datepickerの設定
+	$('#limitDate').datepicker({
+		showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"開始日付",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin:['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月']
+	});
+  $("input[name$='usedDate'][type='text']").datepicker({
+		showOn: 'button',
+			buttonImage: '../../../img/jquery/datepicker/calendar.gif',
+			buttonImageOnly: true,
+			buttonText:"使用日",
+			dateFormat: 'yy/mm/dd',
+			showMonthAfterYear: true,
+			dayNamesMin:['日','月','火','水','木','金','土'],
+			monthNames:['年1月','年2月','年3月','年4月','年5月','年6月','年7月','年8月','年9月','年10月','年11月','年12月'],
+			showOn:"off"
+	});
+});
+
+</script>
+</head>
+<body>
+	<form id="hmma024E8Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
+	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a id="" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>付与チケット詳細&nbsp;&nbsp;<span class="light"></span>&nbsp;</h2>
+		<input type="hidden" id="editKbn "/>
+		<!-- 標準メッセージ -->
+		<div id="messageDisp" style="dummy">
+			<div class="warning tableBack fRed">
+				<span id="messages" class="stames"></span>
+			</div>
+		</div>
+		<h3>基本情報</h3>
+		<div class="tableBackBottom pb5 pl15 pr15">
+			<table width="100%" class="normalTable">
+				<tbody id="salesMonthlyMembershipFeeGoodsDto">
+					<tr>
+						<th class="nowrap" style="width:80px;"><p>契約日</p></th>
+						<td style="width:120px;"><p><span id="contractDate" te:omittag="true"></span></p></td>
+						<th class="nowrap" style="width:90px;"><p>契約担当者</p></th>
+						<td style="width:150px;"><p><span id="contractPersonnelName" te:omittag="true"></span></p></td>
+						<th class="nowrap" style="width:100px;"><p>売上店舗</p></th>
+						<td colspan="3"><p><span id="ofName" te:omittag="true"></span></p></td>
+					</tr>
+					<tr>
+						<th class="nowrap">レシート番号</th>
+						<td><p><span id="receiptNo" te:omittag="true"></span></p></td>
+						<th class="nowrap"><p>商品名</p></th>
+						<td><p><span id="goodsName" te:omittag="true"></span></p></td>
+						<th class="nowrap"><p>顧客名</p></th>
+						<td style="width:140px;"><p><span id="kyaName" te:omittag="true"></span></p></td>
+						<th class="nowrap" style="width:90px;"><p>会員番号</p></th>
+						<td><p><span id="kyaPublicKaiinNo" te:omittag="true"></span></p></td>
+					</tr>
+					<tr>
+						<th class="nowrap">利用開始日</th>
+						<td><p><span id="effectiveStartDate" te:omittag="true"></span></p></td>
+						<th class="nowrap">有効期限</th>
+						<td><p><span id="dateOfExpiry" te:omittag="true"></span></p></td>
+						<th class="nowrap">利用回数/月間</th>
+						<td colspan="3">
+							<span id="isInfinite" te:omittag="true">
+								<p>無制限</p>
+							</span>
+							<span id="isNotInfinite" te:omittag="true">
+								<p><span id="numberOfUsesPerMonth" te:omittag="true"></span></p>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<th><p>売上金額</p></th>
+						<td><p><span id="salesAmount" te:omittag="true"></span><span class="mTani">円</span></p></td>
+						<th class="nowrap">売上計上日</th>
+						<td><p><span id="salesPostingDay" te:omittag="true"></span>日</p></td>
+						<th class="nowrap">次回売上計上日</th>
+						<td><p><span id="nextSalesPostingDate" te:omittag="true"></span></p></td>
+						<th class="nowrap">期限日</th>
+						<td><p><span id="deadLine" te:omittag="true"></span>日</p></td>
+					</tr>
+					<tr>
+						<th class="nowrap"><p>決済方法</p></th>
+						<td><p><span id="paymentMethod" te:omittag="true"></span></p></td>
+						<th class="nowrap">計上時決済方法</th>
+						<td><p><span id="accountSettlementMethod" te:omittag="true"></span></p></td>
+						<th class="nowrap">計上時ステータス</th>
+						<td colspan="3"><p><span id="accountingStatus" te:omittag="true"></span></p></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<h3>チケット内容</h3>
+		<div class="tableBackBottom">
+			<table width="100%">
+				<tr>
+					<td class="tableBackBottom pl15 pr15 pt10 pb5">
+						<table width="100%">
+							<tr>
+								<td align="right">
+								</td>
+								<td class="vTop" align="right">
+									<div class="pager fright">
+										<span id="isdspPrevFlg-11" te:omittag="true">
+											<a onclick="movePage024('024E8','doMoveSelfPage',0,false,true,false,false,false,0)" class="ml30" style="text-decoration: none;">
+												<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+											</a>
+										</span>
+										<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+											<a onclick="movePage024('024E8','doMoveSelfPage',0,false,false,true,false,false,0)" style="text-decoration: none;">
+												次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+											</a>&nbsp;
+										</span>
+									</div>
+									<p class="f10 fright"><span id="isEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件</span><span id="isNotEmptyList" te:omittag="true"><span id="allDataCnt" te:omittag="true"/>件中（<span id="dispCntFrom"/>－<span id="dispCntTo"/>）</span></p>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+			<table width="100%" class="maillist">
+				<tr class="maillist_title">
+					<td colspan="1" rowspan="1">
+						<p>使用</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>使用日</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>回数</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>予約日時</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>使用店舗名</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>使用レシート番号</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>施術名称</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>施術時間</p>
+					</td>
+					<td colspan="1" rowspan="1">
+						<p>金額</p>
+					</td>
+				</tr>
+				<tbody id="salesMonthlyMembershipFeeTicketsItems" >
+					<tr id="detailsrow" name="dummy" class="dummy">
+						<!-- <input type="hidden" id="salesMonthlyMembershipFeeTicketsIndex"/> -->
+						<span id="isdoSetValueDsp" te:omittag="true">
+						  <td style="width: 60px;">
+						    <span id="isExistsUsedReceiptNo-1" te:omittag="true">
+						      <a id="usedKbnLnk" onclick="dummy" style="width: 150px;">
+						        <span id="isTickestUsed" te:omittag="true">
+						          <p class="ticketState ticketOff">使用済</p>
+						        </span>
+						        <span id="isNotTickestUsed" te:omittag="true">
+						          <p class="ticketState ticketOn">未使用</p>
+						        </span>
+						      </a>
+						    </span>
+						    <span id="isNotExistsUsedReceiptNo-1" te:omittag="true">
+						      <a id="usedKbnLnk" onclick="dummy" style="width: 150px;">
+						        <span id="isTickestUsed" te:omittag="true">
+						          <p class="ticketState ticketOff">使用済</p>
+						        </span>
+						        <span id="isNotTickestUsed" te:omittag="true">
+						          <p class="ticketState ticketOn">未使用</p>
+						        </span>
+						      </a>
+						    </span>
+						    <input type="hidden" id="usedKbn" />
+						  </td>
+						  <td width="60">
+						    <span id="isExistsUsedReceiptNo-2" te:omittag="true">
+						      <p>
+						        <span id="usedDate-1" te:omittag="true" />
+						      </p>
+						      <input type="hidden" id="usedDate" />
+						    </span>
+						    <span id="isNotExistsUsedReceiptNo-2" te:omittag="true">
+						      <input type="text" id="usedDate" title="使用日" class="inputText inputTextTime disabled" disabled="disabled" onkeypress="enterCancel(event||window.event);" />
+						      <span id="usedDateMessage" class="valimes" /></span>
+						  </td>
+						</span>
+						<span id="isNotdoSetValueDsp" te:omittag="true">
+							<td style="width: 60px;">
+								<p>
+							        <span id="isTickestUsed" te:omittag="true">
+							          使用済
+							        </span>
+							        <span id="isNotTickestUsed" te:omittag="true">
+							          未使用
+							        </span>
+						        </p>
+						  </td>
+						  <td width="60">
+						      <p>
+						        <span id="usedDate-1" te:omittag="true" />
+						      </p>
+						  </td>
+						</span>
+						<td width="60">
+							<p><span id="roundNo" te:omittag="true"></span>回目</p>
+						</td>
+						<td width="60">
+							<p><span id="reservationStartTime" te:omittag="true"></span></p>
+						</td>
+						<td width="60">
+							<p><span id="storeName" te:omittag="true"></span></p>
+						</td>
+						<td width="60">
+							<p><span id="receiptNo" te:omittag="true"></span></p>
+						</td>
+						<td width="60">
+							<p><span id="smmfgName" te:omittag="true"></span></p>
+						</td>
+						<td width="60">
+							<p><span id="workingMins" te:omittag="true"></span>分</p>
+						</td>
+						<td width="60">
+							<p><span id="saleProceeds" te:omittag="true"></span>円</p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<span id="issalesMonthlyMembershipFeeTicketsItemsZero" te:omittag="true">
+			<div class="tableBack pt10 pl15 pr15 pb10">
+				<p class="commentBox">データは見つかりませんでした。</p>
+			</div>
+	    	</span>
+		</div>
+		<div class="pt15 pb15">
+		  <table width="100%">
+		    <tr>
+		      <td width="320">&nbsp;</td>
+		      <td class="pagerBottom" align="center">&nbsp; <span id="isdspPrevFlg-21" class="prev">
+		          <a onclick="movePage024('024E8','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration: none;">
+		            <img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom: 5px; _margin-bottom: 4px;" />前へ </a>
+		        </span>
+		        <span id="pageItems-21">
+		          <span id="isNotnowPageFlg" te:omittag="true">
+		            <span>
+		              <a id="pageNumLinksBottom" onclick="dummy">
+		                <span id="page" te:omittag="true" />
+		              </a>
+		            </span>
+		          </span>
+		          <span id="isnowPageFlg" class="stay">
+		            <a>
+		              <span id="page" te:omittag="true" />
+		            </a>
+		          </span>
+		        </span>
+		        <span id="isdspNextFlg-21" class="next">
+		          <a onclick="movePage024('024E8','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ <img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom: 5px; _margin-bottom: 4px;" />
+		          </a>&nbsp; </span>
+		      </td>
+		      <td class="pagerBottom2" width="320" align="right">表示件数:
+		      	<div id="pageLimit024E8Items">
+		          <input type="hidden" id="pageLimit024E8Index" style="display: none;" />
+		          <span id="pageLimitList" class="dummy">
+		            <a id="doSelectPageLimitLinks" onclick="dummy">
+		              <span id="value" te:omittag="true" />
+		            </a>
+		            <input type="button" id="doSelectPageLimit" style="display: none;" />
+		          </span>
+		        </div>
+		      </td>
+		    </tr>
+		  </table>
+		</div>
+		<div class="tableBackBottom pt10 pl15 pr15 pb10">
+			<span id="isdoSetValueDsp"  te:omittag="true">
+				<a id="doSetValueLink" onclick="linkSubmit('doSetValue');" class="btn btn_4c centerAuto">設定</a>
+				<input type="submit" id="doSetValue" value="設定する" onclick="return saveConfirm();" class="btn" style="display:none;" />
+			</span>
+		</div>
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a id="doBackLink" onclick="linkSubmit('doBack');" class="backSamePage">戻る</a>
+			<input type="submit" id="doBack" value="戻る" class="btn" style="display:none;" />
+		</div>
+
+		<input type="submit" id="doMoveSelfPage" style="display:none;"/>
+
+		<input type="hidden" id="pageNum024E8"/>
+		<input type="hidden" id="sortType024E8"/>
+		<input type="hidden" id="pageLimit024E8ItemsSave" />
+		<input type="hidden" id="page024E8"/>
+		<input type="hidden" id="clkPrevFlg024E8"/>
+		<input type="hidden" id="clkNextFlg024E8"/>
+		<input type="hidden" id="clkPrevBlockFlg024E8"/>
+		<input type="hidden" id="clkNextBlockFlg024E8"/>
+		<input type="hidden" id="clkLastFlg024E8"/>
+		<input type="hidden" id="lastPageNum024E8"/>
+
+		<input type="hidden" id="year-30"/>
+		<input type="hidden" id="month-30"/>
+	</form>
+</body>
+</html>

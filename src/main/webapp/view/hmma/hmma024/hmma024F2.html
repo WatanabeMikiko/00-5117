@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>月会費制-購入一覧-登録-商品のエクスポート</title>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/common.css"/>
+<link type="text/css" rel="stylesheet" href="../../../css/hmma/hmma.css"/>
+
+<!-- 売上管理スタイルシート -->
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button_bk.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<script LANGUAGE="javascript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+
+</head>
+<body>
+	<form id="hmma024F2Form" onSubmit="return doubleSubmitChk()">
+<table class="blankWindowTitle">
+	<tr>
+		<td width="180">
+			<img src="../../../img/hmma/header/blank_logo.png" class="logo" alt="PowerKnowledge" />
+		</td>
+		<td>
+			<a onclick="parent.close();" class="btnBlankClose">閉じる</a>
+		</td>
+	</tr>
+</table>
+
+<!-- 一覧表示条件 -->
+<h3 class="mb0" style="border-bottom:1px solid #9e9e9d;">
+	<div class="fleft">
+		<span id="selectNameDsp" style="display:none" >【<span id="selectName-1" te:omittag="true"/>】</span>
+		更新履歴一覧
+	</div>
+</h3>
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
+<!-- 一覧表示 -->
+<div class="pt10 pb5">
+<table width="100%">
+	<tr>
+		<td class="tableBackBottom pl15 pr15 pt10 pb5">
+			<table width="100%">
+				<tr>
+					<td align="right">
+					</td>
+					<td class="vTop" align="right">
+						<div class="pager fright">
+							<span id="isdspPrevFlg-11" te:omittag="true">
+								<a onclick="movePage024('024F2','doMoveSelfPage',0,false,true,false,false,false,0)" class="ml30" style="text-decoration: none;">
+									<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
+								</a>
+							</span>
+							<span id="isdspNextFlg-11" te:omittag="true">&nbsp;|
+								<a onclick="movePage024('024F2','doMoveSelfPage',0,false,false,true,false,false,0)" style="text-decoration: none;">
+									次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
+								</a>&nbsp;
+							</span>
+						</div>
+						<p class="f10 fright"><span id="allDataCnt" te:omittag="true"/>件中(<span id="dispCntFrom" te:omittag="true"/>-<span id="dispCntTo" te:omittag="true"/>)</p>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+<table width="100%" class="maillist">
+	<tr class="maillist_title">
+		<td><p><b>更新日時</b></p></td>
+		<td><p><b>更新者</b></p></td>
+		<td><p><b>売上店舗</b></p></td>
+		<td><p><b>会員番号</b></p></td>
+		<td><p><b>顧客名</b></p></td>
+		<td><p><b>商品名</b></p></td>
+		<td><p><b>売上金額</b></p></td>
+		<td><p><b>売上計上日</b></p></td>
+		<td><p><b>期限日</b></p></td>
+		<td><p><b>利用回数/月間</b></p></td>
+		<td><p><b>決済方法</b></p></td>
+		<td><p><b>次回売上計上日</b></p></td>
+		<td><p><b>次回利用開始日</b></p></td>
+		<td><p><b>次回有効期限</b></p></td>
+		<td><p><b>ステータス</b></p></td>
+		<td><p><b>退会日</b></p></td>
+	</tr>
+	<tbody id="salesMonthlyMembershipFeeGoodsHistoryItems" te:omittag="true">
+		<tr id="salesHistoryrow" class="dummy">
+			<input type="hidden" id="salesMonthlyMembershipFeeGoodsHistoryIndex"/>
+			<td><span id="timestamp" te:omittag="true" /></td>
+			<td><span id="updUserName" te:omittag="true" /></td>
+			<td class="nowrap" width="30"><span id="ofName" te:omittag="true" /></td>
+			<td><span id="kyaPublicKaiinNo" te:omittag="true" /></td>
+			<td><span id="kyaName" te:omittag="true" /></td>
+			<td><span id="goodsName" te:omittag="true" /></td>
+			<td><span id="saleProceeds" te:omittag="true" /><span class="mTani">円</span></td>
+			<td><span id="salesPostingDay" te:omittag="true" /></td>
+			<td><span id="deadline" te:omittag="true" /></td>
+			<td><span id="usageFrequency" te:omittag="true" /></td>
+			<td><span id="paymentMethodName" te:omittag="true" /></td>
+			<td><span id="nextSalesPostingDate" te:omittag="true" /></td>
+			<td><span id="useStartDate" te:omittag="true" /></td>
+			<td><span id="expirationDate" te:omittag="true" /></td>
+			<td><span id="accountingStatus" te:omittag="true" /></td>
+			<td><span id="withdrawalDate" te:omittag="true" /></td>
+		</tr>
+	</tbody>
+ </table>
+</div>
+<div class="tableBackBottom pt15 pb15">
+	<table width="100%">
+		<tr>
+			<td width="320">
+				&nbsp;
+			</td>
+			<td class="pagerBottom" align="center">&nbsp;
+				<span id="isdspPrevFlg-21" class="prev"><a onclick="movePage024('024F2','doMoveSelfPage',0,false,true,false,false,false,0);" style="text-decoration:none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" />前へ</a></span><span id="pageItems-21"><span id="isNotnowPageFlg" te:omittag="true"><span><a id="pageNumLinksBottom" onclick="dummy"><span id="page" te:omittag="true"/></a></span></span><span id="isnowPageFlg" class="stay"><a><span id="page" te:omittag="true"/></a></span></span><span id="isdspNextFlg-21" class="next"><a onclick="movePage024('024F2','doMoveSelfPage',0,false,false,true,false,false,0);" style="text-decoration: none;">次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px;_margin-bottom:4px;" /></a>&nbsp;</span>
+			</td>
+			<td class="pagerBottom2" width="320" align="right">
+				表示件数:
+				<div id="pageLimit024F2Items"><input type="hidden" id="pageLimit024F2Index" style="display:none;"/><span id="pageLimitList" class="dummy"><a id="doSelectPageLimitLinks" onclick="dummy"><span id="value" te:omittag="true"/></a><input type="button" id="doSelectPageLimit" style="display:none;"/></span></div>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBackTop centerAlign pt10">
+	<a onclick="parent.close();" class="btn btn_4c centerAuto mb15"><img src="../../../img/hmma/icon/close.png" />閉じる</a>
+</div>
+
+		<input type="submit" id="doMoveSelfPage" style="display: none;" />
+		<!-- save data 02400 -->
+		<input type="hidden" id="pageNum024F2" /> <input type="hidden"
+			id="pageLimit024F2ItemsSave" /> <input type="hidden" id="page024F2" />
+		<input type="hidden" id="clkPrevFlg024F2" /> <input type="hidden"
+			id="clkNextFlg024F2" /> <input type="hidden"
+			id="clkPrevBlockFlg024F2" /> <input type="hidden"
+			id="clkNextBlockFlg024F2" /> <input type="hidden"
+			id="clkLastFlg024F2" /> <input type="hidden" id="lastPageNum024F2" />
+		<input type="hidden" id="schTenpoGroup" /> <input type="hidden"
+			id="smmfgNo4Param" /> <input type="hidden" id="officeCd4Param" /> <input
+			type="hidden" id="termId4Param" />
+	</form>
+
+</body>
+</html>

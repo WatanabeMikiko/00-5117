@@ -178,6 +178,7 @@ public class Hmmk01005Page extends Hmmk010Page {
 				}
 			}
 		}
+		
 		this.priceInputFlg = false;
 		if (goodsIdList.size() > 0) {
 			this.priceInputFlg = this.hmmk01005Logic.isCountPriceInputFlg(reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), goodsIdList);

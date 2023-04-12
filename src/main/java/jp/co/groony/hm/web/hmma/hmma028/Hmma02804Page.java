@@ -31,6 +31,7 @@ import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.dto.SalesExpHistoryDto;
 import jp.co.groony.hm.dto.SalesHistoryDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.logic.CustomizeReservationReceptLogic;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.hm.web.hmma.hmma090.Hmma09000Logic;
@@ -333,6 +334,15 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			this.goodsIdItemsCnt = null;
 			selectedSalesCourseTicketsDetailsDtoItems = null;
 		}
+		
+		//顧客選択から来た場合、予約担当者を初期化
+				if( GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02802.html")
+						|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02801.html") ){
+					this.tantouIdItems = null;
+					this.goodsIdItems = null;
+					this.goodsIdItemsCnt = null;
+					selectedSalesMonthlyMembershipFeeTicketsDtoItems = null;
+				}
 
 //		// 画面権限のチェック
 //		if (false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto,PAGE_ID, PAGE_ID)) {
@@ -544,7 +554,8 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			} else if (GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02813.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02814.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02816.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02805.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02806.html")
-					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02821.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02840.html")) {
+					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02821.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02840.html")
+					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02822.html")) {
 					// 2019/5 上記へ更新（１行）
 					// || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02821.html")) {
 
@@ -832,8 +843,8 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		// 予約登録
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems);
 
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;
@@ -845,6 +856,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 		}
 		if (!this.specificEquipmentUseFlg) {
 			if (this.hmma02804Logic.isSalesCourseTicketUseEquipment(this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.selectedSalesCourseTicketsDetailsDtoItems)) {
+				this.specificEquipmentUseFlg = true;
+			}
+		}
+		if (!this.specificEquipmentUseFlg) {
+			if (this.hmma02804Logic.isSalesMonthlyTicketUseEquipment(this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems)) {
 				this.specificEquipmentUseFlg = true;
 			}
 		}
@@ -932,6 +948,24 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
     		}
 		}
 		salesCourseTicketsDetailsDtoList = null;
+		
+		// Only the Monthly Membership added this time
+		List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoList = new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
+		for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+			if (salesMonthlyMembershipFeeTicketsDto.getReservationCd() == null) {
+				salesMonthlyMembershipFeeTicketsDtoList.add(salesMonthlyMembershipFeeTicketsDto);
+			}
+		}
+		if (salesMonthlyMembershipFeeTicketsDtoList.size() > 0) {
+			if (!this.specificEquipmentUseFlg) {
+				if (this.hmma02804Logic.isSalesMonthlyTicketUseEquipment(this.getHansokuUserDto().getCompanyCd(),
+						this.officeCd, salesMonthlyMembershipFeeTicketsDtoList)) {
+					this.specificEquipmentUseFlg = true;
+				}
+			}
+		}
+		salesMonthlyMembershipFeeTicketsDtoList = null;
+				
 		/*
 		//予約更新は予約削除→予約追加で行う（自分の端末IDで登録しないとシーケンスが狂うため）※バックエンドの端末IDは0
 		this.hmma02804Logic.deleteReservation(oldRDto);
@@ -957,7 +991,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 		// 予約登録
 		this.hmma02804Logic.updateReservation(oldRDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
 				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems,
-				this.goodsTantouReservationDetailsDtoItems);
+				this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.goodsTantouReservationDetailsDtoItems);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;

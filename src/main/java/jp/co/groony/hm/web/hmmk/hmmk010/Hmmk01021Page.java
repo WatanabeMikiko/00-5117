@@ -24,6 +24,7 @@ import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -90,6 +91,20 @@ public class Hmmk01021Page extends Hmmk010Page {
 	 */
 	@PageScope
 	public String goodsName;					// Teedaが設定
+	
+	/**
+	 * ヘッダメッセージ
+	 * セッションタイムアウトなど
+	 * （エラー発生時に画面を触れないようにした allMessagesは予約時のチェックでしようするので別にした）
+	 */
+	@PageScope
+	public String header_err_msg;
+	
+	/**
+	 * header_err_msg エラーメッセージ表示
+	 */
+	@PageScope
+	public boolean errFlg;
 
 	/**
 	 * カレンダーページテキスト編集エリア
@@ -229,6 +244,22 @@ public class Hmmk01021Page extends Hmmk010Page {
 	 * @return
 	 */
 	public Class<?> doSerch() throws ParseException {
+		
+		//for validation of reservation date, effective start date and expiration date
+		Date effectiveStrtDate = null;
+		Date expirationDate = null;
+		boolean diff = false;
+		
+		for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+			effectiveStrtDate = ssmmft.getEffectiveStartDate();
+			expirationDate = ssmmft.getExpirationDate();
+			
+			diff = isWithinRange(this.reservationDateYM, effectiveStrtDate, expirationDate);
+			if(diff == false) {
+				FacesMessageUtil.addWarnMessage("Wapp5024");
+				return null;
+			}
+		}
 
 		if(this.isCustomizeOMG()){
 			this.initialFlg = false;
@@ -238,6 +269,14 @@ public class Hmmk01021Page extends Hmmk010Page {
 		this.serch();
 
 		return null;
+	}
+	
+	/**
+	 * Function to check whether the reservation date is within
+	 * the monthly subscription
+	 */
+	public boolean isWithinRange(Timestamp rsvDate, Date startDate, Date endDate) {
+		   return !(rsvDate.before(startDate) || rsvDate.after(endDate));
 	}
 
 	/**
@@ -267,7 +306,8 @@ public class Hmmk01021Page extends Hmmk010Page {
 		this.freeTimeItems =
 			this.hmmk01021Logic.getResrvTimeHourList( this,
 					this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.tantouId, this.reservationDate,
-					this.serviceTotalTime, reservMarginValue, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+					this.serviceTotalTime, reservMarginValue, this.rsvGoodsGroupDtoItems, goodsIdList, 
+					this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		goodsIdList = null;
 

@@ -8,13 +8,14 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * ご予約 担当者の選択 ページクラス
@@ -99,7 +100,7 @@ public class Hmmk01015Page extends Hmmk010Page {
 	 * 指名無し枠数
 	 */
 	private int scNotNominateCapacity = 0;
-
+	
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -137,16 +138,26 @@ public class Hmmk01015Page extends Hmmk010Page {
 		if ("".equals(this.tantouId)) this.tantouId = null;
 
 		List<String> goodsIdList = new ArrayList<String>();
-		for (ReservationDetailsDto rdDto : this.serviceItems) {
-			goodsIdList.add((String)rdDto.getGoodsId());
+		if(this.serviceItems != null) {
+			for (ReservationDetailsDto rdDto : this.serviceItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
 		}
+		
 		//サービスリストのコースチケット利用には商品IDが入っていない(回目が入っている)ので選択したチケット詳細から商品IDを追加
 		if (this.selectedSalesCourseTicketsDetailsDtoItems != null) {
 			for (SalesCourseTicketsDetailsDto sctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
 				goodsIdList.add(sctdDto.getGoodsId());
 			}
 		}
-
+		
+		//サービス一覧の月額利用券にプロダクトIDが含まれていないため、選択したチケット詳細からプロダクトIDを追加（回数を含む）
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto smmftDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				goodsIdList.add(smmftDto.getGoodsId());
+			}
+		}
+		
 		// 担当者リスト
 		this.staffDtoItems = this.hmmk01015Logic.getHansokuUserDataList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd, goodsIdList);
 
@@ -188,16 +199,18 @@ public class Hmmk01015Page extends Hmmk010Page {
 		this.reservationDto.setTantouName(this.tantouName);
 
 		// 商品を選択またはチケットを選択
-		if (this.ticketsSelectedFlg || this.hmmk01015Logic.validate(this)) {
+		if (this.ticketsSelectedFlg || this.monthlyMembershipFeePaymentSelectedFlg || this.hmmk01015Logic.validate(this)) {
 			// 選択されたサービスに要する時間
-			this.serviceTotalTime = this.hmmk01015Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
+			this.serviceTotalTime = this.hmmk01015Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 		}else{
 			// 選択されたサービスに要する時間
 			this.serviceTotalTime = this.hmmk01015Logic.getServiceTotalTimeUndecided();
 		}
 
 		if (this.tantouId != null) {
-			this.serviceTotalTime.add(Calendar.MINUTE, this.hmmk01015Logic.getAdjustmentTimeTotal(this.sessionCompanyCd, this.tantouId, this.serviceItems));
+			if (this.ticketsSelectedFlg || this.monthlyMembershipFeePaymentSelectedFlg) {
+				this.serviceTotalTime.add(Calendar.MINUTE, this.hmmk01015Logic.getAdjustmentTimeTotal(this.sessionCompanyCd, this.tantouId, this.serviceItems));
+			}
 		}
 
 		if(this.customizeOMGFlg){
@@ -275,6 +288,26 @@ public class Hmmk01015Page extends Hmmk010Page {
 		if (this.serviceTotalTime != null) {
 
 			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTime);
+
+			h = Integer.parseInt(GrDate.timestampToStr(ts, "H"));
+			m = Integer.parseInt(GrDate.timestampToStr(ts, "m"));
+
+		}
+
+		return h*60 + m;
+	}
+	
+	/**
+	 * 予約 施術時間合計を分表示
+	 */
+	public int getServiceTotalTimeMinuteMonthlyMembership() {
+
+		int h = 0;
+		int m = 0;
+
+		if (this.serviceTotalTimeMMTickets != null) {
+
+			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTimeMMTickets);
 
 			h = Integer.parseInt(GrDate.timestampToStr(ts, "H"));
 			m = Integer.parseInt(GrDate.timestampToStr(ts, "m"));

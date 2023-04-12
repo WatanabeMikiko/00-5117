@@ -51,6 +51,11 @@ public class SalesExpHistoryDto extends SalesDto implements Serializable  {
 	private List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsDtoItems;
 
 	/**
+	 * 利用月会費
+	 */
+	private List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems;
+	
+	/**
 	 * 予約の会社コード
 	 */
 	private Integer reservationCompanyCd;
@@ -174,6 +179,21 @@ public class SalesExpHistoryDto extends SalesDto implements Serializable  {
 	public void setSalesCourseTicketsDetailsDtoItems(
 			List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsDtoItems) {
 		this.salesCourseTicketsDetailsDtoItems = salesCourseTicketsDetailsDtoItems;
+	}
+	
+	/**
+	 * @return salesMonthlyMembershipFeeTicketsDtoItems
+	 */
+	public List<SalesMonthlyMembershipFeeTicketsDto> getSalesMonthlyMembershipFeeTicketsDtoItems() {
+		return salesMonthlyMembershipFeeTicketsDtoItems;
+	}
+
+	/**
+	 * @param salesMonthlyMembershipFeeTicketsDtoItems セットする salesMonthlyMembershipFeeTicketsDtoItems
+	 */
+	public void setSalesMonthlyMembershipFeeTicketsDtoItems(
+			List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems) {
+		this.salesMonthlyMembershipFeeTicketsDtoItems = salesMonthlyMembershipFeeTicketsDtoItems;
 	}
 
 	/**

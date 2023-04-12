@@ -278,6 +278,19 @@ function settingJqueryDatePicker() {
 				monthNames : [ '年1月', '年2月', '年3月', '年4月', '年5月', '年6月', '年7月',
 						'年8月', '年9月', '年10月', '年11月', '年12月' ]
 			});
+			
+	$('#dateOfNextSalesRecord').datepicker(
+			{
+				showOn : 'button',
+				buttonImage : '../../../img/jquery/datepicker/calendar.gif',
+				buttonImageOnly : true,
+				buttonText : "終了日付",
+				dateFormat : 'yy/mm/dd',
+				showMonthAfterYear : true,
+				dayNamesMin : [ '日', '月', '火', '水', '木', '金', '土' ],
+				monthNames : [ '年1月', '年2月', '年3月', '年4月', '年5月', '年6月', '年7月',
+						'年8月', '年9月', '年10月', '年11月', '年12月' ]
+			});
 
 
 	$('#registeredDate').datepicker(
@@ -331,6 +344,30 @@ function settingJqueryDatePicker() {
 						'年8月', '年9月', '年10月', '年11月', '年12月' ]
 			});
 	$('#searchUsageEndDate').datepicker(
+			{
+				showOn : 'button',
+				buttonImage : '../../../img/jquery/datepicker/calendar.gif',
+				buttonImageOnly : true,
+				buttonText : "終了日付",
+				dateFormat : 'yy/mm/dd',
+				showMonthAfterYear : true,
+				dayNamesMin : [ '日', '月', '火', '水', '木', '金', '土' ],
+				monthNames : [ '年1月', '年2月', '年3月', '年4月', '年5月', '年6月', '年7月',
+						'年8月', '年9月', '年10月', '年11月', '年12月' ]
+			});
+	$('#searchSalesPostingStartDate').datepicker(
+			{
+				showOn : 'button',
+				buttonImage : '../../../img/jquery/datepicker/calendar.gif',
+				buttonImageOnly : true,
+				buttonText : "終了日付",
+				dateFormat : 'yy/mm/dd',
+				showMonthAfterYear : true,
+				dayNamesMin : [ '日', '月', '火', '水', '木', '金', '土' ],
+				monthNames : [ '年1月', '年2月', '年3月', '年4月', '年5月', '年6月', '年7月',
+						'年8月', '年9月', '年10月', '年11月', '年12月' ]
+			});
+	$('#searchSalesPostingEndDate').datepicker(
 			{
 				showOn : 'button',
 				buttonImage : '../../../img/jquery/datepicker/calendar.gif',
@@ -464,6 +501,19 @@ function settingJqueryDatePicker() {
 		monthNames : [ '年1月', '年2月', '年3月', '年4月', '年5月', '年6月', '年7月',
 				'年8月', '年9月', '年10月', '年11月', '年12月' ]
 	});
+	
+	$('#pausePeriod').datepicker(
+			{
+				showOn : 'button',
+				buttonImage : '../../../img/jquery/datepicker/calendar.gif',
+				buttonImageOnly : true,
+				buttonText : "終了日付",
+				dateFormat : 'yy/mm',
+				showMonthAfterYear : true,
+				dayNamesMin : [ '日', '月', '火', '水', '木', '金', '土' ],
+				monthNames : [ '年1月', '年2月', '年3月', '年4月', '年5月', '年6月', '年7月',
+						'年8月', '年9月', '年10月', '年11月', '年12月' ]
+			});
 
 }
 

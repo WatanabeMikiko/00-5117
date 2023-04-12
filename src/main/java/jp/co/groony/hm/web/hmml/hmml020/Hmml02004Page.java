@@ -577,6 +577,15 @@ public class Hmml02004Page extends HmmlPage{
 	}
 
 	/**
+	 * 未使用月会費回数券 リンク
+	 * @return String
+	 * @throws IOException
+	 */
+	public String getgoHmml03082Href() throws IOException {
+		return "../../hmml/hmml030/hmml03082.html" + this.getUrlParamForApp();
+	}
+	
+	/**
 	 * メイン画像があるか
 	 * @return
 	 */

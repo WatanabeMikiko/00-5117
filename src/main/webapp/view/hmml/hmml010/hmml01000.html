@@ -173,7 +173,7 @@ function checkSvcSearchDetail(name) {
 			if (aItem != null) {
 				var inpItem = getSvcInputItem(aItem);
 				aItem.className = "off";
-				inpItem.checked = false;
+				inpItem.checked = false; 
 			}
 		}
 	} else {
@@ -315,7 +315,7 @@ function checkSvcDetail(name) {
 						aItem2.className = "ticketsactive";
 						break;
 					}
-				}
+				} 
 			}
 		}
 	}
@@ -482,8 +482,8 @@ $(function(){
 					<tbody>
 						<tr class="accordionServiceTr">
 							<td colspan="2">
-								<span id="isCourseTicketFlg" te:omittag="true">
-									<h5 class="coursetickets"><span style="padding-left:4px;">購入済みのコースチケット</span>
+								<span id="isMonthlyMembershipTicketFlg" te:omittag="true">
+									<h5 class="coursetickets"><span style="padding-left:4px;">購入した月額会員チケット</span>
 
 									<span id="isdisplayServicePriceFlg-1" te:omittag="true">
 										<span class="label2 PC-VIEW">料金&nbsp;<span class="txt-en">[Price]</span></span>
@@ -498,21 +498,22 @@ $(function(){
 									</span>
 
 									</h5>
-									<ul id="accordion">
-										<span id="rsvCourseTicketItems" te:omittag="true">
-											<li>
-												<input type="hidden" id="rsvCourseTicketIndex"/>
-												<input type="hidden" id="rsvGoodsGroup"/>
 
-												<a class="tickets" onClick="checkSvcTickets(this.name)" id="anchorIdCourseTickets" name="dummy">
+									<ul id="accordion">
+										<span id="rsvMonthlyMembershipFeePaymentItems" te:omittag="true">
+											<li>
+												<input type="hidden" id="rsvMonthlyMembershipFeePaymentIndex"/>
+												<input type="hidden" id="rsvGoodsGroup-1"/>
+
+												<a class="tickets" onClick="checkSvcTickets(this.name)" id="anchorIdMonthlyMembershipTickets" name="dummy">
 													<div class="section_displayflx">
-														<span id= "isGdsImgCt" te:omittag="true">
+														<span id= "isGdsImgCtMonthlyMem" te:omittag="true">
 															<div class="section_image">
 							    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
 																	<div class="imagebox">
 																		<div class="thumbnail">
 																			<div class="centered">
-																				<img id="rsvGdsGrpImg"  src="dummy" />
+																				<img id="rsvGdsGrpImg-1"  src="dummy" />
 																			</div>
 																		</div>
 																	</div>
@@ -523,21 +524,127 @@ $(function(){
 															<span class="clfx">
 																<span class="ml14" id="goodsGroupName-19"/>
 															</span>
-															<span id="isNotNullCourseTicketText-1" te:omittag="true">
+															<span>
+																<p><span class="f10">有効開始日:&nbsp;<span id="effectiveStartDate-19" te:omittag="true"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+															</span>
+															<span>
+																<p><span class="label2 f10">&nbsp;有効期限:&nbsp;<span id="expirationDate" te:omittag="true"/></span></p>
+															</span>
+															<span id="isNotNullSalesMonthlyMembershipTicketText" te:omittag="true">
 																<p class="ExplanatoryText">
 																	<div class="area_goods_wysiwyg"><span id="gdsSdGoodsText-2" te:omittag="true" te:escape="false"/></div>
 																</p>
 															</span>
 															<!-- <p><span id="workingHours-1" te:omittag="true"/></p> -->
-															<p style="display:none"><span id="workingMinutesTickets" te:omittag="true"/></p>
+															<p style="display:none"><span id="workingMinutesTickets-1" te:omittag="true"/></p>
 														</div>
 													</div>
-													<input id="groopCheck" type="checkbox"  class="displaynone" />
+													<input id="groopCheck-1" type="checkbox"  class="displaynone" />
 												</a>
 												<ul style="margin-bottom:0px; display:none;">
-													<span id="rsvGoodsDtoItems" te:omittag="true">
-														<input type="hidden" id="rsvGoodsDtoIndex"/>
-														<input type="hidden" id="goodsId"/>
+													<span id="rsvGoodsDtoItems-1" te:omittag="true">
+														<input type="hidden" id="rsvGoodsDtoIndex-1"/>
+														<input type="hidden" id="goodsId-1"/>
+														<div class="ticketmenu" style="padding:0 10px;">
+															<li>
+																<a class="detail" onClick="checkSvcDetail(this.name)" id="anchorIdMonthlyMembershipTicketsDetail" name="dummy">
+
+																	<div class="clfx">
+																		<div class="CourseTicketName">
+																			<span class="ml14" id="goodsName-18"/>
+																		</div>
+																		<table class="TimePrice">
+																			<tr>
+																				<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+																				<td>
+																					<span id="isNotCustomizeHotyogaFlg-2" te:omittag="true">
+																						<p><span class="SP_Time">施術時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesMinutesMonthlyMembership" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																					</span>
+																					<span id="isCustomizeHotyogaFlg-2" te:omittag="true">
+																						<p><span class="SP_Time">所要時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesMinutesMonthlyMembership" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																					</span>
+																				</td>
+																				</span>
+																				<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+																				<td>
+																					<p><span class="SP_Price">料金<span class="txt-en"> [Price]</span></span>購入済</p>
+																				</td>
+																				</span>
+																			</tr>
+																		</table>
+																	</div>
+
+																	<p style="display:none"><span id="workingMinutesMinutesMonthlyMembership" te:omittag="true"/></p>
+																	<input id="goodsCheck-19" type="checkbox"  class="displaynone" />
+																</a>
+															</li>
+														</div>
+													</span>
+												</ul>
+											</li>
+										</span>
+									</ul>
+								</span>
+							</td>
+						</tr>
+						<tr class="accordionServiceTr">
+							<td colspan="2">
+								<span id="isCourseTicketFlg" te:omittag="true">
+									<h5 class="coursetickets"><span style="padding-left:4px;">購入済みのコースチケット</span>
+
+									<span id="isdisplayServicePriceFlg-3" te:omittag="true">
+										<span class="label2 PC-VIEW">料金&nbsp;<span class="txt-en">[Price]</span></span>
+									</span>
+									<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+										<span id="isNotCustomizeHotyogaFlg-3" te:omittag="true">
+											<span class="label2 PC-VIEW">施術時間&nbsp;<span class="txt-en">[Time]</span></span>
+										</span>
+										<span id="isCustomizeHotyogaFlg-3" te:omittag="true">
+											<span class="label2 PC-VIEW">所要時間&nbsp;<span class="txt-en">[Time]</span></span>
+										</span>
+									</span>
+
+									</h5>
+									<ul id="accordion">
+										<span id="rsvCourseTicketItems" te:omittag="true">
+											<li>
+												<input type="hidden" id="rsvCourseTicketIndex"/>
+												<input type="hidden" id="rsvGoodsGroup-2"/>
+
+												<a class="tickets" onClick="checkSvcTickets(this.name)" id="anchorIdCourseTickets" name="dummy">
+													<div class="section_displayflx">
+														<span id= "isGdsImgCt" te:omittag="true">
+															<div class="section_image">
+							    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+																	<div class="imagebox">
+																		<div class="thumbnail">
+																			<div class="centered">
+																				<img id="rsvGdsGrpImg-2"  src="dummy" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</span>
+														<div class="section_goods">
+															<span class="clfx">
+																<span class="ml14" id="goodsGroupName-20"/>
+															</span>
+															<span id="isNotNullCourseTicketText-1" te:omittag="true">
+																<p class="ExplanatoryText">
+																	<div class="area_goods_wysiwyg"><span id="gdsSdGoodsText-3" te:omittag="true" te:escape="false"/></div>
+																</p>
+															</span>
+															<!-- <p><span id="workingHours-1" te:omittag="true"/></p> -->
+															<p style="display:none"><span id="workingMinutesTickets-2" te:omittag="true"/></p>
+														</div>
+													</div>
+													<input id="groopCheck-2" type="checkbox"  class="displaynone" />
+												</a>
+												<ul style="margin-bottom:0px; display:none;">
+													<span id="rsvGoodsDtoItems-2" te:omittag="true">
+														<input type="hidden" id="rsvGoodsDtoIndex-2"/>
+														<input type="hidden" id="goodsId-2"/>
 														<div class="ticketmenu" style="padding:0 10px;">
 															<li>
 																<a class="detail" onClick="checkSvcDetail(this.name)" id="anchorIdCourseTicketsDetail" name="dummy">
@@ -548,17 +655,17 @@ $(function(){
 																		</div>
 																		<table class="TimePrice">
 																			<tr>
-																				<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+																				<span id="isdisplayServiceTimeFlg-3" te:omittag="true">
 																				<td>
-																					<span id="isNotCustomizeHotyogaFlg-2" te:omittag="true">
-																						<p><span class="SP_Time">施術時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																					<span id="isNotCustomizeHotyogaFlg-4" te:omittag="true">
+																						<p><span class="SP_Time">施術時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesCourseTickets" te:omittag="true"/><span class="f10 ml4">分</span></p>
 																					</span>
-																					<span id="isCustomizeHotyogaFlg-2" te:omittag="true">
-																						<p><span class="SP_Time">所要時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span class="f10 ml4">分</span></p>
+																					<span id="isCustomizeHotyogaFlg-4" te:omittag="true">
+																						<p><span class="SP_Time">所要時間<span class="txt-en"> [Time]</span></span><span id="workingMinutesCourseTickets" te:omittag="true"/><span class="f10 ml4">分</span></p>
 																					</span>
 																				</td>
 																				</span>
-																				<span id="isdisplayServicePriceFlg-2" te:omittag="true">
+																				<span id="isdisplayServicePriceFlg-4" te:omittag="true">
 																				<td>
 																					<p><span class="SP_Price">料金<span class="txt-en"> [Price]</span></span>購入済</p>
 																				</td>
@@ -586,14 +693,14 @@ $(function(){
 
 									<h5 id="goodsGroupBackgroundColor" style="dummy">
 										<span id="goodsGroupName" style="dummy"/>
-										<span id="isdisplayServicePriceFlg-3" te:omittag="true">
+										<span id="isdisplayServicePriceFlg-5" te:omittag="true">
 											<span class="label2 PC-VIEW" id="price_title" style="dummy">料金&nbsp;<span class="txt-en">[Price]</span></span>
 										</span>
 										<span id="isdisplayServiceTimeFlg-3" te:omittag="true">
-											<span id="isNotCustomizeHotyogaFlg-3" te:omittag="true">
+											<span id="isNotCustomizeHotyogaFlg-5" te:omittag="true">
 												<span class="label2 PC-VIEW" id="time_title" style="dummy">施術時間&nbsp;<span class="txt-en">[Time]</span></span>
 											</span>
-											<span id="isCustomizeHotyogaFlg-3" te:omittag="true">
+											<span id="isCustomizeHotyogaFlg-5" te:omittag="true">
 												<span class="label2 PC-VIEW" id="time_title_h" style="dummy">所要時間&nbsp;<span class="txt-en">[Time]</span></span>
 											</span>
 										</span>
@@ -602,10 +709,10 @@ $(function(){
 									<ul>
 										<input type="hidden" id="groopKind" value="3"/>
 										<input type="hidden" id="rsvGoodsGroupDtoIndex"/>
-										<input type="hidden" id="rsvGoodsGroup"/>
-										<span id="rsvGoodsDtoItems" te:omittag="true">
-											<input type="hidden" id="rsvGoodsDtoIndex"/>
-											<input type="hidden" id="goodsId"/>
+										<input type="hidden" id="rsvGoodsGroup-3"/>
+										<span id="rsvGoodsDtoItems-3" te:omittag="true">
+											<input type="hidden" id="rsvGoodsDtoIndex-3"/>
+											<input type="hidden" id="goodsId-3"/>
 
 											<input type="hidden" id="goodsGroupDoubleNoFlg"/>
 
@@ -639,7 +746,7 @@ $(function(){
 																	</p>
 																</div>
 																<div id="isCustomizeOMGFlg-6" te:omittag="true">
-																	<p><span class="ml14" id="goodsName-13"/></p>
+																	<p><span class="ml14" id="goodsName-14"/></p>
 																</div>
 																<div class="clear SP-VIEW"></div>
 																<span id="isDisplayFlg-10" te:omittag="true">
@@ -648,15 +755,15 @@ $(function(){
 																		<span id="isdisplayServiceTimeFlg-4" te:omittag="true">
 																		<td class="Time_w">
 																			<!-- 施術時間 -->
-																			<span id="isNotCustomizeHotyogaFlg-4" te:omittag="true">
+																			<span id="isNotCustomizeHotyogaFlg-6" te:omittag="true">
 																				<p><span class="SP_Time">施術時間<span class="txt-en"> [Time]</span></span><span id="workingMinutes-2" te:omittag="true"/><span class="f10 ml4">分</span></p>
 																			</span>
-																			<span id="isCustomizeHotyogaFlg-4" te:omittag="true">
+																			<span id="isCustomizeHotyogaFlg-6" te:omittag="true">
 																				<p><span class="SP_Time">所要時間<span class="txt-en"> [Time]</span></span><span id="workingMinutes-2" te:omittag="true"/><span class="f10 ml4">分</span></p>
 																			</span>
 																		</td>
 																		</span>
-																		<span id="isdisplayServicePriceFlg-5" te:omittag="true">
+																		<span id="isdisplayServicePriceFlg-6" te:omittag="true">
 																		<td class="Price_w">
 																			<!-- 料金 -->
 																			<span id="isgddPriceInputFlg-4" te:omittag="true">
@@ -697,7 +804,7 @@ $(function(){
 					<!-- 目安施術時間合計非表示 -->
 					<tfoot style="display:none">
 						<tr class="chooseServiceTfoot">
-							<span id="isDisplayServicePriceFlg-8" te:omittag="true">
+							<span id="isDisplayServicePriceFlg-7" te:omittag="true">
 								<td>
 									<p><span id="dummyid"></span><span class="unit"></span><span id="serviceTotalPrice" >0</span><span class="unit"> 円</span></p>
 									<p>料金合計</p>

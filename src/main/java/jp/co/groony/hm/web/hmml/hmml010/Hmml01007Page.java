@@ -227,7 +227,7 @@ public class Hmml01007Page extends Hmml010Page {
 
 		// 通常商品のトータル時間を格納
 		//this.rsvGoodsGroupDtoItems = null;
-		Calendar cal = hmml01001Logic.getServiceTotalTime(this.copyGoodsGroupDtoItems);
+		Calendar cal = hmml01001Logic.getServiceTotalTime(null, null, this.copyGoodsGroupDtoItems);
 		this.rsvTime = 60 * cal.get(Calendar.HOUR) + cal.get(Calendar.MINUTE);
 
 		// 通常商品の料金を格納

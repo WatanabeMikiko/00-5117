@@ -853,8 +853,8 @@ public class Hmml01006Page extends Hmml010Page {
 		// サービス選択情報設定 /////////////////////////////////////////////
 		// 選択されたサービス(商品)
 		// 選択されたサービスに要する時間
-		if (this.rsvCourseTicketItems == null) {
-			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(rsvGoodsGroupDtoItems);
+		if (this.rsvCourseTicketItems == null || this.rsvMonthlyMembershipFeePaymentItems == null) {
+			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(null, null, rsvGoodsGroupDtoItems);
 		} else {
 			this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeCourseTickets(rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
 		}
@@ -896,8 +896,8 @@ public class Hmml01006Page extends Hmml010Page {
 		// サービス選択情報設定 /////////////////////////////////////////////
 		// 選択されたサービス(商品)
 		// 選択されたサービスに要する時間
-		if (this.rsvCourseTicketItems == null) {
-			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(rsvGoodsGroupDtoItems);
+		if (this.rsvCourseTicketItems == null || this.rsvMonthlyMembershipFeePaymentItems == null) {
+			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(null, null, rsvGoodsGroupDtoItems);
 		} else {
 			this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeCourseTickets(rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
 		}
@@ -939,8 +939,8 @@ public class Hmml01006Page extends Hmml010Page {
 		// サービス選択情報設定 /////////////////////////////////////////////
 		// 選択されたサービス(商品)
 		// 選択されたサービスに要する時間
-		if (this.rsvCourseTicketItems == null) {
-			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(rsvGoodsGroupDtoItems);
+		if (this.rsvCourseTicketItems == null || this.rsvMonthlyMembershipFeePaymentItems == null) {
+			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(null, null, rsvGoodsGroupDtoItems);
 		} else {
 			this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeCourseTickets(rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
 		}
@@ -1081,9 +1081,9 @@ public class Hmml01006Page extends Hmml010Page {
 		// サービス選択情報設定 /////////////////////////////////////////////
 		// 選択されたサービス(商品)
 		// 選択されたサービスに要する時間
-		if (this.rsvCourseTicketItems == null) {
+		if (this.rsvCourseTicketItems == null || this.rsvMonthlyMembershipFeePaymentItems == null) {
 			this.serviceItems = hmml01001Logic.getServiceItemList(this.rsvGoodsGroupDtoItems);
-			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(this.rsvGoodsGroupDtoItems);
+			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(null, null, this.rsvGoodsGroupDtoItems);
 		} else {
 			this.serviceItems = hmml01001Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
 			this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);

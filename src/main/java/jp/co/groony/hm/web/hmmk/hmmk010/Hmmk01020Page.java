@@ -4,7 +4,10 @@
 package jp.co.groony.hm.web.hmmk.hmmk010;
 
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.util.List;
+
+import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
@@ -12,8 +15,6 @@ import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.web.hmmk.HmmkPage;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * ご予約 年月の選択 ページクラス
@@ -28,7 +29,7 @@ public class Hmmk01020Page extends Hmmk010Page {
 	 */
 	@PageScope
 	public String goodsName;
-
+	
 	/**
 	 * カレンダーページテキスト編集エリア
 	 */
@@ -102,7 +103,7 @@ public class Hmmk01020Page extends Hmmk010Page {
 				this.reservationDateYM = GrDate.cnvStr2Timestamp(this.reservationDateYMItems.get(0).getValue(), "yyyy/MM");
 			}
 		}
-
+		
 		return null;
 	}
 
@@ -127,14 +128,16 @@ public class Hmmk01020Page extends Hmmk010Page {
 	/**
 	 * 日時選択ページへ遷移
 	 * @return
+	 * @throws ParseException 
 	 */
-	public Class<? extends HmmkPage> doSearch() {
+	public Class<? extends HmmkPage> doSearch() throws ParseException {
+		
 		if (this.customizeHotyogaFlg) {
 			return Hmmk01021Page.class;
 		}
 		return Hmmk01016Page.class;
 	}
-
+	
 /*----------------------------------------------*/
 /* プロパティ									*/
 /*----------------------------------------------*/
@@ -143,6 +146,27 @@ public class Hmmk01020Page extends Hmmk010Page {
 	 * 予約 施術時間合計を分表示
 	 */
 	public int getServiceTotalTimeMinute() {
+
+		int h = 0;
+		int m = 0;
+
+		if (this.serviceTotalTime != null) {
+
+			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTime);
+
+			h = Integer.parseInt(GrDate.timestampToStr(ts, "H"));
+			m = Integer.parseInt(GrDate.timestampToStr(ts, "m"));
+
+		}
+
+		return h*60 + m;
+	}
+
+	
+	/**
+	 * 予約 施術時間合計を分表示
+	 */
+	public int getServiceTotalTimeMinuteMonthlyMembership() {
 
 		int h = 0;
 		int m = 0;

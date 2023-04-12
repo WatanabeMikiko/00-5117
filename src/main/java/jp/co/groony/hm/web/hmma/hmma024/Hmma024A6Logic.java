@@ -61,5 +61,18 @@ public class Hmma024A6Logic extends Hmma024Logic {
 		return goodsSpecificEquipmentDao.selectByGoodsId(companyCd, goodsId);
 
 	}
+	
+	/**
+	 * 商品に紐付く特定機材を取得
+	 *
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	public List<GoodsSpecificEquipmentDto> getMmGoodsSpecificEquipmentDtoList(final Integer companyCd, final String goodsId) {
+
+		return goodsSpecificEquipmentDao.selectByMmGoodsId(companyCd, goodsId);
+
+	}
 
 }

@@ -5,6 +5,7 @@
 package jp.co.groony.hm.dto;
 
 import java.io.Serializable;
+import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -82,6 +83,16 @@ public class RsvGoodsGroupDto implements Serializable {
 	 * 商品グループ内での商品複数選択不可フラグ
 	 */
 	private boolean goodsGroupDoubleNoFlg;
+	
+	/**
+	 * 有効開始日
+	 */
+	private Date effectiveStartDate;
+	
+	/**
+	 * 有効期限
+	 */
+	private Date expirationDate;
 
 	/**
 	 * コンストラクター
@@ -240,6 +251,22 @@ public class RsvGoodsGroupDto implements Serializable {
 	// 2018/10/11 追加
 	public void setGoodsGroupDoubleNoFlg(boolean goodsGroupDoubleNoFlg){
 		this.goodsGroupDoubleNoFlg = goodsGroupDoubleNoFlg;
+	}
+	
+	public Date getEffectiveStartDate() {
+		return effectiveStartDate;
+	}
+
+	public void setEffectiveStartDate(Date effectiveStartDate) {
+		this.effectiveStartDate = effectiveStartDate;
+	}
+
+	public Date getExpirationDate() {
+		return expirationDate;
+	}
+
+	public void setExpirationDate(Date expirationDate) {
+		this.expirationDate = expirationDate;
 	}
 
 }

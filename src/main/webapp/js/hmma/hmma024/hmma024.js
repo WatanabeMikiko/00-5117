@@ -538,6 +538,56 @@ var callHmma02428 = function(goodsId) {
 	}
 
 }
+/**
+ * @param officeCd
+ * @param termId
+ * @param smmfgNo
+ */
+var callHmma024F2 = function(officeCd, termId, smmfgNo) {
+	var smmfgNo = document.getElementById('smmfgNo4Param').value;
+	var termId = document.getElementById('termId4Param').value;
+	var officeCd = document.getElementById('officeCd4Param').value;
+
+	var w		=1400;
+	var h		=555;
+	var winName = '';
+	var Width   = 'width='   + w;
+	var Height  = ',height=' + h;
+	var Left    = ',left='   + ((screen.width - w) / 2);
+	var Top     = ',top='    + ((screen.height- h) / 2);
+	var Option = 'status=yes,scrollbars=1,resizable=1,toolbar=0,menubar=0,location=0,';
+	var features = Option + Width + Height + Left + Top;
+	winName = window.open('../hmma024/hmma024F2.html?newwindow=true&officeCd=' + officeCd + '&termId=' + termId + '&smmfgNo=' + smmfgNo, winName,features);
+	if (window.focus) {
+		winName.focus();
+	}
+}
+/**
+ * @param officeCd
+ * @param termId
+ * @param smmfgNo
+ */
+var callHmma024E6A1 = function(officeCd, termId, smmfgNo) {
+
+	//税抜フラグ
+	var officeCd = document.getElementById('officeCd4Param').value;
+	var termId = document.getElementById('termId4Param').value;
+	var smmfgNo = document.getElementById('smmfgNo4Param').value;
+
+	var w		=900;
+	var h		=555;
+	var winName = '';
+	var Width   = 'width='   + w;
+	var Height  = ',height=' + h;
+	var Left    = ',left='   + ((screen.width - w) / 2);
+	var Top     = ',top='    + ((screen.height- h) / 2);
+	var Option = 'status=yes,scrollbars=1,resizable=1,toolbar=0,menubar=0,location=0,';
+	var features = Option + Width + Height + Left + Top;
+	winName = window.open('../hmma024/hmma024E6A1.html?newwindow=true&officeCd=' + officeCd + '&termId=' + termId + '&smmfgNo=' + smmfgNo, winName,features);
+	if (window.focus) {
+		winName.focus();
+	}
+}
 
 //ページ遷移
 function movePage024(
@@ -579,6 +629,7 @@ var changeGdsTicketKbn = function(){
 	if(GOODS_SALES_KBN_TECH != $("#goodsSalesKbn").val()){
 			$("#courseTicketsDisp").css("display", "none");
 			$("#chargeTicketsDisp").css("display", "none");
+			$("#subscription_block").css("display", "none");
 			$("#insuranceStatus").css("display", "none");
 			return;
 	}
@@ -592,6 +643,7 @@ var changeGdsTicketKbn = function(){
 
 		$("#courseTicketsDisp").css("display", "none");
 		$("#chargeTicketsDisp").css("display", "none");
+		$("#subscription_block").css("display", "none");
 		$("#tenpanDisp").css("display", "block");		//その他機能の売上管理項目を表示
 
 		$("#tabs").tabs("enable", 2);	//特定機材
@@ -601,6 +653,7 @@ var changeGdsTicketKbn = function(){
 
 		$("#courseTicketsDisp").css("display", "table-row");
 		$("#chargeTicketsDisp").css("display", "none");
+		$("#subscription_block").css("display", "none");
 		$("#tenpanDisp").css("display", "block");		//その他機能の売上管理項目を非表示
 
 			//商品金額を「一括」入力にする
@@ -633,6 +686,7 @@ var changeGdsTicketKbn = function(){
 	} else if ($('#gdsTicketKbn').val() == '2') {
 		$("#courseTicketsDisp").css("display", "none");
 		$("#chargeTicketsDisp").css("display", "table-row");
+		$("#subscription_block").css("display", "none");
 		$("#tenpanDisp").css("display", "none");		//その他機能の売上管理項目を非表示
 
 		//商品金額を「一括」入力にする
@@ -654,8 +708,33 @@ var changeGdsTicketKbn = function(){
 		$("#gddGoodsPrice").attr("readonly", true);
 
 		$("#tabs").tabs("disable", 2);	//特定機材
-	}
 
+	//月会費
+	} else if ($('#gdsTicketKbn').val() == '5') {
+
+		$("#courseTicketsDisp").css("display", "none");
+		$("#chargeTicketsDisp").css("display", "none");
+		$("#subscription_block").css("display", "table-row");
+		$("#tenpanDisp").css("display", "none");//その他機能の売上管理項目を非表示
+
+		//商品金額を「一括」入力にする
+		$("#gdsGoodsPriceFlg0").attr("checked", true);
+		$("#gdsGoodsPriceFlg1").attr("checked", false);
+		gdsGoodsPriceFlgCheck();
+
+		gddPriceInputFlgCheck();
+		//商品金額を入力不可
+		$("#gdsGoodsPriceFlg0").attr("disabled", true);
+		$("#gdsGoodsPriceFlg1").attr("disabled", true);
+
+		$("#gddPriceInputFlg0").attr("disabled", true);
+		$("#gddPriceInputFlg1").attr("disabled", true);
+
+		$("#gddGoodsPrice").val($("#totalSubscriptionAvailablePrice-30").val());
+		$("#gddGoodsPrice").attr("readonly", true);
+
+		$("#tabs").tabs("enable", 2);	//特定機材
+	}
 }
 
 /**
@@ -670,6 +749,24 @@ var changeGdsTicketKbn = function(){
 		document.getElementById('limitDays').disabled = false;
 		try {
 			document.getElementById('limitDays').focus();
+		} catch (e) {
+			//ieだとonloadでエラーになるから無視
+		}
+	}
+}
+
+/**
+ * 月会費
+ */
+ var subscriptionUsageCountFlagCheck =  function () {
+
+	if (document.getElementById('subscriptionUsageCountFlag0').checked) {
+		document.getElementById('usageFrequency').disabled = true;
+		document.getElementById('usageFrequency').value = '';
+	} else {
+		document.getElementById('usageFrequency').disabled = false;
+		try {
+			document.getElementById('usageFrequency').focus();
 		} catch (e) {
 			//ieだとonloadでエラーになるから無視
 		}
@@ -726,6 +823,12 @@ var goodsSalesKbnOnClick = function(goodsSalesKbn,initFlg) {
 
 			// 最低施術間隔（日数）を非表示
 			$("#techItemDisp").css("display", "none");
+		} else if($('#gdsTicketKbn').val() == '5'){
+			$("#tenpanDisp").css("display", "none");	//その他機能の売上管理項目を非表示
+
+
+			// 最低施術間隔（日数）を非表示
+			$("#techItemDisp").css("display", "none");
 		} else {
 			$("#tenpanDisp").css("display", "block");	//その他機能の売上管理項目を表示
 
@@ -739,6 +842,7 @@ var goodsSalesKbnOnClick = function(goodsSalesKbn,initFlg) {
 		$("#ticket_kbn_other").removeClass("stay");
 		$("#ticket_kbn_course").removeClass("stay");
 		$("#ticket_kbn_charge").removeClass("stay");
+		$("#ticket_kbn_subscription").removeClass("stay");
 		$("#genreShop").addClass("stay");
 
 		//業務はあるときだけ
@@ -769,6 +873,7 @@ var goodsSalesKbnOnClick = function(goodsSalesKbn,initFlg) {
 		$("#ticket_kbn_other").removeClass("stay");
 		$("#ticket_kbn_course").removeClass("stay");
 		$("#ticket_kbn_charge").removeClass("stay");
+		$("#ticket_kbn_subscription").removeClass("stay");
 
 		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
@@ -817,8 +922,9 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#ticket_kbn_other").addClass("stay");
 		$("#ticket_kbn_course").removeClass("stay");
 		$("#ticket_kbn_charge").removeClass("stay");
+		$("#ticket_kbn_subscription").removeClass("stay");
 		$("#insuranceStatus").css("display", "none");
-		//業務はあるときだけ
+		$("#subscription_block").css("display", "none");		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");
 		}
@@ -844,8 +950,9 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#ticket_kbn_other").removeClass("stay");
 		$("#ticket_kbn_course").addClass("stay");
 		$("#ticket_kbn_charge").removeClass("stay");
+		$("#ticket_kbn_subscription").removeClass("stay");
 		$("#insuranceStatus").css("display", "none");
-		//業務はあるときだけ
+		$("#subscription_block").css("display", "none");		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");
 		}
@@ -871,8 +978,9 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#ticket_kbn_other").removeClass("stay");
 		$("#ticket_kbn_course").removeClass("stay");
 		$("#ticket_kbn_charge").addClass("stay");
+		$("#ticket_kbn_subscription").removeClass("stay");
 		$("#insuranceStatus").css("display", "table-row");
-		//業務はあるときだけ
+		$("#subscription_block").css("display", "none");		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");
 		}
@@ -893,6 +1001,32 @@ var ticketKbnOnClick = function(ticketKbn) {
 		$("#techItemDisp").css("display", "none");
 	}
 
+	//月会費
+	else if (ticketKbn == '5') {
+		$("#genreShop").removeClass("stay");
+		$("#ticket_kbn_other").removeClass("stay");
+		$("#ticket_kbn_course").removeClass("stay");
+		$("#ticket_kbn_charge").removeClass("stay");
+		$("#ticket_kbn_subscription").addClass("stay");
+		$("#insuranceStatus").css("display", "none");
+		$("#subscription_block").css("display", "");
+		$("#courseTicketsDisp").css("display", "none");
+		if (0 < $("#goods_sales_kbn_work").size()) {
+			$("#genreUses").removeClass("stay");
+		}
+
+		if ($('#gdsServiceDispKbn0:checked').length == 0 && $('#gdsServiceDispKbn1:checked').length == 0) {
+			$("#gdsServiceDispKbn1").attr("checked", true);
+		}
+		document.getElementById("gddGoodsCost").disabled = false;
+
+		$("#receiptGroupingCd").val("－");
+		$("#receiptGroupingCd").attr("disabled", "disabled");
+
+		// 最低施術間隔（日数）を非表示
+		$("#techItemDisp").css("display", "none");
+	}
+
 	//通常技術、コースチケットの場合のみ特定機材タブを表示
 	//タブの表示
 	if (ticketKbn != '2') {
@@ -901,10 +1035,13 @@ var ticketKbnOnClick = function(ticketKbn) {
 		if (ticketKbn == 1) {
 			if ($("#ticketAccountInputFlg").attr('checked')) {
 				$("#tabs").tabs("disable", 2);	//特定機材
-			} else {
-				$("#tabs").tabs("enable", 2);	//特定機材
 			}
 		} else {
+			$("#tabs").tabs("enable", 2);	//特定機材
+		}
+
+		//Monthly Membership
+		if (ticketKbn == 5) {
 			$("#tabs").tabs("enable", 2);	//特定機材
 		}
 	} else {
@@ -918,12 +1055,25 @@ var ticketKbnOnClick = function(ticketKbn) {
 		//商品に対して設定
 		$("#hmma024A5Course").addClass("kamehameha");
 		$("#hmma024A5Goods").removeClass("kamehameha");
+		$("#hmma024A5Monthly").addClass("kamehameha");
+		$("#hmma024A6Monthly").addClass("kamehameha");
 
 	//コースチケット
 	} else if (ticketKbn == '1') {
 		//施術に対して設定
 		$("#hmma024A5Goods").addClass("kamehameha");
 		$("#hmma024A5Course").removeClass("kamehameha");
+		$("#hmma024A5Monthly").addClass("kamehameha");
+		$("#hmma024A6Monthly").addClass("kamehameha");
+
+	//月間チケッ
+	}
+	 else if (ticketKbn == '5') {
+		//施術に対して設定
+		$("#hmma024A5Goods").addClass("kamehameha");
+		$("#hmma024A5Course").addClass("kamehameha");
+		$("#hmma024A5Monthly").removeClass("kamehameha");
+		$("#hmma024A6Monthly").removeClass("kamehameha");
 
 	}
 }
@@ -935,7 +1085,7 @@ function openTicketsGoodsList(gdsTicketKbn){
 	$("#kokyakuListModal").html("");
 
 	// 初期レンダリング時のパフォーマンスを考慮して、モーダルオープンが操作されてからiframeにて対象のページを参照する。
-	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="700px" src="../hmma024/hmma02479.html?newwindow=true&initFlg=true&schGdsTicketKbn02479=' + gdsTicketKbn + '" frameborder="0"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="700px" src="../hmma024/hmma02479.html?newwindow=true&initFlg=true&schGdsTicketKbn02479=' + gdsTicketKbn + '" frameborder="0" scrolling="no" />';
 	$("#ticketsGoodsListModal").html( html );
 
 	// モーダル設定
@@ -964,7 +1114,7 @@ function openKokyakuList(){
 	$("#ticketsGoodsListModal").html("");
 
 	// 初期レンダリング時のパフォーマンスを考慮して、モーダルオープンが操作されてからiframeにて対象のページを参照する。
-	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="600px" src="../hmma000/hmma00013.html?newwindow=true" frameborder="0"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="900px" height="600px" src="../hmma000/hmma00013.html?newwindow=true" frameborder="0" scrolling="no" />';
 	$("#kokyakuListModal").html( html );
 
 	// モーダル設定
@@ -1001,7 +1151,12 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 			$("#kaiinNo-30").val(kaiinNo);
 	}
 	if(0 < $("#publicKaiinNo").size()){
-		$("#publicKaiinNo").html(publicKaiinNo);
+		if (publicKaiinNo != "null") {
+			$("#publicKaiinNo").html(publicKaiinNo);
+		} else {
+			$("#publicKaiinNo").html("");
+
+		}
 	}
 	if(0 < $("#publicKaiinNo-30").size()){
 		$("#publicKaiinNo-30").val(publicKaiinNo);
@@ -1043,6 +1198,8 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 		document.getElementById('limitDaysFlg0').disabled = false;
 		document.getElementById('limitDaysFlg1').disabled = false;
 		document.getElementById('limitDays').disabled = false;
+
+		document.getElementById('usageFrequency').disabled = false;
 
 		document.getElementById('doHmma02470Link').disabled = false;
 		$("#doHmma02470Link").removeClass("btn_10c_disabled");
@@ -1144,7 +1301,34 @@ var callHmma024D8 = function(goodsId, tenpoGroup) {
 	}
 
 }
+/**
+ * 月会費入力の有効化
+ *
+ * @param id
+ * @param maxValue
+ * @returns
+ */
+function monthlySubscriptionInputValidate(id, maxValue){
 
+	  if(($('#usageFrequency').val()!="") && ($('#usageFrequency').val()>99 ||  $('#usageFrequency').val()<1)){
+	    	 $('#errorMsgusageFrequency').show();
+	         $('#usageFrequency').val("");
+	    }
+
+	    if(($('#deadLine').val()!="") && ($('#deadLine').val()>31 ||  $('#deadLine').val()<1)){
+	            $('#errorMsgdeadLine').show();
+	            $('#deadLine').val("");
+	                   
+	    }
+	    else if(($('#deadLine').val()!="") && ($('#deadLine').val()>31 ||  $('#deadLine').val()<30)){
+	    	$('#errorMsgdeadError').show();
+	    }
+	    if(($('#salesPostingDate').val()!="") && ($('#salesPostingDate').val()>31 ||  $('#salesPostingDate').val()<1)){
+	    	$('#errorMsgsalesPostingDates').show();
+	    	 $('#salesPostingDate').val("");
+	    }
+
+}
 /**
  * 業務商品紐付一覧ウインドウの呼び出し
  */

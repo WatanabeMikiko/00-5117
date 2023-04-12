@@ -67,7 +67,6 @@ public class Hmmk01014Page extends Hmmk010Page {
 	@PageScope
 	public List<RsvGoodsDto> rsvGoodsDtoItems;	// Teedaが設定
 
-
 	/**
 	 * 予約商品Dインデックス
 	 */
@@ -203,13 +202,15 @@ public class Hmmk01014Page extends Hmmk010Page {
 
 		if ("".equals(this.tantouId)) this.tantouId = null;
 
-		// コースチケット
-		if(null != this.selectedSalesCourseTicketsDetailsDtoItems
-				&& 0 != this.selectedSalesCourseTicketsDetailsDtoItems.size()) {
+		// コースチケット OR Monthly Membership
+		if ((null != this.selectedSalesCourseTicketsDetailsDtoItems
+				&& 0 != this.selectedSalesCourseTicketsDetailsDtoItems.size())
+				|| (null != this.selectedSalesMonthlyMembershipFeeTicketsDtoItems
+						&& 0 != this.selectedSalesMonthlyMembershipFeeTicketsDtoItems.size())) {
 			// 選択されたサービス(商品)
-			this.serviceItems = this.hmmk01014Logic.getServiceItemListTickets(this.rsvCourseTicketItems);
-			// 選択されたサービスに要する時間
-			this.serviceTotalTimeTickets = this.hmmk01014Logic.getServiceTotalTimeTickets(this.rsvCourseTicketItems);
+			this.serviceItems = this.hmmk01014Logic.getServiceItemListTickets(this.rsvCourseTicketItems,
+					this.rsvMonthlyMembershipFeePaymentItems);
+			this.serviceTotalTime = this.hmmk01014Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, null);
 		}
 
 		// 担当者未定モード [パラメータ] hmml01001.skip = "on" でスキップ
@@ -248,7 +249,7 @@ public class Hmmk01014Page extends Hmmk010Page {
 		//選択商品IDリスト
 		List<ReservationDetailsDto> selectedGoodsIdList = new ArrayList<ReservationDetailsDto>();
 		if(this.rsvGoodsGroupDtoItems != null){
-			selectedGoodsIdList = this.hmmk01014Logic.getServiceItemList(null, this.rsvGoodsGroupDtoItems); // 選択商品IDリスト取得
+			selectedGoodsIdList = this.hmmk01014Logic.getServiceItemList(null, null, this.rsvGoodsGroupDtoItems); // 選択商品IDリスト取得
 		}
 
 		this.rsvGoodsGroupDtoItems = this.hmmk01014Logic.getGoodsGroupIdList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd);
@@ -301,20 +302,20 @@ public class Hmmk01014Page extends Hmmk010Page {
 		// 商品を選択またはチケットを選択
 		// 2018/10/8 変更（下記１行）
 		// if (this.ticketsSelectedFlg || this.hmmk01014Logic.validate(this, this.kokyakuLoginDto)) {
-		if (this.ticketsSelectedFlg || this.hmmk01014Logic.validate(this, this.kokyakuLoginDto, this.reservationGoodsGroupNotDouble)) {
+		if (this.ticketsSelectedFlg || this.monthlyMembershipFeePaymentSelectedFlg || hmmk01014Logic.validate(this, this.kokyakuLoginDto, this.reservationGoodsGroupNotDouble)) {
 
 			// 選択されたサービス(商品)
-			this.serviceItems = this.hmmk01014Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
+			this.serviceItems = this.hmmk01014Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 
 			// 選択されたサービスに要する時間
-			this.serviceTotalTime = this.hmmk01014Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
+			this.serviceTotalTime = this.hmmk01014Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 
-    		// 選択されたサービスの合計金額
-    		this.serviceTotalPrice = this.hmmk01014Logic.getServiceTotalTaxPrice(this.kokyakuLoginDto.getCompanyCd(), this.reservationDto.getOfficeCd(), this.rsvGoodsGroupDtoItems);
+			// 選択されたサービスの合計金額
+			this.serviceTotalPrice = this.hmmk01014Logic.getServiceTotalTaxPrice(this.kokyakuLoginDto.getCompanyCd(), this.reservationDto.getOfficeCd(), this.rsvGoodsGroupDtoItems);
 
 			// 選択されたサービスの合計料金（総額表示）
 			this.serviceTotalPriceIncludeTax = this.hmmk01014Logic.getServiceTotalPriceIncludeTax(this.kokyakuLoginDto.getCompanyCd(), this.reservationDto.getOfficeCd(), this.rsvGoodsGroupDtoItems, this.lmGoodsDispTaxKbn);
-
+						
 			// 担当者未定モード
 			if (this.hmml01001SkipFlg) {
 
@@ -365,9 +366,9 @@ public class Hmmk01014Page extends Hmmk010Page {
 		int h = 0;
 		int m = 0;
 
-		if (this.serviceTotalTimeTickets != null) {
+		if (this.serviceTotalTime != null) {
 
-			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTimeTickets);
+			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTime);
 
 			h = Integer.parseInt(GrDate.timestampToStr(ts, "H"));
 			m = Integer.parseInt(GrDate.timestampToStr(ts, "m"));
@@ -376,7 +377,7 @@ public class Hmmk01014Page extends Hmmk010Page {
 
 		return h*60 + m;
 	}
-
+	
 	/**
 	 * 作業時間を分単位で取得
 	 * @return 分

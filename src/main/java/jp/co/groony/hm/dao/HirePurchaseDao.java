@@ -2093,4 +2093,47 @@ public interface HirePurchaseDao {
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo" })
 	public boolean isExistsCancelTicket(Integer companyCd, Integer officeCd,
 			String termId, Integer salesNo, Integer salesDetailsNo);
+	
+	/**
+	 * 月額利用券解約時のハイヤー購入の累計。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql( "SELECT  " +
+					"COUNT(1) " +
+				"FROM " +
+					"hire_purchase " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
+	public int countHirePurchaseSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
+	
+	/**
+	 * 月額利用券を解約した場合の割賦購入の削除。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql( "DELETE  " +
+				"FROM " +
+					"hire_purchase " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
+	public int deleteHirePurchaseSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 }

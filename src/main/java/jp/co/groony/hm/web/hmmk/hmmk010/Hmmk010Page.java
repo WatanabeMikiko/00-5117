@@ -22,6 +22,8 @@ import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeePaymentDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmmk.HmmkPage;
 import jp.co.groony.hm.web.hmmk.hmmk001.Hmmk00101Page;
 import jp.co.groony.util.GrDate;
@@ -102,6 +104,12 @@ public class Hmmk010Page extends HmmkPage {
 	@SubapplicationScope
 	public List<ReservationDetailsDto> serviceItemsTickets;
 
+//	/**
+//	 * サービス
+//	 */
+//	@SubapplicationScope
+//	public List<ReservationDetailsDto> serviceMonthlyMembershipItems;
+
 	/**
 	 * 予約商品グループ単位リスト
 	 */
@@ -113,6 +121,12 @@ public class Hmmk010Page extends HmmkPage {
 	 */
 	@SubapplicationScope
 	public List<RsvGoodsGroupDto> rsvCourseTicketItems;
+
+	/**
+	 * Product list by monthly membership fee payment
+	 */
+	@SubapplicationScope
+	public List<RsvGoodsGroupDto> rsvMonthlyMembershipFeePaymentItems;
 
 	///////////////////////OMGカスタマイズ
 	/**
@@ -165,6 +179,13 @@ public class Hmmk010Page extends HmmkPage {
 	@SubapplicationScope
 	@DateTimeConverter(pattern="HH時間mm分")
 	public Calendar serviceTotalTimeTickets;
+
+	/**
+	 * サービス総作業時間（月会費チケット）
+	 */
+	@SubapplicationScope
+	@DateTimeConverter(pattern="HH時間mm分")
+	public Calendar serviceTotalTimeMMTickets;
 
 	/**
 	 * 一番早い営業開始時刻
@@ -242,6 +263,12 @@ public class Hmmk010Page extends HmmkPage {
 	public boolean ticketsSelectedFlg;
 
 	/**
+	 * monthly membership fee payment selection flag
+	 */
+	@SubapplicationScope
+	public boolean monthlyMembershipFeePaymentSelectedFlg;
+
+	/**
 	 * 選択したチケット詳細
 	 */
 	@SubapplicationScope
@@ -266,6 +293,33 @@ public class Hmmk010Page extends HmmkPage {
 	 */
 	@SubapplicationScope
 	public ArrayList<List<SalesCourseTicketsDetailsDto>> salesCourseTicketsDetailsDtoItemsList;
+
+	/**
+	 * sold sales monthly membership fee payment
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyMembershipFeePaymentDtoItems;
+
+	@SubapplicationScope
+	public int salesMonthlyMembershipFeePaymentDtoIndex;
+
+	/**
+	 * sold monthly membership fee tickets details list
+	 */
+	@SubapplicationScope
+	public ArrayList<List<SalesMonthlyMembershipFeeTicketsDto>> salesMonthlyMembershipFeeTicketsDtoItemsList;
+
+	/**
+	 * Selected SalesMonthlyMembershipFeeTickets details
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems;
+
+	/**
+	 * Selected SalesMonthlyMembershipFeeTickets details
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems;
 
 	/**
 	 * hmml01001スキップフラグ

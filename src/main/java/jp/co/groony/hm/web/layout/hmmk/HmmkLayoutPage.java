@@ -345,6 +345,15 @@ public class HmmkLayoutPage extends HmmkPage{
 	public String getgoCourseTicketsHref() throws IOException {
 		return this.hmCommonLogic.getViewUrl() + "hmmk/hmmk012/hmmk01200.html" + this.getUrlParam();
 	}
+	
+	/**
+	 * 未使用月会費 ・回数券 リンク
+	 * @return String
+	 * @throws IOException
+	 */
+	public String getgoMonthlyTicketsHref() throws IOException {
+		return this.hmCommonLogic.getViewUrl() + "hmmk/hmmk012/hmmk01202.html" + this.getUrlParam();
+	}
 
 	/**
 	 * 未使用コースチケット・回数券 リンク 表示・非表示判定

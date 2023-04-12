@@ -162,11 +162,26 @@ public class SalesDetailsDto implements Serializable {
 	 * 売上明細情報インポート時のエラーを示すフラグ
 	 */
 	private boolean importError;
+	
+	/**
+	 * 価格入力フラグ
+	 */
+	private boolean salesPriceInputFlg;
+	
+	/**
+	 * 院内回数券ＭＡＸフラグ
+	 */
+	private boolean ticketsMaxFlag;
 
 	/**
 	 * クーポン割引額
 	 */
 	private Integer sadDiscountCoupon;
+	
+	/**
+	 * 予約時前回会計時商品金額
+	 */
+	private Integer reservationSalesGoodsPrice;
 
 	/**
 	 * クーポン割引数量
@@ -712,7 +727,36 @@ public class SalesDetailsDto implements Serializable {
 	public void setImportError(boolean importError) {
 		this.importError = importError;
 	}
+	
+	/**
+	 * @return salesPriceInputFlg
+	 */
+	@Column("sales_price_input_flg")
+	public boolean isSalesPriceInputFlg() {
+		return salesPriceInputFlg;
+	}
 
+	/**
+	 * @param salesPriceInputFlg 設定する salesPriceInputFlg
+	 */
+	public void setSalesPriceInputFlg(boolean salesPriceInputFlg) {
+		this.salesPriceInputFlg = salesPriceInputFlg;
+	}
+	
+	/**
+	 * @return ticketsMaxFlag
+	 */
+	@Column("tickets_max_flag")
+	public boolean isTicketsMaxFlag() {
+		return ticketsMaxFlag;
+	}
+
+	/**
+	 * @param ticketsMaxFlag 設定する ticketsMaxFlag
+	 */
+	public void setTicketsMaxFlag(boolean ticketsMaxFlag) {
+		this.ticketsMaxFlag = ticketsMaxFlag;
+	}
 
 	@Column("sad_discount_coupon")
 	public Integer getSadDiscountCoupon() {
@@ -721,6 +765,15 @@ public class SalesDetailsDto implements Serializable {
 
 	public void setSadDiscountCoupon(Integer sadDiscountCoupon) {
 		this.sadDiscountCoupon = sadDiscountCoupon;
+	}
+	
+	@Column("reservation_sales_goods_price")
+	public Integer getReservationSalesGoodsPrice() {
+		return reservationSalesGoodsPrice;
+	}
+
+	public void setReservationSalesGoodsPrice(Integer reservationSalesGoodsPrice) {
+		this.reservationSalesGoodsPrice = reservationSalesGoodsPrice;
 	}
 
 	@Column("sad_discount_coupon_amount")

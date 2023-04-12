@@ -358,4 +358,47 @@ public interface HirePurchaseDetailsDao {
 	)
 	@Arguments( { "companyCd" , "officeCd" , "startDate" , "endDate" })
 	public Map<String, Integer> getTotalCancelReceivable(Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate);
+	
+	/**
+	 * 月額利用券解約時のハイヤー購入明細の集計です。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql( "SELECT  " +
+					"COUNT(1) " +
+				"FROM " +
+					"hire_purchase_details " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
+	public int countHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
+	
+	/**
+	 * 月額利用券を解約する際の割賦購入明細の削除。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @return
+	 */
+	@Sql( "DELETE  " +
+				"FROM " +
+					"hire_purchase_details " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ " 
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
+	public int deleteHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 }

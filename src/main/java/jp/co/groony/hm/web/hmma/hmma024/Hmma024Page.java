@@ -15,6 +15,7 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.lang.ArrayUtils;
 import org.seasar.framework.container.annotation.tiger.Binding;
@@ -52,7 +53,12 @@ import jp.co.groony.hm.dto.GoodsWorkDetailsDto;
 import jp.co.groony.hm.dto.GoodsWorkDto;
 import jp.co.groony.hm.dto.GoodsWorkLinkDto;
 import jp.co.groony.hm.dto.KokyakuGroupGoodsAmountDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsHistoryDto;
 import jp.co.groony.hm.logic.GoodsGroupLogic;
 import jp.co.groony.hm.logic.GoodsGroupWorkLogic;
 import jp.co.groony.hm.logic.GoodsLogic;
@@ -76,6 +82,9 @@ public abstract class Hmma024Page extends HmmaPage{
 /*----------------------------------------------*/
 /* 画面表示項目									*/
 /*----------------------------------------------*/
+
+	@PageScope
+	public SalesMonthlyMembershipFeeGoodsDto salesMonthlyMembershipFeeGoodsDto;
 	/**
 	 * 存在チェック用の商品名（ajaxパラメータ）
 	 */
@@ -86,6 +95,17 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@PageScope
 	public String pointCreatePriceName;
+	/**
+	 * 回目
+	 */
+	@PageScope
+	public Integer roundNo;
+	
+	/**
+	 * 回目
+	 */
+	@PageScope
+	public Integer mmfgdRoundNo;
 	/**
 	 * 店舗グループ（ajaxパラメータ）
 	 */
@@ -175,9 +195,40 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public String schOfficeName;
+	
+	/**
+	 * 購入済月会費商品履歴
+	 */
+	@SubapplicationScope
+	public SalesMonthlyMembershipFeeGoodsHistoryDto salesMonthlyMembershipFeeGoodsHistoryDto;
 
 	/**
-	 * 商品一覧画面の絞込みキー（部門コード）
+	 * 購入済月会費商品DTO
+	 * 
+	 */
+	@SubapplicationScope
+	public SalesMonthlyMembershipFeeGoodsDto targetSalesMonthlyMembershipFeeGoodsDto;
+	
+	
+	/**
+	 * 編集可能
+	 */
+	@SubapplicationScope
+	public boolean isEditEnabled;
+	
+	/**
+	 * 商品一覧画面のページ番号
+	 */
+	@SubapplicationScope
+	public int pageNum24EF1;
+
+	/**
+	 * 月会費制-購入一覧１ページのデータ表示件数
+	 */
+	@SubapplicationScope
+	public String pageLimit24EF1;
+	/**
+	 * 月会費制-購入一覧絞込みキー（部門コード）
 	 */
 	@SubapplicationScope
 	public Integer schSectionCd;
@@ -194,12 +245,27 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public int pageNum02470;
+
+	
 	/**
 	 * 商品一覧画面の１ページのデータ表示件数
 	 */
 	@SubapplicationScope
 	@Required
 	public String pageLimit02470;
+
+	/**
+	 * 商品一覧画面のページ番号
+	 */
+	@SubapplicationScope
+	public int pageNum024E4;
+
+	/**
+	 * 商品一覧画面の１ページのデータ表示件数
+	 */
+	@SubapplicationScope
+	@Required
+	public String pageLimit024E4;
 
 	/**
 	 * 商品一覧画面の引継項目
@@ -482,6 +548,101 @@ public abstract class Hmma024Page extends HmmaPage{
 	@Required
 	public String pageLimit024D1;
 
+	/**
+	 * Sort type of monthly membership list screen
+	 */
+	@SubapplicationScope
+	public String sortType024E6;
+	
+	/**
+	 * Page number on the monthly membership list screen
+	 */
+	@SubapplicationScope
+	public int pageNum024E6A1;
+	
+	/**
+	 * Page number 更新履歴
+	 */
+	@SubapplicationScope
+	public int pageNum024F2;
+	
+	/**
+	 * Number of data displayed per page on the monthly membership list screen
+	 */
+	@SubapplicationScope
+	@Required
+	public String pageLimit024E6A1;
+	
+	/**
+	 * 更新履歴画面の１ページのデータ表示件数
+	 */
+	@SubapplicationScope
+	@Required
+	public String pageLimit024F2;
+	
+	/**
+	 * Sort type of sales monthly membership history list screen
+	 */
+	@SubapplicationScope
+	public String sortType024E6A1;
+	
+	/**
+	 * page number for E7 Screen
+	 */
+	@SubapplicationScope
+	public int pageNum024E7;
+	
+	/**
+	 * Number of data displayed per page on the e7 screen
+	 */
+	@SubapplicationScope
+	@Required
+	public String pageLimit024E7;
+	
+	/**
+	 * Sort type of e7 screen
+	 */
+	@SubapplicationScope
+	public String sortType024E7;
+	
+	/**
+	 * page number for E8 Screen
+	 */
+	@SubapplicationScope
+	public int pageNum024E8;
+	
+	/**
+	 * Number of data displayed per page on the e8 screen
+	 */
+	@SubapplicationScope
+	@Required
+	public String pageLimit024E8;
+	
+	/**
+	 * Sort type of e8 screen
+	 */
+	@SubapplicationScope
+	public String sortType024E8;
+	
+	/**
+	 * page number for E9 Screen
+	 */
+	@SubapplicationScope
+	public int pageNum024E9;
+	
+	/**
+	 * Number of data displayed per page on the e7 screen
+	 */
+	@SubapplicationScope
+	@Required
+	public String pageLimit024E9;
+	
+	/**
+	 * Sort type of e9 screen
+	 */
+	@SubapplicationScope
+	public String sortType024E9;
+	
 	/*----------------------------------------------*/
 	/* 商品登録画面、商品編集画面 								*/
 	/*----------------------------------------------*/
@@ -773,6 +934,45 @@ public abstract class Hmma024Page extends HmmaPage{
 	@Length(maximum=100, target="doInsertGoodsWork,doUpdateGoodsWork")
 	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doInsertGoodsWork,doUpdateGoodsWork")
 	public String goodsWorkName;
+	
+	  /**
+     * 合計回数
+     */
+	@SubapplicationScope
+	@Required(target="doInsert,doUpdate")
+    public Integer totalSubscriptionRound;
+	
+	 /**
+     * 期限日
+     */
+	@SubapplicationScope
+	public Integer deadLine;
+    /**
+     * 利用回数/月間
+     */
+	@SubapplicationScope
+	@Required(target="doInsert,doUpdate,doHmma024E6")
+    public  Integer usageFrequency;
+
+    /**
+     * 利用回数/月間
+     */
+	@Required(target="doInsert,doUpdate")
+    @SubapplicationScope
+    public boolean  subscriptionUsageCountFlag;
+    
+    /**
+     * 売上計上日
+     */
+    @SubapplicationScope
+    public Integer salesPostingDate;
+
+    /**
+     * チケット合計施術時間（分）
+     */
+    @PageScope
+    public Integer totalSubscriptionWorkingMins;
+
 	/**
 	 * 業務商品名（更新前）
 	 */
@@ -809,6 +1009,13 @@ public abstract class Hmma024Page extends HmmaPage{
 	@SubapplicationScope
 	@Required(target="doInsertGoodsWork,doUpdateGoodsWork")
 	public String goodsGroupWorkSelected;
+	
+	/**
+	 * 顧客コード
+	 */
+	@SubapplicationScope
+	@Required(target = "doInsert,doUpdate")
+	public Integer kokyakuCd;
 	/**
 	 * 同一店販商品（選択リストが空の場合、値がポストされないのでこちらに保存）
 	 */
@@ -901,6 +1108,17 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public List<CourseTicketsDetailsDto> courseTicketsDetailsDtoItems;
+	/**
+	 * 月会費詳細リスト
+	 */
+	@SubapplicationScope
+	public List<MonthlyMembershipFeeGoodsDetailsDto> monthlyMembershipFeeGoodsDetailsDtoItems;
+
+	/**
+	 * Items List of SalesMonthlyMembershipFeeGoodsDetailsDto
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeGoodsDetailsDto> salesMonthlyMembershipFeeGoodsDetailsDtoItems;
 
 	/**
 	 * チャージチケット利用可能日数フラグ（falseで無期限）
@@ -1090,13 +1308,14 @@ public abstract class Hmma024Page extends HmmaPage{
 		"gwSupplierFlg,gwdSupplierCd,gwdSupplierName,goodsWorkDto4Upd" +
 		",gwGoodsCostFlg,gwdGoodsCost" +
 		//チケット
-		",gdsTicketKbn,limitDays,limitDaysFlg,courseTicketsDetailsDtoItems,chargeLimitDays,chargeLimitDaysFlg,courseGdsHandselMin,chargeGdsHandselMin,chargeInitialGoodsPrice,chargeInitialAvailablePrice" +
+		",gdsTicketKbn,limitDays,limitDaysFlg,courseTicketsDetailsDtoItems,chargeLimitDays,chargeLimitDaysFlg,subscriptionUsageCountFlag,courseGdsHandselMin,chargeGdsHandselMin,chargeInitialGoodsPrice,chargeInitialAvailablePrice" +
+		",monthlyMembershipFeeGoodsDetailsDtoItems,usageFrequency,deadline,salesPostingDate" +
 		//指名料、入会金
 		",gdsServiceDispKbn,gdsReportKbn" +
 		//選択したタブ
 		",currentTabIndex" +
 		//特定機材
-		",goodsSpecificEquipmentItems,goodsEquipmentSettingFlg,goodsEquipmentSettingRoundNo" +
+		",goodsSpecificEquipmentItems,goodsEquipmentSettingFlg, mmgoodsEquipmentSettingFlg, goodsEquipmentSettingRoundNo, mmgoodsEquipmentSettingRoundNo" +
 		//アプローチ商品
 		",gdsApproachFlg,lumpApproachGoodsDtoItems" +
 		// Live Membersへの表示設定フラグ
@@ -1268,6 +1487,10 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public GoodsDto goodsDto4Upd;
+	
+	@SubapplicationScope
+	public MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDto;
+
 	/**
 	 * 原材料グループリスト（更新用）
 	 */
@@ -1294,12 +1517,24 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public Integer goodsEquipmentSettingFlg;
+	
+	/**
+	 * 月額券固有の装備設定範囲。
+	 */
+	@SubapplicationScope
+	public Integer mmgoodsEquipmentSettingFlg;
 
 	/**
 	 * コースチケット特定機材の設定対象回数
 	 */
 	@SubapplicationScope
 	public Integer goodsEquipmentSettingRoundNo;
+	
+	/**
+	 * コースチケット特定機材の設定対象回数
+	 */
+	@SubapplicationScope
+	public Integer mmgoodsEquipmentSettingRoundNo;
 
 	/*----------------------------------------------*/
 	/* 7．オプション商品	 	 					*/
@@ -1498,6 +1733,14 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	public Class<?> doHmma02474(){
 		return Hmma02474Page.class;
+	}
+
+	/**
+	 * 月会費制商品管理
+	 * @return
+	 */
+	public Class<?> doHmma024E5(){
+		return Hmma024E5Page.class;
 	}
 
 	/**
@@ -1919,6 +2162,28 @@ public abstract class Hmma024Page extends HmmaPage{
     			}
 			}
 		}
+		//月会費商品の入力チェック
+		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn)) {
+
+			if (subscriptionUsageCountFlag == true) {
+				if (usageFrequency == null) {
+					this.facesMessageHelper.addWarnMessage("Eapp1322");
+					retflg = true;
+				}
+			}
+
+			if (salesPostingDate == null) {
+				this.facesMessageHelper.addWarnMessage("Eapp1323");
+				retflg = true;
+			}
+			if (totalSubscriptionRound == null || totalSubscriptionWorkingMins == null) {
+				this.facesMessageHelper.addWarnMessage("Eapp1324");
+				retflg = true;
+			}
+			if (deadLine == null) {
+				this.facesMessageHelper.addWarnMessage("Eapp1325");
+				retflg = true;
+			}
 
 		//商品工程
 		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(gdsTicketKbn)) {
@@ -2049,9 +2314,9 @@ public abstract class Hmma024Page extends HmmaPage{
 
 		}
 
-		return retflg;
-	}
-
+		}
+	
+	return retflg;}
 	/**
 	 * 自前バリデーション（業務商品用）
 	 * @return true : バリデーションエラーあり
@@ -2408,7 +2673,44 @@ public abstract class Hmma024Page extends HmmaPage{
 			}
 		}
 	}
+	/**
+	 * ステータスを取得
+	 * 
+	 * @return
+	 */
+	public List<FormListDto> getStatusList() {
+		HashMap<Integer, String> map = new HashMap<Integer, String>();
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_CONTINUE, "継続");
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_RECEIVABLE, "売掛");
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_ADJOURNMENT, "休会");
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_WITHDRAWAL, "退会");
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_SUSPEND, "停止");
 
+		List<FormListDto> statusList = new ArrayList<FormListDto>();
+		for (Map.Entry<Integer, String> entry : map.entrySet()) {
+			statusList.add(new FormListDto(entry.getValue(), entry.getKey().toString()));
+		}
+
+		return statusList;
+	}
+
+	/**
+	 * 決済方法を取得
+	 * @return
+	 */
+	public List<FormListDto> getPaymentList() {
+		HashMap<Integer, String> map = new HashMap<Integer, String>();
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_DIRECT_DEBIT, "口座振替");
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_CREDIT_CARD, "カード決済");
+		map.put(HmConst.SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_TRANSFER, "振込み");
+
+		List<FormListDto> payment = new ArrayList<FormListDto>();
+		for (Map.Entry<Integer, String> entry : map.entrySet()) {
+			payment.add(new FormListDto(entry.getValue(), entry.getKey().toString()));
+		}
+
+		return payment;
+	}
 	/**
 	 * LiveMembersへの表示設定フラグの一括登録判定処理
 	 */

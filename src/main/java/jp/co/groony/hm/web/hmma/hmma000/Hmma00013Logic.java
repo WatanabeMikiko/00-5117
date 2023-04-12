@@ -102,6 +102,9 @@ public class Hmma00013Logic extends HmmaLogic {
 		// ログインユーザー
 		skey.setHansokuUserId(page.getHansokuUserDto().getHaUserId());
 
+		// 所属店舗コード
+		skey.setSchKokyakuOfficeCd(page.schKokyakuOfficeCd);
+
 		return skey;
 	}
 

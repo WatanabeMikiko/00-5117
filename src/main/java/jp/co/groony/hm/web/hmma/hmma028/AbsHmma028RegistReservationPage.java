@@ -41,6 +41,8 @@ import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesDetailsDto;
 import jp.co.groony.hm.dto.SalesExpHistoryDto;
 import jp.co.groony.hm.dto.SalesGroupDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.logic.HaUserHolidayLogic;
 import jp.co.groony.hm.web.hmma.hmma028.ReservationTimeDto.ReservStatus;
 import jp.co.groony.util.GrDate;
@@ -114,8 +116,8 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	 * 担当選択でも使用するのでSubapplicationScope
 	 */
 	@SubapplicationScope
-	@Required(target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime")
-	@TimestampConverter(pattern="yyyy/MM/dd",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime")
+	@Required(target="doUpdate,doInsert,doSelectTantou,doHmma02814,doHmma02822,doSelectGoodsTantou,doSpecificEquipmentUseTime")
+	@TimestampConverter(pattern="yyyy/MM/dd",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doHmma02822,doSelectGoodsTantou,doSpecificEquipmentUseTime")
 	public Timestamp reservationDate;
 
 	/**
@@ -123,9 +125,9 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	 * 担当選択でも使用するのでSubapplicationScope
 	 */
 	@SubapplicationScope
-	@Required(target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime")
+	@Required(target="doUpdate,doInsert,doSelectTantou,doHmma02814,doHmma02822,doSelectGoodsTantou,doSpecificEquipmentUseTime")
 //	@TimestampConverter(pattern="HH:mm",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime")
-	@TimestampConverter(pattern="HH:mm",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime,doHmma02840,doInsertMulti")
+	@TimestampConverter(pattern="HH:mm",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doHmma02822,doSelectGoodsTantou,doSpecificEquipmentUseTime,doHmma02840,doInsertMulti")
 	public Timestamp reservationStartTime;
 
 	/**
@@ -133,9 +135,9 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	 * 担当選択でも使用するのでSubapplicationScope
 	 */
 	@SubapplicationScope
-	@Required(target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime")
+	@Required(target="doUpdate,doInsert,doSelectTantou,doHmma02814,doHmma02822,doSelectGoodsTantou,doSpecificEquipmentUseTime")
 //	@TimestampConverter(pattern="HH:mm",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime")
-	@TimestampConverter(pattern="HH:mm",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doSelectGoodsTantou,doSpecificEquipmentUseTime,doHmma02840,doInsertMulti")
+	@TimestampConverter(pattern="HH:mm",target="doUpdate,doInsert,doSelectTantou,doHmma02814,doHmma02822,doSelectGoodsTantou,doSpecificEquipmentUseTime,doHmma02840,doInsertMulti")
 	public Timestamp reservationEndTime;
 
 	//担当者
@@ -308,6 +310,16 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	@PageScope
 	@NumberConverter(pattern = "#,##0")
 	public Integer salTotalLastTime;
+	
+	/**
+	 * 有効開始日
+	 */
+	public Date effectiveStartDate;
+	
+	/**
+	 * 有効期限
+	 */
+	public Date expirationDate;
 
 	/**
 	 * 前回の注文内容
@@ -320,6 +332,12 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	 */
 	@PageScope
 	public List<SalesCourseTicketsDetailsDto> lastSalesCourseTicketsDetailsDtoItems;
+	
+	/**
+	 * 前回の利用月会費
+	 */
+	@PageScope
+	public List<SalesMonthlyMembershipFeeGoodsDetailsDto> lastSalesMonthlyMembershipFeeGoodsDetailsDtoItems;
 
 	//施術履歴
 	/**
@@ -624,6 +642,12 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	 */
 	@SubapplicationScope
 	public List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems;
+	
+	/**
+	 * 選択したチケット詳細
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems;
 
 /*----------------------------------------------*/
 /* メンバ変数									*/
@@ -894,6 +918,27 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 
 		return  Hmma02814Page.class;
 	}
+	
+	/**
+	 * 月会費選択
+	 * @return Class
+	 * @throws ParseException
+	 */
+	public Class<?> doHmma02822() throws ParseException {
+
+		//予約可能時間、予約開始終了時間設定
+		this.setStartEndTime();
+
+		//予約日付チェック
+		if (isReservateDateErr()) {
+			return null;
+		}
+
+		//担当者が一人の場合は画面から入力した予約時間を設定
+		setTimeToStuff();
+
+		return  Hmma02822Page.class;
+	}
 
 	/**
 	 * ロジッククラスを取得する
@@ -947,6 +992,18 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 			if(startHourExists == false || endHourExists == false) {
 				this.alertMessage = "営業開始時刻より前は予約できません。";
 				return false;
+			}
+		}
+
+		if (this.reservationDate != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				this.expirationDate = salesMonthlyMembershipFeeTicketsDto.getExpirationDate();
+				this.effectiveStartDate = salesMonthlyMembershipFeeTicketsDto.getEffectiveStartDate();
+				if (expirationDate.compareTo(reservationDate) < 0
+						|| effectiveStartDate.compareTo(reservationDate) > 0) {
+					this.alertMessage = "利用開始日前または有効期限切れの月会費チケットを選択しています。\r\n" + "予約日を変更するか月会費チケットを選択から外してください。";
+					return false;
+				}
 			}
 		}
 
@@ -1035,6 +1092,14 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
     				courseTicketsGoodsIdList.add(salesCourseTicketsDetailsDto.getGoodsId());
     			}
     		}
+    		
+    		//月額チケットのプロダクトID一覧
+    		List<String> monthlyTicketsGoodsIdList = new ArrayList<String>();
+    		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+    			for(SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+    				monthlyTicketsGoodsIdList.add(salesMonthlyMembershipFeeTicketsDto.getSmmftNo().toString());
+    			}
+    		}
 
     		reserveGoodsIdList = new ArrayList<String>();
     		if (this.goodsIdItems != null) {
@@ -1042,6 +1107,9 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
     		}
     		if (courseTicketsGoodsIdList != null) {
     			reserveGoodsIdList.addAll(courseTicketsGoodsIdList);
+    		}
+    		if (monthlyTicketsGoodsIdList != null) {
+    			reserveGoodsIdList.addAll(monthlyTicketsGoodsIdList);
     		}
 		}
 
@@ -1416,6 +1484,23 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
             		}
         		}
     		}
+    		
+    		//特定の機器の登録（月額チケットの場合）
+    		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+        		for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+
+            		for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : salesMonthlyMembershipFeeTicketsDto.getReservationSpecificEquipmentDtoItems()) {
+
+            			if (reservationSpecificEquipmentDto.getRseDeleteFlag() != null && reservationSpecificEquipmentDto.getRseDeleteFlag()) {
+            				continue;
+            			}
+                    	reservationSpecificEquipmentDto.setRseStartTime(GrDate.combineDateTime(this.reservationDate, reservationSpecificEquipmentDto.getRseStartTime(), "SECOND"));
+                    	reservationSpecificEquipmentDto.setRseEndTime(GrDate.combineDateTime(this.reservationDate, reservationSpecificEquipmentDto.getRseEndTime(), "SECOND"));
+
+               			useReservationSpecificEquipmentDtoList.add(reservationSpecificEquipmentDto);
+            		}
+        		}
+    		}
 
         	//特定機材最大数超過
     		//使用時間変更画面でアラートOKしてたらチェックしない
@@ -1441,7 +1526,7 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
    		// 最低施術間隔チェック
    		if (this.reservationCd == null) { // 新規登録時のみ
    	   		if (this.medicalIntervalConfirmedFlg == null || !this.medicalIntervalConfirmedFlg) {
-   	   	   		String limitDate = this.getLogicClass().checkMedicalInterval(this.getHansokuUserDto().getCompanyCd(), this.kaiinNo, this.goodsIdItems, this.selectedSalesCourseTicketsDetailsDtoItems, GrDate.timestampToStr(this.reservationDate, "yyyyMMdd"));
+   	   	   		String limitDate = this.getLogicClass().checkMedicalInterval(this.getHansokuUserDto().getCompanyCd(), this.kaiinNo, this.goodsIdItems, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, GrDate.timestampToStr(this.reservationDate, "yyyyMMdd"));
    	   	   		if (limitDate != null) {
    					this.medicalIntervalConfirmMessage = MessageFormat.format(medicalIntervalConfirmMsg, GrDate.dateToStr(GrDate.strToDate3(limitDate, "yyyyMMdd"), "M月d日"));
    	    			this.displayConfirmFlg = true;

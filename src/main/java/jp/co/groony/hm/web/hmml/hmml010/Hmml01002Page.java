@@ -15,20 +15,21 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPreView;
 import jp.co.groony.hm.dto.KokyakuLoginDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlDataDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml010.ReservationTimeDto.ReservStatus;
 import jp.co.groony.util.GrDate;
-
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * PC用会員ページ － 予約日時選択画面
@@ -458,39 +459,53 @@ public class Hmml01002Page extends Hmml010Page {
 		// 選択されたサービス(商品)
 		// 選択されたサービスに要する時間
 		List<ReservationDetailsDto> serviceItems = null;
-		if (this.ticketsSelectedFlg == false) {
+		List<ReservationDetailsDto> serviceMonthlyMembershipItems = null;
+		if (this.ticketsSelectedFlg == false && this.monthlyMembershipFeePaymentSelectedFlg == false) {
 			serviceItems = hmml01002Logic.getServiceItemListIncludeMitei(this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
-		} else {
+		} else if(this.monthlyMembershipFeePaymentSelectedFlg == false) {
 			serviceItems = hmml01002Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
+		} else if(this.ticketsSelectedFlg == false) {
+			serviceMonthlyMembershipItems = hmml01002Logic.getServiceItemListIncludeMonthlyMembershipFeePayment(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems);
+		} else if(this.ticketsSelectedFlg == true && this.monthlyMembershipFeePaymentSelectedFlg == true) {
+			serviceItems = hmml01002Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
+			serviceMonthlyMembershipItems = hmml01002Logic.getServiceItemListIncludeMonthlyMembershipFeePayment(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems);
 		}
 
 		List<String> goodsIdList = new ArrayList<String>();
-		for (ReservationDetailsDto rdDto : serviceItems) {
-			goodsIdList.add((String)rdDto.getGoodsId());
+		if(serviceItems != null) {
+			for (ReservationDetailsDto rdDto : serviceItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
+		}
+		if(serviceMonthlyMembershipItems != null) {
+			for (ReservationDetailsDto rdDto : serviceMonthlyMembershipItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
 		}
 		serviceItems = null;
+		serviceMonthlyMembershipItems = null;
 
 		if(this.dispTermWeek > this.dspPageNo) {
-			this.resvTime01Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime01Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime02Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime02Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime03Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime03Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime04Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime04Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime05Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime05Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime06Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime06Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime07Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+			this.resvTime07Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		} else {
 
 			List<List<ReservationTimeDto>> tempList = new ArrayList<List<ReservationTimeDto>>();
 			for( int i=0; i < 7; i++ ) {
 				if( i < this.availableDaysOnWeek ) {
-					tempList.add( hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems) );
+					tempList.add( hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime,  rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) );
 				} else {
 					tempList.add( hmml01002Logic.getOverDayData(dspStartTs, rsvMinVal) );
 				}
@@ -618,14 +633,33 @@ public class Hmml01002Page extends Hmml010Page {
 		// 予約日
 		this.reservationDate = resrvTimeTbl.getDate();
 
+		if(this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			//for validation of reservation date, effective start date and expiration date
+			Date effectiveStrtDate = null;
+			Date expirationDate = null;
+			boolean diff = false;
+
+			for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				effectiveStrtDate = ssmmft.getEffectiveStartDate();
+				expirationDate = ssmmft.getExpirationDate();
+				diff = isWithinRange(this.reservationDate, effectiveStrtDate, expirationDate);
+				if(diff == false) {
+					FacesMessageUtil.addWarnMessage("Wapp5024");
+					return null;
+				}
+			}
+		}
+
 		// 予約開始時間 reservationStartTime
 		this.reservationStartTime = resrvTimeTbl.getStartTime();
 		// 予約終了時間 reservationEndTime
 		Calendar calEdTime = GrDate.cnvTimestampTime2Calendar(this.reservationStartTime, GrDate.timestampToTime(this.reservationStartTime));
 
-		calEdTime.add(Calendar.HOUR_OF_DAY, this.serviceTotalTime.get(Calendar.HOUR_OF_DAY));
-		calEdTime.add(Calendar.MINUTE, this.serviceTotalTime.get(Calendar.MINUTE));
-		calEdTime.add(Calendar.SECOND, this.serviceTotalTime.get(Calendar.SECOND));
+		if(this.serviceTotalTime != null) {
+			calEdTime.add(Calendar.HOUR_OF_DAY, this.serviceTotalTime.get(Calendar.HOUR_OF_DAY));
+			calEdTime.add(Calendar.MINUTE, this.serviceTotalTime.get(Calendar.MINUTE));
+			calEdTime.add(Calendar.SECOND, this.serviceTotalTime.get(Calendar.SECOND));
+		}
 
 		this.reservationEndTime = GrDate.calendarToTimestamp(calEdTime);
 
@@ -650,6 +684,14 @@ public class Hmml01002Page extends Hmml010Page {
 		}
 
 		return Hmml01003Page.class;
+	}
+
+	/**
+	 * Function to check whether the reservation date is within
+	 * the monthly subscription
+	 */
+	public boolean isWithinRange(Timestamp rsvDate, Date startDate, Date endDate) {
+		   return !(rsvDate.before(startDate) || rsvDate.after(endDate));
 	}
 
 	/**

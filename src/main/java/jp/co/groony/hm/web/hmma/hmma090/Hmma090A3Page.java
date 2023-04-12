@@ -15,6 +15,7 @@ import jp.co.groony.hm.web.hmma.hmma024.Hmma02422Page;
 import jp.co.groony.hm.web.hmma.hmma024.Hmma02440Page;
 import jp.co.groony.hm.web.hmma.hmma024.Hmma02474Page;
 import jp.co.groony.hm.web.hmma.hmma024.Hmma02495Page;
+import jp.co.groony.hm.web.hmma.hmma024.Hmma024E5Page;
 
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -360,7 +361,13 @@ public class Hmma090A3Page extends Hmma090Page {
 	public Class<?> doHmma02400(){
 		return Hmma02400Page.class;
 	}
-
+	   /**
+     *画面遷移
+     * @return
+     */
+    public Class<?> doHmma024E5() {
+        return Hmma024E5Page.class;
+    }
 	/**
 	 * 商品グループ
 	 * @return

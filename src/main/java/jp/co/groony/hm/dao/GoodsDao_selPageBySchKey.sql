@@ -119,11 +119,36 @@ FROM
 			/*IF skey.parentTenpoGroup.size() > 0*/OR g.tenpo_group_no IN /*skey.parentTenpoGroup*/(1) /*END*/
 			/*IF skey.childTenpoGroup.size() > 0*/OR g.tenpo_group_no IN /*skey.childTenpoGroup*/(1) /*END*/
 		)/*END*/
+
+		/*IF !skey.ticketsTab*/
 		AND (
 			false
-			/*IF skey.schTechFlg */OR g.gds_sales_kbn = '1' /*END*/
-			/*IF skey.schSellFlg */OR g.gds_sales_kbn = '2' /*END*/
+			/*IF skey.schTechFlg */OR g.gds_sales_kbn = /* HmConst.GOODS_SALES_KBN_TECH*/'1' /*END*/
+			/*IF skey.schSellFlg */OR g.gds_sales_kbn = /* HmConst.GOODS_SALES_KBN_SELL*/'2' /*END*/
 		)
+		/*END*/
+
+		/*IF skey.ticketsTab*/
+			/*IF skey.ticketsTabAll*/
+			AND (
+				false 
+				/*IF skey.schTechFlg */OR g.gds_sales_kbn = /* HmConst.GOODS_SALES_KBN_TECH*/'1' /*END*/
+				/*IF skey.schSellFlg */OR g.gds_sales_kbn = /* HmConst.GOODS_SALES_KBN_SELL*/'2' /*END*/
+				/*IF skey.schCourse  */OR g.gds_ticket_kbn = '1' /*END*/
+				/*IF skey.schCharge  */OR g.gds_ticket_kbn = '2' /*END*/
+				/*IF skey.schMonthly */OR g.gds_ticket_kbn = '5' /*END*/
+				)
+			/*END*/
+			/*IF !skey.ticketsTabAll*/
+				AND (
+			
+				false
+					/*IF skey.schCourse */OR g.gds_ticket_kbn = '1' /*END*/
+					/*IF skey.schCharge */OR g.gds_ticket_kbn = '2' /*END*/
+					/*IF skey.schMonthly*/OR g.gds_ticket_kbn = '5' /*END*/
+			)
+			/*END*/
+		/*END*/
 		/*IF skey.schTenpoGroupNo.size() > 0*/AND (g.tenpo_group_no IN /*skey.schTenpoGroupNo*/(1))/*END*/
 		/*IF skey.schMedicalKbn!=null*/AND (g.medical_kbn = /*skey.schMedicalKbn*/'1')/*END*/
 		/*IF skey.schTenpoGroupNoSingle!=null*/AND g.tenpo_group_no = /*skey.schTenpoGroupNoSingle*/ /*END*/

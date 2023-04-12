@@ -319,6 +319,7 @@ public class Hmma021P1DTask extends HmDTask {
 			titleLine.add("内消費税(8%)");
 			titleLine.add("内消費税(0%)");
 			titleLine.add("コースチケット");
+			titleLine.add("月会費");
 			titleLine.add("預り金");
 			titleLine.add("売掛金");
 			titleLine.add("現金支払");
@@ -339,6 +340,7 @@ public class Hmma021P1DTask extends HmDTask {
 			titleLine.add("割引");
 			titleLine.add("商品売上");
 			titleLine.add("コースチケット");
+			titleLine.add("月会費");
 			titleLine.add("担当名");
 			titleLine.add("施術担当時間");
 			titleLine.add("フリー／指名");
@@ -493,6 +495,8 @@ public class Hmma021P1DTask extends HmDTask {
 						oneLineData.add(salesTax_0.toString());
 						// 8.チケット利用
 						oneLineData.add(String.valueOf(srcDto.getSal_course_used()));
+						// 8.月会費利用
+						oneLineData.add(String.valueOf(srcDto.getSal_monthly_used()));
 						// 預り金
 						oneLineData.add(String.valueOf(srcDto.getSal_deposit()));
 						// 売掛金
@@ -571,6 +575,8 @@ public class Hmma021P1DTask extends HmDTask {
 								oneLineData.add(String.valueOf(gdsDto.getSad_proceeds()));
 								// チケット
 								oneLineData.add(String.valueOf(gdsDto.getSad_course_used()));
+								// 月会費
+								oneLineData.add(String.valueOf(gdsDto.getSad_monthly_used()));
 							} else {
 								// 購入商品
 								oneLineData.add("");
@@ -587,6 +593,8 @@ public class Hmma021P1DTask extends HmDTask {
 								// 商品売上
 								oneLineData.add("");
 								// チケット
+								oneLineData.add("");
+								// 月会費
 								oneLineData.add("");
 							}
 

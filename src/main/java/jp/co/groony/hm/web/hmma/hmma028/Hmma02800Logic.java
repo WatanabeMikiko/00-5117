@@ -34,6 +34,7 @@ import jp.co.groony.hm.dto.ReservationMemoDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.ReservationStaffDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SeatCountDto;
 import jp.co.groony.hm.dto.WaitingCancelReservationDto;
 import jp.co.groony.util.GrDate;
@@ -272,6 +273,20 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			String termId, Long reservationCd) {
 		return this.salesCourseTicketsDetailsDao.selectByreservationCd(companyCd, officeCd, termId, reservationCd);
 	}
+	
+	/**
+	 * 予約月会費のリスト
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return
+	 */
+	public List<SalesMonthlyMembershipFeeTicketsDto> getSalesMonthlyMembershipFeeTicketsDtoList(Integer companyCd, Integer officeCd,
+			String termId, Long reservationCd) {
+		return this.salesMonthlyMembershipFeeTicketsDao.selectByreservationCd(companyCd, officeCd, termId, reservationCd);
+	}
 
 	/**
 	 * 予約特定機材のリスト
@@ -502,6 +517,12 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 				reservationServiceList = addCourseTicketsDetails(reservationServiceList, rDto);
 			}
 
+			// 仮予約ではないとき月会費を取得する
+			if (!rDto.isTentativeFlg()) {
+				// 月会費
+				reservationServiceList = addMonthlyMembershipFeeTickets(reservationServiceList, rDto);
+			} 
+			
 			rDto.setReservationDetailsItems(reservationServiceList);
 
 			// 担当一覧に予約を設定
@@ -958,6 +979,9 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 
 				// コースチケット
 				reservationServiceList = addCourseTicketsDetails(reservationServiceList, rDto);
+				
+				// 月会費
+				reservationServiceList = addMonthlyMembershipFeeTickets(reservationServiceList, rDto);
 			}
 			rDto.setReservationDetailsItems(reservationServiceList);
 		}
@@ -1071,6 +1095,106 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			reservationDetailsDto.setGoodsGroupName(preDto.getGoodsName() + ctdName);
 			// 商品名
 			reservationDetailsDto.setGoodsName(preDto.getGoodsName() + ctdName);
+
+			reservationServiceList.add(reservationDetailsDto);
+
+		}
+
+		return reservationServiceList;
+	}
+	
+	/**
+	 * reservationServiceListにrDtoで予約した月会費利用を追加
+	 *
+	 * @param reservationServiceList
+	 * @param rDto
+	 * @return
+	 */
+	private List<ReservationDetailsDto> addMonthlyMembershipFeeTickets(List<ReservationDetailsDto> reservationServiceList,
+			ReservationDto rDto) {
+
+		List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoList = salesMonthlyMembershipFeeTicketsDao
+				.selectByreservationCd(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(),
+						rDto.getReservationCd());
+		if (salesMonthlyMembershipFeeTicketsDtoList != null && salesMonthlyMembershipFeeTicketsDtoList.size() > 0) {
+
+			if (reservationServiceList == null) {
+				reservationServiceList = new ArrayList<ReservationDetailsDto>();
+			}
+
+			SalesMonthlyMembershipFeeTicketsDto preDto = salesMonthlyMembershipFeeTicketsDtoList.get(0);
+			// 施術名
+			String smmfgName = "";
+
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : salesMonthlyMembershipFeeTicketsDtoList) {
+
+				if (preDto.getOfficeCd().equals(salesMonthlyMembershipFeeTicketsDto.getOfficeCd())
+						&& preDto.getTermId().equals(salesMonthlyMembershipFeeTicketsDto.getTermId())) {
+					if (!GrStr.isBlank(salesMonthlyMembershipFeeTicketsDto.getSmmfgName())) {
+
+						if (GrStr.isBlank(smmfgName)) {
+
+							smmfgName += salesMonthlyMembershipFeeTicketsDto.getSmmfgName();
+						} else {
+
+							smmfgName += "、" + salesMonthlyMembershipFeeTicketsDto.getSmmfgName();
+						}
+					}
+				} else {
+					ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+					// 会社コード
+					reservationDetailsDto.setCompanyCd(preDto.getCompanyCd());
+					// オフィスコード
+					reservationDetailsDto.setOfficeCd(preDto.getReserveOfficeCd());
+					// 端末ID
+					reservationDetailsDto.setTermId(preDto.getReserveTermId());
+					// 予約コード
+					reservationDetailsDto.setReservationCd(preDto.getReservationCd());
+
+					if (!GrStr.isBlank(smmfgName)) {
+						smmfgName = "[" + smmfgName + "]";
+					}
+					// 商品グループ名
+					reservationDetailsDto.setGoodsGroupName(preDto.getGoodsName() + smmfgName);
+					// 商品名
+					reservationDetailsDto.setGoodsName(preDto.getGoodsName() + smmfgName);
+
+					reservationServiceList.add(reservationDetailsDto);
+
+					smmfgName = "";
+
+					if (!GrStr.isBlank(salesMonthlyMembershipFeeTicketsDto.getSmmfgName())) {
+
+						if (GrStr.isBlank(smmfgName)) {
+
+							smmfgName += salesMonthlyMembershipFeeTicketsDto.getSmmfgName();
+						} else {
+
+							smmfgName += "、" + salesMonthlyMembershipFeeTicketsDto.getSmmfgName();
+						}
+					}
+				}
+
+				preDto = salesMonthlyMembershipFeeTicketsDto;
+			}
+
+			ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+			// 会社コード
+			reservationDetailsDto.setCompanyCd(preDto.getCompanyCd());
+			// オフィスコード
+			reservationDetailsDto.setOfficeCd(preDto.getReserveOfficeCd());
+			// 端末ID
+			reservationDetailsDto.setTermId(preDto.getReserveTermId());
+			// 予約コード
+			reservationDetailsDto.setReservationCd(preDto.getReservationCd());
+
+			if (!GrStr.isBlank(smmfgName)) {
+				smmfgName = "[" + smmfgName + "]";
+			}
+			// 商品グループ名
+			reservationDetailsDto.setGoodsGroupName(preDto.getGoodsName() + smmfgName);
+			// 商品名
+			reservationDetailsDto.setGoodsName(preDto.getGoodsName() + smmfgName);
 
 			reservationServiceList.add(reservationDetailsDto);
 
@@ -1640,7 +1764,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	 * @param reservationSpecificEquipmentList 新規登録する予約特定機材
 	 * @param reservationStaffList 新規登録する予約施術担当
 	 */
-	public void registReservation(WaitingCancelReservationDto waitingCancelReservation, ReservationDto reservation, List<ReservationDetailsDto> reservationDetailsList, List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsList, List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentList, List<ReservationStaffDto> reservationStaffList) {
+	public void registReservation(WaitingCancelReservationDto waitingCancelReservation, ReservationDto reservation, List<ReservationDetailsDto> reservationDetailsList, List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsList, List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoList, List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentList, List<ReservationStaffDto> reservationStaffList) {
 		// Reservation を登録する
 		this.reservationDao.insert(reservation);
 		Long reservationCd = this.reservationDao.getCurrvalReservationCdSeq();
@@ -1661,6 +1785,16 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			salesCourseTicketsDetails.setUpdUser(reservation.getUpdUser());
 			salesCourseTicketsDetails.setTimestamp(reservation.getTimestamp());
 			this.salesCourseTicketsDetailsDao.update(salesCourseTicketsDetails);
+		}
+		
+		// SalesMonthlyMembershipFeeTickets を更新する
+		for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : salesMonthlyMembershipFeeTicketsDtoList) {
+			salesMonthlyMembershipFeeTicketsDto.setReserveOfficeCd(reservation.getOfficeCd());
+			salesMonthlyMembershipFeeTicketsDto.setReserveTermId(reservation.getTermId());
+			salesMonthlyMembershipFeeTicketsDto.setReservationCd(reservationCd);
+			salesMonthlyMembershipFeeTicketsDto.setUpdUser(reservation.getUpdUser());
+			salesMonthlyMembershipFeeTicketsDto.setTimestamp(reservation.getTimestamp());
+			this.salesMonthlyMembershipFeeTicketsDao.update(salesMonthlyMembershipFeeTicketsDto);
 		}
 
 		// ReservationSpecificEquipment を登録する

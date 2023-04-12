@@ -89,5 +89,44 @@ public interface PointAddAddDao {
 	)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo" })
 	public int selectCntBySubSalesNo(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
+	
+	/**
+	 * 月額定期券を解約した場合のポイント加算の累計です。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @return
+	 */
+	@Sql( "SELECT  " +
+					"COUNT(1) " +
+				"FROM " +
+					"point_add_add " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ "
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
+	public int countPointAddAddSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
+	
+	/**
+	 * 月額定期券を解約する場合のポイント加算の削除について
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @return
+	 */
+	@Sql( "DELETE  " +
+				"FROM " +
+					"point_add_add " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ "
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
+	public int deletePointAddAddSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
 
 }

@@ -620,7 +620,7 @@ public interface SalesCourseTicketsDao {
 		+ ", COALESCE(hpd_total.total_receivable_change, 0) AS sad_receivable_change " +
 		// 売掛金額合計（現在は未使用）
 		// + ", total_purchase_price + COALESCE(hpd_total.total_payment_amount, 0) AS total_payment_amount " +
-		",o.of_sort_no "+", k.kya_last_purchase_date " +	
+		",o.of_sort_no "+", k.kya_last_purchase_date " +
         // ------------------------------------------------------------------------------------------------------------- 変更後(end)
 
         SELECT_TICKET_WITH_USED_CNT_DELETEABLE_FLG +
@@ -670,7 +670,7 @@ public interface SalesCourseTicketsDao {
          // ソートタイプ－最終来店日
          "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_ASC*/ORDER BY kya_last_purchase_date ASC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
          "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_LAST_VISIT_DATE_DESC*/ORDER BY kya_last_purchase_date DESC, of_sort_no, office_cd, term_id, sales_course_tickets_no DESC/*END*/ " +
-         
+
         "/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 
 		)
@@ -1451,6 +1451,8 @@ public interface SalesCourseTicketsDao {
 				"sct.delete_flag = false " +
 				"AND " +
 				"sctd.used_kbn = '0' " +
+				"AND " +
+				"sctd.reservation_cd is null " +
 				"AND " +
 				"( sct.limit_date is null or to_char( sct.limit_date, 'yyyy/MM/dd' ) >= to_char( now(), 'yyyy/MM/dd' ) ) "
 		)

@@ -22,6 +22,7 @@ import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationGoodsProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.TentativeReservationDto;
 import jp.co.groony.hm.dto.TreatmentTimeDto;
 import jp.co.groony.hm.dto.TreatmentTimeGoodsProcessDto;
@@ -121,6 +122,14 @@ public class Hmma02812Page extends Hmma028Page {
 	public List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems;
 	@PageScope
 	public int selectedSalesCourseTicketsDetailsDtoIndex;
+	
+	/**
+	 * 選択したチケット詳細
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems;
+	@PageScope
+	public int selectedSalesMonthlyMembershipFeeTicketsDtoIndex;
 
 	/**
 	 * コースチケット名
@@ -601,6 +610,20 @@ public class Hmma02812Page extends Hmma028Page {
         			}
         		}
     		}
+    		
+    		//予約から月会費を取得
+    		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems == null) {
+
+        		this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = this.hmma02812Logic.getReservatedSalesMonthlyMembershipFeeGoodsDetails(
+        				this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.termId, this.reservationCd);
+
+        		//予約特定機材リスト
+        		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+        			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+        				salesMonthlyMembershipFeeTicketsDto.setReservationSpecificEquipmentDtoItems(this.hmma02812Logic.getReservationEquipmentByReservationMonthlyTickets(salesMonthlyMembershipFeeTicketsDto));
+        			}
+        		}
+    		}
 
 		} else {
 
@@ -737,6 +760,16 @@ public class Hmma02812Page extends Hmma028Page {
 				}
 			}
 		}
+		
+		// 月会費
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				if (salesMonthlyMembershipFeeTicketsDto.getReservationSpecificEquipmentDtoItems() != null
+						&& salesMonthlyMembershipFeeTicketsDto.getReservationSpecificEquipmentDtoItems().size() > 0) {
+					return true;
+				}
+			}
+		}
 
 		return false;
 	}
@@ -781,6 +814,21 @@ public class Hmma02812Page extends Hmma028Page {
 
 		return null;
 	}
+	
+	/**
+	 * 月会費削除
+	 *
+	 * @return
+	 */
+	public Class<?> doDeleteMonthlyTicketDetail() {
+
+		selectedSalesMonthlyMembershipFeeTicketsDtoItems.remove(selectedSalesMonthlyMembershipFeeTicketsDtoIndex);
+
+		//特定機材の有無
+		this.specificEquipmentUseFlg = this.useSpecificEquipment();
+
+		return null;
+	}
 
 	/**
 	 * コースチケット削除のオンクリック
@@ -791,6 +839,17 @@ public class Hmma02812Page extends Hmma028Page {
 
 		//return 	"setRegistData();linkSubmit('hmma02812Form:selectedSalesCourseTicketsDetailsDtoItems:" + selectedSalesCourseTicketsDetailsDtoIndex + ":doDeleteTicketDetail');";
 		return 	"delCourseTiketsSubmit('hmma02812Form:selectedSalesCourseTicketsDetailsDtoItems:" + selectedSalesCourseTicketsDetailsDtoIndex + ":doDeleteTicketDetail');";
+	}
+	
+	/**
+	 * 月会費削除のオンクリック
+	 *
+	 * @return
+	 */
+	public String getdeleteMonthlyTicketDetailLnkOnclick() {
+
+		return "delMonthlyTiketsSubmit('hmma02812Form:selectedSalesMonthlyMembershipFeeTicketsDtoItems:"
+				+ selectedSalesMonthlyMembershipFeeTicketsDtoIndex + ":doDeleteMonthlyTicketDetail');";
 	}
 
 	/**
@@ -816,6 +875,21 @@ public class Hmma02812Page extends Hmma028Page {
 
 		return 0;
 	}
+	
+	/**
+	 * 月会費の施術時間(分)を返す
+	 * @return
+	 */
+	public int getMonthlyTicketWorkingMins() {
+		
+		SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto = this.selectedSalesMonthlyMembershipFeeTicketsDtoItems.get(this.selectedSalesMonthlyMembershipFeeTicketsDtoIndex);
+		if (salesMonthlyMembershipFeeTicketsDto != null && salesMonthlyMembershipFeeTicketsDto.getWorkingMins() != null) {
+
+       		return (salesMonthlyMembershipFeeTicketsDto.getWorkingMins());
+		}
+
+		return 0;
+	}
 
 	/**
 	 * コースチケットの施術時間(分)
@@ -824,6 +898,16 @@ public class Hmma02812Page extends Hmma028Page {
 	 * @return
 	 */
 	public void setCourseTicketWorkingMins(int min) {
+
+	}
+	
+	/**
+	 * 月会費の施術時間(分)
+	 * （setter無いとエラーになるから作った）
+	 *
+	 * @return
+	 */
+	public void setMonthlyTicketWorkingMins(int min) {
 
 	}
 

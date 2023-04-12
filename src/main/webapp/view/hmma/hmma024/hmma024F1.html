@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>月会費制-売上計上処理登録・編集</title>
+    <link type="text/css" rel="stylesheet" href="../../../css/litbox.css" />
+    <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css" />
+    <link type="text/css" rel="stylesheet" href="../../../css/hmma/hm024/hm024.css" />
+    <script type="text/javascript" language="javascript" src="../../../js/ajax.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/kumu.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+    <script language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+    <!-- jquery-ui -->
+    <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css" />
+    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/datepicker.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024F1.js"></script>
+  </head>
+  <body>
+    <form id="hmma024F1Form" onSubmit="return doubleSubmitChk()">
+      <!-- 標準メッセージ -->
+      <div id="messageDisp" style="">
+        <div class="warning tableBack fRed">
+          <span id="messages" class="stames"></span>
+        </div>
+      </div>
+      <div id="subMenu">
+        <div id="subMenuCenter" class="pl15">
+          <ul class="groupTabContainer">
+            <li>
+              <a onclick="linkSubmit('doHmma02400');">商品一覧</a>
+              <input type="submit" id="doHmma02400" style="display: none;" />
+            </li>
+            <span id="isHmma02420AuthFlg">
+              <li>
+                <a onclick="linkSubmit('doHmma02420');">商品グループ</a>
+                <input type="submit" id="doHmma02420" style="display: none;" />
+              </li>
+            </span>
+            <span id="isHmma02440AuthFlg">
+              <li>
+                <a onclick="linkSubmit('doHmma02440');">在庫管理</a>
+                <input type="submit" id="doHmma02440" style="display: none;" />
+              </li>
+            </span>
+            <span id="isPosKbn" te:omittag="true">
+              <span id="isHmma02420AuthFlg">
+                <li>
+                  <a onclick="linkSubmit('doHmma02421');">原材料グループ</a>
+                  <input type="submit" id="doHmma02421" style="display: none;" />
+                </li>
+              </span>
+              <span id="isHmma02420AuthFlg">
+                <li>
+                  <a onclick="linkSubmit('doHmma02422');">原材料名</a>
+                  <input type="submit" id="doHmma02422" style="display: none;" />
+                </li>
+              </span>
+            </span>
+            <li>
+              <a onclick="linkSubmit('doHmma02474');">チケット管理</a>
+              <input type="submit" id="doHmma02474" style="display: none;" />
+            </li>
+            <li class="stay">
+              <a onclick="linkSubmit('doHmma024E5');">月会費制商品管理</a>
+              <input type="submit" id="doHmma024E5" style="display: none;" />
+            </li>
+            <li>
+              <a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
+              <input type="submit" id="doHmma02495" style="display: none;" />
+            </li>
+            <span id="isHmma090A3AuthFlg">
+              <li>
+                <a onclick="linkSubmit('doHmma090A3');">商品工程設定</a>
+                <input type="submit" id="doHmma090A3" style="display: none;" />
+              </li>
+            </span>
+          </ul>
+        </div>
+      </div>
+      <h2 class="mb0 mt0">
+        <div class="h2border">&nbsp;</div>
+        <a id="doHmma024E5" onclick="linkSubmit('doHmma024E5');" class="back">&nbsp;</a>売上計上処理登録<span class="light"></span>&nbsp;
+      </h2>
+		<h3 class="mb0">月会費制商品情報</h3>
+		<div class="pl15 pr15 pt10">
+			<span id="smmfgDsp" style="display: none;">
+				<a id="doHmma024F2" onclick="return callHmma024F2(officeCd4Param, termId4Param,smmfgNo4Param)" style="" class="btn btn_5c">更新履歴</a>
+				<input type="button" id="doHmma024F2" value="更新履歴" class="btn" style="display: none;" />
+			</span>
+		</div>
+      <div class="pl15 pr15 pb10 pt10">
+        <table id="product" width="100%" class="normalTable">
+          <tr id="isDisableOfficeList-1">
+            <th class="nowrap">
+              <p>
+                <span class="bold">登録日時</span>
+              </p>
+            </th>
+            <td>
+              <span id="registDate"></span>
+            </td>
+            <th>
+              <p>
+                <span class="bold">登録者</span>
+              </p>
+            </th>
+            <td>
+              <span id="registeredPerson"></span>
+            </td>
+          </tr>
+          <tr id="isDisableOfficeList-2">
+            <th class="nowrap">
+              <p>
+                <span class="bold">最終更新日時</span>
+              </p>
+            </th>
+            <td>
+              <span id="updateDate"></span>
+            </td>
+            <th>
+              <p>
+                <span class="bold">最終更新者</span>
+              </p>
+            </th>
+            <td>
+              <span id="lastUpdatedByUsers"></span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap" style="width:120px;">
+              <p>
+                <span class="bold">契約日</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td style="width:350px;">
+              <input type="text" id="contractDate" title="契約日" class="inputText inputTextTime" onchange="onChangeRegDate();" onkeypress="enterCancel(event||window.event);" />
+              <span id="contractDateMessage" class="valimes"></span>
+            </td>
+            <th>
+              <p>
+                <span class="bold">契約担当者</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <select id="contracterName" />
+              <span id="contracterNameMessage" class="valimes"></span>
+            </td>
+           </tr>
+           <tr>
+            <th style="width:120px;">
+              <p>
+                <span class="bold">売上店舗</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td colspan="3">
+              <span id="isDisableOfficeList">
+                <select id="officeCd" disabled="disabled" />
+              </span>
+              <span id="isEnableOfficeList">
+                <select id="officeCd" onchange="changeOfficeCd024F1();"/>
+                <span id="errorMsgdeadLine" class="f10 fRed" style="display:block;">※売上店舗を変更すると顧客名をクリアします。</span>
+                <input type="submit" id="doSelectOffice" style="display: none;" />
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p> 顧客名 <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td colspan="3">
+              <span id="kokyakuDsp" style="display: none;">
+                <p>
+                  <span id="kyaName" />（会員番号： <span id="publicKaiinNo" />）
+                </p>
+              </span>
+              <span id="noKokyakuDsp" style="display: block;">
+                <p>顧客が選択されていません。</p>
+                <input type="hidden" id="kokyakuCd" />
+                <span id="kokyakuCdMessage" class="valimes"></span>
+              </span>
+              <a id="selectKokyakuLnk" onclick="openKokyakuList024F1();" class="fleft btn btn_10c">
+                <img src="../../../img/hmma/icon/users.png" class="mr2" />顧客を選択する </a>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p> 商品 <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <span id="isExistsGoodsId" te:omittag="true">
+                <p>
+                  <span id="goodsName-1" te:omittag="true" />
+                </p>
+              </span>
+              <span id="isNotExistsGoodsId" te:omittag="true">
+                <p>商品が選択されていません。</p>
+              </span>
+              <input type="hidden" id="ticketGoodsId" />
+              <span id="ticketGoodsIdMessage" class="valimes"></span>
+              <a id="selectTicketLnk" onclick="openTicketsGoodsList('5');" class="fleft btn btn_10c">商品を選択する</a>
+              <input type="submit" id="doSelectGoods" style="display: none;" />
+            </td>
+            <th class="nowrap">
+              <p>
+                <span class="bold"> 商品名</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <input type="text" id="gdsGoodsName" title="商品名" class="inputText field left" readonly="readonly" style="ime-mode: active; color: #808080; background-color: #DEDEDE" />
+              <span id="gdsGoodsNameMessage" class="valimes"></span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p>
+                <span class="bold"> 売上計上日</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <select id="salesPostingDate" class="mb5" onchange="onChangeRegDate()" />
+            </td>
+            <th class="nowrap">
+              <p>
+                <span class="bold"> 売上金額</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <input type="text" id="totalAvailablePrice" title="売上金額" class="inputText field left" readonly="readonly" style="ime-mode: active; color: #808080; background-color: #DEDEDE" />
+              <span id="gdsGoodsNameMessage" class="valimes"></span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p>
+                <span class="bold">期限日</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <p>
+                <select id="deadline" class="mb5" onchange="onChangeRegDate()" />
+            	<span id="errorMsgdeadLine" class="f10 fRed" style="display:block;">※期限日を31日未満に設定すると、操作ミスが発生する可能性があります。</span>
+              </p>
+              <span id="deadlineDayMessage" class="valimes"></span>
+            </td>
+            <th class="nowrap">
+              <p>
+                <span class="bold">利用回数/月間</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <span id="subscriptionUsageCountFlag">
+                <p>
+                  <input type="radio" id="subscriptionUsageCountFlag0" name="subscriptionUsageCountFlag" value="false" />&nbsp; <label for="subscriptionUsageCountFlag0">無制限</label> ／ <input type="radio" id="subscriptionUsageCountFlag1" name="subscriptionUsageCountFlag" value="true" />&nbsp; <label for="subscriptionUsageCountFlag1">固定 </label>&nbsp;
+                  <input type="text" maxlength="2" class="T_currency inputText mr2" style="width:40px;" id="usageFrequency" title="利用回数/月間" onkeyup="monthlySubscriptionInputValidate('usageFrequency',99);" onkeypress="enterCancel(event||window.event);"/> 回 <span id="errorMsgusageFrequency" class="errorMsg" style="display: none; color: red;"> 1から99の間で入力してください</span>
+                  <input type="hidden" id="hiddenTicketCount" />
+                  <input type="hidden" id="isReset" />
+                </p>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p>
+                <span class="bold">月会費商品詳細</span>
+              </p>
+            </th>
+            <td colspan="3">
+              <a id="doHmma02401Link" onclick="linkSubmit('doHmma024E6');" class="btn btn_10c mb5">設定</a>
+              <input type="submit" id="doHmma024E6" name="includeChildBody:hmma024F1Form:doHmma024E6" value="設定" style="display: none;" />
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">合計回数</th>
+            <td colspan="3">
+              <input type="text" maxlength="4" id="totalNoOfTickets" title="合計回数：" class="inputText field left" readonly="readonly" style="width:40px; color: #808080; background-color: #DEDEDE" />
+              <b>回</b>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">合計施術時間(分)</th>
+            <td colspan="3">
+              <input type="text" maxlength="4" class=" inputText field left" readonly="readonly" id="totalTreatmentTimeMinutes" title="合計施術時間(分)：" style="width:40px; color: #808080; background-color: #DEDEDE" />
+              <b>分</b>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">合計利用金額</th>
+            <td colspan="3">
+              <input type="text" maxlength="4" id="totalAmountSpents" class="inputText field left" readonly="readonly" title="合計利用金額" style="width:80px; color: #808080; background-color: #DEDEDE" />
+              <b>円</b>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <p>
+                <span class="bold">決済方法</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td colspan="3">
+              <select id="methodOfPayment" title="決済方法"></select>
+              <span id="methodOfPaymentMessage" class="valimes"></span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p>
+                <span class="bold"> 次回売上計上日</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td colspan="3">
+              <input type="text" id="dateOfNextSalesRecord" title="次回売上計上日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
+              <span id="dateOfNextSalesRecordMessage" class="valimes"></span>
+              <span id="errorMsgdeadLine" class="f10 fRed" style="display:block;">※1ヶ月前までの過去日を設定した場合は今回の売上計上で処理します。</span>
+            </td>
+          </tr>
+          <tr>
+            <th class="nowrap">
+              <p>
+                <span class="bold">次回利用開始日</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <input type="text" id="usageStartDate" title="利用開始日" class="inputText inputTextTime" onchange="onChangeRegDate()" onkeypress="enterCancel(event||window.event);" />
+              <span id="usageStartDateMessage" class="valimes"></span>
+            </td>
+            <th class="nowrap">
+              <p>
+                <span class="bold">次回有効期限</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <input type="text" id="dateOfExpire" title="有効期限" readonly="readonly" class="inputText inputTextTime" style="width: 80px; color: #808080; background-color: #DEDEDE" onkeypress="enterCancel(event||window.event);" />
+              <span id="dateOfExpireMessage" class="valimes"></span>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <p>
+                <span class="bold">ステータス</span>
+                <span class="hissu">(※)</span>
+              </p>
+            </th>
+            <td>
+              <select id="status" title="ステータス" onchange="isEnablePauseDate();"></select>
+              <span id="statusMessage" class="valimes"></span>
+              <input type="text" id="pausePeriod" class="inputText inputTextTime" style="width: 80px;" />
+              <span class="bold">まで休会</span>
+              <span id="pausePeriodMessage" class="valimes" onkeypress="enterCancel(event||window.event);" />
+            </td>
+            <th class="nowrap">
+              <p>
+                <span class="bold">退会日</span>
+              </p>
+            </th>
+            <td>
+              <input type="text" id="dateOfResignation" title="退会日" onchange="onChangeRegDate()" class="inputText inputTextTime ime-mode: disabled;" onkeypress="enterCancel(event||window.event);" />
+              <span id="dateOfResignationMessage" class="valimes"></span>
+            </td>
+          </tr>
+        </table>
+		<p class="mt10">※<span class="fRed">（※）</span>は必須入力です。</p>
+      </div>
+		<div class="tableBackBottom  pl15 pr15 pb15 " style="display: flex;justify-content: center;align-items: center;">
+			<a onclick="linkSubmit('doInsert');" style="" class="btn btn_5c mr2 mb4">保存</a>
+			<input type="submit" id="doInsert"  onclick="return saveConfirm();"  style="display: none;" />
+		</div>
+		<div class="tableBack pt10 pl15 pr15 pb10">
+			<a onclick="linkSubmit('doHmma024E5');" class="backSamePage">戻る</a>
+			<input type="submit" id="doHmma024E5" value="戻る" style="display: none;" />
+		</div>
+      <input type="submit" id="doMoveSelfPage" style="display: none;" />
+      <input type="hidden" id="pageNum024F1" />
+      <input type="hidden" id="pageLimit024F1ItemsSave" />
+      <input type="hidden" id="page024F1" />
+      <input type="hidden" id="smmfgNo4Param" />
+      <input type="hidden" id="officeCd4Param" />
+      <input type="hidden" id="termId4Param" />
+      <input type="hidden" id="schTenpoGroup" />
+      <input type="hidden" id="smmfgNo" />
+      <input type="hidden" id="kyaName" />
+      <input type="hidden" id="kaiinNo" />
+      <input type="hidden" id="isEditPage" />
+    </form>
+    <te:include id="kokyakuListModal" te:src="/layout/hmma/modal/kokyakuListModal.html" />
+    <te:include id="ticketsGoodsListModal" te:src="/layout/hmma/modal/ticketsGoodsListModal.html" />
+  </body>
+</html>

@@ -24,6 +24,7 @@ import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationGoodsProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.TreatmentTimeDto;
 import jp.co.groony.hm.dto.TreatmentTimeGoodsProcessDto;
 import jp.co.groony.util.GrCalc;
@@ -118,6 +119,19 @@ public class Hmma02812Logic extends Hmma028Logic {
 	 */
 	public List<SalesCourseTicketsDetailsDto> getReservatedSalesCourseTicketsDetails(Integer companyCd, Integer reserveOfficeCd, String reserveTermId, Long reservationCd) {
 		return salesCourseTicketsDetailsDao.selectByreservationCd(companyCd, reserveOfficeCd, reserveTermId, reservationCd);
+	}
+	
+	/**
+	 * 予約した月会費の取得
+	 *
+	 * @param companyCd
+	 * @param reserveOfficeCd
+	 * @param reserveTermId
+	 * @param reservationCd
+	 * @return
+	 */
+	public List<SalesMonthlyMembershipFeeTicketsDto> getReservatedSalesMonthlyMembershipFeeGoodsDetails(Integer companyCd, Integer reserveOfficeCd, String reserveTermId, Long reservationCd) {
+		return salesMonthlyMembershipFeeTicketsDao.selectByreservationCd(companyCd, reserveOfficeCd, reserveTermId, reservationCd);
 	}
 
 	/**
@@ -367,6 +381,16 @@ public class Hmma02812Logic extends Hmma028Logic {
 	public List<ReservationSpecificEquipmentDto> getReservationEquipmentByReservationCourseTickets(SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto) {
 
     	return this.reservationSpecificEquipmentDao.selectReservationEquipmentByReservationCourseTickets(salesCourseTicketsDetailsDto);
+	}
+	
+	/**
+	 * 予約詳細により特定機材を取得 （月会費用）
+	 *
+	 * @param salesMonthlyMembershipFeeTicketsDto
+	 */
+	public List<ReservationSpecificEquipmentDto> getReservationEquipmentByReservationMonthlyTickets(SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto) {
+
+    	return this.reservationSpecificEquipmentDao.selectReservationEquipmentByReservationMonthlyTickets(salesMonthlyMembershipFeeTicketsDto);
 	}
 
 	// 2018/9/24 追加(start)

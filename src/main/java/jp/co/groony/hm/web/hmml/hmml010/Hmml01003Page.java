@@ -838,17 +838,33 @@ public class Hmml01003Page extends Hmml010Page {
 		// 選択されたサービス(商品)
 		// 選択されたサービスに要する時間
 		List<ReservationDetailsDto> serviceItems = null;
-		if (this.ticketsSelectedFlg == false) {
+		List<ReservationDetailsDto> serviceMonthlyMembershipItems = null;
+		if (this.ticketsSelectedFlg == false && this.monthlyMembershipFeePaymentSelectedFlg == false) {
 			serviceItems = hmml01003Logic.getServiceItemListIncludeMitei(this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
-		} else {
+		} else if(this.monthlyMembershipFeePaymentSelectedFlg == false) {
 			serviceItems = hmml01003Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
+		} else if(this.ticketsSelectedFlg == false) {
+			serviceMonthlyMembershipItems = hmml01003Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems);
+		} else if(this.ticketsSelectedFlg == true && this.monthlyMembershipFeePaymentSelectedFlg == true) {
+			serviceItems = hmml01003Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
+			serviceMonthlyMembershipItems = hmml01003Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems);
 		}
 
 		List<String> goodsIdList = new ArrayList<String>();
-		for (ReservationDetailsDto rdDto : serviceItems) {
-			goodsIdList.add((String)rdDto.getGoodsId());
+		if(serviceItems != null) {
+			for (ReservationDetailsDto rdDto : serviceItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
 		}
+		
+		if(serviceMonthlyMembershipItems != null) {
+			for (ReservationDetailsDto rdDto : serviceMonthlyMembershipItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
+		}
+		
 		serviceItems = null;
+		serviceMonthlyMembershipItems = null;
 
 		boolean nomination = !GrStr.isBlank(this.tantouId);//指名
 		boolean autoStaffAssignFlg = false;//担当者自動振り分けフラグ
@@ -880,7 +896,7 @@ public class Hmml01003Page extends Hmml010Page {
 				// 予約可能判定処理
 				if(this.hmml01003Logic.isReservationCheck(this.sCompanyCd, this.sOfficeCd, tantou.getHaUserId(), this.reservationDate,
 								this.reservationStartTime, this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
-								goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kyaKaiinNo, errorMessageTemp)) {
+								goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kyaKaiinNo, null, errorMessageTemp)) {
 					// 予約可能
 					reservationTantou = tantou;
 					break;
@@ -899,7 +915,7 @@ public class Hmml01003Page extends Hmml010Page {
 					ErrorMessageDto errorMessageTemp = new ErrorMessageDto();
 					if(!this.hmml01003Logic.isReservationCheck(this.sCompanyCd, this.sOfficeCd, null, this.reservationDate,
 								this.reservationStartTime, this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
-								goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kyaKaiinNo, errorMessageTemp)) {
+								goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kyaKaiinNo, null, errorMessageTemp)) {
 						errorMessage = errorMessageTemp;
 					}
 
@@ -926,7 +942,7 @@ public class Hmml01003Page extends Hmml010Page {
 			// 予約可能判定処理
 			if(!this.hmml01003Logic.isReservationCheck(this.sCompanyCd, this.sOfficeCd, this.tantouId, this.reservationDate,
 							this.reservationStartTime, this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
-							goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kyaKaiinNo, errorMessage)) {
+							goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kyaKaiinNo, null, errorMessage)) {
 				//予約不可
 				FacesMessageUtil.addErrorMessage(errorMessage.getMessageId(), errorMessage.getArgs());
 				return null;
@@ -936,7 +952,8 @@ public class Hmml01003Page extends Hmml010Page {
 				//指名無しの場合は、予約開始から作業終了までの予約を一人のスタッフが対応できるか確認
 				if(!this.hmml01003Logic.isHansokuUserReservationCheck(this.sCompanyCd, this.sOfficeCd, this.reservationDate,
 						this.reservationStartTime, this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
-						goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kyaKaiinNo,
+						goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,
+						this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, kyaKaiinNo,
 						GrDate.cnvTimestamp2Calendar(this.reservationStartTime), GrDate.cnvTimestamp2Calendar(this.reservationEndTime))) {
 					//予約不可
 					FacesMessageUtil.addErrorMessage("Eapp5010");
@@ -948,7 +965,7 @@ public class Hmml01003Page extends Hmml010Page {
 
 		// 予約登録・メール送信
 		try {
-			this.hmml01003Logic.registReservation(this, this.kokyakuLoginDto, this.selectedSalesCourseTicketsDetailsDtoItems, nomination);
+			this.hmml01003Logic.registReservation(this, this.kokyakuLoginDto, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, nomination);
 			this.mailSendFailFlg = false;
 		} catch (Exception ex) {
 			// 予約完了メール送信エラー時の処理をここに書く

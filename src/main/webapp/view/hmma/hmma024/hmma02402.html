@@ -56,6 +56,10 @@ xml:lang="ja" lang="ja">
 					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
 					<input type="submit" id="doHmma02474" style="display:none;"/>
 				</li>
+				 <li>
+	               <a onclick="linkSubmit('doHmma024E5');">月会費制商品管理</a>
+                    <input type="submit" id="doHmma024E5" style="display: none;" />
+				</li>
 				<li>
 					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
 					<input type="submit" id="doHmma02495" style="display:none;"/>
@@ -171,6 +175,19 @@ xml:lang="ja" lang="ja">
 				</td>
 			</tr>
 			</span>
+			 <span id="isMonthlySubscription" te:omittag="true">
+            <tr>
+                <th class="nowrap" style="width:150px;">
+                    <p>月会費商品</p>
+                </th>
+                <td colspan="3">
+              
+                    <p>利用回数/月間 : <span id="usageFrequency" /></p>
+                    <p>期限日 : <span id="deadLine" />日</p>
+                    <p>売上計上日 : <span id="salesPostingDate" />日</p>
+                </td>
+            </tr>
+            </span>
 			<span id="isCustomizeExpand-1" te:omittag="true">
 			<tr>
 				<th class="nowrap" style="width:150px;">
@@ -303,15 +320,21 @@ xml:lang="ja" lang="ja">
 									<span id="isExistctdName" te:omittag="true">
 										<span id="ctdName" te:omittag="true"/>&nbsp;／&nbsp;
 									</span>
+									<span id="isMonthlySubscription" te:omittag="true">
+										<span id="mmfgdRoundNo" te:omittag="true"/>回目&nbsp;
+									</span>
+									<span id="isExistsmmfgName" te:omittag="true">
+										<span id="smmfgName" te:omittag="true"/>&nbsp;／&nbsp;
+									</span>
         					<img src="../../../img/hmma/icon/ico_goods_teq_pink.png" />&nbsp;<span id="seEquipmentName" te:omittag="true"/>
-        				</li>
+        				</li>			
         			</span>
        			</ul>
 				</td>
 			</tr>
 		</table>
 		</span>
-
+		
 		<h4><img src="../../../img/hmma/icon/coin.png" class="mb4" />商品金額</h4>
 		<table width="100%" class="normalTable mb15">
 			<tr>

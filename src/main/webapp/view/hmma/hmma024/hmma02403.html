@@ -102,6 +102,10 @@ function saveConfirm(){
 					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
 					<input type="submit" id="doHmma02474" style="display:none;"/>
 				</li>
+				 <li>
+	               <a onclick="linkSubmit('doHmma024E5');">月会費制商品管理</a>
+                    <input type="submit" id="doHmma024E5" style="display: none;" />
+				</li>
 				<li>
 					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
 					<input type="submit" id="doHmma02495" style="display:none;"/>
@@ -153,6 +157,7 @@ function saveConfirm(){
 					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
 					<li id="ticket_kbn_course" onclick="ticketKbnOnClick('1')">コースチケット</li>
 					<li id="ticket_kbn_charge" onclick="ticketKbnOnClick('2')">チャージチケット</li>
+				    <li id="ticket_kbn_subscription" onclick="ticketKbnOnClick('5')">月会費商品</li>
 				</ul>
 			</div>
 		</li>
@@ -283,6 +288,130 @@ function saveConfirm(){
 							<p class="f10">※商品に記載されている番号、もしくはバーコード上に記載されている番号を記入してください。</p>
 						</td>
 					</tr>
+					
+                                <tr id="subscription_block" style="display: none;">
+                                    <th class="nowrap" style="width: 150px;">
+                                        <p>月会費商品</p>
+                                    </th>
+                                    <td>
+                                        <table width="100%">
+                                            <tr>
+                                                <th class="nowrap" style="width: 110px; padding-right: 0;">
+                                                    <p>
+                                                        <span class="bold">利用回数/月間</span><span class="hissu">(※)</span>
+                                                    </p>
+                                                </th>
+                                                <td>
+                                       		<span id="subscriptionUsageCountFlag">
+											<p>
+												<input type="radio" id="subscriptionUsageCountFlag0" name="subscriptionUsageCountFlag" value="false" onclick="subscriptionUsageCountFlagCheck();" onkeypress="#;"/>&nbsp;<label for="subscriptionUsageCountFlag0">無制限</label>　／
+												<input type="radio" id="subscriptionUsageCountFlag1" name="subscriptionUsageCountFlag" value="true"  onclick="subscriptionUsageCountFlagCheck();"  />&nbsp;
+											<input type="text"  maxlength="2" class="usage_count" id="usageFrequency" title="利用回数/月間" style="width:20px;
+												 text-align:center; padding:5px 6px 5px 6px;" onkeyup="monthlySubscriptionInputValidate('usageFrequency',99);"/> 回
+												<span id="errorMsgusageFrequency" class="f10 fRed">1から99の間で入力してください.</span>
+												<input type="hidden" id="hiddenTicketCount" />
+												<input type="hidden" id="isReset" />
+											</p>
+										</span>
+                                                </td>
+                                            </tr>
+                         		<tr id="subscriptionDetailSetting">
+												<th class="nowrap" style="width: 110px; padding-right: 0;">
+													<p>
+														<span class="bold">詳細設定</span><span class="hissu">(※)</span>
+													</p>
+												</th>
+												<td><a id="doHmma024E4Link"
+													onclick="linkSubmit('doHmma024E4');"
+													class="btn btn_10c mb5"><img
+														src="../../../img/hmma/icon/shop.png" />設定</a> <input
+													type="submit" id="doHmma024E4" value="Monthly Subscription"
+													class="btn" style="display: none;" />
+
+													<table>
+														<tr>
+															<th class="nowrap" style="width: 90px; padding-right: 0;">
+																<p>
+																	<span class="bold">合計回数</span>
+																</p>
+															</th>
+															<td>
+																<div>
+																	<p>
+																		<span id="isNotNulltotalSubscriptionRound"
+																			te:omittag="true"> <span
+																			id="totalSubscriptionRound" />&nbsp;回
+																		</span> <span id="isNulltotalSubscriptionRound"
+																			te:omittag="true"> </span>
+																	</p>
+																</div>
+															</td>
+														</tr>
+														<tr>
+															<th class="nowrap" style="width: 90px; padding-right: 0;">
+																<p>
+																	<span class="bold">合計施術時間（分）</span>
+																</p>
+															</th>
+															<td>
+																<div>
+																	<p>
+																		<span id="isNotNulltotalSubscriptionWorkingMins"
+																			te:omittag="true"> <span
+																			id="totalSubscriptionWorkingMins" />&nbsp;分
+																		</span> <span id="isNulltotalSubscriptionWorkingMins"
+																			te:omittag="true"> </span>
+																	</p>
+																</div>
+															</td>
+														</tr>
+														<tr>
+															<th class="nowrap" style="width: 90px; padding-right: 0;">
+																<p>
+																	<span class="bold">合計利用金額</span>
+																</p>
+															</th>
+															<td>
+																<div>
+																	<p>
+																		<span id="isNotNulltotalSubscriptionAvailablePrice"
+																			te:omittag="true"> <span
+																			id="totalSubscriptionAvailablePrice" />&nbsp;円
+																		</span> <span id="isNulltotalSubscriptionAvailablePrice"
+																			te:omittag="true"> </span>
+																	</p>
+																</div>
+															</td>
+														</tr>
+													</table></td>
+											</tr>
+                                            <tr>
+                                    <th class="nowrap" style="width:90px; padding-right:0;">
+                                        <p><span class="bold">期限日</span><span class="hissu">(※)</span></p>
+                                    </th>
+                                    <td>
+                                        <div>
+                                            <input type="text" maxlength="2" class="T_currency inputText mr2" id="deadLine" title="期限日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('deadLine',31);"/> 日 （1日～31日）
+                                            <span id="errorMsgdeadLine" class="f10 fRed">※期限日を31日未満に設定すると、操作ミスが発生する可能性があります。</span>	
+                                        </div>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <th class="nowrap" style="width:90px; padding-right:0;">
+                                        <p><span class="bold">売上計上日</span><span class="hissu">(※)</span></p>
+                                    </th>
+                                    <td>
+                                        <div>
+                                            <input type="text" maxlength="2" class="T_currency inputText mr2" id="salesPostingDate" title="売上計上日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('salesPostingDates',31);"/> 日 （1日～31日）
+                                            <span id="errorMsgsalesPostingDates" class="f10 fRed">※1から31の間で入力してください.</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                                    </td>
+                                </tr>
+                  
 					<span id="isNeedHealthInsuranceTreatmentKbn" te:omittag="true">
 					<tr>
 						<th class="nowrap" style="width:150px;">
@@ -1155,9 +1284,46 @@ function saveConfirm(){
     			</tbody>
     		</table>
 		</div>
-
+		
+		<div id="hmma024A6Monthly">
+    		<table width="100%" class="normalTable mb15">
+    			<tr>
+    				<th class="nowrap" style="width:150px;">
+    					<p><img src="../../../img/hmma/icon/config.gif" class="mr2 mb2" />設定範囲</p>
+    				</th>
+    				<td>
+    						<span id="mmgoodsEquipmentSettingFlg">
+    							<p>
+    								<input type="radio" id="mmgoodsEquipmentSettingFlg0" name="mmgoodsEquipmentSettingFlg" value="0" onclick="mmgoodsEquipmentSettingFlgCheck('0');" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="mmgoodsEquipmentSettingFlg0">一括</label>　／
+    								<input type="radio" id="mmgoodsEquipmentSettingFlg1" name="mmgoodsEquipmentSettingFlg" value="1" onclick="mmgoodsEquipmentSettingFlgCheck('1');" onkeypress="enterCancel(event||window.event);"/>&nbsp;<label for="mmgoodsEquipmentSettingFlg1">施術ごと</label>
+    							</p>
+    						</span>
+    				</td>
+    			</tr>
+    			<!-- 一括設定 -->
+    			<tr id="hmma024A6MonthlySumUp">
+    				<th class="nowrap" style="width:150px;">
+    					<p>特定機材</p>
+    				</th>
+    				<td>
+            		<a onclick="linkSubmit('doHmma024A6Goods');" class="btn btn_10c fleft mr10"><img src="../../../img/hmma/icon/ico_goods_teq_pink.png" alt="特定機材を選択する" />特定機材を選択する</a>
+    				</td>
+    			</tr>
+    			<!-- 施術ごと設定 -->
+    			<tbody id="monthlyMembershipFeeGoodsDetailsDtoItems">
+    				<tr>
+    					<th class="nowrap" style="width:150px;">
+    						<p><span id="mmfgdRoundNo" te:omittag="true"/>回目&nbsp;<span id="smmfgName" te:omittag="true"/></p>
+    					</th>
+    					<td>
+            		<a id="doHmma024A6MonthlyLink" onclick="dummy" class="btn btn_10c fleft mr10"><img src="../../../img/hmma/icon/ico_goods_teq_pink.png" alt="特定機材を選択する" />特定機材を選択する</a>
+            		<input type="submit" id="doHmma024A6Monthly" style="display:none;"/>
+    					</td>
+    				</tr>
+    			</tbody>
+    		</table>
+		</div>
 	</div>
-
 
     <!-- オプション設定 -->
     <span id="isecSiteAble-6" te:omittag="true">

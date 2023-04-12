@@ -21,6 +21,9 @@ import jp.co.groony.hm.logic.CompanyLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
+/**
+ * 会計詳細エクスポート
+ */
 public class Hmma021P0Page extends Hmma021Page {
 
 	/**

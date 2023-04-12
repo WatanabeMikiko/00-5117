@@ -228,6 +228,10 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	 */
 	private Long sal_sale_proceeds_receivable;
 	/**
+	 * 月会費利用
+	 */
+	private Long sal_monthly_used;
+	/**
 	 * コースチケット利用
 	 */
 	private Long sal_course_used;
@@ -304,6 +308,10 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	 */
 	private String salReturnedTermId;
 
+	/**
+	 * 解約販売済月会費番号
+	 */
+	private Integer cancelSalesmonthlyTicketsNo;
 	/**
 	 * 解約販売済コースチケット番号
 	 */
@@ -645,6 +653,18 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	}
 
 	/**
+	 * @return sal_monthly_used
+	 */
+	public Long getSal_monthly_used() {
+		return sal_monthly_used;
+	}
+	/**
+	 * @param sal_monthly_used 設定する
+	 */
+	public void setSal_monthly_used(Long sal_monthly_used) {
+		this.sal_monthly_used = sal_monthly_used;
+	}
+	/**
 	 * @return salReportTotalUpGoodsDtoItems
 	 */
 	public List<SalesReportTotalUpGoodsDto> getSalReportTotalUpGoodsDtoItems() {
@@ -868,6 +888,18 @@ public class SalesReportTotalUpDataDto implements Serializable {
 	 */
 	public void setCancelSalesCourseTicketsNo(Integer cancelSalesCourseTicketsNo) {
 		this.cancelSalesCourseTicketsNo = cancelSalesCourseTicketsNo;
+	}
+	/**
+	 * @return cancelSalesmonthlyTicketsNo
+	 */
+	public Integer getCancelSalesmonthlyTicketsNo() {
+		return cancelSalesmonthlyTicketsNo;
+	}
+	/**
+	 * @param cancelSalesmonthlyTicketsNo セットする cancelSalesmonthlyTicketsNo
+	 */
+	public void setCancelSalesmonthlyTicketsNo(Integer cancelSalesmonthlyTicketsNo) {
+		this.cancelSalesmonthlyTicketsNo = cancelSalesmonthlyTicketsNo;
 	}
 	/**
 	 * @return cancelSalesChargeTicketsNo

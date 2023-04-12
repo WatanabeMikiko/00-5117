@@ -22,6 +22,9 @@ import jp.co.groony.hm.helper.DownloadHelper;
 import jp.co.groony.hm.logic.CompanyLogic;
 import jp.co.groony.util.GrStr;
 
+/**
+ * 問診票エクスポート
+ */
 public class Hmma017E1Page extends Hmma017Page {
 
 	/**

@@ -5,6 +5,7 @@
 package jp.co.groony.hm.web.hmml.hmml010;
 
 import java.io.IOException;
+import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -32,6 +33,8 @@ import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeePaymentDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlLogic;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml000.Hmml00000Page;
@@ -133,6 +136,8 @@ public class Hmml01000Page extends Hmml010Page {
 	public int goodsPrice;	// Teedaが設定
 	@PageScope
 	public String goodsId;	// Teedaが設定
+	@PageScope
+	public int salesRoundId;
 
 
 	/**
@@ -151,7 +156,13 @@ public class Hmml01000Page extends Hmml010Page {
 	 * サービス(コースチケットグループ) Index
 	 */
 	@PageScope
-	public Integer rsvCourseTicketIndex;		// Teedaが使用する変数
+	public int rsvCourseTicketIndex;		// Teedaが使用する変数
+
+	/**
+	 * Reserved product group index
+	 */
+	@PageScope
+	public int rsvMonthlyMembershipFeePaymentIndex;		// Teedaが設定
 
 	/**
 	 * 商品グループ
@@ -277,6 +288,16 @@ public class Hmml01000Page extends Hmml010Page {
 	 * オフィスDao
 	 */
 	public transient OfficeDao officeDao;
+	
+	/**
+	 * 有効開始日
+	 */
+	public Date effectiveStartDate;
+	
+	/**
+	 * 有効期限
+	 */
+	public Date expirationDate;
 
 	/**
 	 * LMアプリ版切り替えフラグ
@@ -441,38 +462,39 @@ public class Hmml01000Page extends Hmml010Page {
 
 	/**
 	 * 描画前メソッド
+	 * 
 	 * @return Class
 	 */
 	public Class<? extends HmmlPage> prerender() throws IOException {
-		Boolean logoutStatus = (Boolean) this.session.getAttribute( HmConst.LOGOUT_STATUS );
-		if( null == logoutStatus ) {
+		Boolean logoutStatus = (Boolean) this.session.getAttribute(HmConst.LOGOUT_STATUS);
+		if (null == logoutStatus) {
 			// セッションタイムアウト
 			this.rsvGoodsGroupDtoItems = null;
 
 			// 予約機能使用可能判定
-			if(null != this.sCompanyCd && true != this.availableReservation) {
+			if (null != this.sCompanyCd && true != this.availableReservation) {
 				this.availableReservation = this.hmml01000Logic.isAvailableReservation(this.sCompanyCd, this.sOfficeCd);
-				if(true != this.availableReservation) {
-					return Hmml00000Page.class;		// エラー画面へ
+				if (true != this.availableReservation) {
+					return Hmml00000Page.class; // エラー画面へ
 				}
 			}
-			this.session.setAttribute( HmConst.LOGOUT_STATUS, true );
+			this.session.setAttribute(HmConst.LOGOUT_STATUS, true);
 			this.logoutStatus = true;
 
 		}
 
-		if(null == this.sCompanyCd || null == this.sOfficeCd) {
+		if (null == this.sCompanyCd || null == this.sOfficeCd) {
 			// URLが正しくありません。
 			FacesMessageUtil.addErrorMessage("Eapp5001");
 			return null;
 		}
 
-		if(true != this.sCompanyCd.equals(this.hmmlDataDto.getCompanyCd())) {
+		if (true != this.sCompanyCd.equals(this.hmmlDataDto.getCompanyCd())) {
 			// 会社コードが異なる場合
 			this.rsvGoodsGroupDtoItems = null;
 		}
 
-		if(this.multipleTabWindowErrorFlag) {
+		if (this.multipleTabWindowErrorFlag) {
 			FacesMessageUtil.addWarnMessage("Wapp5020");
 			this.multipleTabWindowErrorFlag = false;
 		}
@@ -482,17 +504,16 @@ public class Hmml01000Page extends Hmml010Page {
 		 */
 		this.customizeDefaultMenuCloseFlag = this.isCustomizeDefaultMenuClose();
 
-		//HMML共通データ設定
+		// HMML共通データ設定
 		this.initHmmlDataDto();
 
-		//選択商品IDリスト
+		// 選択商品IDリスト
 		List<String> selectedGoodsIdList = new ArrayList<String>();
-		if(this.rsvGoodsGroupDtoItems != null){
+		if (this.rsvGoodsGroupDtoItems != null) {
 			selectedGoodsIdList = this.hmml01000Logic.getSelectedGoodsID(rsvGoodsGroupDtoItems); // 選択商品IDリスト取得
 		}
 
-		if (this.rsvMiteiItems == null &&
-				this.isCustomizeHotyoga() == false) {
+		if (this.rsvMiteiItems == null && this.isCustomizeHotyoga() == false) {
 			// 未定の商品リストを取得
 			this.rsvMiteiItems = this.hmml01000Logic.getMiteiList(this.sCompanyCd);
 		}
@@ -500,90 +521,133 @@ public class Hmml01000Page extends Hmml010Page {
 		// 商品グループ単位の商品リストを取得
 		this.rsvGoodsGroupDtoItems = this.hmml01000Logic.getGoodsGroupIdList(this.sCompanyCd, this.sOfficeCd);
 
-
 		this.hasMessages = FacesMessageUtil.hasMessages();
 
 		// コースチケットの表示・非表示制御
 		// ログインしていないとき、所有の未消化コースチケットがないときは表示しない
 		this.courseTicketFlg = false;
 
-		this.logoutStatus = (Boolean) this.session.getAttribute( HmConst.LOGOUT_STATUS );
-		if( this.logoutStatus != null && this.logoutStatus == false) {
+		this.monthlyMembershipTicketFlg = false;
+
+		this.logoutStatus = (Boolean) this.session.getAttribute(HmConst.LOGOUT_STATUS);
+		if (this.logoutStatus != null && this.logoutStatus == false) {
 
 			// セッションから会員番号を取得
 			if (this.kokyakuLoginDto == null) {
-				this.kokyakuLoginDto = (KokyakuLoginDto)this.session.getAttribute(HmConst.HMML_LOGIN_USER_SESSION_KEY);
+				this.kokyakuLoginDto = (KokyakuLoginDto) this.session.getAttribute(HmConst.HMML_LOGIN_USER_SESSION_KEY);
 			}
 			this.kaiinNo = this.kokyakuLoginDto.getKyaKaiinNo();
-			if (this.kaiinNo != null ) {
+			if (this.kaiinNo != null) {
 				// 未使用コースチケット件数取得
 				boolean rc = this.hmml01000Logic.isDispCourseTickets(this.sCompanyCd, this.kaiinNo);
 				if (rc) {
 					// コースチケット情報の表示
 					this.courseTicketFlg = true;
 
-						//顧客が所有するコースチケットの取得
-							salesCourseTicketsDtoItems = hmml01000Logic.getSalesCourseTicketsDtoListByKaiinNo(this.sCompanyCd, this.kaiinNo);
+					// 顧客が所有するコースチケットの取得
+					salesCourseTicketsDtoItems = hmml01000Logic.getSalesCourseTicketsDtoListByKaiinNo(this.sCompanyCd,
+							this.kaiinNo);
 
-						//チケット詳細の取得
-						if (salesCourseTicketsDetailsDtoItemsList == null &&
-								salesCourseTicketsDtoItems != null && salesCourseTicketsDtoItems.size() > 0 ) {
-							salesCourseTicketsDetailsDtoItemsList = new ArrayList<List<SalesCourseTicketsDetailsDto>>();
+					// チケット詳細の取得
+					if (salesCourseTicketsDetailsDtoItemsList == null && salesCourseTicketsDtoItems != null
+							&& salesCourseTicketsDtoItems.size() > 0) {
+						salesCourseTicketsDetailsDtoItemsList = new ArrayList<List<SalesCourseTicketsDetailsDto>>();
 
-							if(LMAppChangeFlag){
-								for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
-									salesCourseTicketsDetailsDtoItems = hmml01000Logic.getSalesCourseTicketsDetailsDtoListApp(
-											sctDto.getCompanyCd(),sctDto.getOfficeCd(), sctDto.getTermId(), sctDto.getSalesCourseTicketsNo());
-									for(SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
-										sctdDto.setLimitDate(sctDto.getLimitDate());
-									}
-									salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
+						if (LMAppChangeFlag) {
+							for (SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
+								salesCourseTicketsDetailsDtoItems = hmml01000Logic
+										.getSalesCourseTicketsDetailsDtoListApp(sctDto.getCompanyCd(),
+												sctDto.getOfficeCd(), sctDto.getTermId(),
+												sctDto.getSalesCourseTicketsNo());
+								for (SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
+									sctdDto.setLimitDate(sctDto.getLimitDate());
 								}
-							}else{
-								for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
-									salesCourseTicketsDetailsDtoItems = hmml01000Logic.getSalesCourseTicketsDetailsDtoList(
-											sctDto.getCompanyCd(),sctDto.getOfficeCd(), sctDto.getTermId(), sctDto.getSalesCourseTicketsNo());
-									for(SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
-										sctdDto.setLimitDate(sctDto.getLimitDate());
-									}
-									salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
+								salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
+							}
+						} else {
+							for (SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
+								salesCourseTicketsDetailsDtoItems = hmml01000Logic.getSalesCourseTicketsDetailsDtoList(
+										sctDto.getCompanyCd(), sctDto.getOfficeCd(), sctDto.getTermId(),
+										sctDto.getSalesCourseTicketsNo());
+								for (SalesCourseTicketsDetailsDto sctdDto : salesCourseTicketsDetailsDtoItems) {
+									sctdDto.setLimitDate(sctDto.getLimitDate());
 								}
+								salesCourseTicketsDetailsDtoItemsList.add(salesCourseTicketsDetailsDtoItems);
 							}
 						}
+					}
 
-						// コースチケット単位の商品リストを取得
-						this.rsvCourseTicketItems = this.hmml01000Logic.getCourseTicketList(this.sCompanyCd, this.sOfficeCd,
-								salesCourseTicketsDtoItems, salesCourseTicketsDetailsDtoItemsList);
+					// コースチケット単位の商品リストを取得
+					this.rsvCourseTicketItems = this.hmml01000Logic.getCourseTicketList(this.sCompanyCd, this.sOfficeCd,
+							salesCourseTicketsDtoItems, salesCourseTicketsDetailsDtoItemsList);
+
+				}
+				
+				// 予約可能期間を取得する
+				int psmAvailableReserveTerm = hmml01000Logic.getPsmAvailableReserveTerm(this.sCompanyCd, this.sOfficeCd);
+				
+				// Get number of unused monthly membership ticket tickets
+				boolean rmmfgt = this.hmml01000Logic.isDispMonthlyMembershipTickets(this.sCompanyCd, this.kaiinNo, psmAvailableReserveTerm);
+
+				if (rmmfgt) {
+					// Viewing monthly membership ticket information
+					this.monthlyMembershipTicketFlg = true;
+					
+					// Get monthly membership Tickets Owned by Customer
+					salesMonthlyMembershipFeePaymentDtoItems = hmml01000Logic.getSalesMonthlyMembershipFeePaymentDtoListBy(this.sCompanyCd, this.kaiinNo, 
+							psmAvailableReserveTerm);
+
+					if (salesMonthlyMembershipFeePaymentDtoItems == null && salesMonthlyMembershipFeePaymentDtoItems != null
+							&& salesMonthlyMembershipFeePaymentDtoItems.size() > 0) {
+						// Get monthly membership Tickets Owned by Customer
+						salesMonthlyMembershipFeePaymentDtoItems = new ArrayList<SalesMonthlyMembershipFeePaymentDto>();
+					}
+
+					// Get ticket details
+					if (salesMonthlyMembershipFeePaymentDtoItems != null
+							&& !salesMonthlyMembershipFeePaymentDtoItems.isEmpty()) {
+						salesMonthlyMembershipFeeTicketsDtoItemsList = new ArrayList<List<SalesMonthlyMembershipFeeTicketsDto>>();
+
+						if (LMAppChangeFlag) {
+							for (SalesMonthlyMembershipFeePaymentDto smmfpDto : salesMonthlyMembershipFeePaymentDtoItems) {
+								salesMonthlyMembershipFeeTicketsDtoItems = hmml01000Logic
+										.getSalesMonthlyMembershipFeeTicketsDtoListApp(smmfpDto.getCompanyCd(),
+												smmfpDto.getOfficeCd(), smmfpDto.getTermId(),
+												smmfpDto.getSmmfgNo(), smmfpDto.getSmmfpNo(), smmfpDto.getRegistKbn());
+
+								salesMonthlyMembershipFeeTicketsDtoItemsList
+										.add(salesMonthlyMembershipFeeTicketsDtoItems);
+							}
+						} else {
+							for (SalesMonthlyMembershipFeePaymentDto smmfpDto : salesMonthlyMembershipFeePaymentDtoItems) {
+								salesMonthlyMembershipFeeTicketsDtoItems = hmml01000Logic
+										.getSalesMonthlyMembershipFeeTicketsDtoList(smmfpDto.getCompanyCd(),
+												smmfpDto.getOfficeCd(), smmfpDto.getTermId(),
+												smmfpDto.getSmmfgNo(), smmfpDto.getSmmfpNo(),smmfpDto.getRegistKbn());
+
+								salesMonthlyMembershipFeeTicketsDtoItemsList
+										.add(salesMonthlyMembershipFeeTicketsDtoItems);
+							}
+						}
+					}
+					// Get product list by sales monthly membership fee payment items
+					this.rsvMonthlyMembershipFeePaymentItems = this.hmml01000Logic.getMonthlyMembershipFeeList(
+							this.sCompanyCd, this.sOfficeCd, salesMonthlyMembershipFeePaymentDtoItems,
+							salesMonthlyMembershipFeeTicketsDtoItemsList);
 				}
 			}
+
 		}
 
-		//選択済み商品があれば、取得した商品グループ単位の商品リストの同商品を選択済みにする。
-		if(selectedGoodsIdList != null && this.rsvGoodsGroupDtoItems != null){
-			//選択された商品IDリストを基に合致する商品を探査
-			for(String selectedGoodsId : selectedGoodsIdList){
-				breakPoint : for(RsvGoodsGroupDto rGdsGrpDto : this.rsvGoodsGroupDtoItems){
+		// 選択済み商品があれば、取得した商品グループ単位の商品リストの同商品を選択済みにする。
+		if (selectedGoodsIdList != null && this.rsvGoodsGroupDtoItems != null) {
+			// 選択された商品IDリストを基に合致する商品を探査
+			for (String selectedGoodsId : selectedGoodsIdList) {
+				breakPoint: for (RsvGoodsGroupDto rGdsGrpDto : this.rsvGoodsGroupDtoItems) {
 					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
-					for(RsvGoodsDto rGdsDto : rGdsItems){
+					for (RsvGoodsDto rGdsDto : rGdsItems) {
 						// 商品リストで選択済みの商品
-						if(rGdsDto.getGoodsId().equals(selectedGoodsId)) {
-							rGdsDto.setGoodsCheck(true);
-							break breakPoint;
-						}
-					}
-				}
-			}
-		}
-		//選択済みコースチケットがあれば、取得したコースチケットリストの同コースチケットを選択済みにする。
-		if(this.selectedSalesCourseTicketsDetailsDtoItems != null && this.rsvCourseTicketItems != null ){
-			//選択されたコースチケットリストを基に合致するコースチケットを探査
-			for(SalesCourseTicketsDetailsDto selectedSctdDto :this.selectedSalesCourseTicketsDetailsDtoItems){
-				breakPoint : for(RsvGoodsGroupDto rGdsGrpDto : this.rsvCourseTicketItems){
-					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
-					for(RsvGoodsDto rGdsDto : rGdsItems){
-						// コースチケットリストで選択済みの商品
-						if(selectedSctdDto.getSalesRoundNo().toString().equals(rGdsDto.getGoodsId()) //rGdsDto.getGoodsId()にsalesRoundNoが格納されている
-								&& selectedSctdDto.getSalesCourseTicketsNo().equals(rGdsDto.getSalesCourseTicketsNo())) {
+						if (rGdsDto.getGoodsId().equals(selectedGoodsId)) {
 							rGdsDto.setGoodsCheck(true);
 							break breakPoint;
 						}
@@ -592,6 +656,43 @@ public class Hmml01000Page extends Hmml010Page {
 			}
 		}
 
+		// 選択済みコースチケットがあれば、取得したコースチケットリストの同コースチケットを選択済みにする。
+		if (this.selectedSalesCourseTicketsDetailsDtoItems != null && this.rsvCourseTicketItems != null) {
+			// 選択されたコースチケットリストを基に合致するコースチケットを探査
+			for (SalesCourseTicketsDetailsDto selectedSctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
+				breakPoint: for (RsvGoodsGroupDto rGdsGrpDto : this.rsvCourseTicketItems) {
+					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
+					for (RsvGoodsDto rGdsDto : rGdsItems) {
+						// コースチケットリストで選択済みの商品
+						if (selectedSctdDto.getSalesRoundNo().toString().equals(rGdsDto.getGoodsId()) // rGdsDto.getGoodsId()にsalesRoundNoが格納されている
+								&& selectedSctdDto.getSalesCourseTicketsNo()
+										.equals(rGdsDto.getSalesCourseTicketsNo())) {
+							rGdsDto.setGoodsCheck(true);
+							break breakPoint;
+						}
+					}
+				}
+			}
+		}
+		
+		// 選択した月額チケットがあれば、取得した月額チケット一覧から同じ月額チケットを選択する。
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null && this.rsvMonthlyMembershipFeePaymentItems != null) {
+			// 選択されたコースチケットリストを基に合致するコースチケットを探査
+			for (SalesMonthlyMembershipFeeTicketsDto selectedSmmfDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				breakPoint: for (RsvGoodsGroupDto rGdsGrpDto : this.rsvMonthlyMembershipFeePaymentItems) {
+					List<RsvGoodsDto> rGdsItems = rGdsGrpDto.getRsvGoodsDtoItems();
+					for (RsvGoodsDto rGdsDto : rGdsItems) {
+						// コースチケットリストで選択済みの商品
+						if (selectedSmmfDto.getRoundNo().toString().equals(rGdsDto.getGoodsId()) // rGdsDto.getGoodsId()にRoundNoが格納されている
+								&& selectedSmmfDto.getSmmftNo()
+										.equals(rGdsDto.getSalesRoundId())) {
+							rGdsDto.setGoodsCheck(true);
+							break breakPoint;
+						}
+					}
+				}
+			}
+		}
 
 		return null;
 	}
@@ -703,6 +804,18 @@ public class Hmml01000Page extends Hmml010Page {
 				this.ticketsSelectedFlg = true;
 			}
 		}
+		
+		// Store selected sales monthly membership fee payment in session
+		this.monthlyMembershipFeePaymentSelectedFlg = false;
+		if(this.rsvMonthlyMembershipFeePaymentItems != null) {
+			this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = 
+					this.hmml01000Logic.getSalesMonthlyMembershipFeeTicketList(
+							this.rsvMonthlyMembershipFeePaymentItems, this.salesMonthlyMembershipFeePaymentDtoItems, this.salesMonthlyMembershipFeeTicketsDtoItemsList);
+			
+			if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+				this.monthlyMembershipFeePaymentSelectedFlg = true;
+			}
+		}
 
 		boolean goodsSelectedFlg = false;
 		for (RsvGoodsGroupDto rsvGdsGroupDto : this.rsvGoodsGroupDtoItems) {
@@ -724,12 +837,12 @@ public class Hmml01000Page extends Hmml010Page {
 			}
 		}
 
-		if(!this.ticketsSelectedFlg && !selectUndecided && !goodsSelectedFlg) {
+		if(!this.ticketsSelectedFlg && !this.monthlyMembershipFeePaymentSelectedFlg && !selectUndecided && !goodsSelectedFlg) {
 			// なにも選択されていない
 			FacesMessageUtil.addWarnMessage("Wapp5002");
 			return null;
 		}
-
+		
 		// 担当者未定モード
 		if (this.hmml01001SkipFlg) {
 			// 選択された商品
@@ -752,10 +865,27 @@ public class Hmml01000Page extends Hmml010Page {
 				}
 			}
 			//サービスリストのコースチケット利用には商品IDが入っていない(回目が入っている)ので選択したチケット詳細から商品IDを追加
+//			if (this.selectedSalesCourseTicketsDetailsDtoItems != null || this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+//				for (SalesCourseTicketsDetailsDto sctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
+//					goodsIdList.add(sctdDto.getGoodsId());
+//					goodsNameList.add(sctdDto.getCtdName());
+//				}
+//				for(SalesMonthlyMembershipFeeTicketsDto smmfp : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+//					goodsIdList.add(smmfp.getGoodsId());
+//					goodsNameList.add(smmfp.getGoodsName());
+//				}
+//			}
 			if (this.selectedSalesCourseTicketsDetailsDtoItems != null) {
 				for (SalesCourseTicketsDetailsDto sctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
 					goodsIdList.add(sctdDto.getGoodsId());
 					goodsNameList.add(sctdDto.getCtdName());
+				}
+
+			}
+			if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+				for(SalesMonthlyMembershipFeeTicketsDto smmfp : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+					goodsIdList.add(smmfp.getGoodsId());
+					goodsNameList.add(smmfp.getGoodsName());
 				}
 			}
 			this.hmmlDataDto.setGoodsIdList(goodsIdList);
@@ -770,10 +900,14 @@ public class Hmml01000Page extends Hmml010Page {
 			this.hmmlDataDto.setServiceTotalPriceIncludeTax(this.serviceTotalPriceIncludeTax);
 
 			// 選択されたサービスに要する時間
-			if (this.ticketsSelectedFlg == false) {
+			if (this.ticketsSelectedFlg == false && this.monthlyMembershipFeePaymentSelectedFlg == false) {
 				this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeMitei(this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
-			} else {
+			} else if (this.monthlyMembershipFeePaymentSelectedFlg == false){
 				this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
+			} else if(this.ticketsSelectedFlg == false) {
+				this.serviceTotalTime = hmml01001Logic.getServiceTotalTimeIncludeMonthlyMembershipFeePayment(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems);
+			} else if (this.ticketsSelectedFlg == true && this.monthlyMembershipFeePaymentSelectedFlg == true) {
+				this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 			}
 
 			// 担当者と次画面の設定
@@ -814,7 +948,23 @@ public class Hmml01000Page extends Hmml010Page {
 	 * @return JavaScript文字列
 	 */
 	public String getAnchorIdCourseTicketsDetailName(){
-		return "svc" + "t" + String.format("%1$03d", this.rsvCourseTicketIndex) + String.format("%1$03d", this.rsvGoodsDtoIndex) + String.format("%1$03d", Integer.parseInt(this.goodsId));
+		return "svc" + "t" + String.format("%1$03d", this.rsvCourseTicketIndex) + String.format("%1$03d", this.rsvGoodsDtoIndex) + String.format("%1$03d", this.salesRoundId);
+	}
+	
+	/**
+	 * 予約タイムテーブル07の予約ボタンクリック時のJavScript取得（Sales Monthly Membership Fee Ticket）
+	 * @return JavaScript文字列
+	 */
+	public String getAnchorIdMonthlyMembershipTicketsName(){
+		return "svc" + "m" + String.format("%1$03d", this.rsvMonthlyMembershipFeePaymentIndex) + String.format("%1$06d", 999999);
+	}
+	
+	/**
+	 * 予約タイムテーブル07の予約ボタンクリック時のJavScript取得（Sales Monthly Membership Fee Ticket）
+	 * @return JavaScript文字列
+	 */
+	public String getAnchorIdMonthlyMembershipTicketsDetailName(){
+		return "svc" + "m" + String.format("%1$03d", this.rsvMonthlyMembershipFeePaymentIndex) + String.format("%1$03d", this.rsvGoodsDtoIndex) + String.format("%1$03d", this.salesRoundId);
 	}
 
 	/**
@@ -901,7 +1051,21 @@ public class Hmml01000Page extends Hmml010Page {
 		Integer minutes = (hh * 60) + mm;
 		return minutes.toString();
 	}
+	
+	/**
+	 * Get working hours in minutes (monthly membership ticket details)
+	 * @return 分
+	 */
+	public String getWorkingMinutesMinutesMonthlyMembership() {
+		RsvGoodsGroupDto rsvGdsGroupDto = this.rsvMonthlyMembershipFeePaymentItems.get(this.rsvMonthlyMembershipFeePaymentIndex);
+		List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+		RsvGoodsDto rsvGdsDto = rsvGdsDtoItems.get(this.rsvGoodsDtoIndex);
 
+		Integer hh = Integer.parseInt(GrDate.timestampToStr(rsvGdsDto.getWorkingHours(), "HH"));
+		Integer mm = Integer.parseInt(GrDate.timestampToStr(rsvGdsDto.getWorkingHours(), "mm"));
+		Integer minutes = (hh * 60) + mm;
+		return minutes.toString();
+	}
 	/**
 	 * true 最終予約可能時間の設定無し
 	 * @return
@@ -1006,6 +1170,20 @@ public class Hmml01000Page extends Hmml010Page {
 			return false;
 		}
 	}
+	
+	/**
+	 * true For Sales Monthly Membership Fee Tickets No product description
+	 * @return
+	 */
+	public boolean isNullSalesMonthlyMembershipTicketText() {
+		RsvGoodsGroupDto rsvGdsGroupDto = this.rsvMonthlyMembershipFeePaymentItems.get(this.rsvMonthlyMembershipFeePaymentIndex);
+
+		if (rsvGdsGroupDto.getGdsSdGoodsText() == null) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 	/**
 	 * 商品画像有無
@@ -1025,6 +1203,19 @@ public class Hmml01000Page extends Hmml010Page {
 	 */
 	public boolean isGdsImgCt() {
 		RsvGoodsGroupDto rsvGoodsGroupDto = this.rsvCourseTicketItems.get( this.rsvCourseTicketIndex);
+
+		if( rsvGoodsGroupDto.getGdsGoodsImage() != null ) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
+	/**
+	 * Product image availability (sales monthly membership fee payment)
+	 */
+	public boolean isGdsImgCtMonthlyMem() {
+		RsvGoodsGroupDto rsvGoodsGroupDto = this.rsvMonthlyMembershipFeePaymentItems.get( this.rsvMonthlyMembershipFeePaymentIndex);
 
 		if( rsvGoodsGroupDto.getGdsGoodsImage() != null ) {
 			return true;

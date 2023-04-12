@@ -173,14 +173,17 @@ public class Hmmk01017Page extends Hmmk010Page {
 
 		// 選択されたサービス(商品)
 		List<String> goodsIdList = new ArrayList<String>();
-		for (ReservationDetailsDto rdDto : this.serviceItems) {
-			goodsIdList.add((String)rdDto.getGoodsId());
+		if(this.serviceItems != null) {
+			for (ReservationDetailsDto rdDto : this.serviceItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
 		}
-
+		
 		this.resvTimeItems =
 			this.hmmk01017Logic.getResrvTimeList(
 					this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.tantouId,
-					this.reservationDate, this.calSerchStartTime, this.calSerchEndTime, this.serviceTotalTime, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+					this.reservationDate, this.calSerchStartTime, this.calSerchEndTime, this.serviceTotalTime, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,
+					this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		goodsIdList = null;
 
@@ -282,6 +285,26 @@ public class Hmmk01017Page extends Hmmk010Page {
 	 * 予約 施術時間合計を分表示
 	 */
 	public int getServiceTotalTimeMinute() {
+
+		int h = 0;
+		int m = 0;
+
+		if (this.serviceTotalTime != null) {
+
+			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTime);
+
+			h = Integer.parseInt(GrDate.timestampToStr(ts, "H"));
+			m = Integer.parseInt(GrDate.timestampToStr(ts, "m"));
+
+		}
+
+		return h*60 + m;
+	}
+	
+	/**
+	 * 予約 施術時間合計を分表示
+	 */
+	public int getServiceTotalTimeMinuteMonthlyMembership() {
 
 		int h = 0;
 		int m = 0;

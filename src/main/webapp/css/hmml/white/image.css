@@ -41,6 +41,8 @@ p.icoRSOut					{ margin-top:2px; text-indent:29px; line-height:15px; float:left;
 /*#navigation .navReserve a				{ width: 130px; background:url(../../../img/hmml/white/btn/navReserve.png) no-repeat; }*/
 /*#navigation .navReserveList			{ display:block; height:40px; float:left;}*/
 /*#navigation .navReserveList a			{ width: 130px; background:url(../../../img/hmml/white/btn/navReserveList.png) no-repeat; }*/
+/*#navigation .navMonthlyTickets 		{ display:block; height:40px; float:left;}*/
+/*#navigation .navMonthlyTickets a		{ width:185px; background:url(../../../img/hmml/white/btn/navCourseTickets.png) no-repeat; }*/
 /*#navigation .navCourseTickets 		{ display:block; height:40px; float:left;}*/
 /*#navigation .navCourseTickets a		{ width:185px; background:url(../../../img/hmml/white/btn/navCourseTickets.png) no-repeat; }*/
 /*#navigation .navChargeTickets 		{ display:block; height:40px; float:left;}*/

@@ -151,6 +151,7 @@ public class SalesReportTotalUpLogic {
 				dstDto.setSal_consumption_tax(srcDto.getSal_consumption_tax());
 //				dstDto.setSal_course_used((long)srcDto.getSal_course_used());
 				dstDto.setSal_course_used((long)srcDto.getSad_course_used());
+				dstDto.setSal_monthly_used((long)srcDto.getSad_monthly_used());
 
 				dstDto.setSal_use_charge(srcDto.getSal_use_charge());
 				dstDto.setSal_sale_proceeds_taxfree(srcDto.getSal_sale_proceeds_taxfree());
@@ -171,13 +172,14 @@ public class SalesReportTotalUpLogic {
 				//売掛金入金の場合は会計内訳を作らない。
 				if (!StringUtil.isEmpty(srcDto.getAccountsReceivableResheetNo())) {
 					srcDto.setNoneDetailsFlag(true);
+					srcDto.setNoneDetailsSubscriptionFlag(true);
 				}
 
 				dstDto.setKya_public_kaiin_no(srcDto.getKya_public_kaiin_no());
 
 				dstDto.setFv_open_date(srcDto.getFv_open_date());
 
-				if(!srcDto.isNoneDetailsFlag()){
+				if(!srcDto.isNoneDetailsFlag() || !srcDto.isNoneDetailsSubscriptionFlag()){
 					//明細がある場合
 
 					gdsDto = new SalesReportTotalUpGoodsDto();
@@ -191,6 +193,7 @@ public class SalesReportTotalUpLogic {
 					gdsDto.setSad_goods_total(srcDto.getSad_goods_total());
 
 					gdsDto.setSad_course_used(srcDto.getSad_course_used());
+					gdsDto.setSad_monthly_used(srcDto.getSad_monthly_used());
 					gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 					gdsDto.setSad_ha_user_name(srcDto.getSad_ha_user_name());
 					gdsDto.setSad_nominate_flg(srcDto.getSad_nominate_flg());
@@ -261,6 +264,7 @@ public class SalesReportTotalUpLogic {
 				if (dstDto != null && srcDto.getSales_details_no() !=null && srcDto.getSales_round_no_ctd_name() !=null
 						&& (!srcDto.getSales_details_no().equals(beforeNo) || !srcDto.getSales_round_no_ctd_name().equals(beforeRoundNo))) {
 					dstDto.setSal_course_used(dstDto.getSal_course_used() + (long)srcDto.getSad_course_used());
+					dstDto.setSal_monthly_used(dstDto.getSal_monthly_used() + (long)srcDto.getSad_monthly_used());
 					beforeNo = srcDto.getSales_details_no();
 					beforeRoundNo = srcDto.getSales_round_no_ctd_name();
 				}
@@ -277,6 +281,7 @@ public class SalesReportTotalUpLogic {
 				gdsDto.setSad_goods_total(srcDto.getSad_goods_total());
 
 				gdsDto.setSad_course_used(srcDto.getSad_course_used());
+				gdsDto.setSad_monthly_used(srcDto.getSad_monthly_used());
 				gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 				gdsDto.setSad_ha_user_name(srcDto.getSad_ha_user_name());
 				gdsDto.setGds_public_goods_cd(srcDto.getGds_public_goods_cd());

@@ -105,6 +105,46 @@ public class SalesDto implements Serializable {
 	 */
 	private Integer salGoodsDiscountSubtotal;
 	/**
+	 * 金種別ポイント付与単価：率[現金]
+	 */
+	private Integer	salPointCreateCashPercent;
+	/**
+	 * 金種別ポイント付与単価：率[クレジット]
+	 */
+	private Integer salPointCreateCreditPercent;
+	/**
+	 * 金種別ポイント付与単価：率[金券]
+	 */
+	private Integer salPointCreateTicketPercent;
+	/**
+	 * 金種別ポイント付与単価：率[ポイント]
+	 */
+	private Integer salPointCreatePointPercent;
+	/**
+	 * 金種別ポイント付与単価：率[売掛金]
+	 */
+	private Integer salPointCreateReceivablePercent;
+	/**
+	 * 金種別ポイント付与単価：金額[現金]
+	 */
+	private Integer salPointCreateCashPrice;
+	/**
+	 * 金種別ポイント付与単価：金額[クレジット]
+	 */
+	private Integer salPointCreateCreditPrice;
+	/**
+	 * 金種別ポイント付与単価：金額[金券]
+	 */
+	private Integer salPointCreateTicketPrice;
+	/**
+	 * 金種別ポイント付与単価：金額[ポイント]
+	 */
+	private Integer salPointCreatePointPrice;
+	/**
+	 * 金種別ポイント付与単価：金額[ポイント]
+	 */
+	private Integer salPointCreateReceivablePrice;
+	/**
 	 * 割引区分
 	 */
 	private String salDiscountKbn;
@@ -248,6 +288,14 @@ public class SalesDto implements Serializable {
 	 * 指名フラグ
 	 */
 	private boolean salNominateFlg;
+	/**
+	 * 売上動向集計済みフラグ
+	 */
+	private boolean salSalesTrendTotalFlg;
+	/**
+	 * 紹介フラグ
+	 */
+	private boolean introductionFlag;
 	/**
 	 * 売上小計（セール・タイムセール・割引前）
 	 */
@@ -432,6 +480,10 @@ public class SalesDto implements Serializable {
 	 * 売上時ポイント対象除外[割引券]
 	 */
 	private boolean salPointDiscountTicketKbn;
+	/**
+	 * ポイント金種別設定フラグ
+	 */
+	private boolean salPointDenominationFlag;
 	/**
 	 * 売上メモ
 	 */
@@ -1041,7 +1093,97 @@ public class SalesDto implements Serializable {
 	public void setSalGoodsDiscountSubtotal(Integer salGoodsDiscountSubtotal) {
 		this.salGoodsDiscountSubtotal = salGoodsDiscountSubtotal;
 	}
+	
+	@Column("sal_point_create_cash_percent")
+	public Integer getSalPointCreateCashPercent() {
+		return salPointCreateCashPercent;
+	}
 
+	public void setSalPointCreateCashPercent(Integer salPointCreateCashPercent) {
+		this.salPointCreateCashPercent = salPointCreateCashPercent;
+	}
+	
+	@Column("sal_point_create_credit_percent")
+	public Integer getSalPointCreateCreditPercent() {
+		return salPointCreateCreditPercent;
+	}
+
+	public void setSalPointCreateCreditPercent(Integer salPointCreateCreditPercent) {
+		this.salPointCreateCreditPercent = salPointCreateCreditPercent;
+	}
+	
+	@Column("sal_point_create_ticket_percent")
+	public Integer getSalPointCreateTicketPercent() {
+		return salPointCreateTicketPercent;
+	}
+
+	public void setSalPointCreateTicketPercent(Integer salPointCreateTicketPercent) {
+		this.salPointCreateTicketPercent = salPointCreateTicketPercent;
+	}
+	
+	@Column("sal_point_create_point_percent")
+	public Integer getSalPointCreatePointPercent() {
+		return salPointCreatePointPercent;
+	}
+
+	public void setSalPointCreatePointPercent(Integer salPointCreatePointPercent) {
+		this.salPointCreatePointPercent = salPointCreatePointPercent;
+	}
+
+	@Column("sal_point_create_receivable_percent")
+	public Integer getSalPointCreateReceivablePercent() {
+		return salPointCreateReceivablePercent;
+	}
+
+	public void setSalPointCreateReceivablePercent(Integer salPointCreateReceivablePercent) {
+		this.salPointCreateReceivablePercent = salPointCreateReceivablePercent;
+	}
+	
+	@Column("sal_point_create_cash_price")
+	public Integer getSalPointCreateCashPrice() {
+		return salPointCreateCashPrice;
+	}
+
+	public void setSalPointCreateCashPrice(Integer salPointCreateCashPrice) {
+		this.salPointCreateCashPrice = salPointCreateCashPrice;
+	}
+
+	@Column("sal_point_create_credit_price")
+	public Integer getSalPointCreateCreditPrice() {
+		return salPointCreateCreditPrice;
+	}
+
+	public void setSalPointCreateCreditPrice(Integer salPointCreateCreditPrice) {
+		this.salPointCreateCreditPrice = salPointCreateCreditPrice;
+	}
+
+	@Column("sal_point_create_ticket_price")
+	public Integer getSalPointCreateTicketPrice() {
+		return salPointCreateTicketPrice;
+	}
+
+	public void setSalPointCreateTicketPrice(Integer salPointCreateTicketPrice) {
+		this.salPointCreateTicketPrice = salPointCreateTicketPrice;
+	}
+	
+	@Column("sal_point_create_point_price")
+	public Integer getSalPointCreatePointPrice() {
+		return salPointCreatePointPrice;
+	}
+
+	public void setSalPointCreatePointPrice(Integer salPointCreatePointPrice) {
+		this.salPointCreatePointPrice = salPointCreatePointPrice;
+	}
+	
+	@Column("sal_point_create_receivable_price")
+	public Integer getSalPointCreateReceivablePrice() {
+		return salPointCreateReceivablePrice;
+	}
+
+	public void setSalPointCreateReceivablePrice(Integer salPointCreateReceivablePrice) {
+		this.salPointCreateReceivablePrice = salPointCreateReceivablePrice;
+	}
+	
 	@Column("sal_open_date")
 	public Date getSalOpenDate() {
 		return salOpenDate;
@@ -1415,6 +1557,55 @@ public class SalesDto implements Serializable {
 		this.salNominateFlg = salNominateFlg;
 	}
 
+	/**
+	 *
+	 * @return salSalesTrendTotalFlg
+	 */
+	@Column("sal_sales_trend_total_flg")
+	public boolean isSalSalesTrendTotalFlg() {
+		return salSalesTrendTotalFlg;
+	}
+
+	/**
+	 *
+	 * @param salSalesTrendTotalFlg 設定する salSalesTrendTotalFlg
+	 */
+	public void setSalSalesTrendTotalFlg(boolean salSalesTrendTotalFlg) {
+		this.salSalesTrendTotalFlg = salSalesTrendTotalFlg;
+	}
+	
+	/**
+	 *
+	 * @return introductionFlag
+	 */
+	@Column("introduction_flag")
+	public boolean isIntroductionFlag() {
+		return introductionFlag;
+	}
+
+	/**
+	 *
+	 * @param introductionFlag 設定する introductionFlag
+	 */
+	public void setIntroductionFlag(boolean introductionFlag) {
+		this.introductionFlag = introductionFlag;
+	}
+	
+	/**
+	 * @return salPointDenominationFlag
+	 */
+	@Column("sal_point_denomination_flag")
+	public boolean isSalPointDenominationFlag() {
+		return salPointDenominationFlag;
+	}
+
+	/**
+	 * @param salPointDenominationFlag セットする salPointDenominationFlag
+	 */
+	public void setSalPointDenominationFlag(boolean salPointDenominationFlag) {
+		this.salPointDenominationFlag = salPointDenominationFlag;
+	}
+	
 	/**
 	 *
 	 * @return salGroupNo

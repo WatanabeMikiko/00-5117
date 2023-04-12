@@ -64,6 +64,11 @@ public class GoodsSpecificEquipmentDto implements Serializable {
 	 * コースチケット施術回数
 	 */
 	private Integer roundNo;
+	
+	/**
+	 * 月間チケット取扱回数
+	 */
+	private Integer mmfgdRoundNo;
 
 //以下DB以外の項目
 
@@ -81,6 +86,11 @@ public class GoodsSpecificEquipmentDto implements Serializable {
 	 * コースチケット施術名
 	 */
 	private String ctdName;
+	
+	/**
+	 * 毎月チケット施術名
+	 */
+	private String smmfgName;
 
 	/**
 	 * クローン
@@ -109,10 +119,16 @@ public class GoodsSpecificEquipmentDto implements Serializable {
     	cloneDto.seEquipmentName = this.seEquipmentName;
     	//機材名略称
     	cloneDto.seEquipmentNameShort = this.seEquipmentNameShort;
-
+    	//表示順序
     	cloneDto.dspOrder = this.dspOrder;
+    	//コースチケット施術回数
     	cloneDto.roundNo = this.roundNo;
+    	//月会費回目
+    	cloneDto.mmfgdRoundNo = this.mmfgdRoundNo;
+    	//販売時施術名称
     	cloneDto.ctdName = this.ctdName;
+    	//施術名称
+    	cloneDto.smmfgName = this.smmfgName;
 
     	return cloneDto;
 	}
@@ -284,7 +300,21 @@ public class GoodsSpecificEquipmentDto implements Serializable {
 	public void setRoundNo(Integer roundNo) {
 		this.roundNo = roundNo;
 	}
+	
+	/**
+	 * @return mmfgdRoundno
+	 */
+	public Integer getMmfgdRoundNo() {
+		return mmfgdRoundNo;
+	}
 
+
+	/**
+	 * @param mmfgdRoundno セットする mmfgdRoundno
+	 */
+	public void setMmfgdRoundNo(Integer mmfgdRoundNo) {
+		this.mmfgdRoundNo = mmfgdRoundNo;
+	}
 
 	/**
 	 * @return ctdName
@@ -299,6 +329,21 @@ public class GoodsSpecificEquipmentDto implements Serializable {
 	 */
 	public void setCtdName(String ctdName) {
 		this.ctdName = ctdName;
+	}
+	
+	/**
+	 * @return SmmfgName
+	 */
+	public String getSmmfgName() {
+		return smmfgName;
+	}
+
+
+	/**
+	 * @param SmmfgName セットする SmmfgName
+	 */
+	public void setSmmfgName(String smmfgName) {
+		this.smmfgName = smmfgName;
 	}
 
 

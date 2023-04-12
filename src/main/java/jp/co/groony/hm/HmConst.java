@@ -4799,6 +4799,15 @@ public class HmConst {
 	public static final String JS_CALL_GOODS_SALES_DAY = "callHmma02152";
 
 	/**
+	 * 売上管理－会計別売上－会計別
+	 */
+	public static final String JS_CALL_MONTHLY_MEMBERSHIP = "callHmma024E6A1";
+	/**
+	 * 月会費制-購入一覧-登録－更新履歴
+	 */
+	public static final String JS_CALL_MONTHLY_MEMBERSHIPS = "callHmma024F2";
+
+	/**
 	 * 正規表現[半角カナ以外]
 	 */
 	public static final String PATTERN_HANKAKU_KANA_OUT = "[^｡-ﾟ]*";
@@ -6947,6 +6956,11 @@ public class HmConst {
 	 */
 	public static final String GDS_TICKET_KBN_CHARGE_TICKET = "2";
 
+	/**
+	 * 月会費
+	 */
+	public static final String  GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET="5";
+
 /*----------------------------------------------*/
 /* 特別割引範囲
 /*----------------------------------------------*/
@@ -8924,6 +8938,34 @@ public class HmConst {
 
 	public static final String SORT_GOODS_QUANTITY_DESC = "GOODS_QUANTITY_DESC";
 
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_ASC = "SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_ASC";
+
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_DESC = "SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_DESC";
+
+	public static final String SORT_SALES_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_HISTORY_UPD_DATE_ASC = "SORT_SALES_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_HISTORY_UPD_DATE_ASC";
+
+	public static final String SORT_SALES_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_HISTORY_UPD_DATE_DESC = "SORT_SALES_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_HISTORY_UPD_DATE_DESC";
+
+	public static final String SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_ASC = "SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_ASC";
+
+	public static final String SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_DESC = "SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_DESC";
+	
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_ASC";
+
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_DESC";
+	
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_DESC";
+
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_ASC";
+
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_ASC";
+
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_DESC";
+	
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_DESC";
+	
+	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_ASC";
+
 /*----------------------------------------------*/
 /* 顧客管理パラメータ							*/
 /*----------------------------------------------*/
@@ -9335,4 +9377,95 @@ public class HmConst {
 	
 	
 
-}
+	/*----------------------------------------------*/
+	/* 購入済月会費商品 ステータス					*/
+	/*----------------------------------------------*/
+	/**
+	 * 購入済月会費商品 0:継続
+	 */
+	public static final int SALES_MONTHLY_MEMBERSHIP_STATUS_CONTINUE = 0;
+	/**
+	 * 購入済月会費商品 1:売掛
+	 */
+	public static final int SALES_MONTHLY_MEMBERSHIP_STATUS_RECEIVABLE = 1;
+	/**
+	 * 購入済月会費商品 2:休会
+	 */
+	public static final int SALES_MONTHLY_MEMBERSHIP_STATUS_ADJOURNMENT = 2;
+	/**
+	 * 購入済月会費商品 3:退会
+	 */
+	public static final int SALES_MONTHLY_MEMBERSHIP_STATUS_WITHDRAWAL = 3;
+	/**
+	 * 購入済月会費商品 4:停止
+	 */
+	public static final int SALES_MONTHLY_MEMBERSHIP_STATUS_SUSPEND = 4;
+
+	/*----------------------------------------------*/
+	/* 購入済月会費商品 決済方法					*/
+	/*----------------------------------------------*/
+    /**
+     * 購入済月会費商品 1:口座引落
+     */
+    public static final int SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_DIRECT_DEBIT = 1;
+    /**
+     * 購入済月会費商品 2:カード決済
+     */
+    public static final int SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_CREDIT_CARD = 2;
+    /**
+     * 購入済月会費商品 3:振込み
+     */
+    public static final int SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_TRANSFER = 3;
+    
+    public static final String SORT_EFFECTIVE_START_DATE_ASC = "EFFECTIVE_START_DATE_ASC";
+	
+	public static final String SORT_EFFECTIVE_START_DATE_DESC = "EFFECTIVE_START_DATE_DESC";
+	
+	public static final String SORT_EXPIRATION_DATE_ASC = "EXPIRATION_DATE_ASC";
+	
+	public static final String SORT_EXPIRATION_DATE_DESC = "EXPIRATION_DATE_DESC";
+	
+	public static final String SORT_KAIIN_NO_ASC = "KAIIN_NO_ASC";
+	
+	public static final String SORT_KAIIN_NO_DESC = "KAIIN_NO_DESC";
+	
+	public static final String SORT_SALES_POSTING_DATE_ASC = "SALES_POSTING_DATE_ASC";
+	
+	public static final String SORT_SALES_POSTING_DATE_DESC = "SALES_POSTING_DATE_DESC";
+	
+	public static final String SORT_SALE_PROCEEDS_ASC = "SALE_PROCEEDS_ASC";
+	
+	public static final String SORT_SALE_PROCEEDS_DESC = "SALE_PROCEEDS_DESC";
+	
+	public static final String SORT_CANCEL_PROC_DATE_ASC = "CANCEL_PROC_DATE_ASC";
+	
+	public static final String SORT_CANCEL_PROC_DATE_DESC = "CANCEL_PROC_DATE_DESC";
+	
+	public static final String SORT_ACCOUNTING_STATUS_ASC = "SORT_ACCOUNTING_STATUS_ASC";
+	
+	public static final String SORT_ACCOUNTING_STATUS_DESC = "SORT_ACCOUNTING_STATUS_DESC";
+	
+	public static final String SORT_USE_START_DATE_ASC = "SORT_USE_START_DATE_ASC";
+	
+	public static final String SORT_USE_START_DATE_DESC = "SORT_USE_START_DATE_DESC";
+	
+	public static final String SORT_DATE_OF_EXPIRY_ASC = "DATE_OF_EXPIRY_ASC";
+	
+	public static final String SORT_DATE_OF_EXPIRY_DESC = "DATE_OF_EXPIRY_DESC";
+	
+	public static final String SORT_SALES_AMOUNT_ASC = "SALES_AMOUNT_ASC";
+	
+	public static final String SORT_SALES_AMOUNT_DESC = "SALES_AMOUNT_DESC";
+	
+	public static final String SORT_NUMBER_OF_USER_PER_MONTH_ASC = "NUMBER_OF_USER_PER_MONTH_ASC";
+	
+	public static final String SORT_NUMBER_OF_USER_PER_MONTH_DESC = "NUMBER_OF_USER_PER_MONTH_DESC";
+	
+	public static final String SORT_ACCOUNT_SETTLEMENT_METHOD_ASC = "ACCOUNT_SETTLEMENT_METHOD_ASC";
+	
+	public static final String SORT_ACCOUNT_SETTLEMENT_METHOD_DESC = "ACCOUNT_SETTLEMENT_METHOD_DESC";
+	
+	public static final String SORT_RECEIPT_NO_ASC = "RECEIPT_NO_ASC";
+	
+	public static final String SORT_RECEIPT_NO_DESC = "RECEIPT_NO_DESC";
+ }

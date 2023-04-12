@@ -38,6 +38,7 @@ import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SpecificEquipmentQuantityDto;
 import jp.co.groony.hm.logic.MedicalIntervalManageLogic;
 import jp.co.groony.hm.logic.ReservationComparator;
@@ -96,10 +97,13 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 	 *            ログイン顧客クラス
 	 * @param selectedSalesCourseTicketsDetailsDtoItems
 	 *            選択した販売コースチケット明細 Dto
+	 * @param selectedSalesMonthlyMembershipFeeTicketsDtoItems
+	 *            選択された販売月会費チケット Dto
 	 * @throws Exception
 	 */
 	public void registReservation(Hmmk01018Page page, KokyakuLoginDto kokyakuLoginDto,
 			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
+			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems,
 			boolean nominateFlg) throws Exception {
 
 		this.omgFlg = page.isCustomizeOMG();
@@ -161,9 +165,8 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 		reservationDto.setGaibuResFlg(true);
 
 		// 予約表商品表示
-		List<String> lstGds = getListGoodsId(page, selectedSalesCourseTicketsDetailsDtoItems);
-		reservationLogic.setAbbreviateName(reservationDto, lstGds, selectedSalesCourseTicketsDetailsDtoItems);
-
+		List<String> lstGds = getListGoodsId(page, selectedSalesCourseTicketsDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+		reservationLogic.setAbbreviateName(reservationDto, lstGds, selectedSalesCourseTicketsDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 		// 要望
 		reservationDto.setReservBikou(GrStr.nullChanged(page.rsvBikou, ""));
 
@@ -186,6 +189,24 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 				salesCourseTicketsDetailsDao.update(salesCourseTicketsDetailsDto);
 
 				this.insertCourseTicketsReservationSpecificEquipment(reservationDto, salesCourseTicketsDetailsDto,
+						kokyakuDto.getKokyakuCd());
+			}
+		}
+		
+		// 月間チケット販売
+		if (selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+
+				// 予約した店舗コード
+				salesMonthlyMembershipFeeTicketsDto.setReserveOfficeCd(reservationDto.getOfficeCd());
+				// 予約した端末ID
+				salesMonthlyMembershipFeeTicketsDto.setReserveTermId(reservationDto.getTermId());
+				// 予約コード
+				salesMonthlyMembershipFeeTicketsDto.setReservationCd(reservationDto.getReservationCd());
+
+				salesMonthlyMembershipFeeTicketsDao.update(salesMonthlyMembershipFeeTicketsDto);
+
+				this.insertMonthlyTicketsReservationSpecificEquipment(reservationDto, salesMonthlyMembershipFeeTicketsDto,
 						kokyakuDto.getKokyakuCd());
 			}
 		}
@@ -318,7 +339,7 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 
 		// 予約確認メールを送信（顧客）
 		this.sendMailKaiin(officeDto, kokyakuDto, reservationDto, page.serviceItems,
-				selectedSalesCourseTicketsDetailsDtoItems, page.displayServiceTimeFlg, page.displayServicePriceFlg,
+				selectedSalesCourseTicketsDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems, page.displayServiceTimeFlg, page.displayServicePriceFlg,
 				page.serviceTotalPrice, page.priceInputFlg, page.customizeCompany, shopName, page.lmGoodsDispTaxKbn, page.serviceTotalPriceIncludeTax);
 	}
 
@@ -327,10 +348,12 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 	 *
 	 * @param page
 	 * @param selectedSalesCourseTicketsDetailsDtoItems
+	 * @param selectedSalesMonthlyMembershipFeeTicketsDtoItems
 	 * @return
 	 */
 	private List<String> getListGoodsId(Hmmk01018Page page,
-			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems) {
+			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
+			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
 		List<String> lstGds = new ArrayList<String>();
 		for (ReservationDetailsDto reservationDetailsDto : page.serviceItems) {
 			if (null == reservationDetailsDto.getGoodsId())
@@ -340,6 +363,15 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 			if (null != selectedSalesCourseTicketsDetailsDtoItems) {
 				for (SalesCourseTicketsDetailsDto sctd : selectedSalesCourseTicketsDetailsDtoItems) {
 					if (reservationDetailsDto.getGoodsId().equals(sctd.getGoodsId())) {
+						isTicket = true;
+						break;
+					}
+				}
+			}
+			
+			if (null != selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				for (SalesMonthlyMembershipFeeTicketsDto smmft : selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+					if (reservationDetailsDto.getGoodsId().equals(smmft.getGoodsId())) {
 						isTicket = true;
 						break;
 					}
@@ -370,7 +402,9 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 	 */
 	public void sendMailKaiin(OfficeDto officeDto, KokyakuDto kokyakuDto, ReservationDto reservationDto,
 			List<ReservationDetailsDto> reservationDetailsList,
-			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems, boolean displayServiceTimeFlg,
+			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
+			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems,
+			boolean displayServiceTimeFlg,
 			boolean displayServicePriceFlg, int serviceTotalPrice, boolean priceInputFlg, boolean customizeCompany, String shopName,
 			String lmGoodsDispTaxKbn, int serviceTotalPriceIncludeTax) {
 
@@ -517,7 +551,8 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 	public boolean isReservationCheck(Integer companyCd, Integer officeCd, String tantouId, Timestamp reservDate,
 			Timestamp reservTime, Calendar calWorkingTime, Calendar calFastOpenTime, Calendar calLateCloseTime,
 			List<RsvGoodsGroupDto> rsvGdsGroupList, List<String> goodsIdList,
-			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList, String kaiinNo, ErrorMessageDto errorMessage) throws ParseException {
+			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList,
+			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoList,String kaiinNo, ErrorMessageDto errorMessage) throws ParseException {
 
 		// 予約間隔を取得
 		int addMinuteValue = this.getResrvMinuteValue(companyCd, officeCd); // 5分
@@ -606,10 +641,12 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 			calEdTime.add(Calendar.DATE, 1);
 
 		Calendar workTime = (Calendar) calEdTime.clone(); // 営業終了時刻までにサービスを完了させるための作業開始時刻
-		workTime.add(Calendar.HOUR_OF_DAY, -1 * calWorkingTime.get(Calendar.HOUR_OF_DAY));
-		workTime.add(Calendar.MINUTE, -1 * calWorkingTime.get(Calendar.MINUTE));
-		workTime.add(Calendar.SECOND, -1 * calWorkingTime.get(Calendar.SECOND));
-
+		if(calWorkingTime != null) {
+			workTime.add(Calendar.HOUR_OF_DAY, -1 * calWorkingTime.get(Calendar.HOUR_OF_DAY));
+			workTime.add(Calendar.MINUTE, -1 * calWorkingTime.get(Calendar.MINUTE));
+			workTime.add(Calendar.SECOND, -1 * calWorkingTime.get(Calendar.SECOND));
+		}
+		
 		Timestamp currentTs = GrDate.getSysTimestamp();
 		boolean todayFlag = reservDate.equals(GrDate.rdownTimestamp(currentTs, "HOUR"));
 		Calendar currentTime = GrDate.cnvTimestamp2Calendar(currentTs);
@@ -620,10 +657,12 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 		Calendar calRegistStTime = GrDate.cnvTimestamp2Calendar(reservTime);
 		// 登録する予約の終了時間
 		Calendar calRegistEdTime = (Calendar) calRegistStTime.clone();
-		calRegistEdTime.add(Calendar.HOUR_OF_DAY, calWorkingTime.get(Calendar.HOUR_OF_DAY));
-		calRegistEdTime.add(Calendar.MINUTE, calWorkingTime.get(Calendar.MINUTE));
-		calRegistEdTime.add(Calendar.SECOND, calWorkingTime.get(Calendar.SECOND));
-
+		if(calWorkingTime != null) { 
+			calRegistEdTime.add(Calendar.HOUR_OF_DAY, calWorkingTime.get(Calendar.HOUR_OF_DAY));
+			calRegistEdTime.add(Calendar.MINUTE, calWorkingTime.get(Calendar.MINUTE));
+			calRegistEdTime.add(Calendar.SECOND, calWorkingTime.get(Calendar.SECOND));
+		}
+		
 		// 当日 かつ 過去時間
 		if (todayFlag && currentTime.after(calRegistStTime)) {
 			errorMessage.setMessageId("Eapp5002");
@@ -755,6 +794,13 @@ public class Hmmk01018Logic extends Hmmk010Logic {
     				courseTicketsGoodsIdList.add(salesCourseTicketsDetailsDto.getGoodsId());
     			}
     		}
+    		
+    		List<String> monthlyMembershipTicketsGoodsIdList = new ArrayList<String>();
+    		if(selectedSalesMonthlyMembershipFeeTicketsDtoList != null) {
+    			for(SalesMonthlyMembershipFeeTicketsDto smmft : selectedSalesMonthlyMembershipFeeTicketsDtoList) {
+    				monthlyMembershipTicketsGoodsIdList.add(smmft.getGoodsId());
+    			}
+    		}
 
     		//予約商品（利用コースチケット含む）の商品IDリスト
     		List<String> reserveGoodsIdList = new ArrayList<String>();
@@ -763,6 +809,9 @@ public class Hmmk01018Logic extends Hmmk010Logic {
     		}
     		if (courseTicketsGoodsIdList != null) {
     			reserveGoodsIdList.addAll(courseTicketsGoodsIdList);
+    		}
+    		if(monthlyMembershipTicketsGoodsIdList != null) {
+    			reserveGoodsIdList.addAll(monthlyMembershipTicketsGoodsIdList);
     		}
 
 			hansokuUserList = this.haUserHolidayLogic.getHansokuUserAndHelp(companyCd, officeCd, reserveGoodsIdList, calStTime, calEdTime, true);
@@ -1211,14 +1260,14 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 
 		// 特定機材により予約状況を可否を判定する
 		if (!this.isSpecificEquipmentCheck(rsvTimeList, companyCd, officeCd, reservDate, calStTime, calEdTime,
-				calRegistStTime, calRegistEdTime, rsvGdsGroupList, selectedSalesCourseTicketsDetailsDtoList)) {
+				calRegistStTime, calRegistEdTime, rsvGdsGroupList, selectedSalesCourseTicketsDetailsDtoList, selectedSalesMonthlyMembershipFeeTicketsDtoList)) {
 			// 特定機材数超過
 			errorMessage.setMessageId("Eapp5010");
 			return false;
 		}
 
 		// 最低施術間隔のチェック
-		String limitDate = this.medicalIntervalManageLogic.checkMedicalInterval(companyCd, kaiinNo,  goodsIdList, selectedSalesCourseTicketsDetailsDtoList, GrDate.timestampToStr(reservDate, "yyyyMMdd"));
+		String limitDate = this.medicalIntervalManageLogic.checkMedicalInterval(companyCd, kaiinNo,  goodsIdList, selectedSalesCourseTicketsDetailsDtoList, selectedSalesMonthlyMembershipFeeTicketsDtoList, GrDate.timestampToStr(reservDate, "yyyyMMdd"));
 		if (limitDate != null) {
 			// 特定機材数超過
 			errorMessage.setMessageId("Eapp5034");
@@ -1409,6 +1458,91 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 		}
 
 	}
+	
+	/**
+	 * 予約専用装備インサート（月間チケット）
+	 *
+	 * @param reservationDto
+	 * @param reservationDetailsDto
+	 * @param reservationDetailsCd
+	 * @param kokyakuCd
+	 */
+	private void insertMonthlyTicketsReservationSpecificEquipment(ReservationDto reservationDto,
+			SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto, Integer kokyakuCd) {
+
+		// 最大予約特定機材コードを取得
+		Integer reservationSpecificEquipmentCd = this.reservationSpecificEquipmentDao
+				.selectMaxReservationSpecificEquipmentCd(reservationDto.getCompanyCd(), reservationDto.getOfficeCd(),
+						reservationDto.getTermId(), reservationDto.getReservationCd());
+
+		// 使用する特定機材を取得する
+		List<GoodsSpecificEquipmentDto> gseList = this.goodsSpecificEquipmentDao.selectByOfficeCdGoodsIdMmfgdRoundNo(
+				salesMonthlyMembershipFeeTicketsDto.getCompanyCd(), salesMonthlyMembershipFeeTicketsDto.getOfficeCd(),
+				salesMonthlyMembershipFeeTicketsDto.getGoodsId(), salesMonthlyMembershipFeeTicketsDto.getOrgRoundNo());
+
+		// 使用する特定機材ごとにデータを作成してインサートする
+		for (GoodsSpecificEquipmentDto gse : gseList) {
+
+			ReservationSpecificEquipmentDto rse = new ReservationSpecificEquipmentDto();
+
+			reservationSpecificEquipmentCd++;
+
+			// 会社コード
+			rse.setCompanyCd(reservationDto.getCompanyCd());
+			// 店舗コード
+			rse.setOfficeCd(reservationDto.getOfficeCd());
+			// 端末ID
+			rse.setTermId(reservationDto.getTermId());
+			// 予約コード
+			rse.setReservationCd(reservationDto.getReservationCd());
+			// 商品ID
+			rse.setGdsGoodsId(gse.getGdsGoodsId());
+			// 機材ID
+			rse.setEquipmentId(gse.getEquipmentId());
+			// 機材連番
+			rse.setGseSerialNumber(gse.getGseSerialNumber());
+			// 使用開始時間
+			rse.setRseStartTime(reservationDto.getReservationStartTime());
+			// 使用終了時間
+			rse.setRseEndTime(reservationDto.getReservationEndTime());
+			// 登録ユーザ
+			rse.setRegUser(kokyakuCd.toString());
+			// 登録日付
+			rse.setRegDate(GrDate.getSysTimestamp());
+			// 更新ユーザ
+			rse.setUpdUser(kokyakuCd.toString());
+			// 更新日付
+			rse.setUpdDate(GrDate.getSysTimestamp());
+			// 削除フラグ
+			rse.setRseDeleteFlag(false);
+			// 機材名
+			rse.setRseEquipmentName(gse.getSeEquipmentName());
+			// 機材名略称
+			rse.setRseEquipmentNameShort(gse.getSeEquipmentNameShort());
+			// 予約特定機材コード
+			rse.setReservationSpecificEquipmentCd(reservationSpecificEquipmentCd);
+			// 予約日付
+			rse.setReservationDate(reservationDto.getReservationDate());
+			// 予約明細コード
+			rse.setReservationDetailsCd(null);
+			// 販売チケット番号（null固定）
+			rse.setSalesCourseTicketsNo(null);
+			// コースチケット施術回数（0固定）
+			rse.setRoundNo(0);
+
+			rse.setSmmftOfficeCd(salesMonthlyMembershipFeeTicketsDto.getOfficeCd());
+			rse.setSmmftTermId(salesMonthlyMembershipFeeTicketsDto.getTermId());
+			rse.setSmmftSmmfgNo(salesMonthlyMembershipFeeTicketsDto.getSmmfgNo());
+			rse.setSmmftRegistKbn(salesMonthlyMembershipFeeTicketsDto.getRegistKbn());
+			rse.setSmmftSmmfpNo(salesMonthlyMembershipFeeTicketsDto.getSmmfpNo());
+			rse.setSmmftSmmftNo(salesMonthlyMembershipFeeTicketsDto.getSmmftNo());
+			rse.setSmmftOrgRoundNo(salesMonthlyMembershipFeeTicketsDto.getOrgRoundNo());
+
+			this.reservationSpecificEquipmentDao.insert(rse);
+
+		}
+
+	}
 
 	/**
 	 * 特定機材により予約状況を可否を判定する
@@ -1425,7 +1559,8 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 	private boolean isSpecificEquipmentCheck(List<ReservationTimeDto> rsvTimeList, Integer companyCd, Integer officeCd,
 			Timestamp reservationDate, Calendar calCdtStTime, Calendar calCdtEdTime, Calendar calRegistStTime,
 			Calendar calRegistEdTime, List<RsvGoodsGroupDto> rsvGdsGroupList,
-			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList) {
+			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList,
+			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoList) {
 
 		// 店舗の特定機材数量を取得する
 		List<SpecificEquipmentQuantityDto> seqList = this.specificEquipmentQuantityDao.selectByOfficeCd(companyCd,
@@ -1484,6 +1619,37 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 				List<GoodsSpecificEquipmentDto> gseList = this.goodsSpecificEquipmentDao.selectByOfficeCdGoodsIdRoundNo(
 						companyCd, officeCd, salesCourseTicketsDetailsDto.getGoodsId(),
 						salesCourseTicketsDetailsDto.getSalesRoundNo());
+
+				for (GoodsSpecificEquipmentDto gse : gseList) {
+					for (SpecificEquipmentQuantityDto seq : seqList) {
+						if (gse.getEquipmentId().equals(seq.getEquipmentId())) {
+							// 店舗の特定機材に登録されている特定機材だけを使用対象にする
+							equipmentIdSet.add(gse.getEquipmentId());
+							// 店舗の特定機材数量を-1する
+							seq.setSeqEquipmentQuantity(seq.getSeqEquipmentQuantity() - 1);
+							if (seq.getSeqEquipmentQuantity() < 0) {
+								// 今回の予約のみで店舗の特定機材数量を超える
+								limitFlg = true;
+							}
+							break;
+						}
+					}
+					if (limitFlg)
+						break;
+				}
+
+			}
+		}
+		
+		// 毎月のチケット
+		// 店舗の特定機材数量から今回予約する分を引く
+		if (selectedSalesMonthlyMembershipFeeTicketsDtoList != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : selectedSalesMonthlyMembershipFeeTicketsDtoList) {
+
+				// 選択施術から使用する特定機材を取得する
+				List<GoodsSpecificEquipmentDto> gseList = this.goodsSpecificEquipmentDao.selectByOfficeCdGoodsIdMmfgdRoundNo(
+						companyCd, officeCd, salesMonthlyMembershipFeeTicketsDto.getGoodsId(),
+						salesMonthlyMembershipFeeTicketsDto.getOrgRoundNo());
 
 				for (GoodsSpecificEquipmentDto gse : gseList) {
 					for (SpecificEquipmentQuantityDto seq : seqList) {
@@ -1697,7 +1863,8 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 			Integer companyCd, Integer officeCd, Timestamp reservDate,
 			Timestamp reservTime, Calendar calWorkingTime, Calendar calFastOpenTime, Calendar calLateCloseTime,
 			List<RsvGoodsGroupDto> rsvGdsGroupList, List<String> goodsIdList,
-			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList, String kaiinNo,
+			List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList,
+			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoList, String kaiinNo,
 			Calendar calCdtStTime, Calendar calCdtEdTime) throws ParseException {
 
 		// 指定オフィスの販促ユーザを取得する
@@ -1712,7 +1879,8 @@ public class Hmmk01018Logic extends Hmmk010Logic {
 			// 予約可能判定処理
 			if(this.isReservationCheck(companyCd, officeCd, hansokuUserDto.getHaUserId(), reservDate,
 							reservTime, calWorkingTime, calFastOpenTime, calLateCloseTime, rsvGdsGroupList,
-							goodsIdList, selectedSalesCourseTicketsDetailsDtoList, kaiinNo, errorMessage)) {
+							goodsIdList, selectedSalesCourseTicketsDetailsDtoList,
+							selectedSalesMonthlyMembershipFeeTicketsDtoList, kaiinNo, errorMessage)) {
 				//予約可能
 				return true;
 			}

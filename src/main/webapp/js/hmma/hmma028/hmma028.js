@@ -176,6 +176,12 @@ function selectCourseTicket() {
 	linkSubmit('doHmma02814');
 }
 
+// 月会費選択
+function selectMonthlyMembership() {
+	setRegistData();
+	linkSubmit('doHmma02822');
+}
+
 /**
  * 予約するサービスデータを設定する
  * @param frmName

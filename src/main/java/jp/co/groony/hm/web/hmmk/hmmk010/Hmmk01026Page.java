@@ -9,6 +9,10 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuLoginDto;
@@ -18,10 +22,6 @@ import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.web.hmmk.HmmkPage;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 
 /**
@@ -217,11 +217,13 @@ public class Hmmk01026Page extends Hmmk010Page {
 			this.rsvGoodsGroupDtoItems = this.hmmk01026Logic.getGoodsGroupIdList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd);
 
 		// コースチケット
-		if (this.ticketsSelectedFlg) {
+		if (this.ticketsSelectedFlg || this.monthlyMembershipFeePaymentSelectedFlg) {
 			// 選択されたサービス(商品)
-			this.serviceItems = this.hmmk01026Logic.getServiceItemListTickets(this.rsvCourseTicketItems);
+			this.serviceItems = this.hmmk01026Logic.getServiceItemListTickets(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems);
 			// 選択されたサービスに要する時間
 			this.serviceTotalTimeTickets = this.hmmk01026Logic.getServiceTotalTimeTickets(this.rsvCourseTicketItems);
+			// total time for Monthly Membership
+			this.serviceTotalTimeMMTickets = this.hmmk01026Logic.getServiceTotalTimeTickets(this.rsvMonthlyMembershipFeePaymentItems);
 		} else {
 			// 選択されたサービス(商品)
 			this.serviceItems = this.hmmk01026Logic.getServiceItemListUndecidedTickets();
@@ -335,13 +337,13 @@ public class Hmmk01026Page extends Hmmk010Page {
 			}
 		}
 
-		if (this.ticketsSelectedFlg == true || this.hmmk01026Logic.validate(this, this.kokyakuLoginDto)) {
+		if (this.ticketsSelectedFlg == true || this.monthlyMembershipFeePaymentSelectedFlg == true || this.hmmk01026Logic.validate(this, this.kokyakuLoginDto)) {
 
 			// 選択されたサービス(商品)
 			this.serviceItems = this.hmmk01026Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
 
 			// 選択されたサービスに要する時間
-			this.serviceTotalTime = this.hmmk01026Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
+			this.serviceTotalTime = this.hmmk01026Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 
 			// 選択されたサービスの合計金額
 			this.serviceTotalPrice = this.hmmk01026Logic.getServiceTotalPrice(this.rsvGoodsGroupDtoItems);

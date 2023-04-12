@@ -8,14 +8,14 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
-
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * ご予約 サービスグループ選択 ページクラス
@@ -167,11 +167,13 @@ public class Hmmk01025Page extends Hmmk010Page {
 	public Class<?> initialize() throws Exception {
 
 		// コースチケット
-		if (this.ticketsSelectedFlg) {
+		if (this.ticketsSelectedFlg || this.monthlyMembershipFeePaymentSelectedFlg) {
 			// 選択されたサービス(商品)
-			this.serviceItems = this.hmmk01025Logic.getServiceItemListTickets(this.rsvCourseTicketItems);
+			this.serviceItems = this.hmmk01025Logic.getServiceItemListTickets(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems);
 			// 選択されたサービスに要する時間
 			this.serviceTotalTimeTickets = this.hmmk01025Logic.getServiceTotalTimeTickets(this.rsvCourseTicketItems);
+			// total time for Monthly Membership
+			this.serviceTotalTimeMMTickets = this.hmmk01025Logic.getServiceTotalTimeTickets(this.rsvMonthlyMembershipFeePaymentItems);
 		} else {
 			// 選択されたサービス(商品)
 			this.serviceItems = this.hmmk01025Logic.getServiceItemListUndecidedTickets();
@@ -220,7 +222,7 @@ public class Hmmk01025Page extends Hmmk010Page {
 			}
 		}
 
-		if(!this.ticketsSelectedFlg &&  noSelectFlg){
+		if(!this.ticketsSelectedFlg &&  !this.monthlyMembershipFeePaymentSelectedFlg && noSelectFlg){
 				// 未選択エラー
 				FacesMessageUtil.addWarnMessage("Eapp4110");
 				return null;

@@ -22,6 +22,7 @@ import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.LoginKokyakuMemberRankDto;
 import jp.co.groony.util.GrDate;
@@ -335,13 +336,27 @@ public class Hmml00500Page extends Hmml005Page {
 
 			// コース
 			List<SalesCourseTicketsDetailsDto> lstCourseTicket = hmml00500Logic.getReservationCourseTickets(reservationDto);
-			for(SalesCourseTicketsDetailsDto courseTicket : lstCourseTicket) {
-				if(0 < dspName.length()) dspName.append("　⁄　");
-				dspName.append(courseTicket.getCtdName());
-			}
+			if(lstCourseTicket != null) {
+				for(SalesCourseTicketsDetailsDto courseTicket : lstCourseTicket) {
+					if(0 < dspName.length()) dspName.append("　⁄　");
+					dspName.append(courseTicket.getCtdName());
+				}
 
-			if(0 < dspName.length())
-				rsvDataDto.setRsvServiceName(new String(dspName));
+				if(0 < dspName.length())
+					rsvDataDto.setRsvServiceName(new String(dspName));
+			}
+			
+			List<SalesMonthlyMembershipFeeTicketsDto> lstMonthlyMembershipFeeTicket = hmml00500Logic.getReservationMonthlyMembershipFeeTickets(reservationDto);
+			if(lstMonthlyMembershipFeeTicket != null) {
+				for(SalesMonthlyMembershipFeeTicketsDto monthlyMembership : lstMonthlyMembershipFeeTicket) {
+					if(0 < dspName.length()) dspName.append("　⁄　");
+					dspName.append(monthlyMembership.getSmmfgName());
+				}
+
+				if(0 < dspName.length())
+					rsvDataDto.setRsvServiceName(new String(dspName));
+			}
+			
 			this.lmGoodsDispTaxKbn = hmml00500Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 			// 合計金額
 			rsvDataDto.setServiceTotalPrice(hmml00500Logic.getServiceTotalPrice(rsvDetailsList, reservationDto.getOfficeCd()));

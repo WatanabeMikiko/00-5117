@@ -487,7 +487,7 @@ public class Hmml01012Logic extends Hmml010Logic {
 				}
 			}
 		}
-		this.reservationLogic.setAbbreviateName(reservationDto, lstGds, null);
+		this.reservationLogic.setAbbreviateName(reservationDto, lstGds, null, null);
 
 		// 要望
 		reservationDto.setReservBikou(GrStr.nullChanged(page.reservBikou, ""));

@@ -116,6 +116,10 @@ public class SalesReportTotalUpDto implements Serializable {
 	 */
 	private Long sal_sale_proceeds_receivable;
 	/**
+	 * 月会費利用
+	 */
+	private Long sal_monthly_used;
+	/**
 	 * コースチケット利用
 	 */
 	private Long sal_course_used;
@@ -165,6 +169,10 @@ public class SalesReportTotalUpDto implements Serializable {
 	 * 商品合計
 	 */
 	private Integer sad_goods_total;
+	/**
+	 * 月会費利用
+	 */
+	private Integer sad_monthly_used;
 	/**
 	 * コースチケット利用
 	 */
@@ -272,10 +280,15 @@ public class SalesReportTotalUpDto implements Serializable {
 	private String accountsReceivableResheetNo;
 
 	/**
-	 * 明細無しフラグ（売上明細もコースチケット利用も無いときtrue）
+	 * 明細なしフラグ（売上明細、月間チケット利用がない場合に真となる）
 	 */
 	private boolean noneDetailsFlag;
 
+	
+	/**
+	 * setting noneDetailsSubscriptionFlag true
+	 */
+	private boolean noneDetailsSubscriptionFlag;
 	/**
 	 * 売上時商品消費税率
 	 */
@@ -597,6 +610,18 @@ public class SalesReportTotalUpDto implements Serializable {
 		this.sal_course_used = sal_course_used;
 	}
 
+	/**
+	 * @return sal_monthly_used
+	 */
+	public Long getSal_monthly_used() {
+		return sal_monthly_used;
+	}
+	/**
+	 * @param sal_monthly_used 設定する
+	 */
+	public void setSal_monthly_used(Long sal_monthly_used) {
+		this.sal_monthly_used = sal_monthly_used;
+	}
 
 
 	/**
@@ -690,6 +715,18 @@ public class SalesReportTotalUpDto implements Serializable {
 		this.sad_course_used = sad_course_used;
 	}
 
+	/**
+	 * @return sad_monthly_used
+	 */
+	public Integer getSad_monthly_used() {
+		return sad_monthly_used;
+	}
+	/**
+	 * @param sad_monthly_used 設定する
+	 */
+	public void setSad_monthly_used(Integer sad_monthly_used) {
+		this.sad_monthly_used = sad_monthly_used;
+	}
 	/**
 	 * @return sad_working_mins
 	 */
@@ -1121,6 +1158,19 @@ public class SalesReportTotalUpDto implements Serializable {
 	 */
 	public void setNoneDetailsFlag(boolean noneDetailsFlag) {
 		this.noneDetailsFlag = noneDetailsFlag;
+	}
+	
+	/**
+	 * @return noneDetailsSubscriptionFlag
+	 */
+	public boolean isNoneDetailsSubscriptionFlag() {
+		return noneDetailsSubscriptionFlag;
+	}
+	/**
+	 * @param noneDetailsSubscriptionFlag セットする noneDetailsSubscriptionFlag
+	 */
+	public void setNoneDetailsSubscriptionFlag(boolean noneDetailsSubscriptionFlag) {
+		this.noneDetailsSubscriptionFlag = noneDetailsSubscriptionFlag;
 	}
 
 	/**

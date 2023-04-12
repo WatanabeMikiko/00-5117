@@ -14,6 +14,7 @@ import jp.co.groony.hm.dao.GoodsDao;
 import jp.co.groony.hm.dao.GoodsOptionMappingDao;
 import jp.co.groony.hm.dao.GoodsSpecificEquipmentDao;
 import jp.co.groony.hm.dao.GoodsTaxDao;
+import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDao;
 import jp.co.groony.hm.dao.TenpoGroupDao;
 import jp.co.groony.hm.dto.ApproachGoodsDto;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -21,6 +22,7 @@ import jp.co.groony.hm.dto.GoodsOptionMappingDto;
 import jp.co.groony.hm.dto.GoodsSpecificEquipmentDto;
 import jp.co.groony.hm.dto.GoodsTaxDto;
 import jp.co.groony.hm.dto.GoodsWorkLinkDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrFile;
 
@@ -65,6 +67,10 @@ public class Hmma02402Logic extends Hmma024Logic {
 	 * 商品DAO
 	 */
 	public GoodsDao goodsDao;
+	/**
+	 * 月会費商品DAO
+	 */
+	public MonthlyMembershipFeeGoodsDao monthlyMembershipFeeGoodsDao;
 
 	/*----------------------------------------------*/
 	/* メソッド										*/
@@ -136,8 +142,33 @@ public class Hmma02402Logic extends Hmma024Logic {
 
 		return goodsSpecificEquipmentDao.selectByGoodsId(companyCd, goodsId);
 	}
+	
+	/**
+	 * 商品に紐付く特定機材を取得
+	 *
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	public List<GoodsSpecificEquipmentDto> getMmGoodsSpecificEquipmentDtoList(Integer companyCd, String goodsId) {
+
+		return goodsSpecificEquipmentDao.selectByMmGoodsId(companyCd, goodsId);
+	}
 
 	/**
+	 * 月会費商品材を取得
+	 *
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	public MonthlyMembershipFeeGoodsDto   getMonthlyMembershipFeeGoodsDto(Integer companyCd, String goodsId ){
+		
+		return monthlyMembershipFeeGoodsDao.selectById(companyCd, goodsId);
+		
+	}
+	
+	/** 
 	 * オプション商品に紐付く対応商品を取得
 	 *
 	 * @param companyCd

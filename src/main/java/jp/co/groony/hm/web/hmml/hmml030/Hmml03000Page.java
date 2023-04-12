@@ -156,6 +156,20 @@ public class Hmml03000Page extends Hmml01000Page {
 			return false;
 		}
 	}
+	
+	/**
+	 * 予約有無
+	 * @return
+	 */
+	public boolean isMmReservationFlg() {
+		RsvGoodsDto rsvGoodsDto = this.rsvMonthlyMembershipFeePaymentItems.get( this.rsvMonthlyMembershipFeePaymentIndex).getRsvGoodsDtoItems().get( this.rsvGoodsDtoIndex );
+
+		if(rsvGoodsDto.getReservationCd() != null){
+			return true;
+		}else{
+			return false;
+		}
+	}
 
 	/**
 	 * チケット使用有無
@@ -164,6 +178,21 @@ public class Hmml03000Page extends Hmml01000Page {
 	public boolean isUsed() {
 
 		RsvGoodsDto rsvGoodsDto = this.rsvCourseTicketItems.get( this.rsvCourseTicketIndex).getRsvGoodsDtoItems().get( this.rsvGoodsDtoIndex );
+
+		if( HmConst.USED_KBN_USED.equals( rsvGoodsDto.getUsedKbn() ) == true ) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
+	/**
+	 * チケット使用有無
+	 * @return
+	 */
+	public boolean isUsedMm() {
+
+		RsvGoodsDto rsvGoodsDto = this.rsvMonthlyMembershipFeePaymentItems.get( this.rsvMonthlyMembershipFeePaymentIndex).getRsvGoodsDtoItems().get( this.rsvGoodsDtoIndex );
 
 		if( HmConst.USED_KBN_USED.equals( rsvGoodsDto.getUsedKbn() ) == true ) {
 			return true;
@@ -206,4 +235,39 @@ public class Hmml03000Page extends Hmml01000Page {
 		}
 	}
 
+	/**
+	 * 毎月のチケット予約日の取得
+	 *
+	 */
+	public String getRsvMMStartDate() {
+		RsvGoodsDto rsvGoodsDto = this.rsvMonthlyMembershipFeePaymentItems.get(this.rsvMonthlyMembershipFeePaymentIndex)
+				.getRsvGoodsDtoItems().get(this.rsvGoodsDtoIndex);
+		// 予約リスト取得
+		this.reservationItems = this.hmml03000Logic.getReservationList(this.sCompanyCd,
+				this.kokyakuLoginDto.getKyaKaiinNo(), null);
+		if (reservationItems != null) {
+
+			// 予約コードを比較して予約店舗の店舗コード取得
+			for (ReservationDto reservationData : reservationItems) {
+				if (rsvGoodsDto.getReservationCd().equals(reservationData.getReservationCd())) {
+					rsvGoodsDto.setOfficeCd(reservationData.getOfficeCd());
+					rsvGoodsDto.setTermId(reservationData.getTermId());
+					break;
+				}
+			}
+			// 月額チケットの予約開始日を取得する
+			ReservationDto reservationDto = hmml03000Logic.reservationDao.selectById(this.sCompanyCd,
+					rsvGoodsDto.getOfficeCd(), rsvGoodsDto.getTermId(), rsvGoodsDto.getReservationCd());
+
+			if (reservationDto != null && reservationDto.getReservationStartTime() != null) {
+				Timestamp rsvStartTime = reservationDto.getReservationStartTime();
+				return GrDate.timestampToStr(rsvStartTime, "yyyy年MMM月d日");
+			} else {
+				return "取得できませんでした";
+			}
+
+		} else {
+			return "取得できませんでした";
+		}
+	}
 }

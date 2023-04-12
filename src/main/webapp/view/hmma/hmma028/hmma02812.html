@@ -23,6 +23,7 @@ $(document).ready(function() {
 	}
 	// 元のテーブルから goodsTable へ データコピー
 	var orgTblBody = $("#orgGoodsTable").find("#reservationDetailsItems");
+	var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
 	if(0 < orgTblBody.length) {
 		var max = orgTblBody[0].rows.length;
 		for(var i=0; i < max ; i++) {
@@ -37,13 +38,21 @@ $(document).ready(function() {
 
 			$('#goodsTable').find('#goodsBody').append(getAddData(gName, gId, groupId));
 		}
-	} else{
+	} else if(0 < tblCourseBody.length) {
 
 		//コースチケット数
-		var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
 		var rowCourseCnt = tblCourseBody[0].children.length
 
 		if (rowCourseCnt == 0) {
+			$('#goodsTable').addClass('reserveItemNothing');
+		}
+	} else {
+
+		//月会費数
+		var tblMMBody = $("#mmTicketTable").find("#mmTicketBody");
+		var rowMMCnt = tblMMBody[0].children.length
+
+		if (rowMMCnt == 0) {
 			$('#goodsTable').addClass('reserveItemNothing');
 		}
 	}
@@ -189,6 +198,10 @@ function deleteGoods(obj) {
 	//コースチケット数
 	var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
 	var rowCourseCnt = tblCourseBody[0].children.length
+	
+	//月会費数
+	var tblMMBody = $("#mmTicketTable").find("#mmTicketBody");
+	var rowMMCnt = tblMMBody[0].children.length
 
 	if(0 >= rowCnt && 0 >= rowCourseCnt) {
 		$('#goodsTable').addClass('reserveItemNothing');
@@ -318,6 +331,37 @@ function delCourseTiketsSubmit(btnId) {
 	linkSubmit(btnId);
 }
 
+//月会費削除でのサブミット
+function delMonthlyTiketsSubmit(btnId) {
+
+	setRegistData();
+
+	var goodsTable = $('#goodsTable').find('#goodsBody').get(0);
+	var rowMax = goodsTable.children.length;
+
+	//商品が無ければ商品担当設定ボタンを無効
+	if(0 == rowMax) {
+    window.parent.disableDoSelectGoodsTantou(true);
+	}
+
+	var mm =  $("input[id='" + btnId.replace("doDeleteMonthlyTicketDetail", "monthlyTicketWorkingMins") + "']").val();
+
+	var wp = window.parent;
+
+	var stTime = $("input[type=text][id^=reservationStartTime]", wp.form).val().split(":");
+	var eh = parseInt(stTime[0]);
+	var em = parseInt(stTime[1]);
+	var emd = em;
+	
+	em += getWorkingHoursTotal();
+	//削除商品の施術時間を引く
+	em -= parseInt(mm);
+	//予約終了時間の設定
+	calculateReservationEndTime(eh, em, emd);
+
+	linkSubmit(btnId);
+}
+
 //予約終了時間の設定
 function calculateReservationEndTime(eh, em, emd) {
 
@@ -378,6 +422,12 @@ function getWorkingHoursTotal() {
 	//コースチケット
 	$("#courseTicketBody li").each(function(index) {
 		var mm =  $("input[id$='courseTicketWorkingMins']", this).val();
+		m += parseInt(mm);
+	});
+	
+	//月会費
+	$("#mmTicketBody li").each(function(index) {
+		var mm =  $("input[id$='monthlyTicketWorkingMins']", this).val();
 		m += parseInt(mm);
 	});
 
@@ -528,6 +578,52 @@ function getWorkingHoursTotal() {
     		<td>
     			<a id="deleteTicketDetailLnk" class="btnDelete" onclick="dummy"></a>
 					<input type="submit" id="doDeleteTicketDetail" style="display:none;"/>
+    		</td>
+    		</tr>
+    		<tr>
+	    			<!-- 予約特定機材 -->
+    				<td colspan="2">
+    				<table>
+				    <tbody id="reservationSpecificEquipmentDtoItems">
+    						<tr>
+    							<td class="f12b">
+			        			<span id="rseEquipmentName" te:omittag="true"/>
+    							</td>
+    							<td class="f12b">
+										<span id="isrseDeleteFlag" te:omittag="true">
+											<p>未使用</p>
+										</span>
+										<span id="isNotrseDeleteFlag" te:omittag="true">
+				        			<p><span id="rseStartTime" te:omittag="true"/>～<span id="rseEndTime" te:omittag="true"/></p>
+										</span>
+    							</td>
+    						</tr>
+    				</tbody>
+    				</table>
+    				</td>
+    		</tr>
+    	</tbody>
+    	</table>
+    	</li>
+	</span>
+	</ul>
+</div>
+
+<!-- 月会費 -->
+<div id="mmTicketTable">
+	<ul id="mmTicketBody" class="addedItem">
+	<span id="selectedSalesMonthlyMembershipFeeTicketsDtoItems" te:omittag="true">
+    	<li style="width:229px; float:left; margin-right:5px;">
+    	<table>
+    	<tbody>
+    		<tr>
+    		<td class="icoTeq">
+    			<span id="ticketName" te:omittag="true"/>
+					<input type="hidden" id="monthlyTicketWorkingMins" />
+    		</td>
+    		<td>
+    			<a id="deleteMonthlyTicketDetailLnk" class="btnDelete" onclick="dummy"></a>
+					<input type="submit" id="doDeleteMonthlyTicketDetail" style="display:none;"/>
     		</td>
     		</tr>
     		<tr>

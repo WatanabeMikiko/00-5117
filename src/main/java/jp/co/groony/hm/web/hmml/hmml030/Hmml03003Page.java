@@ -54,7 +54,7 @@ public class Hmml03003Page extends Hmml01003Page{
 	 * 商品名
 	 */
 	@PageScope
-	public String goodsGroupName;
+	public String goodsName;
 
 	/**
 	 * 価格
@@ -97,13 +97,19 @@ public class Hmml03003Page extends Hmml01003Page{
 
 		// 選択されたサービス(商品)
 		List<ReservationDetailsDto> serviceItems = null;
-		if (this.ticketsSelectedFlg == false) {
+		List<ReservationDetailsDto> serviceMonthlyMembershipItems = null;
+		if (this.ticketsSelectedFlg == false && this.monthlyMembershipFeePaymentSelectedFlg == false) {
 			serviceItems = hmml01003Logic.getServiceItemListIncludeMitei(this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
-		} else {
+		} else if(this.monthlyMembershipFeePaymentSelectedFlg == false){
 			serviceItems = hmml01003Logic.getServiceItemListIncludeCourseTickets(this.rsvGoodsGroupDtoItems, this.rsvCourseTicketItems);
+		} else if (this.ticketsSelectedFlg == false) {
+			serviceMonthlyMembershipItems = hmml01003Logic.getServiceItemListIncludeMonthlyMembershipFeePayment(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems);
+		} else if(this.ticketsSelectedFlg == true && this.monthlyMembershipFeePaymentSelectedFlg == true) {
+			serviceItems = hmml01003Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 		}
+		
 		//選択されたサービス(商品)の金額取得
-		rsvDetailsGoodsMiteiItems = hmml03003Logic.getReservationGoodsPrice(serviceItems, sCompanyCd , sOfficeCd);
+		rsvDetailsGoodsMiteiItems = hmml03003Logic.getReservationGoodsPrice(serviceItems, serviceMonthlyMembershipItems, sCompanyCd , sOfficeCd);
 
 		return ret;
 	}

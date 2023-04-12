@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import javax.faces.internal.FacesMessageUtil;
 
@@ -41,6 +42,8 @@ import jp.co.groony.hm.dao.SalesCourseTicketsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsChangeLogDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao;
 import jp.co.groony.hm.dao.SalesDao;
+import jp.co.groony.hm.dao.SalesMonthlyMembershipFeePaymentDao;
+import jp.co.groony.hm.dao.SalesMonthlyMembershipFeeTicketsDao;
 import jp.co.groony.hm.dao.SeatCountDao;
 import jp.co.groony.hm.dao.SpecificEquipmentQuantityDao;
 import jp.co.groony.hm.dao.TenpoGroupMappingDao;
@@ -69,6 +72,8 @@ import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsChangeLogDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeePaymentDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SeatCountDto;
 import jp.co.groony.hm.logic.HaUserHolidayLogic;
 import jp.co.groony.hm.logic.Visiter;
@@ -251,9 +256,19 @@ public class Hmmk010Logic extends HmmkLogic {
 	public transient SalesCourseTicketsDao salesCourseTicketsDao;
 
 	/**
-	 * 販売済みコースチケット明細Dao
+	 * 販売済みコースチケット明細 Dao
 	 */
 	public transient SalesCourseTicketsDetailsDao salesCourseTicketsDetailsDao;
+
+	/**
+	 * 購入済月会費商品チケット DAO
+	 */
+	public transient SalesMonthlyMembershipFeeTicketsDao salesMonthlyMembershipFeeTicketsDao;
+
+	/**
+	 * 購入済月会費商品支払 Dao
+	 */
+	public transient SalesMonthlyMembershipFeePaymentDao salesMonthlyMembershipFeePaymentDao;
 
 	/**
 	 * 予約可能数Dao
@@ -1170,6 +1185,15 @@ public class Hmmk010Logic extends HmmkLogic {
 		return cnt > 0 ? true : false;
 	}
 
+	/***
+	 * Unused sales monthly membership fee ticket/ticket link Display/non-display judgment
+	 * @return
+	 */
+	public boolean isDispMonthlyMembershipTickets(Integer companyCd, String kyaKaiinNo, int psmAvailableReserveTerm) {
+		int cnt = this.salesMonthlyMembershipFeePaymentDao.selectCntAvailableByKaiinNo( companyCd, kyaKaiinNo, psmAvailableReserveTerm );
+		return cnt > 0 ? true : false;
+	}
+
 	/**
 	 * 顧客が所有する未使用コースチケットの取得
 	 *
@@ -1210,6 +1234,10 @@ public class Hmmk010Logic extends HmmkLogic {
 
 		List<RsvGoodsGroupDto> rsvGoodsGroupDtoList = new ArrayList<RsvGoodsGroupDto>();
 		List<RsvGoodsDto> rsvGoodsDtoList = null;
+
+		if (salesCourseTicketsDtoItems == null) {
+			return rsvGoodsGroupDtoList;
+		}
 
 		Integer dspOrder = 0;
 		for(SalesCourseTicketsDto sctDto : salesCourseTicketsDtoItems) {
@@ -1262,6 +1290,86 @@ public class Hmmk010Logic extends HmmkLogic {
 				}
 			}
 
+			// 時間合計
+			rsvGdsGrpDto.setWorkingHours(GrDate.TimestampToUTC(GrDate.minuteToTimestamp(calcMinute)));
+			rsvGdsGrpDto.setRsvGoodsDtoItems(rsvGoodsDtoList);
+			rsvGoodsGroupDtoList.add(rsvGdsGrpDto);
+		}
+
+		return rsvGoodsGroupDtoList;
+	}
+
+	/**
+	 * Get a product list for each monthly membership ticket
+	 *
+	 * @param companyCd 会社コード
+	 * @param officeCd 店舗コード
+	 * @param salesMonthlyMembershipFeePaymentDtoItems
+	 * @param salesMonthlyMembershipFeeTicketsDtoItemsList
+	 * @return Product list by monthly membership ticket
+	 */
+	public List<RsvGoodsGroupDto> getMonthlyMembershipFeeList(Integer companyCd, Integer officeCd,
+			List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyMembershipFeePaymentDtoItems,
+			ArrayList<List<SalesMonthlyMembershipFeeTicketsDto>> salesMonthlyMembershipFeeTicketsDtoItemsList) {
+
+		List<RsvGoodsGroupDto> rsvGoodsGroupDtoList = new ArrayList<RsvGoodsGroupDto>();
+		List<RsvGoodsDto> rsvGoodsDtoList = null;
+
+		Integer dspOrder = 0;
+		for (SalesMonthlyMembershipFeePaymentDto smmfpDto : salesMonthlyMembershipFeePaymentDtoItems) {
+			RsvGoodsGroupDto rsvGdsGrpDto = new RsvGoodsGroupDto();
+			rsvGdsGrpDto.setCompanyCd(smmfpDto.getCompanyCd());
+			rsvGdsGrpDto.setGoodsGroup(smmfpDto.getGoodsGroup());
+			rsvGdsGrpDto.setGoodsGroupName(smmfpDto.getGoodsName());
+			rsvGdsGrpDto.setEffectiveStartDate(smmfpDto.getEffectiveStartDate());
+			rsvGdsGrpDto.setExpirationDate(smmfpDto.getExpirationDate());
+			rsvGdsGrpDto.setDspOrder(dspOrder);
+			dspOrder = dspOrder + 1;
+
+			int calcMinute = 0;
+			rsvGoodsDtoList = new ArrayList<RsvGoodsDto>();
+
+			for (int i = 0; i < salesMonthlyMembershipFeeTicketsDtoItemsList.size(); i++) {
+				List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems = salesMonthlyMembershipFeeTicketsDtoItemsList
+						.get(i);
+				if (0 >= salesMonthlyMembershipFeeTicketsDtoItemsList.size())
+					// {
+					continue;
+
+				for (SalesMonthlyMembershipFeeTicketsDto smmftDto : salesMonthlyMembershipFeeTicketsDtoItems) {
+					if (smmfpDto.getCompanyCd().equals(smmftDto.getCompanyCd())
+							&& smmfpDto.getOfficeCd().equals(smmftDto.getOfficeCd())
+							&& smmfpDto.getTermId().equals(smmftDto.getTermId())
+							&& smmfpDto.getSmmfgNo().equals(smmftDto.getSmmfgNo())
+							&& smmfpDto.getSmmfpNo().equals(smmftDto.getSmmfpNo())
+							&& smmfpDto.getRegistKbn().equals(smmftDto.getRegistKbn())) {
+
+						RsvGoodsDto rsvGdsDto = new RsvGoodsDto();
+						rsvGdsDto.setSalesRoundId(smmftDto.getRoundNo());
+						rsvGdsDto.setGoodsId(smmftDto.getGoodsId());
+						rsvGdsDto.setGoodsName(smmftDto.getSmmfgName());
+						rsvGdsDto.setSalesCourseTicketsNo(smmftDto.getSmmftNo());
+						if (smmftDto.getWorkingMins() != null) {
+							calcMinute = calcMinute + smmftDto.getWorkingMins();
+
+							rsvGdsDto.setWorkingHours(GrDate.TimestampToUTC(
+									new Timestamp(TimeUnit.MINUTES.toMillis(smmftDto.getWorkingMins()))));
+						} else {
+							rsvGdsDto.setWorkingHours(new Timestamp(0));
+						}
+						// 料金の取得
+						if (smmftDto.getSaleProceeds() != null) {
+							rsvGdsDto.setGoodsPrice(smmftDto.getSaleProceeds());
+						} else {
+							rsvGdsDto.setGoodsPrice(0);
+						}
+
+						rsvGdsDto.setGoodsCheck(false);
+						rsvGoodsDtoList.add(rsvGdsDto);
+					}
+				}
+			}
+			// }
 			// 時間合計
 			rsvGdsGrpDto.setWorkingHours(GrDate.TimestampToUTC(GrDate.minuteToTimestamp(calcMinute)));
 			rsvGdsGrpDto.setRsvGoodsDtoItems(rsvGoodsDtoList);
@@ -1337,26 +1445,51 @@ public class Hmmk010Logic extends HmmkLogic {
 	 * @param goodsGroupList 商品グループリスト
 	 * @return List 予約詳細 Dto リスト
 	 */
-	public List<ReservationDetailsDto> getServiceItemListTickets(List<RsvGoodsGroupDto> rsvCourseTicketItems) {
+	public List<ReservationDetailsDto> getServiceItemListTickets(List<RsvGoodsGroupDto> rsvCourseTicketItems,
+			List<RsvGoodsGroupDto> rsvMMTicketItems) {
 
 		List<ReservationDetailsDto> serviceItemTicketsList = new ArrayList<ReservationDetailsDto>();
 
-		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvCourseTicketItems) {
-			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
-			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
-				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
-					ReservationDetailsDto reservationDetailsDtoTickets = new ReservationDetailsDto();
+		if (null != rsvCourseTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvCourseTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						ReservationDetailsDto reservationDetailsDtoTickets = new ReservationDetailsDto();
 
-					// 商品グループ
-					reservationDetailsDtoTickets.setGoodsGroup(rsvGdsGroupDto.getGoodsGroup());
-					// 商品ID
-					reservationDetailsDtoTickets.setGoodsId(rsvGdsDto.getGoodsId());
-					// 商品グループ名
-					reservationDetailsDtoTickets.setGoodsGroupName(rsvGdsGroupDto.getGoodsGroupName());
-					// 商品名
-					reservationDetailsDtoTickets.setGoodsName(rsvGdsDto.getGoodsName());
+						// 商品グループ
+						reservationDetailsDtoTickets.setGoodsGroup(rsvGdsGroupDto.getGoodsGroup());
+						// 商品ID
+						reservationDetailsDtoTickets.setGoodsId(rsvGdsDto.getGoodsId());
+						// 商品グループ名
+						reservationDetailsDtoTickets.setGoodsGroupName(rsvGdsGroupDto.getGoodsGroupName());
+						// 商品名
+						reservationDetailsDtoTickets.setGoodsName(rsvGdsDto.getGoodsName());
 
-					serviceItemTicketsList.add(reservationDetailsDtoTickets);
+						serviceItemTicketsList.add(reservationDetailsDtoTickets);
+					}
+				}
+			}
+		}
+
+		if (null != rsvMMTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvMMTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						ReservationDetailsDto reservationDetailsDtoTickets = new ReservationDetailsDto();
+
+						// 商品グループ
+						reservationDetailsDtoTickets.setGoodsGroup(rsvGdsGroupDto.getGoodsGroup());
+						// 商品ID
+						reservationDetailsDtoTickets.setGoodsId(rsvGdsDto.getGoodsId());
+						// 商品グループ名
+						reservationDetailsDtoTickets.setGoodsGroupName(rsvGdsGroupDto.getGoodsGroupName());
+						// 商品名
+						reservationDetailsDtoTickets.setGoodsName(rsvGdsDto.getGoodsName());
+
+						serviceItemTicketsList.add(reservationDetailsDtoTickets);
+					}
 				}
 			}
 		}
@@ -1375,14 +1508,16 @@ public class Hmmk010Logic extends HmmkLogic {
 		Calendar totalTime = Calendar.getInstance();
 		totalTime.clear();
 
-		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
-			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
-			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
-				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
-					Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
-					totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
-					totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
-					totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+		if (null != rsvGoodsGroupDtoItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
+						totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
+						totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
+						totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+					}
 				}
 			}
 		}
@@ -1493,16 +1628,31 @@ public class Hmmk010Logic extends HmmkLogic {
 	 * @param goodsGroupList 商品グループリスト
 	 * @return 総作業時間
 	 */
-	public Calendar getServiceTotalTime(List<RsvGoodsGroupDto> rsvCourseTicketItems, List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems) {
+	public Calendar getServiceTotalTime(List<RsvGoodsGroupDto> rsvCourseTicketItems,
+			List<RsvGoodsGroupDto> rsvMMTicketItems, List<RsvGoodsGroupDto> rsvGoodsGroupDtoItems) {
 
 		Calendar totalTime = Calendar.getInstance();
 		totalTime.clear();
 
-		if(null != rsvCourseTicketItems) {
+		if (null != rsvCourseTicketItems) {
 			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvCourseTicketItems) {
 				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
-				for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
-					if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+				for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+						Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
+						totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
+						totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
+						totalTime.add(Calendar.SECOND, calWorkingHours.get(Calendar.SECOND));
+					}
+				}
+			}
+		}
+
+		if (null != rsvMMTicketItems) {
+			for (RsvGoodsGroupDto rsvGdsGroupDto : rsvMMTicketItems) {
+				List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+				for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+					if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
 						Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
 						totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
 						totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
@@ -1514,8 +1664,8 @@ public class Hmmk010Logic extends HmmkLogic {
 
 		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGoodsGroupDtoItems) {
 			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
-			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
-				if(null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+			for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
 					Calendar calWorkingHours = GrDate.cnvTimestamp2Calendar(rsvGdsDto.getWorkingHours());
 					totalTime.add(Calendar.HOUR_OF_DAY, calWorkingHours.get(Calendar.HOUR_OF_DAY));
 					totalTime.add(Calendar.MINUTE, calWorkingHours.get(Calendar.MINUTE));
@@ -2620,4 +2770,108 @@ public class Hmmk010Logic extends HmmkLogic {
 //		}
 //		return cnt;
 //	}
+
+	/**
+	 * Retrieval of unused monthly membership fee goods tickets owned by a customer
+	 *
+	 * @param companyCd
+	 * @param kaiinNo
+	 * @return
+	 */
+	public List<SalesMonthlyMembershipFeePaymentDto> getSalesMonthlyMembershipFeePaymentsDtoListByKaiinNo(Integer companyCd, String kaiinNo, int psmAvailableReserveTerm) {
+
+		return salesMonthlyMembershipFeePaymentDao.selectByKaiinNoNotUse(companyCd, kaiinNo, psmAvailableReserveTerm);
+	}
+
+	/**
+	 * Get Unused monthly membership fee goods Ticket Details
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesCourseTicketsNo
+	 * @param registKbn
+	 * @return
+	 */
+	public List<SalesMonthlyMembershipFeeTicketsDto> getSalesMonthlyMembershipFeeTicketsDtoList(Integer companyCd, Integer officeCd, String termId, Integer smmfgNo, Integer smmfpNo,String registKbn) {
+
+		return salesMonthlyMembershipFeeTicketsDao.selectBySalesMonthlyMembershipFeeTicketsNoNotUse(companyCd, officeCd, termId, smmfgNo, smmfpNo, registKbn);
+	}
+
+	/**
+	 * Get Selected Ticket Details
+	 * @param rsvMonthlyMembershipFeeGoodsItems Product list by monthly membership ticket
+	 * @param salesMonthlyMembershipFeeGoodsDtoItems SOLD monthly membership TICKETS
+	 * @param salesMonthlyMembershipFeeGoodsDetailsDtoItemsList  Details of monthly membership fee goods tickets sold
+	 * @return Sold monthly membership ticket detail list selected on the service selection screen
+	 */
+	public List<SalesMonthlyMembershipFeeTicketsDto> getSalesMonthlyMembershipFeeTicketList(
+			List<RsvGoodsGroupDto> rsvMonthlyMembershipFeePaymentItems,
+			List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyMembershipFeePaymentDtoItems,
+			ArrayList<List<SalesMonthlyMembershipFeeTicketsDto>> salesMonthlyMembershipFeeTicketsDtoItemsList) {
+
+		List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems = new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
+
+		Integer sctdCnt = 0;
+		boolean selectMonthlyMembershipFeePayment = false;
+		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvMonthlyMembershipFeePaymentItems) {
+			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
+			for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
+				if (null != rsvGdsDto.getGoodsCheck() && rsvGdsDto.getGoodsCheck().booleanValue()) {
+					selectMonthlyMembershipFeePayment = false;
+					for (SalesMonthlyMembershipFeePaymentDto smmfpDto : salesMonthlyMembershipFeePaymentDtoItems) {
+						if (rsvGdsGroupDto.getCompanyCd().equals(smmfpDto.getCompanyCd())
+								&& rsvGdsGroupDto.getGoodsGroup().equals(smmfpDto.getGoodsGroup())) {
+							for (int i = 0; i < salesMonthlyMembershipFeeTicketsDtoItemsList.size(); i++) {
+								List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems = salesMonthlyMembershipFeeTicketsDtoItemsList
+										.get(i);
+								if (0 >= salesMonthlyMembershipFeeTicketsDtoItemsList.size())
+									continue;
+
+								for (SalesMonthlyMembershipFeeTicketsDto smmftDto : salesMonthlyMembershipFeeTicketsDtoItems) {
+									if (smmfpDto.getCompanyCd().equals(smmftDto.getCompanyCd())
+											&& smmfpDto.getOfficeCd().equals(smmftDto.getOfficeCd())
+											&& smmfpDto.getTermId().equals(smmftDto.getTermId())
+											&& smmfpDto.getSmmfgNo().equals(smmftDto.getSmmfgNo())
+											&& smmfpDto.getSmmfpNo().equals(smmftDto.getSmmfpNo())
+											&& smmfpDto.getGoodsId().equals(rsvGdsDto.getGoodsId())
+											&& smmftDto.getSmmftNo().equals(rsvGdsDto.getSalesCourseTicketsNo())
+											&& smmfpDto.getRegistKbn().equals(smmftDto.getRegistKbn())
+											&& rsvGdsDto.getSalesRoundId().equals(smmftDto.getRoundNo())
+
+											&& rsvGdsDto.getGoodsName() != null
+											&& rsvGdsDto.getGoodsName().equals(smmftDto.getSmmfgName())) {
+										if (sctdCnt.equals(0)) {
+											// インスタンス生成
+											selectedSalesMonthlyMembershipFeeTicketsDtoItems = new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
+										}
+										// セッションに格納
+										selectedSalesMonthlyMembershipFeeTicketsDtoItems.add(smmftDto);
+										sctdCnt = sctdCnt + 1;
+										selectMonthlyMembershipFeePayment = true;
+									}
+								}
+								if (selectMonthlyMembershipFeePayment) {
+									break;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		return selectedSalesMonthlyMembershipFeeTicketsDtoItems;
+	}
+
+	/**
+	 * 予約詳細（コースチケット）を取得する
+	 * @param reservationDto
+	 * @return
+	 */
+	public List<SalesMonthlyMembershipFeeTicketsDto> getReservationMonthlyMembershipFeeTickets(ReservationDto reservationDto) {
+		List<SalesMonthlyMembershipFeeTicketsDto> lstMonthlyMembershipFeeTicket =
+				salesMonthlyMembershipFeeTicketsDao.selectBySalesReservationCd(
+					reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
+		return lstMonthlyMembershipFeeTicket;
+	}
 }

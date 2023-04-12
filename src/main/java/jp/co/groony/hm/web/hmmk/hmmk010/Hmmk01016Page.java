@@ -10,6 +10,8 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.faces.internal.FacesMessageUtil;
+
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -21,6 +23,7 @@ import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -190,6 +193,7 @@ public class Hmmk01016Page extends Hmmk010Page {
 			this.reservationDate = this.hmmk01016Logic.getFrontDate( reservationDateYM );
 		}
 		this.reservationDto.setReservationDate(this.reservationDate);
+
 		this.serch();
 
 		return null;
@@ -253,14 +257,17 @@ public class Hmmk01016Page extends Hmmk010Page {
 
 		// 選択されたサービス(商品)
 		List<String> goodsIdList = new ArrayList<String>();
-		for (ReservationDetailsDto rdDto : this.serviceItems) {
-			goodsIdList.add((String)rdDto.getGoodsId());
+		if(this.serviceItems != null) {
+			for (ReservationDetailsDto rdDto : this.serviceItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
 		}
 
 		this.freeTimeItems =
 			this.hmmk01016Logic.getResrvTimeHourList(
 					this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.tantouId, this.reservationDate,
-					this.serviceTotalTime, reservMarginValue, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems);
+					this.serviceTotalTime, reservMarginValue, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,
+					this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		goodsIdList = null;
 	}
@@ -274,6 +281,22 @@ public class Hmmk01016Page extends Hmmk010Page {
 		ReservationDto rDto = this.freeTimeItems.get(this.freeTimeIndex);
 
 		this.reservationDate = this.reservationDateDisp;
+
+		//for validation of reservation date, effective start date and expiration date
+		Date effectiveStrtDate = null;
+		Date expirationDate = null;
+		boolean diff = false;
+
+		for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+			effectiveStrtDate = ssmmft.getEffectiveStartDate();
+			expirationDate = ssmmft.getExpirationDate();
+
+			diff = isWithinRange(this.reservationDate, effectiveStrtDate, expirationDate);
+			if(diff == false) {
+				FacesMessageUtil.addWarnMessage("Wapp4103");
+				return null;
+			}
+		}
 		this.calSerchStartTime = GrDate.cnvTimestamp2Calendar(rDto.getReservationStartTime());
 		this.calSerchEndTime = GrDate.cnvTimestamp2Calendar(rDto.getReservationEndTime());
 
@@ -282,6 +305,14 @@ public class Hmmk01016Page extends Hmmk010Page {
 		this.reservationDto.setReservationEndTime(rDto.getReservationEndTime());
 
 		return Hmmk01017Page.class;
+	}
+
+	/**
+	 * Function to check whether the reservation date is within
+	 * the monthly subscription
+	 */
+	public boolean isWithinRange(Timestamp rsvDate, Date startDate, Date endDate) {
+		   return !(rsvDate.before(startDate) || rsvDate.after(endDate));
 	}
 
 	/*----------------------------------------------*/
@@ -317,15 +348,15 @@ public class Hmmk01016Page extends Hmmk010Page {
 		if(HmConst.RESERV_STATUS_OK.equals(this.reservStatus)) {			// ご予約可能
 			statusDsp = "○";
 		} else if(HmConst.RESERV_STATUS_TEL.equals(this.reservStatus)) {	// 一部ご予約可能(お電話にてお問合わせください。)
-			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(hmmk01016Logic.saveReserveTelDispKbn)) {
+			if (HmConst.RESERVE_TEL_DISP_KBN_NG.equals(Hmmk01016Logic.saveReserveTelDispKbn)) {
 				statusDsp = "-";
-			} else if (HmConst.RESERVE_TEL_DISP_KBN_TEL.equals(hmmk01016Logic.saveReserveTelDispKbn)) {
+			} else if (HmConst.RESERVE_TEL_DISP_KBN_TEL.equals(Hmmk01016Logic.saveReserveTelDispKbn)) {
 				statusDsp = "TEL";
 			} else {
 				statusDsp = "X";
 			}
 		} else if(HmConst.RESERV_STATUS_NG.equals(this.reservStatus)) {		// 予約状態 ご予約不可
-			if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(hmmk01016Logic.saveReserveTelDispKbn)) {
+			if (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(Hmmk01016Logic.saveReserveTelDispKbn)) {
 				statusDsp = "X";
 			}else{
 				statusDsp = "-";
@@ -382,6 +413,26 @@ public class Hmmk01016Page extends Hmmk010Page {
 	}
 
 	/**
+	 * 予約 施術時間合計を分表示
+	 */
+	public int getServiceTotalTimeMinuteMonthlyMembership() {
+
+		int h = 0;
+		int m = 0;
+
+		if (this.serviceTotalTime != null) {
+
+			Timestamp ts = GrDate.calendarToTimestamp(this.serviceTotalTime);
+
+			h = Integer.parseInt(GrDate.timestampToStr(ts, "H"));
+			m = Integer.parseInt(GrDate.timestampToStr(ts, "m"));
+
+		}
+
+		return h*60 + m;
+	}
+
+	/**
 	 * 予約カレンダー画面テキスト編集が空欄じゃない場合は「true」、それ以外は「false」を戻す
 	 * @return
 	 */
@@ -394,14 +445,14 @@ public class Hmmk01016Page extends Hmmk010Page {
 	 * LiveMembers予約不可能の表示タイプ取得（TEL Or -）
 	*/
 	public boolean isTelDispKbn() {
-		return  !(HmConst.RESERVE_TEL_DISP_KBN_NO.equals(hmmk01016Logic.saveReserveTelDispKbn)) ? true:false;
+		return  !(HmConst.RESERVE_TEL_DISP_KBN_NO.equals(Hmmk01016Logic.saveReserveTelDispKbn)) ? true:false;
 	}
 
 	/*
 	 * LiveMembers予約不可能の表示タイプ取得
 	*/
 	public boolean isNotTelDispKbn() {
-		return  (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(hmmk01016Logic.saveReserveTelDispKbn)) ? true:false;
+		return  (HmConst.RESERVE_TEL_DISP_KBN_NO.equals(Hmmk01016Logic.saveReserveTelDispKbn)) ? true:false;
 
 	}
 }

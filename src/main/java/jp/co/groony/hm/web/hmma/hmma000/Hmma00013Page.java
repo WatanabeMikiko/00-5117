@@ -6,6 +6,10 @@ package jp.co.groony.hm.web.hmma.hmma000;
 import java.io.IOException;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.Required;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuDto;
@@ -13,10 +17,6 @@ import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.HmServiceLogic;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * 顧客検索
@@ -148,9 +148,17 @@ public class Hmma00013Page extends Hmma0001Page {
 	 */
 	@PageScope
 	public boolean initFlg;
-	/*----------------------------------------------*/
-	/* ページ遷移操作情報							*/
-	/*----------------------------------------------*/
+
+	/**
+	 * 所属店舗コード（検索用）
+	 */
+	@PageScope
+	public Integer schKokyakuOfficeCd;
+
+/*----------------------------------------------*/
+/* ページ遷移操作情報							*/
+/*----------------------------------------------*/
+
 	/**
 	 * ページ番号リスト項目（ページ番号）
 	 */

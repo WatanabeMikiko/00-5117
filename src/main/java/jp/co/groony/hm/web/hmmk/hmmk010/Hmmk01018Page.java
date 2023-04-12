@@ -207,10 +207,12 @@ public class Hmmk01018Page extends Hmmk010Page {
 
 		// 選択されたサービス(商品)
 		List<String> goodsIdList = new ArrayList<String>();
-		for (ReservationDetailsDto rdDto : this.serviceItems) {
-			goodsIdList.add((String)rdDto.getGoodsId());
+		if(this.serviceItems != null) {
+			for (ReservationDetailsDto rdDto : this.serviceItems) {
+				goodsIdList.add((String)rdDto.getGoodsId());
+			}
 		}
-
+		
 		boolean nomination = !GrStr.isBlank(this.tantouId);//指名
 		boolean autoStaffAssignFlg = false;//担当者自動振り分けフラグ
 		ReservationTextManagementDto reservationTextManagementDto = this.hmmk01018Logic.getReservationTextManagementDto(this.sessionCompanyCd, this.officeCd);
@@ -241,7 +243,7 @@ public class Hmmk01018Page extends Hmmk010Page {
 				// 予約可能判定処理
 				if(this.hmmk01018Logic.isReservationCheck(this.sessionCompanyCd, this.officeCd, tantou.getHaUserId(), this.reservationDate,
 								this.reservationDto.getReservationStartTime(), this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime,
-								this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kaiinNo, errorMessageTemp)) {
+								this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kaiinNo, errorMessageTemp)) {
 					// 予約可能
 					reservationTantou = tantou;
 					break;
@@ -260,7 +262,7 @@ public class Hmmk01018Page extends Hmmk010Page {
 					ErrorMessageDto errorMessageTemp = new ErrorMessageDto();
 					if(!this.hmmk01018Logic.isReservationCheck(this.sessionCompanyCd, this.officeCd, null, this.reservationDate,
 								this.reservationDto.getReservationStartTime(), this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime,
-								this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kaiinNo, errorMessageTemp)) {
+								this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kaiinNo, errorMessageTemp)) {
 						errorMessage = errorMessageTemp;
 					}
 
@@ -289,7 +291,7 @@ public class Hmmk01018Page extends Hmmk010Page {
 			// 予約可能判定処理
 			if(!this.hmmk01018Logic.isReservationCheck(this.sessionCompanyCd, this.officeCd, this.tantouId, this.reservationDate,
 					this.reservationDto.getReservationStartTime(), this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime,
-					this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kaiinNo, errorMessage)) {
+					this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kaiinNo, errorMessage)) {
 				//予約不可
 				FacesMessageUtil.addErrorMessage(errorMessage.getMessageId(), errorMessage.getArgs());
 				return null;
@@ -299,7 +301,8 @@ public class Hmmk01018Page extends Hmmk010Page {
 				//指名無しの場合は、予約開始から作業終了までの予約を一人のスタッフが対応できるか確認
 				if(!this.hmmk01018Logic.isHansokuUserReservationCheck(this.sessionCompanyCd, this.officeCd, this.reservationDate,
 						this.reservationDto.getReservationStartTime(), this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
-						goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.kaiinNo,
+						goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,
+						this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kaiinNo,
 						GrDate.cnvTimestampTime2Calendar(this.reservationDate, new Time(this.reservationStartTime.getTime())),
 						GrDate.cnvTimestampTime2Calendar(this.reservationDate, new Time(this.reservationEndTime.getTime())) )) {
 					//予約不可
@@ -312,7 +315,8 @@ public class Hmmk01018Page extends Hmmk010Page {
 
 		//予約登録・メール送信
 		try {
-			this.hmmk01018Logic.registReservation(this, this.kokyakuLoginDto, this.selectedSalesCourseTicketsDetailsDtoItems, nomination);
+			this.hmmk01018Logic.registReservation(this, this.kokyakuLoginDto, this.selectedSalesCourseTicketsDetailsDtoItems,
+					this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, nomination);
 			this.mailSendFailFlg = false;
 		} catch (Exception ex) {
 			// 予約完了メール送信エラー時の処理をここに書く

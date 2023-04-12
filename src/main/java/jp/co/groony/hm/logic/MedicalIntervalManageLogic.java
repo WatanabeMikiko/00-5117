@@ -9,6 +9,7 @@ import java.util.TreeSet;
 import jp.co.groony.hm.dao.MedicalIntervalManageDao;
 import jp.co.groony.hm.dto.MedicalIntervalManageDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.util.GrDate;
 
 /**
@@ -28,10 +29,11 @@ public class MedicalIntervalManageLogic {
 	 * @param kaiinNo 会員番号
 	 * @param goodsIdList 商品IDの一覧
 	 * @param ticketList 販売済みコースチケット明細の一覧
+	 * @param monthlyticketList 販売月間チケット詳細一覧
 	 * @param requestDate 予約日
 	 * @return 最低施術間隔（日数）が経過している場合は null, 最低施術間隔（日数）が経過していない場合は次回施術可能日(yyyyMMdd)
 	 */
-	public String checkMedicalInterval(Integer companyCd, String kaiinNo, List<String> goodsIdList, List<SalesCourseTicketsDetailsDto> ticketList, String requestDate) throws ParseException {
+	public String checkMedicalInterval(Integer companyCd, String kaiinNo, List<String> goodsIdList, List<SalesCourseTicketsDetailsDto> ticketList,List<SalesMonthlyMembershipFeeTicketsDto> monthlyticketList, String requestDate) throws ParseException {
 		SortedSet<String> limitOverDateSet = new TreeSet<String>();
 
 		// 単独商品の最低施術間隔を確認する
@@ -51,6 +53,14 @@ public class MedicalIntervalManageLogic {
 					if (limitOverDate != null)
 						limitOverDateSet.add(limitOverDate);
 				}
+			}
+		}
+		// マンスリーチケットの最短施術間隔をチェック
+		if (monthlyticketList  != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto detail : monthlyticketList) {
+				// コースチケットの基本情報を取得（他人のコースチケット使用するケースがあり、コースチケットの所有者を特定するため）
+				String limitOverDate = checkMedicalInterval(companyCd, kaiinNo, detail.getGoodsId(), requestDate);
+				if (limitOverDate != null) limitOverDateSet.add(limitOverDate);
 			}
 		}
 

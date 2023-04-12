@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package jp.co.groony.hm.web.hmma.hmma040;
 
@@ -8,20 +8,18 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.EcSalesTemporaryDataTransition;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.logic.EcSalesTemporaryLogic;
 import jp.co.groony.hm.web.hmma.HmmaPage;
 
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-
 /**
- * 商品エクスポート
- * @author ootsubo
- *
+ * ECサイト－購入者一覧エクスポート
  */
 public class Hmma04004Page extends HmmaPage {
 
@@ -75,7 +73,7 @@ public class Hmma04004Page extends HmmaPage {
 
 /*----------------------------------------------*/
 /* 画面表示項目									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * 店舗グループリスト
 	 */
@@ -97,10 +95,10 @@ public class Hmma04004Page extends HmmaPage {
 	 */
 	@PageScope
 	public String exportResult;
-	
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * プログレスバー表示フラグ
 	 */
@@ -108,7 +106,7 @@ public class Hmma04004Page extends HmmaPage {
 
 /*----------------------------------------------*/
 /* メンバ変数									*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * 画面ロジック
 	 */
@@ -117,20 +115,20 @@ public class Hmma04004Page extends HmmaPage {
 
 /*----------------------------------------------*/
 /* メソッド										*/
-/*----------------------------------------------*/	
+/*----------------------------------------------*/
 	/**
 	 * @return
-	 * @throws Exception 
+	 * @throws Exception
 	 */
 	public Class<?> initialize() throws Exception {
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
-		
+
 		//画面権限のチェック
 		if(false == isHaveAuthority()){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
-		
+
 		return null;
 	}
 
@@ -143,23 +141,23 @@ public class Hmma04004Page extends HmmaPage {
 	}
 	/**
 	 * @return
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public Class<?> prerender() throws IOException {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
-		
+
 		//レイアウト情報設定
 		this.setInfoForLayout();
 
 		//画面表示項目を設定
 		EcSalesTemporaryDataTransition ecstDto = hmma04004Logic.selEcSalesTemporaryDataTransitionById(this.getHansokuUserDto().getCompanyCd());
-		
+
 		exportStatusName = ImportOrExportStatus.getValueName(ecstDto.getEcstExportStatus());
 		exportDatetime = ecstDto.getEcstExportDatetime();
 		exportResult = ecstDto.getEcstExportResult();
-		
+
 		//プログレスバー表示フラグ設定
 		expProgressDspFlg = false;
 		if ((EcSalesTemporaryLogic.IMPEXP_STS_IN.equals(ecstDto.getEcstExportStatus()) ||
@@ -169,18 +167,18 @@ public class Hmma04004Page extends HmmaPage {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * エクスポート
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public Class<?> doExport() throws IOException{
-		
+
 		this.hmma04004Logic.ecSalesTemporaryExport(this);
-		
+
 		return null;
 	}
-	
+
 	/**
 	 * EC購入履歴へ遷移
 	 * @return
@@ -195,13 +193,13 @@ public class Hmma04004Page extends HmmaPage {
 	}
 	/**
 	 * エクスポートファイルのダウンロード
-	 * @throws IOException 
-	 * @throws IOException 
+	 * @throws IOException
+	 * @throws IOException
 	 */
 	public Class<?> doDownload() throws IOException{
-		
+
 		//物理パスの生成
-		String filePath = 
+		String filePath =
 			hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator +
 			HmConst.COMPANY_FOLDER_NAME + File.separator +
 			this.getHansokuUserDto().getCompanyCd() + File.separator +
@@ -213,11 +211,11 @@ public class Hmma04004Page extends HmmaPage {
 
 		return null;
 	}
-	
+
 	/**
 	 * エクスポートボタン(リンク)のdisabledによるクラス指定
 	 * @return
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public String getDoExportLinkStyleClass(){
 		if(!this.expProgressDspFlg) {
@@ -225,12 +223,12 @@ public class Hmma04004Page extends HmmaPage {
 		} else {
 			return "btn btn_7c_disabled";
 		}
-	}	
-	
+	}
+
 	/**
 	 * エクスポートボタンのdisabledダイナミックプロパティ
 	 * @return
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public boolean getDoExportDisabled(){
 		if(!this.expProgressDspFlg) {
@@ -239,11 +237,11 @@ public class Hmma04004Page extends HmmaPage {
 			return true;
 		}
 	}
-	
+
 	/**
 	 * ダウンロードボタン(リンク)のdisabledによるクラス指定
 	 * @return
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public String getDoDownloadLinkStyleClass() throws IOException {
 
@@ -253,12 +251,12 @@ public class Hmma04004Page extends HmmaPage {
 		} else {
 			return "btn btn_8c_disabled";
 		}
-	}	
-	
+	}
+
 	/**
 	 * ダウンロードボタンのdisabledダイナミックプロパティ
 	 * @return
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public boolean getDoDownloadDisabled() throws IOException{
 
@@ -269,7 +267,7 @@ public class Hmma04004Page extends HmmaPage {
 			return true;
 		}
 	}
-	
+
 	/**
 	 * 一覧画面遷移
 	 * @return
@@ -285,7 +283,7 @@ public class Hmma04004Page extends HmmaPage {
 	 * @return
 	 */
 	public String getLayout(){
-		
+
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
 
@@ -302,8 +300,8 @@ public class Hmma04004Page extends HmmaPage {
 		dto.setEcstExportStatusName(exportStatusName);
 		exportDatetime = dto.getEcstExportDatetime();
 		exportResult = dto.getEcstExportResult();
-		
-		
+
+
 		return dto;
 	}
 

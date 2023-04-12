@@ -694,6 +694,13 @@ h4.title									{ font-weight:bold; border-bottom:1px solid #ececec; margin-bot
 #hmml01081Form table.formTable td.useableprice							{width:15%;}
 #hmml01081Form table.formTable td.limitdate							{width:15%;}
 
+/* hmml01082.html
+--------------------------------------------------------------- */
+#hmml01082Form table.formTable											{table-layout:fixed;}
+#hmml01082Form table.formTable td.ctdnone								{width:5%;}
+#hmml01082Form table.formTable td.smmfgname								{width:65%;}
+#hmml01082Form table.formTable td.ctduse								{width:35%;}
+
 /* hmml01090.html
 --------------------------------------------------------------- */
 #hmml01090Form .textBlock2												{min-height:auto;}

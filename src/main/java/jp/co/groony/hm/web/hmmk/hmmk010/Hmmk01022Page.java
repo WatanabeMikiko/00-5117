@@ -7,16 +7,16 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.convert.NumberConverter;
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.RsvGoodsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 /**
  * ご予約 オプションサービスの選択 ページクラス
@@ -231,10 +231,10 @@ public class Hmmk01022Page extends Hmmk010Page {
 		this.rsvGoodsGroupDtoItems = tmpList;
 
 		// 選択されたサービス(商品)
-		this.serviceItems = this.hmmk01014Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
+		this.serviceItems = this.hmmk01014Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 
 		// 選択されたサービスに要する時間
-		this.serviceTotalTime = this.hmmk01014Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvGoodsGroupDtoItems);
+		this.serviceTotalTime = this.hmmk01014Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 
 		// 選択されたサービスの合計金額
 		this.serviceTotalPrice = this.hmmk01014Logic.getServiceTotalPrice(this.rsvGoodsGroupDtoItems);

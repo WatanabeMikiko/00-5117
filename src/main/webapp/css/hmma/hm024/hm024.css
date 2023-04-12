@@ -28,6 +28,7 @@ a.btnComboMinus:active	{ background-image:url(../../../img/hmma/buttons/btnCombo
 .itemTxtTeq				{ background:url(../../../img/hmma/icon/item_txt_teq.png) no-repeat right; }
 .itemTxtCourseTic		{ background:url(../../../img/hmma/icon/item_txt_course.png) no-repeat right; }
 .itemTxtChargeTic		{ background:url(../../../img/hmma/icon/item_txt_charge.png) no-repeat right; }
+.itemTxtMonthlyTic		{ background:url(../../../img/hmma/icon/item_txt_monthly.png) no-repeat right; }
 
 .icoSheep				{ background:url(../../../img/hmma/icon/sheep.png) no-repeat 0 1px; text-indent:19px; }
 .icoNote				{ background:url(../../../img/hmma/icon/note.png)  no-repeat 0px 8px; text-indent:16px; }
@@ -55,42 +56,46 @@ a.btnComboMinus:active	{ background-image:url(../../../img/hmma/buttons/btnCombo
 
 /* Check Box Genre */
 #genreContainer																{ display:block; margin-bottom:15px;}
-#genreContainer li															{ display:block; float:left; width:120px; height:40px; background:url(../../../img/hmma024/checkbox_itemgroup.png) no-repeat; font-size:2px; text-indent:-9999px; }
+#genreContainer li															{ display:block; float:left; width:120px; height:60px; background:url(../../../img/hmma024/checkbox_itemgroup.png) no-repeat; font-size:2px; text-indent:-9999px; }
 
-#genreContainer li#genreTeq													{ width:492px; }
+#genreContainer li#genreTeq													{ width:597px; }
 #genreContainer li#genreTeq #goods_sales_kbn_tech							{ width:119px; float:left;  }
 #genreContainer li#genreTeq #goods_sales_kbn_sell							{ width:360px; float:left;  }
-#genreContainer li#genreTeq ul#kbn_sell_menu								{ width:360px; display:block;  }
+#genreContainer li#genreTeq ul#kbn_sell_menu								{ width:500px; display:block;  }
 #genreContainer li#genreTeq ul#kbn_sell_menu li								{ cursor:pointer;  }
 #genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_other				{ width:120px; background-position:-119px 0; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course			{ width:120px; background-position:-239px 0; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge			{ width:120px; background-position:-359px 0; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course			{ width:120px; background-position:-242px 0; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge			{ width:120px; background-position:-362px 0; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_subscription	    { width:120px; background-position:-482px 0; }
 
-#genreContainer li#genreShop												{ width:118px; background-position:-492px 0; cursor:pointer; }
-#genreContainer li#genreUses												{ width:117px; background-position:-610px 0; cursor:pointer;  }
+#genreContainer li#genreShop												{ width:118px; background-position:-600px 0; cursor:pointer; }
+#genreContainer li#genreUses												{ width:119px; background-position:-730px 0; cursor:pointer;  }
 
 /*state*/
 #genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_other:hover		{ background-position:-119px -100px; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course:hover		{ background-position:-239px -100px; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge:hover		{ background-position:-359px -100px; }
-#genreContainer li#genreShop:hover											{ background-position:-492px -100px; }
-#genreContainer li#genreUses:hover											{ background-position:-610px -100px;  }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course:hover		{ background-position:-242px -100px; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge:hover		{ background-position:-362px -100px; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_subscription:hover { background-position:-482px -100px; }
+#genreContainer li#genreShop:hover											{ background-position:-600px -100px; }
+#genreContainer li#genreUses:hover											{ background-position:-730px -100px;  }
 
 #genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_other:active		{ background-position:-119px -200px; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course:active		{ background-position:-239px -200px; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge:active	{ background-position:-359px -200px; }
-#genreContainer li#genreShop:active											{ background-position:-492px -200px; }
-#genreContainer li#genreUses:active											{ background-position:-610px -200px;  }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course:active	{ background-position:-242px -200px; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge:active	{ background-position:-362px -200px; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_subscription:active { background-position:-482px -200px; }
+#genreContainer li#genreShop:active											{ background-position:-600px -200px; }
+#genreContainer li#genreUses:active											{ background-position:-730px -200px;  }
 
 #genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_other.stay		{ background-position:-119px -300px; cursor:default; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course.stay		{ background-position:-239px -300px; cursor:default; }
-#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge.stay		{ background-position:-359px -300px; cursor:default; }
-#genreContainer li#genreShop.stay											{ background-position:-492px -300px; cursor:default; }
-#genreContainer li#genreUses.stay											{ background-position:-610px -300px; cursor:default; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_course.stay		{ background-position:-242px -300px; cursor:default; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_charge.stay		{ background-position:-362px -300px; cursor:default; }
+#genreContainer li#genreTeq ul#kbn_sell_menu li#ticket_kbn_subscription.stay   { background-position:-482px -300px; cursor:default; }
+#genreContainer li#genreShop.stay											{ background-position:-600px -300px; cursor:default; }
+#genreContainer li#genreUses.stay											{ background-position:-730px -300px; cursor:default; }
 
 #genreContainer li#genreTeq.down											{ opacity:1; background-position:0px -400px; cursor:default; }
-#genreContainer li#genreShop.down											{ opacity:1; background-position:-492px -400px; cursor:default;  }
-#genreContainer li#genreUses.down											{ opacity:1; background-position:-610px -400px; cursor:default; }
+#genreContainer li#genreShop.down											{ opacity:1; background-position:-600px -400px; cursor:default;  }
+#genreContainer li#genreUses.down											{ opacity:1; background-position:-730px -400px; cursor:default; }
 
 
 
@@ -116,3 +121,8 @@ a.btnComboMinus:active	{ background-image:url(../../../img/hmma/buttons/btnCombo
 #type_html .mceButton.mce_tellink,
 #type_html .mceButton.mce_telunlink						{display:none;}
 
+.cls150	{width:150px;}
+
+.w60	{width:60px;}
+
+.w70	{width:70px;}

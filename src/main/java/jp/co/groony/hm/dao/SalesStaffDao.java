@@ -625,6 +625,13 @@ public interface SalesStaffDao {
 	 */
 	@Sql("SELECT CURRVAL('sales_staff_sales_staff_no_seq') AS SEQ")
 	public Integer getCurrvalSalesStaffNoSeq();
+	
+	/**
+	 * スタッフ売上Noシーケンスカレント取得
+	 * @return
+	 */
+	@Sql("SELECT NEXTVAL('sales_staff_sales_staff_no_seq') AS SEQ")
+	public Integer getNextvalSalesStaffNoSeq();
 
 	/**
 	 * 売上消費税移行対象データ取得
@@ -998,4 +1005,80 @@ public interface SalesStaffDao {
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesCourseTicketsNo", "salesRoundNo" })
 	public int updateDeleteFlgSalesCourseTicketsNo(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesCourseTicketsNo, Integer salesRoundNo);
+	
+	/**
+	 * 月間チケット枚数連動のスタッフ売上を削除
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param smmfgNo
+	 * @param smmfpNo
+	 * @param smmftNo
+	 * @param registKbn
+	 * @return
+	 */
+	@Sql(" UPDATE " +
+			"  sales_staff " +
+			" SET " +
+			"  delete_flg = true " +
+			" WHERE " +
+			" company_cd = /*companyCd*/ " +
+			" AND smmft_office_cd = /*smmftOfficeCd*/ " +
+			" AND smmft_term_id = /*smmftTermId*/ " +
+			" AND sales_no = /*salesNo*/ " +
+			" AND smmfg_no = /*smmfgNo*/ " +
+			" AND smmfp_no = /*smmfpNo*/ " +
+			" AND smmft_no = /*smmftNo*/ " +
+			" AND smmft_regist_kbn = /*smmftRegistKbn*/ "
+			)
+	@Arguments({ "companyCd", "smmftOfficeCd", "smmftTermId", "salesNo", "smmfgNo", "smmfpNo", "smmftNo", "smmftRegistKbn" })
+	public int updateDeleteFlgSmmfgNo(Integer companyCd, Integer smmftOfficeCd, String smmftTermId, Integer salesNo, Integer smmfgNo, Integer smmfpNo, Integer smmftNo, String smmftRegistKbn);
+	
+	/**
+	 * 月額券を解約する際の販売員の集計。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @param registKbn
+	 * @return
+	 */
+	@Sql( "SELECT " + 
+			   		"COUNT(1) " +
+			   "FROM " +
+			   		"sales_staff " + 
+			   	"WHERE company_cd = /*companyCd*/ " +
+			   		"AND office_cd = /*OfficeCd*/ " +
+			   		"AND term_id =/*termId*/ " +
+			   		"AND sales_no =/*salesNo*/ " +
+			   		"AND sales_details_no =/*salesDetailsNo*/ " +
+			   		"AND regist_kbn =/*registKbn*/ "
+			)
+	@Arguments({ "companyCd", "OfficeCd", "termId", "salesNo", "salesDetailsNo", "registKbn"})
+	public int countSalesStaffSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
+	
+	/**
+	 * 月額券解約時の販売員の削除。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @param registKbn
+	 * @return
+	 */
+	@Sql( "DELETE  " +
+				"FROM " +
+					"sales_staff " +
+				"WHERE company_cd = /*companyCd*/ " +
+					"AND office_cd = /*officeCd*/ " +
+					"AND term_id =/*termId*/ " +
+					"AND sales_no =/*salesNo*/ " +
+					"AND sales_details_no =/*salesDetailsNo*/ "  +
+					"AND regist_kbn =/*registKbn*/ "
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo", "registKbn"})
+	public int deleteSalesStaffSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
 }

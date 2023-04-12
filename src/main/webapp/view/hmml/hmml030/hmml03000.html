@@ -48,6 +48,7 @@ function changeGoodsCheck(obj){
 
 	var cnt =
 		$("input[type=checkbox][id$=goodsCheck-18]:checked").length
+		+ $("input[type=checkbox][id$=goodsCheck-19]:checked").length
 		+ $("input[type=checkbox][id$=goodsCheck-15]:checked").length;
 
 	if(cnt > 0){
@@ -59,6 +60,7 @@ function changeGoodsCheck(obj){
 
 function allUncheck(){
 	$("input[type=checkbox][id$=goodsCheck-18]:checked").prop("checked", false);
+	$("input[type=checkbox][id$=goodsCheck-19]:checked").prop("checked", false);
 	$("input[type=checkbox][id$=goodsCheck-15]:checked").prop("checked", false);
 	changeGoodsCheck();
 }
@@ -160,35 +162,34 @@ $(document).ready(function() {
     		<span id="allMessages" te:omittag="true"/>
     	</div>
 
-
-			<span id="isCourseTicketFlg" te:omittag="true">
-			<div class="title_normal_acc">
+		<span id="isMonthlyMembershipTicketFlg" te:omittag="true">
+		<div class="title_normal_acc">
 				<div>
-					<p>購入済みのコースチケット</p>
+					<p>購入済み月額会員チケット</p>
 				</div>
 				<div>
 					<span class="title_acc_arrow"></span>
 				</div>
-			</div>
+			</div> 
 			<div class="coursetickets_paid">
 				<ul>
 
-					<span id="rsvCourseTicketItems" te:omittag="true">
+					<span id="rsvMonthlyMembershipFeePaymentItems" te:omittag="true">
 					<li>
 
-						<input type="hidden" id="rsvCourseTicketIndex"/>
-						<input type="hidden" id="rsvGoodsGroup"/>
+						<input type="hidden" id="rsvMonthlyMembershipFeePaymentIndex"/>
+						<input type="hidden" id="rsvGoodsGroup-1"/>
 
 						<div class="courseticket_box acczone">
 							<div class="pd15">
 
 								<div class="displaytable">
-									<span id= "isGdsImgCt" te:omittag="true">
+									<span id= "isGdsImgCtMonthlyMem" te:omittag="true">
 	    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
 											<div class="imagebox">
 												<div class="thumbnail">
 													<div class="centered">
-														<img id="rsvGdsGrpImg"  src="dummy" />
+														<img id="rsvGdsGrpImg-1"  src="dummy" />
 													</div>
 												</div>
 											</div>
@@ -197,16 +198,20 @@ $(document).ready(function() {
 									<div>
 										<div class="pdr15 tj">
 											<p class="menu_name"><span id="goodsGroupName-19" te:omittag="true"/></p>
+											<p class="menu_name">
+    											<span class="minute">有効開始日:&nbsp;<span id="effectiveStartDate-19" te:omittag="true"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    											<span class="minute">&nbsp;有効期限:&nbsp;<span id="expirationDate" te:omittag="true"/></span>
+											</p>
 
 											<span id="isdisplayServicePriceFlg-2" te:omittag="true">
 												<p class="menu_paid">購入済み</p>
 											</span>
 
-											<span id="isNotNullCourseTicketText-1" te:omittag="true">
+											<span id="isNotNullSalesMonthlyMembershipTicketText" te:omittag="true">
 												<p class="menu_description"><span id="gdsSdGoodsText-2" te:omittag="true" te:escape="false"/></p>
 											</span>
-											<p style="display:none"><span id="workingMinutesTickets" te:omittag="true"/></p>
-											<p style="display:none"><input id="groopCheck" type="checkbox"  class="displaynone" /></p>
+											<p style="display:none"><span id="workingMinutesTickets-1" te:omittag="true"/></p>
+											<p style="display:none"><input id="groopCheck-1" type="checkbox"  class="displaynone" /></p>
 										</div>
 									</div>
 									<div>
@@ -222,50 +227,174 @@ $(document).ready(function() {
 						<div class="courseticketcontents">
 							<ul>
 
-								<span id="rsvGoodsDtoItems" te:omittag="true">
-    								<input type="hidden" id="rsvGoodsDtoIndex"/>
-    								<input type="hidden" id="goodsId"/>
+								<span id="rsvGoodsDtoItems-1" te:omittag="true">
+    								<input type="hidden" id="rsvGoodsDtoIndex-1"/>
+    								<input type="hidden" id="goodsId-1"/>
     								<li>
     									<label>
     										<div class="box">
     											<div class="displaytable">
-													<span id="isUsed" te:omittag="true">
+													<span id="isUsedMm" te:omittag="true">
 														<div class="ctticket used">
 															<p class="menu_name"><span id="goodsName-20" te:omittag="true"/></p>
 															<p class="menu_time">
 																<span class="used">使用済み</span>
-																<span class="minute"><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span>分</span></span>
+																<span class="minute"><span id="workingMinutesMinutesMonthlyMembership-1" te:omittag="true"/><span>分</span></span>
 																<span class="slash">/</span>
-																<span>使用日<span class="colon">:</span><span id="usedDate" te:omittag="true"/></span>
+																<span>使用日<span class="colon">:</span><span id="usedDate-1" te:omittag="true"/></span>
 															</p>
 														</div>
 													</span>
-													<span id="isNotUsed" te:omittag="true">
-														<span id="isReservationFlg" te:omittag="true">
+													<span id="isNotUsedMm" te:omittag="true">
+														<span id="isMmReservationFlg" te:omittag="true">
 															<div class="ctticket used">
 																<p class="menu_name"><span id="goodsName-19" te:omittag="true"/></p>
 																<p class="menu_time">
 																	<span class="used">予約済</span>
-																	<span class="minute"><span id="workingMinutesCourseTickets-2" te:omittag="true"/><span>分</span></span>
+																	<span class="minute"><span id="workingMinutesMinutesMonthlyMembership-2" te:omittag="true"/><span>分</span></span>
 																	<span class="slash">/</span>
-																	<span>予約日<span class="colon">:</span><span id="rsvStartDate" te:omittag="true"/></span>
+																	<span>予約日<span class="colon">:</span><span id="rsvMMStartDate-1" te:omittag="true"/></span>
 																</p>
 															</div>
 														</span>
-		    											<span id="isNotReservationFlg" te:omittag="true">
+		    											<span id="isNotMmReservationFlg" te:omittag="true">
 		    												<div class="ctticket">
 		    													<p class="menu_name"><span id="goodsName-17" te:omittag="true"/></p>
 		    													<p class="menu_time">
 		    														<span class="unused">未使用</span>
 
 																		<span id="isdisplayServiceTimeFlg-2" te:omittag="true">
+		    															<span class="minute"><span id="workingMinutesMinutesMonthlyMembership-3" te:omittag="true"/><span>分</span></span>
+		    														</span>
+		    													</p>
+		    												</div>
+		    												<div class="ctcheck">
+																	<p style="display:none"><span id="workingMinutesMinutesMonthlyMembership" te:omittag="true"/></p>
+																	<input id="goodsCheck-18" type="checkbox"  class="displaynone" onchange="changeGoodsCheck(this);"/>
+		    													<span class="lmcheck"></span>
+		    												</div>
+	    												</span>
+	    											</span>
+    											</div>
+    										</div>
+    									</label>
+    								</li>
+								</span>
+
+							</ul>
+						</div>
+					</li>
+					</span>
+
+				</ul>
+			</div>
+			</span>
+			
+			<span id="isCourseTicketFlg" te:omittag="true">
+			<div class="title_normal_acc">
+				<div>
+					<p>購入済みのコースチケット</p>
+				</div>
+				<div>
+					<span class="title_acc_arrow"></span>
+				</div>
+			</div>
+		<div class="coursetickets_paid">
+				<ul>
+
+					<span id="rsvCourseTicketItems" te:omittag="true">
+					<li>
+
+						<input type="hidden" id="rsvCourseTicketIndex"/>
+						<input type="hidden" id="rsvGoodsGroup-2"/>
+
+						<div class="courseticket_box acczone">
+							<div class="pd15">
+
+								<div class="displaytable">
+									<span id= "isGdsImgCt" te:omittag="true">
+	    								<div class="menuimage"><!-- 商品画像がなければここから非表示 -->
+											<div class="imagebox">
+												<div class="thumbnail">
+													<div class="centered">
+														<img id="rsvGdsGrpImg-2"  src="dummy" />
+													</div>
+												</div>
+											</div>
+										</div>
+									</span>
+									<div>
+										<div class="pdr15 tj">
+											<p class="menu_name"><span id="goodsGroupName-20" te:omittag="true"/></p>
+
+											<span id="isdisplayServicePriceFlg-3" te:omittag="true">
+												<p class="menu_paid">購入済み</p>
+											</span>
+
+											<span id="isNotNullCourseTicketText-1" te:omittag="true">
+												<p class="menu_description"><span id="gdsSdGoodsText-3" te:omittag="true" te:escape="false"/></p>
+											</span>
+											<p style="display:none"><span id="workingMinutesTickets-2" te:omittag="true"/></p>
+											<p style="display:none"><input id="groopCheck-2" type="checkbox"  class="displaynone" /></p>
+										</div>
+									</div>
+									<div>
+										<span class="acc_arrow"></span>
+									</div>
+								</div>
+
+							</div>
+							<div class="hrline">
+								<hr />
+							</div>
+						</div>
+						<div class="courseticketcontents">
+							<ul>
+
+								<span id="rsvGoodsDtoItems-2" te:omittag="true">
+    								<input type="hidden" id="rsvGoodsDtoIndex-2"/>
+    								<input type="hidden" id="goodsId-2"/>
+    								<li>
+    									<label>
+    										<div class="box">
+    											<div class="displaytable">
+													<span id="isUsed" te:omittag="true">
+														<div class="ctticket used">
+															<p class="menu_name"><span id="goodsName-21" te:omittag="true"/></p>
+															<p class="menu_time">
+																<span class="used">使用済み</span>
+																<span class="minute"><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span>分</span></span>
+																<span class="slash">/</span>
+																<span>使用日<span class="colon">:</span><span id="usedDate-2" te:omittag="true"/></span>
+															</p>
+														</div>
+													</span>
+													<span id="isNotUsed" te:omittag="true">
+														<span id="isReservationFlg" te:omittag="true">
+															<div class="ctticket used">
+																<p class="menu_name"><span id="goodsName-20" te:omittag="true"/></p>
+																<p class="menu_time">
+																	<span class="used">予約済</span>
+																	<span class="minute"><span id="workingMinutesCourseTickets-2" te:omittag="true"/><span>分</span></span>
+																	<span class="slash">/</span>
+																	<span>予約日<span class="colon">:</span><span id="rsvStartDate-2" te:omittag="true"/></span>
+																</p>
+															</div>
+														</span>
+		    											<span id="isNotReservationFlg" te:omittag="true">
+		    												<div class="ctticket">
+		    													<p class="menu_name"><span id="goodsName-18" te:omittag="true"/></p>
+		    													<p class="menu_time">
+		    														<span class="unused">未使用</span>
+
+																		<span id="isdisplayServiceTimeFlg-3" te:omittag="true">
 		    															<span class="minute"><span id="workingMinutesCourseTickets-1" te:omittag="true"/><span>分</span></span>
 		    														</span>
 		    													</p>
 		    												</div>
 		    												<div class="ctcheck">
 																	<p style="display:none"><span id="workingMinutesCourseTickets" te:omittag="true"/></p>
-																	<input id="goodsCheck-18" type="checkbox"  class="displaynone" onchange="changeGoodsCheck(this);"/>
+																	<input id="goodsCheck-19" type="checkbox"  class="displaynone" onchange="changeGoodsCheck(this);"/>
 		    													<span class="lmcheck"></span>
 		    												</div>
 	    												</span>
@@ -299,11 +428,11 @@ $(document).ready(function() {
 
 					<input type="hidden" id="groopKind" value="3"/>
 					<input type="hidden" id="rsvGoodsGroupDtoIndex"/>
-					<input type="hidden" id="rsvGoodsGroup"/>
-					<span id="rsvGoodsDtoItems" te:omittag="true">
+					<input type="hidden" id="rsvGoodsGroup-3"/>
+					<span id="rsvGoodsDtoItems-3" te:omittag="true">
 
-							<input type="hidden" id="rsvGoodsDtoIndex"/>
-							<input type="hidden" id="goodsId"/>
+							<input type="hidden" id="rsvGoodsDtoIndex-3"/>
+							<input type="hidden" id="goodsId-3"/>
 							<input type="hidden" id="goodsGroupDoubleNoFlg"/>
 
     					<li>

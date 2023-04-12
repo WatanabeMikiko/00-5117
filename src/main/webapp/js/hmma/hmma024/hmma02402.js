@@ -1,11 +1,17 @@
 $(document).ready(function(){
 	checkOptionGoods()
 
-	
-		if($("#insuranceFlag").text() == "0"){
+	if ($("#insuranceFlag").text() == "0") {
 		$("#insuranceFlag").text("可");
-	}else{
+	} else {
 		$("#insuranceFlag").text("不可");
+	}
+
+	if ($("#usageFrequency").text() == 0) {
+		$("#usageFrequency").text("無制限");
+	} else {
+		let str = $("#usageFrequency").text();
+		$("#usageFrequency").text(str + "回");
 	}
 });
 

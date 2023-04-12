@@ -68,6 +68,10 @@ public class SalesReportTotalUpGoodsDto implements Serializable {
 	 */
 	private Integer sad_goods_total;
 	/**
+	 * 月会費利用
+	 */
+	private Integer sad_monthly_used;
+	/**
 	 * コースチケット利用
 	 */
 	private Integer sad_course_used;
@@ -231,6 +235,18 @@ public class SalesReportTotalUpGoodsDto implements Serializable {
 		this.sad_course_used = sad_course_used;
 	}
 
+	/**
+	 * @return sad_monthly_used
+	 */
+	public Integer getSad_monthly_used() {
+		return sad_monthly_used;
+	}
+	/**
+	 * @param sad_monthly_used 設定する
+	 */
+	public void setSad_monthly_used(Integer sad_monthly_used) {
+		this.sad_monthly_used = sad_monthly_used;
+	}
 	/**
 	 * @return sad_working_mins
 	 */

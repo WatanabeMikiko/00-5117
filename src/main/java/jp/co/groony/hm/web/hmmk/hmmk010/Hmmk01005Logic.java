@@ -11,6 +11,7 @@ import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.logic.GoodsLogic;
 
 
@@ -45,24 +46,45 @@ public class Hmmk01005Logic extends Hmmk010Logic {
 //				rdDto.setGoodsGroupName(rdDto.getGoodsName());
 //		}
 
-
 		// コースチケット
 		List<SalesCourseTicketsDetailsDto> courseItems = this.getReservationCourseTickets(reservationDto);
+		
+		if(courseItems != null) {
+			for(SalesCourseTicketsDetailsDto ticket : courseItems) {
+				ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
 
-		for(SalesCourseTicketsDetailsDto ticket : courseItems) {
-			ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+				// 商品グループ
+				reservationDetailsDto.setGoodsGroup(null);
+				// 商品ID
+				reservationDetailsDto.setGoodsId(null);
+				// 商品グループ名
+				reservationDetailsDto.setGoodsGroupName(null);
+				// 商品名
+				reservationDetailsDto.setGoodsName(ticket.getCtdName());
 
-			// 商品グループ
-			reservationDetailsDto.setGoodsGroup(null);
-			// 商品ID
-			reservationDetailsDto.setGoodsId(null);
-			// 商品グループ名
-			reservationDetailsDto.setGoodsGroupName(null);
-			// 商品名
-			reservationDetailsDto.setGoodsName(ticket.getCtdName());
-
-			reservationServiceList.add(reservationDetailsDto);
+				reservationServiceList.add(reservationDetailsDto);
+			}
 		}
+		
+		// 月額会員チケット
+		List<SalesMonthlyMembershipFeeTicketsDto> monthlyMembershipItems = this.getReservationMonthlyMembershipFeeTickets(reservationDto);
+		
+		if(monthlyMembershipItems != null) {
+			for(SalesMonthlyMembershipFeeTicketsDto ticket : monthlyMembershipItems) {
+				ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+
+				// 商品グループ
+				reservationDetailsDto.setGoodsGroup(null);
+				// 商品ID
+				reservationDetailsDto.setGoodsId(null);
+				// 商品グループ名
+				reservationDetailsDto.setGoodsGroupName(null);
+				// 商品名
+				reservationDetailsDto.setGoodsName(ticket.getSmmfgName());
+
+				reservationServiceList.add(reservationDetailsDto);
+			}
+		}	
 
 		if (0 == reservationServiceList.size()) {
 			ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();

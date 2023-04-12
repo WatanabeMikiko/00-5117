@@ -209,6 +209,8 @@ window.onload = function() {
   limitDaysFlgCheck();
   //チャージチケット利用可能日数チェックによる入力制限
   chargeLimitDaysFlgCheck();
+  //月額利用券の利用日数を確認して制限を入力.
+  subscriptionUsageCountFlagCheck();
 
 
 	//画像と説明タブの初期表示
@@ -252,8 +254,14 @@ window.onload = function() {
 	}else if(document.getElementById('goodsEquipmentSettingFlg1').checked == true){
 		goodsEquipmentSettingFlgCheck('1');
 	}
-
-
+	
+			//月間チケット特定機材の設定範囲
+	if(document.getElementById('mmgoodsEquipmentSettingFlg0').checked == true){
+		mmgoodsEquipmentSettingFlgCheck('0');
+	}else if(document.getElementById('mmgoodsEquipmentSettingFlg1').checked == true){
+		mmgoodsEquipmentSettingFlgCheck('1');
+	}
+	
 	//商品工程入力不可
 	$("#dspMoneyDivision").removeClass("kamehameha");
 	$("#dspMoneyDivision").addClass("kamehameha");
@@ -634,6 +642,25 @@ var goodsEquipmentSettingFlgCheck = function(goodsEquipmentSettingFlg){
 }
 
 /**
+ * 月間チケット特定機材の設定範囲クリック.
+ */
+var mmgoodsEquipmentSettingFlgCheck = function(mmgoodsEquipmentSettingFlg){
+
+	//特定機材の設定範囲を変える
+	//一括
+	if (mmgoodsEquipmentSettingFlg == '0') {
+		$("#monthlyMembershipFeeGoodsDetailsDtoItems").addClass("kamehameha");
+		$("#hmma024A6MonthlySumUp").removeClass("kamehameha");
+
+	//施術ごと
+	} else if (mmgoodsEquipmentSettingFlg == '1') {
+		$("#hmma024A6MonthlySumUp").addClass("kamehameha");
+		$("#monthlyMembershipFeeGoodsDetailsDtoItems").removeClass("kamehameha");
+
+	}
+}
+
+/**
  * 商品コード自動発行ボタンクリック
  */
 var gdsPublicGoodsCdClick = function(){
@@ -759,3 +786,40 @@ var callHmma02616 = function(goodsId, tenpoGroup) {
 
 	}
 }
+/**
+ * 入力の有効化
+ *
+ * @param id
+ * @param maxValue
+ * @returns
+ */
+function monthlySubscriptionInputValidate(id, maxValue){
+	var errorFlag = 0;
+		if(maxValue == 99){
+			$("#subscriptionUsageCountFlag1").attr("checked","checked");
+
+			var usage = $('#usageFrequency').val();
+			if(/^[0-9]+$/.test(usage)){
+
+			}
+		}
+	  $('.errorMsg').hide();
+
+	  if(($('#usageFrequency').val()!="") && ($('#usageFrequency').val()>99 ||  $('#usageFrequency').val()<1)){
+	    	 $('#errorMsgusageFrequency').show();
+	    }
+
+	    if(($('#deadLine').val()!="") && ($('#deadLine').val()>31 ||  $('#deadLine').val()<1)){
+	    	$('#errorMsgdeadLine').show();
+	    	 $('#deadLine').val("");
+	    }
+	    else if(($('#deadLine').val()!="") && ($('#deadLine').val()>31 ||  $('#deadLine').val()<30)){
+	    	$('#errorMsgdeadError').show();
+	    }
+	    if(($('#salesPostingDate').val()!="") && ($('#salesPostingDate').val()>31 ||  $('#salesPostingDate').val()<1)){
+	    	$('#errorMsgsalesPostingDates').show();
+	    	 $('#salesPostingDate').val("");
+	    }
+
+}
+

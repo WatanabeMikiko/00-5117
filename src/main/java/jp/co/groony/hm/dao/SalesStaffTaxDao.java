@@ -118,4 +118,64 @@ public interface SalesStaffTaxDao {
 	)
 	@Arguments({})
 	public void updateDataArchiveSyncKbn();
+	
+	/**
+	 * 月額券を解約した場合の販売人員税の合算。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesStaffNo
+	 * @param registKbn
+	 * @return
+	 */
+	@Sql( "SELECT " +
+					"COUNT(1) " +
+				"FROM " +
+					"sales_staff_tax sst " +
+					"INNER JOIN sales_staff ss " +
+						"ON ss.company_cd = sst.company_cd " +
+						"AND ss.office_cd = sst.office_cd " +
+						"AND ss.term_id = sst.term_id " +
+						"AND ss.sales_staff_no = sst.sales_staff_no " +
+						"AND ss.regist_kbn = sst.regist_kbn " +
+				"WHERE " +
+					"ss.company_cd = /*companyCd*/  " +
+					"AND ss.office_cd =  /*OfficeCd*/  " +
+					"AND ss.term_id = /*termId*/ " +
+					"AND ss.sales_no = /*salesNo*/ " +
+					"AND ss.sales_details_no = /*salesDetailsNo*/ " +
+					"AND ss.regist_kbn =/*registKbn*/ "
+			)
+	@Arguments({ "companyCd", "OfficeCd", "termId",  "salesNo",  "salesDetailsNo", "registKbn"})
+	public int countSalesStaffTaxSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
+	
+	/**
+	 * 月額券解約時の販売人員税の削除。
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @param registKbn
+	 * @return
+	 */
+	@Sql( "DELETE " +
+				"FROM " +
+					"sales_staff_tax sst " +
+				"USING " +
+					"sales_staff  ss " + 
+				"WHERE " +
+					"sst.company_cd =ss.company_cd " +
+					"AND sst.office_cd = ss.office_cd  " +
+					"AND sst.term_id = ss.term_id  " +
+					"AND sst.sales_staff_no = ss.sales_staff_no  " +
+					"AND sst.company_cd =  /*companyCd*/  " +
+					"AND sst.office_cd = /*OfficeCd*/  " +
+					"AND sst.term_id =/*termId*/ " +
+					"AND ss.sales_no =/*salesNo*/ " +
+					"AND ss.sales_details_no =/*salesDetailsNo*/ " +
+					"AND ss.regist_kbn =/*registKbn*/ "
+			)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo",  "salesDetailsNo", "registKbn"})
+	public int deleteSalesStaffTaxSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
 }

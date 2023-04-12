@@ -23,6 +23,7 @@ import jp.co.groony.hm.dao.ReservationDetailsChangeLogDao;
 import jp.co.groony.hm.dao.ReservationDetailsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsChangeLogDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao;
+import jp.co.groony.hm.dao.SalesMonthlyMembershipFeeTicketsDao;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
@@ -36,6 +37,7 @@ import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsChangeLogDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlDataDto;
 import jp.co.groony.hm.web.hmml.HmmlLogic;
 import jp.co.groony.util.GrDate;
@@ -88,6 +90,10 @@ public class Hmml00501Logic extends HmmlLogic {
 	 */
 	public transient SalesCourseTicketsDetailsDao salesCourseTicketsDetailsDao;
 
+	/**
+	 * Monthly membership ticket DAO
+	 */
+	public transient SalesMonthlyMembershipFeeTicketsDao salesMonthlyMembershipFeeTicketsDao;
 	/**
 	 * 商品明細 Dao
 	 */
@@ -164,6 +170,11 @@ public class Hmml00501Logic extends HmmlLogic {
 		List<SalesCourseTicketsDetailsDto> courseTicketList =
 			this.salesCourseTicketsDetailsDao.selectByreservationCd(
 					reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
+		
+		// Fetch monthly membership fee tickets by salesReservationCd
+		List<SalesMonthlyMembershipFeeTicketsDto> monthlyMembershipFeeTicketsList = 
+				this.salesMonthlyMembershipFeeTicketsDao.selectBySalesReservationCd(
+						reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
 
 		KokyakuDto kokyakuDto =
 			this.kokyakuDao.selectByCompanyKokyaku(kokyakuLoginDto.getCompanyCd(), kokyakuLoginDto.getKokyakuCd());
@@ -177,6 +188,10 @@ public class Hmml00501Logic extends HmmlLogic {
 
 		// コースチケットの予約情報をもとに戻す
 		this.salesCourseTicketsDetailsDao.updateCancelReservation(
+				reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
+		
+		// Restore monthly membership fee ticket reservation information
+		this.salesMonthlyMembershipFeeTicketsDao.updateCancelReservation(
 				reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
 
 		//予約変更履歴
@@ -242,7 +257,7 @@ public class Hmml00501Logic extends HmmlLogic {
 			Hmml00501Page.clog.error("店舗への予約確認メール送信でException発生", ex);
 		}
 		//予約取消メール送信（会員向け）
-		this.sendMailKaiin(officeDto,  kokyakuDto, reservationDto, reservationDetailsList, courseTicketList,
+		this.sendMailKaiin(officeDto,  kokyakuDto, reservationDto, reservationDetailsList, courseTicketList, monthlyMembershipFeeTicketsList, 
 				page.displayServiceTimeFlg, page.displayServicePriceFlg, page.rsvDataDto, shopName, page.lmGoodsDispTaxKbn, shopMessageConvertFlg);
 
 	}
@@ -279,6 +294,7 @@ public class Hmml00501Logic extends HmmlLogic {
 													ReservationDto reservationDto
 													, List<ReservationDetailsDto> reservationDetailsList
 													,List<SalesCourseTicketsDetailsDto> courseTicketList
+													, List<SalesMonthlyMembershipFeeTicketsDto> monthlyMembershipFeeTicketsList
 													,boolean displayServiceTimeFlg, boolean displayServicePriceFlg
 													, ReservationDataDto rsvDataDto, String shopName, String lmGoodsDispTaxKbn
 													, boolean shopMessageConvertFlg) {
@@ -356,6 +372,11 @@ public class Hmml00501Logic extends HmmlLogic {
 					serviceList += GrStr.nullChanged(ticket.getCtdName(), "") + "\n";
 				}
 			}
+			if(null != monthlyMembershipFeeTicketsList) {
+				for(SalesMonthlyMembershipFeeTicketsDto ticket : monthlyMembershipFeeTicketsList) {
+					serviceList += GrStr.nullChanged(ticket.getSmmfgName(), "") + "\n";
+				}
+			}
 			if(GrStr.isBlank(serviceList))
 				serviceList = Hmml00501Logic.UNDECIDED_NAME;	// 未定
 			message = message.replace("{serviceList}", serviceList);
@@ -380,6 +401,7 @@ public class Hmml00501Logic extends HmmlLogic {
 	protected void sendMailKaiin(OfficeDto officeDto, KokyakuDto kokyakuDto
 			, ReservationDto reservationDto, List<ReservationDetailsDto> reservationDetailsList
 			, List<SalesCourseTicketsDetailsDto> courseTicketList
+			, List<SalesMonthlyMembershipFeeTicketsDto> monthlyMembershipFeeTicketsList
 			,boolean displayServiceTimeFlg, boolean displayServicePriceFlg, ReservationDataDto rsvDataDto, String shopName,
 			String lmGoodsDispTaxKbn, boolean shopMessageConvertFlg) {
 
@@ -403,7 +425,7 @@ public class Hmml00501Logic extends HmmlLogic {
 
 		//本文
 		String text = this.hmCommonLogic.getStrParam(null, null, HmConst.HMML00501_MAIL_BODY); //hmml00501.mail.body
-		text = this.replaceMessage(text, officeDto, kokyakuDto, reservationDto, reservationDetailsList, courseTicketList,
+		text = this.replaceMessage(text, officeDto, kokyakuDto, reservationDto, reservationDetailsList, courseTicketList, monthlyMembershipFeeTicketsList,
 				displayServiceTimeFlg, displayServicePriceFlg, rsvDataDto, shopName, lmGoodsDispTaxKbn, shopMessageConvertFlg);
 
 		//送信者アドレス

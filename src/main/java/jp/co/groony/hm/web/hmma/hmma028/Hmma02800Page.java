@@ -35,6 +35,7 @@ import jp.co.groony.hm.dto.ReservationMemoDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.ReservationStaffDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.WaitingCancelReservationDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
@@ -2411,6 +2412,9 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		List<ReservationDetailsDto> reservationDetailsDtoList = null;
 		// 予約コースチケット
 		List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsDtoList = null;
+		// 予約月会費
+		List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoList = null;
+		
 		// 予約施術担当者
 		List<ReservationStaffDto> reservationStaffDtoList = null;
 		// 予約特定機材
@@ -2499,6 +2503,10 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 					reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
 			// 予約コースチケット
 			salesCourseTicketsDetailsDtoList = this.hmma02800Logic.getSalesCourseTicketsDetailsDtoList(
+					reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(),
+					reservationDto.getReservationCd());
+			// 予約月会費
+			salesMonthlyMembershipFeeTicketsDtoList = this.hmma02800Logic.getSalesMonthlyMembershipFeeTicketsDtoList(
 					reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(),
 					reservationDto.getReservationCd());
 			// 予約施術担当者
@@ -2908,6 +2916,10 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 			salesCourseTicketsDetailsDtoList = this.hmma02800Logic.getSalesCourseTicketsDetailsDtoList(
 					reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(),
 					reservationDto.getReservationCd());
+			// 予約月会費
+			salesMonthlyMembershipFeeTicketsDtoList = this.hmma02800Logic.getSalesMonthlyMembershipFeeTicketsDtoList(
+					reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(),
+					reservationDto.getReservationCd());
 			// 予約施術担当者
 			reservationStaffDtoList = this.hmma02800Logic.getReservationStaffDtoList(reservationDto.getCompanyCd(),
 					reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
@@ -3144,6 +3156,26 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 				// 販売済みコースチケットを取得する
 				salesCourseTicketsDetailsDtoList = this.hmma02800Logic.getSalesCourseTicketsDetailsDtoList(reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
 			}
+			
+			salesMonthlyMembershipFeeTicketsDtoList = new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
+			if (waitingCancelReservationDto.getSalesCourseTicketsNo() == null) {
+				ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
+				reservationDetailsDto.setCompanyCd(reservationDto.getCompanyCd());
+				reservationDetailsDto.setOfficeCd(reservationDto.getOfficeCd());
+				reservationDetailsDto.setTermId(reservationDto.getTermId());
+				reservationDetailsDto.setGoodsGroup(waitingCancelReservationDto.getGoodsGroup());
+				reservationDetailsDto.setGoodsId(waitingCancelReservationDto.getGoodsId());
+				reservationDetailsDto.setAbbreviateGoodsName(waitingCancelReservationDto.getAbbreviateName());
+				reservationDetailsDto.setRegUser(reservationDto.getRegUser());
+				reservationDetailsDto.setRegDate(reservationDto.getRegDate());
+				reservationDetailsDto.setUpdUser(reservationDto.getUpdUser());
+				reservationDetailsDto.setTimestamp(reservationDto.getTimestamp());
+
+				reservationDetailsDtoList.add(reservationDetailsDto);
+			} else {
+				// 販売済みコースチケットを取得する
+				salesMonthlyMembershipFeeTicketsDtoList = this.hmma02800Logic.getSalesMonthlyMembershipFeeTicketsDtoList(reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
+			}
 
 			// 特定機材利用商品を取得し、予約特定機材DTOを作成する
 			List<GoodsSpecificEquipmentDto> goodsSpecificEquipmentList = this.hmma02800Logic.selectGoodsSpecificEquipmentList(waitingCancelReservationDto.getCompanyCd(), waitingCancelReservationDto.getGoodsId());
@@ -3235,6 +3267,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 			salesCourseTicketsDetailsDto
 					.setReservationSpecificEquipmentDtoItems(new ArrayList<ReservationSpecificEquipmentDto>());
 		}
+		
 		for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : reservationSpecificEquipmentDtoList) {
 			if (reservationSpecificEquipmentDto.getSalesCourseTicketsNo() == null) {
 				continue;
@@ -3255,8 +3288,44 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 							.add(reservationSpecificEquipmentDto);
 				}
 			}
-		}
+		}	
 		this.selectedSalesCourseTicketsDetailsDtoItems = salesCourseTicketsDetailsDtoList;
+			
+			// 予約月会費に特定機材を設定
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : salesMonthlyMembershipFeeTicketsDtoList) {
+				salesMonthlyMembershipFeeTicketsDto
+						.setReservationSpecificEquipmentDtoItems(new ArrayList<ReservationSpecificEquipmentDto>());
+			}
+			
+			for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : reservationSpecificEquipmentDtoList) {
+				if (reservationSpecificEquipmentDto.getSmmftSmmfgNo() == null) {
+					continue;
+				}
+			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : salesMonthlyMembershipFeeTicketsDtoList) {
+				if (salesMonthlyMembershipFeeTicketsDto.getCompanyCd().equals(reservationSpecificEquipmentDto.getCompanyCd())
+						&& salesMonthlyMembershipFeeTicketsDto.getReserveOfficeCd()
+								.equals(reservationSpecificEquipmentDto.getOfficeCd())
+						&& salesMonthlyMembershipFeeTicketsDto.getReserveTermId()
+								.equals(reservationSpecificEquipmentDto.getTermId())
+						&& salesMonthlyMembershipFeeTicketsDto.getReservationCd()
+								.equals(reservationSpecificEquipmentDto.getReservationCd())
+						&& salesMonthlyMembershipFeeTicketsDto.getSmmfgNo()
+								.equals(reservationSpecificEquipmentDto.getSmmftSmmfgNo())
+						&& salesMonthlyMembershipFeeTicketsDto.getSmmfpNo()
+								.equals(reservationSpecificEquipmentDto.getSmmftSmmfpNo())
+						&& salesMonthlyMembershipFeeTicketsDto.getSmmftNo()
+								.equals(reservationSpecificEquipmentDto.getSmmftSmmftNo())
+						&& salesMonthlyMembershipFeeTicketsDto.getRegistKbn()
+								.equals(reservationSpecificEquipmentDto.getSmmftRegistKbn())
+						&& salesMonthlyMembershipFeeTicketsDto.getOrgRoundNo()
+								.equals(reservationSpecificEquipmentDto.getSmmftOrgRoundNo())) {
+					salesMonthlyMembershipFeeTicketsDto.getReservationSpecificEquipmentDtoItems()
+							.add(reservationSpecificEquipmentDto);
+				}
+			}
+		}
+	
+		this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = salesMonthlyMembershipFeeTicketsDtoList;
 
 		this.officeCd = reservationDto.getOfficeCd();
 		this.termId = reservationDto.getTermId();
@@ -3321,14 +3390,14 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
     			//比較のため変更前の予約を登録しておく
         		this.hmma02800Logic.insertReservationChangeLog(9,
         				null, preReservationDto,
-        				null, reservationDetailsDtoList, null, salesCourseTicketsDetailsDtoList, this.getHansokuUserDto());
+        				null, reservationDetailsDtoList, null, salesCourseTicketsDetailsDtoList, null, salesMonthlyMembershipFeeTicketsDtoList, this.getHansokuUserDto());
     		}
 
 		}
 
 		if (isCreateNewReservation) {
 			// 予約登録
-			this.hmma02800Logic.registReservation(waitingCancelReservationDto, reservationDto, reservationDetailsDtoList, salesCourseTicketsDetailsDtoList, reservationSpecificEquipmentDtoList, reservationStaffDtoList);
+			this.hmma02800Logic.registReservation(waitingCancelReservationDto, reservationDto, reservationDetailsDtoList, salesCourseTicketsDetailsDtoList, salesMonthlyMembershipFeeTicketsDtoList, reservationSpecificEquipmentDtoList, reservationStaffDtoList);
 		} else {
 			// 予約更新
 			this.hmma02800Logic.updateReservation(reservationDto);
@@ -3358,7 +3427,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 			//予約変更履歴（商品、コースチケットに変更は無いので、変更前、変更後は同じものを渡す）
 			this.hmma02800Logic.insertReservationChangeLog(2,
 					preReservationDto, reservationDto,
-					reservationDetailsDtoList, reservationDetailsDtoList, salesCourseTicketsDetailsDtoList, salesCourseTicketsDetailsDtoList, this.getHansokuUserDto());
+					reservationDetailsDtoList, reservationDetailsDtoList, salesCourseTicketsDetailsDtoList, salesCourseTicketsDetailsDtoList, salesMonthlyMembershipFeeTicketsDtoList, salesMonthlyMembershipFeeTicketsDtoList,  this.getHansokuUserDto());
 		}
 
 //		// 予約確認表作成

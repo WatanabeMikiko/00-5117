@@ -385,6 +385,8 @@ public interface GoodsDetailsDao {
 			",g.gds_sales_kbn " +
 			",g.gds_goods_tax_cd " +
 			",gt.goods_tax_rate AS gddGoodsPriceTaxRate " +
+			",COALESCE(stk.tax_kbn, '0') AS stk_tax_kbn " +
+			",gt.vat_relief_flag " +
 		"FROM goods g " +
 
 		"LEFT JOIN goods_group gg " +
@@ -402,6 +404,11 @@ public interface GoodsDetailsDao {
 		"LEFT JOIN goods_tax gt " +
 		"ON g.company_cd = gt.company_cd " +
 		"AND g.gds_goods_tax_cd = gt.goods_tax_cd " +
+
+		"LEFT JOIN sales_tax_kbn stk " +
+		"ON g.company_cd = stk.company_cd " +
+		"AND gd.office_cd = stk.office_cd " +
+		"AND g.gds_sales_kbn = stk.sales_kbn " +
 
 		"WHERE g.company_cd = /*companyCd*/ " +
 		"AND g.gds_goods_id = /*goodsId*/ "

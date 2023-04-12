@@ -26,6 +26,7 @@ import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.dto.SalesExpHistoryDto;
 import jp.co.groony.hm.dto.SalesGroupDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SeatCountDto;
 import jp.co.groony.hm.logic.MedicalIntervalManageLogic;
 import jp.co.groony.hm.logic.ReservationComparator;
@@ -1031,7 +1032,7 @@ public class Hmma028RegistReservationLogic extends Hmma028Logic {
 	 * @param requestDate 予約日
 	 * @return 最低施術間隔（日数）が経過している場合は null, 最低施術間隔（日数）が経過していない場合は次回施術可能日(yyyyMMdd)
 	 */
-	public String checkMedicalInterval(Integer companyCd, String kaiinNo, List<String> goodsIdList, List<SalesCourseTicketsDetailsDto> ticketList, String requestDate) throws ParseException {
-		return this.medicalIntervalManageLogic.checkMedicalInterval(companyCd, kaiinNo, goodsIdList, ticketList, requestDate);
+	public String checkMedicalInterval(Integer companyCd, String kaiinNo, List<String> goodsIdList, List<SalesCourseTicketsDetailsDto> ticketList, List<SalesMonthlyMembershipFeeTicketsDto> monthlyticketList, String requestDate) throws ParseException {
+		return this.medicalIntervalManageLogic.checkMedicalInterval(companyCd, kaiinNo, goodsIdList, ticketList, monthlyticketList, requestDate);
 	}
 }

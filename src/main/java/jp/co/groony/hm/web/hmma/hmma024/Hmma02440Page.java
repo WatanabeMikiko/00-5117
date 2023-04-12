@@ -1158,7 +1158,7 @@ public class Hmma02440Page extends Hmma024Page{
 	public Class<?> doHmma02400() {
 		return Hmma02400Page.class;
 	}
-
+ 
 	/**
 	 * 入庫管理画面遷移
 	 * @return

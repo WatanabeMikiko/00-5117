@@ -14,6 +14,7 @@ import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationTextManagementDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml005.Hmml00501Page;
 import jp.co.groony.hm.web.hmml.hmml005.ReservationDataDto;
@@ -170,12 +171,24 @@ public class Hmml02501Page extends Hmml00501Page{
 		rsvDetailsGoodsItems = hmml02501Logic.getReservationGoodsPrice(rsvDetailsDtoList, reservationDto.getOfficeCd());
 		//予約コースチケット追加
 		List<SalesCourseTicketsDetailsDto> rsvCourseTickets = hmml02501Logic.getReservationCourseTickets(reservationDto);
-		for(SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto:rsvCourseTickets){
-			ReservationDetailsDto rsvDetailsDto = new ReservationDetailsDto();
-			rsvDetailsDto.setGoodsName(salesCourseTicketsDetailsDto.getCtdName());
-			rsvDetailsDto.setReservationCd(this.rsvCode);
-			rsvDetailsGoodsItems.add(rsvDetailsDto);
+		if(rsvCourseTickets != null) {
+			for(SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto:rsvCourseTickets){
+				ReservationDetailsDto rsvDetailsDto = new ReservationDetailsDto();
+				rsvDetailsDto.setGoodsName(salesCourseTicketsDetailsDto.getCtdName());
+				rsvDetailsDto.setReservationCd(this.rsvCode);
+				rsvDetailsGoodsItems.add(rsvDetailsDto);
 			}
+		}
+		
+		List<SalesMonthlyMembershipFeeTicketsDto> rsvMonthlyMembershipFeeTicket = hmml02501Logic.getReservationMonthlyMembershipFeeTickets(reservationDto);
+		if(rsvMonthlyMembershipFeeTicket != null) {
+			for(SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketDto:rsvMonthlyMembershipFeeTicket){
+				ReservationDetailsDto rsvDetailsDto = new ReservationDetailsDto();
+				rsvDetailsDto.setGoodsName(salesMonthlyMembershipFeeTicketDto.getSmmfgName());
+				rsvDetailsDto.setReservationCd(this.rsvCode);
+				rsvDetailsGoodsItems.add(rsvDetailsDto);
+			}
+		}
 
 		this.kokyakuLoginDto = this.hmml02501Logic.getKokyakuData(this.kokyakuLoginDto.getKokyakuCd());
 		this.kyaReservationMailDays = kokyakuLoginDto.getKyaReservationMaildays();

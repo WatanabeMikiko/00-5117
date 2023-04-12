@@ -238,6 +238,13 @@ public class Hmma021C9Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Long totalCourseUsed;
+	
+	/**
+	 * 合計値 月会費利用
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0;▲#,##0")
+	public Long totalMonthlyUsed;
 
 	/**
 	 * 合計値 非課税商品券売上
@@ -367,6 +374,12 @@ public class Hmma021C9Page extends Hmma021Page {
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Long sal_course_used;
 	/**
+	 * 月会費利用
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0;▲#,##0")
+	public Long sal_monthly_used;
+	/**
 	 * 税率別データ
 	 */
 	@PageScope
@@ -484,6 +497,12 @@ public class Hmma021C9Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Integer sad_course_used;
+	/**
+	 * 月会費利用
+	 */
+	@PageScope
+	@NumberConverter(pattern="#,##0;▲#,##0")
+	public Integer sad_monthly_used;
 	/**
 	 * 商品ごと施術時間(スタッフ売上 施術時間)
 	 */
@@ -843,6 +862,7 @@ public class Hmma021C9Page extends Hmma021Page {
 		this.totalSaleProceeds = 0L;			// 合計値 売上金額
 		this.totalConsumptionTax = 0L;			// 合計値 消費税額
 		this.totalCourseUsed = 0L;				// 合計値 コースチケット利用
+		this.totalMonthlyUsed = 0L;				// 合計値 月会費利用
 		this.totalSalSaleProceedsTaxfree = 0L;	// 合計値 非課税商品券売上
 		this.totalSalPostage = 0L;				// 合計値 送料
 		this.totalSalSettlementFee = 0L;				// 合計値 手数料
@@ -874,6 +894,8 @@ public class Hmma021C9Page extends Hmma021Page {
 		this.totalConsumptionTax = this.totalReportDto.getSal_consumption_tax();
 		// 合計値 コースチケット利用
 		this.totalCourseUsed = this.totalReportDto.getSal_course_used();
+		// 合計値 月会費利用
+		this.totalMonthlyUsed = this.totalReportDto.getSal_monthly_used();
 		// 合計値 非課税商品券売上
 		this.totalSalSaleProceedsTaxfree = this.totalReportDto.getSal_sale_proceeds_taxfree();
 		// 合計値 送料
@@ -1310,6 +1332,12 @@ public class Hmma021C9Page extends Hmma021Page {
 	public int getChkSadCourseUsedRowspan() {
 		return getCheckRowspan();
 	}
+	public boolean isChkSadMonthlyUsed() {
+		return isCheckRowspan();
+	}
+	public int getChkSadMonthlyUsedRowspan() {
+		return getCheckRowspan();
+	}
 
 	// 前受け機能対応にて追加（項目追加）
 	public boolean isChkSadDiscount() {
@@ -1549,6 +1577,16 @@ public class Hmma021C9Page extends Hmma021Page {
 	 * @return
 	 */
 	public boolean isCancelCourseTicketsSales() {
+
+		return this.hmma021C9Logic.isCancelCourseTicketsSales(this.salReportTotalUpDtoItems.get(this.salReportTotalUpDtoIndex));
+	}
+	
+	/**
+	 * 月会費解約
+	 *
+	 * @return
+	 */
+	public boolean isCancelMonthlyTicketsSales() {
 
 		return this.hmma021C9Logic.isCancelCourseTicketsSales(this.salReportTotalUpDtoItems.get(this.salReportTotalUpDtoIndex));
 	}

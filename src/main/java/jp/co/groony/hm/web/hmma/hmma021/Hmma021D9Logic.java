@@ -200,6 +200,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 				dstDto.setSal_working_mins(srcDto.getSad_working_mins());			// 施術時間
 
 				dstDto.setSal_course_used((long)srcDto.getSad_course_used());		// チケット利用
+				
+				dstDto.setSal_monthly_used((long)srcDto.getSad_monthly_used());		// 月会費利用
 
 				dstDto.setSal_group_sales_no(srcDto.getSal_group_sales_no());
 
@@ -219,6 +221,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 				gdsDto.setSad_goods_price(srcDto.getSad_goods_price());
 				gdsDto.setSad_discount_all(srcDto.getSad_discount_all());
 				gdsDto.setSad_course_used(srcDto.getSad_course_used());
+				gdsDto.setSad_monthly_used(srcDto.getSad_monthly_used());
 				gdsDto.setSad_goods_total(srcDto.getSad_goods_price() - srcDto.getSad_discount_all());	// 小計 = 売上 - 割引
 				gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 				gdsDto.setGds_sales_kbn(srcDto.getGds_sales_kbn());
@@ -263,6 +266,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 				gdsDto.setSad_discount_all(srcDto.getSad_discount_all());
 				gdsDto.setSad_goods_total(srcDto.getSad_goods_price() - srcDto.getSad_discount_all());	// 小計 = 売上 - 割引
 				gdsDto.setSad_course_used(srcDto.getSad_course_used());
+				gdsDto.setSad_monthly_used(srcDto.getSad_monthly_used());
 				gdsDto.setSad_working_mins(srcDto.getSad_working_mins());
 				gdsDto.setGds_sales_kbn(srcDto.getGds_sales_kbn());
 				if(HmConst.GOODS_SALES_KBN_TECH.equals(srcDto.getGds_sales_kbn())) {
@@ -283,7 +287,9 @@ public class Hmma021D9Logic extends Hmma021Logic {
 				dstDto.setSal_sale_proceeds(dstDto.getSal_sale_proceeds() + (srcDto.getSad_goods_price() - srcDto.getSale_proceeds_charge()));	// 売上
 
 				dstDto.setSal_course_used(dstDto.getSal_course_used() + srcDto.getSad_course_used());		// チケット利用
-
+				
+				dstDto.setSal_monthly_used(dstDto.getSal_monthly_used() + srcDto.getSad_monthly_used());		// 月会費利用
+				
 				dstDto.setSale_proceeds_charge(dstDto.getSale_proceeds_charge() + srcDto.getSale_proceeds_charge());	// 利用チャージ
 
 				if(srcDto.getSad_nominate_flg()) {
@@ -311,6 +317,12 @@ public class Hmma021D9Logic extends Hmma021Logic {
 					Integer use_cource = srcDto.getSad_course_used();
 					dstDto.setSal_sale_proceeds(dstDto.getSal_sale_proceeds() + use_cource);
 				}
+				
+				// 月会費利用を売上に計上する
+				if (srcDto.getSad_monthly_used() != 0) {
+					Integer use_monthly = srcDto.getSad_monthly_used();
+					dstDto.setSal_sale_proceeds(dstDto.getSal_sale_proceeds() + use_monthly);
+				}
 
 				// チャージ支払を売上に計上する
 				if (srcDto.getSal_use_charge() != 0) {
@@ -328,6 +340,10 @@ public class Hmma021D9Logic extends Hmma021Logic {
 					// コースチケット：チケット購入分を減額
 					Integer buy_cource = srcDto.getSad_proceeds();
 					dstDto.setSal_sale_proceeds(dstDto.getSal_sale_proceeds() - buy_cource);
+				} else if (srcDto.getSad_tckt_kbn().equals(HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET)) {
+					// 月会費：チケット購入分を減額
+					Integer buy_monthly = srcDto.getSad_proceeds();
+					dstDto.setSal_sale_proceeds(dstDto.getSal_sale_proceeds() - buy_monthly);
 				} else if (srcDto.getSad_tckt_kbn().equals(HmConst.GDS_TICKET_KBN_CHARGE_TICKET)) {
 					// チャージチケット：全額除外
 					dstDto.setSal_sale_proceeds(0L);
@@ -383,6 +399,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		dstDto.setSal_sale_proceeds(0L);			// 売上金額 - 売上金額[利用チャージ]
 		dstDto.setSal_consumption_tax(0L);			// 消費税
 		dstDto.setSal_course_used(0L);				// コース利用
+		dstDto.setSal_monthly_used(0L);				// 毎月の使用
 
 		for(SalesReportTotalUpDataDto srcDto : srcDtoItems) {
 
@@ -393,6 +410,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 			dstDto.setSal_sale_proceeds(dstDto.getSal_sale_proceeds() + srcDto.getSal_sale_proceeds());				// 売上金額 - 売上金額[利用チャージ]
 			dstDto.setSal_consumption_tax(dstDto.getSal_consumption_tax() + srcDto.getSal_consumption_tax());		// 消費税
 			dstDto.setSal_course_used(dstDto.getSal_course_used() + srcDto.getSal_course_used());					// コース利用
+			dstDto.setSal_monthly_used(dstDto.getSal_monthly_used() + srcDto.getSal_monthly_used());				// コース利用
 		}
 
 		return dstDto;
@@ -834,8 +852,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
         	}
 
 			// 会計ごとテーブル
-			PdfPTable totalUpTable = new PdfPTable(10);
-			totalUpTable.setWidths(new int[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1});
+			PdfPTable totalUpTable = new PdfPTable(11);
+			totalUpTable.setWidths(new int[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1});
 
 			PdfPCell tuT9 = createTitleCell("ﾚｼｰﾄ番号");
 			totalUpTable.addCell(tuT9);
@@ -853,6 +871,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 			totalUpTable.addCell(tuT5);
 			PdfPCell tuT6 = createTitleCell("ｺｰｽﾁｹｯﾄ利用");
 			totalUpTable.addCell(tuT6);
+			PdfPCell tuT11 = createTitleCell("月会費利用");
+			totalUpTable.addCell(tuT11);
 			PdfPCell tuT7 = createTitleCell("施術時間");
 			totalUpTable.addCell(tuT7);
 			PdfPCell tuT8 = createTitleCell("ﾌﾘｰ／指名");
@@ -893,6 +913,9 @@ public class Hmma021D9Logic extends Hmma021Logic {
 			// チケット利用
 			PdfPCell tuDataC6 = createDataPriceCell(srcDto.getSal_course_used());
 			totalUpTable.addCell(tuDataC6);
+			// 月会費利用
+			PdfPCell tuDataC11 = createDataPriceCell(srcDto.getSal_monthly_used());
+			totalUpTable.addCell(tuDataC11);
 			// 施術時間
 			PdfPCell tuDataC7 = createDataTimeCell(srcDto.getSal_working_mins());
 			totalUpTable.addCell(tuDataC7);
@@ -920,6 +943,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 			totalUpTable.addCell(gdsT9);
 			PdfPCell gdsT7 = createTitleCell("ｺｰｽﾁｹｯﾄ利用");
 			totalUpTable.addCell(gdsT7);
+			PdfPCell gdsT11 = createTitleCell("月会費利用");
+			totalUpTable.addCell(gdsT11);
 
 			List<SalesReportTotalUpGoodsDto> gdsDtoItems = srcDto.getSalReportTotalUpGoodsDtoItems();
 			for(SalesReportTotalUpGoodsDto gdsDto : gdsDtoItems) {
@@ -957,6 +982,9 @@ public class Hmma021D9Logic extends Hmma021Logic {
 				// チケット利用
 				PdfPCell gdsDataC7 = createDataPriceCell((long)gdsDto.getSad_course_used());
 				totalUpTable.addCell(gdsDataC7);
+				// 月会費利用
+				PdfPCell gdsDataC11 = createDataPriceCell((long)gdsDto.getSad_monthly_used());
+				totalUpTable.addCell(gdsDataC11);
 			}	// End of for
 
 			totalUpTable.setTotalWidth((DOC_A4_WIDTH - DOC_MARGIN_LEFT - DOC_MARGIN_RIGHT) * 99 / 100);
@@ -979,8 +1007,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		ttlStyleTable.getDefaultCell().setPadding(0f);
 
 		// 合計金額テーブル
-		PdfPTable ttlTable = new PdfPTable(7);
-		ttlTable.setWidths(new int[]{1, 1, 1, 1, 1, 1, 1});
+		PdfPTable ttlTable = new PdfPTable(8);
+		ttlTable.setWidths(new int[]{1, 1, 1, 1, 1, 1, 1,1});
 
 		PdfPCell ttlT1 = createTitleCell("");
 		ttlTable.addCell(ttlT1);
@@ -994,6 +1022,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		ttlTable.addCell(ttlT4);
 		PdfPCell ttlT5 = createTitleCell("ｺｰｽﾁｹｯﾄ利用");
 		ttlTable.addCell(ttlT5);
+		PdfPCell ttlT8 = createTitleCell("月会費利用");
+		ttlTable.addCell(ttlT8);
 		PdfPCell ttlT6 = createTitleCell("施術時間");
 		ttlTable.addCell(ttlT6);
 
@@ -1017,6 +1047,9 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		// チケット利用
 		PdfPCell ttlDataC5 = createDataPriceCell(totalReportDto.getSal_course_used());
 		ttlTable.addCell(ttlDataC5);
+		// 月会費利用
+		PdfPCell ttlDataC8 = createDataPriceCell(totalReportDto.getSal_monthly_used());
+		ttlTable.addCell(ttlDataC8);
 		// 施術時間
 		PdfPCell ttlDataC6 = createDataTimeCell(totalReportDto.getSal_working_mins());
 		ttlTable.addCell(ttlDataC6);
@@ -1075,6 +1108,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		titleLine.add( "チャージ利用" );
 		titleLine.add( "売上合計" );
 		titleLine.add( "コースチケット利用" );
+		titleLine.add( "月会費利用" );
 		titleLine.add( "施術時間" );
 		titleLine.add( "フリー／指名" );
 
@@ -1089,6 +1123,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		titleLine.add( "割引" );
 		titleLine.add( "商品売上" );
 		titleLine.add( "コースチケット利用" );
+		titleLine.add( "月会費利用" );
 
 		// 合計値タイトル
 		List<String> totalTitleLine = new ArrayList<String>();
@@ -1098,6 +1133,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		totalTitleLine.add( "チャージ利用" );
 		totalTitleLine.add( "売上合計" );
 		totalTitleLine.add( "コースチケット利用" );
+		totalTitleLine.add( "月会費利用" );
 		totalTitleLine.add( "施術時間" );
 
 		// 会計ごとデータ
@@ -1139,6 +1175,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 			oneLineData.add( String.valueOf(srcDto.getSal_sale_proceeds()) );
 			// 6.チケット利用
 			oneLineData.add( String.valueOf(srcDto.getSal_course_used()) );
+			// 9.月会費利用
+			oneLineData.add( String.valueOf(srcDto.getSal_monthly_used()) );
 			// 7.施術時間
 			oneLineData.add( String.valueOf(srcDto.getSal_working_mins()) );
 			// 8.フリー／指名
@@ -1152,6 +1190,7 @@ public class Hmma021D9Logic extends Hmma021Logic {
 
 			for(SalesReportTotalUpGoodsDto gdsDto : gdsDtoItems) {
 
+				oneLineData.add( "" );
 				oneLineData.add( "" );
 				oneLineData.add( "" );
 				oneLineData.add( "" );
@@ -1184,6 +1223,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 				oneLineData.add( String.valueOf(gdsDto.getSad_proceeds()) );
 				// チケット利用
 				oneLineData.add( String.valueOf(gdsDto.getSad_course_used()) );
+				// 月会費利用
+				oneLineData.add( String.valueOf(gdsDto.getSad_monthly_used()) );
 
 				// CSV出力
 				csvWriter.writeNext( (String[])oneLineData.toArray( new String[0] ) );
@@ -1213,6 +1254,8 @@ public class Hmma021D9Logic extends Hmma021Logic {
 		oneLineData.add( String.valueOf(totalReportDto.getSal_sale_proceeds()) );
 		// チケット利用
 		oneLineData.add( String.valueOf(totalReportDto.getSal_course_used()) );
+		// 月会費利用
+		oneLineData.add( String.valueOf(totalReportDto.getSal_monthly_used()) );
 		// 施術時間
 		oneLineData.add( String.valueOf(totalReportDto.getSal_working_mins()) );
 

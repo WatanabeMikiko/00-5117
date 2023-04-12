@@ -41,6 +41,32 @@ public class GoodsSKey implements Serializable {
 	 * 商品グループ（検索キー）
 	 */
 	private String schGoodsGroup;
+	
+	/**
+	 * チケットタブのフラグ
+	 */
+	private boolean ticketsTab;
+
+	/**
+	 * 全チケットのフラグ
+	 */
+	private boolean ticketsTabAll;
+
+	/**
+	 *コースチケットのフラグ
+	 */
+	private boolean schCourse;
+
+	/**
+	 * チャージチケットのフラグ
+	 */
+	private boolean schCharge;
+
+	/**
+	 * 月会費商品 のフラグ
+	 */
+	private boolean schMonthly;
+	
 	/**
 	 * 原材料グループ（検索キー）
 	 */
@@ -333,5 +359,86 @@ public class GoodsSKey implements Serializable {
 	public void setSchTenpoGroupNoSingle(Integer schTenpoGroupNoSingle) {
 		this.schTenpoGroupNoSingle = schTenpoGroupNoSingle;
 	}
+
+
+	/**
+	 * 
+	 * @return ticketsTab
+	 */
+	public boolean isTicketsTab() {
+		return ticketsTab;
+	}
+
+	/**
+	 * 
+	 * @param ticketsTab　セットする　ticketsTab
+	 */
+	public void setTicketsTab(boolean ticketsTab) {
+		this.ticketsTab = ticketsTab;
+	}
+
+	/**
+	 * 
+	 * @return　ticketsTabAll
+	 */
+	public boolean isTicketsTabAll() {
+		return ticketsTabAll;
+	}
+	/**
+	 * 
+	 * @param ticketsTabAll　セットする　ticketsTabAll
+	 */
+	public void setTicketsTabAll(boolean ticketsTabAll) {
+		this.ticketsTabAll = ticketsTabAll;
+	}
+
+	/**
+	 *
+	 * @return　schCourse
+	 */
+	public boolean isSchCourse() {
+		return schCourse;
+	}
+
+	/**
+	 * 
+　	 * @param schCourse　セットする　schCourse
+	 */
+	public void setSchCourse(boolean schCourse) {
+		this.schCourse = schCourse;
+	}
+
+	/**
+	 * 
+	 * @return　schCharge
+	 */
+	public boolean isSchCharge() {
+		return schCharge;
+	}
+
+	/**
+　	 * 
+	 * @param schCharge　セットする　schCharge
+	 */
+	public void setSchCharge(boolean schCharge) {
+		this.schCharge = schCharge;
+	}
+
+	/**
+	 * 
+	 * @return　schMonthly
+	 */
+	public boolean isSchMonthly() {
+		return schMonthly;
+	}
+
+	/**
+	 * 
+	 * @param schMonthly　セットする　schMonthly
+	 */
+	public void setSchMonthly(boolean schMonthly) {
+		this.schMonthly = schMonthly;
+	}
+
 
 }

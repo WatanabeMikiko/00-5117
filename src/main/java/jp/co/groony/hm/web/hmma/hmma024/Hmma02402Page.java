@@ -33,6 +33,8 @@ import jp.co.groony.hm.dto.GoodsSpecificEquipmentDto;
 import jp.co.groony.hm.dto.GoodsWorkDto;
 import jp.co.groony.hm.dto.GoodsWorkLinkDto;
 import jp.co.groony.hm.dto.MaterialExpDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
+import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.hm.dto.ProcessDto;
 import jp.co.groony.hm.dto.ReceiptGroupingGoodsDto;
@@ -268,12 +270,24 @@ public class Hmma02402Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String ctdName;
+	
+	/**
+	 * マンスリーチケット取扱い名（特定機器）
+	 */
+	@PageScope
+	public String smmfgName;
 
 	/**
 	 * コースチケット回数（特定機材）
 	 */
 	@PageScope
 	public Integer roundNo;
+	
+	/**
+	 * 毎月チケット回数（特定機材）
+	 */
+	@PageScope
+	public Integer mmfgdRoundNo;
 
 	/**
 	 * 工程
@@ -288,6 +302,22 @@ public class Hmma02402Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String processName;
+	
+	/**
+	 * 利用回数/月間
+	 */
+	@PageScope
+	public Integer usageFrequency;
+	/**
+	 * 期限日
+	 */
+	@PageScope
+	public Integer deadLine;
+	/**
+	 * 売上計上日
+	 */
+	@PageScope
+	public Integer salesPostingDate;
 	/**
 	 * 分配率
 	 */
@@ -363,6 +393,16 @@ public class Hmma02402Page extends Hmma024Page {
 	 * 汎用マスタDTO
 	 */
 	public HanyouMastDao hanyouMastDao;
+	/**
+	 * 月会費DTO
+	 */
+	public MonthlyMembershipFeeGoodsDto  monthlyMembershipFeeGoodsDto;
+	
+	/**
+	 * 月会費商品DTO
+	 */
+	public MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto;
+	 
 
 	/**
 	 * 除外店舗オフィス名一覧（更新用）
@@ -632,7 +672,19 @@ public class Hmma02402Page extends Hmma024Page {
 				chargeInitialAvailablePrice = chargeTicketsDto.getInitialAvailablePrice();
 			}
 
+		
+		//月会費
+		} else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
+			MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDetailsDto=this.hmma02402Logic.getMonthlyMembershipFeeGoodsDto(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
+			//期限日
+			deadLine =monthlyMembershipFeeGoodsDetailsDto.getDeadLine();
+			//利用回数/月間
+			usageFrequency =monthlyMembershipFeeGoodsDetailsDto.getUsageFrequency();
+			//売上計上日
+			salesPostingDate=monthlyMembershipFeeGoodsDetailsDto.getSalesPostingDates();
+			
 		}
+		
 
 		//工程の取得
 		this.processDetailsItems = null;
@@ -697,8 +749,15 @@ public class Hmma02402Page extends Hmma024Page {
 		//詳細画像
 		goodsImageItems = hmma02402Logic.getImageFileList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
 
-		//特定機材
-		this.goodsSpecificEquipmentItems = hmma02402Logic.getGoodsSpecificEquipmentDtoList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
+		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
+			//特定機材
+			this.goodsSpecificEquipmentItems = hmma02402Logic.getGoodsSpecificEquipmentDtoList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
+		}
+		
+		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
+			//特定機材
+			this.goodsSpecificEquipmentItems = hmma02402Logic.getMmGoodsSpecificEquipmentDtoList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
+		}
 
 		//オプション商品
 		if (this.isCustomizeOMG()) {
@@ -1318,6 +1377,18 @@ public class Hmma02402Page extends Hmma024Page {
 			return false;
 		}
 	}
+	/**
+	 *月会費チケットか否か
+	 * @return
+	 */
+	public boolean isMonthlySubscription() {
+
+		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(goodsDto4Upd.getGdsTicketKbn()) ) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 	/**
 	 * コースチケット利用期限の有無
@@ -1508,6 +1579,20 @@ public class Hmma02402Page extends Hmma024Page {
 	public boolean isExistctdName() {
 
 		if (GrStr.isBlank(goodsSpecificEquipmentItems.get(goodsSpecificEquipmentIndex).getCtdName())) {
+			return false;
+		} else {
+			return true;
+		}
+	}
+	
+	/**
+	 * 月額券取扱名義（特定設備）の有無.
+	 *
+	 * @return
+	 */
+	public boolean isExistsmmfgName() {
+
+		if (GrStr.isBlank(goodsSpecificEquipmentItems.get(goodsSpecificEquipmentIndex).getSmmfgName())) {
 			return false;
 		} else {
 			return true;

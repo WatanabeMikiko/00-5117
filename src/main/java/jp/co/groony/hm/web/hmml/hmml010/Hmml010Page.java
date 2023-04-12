@@ -21,6 +21,8 @@ import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeePaymentDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.util.GrStr;
 
@@ -103,7 +105,7 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public Calendar serviceTotalTime;
-
+	
 	/**
 	 * サービス料金合計
 	 */
@@ -135,6 +137,12 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public List<RsvGoodsGroupDto> rsvCourseTicketItems;
+	
+	/**
+	 * Product list by monthly membership fee payment
+	 */
+	@SubapplicationScope
+	public List<RsvGoodsGroupDto> rsvMonthlyMembershipFeePaymentItems;
 
 	/**
 	 * 未定の商品リスト
@@ -153,7 +161,18 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public ArrayList<List<SalesCourseTicketsDetailsDto>> salesCourseTicketsDetailsDtoItemsList;
-
+	
+	/**
+	 * sold monthly membership fee tickets list
+	 */
+	@SubapplicationScope
+	public ArrayList<List<SalesMonthlyMembershipFeeTicketsDto>> salesMonthlyMembershipFeeTicketsDtoItemsList;
+	
+	/**
+	 * FIX IT
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems;
 
 	/**
 	 * 予約通常商品グループ単位の商品リスト(OMG用)
@@ -265,6 +284,12 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems;
+	
+	/**
+	 * FIX IT
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems;
 
 	/**
 	 * 会員番号
@@ -277,20 +302,42 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public boolean courseTicketFlg;
+	
+	/**
+	 * Monthly Membership Ticket Flag
+	 */
+	@SubapplicationScope
+	public boolean monthlyMembershipTicketFlg;
 
 	/**
 	 * コースチケット選択フラグ
 	 */
 	@SubapplicationScope
 	public boolean ticketsSelectedFlg;
+	
+	/**
+	 * monthly membership fee payment selection flag
+	 */
+	@SubapplicationScope
+	public boolean monthlyMembershipFeePaymentSelectedFlg;
 
 	/**
 	 * 販売済みコースチケット
 	 */
 	@SubapplicationScope
 	public List<SalesCourseTicketsDto> salesCourseTicketsDtoItems;
+	
 	@SubapplicationScope
 	public int salesCourseTicketsDtoIndex;
+	
+	/**
+	 * sold sales monthly membership fee tickets 
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyMembershipFeePaymentDtoItems;
+	
+	@SubapplicationScope 
+	public int salesMonthlyMembershipFeePaymentDtoIndex;
 
 	/**
 	 * hmml01001スキップフラグ

@@ -75,6 +75,8 @@ public class Hmml01004Page extends Hmml010Page {
 		this.rsvCourseTicketItems = null;
 		// 販売済みコースチケット明細リストクリア
 		this.salesCourseTicketsDetailsDtoItemsList = null;
+		//販売済み月間チケット詳細のリストをクリア
+		this.salesMonthlyMembershipFeeTicketsDtoItemsList = null;
 
 		return null;
 	}
