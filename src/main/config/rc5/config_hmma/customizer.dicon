@@ -49,6 +49,28 @@
         </component>
       </arg>
     </initMethod>
+    <!-- HMMAログインターセプターの定義 -->
+    <initMethod name="addCustomizer">
+      <arg>
+        <component class="org.seasar.framework.container.customizer.AspectCustomizer">
+          <!-- インターセプターの指定 -->
+          <property name="useLookupAdapter">true</property>
+          <property name="interceptorName">"hmmaLogInterceptor"</property>
+          <!-- インターセプター適用クラスの指定 -->
+          <initMethod name="addClassPattern">
+            <arg>"jp.co.groony.hm.web"</arg>
+            <arg>"Hmma.*"</arg>
+          </initMethod>
+          <!-- インターセプター除外クラスの指定 -->
+          <initMethod name="addIgnoreClassPattern">
+            <arg>"jp.co.groony.hm.web"</arg>
+            <arg>"HmmaLayoutPage"</arg>
+          </initMethod>
+          <!-- インターセプターを適用するメソッド -->
+          <property name="pointcut">"do.*, prerender"</property>
+        </component>
+      </arg>
+    </initMethod>
     <!-- HMMAログインインターセプターの定義 -->
     <initMethod name="addCustomizer">
       <arg>
