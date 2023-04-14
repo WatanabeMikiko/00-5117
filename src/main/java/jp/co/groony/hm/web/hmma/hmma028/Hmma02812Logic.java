@@ -262,7 +262,7 @@ public class Hmma02812Logic extends Hmma028Logic {
 
     	//予約特定機材リスト
     	reservationDetailsDto.setReservationSpecificEquipmentDtoItems(
-    			this.reservationSpecificEquipmentDao.selectGoodsSpecificByGoodsId(companyCd, officeCd, goodsId, 0,
+    			this.reservationSpecificEquipmentDao.selectGoodsSpecificByGoodsId(companyCd, officeCd, goodsId, 0, 0,
     			reservationStartTime, GrDate.calendarToTimestamp(calEdTime)));
 
     	//測定施術時間

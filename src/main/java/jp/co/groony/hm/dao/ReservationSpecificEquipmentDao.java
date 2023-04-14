@@ -179,10 +179,11 @@ public interface ReservationSpecificEquipmentDao {
         "where gse.company_cd = /*companyCd*/ " +
         "and gse.gds_goods_id = /*goodsId*/ " +
         "and gse.round_no = /*roundNo*/ " +
+        "and gse.mmfgd_round_no = /*mmfgdRoundNo*/ " +
         "order by gse.dsp_order"
 				)
-	@Arguments({"companyCd", "officeCd", "goodsId", "roundNo", "rseStartTime", "rseEndTime"})
-	public List<ReservationSpecificEquipmentDto> selectGoodsSpecificByGoodsId(Integer companyCd, Integer officeCd, String goodsId, Integer roundNo, Timestamp rseStartTime, Timestamp rseEndTime);
+	@Arguments({"companyCd", "officeCd", "goodsId", "roundNo", "mmfgdRoundNo", "rseStartTime", "rseEndTime"})
+	public List<ReservationSpecificEquipmentDto> selectGoodsSpecificByGoodsId(Integer companyCd, Integer officeCd, String goodsId, Integer roundNo, Integer mmfgdRoundNo, Timestamp rseStartTime, Timestamp rseEndTime);
 
 	/**
 	 * 特定機材利用商品テーブルから商品コードをキーに特定機材を取得
@@ -360,6 +361,7 @@ public interface ReservationSpecificEquipmentDao {
         "where gse.company_cd = /*reservationDetailsDto.companyCd*/ " +
         "and gse.gds_goods_id = /*reservationDetailsDto.goodsId*/ " +
         "and gse.round_no = 0 " +
+        "and gse.mmfgd_round_no = 0 " +
         ") gse on (rse.company_cd = gse.company_cd and rse.gds_goods_id = gse.gds_goods_id and rse.round_no = gse.round_no and rse.equipment_id = gse.equipment_id and rse.gse_serial_number = gse.gse_serial_number) " +
         "where " +
         "rse.rse_delete_flag = false and rse.company_cd = /*reservationDetailsDto.companyCd*/ and rse.office_cd = /*reservationDetailsDto.officeCd*/ and rse.term_id = /*reservationDetailsDto.termId*/ and rse.reservation_cd = /*reservationDetailsDto.reservationCd*/ " +
@@ -389,6 +391,7 @@ public interface ReservationSpecificEquipmentDao {
         "where gse.company_cd = /*reservationDetailsDto.companyCd*/ " +
         "and gse.gds_goods_id = /*reservationDetailsDto.goodsId*/ " +
         "and gse.round_no = 0 " +
+        "and gse.mmfgd_round_no = 0 " +
         "and not exists " +
         "(select 1 from reservation_specific_equipment " +
         "where rse_delete_flag = false and company_cd = /*reservationDetailsDto.companyCd*/ and office_cd = /*reservationDetailsDto.officeCd*/ and term_id = /*reservationDetailsDto.termId*/ and reservation_cd = /*reservationDetailsDto.reservationCd*/ and reservation_details_cd = /*reservationDetailsDto.reservationDetailsCd*/ " +
@@ -634,7 +637,7 @@ public interface ReservationSpecificEquipmentDao {
         "INNER JOIN specific_equipment_quantity seq " +
         	"ON (gse.company_cd = seq.company_cd "+
         	"AND gse.equipment_id = seq.equipment_id " +
-        	"AND seq.office_cd = /*salesMonthlyMembershipFeeGoodsDetailsDto.reserveOfficeCd*/) " +
+        	"AND seq.office_cd = /*salesMonthlyMembershipFeeTicketsDto.reserveOfficeCd*/) " +
         "WHERE " +
         	"gse.company_cd = /*salesMonthlyMembershipFeeTicketsDto.companyCd*/ " +
         	"AND gse.gds_goods_id = /*salesMonthlyMembershipFeeTicketsDto.goodsId*/ " +

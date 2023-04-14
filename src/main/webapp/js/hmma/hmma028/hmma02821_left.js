@@ -19,6 +19,8 @@ function initView(){
 	createEquipmentTimeRow(0, sliderInTDLeft, sliderInTDWidth);
 	//予約チケットの特定機材表示
 	createEquipmentTimeRow(1, sliderInTDLeft, sliderInTDWidth);
+	//月会費予約チケットの特定機材表示
+	createEquipmentTimeRow(5, sliderInTDLeft, sliderInTDWidth);
 
 	//縦スクロール位置初期位置設定
 	if(scrollbarTop == null){
@@ -129,6 +131,8 @@ function createEquipmentTimeRow(goodsCategory, sliderInTDLeft, sliderInTDWidth){
 	var rseDeleteFlag;
 	var salesRoundNo;
 	var ctdName;
+	var smmftRoundNo;
+	var smmfgName;
 
 	var itemName = getGoodsCategoryItemName(goodsCategory);
 
@@ -164,18 +168,25 @@ function createEquipmentTimeRow(goodsCategory, sliderInTDLeft, sliderInTDWidth){
        	if ("0" == goodsCategory) {
        		salesRoundNo = "";
        		ctdName = "";
+       		smmftRoundNo = "";
+       		smmfgName = "";
 
        	//コースチケット
-       	} else {
+       	} else if ("1" == goodsCategory) {
 	       	//コースチケット施術回数
        		salesRoundNo = $('#hmma02821Form\\:' + itemName + '\\:' + gIdx + '\\:reservationSpecificEquipmentDtoItems\\:' + sIdx + '\\:salesRoundNo').val();
 	       	//コースチケット施術名称
 	       	ctdName = $('#hmma02821Form\\:' + itemName + '\\:' + gIdx + '\\:reservationSpecificEquipmentDtoItems\\:' + sIdx + '\\:ctdName').val();
+       	}else if ("5" == goodsCategory) {
+	       	//月額料金チケットの施術回数
+       		smmftRoundNo = $('#hmma02821Form\\:' + itemName + '\\:' + gIdx + '\\:reservationSpecificEquipmentDtoItems\\:' + sIdx + '\\:smmftRoundNo').val();
+	       	//月会費チケット施術名
+	       	smmfgName = $('#hmma02821Form\\:' + itemName + '\\:' + gIdx + '\\:reservationSpecificEquipmentDtoItems\\:' + sIdx + '\\:smmfgName').val();
        	}
 
         //右側の時間行を内部生成
         var equipmentTimeRow = new EquipmentTimeRow( equipmentId, goodsName, rseEquipmentName, rseDeleteFlag,
-        					reservationStartTime, reservationEndTime, startTime, endTime, sliderInTDLeft, sliderInTDWidth, salesRoundNo, ctdName );
+        					reservationStartTime, reservationEndTime, startTime, endTime, sliderInTDLeft, sliderInTDWidth, salesRoundNo, ctdName, smmftRoundNo, smmfgName );
 
     		equipmentTimeRow.addChild();
 		}
@@ -208,6 +219,8 @@ function setReservationTime() {
 	setReservationTimeGoodsCategory(0);
 	//予約チケットの特定機材
 	setReservationTimeGoodsCategory(1);
+	//予約チケットの特定機材
+	setReservationTimeGoodsCategory(5);
 }
 
 //特定機材ごとに設定された「今回は使用しない」フラグ、スライダーの値をhiddenに確保
@@ -244,13 +257,15 @@ function setReservationTimeGoodsCategory(goodsCategory) {
 	}
 }
 
-//予約商品 or 予約コースチケットのリスト名
-//goodsCategory：0 予約商品、1：予約チケット
+//予約商品 or 予約コースチケットのリスト名 or 予約済みの月額料金チケットのリスト名
+//goodsCategory：0 予約商品、1, 5：予約チケット
 function getGoodsCategoryItemName(goodsCategory) {
 
 	if ("0" == goodsCategory) {
 		return "goodsTantouReservationDetailsDtoItems";
-	} else {
+	} else if ("1" == goodsCategory) {
 		return "selectedSalesCourseTicketsDetailsDtoItems";
+	} else if ("5" == goodsCategory) {
+		return "selectedSalesMonthlyMembershipFeeTicketsDtoItems";
 	}
 }

@@ -87,7 +87,7 @@ public class Hmma02814Logic extends Hmma028Logic {
 	 */
 	public List<ReservationSpecificEquipmentDto> getGoodsSpecific(Integer companyCd, Integer officeCd, String goodsId, Integer roundNo, Timestamp rseStartTime, Timestamp rseEndTime) {
 
-		return this.reservationSpecificEquipmentDao.selectGoodsSpecificByGoodsId(companyCd, officeCd, goodsId, roundNo, rseStartTime, rseEndTime);
+		return this.reservationSpecificEquipmentDao.selectGoodsSpecificByGoodsId(companyCd, officeCd, goodsId, roundNo, 0, rseStartTime, rseEndTime);
 
 	}
 

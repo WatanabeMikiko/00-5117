@@ -1,6 +1,5 @@
 package jp.co.groony.hm.web.hmma.hmma024;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -8,8 +7,6 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import org.seasar.framework.container.annotation.tiger.Binding;
-import org.seasar.framework.container.annotation.tiger.BindingType;
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -19,15 +16,12 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.LongRange;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.Required;
-import org.seasar.teeda.extension.util.UploadedFile;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsSpecificEquipmentDto;
 import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
 import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
 
 /**
@@ -106,11 +100,6 @@ public class Hmma024E4Page extends Hmma024Page {
 	@PageScope
 	@Length(maximum = 200, target = "doCopyAll")
 	public String smmfgNameCopy;
-	/**
-	 * サムネイル画像URL(部位アイコン)
-	 */
-	@SubapplicationScope
-	public String thumbnailImageUrlMonthlyMembership;
 
 	/**
 	 * 一括入力 施術略称
@@ -132,27 +121,6 @@ public class Hmma024E4Page extends Hmma024Page {
 	@PageScope
 	@NumberLength(integralMax=6, target="doCopyAll")
 	public Integer avalablePriceCopy;
-
-	/**
-	 * 一括入力 最低施術間隔（日数）
-	 */
-	@PageScope
-	@NumberLength(integralMax=6, target="doCopyAll")
-	public Integer minimumTreatmentIntervalCopy;
-
-
-	/**
-	 * 一括入力　サムネイル画像
-	 */
-	@PageScope
-	@Binding(bindingType = BindingType.MAY)
-	public UploadedFile uploadThumbnailFileCopy;
-
-	/**
-	 * 一括入力　サムネイル画像URL
-	 */
-	@PageScope
-	public String thumbnailImageUrlCopy;
 
 	/**
 	 * 月会費詳細リストインデックス
@@ -238,18 +206,6 @@ public class Hmma024E4Page extends Hmma024Page {
 	public transient Hmma024E4Logic hmma024E4Logic;
 
 	/**
-	 * サムネイルURL(一括入力)
-	 */
-	public List<String> thumbnailImageUrlCopyList;
-
-	/**
-	 * 最小治療期間
-	 */
-	@PageScope
-	@LongRange(minimum = 0, maximum = 1440, target = "doSetValue")
-	public Integer minimumTreatmentInterval;
-
-	/**
 	 * @return
 	 * @throws Exception
 	 */
@@ -270,22 +226,7 @@ public class Hmma024E4Page extends Hmma024Page {
 				monthlyMembershipFeeGoodsDetailsDtoItems.add(mmfgd);
 
 			}
-
-
 		} else {
-			if (isCustomizeRinx()) {
-				for (MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto : monthlyMembershipFeeGoodsDetailsDtoItems) {
-					if (monthlyMembershipFeeGoodsDetailsDto.getThumbnailImageUrl() == null) {
-						//画像ファイルを本フォルダからテンポラリフォルダにコピーする
-						String imageUrl = hmma024E4Logic.copyImageTotemp(this,
-								monthlyMembershipFeeGoodsDetailsDto.getRoundNo(),
-								monthlyMembershipFeeGoodsDetailsDto.getGoodsId(), "test");
-						//画像URLをコースチケット詳細リストにつめる。
-						monthlyMembershipFeeGoodsDetailsDto.setThumbnailImageUrl(imageUrl);
-					}
-				}
-			}
-
 			//バックアップ
 			if (this.monthlyMembershipFeeGoodsDetailsDtoItemsBackup == null) {
 				this.monthlyMembershipFeeGoodsDetailsDtoItemsBackup = new ArrayList<MonthlyMembershipFeeGoodsDetailsDto>();
@@ -360,8 +301,7 @@ public class Hmma024E4Page extends Hmma024Page {
         saveMonthlyMembershipFeeGoodsDetailsDtoDispItems();
         String err = "";
         for (MonthlyMembershipFeeGoodsDetailsDto mmfgDto : this.monthlyMembershipFeeGoodsDetailsDtoItems) {
-            if (GrStr.isBlank(mmfgDto.getSmmfgName()) || mmfgDto.getWorkingMins() == null || mmfgDto.getAvalablePrice() == null
-            		|| (mmfgDto.getMinimumTreatmentInterval() != null &&  mmfgDto.getMinimumTreatmentInterval() < 0)) {
+			if (GrStr.isBlank(mmfgDto.getSmmfgName()) || mmfgDto.getWorkingMins() == null || mmfgDto.getAvalablePrice() == null) {
                 if (!"".equals(err)) {
                     err += "、";
                 }
@@ -571,8 +511,6 @@ public class Hmma024E4Page extends Hmma024Page {
 					mmfgDto.setAbbreviateSmmfgName(mmfgDispDto.getAbbreviateSmmfgName());
 					mmfgDto.setWorkingMins(mmfgDispDto.getWorkingMins());
 					mmfgDto.setAvalablePrice(mmfgDispDto.getAvalablePrice());
-					mmfgDto.setThumbnailImageUrl(mmfgDispDto.getThumbnailImageUrl());
-					mmfgDto.setMinimumTreatmentInterval(mmfgDispDto.getMinimumTreatmentInterval());
 					break;
 				}
 			}
@@ -670,28 +608,6 @@ public class Hmma024E4Page extends Hmma024Page {
 
 		return "linkSubmit('includeChildBody:hmma024E4Form:pageLimit024E4Items:" + this.pageLimit024E4Index
 				+ ":doSelectPageLimit');";
-	}
-
-	/**
-	 * ファイルアップロードのオンチェンジイベント
-	 * @return
-	 */
-	public String getuploadThumbnailFileOnchange() {
-
-		return "linkSubmit('includeChildBody:hmma024E4Form:monthlyMembershipFeeGoodsDetailsDtoDispItems:"
-				+ this.monthlyMembershipFeeGoodsDetailsDtoDispIndex + ":doThumbnailFileUpLoad');";
-
-	}
-
-	/**
-	 * サムネイル画像ファイル削除のオンクリックイベント
-	 * @return
-	 */
-	public String getDoThumbnaiFileDelLinkOnclick() {
-
-		return "linkSubmit('includeChildBody:hmma024E4Form:monthlyMembershipFeeGoodsDetailsDtoDispItems:"
-				+ this.monthlyMembershipFeeGoodsDetailsDtoDispIndex + ":doThumbnaiFileDel');";
-
 	}
 
 	/**
@@ -793,141 +709,6 @@ public class Hmma024E4Page extends Hmma024Page {
 	}
 
 	/**
-	 * テンポラリフォルダ名の作成
-	 * @return
-	 */
-	private String createTempDirName() {
-		return GrDate.getSysDateTimeStr("yyMMddHHmmssSSS") + "_" + GrStr.getRandomStr();
-	}
-
-	/**
-	 * サムネイル画像の有無
-	 * @return
-	 */
-	public boolean isUpedthumbnailImage() {
-
-		MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto = monthlyMembershipFeeGoodsDetailsDtoDispItems
-				.get(monthlyMembershipFeeGoodsDetailsDtoDispIndex);
-		if (GrStr.isBlank(monthlyMembershipFeeGoodsDetailsDto.getThumbnailImageUrl())) {
-			return false;
-		} else {
-			return true;
-		}
-	}
-
-	/**
-	 * サムネイル画像のurl
-	 * @return
-	 */
-	public String getthumbnailImageSrc() {
-
-		MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto = monthlyMembershipFeeGoodsDetailsDtoDispItems
-				.get(monthlyMembershipFeeGoodsDetailsDtoDispIndex);
-		return GrStr.nullChanged(monthlyMembershipFeeGoodsDetailsDto.getThumbnailImageUrl(), "");
-	}
-
-	/**
-	 * サムネイル画像の削除
-	 * @return
-	 * @throws IOException
-	 */
-	public Class<?> doThumbnaiFileDel() throws IOException {
-
-		MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto = monthlyMembershipFeeGoodsDetailsDtoDispItems
-				.get(monthlyMembershipFeeGoodsDetailsDtoDispIndex);
-
-		thumbnailImageUrlMonthlyMembership = monthlyMembershipFeeGoodsDetailsDto.getThumbnailImageUrl();
-
-		monthlyMembershipFeeGoodsDetailsDto.setThumbnailImageUrl(null);
-		return null;
-	}
-
-	/**
-	 * サムネイル画像のアップロード（一括入力）
-	 * @return
-	 * @throws IOException
-	 */
-	public Class<?> doThumbnailFileUpLoadCopy() throws IOException, InterruptedException {
-
-		if (tempFolder2 == null) {
-			tempFolder2 = createTempDirName();
-		}
-		//ファイルアップロード
-		if (null != this.uploadThumbnailFileCopy) {
-			//画像ファイルの拡張子チェック
-			if (!GrFile.isImageFile(uploadThumbnailFileCopy.getName(), false)) {
-				throw new SRuntimeException("Eapp1244");
-			}
-       //画像ファイルのサイズチェック100KB
-			if (uploadThumbnailFileCopy.getSize() > 100000) {
-				throw new SRuntimeException("Eapp1246");
-			}
-
-			String realPath = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY);
-
-			String wFilePath = realPath + File.separator + HmConst.COMPANY_FOLDER_NAME + File.separator
-					+ this.hansokuUserDto.getCompanyCd() + File.separator + HmConst.GOODS_FOLDER_NAME + File.separator
-					+ "temp" + File.separator + tempFolder2 + File.separator + HmConst.GOODS_THUMBNAIL_FOLDER_NAME;
-			//アップロード済みファイルの削除
-			GrFile.del(wFilePath);
-			GrFile.makeDirectory(wFilePath);
-
-			wFilePath = wFilePath + File.separator + GrStr.getRandomStr() + "."
-					+ GrFile.getExtention(uploadThumbnailFileCopy.getName());
-			//アップロード
-			this.hmCommonLogic.uploadFile(this.uploadThumbnailFileCopy, wFilePath);
-
-			thumbnailImageUrlCopy = wFilePath.replace(realPath + File.separator,
-					this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY));
-			thumbnailImageUrlCopy = thumbnailImageUrlCopy.replace(File.separator, "/");
-
-		}
-		return null;
-	}
-
-	/**
-	 * サムネイル画像の削除(一括入力)
-	 * @return
-	 * @throws IOException
-	 */
-	public Class<?> doThumbnaiFileDelCopy() throws IOException {
-
-		String wFilePath = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) + File.separator
-				+ HmConst.COMPANY_FOLDER_NAME + File.separator + this.hansokuUserDto.getCompanyCd() + File.separator
-				+ HmConst.GOODS_FOLDER_NAME + File.separator + "temp" + File.separator + tempFolder2 + File.separator
-				+ HmConst.GOODS_THUMBNAIL_FOLDER_NAME + File.separator
-				+ GrFile.getFnameFromUrl(thumbnailImageUrlMonthlyMembership);
-		//アップロード済みファイルの削除
-		GrFile.del(wFilePath);
-
-		thumbnailImageUrlMonthlyMembership = null;
-
-		return null;
-	}
-
-	/**
-	 * サムネイル画像の有無(一括)
-	 * @return
-	 */
-	public boolean isUpedthumbnailImageCopy() {
-
-		if (GrStr.isBlank(thumbnailImageUrlCopy)) {
-			return false;
-		} else {
-			return true;
-		}
-	}
-
-	/**
-	 * サムネイル画像のurl(一括)
-	 * @return
-	 */
-	public String getthumbnailImageCopySrc() {
-
-		return thumbnailImageUrlCopy;
-	}
-
-	/**
 	 * 全てコピーする
 	 * @return
 	 * @throws Exception
@@ -953,16 +734,9 @@ public class Hmma024E4Page extends Hmma024Page {
 			if (avalablePriceCopy != null) {
 				mmfgDto2.setAvalablePrice(avalablePriceCopy);
 			}
-			//最低施術間隔（日数）
-			if (minimumTreatmentIntervalCopy != null) {
-				mmfgDto2.setMinimumTreatmentInterval(minimumTreatmentIntervalCopy);
-			}
-
 		}
 		this.serch(false);
 
 		return null;
 	}
-
 }
-

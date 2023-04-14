@@ -6,7 +6,7 @@
 *
 **********************************************************************/
 var EquipmentTimeRow = function( sID, sCate, sName, rseDeleteFlag,
-		reservationStartTime, reservationEndTime, startTime, endTime, sliderInTDLeft, sliderInTDWidth, salesRoundNo, ctdName ) {
+		reservationStartTime, reservationEndTime, startTime, endTime, sliderInTDLeft, sliderInTDWidth, salesRoundNo, ctdName, smmftRoundNo, smmfgName ) {
 	//Constructor
 	this.sID = sID.replace("\.", "-DOT-");
 	this.sCate = sCate;
@@ -33,6 +33,11 @@ var EquipmentTimeRow = function( sID, sCate, sName, rseDeleteFlag,
 	this.salesRoundNo = salesRoundNo;
 	//コースチケット施術名称
 	this.ctdName = ctdName;
+	
+	//月額料金チケットの施術回数
+	this.smmftRoundNo = smmftRoundNo;
+	//月会費チケット施術名
+	this.smmfgName = smmfgName;
 };
 
 /* *****************************************
@@ -57,8 +62,14 @@ EquipmentTimeRow.prototype.addChild = function()
 			';
 
 	//コースチケット施術名称
-	if (this.salesRoundNo != "" && this.ctdName != "") {
+	if (this.salesRoundNo && this.ctdName) {
 		this.createdRow +='<p>' + this.salesRoundNo + ':' + this.ctdName + '&nbsp;</p> \
+			';
+	}
+
+	//月会費チケット 施術名
+	if (this.smmftRoundNo && this.smmfgName) {
+		this.createdRow += '<p>' + this.smmftRoundNo + ':' + this.smmfgName + '&nbsp;</p> \
 			';
 	}
 

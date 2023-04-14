@@ -137,16 +137,16 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					// 月額券を解約する際の販売員の集計。
 					Integer sstcount = salesStaffTaxDao.countSalesStaffTaxSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo(),
 							salesMonthlyMembershipFeePaymentDto.getRegistKbn());
 					if (sstcount > 0) {
 						// 月額券解約時の販売人員税の削除。
 						salesStaffTaxDao.deleteSalesStaffTaxSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo(),
 								salesMonthlyMembershipFeePaymentDto.getRegistKbn());
@@ -155,15 +155,15 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					//月額券を解約した場合の販売人員税の合算。
 					Integer sscount = salesStaffDao.countSalesStaffSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo(),
 							salesMonthlyMembershipFeePaymentDto.getRegistKbn());
 					if (sscount > 0) {
 						salesStaffDao.deleteSalesStaffSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo(),
 								salesMonthlyMembershipFeePaymentDto.getRegistKbn());
@@ -172,15 +172,15 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					// 月額チケットを解約した場合の販売明細の集計です。
 					Integer sdcount = salesDetailsDao.countSalesDatailsSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					if (sdcount > 0) {
 						// 月額券の解約時の販売明細の削除。
 						salesDetailsDao.deleteSalesDatailsSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					}
@@ -188,16 +188,16 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					// 月額チケットを解約する場合の売上明細税の合計計算。
 					Integer sdtcount = salesDetailsTaxDao.countSalesDatailsTaxSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					if (sdtcount > 0) {
 						// 月額券の解約時の売上明細税の削除。
 						salesDetailsTaxDao.deleteSalesDatailsTaxSmmfp(
 								salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					}
@@ -205,29 +205,29 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					// 月額チケット解約時の販売商品の累計。
 					Integer sgcount = salesGroupDao.countSalesGroupSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo()); 
 					if (sgcount > 0) {
 						// 月額チケットの解約時に販売グループを削除する。
 						salesGroupDao.deleteSalesGroupSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					}
 
 					// 月額利用券解約時のハイヤー購入の累計。
 					Integer hpcount = hirePurchaseDao.countHirePurchaseSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					if (hpcount > 0) {
 						// 月額利用券を解約した場合の割賦購入の削除。
 						hirePurchaseDao.deleteHirePurchaseSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					}
@@ -235,16 +235,16 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					// 月額利用券解約時のハイヤー購入明細の集計です。
 					Integer hpdcount = hirePurchaseDetailsDao.countHirePurchaseDetailsSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					if (hpdcount > 0) {
 						// 月額利用券を解約する際の割賦購入明細の削除。
 						hirePurchaseDetailsDao.deleteHirePurchaseDetailsSmmfp(
 								salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesDetailsNo());
 					}
@@ -252,40 +252,40 @@ public class Hmma024E9Logic extends Hmma024Logic {
 					// 月額定期券を解約した場合のポイント加算の累計です。
 					Integer paacount = pointAddAddDao.countPointAddAddSmmfp(
 							salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					if (paacount > 0) {
 						// 月額定期券を解約する場合のポイント加算の削除について
 						pointAddAddDao.deletePointAddAddSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					}
 
 					// 月額チケットを解約した場合の累計販売枚数です。
 					Integer scount = salesDao.salesCountSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					if (scount > 0) {
 						// 月額券を解約した場合の販売の削除。
 						salesDao.deleteSalesSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					}
 
 					// 月額利用券を解約した場合の消費税の合計金額です。
 					Integer stcount = salesTaxDao.salesTaxCountSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-							salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-							salesMonthlyMembershipFeePaymentDto.getTermId(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+							salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 							salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					if (stcount > 0) {
 						// 月額券の解約時の消費税の削除について。
 						salesTaxDao.deleteSalesTaxSmmfp(salesMonthlyMembershipFeePaymentDto.getCompanyCd(),
-								salesMonthlyMembershipFeePaymentDto.getOfficeCd(),
-								salesMonthlyMembershipFeePaymentDto.getTermId(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpOfficeCd(),
+								salesMonthlyMembershipFeePaymentDto.getSmmfpTermId(),
 								salesMonthlyMembershipFeePaymentDto.getSmmfpSalesNo());
 					}
 

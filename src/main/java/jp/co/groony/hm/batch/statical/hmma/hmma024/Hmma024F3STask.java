@@ -964,7 +964,7 @@ public class Hmma024F3STask extends HmSTask {
 		feePayment.setSaleProceeds(salesFeeGoodsDto.getSaleProceeds());
 		feePayment.setStatus(salesFeeGoodsDto.getStatus());
 		feePayment.setSmmfpOfficeCd(sales.getOfficeCd());
-		feePayment.setSmmfpTermId(Integer.parseInt(sales.getSalTermId()));
+		feePayment.setSmmfpTermId(sales.getSalTermId());
 		feePayment.setRegUser(HmConst.BATCH_SYSTEM_USERID);
 		feePayment.setRegDate(GrDate.getSysTimestamp());
 		feePayment.setUpdUser(HmConst.BATCH_SYSTEM_USERID);

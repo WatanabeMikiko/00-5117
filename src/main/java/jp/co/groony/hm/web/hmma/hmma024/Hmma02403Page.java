@@ -909,13 +909,11 @@ public class Hmma02403Page extends Hmma024Page {
         	totalAvailablePrice = null;
 		}
 
+		// 月会費への表示設定
+		if (monthlyMembershipFeeGoodsDetailsDtoItems == null) {
+			monthlyMembershipFeeGoodsDetailsDtoItems = hmma02403Logic.selectMMFGoodsDetails(this.getHansokuUserDto().getCompanyCd(), this.goodsDto4Upd.getGdsGoodsId());
+		}
 
-		
-		//月会費への表示設定
-		if(monthlyMembershipFeeGoodsDetailsDtoItems==null) {
-				monthlyMembershipFeeGoodsDetailsDtoItems=monthlyMembershipFeeGoodsDetailsDao.selectByGoodsId(this.getHansokuUserDto().getCompanyCd(), this.goodsDto4Upd.getGdsGoodsId());
-			}
-		
 		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn)
 				&& monthlyMembershipFeeGoodsDetailsDtoItems != null && monthlyMembershipFeeGoodsDetailsDtoItems.size() > 0) {
 
@@ -1278,8 +1276,8 @@ public class Hmma02403Page extends Hmma024Page {
 		
 		//月会費への表示設定
 		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn) && !this.ticketAccountInputFlg) {
-			monthlyMembershipFeeGoodsDto =
-				monthlyMembershipFeeGoodsDao.selectById(this.getHansokuUserDto().getCompanyCd(), this.goodsDto4Upd.getGdsGoodsId());
+			monthlyMembershipFeeGoodsDto = hmma02403Logic.selectMMFGoods(this.getHansokuUserDto().getCompanyCd(),
+					this.goodsDto4Upd.getGdsGoodsId());
 			//期限日
 			deadLine=monthlyMembershipFeeGoodsDto.getDeadLine();
 			//売上計上日
@@ -2806,7 +2804,7 @@ public class Hmma02403Page extends Hmma024Page {
 	 * 特定機材設定 コースチケット回数
 	 * @return
 	 */
-	public int getRoundNo() {
+	public int getCtRoundNo() {
 
 		return courseTicketsDetailsDtoIndex+1;
 	}

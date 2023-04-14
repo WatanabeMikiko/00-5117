@@ -51,7 +51,12 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 回目
 	 */
 	private Integer roundNo;
-	
+
+	/**
+	 * 回目
+	 */
+	private Integer smmftRoundNo;
+
 	/**
 	 * 回目（オリジナル）
 	 */
@@ -135,6 +140,11 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 予約特定機材リスト
 	 */
 	private List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoItems;
+	
+	/**
+	 * 予約特定機材リスト バックアップ（設定画面の戻る用）
+	 */
+	private List<ReservationSpecificEquipmentDto> backReservationSpecificEquipmentDtoItems;
 
 	/**
 	 * 登録日付
@@ -331,7 +341,22 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setRoundNo(Integer roundNo) {
 		this.roundNo = roundNo;
 	}
-	
+
+	/**
+	 *
+	 * @return smmftRoundNo
+	 */
+	public Integer getSmmftRoundNo() {
+		return smmftRoundNo;
+	}
+
+	/**
+	 * @param smmftRoundNo 設定する smmftRoundNo
+	 */
+	public void setSmmftRoundNo(Integer smmftRoundNo) {
+		this.smmftRoundNo =smmftRoundNo;
+	}
+
 	/**
 	 *
 	 * @return orgRoundNo
@@ -862,6 +887,21 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setReservationSpecificEquipmentDtoItems(
 			List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoItems) {
 		this.reservationSpecificEquipmentDtoItems = reservationSpecificEquipmentDtoItems;
+	}
+	
+	/**
+	 * @return backReservationSpecificEquipmentDtoItems
+	 */
+	public List<ReservationSpecificEquipmentDto> getBackReservationSpecificEquipmentDtoItems() {
+		return backReservationSpecificEquipmentDtoItems;
+	}
+
+	/**
+	 * @param backReservationSpecificEquipmentDtoItems セットする backReservationSpecificEquipmentDtoItems
+	 */
+	public void setBackReservationSpecificEquipmentDtoItems(
+			List<ReservationSpecificEquipmentDto> backReservationSpecificEquipmentDtoItems) {
+		this.backReservationSpecificEquipmentDtoItems = backReservationSpecificEquipmentDtoItems;
 	}
 	
 	public SalesMonthlyMembershipFeeTicketsDto clone() {

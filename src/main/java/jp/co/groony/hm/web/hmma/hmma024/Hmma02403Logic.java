@@ -976,9 +976,7 @@ public class Hmma02403Logic extends Hmma024Logic {
 					dto.setAvalablePrice(monthlyMembershipFeeGoodsDetailsDto.getAvalablePrice());
                     //更新ユーザ
 					dto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-                    //最小療期間
-					dto.setMinimumTreatmentInterval(monthlyMembershipFeeGoodsDetailsDto.getMinimumTreatmentInterval());
-                	             
+
                     try {
                     	monthlyMembershipFeeGoodsDeatailsDao.update(dto);
             		}catch (NotSingleRowUpdatedRuntimeException e){
@@ -1596,6 +1594,29 @@ public class Hmma02403Logic extends Hmma024Logic {
 	public GoodsDto selectGoods(final Integer companyCd, final String goodsId){
 
 		return this.goodsDao.selectById2(companyCd, goodsId);
+	}
+
+	/**
+	 * 月会費商品取得
+	 * 
+	 * @param
+	 * @return
+	 */
+	public MonthlyMembershipFeeGoodsDto selectMMFGoods(final Integer companyCd, final String goodsId) {
+
+		return this.monthlyMembershipFeeGoodsDao.selectById(companyCd, goodsId);
+	}
+
+	/**
+	 * 月会費商品チケット詳細
+	 * 
+	 * @param
+	 * @return
+	 */
+	public List<MonthlyMembershipFeeGoodsDetailsDto> selectMMFGoodsDetails(final Integer companyCd,
+			final String goodsId) {
+
+		return this.monthlyMembershipFeeGoodsDeatailsDao.selectByGoodsId(companyCd, goodsId);
 	}
 
 	/**

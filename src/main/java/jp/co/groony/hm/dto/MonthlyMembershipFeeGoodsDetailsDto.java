@@ -5,7 +5,6 @@ import java.sql.Timestamp;
 
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
-import org.seasar.teeda.extension.util.UploadedFile;
 
 @Bean(table = "monthly_membership_fee_goods_details")
 public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
@@ -74,26 +73,6 @@ public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 	 * 削除フラグ
 	 */
 	private boolean delflg;
-
-	/**
-	 * 画面からの入力用施術時間
-	 */
-	private Integer inputWorkingMins;
-
-	/**
-	 * サムネイルURL
-	 */
-	private String thumbnailImageUrl;
-
-	/**
-	 * サムネイルファイル
-	 */
-	private UploadedFile uploadThumbnailFile;
-
-	/**
-	 * 最小療期間
-	 */
-	private Integer minimumTreatmentInterval;
 
 	/**
 	 *
@@ -298,71 +277,6 @@ public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 	}
 
 	/**
-	 *
-	 * @return thumbnailImageUrl
-	 */
-	public String getThumbnailImageUrl() {
-		return thumbnailImageUrl;
-	}
-
-	/**
-	 *
-	 * @param thumbnailImageUrl 設定する ThumbnailImageUrl
-	 */
-	public void setThumbnailImageUrl(String thumbnailImageUrl) {
-		this.thumbnailImageUrl = thumbnailImageUrl;
-	}
-
-	/**
-	 *
-	 * @return uploadThumbnailFile
-	 */
-	public UploadedFile getUploadThumbnailFile() {
-		return uploadThumbnailFile;
-	}
-
-	/**
-	 *
-	 * @param uploadThumbnailFile 設定する UploadThumbnailFile
-	 */
-	public void setUploadThumbnailFile(UploadedFile uploadThumbnailFile) {
-		this.uploadThumbnailFile = uploadThumbnailFile;
-	}
-
-	/**
-	 *
-	 * @return inputWorkingMins
-	 */
-	public Integer getInputWorkingMins() {
-		return inputWorkingMins;
-	}
-
-	/**
-	 *
-	 * @param inputWorkingMins 設定する InputWorkingMins
-	 */
-	public void setInputWorkingMins(Integer inputWorkingMins) {
-		this.inputWorkingMins = inputWorkingMins;
-	}
-
-	/**
-	 *
-	 * @return minimumTreatmentInterval
-	 */
-	@Column("minimum_treatment_interval")
-	public Integer getMinimumTreatmentInterval() {
-		return minimumTreatmentInterval;
-	}
-
-	/**
-	 *
-	 * @param minimumTreatmentInterval 設定する minimumTreatmentInterval
-	 */
-	public void setMinimumTreatmentInterval(Integer minimumTreatmentInterval) {
-		this.minimumTreatmentInterval = minimumTreatmentInterval;
-	}
-
-	/**
 	 * クローン
 	 */
 	public MonthlyMembershipFeeGoodsDetailsDto clone() {
@@ -379,8 +293,6 @@ public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 		monthlyMembershipFeeGoodsDetailsDto.regUser = this.regUser;
 		monthlyMembershipFeeGoodsDetailsDto.regDate = this.regDate;
 		monthlyMembershipFeeGoodsDetailsDto.updUser = this.updUser;
-		monthlyMembershipFeeGoodsDetailsDto.minimumTreatmentInterval = this.minimumTreatmentInterval;
-		monthlyMembershipFeeGoodsDetailsDto.inputWorkingMins = this.inputWorkingMins;
 
 		return monthlyMembershipFeeGoodsDetailsDto;
 	}

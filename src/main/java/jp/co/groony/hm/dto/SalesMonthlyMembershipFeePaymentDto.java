@@ -84,7 +84,7 @@ public class SalesMonthlyMembershipFeePaymentDto implements Serializable {
 	/**
 	 * 売上計上端末ID
 	 */
-	private Integer smmfpTermId;
+	private String smmfpTermId;
 	
 	/**
 	 * 売上計上レシート番号
@@ -444,14 +444,14 @@ public class SalesMonthlyMembershipFeePaymentDto implements Serializable {
 	 * @return smmfpTermId
 	 */
 	@Column("smmfp_term_id")
-	public Integer getSmmfpTermId() {
+	public String getSmmfpTermId() {
 		return smmfpTermId;
 	}
 
 	/**
 	 * @param smmfpTermId 設定する smmfpTermId
 	 */
-	public void setSmmfpTermId(Integer smmfpTermId) {
+	public void setSmmfpTermId(String smmfpTermId) {
 		this.smmfpTermId = smmfpTermId;
 	}
 

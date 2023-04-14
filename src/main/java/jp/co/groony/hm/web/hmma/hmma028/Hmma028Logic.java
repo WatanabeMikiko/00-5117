@@ -1509,8 +1509,8 @@ public class Hmma028Logic extends HmmaLogic {
                 	reservationSpecificEquipmentDto.setTermId(rDto.getTermId());
                 	reservationSpecificEquipmentDto.setReservationCd(rDto.getReservationCd());
                 	reservationSpecificEquipmentDto.setReservationDate(rDto.getReservationDate());
-                	reservationSpecificEquipmentDto.setSmmftOfficeCd(salesMonthlyMembershipFeeTicketsDto.getReserveOfficeCd());
-                	reservationSpecificEquipmentDto.setSmmftTermId(salesMonthlyMembershipFeeTicketsDto.getReserveTermId());
+                	reservationSpecificEquipmentDto.setSmmftOfficeCd(salesMonthlyMembershipFeeTicketsDto.getOfficeCd());
+                	reservationSpecificEquipmentDto.setSmmftTermId(salesMonthlyMembershipFeeTicketsDto.getTermId());
                 	reservationSpecificEquipmentDto.setSmmftSmmfgNo(salesMonthlyMembershipFeeTicketsDto.getSmmfgNo());
                 	reservationSpecificEquipmentDto.setSmmftSmmfpNo(salesMonthlyMembershipFeeTicketsDto.getSmmfpNo());
                 	reservationSpecificEquipmentDto.setSmmftSmmftNo(salesMonthlyMembershipFeeTicketsDto.getSmmftNo());

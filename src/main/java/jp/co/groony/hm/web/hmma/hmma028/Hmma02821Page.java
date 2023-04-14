@@ -12,6 +12,7 @@ import jp.co.groony.hm.dto.PosSystemManageDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SpecificEquipmentDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
@@ -86,6 +87,13 @@ public class Hmma02821Page extends Hmma028Page {
 	 */
 	@SubapplicationScope
 	public List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems;
+	
+	/**
+	 * 選択した月額チケットの詳細
+	 */
+	@SubapplicationScope
+	public List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems;
+	
 
 /*----------------------------------------------*/
 /* 画面保持項目									*/
@@ -334,6 +342,18 @@ public class Hmma02821Page extends Hmma028Page {
 	 */
 	@PageScope
 	public String ctdName;
+	
+	/**
+	 * 月間チケット取扱回数
+	 */
+	@PageScope
+	public Integer smmftRoundNo;
+	
+	/**
+	 * 月会費チケット 施術名
+	 */
+	@PageScope
+	public String smmfgName;
 
 /*----------------------------------------------*/
 /* メンバ変数									*/
@@ -425,6 +445,18 @@ public class Hmma02821Page extends Hmma028Page {
     			salesCourseTicketsDetailsDto.setBackReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
     		}
     	}
+    	
+    	//予約済みの月額料金チケットの特定機器リストのバックアップ
+    	if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+    		for (SalesMonthlyMembershipFeeTicketsDto smmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+    			smmft.setSmmftRoundNo(smmft.getRoundNo());
+    			List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoList = new ArrayList<ReservationSpecificEquipmentDto>();
+    			for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : smmft.getReservationSpecificEquipmentDtoItems()) {
+    				reservationSpecificEquipmentDtoList.add(reservationSpecificEquipmentDto.clone());
+    			}
+    			smmft.setBackReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
+    		}
+    	}
 
 		return null;
 	}
@@ -476,6 +508,21 @@ public class Hmma02821Page extends Hmma028Page {
     		}
 		}
 
+		//特定機器の登録（月会費チケット）
+		for (SalesMonthlyMembershipFeeTicketsDto smmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+
+    		for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : smmft.getReservationSpecificEquipmentDtoItems()) {
+
+    			if (reservationSpecificEquipmentDto.getRseDeleteFlag() != null && reservationSpecificEquipmentDto.getRseDeleteFlag()) {
+    				continue;
+    			}
+            	reservationSpecificEquipmentDto.setRseStartTime(GrDate.combineDateTime(this.reservationDate, reservationSpecificEquipmentDto.getRseStartTime(), "SECOND"));
+            	reservationSpecificEquipmentDto.setRseEndTime(GrDate.combineDateTime(this.reservationDate, reservationSpecificEquipmentDto.getRseEndTime(), "SECOND"));
+
+       			useReservationSpecificEquipmentDtoList.add(reservationSpecificEquipmentDto);
+    		}
+		}
+		
 		//予約管理アラート設定
 		PosSystemManageDto posSystemManageDto = this.hmma02821Logic.getPosSystemManageDto(this.getHansokuUserDto().getCompanyCd(), this.officeCd);
 		if (posSystemManageDto == null) {
@@ -528,6 +575,18 @@ public class Hmma02821Page extends Hmma028Page {
     			}
     		}
     	}
+    	
+    	//予約月会費チケット
+    	if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+    		for (SalesMonthlyMembershipFeeTicketsDto smmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+    			smmft.getBackReservationSpecificEquipmentDtoItems().clear();
+    			smmft.setBackReservationSpecificEquipmentDtoItems(null);
+    			//アラートOK
+    			for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : smmft.getReservationSpecificEquipmentDtoItems()) {
+        			reservationSpecificEquipmentDto.setReserveAlertOKFlg(this.alertMessageFlg);
+    			}
+    		}
+    	}
 
 		if(this.tentativeFlg) {
     		// 仮予約
@@ -573,6 +632,21 @@ public class Hmma02821Page extends Hmma028Page {
     			salesCourseTicketsDetailsDto.setBackReservationSpecificEquipmentDtoItems(null);
     		}
     	}
+    	
+    	//予約月会費チケット
+    	if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+    		for (SalesMonthlyMembershipFeeTicketsDto smmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+    			List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoList = new ArrayList<ReservationSpecificEquipmentDto>();
+    			for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : smmft.getBackReservationSpecificEquipmentDtoItems()) {
+    				reservationSpecificEquipmentDtoList.add(reservationSpecificEquipmentDto.clone());
+    			}
+    			smmft.getReservationSpecificEquipmentDtoItems().clear();
+    			smmft.setReservationSpecificEquipmentDtoItems(null);
+    			smmft.setReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
+    			smmft.getBackReservationSpecificEquipmentDtoItems().clear();
+    			smmft.setBackReservationSpecificEquipmentDtoItems(null);
+    		}
+    	}
 
 		if(this.tentativeFlg) {
     		// 仮予約
@@ -608,6 +682,17 @@ public class Hmma02821Page extends Hmma028Page {
 			for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
 				if (salesCourseTicketsDetailsDto.getReservationSpecificEquipmentDtoItems() != null) {
 					for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : salesCourseTicketsDetailsDto.getReservationSpecificEquipmentDtoItems()) {
+						equipmentIdList.add(reservationSpecificEquipmentDto.getEquipmentId());
+					}
+				}
+			}
+		}
+		
+		//予約月会費チケット専用機器
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto smmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				if (smmft.getReservationSpecificEquipmentDtoItems() != null) {
+					for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : smmft.getReservationSpecificEquipmentDtoItems()) {
 						equipmentIdList.add(reservationSpecificEquipmentDto.getEquipmentId());
 					}
 				}

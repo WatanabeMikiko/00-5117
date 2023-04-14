@@ -1861,6 +1861,15 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 				}
 			}
 		}
+		
+		//予約月会費チケット
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for (SalesMonthlyMembershipFeeTicketsDto smmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				if (smmft.getReservationSpecificEquipmentDtoItems() != null && smmft.getReservationSpecificEquipmentDtoItems().size() > 0) {
+					return true;
+				}
+			}
+		}
 
 		return false;
 	}
