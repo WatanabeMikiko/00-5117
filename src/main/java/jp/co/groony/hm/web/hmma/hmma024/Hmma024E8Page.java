@@ -15,30 +15,29 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeePaymentDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 
 public class Hmma024E8Page extends Hmma024Page {
-	
+
 	/**
 	 * 購入済月会費商品支払TBL DTO passed from parent Screen (hmma-月会費制-購入一覧-継続履歴)
 	 */
 	@SubapplicationScope
 	public SalesMonthlyMembershipFeePaymentDto targetSalesMonthlyMembershipFeePaymentDto;
-	
+
 	/**
 	 * Items index for 購入済月会費商品チケット
 	 */
 	@PageScope
 	public int salesMonthlyMembershipFeeTicketsIndex;
-	
+
 	/**
 	 * Items list for 購入済月会費商品チケット
 	 */
 	@PageScope
 	public List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsItems;
-	
+
 	/**
 	 * 店舗コード
 	 */
@@ -56,13 +55,13 @@ public class Hmma024E8Page extends Hmma024Page {
 	 */
 	@PageScope
 	public Integer smmfgNo;
-	
+
 	/**
 	 * 月会費支払No
 	 */
 	@PageScope
 	public Integer smmfpNo;
-	
+
 	/**
 	 * 登録区分
 	 */
@@ -80,13 +79,13 @@ public class Hmma024E8Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String contractPersonnel;
-	
+
 	/**
 	 * 売上店舗名
 	 */
 	@PageScope
 	public String ofName;
-	
+
 	/**
 	 * 顧客名
 	 */
@@ -98,7 +97,7 @@ public class Hmma024E8Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String kyaPublicKaiinNo;
-	
+
 	/**
 	 * 商品名
 	 */
@@ -111,115 +110,114 @@ public class Hmma024E8Page extends Hmma024Page {
 	@PageScope
 	@NumberConverter(pattern="#,###")
 	public Integer salesAmount;
-	
+
 	/**
 	 * 決済方法
 	 */
 	@PageScope
 	public String accountSettlementMethod;
-	
+
 	/**
 	 * 決済方法
 	 */
 	@PageScope
 	public String paymentMethod;
-	
+
 	/**
 	 * 売上計上日
 	 */
 	@PageScope
-	@DateTimeConverter(pattern = "yyyy/MM/dd")
-	public Date nextSalesPostingDate;
-	
+	public Integer salesPostingDay;
+
 	/**
 	 * 売上計上日
 	 */
 	@PageScope
 	@DateTimeConverter(pattern = "yyyy/MM/dd")
 	public Date salesPostingDate;
-	
+
 	/**
 	 * 回目
 	 */
 	@PageScope
 	public Integer roundNo;
-	
+
 	/**
 	 * 施術名称
 	 */
 	@PageScope
 	public String smmfgName;
-	
+
 	/**
 	 * 予約年月日
 	 */
 	@PageScope
 	@TimestampConverter(pattern="yyyy/MM/dd HH:mm")
 	public Timestamp reservationStartTime;
-	
+
 	/**
 	 * 使用店舗名
 	 */
 	@PageScope
 	public String storeName;
-	
+
 	/**
 	 * レシート番号
 	 */
 	@PageScope
 	public String receiptNo;
-	
+
 	/**
 	 * 利用回数/月間
 	 */
 	@PageScope
 	public String numberOfUsesPerMonth;
-	
+
 	/**
 	 * ステータス (0:継続、1:売掛、2:休会、3:退会、4:停止)
 	 */
 	@PageScope
 	public String accountingStatus;
-	
+
 	/**
 	 * 施術時間 (分)
 	 */
 	@PageScope
 	public Integer workingMins;
-	
+
 	/**
 	 * 売上金額
 	 */
 	@PageScope
 	@NumberConverter(pattern="#,###")
 	public Integer saleProceeds;
-	
+
 	/**
 	 * 利用済み区分
 	 */
 	@PageScope
 	public Integer usedKbn;
-	
+
 	/**
 	 * 予約した端末ID
 	 */
 	@PageScope
 	private String reservedTermId;
-	
+
 	/**
 	 * 利用日
 	 */
 	@PageScope
 	@TimestampConverter(pattern="yyyy/MM/dd")
 	public Timestamp usedDate;
-	
+
 	/**
 	 * 有効期限
 	 */
 	@PageScope
 	@TimestampConverter(pattern="yyyy/MM/dd")
 	public Date usageStartDate;
-	
+
 	/**
 	 * 有効期限
 	 */
@@ -227,15 +225,15 @@ public class Hmma024E8Page extends Hmma024Page {
 	@DateTimeConverter(pattern = "yyyy/MM/dd")
 	public Date effectiveStartDate;
 
-	
+
 	/**
 	 * 有効期限
 	 */
 	@PageScope
 	@DateTimeConverter(pattern = "yyyy/MM/dd")
 	public Date dateOfExpiry;
-	
-	
+
+
 	/*----------------------------------------------*/
 	/* ページ遷移操作情報 */
 	/*----------------------------------------------*/
@@ -328,15 +326,15 @@ public class Hmma024E8Page extends Hmma024Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
-		
+
 		//画面権限のチェック
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
-		
+
 		this.officeCd = targetSalesMonthlyMembershipFeePaymentDto.getOfficeCd();
 		this.termId = targetSalesMonthlyMembershipFeePaymentDto.getTermId();
 		this.smmfgNo = targetSalesMonthlyMembershipFeePaymentDto.getSmmfgNo();
@@ -358,37 +356,37 @@ public class Hmma024E8Page extends Hmma024Page {
 		this.kyaPublicKaiinNo = this.targetSalesMonthlyMembershipFeeGoodsDto.getKyaPublicKaiinNo();
 		this.goodsName = this.targetSalesMonthlyMembershipFeeGoodsDto.getGoodsName();
 		this.salesAmount = this.targetSalesMonthlyMembershipFeeGoodsDto.getSaleProceeds();
-		this.nextSalesPostingDate = this.targetSalesMonthlyMembershipFeeGoodsDto.getNextSalesPostingDate();
+		this.salesPostingDay = this.targetSalesMonthlyMembershipFeeGoodsDto.getSalesPostingDay();
 		this.deadLine = this.targetSalesMonthlyMembershipFeeGoodsDto.getDeadline();
 		this.paymentMethod = this.targetSalesMonthlyMembershipFeeGoodsDto.getAccountSettlementMethod();
-		
+
 		if (null == this.salesMonthlyMembershipFeeTicketsItems) {
 			// salesMonthlyMembershipFeeGoodsHistory search
 			this.serch(false);
 		}
-		
+
 		return null;
 	}
-	
+
 	/**
 	 * @return
 	 * @throws IOException
 	 */
-	public Class prerender() throws IOException {
+	public Class<?> prerender() throws IOException {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
 		// レイアウト情報設定
 		this.setInfoForLayout();
-		
+
 		// １ページのデータ件数リストの設定
 		if (null == this.pageLimit024E8Items) {
 			this.pageLimit024E8Items = this.hmCommonLogic.getFormList(null, HmConst.HCD_LISTNUM_CD);
 		}
-		
+
 		return null;
 	}
-	
+
 	/**
 	 * @param initPageFlg
 	 */
@@ -406,21 +404,21 @@ public class Hmma024E8Page extends Hmma024Page {
 		// fetching salesMonthlyMemebershipFeeTicket list (by Page)
 		this.salesMonthlyMembershipFeeTicketsItems = this.hmma024E8Logic.selectSalesMonthlyMemebershipFeeTickets(this);
 	}
-	
+
 	/*----------------------------------------------*/
 	/* プロパティ */
 	/*----------------------------------------------*/
 
 	/**
 	 * HMMA用のレイアウトHTML指定
-	 * 
+	 *
 	 * @return
 	 */
 	public String getLayout() {
 
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
-	
+
 	/**
 	 * チケット利用のオンクリックイベント
 	 * @return
@@ -430,7 +428,7 @@ public class Hmma024E8Page extends Hmma024Page {
 		return 	"changeUsedKbn(" + this.salesMonthlyMembershipFeeTicketsIndex + ")";
 
 	}
-	
+
 	/**
 	 * 行単位の識別子
 	 *
@@ -441,10 +439,10 @@ public class Hmma024E8Page extends Hmma024Page {
 		return "detailsrow:" + salesMonthlyMembershipFeeTicketsIndex;
 
 	}
-	
+
 	/**
 	 * 自画面内ページ遷移
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doMoveSelfPage() {
@@ -452,7 +450,7 @@ public class Hmma024E8Page extends Hmma024Page {
 		return null;
 	}
 
-	
+
 	/**
 	 * ページ遷移操作情報セット
 	 *
@@ -511,7 +509,7 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面上部) ページ番号のオンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getpageNumLinksTopOnclick() {
@@ -527,7 +525,7 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * 表示件数選択項目 表示設定
-	 * 
+	 *
 	 * @return
 	 */
 	public String getPageLimitListClass() {
@@ -547,7 +545,7 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面下部) ページ番号のオンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getpageNumLinksBottomOnclick() {
@@ -563,7 +561,7 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面上部) 最後のページへのリンク オンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getlastPageLinksTopOnclick() {
@@ -573,7 +571,7 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面下部) 最後のページへのリンク オンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getlastPageLinksBottomOnclick() {
@@ -583,7 +581,7 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * 表示件数選択項目オンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getDoSelectPageLimitLinksOnclick() {
@@ -607,9 +605,9 @@ public class Hmma024E8Page extends Hmma024Page {
 
 		return null;
 	}
-	
+
 	/**
-	 * return to the previous screen 
+	 * return to the previous screen
 	 * @return
 	 */
 	public Class<?> doBack() {
@@ -617,7 +615,7 @@ public class Hmma024E8Page extends Hmma024Page {
 		this.pageNum024E8 = 1;
 		return Hmma024E7Page.class;
 	}
-	
+
 	/**
 	 * 設定ボタン処理
 	 * @return
@@ -629,10 +627,10 @@ public class Hmma024E8Page extends Hmma024Page {
 				throw new SRuntimeException("Wapp1320");
 			}
 		}
-		
+
 		//Update SalesMonthlyMembershipFeeTickets Table
 		hmma024E8Logic.updateSalesMonthlyMembershipFeeTickets(this);
-		
+
 		return Hmma024E8Page.class;
 	}
 
@@ -659,7 +657,7 @@ public class Hmma024E8Page extends Hmma024Page {
 		return (salesMonthlyMembershipFeeTicketsIndex + 1) % 2 == 0 ? HmConst.CLASS_TABLE_ALT : null;
 	}
 
-	
+
 	/**
 	 * チケットが利用済みか否か
 	 * @return
@@ -672,7 +670,7 @@ public class Hmma024E8Page extends Hmma024Page {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * チケット利用の画像
 	 * @return
@@ -686,7 +684,7 @@ public class Hmma024E8Page extends Hmma024Page {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * 利用レシート番号
 	 * @return
@@ -699,7 +697,7 @@ public class Hmma024E8Page extends Hmma024Page {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * To check salesMonthlyMembershipFeeTicketsItems
 	 * @return
@@ -708,7 +706,7 @@ public class Hmma024E8Page extends Hmma024Page {
 		if(this.salesMonthlyMembershipFeeTicketsItems == null || this.salesMonthlyMembershipFeeTicketsItems.size() == 0) return true;
 		return false;
 	}
-	
+
 	/**
 	 * To check for finite or infinite subscription
 	 * @return

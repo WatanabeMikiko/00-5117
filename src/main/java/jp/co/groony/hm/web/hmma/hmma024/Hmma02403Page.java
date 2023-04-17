@@ -27,8 +27,6 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDao;
-import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDeatailsDao;
 import jp.co.groony.hm.dto.ChmMaterialGroupExpDto;
 import jp.co.groony.hm.dto.CourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.FormListDto;
@@ -167,10 +165,6 @@ public class Hmma02403Page extends Hmma024Page {
 	 */
 	@SubapplicationScope
 	public boolean blnInitFlg;
-	/**
-     *月会費商品DAO 
-     */
-    public MonthlyMembershipFeeGoodsDao monthlyMembershipFeeGoodsDao;
 
 	/**
 	 * 店舗が変更された際のフラグ
@@ -333,10 +327,6 @@ public class Hmma02403Page extends Hmma024Page {
 	 */
 	@PageScope
 	public int goodsWorkLinkIndex;
-    /**
-     * 月会費商品D詳細DAO
-     */
-    public MonthlyMembershipFeeGoodsDeatailsDao  monthlyMembershipFeeGoodsDetailsDao;
 
 	/**
 	 * 業務商品一覧インデックス

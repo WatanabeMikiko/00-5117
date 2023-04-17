@@ -73,25 +73,29 @@ $(document).ready(function(){
 						<th class="nowrap" style="width:90px;"><p>契約担当者</p></th>
 						<td style="width:150px;"><p><span id="contractPersonnelName" te:omittag="true"></span></p></td>
 						<th class="nowrap" style="width:100px;"><p>売上店舗</p></th>
-						<td colspan="3"><p><span id="ofName" te:omittag="true"></span></p></td>
+						<td><p><span id="ofName" te:omittag="true"></span></p></td>
 					</tr>
 					<tr>
-						<th class="nowrap">レシート番号</th>
-						<td><p><span id="receiptNo" te:omittag="true"></span></p></td>
-						<th class="nowrap"><p>商品名</p></th>
-						<td><p><span id="goodsName" te:omittag="true"></span></p></td>
 						<th class="nowrap"><p>顧客名</p></th>
 						<td style="width:140px;"><p><span id="kyaName" te:omittag="true"></span></p></td>
 						<th class="nowrap" style="width:90px;"><p>会員番号</p></th>
-						<td><p><span id="kyaPublicKaiinNo" te:omittag="true"></span></p></td>
+						<td colspan="3"><p><span id="kyaPublicKaiinNo" te:omittag="true"></span></p></td>
 					</tr>
 					<tr>
+						<th class="nowrap">売上計上日</th>
+						<td><p><span id="salesPostingDate" te:omittag="true"></span></p></td>
 						<th class="nowrap">利用開始日</th>
 						<td><p><span id="effectiveStartDate" te:omittag="true"></span></p></td>
 						<th class="nowrap">有効期限</th>
 						<td><p><span id="dateOfExpiry" te:omittag="true"></span></p></td>
+					</tr>
+					<tr>
+						<th class="nowrap"><p>商品名</p></th>
+						<td><p><span id="goodsName" te:omittag="true"></span></p></td>
+						<th><p>売上金額</p></th>
+						<td><p><span id="salesAmount" te:omittag="true"></span><span class="mTani">円</span></p></td>
 						<th class="nowrap">利用回数/月間</th>
-						<td colspan="3">
+						<td>
 							<span id="isInfinite" te:omittag="true">
 								<p>無制限</p>
 							</span>
@@ -101,22 +105,12 @@ $(document).ready(function(){
 						</td>
 					</tr>
 					<tr>
-						<th><p>売上金額</p></th>
-						<td><p><span id="salesAmount" te:omittag="true"></span><span class="mTani">円</span></p></td>
-						<th class="nowrap">売上計上日</th>
-						<td><p><span id="salesPostingDay" te:omittag="true"></span>日</p></td>
-						<th class="nowrap">次回売上計上日</th>
-						<td><p><span id="nextSalesPostingDate" te:omittag="true"></span></p></td>
-						<th class="nowrap">期限日</th>
-						<td><p><span id="deadLine" te:omittag="true"></span>日</p></td>
-					</tr>
-					<tr>
-						<th class="nowrap"><p>決済方法</p></th>
-						<td><p><span id="paymentMethod" te:omittag="true"></span></p></td>
 						<th class="nowrap">計上時決済方法</th>
 						<td><p><span id="accountSettlementMethod" te:omittag="true"></span></p></td>
 						<th class="nowrap">計上時ステータス</th>
-						<td colspan="3"><p><span id="accountingStatus" te:omittag="true"></span></p></td>
+						<td><p><span id="accountingStatus" te:omittag="true"></span></p></td>
+						<th class="nowrap">レシート番号</th>
+						<td><p><span id="receiptNo" te:omittag="true"></span></p></td>
 					</tr>
 				</tbody>
 			</table>

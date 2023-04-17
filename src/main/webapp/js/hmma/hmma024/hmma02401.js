@@ -127,20 +127,21 @@ window.onload = function() {
 			$("#tabs").tabs('select', selIdx);
 			document.getElementById('otherTabFlg').value = 'false';
 	}
-
-
 	//コースチケット特定機材の設定範囲
-	if(document.getElementById('goodsEquipmentSettingFlg0').checked == true){
-		goodsEquipmentSettingFlgCheck('0');
-	}else if(document.getElementById('goodsEquipmentSettingFlg1').checked == true){
-		goodsEquipmentSettingFlgCheck('1');
+	if ($('#gdsTicketKbn').val() == '1') {
+		if (document.getElementById('goodsEquipmentSettingFlg0').checked == true) {
+			goodsEquipmentSettingFlgCheck('0');
+		} else if (document.getElementById('goodsEquipmentSettingFlg1').checked == true) {
+			goodsEquipmentSettingFlgCheck('1');
+		}
 	}
-	
-		//月間チケット特定機材の設定範囲
-	if(document.getElementById('mmgoodsEquipmentSettingFlg0').checked == true){
-		mmgoodsEquipmentSettingFlgCheck('0');
-	}else if(document.getElementById('mmgoodsEquipmentSettingFlg1').checked == true){
-		mmgoodsEquipmentSettingFlgCheck('1');
+	//月間チケット特定機材の設定範囲
+	if ($('#gdsTicketKbn').val() == '5') {
+		if (document.getElementById('mmgoodsEquipmentSettingFlg0').checked == true) {
+			mmgoodsEquipmentSettingFlgCheck('0');
+		} else if (document.getElementById('mmgoodsEquipmentSettingFlg1').checked == true) {
+			mmgoodsEquipmentSettingFlgCheck('1');
+		}
 	}
 
 	//商品工程入力不可

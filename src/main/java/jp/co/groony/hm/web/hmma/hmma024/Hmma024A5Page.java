@@ -49,7 +49,13 @@ public class Hmma024A5Page extends Hmma024Page {
 	 */
 	@PageScope
 	public List<GoodsSpecificEquipmentDto> selectedGoodsSpecificEquipmentItemsBack;
-
+	
+	/**
+	 * 選択特定機材（バックアップ）
+	 */
+	@PageScope
+	public List<GoodsSpecificEquipmentDto> selectedMmGoodsSpecificEquipmentItemsBack;
+	
 	/**
 	 * 機材名
 	 */
@@ -123,65 +129,54 @@ public class Hmma024A5Page extends Hmma024Page {
 		this.specificEquipmentItems = hmma024A5Logic.getSpecificEquipmentDtoList(this.hansokuUserDto.getCompanyCd());
 
 		//選択特定機材のバックアップ
-		if (this.goodsSpecificEquipmentItems != null && this.goodsDto4Upd != null) {
+		if (this.goodsSpecificEquipmentItems != null) {
 
 			this.selectedGoodsSpecificEquipmentItemsBack = new ArrayList<GoodsSpecificEquipmentDto>();
+			this.selectedMmGoodsSpecificEquipmentItemsBack = new ArrayList<GoodsSpecificEquipmentDto>();
 
-    		for (GoodsSpecificEquipmentDto dto : this.goodsSpecificEquipmentItems) {
-    			this.selectedGoodsSpecificEquipmentItemsBack.add(dto.clone());
+			if (goodsEquipmentSettingFlg==0 && HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn)) {
+	    		
+				for (GoodsSpecificEquipmentDto dto : this.goodsSpecificEquipmentItems) {
+	    			this.selectedGoodsSpecificEquipmentItemsBack.add(dto.clone());
+	    		}
+			}
+    		
+    		if (mmgoodsEquipmentSettingFlg==0 && HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn)) {
+        		for (GoodsSpecificEquipmentDto dto : this.goodsSpecificEquipmentItems) {
+        			this.selectedMmGoodsSpecificEquipmentItemsBack.add(dto.clone());
+        		}
     		}
-
+			
+			if (goodsEquipmentSettingFlg==1 && HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn)) {
+	    		
+				for (GoodsSpecificEquipmentDto dto : this.goodsSpecificEquipmentItems) {
+	    			this.selectedGoodsSpecificEquipmentItemsBack.add(dto.clone());
+	    		}
+			}
+    		
+    		if (mmgoodsEquipmentSettingFlg==1 && HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn)) {
+        		for (GoodsSpecificEquipmentDto dto : this.goodsSpecificEquipmentItems) {
+        			this.selectedMmGoodsSpecificEquipmentItemsBack.add(dto.clone());
+        		}
+    		}
     		//設定対象回数により表示対象を抽出
     		this.goodsSpecificEquipmentItems = null;
     		this.goodsSpecificEquipmentItems = new ArrayList<GoodsSpecificEquipmentDto>();
     		
-    		//通常トで一括設定の場合は対象回数を0で作成（最初の通常ト施術回数のみ取得）
-			if (HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
-    			Integer preRoundNo = null;
-        		for (GoodsSpecificEquipmentDto dto : this.selectedGoodsSpecificEquipmentItemsBack) {
-
-        			if (preRoundNo != null && !preRoundNo.equals(dto.getRoundNo())) {
-        				break;
-        			}
-        			dto = dto.clone();
-        			preRoundNo = dto.getRoundNo();
-        			dto.setRoundNo(0);
-    				this.goodsSpecificEquipmentItems.add(dto);
-        		}
+    		for (GoodsSpecificEquipmentDto dto : this.selectedGoodsSpecificEquipmentItemsBack) {
+    			if (goodsEquipmentSettingRoundNo.equals(dto.getRoundNo())) {
+    				this.goodsSpecificEquipmentItems.add(dto.clone());
+    			}
     		}
-			
-    		//コースチケットで一括設定の場合は対象回数を0で作成（最初のコースチケット施術回数のみ取得）
-			if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(goodsDto4Upd.getGdsTicketKbn()) && this.goodsEquipmentSettingFlg == 0) {
-    			Integer preRoundNo = null;
-        		for (GoodsSpecificEquipmentDto dto : this.selectedGoodsSpecificEquipmentItemsBack) {
-
-        			if (preRoundNo != null && !preRoundNo.equals(dto.getRoundNo())) {
-        				break;
-        			}
-        			dto = dto.clone();
-        			preRoundNo = dto.getRoundNo();
-        			dto.setRoundNo(0);
-    				this.goodsSpecificEquipmentItems.add(dto);
-        		}
+    		
+    		for (GoodsSpecificEquipmentDto dto : this.selectedMmGoodsSpecificEquipmentItemsBack) {
+    			if (mmgoodsEquipmentSettingRoundNo.equals(dto.getMmfgdRoundNo())) {
+    				this.goodsSpecificEquipmentItems.add(dto.clone());
+    			}
     		}
-			
-			// 月額チケットでの一括設定の場合、対象回数を0で作成（最初の月額チケット処理回数のみ取得）
-			if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())
-					&& this.mmgoodsEquipmentSettingFlg == 0) {
-				Integer preRoundNo = null;
-				for (GoodsSpecificEquipmentDto dto : this.selectedGoodsSpecificEquipmentItemsBack) {
 
-					if (preRoundNo != null && !preRoundNo.equals(dto.getMmfgdRoundNo())) {
-						break;
-					}
-					dto = dto.clone();
-					preRoundNo = dto.getMmfgdRoundNo();
-					dto.setMmfgdRoundNo(0);
-					this.goodsSpecificEquipmentItems.add(dto);
-				}
-			}
 		}
-		
+
 		if( null == goodsEquipmentSettingRoundNo) {
 	        //コースチケット特定機材の設定対象回数
 	        this.goodsEquipmentSettingRoundNo = 0;	
@@ -190,29 +185,35 @@ public class Hmma024A5Page extends Hmma024Page {
 	        //コースチケット特定機材の設定対象回数
 	        this.mmgoodsEquipmentSettingRoundNo = 0;	
 		}
-
 		//設定対象商品名
     	//対象施術回数が0ならば商品、またはコースチケット一括
-    	//対象施術回数が0の場合、商品または月額チケットのバッチ
-		if (this.goodsEquipmentSettingRoundNo == 0 || this.mmgoodsEquipmentSettingRoundNo == 0 ) {
+		//対象施術回数が0の場合、商品または月額チケットのバッチ
+		if (this.goodsEquipmentSettingRoundNo == 0) {
 
 			this.targetGoodsName = this.goodsName;
 		//コースチケット施術 and 月額チケット施術
 		} else {
 
 			String ctdName = "";
-			String smmfgName = "";
 			if (!GrStr.isBlank(this.courseTicketsDetailsDtoItems.get(this.goodsEquipmentSettingRoundNo-1).getCtdName())) {
 				ctdName = this.courseTicketsDetailsDtoItems.get(this.goodsEquipmentSettingRoundNo-1).getCtdName();
 			}
 			this.targetGoodsName = this.goodsEquipmentSettingRoundNo + "回目 " + ctdName;
-			
-			if (!GrStr.isBlank(this.monthlyMembershipFeeGoodsDetailsDtoItems.get(this.goodsEquipmentSettingRoundNo-1).getSmmfgName())) {
-				smmfgName = this.monthlyMembershipFeeGoodsDetailsDtoItems.get(this.goodsEquipmentSettingRoundNo-1).getSmmfgName();
-			}
-			this.targetGoodsName = this.goodsEquipmentSettingRoundNo + "回目 " + smmfgName;
 		}
-
+		
+		if (this.mmgoodsEquipmentSettingRoundNo == 0) {
+			
+			this.targetGoodsName = this.goodsName;
+			
+		} else {
+			String smmfgName = "";
+			if (!GrStr.isBlank(this.monthlyMembershipFeeGoodsDetailsDtoItems.get(this.mmgoodsEquipmentSettingRoundNo - 1)
+					.getSmmfgName())) {
+				smmfgName = this.monthlyMembershipFeeGoodsDetailsDtoItems.get(this.mmgoodsEquipmentSettingRoundNo - 1)
+						.getSmmfgName();
+			}
+			this.targetGoodsName = this.mmgoodsEquipmentSettingRoundNo + "回目 " + smmfgName;
+		}
 		return null;
 	}
 
@@ -305,17 +306,22 @@ public class Hmma024A5Page extends Hmma024Page {
     				this.goodsSpecificEquipmentItems.add(dto.clone());
     			}
     		}
-			for (GoodsSpecificEquipmentDto dto : this.selectedGoodsSpecificEquipmentItemsBack) {
+    	}
+    	
+		// 設定対象回数のリストに設定対象回数以外のリストを追加
+		if (this.selectedMmGoodsSpecificEquipmentItemsBack != null) {
+			for (GoodsSpecificEquipmentDto dto : this.selectedMmGoodsSpecificEquipmentItemsBack) {
 				if (!mmgoodsEquipmentSettingRoundNo.equals(dto.getMmfgdRoundNo())) {
 					this.goodsSpecificEquipmentItems.add(dto.clone());
 				}
 			}
-    	}
+		}
 
         //選択された特定機材を表示順序でソート
         Collections.sort(this.goodsSpecificEquipmentItems, new GoodsSpecificEquipmentDtoComparatorByDspOrder());
 
         this.selectedGoodsSpecificEquipmentItemsBack = null;
+        this.selectedMmGoodsSpecificEquipmentItemsBack = null;
 
 		return Hmma02401Page.class;
 	}
@@ -332,7 +338,12 @@ public class Hmma024A5Page extends Hmma024Page {
 
 		//バックアップから戻す。
 		this.goodsSpecificEquipmentItems = null;
-		this.goodsSpecificEquipmentItems = this.selectedGoodsSpecificEquipmentItemsBack;
+		// 通常トで一括設定の場合は対象回数を0で作成（最初の通常ト施術回数のみ取得）
+		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn)) {
+			this.goodsSpecificEquipmentItems = this.selectedGoodsSpecificEquipmentItemsBack;
+		} else {
+			this.goodsSpecificEquipmentItems = this.selectedMmGoodsSpecificEquipmentItemsBack;
+		}
 
 		return Hmma02401Page.class;
 	}
