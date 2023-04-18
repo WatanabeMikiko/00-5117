@@ -120,6 +120,7 @@ $(function(){
 <span id="isTenpo">
 <div class="addItemTable">
 	<h4>商品区分<span class="hissu">(※)</span></h4>
+	<span id="isMonthlyMembershipFeeGoodsDisp-1" te:omittag="true">
 	<ul id="genreContainer" class="clearfix">
 		<input type="hidden" id="goodsSalesKbn"/>
 		<input type="hidden" id="gdsTicketKbn"/>
@@ -129,7 +130,6 @@ $(function(){
 			<div id="goods_sales_kbn_tech">
 				技術
 			</div>
-			<span id="isMonthlyMembershipFeeGoodsDisp-1" te:omittag="true">
 			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
 				<ul id="kbn_sell_menu">
 					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
@@ -138,16 +138,6 @@ $(function(){
 					<li id="ticket_kbn_subscription" onclick="ticketKbnOnClick('5')">月会費商品</li>
 				</ul>
 			</div>
-			</span>
-			<span id="isNotMonthlyMembershipFeeGoodsDisp-2" te:omittag="true">
-			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
-				<ul id="kbn_sell_menu">
-					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
-					<li id="ticket_kbn_course" onclick="ticketKbnOnClick('1')">コースチケット</li>
-					<li id="ticket_kbn_charge" onclick="ticketKbnOnClick('2')">チャージチケット</li>
-				</ul>
-			</div>
-			</span>
 		</li>
 
 		<li id="genreShop" onclick="goodsSalesKbnOnClick('2')">
@@ -160,6 +150,37 @@ $(function(){
 			</div>
 		</li>
 	</ul>
+	</span>
+	<span id="isNotMonthlyMembershipFeeGoodsDisp-2" te:omittag="true">
+	<ul id="genreContainer" class="clearfix monthry_off">
+		<input type="hidden" id="goodsSalesKbn"/>
+		<input type="hidden" id="gdsTicketKbn"/>
+		<input type="hidden" id="customizeEXPANDFlg"/>
+
+		<li id="genreTeq">
+			<div id="goods_sales_kbn_tech">
+				技術
+			</div>
+			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
+				<ul id="kbn_sell_menu">
+					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
+					<li id="ticket_kbn_course" onclick="ticketKbnOnClick('1')">コースチケット</li>
+					<li id="ticket_kbn_charge" onclick="ticketKbnOnClick('2')">チャージチケット</li>
+				</ul>
+			</div>
+		</li>
+
+		<li id="genreShop" onclick="goodsSalesKbnOnClick('2')">
+			<div id="genreShopName">店販</div>
+		</li>
+
+		<li id="genreUses" onclick="goodsSalesKbnOnClick('3')">
+			<div id="goods_sales_kbn_work">
+				業務
+			</div>
+		</li>
+	</ul>
+	</span>
 
 	<div id="tabs" style="border:none;padding:0;">
 		<ul class="mb10">
