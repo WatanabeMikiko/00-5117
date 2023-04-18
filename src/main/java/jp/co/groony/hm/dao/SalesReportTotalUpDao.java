@@ -729,7 +729,7 @@ public interface SalesReportTotalUpDao {
 					// "COALESCE(EXTRACT(EPOCH FROM CAST(ss.working_mins AS timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) AS sad_working_mins, " +	//商品ごと施術時間
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag THEN COALESCE(EXTRACT(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60 * COALESCE(abs(sad.sad_amount), 0 ), 0) " +  //商品ごと施術時間
 					"WHEN course_flag.course_flag then coalesce(extract(EPOCH from cast(ss.working_mins as timestamp with time zone)) / 60, 0) " +
-					"ELSE smmft.working_mins " +
+					"ELSE coalesce(smmft.working_mins, 0) " +
 					"END as sad_working_mins, " +
 					"COALESCE(rss.nominate_flg, false) AS sad_nominate_flg, " +						//商品ごと指名フラグ
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag AND sad.sad_ticket_kbn <> '0' " +//前受け金
