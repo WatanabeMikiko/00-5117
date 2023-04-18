@@ -121,16 +121,20 @@ public class Hmma024E5Logic {
 	 */
 	public void updateStatus(SalesMonthlyMembershipFeeGoodsDto sMMFGDto, final HansokuUserDto huDto) {
 
-		if (HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_WITHDRAWAL == sMMFGDto.getStatus()) {
+		if (HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_WITHDRAWAL == sMMFGDto.getStatus()
+				&& null == sMMFGDto.getWithdrawalDate()) {
 			sMMFGDto.setWithdrawalDate(GrDate.getSysDate());
-		} else {
+			sMMFGDto.setUpdUser(huDto.getHaUserId());
+
+			// 保存ボタン処理
+			this.salesMonthlyDao.update(sMMFGDto);
+		} else if (HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_WITHDRAWAL != sMMFGDto.getStatus()) {
 			sMMFGDto.setWithdrawalDate(null);
+			sMMFGDto.setUpdUser(huDto.getHaUserId());
+
+			// 保存ボタン処理
+			this.salesMonthlyDao.update(sMMFGDto);
 		}
-
-		sMMFGDto.setUpdUser(huDto.getHaUserId());
-
-		// 保存ボタン処理
-		this.salesMonthlyDao.update(sMMFGDto);
 	}
 
 	/**

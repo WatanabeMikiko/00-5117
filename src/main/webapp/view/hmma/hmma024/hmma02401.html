@@ -89,10 +89,12 @@ $(function(){
 					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
 					<input type="submit" id="doHmma02474" style="display:none;"/>
 				</li>
-				 <li>
-	               <a onclick="linkSubmit('doHmma024E5');">月会費制商品管理</a>
-                    <input type="submit" id="doHmma024E5" style="display: none;" />
+				<span id="isMonthlyMembershipFeeGoodsDisp" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma024E5');">月会費商品管理</a>
+					<input type="submit" id="doHmma024E5" style="display: none;" />
 				</li>
+				</span>
 				<li>
 					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
 					<input type="submit" id="doHmma02495" style="display:none;"/>
@@ -127,6 +129,7 @@ $(function(){
 			<div id="goods_sales_kbn_tech">
 				技術
 			</div>
+			<span id="isMonthlyMembershipFeeGoodsDisp-1" te:omittag="true">
 			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
 				<ul id="kbn_sell_menu">
 					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
@@ -135,6 +138,16 @@ $(function(){
 					<li id="ticket_kbn_subscription" onclick="ticketKbnOnClick('5')">月会費商品</li>
 				</ul>
 			</div>
+			</span>
+			<span id="isNotMonthlyMembershipFeeGoodsDisp-2" te:omittag="true">
+			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
+				<ul id="kbn_sell_menu">
+					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
+					<li id="ticket_kbn_course" onclick="ticketKbnOnClick('1')">コースチケット</li>
+					<li id="ticket_kbn_charge" onclick="ticketKbnOnClick('2')">チャージチケット</li>
+				</ul>
+			</div>
+			</span>
 		</li>
 
 		<li id="genreShop" onclick="goodsSalesKbnOnClick('2')">

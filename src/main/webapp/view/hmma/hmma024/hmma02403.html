@@ -102,10 +102,12 @@ function saveConfirm(){
 					<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
 					<input type="submit" id="doHmma02474" style="display:none;"/>
 				</li>
-				 <li>
-	               <a onclick="linkSubmit('doHmma024E5');">月会費制商品管理</a>
-                    <input type="submit" id="doHmma024E5" style="display: none;" />
+				<span id="isMonthlyMembershipFeeGoodsDisp" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma024E5');">月会費商品管理</a>
+					<input type="submit" id="doHmma024E5" style="display: none;" />
 				</li>
+				</span>
 				<li>
 					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
 					<input type="submit" id="doHmma02495" style="display:none;"/>
@@ -152,6 +154,7 @@ function saveConfirm(){
 			<div id="goods_sales_kbn_tech">
 				技術
 			</div>
+			<span id="isMonthlyMembershipFeeGoodsDisp-1" te:omittag="true">
 			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
 				<ul id="kbn_sell_menu">
 					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
@@ -160,6 +163,16 @@ function saveConfirm(){
 				    <li id="ticket_kbn_subscription" onclick="ticketKbnOnClick('5')">月会費商品</li>
 				</ul>
 			</div>
+			</span>
+			<span id="isNotMonthlyMembershipFeeGoodsDisp-2" te:omittag="true">
+			<div id="goods_sales_kbn_sell" onclick="goodsSalesKbnOnClick('1')">
+				<ul id="kbn_sell_menu">
+					<li id="ticket_kbn_other" onclick="ticketKbnOnClick('0')" class="stay">通常</li>
+					<li id="ticket_kbn_course" onclick="ticketKbnOnClick('1')">コースチケット</li>
+					<li id="ticket_kbn_charge" onclick="ticketKbnOnClick('2')">チャージチケット</li>
+				</ul>
+			</div>
+			</span>
 		</li>
 
 		<li id="genreShop" onclick="goodsSalesKbnOnClick('2')">
@@ -288,7 +301,7 @@ function saveConfirm(){
 							<p class="f10">※商品に記載されている番号、もしくはバーコード上に記載されている番号を記入してください。</p>
 						</td>
 					</tr>
-					
+
                                 <tr id="subscription_block" style="display: none;">
                                     <th class="nowrap" style="width: 150px;">
                                         <p>月会費商品</p>
@@ -392,7 +405,7 @@ function saveConfirm(){
                                     <td>
                                         <div>
                                             <input type="text" maxlength="2" class="T_currency inputText mr2" id="deadLine" title="期限日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('deadLine',31);"/> 日 （1日～31日）
-                                            <span id="errorMsgdeadLine" class="f10 fRed">※期限日を31日未満に設定すると、操作ミスが発生する可能性があります。</span>	
+                                            <span id="errorMsgdeadLine" class="f10 fRed">※期限日を31日未満に設定すると、操作ミスが発生する可能性があります。</span>
                                         </div>
                                     </td>
                                 </tr>
@@ -411,7 +424,7 @@ function saveConfirm(){
 
                                     </td>
                                 </tr>
-                  
+
 					<span id="isNeedHealthInsuranceTreatmentKbn" te:omittag="true">
 					<tr>
 						<th class="nowrap" style="width:150px;">
@@ -636,7 +649,7 @@ function saveConfirm(){
 						<td colspan="3" rowspan="1">
 							<span id="insuranceFlag">
 								<p>
-									<label for="insuranceFlag2"><input type="radio" id="insuranceFlag2" name="insuranceFlag" value="0" /> 可　</label>&nbsp;／ 
+									<label for="insuranceFlag2"><input type="radio" id="insuranceFlag2" name="insuranceFlag" value="0" /> 可　</label>&nbsp;／
 									<label for="insuranceFlag3"><input type="radio" id="insuranceFlag3" name="insuranceFlag" value="1"/> 不可</label>
 								</p>
 							</span>
@@ -1284,7 +1297,7 @@ function saveConfirm(){
     			</tbody>
     		</table>
 		</div>
-		
+
 		<div id="hmma024A6Monthly">
     		<table width="100%" class="normalTable mb15">
     			<tr>

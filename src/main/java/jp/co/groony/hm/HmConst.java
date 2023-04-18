@@ -4324,42 +4324,42 @@ public class HmConst {
 	 * 顧客管理フォルダ名
 	 */
 	public static final String KKANRI_FOLDER_NAME = "kkanri";
-	
+
 	/**
 	 * 顧客エクスポート検索条件
 	 */
 	public static final String KKANRI_SEARCH_CRITERIA_FOLDER_NAME = "kkanri_search_criteria";
-	
+
 
 	/**
 	 * 問診票フォルダの書き出し
 	 */
 	public static final String INTERVIEW_SHEET_FOLDER_NAME = "interview_sheet";
-	
+
 	/**
 	 * 美容診断エクスポートフォルダ
 	 */
 	public static final String BEAUTY_DIAGNOSIS_FOLDER_NAME = "beauty_diagnosis";
-	
-	
+
+
 	/**
 	 * 会計詳細エクスポートフォルダ
 	 */
 	public static final String SALES_FOLDER_NAME = "sales_total";
-	
+
 	/*
-	 * This constant is used to change the total number of data to be retrieved from the database for each iteration of the loop	
+	 * This constant is used to change the total number of data to be retrieved from the database for each iteration of the loop
 	 */
 	public static final String SYNERGY_JAPAN_CSV_DISP_CNT = "synergyjapan_hmma021c9_custom_csv_dispCnt";
-	
-	
+
+
 	/**
 	 * #セパレータ
 	 */
 	public static final String HASH_SEPARATOR = "#";
-	
-	
-	
+
+
+
 	/**
 	 * 売掛金管理フォルダ名
 	 */
@@ -8655,6 +8655,11 @@ public class HmConst {
 	 */
 	public static final String LM_CUSTOMIZE_SHOP_MESSAGE_CONVERT = "lm.customize.shop.message.convert";
 
+	/**
+	 * 月会費機能 表示/非表示
+	 */
+	public static final String MONTHLY_MEMBERSHIP_FEE_GOODS_DISP = "monthly_membership_fee_goods_disp";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/
@@ -8949,11 +8954,11 @@ public class HmConst {
 	public static final String SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_ASC = "SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_ASC";
 
 	public static final String SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_DESC = "SORT_SALES_MONTHLY_MEMBERSHIP_FEE_PAYMENT_SALES_POSTING_DATE_DESC";
-	
+
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_ASC";
 
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_CONTRACT_DATE_DESC";
-	
+
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_DESC";
 
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_START_DATE_ASC";
@@ -8961,9 +8966,9 @@ public class HmConst {
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_ASC";
 
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_EXPIRY_DATE_DESC";
-	
+
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_DESC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_DESC";
-	
+
 	public static final String SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_ASC ="SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_NEXT_SALES_POSTING_DATE_ASC";
 
 /*----------------------------------------------*/
@@ -9026,12 +9031,12 @@ public class HmConst {
 	 * みなし残業（有:on、無:on以外）
 	 */
 	public static final String HMMA_DEEMED_OVERTIME = "deemed_overtime";
-	
+
 	/**
 	 * みなし残業（有:on、無:on以外）
 	 */
 	public static final String HM_INTERVIEW_ANSWER_SHEET_EXPORT = "interview.sheet.answer.csv.export";
-	
+
 	/**
 	 * みなし残業（有:on、無:on以外）
 	 */
@@ -9367,15 +9372,15 @@ public class HmConst {
 	 * 回答区分、2:自由回答
 	 */
 	public static final String INTERVIEW_ANS_CHOICE_FREE = "2";
-	
-	
+
+
 	//constant for the maximum days allowed for selecting the date range for interview sheet csv export
 	public static final String INTERVIEW_ANSWER_SHEET_EXPORT_DATE_MAX_PERIOD = "interview.sheet.answer.csv.export.period";
-	
+
 	//constant for the maximum days allowed for selecting the date range for beauty diagnosis csv export
 	public static final String BEAUTY_DIAGNOSIS_EXPORT_DATE_MAX_PERIOD = "karte.feature.beauty.diagnosis.csv.export.period";
-	
-	
+
+
 
 	/*----------------------------------------------*/
 	/* 購入済月会費商品 ステータス					*/
@@ -9416,56 +9421,56 @@ public class HmConst {
      * 購入済月会費商品 3:振込み
      */
     public static final int SALES_MONTHLY_MEMBERSHIP_PAYMENT_METHOD_TRANSFER = 3;
-    
+
     public static final String SORT_EFFECTIVE_START_DATE_ASC = "EFFECTIVE_START_DATE_ASC";
-	
+
 	public static final String SORT_EFFECTIVE_START_DATE_DESC = "EFFECTIVE_START_DATE_DESC";
-	
+
 	public static final String SORT_EXPIRATION_DATE_ASC = "EXPIRATION_DATE_ASC";
-	
+
 	public static final String SORT_EXPIRATION_DATE_DESC = "EXPIRATION_DATE_DESC";
-	
+
 	public static final String SORT_KAIIN_NO_ASC = "KAIIN_NO_ASC";
-	
+
 	public static final String SORT_KAIIN_NO_DESC = "KAIIN_NO_DESC";
-	
+
 	public static final String SORT_SALES_POSTING_DATE_ASC = "SALES_POSTING_DATE_ASC";
-	
+
 	public static final String SORT_SALES_POSTING_DATE_DESC = "SALES_POSTING_DATE_DESC";
-	
+
 	public static final String SORT_SALE_PROCEEDS_ASC = "SALE_PROCEEDS_ASC";
-	
+
 	public static final String SORT_SALE_PROCEEDS_DESC = "SALE_PROCEEDS_DESC";
-	
+
 	public static final String SORT_CANCEL_PROC_DATE_ASC = "CANCEL_PROC_DATE_ASC";
-	
+
 	public static final String SORT_CANCEL_PROC_DATE_DESC = "CANCEL_PROC_DATE_DESC";
-	
+
 	public static final String SORT_ACCOUNTING_STATUS_ASC = "SORT_ACCOUNTING_STATUS_ASC";
-	
+
 	public static final String SORT_ACCOUNTING_STATUS_DESC = "SORT_ACCOUNTING_STATUS_DESC";
-	
+
 	public static final String SORT_USE_START_DATE_ASC = "SORT_USE_START_DATE_ASC";
-	
+
 	public static final String SORT_USE_START_DATE_DESC = "SORT_USE_START_DATE_DESC";
-	
+
 	public static final String SORT_DATE_OF_EXPIRY_ASC = "DATE_OF_EXPIRY_ASC";
-	
+
 	public static final String SORT_DATE_OF_EXPIRY_DESC = "DATE_OF_EXPIRY_DESC";
-	
+
 	public static final String SORT_SALES_AMOUNT_ASC = "SALES_AMOUNT_ASC";
-	
+
 	public static final String SORT_SALES_AMOUNT_DESC = "SALES_AMOUNT_DESC";
-	
+
 	public static final String SORT_NUMBER_OF_USER_PER_MONTH_ASC = "NUMBER_OF_USER_PER_MONTH_ASC";
-	
+
 	public static final String SORT_NUMBER_OF_USER_PER_MONTH_DESC = "NUMBER_OF_USER_PER_MONTH_DESC";
-	
+
 	public static final String SORT_ACCOUNT_SETTLEMENT_METHOD_ASC = "ACCOUNT_SETTLEMENT_METHOD_ASC";
-	
+
 	public static final String SORT_ACCOUNT_SETTLEMENT_METHOD_DESC = "ACCOUNT_SETTLEMENT_METHOD_DESC";
-	
+
 	public static final String SORT_RECEIPT_NO_ASC = "RECEIPT_NO_ASC";
-	
+
 	public static final String SORT_RECEIPT_NO_DESC = "RECEIPT_NO_DESC";
  }

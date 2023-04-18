@@ -813,8 +813,14 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	// 2019/3 追加(start)
 	// 複数予約へ移動処理
 
-	public Class<?> doHmma02840(){
-	// public Class<?> doMultiInsert() throws Exception{
+	public Class<?> doHmma02840() {
+		// public Class<?> doMultiInsert() throws Exception{
+		if (selectedSalesMonthlyMembershipFeeTicketsDtoItems.size() > 0) {
+			// 営業開始前
+			this.alertMessageFlg = true;
+			this.alertMessage = "月会費チケットを選択している場合は複数予約はできません。";
+			return null;
+		}
 		return Hmma02840Page.class;
 	}
 

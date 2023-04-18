@@ -601,8 +601,8 @@ public interface SalesReportUsedTicketDao {
 					
 				"INNER JOIN sales_staff staf " + 
 					"ON staf.company_cd = smmft.company_cd " +
-					"AND staf.smmft_office_cd = smmft.used_office_cd " +
-					"AND staf.smmft_term_id = smmft.used_term_id " +
+					"AND staf.smmft_office_cd = smmft.office_cd " +
+					"AND staf.smmft_term_id = smmft.term_id " +
 					"AND staf.sales_no = smmft.used_sales_no " +
 					"AND staf.smmfp_no = smmft.smmfp_no " +
 					"AND staf.smmft_no = smmft.smmft_no " +

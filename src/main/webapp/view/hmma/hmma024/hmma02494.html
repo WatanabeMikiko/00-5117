@@ -53,10 +53,12 @@ xml:lang="ja" lang="ja">
     				<a onclick="linkSubmit('doHmma02474');">チケット管理</a>
     				<input type="submit" id="doHmma02474" style="display:none;"/>
     		</li>
-    		 <li>
-	               <a onclick="linkSubmit('doHmma024E5');">月会費制商品管理</a>
-                    <input type="submit" id="doHmma024E5" style="display: none;" />
+				<span id="isMonthlyMembershipFeeGoodsDisp" te:omittag="true">
+				<li>
+					<a onclick="linkSubmit('doHmma024E5');">月会費商品管理</a>
+					<input type="submit" id="doHmma024E5" style="display: none;" />
 				</li>
+				</span>
 				<li>
 					<a onclick="linkSubmit('doHmma02495');">特定機材管理</a>
 					<input type="submit" id="doHmma02495" style="display:none;"/>
@@ -110,7 +112,7 @@ xml:lang="ja" lang="ja">
 								<label><input class="mr2" type="checkbox" id="goodsGroupNameChk"/>商品グループ名称<span class="f10 fGray">(任意)</span></label><br/>
 								<input class="mr2" type="checkbox" checked="true" disabled="true"/>商品名<span class="hissu">(必須)</span><br/>
 								<label><input class="mr2" type="checkbox" id="goodsNameKanaChk"/>商品名フリガナ<span class="f10 fGray">(任意)</span></label><br/>
-								<label><input class="mr2" type="checkbox" id="goodsPriceChk"/>商品金額<span class="f10 fGray">(任意)</span></label><br/>						
+								<label><input class="mr2" type="checkbox" id="goodsPriceChk"/>商品金額<span class="f10 fGray">(任意)</span></label><br/>
 								<label><input class="mr2" type="checkbox" id="liveMembersDispChk"/>LiveMembersへの表示<span class="f10 fGray">(任意)</span></label><br/>
 								<label><input class="mr2" type="checkbox" id="goodsTaxCdChk"/>課税種別<span class="f10 fGray">(任意)</span></label><br/>
 								<span id="isNotAuthBrowseCost">
@@ -118,7 +120,7 @@ xml:lang="ja" lang="ja">
 								</span>
 								<span id="isAuthBrowseCost">
 									<label><input class="mr2" type="checkbox" id="goodsCostChk"/>商品原価<span class="f10 fGray">(任意)</span></label>
-								</span>								
+								</span>
 							</td>
 						</tr>
 						<tr>
