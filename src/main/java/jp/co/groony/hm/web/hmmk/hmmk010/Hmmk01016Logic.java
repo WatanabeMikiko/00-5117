@@ -1037,7 +1037,8 @@ public class Hmmk01016Logic extends Hmmk010Logic {
 			for(RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
 				if (rsvGdsDto.getGoodsCheck() != null && rsvGdsDto.getGoodsCheck().booleanValue()
 					&& !HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(rsvGdsDto.getGdsTicketKbn())
-					&& !HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(rsvGdsDto.getGdsTicketKbn())) {
+					&& !HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(rsvGdsDto.getGdsTicketKbn())
+					&& !HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(rsvGdsDto.getGdsTicketKbn())) {
 
 					//選択商品から使用する特定機材を取得する
 					List<GoodsSpecificEquipmentDto> gseList = this.goodsSpecificEquipmentDao.selectByOfficeCdGoodsId(companyCd, officeCd, rsvGdsDto.getGoodsId());

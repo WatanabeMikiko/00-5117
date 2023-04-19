@@ -650,8 +650,11 @@ public interface SalesReportTotalUpDao {
 	static final String SALES_DATA_TEMP =
 			"SELECT " +
 					"DISTINCT ON ( " +
-						"sal.sal_open_date, sal.sal_sales_date, sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, " +
-						"sales_details_no, sctd.sales_round_no, ss.sales_staff_no, sctd.sale_proceeds, course_flag.course_flag, sctd.sales_course_tickets_no, sctd.sales_round_no, accounts_receivable_sales.receivable_receipt_order ) " +
+						"sal.sal_open_date, sal.sal_sales_date, sal.company_cd, sal.office_cd, sal.sal_term_id, " +
+						"sal.sales_no, sales_details_no, ss.sales_staff_no, sctd.sale_proceeds, " +
+						"sctd.sales_course_tickets_no, sctd.sales_round_no, " +
+						"smmft.smmft_no, smmft.round_no, " +
+						"accounts_receivable_sales.receivable_receipt_order ) " +
 					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, " +
 					"oop.of_name, " +		//店舗名
 					"sal.sal_sales_date, " +//売上日時
@@ -697,11 +700,11 @@ public interface SalesReportTotalUpDao {
 					"COALESCE(sal.sal_settlement_fee, 0) as sal_settlement_fee, " +	//手数料
 					"COALESCE(sal.sal_postage, 0) as sal_postage," +				//送料
 					"CASE WHEN NOT course_flag.course_flag and NOT monthly_flag.monthly_flag " +//数量
-						"THEN sad.sad_amount " +
+						"THEN COALESCE(sad.sad_amount, 0) " +
 						"ELSE 1 " +
 					"END AS sad_amount, " +
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//商品金額
-						"THEN sad.sad_goods_price " +
+						"THEN COALESCE(sad.sad_goods_price, 0) " +
 						"ELSE 0 " +
 					"END AS sad_goods_price, " +
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//商品割引額
@@ -738,23 +741,23 @@ public interface SalesReportTotalUpDao {
 					"END AS sal_deposit, " +
 					"sal.sal_consumption_tax_rate AS sal_tax_rate, " +//売上時消費税率
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//販売時チケット（回数券）区分
-						"THEN sad.sad_ticket_kbn " +
+						"THEN COALESCE(sad.sad_ticket_kbn, '0') " +
 						"ELSE '0' " +
 					"END AS sad_tckt_kbn, " +
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//総割引額
-						"THEN sad.sad_discount_all " +
+						"THEN COALESCE(sad.sad_discount_all, 0) " +
 						"ELSE 0 " +
 					"END AS sad_discount, " +
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//売上金額
-						"THEN sad.sad_sale_proceeds " +
+						"THEN COALESCE(sad.sad_sale_proceeds, 0) " +
 						"ELSE 0 " +
 					"END AS sad_proceeds, " +
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//利用プレミア
-						"THEN sad.sad_use_premium " +
+						"THEN COALESCE(sad.sad_use_premium, 0) " +
 						"ELSE 0 " +
 					"END AS sad_use_prem, " +
 					"CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag " +//プレミア控除売上金額
-						"THEN sad.sad_deduct_premium " +
+						"THEN COALESCE(sad.sad_deduct_premium, 0) " +
 						"ELSE 0 " +
 					"END AS sad_ded_prem, " +
 
@@ -1054,6 +1057,7 @@ public interface SalesReportTotalUpDao {
 								"smmft.company_cd IS NOT NULL " +
 						"END " +
 					"END) " +
+					"AND (CASE WHEN NOT course_flag.course_flag AND NOT monthly_flag.monthly_flag AND sad.company_cd IS NULL THEN FALSE ELSE TRUE END) " +
 					"AND NOT (course_flag.course_flag AND monthly_flag.monthly_flag) " +
 				"ORDER BY " +
 	                "sal.sal_open_date, sal.sal_sales_date, sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no, sales_details_no, sctd.sales_round_no, ss.sales_staff_no, accounts_receivable_sales.receivable_receipt_order ";

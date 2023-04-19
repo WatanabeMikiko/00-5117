@@ -2104,10 +2104,11 @@ public class Hmml01003Logic extends Hmml010Logic {
 		for (RsvGoodsGroupDto rsvGdsGroupDto : rsvGdsGroupList) {
 			List<RsvGoodsDto> rsvGdsDtoItems = rsvGdsGroupDto.getRsvGoodsDtoItems();
 			for (RsvGoodsDto rsvGdsDto : rsvGdsDtoItems) {
-				// ｺｰｽﾁｹｯﾄ/ﾁｬｰｼﾞﾁｹｯﾄはﾁｪｯｸしない
+				// ｺｰｽﾁｹｯﾄ/ﾁｬｰｼﾞﾁｹｯﾄ/月会費チケットはﾁｪｯｸしない
 				if (rsvGdsDto.getGoodsCheck() != null && rsvGdsDto.getGoodsCheck().booleanValue()
 						&& !HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(rsvGdsDto.getGdsTicketKbn())
-						&& !HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(rsvGdsDto.getGdsTicketKbn())) {
+						&& !HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(rsvGdsDto.getGdsTicketKbn())
+						&& !HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(rsvGdsDto.getGdsTicketKbn())) {
 
 					// 選択商品から使用する特定機材を取得する
 					List<GoodsSpecificEquipmentDto> gseList = this.goodsSpecificEquipmentDao
