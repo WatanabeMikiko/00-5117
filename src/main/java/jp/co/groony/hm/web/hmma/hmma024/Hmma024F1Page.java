@@ -38,6 +38,12 @@ public class Hmma024F1Page extends Hmma024Page {
 	@DateTimeConverter(pattern = "yyyy/MM/dd HH:mm:ss")
 	public Timestamp registDate;
 	/**
+	 * 顧客コード
+	 */
+	@SubapplicationScope
+	@Required(target = "doInsert,doUpdate")
+	public Integer kokyakuCd;
+	/**
 	 * 顧客
 	 */
 	@PageScope

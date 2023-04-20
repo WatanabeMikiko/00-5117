@@ -374,7 +374,8 @@ public class SalesReportTotalUpLogic {
 
 				// チケットの売上調整（計上を取り消す、前受け金に加算する）
 				if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(srcDto.getSad_tckt_kbn()) ||
-						HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(srcDto.getSad_tckt_kbn())) {
+						HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(srcDto.getSad_tckt_kbn()) ||
+						HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(srcDto.getSad_tckt_kbn())) {
 
 					// チケット購入分を減額
 					Integer buy_ticket = srcDto.getSad_proceeds();

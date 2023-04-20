@@ -20,6 +20,11 @@ import jp.co.groony.hm.web.hmma.hmma090.Hmma090A3Page;
 import jp.co.groony.util.GrStr;
 
 public class Hmma024E6Page extends Hmma024Page {
+	/**
+	 * 顧客コード
+	 */
+	@SubapplicationScope
+	public Integer kokyakuCd;
 
 	/**
 	 * Items List to display SalesMonthlyMembershipFeeGoodsDetails
@@ -211,14 +216,14 @@ public class Hmma024E6Page extends Hmma024Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
 		// 画面入力パラメータチェック
 		if (null == this.hansokuUserDto.getCompanyCd())
 			throw new Exception(this.labelHelper.getLabelValue("E0000001"));
-		
+
 		//画面権限のチェック
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
@@ -303,7 +308,7 @@ public class Hmma024E6Page extends Hmma024Page {
 	 * @return
 	 * @throws IOException
 	 */
-	public Class prerender() throws IOException {
+	public Class<?> prerender() throws IOException {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
@@ -443,7 +448,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 商品一覧
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02400() {
@@ -452,7 +457,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 商品グループ
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02420() {
@@ -461,7 +466,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 原材料グループ
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02421() {
@@ -470,7 +475,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 原材料
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02422() {
@@ -479,7 +484,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 在庫管理
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02440() {
@@ -488,7 +493,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * チケット管理
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02474() {
@@ -497,7 +502,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 特定機材管理
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02495() {
@@ -506,7 +511,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 商品工程設定画面 遷移
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma090A3() {
@@ -515,7 +520,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 商品インポート画面遷移
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02404() {
@@ -524,7 +529,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 商品エクスポート画面遷移
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02405() {
@@ -540,7 +545,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 会計別集計onclickのダイナミックプロパティ
-	 * 
+	 *
 	 * @return
 	 */
 	public String getDoHmma024E6A1Onclick() {
@@ -553,7 +558,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 自画面内ページ遷移
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doMoveSelfPage() {
@@ -593,7 +598,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * HMMA用のレイアウトHTML指定
-	 * 
+	 *
 	 * @return
 	 */
 	public String getLayout() {
@@ -650,7 +655,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面上部) ページ番号のオンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getpageNumLinksTopOnclick() {
@@ -666,7 +671,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 表示件数選択項目 表示設定
-	 * 
+	 *
 	 * @return
 	 */
 	public String getPageLimitListClass() {
@@ -686,7 +691,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面下部) ページ番号のオンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getpageNumLinksBottomOnclick() {
@@ -702,7 +707,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面上部) 最後のページへのリンク オンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getlastPageLinksTopOnclick() {
@@ -712,7 +717,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * ページ遷移リンク(画面下部) 最後のページへのリンク オンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getlastPageLinksBottomOnclick() {
@@ -722,7 +727,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * 表示件数選択項目オンクリックイベント
-	 * 
+	 *
 	 * @return
 	 */
 	public String getDoSelectPageLimitLinksOnclick() {
@@ -750,7 +755,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * Disabled dynamic property of roundId sort (ascending) button
-	 * 
+	 *
 	 * @return
 	 */
 	public String getRoundIdSortAscStyle() {
@@ -761,7 +766,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * Disabled dynamic property of roundId sort (descending) button
-	 * 
+	 *
 	 * @return
 	 */
 	public String getRoundIdSortDescStyle() {
@@ -773,7 +778,7 @@ public class Hmma024E6Page extends Hmma024Page {
 	}
 
 	/**
-	 * 
+	 *
 	 * @return cssのクラス名
 	 */
 	public String getSgrowStyleClass() {
@@ -782,7 +787,7 @@ public class Hmma024E6Page extends Hmma024Page {
 
 	/**
 	 * Copy the values from fromList to toList
-	 * 
+	 *
 	 * @return void
 	 */
 	private void copyData(List<SalesMonthlyMembershipFeeGoodsDetailsDto> fromList,

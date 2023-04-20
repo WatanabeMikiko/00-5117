@@ -368,6 +368,7 @@ public interface ReservationSpecificEquipmentDao {
         "and rse.reservation_details_cd = /*reservationDetailsDto.reservationDetailsCd*/ " +
         "and rse.gds_goods_id = /*reservationDetailsDto.goodsId*/ " +
         "and rse.round_no = 0 " +
+        "and rse.smmft_org_round_no = 0 " +
         "union " +
         "select " +
         "gse.company_cd as company_cd, " +

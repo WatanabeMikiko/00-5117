@@ -100,7 +100,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@PageScope
 	public Integer roundNo;
-	
+
 	/**
 	 * 回目
 	 */
@@ -195,7 +195,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public String schOfficeName;
-	
+
 	/**
 	 * 購入済月会費商品履歴
 	 */
@@ -204,18 +204,18 @@ public abstract class Hmma024Page extends HmmaPage{
 
 	/**
 	 * 購入済月会費商品DTO
-	 * 
+	 *
 	 */
 	@SubapplicationScope
 	public SalesMonthlyMembershipFeeGoodsDto targetSalesMonthlyMembershipFeeGoodsDto;
-	
-	
+
+
 	/**
 	 * 編集可能
 	 */
 	@SubapplicationScope
 	public boolean isEditEnabled;
-	
+
 	/**
 	 * 商品一覧画面のページ番号
 	 */
@@ -246,7 +246,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	@SubapplicationScope
 	public int pageNum02470;
 
-	
+
 	/**
 	 * 商品一覧画面の１ページのデータ表示件数
 	 */
@@ -553,96 +553,96 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public String sortType024E6;
-	
+
 	/**
 	 * Page number on the monthly membership list screen
 	 */
 	@SubapplicationScope
 	public int pageNum024E6A1;
-	
+
 	/**
 	 * Page number 更新履歴
 	 */
 	@SubapplicationScope
 	public int pageNum024F2;
-	
+
 	/**
 	 * Number of data displayed per page on the monthly membership list screen
 	 */
 	@SubapplicationScope
 	@Required
 	public String pageLimit024E6A1;
-	
+
 	/**
 	 * 更新履歴画面の１ページのデータ表示件数
 	 */
 	@SubapplicationScope
 	@Required
 	public String pageLimit024F2;
-	
+
 	/**
 	 * Sort type of sales monthly membership history list screen
 	 */
 	@SubapplicationScope
 	public String sortType024E6A1;
-	
+
 	/**
 	 * page number for E7 Screen
 	 */
 	@SubapplicationScope
 	public int pageNum024E7;
-	
+
 	/**
 	 * Number of data displayed per page on the e7 screen
 	 */
 	@SubapplicationScope
 	@Required
 	public String pageLimit024E7;
-	
+
 	/**
 	 * Sort type of e7 screen
 	 */
 	@SubapplicationScope
 	public String sortType024E7;
-	
+
 	/**
 	 * page number for E8 Screen
 	 */
 	@SubapplicationScope
 	public int pageNum024E8;
-	
+
 	/**
 	 * Number of data displayed per page on the e8 screen
 	 */
 	@SubapplicationScope
 	@Required
 	public String pageLimit024E8;
-	
+
 	/**
 	 * Sort type of e8 screen
 	 */
 	@SubapplicationScope
 	public String sortType024E8;
-	
+
 	/**
 	 * page number for E9 Screen
 	 */
 	@SubapplicationScope
 	public int pageNum024E9;
-	
+
 	/**
 	 * Number of data displayed per page on the e7 screen
 	 */
 	@SubapplicationScope
 	@Required
 	public String pageLimit024E9;
-	
+
 	/**
 	 * Sort type of e9 screen
 	 */
 	@SubapplicationScope
 	public String sortType024E9;
-	
+
 	/*----------------------------------------------*/
 	/* 商品登録画面、商品編集画面 								*/
 	/*----------------------------------------------*/
@@ -934,33 +934,32 @@ public abstract class Hmma024Page extends HmmaPage{
 	@Length(maximum=100, target="doInsertGoodsWork,doUpdateGoodsWork")
 	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doInsertGoodsWork,doUpdateGoodsWork")
 	public String goodsWorkName;
-	
-	  /**
+
+    /**
      * 合計回数
      */
 	@SubapplicationScope
-	@Required(target="doInsert,doUpdate")
     public Integer totalSubscriptionRound;
-	
-	 /**
+
+	/**
      * 期限日
      */
 	@SubapplicationScope
 	public Integer deadLine;
-    /**
+
+	/**
      * 利用回数/月間
      */
 	@SubapplicationScope
-	@Required(target="doInsert,doUpdate,doHmma024E6")
+	@Required(target="doHmma024E6")
     public  Integer usageFrequency;
 
     /**
      * 利用回数/月間
      */
-	@Required(target="doInsert,doUpdate")
     @SubapplicationScope
     public boolean  subscriptionUsageCountFlag;
-    
+
     /**
      * 売上計上日
      */
@@ -1009,13 +1008,6 @@ public abstract class Hmma024Page extends HmmaPage{
 	@SubapplicationScope
 	@Required(target="doInsertGoodsWork,doUpdateGoodsWork")
 	public String goodsGroupWorkSelected;
-	
-	/**
-	 * 顧客コード
-	 */
-	@SubapplicationScope
-	@Required(target = "doInsert,doUpdate")
-	public Integer kokyakuCd;
 	/**
 	 * 同一店販商品（選択リストが空の場合、値がポストされないのでこちらに保存）
 	 */
@@ -1487,7 +1479,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public GoodsDto goodsDto4Upd;
-	
+
 	@SubapplicationScope
 	public MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDto;
 
@@ -1517,7 +1509,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public Integer goodsEquipmentSettingFlg;
-	
+
 	/**
 	 * 月額券固有の装備設定範囲。
 	 */
@@ -1529,7 +1521,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public Integer goodsEquipmentSettingRoundNo;
-	
+
 	/**
 	 * コースチケット特定機材の設定対象回数
 	 */
@@ -2315,7 +2307,7 @@ public abstract class Hmma024Page extends HmmaPage{
 		}
 
 		}
-	
+
 	return retflg;}
 	/**
 	 * 自前バリデーション（業務商品用）
@@ -2675,7 +2667,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	}
 	/**
 	 * ステータスを取得
-	 * 
+	 *
 	 * @return
 	 */
 	public List<FormListDto> getStatusList() {
