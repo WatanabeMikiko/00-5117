@@ -1315,6 +1315,10 @@ public class Hmmk010Logic extends HmmkLogic {
 		List<RsvGoodsGroupDto> rsvGoodsGroupDtoList = new ArrayList<RsvGoodsGroupDto>();
 		List<RsvGoodsDto> rsvGoodsDtoList = null;
 
+		if (salesMonthlyMembershipFeePaymentDtoItems == null || salesMonthlyMembershipFeeTicketsDtoItemsList == null) {
+			return rsvGoodsGroupDtoList;
+		}
+
 		Integer dspOrder = 0;
 		for (SalesMonthlyMembershipFeePaymentDto smmfpDto : salesMonthlyMembershipFeePaymentDtoItems) {
 			RsvGoodsGroupDto rsvGdsGrpDto = new RsvGoodsGroupDto();
@@ -1330,11 +1334,8 @@ public class Hmmk010Logic extends HmmkLogic {
 			rsvGoodsDtoList = new ArrayList<RsvGoodsDto>();
 
 			for (int i = 0; i < salesMonthlyMembershipFeeTicketsDtoItemsList.size(); i++) {
-				List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems = salesMonthlyMembershipFeeTicketsDtoItemsList
-						.get(i);
-				if (0 >= salesMonthlyMembershipFeeTicketsDtoItemsList.size())
-					// {
-					continue;
+				List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoItems =
+						salesMonthlyMembershipFeeTicketsDtoItemsList.get(i);
 
 				for (SalesMonthlyMembershipFeeTicketsDto smmftDto : salesMonthlyMembershipFeeTicketsDtoItems) {
 					if (smmfpDto.getCompanyCd().equals(smmftDto.getCompanyCd())
