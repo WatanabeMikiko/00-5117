@@ -287,14 +287,16 @@ public class Hmmk01016Page extends Hmmk010Page {
 		Date expirationDate = null;
 		boolean diff = false;
 
-		for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
-			effectiveStrtDate = ssmmft.getEffectiveStartDate();
-			expirationDate = ssmmft.getExpirationDate();
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				effectiveStrtDate = ssmmft.getEffectiveStartDate();
+				expirationDate = ssmmft.getExpirationDate();
 
-			diff = isWithinRange(this.reservationDate, effectiveStrtDate, expirationDate);
-			if(diff == false) {
-				FacesMessageUtil.addWarnMessage("Wapp4103");
-				return null;
+				diff = isWithinRange(this.reservationDate, effectiveStrtDate, expirationDate);
+				if(diff == false) {
+					FacesMessageUtil.addWarnMessage("Wapp4103");
+					return null;
+				}
 			}
 		}
 		this.calSerchStartTime = GrDate.cnvTimestamp2Calendar(rDto.getReservationStartTime());
