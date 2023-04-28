@@ -370,7 +370,7 @@ public class Hmma02400Page extends Hmma024Page{
 	 * コストチケット
 	 */
 	public static final String SALES_KBN_TAB_TICKETS = "salesKbnTabTickets";
-	
+
 	/**
 	 * チャージチケット
 	 */
@@ -1287,7 +1287,7 @@ public class Hmma02400Page extends Hmma024Page{
 		if (this.selectSalesKbnTab02400.equals(SALES_KBN_TAB_TICKETS)) return true;
 		else return false;
 	}
-	
+
 	/**
 	 * 売上区分タブ「チャージチケット」の場合true、それ以外false
 	 * @return
@@ -1296,7 +1296,7 @@ public class Hmma02400Page extends Hmma024Page{
 		if (this.selectSalesKbnTab02400.equals(SALES_KBN_TAB_CHARGE)) return true;
 		else return false;
 	}
-	
+
 	/**
 	 * 売上区分タブ「月会費商品」の場合true、それ以外false
 	 * @return
@@ -1556,6 +1556,9 @@ public class Hmma02400Page extends Hmma024Page{
             //チャージチケット
             } else if (HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
                 return "nowrap itemTxtChargeTic";
+			//月会費
+			}else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+				return "nowrap itemTxtMonthlyTic";
             } else {
                 return "nowrap itemTxtTeq";
             }
@@ -1628,7 +1631,7 @@ public class Hmma02400Page extends Hmma024Page{
 	public String getSalesKbnTabChargeStyleClass(){
 		return SALES_KBN_TAB_CHARGE.equals(this.selectSalesKbnTab02400) ? "stay":"";
 	}
-	
+
 	/**
 	 *月会費タブのタブ選択用CSSスタイル
 	 * @return
@@ -1643,21 +1646,19 @@ public class Hmma02400Page extends Hmma024Page{
 	 */
 	public String getGoodsSalesKbnIconStyleClass(){
 		if(HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
+			//コースチケット
 			if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
 					return "icoItemTeqTicket";
-					
 			//チャージチケット
 			} else if (HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
-			return "icoItemTeqTicket";
+				return "icoItemTeqTicket";
 			//月会費
-		}else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
-			return "icoItemTeqTicket";
-		}
-			else {		
+			}else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(this.goodsItems.get(this.goodsIndex).getGdsTicketKbn())) {
+				return "icoItemTeqTicket";
+			} else {
 				return "icoItemTeq";
+			}
 		}
-		
-	}
 		else if(HmConst.GOODS_SALES_KBN_SELL.equals(this.goodsItems.get(this.goodsIndex).getGdsSalesKbn())){
 			return "icoItemGoods";
 		}

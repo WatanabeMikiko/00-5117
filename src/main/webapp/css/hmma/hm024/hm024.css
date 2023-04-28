@@ -147,6 +147,10 @@ a.btnComboMinus:active	{ background-image:url(../../../img/hmma/buttons/btnCombo
 #type_html .mceButton.mce_tellink,
 #type_html .mceButton.mce_telunlink						{display:none;}
 
+/* アイコン説明 */
+.iconexplanation .commentBox ul							{display:flex; flex-wrap:wrap; gap:5px 10px;}
+.iconexplanation .commentBox ul li img					{margin-right:2px;}
+
 .cls150	{width:150px;}
 
 .w60	{width:60px;}
