@@ -32,7 +32,6 @@ window.onload = function() {
 //	}else if(document.getElementById('gddPointKbn2').checked == true){
 //		pk2Click();
 	}
-	document.getElementById('insuranceFlag0').checked = true;
 
 //	document.getElementById('gddPriceInputFlg2').checked = true;
 

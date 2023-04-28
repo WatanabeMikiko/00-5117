@@ -1,12 +1,6 @@
 $(document).ready(function(){
 	checkOptionGoods()
 
-	if ($("#insuranceFlag").text() == "0") {
-		$("#insuranceFlag").text("可");
-	} else {
-		$("#insuranceFlag").text("不可");
-	}
-
 	if ($("#usageFrequency").text() == 0) {
 		$("#usageFrequency").text("無制限");
 	} else {
@@ -41,9 +35,9 @@ var callHmma02616 = function(goodsId, tenpoGroup) {
 
 }
 function checkOptionGoods(){
-	
+
 	if ($("#optionCheck").size()==0) return;
-	
+
 	var dispStr = "none";
 	var dispBol = true
 
