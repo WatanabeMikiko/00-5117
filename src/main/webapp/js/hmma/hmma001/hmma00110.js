@@ -1,6 +1,7 @@
 //エクスポート状況取得用のタイマ変数
 var exptimer;
-
+var infiniteLoopFlag = false;
+var loopCnt = 0;
 /*
  * ウインドウオンロード
  */
@@ -40,7 +41,23 @@ var setProgress = function() {
 			
 			document.getElementById('exportStatusName').value = res.haExportStatusName;			//処理ステータス名称を設定
 			document.getElementById('exportResult').value = res.haExportResult;							//処理結果を設定
-			if(res.haExportPercent != 100){
+			if(res.haExportPercent == 100 && res.haExportResult == "" && !infiniteLoopFlag)			
+			{			
+				if(loopCnt > 3)
+				{
+					//this means there is something wrong in the server and that the result txt is empty so no need to keep checking anymore.
+					infiniteLoopFlag = true;
+					document.getElementById('exportResult').value = "処理結果を読み込めませんでしたが、エクスポートが完了しました。ダウンロードボタンをクリックしてファイルを保存してください。";
+				}
+				else
+				{
+					// this means result txt has not been completely written yet. That is why we need to wait a few seconds and load it again.	
+					loopCnt++;			
+					clearTimeout(exptimer);
+					exptimer = setTimeout('setProgress()', 2000); 
+				}			
+			}
+			else if(res.haExportPercent != 100){
 				//エクスポートボタン、ダウンロードボタンを無効に
 				document.getElementById('doExportLink').disabled = true;
 				document.getElementById('doDownloadLink').disabled = true;
