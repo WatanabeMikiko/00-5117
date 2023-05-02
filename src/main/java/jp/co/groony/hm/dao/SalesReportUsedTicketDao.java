@@ -84,25 +84,25 @@ public interface SalesReportUsedTicketDao {
 			"SELECT " +
 				"smmft.company_cd, " +
 				"gop.gds_goods_id, " +
-				"max(gop.op_start_date) as op_start_date " +					
+				"max(gop.op_start_date) as op_start_date " +
 		"FROM " +
-							
+
 			"sales_monthly_membership_fee_tickets smmft " +
-							
-			"INNER JOIN sales sal " +		
+
+			"INNER JOIN sales sal " +
 				"ON sal.company_cd = smmft.company_cd " +
 				"AND sal.office_cd = smmft.used_office_cd " +
 				"AND sal.sal_term_id = smmft.used_term_id " +
 				"AND sal.sales_no = smmft.used_sales_no " +
-				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く 
+				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
 				"AND date_trunc('day', sal.sal_open_date) between date_trunc('day', cast(/*startMonth*/ as timestamp)) and date_trunc('day', cast(/*endMonth*/ as timestamp)) " +
-			
+
 			"INNER JOIN sales_monthly_membership_fee_goods smmfg " +
 				"ON smmfg.company_cd = smmft.company_cd " +
 				"AND smmfg.office_cd = smmft.office_cd " +
 				"AND smmfg.term_id = smmft.term_id " +
 				"AND smmfg.smmfg_no = smmft.smmfg_no " +
-			
+
 			"INNER JOIN goods_of_period gop " +
 				"ON gop.company_cd = sal.company_cd " +
 				"AND gop.gds_goods_id = smmfg.goods_id " +
@@ -117,12 +117,12 @@ public interface SalesReportUsedTicketDao {
 			"smmft.company_cd, " +
 			"gop.gds_goods_id " +
 		") smmft1 " +
-			
+
 			"INNER JOIN goods_of_period gds " +
 				"ON gds.company_cd = smmft1.company_cd " +
 				"AND gds.gds_goods_id = smmft1.gds_goods_id " +
 		"ORDER BY gds.gds_goods_name_kana, gds.gds_goods_group, gds.gds_goods_id, gds.gds_goods_name " +
-		") " 
+		") "
 	)
 	@Arguments( { "companyCd", "officeCd", "startMonth", "endMonth" })
 	public List<GoodsDto> selectSalesUsedCourseTicketName( Integer companyCd, Integer officeCd, Timestamp startMonth, Timestamp endMonth );
@@ -139,7 +139,7 @@ public interface SalesReportUsedTicketDao {
 	 */
 	@Sql(
 		"(" +
-				"SELECT " +
+		"SELECT " +
 			"sctd_tickets.sal_open_date " +
 			",COALESCE(SUM(sctd_tickets.working_mins),0) AS working_mins " +				// 販売時施術時間
 			",COALESCE(SUM(sctd_tickets.sale_proceeds),0) AS sale_proceeds " +			// 売上金額
@@ -229,8 +229,8 @@ public interface SalesReportUsedTicketDao {
 		"group by sctd_tickets.sal_open_date " +
 		"order by sctd_tickets.sal_open_date " +
 		")" +
-		
-		"UNION " + 
+
+		"UNION " +
 		"( " +
 			"SELECT " +
 				"smmft_tickets.sal_open_date, " +
@@ -256,8 +256,8 @@ public interface SalesReportUsedTicketDao {
 			"1 " +
 		"FROM " +
 			"sales_monthly_membership_fee_tickets smmft " +
-		
-			"INNER JOIN sales_monthly_membership_fee_goods smmfg " + 
+
+		"INNER JOIN sales_monthly_membership_fee_goods smmfg " +
 				"ON smmfg.company_cd = smmft.company_cd " +
 				"AND smmfg.office_cd = smmft.office_cd " +
 				"AND smmfg.term_id = smmft.term_id " +
@@ -309,7 +309,10 @@ public interface SalesReportUsedTicketDao {
 			"smmft_tickets.sal_open_date " +
 		"ORDER BY " +
 			"smmft_tickets.sal_open_date " +
-		") " 
+		") "
+		+ "ORDER BY " +
+		"sal_open_date, working_mins DESC, sale_proceeds DESC, head_count DESC "
+
 //		"LEFT JOIN " +
 //		"( " +
 //			// 利用客数
@@ -579,17 +582,17 @@ public interface SalesReportUsedTicketDao {
 					"smmft.company_cd, " +
 					"gop.gds_goods_id, " +
 					"max(gop.op_start_date) as op_start_date " +
-				"FROM " +			
+				"FROM " +
 				"sales_monthly_membership_fee_tickets smmft " +
-			
-				"INNER JOIN sales sal " + 
+
+				"INNER JOIN sales sal " +
 					"ON sal.company_cd = smmft.company_cd " +
 					"AND sal.office_cd = smmft.used_office_cd " +
 					"AND sal.sal_term_id = smmft.used_term_id " +
 					"AND sal.sales_no = smmft.used_sales_no " +
 					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
 					"AND sal.sal_open_date BETWEEN /*startMonth*/ AND /*endMonth*/ " +
-			
+
 				"INNER JOIN sales_monthly_membership_fee_goods smmfg " +
 					"ON smmfg.company_cd = smmft.company_cd " +
 					"AND smmfg.office_cd = smmft.office_cd " +
@@ -598,8 +601,8 @@ public interface SalesReportUsedTicketDao {
 				"INNER JOIN goods_of_period gop " +
 					"ON gop.company_cd = sal.company_cd " +
 					"AND gop.gds_goods_id = smmfg.goods_id " +
-					
-				"INNER JOIN sales_staff staf " + 
+
+				"INNER JOIN sales_staff staf " +
 					"ON staf.company_cd = smmft.company_cd " +
 					"AND staf.smmft_office_cd = smmft.office_cd " +
 					"AND staf.smmft_term_id = smmft.term_id " +
@@ -609,7 +612,7 @@ public interface SalesReportUsedTicketDao {
 					"AND staf.smmfg_no = smmft.smmfg_no " +
 					"AND staf.smmft_regist_kbn = smmft.regist_kbn " +
 					"AND staf.ha_user_id =  /*haUserId*/ " +
-	
+
 				"WHERE " +
 					"smmft.company_cd = /*companyCd*/ " +
 					"AND smmft.used_office_cd = /*officeCd*/ " +
@@ -620,7 +623,7 @@ public interface SalesReportUsedTicketDao {
 				"ORDER BY " +
 					"smmft.company_cd, " +
 					"gop.gds_goods_id ) smmft1 " +
-	
+
 				"INNER JOIN goods_of_period gds " +
 					"on gds.company_cd = smmft1.company_cd " +
 					"and gds.gds_goods_id = smmft1.gds_goods_id " +
@@ -745,55 +748,55 @@ public interface SalesReportUsedTicketDao {
 			"AND sa_head_count.office_cd = salkey.office_cd " +
 			"AND sa_head_count.sal_term_id = salkey.sal_term_id " +
 			"AND sa_head_count.sales_no = salkey.sales_no " +
-			
-			"UNION " +
-			"(" + 
-				"SELECT " +
-				"coalesce(SUM(smmft_tickets.working_mins), 0) as working_mins ," +
-				"coalesce(SUM(smmft_tickets.sale_proceeds), 0) as sale_proceeds ," +
-				"coalesce(SUM(sa_head_count.head_count), 0) as head_count " +
-			"FROM " +
-			"(" +
-				"SELECT " +
-				"sal.company_cd," +
-				"sal.office_cd," +
-				"sal.sal_term_id," +
-				"sal.sales_no " +
-			"FROM " +
-				"hmma02103_stask_sales_temp sal " +
-			
-				"INNER JOIN sales_monthly_membership_fee_tickets smmft " +
-				"ON smmft.company_cd = sal.company_cd " +
-				"AND smmft.used_office_cd = sal.office_cd " +
-				"AND smmft.used_term_id = sal.sal_term_id " +
-				"AND smmft.used_sales_no = sal.sales_no " +
-				"AND smmft.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
-		
-				"INNER JOIN sales_monthly_membership_fee_goods smmfg " +
-					"ON smmfg.company_cd = smmft.company_cd " +
-					"AND smmfg.office_cd = smmft.office_cd " +
-					"AND smmfg.term_id = smmft.term_id " +
-					"AND smmfg.smmfg_no = smmft.smmfg_no " +
-					"AND smmfg.goods_id = /*goodsId*/ " +		// 商品ID(コースチケット)
+
+		"UNION " +
+		"(" +
+		"SELECT " +
+			"coalesce(SUM(smmft_tickets.working_mins), 0) as working_mins ," +
+			"coalesce(SUM(smmft_tickets.sale_proceeds), 0) as sale_proceeds ," +
+			"coalesce(SUM(sa_head_count.head_count), 0) as head_count " +
+		"FROM " +
+		"(" +
+			"SELECT " +
+			"sal.company_cd," +
+			"sal.office_cd," +
+			"sal.sal_term_id," +
+			"sal.sales_no " +
+		"FROM " +
+			"hmma02103_stask_sales_temp sal " +
+
+			"INNER JOIN sales_monthly_membership_fee_tickets smmft " +
+			"ON smmft.company_cd = sal.company_cd " +
+			"AND smmft.used_office_cd = sal.office_cd " +
+			"AND smmft.used_term_id = sal.sal_term_id " +
+			"AND smmft.used_sales_no = sal.sales_no " +
+			"AND smmft.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+
+			"INNER JOIN sales_monthly_membership_fee_goods smmfg " +
+				"ON smmfg.company_cd = smmft.company_cd " +
+				"AND smmfg.office_cd = smmft.office_cd " +
+				"AND smmfg.term_id = smmft.term_id " +
+				"AND smmfg.smmfg_no = smmft.smmfg_no " +
+				"AND smmfg.goods_id = /*goodsId*/ " +		// 商品ID(コースチケット)
 //					and smmfg.sales_no = smmft.used_sales_no
-					
-				"INNER JOIN hmma02103_stask_sales_staff_temp staf " +
-				"ON staf.company_cd = sal.company_cd " +
-				"AND staf.office_cd = sal.office_cd " +
-				"AND staf.term_id = sal.sal_term_id " +
-				"AND staf.sales_no = sal.sales_no " +
-				"AND staf.ha_user_id = /*haUserId*/ " +
-				
-				"WHERE " +
-				"sal.company_cd = /*companyCd*/ " +
-				"AND sal.office_cd = /*officeCd*/ " +
-				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
-				"AND sal.sal_open_date = /*date*/ " +
-				"GROUP BY " +
-					"sal.company_cd, " +
-					"sal.office_cd, " +
-					"sal.sal_term_id, " +
-					"sal.sales_no ) salkey " +
+
+			"INNER JOIN hmma02103_stask_sales_staff_temp staf " +
+			"ON staf.company_cd = sal.company_cd " +
+			"AND staf.office_cd = sal.office_cd " +
+			"AND staf.term_id = sal.sal_term_id " +
+			"AND staf.sales_no = sal.sales_no " +
+			"AND staf.ha_user_id = /*haUserId*/ " +
+
+			"WHERE " +
+			"sal.company_cd = /*companyCd*/ " +
+			"AND sal.office_cd = /*officeCd*/ " +
+			"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+			"AND sal.sal_open_date = /*date*/ " +
+			"GROUP BY " +
+				"sal.company_cd, " +
+				"sal.office_cd, " +
+				"sal.sal_term_id, " +
+				"sal.sales_no ) salkey " +
 		"LEFT JOIN " +
 		"(" +
 			"SELECT " +
@@ -804,65 +807,66 @@ public interface SalesReportUsedTicketDao {
 			"SUM(extract(EPOCH from cast(staf.working_mins as timestamp with time zone)) / 60) as working_mins, " +
 			"coalesce(SUM(staf.sale_proceeds), 0) as sale_proceeds " +
 			"FROM " +
-		"hmma02103_stask_sales_temp sal " +
-				
-	"INNER JOIN hmma02103_stask_sales_staff_temp staf " +
-		"ON staf.company_cd = sal.company_cd " +
-		"AND staf.office_cd = sal.office_cd " +
-		"AND staf.term_id = sal.sal_term_id " +
-		"AND staf.sales_no = sal.sales_no " +
-		"AND staf.ha_user_id = /*haUserId*/ " +
-		"AND staf.sales_details_no IS NULL " +
-		"AND staf.use_kbn= '" + HmConst.USE_KBN_COURSE_USED + "' " +
-		"AND staf.goods_id = /*goodsId*/ " +		// 商品ID(コースチケット)
-	"WHERE " +
-		"sal.company_cd = /*companyCd*/ " +
-		"AND sal.office_cd = /*officeCd*/ " +
-		"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
-		"AND sal.sal_open_date = /*date*/ " +
-	"GROUP BY " +
-		"sal.company_cd, " +
-		"sal.office_cd, " +
-		"sal.sal_term_id, " +
-		"sal.sales_no ) smmft_tickets  " +
-			"ON smmft_tickets.company_cd = salkey.company_cd " +
-			"AND smmft_tickets.office_cd = salkey.office_cd " +
-			"AND smmft_tickets.sal_term_id = salkey.sal_term_id " +
-			"AND smmft_tickets.sales_no = salkey.sales_no " +
-	"LEFT JOIN (" +
-	"SELECT " +
-		"sal.company_cd, " +
-		"sal.office_cd, " +
-		"sal.sal_term_id, " +
-		"sal.sales_no , " +
-		"coalesce(MAX(sal.sal_head_count), 0) as head_count " +
-	"FROM " +
-		"hmma02103_stask_sales_temp sal " +
-	
-		"inner join hmma02103_stask_sales_staff_temp staf " +
-		"ON staf.company_cd = sal.company_cd " +
-		"AND staf.office_cd = sal.office_cd " +
-		"AND staf.term_id = sal.sal_term_id " +
-		"AND staf.sales_no = sal.sales_no " +
-		"AND staf.sale_proceeds > 0 " +
-		"AND staf.ha_user_id = /*haUserId*/ " +
+				"hmma02103_stask_sales_temp sal " +
 
-	"WHERE " +
-		"sal.company_cd = /*companyCd*/ " +
-		"AND sal.office_cd = /*officeCd*/ " +
-		"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
-		"AND sal.sal_open_date = /*date*/ " +
-	"GROUP BY " +
-		"sal.company_cd, " +
-		"sal.office_cd, " +
-		"sal.sal_term_id, " +
-		"sal.sales_no ) sa_head_count " + 
+			"INNER JOIN hmma02103_stask_sales_staff_temp staf " +
+				"ON staf.company_cd = sal.company_cd " +
+				"AND staf.office_cd = sal.office_cd " +
+				"AND staf.term_id = sal.sal_term_id " +
+				"AND staf.sales_no = sal.sales_no " +
+				"AND staf.ha_user_id = /*haUserId*/ " +
+				"AND staf.sales_details_no IS NULL " +
+				"AND staf.use_kbn= '" + HmConst.USE_KBN_COURSE_USED + "' " +
+				"AND staf.goods_id = /*goodsId*/ " +		// 商品ID(コースチケット)
+			"WHERE " +
+				"sal.company_cd = /*companyCd*/ " +
+				"AND sal.office_cd = /*officeCd*/ " +
+				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+				"AND sal.sal_open_date = /*date*/ " +
+			"GROUP BY " +
+				"sal.company_cd, " +
+				"sal.office_cd, " +
+				"sal.sal_term_id, " +
+				"sal.sales_no ) smmft_tickets  " +
+		"ON smmft_tickets.company_cd = salkey.company_cd " +
+		"AND smmft_tickets.office_cd = salkey.office_cd " +
+		"AND smmft_tickets.sal_term_id = salkey.sal_term_id " +
+		"AND smmft_tickets.sales_no = salkey.sales_no " +
+		"LEFT JOIN (" +
+			"SELECT " +
+				"sal.company_cd, " +
+				"sal.office_cd, " +
+				"sal.sal_term_id, " +
+				"sal.sales_no , " +
+				"coalesce(MAX(sal.sal_head_count), 0) as head_count " +
+			"FROM " +
+				"hmma02103_stask_sales_temp sal " +
+
+				"inner join hmma02103_stask_sales_staff_temp staf " +
+				"ON staf.company_cd = sal.company_cd " +
+				"AND staf.office_cd = sal.office_cd " +
+				"AND staf.term_id = sal.sal_term_id " +
+				"AND staf.sales_no = sal.sales_no " +
+				"AND staf.sale_proceeds > 0 " +
+				"AND staf.ha_user_id = /*haUserId*/ " +
+
+			"WHERE " +
+				"sal.company_cd = /*companyCd*/ " +
+				"AND sal.office_cd = /*officeCd*/ " +
+				"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+				"AND sal.sal_open_date = /*date*/ " +
+			"GROUP BY " +
+				"sal.company_cd, " +
+				"sal.office_cd, " +
+				"sal.sal_term_id, " +
+				"sal.sales_no ) sa_head_count " +
 		"ON sa_head_count.company_cd = salkey.company_cd " +
 		"AND sa_head_count.office_cd = salkey.office_cd " +
 		"AND sa_head_count.sal_term_id = salkey.sal_term_id " +
 		"AND sa_head_count.sales_no = salkey.sales_no " +
-	")" 
-			
+	")"
+	+ "ORDER BY working_mins DESC, sale_proceeds DESC, head_count DESC "
+
 	)
 	@Arguments( { "companyCd", "officeCd", "date", "haUserId", "goodsId" })
 	public SalesReportUsedTicketItemDto selectTantouSalesUsedCourseTicketDays( Integer companyCd, Integer officeCd, Timestamp date, String haUserId, String goodsId );
