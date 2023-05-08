@@ -56,61 +56,6 @@ public class Hmma02107Page extends Hmma021Page {
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
 	/*----------------------------------------------*/
-
-	/**
-	 * 会計期間リストのリスト
-	 */
-	@PageScope
-	public List<List<AccountingPeriodDto>> accountingPeriodItemsItems;
-
-	/**
-	 * 会計期間リスト
-	 */
-	@PageScope
-	public List<AccountingPeriodDto> accountingPeriodItems;
-
-	/**
-	 * 会計期間リストインデックス
-	 */
-	@PageScope
-	public int accountingPeriodItemIndex;
-	
-	/**
-	 * リスト番号
-	 */
-	@PageScope
-	public Integer listNo;
-
-	/**
-	 * 会計期間(基準会計期間)
-	 */
-	@PageScope
-	public Integer periodNo;
-
-	/**
-	 * 会計期間NO
-	 */
-	@PageScope
-	public Integer apNo;
-
-	/**
-	 * 期
-	 */
-	@PageScope
-	public Integer period;
-	
-	/**
-	 * 会計期間リストインデックス
-	 */
-	@PageScope
-	public Integer apItemIndex;
-
-	/**
-	 * Accounting Period List #
-	 */
-	@PageScope
-	public Integer apListNo;
-
 	/**
 	 * 期首
 	 */
@@ -587,8 +532,17 @@ public class Hmma02107Page extends Hmma021Page {
 			throw new Exception(this.labelHelper.getLabelValue("E0000001"));
 		//年リスト取得
 		this.accountingPeriodItemsItems = this.hmma02107Logic.getAccountingPeriodFormList(this.hansokuUserDto.getCompanyCd());
-		//初期会計期間取得(今期)
-		if( null == this.accountingPeriod )this.accountingPeriod = this.hmma02107Logic.getNowAccountingPeriod(this.hansokuUserDto.getCompanyCd());
+		
+		// 初期会計期間取得(今期)
+		if (null == this.accountingPeriod) {
+			this.accountingPeriod = this.hmma02107Logic.getNowAccountingPeriod(this.hansokuUserDto.getCompanyCd());
+			this.listNo = this.accountingPeriodItemsItems.size() - 1;
+			this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
+			if (this.accountingPeriodItemIndex >= 0) {
+				this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+						.getPeriod();
+			}
+		}
 		//内訳表示月初期値セット
 		if( GrStr.isBlank(this.selYearKbn) ){
 			this.selYearKbn = "1";
@@ -604,13 +558,6 @@ public class Hmma02107Page extends Hmma021Page {
 
 		//テンポラリフォルダ(tmpFolder)にパスを設定
 		this.setTmpFolder();
-
-		this.listNo = this.accountingPeriodItemsItems.size() - 1;
-		this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
-		if (this.accountingPeriodItemIndex >= 0) {
-			this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
-					.getPeriod();
-		}
 		
 //		// 出力期間初期値設定
 //		Calendar cal = Calendar.getInstance();

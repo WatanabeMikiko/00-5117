@@ -46,61 +46,6 @@ public class Hmma02137Page extends Hmma021Page {
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
 	/*----------------------------------------------*/
-
-	/**
-	 * 会計期間リストのリスト
-	 */
-	@PageScope
-	public List<List<AccountingPeriodDto>> accountingPeriodItemsItems;
-
-	/**
-	 * 会計期間リスト
-	 */
-	@PageScope
-	public List<AccountingPeriodDto> accountingPeriodItems;
-
-	/**
-	 * 会計期間リストインデックス
-	 */
-	@PageScope
-	public Integer accountingPeriodItemIndex;
-	
-	/**
-	 * リスト番号
-	 */
-	@PageScope
-	public Integer listNo;
-
-	/**
-	 * 会計期間(基準会計期間)
-	 */
-	@PageScope
-	public Integer periodNo;
-
-	/**
-	 * 会計期間NO
-	 */
-	@PageScope
-	public Integer apNo;
-
-	/**
-	 * 期
-	 */
-	@PageScope
-	public Integer period;
-	
-	/**
-	 * 会計期間リストインデックス
-	 */
-	@PageScope
-	public Integer apItemIndex;
-
-	/**
-	 * Accounting Period List #
-	 */
-	@PageScope
-	public Integer apListNo;
-
 	/**
 	 * 期首
 	 */
@@ -686,8 +631,17 @@ public class Hmma02137Page extends Hmma021Page {
 
 		// 年リスト取得
 		this.accountingPeriodItemsItems = this.hmma02137Logic.getAccountingPeriodFormList(this.hansokuUserDto.getCompanyCd());
+		
 		//初期会計期間取得(今期)
-		if( null == this.accountingPeriod )this.accountingPeriod = this.hmma02137Logic.getNowAccountingPeriod(this.hansokuUserDto.getCompanyCd());
+		if (null == this.accountingPeriod) {
+			this.accountingPeriod = this.hmma02137Logic.getNowAccountingPeriod(this.hansokuUserDto.getCompanyCd());
+			this.listNo = this.accountingPeriodItemsItems.size() - 1;
+			this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
+			if (this.accountingPeriodItemIndex >= 0) {
+				this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
+						.getPeriod();
+			}
+		}
 		//最大値初期化
 		this.max1 = 0L;this.max2 = 0L;this.max3 = 0L;
 		//比較表項目セット
@@ -705,13 +659,6 @@ public class Hmma02137Page extends Hmma021Page {
 
 		//テンポラリフォルダ(tmpFolder)にパスを設定
 		this.setTmpFolder();
-
-		this.listNo = this.accountingPeriodItemsItems.size() - 1;
-		this.accountingPeriodItemIndex = this.accountingPeriodItemsItems.get(this.listNo).size() - 1;
-		if (this.accountingPeriodItemIndex >= 0) {
-			this.periodNo = this.accountingPeriodItemsItems.get(this.listNo).get(this.accountingPeriodItemIndex)
-					.getPeriod();
-		}
 		
 		return null;
 	}

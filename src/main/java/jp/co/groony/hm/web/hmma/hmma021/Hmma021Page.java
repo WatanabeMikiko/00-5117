@@ -34,6 +34,7 @@ import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CardReconciliationDao;
 import jp.co.groony.hm.dao.CompanyDao;
+import jp.co.groony.hm.dto.AccountingPeriodDto;
 import jp.co.groony.hm.dto.CardReconciliationDto;
 import jp.co.groony.hm.dto.CardReconciliationForExportDto;
 import jp.co.groony.hm.dto.CompanyDto;
@@ -184,6 +185,60 @@ public abstract class Hmma021Page extends HmmaPage{
 
 	@SubapplicationScope
 	public String salTermId;
+
+	/**
+	 * 会計期間リストのリスト
+	 */
+	@SubapplicationScope
+	public List<List<AccountingPeriodDto>> accountingPeriodItemsItems;
+
+	/**
+	 * 会計期間リスト
+	 */
+	@SubapplicationScope
+	public List<AccountingPeriodDto> accountingPeriodItems;
+
+	/**
+	 * 会計期間リストインデックス
+	 */
+	@SubapplicationScope
+	public int accountingPeriodItemIndex;
+	
+	/**
+	 * リスト番号
+	 */
+	@SubapplicationScope
+	public Integer listNo;
+
+	/**
+	 * 会計期間(基準会計期間)
+	 */
+	@SubapplicationScope
+	public Integer periodNo;
+
+	/**
+	 * 会計期間NO
+	 */
+	@SubapplicationScope
+	public Integer apNo;
+
+	/**
+	 * 期
+	 */
+	@SubapplicationScope
+	public Integer period;
+	
+	/**
+	 * 会計期間リストインデックス
+	 */
+	@SubapplicationScope
+	public Integer apItemIndex;
+
+	/**
+	 * Accounting Period List #
+	 */
+	@SubapplicationScope
+	public Integer apListNo;
 
 
 	/**
