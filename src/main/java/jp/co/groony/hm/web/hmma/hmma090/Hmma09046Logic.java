@@ -203,17 +203,13 @@ public class Hmma09046Logic extends Hmma090Logic {
 				HmConst.POS_RECEIPT_FOLDER_NAME;
 			//ファイルを削除
 			GrFile.del(receiptImageDir + File.separator + page.orgImageFileName);
-			if(page.androidRecommendationDisp){
-				GrFile.del(receiptImageDir + File.separator + HmConst.MODEL_KBN_ANDROID + File.separator + page.orgImageFileName);
-			}
+			GrFile.del(receiptImageDir + File.separator + HmConst.MODEL_KBN_ANDROID + File.separator + page.orgImageFileName);
 		}
 
 		//ショップロゴファイルが登録された場合のみ機種区分ごとの処理を行う
 		if(null != page.psmReceiptImageFile || page.uplImageFileFlg){
 			//機種区分ごとの処理
-			if(page.androidRecommendationDisp){
-				this.receiptImageAndroid(page.getHansokuUserDto().getCompanyCd(), page.officeCd, page.psmReceiptImageFileName);
-			}
+			this.receiptImageAndroid(page.getHansokuUserDto().getCompanyCd(), page.officeCd, page.psmReceiptImageFileName);
 		}
 
 		return cnt;

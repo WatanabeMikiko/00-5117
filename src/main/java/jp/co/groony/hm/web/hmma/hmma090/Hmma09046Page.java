@@ -159,18 +159,6 @@ public class Hmma09046Page extends Hmma090Page {
 /* 画面制御項目									*/
 /*----------------------------------------------*/
 
-	/**
-	 * 従来版POSレジの推奨コメント表示フラグ
-	 */
-	@PageScope
-	public boolean windowsRecommendationDisp;
-
-	/**
-	 * android版POSレジの推奨コメント表示フラグ
-	 */
-	@PageScope
-	public boolean androidRecommendationDisp;
-
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -252,20 +240,6 @@ public class Hmma09046Page extends Hmma090Page {
 			//DBの元々のショップロゴファイル名を設定（更新時ファイル削除用）
 			this.orgImageFileName = this.psmDto.getPsmReceiptImage();
 
-		}
-
-		//機種区分ごとの推奨メッセージ表示フラグ設定
-		this.windowsRecommendationDisp = false;
-		this.androidRecommendationDisp = false;
-		List<String> modelKbnList = this.hmma09046Logic.selectPotModelKbn(this.getHansokuUserDto().getCompanyCd(), this.officeCd);
-		for(String modelKbn : modelKbnList){
-			if(HmConst.MODEL_KBN_WINDOWS.equals(modelKbn)){
-				//従来版POSレジ
-				this.windowsRecommendationDisp = true;
-			}else if(HmConst.MODEL_KBN_ANDROID.equals(modelKbn)){
-				//android版POSレジ
-				this.androidRecommendationDisp = true;
-			}
 		}
 
 		return null;

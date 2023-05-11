@@ -14,14 +14,6 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.GoodsDto;
-import jp.co.groony.hm.dto.MarketingCouponDto;
-import jp.co.groony.hm.dto.PosSystemManageDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
@@ -32,6 +24,14 @@ import org.seasar.teeda.extension.annotation.validator.LongRange;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.GoodsDto;
+import jp.co.groony.hm.dto.MarketingCouponDto;
+import jp.co.groony.hm.dto.PosSystemManageDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
 
 /**
  * 新規会員用クーポンの追加
@@ -188,14 +188,6 @@ public class Hmma09055Page extends Hmma090Page {
 	@LongRange(minimum = 10, maximum = 300, target="doAddAttachFileHtmlImg")
 	public Integer expandRate;
 
-	/**
-	 * レジ表示コメント
-	 */
-	@Length(maximum=100, target="doInsert")
-	@Required(target="doInsert")
-	@PageScope
-	public String mcNote;
-
 /*----------------------------------------------*/
 /* 画面表示項目									*/
 /*----------------------------------------------*/
@@ -260,12 +252,6 @@ public class Hmma09055Page extends Hmma090Page {
 	 */
 	public boolean attachProcFlg;
 
-	/**
-	 * レジ表示コメント表示フラグ
-	 */
-	@PageScope
-	public boolean mcNoteDispFlag;
-
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -324,12 +310,6 @@ public class Hmma09055Page extends Hmma090Page {
 		//有効機能の取得
 		if (appFunctionCds == null) {
 			appFunctionCds = hmma09055Logic.getAppFunctionCdArray(this.getHansokuUserDto().getCompanyCd());
-		}
-
-		//レジ表示コメント表示フラグ設定
-		this.mcNoteDispFlag = this.hmma09055Logic.isMcNoteDispFlag(this.getHansokuUserDto().getCompanyCd(), this.officeCd);
-		if (!this.mcNoteDispFlag && GrStr.isBlank(this.mcNote)) {
-			this.mcNote = "会員募集中";
 		}
 
 		return null;
@@ -391,7 +371,6 @@ public class Hmma09055Page extends Hmma090Page {
 			this.mcDiscountPercent = null;
 		}
 		this.mcTextHtml = this.marketingCouponDto.getMcTextHtml();			//割引内容
-		this.mcNote = this.marketingCouponDto.getMcNote();					//レジ表示コメント
 	}
 
 	/**
@@ -612,11 +591,4 @@ public class Hmma09055Page extends Hmma090Page {
 	 */
 	public void setCompanyCd(Integer companyCd) {}
 
-	/**
-	 * レジ表示コメントのdisabledダイナミックプロパティ
-	 * @return
-	 */
-	public String getMcNoteDispStyle(){
-		return true == this.mcNoteDispFlag ? "display:inline;" : "display:none;";
-	}
 }

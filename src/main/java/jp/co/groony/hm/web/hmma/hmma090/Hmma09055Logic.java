@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.teeda.extension.util.UploadedFile;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.GoodsDao;
 import jp.co.groony.hm.dao.GoodsDetailsDao;
@@ -24,8 +26,6 @@ import jp.co.groony.hm.dto.MarketingCouponDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.teeda.extension.util.UploadedFile;
 
 /**
  * 新規会員用クーポンの追加ロジッククラス
@@ -48,7 +48,7 @@ public class Hmma09055Logic extends Hmma090Logic {
 	 * @author shimajiri;2010/10/21
 	 */
 	public GoodsDetailsDao goodsDetailsDao;
-	
+
 	/**
 	 * POS端末Dao
 	 */
@@ -150,7 +150,6 @@ public class Hmma09055Logic extends Hmma090Logic {
 		} else {
 			mcDto.setMcDiscountPercent(null);
 		}
-		mcDto.setMcNote(page.mcNote);										//レジ表示コメント
 		mcDto.setMcTextHtml(page.mcTextHtml);								//クーポン内容（新規会員用）
 		mcDto.setMcActive(true);											//有効
 
@@ -307,19 +306,4 @@ public class Hmma09055Logic extends Hmma090Logic {
 		return false;
 	}
 
-	/**
-	 * POS端末テーブル(pos_term)から下記の条件に当てはまるレコード件数を取得する。
-	 * 会社コード(company_cd) ：引数の会社コード
-	 * 店舗コート(office_cd)  ：引数の店舗コート
-	 * 機種区分(pot_model_kbn)：「1」(SG 101 - 103)
-	 * 
-	 * @return n > 0：true、以外：false
-	 * @param companyCd 会社コード
-	 * @param officeCd 店舗コート
-	 */
-	public boolean isMcNoteDispFlag(Integer companyCd, Integer officeCd) {
-		int cnt = this.posTermDao.selectPotModelKbnCount(companyCd, officeCd, HmConst.MODEL_KBN_WINDOWS);
-		if (cnt > 0) return true;
-		return false;
-	}
 }

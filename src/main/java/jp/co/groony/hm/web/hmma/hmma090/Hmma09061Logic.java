@@ -6,14 +6,15 @@ package jp.co.groony.hm.web.hmma.hmma090;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.PosTermDao;
 import jp.co.groony.hm.dto.PosTermDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
 
 
 
@@ -29,13 +30,13 @@ public class Hmma09061Logic extends Hmma090Logic {
 	 * @author shimajiri;2010/12/07
 	 */
 	public PosTermDao posTermDao;
-	
+
 	/**
 	 * 会社情報 Dao
 	 * @author shimajiri;2010/12/03
 	 */
 	public CompanyDao companyDao;
-	
+
 	/**
 	 * 端末リスト取得
 	 * @author shimajiri;2010/12/07
@@ -46,10 +47,10 @@ public class Hmma09061Logic extends Hmma090Logic {
 	public List<PosTermDto> getPosTermList(Integer companyCd,Integer officeCd){
 		List<PosTermDto> list = new ArrayList<PosTermDto>();
 		list = this.posTermDao.selectOfficeTermList(companyCd, officeCd);
-		
+
 		return list;
 	}
-	
+
 	/**
 	 * 更新
 	 * @author shimajiri;2010/12/07
@@ -69,7 +70,7 @@ public class Hmma09061Logic extends Hmma090Logic {
 				// 更新フラグ
 				boolean insFlg = false;
 				if(dto.getPotTermId().equals(dto2.getPotTermId()) == false ){
-					
+
 					insFlg = true;
 				}
 				if( dto.getTermName().equals(dto2.getTermName()) == false ){
@@ -87,7 +88,7 @@ public class Hmma09061Logic extends Hmma090Logic {
 				if(insFlg){
 					// 更新
 					try{
-						res += 
+						res +=
 							this.posTermDao.updateTermId(
 									dto.getCompanyCd(),
 									dto2.getOfficeCd(),
@@ -109,14 +110,14 @@ public class Hmma09061Logic extends Hmma090Logic {
 					}
 					break;
 				}
-				
-				
+
+
 			}
 		}
 		return res;
-		
+
 	}
-	
+
 	/**
 	 * 削除
 	 * @author shimajiri;2010/12/07
@@ -136,7 +137,7 @@ public class Hmma09061Logic extends Hmma090Logic {
 		}
 		return res;
 	}
-	
+
 	/**
 	 * 登録
 	 * @author shimajiri;2010/12/07
@@ -147,13 +148,13 @@ public class Hmma09061Logic extends Hmma090Logic {
 		//端末ID重複チェック
 		int cnt = this.posTermDao.selectCount(page.getHansokuUserDto().getCompanyCd(), page.selectOffice, page.termIdIns);
 		if (cnt > 0) throw new SRuntimeException("Eapp1934");
-		
+
 		Integer posCnt = this.posTermDao.selectUnycName(page.getHansokuUserDto().getCompanyCd(), page.selectOffice, page.termNameIns);
 		// 同じ名前はエラー
 		if(posCnt.equals(1) == true){
 			throw new SRuntimeException("Eapp1912");
 		}
-		
+
 		PosTermDto dto = new PosTermDto();
 		// いろいろセット
 		dto.setCompanyCd( page.getHansokuUserDto().getCompanyCd() );
@@ -166,9 +167,9 @@ public class Hmma09061Logic extends Hmma090Logic {
 		dto.setRegDate( GrDate.getSysTimestamp() );
 		dto.setUpdUser( page.getHansokuUserDto().getHaUserId() );
 		dto.setTimestamp( GrDate.getSysTimestamp() );
-		dto.setPotModelKbn(page.potModelKbnIns);
+        dto.setPotModelKbn(HmConst.MODEL_KBN_ANDROID);
 		dto.setCancelReceivableApplyFlag(page.cancelReceivableApplyFlagIns);	//WEB管理ページからの売掛入金取消を反映するフラグ(ture:有効、false:無効)
-		
+
 		// 登録
 		try{
 			this.posTermDao.insert( dto );
@@ -192,10 +193,10 @@ public class Hmma09061Logic extends Hmma090Logic {
 			return "1";
 		}
 		res = Integer.toString(Integer.parseInt(res) + 1 ) ;
-		
+
 		return res;
 	}
-	
+
 	/**
 	 * 全端末台数取得（会社）
 	 * @author shimajiri;2010/12/03
@@ -207,7 +208,7 @@ public class Hmma09061Logic extends Hmma090Logic {
 		ptCAllCnt = this.posTermDao.selectByCompanyCd(companyCd);
 		return ptCAllCnt;
 	}
-	
+
 	/**
 	 * 端末契約可能台数
 	 * @author shimajiri;2010/12/03
@@ -217,5 +218,5 @@ public class Hmma09061Logic extends Hmma090Logic {
 	public Integer getCPosTermCnt(Integer companyCd){
 		return this.companyDao.selectPosTermCnt(companyCd);
 	}
-	
+
 }
