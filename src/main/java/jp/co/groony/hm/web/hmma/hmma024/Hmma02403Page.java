@@ -137,7 +137,7 @@ public class Hmma02403Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String matMaterialName;
-	
+
 	/**
 	 * 保険商品支払
 	 */
@@ -221,7 +221,7 @@ public class Hmma02403Page extends Hmma024Page {
 	@PageScope
 	@NumberConverter(pattern="#,###")
 	public Integer totalAvailablePrice;
-	
+
     /**
      * チケット合計利用金額
      */
@@ -264,7 +264,7 @@ public class Hmma02403Page extends Hmma024Page {
 	 */
 	@PageScope
 	public int courseTicketsDetailsDtoIndex;
-	
+
 	/**
 	 * 月間チケット施術一覧インデックス
 	 */
@@ -276,7 +276,7 @@ public class Hmma02403Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String ctdName;
-	
+
 	/**
 	 * マンスリーチケット取扱い名（特定機器）
 	 */
@@ -405,7 +405,7 @@ public class Hmma02403Page extends Hmma024Page {
 /* 画面制御項目									*/
 /*----------------------------------------------*/
 
- 
+
 	/**
 	 * 画像の有無
 	 */
@@ -971,11 +971,13 @@ public class Hmma02403Page extends Hmma024Page {
 		if (this.goodsEquipmentSettingFlg == null) {
 			this.goodsEquipmentSettingFlg = 0;
 		}
-		
+		this.goodsEquipmentSettingFlgBackup = this.goodsEquipmentSettingFlg;
+
 		// 月間チケット特定機材設定範囲
 		if (this.mmgoodsEquipmentSettingFlg == null) {
 			this.mmgoodsEquipmentSettingFlg = 0;
 		}
+		this.mmgoodsEquipmentSettingFlgBackup = this.mmgoodsEquipmentSettingFlg;
 
 		//商品グループ固定値の設定が""またはnullの商品グループ一覧を作成
 		this.goodsGroupFixedValueNotSetList = null;
@@ -1263,7 +1265,7 @@ public class Hmma02403Page extends Hmma024Page {
 
 		//チケット（回数券）区分
 		gdsTicketKbn = goodsDto4Upd.getGdsTicketKbn();
-		
+
 		//月会費への表示設定
 		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn) && !this.ticketAccountInputFlg) {
 			monthlyMembershipFeeGoodsDto = hmma02403Logic.selectMMFGoods(this.getHansokuUserDto().getCompanyCd(),
@@ -1274,14 +1276,14 @@ public class Hmma02403Page extends Hmma024Page {
 			salesPostingDate=monthlyMembershipFeeGoodsDto.getSalesPostingDates();
 			//売上計上日
 			usageFrequency=monthlyMembershipFeeGoodsDto.getUsageFrequency();
-			
+
 			if (usageFrequency == 0) {
 				subscriptionUsageCountFlag = false;
 			} else {
 				subscriptionUsageCountFlag = true;
 			}
 	}
-		
+
 
 		//頭金最低金額
 		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn) && !this.ticketAccountInputFlg) {
@@ -1429,9 +1431,9 @@ public class Hmma02403Page extends Hmma024Page {
 			gdsGoodsPriceFlg = HmConst.REGISTER_ALL;
 			gddPriceInputFlg = false;
 			gddGoodsPrice = totalSubscriptionAvailablePrice;
-          
+
         }
-    
+
 
 		//自前データチェック
 		if(this.myValidate(true, true, true, true, true)) return null;
@@ -1520,7 +1522,7 @@ public class Hmma02403Page extends Hmma024Page {
 	    }else {
 	        this.hmma02403Logic.delMonthlySubscription(this);
 	    }
-	 
+
 		//顧客グループごと商品金額
 		if (ecSiteAble && kokyakuGrpAmountDisp) {
 			hmma02403Logic.updKokyakuGroupGoodsAmount(this.getHansokuUserDto().getCompanyCd(), goodsId, kokyakuGroupGoodsAmountItems);
@@ -1535,7 +1537,6 @@ public class Hmma02403Page extends Hmma024Page {
 
     	//特定機材利用商品の登録、更新
 		if( HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && !HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(gdsTicketKbn)) {
-
 			hmma02403Logic.updGoodsSpecificEquipment(this);
 		} else {
 			//技術以外または、チャージチケットならば特定機材を削除
@@ -1945,7 +1946,7 @@ public class Hmma02403Page extends Hmma024Page {
 
         //コースチケット特定機材の設定対象回数
         this.goodsEquipmentSettingRoundNo = 0;
-        
+
         //月額券ト特定機材の設定対象回数.
         this.mmgoodsEquipmentSettingRoundNo = 0;
 
@@ -1975,10 +1976,10 @@ public class Hmma02403Page extends Hmma024Page {
 		//商品価格画面に遷移
 		return Hmma024A6Page.class;
 	}
-	
+
 	/**
 	 * 特定機材の選択画面遷移（月間チケット施術ごと用）
-	 * 
+	 *
 	 * @return
 	 */
 	@TakeOver(type = TakeOverType.INCLUDE, properties = TAKE_OVER_PROPERTIES_02400 + ","
@@ -2807,7 +2808,7 @@ public class Hmma02403Page extends Hmma024Page {
 	public String getdoHmma024A6CourseLinkOnclick(){
 		return "linkSubmit('includeChildBody:hmma02403Form:courseTicketsDetailsDtoItems:"+this.courseTicketsDetailsDtoIndex+":doHmma024A6Course');";
 	}
-	
+
 	/**
 	 * 特定機材設定 月間チケッ回数
 	 * @return
@@ -2816,7 +2817,7 @@ public class Hmma02403Page extends Hmma024Page {
 
 		return monthlyMembershipFeeGoodsDetailsDtoIndex+1;
 	}
-	
+
 	/**
 	 * 特定機材設定
 	 *

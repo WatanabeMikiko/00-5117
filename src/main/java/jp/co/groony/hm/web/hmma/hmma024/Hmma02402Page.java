@@ -270,7 +270,7 @@ public class Hmma02402Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String ctdName;
-	
+
 	/**
 	 * マンスリーチケット取扱い名（特定機器）
 	 */
@@ -282,7 +282,7 @@ public class Hmma02402Page extends Hmma024Page {
 	 */
 	@PageScope
 	public Integer roundNo;
-	
+
 	/**
 	 * 毎月チケット回数（特定機材）
 	 */
@@ -302,7 +302,7 @@ public class Hmma02402Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String processName;
-	
+
 	/**
 	 * 利用回数/月間
 	 */
@@ -397,12 +397,12 @@ public class Hmma02402Page extends Hmma024Page {
 	 * 月会費DTO
 	 */
 	public MonthlyMembershipFeeGoodsDto  monthlyMembershipFeeGoodsDto;
-	
+
 	/**
 	 * 月会費商品DTO
 	 */
 	public MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto;
-	 
+
 
 	/**
 	 * 除外店舗オフィス名一覧（更新用）
@@ -672,19 +672,22 @@ public class Hmma02402Page extends Hmma024Page {
 				chargeInitialAvailablePrice = chargeTicketsDto.getInitialAvailablePrice();
 			}
 
-		
+
 		//月会費
 		} else if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
-			MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDetailsDto=this.hmma02402Logic.getMonthlyMembershipFeeGoodsDto(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
+			MonthlyMembershipFeeGoodsDto monthlyMembershipFeeGoodsDto =
+					this.hmma02402Logic.getMonthlyMembershipFeeGoodsDto(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
 			//期限日
-			deadLine =monthlyMembershipFeeGoodsDetailsDto.getDeadLine();
+			deadLine = monthlyMembershipFeeGoodsDto.getDeadLine();
 			//利用回数/月間
-			usageFrequency =monthlyMembershipFeeGoodsDetailsDto.getUsageFrequency();
+			usageFrequency = monthlyMembershipFeeGoodsDto.getUsageFrequency();
 			//売上計上日
-			salesPostingDate=monthlyMembershipFeeGoodsDetailsDto.getSalesPostingDates();
-			
+			salesPostingDate = monthlyMembershipFeeGoodsDto.getSalesPostingDates();
+
+			//月会費商品特定機材設定範囲
+			this.mmgoodsEquipmentSettingFlg = monthlyMembershipFeeGoodsDto.getGoodsEquipmentSettingFlg();
 		}
-		
+
 
 		//工程の取得
 		this.processDetailsItems = null;
@@ -749,11 +752,11 @@ public class Hmma02402Page extends Hmma024Page {
 		//詳細画像
 		goodsImageItems = hmma02402Logic.getImageFileList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
 
-		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
+		if (HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(goodsDto4Upd.getGdsTicketKbn()) || HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
 			//特定機材
 			this.goodsSpecificEquipmentItems = hmma02402Logic.getGoodsSpecificEquipmentDtoList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
 		}
-		
+
 		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(goodsDto4Upd.getGdsTicketKbn())) {
 			//特定機材
 			this.goodsSpecificEquipmentItems = hmma02402Logic.getMmGoodsSpecificEquipmentDtoList(goodsDto4Upd.getCompanyCd(), goodsDto4Upd.getGdsGoodsId());
@@ -1584,7 +1587,7 @@ public class Hmma02402Page extends Hmma024Page {
 			return true;
 		}
 	}
-	
+
 	/**
 	 * 月額券取扱名義（特定設備）の有無.
 	 *

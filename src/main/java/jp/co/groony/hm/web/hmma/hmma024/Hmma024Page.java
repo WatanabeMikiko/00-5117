@@ -1511,10 +1511,22 @@ public abstract class Hmma024Page extends HmmaPage{
 	public Integer goodsEquipmentSettingFlg;
 
 	/**
+	 * コースチケット特定機材設定範囲（バックアップ）
+	 */
+	@SubapplicationScope
+	public Integer goodsEquipmentSettingFlgBackup;
+
+	/**
 	 * 月額券固有の装備設定範囲。
 	 */
 	@SubapplicationScope
 	public Integer mmgoodsEquipmentSettingFlg;
+
+	/**
+	 * 月額券固有の装備設定範囲。（バックアップ）
+	 */
+	@SubapplicationScope
+	public Integer mmgoodsEquipmentSettingFlgBackup;
 
 	/**
 	 * コースチケット特定機材の設定対象回数

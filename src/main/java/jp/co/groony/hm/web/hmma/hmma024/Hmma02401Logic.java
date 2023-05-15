@@ -934,7 +934,7 @@ public class Hmma02401Logic extends Hmma024Logic {
         	GrFile.del(srcPath);
     	}
 	}
-	
+
 		/**
 		 * 月会費登録
 		 * @param  ページクラス
@@ -958,13 +958,13 @@ public class Hmma02401Logic extends Hmma024Logic {
 		        monthlyMembershipFeeGoodsDto.setRegUser(page.getHansokuUserDto().getHaUserId());
 		        //登録日付
 		        monthlyMembershipFeeGoodsDto.setRegDate(GrDate.getSysTimestamp());
-		        //更新ユーザ   
+		        //更新ユーザ
 		        monthlyMembershipFeeGoodsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
 		       //特定機材設定範囲
-		        monthlyMembershipFeeGoodsDto.setGoodsEquipmentSettingFlg(page.goodsEquipmentSettingFlg);
+		        monthlyMembershipFeeGoodsDto.setGoodsEquipmentSettingFlg(page.mmgoodsEquipmentSettingFlg);
 		        //更新日付
 		        monthlyMembershipFeeGoodsDto.setTimestamp(GrDate.getSysTimestamp());
-		     
+
 		       //期限日
 		        monthlyMembershipFeeGoodsDto.setDeadLine(page.deadLine);
 		        //売上計上日
@@ -976,11 +976,11 @@ public class Hmma02401Logic extends Hmma024Logic {
 			    //合計利用金額
 		        monthlyMembershipFeeGoodsDto.setTotalAvailablePrice(page.totalSubscriptionAvailablePrice);
 		        monthlyMembershipFeeGoodsDao.insert(monthlyMembershipFeeGoodsDto);
-		        
+
 		      //月会費更新詳細
 		        int roundNo =1;
-	     
-               for(MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto : page.monthlyMembershipFeeGoodsDetailsDtoItems) {         
+
+               for(MonthlyMembershipFeeGoodsDetailsDto monthlyMembershipFeeGoodsDetailsDto : page.monthlyMembershipFeeGoodsDetailsDtoItems) {
             	   //会社コード
                     monthlyMembershipFeeGoodsDetailsDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
                     //商品ID
@@ -1003,11 +1003,11 @@ public class Hmma02401Logic extends Hmma024Logic {
                     monthlyMembershipFeeGoodsDetailsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
                     //更新日付
                     monthlyMembershipFeeGoodsDetailsDto.setTimestamp(GrDate.getSysTimestamp());
-         
+
                     monthlyMembershipFeeGoodsDetailsDao.insert(monthlyMembershipFeeGoodsDetailsDto);
                     roundNo++;
                }
-               
+
 	    }
 
 
@@ -1048,6 +1048,17 @@ public class Hmma02401Logic extends Hmma024Logic {
 	 *
 	 */
 	public void insGoodsSpecificEquipment(Hmma02401Page page) {
+
+		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(page.gdsTicketKbn)
+				&& page.goodsEquipmentSettingFlgBackup != null
+				&& !page.goodsEquipmentSettingFlgBackup.equals(page.goodsEquipmentSettingFlg)) {
+			page.goodsSpecificEquipmentItems = new  ArrayList<GoodsSpecificEquipmentDto>();
+		}
+		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(page.gdsTicketKbn)
+				&& page.mmgoodsEquipmentSettingFlgBackup != null
+				&& !page.mmgoodsEquipmentSettingFlgBackup.equals(page.mmgoodsEquipmentSettingFlg)) {
+			page.goodsSpecificEquipmentItems = new  ArrayList<GoodsSpecificEquipmentDto>();
+		}
 
 		if (page.goodsSpecificEquipmentItems == null) {
 			return;
@@ -1196,7 +1207,7 @@ public class Hmma02401Logic extends Hmma024Logic {
 			if (roundNo != null) {
 				goodsSpecificEquipmentDto.setRoundNo(roundNo);
 			}
-			
+
 			//施術回数が指定されていれば使用
 			if (mmfgdRoundNo != null) {
 				goodsSpecificEquipmentDto.setMmfgdRoundNo(mmfgdRoundNo);

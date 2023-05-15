@@ -142,7 +142,7 @@ public class Hmma02402Logic extends Hmma024Logic {
 
 		return goodsSpecificEquipmentDao.selectByGoodsId(companyCd, goodsId);
 	}
-	
+
 	/**
 	 * 商品に紐付く特定機材を取得
 	 *
@@ -162,13 +162,13 @@ public class Hmma02402Logic extends Hmma024Logic {
 	 * @param goodsId
 	 * @return
 	 */
-	public MonthlyMembershipFeeGoodsDto   getMonthlyMembershipFeeGoodsDto(Integer companyCd, String goodsId ){
-		
+	public MonthlyMembershipFeeGoodsDto getMonthlyMembershipFeeGoodsDto(Integer companyCd, String goodsId ){
+
 		return monthlyMembershipFeeGoodsDao.selectById(companyCd, goodsId);
-		
+
 	}
-	
-	/** 
+
+	/**
 	 * オプション商品に紐付く対応商品を取得
 	 *
 	 * @param companyCd

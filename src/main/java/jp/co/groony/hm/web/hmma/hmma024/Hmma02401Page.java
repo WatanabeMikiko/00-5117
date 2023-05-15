@@ -74,7 +74,7 @@ public class Hmma02401Page extends Hmma024Page {
 /*----------------------------------------------*/
 
 
-    
+
 
 	/**
 	 * 所属店舗グループリスト
@@ -194,7 +194,7 @@ public class Hmma02401Page extends Hmma024Page {
 	@PageScope
 	@NumberConverter(pattern="#,###")
 	public Integer totalAvailablePrice;
-	
+
     /**
      * 月間チケット利用総額
      */
@@ -238,7 +238,7 @@ public class Hmma02401Page extends Hmma024Page {
 	 */
 	@PageScope
 	public int courseTicketsDetailsDtoIndex;
-	
+
 	/**
 	 * 月間チケット施術一覧インデックス
 	 */
@@ -825,7 +825,7 @@ public class Hmma02401Page extends Hmma024Page {
         	//チケット合計利用金額
         	totalAvailablePrice = null;
 		}
-		
+
 		//月会費詳細
 		if (HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn) &&
 				monthlyMembershipFeeGoodsDetailsDtoItems != null && monthlyMembershipFeeGoodsDetailsDtoItems.size() > 0) {
@@ -842,7 +842,7 @@ public class Hmma02401Page extends Hmma024Page {
 				totalSubscriptionWorkingMins += monthlyMembershipFeeGoodsDetailsDto.getWorkingMins();
 				// チケット合計利用金額
 				totalSubscriptionAvailablePrice += monthlyMembershipFeeGoodsDetailsDto.getAvalablePrice();
-				
+
 			}
 
 		}
@@ -854,9 +854,9 @@ public class Hmma02401Page extends Hmma024Page {
 			totalSubscriptionWorkingMins = null;
         	//チケット合計利用金額
 			totalSubscriptionAvailablePrice = null;
-          
+
 		}
-   
+
 		//チャージチケット利用可能日数の初期値は無期限
 		if (chargeLimitDaysFlg == null) {
 			chargeLimitDaysFlg = false;
@@ -932,11 +932,13 @@ public class Hmma02401Page extends Hmma024Page {
 		if (this.goodsEquipmentSettingFlg == null) {
 			this.goodsEquipmentSettingFlg = 0;
 		}
-		
+		this.goodsEquipmentSettingFlgBackup = this.goodsEquipmentSettingFlg;
+
     	//月間チケット特定機材設定範囲
 		if (this.mmgoodsEquipmentSettingFlg == null) {
 			this.mmgoodsEquipmentSettingFlg = 0;
 		}
+		this.mmgoodsEquipmentSettingFlgBackup = this.mmgoodsEquipmentSettingFlg;
 
 		//商品グループ固定値の設定が""またはnullの商品グループ一覧を作成
 		this.goodsGroupFixedValueNotSetList = null;
@@ -1229,7 +1231,7 @@ public class Hmma02401Page extends Hmma024Page {
 		}
 		//月会費の登録
 		else if(HmConst.GDS_TICKET_KBN_MONTHLY_SUBSCRIPTION_TICKET.equals(gdsTicketKbn)) {
-			
+
 			this.hmma02401Logic.insSubscriptionTickets(this);
 				}
 
@@ -1242,7 +1244,7 @@ public class Hmma02401Page extends Hmma024Page {
     	hmma02401Logic.insImageFile(this, hmma02401Logic.getInsGoodsId());
 
     	//特定機材利用商品の登録
-    	if( HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn)) {
+		if( HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && !HmConst.GDS_TICKET_KBN_CHARGE_TICKET.equals(gdsTicketKbn)) {
     		hmma02401Logic.insGoodsSpecificEquipment(this);
     	}
 
@@ -1579,7 +1581,7 @@ public class Hmma02401Page extends Hmma024Page {
 
         //コースチケット特定機材の設定対象回数
         this.goodsEquipmentSettingRoundNo = 0;
-        
+
         //月額券ト特定機材の設定対象回数.
         this.mmgoodsEquipmentSettingRoundNo = 0;
 
@@ -1609,10 +1611,10 @@ public class Hmma02401Page extends Hmma024Page {
 		//商品価格画面に遷移
 		return Hmma024A5Page.class;
 	}
-	
+
 	/**
 	 * 特定機材の選択画面遷移（月間チケット施術ごと用）
-	 * 
+	 *
 	 * @return
 	 */
 	@TakeOver(type = TakeOverType.INCLUDE, properties = TAKE_OVER_PROPERTIES_02400 + ","
@@ -1726,11 +1728,11 @@ public class Hmma02401Page extends Hmma024Page {
 	public Class<?> doHmma024E4() {
 		//詳細画像の並び変え
         sortImageFile();
-        
+
         if(this.usageFrequency== null) {
         	this.usageFrequency = monthlyMembershipFeeGoodsDetailsDtoItems.size();
         }
-        
+
         //チケット詳細設定画面遷移
 		return Hmma024E4Page.class;
 	}
@@ -2516,7 +2518,7 @@ public class Hmma02401Page extends Hmma024Page {
 	public String getdoHmma024A5CourseLinkOnclick(){
 		return "linkSubmit('includeChildBody:hmma02401Form:courseTicketsDetailsDtoItems:"+this.courseTicketsDetailsDtoIndex+":doHmma024A5Course');";
 	}
-	
+
 	/**
 	 * 特定機材設定 月間チケッ回数
 	 * @return
