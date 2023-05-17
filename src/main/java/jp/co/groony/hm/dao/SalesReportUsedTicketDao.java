@@ -289,6 +289,12 @@ public interface SalesReportUsedTicketDao {
 			"AND smmft.used_term_id = sa.sal_term_id " +
 			"AND smmft.used_sales_no = sa.sales_no " +
 			"AND smmft.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+			"INNER JOIN sales_monthly_membership_fee_goods smmfg " +
+			"ON smmfg.company_cd = smmft.company_cd " +
+			"AND smmfg.office_cd = smmft.office_cd " +
+			"AND smmfg.term_id = smmft.term_id " +
+			"AND smmfg.smmfg_no = smmft.smmfg_no " +
+			"AND smmfg.goods_id = /*goodsId*/ "+
 		"WHERE " +
 		"sa.company_cd = /*companyCd*/ " +
 		"AND sa.office_cd = /*officeCd*/ " +
