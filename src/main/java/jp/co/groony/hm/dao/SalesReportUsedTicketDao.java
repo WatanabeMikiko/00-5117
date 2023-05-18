@@ -33,7 +33,9 @@ public interface SalesReportUsedTicketDao {
 	 */
 	@Sql(
 		"SELECT " +
-			"gds.gds_goods_group, gds.gds_goods_name, gds.gds_goods_name_kana, gds.gds_goods_id " +
+			"gds.gds_goods_name, " +
+			"gds.gds_goods_name_kana, " +
+			"gds.gds_goods_id " +
 		"FROM " +
 		"( " +
 			"SELECT " +
@@ -75,7 +77,6 @@ public interface SalesReportUsedTicketDao {
 		"UNION " +
 		"(" +
 			"SELECT " +
-				"gds.gds_goods_group, " +
 				"gds.gds_goods_name, " +
 				"gds.gds_goods_name_kana, " +
 				"gds.gds_goods_id " +
