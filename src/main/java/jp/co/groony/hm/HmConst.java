@@ -4696,6 +4696,10 @@ public class HmConst {
 	 */
 	public static final String ANDROID_POS_FOLDER_NAME = "android_pos";
 	/**
+	 * Android POS関連フォルダ名(PX-1000)
+	 */
+	public static final String ANDROID_POS_PX1000_FOLDER_NAME = "android_pos_px1000";
+	/**
 	 * アプリケーションアップデートフォルダ名
 	 */
 	public static final String APPLICATION_UPDATE_FOLDER__NAME = "application_update";
@@ -5989,6 +5993,16 @@ public class HmConst {
 	 * 割引計算順序 割引率を適用後に割引額を適用
 	 */
 	public static final Integer DISCOUNT_CALC_PRIORITY_PERCENT = 2;
+
+	/**
+	 * POSアプリ区分(pos_app_kbn) SG-Lite（リポジトリ：android-pos-as）
+	 */
+	public static final String POS_TERM_POS_APP_KBN_SGLITE = "1";
+
+	/**
+	 * POSアプリ区分(pos_app_kbn) PX-1000（リポジトリ：px-1000）
+	 */
+	public static final String POS_TERM_POS_APP_KBN_PX1000 = "2";
 
 /*----------------------------------------------*/
 /* 店舗グループ関連								*/

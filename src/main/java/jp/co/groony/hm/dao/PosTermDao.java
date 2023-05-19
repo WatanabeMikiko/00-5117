@@ -6,11 +6,11 @@ package jp.co.groony.hm.dao;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.dto.PosTermDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.PosTermDto;
 
 /**
  * POS端末Dao
@@ -347,11 +347,12 @@ public interface PosTermDao {
 					"ELSE 0 " +
 				"END != /*versionCd*/14523 " +
 			"AND term_version_check_flag = true " +
+			"AND pos_app_kbn = /*posAppKbn*/ " +
 
 			orderBySql
 	)
-	@Arguments({ "versionCd" })
-	public List<PosTermDto> selectNotTermVersion(Integer versionCd);
+	@Arguments({ "versionCd", "posAppKbn" })
+	public List<PosTermDto> selectNotTermVersion(Integer versionCd, String posAppKbn);
 
 	/**
 	 * 引数のOSバージョンじゃない端末を取得
@@ -362,11 +363,12 @@ public interface PosTermDao {
 
 			"WHERE COALESCE(term_os_version, '') != /*osVersion*/'2.1.3' " +
 			"AND os_version_check_flag = true " +
+			"AND pos_app_kbn = /*posAppKbn*/ " +
 
 			orderBySql
 	)
-	@Arguments({ "osVersion" })
-	public List<PosTermDto> selectNotOSVersion(String osVersion);
+	@Arguments({ "osVersion", "posAppKbn" })
+	public List<PosTermDto> selectNotOSVersion(String osVersion, String posAppKbn);
 
 	/**
 	 * 同期日が引数の日数より前の端末を取得

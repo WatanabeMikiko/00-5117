@@ -4467,7 +4467,7 @@ public class HmDayBatchSTask extends HmSTask{
 			notSyncTerm += ptDto.getCompanyCd() + "," + ptDto.getCoSyaMei() + "," + ptDto.getOfficeCd() + "," + ptDto.getOfName()
 					+ "," + ptDto.getPotTermId() + "," + GrDate.timestampToStr(ptDto.getSyncDate(), "yyyy/MM/dd HH:mm:ss") + "\n";
 		}
-		//最新にバージョンアップしていない端末を取得
+		//最新にバージョンアップしていない端末を取得（SG-Lite）
 		//バージョン情報テキスト取得
 		String notLatestVersion = "";
 		String posversion = GrFile.getTextFile(
@@ -4480,17 +4480,44 @@ public class HmDayBatchSTask extends HmSTask{
 				HmConst.POS_VERSION_FNAME, "utf-8");
 		String[] posversionArray = posversion.split(",");
 		Integer versionCd = Integer.parseInt(posversionArray[0]);
-		posTermList = this.posTermDao.selectNotTermVersion(versionCd);
+		posTermList = this.posTermDao.selectNotTermVersion(versionCd, HmConst.POS_TERM_POS_APP_KBN_SGLITE);
 		for (PosTermDto ptDto: posTermList) {
 			notLatestVersion += ptDto.getCompanyCd() + "," + ptDto.getCoSyaMei() + "," + ptDto.getOfficeCd() + "," + ptDto.getOfName()
 				+ "," + ptDto.getPotTermId() + "," + ptDto.getTermVersion() + "\n";
 		}
-		//最新OSバージョンにしていない端末を取得
+		//最新OSバージョンにしていない端末を取得（SG-Lite）
 		String notLatestOSVersion = "";
 		String osVersion = this.hmCommonLogic.getStrParam(null, null, "hmma09071.os.version");
-		posTermList = this.posTermDao.selectNotOSVersion(osVersion);
+		posTermList = this.posTermDao.selectNotOSVersion(osVersion, HmConst.POS_TERM_POS_APP_KBN_SGLITE);
 		for (PosTermDto ptDto: posTermList) {
 			notLatestOSVersion += ptDto.getCompanyCd() + "," + ptDto.getCoSyaMei() + "," + ptDto.getOfficeCd() + "," + ptDto.getOfName()
+				+ "," + ptDto.getPotTermId() + "," + ptDto.getTermOsVersion() + "\n";
+		}
+
+		//最新にバージョンアップしていない端末を取得（PX-1000）
+		//バージョン情報テキスト取得
+		String notLatestVersionPx1000 = "";
+		String posversionPx1000 = GrFile.getTextFile(
+				hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY) +
+				File.separator +
+				HmConst.ANDROID_POS_PX1000_FOLDER_NAME +
+				File.separator +
+				HmConst.APPLICATION_UPDATE_FOLDER__NAME +
+				File.separator +
+				HmConst.POS_VERSION_FNAME, "utf-8");
+		String[] posversionArrayPx1000 = posversionPx1000.split(",");
+		Integer versionCdPx1000 = Integer.parseInt(posversionArrayPx1000[0]);
+		posTermList = this.posTermDao.selectNotTermVersion(versionCdPx1000, HmConst.POS_TERM_POS_APP_KBN_PX1000);
+		for (PosTermDto ptDto: posTermList) {
+			notLatestVersionPx1000 += ptDto.getCompanyCd() + "," + ptDto.getCoSyaMei() + "," + ptDto.getOfficeCd() + "," + ptDto.getOfName()
+				+ "," + ptDto.getPotTermId() + "," + ptDto.getTermVersion() + "\n";
+		}
+		//最新OSバージョンにしていない端末を取得（PX-1000）
+		String notLatestOSVersionPx1000 = "";
+		String osVersionPx1000 = this.hmCommonLogic.getStrParam(null, null, "hmma09071.os.version.px1000");
+		posTermList = this.posTermDao.selectNotOSVersion(osVersionPx1000, HmConst.POS_TERM_POS_APP_KBN_PX1000);
+		for (PosTermDto ptDto: posTermList) {
+			notLatestOSVersionPx1000 += ptDto.getCompanyCd() + "," + ptDto.getCoSyaMei() + "," + ptDto.getOfficeCd() + "," + ptDto.getOfName()
 				+ "," + ptDto.getPotTermId() + "," + ptDto.getTermOsVersion() + "\n";
 		}
 
@@ -4519,6 +4546,8 @@ public class HmDayBatchSTask extends HmSTask{
 		body = body.replace("[notSyncTerm]", notSyncTerm);
 		body = body.replace("[notLatestVersion]", notLatestVersion);
 		body = body.replace("[notLatestOSVersion]", notLatestOSVersion);
+		body = body.replace("[notLatestVersionPx1000]", notLatestVersionPx1000);
+		body = body.replace("[notLatestOSVersionPx1000]", notLatestOSVersionPx1000);
 
 		//送信者アドレス
 		String fromMadd = this.hmCommonLogic.getStrParam(null, null, "hmma09071.mail.from.address");
