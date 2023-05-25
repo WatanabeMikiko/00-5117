@@ -238,7 +238,7 @@ public class Hmma021C9Page extends Hmma021Page {
 	@PageScope
 	@NumberConverter(pattern="#,##0;▲#,##0")
 	public Long totalCourseUsed;
-	
+
 	/**
 	 * 合計値 月会費利用
 	 */
@@ -1580,16 +1580,7 @@ public class Hmma021C9Page extends Hmma021Page {
 
 		return this.hmma021C9Logic.isCancelCourseTicketsSales(this.salReportTotalUpDtoItems.get(this.salReportTotalUpDtoIndex));
 	}
-	
-	/**
-	 * 月会費解約
-	 *
-	 * @return
-	 */
-	public boolean isCancelMonthlyTicketsSales() {
 
-		return this.hmma021C9Logic.isCancelCourseTicketsSales(this.salReportTotalUpDtoItems.get(this.salReportTotalUpDtoIndex));
-	}
 
 	/**
 	 * チャージチケット解約
