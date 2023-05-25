@@ -1859,6 +1859,27 @@ $(function(){
 					商品区分を「<img src="../../../img/hmma/icon/item_work.png" />業務」に設定した商品は、予約やPOSレジの会計時には表示されません。業務で利用するトリートメント剤などを「<img src="../../../img/hmma/icon/item_work.png" />業務」に設定します。
 					</p>
 				</div>
+				<div class="article">
+					<div class="fleft mr7" style="height:80px;"><img src="../../../img/hmma/icon/item_teq_ticket_l.png" /></div>
+					<h5 class="mb0" style="line-height:30px;">コースチケット</h5>
+					<p>
+					商品区分を「<img src="../../../img/hmma/icon/item_teq_ticket.png" />コースチケット」に設定した商品は、予約、自動予約、会計時に使用する回数券になります。
+					</p>
+				</div>
+				<div class="article">
+					<div class="fleft mr7" style="height:80px;"><img src="../../../img/hmma/icon/item_teq_ticket_l.png" /></div>
+					<h5 class="mb0" style="line-height:30px;">チャージチケット</h5>
+					<p>
+					商品区分を「<img src="../../../img/hmma/icon/item_teq_ticket.png" />チャージチケット」に設定した商品は、プリペイド型の商品になります。あらかじめチャージしサービス購入に使用します。
+					</p>
+				</div>
+				<div class="article">
+					<div class="fleft mr7" style="height:80px;"><img src="../../../img/hmma/icon/item_teq_ticket_l.png" /></div>
+					<h5 class="mb0" style="line-height:30px;">月会費商品</h5>
+					<p>
+					商品区分を「<img src="../../../img/hmma/icon/item_teq_ticket.png" />月会費商品」に設定した商品は、前払い制で購入し予約、自動予約、会計時に使用する回数券になります。
+					</p>
+				</div>
 			</div>
 			<div>
 				<h5>各商品区分の利用箇所</h5>
@@ -1873,22 +1894,40 @@ $(function(){
 					</thead>
 					<tbody class="tbodyTrueOrFalse">
 						<tr>
-							<th><img src="../../../img/hmma/icon/item_teq.png" /></th>
+							<th><img src="../../../img/hmma/icon/item_teq.png" />技術</th>
 							<td><p>○</p></td>
 							<td><p>○</p></td>
 							<td><p>×</p></td>
 						</tr>
 						<tr>
-							<th><img src="../../../img/hmma/icon/item_goods.png" /></th>
+							<th><img src="../../../img/hmma/icon/item_goods.png" />店販</th>
 							<td><p>×</p></td>
 							<td><p>○</p></td>
 							<td><p>○</p></td>
 						</tr>
 						<tr>
-							<th><img src="../../../img/hmma/icon/item_work.png" /></th>
+							<th><img src="../../../img/hmma/icon/item_work.png" />業務</th>
 							<td><p>×</p></td>
 							<td><p>×</p></td>
 							<td><p>○</p></td>
+						</tr>
+						<tr>
+							<th><img src="../../../img/hmma/icon/item_teq_ticket.png" />コース</th>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+							<td><p>×</p></td>
+						</tr>
+						<tr>
+							<th><img src="../../../img/hmma/icon/item_teq_ticket.png" />チャージ</th>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+							<td><p>×</p></td>
+						</tr>
+						<tr>
+							<th><img src="../../../img/hmma/icon/item_teq_ticket.png" />月会費</th>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+							<td><p>×</p></td>
 						</tr>
 					</tbody>
 				</table>
@@ -1899,33 +1938,54 @@ $(function(){
 					<thead>
 						<tr>
 							<td class="hidden"></td>
-							<th><p>商品グループ</p></th>
-							<th><p>販売価格</p></th>
-							<th><p>作業時間</p></th>
-							<th><p>区分変更</p></th>
+							<th><p class="f10">商品グループ</p></th>
+							<th><p class="f10">販売価格</p></th>
+							<th><p class="f10">作業時間</p></th>
+							<th><p class="f10">区分変更</p></th>
 						</tr>
 					</thead>
 					<tbody class="tbodyTrueOrFalse">
 						<tr>
-							<th><img src="../../../img/hmma/icon/item_teq.png" /></th>
-							<td><p class="f10">技術・店販共通</p></td>
+							<th><p class="f10"><img src="../../../img/hmma/icon/item_teq.png" />技術</p></th>
+							<td><p class="f10">技術<br/>店販共通</p></td>
 							<td><p>○</p></td>
 							<td><p>○</p></td>
 							<td><p>○</p></td>
 						</tr>
 						<tr>
-							<th><img src="../../../img/hmma/icon/item_goods.png" /></th>
-							<td><p class="f10">技術・店販共通</p></td>
+							<th><p class="f10"><img src="../../../img/hmma/icon/item_goods.png" />店販</p></th>
+							<td><p class="f10">技術<br/>店販共通</p></td>
 							<td><p>○</p></td>
 							<td><p>×</p></td>
 							<td><p>○</p></td>
 						</tr>
 						<tr>
-							<th><img src="../../../img/hmma/icon/item_work.png" /></th>
+							<th><p class="f10"><img src="../../../img/hmma/icon/item_work.png" />業務</p></th>
 							<td><p class="f10">独立</p></td>
 							<td><p>×</p></td>
 							<td><p>×</p></td>
 							<td><p>×</p></td>
+						</tr>
+						<tr>
+							<th><p class="f10"><img src="../../../img/hmma/icon/item_teq_ticket.png" />コース</p></th>
+							<td><p class="f10">技術<br/>店販共通</p></td>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+						</tr>
+						<tr>
+							<th><p class="f10"><img src="../../../img/hmma/icon/item_teq_ticket.png" />チャージ</p></th>
+							<td><p class="f10">技術<br/>店販共通</p></td>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+						</tr>
+						<tr>
+							<th><p class="f10"><img src="../../../img/hmma/icon/item_teq_ticket.png" />月会費</p></th>
+							<td><p class="f10">技術<br/>店販共通</p></td>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
+							<td><p>○</p></td>
 						</tr>
 					</tbody>
 				</table>
