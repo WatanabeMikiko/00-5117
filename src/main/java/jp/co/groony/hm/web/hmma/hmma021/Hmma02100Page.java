@@ -360,6 +360,17 @@ public class Hmma02100Page extends HmmaPage {
 	}
 
 	/**
+	 * 純売上表遷移
+	 * @return
+	 */
+	@TakeOver(type=TakeOverType.NEVER)
+	public Class<?> doHmma021O2() {
+
+		return Hmma021O2Page.class;
+	}
+
+
+	/**
 	 * HMMA用のレイアウトHTML指定
 	 * @return
 	 */

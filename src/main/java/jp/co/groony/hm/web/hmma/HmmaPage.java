@@ -1252,4 +1252,14 @@ public abstract class HmmaPage extends HmPage {
 
 		return HmConst.HM_CUSTOMIZE_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.MONTHLY_MEMBERSHIP_FEE_GOODS_DISP));
 	}
+
+	/**
+	 * 純売上表帳票カスタマイズ判定
+	 * (表示：on、非表示：on以外)
+	 *  M&メディカルリハ様
+	 * @return
+	 */
+	public boolean isCustomizeNetSalesReport() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA021_CUSTOMIZE_NET_SALES));
+	}
 }

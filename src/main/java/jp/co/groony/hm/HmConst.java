@@ -8125,6 +8125,11 @@ public class HmConst {
 	 */
 	public static final String SEIKYU_TOUKEI_RECEIPT_API_URL = "seikyu.toukei.receipt.api.url";
 
+	/**
+	 *  M&メディカルリハ様用帳票カスタマイズ - 純売上表
+	 */
+	public static final String HMMA021_CUSTOMIZE_NET_SALES = "hmma021.customize.net.sales";
+
 /*----------------------------------------------*/
 /* 売掛管理機能									*/
 /*----------------------------------------------*/
