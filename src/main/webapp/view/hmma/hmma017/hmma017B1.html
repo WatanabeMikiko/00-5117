@@ -32,6 +32,16 @@ $(document).ready( function() {
 	});
 
 });
+
+//ページ遷移
+function movePage017B1( appId, btnId, page, clkPrevFlg, clkNextFlg, clkLastFlg, lastPageNum ){
+	document.getElementById( 'page' + appId ).value = page;
+	document.getElementById( 'clkPrevFlg' + appId ).value = clkPrevFlg;
+	document.getElementById( 'clkNextFlg' + appId ).value = clkNextFlg;
+	document.getElementById( 'clkLastFlg' + appId ).value = clkLastFlg;
+	document.getElementById( 'lastPageNum' + appId ).value = lastPageNum;
+	document.getElementById(btnId).click();
+}
 //-->
 </script>
 
@@ -74,12 +84,12 @@ $(document).ready( function() {
 						<td class="vTop" align="right">
 							<div class="pager fright">
 								<span id="isdspPrevFlg-11">
-								<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage017('017B1','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+								<a id="prevPageLinksTop" class="ml30" href="javascript:void(0);" onclick="movePage017B1('017B1','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor:pointer;text-decoration: none;">
 								<img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />前へ
 								</a>
 								</span>
 								<span id="isdspNextFlg-11">&nbsp;|
-								<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage017('017B1','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
+								<a id="nextPageLinksTop" href="javascript:void(0);" onclick="movePage017B1('017B1','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor:pointer;text-decoration: none;">
 								次へ<img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align:middle; padding-bottom:3px; /margin-top:4px; _margin-bottom:4px;" />
 								</a>&nbsp;
 							</span>
@@ -122,6 +132,9 @@ $(document).ready( function() {
 					</td>
 					<td>
 						<p><nobr>来店数</nobr></p>
+					</td>
+					<td>
+						<p><nobr>顧客グループ</nobr></p>
 					</td>
 					<td>
 						<p><nobr>割引</nobr></p>
@@ -193,6 +206,13 @@ $(document).ready( function() {
 								</span>
         					</p>
 						</td>
+						<td>
+							<p>
+								<span id="isNullKokyakuGroup" te:omittag="true">-</span>
+								<span id="isNotNullKokyakuGroup" te:omittag="true"><span id="kokyakuGroupNameDisp" te:omittag="true" /></span>
+
+							</p>
+						</td>
 						<td width="100px" class="tright">
 							<p>
         						<span id="isNotTrueKmDiscountFlg">-</span>
@@ -248,7 +268,7 @@ $(document).ready( function() {
 							<span id="isdspPrevFlg-21" class="prev">
 								<a id="prevPageLinksBottom"
 									href="javascript:void(0);"
-									onclick="movePage017('017B1','doMoveSelfPage',0,true,false,false,0);return false;"
+									onclick="movePage017B1('017B1','doMoveSelfPage',0,true,false,false,0);return false;"
 									style="cursor:pointer;text-decoration: none;"><img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />前へ</a></span><span id="pageItems-21">
 
 								<span id="isNotnowPageFlg">
@@ -264,7 +284,7 @@ $(document).ready( function() {
 							<span id="isdspNextFlg-21" class="next">
 								<a id="nextPageLinksBottom"
 									href="javascript:void(0);"
-									onclick="movePage017('017B1','doMoveSelfPage',0,false,true,false,0);return false;"
+									onclick="movePage017B1('017B1','doMoveSelfPage',0,false,true,false,0);return false;"
 									style="cursor:pointer;text-decoration: none;">
 									次へ</a><img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom:5px; _margin-bottom:4px;" />
 							</span>

@@ -2,13 +2,13 @@ package jp.co.groony.hm.web.hmma.hmma017;
 
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.web.hmma.hmma090.Hmma090Page;
-
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.validator.LongRange;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.web.hmma.hmma090.Hmma090Page;
 
 /**
  * マイレージ登録
@@ -109,6 +109,11 @@ public class Hmma017B2Page extends Hmma090Page {
 	public Integer kmComeCountE;
 
 	/**
+	 * 顧客グループ
+	 */
+	public Integer[] kokyakuGroup;
+
+	/**
 	 * 付加割引
 	 */
 	@PageScope
@@ -170,6 +175,12 @@ public class Hmma017B2Page extends Hmma090Page {
 	@PageScope
 	public List<FormListDto> tenpoGroupNoItems;
 
+	/**
+	 * 顧客グループ
+	 */
+	@PageScope
+	public List<FormListDto> kokyakuGroupItems;
+
 	/*----------------------------------------------*/
 	/* 画面保持項目 */
 	/*----------------------------------------------*/
@@ -205,6 +216,9 @@ public class Hmma017B2Page extends Hmma090Page {
 
 		// 店舗グループNOリスト取得
 		this.tenpoGroupNoItems =hmma017B2Logic.getTenpoGroupLis(this);
+
+		//顧客グループリストの取得
+		this.kokyakuGroupItems = this.hmma017B2Logic.getKokyakuGroupList(this.hansokuUserDto.getCompanyCd());
 
 		// デフォルト値設定
 		this.kmSalesKbn = KM_SALES_KBN_BOTH;

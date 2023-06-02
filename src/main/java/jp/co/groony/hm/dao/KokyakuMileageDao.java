@@ -5,13 +5,13 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.KokyakuMileageDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.CheckSingleRowUpdate;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.KokyakuMileageDto;
 
 /**
  * 顧客マイレージテーブルDAO
@@ -226,4 +226,47 @@ public interface KokyakuMileageDao {
 	@Arguments({"kokyakuCd","officeCd"})
 	public String selectKokyaMileageName(Integer kokyakuCd,Integer officeCd);
 
+	/**
+	 * 顧客グループコードで取得
+	 * @param companyCd
+	 * @param kokyakuGroupCode
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"km.* " +
+			"FROM " +
+				"kokyaku_mileage km " +
+			"LEFT JOIN " +
+				"tenpo_group tg " +
+			"ON " +
+				"km.company_cd = tg.company_cd " +
+				"AND km.tenpo_group_no = tg.tenpo_group_no " +
+				"AND tg.tenpo_group_kbn = '" + HmConst.TENPO_GROUP_KBN_ONE + "' " +
+			"LEFT JOIN " +
+				"tenpo_group_mapping tgm " +
+			"ON " +
+				"tg.company_cd = tgm.company_cd " +
+				"AND tg.tenpo_group_no = tgm.tenpo_group_no " +
+			"LEFT JOIN " +
+				"office o " +
+			"ON " +
+				"tgm.company_cd = o.company_cd " +
+				"AND tgm.office_cd = o.office_cd " +
+
+			"WHERE " +
+				"km.company_cd = /*companyCd*/ " +
+			"AND EXISTS(" +
+				"SELECT " +
+					"* " +
+				"FROM " +
+					"kokyaku_mileage_kokyaku_group kmkg " +
+				"WHERE " +
+					"km.company_cd = kmkg.company_cd " +
+					"AND km.kya_mileage_no = kmkg.kya_mileage_no " +
+					"AND kmkg.kokyaku_group_code = /*kokyakuGroupCode*/ " +
+			") " +
+			"ORDER BY " +
+				"tg.tenpo_group_kbn ASC NULLS FIRST, o.of_sort_no ASC, o.office_cd ASC, km.mileage_priority ASC ")
+	@Arguments({"companyCd", "kokyakuGroupCode"})
+	public List<KokyakuMileageDto> selectByKokyakuGroupCode(Integer companyCd, Integer kokyakuGroupCode);
 }

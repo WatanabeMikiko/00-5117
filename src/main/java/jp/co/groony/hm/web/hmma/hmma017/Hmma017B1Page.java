@@ -3,16 +3,16 @@ package jp.co.groony.hm.web.hmma.hmma017;
 import java.io.IOException;
 import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.RedirectScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuMileageDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.web.hmma.hmma090.Hmma090Page;
-
-import org.apache.commons.lang.StringUtils;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.RedirectScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * マイレージ登録
@@ -96,6 +96,12 @@ public class Hmma017B1Page extends Hmma090Page {
 	 */
 	@PageScope
 	public Integer kmComeCountE;
+
+	/**
+	 * 顧客グループ名表示用
+	 */
+	@PageScope
+	public String kokyakuGroupNameDisp;
 
 	/**
 	 * 割引フラグ(true:割引する false:割引しない)
@@ -333,13 +339,13 @@ public class Hmma017B1Page extends Hmma090Page {
 	public String getpageNumLinksBottomOnclick() {
 
 		if( null == this.pageItems || 0 == this.pageItems.size() ) {
-			return "movePage017('017B1','doMoveSelfPage',0,false,false,false,0)";
+			return "movePage017B1('017B1','doMoveSelfPage',0,false,false,false,0)";
 		}
 
 		PageMoveDto pageMoveDto =
 			this.pageItems.get( this.pageIndex );
 
-		return "movePage017('017B1','doMoveSelfPage'," + pageMoveDto.getPage() + ",false,false,false,0)";
+		return "movePage017B1('017B1','doMoveSelfPage'," + pageMoveDto.getPage() + ",false,false,false,0)";
 	}
 
 
@@ -657,6 +663,15 @@ public class Hmma017B1Page extends Hmma090Page {
     @Override
 	public void setPageLimit(String pageLimit) {
 		this.pageLimit017B1 = pageLimit;
+	}
+
+	/**
+	 * 顧客グループがNullまたは0件
+	 * @return
+	 */
+	public boolean isNullKokyakuGroup() {
+		Integer[] kokyakuGroup =this.kmMileageItems.get(this.kmMileageIndex).getKokyakuGroup();
+		return kokyakuGroup == null || kokyakuGroup.length == 0;
 	}
 
 }

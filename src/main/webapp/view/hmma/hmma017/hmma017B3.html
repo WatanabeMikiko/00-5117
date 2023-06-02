@@ -9,6 +9,15 @@
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
 
+<script type="text/javascript" src="../../../js/ajax/libs/jquery/1/jquery.js"></script>
+<script type="text/javascript" src="../../../js/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+<link rel="stylesheet" type="text/css" href="../../../css/jquery/jquery.multiselect.css" />
+<script type="text/javascript" src="../../../js/jquery/jquery.multiselect.js"></script>
+<script type="text/javascript">
+// multiselect JQuery
+var $JQ_1_11_1 = jQuery.noConflict(true);
+</script>
+
 <link rel="stylesheet" type="text/css" href="../../../js/jquery/alert/jquery.alerts.css" media="screen" />
 <script type="text/javascript" src="../../../js/jquery/alert/jquery.alerts.js"></script>
 
@@ -117,6 +126,11 @@ $(document).ready( function() {
 	checkDiscount();
 	checkPoint();
 
+	// 顧客グループ複数選択設定
+	$JQ_1_11_1("#kokyakuGroup").multiselect({
+		selectedList: 5
+	});
+
 	$("#kyaMileageName").focus();
 });
 //-->
@@ -223,6 +237,16 @@ $(document).ready( function() {
 							<span id="kmComeCountSMessage" class="valimes"/>回&nbsp;～&nbsp;
 							<input type="text" class="T_currency inputText" id="kmComeCountE" title="来店数終了" maxlength="3" onkeypress="enterCancel(event||window.event);" style="width:90px;"/>
 							<span id="kmComeCountEMessage" class="valimes"/>回
+						</td>
+					</tr>
+					<tr>
+						<th class="nowrap" width="10">
+							<p>顧客グループ</p>
+						</th>
+						<td>
+							<div class="MultiSelect">
+								<select id="kokyakuGroup" name="" multiple="multiple"></select>
+							</div>
 						</td>
 					</tr>
 					<tr>

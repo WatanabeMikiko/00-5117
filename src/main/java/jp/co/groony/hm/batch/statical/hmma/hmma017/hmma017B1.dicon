@@ -30,4 +30,9 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
+	<!-- 顧客マイレージ顧客グループDao -->
+	<component name="KokyakuMileageKokyakuGroupDao" class="jp.co.groony.hm.dao.KokyakuMileageKokyakuGroupDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
 </components>

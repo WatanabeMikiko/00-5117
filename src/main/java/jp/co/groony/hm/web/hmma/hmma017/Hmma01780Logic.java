@@ -6,14 +6,16 @@ package jp.co.groony.hm.web.hmma.hmma017;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+
 import jp.co.groony.hm.dao.KokyakuGroupItemDao;
 import jp.co.groony.hm.dao.KokyakuGroupItemLayoutDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupDao;
 import jp.co.groony.hm.dao.KokyakuKanriGroupSKey;
+import jp.co.groony.hm.dao.KokyakuMileageDao;
 import jp.co.groony.hm.dto.KokyakuKanriGroupDto;
-
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
+import jp.co.groony.hm.dto.KokyakuMileageDto;
 
 
 /**
@@ -40,6 +42,11 @@ public class Hmma01780Logic extends Hmma017Logic {
 	 * 顧客グループ項目DAO
 	 */
 	public KokyakuGroupItemDao kokyakuGroupItemDao;
+
+	/**
+	 * 顧客マイレージテーブルDAO
+	 */
+	public KokyakuMileageDao kokyakuMileageDao;
 
 
 /*----------------------------------------------*/
@@ -78,6 +85,40 @@ public class Hmma01780Logic extends Hmma017Logic {
 	 */
 //	public int doDelete( final KokyakuKanriGroupDto kokyakuKanriGroupDto ) {
 	public int doDelete(final List<KokyakuKanriGroupDto> kokyakuKanriGroupItems) {
+
+		//顧客マイレージ側に削除対象の顧客グループが設定されていないかチェックする
+		boolean mileageCheck = false;
+		StringBuilder mileageMessage = new StringBuilder();
+		boolean kokyakuGroupComma = false;
+
+		for(KokyakuKanriGroupDto kkgDto : (List<KokyakuKanriGroupDto>) kokyakuKanriGroupItems){
+			//削除対象か？
+			if(true == kkgDto.isChekFlag()){
+				//削除対象の場合は顧客グループコードから顧客マイレージを取得する
+				List<KokyakuMileageDto> kokyakuMileageList = this.kokyakuMileageDao.selectByKokyakuGroupCode(kkgDto.getCompanyCd(), kkgDto.getKokyakuGroupCode());
+				//削除対象の顧客グループが顧客マイレージに存在する場合はチェックフラグをtrueにしてメッセージを作成する。
+				if(kokyakuMileageList != null && kokyakuMileageList.size() > 0) {
+					mileageCheck = true;
+					if(kokyakuGroupComma) mileageMessage.append("、");
+					kokyakuGroupComma = true;
+					mileageMessage.append(kkgDto.getKokyakuGroupName());
+					mileageMessage.append("は");
+					boolean kokyakuMileageComma = false;
+					for(KokyakuMileageDto kokyakuMileage : kokyakuMileageList) {
+						if(kokyakuMileageComma) mileageMessage.append("、");
+						kokyakuMileageComma = true;
+						mileageMessage.append(kokyakuMileage.getKyaMileageName());
+					}
+					mileageMessage.append("に登録されているため");
+				}
+			}
+		}
+		if(mileageCheck) {
+			List<Object> olist = new ArrayList<Object>();
+			olist.add(mileageMessage.toString());
+			throw new SRuntimeException("Wapp117i", olist.toArray());
+		}
+
 		//int cnt = 0;
 		int delCnt = 0;
 

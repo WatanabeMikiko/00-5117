@@ -2,14 +2,15 @@ package jp.co.groony.hm.web.hmma.hmma017;
 
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+import org.seasar.teeda.extension.annotation.validator.LongRange;
+import org.seasar.teeda.extension.annotation.validator.Required;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuMileageDto;
 import jp.co.groony.hm.web.hmma.hmma090.Hmma090Page;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.validator.LongRange;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 /**
  * マイレージ編集
@@ -104,6 +105,11 @@ public class Hmma017B3Page extends Hmma090Page {
 	public Integer kmComeCountE;
 
 	/**
+	 * 顧客グループ
+	 */
+	public Integer[] kokyakuGroup;
+
+	/**
 	 * 付加割引
 	 */
 	@PageScope
@@ -165,6 +171,12 @@ public class Hmma017B3Page extends Hmma090Page {
 	@PageScope
 	public List<FormListDto> tenpoGroupNoItems;
 
+	/**
+	 * 顧客グループ
+	 */
+	@PageScope
+	public List<FormListDto> kokyakuGroupItems;
+
 	/*----------------------------------------------*/
 	/* 画面保持項目 */
 	/*----------------------------------------------*/
@@ -208,6 +220,9 @@ public class Hmma017B3Page extends Hmma090Page {
 		// 店舗グループNOリスト取得
 		this.tenpoGroupNoItems =hmma017B3Logic.getTenpoGroupLis(this);
 
+		//顧客グループリストの取得
+		this.kokyakuGroupItems = this.hmma017B3Logic.getKokyakuGroupList(this.hansokuUserDto.getCompanyCd());
+
 		// 値設定
 		this.kyaMileageName = this.targetKokyakuMileageDto.getKyaMileageName();
 		this.mileageTerm = this.targetKokyakuMileageDto.getMileageTerm();
@@ -218,6 +233,7 @@ public class Hmma017B3Page extends Hmma090Page {
 		this.kmSalesUriE = this.targetKokyakuMileageDto.getKmSalesUriE();
 		this.kmComeCountS = this.targetKokyakuMileageDto.getKmComeCountS();
 		this.kmComeCountE = this.targetKokyakuMileageDto.getKmComeCountE();
+		this.kokyakuGroup = this.targetKokyakuMileageDto.getKokyakuGroup();
 		this.kmDiscountFlg = this.targetKokyakuMileageDto.getKmDiscountFlg();
 		this.kmDiscountPrice = this.targetKokyakuMileageDto.getKmDiscountPrice();
 		this.kmDiscountPercent = this.targetKokyakuMileageDto.getKmDiscountPercent();

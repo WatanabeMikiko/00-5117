@@ -6,10 +6,10 @@ package jp.co.groony.hm.dto;
 import java.io.Serializable;
 import java.sql.Timestamp;
 
-import jp.co.groony.util.GrNumeric;
-
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
+
+import jp.co.groony.util.GrNumeric;
 
 /**
  * 顧客マイレージテーブルDTO
@@ -157,6 +157,22 @@ public class KokyakuMileageDto implements Serializable {
 	 * マイレージ詳細リンク
 	 */
 	private String mileageLink;
+
+	/**
+	 * 顧客グループ
+	 */
+	private Integer[] kokyakuGroup;
+
+	/**
+	 * 顧客グループ名表示用
+	 */
+	private String kokyakuGroupNameDisp;
+
+	/**
+	 * 顧客グループが存在するか
+	 */
+	private boolean kokyakuGroupExists;
+
 
 	/**
 	 * 売上高開始（カンマ表示）
@@ -569,4 +585,47 @@ public class KokyakuMileageDto implements Serializable {
 	public void setMileageLink(String mileageLink) {
 		this.mileageLink = mileageLink;
 	}
+
+	/**
+	 * @return kokyakuGroup
+	 */
+	public Integer[] getKokyakuGroup() {
+		return kokyakuGroup;
+	}
+
+	/**
+	 * @param kokyakuGroup セットする kokyakuGroup
+	 */
+	public void setKokyakuGroup(Integer[] kokyakuGroup) {
+		this.kokyakuGroup = kokyakuGroup;
+	}
+
+	/**
+	 * @return kokyakuGroupNameDisp
+	 */
+	public String getKokyakuGroupNameDisp() {
+		return kokyakuGroupNameDisp;
+	}
+
+	/**
+	 * @param kokyakuGroupNameDisp セットする kokyakuGroupNameDisp
+	 */
+	public void setKokyakuGroupNameDisp(String kokyakuGroupNameDisp) {
+		this.kokyakuGroupNameDisp = kokyakuGroupNameDisp;
+	}
+
+	/**
+	 * @return kokyakuGroupExists
+	 */
+	public boolean isKokyakuGroupExists() {
+		return kokyakuGroupExists;
+	}
+
+	/**
+	 * @param kokyakuGroupExists セットする kokyakuGroupExists
+	 */
+	public void setKokyakuGroupExists(boolean kokyakuGroupExists) {
+		this.kokyakuGroupExists = kokyakuGroupExists;
+	}
+
 }

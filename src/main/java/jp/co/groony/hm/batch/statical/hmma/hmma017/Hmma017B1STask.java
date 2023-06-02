@@ -7,8 +7,12 @@ import java.io.Writer;
 import java.sql.Timestamp;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+import org.seasar.extension.jdbc.JdbcManager;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.batch.statical.HmSTask;
+import jp.co.groony.hm.dao.KokyakuMileageKokyakuGroupDao;
 import jp.co.groony.hm.dao.KokyakuMileageMappingDao;
 import jp.co.groony.hm.dao.KokyakuMileageMappingTempDao;
 import jp.co.groony.hm.dao.KokyakuMileageSalesStaffTempDao;
@@ -17,9 +21,6 @@ import jp.co.groony.hm.dto.KokyakuMileageMappingTempDto;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
-
-import org.apache.log4j.Logger;
-import org.seasar.extension.jdbc.JdbcManager;
 
 /**
  * 顧客マイレージ紐付けバッチ
@@ -52,6 +53,11 @@ public class Hmma017B1STask extends HmSTask {
 	 * 顧客マイレージマッピング用スタッフ売上ワークテーブルDAO
 	 */
 	public KokyakuMileageSalesStaffTempDao kokyakuMileageSalesStaffTempDao;
+
+	/**
+	 * 顧客マイレージ顧客グループDao
+	 */
+	public KokyakuMileageKokyakuGroupDao kokyakuMileageKokyakuGroupDao;
 
 	/**
 	 * S2JDBC JdbcManager
@@ -113,7 +119,8 @@ public class Hmma017B1STask extends HmSTask {
 			"km.km_sales_uri_s, " +
 			"km.km_sales_uri_e, " +
 			"km.km_come_count_s, " +
-			"km.km_come_count_e " +
+			"km.km_come_count_e, " +
+			"EXISTS(SELECT * FROM kokyaku_mileage_kokyaku_group kmkg WHERE km.company_cd = kmkg.company_cd AND km.kya_mileage_no = kmkg.kya_mileage_no) AS kokyaku_group_exists " +
 		"FROM " +
 			"kokyaku_mileage km " +
 		"INNER JOIN " +
@@ -155,7 +162,7 @@ public class Hmma017B1STask extends HmSTask {
 			") "+
 			"AND s.sal_open_date BETWEEN CURRENT_DATE - ? AND CURRENT_DATE "+
 			"AND s.sal_company_sales_flag = false "+
-			"AND sad.sad_sales_kbn IN (?, ?) " + 
+			"AND sad.sad_sales_kbn IN (?, ?) " +
 			"AND s.company_cd = ? ";
 
 	/**
@@ -398,8 +405,16 @@ public class Hmma017B1STask extends HmSTask {
 								}
 							}
 
+							//顧客グループ判定（売上高判定と来店数判定がOKの場合のみ）
+							boolean kokyakuGroupJudge = true;
+							if(selesUriJudge && comeCountJudge) {
+								if(mileage.isKokyakuGroupExists()) {
+									kokyakuGroupJudge = this.kokyakuMileageKokyakuGroupDao.selectExistsKyaMileageNoKokyakuCd(companyCd, mileage.getKyaMileageNo(), kokyakuCd);
+								}
+							}
+
 							// 判定OKの場合
-							if (selesUriJudge && comeCountJudge) {
+							if (selesUriJudge && comeCountJudge && kokyakuGroupJudge) {
 
 								// 登録
 								kokyakuMileageMappingTempDto.setKokyakuCd(kokyakuCd);
@@ -458,8 +473,16 @@ public class Hmma017B1STask extends HmSTask {
 								}
 							}
 
+							//顧客グループ判定（売上高判定と来店数判定がOKの場合のみ）
+							boolean kokyakuGroupJudge = true;
+							if(selesUriJudge && comeCountJudge) {
+								if(mileage.isKokyakuGroupExists()) {
+									kokyakuGroupJudge = this.kokyakuMileageKokyakuGroupDao.selectExistsKyaMileageNoKokyakuCd(companyCd, mileage.getKyaMileageNo(), kokyakuCd);
+								}
+							}
+
 							// 判定OKの場合
-							if (selesUriJudge && comeCountJudge) {
+							if (selesUriJudge && comeCountJudge && kokyakuGroupJudge) {
 
 								// 登録
 								kokyakuMileageMappingTempDto.setKokyakuCd(kokyakuCd);

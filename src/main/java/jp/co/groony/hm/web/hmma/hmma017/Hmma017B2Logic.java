@@ -4,19 +4,21 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.KokyakuMileageDao;
+import jp.co.groony.hm.dao.KokyakuMileageKokyakuGroupDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.TenpoGroupDao;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.KokyakuMileageDto;
+import jp.co.groony.hm.dto.KokyakuMileageKokyakuGroupDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.util.GrDate;
-
-import org.apache.commons.lang.StringUtils;
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
 
 /**
  * ヘルプ設定 ロジック
@@ -43,6 +45,11 @@ public class Hmma017B2Logic extends Hmma017Logic {
 	 * ユーザ職種DAO
 	 */
 	public KokyakuMileageDao kokyakuMileageDao;
+
+	/**
+	 * 顧客マイレージ顧客グループDao
+	 */
+	public KokyakuMileageKokyakuGroupDao kokyakuMileageKokyakuGroupDao;
 
 	/**
 	 * 店舗リストの取得
@@ -80,9 +87,10 @@ public class Hmma017B2Logic extends Hmma017Logic {
 
 		KokyakuMileageDto kokyakuMileageDto = new KokyakuMileageDto();
 
-		// 売上高・来店数未入力チェック
+		// 売上高・来店数・顧客グループ未入力チェック
 		if (page.kmSalesUriS == null && page.kmSalesUriE == null &&
-				page.kmComeCountS == null && page.kmComeCountE == null) {
+				page.kmComeCountS == null && page.kmComeCountE == null &&
+				(page.kokyakuGroup == null || page.kokyakuGroup.length == 0)) {
 			throw new SRuntimeException("Eapp117i");
 		}
 
@@ -156,6 +164,22 @@ public class Hmma017B2Logic extends Hmma017Logic {
 		} catch (NotSingleRowUpdatedRuntimeException e) {
 			// 排他エラー
 			throw new SRuntimeException("Wapp0001");
+		}
+
+		//画面から設定された顧客グループ追加
+		KokyakuMileageKokyakuGroupDto kmkg = null;
+		if(page.kokyakuGroup != null && page.kokyakuGroup.length > 0) {
+			for(Integer kokyakuGroupCode : page.kokyakuGroup) {
+				kmkg = new KokyakuMileageKokyakuGroupDto();
+				kmkg.setCompanyCd(kokyakuMileageDto.getCompanyCd());
+				kmkg.setKyaMileageNo(kokyakuMileageDto.getKyaMileageNo());
+				kmkg.setKokyakuGroupCode(kokyakuGroupCode);
+				kmkg.setRegUser(page.getHansokuUserDto().getHaUserId());
+				kmkg.setRegDate(GrDate.getSysTimestamp());
+				kmkg.setUpdUser(page.getHansokuUserDto().getHaUserId());
+				kmkg.setTimestamp(GrDate.getSysTimestamp());
+				this.kokyakuMileageKokyakuGroupDao.insert(kmkg);
+			}
 		}
 
 		return cnt;

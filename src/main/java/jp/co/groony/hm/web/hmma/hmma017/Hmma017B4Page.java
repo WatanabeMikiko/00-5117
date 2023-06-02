@@ -6,14 +6,15 @@ package jp.co.groony.hm.web.hmma.hmma017;
 import java.io.IOException;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.KokyakuMileageDto;
-import jp.co.groony.hm.dto.PageMoveDto;
 import org.apache.commons.lang.StringUtils;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.RedirectScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.KokyakuMileageDto;
+import jp.co.groony.hm.dto.PageMoveDto;
 
 /**
  * 顧客詳細：顧客マイレージG表示
@@ -103,6 +104,12 @@ public class Hmma017B4Page extends Hmma017Page{
 	 */
 	@PageScope
 	public Integer kmComeCountE;
+
+	/**
+	 * 顧客グループ名表示用
+	 */
+	@PageScope
+	public String kokyakuGroupNameDisp;
 
 	/**
 	 * 割引フラグ(true:割引する false:割引しない)
@@ -603,6 +610,15 @@ public class Hmma017B4Page extends Hmma017Page{
     @Override
 	public void setPageLimit(String pageLimit) {
 		this.pageLimit017B4 = pageLimit;
+	}
+
+	/**
+	 * 顧客グループがNullまたは0件
+	 * @return
+	 */
+	public boolean isNullKokyakuGroup() {
+		Integer[] kokyakuGroup =this.kmMileageItems.get(this.kmMileageIndex).getKokyakuGroup();
+		return kokyakuGroup == null || kokyakuGroup.length == 0;
 	}
 
 }
