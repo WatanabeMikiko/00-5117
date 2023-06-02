@@ -9,6 +9,8 @@
 	<component name="hmma024F3"
 		class="jp.co.groony.hm.batch.statical.hmma.hmma024.Hmma024F3STask"
 		instance="prototype">
+    	<!-- トランザクションの設定 -->
+        <aspect pointcut="dummyProc">j2ee.requiredTx</aspect>
 	</component>
 
 	<!-- 購入済月会費商品DAO -->
@@ -177,7 +179,7 @@
 		class="jp.co.groony.hm.dao.GoodsDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
-	
+
 	<!--シーケンスDAO -->
 	<component name="SequenceDao"
 		class="jp.co.groony.hm.dao.SequenceDao">

@@ -5,6 +5,9 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.transaction.Status;
+import javax.transaction.UserTransaction;
+
 import org.apache.log4j.Logger;
 
 import jp.co.groony.hm.HmConst;
@@ -182,6 +185,11 @@ public class Hmma024F3STask extends HmSTask {
 	public GoodsDao goodsDao;
 
 	/**
+	 * ユーザートランザクション
+	 */
+	public UserTransaction userTransaction;
+
+	/**
 	 * バッチ処理の実行
 	 *
 	 * @throws Exception
@@ -222,110 +230,19 @@ public class Hmma024F3STask extends HmSTask {
 			salesFeeGoodsDtoList = this.salesMonthlyMembershipFeeGoodsDao.getSalesMonthlyMembershipFeeGoodsDataUpToDate(ts, dispCntFrom, dispCnt);
 			if (salesFeeGoodsDtoList != null && salesFeeGoodsDtoList.length > 0) {
 				for (SalesMonthlyMembershipFeeGoodsDto salesFeeGoodsDto : salesFeeGoodsDtoList) {
-					clog.info(salesFeeGoodsDto.getGoodsId() + "■■■■■商品月会費バッチSTART■■■■■");
-					// 顧客マスタ dto
-					KokyakuDto kokyakuDto = kokyakuDao.selectById(salesFeeGoodsDto.getCompanyCd(),
-							salesFeeGoodsDto.getKokyakuCd());
-					// 顧客マスタ dto
-					HansokuUserDto hansokuUserDto = hansokuUserDao.selectById(salesFeeGoodsDto.getCompanyCd(),
-							salesFeeGoodsDto.getContractPersonnel());
-					// 顧客マスタ dto
-					GoodsDetailsDto goodsDetailsDto = goodsDetailsDao.selectByGoodsId(salesFeeGoodsDto.getCompanyCd(),
-							salesFeeGoodsDto.getOfficeCd(), salesFeeGoodsDto.getGoodsId());
-					// 顧客マスタ dto
-					GoodsGroupDto goodsGroupDto = goodsGroupDao.selectById(salesFeeGoodsDto.getCompanyCd(),
-							salesFeeGoodsDto.getGoodsGroup());
-
-					List<SalesMonthlyMembershipFeeGoodsDetailsDto> salesFeeGoodsDetailsDtoList =
-							salesMonthlyMembershipFeeGoodsDetailsDao.selectDetailsByIdgoods(
-									salesFeeGoodsDto.getCompanyCd(), salesFeeGoodsDto.getOfficeCd(),
-									salesFeeGoodsDto.getTermId(), salesFeeGoodsDto.getSmmfgNo());
-
-					// 顧客マスタ dto
-					PosSystemManageDto psmDto = selectOffice(salesFeeGoodsDto.getCompanyCd(),
-							salesFeeGoodsDto.getOfficeCd());
-
-					KokyakuVisitInfoDto kokyakuVisitInfoDto = kokyakuVisitInfoDao.selectById(
-							salesFeeGoodsDto.getCompanyCd(), salesFeeGoodsDto.getOfficeCd(),
-							kokyakuDto.getKyaKaiinNo());
-
-					SalesDto sales = new SalesDto();
-					// salesにデータを挿入する
-					insertSales(sales, salesFeeGoodsDto, kokyakuDto, psmDto, hansokuUserDto, kokyakuVisitInfoDto);
-					// 売上データシーケンスカレント取得
-					sales.setSalGroupNo(sequenceDao.getNextvalSalesSalGroupNoSeq());
-
-					SalesTaxDto salesTax = new SalesTaxDto();
-					// SalesTaxDtoにデータを挿入する
-					insertSalesTax(salesTax, sales);
-
-					SalesDetailsDto salesDetailsOut = new SalesDetailsDto();
-					// SalesDetailsDtoにデータを挿入する
-					insertSalesDetails(salesDetailsOut, sales, salesFeeGoodsDto, goodsDetailsDto, hansokuUserDto);
-
-					SalesDetailsTaxDto salesDetailsTaxOut = new SalesDetailsTaxDto();
-					salesDetailsTaxOut = createSalesDetailsTaxDto(salesFeeGoodsDto, salesDetailsTaxOut);
-
-					// 売上時商品消費税額
-					sales.setSalConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
-					salesTax.setCashConsumptionTax(sales.getSalConsumptionTax());
-
-					if (sales.getSalConsumptionTax() == 0) {
-						sales.setSalInConsumptionPrice(salesDetailsTaxOut.getConsumptionTaxPrice());
-						sales.setSalInConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
-					} else if (sales.getSalConsumptionTax() == 1) {
-						sales.setSalExConsumptionPrice(salesDetailsTaxOut.getConsumptionTaxPrice());
-						sales.setSalExConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
+					try {
+						// トランザクション開始前コミット
+						if (Status.STATUS_ACTIVE == this.userTransaction.getStatus()) {
+							this.userTransaction.commit();
+						}
+						this.userTransaction.begin();
+						this.makeData(salesFeeGoodsDto);
+						this.userTransaction.commit();
+						Thread.sleep(100);
+					} catch(Exception e) {
+						this.userTransaction.rollback();
+						this.exceptionPrint(e);
 					}
-					// SalesDetailsTaxDtoにデータを挿入する
-					insertSalesDetailsTax(salesDetailsTaxOut, salesDetailsOut);
-
-					SalesStaffDto salesStaffOut = new SalesStaffDto();
-					// SalesStaffDtoにデータを挿入する
-					insertSalesStaffOut(salesStaffOut, sales, salesDetailsOut);
-
-					SalesStaffTaxDto salesStaffTaxOut = new SalesStaffTaxDto();
-					// SalesStaffTaxDtoにデータを挿入する
-					insertSalesStaffTaxOut(salesStaffTaxOut, salesStaffOut, salesDetailsTaxOut);
-
-					SalesGroupDto salesGroupOut = new SalesGroupDto();
-					// SalesGroupDtoにデータを挿入する
-					insertSalesGroupOut(salesGroupOut, sales, salesFeeGoodsDto, goodsGroupDto);
-
-					// HirePurchaseDtoにデータを挿入する
-					HirePurchaseDto hireaPurchaseOut = new HirePurchaseDto();
-					// HirePurchaseDetailsDtoにデータを挿入する
-					HirePurchaseDetailsDto hirePurchaseDetailsOut = new HirePurchaseDetailsDto();
-
-					// 購入済月会費商品のステータスが売掛のとき
-					if (salesFeeGoodsDto.getStatus() == 1) {
-						// HirePurchaseDtoにデータを挿入する
-						insertHirePurchaseOut(sales, hireaPurchaseOut, salesDetailsOut);
-						// HirePurchaseDetailsDtoにデータを挿入する
-						insertHirePurchaseOut(hirePurchaseDetailsOut, hireaPurchaseOut);
-
-						statusReceivable(sales, salesDetailsOut, salesTax ,salesStaffOut ) ;
-					}
-
-					// 購入済月会費商品支払にデータを挿入する
-					SalesMonthlyMembershipFeePaymentDto feePayment = new SalesMonthlyMembershipFeePaymentDto();
-					insertFeePayment(feePayment,salesFeeGoodsDto , sales) ;
-
-					List<SalesMonthlyMembershipFeeTicketsDto> feeTicketsDtoList =
-							new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
-					SalesMonthlyMembershipFeeTicketsDto feeTicketsDto = new SalesMonthlyMembershipFeeTicketsDto();
-
-					insertFeeTicketsDto(feeTicketsDto, salesFeeGoodsDetailsDtoList,
-							 salesFeeGoodsDto, feePayment,feeTicketsDtoList);
-
-					// データをテーブルごとに入力する
-					insertInDAO(sales, salesTax, salesDetailsOut, salesDetailsTaxOut, salesStaffOut, salesStaffTaxOut,
-							salesGroupOut, feePayment,feeTicketsDtoList, hirePurchaseDetailsOut,
-							hireaPurchaseOut, salesFeeGoodsDto,kokyakuDto);
-
-					// 次回売上計上日を更新処理
-					updateNextSalesPostingDate(salesFeeGoodsDto);
-					clog.info(salesFeeGoodsDto.getGoodsId() + " ■■■■■商品月会費バッチEND■■■■■ ");
 				}
 			}
 			currentCnt += salesFeeGoodsDtoList.length;
@@ -333,6 +250,117 @@ public class Hmma024F3STask extends HmSTask {
 			dispCntFrom = dispCnt * loopCnt;
 		}while(currentCnt < allCnt);
 		clog.info("■■■■■月会費バッチEND■■■■■");
+	}
+
+	/**
+	 * @param salesFeeGoodsDto
+	 * @throws Exception
+	 */
+	private void makeData(SalesMonthlyMembershipFeeGoodsDto salesFeeGoodsDto) throws Exception {
+		clog.info("■■■■■商品月会費バッチSTART■■■■■ goods_id:" + salesFeeGoodsDto.getGoodsId());
+		// 顧客マスタ dto
+		KokyakuDto kokyakuDto = kokyakuDao.selectById(salesFeeGoodsDto.getCompanyCd(),
+				salesFeeGoodsDto.getKokyakuCd());
+		// 販促ユーザ dto
+		HansokuUserDto hansokuUserDto = hansokuUserDao.selectById(salesFeeGoodsDto.getCompanyCd(),
+				salesFeeGoodsDto.getContractPersonnel());
+		// 商品明細 dto
+		GoodsDetailsDto goodsDetailsDto = goodsDetailsDao.selectByGoodsId(salesFeeGoodsDto.getCompanyCd(),
+				salesFeeGoodsDto.getOfficeCd(), salesFeeGoodsDto.getGoodsId());
+		// 商品グループ dto
+		GoodsGroupDto goodsGroupDto = goodsGroupDao.selectById(salesFeeGoodsDto.getCompanyCd(),
+				salesFeeGoodsDto.getGoodsGroup());
+
+		List<SalesMonthlyMembershipFeeGoodsDetailsDto> salesFeeGoodsDetailsDtoList =
+				salesMonthlyMembershipFeeGoodsDetailsDao.selectDetailsByIdgoods(
+						salesFeeGoodsDto.getCompanyCd(), salesFeeGoodsDto.getOfficeCd(),
+						salesFeeGoodsDto.getTermId(), salesFeeGoodsDto.getSmmfgNo());
+
+		// POS管理 dto
+		PosSystemManageDto psmDto = selectOffice(salesFeeGoodsDto.getCompanyCd(),
+				salesFeeGoodsDto.getOfficeCd());
+
+		KokyakuVisitInfoDto kokyakuVisitInfoDto = kokyakuVisitInfoDao.selectById(
+				salesFeeGoodsDto.getCompanyCd(), salesFeeGoodsDto.getOfficeCd(),
+				kokyakuDto.getKyaKaiinNo());
+
+		SalesDto sales = new SalesDto();
+		// salesにデータを挿入する
+		insertSales(sales, salesFeeGoodsDto, kokyakuDto, psmDto, hansokuUserDto, kokyakuVisitInfoDto);
+		// 売上データシーケンスカレント取得
+		sales.setSalGroupNo(sequenceDao.getNextvalSalesSalGroupNoSeq());
+
+		SalesTaxDto salesTax = new SalesTaxDto();
+		// SalesTaxDtoにデータを挿入する
+		insertSalesTax(salesTax, sales);
+
+		SalesDetailsDto salesDetailsOut = new SalesDetailsDto();
+		// SalesDetailsDtoにデータを挿入する
+		insertSalesDetails(salesDetailsOut, sales, salesFeeGoodsDto, goodsDetailsDto, hansokuUserDto);
+
+		SalesDetailsTaxDto salesDetailsTaxOut = new SalesDetailsTaxDto();
+		salesDetailsTaxOut = createSalesDetailsTaxDto(salesFeeGoodsDto, salesDetailsTaxOut);
+
+		// 売上時商品消費税額
+		sales.setSalConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
+		salesTax.setCashConsumptionTax(sales.getSalConsumptionTax());
+
+		if (sales.getSalConsumptionTax() == 0) {
+			sales.setSalInConsumptionPrice(salesDetailsTaxOut.getConsumptionTaxPrice());
+			sales.setSalInConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
+		} else if (sales.getSalConsumptionTax() == 1) {
+			sales.setSalExConsumptionPrice(salesDetailsTaxOut.getConsumptionTaxPrice());
+			sales.setSalExConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
+		}
+		// SalesDetailsTaxDtoにデータを挿入する
+		insertSalesDetailsTax(salesDetailsTaxOut, salesDetailsOut);
+
+		SalesStaffDto salesStaffOut = new SalesStaffDto();
+		// SalesStaffDtoにデータを挿入する
+		insertSalesStaffOut(salesStaffOut, sales, salesDetailsOut);
+
+		SalesStaffTaxDto salesStaffTaxOut = new SalesStaffTaxDto();
+		// SalesStaffTaxDtoにデータを挿入する
+		insertSalesStaffTaxOut(salesStaffTaxOut, salesStaffOut, salesDetailsTaxOut);
+
+		SalesGroupDto salesGroupOut = new SalesGroupDto();
+		// SalesGroupDtoにデータを挿入する
+		insertSalesGroupOut(salesGroupOut, sales, salesFeeGoodsDto, goodsGroupDto);
+
+		// HirePurchaseDtoにデータを挿入する
+		HirePurchaseDto hireaPurchaseOut = new HirePurchaseDto();
+		// HirePurchaseDetailsDtoにデータを挿入する
+		HirePurchaseDetailsDto hirePurchaseDetailsOut = new HirePurchaseDetailsDto();
+
+		// 購入済月会費商品のステータスが売掛のとき
+		if (salesFeeGoodsDto.getStatus() == 1) {
+			// HirePurchaseDtoにデータを挿入する
+			insertHirePurchaseOut(sales, hireaPurchaseOut, salesDetailsOut);
+			// HirePurchaseDetailsDtoにデータを挿入する
+			insertHirePurchaseOut(hirePurchaseDetailsOut, hireaPurchaseOut);
+
+			statusReceivable(sales, salesDetailsOut, salesTax ,salesStaffOut ) ;
+		}
+
+		// 購入済月会費商品支払にデータを挿入する
+		SalesMonthlyMembershipFeePaymentDto feePayment = new SalesMonthlyMembershipFeePaymentDto();
+		insertFeePayment(feePayment,salesFeeGoodsDto , sales) ;
+
+		List<SalesMonthlyMembershipFeeTicketsDto> feeTicketsDtoList =
+				new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
+		SalesMonthlyMembershipFeeTicketsDto feeTicketsDto = new SalesMonthlyMembershipFeeTicketsDto();
+
+		insertFeeTicketsDto(feeTicketsDto, salesFeeGoodsDetailsDtoList,
+				 salesFeeGoodsDto, feePayment,feeTicketsDtoList);
+
+		// データをテーブルごとに入力する
+		insertInDAO(sales, salesTax, salesDetailsOut, salesDetailsTaxOut, salesStaffOut, salesStaffTaxOut,
+				salesGroupOut, feePayment,feeTicketsDtoList, hirePurchaseDetailsOut,
+				hireaPurchaseOut, salesFeeGoodsDto,kokyakuDto);
+
+		// 次回売上計上日を更新処理
+		updateNextSalesPostingDate(salesFeeGoodsDto);
+		clog.info(salesFeeGoodsDto.getGoodsId() + " ■■■■■商品月会費バッチEND■■■■■ ");
 	}
 
 	/**
