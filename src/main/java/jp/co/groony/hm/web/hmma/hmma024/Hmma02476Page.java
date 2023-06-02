@@ -3,6 +3,8 @@
  */
 package jp.co.groony.hm.web.hmma.hmma024;
 
+import java.text.ParseException;
+
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
@@ -51,11 +53,12 @@ public class Hmma02476Page extends Hmma02475Page{
 	/**
 	 * 保存
 	 * @return
+	 * @throws ParseException 
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="officeCd4Param,termId4Param,salesCourseTicketsNo4Param," +
 			"schKaiinNo02474,schKyaName02474,schGoodsId02474,schTicketsName02474,schOfficeCd02474,schSalesGoodsTantouName02474,schLimitDateYear02474,schLimitDateMonth02474,schUsesLimitOverFlg02474" +
 			",paramTantoName,paramRegDate,paramGoodsId,year,month,schUnUsedAvailablePriceSta02474,schUnUsedAvailablePriceEnd02474")
-	public Class<?> doUpdate() {
+	public Class<?> doUpdate() throws ParseException {
 
 		//使用済みチケットの使用日が未入力
 		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : this.salesCourseTicketsDetailsItems) {

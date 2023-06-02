@@ -5,6 +5,7 @@ package jp.co.groony.hm.web.hmma.hmma024;
 
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
@@ -339,6 +340,8 @@ public class Hmma02478Page extends Hmma024Page{
 			salesCourseTicketsDetailsDto.setAvailablePrice(courseTicketsDetailsDto.getAvailablePrice());
 			//利用済み区分
 			salesCourseTicketsDetailsDto.setUsedKbn("0");
+			//販売時最低施術間隔（日数）
+			salesCourseTicketsDetailsDto.setMedicalIntervalDays(courseTicketsDetailsDto.getMedicalIntervalDays());
 
     		salesCourseTicketsDetailsItems.add(salesCourseTicketsDetailsDto);
 		}
@@ -349,8 +352,9 @@ public class Hmma02478Page extends Hmma024Page{
 	/**
 	 * 登録
 	 * @return
+	 * @throws ParseException 
 	 */
-	public Class<?> doInsert() {
+	public Class<?> doInsert() throws ParseException {
 
 		//実日-本日
 		Timestamp actualToDay = GrDate.rdownTimestamp(GrDate.getSysTimestamp(), "HOUR");

@@ -3,13 +3,17 @@
  */
 package jp.co.groony.hm.web.hmma.hmma024;
 
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.seasar.framework.exception.SRuntimeException;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CourseTicketsDao;
 import jp.co.groony.hm.dao.CourseTicketsDetailsDao;
 import jp.co.groony.hm.dao.GoodsDao;
+import jp.co.groony.hm.dao.MedicalIntervalManageDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao;
@@ -18,13 +22,12 @@ import jp.co.groony.hm.dto.CourseTicketsDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.MedicalIntervalManageDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.framework.exception.SRuntimeException;
 
 
 
@@ -59,6 +62,16 @@ public class Hmma02478Logic extends Hmma024Logic {
 	 * 販売済コースチケット明細TBL DAO
 	 */
 	public SalesCourseTicketsDetailsDao salesCourseTicketsDetailsDao;
+	
+	/**
+	 * MedicalIntervalManageDto 
+	 */
+	public MedicalIntervalManageDto medicalManageInterval;
+	
+	/**
+	 * MedicalIntervalManageDao TBL DAO
+	 */
+	public MedicalIntervalManageDao medicalIntervalManageDao;
 
 	/**
 	 * 店舗TBL DAO
@@ -129,8 +142,9 @@ public class Hmma02478Logic extends Hmma024Logic {
 	 * 販売済コースチケットの登録
 	 *
 	 * @param page
+	 * @throws ParseException 
 	 */
-	public void insertSalesCourseTickets(Hmma02478Page page) {
+	public void insertSalesCourseTickets(Hmma02478Page page) throws ParseException {
 
 
 		SalesCourseTicketsDto salesCourseTicketsDto = new SalesCourseTicketsDto();
@@ -263,6 +277,40 @@ public class Hmma02478Logic extends Hmma024Logic {
 				salesCourseTicketsDetailsDto.setActualDate(null);
 			}
 			salesCourseTicketsDetailsDao.insert(salesCourseTicketsDetailsDto);
+			
+			//Logic to insert data into medicalManageInterval table
+			if(HmConst.USED_KBN_USED.equals(salesCourseTicketsDetailsDto.getUsedKbn())) {
+				medicalManageInterval = medicalIntervalManageDao.selectById(page.getHansokuUserDto().getCompanyCd(), salesCourseTicketsDto.getKaiinNo(), salesCourseTicketsDto.getGoodsId());
+				if(medicalManageInterval == null) {
+					medicalManageInterval = new MedicalIntervalManageDto();
+					medicalManageInterval.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+					medicalManageInterval.setGoodsId(salesCourseTicketsDto.getGoodsId());
+					medicalManageInterval.setKaiinNo(salesCourseTicketsDto.getKaiinNo());
+					medicalManageInterval.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
+					if(null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
+						medicalManageInterval.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
+					}else {
+						medicalManageInterval.setMedicalIntervalDays(0);
+					}
+					medicalManageInterval.setReservatebleDate(GrDate.addDate(medicalManageInterval.getImmediateMedicalDate(), (medicalManageInterval.getMedicalIntervalDays() + 1)));
+					medicalManageInterval.setRegUser(page.getHansokuUserDto().getHaUserId());
+					medicalManageInterval.setRegDate(GrDate.getSysTimestamp());
+					medicalManageInterval.setUpdUser(page.getHansokuUserDto().getHaUserId());
+					medicalManageInterval.setUpdDate(GrDate.getSysTimestamp());
+					medicalIntervalManageDao.insert(medicalManageInterval);
+				} else  {
+					medicalManageInterval.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
+					if(null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
+						medicalManageInterval.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
+					}else {
+						medicalManageInterval.setMedicalIntervalDays(0);
+					}
+					medicalManageInterval.setReservatebleDate(GrDate.addDate(medicalManageInterval.getImmediateMedicalDate(), (medicalManageInterval.getMedicalIntervalDays() + 1)));
+					medicalManageInterval.setUpdUser(page.getHansokuUserDto().getHaUserId());
+					medicalManageInterval.setUpdDate(GrDate.getSysTimestamp());
+					medicalIntervalManageDao.update(medicalManageInterval);
+				}
+			}
 		}
 	}
 

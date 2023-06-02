@@ -4,14 +4,17 @@
 package jp.co.groony.hm.web.hmma.hmma024;
 
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.MedicalIntervalManageDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao;
 import jp.co.groony.hm.dao.SalesStaffDao;
+import jp.co.groony.hm.dto.MedicalIntervalManageDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
 import jp.co.groony.hm.dto.SalesStaffDto;
@@ -44,6 +47,17 @@ public class Hmma02476Logic extends Hmma024Logic {
 	 * スタッフ売上 DAO
 	 */
 	public SalesStaffDao salesStaffDao;
+	
+	/**
+	 * MedicalIntervalManageDto 
+	 */
+	public MedicalIntervalManageDto medicalManageInterval;
+	
+	/**
+	 * MedicalIntervalManageDao TBL DAO
+	 */
+	public MedicalIntervalManageDao medicalIntervalManageDao;
+
 
 	/**
 	 * チケットIDの重複チェック（会社で一意）
@@ -74,8 +88,9 @@ public class Hmma02476Logic extends Hmma024Logic {
 	 * 販売済コースチケットの更新
 	 *
 	 * @param page
+	 * @throws ParseException 
 	 */
-	public void updateSalesCourseTickets(Hmma02476Page page) {
+	public void updateSalesCourseTickets(Hmma02476Page page) throws ParseException {
 
 		SalesCourseTicketsDto salesCourseTicketsDto = salesCourseTicketsDao.selectTicketWithUsedCntById(
 				page.getHansokuUserDto().getCompanyCd(), page.officeCd4Param, page.termId4Param, page.salesCourseTicketsNo4Param,
@@ -167,8 +182,40 @@ public class Hmma02476Logic extends Hmma024Logic {
 			//更新ユーザ
 			salesCourseTicketsDetailsDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
 			salesCourseTicketsDetailsDao.update(salesCourseTicketsDetailsDto);
-
-		}
-
+			
+			//Logic to insert data into medicalManageInterval table
+			if(HmConst.USED_KBN_USED.equals(salesCourseTicketsDetailsDto.getUsedKbn())) {
+				medicalManageInterval = medicalIntervalManageDao.selectById(page.getHansokuUserDto().getCompanyCd(), salesCourseTicketsDto.getKaiinNo(), salesCourseTicketsDto.getGoodsId());
+				if(medicalManageInterval == null) {
+					medicalManageInterval = new MedicalIntervalManageDto();
+					medicalManageInterval.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+					medicalManageInterval.setGoodsId(salesCourseTicketsDto.getGoodsId());
+					medicalManageInterval.setKaiinNo(salesCourseTicketsDto.getKaiinNo());
+					medicalManageInterval.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
+					if(null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
+						medicalManageInterval.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
+					}else {
+						medicalManageInterval.setMedicalIntervalDays(0);
+					}
+					medicalManageInterval.setReservatebleDate(GrDate.addDate(medicalManageInterval.getImmediateMedicalDate(), (medicalManageInterval.getMedicalIntervalDays() + 1)));
+					medicalManageInterval.setRegUser(page.getHansokuUserDto().getHaUserId());
+					medicalManageInterval.setRegDate(GrDate.getSysTimestamp());
+					medicalManageInterval.setUpdUser(page.getHansokuUserDto().getHaUserId());
+					medicalManageInterval.setUpdDate(GrDate.getSysTimestamp());
+					medicalIntervalManageDao.insert(medicalManageInterval);
+				} else  {
+					medicalManageInterval.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
+					if(null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
+						medicalManageInterval.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
+					}else {
+						medicalManageInterval.setMedicalIntervalDays(0);
+					}
+					medicalManageInterval.setReservatebleDate(GrDate.addDate(medicalManageInterval.getImmediateMedicalDate(), (medicalManageInterval.getMedicalIntervalDays() + 1)));
+					medicalManageInterval.setUpdUser(page.getHansokuUserDto().getHaUserId());
+					medicalManageInterval.setUpdDate(GrDate.getSysTimestamp());
+					medicalIntervalManageDao.update(medicalManageInterval);
+				}
+			}
+		}			
 	}
 }
