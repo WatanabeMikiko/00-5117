@@ -206,7 +206,7 @@ public class Hmma024F1Page extends Hmma024Page {
 	 * 休会
 	 */
 	@SubapplicationScope
-	@DateTimeConverter(pattern = "yyyy/MM")
+	@DateTimeConverter(pattern = "yyyy/MM/dd")
 	@Required(target = "doInsert, doUpdate")
 	public Date pausePeriod;
 
