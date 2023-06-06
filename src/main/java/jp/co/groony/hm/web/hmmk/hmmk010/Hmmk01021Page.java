@@ -91,7 +91,7 @@ public class Hmmk01021Page extends Hmmk010Page {
 	 */
 	@PageScope
 	public String goodsName;					// Teedaが設定
-	
+
 	/**
 	 * ヘッダメッセージ
 	 * セッションタイムアウトなど
@@ -99,7 +99,7 @@ public class Hmmk01021Page extends Hmmk010Page {
 	 */
 	@PageScope
 	public String header_err_msg;
-	
+
 	/**
 	 * header_err_msg エラーメッセージ表示
 	 */
@@ -244,20 +244,22 @@ public class Hmmk01021Page extends Hmmk010Page {
 	 * @return
 	 */
 	public Class<?> doSerch() throws ParseException {
-		
+
 		//for validation of reservation date, effective start date and expiration date
 		Date effectiveStrtDate = null;
 		Date expirationDate = null;
 		boolean diff = false;
-		
-		for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
-			effectiveStrtDate = ssmmft.getEffectiveStartDate();
-			expirationDate = ssmmft.getExpirationDate();
-			
-			diff = isWithinRange(this.reservationDateYM, effectiveStrtDate, expirationDate);
-			if(diff == false) {
-				FacesMessageUtil.addWarnMessage("Wapp5024");
-				return null;
+
+		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
+			for(SalesMonthlyMembershipFeeTicketsDto ssmmft : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+				effectiveStrtDate = ssmmft.getEffectiveStartDate();
+				expirationDate = ssmmft.getExpirationDate();
+
+				diff = isWithinRange(this.reservationDateYM, effectiveStrtDate, expirationDate);
+				if(diff == false) {
+					FacesMessageUtil.addWarnMessage("Wapp5024");
+					return null;
+				}
 			}
 		}
 
@@ -270,7 +272,7 @@ public class Hmmk01021Page extends Hmmk010Page {
 
 		return null;
 	}
-	
+
 	/**
 	 * Function to check whether the reservation date is within
 	 * the monthly subscription
@@ -306,7 +308,7 @@ public class Hmmk01021Page extends Hmmk010Page {
 		this.freeTimeItems =
 			this.hmmk01021Logic.getResrvTimeHourList( this,
 					this.kokyakuLoginDto.getCompanyCd(), this.officeCd, this.tantouId, this.reservationDate,
-					this.serviceTotalTime, reservMarginValue, this.rsvGoodsGroupDtoItems, goodsIdList, 
+					this.serviceTotalTime, reservMarginValue, this.rsvGoodsGroupDtoItems, goodsIdList,
 					this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
 
 		goodsIdList = null;
