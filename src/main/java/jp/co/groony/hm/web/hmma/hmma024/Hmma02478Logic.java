@@ -62,12 +62,7 @@ public class Hmma02478Logic extends Hmma024Logic {
 	 * 販売済コースチケット明細TBL DAO
 	 */
 	public SalesCourseTicketsDetailsDao salesCourseTicketsDetailsDao;
-	
-	/**
-	 * MedicalIntervalManageDto 
-	 */
-	public MedicalIntervalManageDto medicalManageInterval;
-	
+
 	/**
 	 * MedicalIntervalManageDao TBL DAO
 	 */
@@ -279,36 +274,43 @@ public class Hmma02478Logic extends Hmma024Logic {
 			salesCourseTicketsDetailsDao.insert(salesCourseTicketsDetailsDto);
 			
 			//Logic to insert data into medicalManageInterval table
-			if(HmConst.USED_KBN_USED.equals(salesCourseTicketsDetailsDto.getUsedKbn())) {
-				medicalManageInterval = medicalIntervalManageDao.selectById(page.getHansokuUserDto().getCompanyCd(), salesCourseTicketsDto.getKaiinNo(), salesCourseTicketsDto.getGoodsId());
-				if(medicalManageInterval == null) {
-					medicalManageInterval = new MedicalIntervalManageDto();
-					medicalManageInterval.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
-					medicalManageInterval.setGoodsId(salesCourseTicketsDto.getGoodsId());
-					medicalManageInterval.setKaiinNo(salesCourseTicketsDto.getKaiinNo());
-					medicalManageInterval.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
-					if(null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
-						medicalManageInterval.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
-					}else {
-						medicalManageInterval.setMedicalIntervalDays(0);
-					}
-					medicalManageInterval.setReservatebleDate(GrDate.addDate(medicalManageInterval.getImmediateMedicalDate(), (medicalManageInterval.getMedicalIntervalDays() + 1)));
-					medicalManageInterval.setRegUser(page.getHansokuUserDto().getHaUserId());
-					medicalManageInterval.setRegDate(GrDate.getSysTimestamp());
-					medicalManageInterval.setUpdUser(page.getHansokuUserDto().getHaUserId());
-					medicalManageInterval.setUpdDate(GrDate.getSysTimestamp());
-					medicalIntervalManageDao.insert(medicalManageInterval);
+			if(HmConst.USED_KBN_USED.equals(salesCourseTicketsDetailsDto.getUsedKbn()) && null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
+				MedicalIntervalManageDto medicalIntervalManageDto = medicalIntervalManageDao.selectById(page.getHansokuUserDto().getCompanyCd(), salesCourseTicketsDto.getKaiinNo(), salesCourseTicketsDto.getGoodsId());
+				if(medicalIntervalManageDto == null) {
+					medicalIntervalManageDto = new MedicalIntervalManageDto();
+					// 会社コード
+					medicalIntervalManageDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
+					// 商品ID
+					medicalIntervalManageDto.setGoodsId(salesCourseTicketsDto.getGoodsId());
+					// 会員番号
+					medicalIntervalManageDto.setKaiinNo(salesCourseTicketsDto.getKaiinNo());
+					// 直近の施術日付
+					medicalIntervalManageDto.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
+					// 最低施術間隔（日数）
+					medicalIntervalManageDto.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
+					// 予約可能日付
+					medicalIntervalManageDto.setReservatebleDate(GrDate.addDate(medicalIntervalManageDto.getImmediateMedicalDate(), (medicalIntervalManageDto.getMedicalIntervalDays() + 1)));
+					// 登録ユーザ
+					medicalIntervalManageDto.setRegUser(page.getHansokuUserDto().getHaUserId());
+					// 登録日付
+					medicalIntervalManageDto.setRegDate(GrDate.getSysTimestamp());
+					// 更新ユーザ
+					medicalIntervalManageDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+					// 更新日付
+					medicalIntervalManageDto.setUpdDate(GrDate.getSysTimestamp());
+					medicalIntervalManageDao.insert(medicalIntervalManageDto);
 				} else  {
-					medicalManageInterval.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
-					if(null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
-						medicalManageInterval.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
-					}else {
-						medicalManageInterval.setMedicalIntervalDays(0);
-					}
-					medicalManageInterval.setReservatebleDate(GrDate.addDate(medicalManageInterval.getImmediateMedicalDate(), (medicalManageInterval.getMedicalIntervalDays() + 1)));
-					medicalManageInterval.setUpdUser(page.getHansokuUserDto().getHaUserId());
-					medicalManageInterval.setUpdDate(GrDate.getSysTimestamp());
-					medicalIntervalManageDao.update(medicalManageInterval);
+					// 直近の施術日付
+					medicalIntervalManageDto.setImmediateMedicalDate(GrDate.timestampToDate(salesCourseTicketsDetailsDto.getUsedDate()));
+					// 最低施術間隔（日数）
+					medicalIntervalManageDto.setMedicalIntervalDays(salesCourseTicketsDetailsDto.getMedicalIntervalDays());
+					// 予約可能日付
+					medicalIntervalManageDto.setReservatebleDate(GrDate.addDate(medicalIntervalManageDto.getImmediateMedicalDate(), (medicalIntervalManageDto.getMedicalIntervalDays() + 1)));
+					// 更新ユーザ
+					medicalIntervalManageDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
+					// 更新日付
+					medicalIntervalManageDto.setUpdDate(GrDate.getSysTimestamp());
+					medicalIntervalManageDao.update(medicalIntervalManageDto);
 				}
 			}
 		}
