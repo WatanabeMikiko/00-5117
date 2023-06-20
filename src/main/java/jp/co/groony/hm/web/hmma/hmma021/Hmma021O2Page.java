@@ -384,12 +384,12 @@ public class Hmma021O2Page extends Hmma021Page {
 			this.usedTicketReceivableTotal = this.hmma021O2Logic
 					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, null);
 
-			//純売上(技術売上+チケット販売額-解約返金+売掛入金)
-			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() - ntsrDto.getCanselTicketsSales() + ntsrDto.getPaymentReceivable());
+			//純売上(技術売上+チケット販売額+売掛入金)
+			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable());
 			//売上(技術売上+チケット利用)
 			ntsrDto.setUsedTicketsTechSales(ntsrDto.getTechSales() + ntsrDto.getUsedTicketPriceTotal());
-			//売上合計(技術売上+チケット販売額-解約返金+売掛入金+チケット利用)
-			ntsrDto.setTotalSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() - ntsrDto.getCanselTicketsSales() + ntsrDto.getPaymentReceivable() + ntsrDto.getUsedTicketPriceTotal());
+			//売上合計(技術売上+チケット販売額+売掛入金+チケット利用)
+			ntsrDto.setTotalSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable() + ntsrDto.getUsedTicketPriceTotal());
 			//未消化残高(チケット利用残高)
 			ntsrDto.setUsedTicketReceivable(this.usedTicketReceivableTotal);
 
