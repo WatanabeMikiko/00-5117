@@ -317,7 +317,10 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		// 2019/08/22追加 Chromeバージョンは64以後の確認
 		this.chromeAbove64 = this.isChromeAbove64();
-
+		
+		//Put null in mileageName
+		this.mileageName = null;
+		
 		// 2019/8/22 設定追加
 		this.multiReservationBtnFlg = GrStr.compareString(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_RESERVATION_MULTI_USE), HmConst.HM_CUSTOMIZE_ON);
 

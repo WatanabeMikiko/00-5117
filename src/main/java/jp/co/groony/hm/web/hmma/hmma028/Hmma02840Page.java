@@ -554,6 +554,9 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 		// 2019/6/10 移動（初期化）画面確認後に再処理エラー対処→戻す（ここから外す）
 		// multiReservationDtoItems = new ArrayList<MultiReservationDto>();
+		
+		//Put null in mileageName
+		this.mileageName = null;
 
 		// １ヶ月表示件数（標準（設定無し）は100件
 		this.workMultiReservationListLimit = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_RESERVATION_MULTI_LIST_LIMIT);
