@@ -1398,7 +1398,7 @@ public class Hmma02115Page extends Hmma021Page {
 				officeCd,
 				schGoodsGroup,
 				cutGdsGoodsNameSize,
-				skey1, skey2, skey3, null, skey5
+				skey1, skey2, skey3, skey4, skey5
 				, this.sortType02115, tabSelNo, this.dispZeinuki);
 
 
