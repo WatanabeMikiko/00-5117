@@ -12,6 +12,7 @@ import java.net.URL;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ListIterator;
 
 import javax.net.ssl.HttpsURLConnection;
 
@@ -2088,6 +2089,14 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 						insGoodsIdItems.add(goodsIdItems.get(goods_i));
 						insGroupIdItems.add(oneGroodsGroupId);
 				    }
+				}
+			}
+
+			// 予約内の商品より、チケット関連を削除
+			ListIterator<ReservationDetailsDto> iter = goodsTantouReservationDetailsDtoItems.listIterator();
+			while (iter.hasNext()) {
+				if (!insGoodsIdItems.contains(iter.next().getGoodsId())) {
+					iter.remove();
 				}
 			}
 

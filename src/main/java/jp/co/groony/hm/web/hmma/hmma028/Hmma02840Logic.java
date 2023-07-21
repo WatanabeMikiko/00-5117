@@ -77,6 +77,7 @@ public class Hmma02840Logic extends Hmma028RegistReservationLogic {
 		String getGoodsGroupIdNotTicket = null;
 		String kbna = "1";
 		String kbnb = "2";
+		String kbnc = "5"; // 月会費
 
 		goodsDto = this.goodsDao.selectByGoodsId(companyCd, oneGoodsId);
 
@@ -84,7 +85,7 @@ public class Hmma02840Logic extends Hmma028RegistReservationLogic {
 			return getGoodsGroupIdNotTicket;
 		}
 
-		if( !(goodsDto.getGdsTicketKbn().equals(kbna) || goodsDto.getGdsTicketKbn().equals(kbnb)) ){
+		if( !(goodsDto.getGdsTicketKbn().equals(kbna) || goodsDto.getGdsTicketKbn().equals(kbnb) || goodsDto.getGdsTicketKbn().equals(kbnc)) ){
 			getGoodsGroupIdNotTicket = goodsDto.getGdsGoodsGroup();
 		}
 
