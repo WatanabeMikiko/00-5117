@@ -52,6 +52,7 @@ $(document).ready(function(){
     	$("[name$='cancelLimitTimeHour']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuCancelLimitTimeHour"]').val()]);
     	$("[name$='mailTenpoNameKbn']").val([$('select[name="includeChildBody:hmma090M5Form:ikkatuMailTenpoNameKbn"]').val()]);
     	$("[name$='autoStaffAssignFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuAutoStaffAssignFlg"]:checked').val()]);
+    	$("[name$='displayHistoryPriceFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayHistoryPriceFlg"]:checked').val()]);
 
     	if ($("#newformDisp").val() == "true") {
 			$("[name$='newReservationFormFlgCol']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuNewReservationFormFlg"]:checked').val()]);

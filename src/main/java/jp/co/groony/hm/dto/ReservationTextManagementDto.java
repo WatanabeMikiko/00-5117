@@ -98,6 +98,11 @@ public class ReservationTextManagementDto implements Serializable {
 	 * 担当者自動振り分けフラグ（true：有効、false：無効）
 	 */
 	private boolean autoStaffAssignFlg;
+	
+	/**
+	 * Flag for display_history_price_flg (true: enabled, false: disabled)
+	 */
+	private boolean displayHistoryPriceFlg;
 
 	/**
 	 * 診察券有効
@@ -889,6 +894,21 @@ public class ReservationTextManagementDto implements Serializable {
 	 */
 	public void setAutoStaffAssignFlg(boolean autoStaffAssignFlg) {
 		this.autoStaffAssignFlg = autoStaffAssignFlg;
+	}
+
+	/**
+	 * @return displayHistoryPriceFlg
+	 */
+	@Column("display_history_price_flg")
+	public boolean isDisplayHistoryPriceFlg() {
+		return displayHistoryPriceFlg;
+	}
+
+	/**
+	 * @param displayHistoryPriceFlg セットする displayHistoryPriceFlg
+	 */
+	public void setDisplayHistoryPriceFlg(boolean displayHistoryPriceFlg) {
+		this.displayHistoryPriceFlg = displayHistoryPriceFlg;
 	}
 
 	/**

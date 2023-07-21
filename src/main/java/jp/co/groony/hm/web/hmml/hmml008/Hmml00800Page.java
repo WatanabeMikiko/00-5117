@@ -196,6 +196,12 @@ public class Hmml00800Page extends HmmlPage {
 	@SubapplicationScope
 	public boolean sort_sales_date_asc_flg;
 
+	/**
+	 * paramDisplayHistoryPriceFlg
+	 */
+	@SubapplicationScope
+	public boolean paramDisplayHistoryPriceFlg;
+
 	/*----------------------------------------------*/
 	/* 画面制御項目 */
 	/*----------------------------------------------*/
@@ -362,7 +368,7 @@ public class Hmml00800Page extends HmmlPage {
 	 * @return
 	 */
 
-	@TakeOver(type = TakeOverType.INCLUDE, properties = "sCompanyCd,sOfficeCd,pageNum00800,pageLimit00800,officeCd,salTermId,salesNo")
+	@TakeOver(type = TakeOverType.INCLUDE, properties = "sCompanyCd,sOfficeCd,pageNum00800,pageLimit00800,officeCd,salTermId,salesNo,paramDisplayHistoryPriceFlg")
 	public Class<?> doHmml00801() {
 
 		this.officeCd = this.salesItems.get(this.salesIndex).getOfficeCd();
@@ -371,6 +377,9 @@ public class Hmml00800Page extends HmmlPage {
 
 		this.salesNo = this.salesItems.get(this.salesIndex).getSalesNo();
 
+		//paramDisplayHistoryPriceFlg
+		this.paramDisplayHistoryPriceFlg = this.salesItems.get(this.salesIndex).getDisplayHistoryPriceFlg();
+		
 		return Hmml00801Page.class;
 	}
 
@@ -573,4 +582,12 @@ public class Hmml00800Page extends HmmlPage {
 		}
 	}
 
+	/**
+	 * displayHistoryPriceFlg
+	 *
+	 * @return
+	 */
+	public boolean isDisplayHistoryPriceFlgEnable() {
+		return this.salesItems.get(this.salesIndex).getDisplayHistoryPriceFlg();
+	}
 }

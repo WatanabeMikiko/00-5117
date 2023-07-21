@@ -55,6 +55,12 @@ public class Hmml00801Page extends Hmml00800Page {
 		@SubapplicationScope
 		public Integer salesNo;
 
+		
+		/**
+		 * paramDisplayHistoryPriceFlg
+		 */
+		@SubapplicationScope
+		public boolean paramDisplayHistoryPriceFlg;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
@@ -635,5 +641,13 @@ public class Hmml00801Page extends Hmml00800Page {
 			return this.hmml00801Logic.getImage(this.karte.getCompanyCd(), this.karte.getOfficeCd(),
 					this.karte.isImageServerSaveFlag(), this.karteImgItems.get(this.karteImgIndex).getImagePath(),
 					this.karteType, this.karte.getKyaSex(), this.karteImgIndex);
+		}
+		/**
+		 * paramDisplayHistoryPriceFlg
+		 *
+		 * @return
+		 */
+		public boolean isDisplayHistoryPriceFlgEnable() {
+			return this.paramDisplayHistoryPriceFlg;
 		}
 }

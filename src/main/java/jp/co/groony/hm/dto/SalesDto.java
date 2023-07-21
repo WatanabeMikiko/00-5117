@@ -629,6 +629,10 @@ public class SalesDto implements Serializable {
 	private String syoukaiEyeCatchingImgUrl;
 
 	/**
+	 * displayHistoryPriceFlg
+	 */
+	private boolean displayHistoryPriceFlg;
+	/**
 	 * @return companyCd
 	 */
 	@Column("company_cd")
@@ -2663,6 +2667,21 @@ public class SalesDto implements Serializable {
 		this.syoukaiEyeCatchingImgUrl = syoukaiEyeCatchingImgUrl;
 	}
 
+	/**
+	 * @return displayHistoryPriceFlg
+	 */
+	@Column("display_history_price_flg")
+	public boolean getDisplayHistoryPriceFlg() {
+		return displayHistoryPriceFlg;
+	}
+	
+	/**
+	 * @param displayHistoryPriceFlg
+	 */
+	public void setDisplayHistoryPriceFlg(boolean displayHistoryPriceFlg) {
+		this.displayHistoryPriceFlg = displayHistoryPriceFlg;
+	}
+	
 	/**
 	 * @return ofKname
 	 */

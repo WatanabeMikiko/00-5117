@@ -117,6 +117,13 @@ public class Hmma090M5Page extends Hmma090Page  {
 	public boolean topLoginFlg;
 
 	/**
+	 * Flag for display_history_price_flg (true: enabled, false: disabled)
+	 */
+	@PageScope
+	@Required(target="doUpdate")
+	public boolean displayHistoryPriceFlg;
+	
+	/**
 	 * 担当者自動振り分けフラグ（true：有効、false：無効）
 	 */
 	@PageScope
@@ -213,6 +220,12 @@ public class Hmma090M5Page extends Hmma090Page  {
 	@PageScope
 	public boolean ikkatuTopLoginFlg;
 
+	/**
+	 * ikkatuDisplayHistoryPriceFlg
+	 */
+	@PageScope
+	public boolean ikkatuDisplayHistoryPriceFlg;
+	
 	/**
 	 * 担当者自動振り分け（一括反映）
 	 */
@@ -378,6 +391,9 @@ public class Hmma090M5Page extends Hmma090Page  {
 
     	//担当者自動振り分け
     	this.ikkatuAutoStaffAssignFlg = false;
+    	
+    	//ikkatuDisplayHistoryPriceFlg
+    	this.ikkatuDisplayHistoryPriceFlg = false;
 
     	//LM設定の権限
     	this.hmma090M5Logic.setLMServiceFunc(this, this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId(), this.getHansokuUserDto().getHaUserGrpCd());

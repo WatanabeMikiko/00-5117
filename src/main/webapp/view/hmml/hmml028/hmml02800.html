@@ -139,12 +139,24 @@ function clickBackButton() {
 											</span>
 											<div class="td"><p><span id="salHaUserName" te:omittag="true"/></p></div>
 										</div>
-										<div>
-											<div class="th">合計金額</div>
+										<span id="isDisplayHistoryPriceFlgEnable" te:omittag="true">
+											<div>
+												<div class="th">合計金額</div>
+												<div class="td">
+													<p><span id="salSaleProceeds" te:omittag="true"/>円<span id="isPointActiveFlg-2"><span class="slash">/</span><span id="salAccrualPoint" te:omittag="true"/>pt</span></p>
+												</div>
+											</div>
+										</span>
+									   <span id="isNotDisplayHistoryPriceFlgEnable" te:omittag="true">
+									   <span id="isPointActiveFlg-3" te:omittag="true"> 
+    									<div>
+											<div class="th">付与pt</div>
 											<div class="td">
-												<p><span id="salSaleProceeds" te:omittag="true"/>円<span id="isPointActiveFlg-2"><span class="slash">/</span><span id="salAccrualPoint" te:omittag="true"/>pt</span></p>
+											    <p><span id="salAccrualPoint" te:omittag="true"/>pt</p>
 											</div>
 										</div>
+									    </span>
+									   </span>
 										<div>
 											<div class="th">メニュー</div>
 											<div class="td"><p><span id="salesDetails" te:omittag="true" te:escape="false"/></p></div>

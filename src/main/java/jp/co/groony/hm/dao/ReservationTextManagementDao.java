@@ -126,7 +126,8 @@ public interface ReservationTextManagementDao {
 				"coalesce(rtm.new_reservation_form_flg, false) as new_reservation_form_flg, " +
 				"coalesce(rtm.new_reservation_form_flg, false) as new_reservation_form_flg_col, " +
 				"coalesce(rtm.top_login_flg, false) as top_login_flg, " +
-				"coalesce(rtm.auto_staff_assign_flg, false) as auto_staff_assign_flg " +
+				"coalesce(rtm.auto_staff_assign_flg, false) as auto_staff_assign_flg, " +
+				"coalesce(rtm.display_history_price_flg, false) as display_history_price_flg " +
 			"FROM " +
 				"office o " +
 			"LEFT JOIN " +

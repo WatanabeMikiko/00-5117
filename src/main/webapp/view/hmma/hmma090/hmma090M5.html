@@ -172,6 +172,10 @@ xml:lang="ja" lang="ja">
 						</td>
 					</tr>
 				</span>
+				<tr>
+					<th class="f12 vTop">金額（来店履歴）</th>
+					<td>来店履歴に金額が表示されます。</td>
+				</tr>
 			</table>
 		</div>
 	</div>
@@ -293,6 +297,14 @@ xml:lang="ja" lang="ja">
 				<span id="isNotAutoStaffAssignSettingFlg-3" te:omittag="true">
 					<input type="checkbox" id="ikkatuAutoStaffAssignFlg" style="display:none;"/>
 				</span>
+				<tr>
+    				<th width="10" class="nowrap">
+    					<p>金額(来店履歴)</p>
+    				</th>
+    				<td>
+						<label><input type="checkbox" id="ikkatuDisplayHistoryPriceFlg"/>表示する</label>
+    				</td>
+    			</tr>
 
     		</table>
 
@@ -383,6 +395,9 @@ xml:lang="ja" lang="ja">
 						</td>
 					</span>
 
+					<td class="nowrap">
+						<p>金額(来店履歴)</p>
+					</td>
 				</tr>
 				<tbody id="reservationTextManagementItems">
 					<tr id="reservationTextManagementRow" class="dummy">
@@ -459,6 +474,9 @@ xml:lang="ja" lang="ja">
 							</td>
 						</span>
 
+						<td class="nowrap" style="padding-left:0;">
+							<label><input type="checkbox" id="displayHistoryPriceFlg"/>表示する</label>
+						</td>
 					</tr>
 				</tbody>
 			</table>

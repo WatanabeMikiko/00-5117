@@ -102,6 +102,8 @@ public class Hmma090M5Logic extends Hmma090Logic {
 				reservationTextManagementDto.setTopLoginFlg(dto.isTopLoginFlg());
 				//担当者自動振り分けフラグ
 				reservationTextManagementDto.setAutoStaffAssignFlg(dto.isAutoStaffAssignFlg());
+				//displayHistoryPriceFlg
+				reservationTextManagementDto.setDisplayHistoryPriceFlg(dto.isDisplayHistoryPriceFlg());
 
             	reservationTextManagementDto.setRegUser(haUserId);
             	reservationTextManagementDto.setRegDate(GrDate.getSysTimestamp());
@@ -134,6 +136,8 @@ public class Hmma090M5Logic extends Hmma090Logic {
 				reservationTextManagementDto.setTopLoginFlg(dto.isTopLoginFlg());
 				//担当者自動振り分けフラグ
 				reservationTextManagementDto.setAutoStaffAssignFlg(dto.isAutoStaffAssignFlg());
+				//displayHistoryPriceFlg
+				reservationTextManagementDto.setDisplayHistoryPriceFlg(dto.isDisplayHistoryPriceFlg());
 
 				reservationTextManagementDto.setUpdUser(haUserId);
 				try{

@@ -116,6 +116,7 @@ public interface SalesDao {
 	@Sql(
 			"SELECT s.*, " +
 				"rtm.syoukai_eye_catching_img_url," +
+				"rtm.display_history_price_flg," +
 				"o.of_name, " +
 				"o.of_kname, " +
 				"image1_live_members_disp_flag " +

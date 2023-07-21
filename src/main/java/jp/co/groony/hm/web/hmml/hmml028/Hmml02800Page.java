@@ -51,7 +51,6 @@ public class Hmml02800Page extends Hmml00800Page{
 	@SubapplicationScope
 	public String paramSyoukaiEyeCatchingImgUrl;
 
-
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -127,6 +126,9 @@ public class Hmml02800Page extends Hmml00800Page{
 		//店舗アイキャッチ画像URL（詳細へ引継ぎ）
 		this.paramSyoukaiEyeCatchingImgUrl = this.salesItems.get(this.salesIndex).getSyoukaiEyeCatchingImgUrl();
 
+		//paramDisplayHistoryPriceFlg
+		this.paramDisplayHistoryPriceFlg = this.salesItems.get(this.salesIndex).getDisplayHistoryPriceFlg();
+		
 		return Hmml02801Page.class;
 	}
 
