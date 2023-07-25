@@ -1682,6 +1682,7 @@ public interface HansokuUserDao {
 			"      to_char(help_date, '" + HmConst.FORMAT_YYYYMMDD + "') " +
 			"  BETWEEN to_char(cast(/*startDate*/ AS timestamp),'" + HmConst.FORMAT_YYYYMMDD + "')  AND " +
 			"  to_char(cast(/*endDate*/ AS timestamp),'" + HmConst.FORMAT_YYYYMMDD + "')" +
+			"  AND help_end_time >= LOCALTIME(0) " +
 			"  AND help_office_cd = /*officeCd*/ " +
 			"  GROUP BY  " +
 			"     company_cd " +
