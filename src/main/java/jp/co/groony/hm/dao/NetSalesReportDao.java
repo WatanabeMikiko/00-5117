@@ -1543,7 +1543,7 @@ public interface NetSalesReportDao {
 			"SELECT " +
 				"hpd.company_cd, " +
 				"hpd.office_cd, " +
-				"ss.ha_user_id, " +
+				"sd.sales_goods_tantou_id AS ha_user_id, " +
 				"hpd.receivable_date, " +
 				"(COALESCE(hpd.receivable_cash, 0) + COALESCE(hpd.receivable_credit, 0) + " +
 				"COALESCE(hpd.receivable_ticket, 0) + COALESCE(hpd.receivable_remittance, 0) + " +
@@ -1552,30 +1552,24 @@ public interface NetSalesReportDao {
 				"COALESCE(st.consumption_tax_rate, 0) AS consumption_tax_rate " +
 			"FROM " +
 				"hire_purchase_details hpd " +
-			"INNER JOIN sales sal " +
-				"ON sal.company_cd = hpd.company_cd " +
-				"AND sal.office_cd = hpd.office_cd " +
-				"AND sal.sal_term_id = hpd.term_id " +
-				"AND sal.sales_no = hpd.sales_no " +
-				"AND sal.sal_open_date >= date_trunc('day',CAST(/*startOpenDate*/ AS timestamp)) " +
-				"AND sal.sal_open_date <= date_trunc('day',CAST(/*endOpenDate*/ AS timestamp)) " +
 			"INNER JOIN hire_purchase hp " +
-				"ON sal.company_cd = hp.company_cd " +
-				"AND sal.office_cd = hp.office_cd " +
-				"AND sal.sal_term_id = hp.term_id " +
-				"AND sal.sales_no = hp.sales_no " +
-			"INNER JOIN sales_staff ss " +
-				"ON ss.company_cd = hpd.company_cd " +
-				"AND ss.office_cd = hpd.office_cd " +
-				"AND ss.term_id = hpd.term_id " +
-				"AND ss.sales_no = sal.sales_no " +
-				"AND ss.sales_details_no = hpd.sales_details_no " +
+				"ON hpd.company_cd = hp.company_cd " +
+				"AND hpd.office_cd = hp.office_cd " +
+				"AND hpd.term_id = hp.term_id " +
+				"AND hpd.sales_no = hp.sales_no " +
+				"AND hpd.sales_details_no = hp.sales_details_no " +
+			"INNER JOIN sales_details sd " +
+				"ON hp.company_cd = sd.company_cd " +
+				"AND hp.office_cd = sd.office_cd " +
+				"AND hp.term_id = sd.sad_term_id " +
+				"AND hp.sales_no = sd.sales_no " +
+				"AND hp.sales_details_no = sd.sales_details_no " +
 			"LEFT JOIN sales_details_tax st  " +
-				"ON hpd.company_cd = st.company_cd  " +
-				"AND hpd.office_cd = st.office_cd  " +
-				"AND hpd.term_id = st.term_id  " +
-				"AND hpd.sales_no = st.sales_no  " +
-				"AND hpd.sales_details_no = st.sales_details_no " +
+				"ON sd.company_cd = st.company_cd  " +
+				"AND sd.office_cd = st.office_cd  " +
+				"AND sd.sad_term_id = st.term_id  " +
+				"AND sd.sales_no = st.sales_no  " +
+				"AND sd.sales_details_no = st.sales_details_no " +
 			"WHERE " +
 				"hpd.company_cd = /*companyCd*/ " +
 				"AND date_trunc('day', hpd.receivable_date) >= date_trunc('day',CAST(/*startOpenDate*/ AS timestamp)) " +
