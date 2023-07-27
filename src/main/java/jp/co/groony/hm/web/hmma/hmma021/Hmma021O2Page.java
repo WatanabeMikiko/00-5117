@@ -377,12 +377,22 @@ public class Hmma021O2Page extends Hmma021Page {
 		for (NetSalesReportDto ntsrDto : this.netSalesReportItems) {
 
 			Integer schOfficeCd = ntsrDto.getOfficeCd();
+			Date targetDate = this.endDate;
+
+			if (this.isTenpoGroupKbnOne()) {
+				targetDate = ntsrDto.getNsOpenDate();
+			}
 
 			//チケット残高合計
 			this.usedTicketReceivableTotal = 0L;
+
 			// コースチケット 残高合計
-			this.usedTicketReceivableTotal = this.hmma021O2Logic
-					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, null);
+			this.usedTicketReceivableTotal += this.hmma021O2Logic
+					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, null);
+			// チャージチケット 残高合計
+			this.usedTicketReceivableTotal += this.hmma021O2Logic
+					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, null);
+
 
 			//純売上(技術売上+チケット販売額+売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable());

@@ -55,7 +55,7 @@ public class Hmma021O4Logic extends Hmma021Logic {
 		List<NetSalesReportDto> nsrItems = new ArrayList<NetSalesReportDto>();
 
 		//集計取得
-		nsrItems = this.netSalesReportDao.selectDailyNetSalesTantouTenpoNo(companyCd,tenpoGroupNo,startOpenDate,endOpenDate,isZeinuki,isTanten);
+		nsrItems = this.netSalesReportDao.selectDailyNetSalesTantouTenpoNo(companyCd,tenpoGroupNo,startOpenDate,endOpenDate,isZeinuki,isTanten,true);
 
 		return nsrItems;
 	}
@@ -74,6 +74,24 @@ public class Hmma021O4Logic extends Hmma021Logic {
 		Timestamp tsDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(date), "HOUR");
 
 		Long saleProceeds = this.netSalesReportDao.selectStaffCouseRemainingDays(companyCd, officeCd, tsDate, haUserId);
+
+		return saleProceeds;
+	}
+
+	/**
+	 * 店舗 チャージチケット残高（日単位） 取得
+	 *
+	 * @param 会社コード
+	 * @param オフィスコード
+	 * @param 対象日付
+	 * @param 商品ID
+	 * @return チャージチケット残高
+	 */
+	public Long selectchargeRemainingDays(Integer companyCd, Integer officeCd, Date date, String haUserId) {
+
+		Timestamp tsDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(date), "HOUR");
+
+		Long saleProceeds = this.netSalesReportDao.selectStaffChargeRemainingDays(companyCd, officeCd, tsDate, haUserId);
 
 		return saleProceeds;
 	}

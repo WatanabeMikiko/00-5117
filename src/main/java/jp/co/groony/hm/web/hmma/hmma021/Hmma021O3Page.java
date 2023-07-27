@@ -371,8 +371,12 @@ public class Hmma021O3Page extends Hmma021Page {
 			//チケット残高合計
 			this.usedTicketReceivableTotal = 0L;
 			// コースチケット 残高合計
-			this.usedTicketReceivableTotal = this.hmma021O3Logic
+			this.usedTicketReceivableTotal += this.hmma021O3Logic
 					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, null);
+			// チャージチケット 残高合計
+			this.usedTicketReceivableTotal += this.hmma021O3Logic
+					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, null);
+
 
 			//純売上(技術売上+チケット販売額+売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable());

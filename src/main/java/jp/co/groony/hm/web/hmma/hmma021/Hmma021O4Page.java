@@ -388,19 +388,27 @@ public class Hmma021O4Page extends Hmma021Page {
 		for (NetSalesReportDto ntsrDto : this.netSalesReportItems) {
 
 			Integer schOfficeCd = ntsrDto.getOfficeCd();
+			Date targetDate = this.endDate;
+
+			if (this.isTenpoGroupKbnOne()) {
+				targetDate = ntsrDto.getNsOpenDate();
+			}
 
 			//チケット残高合計
 			this.usedTicketReceivableTotal = 0L;
 			// コースチケット 残高合計
-			this.usedTicketReceivableTotal = this.hmma021O4Logic
-					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, ntsrDto.getHaUserId());
+			this.usedTicketReceivableTotal += this.hmma021O4Logic
+					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, ntsrDto.getHaUserId());
+			// チャージチケット 残高合計
+			this.usedTicketReceivableTotal += this.hmma021O4Logic
+					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, ntsrDto.getHaUserId());
 
 			//純売上(技術売上+チケット販売額+売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable());
 			//売上(技術売上+チケット利用)
 			ntsrDto.setUsedTicketsTechSales(ntsrDto.getTechSales() + ntsrDto.getUsedTicketPriceTotal());
 			//売上合計(技術売上+チケット販売額+売掛入金+チケット利用)
-			ntsrDto.setTotalSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getUsedTicketPriceTotal());
+			ntsrDto.setTotalSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable() + ntsrDto.getUsedTicketPriceTotal());
 			//未消化残高(チケット利用残高)
 			ntsrDto.setUsedTicketReceivable(this.usedTicketReceivableTotal);
 			//客単価
