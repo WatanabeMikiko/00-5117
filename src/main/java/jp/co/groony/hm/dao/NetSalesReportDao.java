@@ -100,9 +100,10 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax, 0) AS nominate_tech_sales, " +
 			"  COALESCE(sdst.free_tech_sales - sdst.free_tech_sales_tax, 0) AS free_tech_sales, " +
 			"  COALESCE(hp.payment_receivable - hp.payment_receivable_tax, 0) AS payment_receivable, " +
-			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) + (sdst.free_tech_sales - sdst.free_tech_sales_tax) , 0) AS tech_sales, " +
+			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) " +
+			"  + (sdst.free_tech_sales - sdst.free_tech_sales_tax) - sdst.new_customert_count, 0) AS tech_sales, " +	//税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(c_course.cansel_ticket_sales - c_course.cansel_consumption_tax, 0) + COALESCE(c_charge.cansel_ticket_sales - c_charge.cansel_consumption_tax, 0) AS cansel_tickets_sales, " +
-			"  COALESCE(sdst.ticket_sales - sdst.ticket_sales_tax, 0) AS ticket_sales, " +
+			"  COALESCE(sdst.ticket_sales - sdst.ticket_sales_tax , 0) AS ticket_sales, " +
 			"--ELSE " +
 			"  COALESCE(sdst.nominate_tech_sales, 0) AS nominate_tech_sales, " +
 			"  COALESCE(sdst.free_tech_sales, 0) AS free_tech_sales, " +
@@ -127,6 +128,7 @@ public interface NetSalesReportDao {
 			  "COALESCE(SUM(sds.free_tech_sales_tax),0) AS free_tech_sales_tax, " +
 			  "COALESCE(SUM(sds.ticket_sales),0) AS ticket_sales, " +
 			  "COALESCE(SUM(sds.ticket_sales_tax),0) AS ticket_sales_tax " +
+			  ",COALESCE(SUM(sds.new_customert_count ),0) AS new_customert_count  " +
 			"FROM  " +
 			  "sales_daily_summary sds " +
 			"INNER JOIN  " +
@@ -433,7 +435,8 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax, 0) AS nominate_tech_sales, " +
 			"  COALESCE(sdst.free_tech_sales - sdst.free_tech_sales_tax, 0) AS free_tech_sales, " +
 			"  COALESCE(hp.payment_receivable - hp.payment_receivable_tax, 0) AS payment_receivable, " +
-			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) + (sdst.free_tech_sales - sdst.free_tech_sales_tax) , 0) AS tech_sales, " +
+			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) " +
+			"  + (sdst.free_tech_sales - sdst.free_tech_sales_tax) - sdst.new_customert_count, 0) AS tech_sales, " +	//税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(c_course.cansel_ticket_sales - c_course.cansel_consumption_tax, 0) + COALESCE(c_charge.cansel_ticket_sales - c_charge.cansel_consumption_tax, 0) AS cansel_tickets_sales, " +
 			"  COALESCE(sdst.ticket_sales - sdst.ticket_sales_tax, 0) AS ticket_sales, " +
 			"--ELSE " +
@@ -460,6 +463,7 @@ public interface NetSalesReportDao {
 			  "COALESCE(SUM(sds.free_tech_sales_tax),0) AS free_tech_sales_tax, " +
 			  "COALESCE(SUM(sds.ticket_sales),0) AS ticket_sales, " +
 			  "COALESCE(SUM(sds.ticket_sales_tax),0) AS ticket_sales_tax " +
+			  ",COALESCE(SUM(sds.new_customert_count ),0) AS new_customert_count  " +
 			"FROM  " +
 			  "sales_daily_summary sds " +
 			"INNER JOIN  " +
@@ -775,7 +779,8 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax, 0) AS nominate_tech_sales, " +
 			"  COALESCE(sdst.free_tech_sales - sdst.free_tech_sales_tax, 0) AS free_tech_sales, " +
 			"  COALESCE(hp.payment_receivable - hp.payment_receivable_tax, 0) AS payment_receivable, " +
-			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) + (sdst.free_tech_sales - sdst.free_tech_sales_tax) , 0) AS tech_sales, " +
+			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) " +
+			"  + (sdst.free_tech_sales - sdst.free_tech_sales_tax) - sdst.visit_first_count, 0) AS tech_sales, " +		//税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(c_course.cansel_ticket_sales - c_course.cansel_consumption_tax, 0) + COALESCE(c_charge.cansel_ticket_sales - c_charge.cansel_consumption_tax, 0) AS cansel_tickets_sales, " +
 			"  COALESCE(sdst.ticket_sales - sdst.ticket_sales_tax, 0) AS ticket_sales, " +
 			"--ELSE " +
@@ -808,6 +813,7 @@ public interface NetSalesReportDao {
 			  "COALESCE(SUM(sds.charge_tickets_used),0) AS charge_tickets_used, " +
 			  "COALESCE(SUM(sds.course_tickets_used),0) AS course_tickets_used, " +
 			  "COALESCE(SUM(sds.sales_visitor_count),0) AS sales_visitor_count  "+
+			  ",COALESCE(SUM(sds.visit_first_count  ),0) AS visit_first_count   " +
 			"FROM  " +
 			  "sales_staff_daily_summary sds " +
 			"INNER JOIN  " +
@@ -1100,7 +1106,8 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax, 0) AS nominate_tech_sales, " +
 			"  COALESCE(sdst.free_tech_sales - sdst.free_tech_sales_tax, 0) AS free_tech_sales, " +
 			"  COALESCE(hp.payment_receivable - hp.payment_receivable_tax, 0) AS payment_receivable, " +
-			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) + (sdst.free_tech_sales - sdst.free_tech_sales_tax) , 0) AS tech_sales, " +
+			"  COALESCE((sdst.nominate_tech_sales - sdst.nominate_tech_sales_tax) " +
+			"  + (sdst.free_tech_sales - sdst.free_tech_sales_tax) - sdst.visit_first_count, 0) AS tech_sales, " +		//税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(c_course.cansel_ticket_sales - c_course.cansel_consumption_tax, 0) + COALESCE(c_charge.cansel_ticket_sales - c_charge.cansel_consumption_tax, 0) AS cansel_tickets_sales, " +
 			"  COALESCE(sdst.ticket_sales - sdst.ticket_sales_tax, 0) AS ticket_sales, " +
 			"--ELSE " +
@@ -1134,6 +1141,7 @@ public interface NetSalesReportDao {
 			  "COALESCE(SUM(sds.charge_tickets_used),0) AS charge_tickets_used, " +
 			  "COALESCE(SUM(sds.course_tickets_used),0) AS course_tickets_used, " +
 			  "COALESCE(SUM(sds.sales_visitor_count),0) AS sales_visitor_count  "+
+			  ",COALESCE(SUM(sds.visit_first_count  ),0) AS visit_first_count   " +
 			"FROM  " +
 			  "sales_staff_daily_summary sds " +
 			"INNER JOIN  " +
