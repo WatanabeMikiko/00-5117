@@ -179,8 +179,8 @@ public interface NetSalesReportDao {
 			"sct.company_cd,  " +
 			"sct.cancel_office_cd, " +
 			"/*IF isTanten*/s.sal_open_date, /*END*/ " +
-			"COALESCE(-(SUM(s.sal_consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
-			"COALESCE(-(SUM(s.sal_sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(s.sal_consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(s.sal_sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_course_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -221,8 +221,8 @@ public interface NetSalesReportDao {
 			"sct.company_cd,  " +
 			"sct.cancel_office_cd,  " +
 			"/*IF isTanten*/s.sal_open_date, /*END*/ " +
-			"COALESCE(-(SUM(s.sal_consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
-			"COALESCE(-(SUM(s.sal_sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(s.sal_consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(s.sal_sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_charge_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -512,8 +512,8 @@ public interface NetSalesReportDao {
 			"sct.company_cd,  " +
 			"sct.cancel_office_cd, " +
 			"/*IF isTanten*/date_trunc('MONTH',s.sal_open_date) AS ns_open_date, /*END*/ " +
-			"COALESCE(-(SUM(s.sal_consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +
-			"COALESCE(-(SUM(s.sal_sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +
+			"-(COALESCE(SUM(s.sal_consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(s.sal_sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_course_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -554,8 +554,8 @@ public interface NetSalesReportDao {
 			"sct.company_cd,  " +
 			"sct.cancel_office_cd,  " +
 			"/*IF isTanten*/date_trunc('MONTH',s.sal_open_date) AS ns_open_date, /*END*/ " +
-			"COALESCE(-(SUM(s.sal_consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +
-			"COALESCE(-(SUM(s.sal_sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +
+			"-(COALESCE(SUM(s.sal_consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(s.sal_sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_charge_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -885,8 +885,8 @@ public interface NetSalesReportDao {
 			"sct.cancel_office_cd, " +
 			"ss.ha_user_id, " +
 			"/*IF isTanten*/s.sal_open_date, /*END*/ " +
-			"COALESCE(-(SUM(sst.consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
-			"COALESCE(-(SUM(ss.sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(sst.consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(ss.sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_course_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -941,8 +941,8 @@ public interface NetSalesReportDao {
 			"sct.cancel_office_cd,  " +
 			"ss.ha_user_id, " +
 			"/*IF isTanten*/s.sal_open_date, /*END*/ " +
-			"COALESCE(-(SUM(sst.consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
-			"COALESCE(-(SUM(ss.sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(sst.consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(ss.sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_charge_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -1211,8 +1211,8 @@ public interface NetSalesReportDao {
 			"sct.cancel_office_cd, " +
 			"ss.ha_user_id, " +
 			"/*IF isTanten*/date_trunc('MONTH',s.sal_open_date) AS ns_open_date, /*END*/ " +
-			"COALESCE(-(SUM(sst.consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
-			"COALESCE(-(SUM(ss.sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(sst.consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(ss.sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_course_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +
@@ -1267,8 +1267,8 @@ public interface NetSalesReportDao {
 			"sct.cancel_office_cd,  " +
 			"ss.ha_user_id, " +
 			"/*IF isTanten*/date_trunc('MONTH',s.sal_open_date) AS ns_open_date, /*END*/ " +
-			"COALESCE(-(SUM(sst.consumption_tax) + SUM(cancellation_fee_s.cancellation_fee_tax)), 0) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
-			"COALESCE(-(SUM(ss.sale_proceeds) + SUM(cancellation_fee_s.cancellation_fee)), 0) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(sst.consumption_tax), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee_tax), 0)) AS cansel_consumption_tax, " +//解約返金金額から解約料を除く
+			"-(COALESCE(SUM(ss.sale_proceeds), 0) + COALESCE(SUM(cancellation_fee_s.cancellation_fee), 0)) AS cansel_ticket_sales " +//解約返金金額から解約料を除く
 			"FROM sales_charge_tickets sct " +
 			"INNER JOIN sales s " +
 			"ON " +

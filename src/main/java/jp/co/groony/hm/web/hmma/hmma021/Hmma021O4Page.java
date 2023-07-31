@@ -84,12 +84,6 @@ public class Hmma021O4Page extends Hmma021Page {
 	@NumberConverter(pattern = "#,##0;▲#,##0")
 	public Long beforeReceivable;
 	/**
-	 * 売上合計
-	 */
-	@PageScope
-	@NumberConverter(pattern = "#,##0;▲#,##0")
-	public Long totalSales;
-	/**
 	 * チケット利用＆技術売上
 	 */
 	@PageScope

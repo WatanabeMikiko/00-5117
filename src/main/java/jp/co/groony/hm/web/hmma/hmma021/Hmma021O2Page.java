@@ -84,12 +84,6 @@ public class Hmma021O2Page extends Hmma021Page {
 	@NumberConverter(pattern = "#,##0;▲#,##0")
 	public Long beforeReceivable;
 	/**
-	 * 売上合計
-	 */
-	@PageScope
-	@NumberConverter(pattern = "#,##0;▲#,##0")
-	public Long totalSales;
-	/**
 	 * チケット利用＆技術売上
 	 */
 	@PageScope
@@ -398,8 +392,6 @@ public class Hmma021O2Page extends Hmma021Page {
 			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable());
 			//売上(技術売上+チケット利用)
 			ntsrDto.setUsedTicketsTechSales(ntsrDto.getTechSales() + ntsrDto.getUsedTicketPriceTotal());
-			//売上合計(技術売上+チケット販売額+売掛入金+チケット利用)
-			ntsrDto.setTotalSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable() + ntsrDto.getUsedTicketPriceTotal());
 			//未消化残高(チケット利用残高)
 			ntsrDto.setUsedTicketReceivable(this.usedTicketReceivableTotal);
 
