@@ -793,7 +793,8 @@ public interface NetSalesReportDao {
 			"/*END*/ " +
 			"COALESCE(sdst.charge_tickets_used, 0) + COALESCE(sdst.course_tickets_used, 0) + COALESCE(used_smmft.sale_proceeds, 0) AS used_ticket_price_total, " +
 			"COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +
-			"sdst.sales_visitor_count, " +
+			"COALESCE(used_cource.course_sale_proceeds, 0) AS used_cource_ticket_price, " +
+			"COALESCE(used_cource.used_tickets_count, 0) AS used_cource_ticket_count, " +
 			"COALESCE(of.of_s_name, of.of_name) AS of_name_disp, " +
 			"sdst.ha_user_id, " +
 			"huop.ha_user_name " +
@@ -1010,6 +1011,15 @@ public interface NetSalesReportDao {
 		"AND sdst.office_cd = receivable.office_cd  " +
 		"AND sdst.ha_user_id = receivable.ha_user_id " +
 		"/*IF isTanten*/AND sdst.open_date = receivable.open_date /*END*/ " +
+		//コースチケット利用
+		"LEFT JOIN  " +
+		"( " +
+			TANTOU_USED_COUSE_TICKETS_SQL +
+		") used_cource " +
+		"ON sdst.company_cd = used_cource.company_cd  " +
+		"AND sdst.office_cd = used_cource.office_cd  " +
+		"AND sdst.ha_user_id = used_cource.ha_user_id " +
+		"/*IF isTanten*/AND sdst.open_date = used_cource.open_date /*END*/ " +
 		"/*IF isTanten*/ORDER BY ns_open_date ASC /*END*/ "
 		)
 	@Arguments( { "companyCd","tenpoGroupNo","startOpenDate","endOpenDate", "isZeinuki", "isTanten", "isDaily"})
@@ -1120,7 +1130,8 @@ public interface NetSalesReportDao {
 			"/*END*/ " +
 			"COALESCE(sdst.charge_tickets_used, 0) + COALESCE(sdst.course_tickets_used, 0) + COALESCE(used_smmft.sale_proceeds, 0) AS used_ticket_price_total, " +
 			"COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +
-			"sdst.sales_visitor_count, " +
+			"COALESCE(used_cource.course_sale_proceeds, 0) AS used_cource_ticket_price, " +
+			"COALESCE(used_cource.used_tickets_count, 0) AS used_cource_ticket_count, " +
 			"COALESCE(of.of_s_name, of.of_name) AS of_name_disp, " +
 			"sdst.ha_user_id, " +
 			"huop.ha_user_name " +
@@ -1338,6 +1349,15 @@ public interface NetSalesReportDao {
 		"AND sdst.office_cd = receivable.office_cd  " +
 		"AND sdst.ha_user_id = receivable.ha_user_id " +
 		"/*IF isTanten*/AND sdst.ns_open_date = receivable.ns_open_date /*END*/ " +
+		//コースチケット利用
+		"LEFT JOIN  " +
+		"( " +
+			TANTOU_USED_COUSE_TICKETS_SQL +
+		") used_cource " +
+		"ON sdst.company_cd = used_cource.company_cd  " +
+		"AND sdst.office_cd = used_cource.office_cd  " +
+		"AND sdst.ha_user_id = used_cource.ha_user_id " +
+		"/*IF isTanten*/AND sdst.ns_open_date = used_cource.ns_open_date /*END*/ " +
 		"/*IF isTanten*/ORDER BY ns_open_date ASC /*END*/ "
 		)
 	@Arguments( { "companyCd","tenpoGroupNo","startOpenDate","endOpenDate", "isZeinuki", "isTanten", "isDaily"})
@@ -1963,4 +1983,43 @@ public interface NetSalesReportDao {
 				"cancel_sal.sales_no, " +
 				"cancellation_fee_ss.ha_user_id ";
 
+	/**
+	 * 担当別コースチケット利用SQL
+	 */
+	static final String TANTOU_USED_COUSE_TICKETS_SQL =
+			"SELECT " +
+					"ss.company_cd, ss.office_cd, ss.ha_user_id, " +
+					"/*IF isTanten*/ " +
+						"/*IF isDaily*/sctd.used_date AS open_date, " +
+						"--ELSE " +
+						"date_trunc('MONTH',sctd.used_date) AS ns_open_date, /*END*/ " +
+					"/*END*/ " +
+					"COALESCE(SUM(ss.sale_proceeds), 0) AS course_sale_proceeds, " +
+					"COUNT(1) AS used_tickets_count " +
+				"FROM " +
+					"sales_staff ss " +
+				"INNER JOIN " +
+					"sales_course_tickets_details sctd " +
+				"ON " +
+					"ss.company_cd = sctd.company_cd " +
+					"AND ss.office_cd = sctd.used_office_cd " +
+					"AND ss.term_id = sctd.used_term_id " +
+					"AND ss.sales_no = sctd.used_sales_no " +
+					"AND ss.sales_course_tickets_no = sctd.sales_course_tickets_no " +
+					"AND ss.sales_round_no = sctd.sales_round_no " +
+					"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " + //使用済み
+				"WHERE " +
+					"ss.company_cd = /*companyCd*/ " +
+					"AND ss.sales_details_no IS NULL " +
+					"AND ss.allotment_rate <> 0  " + // 配分率
+					"AND date_trunc('day', sctd.used_date) >= date_trunc('day', CAST(/*startOpenDate*/ AS timestamp)) " +
+					"AND date_trunc('day', sctd.used_date) <= date_trunc('day', CAST(/*endOpenDate*/ AS timestamp)) " +
+					"/*IF isTanten*/ " +
+						"/*IF isDaily*/GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id, sctd.used_date " +
+						"--ELSE " +
+						"GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id, date_trunc('MONTH',sctd.used_date) /*END*/ " +
+					"--ELSE "+
+					"GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id " +
+					"/*END*/"
+				;
 }

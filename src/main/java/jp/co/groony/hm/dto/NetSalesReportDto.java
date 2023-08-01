@@ -115,7 +115,16 @@ public class NetSalesReportDto implements Serializable {
 	 * 客数
 	 */
 	private Long salesVisitorCount;
-
+	/**
+	 * コースチケット利用金額
+	 * @return
+	 */
+	private Long usedCourceTicketPrice;
+	/**
+	 * コースチケット利用回数
+	 * @return
+	 */
+	private Long usedCourceTicketCount;
 
 	public Integer getCompanyCd() {
 		return companyCd;
@@ -260,6 +269,18 @@ public class NetSalesReportDto implements Serializable {
 	}
 	public void setSalesVisitorCount(Long salesVisitorCount) {
 		this.salesVisitorCount = salesVisitorCount;
+	}
+	public Long getUsedCourceTicketPrice() {
+		return usedCourceTicketPrice;
+	}
+	public void setUsedCourceTicketPrice(Long usedCourceTicketPrice) {
+		this.usedCourceTicketPrice = usedCourceTicketPrice;
+	}
+	public Long getUsedCourceTicketCount() {
+		return usedCourceTicketCount;
+	}
+	public void setUsedCourceTicketCount(Long usedCourceTicketCount) {
+		this.usedCourceTicketCount = usedCourceTicketCount;
 	}
 
 

@@ -389,8 +389,8 @@ public class Hmma021O5Page extends Hmma021Page {
 			ntsrDto.setTotalSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable() + ntsrDto.getUsedTicketPriceTotal());
 			//未消化残高(チケット利用残高)
 			ntsrDto.setUsedTicketReceivable(this.usedTicketReceivableTotal);
-			//客単価
-			ntsrDto.setPerCustomer(hmma021O5Logic.floatRoundHalfUp(ntsrDto.getTotalSales(), ntsrDto.getSalesVisitorCount()));
+			//客単価(コースチケット利用額 / コースチケット利用回数)
+			ntsrDto.setPerCustomer(hmma021O5Logic.floatRoundHalfUp(ntsrDto.getUsedCourceTicketPrice(), ntsrDto.getUsedCourceTicketCount()));
 
 		}
 
