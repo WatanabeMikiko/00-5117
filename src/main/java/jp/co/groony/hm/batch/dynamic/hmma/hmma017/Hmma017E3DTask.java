@@ -133,7 +133,6 @@ public class Hmma017E3DTask extends HmDTask {
 
 				writeResultFile("エクスポート予定件数 = " + allCnt + "件");
 
-				clog.info("[csvFileControl]csvファイル作成開始");
 				this.csvFileControl(allCnt);
 
 			} else {
@@ -290,8 +289,10 @@ public class Hmma017E3DTask extends HmDTask {
 
 			int currentCnt = 0;
 			int dispCntFrom = 0;
-			int dispCnt = 10;
+			int dispCnt = hmCommonLogic.getIntegerParam(null, null, HmConst.HMMA017E3DTASK_LMIT);
 			int loopCnt = 0;
+			clog.info("[csvFileControl]dispCnt=" + dispCnt);
+
 			// JSONParser parser = new JSONParser();
 			do {
 
@@ -349,6 +350,7 @@ public class Hmma017E3DTask extends HmDTask {
 					}
 					++syoriCnt;
 				}
+				writer.flush();
 				currentCnt += this.interviewAnswers.size();
 				loopCnt++;
 				dispCntFrom = dispCnt * loopCnt;

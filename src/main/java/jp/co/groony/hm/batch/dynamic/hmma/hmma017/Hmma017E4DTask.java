@@ -292,8 +292,10 @@ public class Hmma017E4DTask extends HmDTask {
 
 			int currentCnt = 0;
 			int dispCntFrom = 0;
-			int dispCnt = 10;
+			int dispCnt = hmCommonLogic.getIntegerParam(null, null, HmConst.HMMA017E4DTASK_LMIT);;
 			int loopCnt = 0;
+			clog.info("[csvFileControl]dispCnt=" + dispCnt);
+
 			// JSONParser parser = new JSONParser();
 			do {
 
@@ -352,6 +354,7 @@ public class Hmma017E4DTask extends HmDTask {
 					}
 					++syoriCnt;
 				}
+				writer.flush();
 				currentCnt += this.beautyDiagnosisAnswers.size();
 				loopCnt++;
 				dispCntFrom = dispCnt * loopCnt;
