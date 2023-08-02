@@ -315,6 +315,7 @@ public class Hmma01706Logic extends Hmma017Logic {
 		page.kyaDtoFor.setKyaMailAddress(page.kyaMailAddress);			//メールアドレス
 		page.kyaDtoFor.setMakKbn(page.makKbn);							//アドレス区分
 		page.kyaDtoFor.setMgFlg(page.mgFlg);							//メルマガ購入フラグ
+		page.kyaDtoFor.setLmappPushFlg(page.lmappPushFlg);				//LMアプリプッシュ通知対象フラグ
 		page.kyaDtoFor.setEnqFlg(page.enqFlg);							//アンケート通知フラグ
 		page.kyaDtoFor.setKyaBirthday(page.kyaBirthday);				//生年月日（設立日）
 		page.kyaDtoFor.setKyaGyosyuCd(page.kyaGyosyuCd);				//職業コード

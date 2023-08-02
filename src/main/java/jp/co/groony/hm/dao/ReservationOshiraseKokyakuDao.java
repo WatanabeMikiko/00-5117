@@ -308,6 +308,16 @@ public interface ReservationOshiraseKokyakuDao {
 				"AND rok.kokyaku_cd = klr.kokyaku_cd " +
 				"AND NOT klr.delete_flag " +
 				"AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+				"AND EXISTS(" + 
+					"SELECT " + 
+						"1 " +
+					"FROM " + 
+						"kokyaku k " +
+					"WHERE " + 
+					"klr.company_cd = k.company_cd " +
+					"AND klr.kokyaku_cd = k.kokyaku_cd " + 
+					"AND k.lmapp_push_flg" +
+				") " +
 			"WHERE " +
 				"rok.company_cd = /*companyCd*/ " +
 				"AND rok.reservation_oshirase_id = /*reservationOshiraseId*/ ")

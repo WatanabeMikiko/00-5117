@@ -503,6 +503,11 @@ public class Hmma01703Page extends Hmma017Page{
 	@SubapplicationScope
 	public boolean mgFlg;
 	/**
+	 * LMアプリプッシュ通知対象フラグ
+	 */
+	@SubapplicationScope
+	public boolean lmappPushFlg;
+	/**
 	 * アンケート通知フラグ
 	 */
 	@SubapplicationScope
@@ -1857,6 +1862,7 @@ public class Hmma01703Page extends Hmma017Page{
 		this.kyaHpUrl = this.kyaDtoForUpd.getKyaHpUrl();
 		this.kyaMailAddress = this.kyaDtoForUpd.getKyaMailAddress();
 		this.mgFlg = this.kyaDtoForUpd.isMgFlg();
+		this.lmappPushFlg = this.kyaDtoForUpd.isLmappPushFlg();
 		this.enqFlg = this.kyaDtoForUpd.isEnqFlg();
 		this.kyaKaiinNo = this.kyaDtoForUpd.getKyaKaiinNo();
 		this.kyaKinmuSakiMei = this.kyaDtoForUpd.getKyaKinmuSakiMei();

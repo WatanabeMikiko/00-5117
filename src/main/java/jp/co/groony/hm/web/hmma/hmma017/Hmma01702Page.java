@@ -229,6 +229,11 @@ public class Hmma01702Page extends Hmma017Page{
 	@SubapplicationScope
 	public boolean mgFlg;
 	/**
+	 * LMアプリプッシュ通知対象フラグ
+	 */
+	@SubapplicationScope
+	public boolean lmappPushFlg;
+	/**
 	 * アンケート通知フラグ
 	 */
 	@SubapplicationScope

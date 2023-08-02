@@ -285,6 +285,11 @@ public class Hmma01701Page extends Hmma017Page{
 	@PageScope
 	public boolean mgFlg;
 	/**
+	 * LMアプリプッシュ通知対象フラグ
+	 */
+	@PageScope
+	public boolean lmappPushFlg;
+	/**
 	 * DM配信フラグ
 	 */
 	@PageScope

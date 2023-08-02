@@ -709,6 +709,7 @@ public class Hmma01705Logic extends Hmma017Logic {
 //			page.kyaMailGrpCd=null;
 //		}
 		page.kyaDtoForUpd.setMgFlg(page.mgFlg);							//メルマガ購入フラグ
+		page.kyaDtoForUpd.setLmappPushFlg(page.lmappPushFlg);			//LMアプリプッシュ通知対象フラグ
 		page.kyaDtoForUpd.setEnqFlg(page.enqFlg);							//アンケート通知フラグ
 //		if (GrStr.isBlank(page.kyaKaiinNo)
 //				&& this.kounyuServiceDao.selectCntByServiceCatCd(

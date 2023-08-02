@@ -534,6 +534,11 @@ public class KokyakuDto implements Serializable {
 	 * メルマガ購読フラグ
 	 */
 	private boolean mgFlg;
+	
+	/**
+	 * LMアプリプッシュ通知対象フラグ
+	 */
+	private boolean lmappPushFlg;
 
 	/**
 	 * アンケート対象フラグ
@@ -1236,6 +1241,7 @@ public class KokyakuDto implements Serializable {
 		cloneDto.kyaNensyou = this.kyaNensyou;
 		cloneDto.kyaLastPurchaseDate = this.kyaLastPurchaseDate;
 		cloneDto.mgFlg = this.mgFlg;
+		cloneDto.lmappPushFlg = this.lmappPushFlg;
 		cloneDto.enqFlg = this.enqFlg;
 		cloneDto.makKbn = this.makKbn;
 		cloneDto.regUser = this.regUser;
@@ -1407,6 +1413,7 @@ public class KokyakuDto implements Serializable {
 		if(!GrStr.isBlank(mkkDto.getMkkSyokugyoCd())) this.setKyaSyokugyoCd(mkkDto.getMkkSyokugyoCd());
 		if(!GrStr.isBlank(mkkDto.getMkkBikou())) this.setKyaBikou(mkkDto.getMkkBikou());
 		this.setMgFlg(true);	//メルマガフラグはtrueに設定
+		this.setLmappPushFlg(false);  //LMアプリプッシュ通知対象フラグ
 		if(null == this.kokyakuCd) this.setEnqFlg(true);	//新規登録時であればアンケート通知メールフラグもtrueに設定
 		if(null == this.getRegUser()) this.setRegUser(HmConst.WEB_SYSTEM_USERID);
 		if(null == this.getRegDate()) this.setRegDate(GrDate.getSysTimestamp());
@@ -2655,6 +2662,21 @@ public class KokyakuDto implements Serializable {
 	 */
 	public void setMgFlg(boolean mgFlg) {
 		this.mgFlg = mgFlg;
+	}
+	
+	/**
+	 * @return 
+	 */
+	@Column("lmapp_push_flg")
+	public boolean isLmappPushFlg() {
+		return lmappPushFlg;
+	}
+	
+	/**
+	 * @param lmappPushFlg LMアプリプッシュ通知対象フラグ lmappPushFlg
+	 */
+	public void setLmappPushFlg(boolean lmappPushFlg) {
+		this.lmappPushFlg = lmappPushFlg;
 	}
 
 	/**

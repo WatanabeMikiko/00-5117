@@ -114,12 +114,22 @@ public interface KokyakuLmappRegistrationDao {
 	@Sql(	"SELECT " +
 				"* " +
 			"FROM " +
-				"kokyaku_lmapp_registration " +
+				"kokyaku_lmapp_registration klr " +
 			"WHERE " +
-				"company_cd = /*companyCd*/ " +
-				"AND office_cd = /*officeCd*/ " +
-				"AND NOT delete_flag " +
-				"AND app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+				"klr.company_cd = /*companyCd*/ " +
+				"AND klr.office_cd = /*officeCd*/ " +
+				"AND NOT klr.delete_flag " +
+				"AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+				"AND EXISTS(" + 
+					"SELECT " + 
+						"1 " +
+					"FROM " + 
+						"kokyaku k " +
+					"WHERE " + 
+					"klr.company_cd = k.company_cd " +
+					"AND klr.kokyaku_cd = k.kokyaku_cd " + 
+					"AND k.lmapp_push_flg" +
+				") " +
 			"ORDER BY company_cd, office_cd, kokyaku_cd, app_password " +
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
 	@Arguments({"companyCd", "officeCd", "dispCntFrom", "dispCnt"})
@@ -149,6 +159,16 @@ public interface KokyakuLmappRegistrationDao {
 				"AND klr.office_cd = /*officeCd*/ " +
 				"AND NOT klr.delete_flag " +
 				"AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+				"AND EXISTS(" + 
+					"SELECT " + 
+						"1 " +
+					"FROM " + 
+						"kokyaku k " +
+					"WHERE " + 
+					"klr.company_cd = k.company_cd " +
+					"AND klr.kokyaku_cd = k.kokyaku_cd " + 
+					"AND k.lmapp_push_flg" +
+				") " +
 			"ORDER BY klr.company_cd, klr.office_cd, klr.kokyaku_cd, klr.app_password " +
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/")
 	@Arguments({"companyCd", "officeCd", "reservationOshiraseId", "dispCntFrom", "dispCnt"})
@@ -181,6 +201,18 @@ public interface KokyakuLmappRegistrationDao {
 				"sod.stmg_no = ssmm.stmg_no " +
 				"AND klr.company_cd = ssmm.company_cd " +
 				"AND klr.office_cd = ssmm.office_cd " +
+			"WHERE " +
+			"klr.company_cd = /*companyCd*/ " +
+			"AND EXISTS(" + 
+				"SELECT " + 
+					"1 " +
+				"FROM " + 
+					"kokyaku k " +
+				"WHERE " + 
+				"klr.company_cd = k.company_cd " +
+				"AND klr.kokyaku_cd = k.kokyaku_cd " + 
+				"AND k.lmapp_push_flg" +
+			") " +
 			"ORDER BY " +
 				"sod.company_cd, sod.stmg_no, sod.stmg_send_datetime, sod.kokyaku_cd, ssmm.office_cd, klr.app_password " +
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/ ")

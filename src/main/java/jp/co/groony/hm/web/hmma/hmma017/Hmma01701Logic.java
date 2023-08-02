@@ -551,6 +551,7 @@ public class Hmma01701Logic extends Hmma017Logic {
 		kyaDto.setKyaMailAddress(page.kyaMailAddress);			//メールアドレス
 		kyaDto.setMakKbn(page.makKbn);							//アドレス区分
 		kyaDto.setMgFlg(page.mgFlg);							//メルマガ購入フラグ
+		kyaDto.setLmappPushFlg(page.lmappPushFlg);				//LMアプリプッシュ通知対象フラグ
 		kyaDto.setEnqFlg(page.enqFlg);							//アンケート通知フラグ
 //		if (GrStr.isBlank(page.kyaKaiinNo)
 //				&& this.kounyuServiceDao.selectCntByServiceCatCd(
