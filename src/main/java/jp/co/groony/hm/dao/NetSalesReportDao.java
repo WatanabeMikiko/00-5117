@@ -66,6 +66,16 @@ public interface NetSalesReportDao {
 					"and hpd.office_cd = s2.office_cd " +
 					"and hpd.term_id = s2.sal_term_id  " +
 					"and hpd.sales_no = s2.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +																//2:返品
+						"AND s2.company_cd = hpd.company_cd " +
+						"AND s2.sal_returned_office_cd = hpd.office_cd " +
+						"AND s2.sal_returned_term_id = hpd.term_id " +
+						"AND s2.sal_returned_resheet_no = hpd.sales_no " +
+					") " +
 				"INNER JOIN " +
 					"sales_details sd " +
 				"ON " +
@@ -401,6 +411,16 @@ public interface NetSalesReportDao {
 					"and hpd.office_cd = s2.office_cd " +
 					"and hpd.term_id = s2.sal_term_id  " +
 					"and hpd.sales_no = s2.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +																//2:返品
+						"AND s2.company_cd = hpd.company_cd " +
+						"AND s2.sal_returned_office_cd = hpd.office_cd " +
+						"AND s2.sal_returned_term_id = hpd.term_id " +
+						"AND s2.sal_returned_resheet_no = hpd.sales_no " +
+					") " +
 				"INNER JOIN " +
 					"sales_details sd " +
 				"ON " +
@@ -420,7 +440,7 @@ public interface NetSalesReportDao {
 			"WHERE " +
 				"ss.company_cd = /*companyCd*/ " +
 				"/*IF isTanten*/ " +
-				"AND od.open_date BETWEEN /*startOpenDate*/ AND /*endOpenDate*/ " +
+				"AND od.open_date = /*endOpenDate*/ " +
 				"GROUP BY ss.company_cd, ss.office_cd, date_trunc('MONTH',cast(od.open_date as timestamp)) " +
 				"--ELSE "+
 				"AND od.open_date = /*endOpenDate*/ " +
@@ -736,6 +756,16 @@ public interface NetSalesReportDao {
 					"and hpd.office_cd = s2.office_cd " +
 					"and hpd.term_id = s2.sal_term_id  " +
 					"and hpd.sales_no = s2.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +																//2:返品
+						"AND s2.company_cd = hpd.company_cd " +
+						"AND s2.sal_returned_office_cd = hpd.office_cd " +
+						"AND s2.sal_returned_term_id = hpd.term_id " +
+						"AND s2.sal_returned_resheet_no = hpd.sales_no " +
+					") " +
 				"INNER JOIN " +
 					"sales_details sd " +
 				"ON " +
@@ -1072,6 +1102,16 @@ public interface NetSalesReportDao {
 					"and hpd.office_cd = s2.office_cd " +
 					"and hpd.term_id = s2.sal_term_id  " +
 					"and hpd.sales_no = s2.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +																//2:返品
+						"AND s2.company_cd = hpd.company_cd " +
+						"AND s2.sal_returned_office_cd = hpd.office_cd " +
+						"AND s2.sal_returned_term_id = hpd.term_id " +
+						"AND s2.sal_returned_resheet_no = hpd.sales_no " +
+					") " +
 				"INNER JOIN " +
 					"sales_details sd " +
 				"ON " +
@@ -1100,7 +1140,7 @@ public interface NetSalesReportDao {
 			"WHERE " +
 				"ss.company_cd = /*companyCd*/ " +
 				"/*IF isTanten*/ " +
-				"AND od.open_date BETWEEN /*startOpenDate*/ AND /*endOpenDate*/ " +
+				"AND od.open_date = /*endOpenDate*/ " +
 				"GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id, date_trunc('MONTH',cast(od.open_date as timestamp)) " +
 				"--ELSE "+
 				"AND od.open_date = /*endOpenDate*/ " +
