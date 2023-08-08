@@ -47,8 +47,9 @@ public interface NetSalesReportDao {
 					" cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/ AS date) " +
 			") od " +
 			"LEFT JOIN ( " +
+			//売掛金支払
 				"SELECT  " +
-					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,CASE WHEN hpd.hp_round_no = 1 THEN hpd.receivable ELSE 0 END AS receivable, " +
+					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable,  " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
 				"FROM hire_purchase_details hpd " +
@@ -88,6 +89,73 @@ public interface NetSalesReportDao {
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
 				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no " +
+
+				"UNION ALL " +
+			//売掛金
+				"SELECT " +
+					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
+					"null as sop1, s.sal_open_date as sop2, " +
+					"0 as paid_receivable " +
+				"FROM " +
+					"hire_purchase hp " +
+				"LEFT JOIN " +
+					"sales s " +
+				"ON " +
+					"hp.company_cd = s.company_cd " +
+					"and hp.office_cd = s.office_cd " +
+					"and hp.term_id = s.sal_term_id  " +
+					"and hp.sales_no = s.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +	//2:返品
+						"AND s2.company_cd = hp.company_cd " +
+						"AND s2.sal_returned_office_cd = hp.office_cd " +
+						"AND s2.sal_returned_term_id = hp.term_id " +
+						"AND s2.sal_returned_resheet_no = hp.sales_no " +
+					") " +
+				"INNER JOIN " +
+					"sales_details sd " +
+				"ON " +
+					"hp.company_cd = sd.company_cd " +
+					"and hp.office_cd = sd.office_cd " +
+					"and hp.term_id = sd.sad_term_id " +
+					"and hp.sales_no = sd.sales_no " +
+					"and hp.sales_details_no = sd.sales_details_no " +
+				"WHERE " +
+					"hp.company_cd = /*companyCd*/ " +
+					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
+
+				"UNION ALL " +
+			//インポート売掛金支払
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no, 0 AS receivable, " +
+					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
+					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
+						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
+					") AS paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"INNER JOIN " +
+				"    hire_purchase_import_details hpid " +
+				"ON  hpi.company_cd = hpid.company_cd " +
+				"AND hpi.office_cd = hpid.office_cd " +
+				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date " +
+
+				"UNION ALL " +
+			//インポート売掛金
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
+					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
+					"0 as paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
 			") ss " +
 			"ON  " +
 				"(od.open_date >= ss.sop1 OR ss.sop1 is null) " +
@@ -392,8 +460,9 @@ public interface NetSalesReportDao {
 					" cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/ AS date) " +
 			") od " +
 			"LEFT JOIN ( " +
+			//売掛金支払
 				"SELECT  " +
-					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,CASE WHEN hpd.hp_round_no = 1 THEN hpd.receivable ELSE 0 END AS receivable, " +
+					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable, " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
 				"FROM hire_purchase_details hpd " +
@@ -433,6 +502,72 @@ public interface NetSalesReportDao {
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
 				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no " +
+
+				"UNION ALL " +
+			//売掛金
+				"SELECT " +
+					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
+					"null as sop1, s.sal_open_date as sop2, " +
+					"0 as paid_receivable " +
+				"FROM " +
+					"hire_purchase hp " +
+				"LEFT JOIN " +
+					"sales s " +
+				"ON " +
+					"hp.company_cd = s.company_cd " +
+					"and hp.office_cd = s.office_cd " +
+					"and hp.term_id = s.sal_term_id  " +
+					"and hp.sales_no = s.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +	//2:返品
+						"AND s2.company_cd = hp.company_cd " +
+						"AND s2.sal_returned_office_cd = hp.office_cd " +
+						"AND s2.sal_returned_term_id = hp.term_id " +
+						"AND s2.sal_returned_resheet_no = hp.sales_no " +
+					") " +
+				"INNER JOIN " +
+					"sales_details sd " +
+				"ON " +
+					"hp.company_cd = sd.company_cd " +
+					"and hp.office_cd = sd.office_cd " +
+					"and hp.term_id = sd.sad_term_id " +
+					"and hp.sales_no = sd.sales_no " +
+					"and hp.sales_details_no = sd.sales_details_no " +
+				"WHERE " +
+					"hp.company_cd = /*companyCd*/ " +
+					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
+					"UNION ALL " +
+			//インポート売掛金支払
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no, 0 AS receivable, " +
+					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
+					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
+						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
+					") AS paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"INNER JOIN " +
+				"    hire_purchase_import_details hpid " +
+				"ON  hpi.company_cd = hpid.company_cd " +
+				"AND hpi.office_cd = hpid.office_cd " +
+				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date " +
+
+				"UNION ALL " +
+			//インポート売掛金
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
+					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
+					"0 as paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
 			") ss " +
 			"ON  " +
 				"(od.open_date >= ss.sop1 OR ss.sop1 is null) " +
@@ -737,8 +872,9 @@ public interface NetSalesReportDao {
 					" cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/ AS date) " +
 			") od " +
 			"LEFT JOIN ( " +
+			//売掛金支払
 				"SELECT  " +
-					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,CASE WHEN hpd.hp_round_no = 1 THEN hpd.receivable ELSE 0 END AS receivable, " +
+					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable, " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, ss.ha_user_id, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
 				"FROM hire_purchase_details hpd " +
@@ -786,6 +922,81 @@ public interface NetSalesReportDao {
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
 				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id " +
+
+				"UNION ALL " +
+			//売掛金
+				"SELECT " +
+					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
+					"null as sop1, s.sal_open_date as sop2, ss.ha_user_id, " +
+					"0 as paid_receivable " +
+				"FROM " +
+					"hire_purchase hp " +
+				"LEFT JOIN " +
+					"sales s " +
+				"ON " +
+					"hp.company_cd = s.company_cd " +
+					"and hp.office_cd = s.office_cd " +
+					"and hp.term_id = s.sal_term_id  " +
+					"and hp.sales_no = s.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +	//2:返品
+						"AND s2.company_cd = hp.company_cd " +
+						"AND s2.sal_returned_office_cd = hp.office_cd " +
+						"AND s2.sal_returned_term_id = hp.term_id " +
+						"AND s2.sal_returned_resheet_no = hp.sales_no " +
+					") " +
+				"INNER JOIN " +
+					"sales_details sd " +
+				"ON " +
+					"hp.company_cd = sd.company_cd " +
+					"and hp.office_cd = sd.office_cd " +
+					"and hp.term_id = sd.sad_term_id " +
+					"and hp.sales_no = sd.sales_no " +
+					"and hp.sales_details_no = sd.sales_details_no " +
+				"INNER JOIN " +
+					"sales_staff ss " +
+				"ON " +
+					"sd.company_cd = ss.company_cd " +
+					"and sd.office_cd = ss.office_cd " +
+					"and sd.sad_term_id = ss.term_id " +
+					"and sd.sales_no = ss.sales_no " +
+					"and sd.sales_details_no = ss.sales_details_no " +
+				"WHERE " +
+					"hp.company_cd = /*companyCd*/ " +
+					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
+
+				"UNION ALL " +
+			//インポート売掛金支払
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no, 0 AS receivable, " +
+					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
+					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
+						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
+					") AS paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"INNER JOIN " +
+				"    hire_purchase_import_details hpid " +
+				"ON  hpi.company_cd = hpid.company_cd " +
+				"AND hpi.office_cd = hpid.office_cd " +
+				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.sales_goods_tantou_id " +
+
+				"UNION ALL " +
+			//インポート売掛金
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
+					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
+					"0 as paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
 			") ss " +
 			"ON  " +
 				"(od.open_date >= ss.sop1 OR ss.sop1 is null) " +
@@ -1083,8 +1294,9 @@ public interface NetSalesReportDao {
 					" cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/ AS date) " +
 			") od " +
 			"LEFT JOIN ( " +
+			//売掛金支払
 				"SELECT  " +
-					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,CASE WHEN hpd.hp_round_no = 1 THEN hpd.receivable ELSE 0 END AS receivable, " +
+					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable, " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, ss.ha_user_id, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
 				"FROM hire_purchase_details hpd " +
@@ -1132,6 +1344,81 @@ public interface NetSalesReportDao {
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
 				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id " +
+
+				"UNION ALL " +
+			//売掛金
+				"SELECT " +
+					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
+					"null as sop1, s.sal_open_date as sop2, ss.ha_user_id, " +
+					"0 as paid_receivable " +
+				"FROM " +
+					"hire_purchase hp " +
+				"LEFT JOIN " +
+					"sales s " +
+				"ON " +
+					"hp.company_cd = s.company_cd " +
+					"and hp.office_cd = s.office_cd " +
+					"and hp.term_id = s.sal_term_id  " +
+					"and hp.sales_no = s.sales_no " +
+					//返品を除く
+					"AND NOT EXISTS ( " +
+						"SELECT 1 FROM sales s2 " +
+						"WHERE s2.company_cd = /*companyCd*/ " +
+						"AND s2.sales_tickets_kbn = '2' " +	//2:返品
+						"AND s2.company_cd = hp.company_cd " +
+						"AND s2.sal_returned_office_cd = hp.office_cd " +
+						"AND s2.sal_returned_term_id = hp.term_id " +
+						"AND s2.sal_returned_resheet_no = hp.sales_no " +
+					") " +
+				"INNER JOIN " +
+					"sales_details sd " +
+				"ON " +
+					"hp.company_cd = sd.company_cd " +
+					"and hp.office_cd = sd.office_cd " +
+					"and hp.term_id = sd.sad_term_id " +
+					"and hp.sales_no = sd.sales_no " +
+					"and hp.sales_details_no = sd.sales_details_no " +
+				"INNER JOIN " +
+					"sales_staff ss " +
+				"ON " +
+					"sd.company_cd = ss.company_cd " +
+					"and sd.office_cd = ss.office_cd " +
+					"and sd.sad_term_id = ss.term_id " +
+					"and sd.sales_no = ss.sales_no " +
+					"and sd.sales_details_no = ss.sales_details_no " +
+				"WHERE " +
+					"hp.company_cd = /*companyCd*/ " +
+					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
+
+				"UNION ALL " +
+			//インポート売掛金支払
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no, 0 AS receivable, " +
+					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
+					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
+						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
+					") AS paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"INNER JOIN " +
+				"    hire_purchase_import_details hpid " +
+				"ON  hpi.company_cd = hpid.company_cd " +
+				"AND hpi.office_cd = hpid.office_cd " +
+				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.sales_goods_tantou_id " +
+
+				"UNION ALL " +
+			//インポート売掛金
+				"SELECT " +
+					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
+					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
+					"0 as paid_receivable " +
+				"FROM " +
+				"    hire_purchase_import hpi " +
+				"WHERE " +
+				"    hpi.company_cd = /*companyCd*/ " +
 			") ss " +
 			"ON  " +
 			"ss.ha_user_id = ss.ha_user_id " +
