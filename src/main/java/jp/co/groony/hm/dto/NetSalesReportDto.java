@@ -63,10 +63,10 @@ public class NetSalesReportDto implements Serializable {
 	 * 売掛残高
 	 */
 	private Long beforeReceivable;
-	/**
-	 * 売上合計
-	 */
-	private Long totalSales;
+//	/**
+//	 * 売上合計
+//	 */
+//	private Long totalSales;
 	/**
 	 * 技術売上
 	 */
@@ -125,6 +125,14 @@ public class NetSalesReportDto implements Serializable {
 	 * @return
 	 */
 	private Long usedCourceTicketCount;
+	/**
+	 * 総売上
+	 */
+	private Long totalSales;
+	/**
+	 * 売掛金売上
+	 */
+	private Long receivableSales;
 
 	public Integer getCompanyCd() {
 		return companyCd;
@@ -281,6 +289,18 @@ public class NetSalesReportDto implements Serializable {
 	}
 	public void setUsedCourceTicketCount(Long usedCourceTicketCount) {
 		this.usedCourceTicketCount = usedCourceTicketCount;
+	}
+	/**
+	 * @return receivableSales
+	 */
+	public Long getReceivableSales() {
+		return receivableSales;
+	}
+	/**
+	 * @param receivableSales セットする receivableSales
+	 */
+	public void setReceivableSales(Long receivableSales) {
+		this.receivableSales = receivableSales;
 	}
 
 

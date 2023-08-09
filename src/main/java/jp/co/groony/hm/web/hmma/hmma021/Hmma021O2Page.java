@@ -388,10 +388,10 @@ public class Hmma021O2Page extends Hmma021Page {
 					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, null);
 
 
-			//純売上(技術売上+チケット販売額+売掛入金)
-			ntsrDto.setNetSales(ntsrDto.getTechSales() + ntsrDto.getTicketSales() + ntsrDto.getPaymentReceivable());
-			//売上(技術売上+チケット利用)
-			ntsrDto.setUsedTicketsTechSales(ntsrDto.getTechSales() + ntsrDto.getUsedTicketPriceTotal());
+			//純売上(総売上 - 売掛金 + 売掛入金)
+			ntsrDto.setNetSales(ntsrDto.getTotalSales() - ntsrDto.getReceivableSales() + ntsrDto.getPaymentReceivable());
+			//売上(総売上 - チケット販売売上 + チケット利用)
+			ntsrDto.setUsedTicketsTechSales(ntsrDto.getTotalSales() - ntsrDto.getTicketSales() + ntsrDto.getUsedTicketPriceTotal());
 			//未消化残高(チケット利用残高)
 			ntsrDto.setUsedTicketReceivable(this.usedTicketReceivableTotal);
 
