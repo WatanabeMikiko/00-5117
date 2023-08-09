@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <script src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+    <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css" />
+    <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../../css/hmma/hmma028/hmma02808.css" />
+    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/datepicker.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02808.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
+    <title>HPB 同期エラー</title>
+  </head>
+  <body>
+    <form id="hmma02808Form" onSubmit="return doubleSubmitChk()">
+      <table width="100%">
+        <tr>
+          <td class="tableBackTop">
+            <h3>
+              <img src="../../../img/hmma/icon/search.png" />検索
+            </h3>
+            <div class="pl15 pr15">
+              <table width="40%">
+                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+                  <th>予約年月日</th>
+                  <td style="width: 350px;">
+                    <input type="text" class="inputText" id="schReservationDateFrom" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" /> ～ <input type="text" class="inputText" id="schReservationDateTo" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" />
+                  </td>
+                  <th>担当者</th>
+                  <td>
+                    <input type="text" class="inputText" id="schHaUserName" title="担当者" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSearch');" />
+                  </td>
+                </tr>
+                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+                  <th style="width: auto;">
+                    <p>同期日</p>
+                  </th>
+                  <td>
+                    <input type="text" class="inputText" id="schHpbSyncDateFrom" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" /> ～ <input type="text" class="inputText" id="schHpbSyncDateTo" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" />
+                  </td>
+                  <th style="width: auto;">
+                    <p>顧客名</p>
+                  </th>
+                  <td>
+                    <input type="text" class="inputText" id="schKyaName" title="顧客名" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSearch');" />
+                  </td>
+                  <th style="width: auto;"></th>
+                </tr>
+                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+                  <th style="width: auto;">
+                    <p>エラー日</p>
+                  </th>
+                  <td style="width: 350px;">
+                    <input type="text" class="inputText" id="schHpbErrorDateFrom" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" /> ～ <input type="text" class="inputText" id="schHpbErrorDateTo" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" />
+                  </td>
+                  <th>
+                    <p>店舗</p>
+                  </th>
+                  <td>
+                    <select id="schOfName" />
+                  </td>
+                  <th style="width: auto;"></th>
+                </tr>
+                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+                  <td height="32" colspan="4">
+                    <label>
+                      <input type="checkbox" id="setErrorDeleteFlg" name="selChk" onclick="linkSubmit('doSearch'); " />
+                      <strong> 削除されたエラーを表示</strong>
+                    </label>
+                    <br />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td align="left" class="tableBackBottom">
+            <a onclick="linkSubmit('doSearch');" class="btn btn_3c centerAuto">
+              <img src="../../../img/hmma/icon/search.png" alt="" />検索 </a>
+            <input type="submit" id="doSearch" value="serchbtnLabel" src="../../../img/common/btn_search.gif" style="display: none;" />&nbsp;
+          </td>
+        </tr>
+        <!-- =======================一覧======================= -->
+        <tr>
+          <td align="left" class="tableBackTop">
+            <h3>同期エラー一覧</h3>
+          </td>
+        </tr>
+        <tr>
+          <td class="tableBackBottom pl15 pb5 pr15 vTop">
+            <table width="100%">
+              <tr>
+                <td align="right"></td>
+                <td align="right">
+                  <div class="pager fright">
+                    <span id="isdspPrevFlg-11">
+                      <a id="goHmma02808-13" class="ml30" href="javascript:void(0);" onclick="movePage02808('02808','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor: pointer; text-decoration: none;">
+                        <img src="../../../img/hmma/buttons/btn_left03_off.gif" style="vertical-align: middle; padding-bottom: 3px; / margin-top: 4px; _margin-bottom: 4px;" />前へ </a>
+                    </span>
+                    <span id="isdspNextFlg-11">&nbsp;| <a id="goHmma02808-15" href="javascript:void(0);" onclick="movePage02808('02808','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor: pointer; text-decoration: none;"> 次へ <img src="../../../img/hmma/buttons/btn_right03_off.gif" style="vertical-align: middle; padding-bottom: 3px; / margin-top: 4px; _margin-bottom: 4px;" />
+                      </a>&nbsp; </span>
+                  </div>
+                  <p class="f10 fright">
+                    <span id="isEmptyList" te:omittag="true">
+                      <span id="allDataCnt-1" te:omittag="true" />件</span>
+                    <span id="isNotEmptyList" te:omittag="true">
+                      <span id="allDataCnt-1" te:omittag="true" />件中（ <span id="dispCntFrom" />－ <span id="dispCntTo" />）</span>
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="tableBack">
+            <div class="tableBackBottom">
+              <!-- メールリスト -->
+              <table width="100%" class="maillist">
+                <tr class="maillist_title">
+                  <td id="doOfNameSortLink" onclick="linkSubmit('doOfNameSort');" style="cursor: pointer;" title="店舗" class="sort" width="90">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>店舗</nobr>
+                      </a>
+                      <input type="submit" id="doOfNameSort" style="display: none;" />
+                      <div id="ofNameSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="ofNameSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td id="doHpbSyncDateSortLink" class="sort" onclick="linkSubmit('doHpbSyncDateSort');" style="cursor: pointer;" title="同期日時" width="90">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>同期日時</nobr>
+                      </a>
+                      <input type="submit" id="doHpbSyncDateSort" style="display: none;" />
+                      <div id="hpbSyncDateSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="hpbSyncDateSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td id="doErrorDateSortLink" class="sort" onclick="linkSubmit('doHpbErrorDateSort');" style="cursor: pointer;" title="エラー日" width="90">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>連携エラー日時</nobr>
+                      </a>
+                      <input type="submit" id="doHpbErrorDateSort" style="display: none;" />
+                      <div id="hpbErrorDateSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="hpbErrorDateSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="nowrap" width="90">
+                    <p>エラーメッセージ</p>
+                  </td>
+                  <td id="doReservationDateSortLink" class="sort" style="cursor: pointer;" title="予約年月日" onclick="linkSubmit('doReservationDateSort');" width="90">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>予約年月日</nobr>
+                      </a>
+                      <input type="submit" id="doReservationDateSort" style="display: none;" />
+                      <div id="reservationDateSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="reservationDateSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td width="90">
+                    <p>開始時間</p>
+                  </td>
+                  <td width="90">
+                    <p>終了時間</p>
+                  </td>
+                  <td id="doHaUserNameSortLink" class="sort" style="cursor: pointer;" title="担当者" onclick="linkSubmit('doHaUserNameSort');" width="200">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>担当者</nobr>
+                      </a>
+                      <input type="submit" id="doHaUserNameSort" style="display: none;" />
+                      <div id="haUserNameSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="haUserNameSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td id="doKyaNameSortLink" class="sort" style="cursor: pointer;" title="顧客名" onclick="linkSubmit('doKyaNameSort');" width="150">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>顧客名</nobr>
+                      </a>
+                      <input type="submit" id="doKyaNameSort" style="display: none;" />
+                      <div id="kyaNameSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="kyaNameSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td id="doPublicKoiinNoSortLink" class="sort" style="cursor: pointer;" title="会員番号" onclick="linkSubmit('doPublicKoiinNoSort');" width="90">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>会員番号</nobr>
+                      </a>
+                      <input type="submit" id="doPublicKoiinNoSort" style="display: none;" />
+                      <div id="publicKoiinNoSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="publicKoiinNoSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
+                  <td width="130" style="text-align: left">
+                    <p>リトライ回数</p>
+                  </td>
+                  <td width="90">
+                    <p>リトライ</p>
+                  </td>
+                  <td width="90" class="end" style="display:none;">
+                    <p>予約詳細</p>
+                  </td>
+                  <td width="90" class="end delete-error-col">
+                    <p>削除</p>
+                  </td>
+                </tr>
+                <tbody>
+                  <span id="reservationHPBDtoItems" te:omittag="true">
+                    <tr id="reservationHpbRow" class="dummy" name="reservationHpbRow">
+                      <td width="120" class="nowrap">
+                        <input type="hidden" id="reservationHPBDtoIndex" />
+                        <!-- ボタン押したときにIndexが設定される -->
+                        <p>
+                          <span class="arial">
+                            <span id="ofName" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="120" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="hpbSyncDate" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="120" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="hpbErrorDate" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="990" class="wrapper">
+                        <p>
+                          <span class="arial">
+                            <span id="errormessage" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="110" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="reservationDate" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="reservationStartTime" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="reservationEndTime" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="haUserName" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="kyaName" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="kyaPublicKaiinNo" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90" class="nowrap" style="text-align: center">
+                        <p>
+                          <span class="arial">
+                            <span id="retryCnt" te:omittag="true" /></span>
+                        </p>
+                      </td>
+                      <td width="90">
+                        <a class="btn btn_5c" id="updateRetryCntLink" onclick="dummy">リセット</a>
+                        <input type="submit" id="doUpdate" onclick="return hpbRetryCntResetConfirm();" style="display: none;" />
+                      </td>
+                      <!-- 									<td width="90"><a id="doHmma070A2Link" onclick="dummy" class="btn btn_4c mr10">予約詳細</a><input type="submit" id="doHmma070A2" style="display: none;" disabled="dummy" /></td> -->
+                      <td width="90" class="delete-error-col">
+                        <a class="btn btn_5c" id="doDeleteLink" onclick="dummy">
+                          <img src="../../../img/hmma/icon/delete.png" />エラー削除 </a>
+                        <input type="submit" id="doDelete" onclick="return deleteConfirm();" style="display: none;" />
+                      </td>
+                    </tr>
+                  </span>
+                </tbody>
+              </table>
+              <span id="isReservationHPBDtoItemsZero" te:omittag="true">
+                <div class="tableBack pt10 pl15 pr15 pb10">
+                  <p class="commentBox">データは見つかりませんでした。</p>
+                </div>
+              </span>
+            </div>
+            <div class="tableBackTop pt15 pb15">
+              <table width="100%">
+                <tr>
+                  <td width="260">&nbsp;</td>
+                  <td class="pagerBottom" align="center">&nbsp; <span id="isdspPrevFlg-21" class="prev">
+                      <a id="goHmma02808-23" href="javascript:void(0);" onclick="movePage02808('02808','doMoveSelfPage',0,true,false,false,0);return false;" style="cursor: pointer; text-decoration: none;">
+                        <img src="../../../img/hmma/buttons/btn_left03_off.gif" style="padding-bottom: 5px; _margin-bottom: 4px;" />前へ </a>
+                    </span>
+                    <span id="pageItems-21">
+                      <span id="isNotnowPageFlg">
+                        <a id="pageNumLinksBottom" onclick="dummy" style="cursor: pointer;">
+                          <span id="page" te:omittag="true" />
+                        </a>
+                      </span>
+                      <span id="isnowPageFlg" class="stay">
+                        <span id="page" te:omittag="true" /></span>
+                    </span>
+                    <span id="isdspNextFlg-21" class="next">
+                      <a id="goHmma02808-25" href="javascript:void(0);" onclick="movePage02808('02808','doMoveSelfPage',0,false,true,false,0);return false;" style="cursor: pointer; text-decoration: none;">次へ <img src="../../../img/hmma/buttons/btn_right03_off.gif" style="padding-bottom: 5px; _margin-bottom: 4px;" />
+                      </a>&nbsp; </span>
+                  </td>
+                  <td class="pagerBottom2" width="260" align="right">表示件数: <div id="pageLimit02808Items">
+                      <input type="hidden" id="pageLimit02808Index" />
+                      <span id="pageLimitList" class="dummy">
+                        <a id="doSelectPageLimitLinks" onclick="dummy">
+                          <span id="value" te:omittag="true" />
+                        </a>
+                        <input type="button" id="doSelectPageLimit" style="display: none;" />
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <input type="submit" id="doMoveSelfPage" style="display:none;" />
+      <input type="hidden" id="pageNum02808" />
+      <input type="hidden" id="sortType02808" />
+      <input type="hidden" id="pageLimit02808ItemsSave" />
+      <input type="hidden" id="page02808" />
+      <input type="hidden" id="clkPrevFlg02808" />
+      <input type="hidden" id="clkNextFlg02808" />
+      <input type="hidden" id="clkLastFlg02808" />
+      <input type="hidden" id="lastPageNum02808" />
+      <input type="hidden" id="searchType" />
+      <input type="hidden" id="pageLimit02808" />
+    </form>
+  </body>
+</html>

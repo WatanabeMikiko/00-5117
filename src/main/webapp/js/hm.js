@@ -70,6 +70,11 @@ function cxlRestrictionConfirm(){
 	return window.confirm('制限を解除します。よろしいですか？');
 }
 
+//リトライ回数リセット確認
+function hpbRetryCntResetConfirm(){
+  return window.confirm('リトライ出来る状態に戻します。よろしいですか？');
+}
+
 //エンターキーキャンセル（submitさせないため）
 function enterCancel(evt, btnId){
   if (evt.keyCode == 13) {

@@ -418,5 +418,17 @@ public abstract class Hmma028Page extends HmmaPage{
 		}
 		return true;
 	}
+	
+	/**
+	 *予約画面の HPB 同期エラー ボタンを有効または無効にします。
+	 * @return カスタマイズ設定有無
+	 */
+	public boolean isHmma02808EnableFlg() {
+		String param_value = this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HPB_SYNC_ENANBLE_FLAG);
+		if (null == param_value || ! HmConst.PARAM_ON.equals(param_value) ) {
+			return false;
+		}
+		return true;
+	}
 
 }

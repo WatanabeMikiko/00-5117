@@ -1096,7 +1096,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 	}
 
 	/**
-	 * 概要書面・契約書ボタン
+	 * hpb予約同期エラーのエラー通知画面
 	 *
 	 * @return
 	 */
@@ -1104,6 +1104,17 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		this.schReservationDateStart = this.openDate;
 		this.schReservationDateEnd = this.openDate;
 		return Hmma02830Page.class;
+	}
+	
+	/**
+	 * HPB予約同期エラーのエラー通知画面遷移ボタン
+	 *
+	 * @return
+	 */
+	public Class<?> doHmma02808() {
+		this.schReservationDateStart = this.openDate;
+		this.schReservationDateEnd = this.openDate;
+		return Hmma02808Page.class;
 	}
 
 	/*----------------------------------------------*/

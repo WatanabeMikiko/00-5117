@@ -52,10 +52,12 @@ public interface TodoListDao {
 				"todo_list " +
 			"WHERE " +
 				"company_cd		= /*companyCd*/ " +
-				"AND todo_user	= /*todoUser*/ " +
+				"AND (todo_user = /*todoUser*/" +
+				"/*IF dispHPBSyncErr == true*/ OR (todo_kbn = 5 AND todo_user IS NULL) /*END*/" +
+				") " +
 				"/*IF todoClosedFlg!=null*/AND todo_closed_flg = /*todoClosedFlg*/ /*END*/")
-	@Arguments({ "companyCd", "todoUser", "todoClosedFlg"})
-	public List<TodoListDto> selectToDoList(Integer companyCd, String todoUser, Boolean todoClosedFlg);
+	@Arguments({ "companyCd", "todoUser", "todoClosedFlg", "dispHPBSyncErr"})
+	public List<TodoListDto> selectToDoList(Integer companyCd, String todoUser, Boolean todoClosedFlg, Boolean dispHPBSyncErr);
 
 	/**
 	 * ToDoリストの取得
@@ -70,10 +72,12 @@ public interface TodoListDao {
 				"todo_list " +
 			"WHERE " +
 				"company_cd		= /*companyCd*/ " +
-				"AND todo_user	= /*todoUser*/ " +
+				"AND (todo_user = /*todoUser*/" +
+				"/*IF dispHPBSyncErr == true*/ OR (todo_kbn = 5 AND todo_user IS NULL) /*END*/" +
+				") " +
 				"/*IF todoClosedFlg!=null*/AND todo_closed_flg = /*todoClosedFlg*/ /*END*/")
-	@Arguments({ "companyCd", "todoUser", "todoClosedFlg"})
-	public Integer getToDoListCount(Integer companyCd, String todoUser, Boolean todoClosedFlg);
+	@Arguments({ "companyCd", "todoUser", "todoClosedFlg", "dispHPBSyncErr"})
+	public Integer getToDoListCount(Integer companyCd, String todoUser, Boolean todoClosedFlg, Boolean dispHPBSyncErr);
 
 	/**
 	 * ToDoリストへの削除フラグ設定
@@ -164,7 +168,7 @@ public interface TodoListDao {
 				"AND office_cd	= /*officeCd*/ " +
 				"AND todo_kbn	= /*todoKbn*/ " +
 				"AND todo_id	= /*todoId*/ " +
-				"AND todo_user	= /*todoUser*/ ")
+				"/*IF todoUser!=null*/AND todo_user	= /*todoUser*/ /*END*/")
 	@Arguments({ "companyCd", "officeCd", "todoKbn", "todoId", "todoUser", "todoClosedFlg"})
 	public void updateTodoDataForDelFlg(Integer companyCd, Integer officeCd, Integer todoKbn, Integer todoId, String todoUser, Boolean todoClosedFlg);
 

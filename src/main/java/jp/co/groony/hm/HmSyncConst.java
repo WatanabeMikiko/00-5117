@@ -115,5 +115,4 @@ public class HmSyncConst {
 		 * ダウンロード処理ステータス（他端末が同期中）
 		 */
 		public static final String SQLITE_DOWNLOAD_STATUS_SYNC = "4";
-
 }

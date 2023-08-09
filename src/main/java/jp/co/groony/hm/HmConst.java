@@ -3680,6 +3680,10 @@ public class HmConst {
 	 */
 	public static final Integer TODO_KBN_KOKYAKU_AUTO_INSERT = 4;
 
+	/**
+	 * HPB同期エラー
+	 */
+	public static final Integer TODO_KBN_HPB_SYNC_ERR = 5;
 /*----------------------------------------------*/
 /* 棚卸・注文・入庫承認機能						*/
 /*----------------------------------------------*/
@@ -9415,6 +9419,43 @@ public class HmConst {
 
 	//constant for the maximum days allowed for selecting the date range for beauty diagnosis csv export
 	public static final String BEAUTY_DIAGNOSIS_EXPORT_DATE_MAX_PERIOD = "karte.feature.beauty.diagnosis.csv.export.period";
+
+	//maximum retry count constant for the syncing
+	 public static final String HPB_RESERVATION_SYNC_MAX_RETRY_CNT = "hpb.reservation.max.sync.retry.cnt";
+	 
+	// 予約画面の HPB 同期エラー ボタンを有効または無効にします。
+	public static final String HPB_SYNC_ENANBLE_FLAG = "hpb_sync_enanble_flag";
+
+	// Directory for the logs to be saved for HPB logs and then based on companyCd
+	public static final String DIR_NAME_HPB_LOGS = "hpb_logs";
+
+	public static final String SORT_OF_NAME_ASC = "SORT_OF_NAME_ASC";
+	
+	public static final String SORT_OF_NAME_DESC = "SORT_OF_NAME_DESC";
+	
+	public static final String SORT_HPB_SYNC_DATE_ASC = "SORT_HPB_SYNC_DATE_ASC";
+	
+	public static final String SORT_HPB_SYNC_DATE_DESC = "SORT_HPB_SYNC_DATE_DESC";
+	
+	public static final String SORT_HPB_ERROR_DATE_ASC = "SORT_HPB_ERROR_DATE_ASC";
+	
+	public static final String SORT_HPB_ERROR_DATE_DESC = "SORT_HPB_ERROR_DATE_DESC";
+	
+	public static final String SORT_RESERVATION_DATE_ASC = "SORT_RESERVATION_DATE_ASC";
+	
+	public static final String SORT_RESERVATION_DATE_DESC = "SORT_RESERVATION_DATE_DESC";
+	
+	public static final String SORT_HA_USER_NAME_ASC = "SORT_HA_USER_NAME_ASC";
+	
+	public static final String SORT_HA_USER_NAME_DESC = "SORT_HA_USER_NAME_DESC";
+	
+	public static final String SORT_KYA_NAME_ASC = "SORT_KYA_NAME_ASC";
+	
+	public static final String SORT_KYA_NAME_DESC = "SORT_KYA_NAME_DESC";
+	
+	public static final String SORT_PUBLIC_KOIIN_NO_ASC = "SORT_PUBLIC_KOIIN_NO_ASC";
+	
+	public static final String SORT_PUBLIC_KOIIN_NO_DESC = "SORT_PUBLIC_KOIIN_NO_DESC";
 
 
 

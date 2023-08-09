@@ -7,10 +7,11 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+
 import jp.co.groony.hm.dto.TodoListDto;
 import jp.co.groony.hm.web.hmma.HmmaPage;
-
-import org.seasar.teeda.extension.annotation.scope.PageScope;
+import jp.co.groony.hm.web.hmma.hmma028.Hmma02808Page;
 
 /**
  * ToDoリストウィンドウ
@@ -77,8 +78,11 @@ public class Hmma02901Page extends HmmaPage {
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
+		// Show/hide HPB sync error notifications
+		boolean dispHPBSyncErr = this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, Hmma02808Page.PAGE_ID, Hmma02808Page.PAGE_ID);
+
 		//ToDoリスト取得
-		this.todoListItems = this.hmma02901Logic.selectToDoList(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId());
+		this.todoListItems = this.hmma02901Logic.selectToDoList(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId(), dispHPBSyncErr);
 
 		return null;
 	}

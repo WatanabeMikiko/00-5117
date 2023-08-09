@@ -26,6 +26,7 @@ import jp.co.groony.hm.dto.UserServicePartDto;
 import jp.co.groony.hm.logic.HmServiceLogic;
 import jp.co.groony.hm.util.exception.HmmaSessionTimeoutException;
 import jp.co.groony.hm.web.hmma.HmmaPage;
+import jp.co.groony.hm.web.hmma.hmma028.Hmma02808Page;
 import jp.co.groony.hm.web.layout.UserServiceExpDto;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
@@ -292,8 +293,10 @@ public class HmmaLayoutPage extends HmmaPage{
 
 		//ECサイトの契約有無
 		ecSiteAble = hmmaAppMenuLogic.isEcSiteAble(this.hansokuUserDto.getCompanyCd());
+		// Show/hide HPB sync error notifications
+		boolean dispHPBSyncErr = this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, Hmma02808Page.PAGE_ID, Hmma02808Page.PAGE_ID);
 
-		Integer toDoListCnt = this.hmServiceLogic.getToDoListCnt(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId());
+		Integer toDoListCnt = this.hmServiceLogic.getToDoListCnt(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId(), dispHPBSyncErr);
 
 		this.toDoListCnt = toDoListCnt ;
 
