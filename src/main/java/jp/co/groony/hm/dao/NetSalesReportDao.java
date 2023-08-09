@@ -1313,12 +1313,22 @@ public interface NetSalesReportDao {
 				"		WHERE company_cd = /*companyCd*/38 " +
 				"		AND op_start_date <= /*endOpenDate*/'2023/07/25' " +
 				"		AND op_end_date >= /*startOpenDate*/'2023/07/01' " +
-				"		AND tenpo_group_no = 188 " +
 				"		GROUP BY company_cd, ha_user_id " +
 				"	) huop2 " +
 				"	ON huop1.company_cd = huop2.company_cd " +
 				"	AND huop1.ha_user_id = huop2.ha_user_id " +
 				"	AND huop1.op_start_date = huop2.op_start_date " +
+				"	AND EXISTS ( " +
+				"		SELECT 1 FROM tenpo_group_mapping tgm2 " +
+				"		WHERE tgm2.company_cd = /*companyCd*/38 " +
+				"		AND tgm2.tenpo_group_no = /*tenpoGroupNo*/258 " +
+				"		AND tgm2.office_cd IN ( " +
+				"			SELECT tgm3.office_cd  " +
+				"			FROM tenpo_group_mapping tgm3 " +
+				"			WHERE tgm3.company_cd = /*companyCd*/38 " +
+				"			AND tgm3.tenpo_group_no = huop1.tenpo_group_no " +
+				"		) " +
+				"	) " +
 				") huop "+
 				"WHERE cast(/*startOpenDate*/'2023/07/01' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'2023/07/25' AS date) " +
 				"AND tgm.company_cd = /*companyCd*/38 " +
@@ -1882,12 +1892,22 @@ public interface NetSalesReportDao {
 				"		WHERE company_cd = /*companyCd*/38 " +
 				"		AND op_start_date <= /*endOpenDate*/'2023/07/25' " +
 				"		AND op_end_date >= /*startOpenDate*/'2023/07/01' " +
-				"		AND tenpo_group_no = 188 " +
 				"		GROUP BY company_cd, ha_user_id " +
 				"	) huop2 " +
 				"	ON huop1.company_cd = huop2.company_cd " +
 				"	AND huop1.ha_user_id = huop2.ha_user_id " +
 				"	AND huop1.op_start_date = huop2.op_start_date " +
+				"	AND EXISTS ( " +
+				"		SELECT 1 FROM tenpo_group_mapping tgm2 " +
+				"		WHERE tgm2.company_cd = /*companyCd*/38 " +
+				"		AND tgm2.tenpo_group_no = /*tenpoGroupNo*/258 " +
+				"		AND tgm2.office_cd IN ( " +
+				"			SELECT tgm3.office_cd  " +
+				"			FROM tenpo_group_mapping tgm3 " +
+				"			WHERE tgm3.company_cd = /*companyCd*/38 " +
+				"			AND tgm3.tenpo_group_no = huop1.tenpo_group_no " +
+				"		) " +
+				"	) " +
 				") huop "+
 				"WHERE cast(/*startOpenDate*/'2023/07/01' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'2023/07/25' AS date) " +
 				"AND tgm.company_cd = /*companyCd*/38 " +
