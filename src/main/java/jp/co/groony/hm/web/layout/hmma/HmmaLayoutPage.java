@@ -296,7 +296,7 @@ public class HmmaLayoutPage extends HmmaPage{
 		// Show/hide HPB sync error notifications
 		boolean dispHPBSyncErr = this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, Hmma02808Page.PAGE_ID, Hmma02808Page.PAGE_ID);
 
-		Integer toDoListCnt = this.hmServiceLogic.getToDoListCnt(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId(), dispHPBSyncErr);
+		Integer toDoListCnt = this.hmServiceLogic.getToDoListCnt(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId());
 
 		this.toDoListCnt = toDoListCnt ;
 

@@ -75,10 +75,10 @@ public class HmServiceLogic {
 	 * ログインユーザー用ToDoリスト件数を取得する
 	 *
 	 */
-	public Integer getToDoListCnt(Integer companyCd, String haUserId, Boolean dispHPBSyncErr){
+	public Integer getToDoListCnt(Integer companyCd, String haUserId){
 
 		//ToDoリスト件数取得
-		Integer toDoListCnt = this.todoListDao.getToDoListCount(companyCd, haUserId, false, dispHPBSyncErr);
+		Integer toDoListCnt = this.todoListDao.getToDoListCount(companyCd, haUserId, false);
 
 		return toDoListCnt ;
 	}

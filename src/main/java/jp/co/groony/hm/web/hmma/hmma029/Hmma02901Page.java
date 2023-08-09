@@ -82,7 +82,7 @@ public class Hmma02901Page extends HmmaPage {
 		boolean dispHPBSyncErr = this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, Hmma02808Page.PAGE_ID, Hmma02808Page.PAGE_ID);
 
 		//ToDoリスト取得
-		this.todoListItems = this.hmma02901Logic.selectToDoList(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId(), dispHPBSyncErr);
+		this.todoListItems = this.hmma02901Logic.selectToDoList(this.getHansokuUserDto().getCompanyCd(), this.getHansokuUserDto().getHaUserId());
 
 		return null;
 	}

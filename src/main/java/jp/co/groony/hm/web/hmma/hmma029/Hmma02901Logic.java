@@ -32,10 +32,10 @@ public class Hmma02901Logic extends HmmaLogic {
 	 * ログインユーザー用ToDoリストを取得する
 	 *
 	 */
-	public List<TodoListDto> selectToDoList(Integer companyCd, String haUserId, boolean dispHPBSyncErr){
+	public List<TodoListDto> selectToDoList(Integer companyCd, String haUserId){
 
 		// ToDoリスト取得
-		return this.todoListDao.selectToDoList(companyCd, haUserId, false, dispHPBSyncErr);
+		return this.todoListDao.selectToDoList(companyCd, haUserId, false);
 	}
 
 }

@@ -3680,10 +3680,6 @@ public class HmConst {
 	 */
 	public static final Integer TODO_KBN_KOKYAKU_AUTO_INSERT = 4;
 
-	/**
-	 * HPB同期エラー
-	 */
-	public static final Integer TODO_KBN_HPB_SYNC_ERR = 5;
 /*----------------------------------------------*/
 /* 棚卸・注文・入庫承認機能						*/
 /*----------------------------------------------*/
