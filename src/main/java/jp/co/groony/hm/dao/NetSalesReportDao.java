@@ -213,9 +213,10 @@ public interface NetSalesReportDao {
 			"	AND s2.sal_returned_office_cd = s.office_cd " +
 			"	AND s2.sal_returned_term_id = s.sal_term_id " +
 			"	AND s2.sal_returned_resheet_no = s.sales_no " +
+			"	AND s2.sales_tickets_kbn  = '2' " +																		//2:返品
 			") " +
 			//返品を除く
-			"AND COALESCE(s.sal_returned_resheet_no, 0) = 0 " +
+			"AND COALESCE(s.sales_tickets_kbn, '2') != '2' " +															//2:返品
 		") " +
 		"SELECT  " +
 			"sdst.company_cd, " +
@@ -700,9 +701,10 @@ public interface NetSalesReportDao {
 			"	AND s2.sal_returned_office_cd = s.office_cd " +
 			"	AND s2.sal_returned_term_id = s.sal_term_id " +
 			"	AND s2.sal_returned_resheet_no = s.sales_no " +
+			"	AND s2.sales_tickets_kbn  = '2' " +																		//2:返品
 			") " +
 			//返品を除く
-			"AND COALESCE(s.sal_returned_resheet_no, 0) = 0 " +
+			"AND COALESCE(s.sales_tickets_kbn, '2') != '2' " +															//2:返品
 		") " +
 		"SELECT  " +
 			"sdst.company_cd, " +
@@ -1204,9 +1206,10 @@ public interface NetSalesReportDao {
 			"	AND s2.sal_returned_office_cd = s.office_cd " +
 			"	AND s2.sal_returned_term_id = s.sal_term_id " +
 			"	AND s2.sal_returned_resheet_no = s.sales_no " +
+			"	AND s2.sales_tickets_kbn  = '2' " +																		//2:返品
 			") " +
 			//返品を除く
-			"AND COALESCE(s.sal_returned_resheet_no, 0) = 0 " +
+			"AND COALESCE(s.sales_tickets_kbn, '2') != '2' " +															//2:返品
 		") " +
 
 		"SELECT  " +
@@ -1772,9 +1775,10 @@ public interface NetSalesReportDao {
 			"	AND s2.sal_returned_office_cd = s.office_cd " +
 			"	AND s2.sal_returned_term_id = s.sal_term_id " +
 			"	AND s2.sal_returned_resheet_no = s.sales_no " +
+			"	AND s2.sales_tickets_kbn  = '2' " +																		//2:返品
 			") " +
 			//返品を除く
-			"AND COALESCE(s.sal_returned_resheet_no, 0) = 0 " +
+			"AND COALESCE(s.sales_tickets_kbn, '2') != '2' " +															//2:返品
 		") " +
 
 		"SELECT  " +
