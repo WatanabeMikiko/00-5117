@@ -502,7 +502,11 @@ public interface NetSalesReportDao {
 		"ON sdst.company_cd = receivable.company_cd  " +
 		"AND sdst.office_cd = receivable.office_cd  " +
 		"/*IF isTanten*/AND sdst.open_date = receivable.open_date /*END*/ " +
-		"/*IF isTanten*/ORDER BY ns_open_date ASC /*END*/ "
+		"/*IF isTanten*/" +
+			"ORDER BY ns_open_date ASC " +
+		"--ELSE "+
+			"ORDER BY of.of_sort_no ASC, of.office_cd ASC " +
+		"/*END*/ "
 		)
 	@Arguments( { "companyCd","tenpoGroupNo","startOpenDate","endOpenDate", "isZeinuki", "isTanten" ,"isDaily"})
 	public List<NetSalesReportDto> selectDailyNetSalesTenpoNo(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean isTanten, boolean isDaily);
@@ -990,7 +994,11 @@ public interface NetSalesReportDao {
 		"ON sdst.company_cd = receivable.company_cd  " +
 		"AND sdst.office_cd = receivable.office_cd  " +
 		"/*IF isTanten*/AND sdst.ns_open_date = receivable.ns_open_date /*END*/ " +
-		"/*IF isTanten*/ORDER BY ns_open_date ASC /*END*/ "
+		"/*IF isTanten*/" +
+			"ORDER BY ns_open_date ASC " +
+		"--ELSE "+
+			"ORDER BY of.of_sort_no ASC, of.office_cd ASC " +
+		"/*END*/ "
 		)
 	@Arguments( { "companyCd","tenpoGroupNo","startOpenDate","endOpenDate", "isZeinuki", "isTanten" ,"isDaily"})
 	public List<NetSalesReportDto> selectMonthlyNetSalesTenpoNo(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean isTanten, boolean isDaily);
@@ -1301,9 +1309,9 @@ public interface NetSalesReportDao {
 				"	,0 AS sale_proceeds_charge " +
 				"FROM days " +
 				"CROSS JOIN tenpo_group_mapping tgm " +
-				"CROSS JOIN ( " +
+				"INNER JOIN ( " +
 				"	SELECT " +
-				"	huop1.* " +
+				"		huop1.company_cd, tgm2.office_cd, huop1.ha_user_id " +
 				"	FROM hansoku_user_of_period huop1 " +
 				"	INNER JOIN ( " +
 				"		SELECT " +
@@ -1318,18 +1326,19 @@ public interface NetSalesReportDao {
 				"	ON huop1.company_cd = huop2.company_cd " +
 				"	AND huop1.ha_user_id = huop2.ha_user_id " +
 				"	AND huop1.op_start_date = huop2.op_start_date " +
-				"	AND EXISTS ( " +
-				"		SELECT 1 FROM tenpo_group_mapping tgm2 " +
-				"		WHERE tgm2.company_cd = /*companyCd*/38 " +
-				"		AND tgm2.tenpo_group_no = /*tenpoGroupNo*/258 " +
-				"		AND tgm2.office_cd IN ( " +
-				"			SELECT tgm3.office_cd  " +
-				"			FROM tenpo_group_mapping tgm3 " +
-				"			WHERE tgm3.company_cd = /*companyCd*/38 " +
-				"			AND tgm3.tenpo_group_no = huop1.tenpo_group_no " +
-				"		) " +
+				"	INNER JOIN tenpo_group_mapping tgm2 " +
+				"	ON tgm2.company_cd = /*companyCd*/38 " +
+				"	AND tgm2.tenpo_group_no = /*tenpoGroupNo*/258 " +
+				"	AND tgm2.company_cd = huop1.company_cd " +
+				"	AND tgm2.office_cd IN ( " +
+				"		SELECT tgm3.office_cd " +
+				"		FROM tenpo_group_mapping tgm3 " +
+				"		WHERE tgm3.company_cd = /*companyCd*/38 " +
+				"		AND tgm3.tenpo_group_no = huop1.tenpo_group_no " +
 				"	) " +
 				") huop "+
+				"ON huop.company_cd = tgm.company_cd "+
+				"AND huop.office_cd = tgm.office_cd  "+
 				"WHERE cast(/*startOpenDate*/'2023/07/01' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'2023/07/25' AS date) " +
 				"AND tgm.company_cd = /*companyCd*/38 " +
 				"AND tgm.tenpo_group_no = /*tenpoGroupNo*/188 " +
@@ -1408,6 +1417,11 @@ public interface NetSalesReportDao {
 		"ON  " +
 		"sdst.company_cd = huop.company_cd " +
 		"AND sdst.ha_user_id = huop.ha_user_id " +
+
+		"LEFT JOIN ha_user_dsp_order hudo " +
+		"ON hudo.company_cd = sdst.company_cd " +
+		"AND hudo.office_cd = sdst.office_cd  " +
+		"AND hudo.ha_user_id = sdst.ha_user_id  " +
 
 		//売掛入金
 		"LEFT JOIN ( " +
@@ -1569,7 +1583,11 @@ public interface NetSalesReportDao {
 		"AND sdst.office_cd = used_cource.office_cd  " +
 		"AND sdst.ha_user_id = used_cource.ha_user_id " +
 		"/*IF isTanten*/AND sdst.open_date = used_cource.open_date /*END*/ " +
-		"/*IF isTanten*/ORDER BY ns_open_date ASC /*END*/ "
+		"/*IF isTanten*/" +
+			"ORDER BY ns_open_date ASC, hudo.dsp_order, sdst.ha_user_id " +
+		"--ELSE "+
+			"ORDER BY of.of_sort_no ASC, of.office_cd ASC, hudo.dsp_order, sdst.ha_user_id " +
+		"/*END*/ "
 		)
 	@Arguments( { "companyCd","tenpoGroupNo","startOpenDate","endOpenDate", "isZeinuki", "isTanten", "isDaily"})
 	public List<NetSalesReportDto> selectDailyNetSalesTantouTenpoNo(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean isTanten, boolean isDaily);
@@ -1880,9 +1898,9 @@ public interface NetSalesReportDao {
 				"	,0 AS sale_proceeds_charge " +
 				"FROM days " +
 				"CROSS JOIN tenpo_group_mapping tgm " +
-				"CROSS JOIN ( " +
+				"INNER JOIN ( " +
 				"	SELECT " +
-				"	huop1.* " +
+				"		huop1.company_cd, tgm2.office_cd, huop1.ha_user_id " +
 				"	FROM hansoku_user_of_period huop1 " +
 				"	INNER JOIN ( " +
 				"		SELECT " +
@@ -1897,18 +1915,19 @@ public interface NetSalesReportDao {
 				"	ON huop1.company_cd = huop2.company_cd " +
 				"	AND huop1.ha_user_id = huop2.ha_user_id " +
 				"	AND huop1.op_start_date = huop2.op_start_date " +
-				"	AND EXISTS ( " +
-				"		SELECT 1 FROM tenpo_group_mapping tgm2 " +
-				"		WHERE tgm2.company_cd = /*companyCd*/38 " +
-				"		AND tgm2.tenpo_group_no = /*tenpoGroupNo*/258 " +
-				"		AND tgm2.office_cd IN ( " +
-				"			SELECT tgm3.office_cd  " +
-				"			FROM tenpo_group_mapping tgm3 " +
-				"			WHERE tgm3.company_cd = /*companyCd*/38 " +
-				"			AND tgm3.tenpo_group_no = huop1.tenpo_group_no " +
-				"		) " +
+				"	INNER JOIN tenpo_group_mapping tgm2 " +
+				"	ON tgm2.company_cd = /*companyCd*/38 " +
+				"	AND tgm2.tenpo_group_no = /*tenpoGroupNo*/258 " +
+				"	AND tgm2.company_cd = huop1.company_cd " +
+				"	AND tgm2.office_cd IN ( " +
+				"		SELECT tgm3.office_cd " +
+				"		FROM tenpo_group_mapping tgm3 " +
+				"		WHERE tgm3.company_cd = /*companyCd*/38 " +
+				"		AND tgm3.tenpo_group_no = huop1.tenpo_group_no " +
 				"	) " +
 				") huop "+
+				"ON huop.company_cd = tgm.company_cd "+
+				"AND huop.office_cd = tgm.office_cd  "+
 				"WHERE cast(/*startOpenDate*/'2023/07/01' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'2023/07/25' AS date) " +
 				"AND tgm.company_cd = /*companyCd*/38 " +
 				"AND tgm.tenpo_group_no = /*tenpoGroupNo*/188 " +
@@ -1987,6 +2006,11 @@ public interface NetSalesReportDao {
 		"ON  " +
 		"sdst.company_cd = huop.company_cd " +
 		"AND sdst.ha_user_id = huop.ha_user_id " +
+
+		"LEFT JOIN ha_user_dsp_order hudo " +
+		"ON hudo.company_cd = sdst.company_cd " +
+		"AND hudo.office_cd = sdst.office_cd  " +
+		"AND hudo.ha_user_id = sdst.ha_user_id  " +
 
 		//売掛入金
 		"LEFT JOIN ( " +
@@ -2148,7 +2172,11 @@ public interface NetSalesReportDao {
 		"AND sdst.office_cd = used_cource.office_cd  " +
 		"AND sdst.ha_user_id = used_cource.ha_user_id " +
 		"/*IF isTanten*/AND sdst.ns_open_date = used_cource.ns_open_date /*END*/ " +
-		"/*IF isTanten*/ORDER BY ns_open_date ASC /*END*/ "
+		"/*IF isTanten*/" +
+			"ORDER BY ns_open_date ASC, hudo.dsp_order, sdst.ha_user_id " +
+		"--ELSE "+
+			"ORDER BY of.of_sort_no ASC, of.office_cd ASC, hudo.dsp_order, sdst.ha_user_id " +
+		"/*END*/ "
 		)
 	@Arguments( { "companyCd","tenpoGroupNo","startOpenDate","endOpenDate", "isZeinuki", "isTanten", "isDaily"})
 	public List<NetSalesReportDto> selectMonthlyNetSalesTantouTenpoNo(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean isTanten, boolean isDaily);
