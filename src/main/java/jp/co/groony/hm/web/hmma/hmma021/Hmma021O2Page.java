@@ -382,7 +382,7 @@ public class Hmma021O2Page extends Hmma021Page {
 
 			// コースチケット 残高合計
 			this.usedTicketReceivableTotal += this.hmma021O2Logic
-					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, null);
+					.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, this.dispZeinuki);
 			// チャージチケット 残高合計
 			this.usedTicketReceivableTotal += this.hmma021O2Logic
 					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, null);

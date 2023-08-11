@@ -38,7 +38,13 @@ public interface NetSalesReportDao {
 				"ss.office_cd,  " +
 				"/*IF isTanten*/od.open_date, /*END*/  " +
 				"COALESCE(SUM(ss.receivable), 0) AS receivable ," + //売掛
-				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable " + //売掛支払
+				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable, " + //売掛支払
+				"COALESCE(SUM(CASE WHEN ss.receivable IS NULL OR ss.receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS receivable_tax, " + 	//売掛消費税
+				"COALESCE(SUM(CASE WHEN ss.paid_receivable IS NULL OR ss.paid_receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.paid_receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS paid_receivable_tax " +	//売掛支払消費税
 			"FROM ( "+
 				"SELECT " +
 					"cast(cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date " +
@@ -51,7 +57,9 @@ public interface NetSalesReportDao {
 				"SELECT  " +
 					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable,  " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, " +
-					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
+					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
+					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -84,17 +92,25 @@ public interface NetSalesReportDao {
 					"and hpd.term_id = sd.sad_term_id " +
 					"and hpd.sales_no = sd.sales_no " +
 					"and hpd.sales_details_no = sd.sales_details_no " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, sd.sad_sale_proceeds, sdt.consumption_tax " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -121,6 +137,14 @@ public interface NetSalesReportDao {
 					"and hp.term_id = sd.sad_term_id " +
 					"and hp.sales_no = sd.sales_no " +
 					"and hp.sales_details_no = sd.sales_details_no " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hp.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
@@ -132,7 +156,9 @@ public interface NetSalesReportDao {
 					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
 					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
-					") AS paid_receivable " +
+					") AS paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -149,7 +175,9 @@ public interface NetSalesReportDao {
 				"SELECT " +
 					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
@@ -229,6 +257,7 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(sdst.receivable_sales - sdst.receivable_sales_tax, 0) AS receivable_sales, " +					//売掛金売上
 			"  COALESCE(sdst2.ticket_sales - sdst2.ticket_sales_tax, 0) AS ticket_sales, " +							//チケット販売売上
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.receivable_tax, 0)  - COALESCE(receivable.paid_receivable, 0) + COALESCE(receivable.paid_receivable_tax, 0) AS before_receivable, " +		//売掛（未入金分）
 			"--ELSE " +
 			"  COALESCE(hp.payment_receivable, 0) AS payment_receivable, " +											//売掛入金
 			"  COALESCE(c_course.cansel_ticket_sales, 0) " +
@@ -236,10 +265,10 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales, 0) AS total_sales, " +														//総売上
 			"  COALESCE(sdst.receivable_sales, 0) AS receivable_sales, " +												//売掛金売上
 			"  COALESCE(sdst2.ticket_sales, 0) AS ticket_sales, " +														//チケット販売売上
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
 			"/*END*/ " +
 			"COALESCE(used_course.sale_proceeds, 0) + COALESCE(used_charge.used_price, 0) " +
 			"+ COALESCE(used_smmft.sale_proceeds, 0) AS used_ticket_price_total, " +									//チケット利用
-			"COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
 			"COALESCE(of.of_s_name, of.of_name) AS of_name_disp " +
 
 		//総売上、総売上消費税、売掛金売上、売掛金売上消費税、新規顧客数
@@ -531,7 +560,13 @@ public interface NetSalesReportDao {
 				"ss.office_cd,  " +
 				"/*IF isTanten*/date_trunc('MONTH',cast(od.open_date as timestamp)) AS ns_open_date, /*END*/  " +
 				"COALESCE(SUM(ss.receivable), 0) AS receivable ," + //売掛
-				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable " + //売掛支払
+				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable, " + //売掛支払
+				"COALESCE(SUM(CASE WHEN ss.receivable IS NULL OR ss.receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS receivable_tax, " + 	//売掛消費税
+				"COALESCE(SUM(CASE WHEN ss.paid_receivable IS NULL OR ss.paid_receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.paid_receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS paid_receivable_tax " +	//売掛支払消費税
 			"FROM ( "+
 				"SELECT " +
 					"cast(cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date " +
@@ -544,7 +579,9 @@ public interface NetSalesReportDao {
 				"SELECT  " +
 					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable, " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, " +
-					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
+					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
+					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -577,17 +614,25 @@ public interface NetSalesReportDao {
 					"and hpd.term_id = sd.sad_term_id " +
 					"and hpd.sales_no = sd.sales_no " +
 					"and hpd.sales_details_no = sd.sales_details_no " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, sd.sad_sale_proceeds, sdt.consumption_tax " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -614,6 +659,14 @@ public interface NetSalesReportDao {
 					"and hp.term_id = sd.sad_term_id " +
 					"and hp.sales_no = sd.sales_no " +
 					"and hp.sales_details_no = sd.sales_details_no " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hp.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
@@ -624,7 +677,9 @@ public interface NetSalesReportDao {
 					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
 					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
-					") AS paid_receivable " +
+					") AS paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -641,7 +696,9 @@ public interface NetSalesReportDao {
 				"SELECT " +
 					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
@@ -721,6 +778,7 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(sdst.receivable_sales - sdst.receivable_sales_tax, 0) AS receivable_sales, " +					//売掛金売上
 			"  COALESCE(sdst2.ticket_sales - sdst2.ticket_sales_tax, 0) AS ticket_sales, " +							//チケット販売売上
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.receivable_tax, 0)  - COALESCE(receivable.paid_receivable, 0) + COALESCE(receivable.paid_receivable_tax, 0) AS before_receivable, " +		//売掛（未入金分）
 			"--ELSE " +
 			"  COALESCE(hp.payment_receivable, 0) AS payment_receivable, " +											//売掛入金
 			"  COALESCE(c_course.cansel_ticket_sales, 0) " +
@@ -728,10 +786,10 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales, 0) AS total_sales, " +														//総売上
 			"  COALESCE(sdst.receivable_sales, 0) AS receivable_sales, " +												//売掛金売上
 			"  COALESCE(sdst2.ticket_sales, 0) AS ticket_sales, " +														//チケット販売売上
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
 			"/*END*/ " +
 			"COALESCE(used_course.sale_proceeds, 0) + COALESCE(used_charge.used_price, 0) " +
 			"+ COALESCE(used_smmft.sale_proceeds, 0) AS used_ticket_price_total, " +									//チケット利用
-			"COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
 			"COALESCE(of.of_s_name, of.of_name) AS of_name_disp " +
 
 		//総売上、総売上消費税、売掛金売上、売掛金売上消費税、新規顧客数
@@ -1023,7 +1081,13 @@ public interface NetSalesReportDao {
 				"ss.ha_user_id, "+
 				"/*IF isTanten*/od.open_date, /*END*/  " +
 				"COALESCE(SUM(ss.receivable), 0) AS receivable ," + //売掛
-				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable " + //売掛支払
+				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable, " + //売掛支払
+				"COALESCE(SUM(CASE WHEN ss.receivable IS NULL OR ss.receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS receivable_tax, " + 	//売掛消費税
+				"COALESCE(SUM(CASE WHEN ss.paid_receivable IS NULL OR ss.paid_receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.paid_receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS paid_receivable_tax " +	//売掛支払消費税
 			"FROM ( "+
 				"SELECT " +
 					"cast(cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date " +
@@ -1036,7 +1100,9 @@ public interface NetSalesReportDao {
 				"SELECT  " +
 					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable, " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, ss.ha_user_id, " +
-					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
+					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
+					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -1077,17 +1143,25 @@ public interface NetSalesReportDao {
 					"and s2.sal_term_id = ss.term_id " +
 					"and s2.sales_no = ss.sales_no " +
 					"and hpd.sales_details_no = ss.sales_details_no  " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id, sd.sad_sale_proceeds, sdt.consumption_tax " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, ss.ha_user_id, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -1122,6 +1196,14 @@ public interface NetSalesReportDao {
 					"and sd.sad_term_id = ss.term_id " +
 					"and sd.sales_no = ss.sales_no " +
 					"and sd.sales_details_no = ss.sales_details_no " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hp.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
@@ -1133,7 +1215,9 @@ public interface NetSalesReportDao {
 					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
 					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
-					") AS paid_receivable " +
+					") AS paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -1150,7 +1234,9 @@ public interface NetSalesReportDao {
 				"SELECT " +
 					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
@@ -1232,6 +1318,8 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst3.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(sdst.receivable_sales - sdst.receivable_sales_tax, 0) AS receivable_sales, " +					//売掛金売上
 			"  COALESCE(sdst2.ticket_sales - sdst2.ticket_sales_tax, 0) AS ticket_sales, " +							//チケット販売売上
+			"  COALESCE(used_cource.course_sale_proceeds, 0) - COALESCE(sct_sales_tax, 0)  AS used_cource_ticket_price, " +	//コースチケット利用額
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.receivable_tax, 0)  - COALESCE(receivable.paid_receivable, 0) + COALESCE(receivable.paid_receivable_tax, 0) AS before_receivable, " +		//売掛（未入金分）
 			"--ELSE " +
 			"  COALESCE(hp.payment_receivable, 0) AS payment_receivable, " +											//売掛入金
 			"  COALESCE(c_course.cansel_ticket_sales, 0) " +
@@ -1239,11 +1327,11 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales, 0) AS total_sales, " +														//総売上
 			"  COALESCE(sdst.receivable_sales, 0) AS receivable_sales, " +												//売掛金売上
 			"  COALESCE(sdst2.ticket_sales, 0) AS ticket_sales, " +														//チケット販売売上
+			"  COALESCE(used_cource.course_sale_proceeds, 0) AS used_cource_ticket_price, " +								//コースチケット利用額
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
 			"/*END*/ " +
 			"COALESCE(used_cource.course_sale_proceeds, 0) + COALESCE(sdst.sale_proceeds_charge, 0) " +
 			"+ COALESCE(used_smmft.sale_proceeds, 0) AS used_ticket_price_total, " +									//チケット利用
-			"COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
-			"COALESCE(used_cource.course_sale_proceeds, 0) AS used_cource_ticket_price, " +								//コースチケット利用額
 			"COALESCE(used_cource.used_tickets_count, 0) AS used_cource_ticket_count, " +								//コースチケット利用回数
 			"COALESCE(of.of_s_name, of.of_name) AS of_name_disp, " +
 			"sdst.ha_user_id, " +
@@ -1640,7 +1728,13 @@ public interface NetSalesReportDao {
 				"ss.ha_user_id, "+
 				"/*IF isTanten*/date_trunc('MONTH',cast(od.open_date as timestamp)) AS ns_open_date, /*END*/  " +
 				"COALESCE(SUM(ss.receivable), 0) AS receivable ," + //売掛
-				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable " + //売掛支払
+				"COALESCE(SUM(ss.paid_receivable), 0) AS paid_receivable, " + //売掛支払
+				"COALESCE(SUM(CASE WHEN ss.receivable IS NULL OR ss.receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS receivable_tax, " + 	//売掛消費税
+				"COALESCE(SUM(CASE WHEN ss.paid_receivable IS NULL OR ss.paid_receivable = 0 OR ss.receivable_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(ss.receivable_sales_tax::decimal * (ss.paid_receivable::decimal " +
+				"/ ss.receivable_sales_proceeds::decimal))END), 0) AS paid_receivable_tax " +	//売掛支払消費税
 			"FROM ( "+
 				"SELECT " +
 					"cast(cast(/*startOpenDate*/ AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date " +
@@ -1653,7 +1747,9 @@ public interface NetSalesReportDao {
 				"SELECT  " +
 					"hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no, 0 AS receivable, " +
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, ss.ha_user_id, " +
-					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable " +
+					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
+					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -1694,17 +1790,25 @@ public interface NetSalesReportDao {
 					"and s2.sal_term_id = ss.term_id " +
 					"and s2.sales_no = ss.sales_no " +
 					"and hpd.sales_details_no = ss.sales_details_no  " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id, sd.sad_sale_proceeds, sdt.consumption_tax " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, ss.ha_user_id, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -1739,6 +1843,14 @@ public interface NetSalesReportDao {
 					"and sd.sad_term_id = ss.term_id " +
 					"and sd.sales_no = ss.sales_no " +
 					"and sd.sales_details_no = ss.sales_details_no " +
+				"INNER JOIN " +
+					"sales_details_tax sdt " +
+				"ON " +
+					"sd.company_cd = sdt.company_cd " +
+					"and sd.office_cd = sdt.office_cd " +
+					"and sd.sad_term_id = sdt.term_id " +
+					"and sd.sales_no = sdt.sales_no " +
+					"and sd.sales_details_no = sdt.sales_details_no " +
 				"WHERE " +
 					"hp.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
@@ -1750,7 +1862,9 @@ public interface NetSalesReportDao {
 					"CAST(hpid.receivable_date AS date) as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
 					"(COALESCE (SUM (hpid.receivable_cash), 0) + COALESCE (SUM (hpid.receivable_credit), 0) + COALESCE (SUM (hpid.receivable_ticket), 0) " +
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
-					") AS paid_receivable " +
+					") AS paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -1767,7 +1881,9 @@ public interface NetSalesReportDao {
 				"SELECT " +
 					"hpi.company_cd,hpi.office_cd, null AS term_id, null AS sales_no, null AS sales_details_no,hpi.total - hpi.handsel AS receivable, " +
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
-					"0 as paid_receivable " +
+					"0 as paid_receivable, " +
+					"0 AS receivable_sales_proceeds, " +		//売掛
+					"0 AS receivable_sales_tax " +				//売掛消費税
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
@@ -1850,6 +1966,8 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst3.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(sdst.receivable_sales - sdst.receivable_sales_tax, 0) AS receivable_sales, " +					//売掛金売上
 			"  COALESCE(sdst2.ticket_sales - sdst2.ticket_sales_tax, 0) AS ticket_sales, " +							//チケット販売売上
+			"  COALESCE(used_cource.course_sale_proceeds, 0) - COALESCE(sct_sales_tax, 0)  AS used_cource_ticket_price, " +	//コースチケット利用額
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.receivable_tax, 0)  - COALESCE(receivable.paid_receivable, 0) + COALESCE(receivable.paid_receivable_tax, 0) AS before_receivable, " +		//売掛（未入金分）
 			"--ELSE " +
 			"  COALESCE(hp.payment_receivable, 0) AS payment_receivable, " +											//売掛入金
 			"  COALESCE(c_course.cansel_ticket_sales, 0) " +
@@ -1857,11 +1975,11 @@ public interface NetSalesReportDao {
 			"  COALESCE(sdst.total_sales, 0) AS total_sales, " +														//総売上
 			"  COALESCE(sdst.receivable_sales, 0) AS receivable_sales, " +												//売掛金売上
 			"  COALESCE(sdst2.ticket_sales, 0) AS ticket_sales, " +														//チケット販売売上
+			"  COALESCE(used_cource.course_sale_proceeds, 0) AS used_cource_ticket_price, " +								//コースチケット利用額
+			"  COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
 			"/*END*/ " +
 			"COALESCE(used_cource.course_sale_proceeds, 0) + COALESCE(sdst.sale_proceeds_charge, 0) " +
 			"+ COALESCE(used_smmft.sale_proceeds, 0) AS used_ticket_price_total, " +									//チケット利用
-			"COALESCE(receivable.receivable, 0) - COALESCE(receivable.paid_receivable, 0) AS before_receivable, " +		//売掛（未入金分）
-			"COALESCE(used_cource.course_sale_proceeds, 0) AS used_cource_ticket_price, " +								//コースチケット利用額
 			"COALESCE(used_cource.used_tickets_count, 0) AS used_cource_ticket_count, " +								//コースチケット利用回数
 			"COALESCE(of.of_s_name, of.of_name) AS of_name_disp, " +
 			"sdst.ha_user_id, " +
@@ -2240,6 +2358,7 @@ public interface NetSalesReportDao {
 	public List<NetSalesReportDto> selectMonthlyNetSalesTantouTenpoNo(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki, boolean isTanten, boolean isDaily);
 
 
+
 	/**
 	 * 指定された店舗の日別 コースチケット残高 取得
 	 * @param 会社コード
@@ -2249,58 +2368,176 @@ public interface NetSalesReportDao {
 	 */
 	@Sql(
 		"SELECT " +
-			"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds " +
-		"FROM " +
-			"sales_course_tickets_details sctd " +
+			"/*IF isZeinuki*/ " +
+				"COALESCE(SUM(sale_proceeds), 0) - COALESCE(SUM(sct_sales_tax), 0) AS sale_proceeds " +
+			"--ELSE " +
+				"COALESCE(SUM(sale_proceeds), 0) AS sale_proceeds " +
+			"/*END*/ " +
+		"FROM ( " +
+			"SELECT " +
+				"COALESCE(sale_proceeds, 0) AS sale_proceeds, " +
+				"COALESCE(CASE WHEN sale_proceeds IS NULL OR sale_proceeds = 0 OR sct_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(sct_sales_tax::decimal * (sale_proceeds::decimal " +
+				"/ sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
+			"FROM ( " +
+				"SELECT " +
+					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +			//コースチケット残高
+					"COALESCE(sd.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +		//コースチケット売上
+					"COALESCE(sdt.consumption_tax, 0) AS sct_sales_tax " +				//コースチケット売上消費税
+				"FROM " +
+					"sales_course_tickets_details sctd " +
 
-		"inner join sales_course_tickets sct " +
-		"on (sctd.company_cd = sct.company_cd " +
-		"and sctd.office_cd = sct.office_cd " +
-		"and sctd.term_id = sct.term_id " +
-		"and sctd.sales_course_tickets_no = sct.sales_course_tickets_no) " +
+				"inner join sales_course_tickets sct " +
+				"on (sctd.company_cd = sct.company_cd " +
+				"and sctd.office_cd = sct.office_cd " +
+				"and sctd.term_id = sct.term_id " +
+				"and sctd.sales_course_tickets_no = sct.sales_course_tickets_no) " +
 
-		"left outer join sales s " +
-		"on (sct.company_cd = s.company_cd " +
-		"and sct.office_cd = s.sal_returned_office_cd " +
-		"and sct.term_id = s.sal_returned_term_id " +
-		"and sct.sales_no = s.sal_returned_resheet_no " +
-		"and s.sales_tickets_kbn = 2) " +
+				"left outer join sales s " +
+				"on (sct.company_cd = s.company_cd " +
+				"and sct.office_cd = s.sal_returned_office_cd " +
+				"and sct.term_id = s.sal_returned_term_id " +
+				"and sct.sales_no = s.sal_returned_resheet_no " +
+				"and s.sales_tickets_kbn = 2) " +
 
-		"INNER JOIN sales s2 " +
-		"ON sct.company_cd = s2.company_cd " +
-		"AND sct.office_cd = s2.office_cd " +
-		"AND sct.term_id = s2.sal_term_id " +
-		"AND sct.sales_no = s2.sales_no " +
-		"AND s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp)) " +
+				"INNER JOIN sales s2 " +
+				"ON sct.company_cd = s2.company_cd " +
+				"AND sct.office_cd = s2.office_cd " +
+				"AND sct.term_id = s2.sal_term_id " +
+				"AND sct.sales_no = s2.sales_no " +
+				"AND s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp)) " +
 
-		"INNER JOIN sales_staff ss " +
-		"ON sct.company_cd = ss.company_cd " +
-		"AND sct.office_cd = ss.office_cd " +
-		"AND sct.term_id = ss.term_id " +
-		"AND sct.sales_no = ss.sales_no " +
-		"AND sct.sales_details_no = ss.sales_details_no " +
+				"INNER JOIN sales_details sd " +
+					"ON sd.company_cd = s2.company_cd " +
+					"AND sd.office_cd = s2.office_cd " +
+					"AND sd.sad_term_id = s2.sal_term_id " +
+					"AND sd.sales_no = s2.sales_no " +
+					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
+					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
+				"INNER JOIN sales_details_tax sdt " +
+					"ON sd.company_cd = sdt.company_cd " +
+					"AND sd.office_cd = sdt.office_cd " +
+					"AND sd.sad_term_id = sdt.term_id " +
+					"AND sd.sales_details_no = sdt.sales_details_no " +
 
-		"WHERE sctd.company_cd = /*companyCd*/ " +
-		"AND sctd.office_cd = /*officeCd*/ " +
+				"WHERE sctd.company_cd = /*companyCd*/ " +
+				"AND sctd.office_cd = /*officeCd*/ " +
 
-		"AND sct.delete_flag = false " +		// 削除フラグ
-		"AND ( " +
-			"sct.limit_date IS NULL " +
-			"OR sct.limit_date >= /*date*/ " +	// 利用期限 期限が無期限か当日有効
-		") " +
+				"AND sct.delete_flag = false " +		// 削除フラグ
+				"AND ( " +
+					"sct.limit_date IS NULL " +
+					"OR sct.limit_date >= /*date*/ " +	// 利用期限 期限が無期限か当日有効
+				") " +
 
-		"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +		// 利用済み区分：0(未利用)
-			"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
-				"AND date_trunc('day', sctd.used_date) > date_trunc('day', CAST(/*date*/ AS timestamp)) )) " +	// 利用済み区分：1(利用済み) かつ 利用日が指定日より後
-		"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
-		"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
-		"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(/*date*/ AS timestamp)))) " +
-		"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp))) " +
-		"AND ss.ha_user_id = /*haUserId*/ "
+				"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +		// 利用済み区分：0(未利用)
+					"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
+						"AND date_trunc('day', sctd.used_date) > date_trunc('day', CAST(/*date*/ AS timestamp)) )) " +	// 利用済み区分：1(利用済み) かつ 利用日が指定日より後
+				"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
+				"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
+				"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(/*date*/ AS timestamp)))) " +
+				"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp))) " +
+				"GROUP BY sd.sad_sale_proceeds, sdt.consumption_tax " +
+			") sct_sales  " +
+		") sct_sales_total "
 
 	)
-	@Arguments( { "companyCd", "officeCd", "date", "haUserId" })
-	public Long selectStaffCouseRemainingDays( Integer companyCd, Integer officeCd, Timestamp date, String haUserId );
+	@Arguments( { "companyCd", "officeCd", "date", "isZeinuki" })
+	public Long selectCouseRemainingDays( Integer companyCd, Integer officeCd, Timestamp date, boolean isZeinuki );
+
+
+
+	/**
+	 * 指定された店舗の日別 コースチケット残高 取得
+	 * @param 会社コード
+	 * @param オフィスコード
+	 * @param 対象日付(利用日)
+	 * @return コースチケット残高
+	 */
+	@Sql(
+		"SELECT " +
+			"/*IF isZeinuki*/ " +
+				"COALESCE(SUM(sale_proceeds), 0) - COALESCE(SUM(sct_sales_tax), 0) AS sale_proceeds " +
+			"--ELSE " +
+				"COALESCE(SUM(sale_proceeds), 0) AS sale_proceeds " +
+			"/*END*/ " +
+		"FROM ( " +
+			"SELECT " +
+				"COALESCE(sale_proceeds, 0) AS sale_proceeds, " +
+				"COALESCE(CASE WHEN sale_proceeds IS NULL OR sale_proceeds = 0 OR sct_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(sct_sales_tax::decimal * (sale_proceeds::decimal " +
+				"/ sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
+			"FROM ( " +
+				"SELECT " +
+					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +			//コースチケット残高
+					"COALESCE(sd.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +		//コースチケット売上
+					"COALESCE(sdt.consumption_tax, 0) AS sct_sales_tax " +				//コースチケット売上消費税
+				"FROM " +
+					"sales_course_tickets_details sctd " +
+
+				"inner join sales_course_tickets sct " +
+				"on (sctd.company_cd = sct.company_cd " +
+				"and sctd.office_cd = sct.office_cd " +
+				"and sctd.term_id = sct.term_id " +
+				"and sctd.sales_course_tickets_no = sct.sales_course_tickets_no) " +
+
+				"left outer join sales s " +
+				"on (sct.company_cd = s.company_cd " +
+				"and sct.office_cd = s.sal_returned_office_cd " +
+				"and sct.term_id = s.sal_returned_term_id " +
+				"and sct.sales_no = s.sal_returned_resheet_no " +
+				"and s.sales_tickets_kbn = 2) " +
+
+				"INNER JOIN sales s2 " +
+				"ON sct.company_cd = s2.company_cd " +
+				"AND sct.office_cd = s2.office_cd " +
+				"AND sct.term_id = s2.sal_term_id " +
+				"AND sct.sales_no = s2.sales_no " +
+				"AND s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp)) " +
+
+				"INNER JOIN sales_staff ss " +
+				"ON sct.company_cd = ss.company_cd " +
+				"AND sct.office_cd = ss.office_cd " +
+				"AND sct.term_id = ss.term_id " +
+				"AND sct.sales_no = ss.sales_no " +
+				"AND sct.sales_details_no = ss.sales_details_no " +
+
+				"INNER JOIN sales_details sd " +
+					"ON sd.company_cd = s2.company_cd " +
+					"AND sd.office_cd = s2.office_cd " +
+					"AND sd.sad_term_id = s2.sal_term_id " +
+					"AND sd.sales_no = s2.sales_no " +
+					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
+					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
+				"INNER JOIN sales_details_tax sdt " +
+					"ON sd.company_cd = sdt.company_cd " +
+					"AND sd.office_cd = sdt.office_cd " +
+					"AND sd.sad_term_id = sdt.term_id " +
+					"AND sd.sales_details_no = sdt.sales_details_no " +
+
+				"WHERE sctd.company_cd = /*companyCd*/ " +
+				"AND sctd.office_cd = /*officeCd*/ " +
+
+				"AND sct.delete_flag = false " +		// 削除フラグ
+				"AND ( " +
+					"sct.limit_date IS NULL " +
+					"OR sct.limit_date >= /*date*/ " +	// 利用期限 期限が無期限か当日有効
+				") " +
+
+				"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +		// 利用済み区分：0(未利用)
+					"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
+						"AND date_trunc('day', sctd.used_date) > date_trunc('day', CAST(/*date*/ AS timestamp)) )) " +	// 利用済み区分：1(利用済み) かつ 利用日が指定日より後
+				"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
+				"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
+				"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(/*date*/ AS timestamp)))) " +
+				"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp))) " +
+				"AND ss.ha_user_id = /*haUserId*/ " +
+				"GROUP BY sd.sad_sale_proceeds, sdt.consumption_tax " +
+			") sct_sales  " +
+		") sct_sales_total "
+
+	)
+	@Arguments( { "companyCd", "officeCd", "date", "haUserId", "isZeinuki" })
+	public Long selectStaffCouseRemainingDays( Integer companyCd, Integer officeCd, Timestamp date, String haUserId, boolean isZeinuki );
 
 	/**
 	 * 指定された店舗の日別 チャージチケット残高 取得
@@ -2863,19 +3100,61 @@ public interface NetSalesReportDao {
 	 * 担当別コースチケット利用SQL
 	 */
 	static final String TANTOU_USED_COUSE_TICKETS_SQL =
-			"SELECT " +
-					"ss.company_cd, ss.office_cd, ss.ha_user_id, " +
+			"SELECT uct.company_cd, uct.office_cd, uct.ha_user_id, " +
+				"SUM(uct.course_sale_proceeds) AS course_sale_proceeds, " +
+				"SUM(uct.used_tickets_count) AS used_tickets_count, " +
+				"/*IF isTanten*/ " +
+					"/*IF isDaily*/uct.open_date, " +
+					"--ELSE " +
+						"uct.ns_open_date, /*END*/ " +
+				"/*END*/ " +
+				"COALESCE(SUM(CASE WHEN uct.course_sale_proceeds IS NULL OR uct.course_sale_proceeds = 0 OR uct.sct_sales_tax = 0 THEN 0 " +
+				"ELSE TRUNC(uct.sct_sales_tax::decimal * (uct.course_sale_proceeds::decimal " +
+				"/ uct.sct_sales_proceeds::decimal))END), 0) AS sct_sales_tax " +
+			"FROM ( "+
+				"SELECT " +
+					"s.company_cd, s.office_cd, ss.ha_user_id, " +
 					"/*IF isTanten*/ " +
 						"/*IF isDaily*/sctd.used_date AS open_date, " +
 						"--ELSE " +
 						"date_trunc('MONTH',sctd.used_date) AS ns_open_date, /*END*/ " +
 					"/*END*/ " +
-					"COALESCE(SUM(ss.sale_proceeds), 0) AS course_sale_proceeds, " +
-					"COUNT(1) AS used_tickets_count " +
+					"COALESCE(sd.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +		//コースチケット売上
+					"COALESCE(sdt.consumption_tax, 0) AS sct_sales_tax, " +				//コースチケット売上消費税
+					"COALESCE(SUM(ss.sale_proceeds), 0) AS course_sale_proceeds, " +	//コースチケット利用額
+					"COUNT(1) AS used_tickets_count " +									//コースチケット利用回数
 				"FROM " +
-					"sales_staff ss " +
+					"sales s " +
+				"INNER JOIN sales_details sd " +
+					"ON sd.company_cd = s.company_cd " +
+					"AND sd.office_cd = s.office_cd " +
+					"AND sd.sad_term_id = s.sal_term_id " +
+					"AND sd.sales_no = s.sales_no " +
+					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
+					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
+				"INNER JOIN sales_details_tax sdt " +
+					"ON sd.company_cd = sdt.company_cd " +
+					"AND sd.office_cd = sdt.office_cd " +
+					"AND sd.sad_term_id = sdt.term_id " +
+					"AND sd.sales_details_no = sdt.sales_details_no " +
+				"INNER JOIN " +
+					"sales_course_tickets sct " +
+				"ON " +
+					"sd.company_cd = sct.company_cd " +
+					"AND sd.office_cd = sct.office_cd " +
+					"AND sd.sad_term_id = sct.term_id " +
+					"AND sd.sales_no = sct.sales_no " +
+					"AND sd.sales_details_no = sct.sales_details_no " +
 				"INNER JOIN " +
 					"sales_course_tickets_details sctd " +
+				"ON " +
+					"sct.company_cd = sctd.company_cd " +
+					"AND sct.office_cd = sctd.office_cd " +
+					"AND sct.term_id = sctd.term_id " +
+					"AND sct.sales_course_tickets_no = sctd.sales_course_tickets_no " +
+					"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " + //使用済み
+				"INNER JOIN " +
+					"sales_staff ss " +
 				"ON " +
 					"ss.company_cd = sctd.company_cd " +
 					"AND ss.office_cd = sctd.used_office_cd " +
@@ -2883,19 +3162,26 @@ public interface NetSalesReportDao {
 					"AND ss.sales_no = sctd.used_sales_no " +
 					"AND ss.sales_course_tickets_no = sctd.sales_course_tickets_no " +
 					"AND ss.sales_round_no = sctd.sales_round_no " +
-					"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " + //使用済み
 				"WHERE " +
-					"ss.company_cd = /*companyCd*/ " +
+					"s.company_cd = /*companyCd*/ " +
 					"AND ss.sales_details_no IS NULL " +
 					"AND ss.allotment_rate <> 0  " + // 配分率
 					"AND date_trunc('day', sctd.used_date) >= date_trunc('day', CAST(/*startOpenDate*/ AS timestamp)) " +
 					"AND date_trunc('day', sctd.used_date) <= date_trunc('day', CAST(/*endOpenDate*/ AS timestamp)) " +
 					"/*IF isTanten*/ " +
-						"/*IF isDaily*/GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id, sctd.used_date " +
+						"/*IF isDaily*/GROUP BY s.company_cd, s.office_cd, ss.ha_user_id, sctd.used_date, sdt.consumption_tax, sd.sad_sale_proceeds  " +
 						"--ELSE " +
-						"GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id, date_trunc('MONTH',sctd.used_date) /*END*/ " +
-					"--ELSE "+
-					"GROUP BY ss.company_cd, ss.office_cd, ss.ha_user_id " +
-					"/*END*/"
-				;
+						"GROUP BY s.company_cd, s.office_cd, ss.ha_user_id, date_trunc('MONTH',sctd.used_date), sdt.consumption_tax, sd.sad_sale_proceeds  /*END*/ " +
+					"--ELSE " +
+						"GROUP BY s.company_cd, s.office_cd, ss.ha_user_id, sdt.consumption_tax, sd.sad_sale_proceeds " +
+					"/*END*/ " +
+			") uct "+
+			"/*IF isTanten*/ " +
+				"/*IF isDaily*/GROUP BY uct.company_cd, uct.office_cd, uct.ha_user_id, uct.open_date  " +
+				"--ELSE "+
+				"GROUP BY uct.company_cd, uct.office_cd, ha_user_id, uct.ns_open_date  /*END*/ " +
+			"--ELSE "+
+			"GROUP BY uct.company_cd, uct.office_cd, uct.ha_user_id " +
+			"/*END*/"
+			;
 }
