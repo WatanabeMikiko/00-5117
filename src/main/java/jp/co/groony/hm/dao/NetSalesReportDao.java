@@ -1229,7 +1229,7 @@ public interface NetSalesReportDao {
 			"  COALESCE(hp.payment_receivable - hp.payment_receivable_tax, 0) AS payment_receivable, " +				//売掛入金
 			"  COALESCE(c_course.cansel_ticket_sales - c_course.cansel_consumption_tax, 0) " +
 			"  + COALESCE(c_charge.cansel_ticket_sales - c_charge.cansel_consumption_tax, 0) AS cansel_tickets_sales, " +	//解約返金金額
-			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
+			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst3.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(sdst.receivable_sales - sdst.receivable_sales_tax, 0) AS receivable_sales, " +					//売掛金売上
 			"  COALESCE(sdst2.ticket_sales - sdst2.ticket_sales_tax, 0) AS ticket_sales, " +							//チケット販売売上
 			"--ELSE " +
@@ -1262,19 +1262,12 @@ public interface NetSalesReportDao {
 			"	,COALESCE(SUM(s2.sale_proceeds_charge), 0) AS sale_proceeds_charge " +									//利用チャージ
 			"	,COALESCE(SUM(CASE WHEN s2.sale_proceeds IS NULL OR s2.sale_proceeds = 0 THEN 0 " +
 			"	ELSE TRUNC(s2.consumption_tax::decimal * (s2.sale_proceeds_receivable::decimal " +
-			"	/ s2.sale_proceeds::decimal))END), 0) AS receivable_sales_tax" +										//売掛金売上消費税
-			"	,SUM(CASE WHEN is_first_visit(s2.company_cd, s2.office_cd, s2.sal_term_id, s2.sales_no, " +
-			"	s2.sal_kaiin_no, s2.sal_open_date) = true THEN COALESCE(s2.sal_head_count,0) ELSE 0 END) " +
-			"	AS visit_first_count " +																				//新規顧客数
+			"	/ s2.sale_proceeds::decimal))END), 0) AS receivable_sales_tax " +										//売掛金売上消費税
 			"FROM ( " +
 				"SELECT " +
 				"	s.company_cd " +
 				"	,s.office_cd " +
-				"	,s.sal_term_id " +
-				"	,s.sales_no " +
 				"	,ss.ha_user_id " +
-				"	,s.sal_kaiin_no " +
-				"	,s.sal_head_count" +
 				"	,s.sal_open_date " +
 				"	,ss.sale_proceeds " +
 				"	,sst.consumption_tax " +
@@ -1297,11 +1290,7 @@ public interface NetSalesReportDao {
 				"SELECT " +
 				"	tgm.company_cd " +
 				"	,tgm.office_cd " +
-				"	,''::text AS sal_term_id " +
-				"	,0 AS sales_no " +
 				"	,huop.ha_user_id " +
-				"	,''::text AS sal_kaiin_no " +
-				"	,0 AS sal_head_count " +
 				"	,cast(cast(/*startOpenDate*/'2023/07/01' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS sal_open_date " +
 				"	,0 AS sale_proceeds " +
 				"	,0 AS consumption_tax " +
@@ -1390,6 +1379,46 @@ public interface NetSalesReportDao {
 			"AND sdst.office_cd = sdst2.office_cd " +
 			"AND sdst.ha_user_id =  sdst2.ha_user_id " +
 			"/*IF isTanten*/AND sdst.open_date = sdst2.open_date /*END*/ " +
+
+		//新規顧客数
+ 		"LEFT JOIN ( " +
+ 			"SELECT " +
+				"s.company_cd " +
+				", s.office_cd " +
+				", s.ha_user_id " +
+				"/*IF isTanten*/ ,s.sal_open_date AS open_date/*END*/ " +
+				", SUM( " +
+					"CASE WHEN is_first_visit(s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, " +
+						"s.sal_kaiin_no, s.sal_open_date) = true THEN COALESCE(s.sal_head_count, 0) ELSE 0 END) " +
+						"AS visit_first_count " +																		//新規顧客数
+			"FROM ( " +
+				"SELECT " +
+					"DISTINCT " +
+					"s2.company_cd " +
+					", s2.office_cd " +
+					", s2.sal_term_id " +
+					", s2.sales_no " +
+					", s2.sal_kaiin_no " +
+					", s2.sal_open_date " +
+					", ss.ha_user_id " +
+					", s2.sal_head_count " +
+				"FROM sal s2 " +
+				"INNER JOIN sales_staff ss " +
+				"ON ss.company_cd = s2.company_cd " +
+				"AND ss.office_cd = s2.office_cd " +
+				"AND ss.term_id = s2.sal_term_id " +
+				"AND ss.sales_no = s2.sales_no " +
+			") s " +
+			"/*IF isTanten*/ " +
+			"GROUP BY s.company_cd, s.office_cd, s.ha_user_id, s.sal_open_date " +
+			"--ELSE "+
+			"GROUP BY s.company_cd, s.office_cd, s.ha_user_id " +
+			"/*END*/ " +
+		") sdst3 " +
+		"ON sdst.company_cd = sdst3.company_cd " +
+		"AND sdst.office_cd = sdst3.office_cd " +
+		"AND sdst.ha_user_id = sdst3.ha_user_id " +
+		"/*IF isTanten*/AND sdst.open_date = sdst3.open_date /*END*/ " +
 
 		"INNER JOIN office of " +
 		"ON " +
@@ -1818,7 +1847,7 @@ public interface NetSalesReportDao {
 			"  COALESCE(hp.payment_receivable - hp.payment_receivable_tax, 0) AS payment_receivable, " +				//売掛入金
 			"  COALESCE(c_course.cansel_ticket_sales - c_course.cansel_consumption_tax, 0) " +
 			"  + COALESCE(c_charge.cansel_ticket_sales - c_charge.cansel_consumption_tax, 0) AS cansel_tickets_sales, " +	//解約返金金額
-			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
+			"  COALESCE(sdst.total_sales - sdst.total_sales_tax - sdst3.visit_first_count, 0) AS total_sales, " +		//総売上、税抜きの場合は新規顧客数分-1円する。
 			"  COALESCE(sdst.receivable_sales - sdst.receivable_sales_tax, 0) AS receivable_sales, " +					//売掛金売上
 			"  COALESCE(sdst2.ticket_sales - sdst2.ticket_sales_tax, 0) AS ticket_sales, " +							//チケット販売売上
 			"--ELSE " +
@@ -1851,19 +1880,12 @@ public interface NetSalesReportDao {
 			"	,COALESCE(SUM(s2.sale_proceeds_charge), 0) AS sale_proceeds_charge " +									//利用チャージ
 			"	,COALESCE(SUM(CASE WHEN s2.sale_proceeds IS NULL OR s2.sale_proceeds = 0 THEN 0 " +
 			"	ELSE TRUNC(s2.consumption_tax::decimal * (s2.sale_proceeds_receivable::decimal " +
-			"	/ s2.sale_proceeds::decimal))END), 0) AS receivable_sales_tax" +										//売掛金売上消費税
-			"	,SUM(CASE WHEN is_first_visit(s2.company_cd, s2.office_cd, s2.sal_term_id, s2.sales_no, " +
-			"	s2.sal_kaiin_no, s2.sal_open_date) = true THEN COALESCE(s2.sal_head_count,0) ELSE 0 END) " +
-			"	AS visit_first_count " +																				//新規顧客数
+			"	/ s2.sale_proceeds::decimal))END), 0) AS receivable_sales_tax " +										//売掛金売上消費税
 			"FROM ( " +
 				"SELECT " +
 				"	s.company_cd " +
 				"	,s.office_cd " +
-				"	,s.sal_term_id " +
-				"	,s.sales_no " +
 				"	,ss.ha_user_id " +
-				"	,s.sal_kaiin_no " +
-				"	,s.sal_head_count" +
 				"	,s.sal_open_date " +
 				"	,ss.sale_proceeds " +
 				"	,sst.consumption_tax " +
@@ -1886,11 +1908,7 @@ public interface NetSalesReportDao {
 				"SELECT " +
 				"	tgm.company_cd " +
 				"	,tgm.office_cd " +
-				"	,''::text AS sal_term_id " +
-				"	,0 AS sales_no " +
 				"	,huop.ha_user_id " +
-				"	,''::text AS sal_kaiin_no " +
-				"	,0 AS sal_head_count " +
 				"	,cast(cast(/*startOpenDate*/'2023/07/01' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS sal_open_date " +
 				"	,0 AS sale_proceeds " +
 				"	,0 AS consumption_tax " +
@@ -1979,6 +1997,46 @@ public interface NetSalesReportDao {
 			"AND sdst.office_cd = sdst2.office_cd " +
 			"AND sdst.ha_user_id =  sdst2.ha_user_id " +
 			"/*IF isTanten*/AND sdst.ns_open_date = sdst2.ns_open_date /*END*/ " +
+
+		//新規顧客数
+ 		"LEFT JOIN ( " +
+ 			"SELECT " +
+				"s.company_cd " +
+				", s.office_cd " +
+				", s.ha_user_id " +
+				"/*IF isTanten*/ ,date_trunc('MONTH',cast(s.sal_open_date as timestamp)) AS ns_open_date /*END*/ " +
+				", SUM( " +
+					"CASE WHEN is_first_visit(s.company_cd, s.office_cd, s.sal_term_id, s.sales_no, " +
+						"s.sal_kaiin_no, s.sal_open_date) = true THEN COALESCE(s.sal_head_count, 0) ELSE 0 END) " +
+						"AS visit_first_count " +																		//新規顧客数
+			"FROM ( " +
+				"SELECT " +
+					"DISTINCT " +
+					"s2.company_cd " +
+					", s2.office_cd " +
+					", s2.sal_term_id " +
+					", s2.sales_no " +
+					", s2.sal_kaiin_no " +
+					", s2.sal_open_date " +
+					", ss.ha_user_id " +
+					", s2.sal_head_count " +
+				"FROM sal s2 " +
+				"INNER JOIN sales_staff ss " +
+				"ON ss.company_cd = s2.company_cd " +
+				"AND ss.office_cd = s2.office_cd " +
+				"AND ss.term_id = s2.sal_term_id " +
+				"AND ss.sales_no = s2.sales_no " +
+			") s " +
+			"/*IF isTanten*/ " +
+			"GROUP BY s.company_cd, s.office_cd, s.ha_user_id, date_trunc('MONTH',cast(s.sal_open_date as timestamp)) " +
+			"--ELSE "+
+			"GROUP BY s.company_cd, s.office_cd, s.ha_user_id " +
+			"/*END*/ " +
+		") sdst3 " +
+		"ON sdst.company_cd = sdst3.company_cd " +
+		"AND sdst.office_cd = sdst3.office_cd " +
+		"AND sdst.ha_user_id = sdst3.ha_user_id " +
+		"/*IF isTanten*/AND sdst.ns_open_date = sdst3.ns_open_date /*END*/ " +
 
 		"INNER JOIN office of " +
 		"ON " +
