@@ -69,11 +69,9 @@ public class Hmma021O5Logic extends Hmma021Logic {
 	 * @param 商品ID
 	 * @return コースチケット残高
 	 */
-	public Long selectCouseRemainingDays(Integer companyCd, Integer officeCd, Date date, String haUserId, boolean isZeinuki) {
+	public List<NetSalesReportDto> selectCouseRemainingDays(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki) {
 
-		Timestamp tsDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(date), "HOUR");
-
-		Long saleProceeds = this.netSalesReportDao.selectStaffCouseRemainingDays(companyCd, officeCd, tsDate, haUserId, isZeinuki);
+		List<NetSalesReportDto> saleProceeds = this.netSalesReportDao.selectStaffCouseRemainingDays(companyCd,tenpoGroupNo,startOpenDate,endOpenDate, isZeinuki);
 
 		return saleProceeds;
 	}
