@@ -2367,6 +2367,31 @@ public interface NetSalesReportDao {
 	 * @return コースチケット残高
 	 */
 	@Sql(
+		"WITH sal AS ( " +
+			"SELECT " +
+				"s.company_cd " +
+				", s.office_cd " +
+				", s.sal_term_id " +
+				", s.sales_no " +
+				", s.sal_open_date " +
+				", COALESCE(sd.sad_sale_proceeds, 0) AS sad_sale_proceeds " +
+				", COALESCE(sdt.consumption_tax, 0) AS consumption_tax " +
+			"FROM sales s " +
+			"INNER JOIN sales_details sd " +
+			"ON sd.company_cd = s.company_cd " +
+			"AND sd.office_cd = s.office_cd " +
+			"AND sd.sad_term_id = s.sal_term_id " +
+			"AND sd.sales_no = s.sales_no " +
+			"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
+			"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外
+			"INNER JOIN sales_details_tax sdt " +
+			"ON sd.company_cd = sdt.company_cd " +
+			"AND sd.office_cd = sdt.office_cd " +
+			"AND sd.sad_term_id = sdt.term_id " +
+			"AND sd.sales_details_no = sdt.sales_details_no " +
+			"WHERE s.company_cd = /*companyCd*/38 " +
+			"AND s.sal_open_date <= date_trunc('day', CAST(/*endOpenDate*/'20230815' AS timestamp)) " +
+		") " +
 		"SELECT " +
 				"sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.open_date AS ns_open_date,  " +
 			"/*IF isZeinuki*/ " +
@@ -2383,10 +2408,10 @@ public interface NetSalesReportDao {
 				"/ sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
 			"FROM ( " +
 				"SELECT " +
-				"sctd.company_cd, sd.office_cd, od.open_date,  " +
-					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +			//コースチケット残高
-					"COALESCE(sd.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +		//コースチケット売上
-					"COALESCE(sdt.consumption_tax, 0) AS sct_sales_tax " +				//コースチケット売上消費税
+					"sctd.company_cd, sctd.office_cd, od.open_date,  " +
+					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +											//コースチケット残高
+					"COALESCE(s2.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +										//コースチケット売上
+					"COALESCE(s2.consumption_tax, 0) AS sct_sales_tax " +												//コースチケット売上消費税
 				"FROM " +
 					"sales_course_tickets_details sctd " +
 
@@ -2396,32 +2421,12 @@ public interface NetSalesReportDao {
 				"and sctd.term_id = sct.term_id " +
 				"and sctd.sales_course_tickets_no = sct.sales_course_tickets_no) " +
 
-				"left outer join sales s " +
-				"on (sct.company_cd = s.company_cd " +
-				"and sct.office_cd = s.sal_returned_office_cd " +
-				"and sct.term_id = s.sal_returned_term_id " +
-				"and sct.sales_no = s.sal_returned_resheet_no " +
-				"and s.sales_tickets_kbn = 2) " +
-
-				"INNER JOIN sales s2 " +
+				"INNER JOIN sal s2 " +
 				"ON sct.company_cd = s2.company_cd " +
 				"AND sct.office_cd = s2.office_cd " +
 				"AND sct.term_id = s2.sal_term_id " +
 				"AND sct.sales_no = s2.sales_no " +
-				"AND s2.sal_open_date <= date_trunc('day', CAST(/*endOpenDate*/ AS timestamp)) " +
 
-				"INNER JOIN sales_details sd " +
-					"ON sd.company_cd = s2.company_cd " +
-					"AND sd.office_cd = s2.office_cd " +
-					"AND sd.sad_term_id = s2.sal_term_id " +
-					"AND sd.sales_no = s2.sales_no " +
-					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
-					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
-				"INNER JOIN sales_details_tax sdt " +
-					"ON sd.company_cd = sdt.company_cd " +
-					"AND sd.office_cd = sdt.office_cd " +
-					"AND sd.sad_term_id = sdt.term_id " +
-					"AND sd.sales_details_no = sdt.sales_details_no " +
 				"INNER JOIN (  " +
 					"SELECT  " +
 						"tgm.company_cd, tgm.office_cd, " +
@@ -2444,14 +2449,31 @@ public interface NetSalesReportDao {
 					"OR sct.limit_date >= /*endOpenDate*/ " +	// 利用期限 期限が無期限か当日有効
 				") " +
 
-				"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +		// 利用済み区分：0(未利用)
+				"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +											// 利用済み区分：0(未利用)
 					"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
 						"AND date_trunc('day', sctd.used_date) > date_trunc('day', CAST(od.open_date AS timestamp)) )) " +	// 利用済み区分：1(利用済み) かつ 利用日が指定日より後
 				"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(od.open_date AS timestamp))) " +
-				"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(od.open_date AS timestamp))) " +
+				"AND (NOT EXISTS ( " +
+					"SELECT 1 FROM sales s " +
+					"WHERE sct.company_cd = s.company_cd " +
+					"AND sct.office_cd = s.sal_returned_office_cd " +
+					"AND sct.term_id = s.sal_returned_term_id " +
+					"AND sct.sales_no = s.sal_returned_resheet_no " +
+					"AND s.sales_tickets_kbn = 2 " +																	//返品：2
+					"AND s.company_cd = /*companyCd*/ " +
+				") OR EXISTS ( " +
+					"SELECT 1 FROM sales s " +
+					"WHERE sct.company_cd = s.company_cd " +
+					"AND sct.office_cd = s.sal_returned_office_cd " +
+					"AND sct.term_id = s.sal_returned_term_id " +
+					"AND sct.sales_no = s.sal_returned_resheet_no " +
+					"AND s.sales_tickets_kbn = 2 " +																	//返品：2
+					"AND s.company_cd = /*companyCd*/ " +
+					"AND date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(od.open_date AS timestamp)) " +
+				")) " +
 				"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(od.open_date AS timestamp)))) " +
 				"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
-				"GROUP BY sctd.company_cd, sd.office_cd, od.open_date, sd.sad_sale_proceeds, sdt.consumption_tax " +
+				"GROUP BY sctd.company_cd, sctd.office_cd, od.open_date, s2.sad_sale_proceeds, s2.consumption_tax " +
 			") sct_sales  " +
 		") sct_sales_total " +
 		"GROUP BY sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.open_date "
@@ -2470,6 +2492,38 @@ public interface NetSalesReportDao {
 	 * @return コースチケット残高
 	 */
 	@Sql(
+		"WITH sal AS ( " +
+			"SELECT " +
+				"s.company_cd " +
+				", s.office_cd " +
+				", s.sal_term_id " +
+				", s.sales_no " +
+				", s.sal_open_date " +
+				", ss.ha_user_id " +
+				", COALESCE(sd.sad_sale_proceeds, 0) AS sad_sale_proceeds " +
+				", COALESCE(sdt.consumption_tax, 0) AS consumption_tax " +
+			"FROM sales s " +
+			"INNER JOIN sales_details sd " +
+			"ON sd.company_cd = s.company_cd " +
+			"AND sd.office_cd = s.office_cd " +
+			"AND sd.sad_term_id = s.sal_term_id " +
+			"AND sd.sales_no = s.sales_no " +
+			"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
+			"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
+			"INNER JOIN sales_details_tax sdt " +
+			"ON sd.company_cd = sdt.company_cd " +
+			"AND sd.office_cd = sdt.office_cd " +
+			"AND sd.sad_term_id = sdt.term_id " +
+			"AND sd.sales_details_no = sdt.sales_details_no " +
+			"INNER JOIN sales_staff ss " +
+			"ON ss.company_cd = sd.company_cd " +
+			"AND ss.office_cd = sd.office_cd " +
+			"AND ss.term_id = sd.sad_term_id " +
+			"AND ss.sales_no = sd.sales_no " +
+			"AND ss.sales_details_no = sd.sales_details_no " +
+			"WHERE s.company_cd = /*companyCd*/38 " +
+			"AND s.sal_open_date <= date_trunc('day', CAST(/*endOpenDate*/'20230815' AS timestamp)) " +
+		") " +
 		"SELECT " +
 			"sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.ha_user_id,sct_sales_total.open_date AS ns_open_date,  " +
 			"/*IF isZeinuki*/ " +
@@ -2486,10 +2540,10 @@ public interface NetSalesReportDao {
 				"/ sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
 			"FROM ( " +
 				"SELECT " +
-					"sctd.company_cd, sd.office_cd, ss.ha_user_id, od.open_date,  " +
-					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +			//コースチケット残高
-					"COALESCE(sd.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +		//コースチケット売上
-					"COALESCE(sdt.consumption_tax, 0) AS sct_sales_tax " +				//コースチケット売上消費税
+					"sctd.company_cd, sctd.office_cd, s2.ha_user_id, od.open_date,  " +
+					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +											//コースチケット残高
+					"COALESCE(s2.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +										//コースチケット売上
+					"COALESCE(s2.consumption_tax, 0) AS sct_sales_tax " +												//コースチケット売上消費税
 				"FROM " +
 					"sales_course_tickets_details sctd " +
 
@@ -2499,39 +2553,12 @@ public interface NetSalesReportDao {
 				"and sctd.term_id = sct.term_id " +
 				"and sctd.sales_course_tickets_no = sct.sales_course_tickets_no) " +
 
-				"left outer join sales s " +
-				"on (sct.company_cd = s.company_cd " +
-				"and sct.office_cd = s.sal_returned_office_cd " +
-				"and sct.term_id = s.sal_returned_term_id " +
-				"and sct.sales_no = s.sal_returned_resheet_no " +
-				"and s.sales_tickets_kbn = 2) " +
-
-				"INNER JOIN sales s2 " +
+				"INNER JOIN sal s2 " +
 				"ON sct.company_cd = s2.company_cd " +
 				"AND sct.office_cd = s2.office_cd " +
 				"AND sct.term_id = s2.sal_term_id " +
 				"AND sct.sales_no = s2.sales_no " +
-				"AND s2.sal_open_date <= date_trunc('day', CAST(/*endOpenDate*/ AS timestamp)) " +
 
-				"INNER JOIN sales_staff ss " +
-				"ON sct.company_cd = ss.company_cd " +
-				"AND sct.office_cd = ss.office_cd " +
-				"AND sct.term_id = ss.term_id " +
-				"AND sct.sales_no = ss.sales_no " +
-				"AND sct.sales_details_no = ss.sales_details_no " +
-
-				"INNER JOIN sales_details sd " +
-					"ON sd.company_cd = s2.company_cd " +
-					"AND sd.office_cd = s2.office_cd " +
-					"AND sd.sad_term_id = s2.sal_term_id " +
-					"AND sd.sales_no = s2.sales_no " +
-					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
-					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
-				"INNER JOIN sales_details_tax sdt " +
-					"ON sd.company_cd = sdt.company_cd " +
-					"AND sd.office_cd = sdt.office_cd " +
-					"AND sd.sad_term_id = sdt.term_id " +
-					"AND sd.sales_details_no = sdt.sales_details_no " +
 				"INNER JOIN (  " +
 					"SELECT  " +
 						"tgm.company_cd, tgm.office_cd, " +
@@ -2558,10 +2585,27 @@ public interface NetSalesReportDao {
 					"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
 						"AND date_trunc('day', sctd.used_date) > date_trunc('day', CAST(od.open_date AS timestamp)) )) " +	// 利用済み区分：1(利用済み) かつ 利用日が指定日より後
 				"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(od.open_date AS timestamp))) " +
-				"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(od.open_date AS timestamp))) " +
+				"AND (NOT EXISTS ( " +
+					"SELECT 1 FROM sales s " +
+					"WHERE sct.company_cd = s.company_cd " +
+					"AND sct.office_cd = s.sal_returned_office_cd " +
+					"AND sct.term_id = s.sal_returned_term_id " +
+					"AND sct.sales_no = s.sal_returned_resheet_no " +
+					"AND s.sales_tickets_kbn = 2 " +																	//返品：2
+					"AND s.company_cd = /*companyCd*/ " +
+				") OR EXISTS ( " +
+					"SELECT 1 FROM sales s " +
+					"WHERE sct.company_cd = s.company_cd " +
+					"AND sct.office_cd = s.sal_returned_office_cd " +
+					"AND sct.term_id = s.sal_returned_term_id " +
+					"AND sct.sales_no = s.sal_returned_resheet_no " +
+					"AND s.sales_tickets_kbn = 2 " +																	//返品：2
+					"AND s.company_cd = /*companyCd*/ " +
+					"AND date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(od.open_date AS timestamp)) " +
+				")) " +
 				"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(od.open_date AS timestamp)))) " +
 				"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
-				"GROUP BY sctd.company_cd, sd.office_cd, ss.ha_user_id, od.open_date, sd.sad_sale_proceeds, sdt.consumption_tax " +
+				"GROUP BY sctd.company_cd, sctd.office_cd, s2.ha_user_id, od.open_date, s2.sad_sale_proceeds, s2.consumption_tax " +
 			") sct_sales  " +
 		") sct_sales_total " +
 		"GROUP BY sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.ha_user_id,sct_sales_total.open_date "

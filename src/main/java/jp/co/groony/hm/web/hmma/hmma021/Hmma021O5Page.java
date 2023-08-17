@@ -322,12 +322,14 @@ public class Hmma021O5Page extends Hmma021Page {
 		// レイアウト情報設定
 		this.setInfoForLayout();
 
-		// 消費税表示変更時処理
-		if (true == this.dispZeinukiChanged) {
-			this.createAnalyze();
-		} else {
-			doCreate();
-		}
+		//選択店舗グループ名取得
+		this.setTenpoGroupName();
+
+		// 検索対象月の日付を生成
+		serchDateGenerator();
+
+		//集計表作成
+		this.createAnalyze();
 
 		//カレンダー初期位置設定
 		this.setCalendarDispIndex();
@@ -341,15 +343,6 @@ public class Hmma021O5Page extends Hmma021Page {
 	 * @return
 	 */
 	public Class<?> doCreate() throws ParseException {
-
-		//選択店舗グループ名取得
-		this.setTenpoGroupName();
-
-		// 検索対象月の日付を生成
-		serchDateGenerator();
-
-		//集計表作成
-		this.createAnalyze();
 
 		return null;
 
