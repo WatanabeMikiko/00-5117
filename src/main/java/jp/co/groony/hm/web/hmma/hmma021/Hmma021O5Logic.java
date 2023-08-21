@@ -61,12 +61,13 @@ public class Hmma021O5Logic extends Hmma021Logic {
 	}
 
 	/**
-	 * 店舗 コースチケット残高（日単位） 取得
+	 * 担当 コースチケット残高（日単位） 取得
 	 *
-	 * @param 会社コード
-	 * @param オフィスコード
-	 * @param 対象日付
-	 * @param 商品ID
+	 * @param companyCd		会社コード
+	 * @param tenpoGroupNo		店舗グループNO
+	 * @param startOpenDate	対象日付(開始)
+	 * @param endOpenDate		対象日付(開始)
+	 * @param isZeinuki		税抜表示判定
 	 * @return コースチケット残高
 	 */
 	public List<NetSalesReportDto> selectCouseRemainingDays(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki) {

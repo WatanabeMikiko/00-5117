@@ -284,7 +284,7 @@ public class Hmma021O5Page extends Hmma021Page {
 			this.month = Integer.valueOf(GrDate.timestampToStr(GrDate.addDate(GrDate.getSysTimestamp(), -1), "MM"));
 
 		//店舗グループセット
-		this.initTenpoGroup(true);
+		this.initTenpoGroup(false);
 
 		//日付が設定されていない場合設定
 		if (this.kijyunDate == null) {
