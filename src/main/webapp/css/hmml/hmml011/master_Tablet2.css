@@ -39,6 +39,7 @@ html							{font-size:62.5%;}
 body							{background:rgb(235,235,233); background:linear-gradient(0deg, rgba(235,235,233,1) 0%, rgba(251,251,251,1) 100%); background-attachment:fixed;}
 body							{font-size:1.6rem; font-feature-settings:"pkna"; font-family:"Hiragino Kaku Gothic Pro", "Meiryo", sans-serif; color:#333; line-height:1.4; letter-spacing:0.2px; text-justify:inter-character; word-break:break-all;}
 h1, h2, h3, h4, h5, h6		{font-weight:bold; line-height:1;}
+a									{color:#48a4b9; cursor:pointer;}
 .alert2							{display:block; padding:20px; background:#c03333; color:#fff; text-align:center;}
 .kaintitle						{padding:40px 24px 30px; font-size:30px; font-weight:normal; text-align:center;}
 .kaintitle span					{display:block; margin-top:12px; font-size:12px;}
@@ -117,7 +118,9 @@ footer .inner .btn .pager .slash			{font-size:1.2rem; padding:0 3px; transform:t
 .wrapper main.monsin article ul li section	.area_answer.textarea.over .count			{color:#aa0000;}
 .wrapper main.monsin article ul li section	.area_answer.textarea.over .count::before	{content:"";}
 .wrapper main.monsin article ul li section	.area_answer.textarea.over .count::after	{content:"文字オーバー";}
-
+.wrapper main.monsin article ul li section .area_file			{padding-bottom:8px;}
+.wrapper main.monsin article ul li section .area_file a.blank		{display:flex; justify-content:center; align-items:center; min-width:104px; width:fit-content; min-height:48px; margin-bottom:8px; padding:10px 12px; border:1px solid #e0e0e0; border-radius:4px; background:#fff; color:#48a4b9; line-height:1;}
+.wrapper main.monsin article ul li section .area_file a.blank::after		{margin-left:4px; font-family: 'Material Icons'; font-size:18px; content:"\e89e";}
 /* alert */
 .wrapper main.monsin article ul li section.group_alert									{outline:2px solid #aa000090; background:#fff9f9;}
 .wrapper main.monsin article ul li section.group_alert	.area_notice .item_alert		{display:block;}
@@ -126,6 +129,7 @@ footer .inner .btn .pager .slash			{font-size:1.2rem; padding:0 3px; transform:t
 
 
 /*------ hmml01112.html ------*/
+.hmml01112 .wrapper main.monsin article ul li section:nth-of-type(n+2) 							{margin-top:16px;}
 .hmml01112 .wrapper main.monsin article ul li section .item_req										{opacity:0.5; margin-bottom:4px; border: 1px solid #333; color:#333}
 .hmml01112 .wrapper main.monsin article ul li section .area_question									{opacity:0.7; margin-bottom:4px; font-size:1.4rem;}
 .hmml01112 .wrapper main.monsin article ul li section .area_answer p									{text-align:justify;}

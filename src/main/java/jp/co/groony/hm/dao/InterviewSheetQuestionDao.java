@@ -39,6 +39,8 @@ public interface InterviewSheetQuestionDao {
 			", question.reg_date " +
 			", question.upd_user " +
 			", question.upd_date " +
+			", question.file_name " +
+			", question.file_title " +
 		"FROM " +
 			"interview_sheet_question question " +
 		"WHERE " +
@@ -62,7 +64,9 @@ public interface InterviewSheetQuestionDao {
 			"	question.question_text , " +
 			"	question.question_kbn , " +
 			"	question.dsp_order , " +
-			"	question.required_flag " +
+			"	question.required_flag, " +
+			"	question.file_name , " +
+			"	question.file_title  " +
 			"from " +
 			"	interview_sheet_question question " +
 			"where " +

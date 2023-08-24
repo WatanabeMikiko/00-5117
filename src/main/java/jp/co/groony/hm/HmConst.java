@@ -4335,6 +4335,11 @@ public class HmConst {
 	 * 問診票フォルダの書き出し
 	 */
 	public static final String INTERVIEW_SHEET_FOLDER_NAME = "interview_sheet";
+	
+	/**
+	 * 質問フォルダ名
+	 */
+	public static final String QUESTIONERY_FOLDER_NAME = "question_file";
 
 	/**
 	 * 美容診断エクスポートフォルダ

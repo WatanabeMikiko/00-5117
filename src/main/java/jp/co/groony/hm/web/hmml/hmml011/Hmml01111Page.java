@@ -1,5 +1,6 @@
 package jp.co.groony.hm.web.hmml.hmml011;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -101,6 +102,12 @@ public class Hmml01111Page extends Hmml011Page {
 	 */
 	@PageScope
 	public String choicesTextFreeAnswer;
+	
+	/**
+	 *  ファイルタイトル
+	 */
+	@PageScope
+	public String fileTitle;
 
 	/**
 	 * 回答区分、0:単一回答、1:複数回答、2:自由回答
@@ -547,5 +554,27 @@ public class Hmml01111Page extends Hmml011Page {
 	@Override
 	public void setPageLimit(String pageLimit) {
 		this.pageLimit01111 = pageLimit;
+	}
+	
+	/**
+	 *質問ファイル Href オンクリック Onclick。
+	 * 
+	 * @return
+	 * @throws IOException
+	 */
+	public String getUploadedFileHref() throws IOException {
+		InterviewSheetQuestionChoicesDto isq = this.questionItems.get(this.questionIndex);
+		return this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY)
+				+ HmConst.COMPANY_FOLDER_NAME + "/" + isq.getCompanyCd() + "/" + HmConst.INTERVIEW_SHEET_FOLDER_NAME
+				+ "/" + HmConst.QUESTIONERY_FOLDER_NAME + "/" + isq.fileName + "?newwindow=true";
+	}
+
+	/**
+	 * FileNameのnullチェック
+	 * 
+	 * @return
+	 */
+	public boolean getFileNameNull() {
+		return null != this.questionItems.get(this.questionIndex).getFileName();
 	}
 }

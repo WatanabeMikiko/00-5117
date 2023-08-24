@@ -88,6 +88,16 @@ public class InterviewSheetQuestionDto implements Serializable {
 	 *  group choice texts
 	 */
 	public String choiceTexts;
+	
+	/**
+	 * ファイル名
+	 */
+	public String fileName;
+	
+	/**
+	 * ファイルタイトル
+	 */
+	public String fileTitle;
 
 	/**
 	 * 会社コードを取得します。
@@ -315,5 +325,33 @@ public class InterviewSheetQuestionDto implements Serializable {
 		this.choiceTexts = choiceTexts;
 	}
 	//for interview answer sheet 
+
+	/**
+	 * @return the fileName
+	 */
+	public String getFileName() {
+		return fileName;
+	}
+
+	/**
+	 * @param fileName the fileName to set
+	 */
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
+	}
+
+	/**
+	 * @return the fileTitle
+	 */
+	public String getFileTitle() {
+		return fileTitle;
+	}
+
+	/**
+	 * @param fileTitle the fileTitle to set
+	 */
+	public void setFileTitle(String fileTitle) {
+		this.fileTitle = fileTitle;
+	}
 	
 }

@@ -3,10 +3,16 @@
  */
 package jp.co.groony.hm.web.hmma.hmma090;
 
+import java.io.IOException;
 import java.util.List;
 
+import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.teeda.extension.util.UploadedFile;
+
 import jp.co.groony.hm.dao.InterviewSheetChoicesDao;
+import jp.co.groony.hm.dao.InterviewSheetQuestionDao;
 import jp.co.groony.hm.dto.InterviewSheetChoicesDto;
+import jp.co.groony.hm.dto.InterviewSheetQuestionDto;
 import jp.co.groony.util.GrDate;
 
 /**
@@ -18,9 +24,14 @@ import jp.co.groony.util.GrDate;
 public class Hmma090O1Logic extends Hmma090Logic {
 
 	/**
-	 * 問診票選択肢DAO
+	 * 問診票設問DAO
 	 */
 	public InterviewSheetChoicesDao interviewSheetChoicesDao;
+	
+	/**
+	 * 問診票選択肢DAO
+	 */
+	public InterviewSheetQuestionDao interviewSheetQuestionDao;
 
 	/**
 	 * 問診票選択肢リストの取得
@@ -101,6 +112,37 @@ public class Hmma090O1Logic extends Hmma090Logic {
 	public void delInterviewSheetChoices(Integer companyCd, Integer interviewSheetQuestionCd, Integer interviewSheetChoicesCd, boolean deleteFlg, String userId) {
 
 		interviewSheetChoicesDao.updateDeleteFlg(companyCd, interviewSheetQuestionCd, interviewSheetChoicesCd, deleteFlg, userId);
+
+	}
+
+	/**
+	 * 質問画像をアップロードします。
+	 * 
+	 * @param upFileQuestionary
+	 * @param folderPath
+	 * @param filename
+	 * @return
+	 * @throws IOException
+	 * @throws SRuntimeException
+	 */
+	public boolean uploadQuestioneryImageFile(final UploadedFile upFileQuestionary, String folderPath, String filename)
+			throws SRuntimeException, IOException {
+
+		StringBuffer sbPath = new StringBuffer();
+		sbPath.append(folderPath);
+		sbPath.append(filename);
+
+		// アップロード
+		this.hmCommonLogic.uploadFile(upFileQuestionary, sbPath.toString());
+		return true;
+	}
+
+	/**
+	 * 問診票設問の更新
+	 */
+	public void updInterviewSheetQuestion(InterviewSheetQuestionDto interviewSheetQuestionDto) {
+
+		interviewSheetQuestionDao.update(interviewSheetQuestionDto);
 
 	}
 }

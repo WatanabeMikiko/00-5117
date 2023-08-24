@@ -31,6 +31,16 @@ public class InterviewSheetQuestionChoicesDto implements Serializable {
 	 * 設問
 	 */
 	public String questionText;
+	
+	/**
+	 * ファイル名
+	 */
+	public String fileName;
+	
+	/**
+	 * ファイルタイトル
+	 */
+	public String fileTitle;
 
 	/**
 	 * 回答区分、0:単一回答、1:複数回答、2:自由回答
@@ -268,4 +278,33 @@ public class InterviewSheetQuestionChoicesDto implements Serializable {
 		this.errorFlag = errorFlag;
 	}
 
+	/**
+	 * @return the fileName
+	 */
+	public String getFileName() {
+		return fileName;
+	}
+
+	/**
+	 * @param fileName the fileName to set
+	 */
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
+	}
+
+	/**
+	 * @return the fileTitle
+	 */
+	public String getFileTitle() {
+		return fileTitle;
+	}
+
+	/**
+	 * @param fileTitle the fileTitle to set
+	 */
+	public void setFileTitle(String fileTitle) {
+		this.fileTitle = fileTitle;
+	}
+
+	
 }

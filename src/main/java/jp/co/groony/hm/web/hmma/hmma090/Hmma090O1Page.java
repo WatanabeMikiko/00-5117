@@ -1,5 +1,7 @@
 package jp.co.groony.hm.web.hmma.hmma090;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,10 +14,12 @@ import org.seasar.teeda.extension.annotation.validator.Length;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.RegularExpression;
 import org.seasar.teeda.extension.annotation.validator.Required;
+import org.seasar.teeda.extension.util.UploadedFile;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.InterviewSheetChoicesDto;
 import jp.co.groony.hm.dto.InterviewSheetQuestionDto;
+import jp.co.groony.util.GrFile;
 
 /**
  * 問診票選択肢設定
@@ -116,6 +120,27 @@ public class Hmma090O1Page extends Hmma090Page {
 	@PageScope
 	public int interviewSheetChoicesDtoIndex;
 
+	/**
+	 * ファイル名
+	 */
+	@PageScope
+	public String fileName;
+
+	/**
+	 * ファイルタイトル
+	 */
+	@PageScope
+	@Required(target = "doQuestionnaireFileUpLoad")
+	@Length(maximum = 30, target = "doQuestionnaireFileUpLoad")
+	public String fileTitle;
+
+	/**
+	 * アンケートファイル。
+	 */
+	@PageScope
+	@Required(target = "doQuestionnaireFileUpLoad")
+	public UploadedFile questionnaireFile;
+
 	/*-----------------------------------------------*/
 	/*-画面メンバ									-*/
 	/*-----------------------------------------------*/
@@ -193,6 +218,9 @@ public class Hmma090O1Page extends Hmma090Page {
 			this.dspKbnForIns = "0";
 			if (0 <= idx) {
 				this.questionTextForDsp = this.interviewSheetQuestionDtoItems.get(idx).getQuestionText();
+
+				this.fileName = this.interviewSheetQuestionDtoItems.get(idx).getFileName();
+				this.fileTitle = this.interviewSheetQuestionDtoItems.get(idx).getFileTitle();
 
 				// 一覧項目初期値
 				this.interviewSheetQuestionCd = this.interviewSheetQuestionDtoItems.get(idx)
@@ -346,6 +374,91 @@ public class Hmma090O1Page extends Hmma090Page {
 
 	}
 
+	/**
+	 * 設問ファイルのアップロード。
+	 * 
+	 * @throws IOException
+	 * @throws SRuntimeException
+	 */
+	public Class<?> doQuestionnaireFileUpLoad() throws SRuntimeException, IOException {
+
+		// アップロードファイル拡張子チェック
+		if (false == (GrFile.isImageFile(this.questionnaireFile.getName(), false)
+				|| GrFile.ispdfFile(this.questionnaireFile.getName()))) {
+			Object[] args = { this.questionnaireFile.getName() };
+			// Wapp0029=アップロードファイル（{0}）は無効なファイルです。<br/>jpg・gif・png・
+			// pdfいずれかの形式のファイルをアップロードして下さい。
+			throw new SRuntimeException("Wapp0029", args);
+		}
+
+		// 更新前に既存のファイルを削除します。
+		if (null != this.fileName) {
+			File delFile = new File(getQuestionnaireFileFolderPath(), fileName);
+			delFile.delete();
+		}
+
+		this.fileName = this.interviewSheetQuestionCd.toString() + "."
+				+ GrFile.getExtention(questionnaireFile.getName());
+
+		boolean uplQuestionnaireFile = this.hmma090O1Logic.uploadQuestioneryImageFile(this.questionnaireFile,
+				getQuestionnaireFileFolderPath(), this.fileName);
+		if (uplQuestionnaireFile) {
+			InterviewSheetQuestionDto isq = this.interviewSheetQuestionDtoItems
+					.get(this.interviewSheetQuestionDtoIndex);
+			isq.setFileName(fileName);
+			isq.setFileTitle(fileTitle);
+			isq.setUpdUser(this.getHansokuUserDto().getHaUserId());
+			// 更新
+			this.hmma090O1Logic.updInterviewSheetQuestion(isq);
+		}
+
+		return null;
+	}
+
+	/**
+	 * 設問ファイルの削除。
+	 */
+	public Class<?> doQuestionnaireFileDelete() throws IOException {
+
+		if (null != this.fileName) {
+			File delFile = new File(getQuestionnaireFileFolderPath(), this.fileName);
+			delFile.delete();
+		}
+
+		InterviewSheetQuestionDto isq = this.interviewSheetQuestionDtoItems.get(this.interviewSheetQuestionDtoIndex);
+		isq.setFileName(null);
+		isq.setFileTitle(null);
+		isq.setUpdUser(this.getHansokuUserDto().getHaUserId());
+
+		// 更新
+		this.hmma090O1Logic.updInterviewSheetQuestion(isq);
+		search();
+
+		return null;
+	}
+
+	/**
+	 *  設問ファイルのフォルダーパスを取得します。
+	 * 
+	 * @return
+	 * @throws IOException
+	 */
+	private String getQuestionnaireFileFolderPath() throws IOException {
+		StringBuffer sbFullPath = new StringBuffer();
+		sbFullPath.append(this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY));
+		sbFullPath.append(File.separator);
+		sbFullPath.append(HmConst.COMPANY_FOLDER_NAME);
+		sbFullPath.append(File.separator);
+		sbFullPath.append(this.getHansokuUserDto().getCompanyCd());
+		sbFullPath.append(File.separator);
+		sbFullPath.append(HmConst.INTERVIEW_SHEET_FOLDER_NAME);
+		sbFullPath.append(File.separator);
+		sbFullPath.append(HmConst.QUESTIONERY_FOLDER_NAME);
+		sbFullPath.append(File.separator);
+
+		return sbFullPath.toString();
+	}
+
 	/*----------------------------------------------*/
 	/* ページ遷移メソッド */
 	/*----------------------------------------------*/
@@ -388,6 +501,33 @@ public class Hmma090O1Page extends Hmma090Page {
 		return null;
 	}
 
+	/**
+	 * 質問ファイル Href オンクリック Onclick。
+	 * 
+	 * @return
+	 * @throws IOException
+	 */
+	public String getUploadedFileHref() throws IOException {
+		InterviewSheetQuestionDto isq = this.interviewSheetQuestionDtoItems.get(this.interviewSheetQuestionDtoIndex);
+		return this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY) + HmConst.COMPANY_FOLDER_NAME + "/"
+				+ isq.getCompanyCd() + "/" + HmConst.INTERVIEW_SHEET_FOLDER_NAME + "/" + HmConst.QUESTIONERY_FOLDER_NAME
+				+ "/" + isq.fileName + "?newwindow=true";
+	}
+
+	/**
+	 * Hide if free answer
+	 *
+	 * @return
+	 */
+	public String getnonFreeAnswerStyle() {
+		String style = "";
+		if (interviewSheetQuestionDtoItems.get(interviewSheetQuestionDtoIndex).getQuestionKbn()
+				.equals(HmConst.INTERVIEW_ANS_CHOICE_FREE)) {
+			style = "display: none;";
+		}
+
+		return style;
+	}
 	/*-----------------------------------------------*/
 	/*-画面遷移										-*/
 	/*-----------------------------------------------*/
@@ -413,5 +553,4 @@ public class Hmma090O1Page extends Hmma090Page {
 
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
-
 }

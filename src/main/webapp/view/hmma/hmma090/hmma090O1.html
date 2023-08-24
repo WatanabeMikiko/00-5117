@@ -10,9 +10,10 @@ xml:lang="ja" lang="ja">
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090O1.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma090/hmma090.js"></script>
 </head>
 <body>
-<form id="hmma090O1Form" onSubmit="return doubleSubmitChk()">
+<form id="hmma090O1Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
 
 <div id="subMenu">
 	<div id="subMenuRight" class="subMenuLinks">
@@ -24,6 +25,9 @@ xml:lang="ja" lang="ja">
 	<p>
 		セルフ属性登録に表示する問診票の設問を設定します。
 	</p>
+	<p>
+		 ※回答区分が自由回答の場合、選択肢は使用されません。
+	</p>
 </div>
 
 <!-- 標準メッセージ -->
@@ -33,9 +37,9 @@ xml:lang="ja" lang="ja">
 	</div>
 </div>
 
-<table width="100%">
+<table width="100%" id="nonFreeAnswer" style="dummy">
 	<tr>
-		<td class="">
+		<td>
 			<h3><img src="../../../img/hmma/icon/plus2.gif" />選択肢の新規追加</h3>
 
 			<div class="pl15 pr15 mb0">
@@ -94,7 +98,7 @@ xml:lang="ja" lang="ja">
 		<td>
 
 		<div class="tableBackBottom">
-			<h3 class="mb0">選択肢一度</h3>
+			<h3 class="mb0">選択肢一覧</h3>
 			<!-- メールリスト -->
 			<table width="100%" class="maillist">
 				<tr class="maillist_title">
@@ -145,11 +149,39 @@ xml:lang="ja" lang="ja">
 		</div>
 		</td>
 	</tr>
+	<tr>
+		<td  class="tableBackBottom pt10 pb10 pl15 pr15">
+			<a class="centerAuto btn btn_5c"  onclick="linkSubmit('doUpdate');">保存</a>
+			<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+		</td>
+	</tr>
 </table>
 
-	<div class="tableBack pt10 pb10 pl15 pr15">
-		<a class="centerAuto btn btn_5c"  onclick="linkSubmit('doUpdate');">保存</a>
-		<input type="submit" id="doUpdate" onclick="return saveConfirm();" style="display:none;"/>
+	<div class="tableBackBottom">
+		<h3 class="mb0">設問のファイル</h3>
+		<div class="tableBack pt10 pb10 pl15 pr15">
+		    <p> 画像又はPDFを選択してください。 <br /> (登録可能なファイル形式:JPEG, PNG, GIF, PDF) 。 </p><br />
+		    <p> タイトル(全角30文字以内) 。 </p>
+		    <input type="text" class="inputText" id="fileTitle" title="タイトル" onkeypress="enterCancel(event||window.event);" style="width:25%;" maxlength="30" />
+		    <span id="fileTitleMessage" class="valimes" /><br /><br />
+		    <table>
+		        <tr>
+		            <td>
+		                <input type="file" id="questionnaireFile" title="ファイル" />
+		                <span id="questionnaireFileMessage" class="valimes" /><br /><br />
+		                <a class="btn btn_10c fleft mr2 bold" onclick="linkSubmit('doQuestionnaireFileUpLoad');">ファイル登録</a>
+		                <input type="submit" id="doQuestionnaireFileUpLoad" onclick="return insertConfirm();" style="display: none;" /><br /><br />
+		            </td>
+		        </tr>
+		    </table><br />
+		    <p>
+		        <a id="uploadedFile" href="dummy" target= "_blank">
+		            <span id="fileName" />
+		        </a>
+		    </p><br />
+		    <a class="btn btn_10c fleft mr2 bold" onclick="linkSubmit('doQuestionnaireFileDelete');">ファイル削除</a>
+		    <input type="submit" id="doQuestionnaireFileDelete" onclick="return deleteConfirm();" style="display:none;" /><br /><br />
+		</div>
 	</div>
 
 	<div class="tableBack pt10 pl15 pr15 pb10">

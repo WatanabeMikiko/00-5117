@@ -3,6 +3,7 @@
  */
 package jp.co.groony.hm.web.hmma.hmma090;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -124,6 +125,12 @@ public class Hmma090O0Page extends Hmma090Page {
 	 */
 	@SubapplicationScope
 	public int interviewSheetQuestionDtoIndex;
+	
+	/**
+	 *  ファイルタイトル
+	 */
+	@SubapplicationScope
+	public String fileTitle;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目 */
@@ -397,45 +404,25 @@ public class Hmma090O0Page extends Hmma090Page {
 	}
 
 	/**
-	 * 偶数行と奇数行の色を変えるダイナミックプロパティ
-	 * 
-	 * @return cssのクラス名
-	 */
-	public String getDoHmma090O1LinkClass() {
-
-		String clss = "btn btn_6c mr10";
-
-		if (interviewSheetQuestionDtoItems.get(interviewSheetQuestionDtoIndex).getQuestionKbn()
-				.equals(HmConst.INTERVIEW_ANS_CHOICE_FREE)) {
-			clss = "btn btn_6c mr10 disabled ";
-		}
-
-		return clss;
-	}
-
-	/**
-	 * 偶数行と奇数行の色を変えるダイナミックプロパティ
-	 * 
-	 * @return cssのクラス名
-	 */
-	public boolean getdoHmma090O1Disabled() {
-
-		if (interviewSheetQuestionDtoItems.get(interviewSheetQuestionDtoIndex).getQuestionKbn()
-				.equals(HmConst.INTERVIEW_ANS_CHOICE_FREE)) {
-			return true;
-		} else {
-			return false;
-		}
-
-	}
-
-	/**
 	 * 空サブミット用のダミー
 	 * 
 	 * @return
 	 */
 	public Class<?> doReflesh() {
 		return null;
+	}
+
+	/**
+	 * 質問ファイル Href オンクリック Onclick。
+	 * 
+	 * @return
+	 * @throws IOException
+	 */
+	public String getUploadedFileHref() throws IOException {
+		InterviewSheetQuestionDto isq = this.interviewSheetQuestionDtoItems.get(this.interviewSheetQuestionDtoIndex);
+		return this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY) + HmConst.COMPANY_FOLDER_NAME + "/"
+				+ isq.getCompanyCd() + "/" + HmConst.INTERVIEW_SHEET_FOLDER_NAME + "/" + HmConst.QUESTIONERY_FOLDER_NAME
+				+ "/" + isq.fileName + "?newwindow=true";
 	}
 
 	/*----------------------------------------------*/
@@ -450,5 +437,4 @@ public class Hmma090O0Page extends Hmma090Page {
 
 		return HmConst.HMMA_LAYOUT_HTML;
 	}
-
 }

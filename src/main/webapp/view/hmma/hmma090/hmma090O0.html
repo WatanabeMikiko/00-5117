@@ -27,6 +27,9 @@ xml:lang="ja" lang="ja">
 	<p>
 		セルフ属性登録に表示する問診票の設問を設定します。
 	</p>
+	<p>
+		 設問にファイルを添付する場合は一度設問を保存してから、再度編集時にファイルを添付してください 。
+	</p>
 </div>
 
 <!-- 標準メッセージ -->
@@ -129,6 +132,9 @@ xml:lang="ja" lang="ja">
 						<td class="nowrap">
 							<p>必須</p>
 						</td>
+						<td width="10%" class="nowrap">
+							<p>ファイル</p>
+						</td>
 						<td width="8%" class="end nowrap">
 							<p>編集</p>
 						</td>
@@ -170,9 +176,13 @@ xml:lang="ja" lang="ja">
 							<input type="checkbox" id="requiredFlag"/><label for="requiredFlag" class="pl3">&nbsp;必須</label>
 							<input type="hidden" id="requiredFlag" />
 						</td>
+						<td class="nowrap">
+							<p align="left"><a id="uploadedFile" href="dummy" target= "_blank">
+								<span  id="fileTitle"></span></a></p>
+						</td>
 						<td class="nowrap" width="5%">
 							<a class="btn btn_6c mr10" id="doHmma090O1Link" onclick="dummy"><img src="../../../img/hmma/icon/edit.gif" />編集する</a>
-							<input type="submit" id="doHmma090O1" style="display:none;" disabled="dummy"/>
+							<input type="submit" id="doHmma090O1" style="display:none;"/>
 							<input type="hidden" id="interviewSheetQuestionDtoIndex-x"/>
 						</td>
 					  	<td width="60">
