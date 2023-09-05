@@ -354,37 +354,51 @@ public class Hmma021O3Page extends Hmma021Page {
 		}
 
 		// コースチケット 残高集計
-		List<NetSalesReportDto> usedTicketReceivableList =  this.hmma021O3Logic.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(),
-		Integer.valueOf(this.schTenpoGroup), GrDate.dateToStr(this.startDate, "yyyyMMdd"),
-		GrDate.dateToStr(this.endDate, "yyyyMMdd"), this.dispZeinuki);
+		List<NetSalesReportDto> usedTicketReceivableList = null;
 		Map<String, Long> usedTicketReceivableTotalMap = new HashMap<String,Long>();
-		for (NetSalesReportDto ntsrDto : usedTicketReceivableList) {
-			if (ntsrDto.getOfficeCd() != null && ntsrDto.getNsOpenDate() != null ) {
-				String keyCode = String.valueOf(ntsrDto.getOfficeCd() +  GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
-				usedTicketReceivableTotalMap.put(keyCode, ntsrDto.getUsedTicketReceivable());
+		String keyCode = null;
+		List<Integer> oneTenpoNoList = this.tenpoGroupLogic.getOneTenpoNoList(
+				this.hansokuUserDto.getCompanyCd()
+				, Integer.valueOf(this.schTenpoGroup));
+		for (Integer tgNo : oneTenpoNoList) {
+			usedTicketReceivableList = this.hmma021O3Logic.selectCouseRemainingDays(
+					this.hansokuUserDto.getCompanyCd()
+					, tgNo
+					, GrDate.dateToStr(this.startDate, "yyyyMMdd")
+					, GrDate.dateToStr(this.endDate, "yyyyMMdd")
+					, this.dispZeinuki
+					);
+			for (NetSalesReportDto ntsrDto : usedTicketReceivableList) {
+				if (ntsrDto.getOfficeCd() != null && ntsrDto.getNsOpenDate() != null ) {
+					keyCode = String.valueOf(ntsrDto.getOfficeCd()	+
+							GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
+					usedTicketReceivableTotalMap.put(keyCode, ntsrDto.getUsedTicketReceivable());
+				}
 			}
 		}
 
+		Integer schOfficeCd = null;
+		Long usedTicketReceivable = null;
 		for (NetSalesReportDto ntsrDto : this.netSalesReportItems) {
 
-			Integer schOfficeCd = ntsrDto.getOfficeCd();
+			schOfficeCd = ntsrDto.getOfficeCd();
 
 			//チケット残高合計
 			this.usedTicketReceivableTotal = 0L;
 			// コースチケット 残高合計
 			if (ntsrDto.getOfficeCd() != null && ntsrDto.getNsOpenDate() == null ) {
-				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + GrDate.dateToStr(this.endDate,"yyyyMMdd"));
-				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
+				keyCode = String.valueOf(ntsrDto.getOfficeCd() + GrDate.dateToStr(this.endDate,"yyyyMMdd"));
+				usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
 				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 			} else {
-				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
-				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
+				keyCode = String.valueOf(ntsrDto.getOfficeCd() +
+						GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
+				usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
 				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 			}
 			// チャージチケット 残高合計
 			this.usedTicketReceivableTotal += this.hmma021O3Logic
 					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, null);
-
 
 			//純売上(総売上 - 売掛金 + 売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTotalSales() - ntsrDto.getReceivableSales() + ntsrDto.getPaymentReceivable());
