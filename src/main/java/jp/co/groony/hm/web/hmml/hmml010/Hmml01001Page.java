@@ -42,7 +42,7 @@ public class Hmml01001Page extends Hmml010Page {
 	 */
 	@PageScope
 	public List<ReservationDetailsDto> serviceItems;
-	
+
 	/**
 	 * 商品グループ名
 	 */
@@ -161,8 +161,8 @@ public class Hmml01001Page extends Hmml010Page {
 			this.serviceItems = hmml01001Logic.getServiceItemList(this.rsvGoodsGroupDtoItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvCourseTicketItems);
 			this.serviceTotalTime = hmml01001Logic.getServiceTotalTime(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 		}
-		
-		
+
+
 		this.lmGoodsDispTaxKbn = hmml01001Logic.getLmGoodsPriceTaxKbn(this.sOfficeCd);
 		// 選択されたサービスの合計料金
 		this.serviceTotalPrice = hmml01001Logic.getServiceTotalPriceIncledeMitei(this.sCompanyCd, this.sOfficeCd, this.rsvMiteiItems, this.rsvGoodsGroupDtoItems);
@@ -175,14 +175,14 @@ public class Hmml01001Page extends Hmml010Page {
 				goodsIdList.add((String)rdDto.getGoodsId());
 			}
 		}
-		
+
 		//サービスリストのコースチケット利用には商品IDが入っていない(回目が入っている)ので選択したチケット詳細から商品IDを追加
 		if (this.selectedSalesCourseTicketsDetailsDtoItems != null) {
 			for (SalesCourseTicketsDetailsDto sctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
 				goodsIdList.add(sctdDto.getGoodsId());
 			}
 		}
-		
+
 		//Add the product ID from the selected ticket details because the product ID is not included in the monthly membership ticket use in the service list (the number of times is included)
 		if(this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
 			for(SalesMonthlyMembershipFeeTicketsDto smmfp : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
@@ -241,7 +241,7 @@ public class Hmml01001Page extends Hmml010Page {
 				goodsIdList.add(detail.getGoodsId());
 			}
 		}
-		
+
 		this.hmmlDataDto.setGoodsGroupList(null);				// 商品グループリスト
 		this.hmmlDataDto.setGoodsNameList(goodsNameList);		// 商品名リスト
 		this.hmmlDataDto.setGoodsIdList(goodsIdList);			// 商品ID
@@ -255,7 +255,7 @@ public class Hmml01001Page extends Hmml010Page {
 			this.hmmlDataDto.setRsvWorkTimeHour(GrDate.timestampToStr(GrDate.calendarToTimestamp(this.serviceTotalTime), "H"));
 			this.hmmlDataDto.setRsvWorkTimeMinute(GrDate.timestampToStr(GrDate.calendarToTimestamp(this.serviceTotalTime), "m"));
 		}
-		
+
 		// 予約 合計料金 設定
 		this.hmmlDataDto.setServiceTotalPrice(this.serviceTotalPrice);
 		// 予約 合計料金（総額表示） 設定
@@ -307,14 +307,11 @@ public class Hmml01001Page extends Hmml010Page {
 		this.tantouDataDir = this.col.getHaUserDataDir();
 
 		if (this.tantouId != null) {
-			if(this.ticketsSelectedFlg == true || this.monthlyMembershipFeePaymentSelectedFlg == true) {
-				this.serviceTotalTime.add(Calendar.MINUTE, this.hmml01001Logic.getAdjustmentTimeTotal(this.sCompanyCd, this.tantouId, this.serviceItems));
-				
-				// 予約 施術合計時間 設定
-				this.hmmlDataDto.setRsvWorkTimeHour(GrDate.timestampToStr(GrDate.calendarToTimestamp(this.serviceTotalTime), "H"));
-				this.hmmlDataDto.setRsvWorkTimeMinute(GrDate.timestampToStr(GrDate.calendarToTimestamp(this.serviceTotalTime), "m"));
-			}
-			
+			this.serviceTotalTime.add(Calendar.MINUTE, this.hmml01001Logic.getAdjustmentTimeTotal(this.sCompanyCd, this.tantouId, this.serviceItems));
+
+			// 予約 施術合計時間 設定
+			this.hmmlDataDto.setRsvWorkTimeHour(GrDate.timestampToStr(GrDate.calendarToTimestamp(this.serviceTotalTime), "H"));
+			this.hmmlDataDto.setRsvWorkTimeMinute(GrDate.timestampToStr(GrDate.calendarToTimestamp(this.serviceTotalTime), "m"));
 		}
 
 		if (this.customizeHotyogaFlg || this.customizeOMGFlg) {

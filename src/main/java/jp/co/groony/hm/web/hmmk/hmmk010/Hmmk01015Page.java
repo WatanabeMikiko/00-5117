@@ -100,7 +100,7 @@ public class Hmmk01015Page extends Hmmk010Page {
 	 * 指名無し枠数
 	 */
 	private int scNotNominateCapacity = 0;
-	
+
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
 	/*----------------------------------------------*/
@@ -143,21 +143,21 @@ public class Hmmk01015Page extends Hmmk010Page {
 				goodsIdList.add((String)rdDto.getGoodsId());
 			}
 		}
-		
+
 		//サービスリストのコースチケット利用には商品IDが入っていない(回目が入っている)ので選択したチケット詳細から商品IDを追加
 		if (this.selectedSalesCourseTicketsDetailsDtoItems != null) {
 			for (SalesCourseTicketsDetailsDto sctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
 				goodsIdList.add(sctdDto.getGoodsId());
 			}
 		}
-		
+
 		//サービス一覧の月額利用券にプロダクトIDが含まれていないため、選択したチケット詳細からプロダクトIDを追加（回数を含む）
 		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
 			for (SalesMonthlyMembershipFeeTicketsDto smmftDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
 				goodsIdList.add(smmftDto.getGoodsId());
 			}
 		}
-		
+
 		// 担当者リスト
 		this.staffDtoItems = this.hmmk01015Logic.getHansokuUserDataList(this.kokyakuLoginDto.getCompanyCd(), this.officeCd, goodsIdList);
 
@@ -208,9 +208,7 @@ public class Hmmk01015Page extends Hmmk010Page {
 		}
 
 		if (this.tantouId != null) {
-			if (this.ticketsSelectedFlg || this.monthlyMembershipFeePaymentSelectedFlg) {
-				this.serviceTotalTime.add(Calendar.MINUTE, this.hmmk01015Logic.getAdjustmentTimeTotal(this.sessionCompanyCd, this.tantouId, this.serviceItems));
-			}
+			this.serviceTotalTime.add(Calendar.MINUTE, this.hmmk01015Logic.getAdjustmentTimeTotal(this.sessionCompanyCd, this.tantouId, this.serviceItems));
 		}
 
 		if(this.customizeOMGFlg){
@@ -296,7 +294,7 @@ public class Hmmk01015Page extends Hmmk010Page {
 
 		return h*60 + m;
 	}
-	
+
 	/**
 	 * 予約 施術時間合計を分表示
 	 */
