@@ -1336,4 +1336,18 @@ public class Hmma02816Page extends Hmma028Page {
 	public String getKyaHpUrlLinkHref() {
 		return this.kyaHpUrl;
 	}
+	
+	/**
+	 * 電話番号有無
+	 * 
+	 * @return
+	 */
+	public boolean isKyaTelDisp() {
+
+		if (!GrStr.isBlank(kyaTel)) {
+			return true;
+		}
+
+		return false;
+	}
 }
