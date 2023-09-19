@@ -20,9 +20,9 @@
             <h3>
               <img src="../../../img/hmma/icon/search.png" />検索
             </h3>
-            <div class="pl15 pr15">
-              <table width="40%">
-                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+            <div class="searchTable">
+              <table >
+                <tr style="height:30px;  line-height:13px; line-height:13px;">
                   <th>予約年月日</th>
                   <td style="width: 350px;">
                     <input type="text" class="inputText" id="schReservationDateFrom" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" /> ～ <input type="text" class="inputText" id="schReservationDateTo" style="ime-mode: disabled; width: 120px;" onkeypress="enterCancel(event||window.event,'doSearch');" />
@@ -32,7 +32,7 @@
                     <input type="text" class="inputText" id="schHaUserName" title="担当者" style="ime-mode: disabled;" onkeypress="enterCancel(event||window.event,'doSearch');" />
                   </td>
                 </tr>
-                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+                <tr style="height:30px;  line-height:13px; line-height:13px;">
                   <th style="width: auto;">
                     <p>同期日</p>
                   </th>
@@ -47,7 +47,7 @@
                   </td>
                   <th style="width: auto;"></th>
                 </tr>
-                <tr style="height:30px;  line-height:13px; /line-height:13px;">
+                <tr style="height:30px;  line-height:13px; line-height:13px;">
                   <th style="width: auto;">
                     <p>エラー日</p>
                   </th>
@@ -62,14 +62,13 @@
                   </td>
                   <th style="width: auto;"></th>
                 </tr>
-                <tr style="height:30px;  line-height:13px; /line-height:13px;">
-                  <td height="32" colspan="4">
-                    <label>
+                <tr style="height:30px;  line-height:13px; line-height:13px;">
+                  <th>
+                    <div style="display: flex; align-items: center;">
                       <input type="checkbox" id="setErrorDeleteFlg" name="selChk" onclick="linkSubmit('doSearch'); " />
-                      <strong> 削除されたエラーを表示</strong>
-                    </label>
-                    <br />
-                  </td>
+                      <label for="setErrorDeleteFlg" style="margin-left: 10px;">削除されたエラーを表示</label>
+                    </div>
+                  </th>
                 </tr>
               </table>
             </div>
