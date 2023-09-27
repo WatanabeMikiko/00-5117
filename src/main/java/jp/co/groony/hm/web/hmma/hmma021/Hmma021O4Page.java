@@ -371,34 +371,20 @@ public class Hmma021O4Page extends Hmma021Page {
 		}
 
 		// コースチケット 残高集計
-		List<NetSalesReportDto> usedTicketReceivableList = null;
+		List<NetSalesReportDto> usedTicketReceivableList =  this.hmma021O4Logic.selectCouseRemainingDays(this.hansokuUserDto.getCompanyCd(),
+		Integer.valueOf(this.schTenpoGroup), GrDate.dateToStr(this.startDate, "yyyyMMdd"),
+		GrDate.dateToStr(this.endDate, "yyyyMMdd"), this.dispZeinuki);
 		Map<String, Long> usedTicketReceivableTotalMap = new HashMap<String,Long>();
-		String keyCode = null;
-		List<Integer> oneTenpoNoList = this.tenpoGroupLogic.getOneTenpoNoList(
-				this.hansokuUserDto.getCompanyCd()
-				, Integer.valueOf(this.schTenpoGroup));
-		for (Integer tgNo : oneTenpoNoList) {
-			usedTicketReceivableList = this.hmma021O4Logic.selectCouseRemainingDays(
-					this.hansokuUserDto.getCompanyCd()
-					, tgNo
-					, GrDate.dateToStr(this.startDate, "yyyyMMdd")
-					, GrDate.dateToStr(this.endDate, "yyyyMMdd")
-					, this.dispZeinuki
-					);
-			for (NetSalesReportDto ntsrDto : usedTicketReceivableList) {
-				if (ntsrDto.getOfficeCd() != null && ntsrDto.getHaUserId() != null && ntsrDto.getNsOpenDate() != null ) {
-					keyCode = String.valueOf(ntsrDto.getOfficeCd() + ntsrDto.getHaUserId() +
-							GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
-					usedTicketReceivableTotalMap.put(keyCode, ntsrDto.getUsedTicketReceivable());
-				}
+		for (NetSalesReportDto ntsrDto : usedTicketReceivableList) {
+			if (ntsrDto.getOfficeCd() != null && ntsrDto.getHaUserId() != null  && ntsrDto.getNsOpenDate() != null ) {
+				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + ntsrDto.getHaUserId() + GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
+				usedTicketReceivableTotalMap.put(keyCode, ntsrDto.getUsedTicketReceivable());
 			}
 		}
 
-		Integer schOfficeCd = null;
-		Long usedTicketReceivable = null;
 		for (NetSalesReportDto ntsrDto : this.netSalesReportItems) {
 
-			schOfficeCd = ntsrDto.getOfficeCd();
+			Integer schOfficeCd = ntsrDto.getOfficeCd();
 			Date targetDate = this.endDate;
 
 			if (this.isTenpoGroupKbnOne()) {
@@ -409,14 +395,12 @@ public class Hmma021O4Page extends Hmma021Page {
 			this.usedTicketReceivableTotal = 0L;
 			// コースチケット 残高合計
 			if (ntsrDto.getOfficeCd() != null && ntsrDto.getHaUserId() != null  && ntsrDto.getNsOpenDate() == null ) {
-				keyCode = String.valueOf(ntsrDto.getOfficeCd() + ntsrDto.getHaUserId() +
-						GrDate.dateToStr(this.endDate,"yyyyMMdd"));
-				usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
+				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + ntsrDto.getHaUserId() + GrDate.dateToStr(this.endDate,"yyyyMMdd"));
+				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
 				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 			} else {
-				keyCode = String.valueOf(ntsrDto.getOfficeCd() + ntsrDto.getHaUserId() +
-						GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
-				usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
+				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + ntsrDto.getHaUserId() + GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
+				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
 				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 			}
 			// チャージチケット 残高合計

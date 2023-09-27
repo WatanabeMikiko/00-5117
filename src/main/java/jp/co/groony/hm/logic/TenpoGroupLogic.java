@@ -6,8 +6,6 @@ package jp.co.groony.hm.logic;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.seasar.framework.exception.SRuntimeException;
-
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.HansokuUserDao;
 import jp.co.groony.hm.dao.TenpoGroupDao;
@@ -17,6 +15,8 @@ import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.dto.TenpoGroupMappingDto;
 import jp.co.groony.util.GrStr;
+
+import org.seasar.framework.exception.SRuntimeException;
 
 
 
@@ -566,17 +566,5 @@ public class TenpoGroupLogic{
 		}
 		//フォーム型店舗リストを返す。
 		return tgFormLis;
-	}
-
-
-	/**
-	 * 店舗グループに所属している店舗の単独店舗グループNOリストを取得する。
-	 * @param companyCd 会社コード
-	 * @param tenpoGroupNo 店舗グループNO
-	 * @return 単独店舗グループNOリスト
-	 */
-	public List<Integer> getOneTenpoNoList(Integer companyCd, Integer tenpoGroupNo) {
-		List<Integer> oneTenpoNoList = this.tenpoGroupDao.selectOneTenpoNoList(companyCd, tenpoGroupNo);
-		return oneTenpoNoList;
 	}
 }

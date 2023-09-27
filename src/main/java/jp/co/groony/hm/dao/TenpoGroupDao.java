@@ -696,31 +696,4 @@ public interface TenpoGroupDao {
 	)
 	@Arguments({"companyCd", "tenpoGroupNo" })
 	public List<TenpoGroupDto> selectTenpoGroupList(Integer companyCd, List<Integer> tenpoGroupNo);
-
-	/*
-	 * 店舗グループに所属している店舗の単独店舗グループNOリストを取得する。
-	 * @param companyCd 会社コード
-	 * @param tenpoGroupNo 店舗グループNO
-	 * @return 単独店舗グループNOリスト
-	 */
-	@Sql(
-		"SELECT " +
-		"	tg.tenpo_group_no " +
-//		"	, tgm.office_cd " +
-		"FROM tenpo_group tg " +
-		"INNER JOIN tenpo_group_mapping tgm " +
-		"ON tgm.company_cd = tg.company_cd " +
-		"AND tgm.tenpo_group_no = tg.tenpo_group_no " +
-		"AND tg.tenpo_group_kbn = '1' " +
-		"WHERE tg.company_cd = /*companyCd*/12289 " +
-		"AND EXISTS ( " +
-		"	SELECT 1 " +
-		"	FROM tenpo_group_mapping tgm2 " +
-		"	WHERE tgm2.company_cd = tgm.company_cd " +
-		"	AND tgm2.office_cd = tgm.office_cd " +
-		"	AND tgm2.tenpo_group_no = /*tenpoGroupNo*/12291 " +
-		");"
-	)
-	@Arguments({"companyCd", "tenpoGroupNo" })
-	public List<Integer> selectOneTenpoNoList(Integer companyCd, Integer tenpoGroupNo);
 }
