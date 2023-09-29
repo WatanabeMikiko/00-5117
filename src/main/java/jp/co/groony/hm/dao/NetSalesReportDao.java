@@ -2375,6 +2375,7 @@ public interface NetSalesReportDao {
 				", s.office_cd " +
 				", s.sal_term_id " +
 				", s.sales_no " +
+				", sd.sales_details_no " +
 				", s.sal_open_date " +
 				", COALESCE(sd.sad_sale_proceeds, 0) AS sad_sale_proceeds " +
 				", COALESCE(sdt.consumption_tax, 0) AS consumption_tax " +
@@ -2404,6 +2405,7 @@ public interface NetSalesReportDao {
 				",sct.sales_course_tickets_no " +
 				",sctd.sales_round_no " +
 				",sct.sales_no " +
+				",sct.sales_details_no " +
 				",sctd.sale_proceeds " +
 				",sct.delete_flag " +
 				",sct.limit_date " +
@@ -2422,6 +2424,7 @@ public interface NetSalesReportDao {
 			"WHERE sctd.company_cd = /*companyCd*/12289 " +
 			"AND sctd.office_cd IN (SELECT office_cd FROM tenpo_group_mapping " +
 				"WHERE company_cd = /*companyCd*/12289 AND tenpo_group_no = /*tenpoGroupNo*/12291 ) " +
+			"AND sct.delete_flag = false " +
 			"AND (sct.limit_date IS NULL OR sct.limit_date >= /*endOpenDate*/'20230816') " +							// 利用期限 期限が無期限か当日有効
 			"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +
 				"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
@@ -2457,6 +2460,7 @@ public interface NetSalesReportDao {
 				"AND sctd.office_cd = s2.office_cd " +
 				"AND sctd.term_id = s2.sal_term_id " +
 				"AND sctd.sales_no = s2.sales_no " +
+				"AND sctd.sales_details_no = s2.sales_details_no " +
 
 				"INNER JOIN (  " +
 					"SELECT  " +
@@ -2527,6 +2531,7 @@ public interface NetSalesReportDao {
 				", s.office_cd " +
 				", s.sal_term_id " +
 				", s.sales_no " +
+				", sd.sales_details_no " +
 				", s.sal_open_date " +
 				", ss.ha_user_id " +
 				", COALESCE(sd.sad_sale_proceeds, 0) AS sad_sale_proceeds " +
@@ -2563,6 +2568,7 @@ public interface NetSalesReportDao {
 				",sct.sales_course_tickets_no " +
 				",sctd.sales_round_no " +
 				",sct.sales_no " +
+				",sct.sales_details_no " +
 				",sctd.sale_proceeds " +
 				",sct.delete_flag " +
 				",sct.limit_date " +
@@ -2581,6 +2587,7 @@ public interface NetSalesReportDao {
 			"WHERE sctd.company_cd = /*companyCd*/12289 " +
 			"AND sctd.office_cd IN (SELECT office_cd FROM tenpo_group_mapping " +
 				"WHERE company_cd = /*companyCd*/12289 AND tenpo_group_no = /*tenpoGroupNo*/12291 ) " +
+			"AND sct.delete_flag = false " +
 			"AND (sct.limit_date IS NULL OR sct.limit_date >= /*endOpenDate*/'20230816') " +							// 利用期限 期限が無期限か当日有効
 			"AND (sctd.used_kbn = '" + HmConst.USED_KBN_UNUSED + "' " +
 				"OR (sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +
@@ -2616,6 +2623,7 @@ public interface NetSalesReportDao {
 				"AND sctd.office_cd = s2.office_cd " +
 				"AND sctd.term_id = s2.sal_term_id " +
 				"AND sctd.sales_no = s2.sales_no " +
+				"AND sctd.sales_details_no = s2.sales_details_no " +
 
 				"INNER JOIN (  " +
 					"SELECT  " +
