@@ -809,6 +809,9 @@ var callHmma02137 = function( kbnCd, goodsFlg, tantouFlg) {
 	var schTenpoGroup = document.getElementById('schTenpoGroup').value;
 	//税抜フラグ
 	var dispZeinuki = document.getElementById('dispZeinuki').value;
+	var listNo = document.getElementById('listNo').value;
+	var accPeriodItemIndex = document.getElementById('accountingPeriodItemIndex').value;
+	var periodNo = document.getElementById('periodNo').value;
 	var w		=1000;
 	var h		=555;
 	var winName = '';
@@ -826,7 +829,10 @@ var callHmma02137 = function( kbnCd, goodsFlg, tantouFlg) {
 		'&tantouFlg=' + tantouFlg +
 		'&accountingPeriod=' + accountingPeriod +
 		'&schTenpoGroup=' + schTenpoGroup +
-		'&dispZeinuki=' + dispZeinuki,
+		'&dispZeinuki=' + dispZeinuki +
+		'&listNo=' + listNo +
+		'&accountingPeriodItemIndex=' + accPeriodItemIndex +
+		'&periodNo=' + periodNo,
 		winName,features);
 	if (window.focus) {
 		winName.focus();
