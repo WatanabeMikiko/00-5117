@@ -40,24 +40,21 @@ $(document).ready(function(){
     		$("[name$=lmGoodsDispTaxKbnTitle_ope]").removeClass("disabled");
     	}
 
-			//一括反映
-    	$("[name$='kaiinPageReservationFlag']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuKaiinPageReservationFlag"]:checked').val()]);
-    	$("[name$='displayServicePriceFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayServicePriceFlg"]:checked').val()]);
-    	$("[name$='lmGoodsDispTaxKbn_ope']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuLmGoodsDispTaxKbn"]').val()]);
-    	$("[name$='lmGoodsDispTaxKbn']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuLmGoodsDispTaxKbn"]').val()]);
-    	$("[name$='displayServiceTimeFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayServiceTimeFlg"]:checked').val()]);
-    	$("[name$='requiredKokyakuTel']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuRequiredKokyakuTel"]:checked').val()]);
-    	$("[name$='possibleCount']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuPossibleCount"]').val()]);
-    	$("[name$='psmReservationImpossibleOnTime']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuPsmReservationImpossibleOnTime"]').val()]);
-    	$("[name$='cancelLimitTimeHour']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuCancelLimitTimeHour"]').val()]);
-    	$("[name$='mailTenpoNameKbn']").val([$('select[name="includeChildBody:hmma090M5Form:ikkatuMailTenpoNameKbn"]').val()]);
-    	$("[name$='autoStaffAssignFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuAutoStaffAssignFlg"]:checked').val()]);
-    	$("[name$='displayHistoryPriceFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayHistoryPriceFlg"]:checked').val()]);
-
-    	if ($("#newformDisp").val() == "true") {
-			$("[name$='newReservationFormFlgCol']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuNewReservationFormFlg"]:checked').val()]);
-			$("[name$='topLoginFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuTopLoginFlg"]:checked').val()]);
-    	}
+		//一括反映
+		$("[name$='kaiinPageReservationFlag']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuKaiinPageReservationFlag"]:checked').val()]);
+		$("[name$='displayServicePriceFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayServicePriceFlg"]:checked').val()]);
+		$("[name$='lmGoodsDispTaxKbn_ope']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuLmGoodsDispTaxKbn"]').val()]);
+		$("[name$='lmGoodsDispTaxKbn']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuLmGoodsDispTaxKbn"]').val()]);
+		$("[name$='displayServiceTimeFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayServiceTimeFlg"]:checked').val()]);
+		$("[name$='requiredKokyakuTel']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuRequiredKokyakuTel"]:checked').val()]);
+		$("[name$='possibleCount']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuPossibleCount"]').val()]);
+		$("[name$='psmReservationImpossibleOnTime']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuPsmReservationImpossibleOnTime"]').val()]);
+		$("[name$='cancelLimitTimeHour']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuCancelLimitTimeHour"]').val()]);
+		$("[name$='mailTenpoNameKbn']").val([$('select[name="includeChildBody:hmma090M5Form:ikkatuMailTenpoNameKbn"]').val()]);
+		$("[name$='autoStaffAssignFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuAutoStaffAssignFlg"]:checked').val()]);
+		$("[name$='newReservationFormFlgCol']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuNewReservationFormFlg"]:checked').val()]);
+		$("[name$='topLoginFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuTopLoginFlg"]:checked').val()]);
+		$("[name$='displayHistoryPriceFlg']").val([$('input[name="includeChildBody:hmma090M5Form:ikkatuDisplayHistoryPriceFlg"]:checked').val()]);
 
     	//一括金額が「表示しない」なら店舗ごとの「税区分」を無効にする
     	if (!$("#ikkatuDisplayServicePriceFlg").is(':checked')) {
