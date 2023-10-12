@@ -5,6 +5,7 @@ package jp.co.groony.hm.web.hmma.hmma090;
 
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
@@ -389,6 +390,16 @@ public class Hmma090G0Page extends Hmma090Page {
 
 		//変更されている場合のみ更新
 		if(null != wkBeautyDiagnosisTitleItems){
+
+			// 表示順の変更
+			List<Integer> dspOrderList = new ArrayList<Integer>();
+			for (BeautyDiagnosisTitleDto beauty : this.beautyDiagnosisTitleDtoItems) {
+				if (dspOrderList.contains(beauty.getTitleDspOrder())) {
+					Object[] args = { "重複した表示順のBeauty診断タイトル情報は変更" };
+					throw new SRuntimeException("Wapp1916", args);
+				}
+				dspOrderList.add(beauty.getTitleDspOrder());
+			}
 			for(BeautyDiagnosisTitleDto wkBeautyDiagnosisTitleDto : wkBeautyDiagnosisTitleItems){
 
 				for(BeautyDiagnosisTitleDto beautyDiagnosisTitleDto : this.beautyDiagnosisTitleDtoItems){
@@ -402,17 +413,6 @@ public class Hmma090G0Page extends Hmma090Page {
 						  wkBeautyDiagnosisTitleDto.isCatalogNameUseKbn() != beautyDiagnosisTitleDto.isCatalogNameUseKbn() ||
 						  !wkBeautyDiagnosisTitleDto.getTitleKbn().equals(beautyDiagnosisTitleDto.getTitleKbn()))
 					){
-
-						// 同一表示順データ　チェック
-						if( !wkBeautyDiagnosisTitleDto.getTitleDspOrder().equals(beautyDiagnosisTitleDto.getTitleDspOrder()) ){
-							Integer countData = this.hmma090G0Logic.beautyDiagnosisTitleDao.selectByTitleCount(
-									beautyDiagnosisTitleDto.getCompanyCd(), beautyDiagnosisTitleDto.getOfficeCd(),
-									beautyDiagnosisTitleDto.getTitleDspOrder() );
-							if(0 < countData){
-								Object[] args = { "重複した表示順のBeauty診断タイトル情報は変更"};
-								throw new SRuntimeException( "Wapp1916", args );
-							}
-						}
 
 						//カタログ使用区分
 						if(beautyDiagnosisTitleDto.isCatalogNameUseKbn()){
