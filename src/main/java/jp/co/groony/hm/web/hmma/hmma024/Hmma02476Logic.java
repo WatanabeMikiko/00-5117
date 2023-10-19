@@ -178,7 +178,11 @@ public class Hmma02476Logic extends Hmma024Logic {
 			salesCourseTicketsDetailsDao.update(salesCourseTicketsDetailsDto);
 			
 			//Logic to insert data into medicalManageInterval table
-			if(HmConst.USED_KBN_USED.equals(salesCourseTicketsDetailsDto.getUsedKbn()) && null != salesCourseTicketsDetailsDto.getMedicalIntervalDays()) {
+			if(HmConst.USED_KBN_USED.equals(salesCourseTicketsDetailsDto.getUsedKbn())) {
+				// When medical interval day value is null
+				if (salesCourseTicketsDetailsDto.getMedicalIntervalDays() == null) {
+					salesCourseTicketsDetailsDto.setMedicalIntervalDays(-1);
+				}
 				MedicalIntervalManageDto medicalIntervalManageDto = medicalIntervalManageDao.selectById(page.getHansokuUserDto().getCompanyCd(), salesCourseTicketsDto.getKaiinNo(), salesCourseTicketsDto.getGoodsId());
 				if(medicalIntervalManageDto == null) {
 					medicalIntervalManageDto = new MedicalIntervalManageDto();
