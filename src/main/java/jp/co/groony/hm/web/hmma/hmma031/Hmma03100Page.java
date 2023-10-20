@@ -990,7 +990,7 @@ public class Hmma03100Page extends Hmma031Page {
 			this.cashbookDtoExportItems = hmma03100Logic.getCashbookListAll(this);
 
 			// 出納簿一覧を出力用に編集する。
-			this.editCashbookDto(this.cashbookDtoExportItems);
+			this.editCashbookDto(this.cashbookDtoExportItems, isExport);
 
 			// 合計金額を取得
 			CashbookDto cashbookDto = this.hmma03100Logic.getCashbookAmountSummary(this);
@@ -1021,7 +1021,7 @@ public class Hmma03100Page extends Hmma031Page {
 			this.prevBalanceAmount = this.hmma03100Logic.getPrevPageCashbookAmountSummary(this);
 
 			// 出納簿一覧を出力用に編集する。
-			this.editCashbookDto(this.cashbookDtoItems);
+			this.editCashbookDto(this.cashbookDtoItems, isExport);
 
 			// 合計金額を取得
 			CashbookDto cashbookDto = this.hmma03100Logic.getCashbookAmountSummary(this);
@@ -1044,9 +1044,11 @@ public class Hmma03100Page extends Hmma031Page {
 
 	/**
 	 * 出納簿一覧を出力用に編集する。
+	 * 
 	 * @param editCashbookDtoItems
+	 * @param isExport
 	 */
-	private void editCashbookDto(List<CashbookDto> editCashbookDtoItems) {
+	private void editCashbookDto(List<CashbookDto> editCashbookDtoItems, boolean isExport) {
 
 //		// 切り替え用店舗コード
 //		Integer switchOfficeCd = null;
@@ -1054,8 +1056,10 @@ public class Hmma03100Page extends Hmma031Page {
 		Date switchCreateDate = null;
 		// 現金残高
 		//前ページまでの残高をセット
-//		Long balanceAmount = Long.valueOf(0);
-		Long balanceAmount = Long.valueOf(this.prevBalanceAmount);
+		Long balanceAmount = Long.valueOf(0);
+		if(!isExport) {
+			balanceAmount = Long.valueOf(this.prevBalanceAmount);
+		}
 		// 税率の取得
 		List<ConsumptionTaxRateDto> consumptionTaxRateDtoList
 				= this.hmma03100Logic.getConsumptionTax(this.hansokuUserDto.getCompanyCd());
@@ -1065,7 +1069,7 @@ public class Hmma03100Page extends Hmma031Page {
 		// 現金出納形式の場合、前の期間の現金残高をセットする
 //		if (this.outputFormatFlg && editCashbookDtoItems.size() > 0 && this.prevTermBalanceAmount != 0) {
 		if (this.outputFormatFlg && this.prevTermBalanceAmount != null) {
-			if (this.pageNum03100 == 1) {
+			if (isExport || this.pageNum03100 == 1) {
 				editCashbookDtoItems.add(0, this.hmma03100Logic.createTransferCashbook(this));
 			} else {
 				balanceAmount += this.prevTermBalanceAmount;
