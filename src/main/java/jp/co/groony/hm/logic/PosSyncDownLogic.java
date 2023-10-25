@@ -12,6 +12,11 @@ import java.util.Set;
 import javax.transaction.Status;
 import javax.transaction.UserTransaction;
 
+import org.seasar.extension.jdbc.IterationCallback;
+import org.seasar.extension.jdbc.IterationContext;
+import org.seasar.extension.jdbc.JdbcManager;
+import org.seasar.framework.util.CaseInsensitiveMap;
+
 import jp.co.groony.hm.dao.PosNotSyncColumnDao;
 import jp.co.groony.hm.dao.PosSyncDownTempDao;
 import jp.co.groony.hm.dao.PosSyncTableDao;
@@ -22,11 +27,6 @@ import jp.co.groony.hm.dto.PosSyncDownManagementDto;
 import jp.co.groony.hm.dto.PosSyncDownTempDto;
 import jp.co.groony.hm.dto.PosSyncTableDto;
 import net.arnx.jsonic.JSON;
-
-import org.seasar.extension.jdbc.IterationCallback;
-import org.seasar.extension.jdbc.IterationContext;
-import org.seasar.extension.jdbc.JdbcManager;
-import org.seasar.framework.util.CaseInsensitiveMap;
 
 /**
  * 同期処理（下り）ロジック
@@ -46,6 +46,10 @@ public class PosSyncDownLogic {
 	 * 同期モード 分割同期
 	 */
 	public static final String SYNC_MODE_KBN_MULTIPLE = "2";
+	/**
+	 * 同期モード 分割不可
+	 */
+	public static final String SYNC_MODE_KBN_NOT_MULTIPLE = "3";
 
 	/**
 	 * 一時テーブル名

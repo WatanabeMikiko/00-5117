@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmSyncConst;
 import jp.co.groony.hm.dao.PosSyncDownManagementDao;
@@ -19,8 +21,6 @@ import jp.co.groony.hm.logic.PosSyncDownLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 import net.arnx.jsonic.JSON;
-
-import org.apache.log4j.Logger;
 
 
 /**
@@ -79,7 +79,7 @@ public class Hmms08008Logic extends Hmms080Logic {
 	/**
 	 * POS同期（下り）開始処理
 	 */
-	public String startSyncDown(final Integer companyCd, final Integer officeCd, final String termId, final String tableName, final Timestamp syncKeyDate, final Timestamp syncKeyDateEnd) throws Exception{
+	public String startSyncDown(final Integer companyCd, final Integer officeCd, final String termId, final String tableName, final Timestamp syncKeyDate, final Timestamp syncKeyDateEnd, final boolean cancelableFlg) throws Exception{
 
 		//POS端末情報有無の確認
 		PosTermDto posTermDto = this.posTermDao.selectById(companyCd, officeCd, termId);
@@ -233,34 +233,50 @@ public class Hmms08008Logic extends Hmms080Logic {
 			//一時テーブル準備完了フラグにfalseを設定（使用しない）
 			psdm.setTempTableReadyFlag(true);
 		}else{
-			//分割
-			//同期モードに分割同期を設定
-			psdm.setSyncModeKbn(PosSyncDownLogic.SYNC_MODE_KBN_MULTIPLE);
-			//即時応答する上限件数
-			Integer reslimit = this.hmCommonLogic.getIntegerParam(companyCd, null, "pos.sync.down.res.limit");
-			//即時応答する上限件数以内か
-			if(syncDataCount <= reslimit){
-				//即時応答する上限件数以内の場合、一時テーブルを作成する
-				psdm = this.posSyncDownLogic.createTempTable(psdm, null);
-				//即時応答する上限件数以内の場合、一時テーブル準備完了フラグにtrueを設定
-				psdm.setTempTableReadyFlag(true);
-			}else{
-				//即時応答する上限件数以上の場合、一時テーブル準備完了フラグにfalseを設定
-				psdm.setTempTableReadyFlag(false);
-				//同期回数に0を入れておく（NOT NULL対策）
+			if(!cancelableFlg) {
+				//分割
+				//同期モードに分割同期を設定
+				psdm.setSyncModeKbn(PosSyncDownLogic.SYNC_MODE_KBN_MULTIPLE);
+				//即時応答する上限件数
+				Integer reslimit = this.hmCommonLogic.getIntegerParam(companyCd, null, "pos.sync.down.res.limit");
+				//即時応答する上限件数以内か
+				if(syncDataCount <= reslimit){
+					//即時応答する上限件数以内の場合、一時テーブルを作成する
+					psdm = this.posSyncDownLogic.createTempTable(psdm, null);
+					//即時応答する上限件数以内の場合、一時テーブル準備完了フラグにtrueを設定
+					psdm.setTempTableReadyFlag(true);
+				}else{
+					//即時応答する上限件数以上の場合、一時テーブル準備完了フラグにfalseを設定
+					psdm.setTempTableReadyFlag(false);
+					//同期回数に0を入れておく（NOT NULL対策）
+					psdm.setSyncCount(0);
+
+					//POS同期（下り）一時テーブル作成タスクのパラメータ作成
+					List<String> dtParamList = new ArrayList<String>();
+					//会社コード
+					dtParamList.add(companyCd.toString());
+					//オフィスコード
+					dtParamList.add(officeCd.toString());
+					//端末ID
+					dtParamList.add(termId);
+					//即時起動
+					this.hmDynamicTaskLogic.registNonDelayDTask( DTASK_PSD_FID, companyCd, DTASK_PSD_NOTE, dtParamList, HmConst.WEB_SYSTEM_USERID);
+
+				}
+			}else {
+				//キャンセル可能な場合は分割同期を行わない
+				//同期モードに分割不可を設定
+				psdm.setSyncModeKbn(PosSyncDownLogic.SYNC_MODE_KBN_NOT_MULTIPLE);
+				//同期回数に0を設定（使用しない）
 				psdm.setSyncCount(0);
-
-				//POS同期（下り）一時テーブル作成タスクのパラメータ作成
-				List<String> dtParamList = new ArrayList<String>();
-				//会社コード
-				dtParamList.add(companyCd.toString());
-				//オフィスコード
-				dtParamList.add(officeCd.toString());
-				//端末ID
-				dtParamList.add(termId);
-				//即時起動
-				this.hmDynamicTaskLogic.registNonDelayDTask( DTASK_PSD_FID, companyCd, DTASK_PSD_NOTE, dtParamList, HmConst.WEB_SYSTEM_USERID);
-
+				//一時テーブル名にnullを設定（使用しない）
+				psdm.setTempTableName(null);
+				//登録・更新同期データにnullを設定（使用しない）
+				psdm.setSyncDataUpdate(null);
+				//削除同期データにnullを設定（使用しない）
+				psdm.setSyncDataDelete(null);
+				//一時テーブル準備完了フラグにfalseを設定（使用しない）
+				psdm.setTempTableReadyFlag(false);
 			}
 		}
 
