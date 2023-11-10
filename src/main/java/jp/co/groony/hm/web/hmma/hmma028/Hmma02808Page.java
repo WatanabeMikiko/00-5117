@@ -149,6 +149,12 @@ public class Hmma02808Page extends Hmma028Page {
 	 */
 	@SubapplicationScope
 	public String ofName;
+	
+	/**
+	 * cooperationId
+	 */
+	@SubapplicationScope
+	public String cooperationId;
 
 	/**
 	 * Sync Date
@@ -220,6 +226,12 @@ public class Hmma02808Page extends Hmma028Page {
 	 */
 	@SubapplicationScope
 	public boolean setErrorDeleteFlg;
+	
+	/**
+	 * 連携されたデータ隠す
+	 */
+	@SubapplicationScope
+	public boolean setHideLinkedDataFlg;
 
 	/**
 	 * 担当者名
@@ -586,6 +598,32 @@ public class Hmma02808Page extends Hmma028Page {
 	public String getOfNameSortDescStyle() {
 
 		return true == HmConst.SORT_OF_NAME_DESC.equals(this.sortType02808) ? "display:inline;" : "display:none;";
+
+	}
+	
+	/**
+	 * 
+	 * cooperationId (ascending/descending) button processing
+	 */
+	public Class<?> doCooperationIdSort() {
+
+		// データ検索
+		this.sortType02808 = HmConst.SORT_COOPERATION_ID_ASC.equals(this.sortType02808) ? HmConst.SORT_COOPERATION_ID_DESC
+				: HmConst.SORT_COOPERATION_ID_ASC;
+		this.errorSearch(true);
+
+		return null;
+	}
+	
+	public String getCooperationIdSortAscStyle() {
+
+		return true == HmConst.SORT_COOPERATION_ID_ASC.equals(this.sortType02808) ? "display:inline;" : "display:none;";
+
+	}
+
+	public String getCooperationIdSortDescStyle() {
+
+		return true == HmConst.SORT_COOPERATION_ID_DESC.equals(this.sortType02808) ? "display:inline;" : "display:none;";
 
 	}
 

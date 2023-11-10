@@ -112,6 +112,11 @@ public class HPBReservationDto implements Serializable {
 	 * 営業所名
 	 */
 	private String ofName;
+	
+	/**
+	 * 連携ID
+	 */
+	private String cooperationId;
 
 	/**
 	 * 予約年月日
@@ -169,6 +174,7 @@ public class HPBReservationDto implements Serializable {
 		cloneDto.errorDeleteFlg = this.errorDeleteFlg;
 		cloneDto.retryCnt = this.retryCnt;
 		cloneDto.ofName = this.ofName;
+		cloneDto.cooperationId = this.cooperationId;
 		cloneDto.reservationDate = this.reservationDate;
 		cloneDto.haUserName = this.haUserName;
 		cloneDto.haUserId = this.haUserId;
@@ -430,6 +436,21 @@ public class HPBReservationDto implements Serializable {
 	 */
 	public void setOfName(String ofName) {
 		this.ofName = ofName;
+	}
+	
+	/**
+	 * @return cooperationId
+	 */
+	@Column("cooperation_id")
+	public String getCooperationId() {
+		return cooperationId;
+	}
+	
+	/**
+	 * @param cooperationId 設定する cooperationId
+	 */
+	public void setCooperationId(String cooperationId) {
+		this.cooperationId = cooperationId;
 	}
 
 	/**

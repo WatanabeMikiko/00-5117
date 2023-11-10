@@ -196,6 +196,7 @@ public interface HPBReservationDao {
 			"where hpb.error_message is not null and hpb.error_message != '' " +
 			"and hpb.company_cd = /*companyCd*/" +
 			"/*IF errorDeleteFlg!=null*/ and  hpb.error_delete_flg = /*errorDeleteFlg*/  /*END*/"
+			+ "/*IF hideLinkedDataFlg==true*/ and  hpb.hpb_sync_kbn != 0 /*END*/"
 			+ "/*IF officeCd !=null*/and  hpb.office_cd = /*officeCd*//*END*/ "
 			+ "/*IF schOfName !=null*/and  ofc.of_name = /*schOfName*//*END*/ "
 			+ "/*IF termId !=null*/and  hpb.term_id = /*termId*//*END*/ "
@@ -213,29 +214,18 @@ public interface HPBReservationDao {
 			+ "/*IF schHaUserName != null*/ AND hansoku_user.ha_user_name LIKE '%' || /*schHaUserName*/ || '%' /*END*/ "
 			+ "/*IF schKyaName != null*/ AND k.kya_name  LIKE '%' || /*schKyaName*/ || '%'/*END*/ "
 			+ "/*IF schKyaPublicKaiinNo != null*/ AND k.kya_public_kaiin_no  = /*schKyaPublicKaiinNo*//*END*/ "
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OF_NAME_ASC*/ORDER BY of_name ASC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OF_NAME_DESC*/ORDER BY of_name DESC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HPB_SYNC_DATE_ASC*/ORDER BY hpb_sync_date ASC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HPB_SYNC_DATE_DESC*/ORDER BY hpb_sync_date DESC/*END*/ "
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESERVATION_DATE_ASC*/ORDER BY reservation_date ASC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESERVATION_DATE_DESC*/ORDER BY reservation_date DESC/*END*/ "
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_NAME_ASC*/ORDER BY ha_user_name ASC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HA_USER_NAME_DESC*/ORDER BY ha_user_name DESC/*END*/ "
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_KYA_NAME_ASC*/ORDER BY kya_name ASC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_KYA_NAME_DESC*/ORDER BY kya_name DESC/*END*/ "
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_PUBLIC_KOIIN_NO_ASC*/ORDER BY kya_public_kaiin_no ASC/*END*/ " 
-			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_PUBLIC_KOIIN_NO_DESC*/ORDER BY kya_public_kaiin_no DESC/*END*/ "
 			)
-	      @Arguments( { "companyCd","officeCd","schOfName","termId","reservationCd","schHpbSyncDateFrom", "schHpbSyncDateTo", "schErrormessage","schRetryCnt", "schReservationDateFrom", "schReservationDateTo", "schReservationStartTime", "schReservationEndTime","schHpbErrorDateFrom","schHpbErrorDateTo","schHaUserName","schKyaName", "schKyaPublicKaiinNo", "errorDeleteFlg"})
+	      @Arguments( { "companyCd","officeCd","schOfName","termId","reservationCd","schHpbSyncDateFrom", "schHpbSyncDateTo", "schErrormessage","schRetryCnt", "schReservationDateFrom", "schReservationDateTo", "schReservationStartTime", "schReservationEndTime","schHpbErrorDateFrom","schHpbErrorDateTo","schHaUserName","schKyaName", "schKyaPublicKaiinNo", "errorDeleteFlg", "hideLinkedDataFlg"})
 		  public int selCountBySchKey(Integer companyCd,Integer officeCd,String schOfName,Integer termId,Integer reservationCd,
 				Timestamp schHpbSyncDateFrom, Timestamp schHpbSyncDateTo, String schErrormessage,Integer schRetryCnt,Timestamp schReservationDateFrom, Timestamp schReservationDateTo, Timestamp schReservationStartTime, Timestamp schReservationEndTime, Timestamp schHpbErrorDateFrom, Timestamp schHpbErrorDateTo, String schHaUserName,String schKyaName,String schKyaPublicKaiinNo,
-				 Boolean errorDeleteFlg);
+				 Boolean errorDeleteFlg, boolean hideLinkedDataFlg);
 	
 	/** To Fatch Data  
 	 * @Auther Lalit */
 	
 	@Sql(  "select " +
 	        "hpb.*," +
+			"concat_ws('-', hpb.company_cd, hpb.office_cd, hpb.term_id, hpb.reservation_cd) as cooperation_id, " +
 	        "ofc.of_name, " +
 	        "reservation.reservation_date, " +
 	        "reservation.reservation_start_time, " +
@@ -252,6 +242,7 @@ public interface HPBReservationDao {
 			"where hpb.error_message is not null  and hpb.error_message != '' " +
 			"and hpb.company_cd = /*companyCd*/" +
 			"/*IF errorDeleteFlg!=null*/ and  hpb.error_delete_flg = /*errorDeleteFlg*/  /*END*/"
+			+ "/*IF hideLinkedDataFlg==true*/ and  hpb.hpb_sync_kbn != 0 /*END*/"
 			+ "/*IF officeCd !=null*/ and  hpb.office_cd = /*officeCd*//*END*/ "
 			+ "/*IF schOfName !=null*/and  ofc.of_name = /*schOfName*//*END*/ "
 			+ "/*IF termId !=null*/and  hpb.term_id = /*termId*//*END*/ "
@@ -274,6 +265,8 @@ public interface HPBReservationDao {
 			+ "/*IF sortType==null*/ ORDER BY hpb.hpb_error_date DESC/*END*/ "
 			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OF_NAME_ASC*/ORDER BY of_name ASC/*END*/ " 
 			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_OF_NAME_DESC*/ORDER BY of_name DESC/*END*/ " 
+			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_COOPERATION_ID_ASC*/ORDER BY cooperation_id ASC/*END*/ " 
+			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_COOPERATION_ID_DESC*/ORDER BY cooperation_id DESC/*END*/ " 
 			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HPB_SYNC_DATE_ASC*/ORDER BY hpb_sync_date ASC/*END*/ " 
 			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_HPB_SYNC_DATE_DESC*/ORDER BY hpb_sync_date DESC/*END*/ "
 			+ "/*IF sortType==@jp.co.groony.hm.HmConst@SORT_RESERVATION_DATE_ASC*/ORDER BY reservation_date ASC/*END*/ " 
@@ -287,10 +280,10 @@ public interface HPBReservationDao {
 			+ "/*IF dispCntFrom > -1 && dispCnt > -1*/OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*//*END*/ "
 			
 			)
-	      @Arguments( { "companyCd","officeCd","schOfName","termId","reservationCd","schHpbSyncDateFrom", "schHpbSyncDateTo", "schErrormessage","schRetryCnt", "schReservationDateFrom", "schReservationDateTo", "schReservationStartTime", "schReservationEndTime", "schHpbErrorDateFrom", "schHpbErrorDateTo","schHaUserName","schKyaName", "schKyaPublicKaiinNo", "errorDeleteFlg", "sortType", "dispCntFrom", "dispCnt" })
+	      @Arguments( { "companyCd","officeCd","schOfName","termId","reservationCd","schHpbSyncDateFrom", "schHpbSyncDateTo", "schErrormessage","schRetryCnt", "schReservationDateFrom", "schReservationDateTo", "schReservationStartTime", "schReservationEndTime", "schHpbErrorDateFrom", "schHpbErrorDateTo","schHaUserName","schKyaName", "schKyaPublicKaiinNo", "errorDeleteFlg", "hideLinkedDataFlg", "sortType", "dispCntFrom", "dispCnt" })
 		  public List<HPBReservationDto> selPageBySchKey(Integer companyCd,Integer officeCd,String schOfName,Integer termId,Integer reservationCd,
 					Timestamp schHpbSyncDateFrom, Timestamp schHpbSyncDateTo, String schErrormessage,Integer schRetryCnt ,Timestamp schReservationDateFrom, Timestamp schReservationDateTo, Timestamp schReservationStartTime, Timestamp schReservationEndTime, Timestamp schHpbErrorDateFrom, Timestamp schHpbErrorDateTo, String schHaUserName,String schKyaName,String schKyaPublicKaiinNo,
-					Boolean errorDeleteFlg, String sortType, int dispCntFrom, int dispCnt );
+					Boolean errorDeleteFlg, boolean hideLinkedDataFlg, String sortType, int dispCntFrom, int dispCnt );
 
 	
 	/**

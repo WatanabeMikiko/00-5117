@@ -9434,6 +9434,10 @@ public class HmConst {
 	
 	public static final String SORT_OF_NAME_DESC = "SORT_OF_NAME_DESC";
 	
+	public static final String SORT_COOPERATION_ID_ASC = "SORT_COOPERATION_ID_ASC";
+	
+	public static final String SORT_COOPERATION_ID_DESC = "SORT_COOPERATION_ID_DESC";
+	
 	public static final String SORT_HPB_SYNC_DATE_ASC = "SORT_HPB_SYNC_DATE_ASC";
 	
 	public static final String SORT_HPB_SYNC_DATE_DESC = "SORT_HPB_SYNC_DATE_DESC";

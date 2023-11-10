@@ -70,6 +70,14 @@
                     </div>
                   </th>
                 </tr>
+                <tr style="height:30px;  line-height:13px; line-height:13px;">
+                  <th>
+                    <div style="display: flex; align-items: center;">
+                      <input type="checkbox" id="setHideLinkedDataFlg" name="selChk" onclick="linkSubmit('doSearch'); " />
+                      <label for="setHideLinkedDataFlg" style="margin-left: 10px;">連携されたデータ隠す</label>
+                    </div>
+                  </th>
+                </tr>
               </table>
             </div>
           </td>
@@ -118,6 +126,20 @@
               <!-- メールリスト -->
               <table width="100%" class="maillist">
                 <tr class="maillist_title">
+                  <td id="doCooperationIdSortLink" onclick="linkSubmit('doCooperationIdSort');" style="cursor: pointer;" title="連携ID" class="sort" width="90">
+                    <div class="maillist_title_cell">
+                      <a>
+                        <nobr>連携ID</nobr>
+                      </a>
+                      <input type="submit" id="doCooperationIdSort" style="display: none;" />
+                      <div id="cooperationIdSortAsc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_upper.gif" />
+                      </div>
+                      <div id="cooperationIdSortDesc" class="sortCursor" style="">
+                        <img src="../../../img/hmma/buttons/btn_lower.gif" />
+                      </div>
+                    </div>
+                  </td>
                   <td id="doOfNameSortLink" onclick="linkSubmit('doOfNameSort');" style="cursor: pointer;" title="店舗" class="sort" width="90">
                     <div class="maillist_title_cell">
                       <a>
@@ -241,6 +263,12 @@
                 <tbody>
                   <span id="reservationHPBDtoItems" te:omittag="true">
                     <tr id="reservationHpbRow" class="dummy" name="reservationHpbRow">
+                      <td width="120" class="nowrap">
+                        <p>
+                          <span class="arial">
+                            <span id="cooperationId" te:omittag="true" /></span>
+                        </p>
+                      </td>
                       <td width="120" class="nowrap">
                         <input type="hidden" id="reservationHPBDtoIndex" />
                         <!-- ボタン押したときにIndexが設定される -->

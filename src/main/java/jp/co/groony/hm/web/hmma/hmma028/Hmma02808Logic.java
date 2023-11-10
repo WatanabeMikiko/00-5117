@@ -55,7 +55,7 @@ public class Hmma02808Logic extends Hmma028Logic {
 				page.schOfName, page.schTermId, page.schReservationCd, page.schHpbSyncDateFrom, page.schHpbSyncDateTo,
 				page.schErrormessage, page.schRetryCnt, page.schReservationDateFrom, page.schReservationDateTo,
 				page.schReservationStartTime, page.schReservationEndTime,  page.schHpbErrorDateFrom,  page.schHpbErrorDateTo, page.schHaUserName, page.schKyaName,
-				page.schKyaPublicKaiinNo, page.setErrorDeleteFlg);
+				page.schKyaPublicKaiinNo, page.setErrorDeleteFlg, page.setHideLinkedDataFlg);
 	}
 
 	/**
@@ -68,7 +68,7 @@ public class Hmma02808Logic extends Hmma028Logic {
 				page.schOfName, page.schTermId, page.schReservationCd, page.schHpbSyncDateFrom, page.schHpbSyncDateTo,
 				page.schErrormessage, page.schRetryCnt, page.schReservationDateFrom, page.schReservationDateTo,
 				page.schReservationStartTime, page.schReservationEndTime, page.schHpbErrorDateFrom,  page.schHpbErrorDateTo, page.schHaUserName, page.schKyaName,
-				page.schKyaPublicKaiinNo, page.setErrorDeleteFlg, page.sortType02808, (page.dispCntFrom - 1),
+				page.schKyaPublicKaiinNo, page.setErrorDeleteFlg, page.setHideLinkedDataFlg, page.sortType02808, (page.dispCntFrom - 1),
 				(page.dispCntTo - page.dispCntFrom + 1));
 
 		return getReservationHPBDtoList;
