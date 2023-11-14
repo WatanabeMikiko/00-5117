@@ -3465,7 +3465,7 @@ public interface SalesReportMoneyTypesDao {
 				// 社販以外の売上
 				"SELECT " +
 					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
-					",COALESCE(SUM(sas.sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+					",(COALESCE(SUM(sas.sale_proceeds),0) - COALESCE(SUM(sas.sale_proceeds_charge),0)) AS sale_proceeds " +			// 売上金額
 				"FROM " +
 					"sales sal " +
 
@@ -3475,6 +3475,7 @@ public interface SalesReportMoneyTypesDao {
 					"AND sas.term_id = sal.sal_term_id " +
 					"AND sas.sales_no = sal.sales_no " +
 					"AND sas.ha_user_id = /*haUserId*/ " +
+					"AND sas.sales_details_no IS NOT NULL " +	// コースチケットを除く
 
 				"WHERE " +
 					"sal.company_cd = /*companyCd*/ " +
@@ -5284,7 +5285,7 @@ public interface SalesReportMoneyTypesDao {
 				// 社販以外の売上
 				"SELECT " +
 					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
-					",COALESCE(SUM(sas.sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+					",(COALESCE(SUM(sas.sale_proceeds),0) - COALESCE(SUM(sas.sale_proceeds_charge),0)) AS sale_proceeds " +			// 売上金額
 				"FROM " +
 					"sales sal " +
 
@@ -5294,6 +5295,7 @@ public interface SalesReportMoneyTypesDao {
 					"AND sas.term_id = sal.sal_term_id " +
 					"AND sas.sales_no = sal.sales_no " +
 					"AND sas.ha_user_id = /*haUserId*/ " +
+					"AND sas.sales_details_no IS NOT NULL " +	// コースチケットを除く
 
 				"WHERE " +
 					"sal.company_cd = /*companyCd*/ " +
@@ -6781,7 +6783,7 @@ public interface SalesReportMoneyTypesDao {
 				// 社販以外の売上
 				"SELECT " +
 					"sal.company_cd, sal.office_cd, sal.sal_term_id, sal.sales_no " +
-					",COALESCE(SUM(sas.sale_proceeds),0) AS sale_proceeds " +			// 売上金額
+					",(COALESCE(SUM(sas.sale_proceeds),0) - COALESCE(SUM(sas.sale_proceeds_charge),0)) AS sale_proceeds " +			// 売上金額
 				"FROM " +
 					"sales sal " +
 
@@ -6791,6 +6793,7 @@ public interface SalesReportMoneyTypesDao {
 					"AND sas.term_id = sal.sal_term_id " +
 					"AND sas.sales_no = sal.sales_no " +
 					"AND sas.ha_user_id = /*haUserId*/ " +
+					"AND sas.sales_details_no IS NOT NULL " +	// コースチケットを除く
 
 				"WHERE " +
 					"sal.company_cd = /*companyCd*/ " +
