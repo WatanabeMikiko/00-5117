@@ -677,6 +677,14 @@ public class HaUserHolidayLogic {
 		if( isRestTimeScopeOverlap( dto , resevationDate , startTime , endTime  ) ) {
 			return true;
 		}
+		//休憩時間2をチェックする
+		if( isRestTime2ScopeOverlap( dto , resevationDate , startTime , endTime  ) ) {
+			return true;
+		}
+		//休憩時間3をチェックする
+		if( isRestTime3ScopeOverlap( dto , resevationDate , startTime , endTime  ) ) {
+			return true;
+		}
 		// 折衝・その他時間をチェックする
 		if( isOtherTimeScopeOverlap( dto , resevationDate , startTime , endTime  ) ) {
 			return true;
@@ -699,6 +707,42 @@ public class HaUserHolidayLogic {
 													dto.getHuhRestStartTimeNextDayFlg() ,
 													dto.getHuhRestEndTime() ,
 													dto.getHuhRestEndTimeNextDayFlg() ,
+													targetStartTime , targetEndTime );
+	}
+
+	/**
+	 * 予約時間が休憩時間にかぶっているかチェックする2
+	 * @param dto
+	 * @param resevationDate
+	 * @param targetStartTime
+	 * @param targetEndTime
+	 * @return
+	 */
+	private boolean isRestTime2ScopeOverlap( HaUserHolidayTimeDto dto , Timestamp resevationDate , Timestamp targetStartTime, Timestamp targetEndTime  ) {
+
+		return isTimeScopeOverlapForNextDayByDay( resevationDate ,
+													dto.getHuhRestStartTime2() ,
+													dto.isHuhRestStartTime2nextDayFlag() ,
+													dto.getHuhRestEndTime2() ,
+													dto.isHuhRestEndTime2nextDayFlag() ,
+													targetStartTime , targetEndTime );
+	}
+
+	/**
+	 * 予約時間が休憩時間にかぶっているかチェックする3
+	 * @param dto
+	 * @param resevationDate
+	 * @param targetStartTime
+	 * @param targetEndTime
+	 * @return
+	 */
+	private boolean isRestTime3ScopeOverlap( HaUserHolidayTimeDto dto , Timestamp resevationDate , Timestamp targetStartTime, Timestamp targetEndTime  ) {
+
+		return isTimeScopeOverlapForNextDayByDay( resevationDate ,
+													dto.getHuhRestStartTime3() ,
+													dto.isHuhRestStartTime3nextDayFlag() ,
+													dto.getHuhRestEndTime3() ,
+													dto.isHuhRestEndTime3nextDayFlag() ,
 													targetStartTime , targetEndTime );
 	}
 

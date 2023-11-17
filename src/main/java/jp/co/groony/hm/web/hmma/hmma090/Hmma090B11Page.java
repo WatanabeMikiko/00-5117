@@ -122,6 +122,38 @@ public class Hmma090B11Page extends Hmma090Page {
 	public Timestamp huhRestEndTime;
 
 	/**
+	 * 休憩2開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert,doInsertCheck")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck,doUpdate")
+	public Timestamp huhRestStartTime2;
+
+	/**
+	 * 休憩2終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert,doInsertCheck")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck,doUpdate")
+	public Timestamp huhRestEndTime2;
+
+	/**
+	 * 休憩3開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert,doInsertCheck")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck,doUpdate")
+	public Timestamp huhRestStartTime3;
+
+	/**
+	 * 休憩3終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert,doInsertCheck")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck,doUpdate")
+	public Timestamp huhRestEndTime3;
+
+	/**
 	 * 折衝・その他開始時刻
 	 */
 	@PageScope
@@ -203,6 +235,38 @@ public class Hmma090B11Page extends Hmma090Page {
 	@LongRange(target = "doUpdate")
 	@TimestampConverter(pattern="HH:mm", target = "doUpdate")
 	public Timestamp ref_rest_end_time;
+
+	/**
+	 * 休憩2開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doUpdate")
+	@TimestampConverter(pattern="HH:mm", target = "doUpdate")
+	public Timestamp ref_rest_start_time2;
+
+	/**
+	 * 休憩2終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doUpdate")
+	@TimestampConverter(pattern="HH:mm", target = "doUpdate")
+	public Timestamp ref_rest_end_time2;
+
+	/**
+	 * 休憩3開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doUpdate")
+	@TimestampConverter(pattern="HH:mm", target = "doUpdate")
+	public Timestamp ref_rest_start_time3;
+
+	/**
+	 * 休憩3終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doUpdate")
+	@TimestampConverter(pattern="HH:mm", target = "doUpdate")
+	public Timestamp ref_rest_end_time3;
 
 	/**
 	 * 折衝・その他開始時刻
@@ -653,6 +717,20 @@ public class Hmma090B11Page extends Hmma090Page {
 					rtn.setHuhRestEndTime(this.ref_rest_end_time);
 					rtn.setHuhRestEndTimeNextDayFlg(false);
 				}
+				// 休憩2の開始/終了時間が設定されているか？
+				if( this.ref_rest_start_time2 != null || this.ref_rest_end_time2 != null ) {
+					rtn.setHuhRestStartTime2(this.ref_rest_start_time2);
+					rtn.setHuhRestStartTime2nextDayFlag(false);
+					rtn.setHuhRestEndTime2(this.ref_rest_end_time2);
+					rtn.setHuhRestEndTime2nextDayFlag(false);
+				}
+				// 休憩3の開始/終了時間が設定されているか？
+				if( this.ref_rest_start_time3 != null || this.ref_rest_end_time3 != null ) {
+					rtn.setHuhRestStartTime3(this.ref_rest_start_time3);
+					rtn.setHuhRestStartTime3nextDayFlag(false);
+					rtn.setHuhRestEndTime3(this.ref_rest_end_time3);
+					rtn.setHuhRestEndTime3nextDayFlag(false);
+				}
 				// 折衝・その他が時間が設定されているか？
 				if( this.ref_other_start_time != null || this.ref_other_end_time != null ) {
 					rtn.setHuhOtherStartTime(this.ref_other_start_time);
@@ -723,6 +801,30 @@ public class Hmma090B11Page extends Hmma090Page {
 						throw new SRuntimeException("Eapp1953", args);
 					}
 					if(!this.isWithin(this.ref_work_start_time, this.ref_work_end_time, this.ref_rest_start_time, this.ref_rest_end_time)) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1953", args);
+					}
+				}
+
+				// 休憩時間2
+				if (this.ref_rest_start_time2 != null || this.ref_rest_end_time2 != null) {
+					if( !this.isAvailableTime(this.ref_rest_start_time2, this.ref_rest_end_time2 ) ) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1953", args);
+					}
+					if(!this.isWithin(this.ref_work_start_time, this.ref_work_end_time, this.ref_rest_start_time2, this.ref_rest_end_time2)) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1953", args);
+					}
+				}
+
+				// 休憩時間3
+				if (this.ref_rest_start_time3 != null || this.ref_rest_end_time3 != null) {
+					if( !this.isAvailableTime(this.ref_rest_start_time3, this.ref_rest_end_time3 ) ) {
+						final String[] args = {"休憩時間"};
+						throw new SRuntimeException("Eapp1953", args);
+					}
+					if(!this.isWithin(this.ref_work_start_time, this.ref_work_end_time, this.ref_rest_start_time3, this.ref_rest_end_time3)) {
 						final String[] args = {"休憩時間"};
 						throw new SRuntimeException("Eapp1953", args);
 					}
@@ -846,6 +948,40 @@ public class Hmma090B11Page extends Hmma090Page {
 								this.siftAddItems.get(this.siftAddIndex).getHuhWorkEndTime(),
 								this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime(),
 								this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime())) {
+							final String[] args = {"休憩時間"};
+							throw new SRuntimeException("Eapp1969", args);
+						}
+					}
+
+					// 休憩時間2
+					if ( this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime2() != null
+							|| this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime2() != null) {
+						if( !this.isAvailableTime(this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime2(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime2() ) ) {
+							final String[] args = {"休憩時間"};
+							throw new SRuntimeException("Eapp1953", args);
+						}
+						if(!this.isWithin(this.siftAddItems.get(this.siftAddIndex).getHuhWorkStartTime(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhWorkEndTime(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime2(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime2())) {
+							final String[] args = {"休憩時間"};
+							throw new SRuntimeException("Eapp1969", args);
+						}
+					}
+
+					// 休憩時間3
+					if ( this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime3() != null
+							|| this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime3() != null) {
+						if( !this.isAvailableTime(this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime3(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime3() ) ) {
+							final String[] args = {"休憩時間"};
+							throw new SRuntimeException("Eapp1953", args);
+						}
+						if(!this.isWithin(this.siftAddItems.get(this.siftAddIndex).getHuhWorkStartTime(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhWorkEndTime(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime3(),
+								this.siftAddItems.get(this.siftAddIndex).getHuhRestEndTime3())) {
 							final String[] args = {"休憩時間"};
 							throw new SRuntimeException("Eapp1969", args);
 						}
@@ -1010,6 +1146,20 @@ public class Hmma090B11Page extends Hmma090Page {
 					dto.setHuhRestStartTimeNextDayFlg(false/*this.isOverNextDay(this.siftAddItems.get(siftAddIndex).getRest_start_time_hour())*/);
 					dto.setHuhRestEndTime(this.siftAddItems.get(siftAddIndex).getHuhRestEndTime());
 					dto.setHuhRestEndTimeNextDayFlg(false/*this.isOverNextDay(this.siftAddItems.get(siftAddIndex).getRest_end_time_hour()) */);
+				}
+				// 休憩2の開始/終了時間が設定されているか？
+				if( this.siftAddItems.get(siftAddIndex).getHuhRestStartTime2() != null || this.siftAddItems.get(siftAddIndex).getHuhRestEndTime2() != null ) {
+					dto.setHuhRestStartTime2(this.siftAddItems.get(siftAddIndex).getHuhRestStartTime2());
+					dto.setHuhRestStartTime2nextDayFlag(false/*this.isOverNextDay(this.siftAddItems.get(siftAddIndex).getRest_start_time_hour())*/);
+					dto.setHuhRestEndTime2(this.siftAddItems.get(siftAddIndex).getHuhRestEndTime2());
+					dto.setHuhRestEndTime2nextDayFlag(false/*this.isOverNextDay(this.siftAddItems.get(siftAddIndex).getRest_end_time_hour()) */);
+				}
+				// 休憩3の開始/終了時間が設定されているか？
+				if( this.siftAddItems.get(siftAddIndex).getHuhRestStartTime3() != null || this.siftAddItems.get(siftAddIndex).getHuhRestEndTime3() != null ) {
+					dto.setHuhRestStartTime3(this.siftAddItems.get(siftAddIndex).getHuhRestStartTime3());
+					dto.setHuhRestStartTime3nextDayFlag(false/*this.isOverNextDay(this.siftAddItems.get(siftAddIndex).getRest_start_time_hour())*/);
+					dto.setHuhRestEndTime3(this.siftAddItems.get(siftAddIndex).getHuhRestEndTime3());
+					dto.setHuhRestEndTime3nextDayFlag(false/*this.isOverNextDay(this.siftAddItems.get(siftAddIndex).getRest_end_time_hour()) */);
 				}
 				// 折衝・その他が時間が設定されているか？
 				if( this.siftAddItems.get(siftAddIndex).getHuhOtherStartTime() != null || this.siftAddItems.get(siftAddIndex).getHuhOtherEndTime() != null ) {

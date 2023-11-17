@@ -4093,6 +4093,380 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		}
 	}
 
+	public String getstaffRestTime2Style() {
+
+		// スタッフ別VIEW
+		if (this.hmma02800Logic.isStaffView(this.viewKbn)) {
+			Timestamp targetDate = GrDate.addDate(this.openDate, this.tantouReservationIndex);
+			//選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(targetDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(targetDate), targetWeekOf);
+
+			this.workdayIndex = 0;
+			if(this.workdayItems.size() != 0){
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime2() != null){
+
+					// 営業開始日時
+					// スタッフ別VIEW
+					Timestamp openTime = GrDate.addDate(this.startTime, this.tantouReservationIndex);
+
+					// 営業終了日時
+					ChangeDateTimeDto dto = this.hmma02800Logic.getStartEndDto(companyCd, officeCd, GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekInt(targetDate).toString());
+
+					Timestamp endDate = dto.getpEndDate();
+					Timestamp closeTime = GrDate.combineDateTime(targetDate,
+							endDate, "yyyy-MM-dd" + "HH:mm:ss");
+
+					Timestamp stTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhRestStartTime2(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhRestEndTime2(), "yyyy-MM-dd" + "HH:mm:ss");
+
+					// 休憩終了時間が営業終了時間を超えていない場合
+					if(closeTime.compareTo(enTime) >= 0) {
+						int opeMin = GrDate.differenceMinutes(enTime, stTime);
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMin = opeMin + 1;
+						Integer leftTime =endMin;
+
+						Integer width = Double.valueOf(widthMin * H_RATE  ).intValue();
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+
+					} else {
+						// 休憩終了時間が営業終了時間を超えている場合
+						// 営業終了時間＋1時間
+						int closeWidth = this.timelyItems.size() * TIME_LINE_WIDTH + 1;
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMinit = closeWidth + 1;
+						Integer leftTime =endMin;
+
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer width = Double.valueOf(widthMinit - left).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+					}
+				} else {
+					return null;
+				}
+
+			} else {
+				return null;
+			}
+		} else {
+			//選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(this.openDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(this.openDate), targetWeekOf);
+
+			this.workdayIndex = 0;
+			if(this.workdayItems.size() != 0){
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime2() != null){
+
+					// 営業開始日時
+					Timestamp openTime = this.startTime;
+
+					// 営業終了日時
+					ChangeDateTimeDto dto = this.hmma02800Logic.getStartEndDto(companyCd, officeCd, GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekInt(this.openDate).toString());
+
+					Timestamp endDate = dto.getpEndDate();
+					Timestamp closeTime = GrDate.combineDateTime(this.openDate,
+							endDate, "yyyy-MM-dd" + "HH:mm:ss");
+
+					Timestamp stTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhRestStartTime2(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhRestEndTime2(), "yyyy-MM-dd" + "HH:mm:ss");
+
+					// 休憩終了時間が営業終了時間を超えていない場合
+					if(closeTime.compareTo(enTime) >= 0) {
+						int opeMin = GrDate.differenceMinutes(enTime, stTime);
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMin = opeMin + 1;
+						Integer leftTime =endMin;
+
+						Integer width = Double.valueOf(widthMin * H_RATE  ).intValue();
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+
+					} else {
+						// 休憩終了時間が営業終了時間を超えている場合
+						// 営業終了時間＋1時間
+						int closeWidth = this.timelyItems.size() * TIME_LINE_WIDTH + 1;
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMinit = closeWidth + 1;
+						Integer leftTime =endMin;
+
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer width = Double.valueOf(widthMinit - left).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+					}
+				} else {
+					return null;
+				}
+
+			} else {
+				return null;
+			}
+		}
+	}
+
+	public String getstaffRestTime2StyleClass() {
+
+		// スタッフ別VIEW
+		if (this.hmma02800Logic.isStaffView(this.viewKbn)) {
+			Timestamp targetDate = GrDate.addDate(this.openDate, this.tantouReservationIndex);
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(targetDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(targetDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				return STAFF_SHIFT;
+
+			} else {
+				return null;
+			}
+		} else {
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(this.openDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(this.openDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				return STAFF_SHIFT;
+
+			} else {
+				return null;
+			}
+		}
+	}
+
+	public String getstaffRestTime3Style() {
+
+		// スタッフ別VIEW
+		if (this.hmma02800Logic.isStaffView(this.viewKbn)) {
+			Timestamp targetDate = GrDate.addDate(this.openDate, this.tantouReservationIndex);
+			//選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(targetDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(targetDate), targetWeekOf);
+
+			this.workdayIndex = 0;
+			if(this.workdayItems.size() != 0){
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime3() != null){
+
+					// 営業開始日時
+					// スタッフ別VIEW
+					Timestamp openTime = GrDate.addDate(this.startTime, this.tantouReservationIndex);
+
+					// 営業終了日時
+					ChangeDateTimeDto dto = this.hmma02800Logic.getStartEndDto(companyCd, officeCd, GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekInt(targetDate).toString());
+
+					Timestamp endDate = dto.getpEndDate();
+					Timestamp closeTime = GrDate.combineDateTime(targetDate,
+							endDate, "yyyy-MM-dd" + "HH:mm:ss");
+
+					Timestamp stTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhRestStartTime3(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(targetDate, this.workdayItems.get(this.workdayIndex).getHuhRestEndTime3(), "yyyy-MM-dd" + "HH:mm:ss");
+
+					// 休憩終了時間が営業終了時間を超えていない場合
+					if(closeTime.compareTo(enTime) >= 0) {
+						int opeMin = GrDate.differenceMinutes(enTime, stTime);
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMin = opeMin + 1;
+						Integer leftTime =endMin;
+
+						Integer width = Double.valueOf(widthMin * H_RATE  ).intValue();
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+
+					} else {
+						// 休憩終了時間が営業終了時間を超えている場合
+						// 営業終了時間＋1時間
+						int closeWidth = this.timelyItems.size() * TIME_LINE_WIDTH + 1;
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMinit = closeWidth + 1;
+						Integer leftTime =endMin;
+
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer width = Double.valueOf(widthMinit - left).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+					}
+				} else {
+					return null;
+				}
+
+			} else {
+				return null;
+			}
+		} else {
+			//選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(this.openDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(this.openDate), targetWeekOf);
+
+			this.workdayIndex = 0;
+			if(this.workdayItems.size() != 0){
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime3() != null){
+
+					// 営業開始日時
+					Timestamp openTime = this.startTime;
+
+					// 営業終了日時
+					ChangeDateTimeDto dto = this.hmma02800Logic.getStartEndDto(companyCd, officeCd, GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekInt(this.openDate).toString());
+
+					Timestamp endDate = dto.getpEndDate();
+					Timestamp closeTime = GrDate.combineDateTime(this.openDate,
+							endDate, "yyyy-MM-dd" + "HH:mm:ss");
+
+					Timestamp stTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhRestStartTime3(), "yyyy-MM-dd" + "HH:mm:ss");
+					Timestamp enTime = GrDate.combineDateTime(this.openDate, this.workdayItems.get(this.workdayIndex).getHuhRestEndTime3(), "yyyy-MM-dd" + "HH:mm:ss");
+
+					// 休憩終了時間が営業終了時間を超えていない場合
+					if(closeTime.compareTo(enTime) >= 0) {
+						int opeMin = GrDate.differenceMinutes(enTime, stTime);
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMin = opeMin + 1;
+						Integer leftTime =endMin;
+
+						Integer width = Double.valueOf(widthMin * H_RATE  ).intValue();
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+
+					} else {
+						// 休憩終了時間が営業終了時間を超えている場合
+						// 営業終了時間＋1時間
+						int closeWidth = this.timelyItems.size() * TIME_LINE_WIDTH + 1;
+						int endMin = GrDate.differenceMinutes(stTime, openTime);
+
+						double widthMinit = closeWidth + 1;
+						Integer leftTime =endMin;
+
+						Integer left = Double.valueOf(leftTime.doubleValue() * H_RATE).intValue();
+						Integer width = Double.valueOf(widthMinit - left).intValue();
+						Integer rc = this.tantouReservationItems.get(this.tantouReservationIndex).getRsvDspLines();
+						Integer height = rc * TIME_LINE_HEIGHT - 1;
+
+						return  "height:" + height + "px;left:" + left + "px;width:" + width + "px;";
+					}
+				} else {
+					return null;
+				}
+
+			} else {
+				return null;
+			}
+		}
+	}
+
+	public String getstaffRestTime3StyleClass() {
+
+		// スタッフ別VIEW
+		if (this.hmma02800Logic.isStaffView(this.viewKbn)) {
+			Timestamp targetDate = GrDate.addDate(this.openDate, this.tantouReservationIndex);
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(targetDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(targetDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				return STAFF_SHIFT;
+
+			} else {
+				return null;
+			}
+		} else {
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(this.openDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(this.openDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				return STAFF_SHIFT;
+
+			} else {
+				return null;
+			}
+		}
+	}
+
 	/**
 	 * スタッフ予約不可時間1情報VIEW
 	 *
@@ -5221,6 +5595,162 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 				return false;
 			}
 		}
+	}
+
+	public boolean isRestTime2Check() {
+		// スタッフ別VIEW
+		if (this.hmma02800Logic.isStaffView(this.viewKbn)) {
+			Timestamp targetDate = GrDate.addDate(this.openDate, this.tantouReservationIndex);
+
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(targetDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+			// 営業終了時間
+			// スタッフ別VIEW
+			Timestamp endTime  = GrDate.addDate(this.endTime, this.tantouReservationIndex);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(targetDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime2() != null){
+					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(),
+							this.workdayItems.get(this.workdayIndex).getHuhRestStartTime2(), "yyyy-MM-dd" + "HH:mm:ss");
+					if(endTime.compareTo(stTime) < 0) {
+						return false;
+					} else {
+						if (GrDate.differenceMinutes(this.workdayItems.get(workdayIndex).getHuhRestStartTime2(), endTime) < 0 ) {
+							return true;
+						} else {
+							return false;
+						}
+					}
+
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+		} else {
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(this.openDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+			// 営業終了時間
+			Timestamp endTime = this.endTime;
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(this.openDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime2() != null){
+					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(),
+							this.workdayItems.get(this.workdayIndex).getHuhRestStartTime2(), "yyyy-MM-dd" + "HH:mm:ss");
+					if(endTime.compareTo(stTime) < 0) {
+						return false;
+					} else {
+						if (GrDate.differenceMinutes(this.workdayItems.get(workdayIndex).getHuhRestStartTime2(), endTime) < 0 ) {
+							return true;
+						} else {
+							return false;
+						}
+					}
+
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+		}
+	
+	}
+
+	public boolean isRestTime3Check() {
+
+
+		// スタッフ別VIEW
+		if (this.hmma02800Logic.isStaffView(this.viewKbn)) {
+			Timestamp targetDate = GrDate.addDate(this.openDate, this.tantouReservationIndex);
+
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(targetDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+			// 営業終了時間
+			// スタッフ別VIEW
+			Timestamp endTime  = GrDate.addDate(this.endTime, this.tantouReservationIndex);
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(targetDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(targetDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime3() != null){
+					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(),
+							this.workdayItems.get(this.workdayIndex).getHuhRestStartTime3(), "yyyy-MM-dd" + "HH:mm:ss");
+					if(endTime.compareTo(stTime) < 0) {
+						return false;
+					} else {
+						if (GrDate.differenceMinutes(this.workdayItems.get(workdayIndex).getHuhRestStartTime3(), endTime) < 0 ) {
+							return true;
+						} else {
+							return false;
+						}
+					}
+
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+		} else {
+			// 選択中の単独店舗グループコードから店舗コード取得
+			Integer schOfficeCd = this.tenpoGroupLogic.getOfficeCdByOneTnpoGroupNo(Integer.valueOf(this.schTenpoGroup));
+			// 指定日の週CDと週次を求める
+			Calendar targetCal = Calendar.getInstance();
+			targetCal.setTime(this.openDate);
+			Integer targetWeekOf = targetCal.get(Calendar.DAY_OF_WEEK_IN_MONTH);
+			// 営業終了時間
+			Timestamp endTime = this.endTime;
+
+			//シフトを取得
+			this.workdayItems = this.hmma02800Logic.getWorkdayListDto(this.getHansokuUserDto().getCompanyCd(), schOfficeCd,
+					this.tantouReservationItems.get(this.tantouReservationIndex).getHaUserId(),
+					GrDate.timestampToStr(this.openDate, "yyyyMMdd"), GrDate.getDayOfWeekNumber(this.openDate), targetWeekOf);
+			if(this.workdayItems.size() != 0) {
+				if(this.workdayItems.get(workdayIndex).getHuhRestStartTime3() != null){
+					Timestamp stTime = GrDate.combineDateTime(this.workdayItems.get(this.workdayIndex).getHuhDay(),
+							this.workdayItems.get(this.workdayIndex).getHuhRestStartTime3(), "yyyy-MM-dd" + "HH:mm:ss");
+					if(endTime.compareTo(stTime) < 0) {
+						return false;
+					} else {
+						if (GrDate.differenceMinutes(this.workdayItems.get(workdayIndex).getHuhRestStartTime3(), endTime) < 0 ) {
+							return true;
+						} else {
+							return false;
+						}
+					}
+
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+		}
+	
 	}
 
 	/**

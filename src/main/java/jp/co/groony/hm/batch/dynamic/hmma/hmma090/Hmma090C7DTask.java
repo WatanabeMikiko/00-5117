@@ -531,6 +531,14 @@ public class Hmma090C7DTask extends HmDTask{
 				haUserHolidayTimeDto.setHuhRestStartTimeNextDayFlg(false);				//休憩開始時間 翌日フラグ
 				haUserHolidayTimeDto.setHuhRestEndTime(null);							//休憩終了時間
 				haUserHolidayTimeDto.setHuhRestEndTimeNextDayFlg(false);				//休憩終了時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestStartTime2(null);						//休憩2開始時間
+				haUserHolidayTimeDto.setHuhRestStartTime2nextDayFlag(false);			//休憩2開始時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestEndTime2(null);							//休憩終了2時間
+				haUserHolidayTimeDto.setHuhRestEndTime2nextDayFlag(false);				//休憩終了2時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestStartTime3(null);						//休憩3開始時間
+				haUserHolidayTimeDto.setHuhRestStartTime3nextDayFlag(false);			//休憩3開始時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestEndTime3(null);							//休憩終了3時間
+				haUserHolidayTimeDto.setHuhRestEndTime3nextDayFlag(false);				//休憩終了時間 翌日フラグ
 				haUserHolidayTimeDto.setHuhOtherStartTime(null);						//折衝・その他開始時間
 				haUserHolidayTimeDto.setHuhOtherStartTimeNextDayFlg(false);				//折衝・その他開始時間 翌日フラグ
 				haUserHolidayTimeDto.setHuhOtherEndTime(null);							//折衝・その他終了時間
@@ -619,6 +627,14 @@ public class Hmma090C7DTask extends HmDTask{
 				haUserHolidayTimeDto.setHuhRestStartTimeNextDayFlg(false);				//休憩開始時間 翌日フラグ
 				haUserHolidayTimeDto.setHuhRestEndTime(spDto.getRest_end_time());		//休憩終了時間
 				haUserHolidayTimeDto.setHuhRestEndTimeNextDayFlg(false);				//休憩終了時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestStartTime2(spDto.getRest_start_time2());	//休憩2開始時間
+				haUserHolidayTimeDto.setHuhRestStartTime2nextDayFlag(false);			//休憩2開始時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestEndTime2(spDto.getRest_end_time2());		//休憩終了2時間
+				haUserHolidayTimeDto.setHuhRestEndTime2nextDayFlag(false);				//休憩終了2時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestStartTime3(spDto.getRest_start_time3());	//休憩3開始時間
+				haUserHolidayTimeDto.setHuhRestStartTime3nextDayFlag(false);			//休憩3開始時間 翌日フラグ
+				haUserHolidayTimeDto.setHuhRestEndTime3(spDto.getRest_end_time3());		//休憩終了3時間
+				haUserHolidayTimeDto.setHuhRestEndTime3nextDayFlag(false);				//休憩終了3時間 翌日フラグ
 				haUserHolidayTimeDto.setHuhOtherStartTime(spDto.getOther_start_time());	//折衝・その他開始時間
 				haUserHolidayTimeDto.setHuhOtherStartTimeNextDayFlg(false);				//折衝・その他開始時間 翌日フラグ
 				haUserHolidayTimeDto.setHuhOtherEndTime(spDto.getOther_end_time());		//折衝・その他終了時間

@@ -113,6 +113,25 @@ $(document).ready( function() {
 							<br/>
 							<span id="ref_rest_start_timeMessage" class="valimes"/>
 							<span id="ref_rest_end_timeMessage" class="valimes"/>
+
+							<br/>
+
+							<input type="text" id="ref_rest_start_time2" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
+                            &nbsp;～&nbsp;
+							<input type="text" id="ref_rest_end_time2" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
+							<br/>
+							<span id="ref_rest_start_time2Message" class="valimes"/>
+							<span id="ref_rest_end_time2Message" class="valimes"/>
+
+							<br/>
+
+							<input type="text" id="ref_rest_start_time3" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
+                            &nbsp;～&nbsp;
+							<input type="text" id="ref_rest_end_time3" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
+							<br/>
+							<span id="ref_rest_start_time3Message" class="valimes"/>
+							<span id="ref_rest_end_time3Message" class="valimes"/>
+
                         </td>
                     </tr>
                     <tr>
@@ -215,7 +234,10 @@ $(document).ready( function() {
 								</div>
 							</td>
 							<td style="width:200px;" >
-								<p><nobr>休憩</nobr><span class="pr3 pl3">/</span>折衝・その他</p>
+								<p><nobr>休憩</nobr></p>
+							</td>
+							<td style="width:200px;" >
+								<p><nobr>折衝・その他</nobr></p>
 							</td>
 							<td class="nowrap" style="width:80px;min-width:150px;">
 								<p><nobr>予約不可時間</nobr></p>
@@ -264,19 +286,38 @@ $(document).ready( function() {
 												<span id="huhRestStartTimeMessage" class="valimes"/>
 												<span id="huhRestEndTimeMessage" class="valimes"/>
 
-						                        <p class="f10 pt5">折衝・その他</p>
-												<input type="text" id="huhOtherStartTime" class="inputText time" maxlength="5" title="折衝・その他（開始）"/>
+												<p class="f10 pt5">休憩時間</p>
+												<input type="text" id="huhRestStartTime2" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
 						                        &nbsp;～&nbsp;
-												<input type="text" id="huhOtherEndTime" class="inputText time" maxlength="5" title="折衝・その他（終了）"/>
+												<input type="text" id="huhRestEndTime2" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
 												<br/>
-												<span id="huhOtherStartTimeMessage" class="valimes"/>
-												<span id="huhOtherEndTimeMessage" class="valimes"/>
+												<span id="huhRestStartTime2Message" class="valimes"/>
+												<span id="huhRestEndTime2Message" class="valimes"/>
+
+												<p class="f10 pt5">休憩時間</p>
+												<input type="text" id="huhRestStartTime3" class="inputText time" maxlength="5" title="休憩時間（開始）"/>
+						                        &nbsp;～&nbsp;
+												<input type="text" id="huhRestEndTime3" class="inputText time" maxlength="5" title="休憩時間（終了）"/>
+												<br/>
+												<span id="huhRestStartTime3Message" class="valimes"/>
+												<span id="huhRestEndTime3Message" class="valimes"/>
 
 				                            </span>
 										</td>
 									</span>
 									<span id="isStaff-4">
-										<td class="nowrap">
+										<td class="nowrap" style="vertical-align: top; padding-top: 8px;" width="100">
+											<p class="f10 pt5">折衝・その他</p>
+											<input type="text" id="huhOtherStartTime" class="inputText time" maxlength="5" title="折衝・その他（開始）"/>
+					                        &nbsp;～&nbsp;
+											<input type="text" id="huhOtherEndTime" class="inputText time" maxlength="5" title="折衝・その他（終了）"/>
+											<br/>
+											<span id="huhOtherStartTimeMessage" class="valimes"/>
+											<span id="huhOtherEndTimeMessage" class="valimes"/>
+										</td>
+									</span>
+									<span id="isStaff-5">
+										<td class="nowrap" style="vertical-align: top; padding-top: 8px;" width="100">
 											<p class="f10 pt5">予約不可</p>
 											<input type="text" id="huhReservationImpossibleFirstStartTime" class="inputText time" maxlength="5" title="出勤時間（開始）"/>
 											&nbsp;～&nbsp;
