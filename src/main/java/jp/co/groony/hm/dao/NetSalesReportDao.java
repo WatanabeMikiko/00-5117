@@ -1424,6 +1424,7 @@ public interface NetSalesReportDao {
 				"AND ss.term_id = s.sal_term_id " +
 				"AND ss.sales_no = s.sales_no " +
 				"AND ss.company_cd = /*companyCd*/38 " +
+				"AND ss.sales_details_no IS NOT NULL " +
 				"LEFT JOIN sales_staff_tax sst " +
 				"ON sst.company_cd = ss.company_cd " +
 				"AND sst.office_cd = ss.office_cd " +
@@ -2072,6 +2073,7 @@ public interface NetSalesReportDao {
 				"AND ss.term_id = s.sal_term_id " +
 				"AND ss.sales_no = s.sales_no " +
 				"AND ss.company_cd = /*companyCd*/38 " +
+				"AND ss.sales_details_no IS NOT NULL " +
 				"LEFT JOIN sales_staff_tax sst " +
 				"ON sst.company_cd = ss.company_cd " +
 				"AND sst.office_cd = ss.office_cd " +
@@ -2604,6 +2606,7 @@ public interface NetSalesReportDao {
 			"ON sd.company_cd = sdt.company_cd " +
 			"AND sd.office_cd = sdt.office_cd " +
 			"AND sd.sad_term_id = sdt.term_id " +
+			"AND sd.sales_no = sdt.sales_no " +
 			"AND sd.sales_details_no = sdt.sales_details_no " +
 			"INNER JOIN sales_staff ss " +
 			"ON ss.company_cd = sd.company_cd " +
