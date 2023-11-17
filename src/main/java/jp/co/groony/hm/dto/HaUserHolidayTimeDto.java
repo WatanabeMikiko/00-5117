@@ -1464,6 +1464,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.staffNameFurigana = staffNameFurigana;
 	}
 
+	@Column("huh_rest_start_time2")
 	public Timestamp getHuhRestStartTime2() {
 		return huhRestStartTime2;
 	}
@@ -1472,6 +1473,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestStartTime2 = huhRestStartTime2;
 	}
 
+	@Column("huh_rest_start_time2_next_day_flg")
 	public boolean isHuhRestStartTime2nextDayFlag() {
 		return huhRestStartTime2nextDayFlag;
 	}
@@ -1480,6 +1482,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestStartTime2nextDayFlag = huhRestStartTime2nextDayFlag;
 	}
 
+	@Column("huh_rest_end_time2")
 	public Timestamp getHuhRestEndTime2() {
 		return huhRestEndTime2;
 	}
@@ -1488,6 +1491,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestEndTime2 = huhRestEndTime2;
 	}
 
+	@Column("huh_rest_end_time2_next_day_flg")
 	public boolean isHuhRestEndTime2nextDayFlag() {
 		return huhRestEndTime2nextDayFlag;
 	}
@@ -1496,6 +1500,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestEndTime2nextDayFlag = huhRestEndTime2nextDayFlag;
 	}
 
+	@Column("huh_rest_start_time3")
 	public Timestamp getHuhRestStartTime3() {
 		return huhRestStartTime3;
 	}
@@ -1504,6 +1509,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestStartTime3 = huhRestStartTime3;
 	}
 
+	@Column("huh_rest_start_time3_next_day_flg")
 	public boolean isHuhRestStartTime3nextDayFlag() {
 		return huhRestStartTime3nextDayFlag;
 	}
@@ -1512,6 +1518,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestStartTime3nextDayFlag = huhRestStartTime3nextDayFlag;
 	}
 
+	@Column("huh_rest_end_time3")
 	public Timestamp getHuhRestEndTime3() {
 		return huhRestEndTime3;
 	}
@@ -1520,6 +1527,7 @@ public class HaUserHolidayTimeDto implements Serializable, Cloneable {
 		this.huhRestEndTime3 = huhRestEndTime3;
 	}
 
+	@Column("huh_rest_end_time3_next_day_flg")
 	public boolean isHuhRestEndTime3nextDayFlag() {
 		return huhRestEndTime3nextDayFlag;
 	}

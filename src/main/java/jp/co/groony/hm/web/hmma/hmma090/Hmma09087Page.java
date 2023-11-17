@@ -392,6 +392,115 @@ public class Hmma09087Page extends Hmma090Page {
 	public Boolean restEndTimeNextDayFlgPest;
 
 	/**
+	 * 休憩2の有効有無
+	 */
+	@SubapplicationScope
+	public Boolean restEnable2;
+
+	/**
+	 * 休憩2開始時間
+	 */
+	@SubapplicationScope
+	public String restStartTime2;
+
+	/**
+	 * 休憩2開始時間 翌日フラグ
+	 */
+	@SubapplicationScope
+	public Boolean restStartTime2NextDayFlg;
+
+	/**
+	 * 休憩2終了時間
+	 */
+	@SubapplicationScope
+	public String restEndTime2;
+
+	/**
+	 * 休憩2終了時間 翌日フラグ
+	 */
+	@SubapplicationScope
+	public Boolean restEndTime2NextDayFlg;
+
+	/**
+	 * 休憩2開始時間(過去)
+	 */
+	@SubapplicationScope
+	public String restStartTime2Pest;
+
+	/**
+	 * 休憩2開始時間 翌日フラグ (過去)
+	 */
+	@SubapplicationScope
+	public Boolean restStartTime2NextDayFlgPest;
+
+	/**
+	 * 休憩2終了時間(過去)
+	 */
+	@SubapplicationScope
+	public String restEndTime2Pest;
+
+	/**
+	 * 休憩2終了時間 翌日フラグ (過去)
+	 */
+	@SubapplicationScope
+	public Boolean restEndTime2NextDayFlgPest;
+	
+	/**
+	 * 休憩3の有効有無
+	 */
+	@SubapplicationScope
+	public Boolean restEnable3;
+
+	/**
+	 * 休憩3開始時間
+	 */
+	@SubapplicationScope
+	public String restStartTime3;
+
+	/**
+	 * 休憩3開始時間 翌日フラグ
+	 */
+	@SubapplicationScope
+	public Boolean restStartTime3NextDayFlg;
+
+	/**
+	 * 休憩3終了時間
+	 */
+	@SubapplicationScope
+	public String restEndTime3;
+
+	/**
+	 * 休憩3終了時間 翌日フラグ (過去)
+	 */
+	@SubapplicationScope
+	public Boolean restEndTime3NextDayFlg;
+
+	/**
+	 * 休憩3開始時間(過去)
+	 */
+	@SubapplicationScope
+	public String restStartTime3Pest;
+
+	/**
+	 * 休憩3開始時間 翌日フラグ (過去)
+	 */
+	@SubapplicationScope
+	public Boolean restStartTime3NextDayFlgPest;
+
+	/**
+	 * 休憩3終了時間(過去)
+	 */
+	@SubapplicationScope
+	public String restEndTime3Pest;
+
+	/**
+	 * 休憩3終了時間 翌日フラグ (過去)
+	 */
+	@SubapplicationScope
+	public Boolean restEndTime3NextDayFlgPest;
+
+
+	/**
 	 * 折衝・その他の有効有無
 	 */
 	@SubapplicationScope
@@ -1963,6 +2072,8 @@ public class Hmma09087Page extends Hmma090Page {
 		cell.reservation22 = false;
 
 		cell.restEnable  = false;
+		cell.restEnable2 = false;
+		cell.restEnable3 = false;
 		cell.otherEnable = false;
 		Timestamp tagetDay = GrDate.dateToTimestamp(day);
 		cell.targetDay = GrDate.timestampToStr(tagetDay, HmConst.FORMAT_YYYYMMDD);
@@ -2548,6 +2659,8 @@ public class Hmma09087Page extends Hmma090Page {
 	private void setStaffCellDtoOfAttendanceData( HaUserHolidayTimeDto dto , StaffCellDto cell , boolean isKakobi ) {
 		if( !isHaUserAttendanceEnable() ) {
 			restEnable  = false;
+			restEnable2 = false;
+			restEnable3 = false;
 			otherEnable = false;
 			return;
 		}
@@ -2577,6 +2690,59 @@ public class Hmma09087Page extends Hmma090Page {
 				cell.otherEndTimePest = otherEndTime;
 			}
 		}
+
+		if( dto.getHuhRestStartTime2() != null){
+			// 休憩時間2の設定
+			String restStartTime2 = this.getTimeStrAsNextDay( dto.getHuhRestStartTime2() , dto.isHuhRestStartTime2nextDayFlag() );
+			String restEndTime2   = this.getTimeStrAsNextDay( dto.getHuhRestEndTime2() , dto.isHuhRestEndTime2nextDayFlag() );
+			cell.restEnable2 = isTimeEnable( restStartTime2 , restEndTime2 );
+			if( !isKakobi ) {
+				cell.restStartTime2 = restStartTime2;
+				cell.restEndTime2   = restEndTime2;
+			} else {
+				cell.restStartTime2Pest = restStartTime2;
+				cell.restEndTime2Pest   = restEndTime2;
+			}
+
+			// 折衝・その他時間の設定
+			String otherStartTime = this.getTimeStrAsNextDay( dto.getHuhOtherStartTime() , dto.getHuhOtherStartTimeNextDayFlg() );
+			String otherEndTime   = this.getTimeStrAsNextDay( dto.getHuhOtherEndTime()   , dto.getHuhOtherEndTimeNextDayFlg() );
+			cell.otherEnable = isTimeEnable( otherStartTime , otherEndTime );
+			if( !isKakobi ) {
+				cell.otherStartTime = otherStartTime;
+				cell.otherEndTime = otherEndTime;
+			} else {
+				cell.otherStartTimePest = otherStartTime;
+				cell.otherEndTimePest = otherEndTime;
+			}
+		}
+
+		if( dto.getHuhRestStartTime3() != null){
+			// 休憩時間3の設定
+			String restStartTime3 = this.getTimeStrAsNextDay( dto.getHuhRestStartTime3() , dto.isHuhRestStartTime3nextDayFlag() );
+			String restEndTime3   = this.getTimeStrAsNextDay( dto.getHuhRestEndTime3() , dto.isHuhRestEndTime3nextDayFlag() );
+			cell.restEnable3 = isTimeEnable( restStartTime3 , restEndTime3 );
+			if( !isKakobi ) {
+				cell.restStartTime3 = restStartTime3;
+				cell.restEndTime3   = restEndTime3;
+			} else {
+				cell.restStartTime3Pest = restStartTime3;
+				cell.restEndTime3Pest   = restEndTime3;
+			}
+
+			// 折衝・その他時間の設定
+			String otherStartTime = this.getTimeStrAsNextDay( dto.getHuhOtherStartTime() , dto.getHuhOtherStartTimeNextDayFlg() );
+			String otherEndTime   = this.getTimeStrAsNextDay( dto.getHuhOtherEndTime()   , dto.getHuhOtherEndTimeNextDayFlg() );
+			cell.otherEnable = isTimeEnable( otherStartTime , otherEndTime );
+			if( !isKakobi ) {
+				cell.otherStartTime = otherStartTime;
+				cell.otherEndTime = otherEndTime;
+			} else {
+				cell.otherStartTimePest = otherStartTime;
+				cell.otherEndTimePest = otherEndTime;
+			}
+		}
+
 	}
 
 	/**
@@ -3659,6 +3825,30 @@ public class Hmma09087Page extends Hmma090Page {
 			rtn.setRest_start_time_minute(null);
 			rtn.setRest_end_time_hour(null);
 			rtn.setRest_end_time_minute(null);
+		}
+
+		if(staffCellDto.getRestStartTime2() != null ){
+
+			rtn.setHuhRestStartTime2(GrDate.strToTimestamp(staffCellDto.getRestStartTime2(), TIME_FORMAT));
+			rtn.setHuhRestEndTime2(GrDate.strToTimestamp(staffCellDto.getRestEndTime2(), TIME_FORMAT));
+
+		} else {
+
+			rtn.setHuhRestStartTime2(null);
+			rtn.setHuhRestEndTime2(null);
+
+		}
+
+		if(staffCellDto.getRestStartTime3() != null ){
+
+			rtn.setHuhRestStartTime3(GrDate.strToTimestamp(staffCellDto.getRestStartTime3(), TIME_FORMAT));
+			rtn.setHuhRestEndTime3(GrDate.strToTimestamp(staffCellDto.getRestEndTime3(), TIME_FORMAT));
+
+		} else {
+
+			rtn.setHuhRestStartTime3(null);
+			rtn.setHuhRestEndTime3(null);
+
 		}
 
 		//折衝・その他

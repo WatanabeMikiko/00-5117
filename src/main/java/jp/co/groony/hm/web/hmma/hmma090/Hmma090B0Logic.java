@@ -151,6 +151,52 @@ public class Hmma090B0Logic extends Hmma090Logic {
 			}
 		}
 
+		if(null != page.rest_start_time2_hour && null != page.rest_start_time2_minute) {
+			if( Integer.valueOf(page.rest_start_time2_hour) == 0 && Integer.valueOf(page.rest_start_time2_minute) == 0 ){
+				shiftPatternDto.setRest_start_time2(null);
+			}
+			else{
+				calendar.set(Calendar.HOUR_OF_DAY, Integer.valueOf(page.rest_start_time2_hour));
+				calendar.set(Calendar.MINUTE, Integer.valueOf(page.rest_start_time2_minute));
+				calendar.set(Calendar.SECOND, 0);
+				shiftPatternDto.setRest_start_time2(GrDate.calendarToTimestamp(calendar));
+			}
+		}
+		if(null != page.rest_end_time2_hour && null != page.rest_end_time2_minute) {
+			if( Integer.valueOf(page.rest_end_time2_hour) == 0 && Integer.valueOf(page.rest_end_time2_minute) == 0 ){
+				shiftPatternDto.setRest_end_time2(null);
+			}
+			else{
+				calendar.set(Calendar.HOUR_OF_DAY, Integer.valueOf(page.rest_end_time2_hour));
+				calendar.set(Calendar.MINUTE, Integer.valueOf(page.rest_end_time2_minute));
+				calendar.set(Calendar.SECOND, 0);
+				shiftPatternDto.setRest_end_time2(GrDate.calendarToTimestamp(calendar));
+			}
+		}
+
+		if(null != page.rest_start_time3_hour && null != page.rest_start_time3_minute) {
+			if( Integer.valueOf(page.rest_start_time3_hour) == 0 && Integer.valueOf(page.rest_start_time3_minute) == 0 ){
+				shiftPatternDto.setRest_start_time3(null);
+			}
+			else{
+				calendar.set(Calendar.HOUR_OF_DAY, Integer.valueOf(page.rest_start_time3_hour));
+				calendar.set(Calendar.MINUTE, Integer.valueOf(page.rest_start_time3_minute));
+				calendar.set(Calendar.SECOND, 0);
+				shiftPatternDto.setRest_start_time3(GrDate.calendarToTimestamp(calendar));
+			}
+		}
+		if(null != page.rest_end_time3_hour && null != page.rest_end_time3_minute) {
+			if( Integer.valueOf(page.rest_end_time3_hour) == 0 && Integer.valueOf(page.rest_end_time3_minute) == 0 ){
+				shiftPatternDto.setRest_end_time3(null);
+			}
+			else{
+				calendar.set(Calendar.HOUR_OF_DAY, Integer.valueOf(page.rest_end_time3_hour));
+				calendar.set(Calendar.MINUTE, Integer.valueOf(page.rest_end_time3_minute));
+				calendar.set(Calendar.SECOND, 0);
+				shiftPatternDto.setRest_end_time3(GrDate.calendarToTimestamp(calendar));
+			}
+		}
+
 		if(null != page.other_start_time_hour && null != page.other_start_time_minute) {
 			if( Integer.valueOf(page.other_start_time_hour) == 0 && Integer.valueOf(page.other_start_time_minute) == 0 ){
 				shiftPatternDto.setOther_start_time(null);
@@ -233,6 +279,44 @@ public class Hmma090B0Logic extends Hmma090Logic {
 		// 休憩開始・終了時刻の整合性チェック
 		if( shiftPatternDto.getRest_start_time() != null && shiftPatternDto.getRest_end_time() != null ){
 			if ( GrDate.checkTime(shiftPatternDto.getRest_start_time(), shiftPatternDto.getRest_end_time()) == true ) {
+				List<Object> msglist = new ArrayList<Object>();
+				msglist.add("休憩時間");
+				msglist.add("休憩");
+				throw new SRuntimeException("Eapp1603", msglist.toArray());
+			}
+		}
+
+		// 休憩時刻2の入力チェック
+		if( ( shiftPatternDto.getRest_start_time2() == null && shiftPatternDto.getRest_end_time2() != null ) ||
+			( shiftPatternDto.getRest_start_time2() != null && shiftPatternDto.getRest_end_time2() == null ) ){
+			List<Object> msglist = new ArrayList<Object>();
+			msglist.add("休憩時間");
+			msglist.add("開始・終了");
+			throw new SRuntimeException("Eapp1918", msglist.toArray());
+		}
+
+		// 休憩開始2・終了時刻2の整合性チェック
+		if( shiftPatternDto.getRest_start_time2() != null && shiftPatternDto.getRest_end_time2() != null ){
+			if ( GrDate.checkTime(shiftPatternDto.getRest_start_time2(), shiftPatternDto.getRest_end_time2()) == true ) {
+				List<Object> msglist = new ArrayList<Object>();
+				msglist.add("休憩時間");
+				msglist.add("休憩");
+				throw new SRuntimeException("Eapp1603", msglist.toArray());
+			}
+		}
+
+		// 休憩時刻3の入力チェック
+		if( ( shiftPatternDto.getRest_start_time3() == null && shiftPatternDto.getRest_end_time3() != null ) ||
+			( shiftPatternDto.getRest_start_time3() != null && shiftPatternDto.getRest_end_time3() == null ) ){
+			List<Object> msglist = new ArrayList<Object>();
+			msglist.add("休憩時間");
+			msglist.add("開始・終了");
+			throw new SRuntimeException("Eapp1918", msglist.toArray());
+		}
+
+		// 休憩開始3・終了時刻3の整合性チェック
+		if( shiftPatternDto.getRest_start_time3() != null && shiftPatternDto.getRest_end_time3() != null ){
+			if ( GrDate.checkTime(shiftPatternDto.getRest_start_time3(), shiftPatternDto.getRest_end_time3()) == true ) {
 				List<Object> msglist = new ArrayList<Object>();
 				msglist.add("休憩時間");
 				msglist.add("休憩");
@@ -341,6 +425,22 @@ public class Hmma090B0Logic extends Hmma090Logic {
 				} else {
 					holidayTime.setHuhRestStartTime(null);
 					holidayTime.setHuhRestEndTime(null);
+				}
+				if(null != shiftPatternDto.getRest_start_time2()
+						&& null != shiftPatternDto.getRest_end_time2()) {
+					holidayTime.setHuhRestStartTime2(shiftPatternDto.getRest_start_time2());
+					holidayTime.setHuhRestEndTime2(shiftPatternDto.getRest_end_time2());
+				} else {
+					holidayTime.setHuhRestStartTime2(null);
+					holidayTime.setHuhRestEndTime2(null);
+				}
+				if(null != shiftPatternDto.getRest_start_time3()
+						&& null != shiftPatternDto.getRest_end_time3()) {
+					holidayTime.setHuhRestStartTime3(shiftPatternDto.getRest_start_time3());
+					holidayTime.setHuhRestEndTime3(shiftPatternDto.getRest_end_time3());
+				} else {
+					holidayTime.setHuhRestStartTime3(null);
+					holidayTime.setHuhRestEndTime3(null);
 				}
 				if(null != shiftPatternDto.getOther_start_time()
 						&& null != shiftPatternDto.getOther_end_time()) {

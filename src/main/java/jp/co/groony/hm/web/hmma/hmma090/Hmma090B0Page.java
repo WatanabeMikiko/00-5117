@@ -125,6 +125,34 @@ public class Hmma090B0Page extends Hmma090Page {
 	public Timestamp huhRestEndTime;
 
 	/**
+	 * 休憩2開始時刻（時分）
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp huhRestStartTime2;
+
+	/**
+	 * 休憩2終了時刻（時分）
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp huhRestEndTime2;
+
+	/**
+	 * 休憩3開始時刻（時分）
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp huhRestStartTime3;
+
+	/**
+	 * 休憩3終了時刻（時分）
+	 */
+	@PageScope
+	@TimestampConverter(pattern="HH:mm")
+	public Timestamp huhRestEndTime3;
+
+	/**
 	 * 折衝・その他開始時刻（時分）
 	 */
 	@PageScope
@@ -220,6 +248,20 @@ public class Hmma090B0Page extends Hmma090Page {
 	public Timestamp rest_start_time;
 
 	/**
+	 * 休憩2開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	public Timestamp rest_start_time2;
+
+	/**
+	 * 休憩3開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	public Timestamp rest_start_time3;
+
+	/**
 	 * 休憩開始時刻（時）
 	 */
 	@PageScope
@@ -236,11 +278,57 @@ public class Hmma090B0Page extends Hmma090Page {
 	public String rest_start_time_minute;
 
 	/**
+	 * 休憩2開始時刻（時）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_start_time2_hour;
+
+	/**
+	 * 休憩2開始時刻（分）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_start_time2_minute;
+
+	/**
+	 * 休憩3開始時刻（時）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_start_time3_hour;
+
+	/**
+	 * 休憩3開始時刻（分）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_start_time3_minute;
+
+	/**
 	 * 休憩終了時刻
 	 */
 	@PageScope
 	@LongRange(target = "doInsert")
 	public Timestamp rest_end_time;
+
+	/**
+	 * 休憩2終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	public Timestamp rest_end_time2;
+
+	/**
+	 * 休憩3終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	public Timestamp rest_end_time3;
 
 	/**
 	 * 休憩終了時刻（時）
@@ -257,6 +345,38 @@ public class Hmma090B0Page extends Hmma090Page {
 	@Required
 	@LongRange(target = "doInsert")
 	public String rest_end_time_minute;
+
+	/**
+	 * 休憩2終了時刻（時）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_end_time2_hour;
+
+	/**
+	 * 休憩2終了時刻（分）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_end_time2_minute;
+
+	/**
+	 * 休憩3終了時刻（時）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_end_time3_hour;
+
+	/**
+	 * 休憩3終了時刻（分）
+	 */
+	@PageScope
+	@Required
+	@LongRange(target = "doInsert")
+	public String rest_end_time3_minute;
 
 	/**
 	 * 折衝・その他開始時刻
@@ -550,6 +670,54 @@ public class Hmma090B0Page extends Hmma090Page {
 	 */
 	@PageScope
 	public List<FormListDto> rest_end_time_minuteItems;
+
+	/**
+	 * 休憩2開始時刻hourマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_start_time2_hourItems;
+
+	/**
+	 * 休憩2開始時刻minuteマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_start_time2_minuteItems;
+
+	/**
+	 * 休憩2終了時刻hourマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_end_time2_hourItems;
+
+	/**
+	 * 休憩2終了時刻minuteマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_end_time2_minuteItems;
+
+	/**
+	 * 休憩3開始時刻hourマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_start_time3_hourItems;
+
+	/**
+	 * 休憩3開始時刻minuteマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_start_time3_minuteItems;
+
+	/**
+	 * 休憩3終了時刻hourマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_end_time3_hourItems;
+
+	/**
+	 * 休憩3終了時刻minuteマップ
+	 */
+	@PageScope
+	public List<FormListDto> rest_end_time3_minuteItems;
 
 	/**
 	 * 折衝・その他開始時刻hourマップ
@@ -912,6 +1080,12 @@ public class Hmma090B0Page extends Hmma090Page {
 		this.rest_start_time_minuteItems = hmma090B0Logic.getMinuteMapList();
 		this.rest_end_time_hourItems = hmma090B0Logic.getHourMapList();
 		this.rest_end_time_minuteItems = hmma090B0Logic.getMinuteMapList();
+		this.rest_start_time2_minuteItems = hmma090B0Logic.getMinuteMapList();
+		this.rest_end_time2_hourItems = hmma090B0Logic.getHourMapList();
+		this.rest_end_time2_minuteItems = hmma090B0Logic.getMinuteMapList();
+		this.rest_start_time3_minuteItems = hmma090B0Logic.getMinuteMapList();
+		this.rest_end_time3_hourItems = hmma090B0Logic.getHourMapList();
+		this.rest_end_time3_minuteItems = hmma090B0Logic.getMinuteMapList();
 		this.other_start_time_hourItems = hmma090B0Logic.getHourMapList();
 		this.other_start_time_minuteItems = hmma090B0Logic.getMinuteMapList();
 		this.other_end_time_hourItems = hmma090B0Logic.getHourMapList();
@@ -1011,6 +1185,10 @@ public class Hmma090B0Page extends Hmma090Page {
 		this.work_end_time = dto.getWork_end_time();
 		this.rest_start_time = dto.getRest_start_time();
 		this.rest_end_time = dto.getRest_end_time();
+		this.rest_start_time2 = dto.getRest_start_time2();
+		this.rest_end_time2 = dto.getRest_end_time2();
+		this.rest_start_time3 = dto.getRest_start_time3();
+		this.rest_end_time3 = dto.getRest_end_time3();
 		this.other_start_time = dto.getOther_start_time();
 		this.other_end_time = dto.getOther_end_time();
 		this.impossible_first_start_time = dto.getImpossible_first_start_time();
@@ -1052,6 +1230,10 @@ public class Hmma090B0Page extends Hmma090Page {
 			this.work_end_time = dto.getWork_end_time();
 			this.rest_start_time = dto.getRest_start_time();
 			this.rest_end_time = dto.getRest_end_time();
+			this.rest_start_time2 = dto.getRest_start_time2();
+			this.rest_end_time2 = dto.getRest_end_time2();
+			this.rest_start_time3 = dto.getRest_start_time3();
+			this.rest_end_time3 = dto.getRest_end_time3();
 			this.other_start_time = dto.getOther_start_time();
 			this.other_end_time = dto.getOther_end_time();
 			this.impossible_first_start_time = dto.getImpossible_first_start_time();
@@ -1068,6 +1250,10 @@ public class Hmma090B0Page extends Hmma090Page {
 			this.siftAddItems.get(this.siftAddIndex).setHuhWorkEndTime(null);
 			this.siftAddItems.get(this.siftAddIndex).setHuhRestStartTime(null);
 			this.siftAddItems.get(this.siftAddIndex).setHuhRestEndTime(null);
+			this.siftAddItems.get(this.siftAddIndex).setHuhRestStartTime2(null);
+			this.siftAddItems.get(this.siftAddIndex).setHuhRestEndTime2(null);
+			this.siftAddItems.get(this.siftAddIndex).setHuhRestStartTime3(null);
+			this.siftAddItems.get(this.siftAddIndex).setHuhRestEndTime3(null);
 			this.siftAddItems.get(this.siftAddIndex).setHuhOtherStartTime(null);
 			this.siftAddItems.get(this.siftAddIndex).setHuhOtherEndTime(null);
 			this.siftAddItems.get(this.siftAddIndex).setHuhReservationImpossibleFirstStartTime(null);
@@ -1142,6 +1328,10 @@ public class Hmma090B0Page extends Hmma090Page {
 		rtn.setHuhWorkEndTime(this.work_end_time);
 		rtn.setHuhRestStartTime(this.rest_start_time);
 		rtn.setHuhRestEndTime(this.rest_end_time);
+		rtn.setHuhRestStartTime2(this.rest_start_time2);
+		rtn.setHuhRestEndTime2(this.rest_end_time2);
+		rtn.setHuhRestStartTime3(this.rest_start_time3);
+		rtn.setHuhRestEndTime3(this.rest_end_time3);
 		rtn.setHuhOtherStartTime(this.other_start_time);
 		rtn.setHuhOtherEndTime(this.other_end_time);
 
@@ -1204,6 +1394,10 @@ public class Hmma090B0Page extends Hmma090Page {
 		this.work_end_time = dto.getWork_end_time();
 		this.rest_start_time = dto.getRest_start_time();
 		this.rest_end_time = dto.getRest_end_time();
+		this.rest_start_time2 = dto.getRest_start_time2();
+		this.rest_end_time2 = dto.getRest_end_time2();
+		this.rest_start_time3 = dto.getRest_start_time3();
+		this.rest_end_time3 = dto.getRest_end_time3();
 		this.other_start_time = dto.getOther_start_time();
 		this.other_end_time = dto.getOther_end_time();
 		this.impossible_first_start_time = dto.getImpossible_first_start_time();
@@ -1233,6 +1427,10 @@ public class Hmma090B0Page extends Hmma090Page {
 		rtn.setHuhWorkEndTime(this.work_end_time);
 		rtn.setHuhRestStartTime(this.rest_start_time);
 		rtn.setHuhRestEndTime(this.rest_end_time);
+		rtn.setHuhRestStartTime2(this.rest_start_time2);
+		rtn.setHuhRestEndTime2(this.rest_end_time2);
+		rtn.setHuhRestStartTime3(this.rest_start_time3);
+		rtn.setHuhRestEndTime3(this.rest_end_time3);
 		rtn.setHuhOtherStartTime(this.other_start_time);
 		rtn.setHuhOtherEndTime(this.other_end_time);
 
@@ -2131,6 +2329,32 @@ public class Hmma090B0Page extends Hmma090Page {
 	public boolean isNullHuhRestStartTime() {
 
 		if(this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime() == null){
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * Items休憩時間2チェック
+	 * @return
+	 */
+	public boolean isNullHuhRestStartTime2() {
+
+		if(this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime2() == null){
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * Items休憩時間3チェック
+	 * @return
+	 */
+	public boolean isNullHuhRestStartTime3() {
+
+		if(this.siftAddItems.get(this.siftAddIndex).getHuhRestStartTime3() == null){
 			return true;
 		} else {
 			return false;

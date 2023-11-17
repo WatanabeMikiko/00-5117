@@ -775,6 +775,14 @@ public class Hmma02808Page extends Hmma028Page {
 
 		return null;
 	}
+	
+	/**
+	 * 戻る
+	 * @return
+	 */
+	public Class<?> doHmma02800(){
+		return Hmma02800Page.class;
+	}
 
 	public String getPublicKoiinNoSortAscStyle() {
 

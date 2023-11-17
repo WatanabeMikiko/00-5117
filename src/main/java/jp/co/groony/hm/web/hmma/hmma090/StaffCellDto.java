@@ -236,6 +236,96 @@ public class StaffCellDto implements Serializable {
 	 */
 	public Boolean restEndTimeNextDayFlgPest;
 
+	/**
+	 * 休憩2の有効有無
+	 */
+	public Boolean restEnable2;
+	
+	/**
+	 * 休憩2開始時間
+	 */
+	public String restStartTime2;
+
+	/**
+	 * 休憩3開始時間 翌日フラグ
+	 */
+	public Boolean restStartTime2NextDayFlg;
+
+	/**
+	 * 休憩2終了時間
+	 */
+	public String restEndTime2;
+
+	/**
+	 * 休憩2終了時間 翌日フラグ
+	 */
+	public Boolean restEndTime2NextDayFlg;
+
+	/**
+	 * 休憩2開始時間(過去)
+	 */
+	public String restStartTime2Pest;
+
+	/**
+	 * 休憩2開始時間 翌日フラグ (過去)
+	 */
+	public Boolean restStartTime2NextDayFlgPest;
+
+	/**
+	 * 休憩2終了時間(過去)
+	 */
+	public String restEndTime2Pest;
+
+	/**
+	 * 休憩2終了時間 翌日フラグ (過去)
+	 */
+	public Boolean restEndTime2NextDayFlgPest;
+	
+	/**
+	 * 休憩3の有効有無
+	 */
+	public Boolean restEnable3;
+	
+	/**
+	 * 休憩3開始時間
+	 */
+	public String restStartTime3;
+
+	/**
+	 * 休憩3開始時間 翌日フラグ
+	 */
+	public Boolean restStartTime3NextDayFlg;
+
+	/**
+	 * 休憩3終了時間
+	 */
+	public String restEndTime3;
+
+	/**
+	 * 休憩3終了時間 翌日フラグ
+	 */
+	public Boolean restEndTime3NextDayFlg;
+
+	/**
+	 * 休憩3開始時間(過去)
+	 */
+	public String restStartTime3Pest;
+
+	/**
+	 * 休憩3開始時間 翌日フラグ (過去)
+	 */
+	public Boolean restStartTime3NextDayFlgPest;
+
+	/**
+	 * 休憩3終了時間(過去)
+	 */
+	public String restEndTime3Pest;
+
+	/**
+	 * 休憩3終了時間 翌日フラグ (過去)
+	 */
+	public Boolean restEndTime3NextDayFlgPest;
+
 	// -------------- 以降 折衝・その他データ
 	/**
 	 * 折衝・その他の有効有無
@@ -474,6 +564,30 @@ public class StaffCellDto implements Serializable {
 	}
 	public void setRestEndTime(String restEndTime) {
 		this.restEndTime = restEndTime;
+	}
+	public String getRestStartTime2() {
+		return restStartTime2;
+	}
+	public void setRestStartTime2(String restStartTime2) {
+		this.restStartTime2 = restStartTime2;
+	}
+	public String getRestEndTime2() {
+		return restEndTime2;
+	}
+	public void setRestEndTime2(String restEndTime2) {
+		this.restEndTime2 = restEndTime2;
+	}
+	public String getRestStartTime3() {
+		return restStartTime3;
+	}
+	public void setRestStartTime3(String restStartTime3) {
+		this.restStartTime3 = restStartTime3;
+	}
+	public String getRestEndTime3() {
+		return restEndTime3;
+	}
+	public void setRestEndTime3(String restEndTime3) {
+		this.restEndTime3 = restEndTime3;
 	}
 	public String getOtherStartTime() {
 		return otherStartTime;

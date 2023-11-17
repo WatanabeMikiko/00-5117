@@ -122,6 +122,38 @@ public class Hmma090B12Page extends Hmma090Page {
 	public Timestamp rest_end_time;
 
 	/**
+	 * 休憩2開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck")
+	public Timestamp rest_start_time2;
+
+	/**
+	 * 休憩2終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck")
+	public Timestamp rest_end_time2;
+
+	/**
+	 * 休憩3開始時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck")
+	public Timestamp rest_start_time3;
+
+	/**
+	 * 休憩3終了時刻
+	 */
+	@PageScope
+	@LongRange(target = "doInsert")
+	@TimestampConverter(pattern="HH:mm", target = "doInsert,doInsertCheck")
+	public Timestamp rest_end_time3;
+
+	/**
 	 * 折衝・その他開始時刻
 	 */
 	@PageScope
@@ -656,6 +688,30 @@ public class Hmma090B12Page extends Hmma090Page {
 				}
 			}
 
+			// 休憩時間2
+			if (this.rest_start_time2 != null || this.rest_end_time2 != null) {
+				if( !this.isAvailableTime(this.rest_start_time2, this.rest_end_time2 ) ) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time2, this.rest_end_time2)) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+			}
+
+			// 休憩時間2
+			if (this.rest_start_time3 != null || this.rest_end_time3 != null) {
+				if( !this.isAvailableTime(this.rest_start_time3, this.rest_end_time3 ) ) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+				if(!this.isWithin(this.work_start_time, this.work_end_time, this.rest_start_time3, this.rest_end_time3)) {
+					final String[] args = {"休憩時間"};
+					throw new SRuntimeException("Eapp1953", args);
+				}
+			}
+
 			// 折衝・その他時間
 			if (this.other_start_time != null || this.other_end_time != null) {
 				if( !this.isAvailableTime(this.other_start_time, this.other_end_time)) {
@@ -1039,6 +1095,20 @@ public class Hmma090B12Page extends Hmma090Page {
 					dto.setHuhRestStartTimeNextDayFlg(false);
 					dto.setHuhRestEndTime(this.rest_end_time);
 					dto.setHuhRestEndTimeNextDayFlg(false);
+				}
+				// 休憩2の開始/終了時間が設定されているか？
+				if(this.rest_start_time2 != null || this.rest_end_time2 != null) {
+					dto.setHuhRestStartTime2(this.rest_start_time2);
+					dto.setHuhRestStartTime2nextDayFlag(false);
+					dto.setHuhRestEndTime2(this.rest_end_time2);
+					dto.setHuhRestEndTime2nextDayFlag(false);
+				}
+				// 休憩3の開始/終了時間が設定されているか？
+				if(this.rest_start_time3 != null || this.rest_end_time3 != null) {
+					dto.setHuhRestStartTime3(this.rest_start_time3);
+					dto.setHuhRestStartTime3nextDayFlag(false);
+					dto.setHuhRestEndTime3(this.rest_end_time3);
+					dto.setHuhRestEndTime3nextDayFlag(false);
 				}
 				// 折衝・その他が時間が設定されているか？
 				if(this.other_start_time != null || this.other_end_time != null) {
