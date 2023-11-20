@@ -219,6 +219,36 @@ public interface HPBReservationDao {
 		  public int selCountBySchKey(Integer companyCd,Integer officeCd,String schOfName,Integer termId,Integer reservationCd,
 				Timestamp schHpbSyncDateFrom, Timestamp schHpbSyncDateTo, String schErrormessage,Integer schRetryCnt,Timestamp schReservationDateFrom, Timestamp schReservationDateTo, Timestamp schReservationStartTime, Timestamp schReservationEndTime, Timestamp schHpbErrorDateFrom, Timestamp schHpbErrorDateTo, String schHaUserName,String schKyaName,String schKyaPublicKaiinNo,
 				 Boolean errorDeleteFlg, boolean hideLinkedDataFlg);
+			
+			/**TotalSyncedReservations */
+
+			@Sql("SELECT " +
+							"COUNT(*) " +
+						"FROM " +
+							"hpb_reservation hpb " +
+						"WHERE " +
+							"hpb.company_cd = /*companyCd*/ " +
+							"AND hpb.hpb_sync_kbn = 0 " +
+							"AND hpb.delete_flg != true "
+							
+					)
+		@Arguments({ "companyCd" })
+		public int selectTotalSyncedReservationsCount(Integer companyCd);
+			
+			/**TotalUnsyncedReservations */
+			
+			@Sql("SELECT " +
+							"COUNT(*) " +
+						"FROM " +
+							"hpb_reservation hpb " +
+						"WHERE " +
+							"hpb.company_cd =  /*companyCd*/ " +
+							"AND hpb.hpb_sync_kbn != 0 " +
+							"AND hpb.delete_flg != true "
+							
+					)
+		@Arguments({ "companyCd" })
+		public int selectTotalUnsyncedReservationsCount(Integer companyCd);
 	
 	/** To Fatch Data  
 	 * @Auther Lalit */

@@ -6,7 +6,6 @@ package jp.co.groony.hm.web.hmma.hmma028;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.HPBReservationDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.TodoListDao;
@@ -56,6 +55,22 @@ public class Hmma02808Logic extends Hmma028Logic {
 				page.schErrormessage, page.schRetryCnt, page.schReservationDateFrom, page.schReservationDateTo,
 				page.schReservationStartTime, page.schReservationEndTime,  page.schHpbErrorDateFrom,  page.schHpbErrorDateTo, page.schHaUserName, page.schKyaName,
 				page.schKyaPublicKaiinNo, page.setErrorDeleteFlg, page.setHideLinkedDataFlg);
+	}
+	
+	/**
+	 * すべて同期予約数の合計
+	 */
+	public int getTotalSyncedReservationsCount(Hmma02808Page page) {
+
+		return reservationHPBDao.selectTotalSyncedReservationsCount(page.getHansokuUserDto().getCompanyCd());
+	}
+	
+	/**
+	 * すべて合計非同期予約数
+	 */
+	public int getTotalUnsyncedReservationsCount(Hmma02808Page page) {
+
+		return reservationHPBDao.selectTotalUnsyncedReservationsCount(page.getHansokuUserDto().getCompanyCd());
 	}
 
 	/**

@@ -7,8 +7,6 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
-import javax.faces.internal.FacesMessageUtil;
-
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
@@ -362,6 +360,18 @@ public class Hmma02808Page extends Hmma028Page {
 	 * 受信処理対象会社
 	 */
 	public Integer schCompanyCd;
+	
+	/**
+	 * 同期された予約の合計
+	 */
+	@PageScope
+	public Integer totalSyncedReservations;
+	
+	/**
+	 * 未同期の予約の合計数
+	 */
+	@PageScope
+	public Integer totalUnsyncedReservations;
 
 	/**
 	 * 画面ID
@@ -438,6 +448,10 @@ public class Hmma02808Page extends Hmma028Page {
 
 		// 全件数取得
 		this.allDataCnt = hmma02808Logic.getReservationHPBDtoCount(this);
+		// 合計同期予約数を取得するには
+		this.totalSyncedReservations = hmma02808Logic.getTotalSyncedReservationsCount(this);
+		// 合計非同期予約数を取得するには
+		this.totalUnsyncedReservations = hmma02808Logic.getTotalUnsyncedReservationsCount(this);
 
 		// ページ遷移情報を設定
 		this.setPageMoveInfo(initPageFlg);

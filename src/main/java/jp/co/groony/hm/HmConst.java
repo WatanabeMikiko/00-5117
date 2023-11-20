@@ -9558,4 +9558,14 @@ public class HmConst {
 	public static final String SORT_RECEIPT_NO_ASC = "RECEIPT_NO_ASC";
 
 	public static final String SORT_RECEIPT_NO_DESC = "RECEIPT_NO_DESC";
+
+	public static final String HPB_EXTENSION_PING_INACTIVITY_MINS = "hpb_extension_ping_inactivity_mins";
+
+	public static final String HPB_RESEND_MAIL_AFTER_X_HOURS = "hpb_resend_mail_after_x_hours";
+
+	public static final String HPB_WATCHDOG_MAIL_SEND_STATUS_SENDING = "1";
+
+	public static final String HPB_WATCHDOG_MAIL_SEND_STATUS_SENT = "2";
+	
+	public static final String HPB_CHROME_EXTENSION_USER = "extSysUser";
  }
