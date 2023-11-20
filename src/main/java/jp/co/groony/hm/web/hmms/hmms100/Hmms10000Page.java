@@ -6,8 +6,11 @@ package jp.co.groony.hm.web.hmms.hmms100;
 import java.util.HashMap;
 import java.util.List;
 
+import javax.faces.internal.FacesMessageUtil;
+
 import org.apache.log4j.Logger;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.HPBReservationDto;
 import net.arnx.jsonic.JSON;
 
@@ -79,20 +82,42 @@ public class Hmms10000Page extends Hmms100Page {
 	 */
 	private void syncReservationData(Integer companyCd, Integer officeCd) throws Exception {
 
-		List<HPBReservationDto> unsyncedRsvs = this.hmms10000Logic.getUnsyncedReservations(companyCd,officeCd);
-		String jsonStringUsyncedRsvs = JSON.encode(unsyncedRsvs);
+		Integer hpbRsvSyncMaxRetryCount = null;
+		String jsonDataString = null;
+		HashMap<String, String> data = new HashMap<String, String>();
 
-		List<HPBReservationDto> modifiedRsvs = this.hmms10000Logic.getModifiedReservations(companyCd,officeCd);
-		String jsonStringModifiedRsvs = JSON.encode(modifiedRsvs);
+		try {
+			hpbRsvSyncMaxRetryCount = this.hmCommonLogic.getIntegerParam(companyCd, null,
+					HmConst.HPB_RESERVATION_SYNC_MAX_RETRY_CNT);
+		} catch (NumberFormatException e) {
+			logger.error(this.getParameterLog(), e);
 
-		List<HPBReservationDto> cancelledRsvs = this.hmms10000Logic.getCancelledReservations(companyCd,officeCd);
-		String jsonStringCancelledRsvs = JSON.encode(cancelledRsvs);
+			// error message=システムエラー（{0}パラメータ未設定）。
+			data.put("errorMessage", this.hmCommonLogic.getStrParam(null, null, HmConst.HPB_MAX_SYNC_RETRY_CNT_ERROR_MSG));
 
-		HashMap<String, String> syncData = new HashMap<String, String>();
-		syncData.put("unsyncedReservations", jsonStringUsyncedRsvs);
-		syncData.put("modifiedReservations", jsonStringModifiedRsvs);
-		syncData.put("cancelledReservations", jsonStringCancelledRsvs);
-		String jsonDataString = JSON.encode(syncData);
+			jsonDataString = JSON.encode(data);
+		}
+
+		if (null != hpbRsvSyncMaxRetryCount) {
+			List<HPBReservationDto> unsyncedRsvs = this.hmms10000Logic.getUnsyncedReservations(companyCd, officeCd,
+					hpbRsvSyncMaxRetryCount);
+			String jsonStringUsyncedRsvs = JSON.encode(unsyncedRsvs);
+
+			List<HPBReservationDto> modifiedRsvs = this.hmms10000Logic.getModifiedReservations(companyCd, officeCd,
+					hpbRsvSyncMaxRetryCount);
+			String jsonStringModifiedRsvs = JSON.encode(modifiedRsvs);
+
+			List<HPBReservationDto> cancelledRsvs = this.hmms10000Logic.getCancelledReservations(companyCd,
+					officeCd, hpbRsvSyncMaxRetryCount);
+			String jsonStringCancelledRsvs = JSON.encode(cancelledRsvs);
+
+			data.put("unsyncedReservations", jsonStringUsyncedRsvs);
+			data.put("modifiedReservations", jsonStringModifiedRsvs);
+			data.put("cancelledReservations", jsonStringCancelledRsvs);
+
+			jsonDataString = JSON.encode(data);
+		}
+
 		this.responseWrite(jsonDataString);
 		this.responseComplete();
 	}

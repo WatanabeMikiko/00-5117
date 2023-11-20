@@ -9427,6 +9427,9 @@ public class HmConst {
 	// 予約画面の HPB 同期エラー ボタンを有効または無効にします。
 	public static final String HPB_SYNC_ENANBLE_FLAG = "hpb_sync_enanble_flag";
 
+	//hpb maximum retry count error message
+	public static final String HPB_MAX_SYNC_RETRY_CNT_ERROR_MSG = "hpb.max.sync.retry.cnt.error.msg";	
+
 	// Directory for the logs to be saved for HPB logs and then based on companyCd
 	public static final String DIR_NAME_HPB_LOGS = "hpb_logs";
 
