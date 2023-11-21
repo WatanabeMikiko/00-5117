@@ -59,7 +59,8 @@ public interface NetSalesReportDao {
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
 					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
-					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax, " +				//売掛消費税
+					"hp.receivable_completed_date " +
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -100,17 +101,27 @@ public interface NetSalesReportDao {
 					"and sd.sad_term_id = sdt.term_id " +
 					"and sd.sales_no = sdt.sales_no " +
 					"and sd.sales_details_no = sdt.sales_details_no " +
+				"INNER JOIN " +
+					"hire_purchase hp " +
+				"ON " +
+					"hpd.company_cd = hp.company_cd " +
+					"AND hpd.office_cd = hp.office_cd " +
+					"AND hpd.term_id = hp.term_id " +
+					"AND hpd.sales_no = hp.sales_no " +
+					"AND hpd.sales_details_no = hp.sales_details_no " +
+					"AND (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, sd.sad_sale_proceeds, sdt.consumption_tax " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, sd.sad_sale_proceeds, sdt.consumption_tax, hp.receivable_completed_date " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, " +
-					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax, " +
+					"hp.receivable_completed_date " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -120,6 +131,7 @@ public interface NetSalesReportDao {
 					"and hp.office_cd = s.office_cd " +
 					"and hp.term_id = s.sal_term_id  " +
 					"and hp.sales_no = s.sales_no " +
+					"and (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 					//返品を除く
 					"AND NOT EXISTS ( " +
 						"SELECT 1 FROM sales s2 " +
@@ -158,7 +170,8 @@ public interface NetSalesReportDao {
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
 					") AS paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -166,9 +179,10 @@ public interface NetSalesReportDao {
 				"ON  hpi.company_cd = hpid.company_cd " +
 				"AND hpi.office_cd = hpid.office_cd " +
 				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
-				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.receivable_completed_date " +
 
 				"UNION ALL " +
 			//インポート売掛金
@@ -177,15 +191,18 @@ public interface NetSalesReportDao {
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
 					"0 as paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
+					"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 			") ss " +
 			"ON  " +
 				"(od.open_date >= ss.sop1 OR ss.sop1 is null) " +
 				"and od.open_date >= ss.sop2 " +
+				"and (od.open_date < ss.receivable_completed_date OR ss.receivable_completed_date is null) " +
 			"WHERE " +
 				"ss.company_cd = /*companyCd*/ " +
 				"/*IF isTanten*/ " +
@@ -609,7 +626,8 @@ public interface NetSalesReportDao {
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
 					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
-					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax, " +				//売掛消費税
+					"hp.receivable_completed_date " +
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -650,17 +668,27 @@ public interface NetSalesReportDao {
 					"and sd.sad_term_id = sdt.term_id " +
 					"and sd.sales_no = sdt.sales_no " +
 					"and sd.sales_details_no = sdt.sales_details_no " +
+				"INNER JOIN " +
+					"hire_purchase hp " +
+				"ON " +
+					"hpd.company_cd = hp.company_cd " +
+					"AND hpd.office_cd = hp.office_cd " +
+					"AND hpd.term_id = hp.term_id " +
+					"AND hpd.sales_no = hp.sales_no " +
+					"AND hpd.sales_details_no = hp.sales_details_no " +
+					"AND (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, sd.sad_sale_proceeds, sdt.consumption_tax " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, sd.sad_sale_proceeds, sdt.consumption_tax, hp.receivable_completed_date " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, " +
-					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax, " +
+					"hp.receivable_completed_date " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -670,6 +698,7 @@ public interface NetSalesReportDao {
 					"and hp.office_cd = s.office_cd " +
 					"and hp.term_id = s.sal_term_id  " +
 					"and hp.sales_no = s.sales_no " +
+					"and (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 					//返品を除く
 					"AND NOT EXISTS ( " +
 						"SELECT 1 FROM sales s2 " +
@@ -707,7 +736,8 @@ public interface NetSalesReportDao {
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
 					") AS paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -715,9 +745,10 @@ public interface NetSalesReportDao {
 				"ON  hpi.company_cd = hpid.company_cd " +
 				"AND hpi.office_cd = hpid.office_cd " +
 				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
-				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.receivable_completed_date " +
 
 				"UNION ALL " +
 			//インポート売掛金
@@ -726,15 +757,18 @@ public interface NetSalesReportDao {
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, " +
 					"0 as paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
+					"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 			") ss " +
 			"ON  " +
 				"(od.open_date >= ss.sop1 OR ss.sop1 is null) " +
 				"and od.open_date >= ss.sop2 " +
+				"and (od.open_date < ss.receivable_completed_date OR ss.receivable_completed_date is null) " +
 			"WHERE " +
 				"ss.company_cd = /*companyCd*/ " +
 				"/*IF isTanten*/ " +
@@ -1158,7 +1192,8 @@ public interface NetSalesReportDao {
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, ss.ha_user_id, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
 					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
-					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax, " +				//売掛消費税
+					"hp.receivable_completed_date " +
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -1207,17 +1242,27 @@ public interface NetSalesReportDao {
 					"and sd.sad_term_id = sdt.term_id " +
 					"and sd.sales_no = sdt.sales_no " +
 					"and sd.sales_details_no = sdt.sales_details_no " +
+				"INNER JOIN " +
+					"hire_purchase hp " +
+				"ON " +
+					"hpd.company_cd = hp.company_cd " +
+					"AND hpd.office_cd = hp.office_cd " +
+					"AND hpd.term_id = hp.term_id " +
+					"AND hpd.sales_no = hp.sales_no " +
+					"AND hpd.sales_details_no = hp.sales_details_no " +
+					"AND (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id, sd.sad_sale_proceeds, sdt.consumption_tax " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id, sd.sad_sale_proceeds, sdt.consumption_tax, hp.receivable_completed_date " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, ss.ha_user_id, " +
-					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax, " +
+					"hp.receivable_completed_date " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -1227,6 +1272,7 @@ public interface NetSalesReportDao {
 					"and hp.office_cd = s.office_cd " +
 					"and hp.term_id = s.sal_term_id  " +
 					"and hp.sales_no = s.sales_no " +
+					"and (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 					//返品を除く
 					"AND NOT EXISTS ( " +
 						"SELECT 1 FROM sales s2 " +
@@ -1273,7 +1319,8 @@ public interface NetSalesReportDao {
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
 					") AS paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -1281,9 +1328,10 @@ public interface NetSalesReportDao {
 				"ON  hpi.company_cd = hpid.company_cd " +
 				"AND hpi.office_cd = hpid.office_cd " +
 				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
-				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.sales_goods_tantou_id " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.sales_goods_tantou_id, hpi.receivable_completed_date " +
 
 				"UNION ALL " +
 			//インポート売掛金
@@ -1292,15 +1340,18 @@ public interface NetSalesReportDao {
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
 					"0 as paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
+				"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 			") ss " +
 			"ON  " +
 				"(od.open_date >= ss.sop1 OR ss.sop1 is null) " +
 				"and od.open_date >= ss.sop2 " +
+				"and (od.open_date < ss.receivable_completed_date OR ss.receivable_completed_date is null) " +
 			"WHERE " +
 				"ss.company_cd = /*companyCd*/ " +
 				"/*IF isTanten*/ " +
@@ -1806,7 +1857,8 @@ public interface NetSalesReportDao {
 					"s.sal_open_date as sop1, s2.sal_open_date as sop2, ss.ha_user_id, " +
 					"COALESCE(SUM(hpd.receivable_cash), 0)+ COALESCE(SUM(hpd.receivable_credit), 0)+ COALESCE(SUM(hpd.receivable_ticket), 0)+ COALESCE(SUM(hpd.receivable_remittance), 0)+ COALESCE(SUM(hpd.receivable_transfer), 0)+ COALESCE(SUM(hpd.receivable_change), 0) as paid_receivable, " +
 					"COALESCE(sd.sad_sale_proceeds ,0) AS receivable_sales_proceeds, " +		//売掛
-					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax " +				//売掛消費税
+					"COALESCE(sdt.consumption_tax, 0) AS receivable_sales_tax, " +				//売掛消費税
+					"hp.receivable_completed_date " +
 				"FROM hire_purchase_details hpd " +
 				"LEFT JOIN " +
 					"sales s " +
@@ -1855,17 +1907,28 @@ public interface NetSalesReportDao {
 					"and sd.sad_term_id = sdt.term_id " +
 					"and sd.sales_no = sdt.sales_no " +
 					"and sd.sales_details_no = sdt.sales_details_no " +
+				"INNER JOIN " +
+					"hire_purchase hp " +
+				"ON " +
+					"hpd.company_cd = hp.company_cd " +
+					"AND hpd.office_cd = hp.office_cd " +
+					"AND hpd.term_id = hp.term_id " +
+					"AND hpd.sales_no = hp.sales_no " +
+					"AND hpd.sales_details_no = hp.sales_details_no " +
+					"AND (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
+
 				"WHERE " +
 					"hpd.company_cd = /*companyCd*/ " +
 					"and sd.sad_sales_kbn <> '" + HmConst.GOODS_SALES_KBN_SELL + "' " + //売上区分(店販)
-				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id, sd.sad_sale_proceeds, sdt.consumption_tax " +
+				"GROUP BY hpd.company_cd,hpd.office_cd,hpd.term_id,hpd.sales_no,hpd.sales_details_no,s.sal_open_date, s2.sal_open_date ,hpd.hp_round_no, ss.ha_user_id, sd.sad_sale_proceeds, sdt.consumption_tax, hp.receivable_completed_date " +
 
 				"UNION ALL " +
 			//売掛金
 				"SELECT " +
 					"hp.company_cd,hp.office_cd,hp.term_id,hp.sales_no,hp.sales_details_no,hp.total - hp.handsel AS receivable, " +
 					"null as sop1, s.sal_open_date as sop2, ss.ha_user_id, " +
-					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax " +
+					"0 as paid_receivable, sd.sad_sale_proceeds AS receivable_sales_proceeds, sdt.consumption_tax AS receivable_sales_tax, " +
+					"hp.receivable_completed_date " +
 				"FROM " +
 					"hire_purchase hp " +
 				"LEFT JOIN " +
@@ -1875,6 +1938,7 @@ public interface NetSalesReportDao {
 					"and hp.office_cd = s.office_cd " +
 					"and hp.term_id = s.sal_term_id  " +
 					"and hp.sales_no = s.sales_no " +
+					"and (hp.receivable_completed_date >= /*startOpenDate*/ OR hp.receivable_completed_date is null) " +
 					//返品を除く
 					"AND NOT EXISTS ( " +
 						"SELECT 1 FROM sales s2 " +
@@ -1921,7 +1985,8 @@ public interface NetSalesReportDao {
 						" + COALESCE(SUM(hpid.receivable_remittance), 0) + COALESCE(SUM(hpid.receivable_transfer), 0) + COALESCE(SUM(hpid.receivable_change), 0) " +
 					") AS paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"INNER JOIN " +
@@ -1929,9 +1994,10 @@ public interface NetSalesReportDao {
 				"ON  hpi.company_cd = hpid.company_cd " +
 				"AND hpi.office_cd = hpid.office_cd " +
 				"AND hpi.hire_purchase_import_no = hpid.hire_purchase_import_no " +
+				"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
-				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.sales_goods_tantou_id " +
+				"GROUP BY hpi.company_cd,hpi.office_cd,hpid.receivable_date, hpi.handsel_date, hpi.sales_goods_tantou_id, hpi.receivable_completed_date " +
 
 				"UNION ALL " +
 			//インポート売掛金
@@ -1940,16 +2006,19 @@ public interface NetSalesReportDao {
 					"null as sop1, CAST(date_trunc('day' ,hpi.handsel_date) AS date) as sop2, hpi.sales_goods_tantou_id AS ha_user_id, " +
 					"0 as paid_receivable, " +
 					"0 AS receivable_sales_proceeds, " +		//売掛
-					"0 AS receivable_sales_tax " +				//売掛消費税
+					"0 AS receivable_sales_tax, " +				//売掛消費税
+					"hpi.receivable_completed_date " +
 				"FROM " +
 				"    hire_purchase_import hpi " +
 				"WHERE " +
 				"    hpi.company_cd = /*companyCd*/ " +
+					"AND (hpi.receivable_completed_date >= /*startOpenDate*/ OR hpi.receivable_completed_date is null) " +
 			") ss " +
 			"ON  " +
 			"ss.ha_user_id = ss.ha_user_id " +
 			"and (od.open_date >= ss.sop1 OR ss.sop1 is null) " +
 			"and od.open_date >= ss.sop2 " +
+			"and (od.open_date < ss.receivable_completed_date OR ss.receivable_completed_date is null) " +
 			"WHERE " +
 				"ss.company_cd = /*companyCd*/ " +
 				"/*IF isTanten*/ " +
