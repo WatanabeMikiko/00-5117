@@ -76,6 +76,12 @@ public class MedicalIntervalManageLogic {
 	 * @return 最低施術間隔（日数）が経過している場合は null, 最低施術間隔（日数）が経過していない場合は次回施術可能日(yyyyMMdd)
 	 */
 	public String checkMedicalInterval(Integer companyCd, String kaiinNo, String goodsId, String requestDate) throws ParseException {
+
+		// 予約日が過去の場合は最低施術間隔のチェックはスキップされます。
+		if (null == requestDate || GrDate.strToDate3(requestDate, "yyyyMMdd").before(GrDate.getOnlyDate())) {
+			return null;
+		}
+
 		// 施術間隔管理テーブルに施術の履歴が存在しない場合は、最低施術間隔（日数）が経過しているものとみなして null を返却する
 		MedicalIntervalManageDto dto = medicalIntervalManageDao.selectById(companyCd, kaiinNo, goodsId);
 		if (dto == null) return null;
