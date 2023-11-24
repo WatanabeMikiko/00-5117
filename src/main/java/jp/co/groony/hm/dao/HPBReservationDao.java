@@ -25,7 +25,13 @@ public interface HPBReservationDao {
 	 */
 	public List<HPBReservationDto> selectAll();
 
-	
+	/**
+	 * get new reservation list
+	 * @param companyCd
+	 * @param officeCd
+	 * @param maximumRetry
+	 * @return
+	 */
 	@Sql( "select h.*,r.kya_name,  r.reservation_start_time, r.reservation_end_time,  Extract(epoch FROM (reservation_end_time - reservation_start_time))/60 AS reservation_minutes, "
 			+ " ((select COALESCE(string_agg(g.gds_goods_name || 'x' || rd.reservation_goods_amount ,', '), '') from reservation_details rd   "
 			+ " left join goods g on g.gds_goods_id = rd.goods_id   "
@@ -64,11 +70,18 @@ public interface HPBReservationDao {
 			+ " inner join hpb_reservation h on h.reservation_cd = r.reservation_cd and h.term_id = r.term_id and r.company_cd = h.company_cd and r.office_cd = h.office_cd  "
 			+ " left join hpb_staff_mapping hsm on hsm.ha_user_id = r.tantou_id and hsm.company_cd = r.company_cd "
 			+ " left join hansoku_user hu2 on hu2.ha_user_id = r.tantou_id and hu2.company_cd = r.company_cd "
-			+ " where h.hpb_sync_kbn = 1 and hpb_reservation_id is null and r.company_cd = /*companyCd*/ AND r.office_cd = /*officeCd*/ AND retry_cnt < /*maximumRetry*/ LIMIT 25 "
+			+ " where h.hpb_sync_kbn = 1 and hpb_reservation_id is null and r.company_cd = /*companyCd*/ AND r.office_cd = /*officeCd*/ AND r.reservation_date >= date(current_timestamp) AND retry_cnt < /*maximumRetry*/ LIMIT 25 "
 		)
 	@Arguments({ "companyCd", "officeCd", "maximumRetry"})
 	public List<HPBReservationDto> getUnsyncedReservationList(Integer companyCd, Integer officeCd, Integer maximumRetry);
 	
+	/**
+	 * get modified reservation list
+	 * @param companyCd
+	 * @param officeCd
+	 * @param maximumRetry
+	 * @return
+	 */
 	@Sql(
 			"select h.*,r.kya_name,  r.reservation_start_time, r.reservation_end_time,  Extract(epoch FROM (reservation_end_time - reservation_start_time))/60 AS reservation_minutes, "
 			+ " ((select COALESCE(string_agg(g.gds_goods_name || 'x' || rd.reservation_goods_amount ,', '), '') from reservation_details rd   "
@@ -106,15 +119,53 @@ public interface HPBReservationDao {
 			+ " ) as reservation_staff_details "
 			+ " from reservation r  "
 			+ " inner join hpb_reservation h on h.reservation_cd = r.reservation_cd and h.term_id = r.term_id and r.company_cd = h.company_cd and r.office_cd = h.office_cd  "
-			+ "where h.hpb_sync_kbn = 2 and hpb_reservation_id is not null and r.delete_flag != true and  r.company_cd = /*companyCd*/ AND r.office_cd = /*officeCd*/ AND retry_cnt < /*maximumRetry*/  LIMIT 25 "
+			+ "where h.hpb_sync_kbn = 2 and hpb_reservation_id is not null and r.delete_flag != true and  r.company_cd = /*companyCd*/ AND r.office_cd = /*officeCd*/ AND r.reservation_date >= date(current_timestamp) AND retry_cnt < /*maximumRetry*/  LIMIT 25 "
 		)
 	@Arguments({ "companyCd", "officeCd", "maximumRetry" })
 	public List<HPBReservationDto> getModifiedReservations(Integer companyCd, Integer officeCd, Integer maximumRetry);
 	
-	@Sql(
-			"SELECT h.hpb_reservation_id, hpb_reservation_up_date, company_cd, office_cd, term_id, reservation_cd  "
-			+ "FROM hpb_reservation h where h.delete_flg is true and hpb_sync_kbn = 2 and hpb_reservation_id is not null and company_cd =  /*companyCd*/ AND office_cd = /*officeCd*/ AND retry_cnt < /*maximumRetry*/  LIMIT 25 "
-		)
+	/**
+	 * get canceled reservation list
+	 * @param companyCd
+	 * @param officeCd
+	 * @param maximumRetry
+	 * @return
+	 */
+	@Sql("SELECT "
+			+ "h.hpb_reservation_id, "
+			+ "h.hpb_reservation_up_date, "
+			+ "h.company_cd, "
+			+ "h.office_cd, "
+			+ "h.term_id, "
+			+ "h.reservation_cd "
+			+ "FROM hpb_reservation h "
+			
+			+ "JOIN reservation_change_log rcl "
+			+ "ON rcl.company_cd = h.company_cd "
+			+ "AND rcl.office_cd = h.office_cd "
+			+ "AND rcl.term_id = h.term_id "
+			+ "AND rcl.reservation_cd = h.reservation_cd "
+			
+			+ "WHERE "
+			+ "h.delete_flg is true "
+			+ "AND h.hpb_sync_kbn = 2 "
+			+ "AND h.hpb_reservation_id IS NOT NULL "
+			+ "AND h.company_cd =  /*companyCd*/ "
+			+ "AND h.office_cd = /*officeCd*/ "
+			+ "AND h.retry_cnt < /*maximumRetry*/ "
+			+ "AND rcl.reservation_date >= date(current_timestamp) "
+			
+			+ "AND rcl.reservation_change_log_no = "
+			+ "(SELECT MAX(rcl2.reservation_change_log_no) "
+			+ "FROM reservation_change_log rcl2 "
+			+ "WHERE "
+			+ "rcl2.reservation_cd = h.reservation_cd "
+			+ "AND rcl2.company_cd = h.company_cd "
+			+ "AND rcl2.office_cd = h.office_cd "
+			+ "AND rcl2.term_id = h.term_id) "
+			
+			+ "LIMIT 25"
+			)
 	@Arguments({ "companyCd", "officeCd", "maximumRetry" })
 	public List<HPBReservationDto> getCancelledReservationList(Integer companyCd, Integer officeCd, Integer maximumRetry);
 	
