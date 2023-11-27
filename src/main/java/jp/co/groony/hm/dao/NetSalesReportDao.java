@@ -487,11 +487,19 @@ public interface NetSalesReportDao {
 					"AND sal.sal_term_id = sctd.used_term_id " +
 					"AND sal.sales_no = sctd.used_sales_no " +
 					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+				"INNER JOIN sales_course_tickets sct " +
+					"ON " +
+					"sct.company_cd = /*companyCd*/ " +
+					"AND sct.company_cd = sctd.company_cd  " +
+					"AND sct.office_cd = sctd.office_cd  " +
+					"AND sct.term_id = sctd.term_id " +
+					"AND sct.sales_course_tickets_no = sctd.sales_course_tickets_no " +
+					"AND sctd.used_kbn = '1'   " +		//使用済み：0
 				"INNER JOIN sales_details sd " +
-					"ON sd.company_cd = sal.company_cd " +
-					"AND sd.office_cd = sal.office_cd " +
-					"AND sd.sad_term_id = sal.sal_term_id " +
-					"AND sd.sales_no = sal.sales_no " +
+					"ON sct.company_cd = sd.company_cd " +
+					"AND sct.office_cd = sd.office_cd " +
+					"AND sct.term_id = sd.sad_term_id " +
+					"AND sct.sales_no = sd.sales_no " +
 					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
 					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
 				"INNER JOIN sales_details_tax sdt " +
@@ -1053,11 +1061,19 @@ public interface NetSalesReportDao {
 					"AND sal.sal_term_id = sctd.used_term_id " +
 					"AND sal.sales_no = sctd.used_sales_no " +
 					"AND sal.sal_returned_flg = '" + HmConst.POS_RETURNED_SAL + "' " +	// 返品伝票区分(購入データ) 返品は除く
+				"INNER JOIN sales_course_tickets sct " +
+					"ON " +
+					"sct.company_cd = /*companyCd*/ " +
+					"AND sct.company_cd = sctd.company_cd  " +
+					"AND sct.office_cd = sctd.office_cd  " +
+					"AND sct.term_id = sctd.term_id " +
+					"AND sct.sales_course_tickets_no = sctd.sales_course_tickets_no " +
+					"AND sctd.used_kbn = '1'   " +		//使用済み：0
 				"INNER JOIN sales_details sd " +
-					"ON sd.company_cd = sal.company_cd " +
-					"AND sd.office_cd = sal.office_cd " +
-					"AND sd.sad_term_id = sal.sal_term_id " +
-					"AND sd.sales_no = sal.sales_no " +
+					"ON sct.company_cd = sd.company_cd " +
+					"AND sct.office_cd = sd.office_cd " +
+					"AND sct.term_id = sd.sad_term_id " +
+					"AND sct.sales_no = sd.sales_no " +
 					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
 					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
 				"INNER JOIN sales_details_tax sdt " +
