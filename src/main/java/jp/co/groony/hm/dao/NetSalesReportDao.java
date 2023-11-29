@@ -500,12 +500,14 @@ public interface NetSalesReportDao {
 					"AND sct.office_cd = sd.office_cd " +
 					"AND sct.term_id = sd.sad_term_id " +
 					"AND sct.sales_no = sd.sales_no " +
+					"AND sct.sales_details_no = sd.sales_details_no  " +
 					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
 					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
 				"INNER JOIN sales_details_tax sdt " +
 					"ON sd.company_cd = sdt.company_cd " +
 					"AND sd.office_cd = sdt.office_cd " +
 					"AND sd.sad_term_id = sdt.term_id " +
+					"AND sd.sales_no = sdt.sales_no " +
 					"AND sd.sales_details_no = sdt.sales_details_no " +
 				"INNER JOIN tenpo_group_mapping tgm  " +
 				"ON  " +
@@ -1074,12 +1076,14 @@ public interface NetSalesReportDao {
 					"AND sct.office_cd = sd.office_cd " +
 					"AND sct.term_id = sd.sad_term_id " +
 					"AND sct.sales_no = sd.sales_no " +
+					"AND sct.sales_details_no = sd.sales_details_no " +
 					"AND sd.sad_sales_kbn = '1' " +																				//売上区分：1(技術)
 					"AND sd.sad_ticket_kbn <> '0' " +																			//販売時チケット区分：0(チケット以外)
 				"INNER JOIN sales_details_tax sdt " +
 					"ON sd.company_cd = sdt.company_cd " +
 					"AND sd.office_cd = sdt.office_cd " +
 					"AND sd.sad_term_id = sdt.term_id " +
+					"AND sd.sales_no = sdt.sales_no " +
 					"AND sd.sales_details_no = sdt.sales_details_no " +
 				"INNER JOIN tenpo_group_mapping tgm  " +
 				"ON  " +
@@ -3394,7 +3398,7 @@ public interface NetSalesReportDao {
 				"/ uct.sct_sales_proceeds::decimal))END), 0) AS sct_sales_tax " +
 			"FROM (  "+
 				"SELECT " +
-					"s.company_cd, s.office_cd, ss.ha_user_id, " +
+					"s.company_cd, ss.office_cd, ss.ha_user_id, " +
 					"/*IF isTanten*/ " +
 						"/*IF isDaily*/sctd.used_date AS open_date, " +
 						"--ELSE " +
@@ -3450,11 +3454,11 @@ public interface NetSalesReportDao {
 					"AND date_trunc('day', sctd.used_date) >= date_trunc('day', CAST(/*startOpenDate*/ AS timestamp)) " +
 					"AND date_trunc('day', sctd.used_date) <= date_trunc('day', CAST(/*endOpenDate*/ AS timestamp)) " +
 					"/*IF isTanten*/ " +
-						"/*IF isDaily*/GROUP BY s.company_cd, s.office_cd, ss.ha_user_id, sctd.used_date, sdt.consumption_tax, sd.sad_sale_proceeds  " +
+						"/*IF isDaily*/GROUP BY s.company_cd, ss.office_cd, ss.ha_user_id, sctd.used_date, sdt.consumption_tax, sd.sad_sale_proceeds  " +
 						"--ELSE " +
-						"GROUP BY s.company_cd, s.office_cd, ss.ha_user_id, date_trunc('MONTH',sctd.used_date), sdt.consumption_tax, sd.sad_sale_proceeds  /*END*/ " +
+						"GROUP BY s.company_cd, ss.office_cd, ss.ha_user_id, date_trunc('MONTH',sctd.used_date), sdt.consumption_tax, sd.sad_sale_proceeds  /*END*/ " +
 					"--ELSE " +
-						"GROUP BY s.company_cd, s.office_cd, ss.ha_user_id, sdt.consumption_tax, sd.sad_sale_proceeds " +
+						"GROUP BY s.company_cd, ss.office_cd, ss.ha_user_id, sdt.consumption_tax, sd.sad_sale_proceeds " +
 					"/*END*/ " +
 			") uct "+
 			"/*IF isTanten*/ " +
