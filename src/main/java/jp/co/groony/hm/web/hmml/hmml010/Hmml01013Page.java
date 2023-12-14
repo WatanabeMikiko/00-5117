@@ -136,6 +136,11 @@ public class Hmml01013Page extends Hmml010Page {
 	public Integer kyaBirthdayDay;
 
 	/**
+	 * 新規予約フォーム商店
+	 */
+	public String reservBikou_Label = "その他ご要望など";
+	
+	/**
 	 * 電話番号
 	 */
 	@SubapplicationScope
@@ -304,7 +309,11 @@ public class Hmml01013Page extends Hmml010Page {
 			}
 		}
 		newReservationFormDto = null;
+		
+		if (null != this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.RESERVEBIKOU_LABEL)) {
 
+			reservBikou_Label = this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.RESERVEBIKOU_LABEL);
+		}
 		//店舗
 		OfficeDto officeDto = this.hmml01012Logic.getOfficeDto(this.sCompanyCd, this.sOfficeCd);
 		if (officeDto != null) {

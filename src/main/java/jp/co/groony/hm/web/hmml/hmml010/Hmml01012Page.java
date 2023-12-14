@@ -210,7 +210,12 @@ public class Hmml01012Page extends Hmml01003Page {
 	 */
 	@PageScope
 	public boolean priceInputFlg;
-
+	
+	/**
+	 * 新規予約フォーム商店
+	 */
+	public String reservBikou_Label = "その他ご要望など";
+	
 	/**
 	 * 予約チェックでのエラー true
 	 */
@@ -318,7 +323,11 @@ public class Hmml01012Page extends Hmml01003Page {
 			}
 		}
 		newReservationFormDto = null;
+		
+		if (null != this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.RESERVEBIKOU_LABEL)) {
 
+			reservBikou_Label = this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.RESERVEBIKOU_LABEL);
+		}
 		//注意事項
 		NewReservationFormOfficeDto newReservationFormOfficeDto = this.hmml01012Logic.getNewReservationFormOfficeDto(this.sCompanyCd, this.sFormNo, this.sOfficeCd);
 		if (newReservationFormOfficeDto != null) {

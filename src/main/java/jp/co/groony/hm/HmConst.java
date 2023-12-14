@@ -8670,7 +8670,12 @@ public class HmConst {
 	 * PC版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
 	 */
 	public static final String HMML01000_CUSTOMIZE_DEFAULT_MENU_CLOSE = "hmml01000.customize.default_menu_close";
-
+	
+	/**
+	 * 新規予約フォーム商店の確認
+	 */
+	public static final String RESERVEBIKOU_LABEL= "hmml01011.reservBikou.label";
+	
 	/**
 	 * アプリ版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
 	 */

@@ -196,7 +196,12 @@ public class Hmml01011Page extends Hmml010Page {
 	 */
 	@PageScope
 	public String ofTel1;
-
+	
+	/**
+	 * 新規予約フォーム商店
+	 */
+	public String reservBikou_Label="その他ご要望など";
+	
 	/**
 	 * 店舗紹介 地図
 	 */
@@ -345,7 +350,11 @@ public class Hmml01011Page extends Hmml010Page {
 
 		//カスタマイズトラッキングタグ設定
 		this.setCustomizeTruckingHeadTag(this.sCompanyCd);
+		
+		if (null != this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.RESERVEBIKOU_LABEL)) {
 
+			reservBikou_Label = this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.RESERVEBIKOU_LABEL);
+		}
 		//新規予約フォーム
 		NewReservationFormDto newReservationFormDto = this.hmml01011Logic.getNewReservationFormDto(this.sCompanyCd, this.sFormNo);
 		if (newReservationFormDto != null) {
