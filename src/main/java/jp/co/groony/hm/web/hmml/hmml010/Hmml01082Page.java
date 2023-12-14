@@ -119,8 +119,13 @@ public class Hmml01082Page extends HmmlPage {
 		// エラーメッセージ有無フラグ
 		this.hasMessages = FacesMessageUtil.hasMessages();
 		
+		// 予約可能期間を取得する
+		int psmAvailableReserveTerm = hmml01082Logic.getPsmAvailableReserveTerm(this.sCompanyCd, this.sOfficeCd);
+		
 		// 未使用月会費情報取得
-		this.salesMonthlyMembershipFeePaymentDtoItems = this.hmml01082Logic.getSalesMonthlyMembershipFeeTicketsList( this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getKokyakuCd(), this.sortType );
+		this.salesMonthlyMembershipFeePaymentDtoItems = this.hmml01082Logic.getSalesMonthlyMembershipFeeTicketsList(
+				this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getKokyakuCd(), psmAvailableReserveTerm,
+				this.sortType);
 
 		return null;
 	}

@@ -3,6 +3,7 @@ package jp.co.groony.hm.web.hmml.hmml010;
 import java.util.ArrayList;
 import java.util.List;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.GoodsDao;
 import jp.co.groony.hm.dao.ReservationDao;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -51,10 +52,10 @@ public class Hmml01082Logic extends Hmml010Logic {
 	/**
 	 * 未使用月会費情報取得
 	 */
-	public List<SalesMonthlyMembershipFeePaymentDto> getSalesMonthlyMembershipFeeTicketsList( final Integer companyCd, final Integer kokyakuCd, final String sortType ) {
+	public List<SalesMonthlyMembershipFeePaymentDto> getSalesMonthlyMembershipFeeTicketsList( final Integer companyCd, final Integer kokyakuCd, int psmAvailableReserveTerm, final String sortType ) {
 
 		// 未使用分のある販売済み月会費 取得
-		List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyTicketsDtoList = this.salesMonthlyMembershipFeePaymentDao.selectAvailableByKokyakuCd( companyCd, kokyakuCd, sortType );
+		List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyTicketsDtoList = this.salesMonthlyMembershipFeePaymentDao.selectAvailableByKokyakuCd( companyCd, kokyakuCd, psmAvailableReserveTerm, sortType );
 
 		for( SalesMonthlyMembershipFeePaymentDto salesMonthlyTicketsDto : salesMonthlyTicketsDtoList ) {
 			// 販売済み月会費詳細 取得
@@ -87,4 +88,20 @@ public class Hmml01082Logic extends Hmml010Logic {
 		return reservationList != null ? reservationList : new ArrayList<ReservationDto>();
 	}
 
+	/**
+	 * 予約可能期間日数
+	 * @param companyCd
+	 * @param officeCd
+	 * @return
+	 */
+	public int getPsmAvailableReserveTerm( Integer companyCd, Integer officeCd ) {
+
+		int ret = this.posSystemManageDao.selectPsmAvailableReserveTermById( companyCd, officeCd );
+		if( ret > 0 ) {
+			return ret;
+		} else {
+			return HmConst.PSM_AVAILABLE_RESERVE_TERM_DEFAULT;
+		}
+
+	}
 }

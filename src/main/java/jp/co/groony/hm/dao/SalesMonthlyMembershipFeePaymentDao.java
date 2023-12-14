@@ -155,7 +155,7 @@ public interface SalesMonthlyMembershipFeePaymentDao {
 				"AND smmfp.delete_flag = false " +
 				"AND smmft.used_kbn = '0' " +
 				"and ( to_char( smmfp.expiration_date, 'yyyy/MM/dd' ) >= to_char( now(), 'yyyy/MM/dd' ) ) " +
-				"and ( to_char( smmfp.effective_start_date, 'yyyy/MM/dd' ) <= to_char( now() +  date_trunc('days', make_interval(days => /*psmAvailableReserveTerm*/)), 'yyyy/MM/dd' ) ) " +
+				"AND smmfp.effective_start_date <= current_date + make_interval(days => /*psmAvailableReserveTerm*/) " +
 				"and ( smmfp.status = " + HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_CONTINUE +
 				" or smmfp.status = " + HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_RECEIVABLE + ") "
 		)
@@ -203,7 +203,7 @@ public interface SalesMonthlyMembershipFeePaymentDao {
 	        "and k.kya_kaiin_no = /*kaiinNo*/ " +
 	        "and smmfp.delete_flag = false " +
 			"and ( to_char( smmfp.expiration_date, 'yyyy/MM/dd' ) >= to_char( now(), 'yyyy/MM/dd' ) ) " +
-			"and ( to_char( smmfp.effective_start_date, 'yyyy/MM/dd' ) <= to_char( now() +  date_trunc('days', make_interval(days => /*psmAvailableReserveTerm*/)), 'yyyy/MM/dd' ) ) " +
+			"AND smmfp.effective_start_date <= current_date + make_interval(days => /*psmAvailableReserveTerm*/) " +
 			"and ( smmfp.status = " + HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_CONTINUE +
 			" or smmfp.status = " + HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_RECEIVABLE + ") " +
 	        "order by smmfp.expiration_date, smmfp.company_cd, smmfp.office_cd, smmfp.term_id, smmfp.smmfp_no"
@@ -381,6 +381,15 @@ public interface SalesMonthlyMembershipFeePaymentDao {
 	@Arguments({ "companyCd","sortType", "kaiinNo", "kyaName", "paymentMethod", "officeCd", "goodsName", "salesPostingStartFromDate", "salesPostingStartToDate", "displayCount", "displayCountFrom" })
 	public List<SalesMonthlyMembershipFeePaymentDto> searchSales(Integer companyCd,String sortType,String kaiinNo, String kyaName, Integer paymentMethod, Integer officeCd, String goodsName, Timestamp salesPostingStartFromDate, Timestamp salesPostingStartToDate, Integer displayCount, Integer displayCountFrom);
 
+	/**
+	 *
+	 * @param companyCd
+	 * @param kokyakuCd
+	 * @param psmAvailableReserveTerm
+	 *
+	 * @return
+	 */
+	
 	@Sql (" SELECT " +
 			"DISTINCT(smmfp.*), " +
 				"k.kya_public_kaiin_no, " +
@@ -418,6 +427,8 @@ public interface SalesMonthlyMembershipFeePaymentDao {
 				"AND used_kbn = '0' ) " +
 				"AND ( smmfp.status = " + HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_CONTINUE +
 				"OR smmfp.status = " + HmConst.SALES_MONTHLY_MEMBERSHIP_STATUS_RECEIVABLE + ") " +
+				"AND ( to_char( smmfp.expiration_date, 'yyyy/MM/dd' ) >= to_char( now(), 'yyyy/MM/dd' ) ) " +
+				"AND smmfp.effective_start_date <= current_date + make_interval(days => /*psmAvailableReserveTerm*/) " +
 			"/*IF sortType == null*/" +
 			"ORDER BY smmfp.smmfp_no asc " +
 			"/*END*/" +
@@ -427,6 +438,6 @@ public interface SalesMonthlyMembershipFeePaymentDao {
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_DATE_ASC*/ORDER BY ad_check ASC, smmfp.effective_start_date, smmfp.smmfg_no/*END*/ " +
 			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_SALES_DATE_DESC*/ORDER BY ad_check ASC, smmfp.effective_start_date DESC, smmfp.smmfg_no/*END*/ "
 			)
-	@Arguments( { "companyCd", "kokyakuCd", "sortType"})
-	public List<SalesMonthlyMembershipFeePaymentDto> selectAvailableByKokyakuCd( Integer companyCd, Integer kokyakuCd, String sortType );
+	@Arguments( { "companyCd", "kokyakuCd", "psmAvailableReserveTerm", "sortType"})
+	public List<SalesMonthlyMembershipFeePaymentDto> selectAvailableByKokyakuCd( Integer companyCd, Integer kokyakuCd, int psmAvailableReserveTerm, String sortType );
 }

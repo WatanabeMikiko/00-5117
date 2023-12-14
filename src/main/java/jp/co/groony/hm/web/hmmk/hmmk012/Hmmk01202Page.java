@@ -115,7 +115,7 @@ public class Hmmk01202Page extends HmmkPage {
 	public Class<Hmmk01202Page> prerender() {
 		
 		// 未使用月会費情報取得
-		this.salesMonthlyMembershipFeePaymentDtoItems = this.hmmk01202Logic.getSalesMonthlyMembershipFeeTicketsList( this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getKokyakuCd() );
+		this.salesMonthlyMembershipFeePaymentDtoItems = this.hmmk01202Logic.getSalesMonthlyMembershipFeeTicketsList( this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getKokyakuCd(), this.kokyakuLoginDto.getOfficeCd());
 		
 		return null;
 	}
