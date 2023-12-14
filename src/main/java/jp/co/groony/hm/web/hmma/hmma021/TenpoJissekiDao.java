@@ -945,9 +945,7 @@ public interface TenpoJissekiDao {
 			", COALESCE(SUM(sds.again_count), 0) AS againCount " +
 			", COALESCE(SUM(sds.cancel_count), 0) AS cancelCount " +
 			"/*IF dispTicketUsed*/ " +
-			// add 2022/12/23 start 00-4127
 			", COALESCE(SUM(sds.use_ticket), 0) AS ticketUsed " +
-			// add 2022/12/23 end 00-4127
 			"/*END*/ " +
 			", CASE WHEN /*isZeinuki*/ THEN " +
 			"    COALESCE(SUM(sds.cash_sales), 0) - COALESCE(SUM(sds.cash_sales_tax), 0)  " +
