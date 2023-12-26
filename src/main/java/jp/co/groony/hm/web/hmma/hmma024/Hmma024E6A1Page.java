@@ -172,14 +172,15 @@ public class Hmma024E6A1Page extends Hmma024Page {
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 
 		// 画面入力パラメータチェック
-		if (null == this.hansokuUserDto.getCompanyCd())
+		if (null == this.hansokuUserDto.getCompanyCd() || null == this.officeCd || null == this.termId
+				|| null == this.smmfgNo)
 			throw new Exception(this.labelHelper.getLabelValue("E0000001"));
-		
+
 		//画面権限のチェック
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
@@ -202,7 +203,7 @@ public class Hmma024E6A1Page extends Hmma024Page {
 	 * @return
 	 * @throws IOException
 	 */
-	public Class prerender() throws IOException {
+	public Class<?> prerender() throws IOException {
 		// たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
 

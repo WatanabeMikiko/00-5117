@@ -9,7 +9,6 @@ import org.seasar.teeda.extension.annotation.convert.DateTimeConverter;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
-import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
@@ -25,11 +24,12 @@ public class Hmma024F2Page extends Hmma024Page {
 	 */
 	@SubapplicationScope
 	public Integer page024F2;
+
 	/**
 	 * 更新ユーザ
 	 */
 	@PageScope
-	public String updUser;
+	public String updUserName;
 
 	/**
 	 * 更新日時
@@ -71,6 +71,12 @@ public class Hmma024F2Page extends Hmma024Page {
 	@PageScope
 	@DateTimeConverter(pattern = "yyyy/MM/dd")
 	public Date expirationDate;
+
+	/**
+	 * 利用回数/月間(月会費 0:無制限)
+	 */
+	@PageScope
+	public Integer usageFrequency;
 
 	/**
 	 * 退会日
@@ -194,12 +200,6 @@ public class Hmma024F2Page extends Hmma024Page {
 	 */
 	@PageScope
 	public Integer officeCd;
-	
-	/**
-	 * updUserName
-	 */
-	@PageScope
-	public String updUserName;
 
 	/**
 	 * SalesMonthlyMembershipFeeGoodsHistoryItems
@@ -213,6 +213,11 @@ public class Hmma024F2Page extends Hmma024Page {
 	private static final String PAGE_ID = "hmma_hmma024_hmma024F2";
 
 	/**
+	 * 画面ロジック
+	 */
+	public transient Hmma024F2Logic hmma024F2Logic;
+
+	/**
 	 * @return
 	 * @throws Exception
 	 */
@@ -224,11 +229,13 @@ public class Hmma024F2Page extends Hmma024Page {
 		if(false == this.hmmaCommonLogic.isHaveAuthority(this.hansokuUserDto, PAGE_ID, PAGE_ID)){
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
-		
-		this.filterSearch(true);
+
 		// 画面入力パラメータチェック
-		if (null == this.hansokuUserDto.getCompanyCd())
+		if (null == this.hansokuUserDto.getCompanyCd() || null == this.officeCd || null == this.termId
+				|| null == this.smmfgNo)
 			throw new Exception(this.labelHelper.getLabelValue("E0000001"));
+
+		this.filterSearch(true);
 
 		if (null == this.salesMonthlyMembershipFeeGoodsHistoryItems) {
 			// SalesMonthlyMembershipFeeGoodsDetails search
@@ -254,21 +261,17 @@ public class Hmma024F2Page extends Hmma024Page {
 		return null;
 	}
 
-	/**
-	 * 画面ロジック
-	 */
-	public transient Hmma024F2Logic hmma024F2Logic;
-
 	private void filterSearch(final boolean initPageFlg) {
 		// ページ遷移操作情報セット
 		this.settingPageNumInfo();
-		
+
 		/* 全件数取得 */
-		this.allDataCnt = this.hmma024F2Logic.getTotalRecordsCount(this).size();
+		this.allDataCnt = this.hmma024F2Logic.getTotalRecordsCount(this.getHansokuUserDto().getCompanyCd(),
+				this.officeCd, this.termId, this.smmfgNo);
 		this.setPageMoveInfo(initPageFlg);
 
-		this.salesMonthlyMembershipFeeGoodsHistoryItems = this.hmma024F2Logic.getFeeGoodsHistory(this);
-
+		this.salesMonthlyMembershipFeeGoodsHistoryItems = this.hmma024F2Logic.getFeeGoodsHistory(
+				this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.termId, this.smmfgNo, this);
 	}
 
 	@Override

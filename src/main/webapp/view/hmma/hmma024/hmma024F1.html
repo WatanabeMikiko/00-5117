@@ -13,7 +13,7 @@
     <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.4.custom.min.js"></script>
     <script type="text/javascript" language="javascript" src="../../../js/jquery/lightbox_me/jquery.lightbox_me.js"></script>
     <script language="javascript" src="../../../js/hmma/hmmaModalDialog/hmmaModalDialog.js"></script>
-    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+    <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js?var=1"></script>
     <!-- jquery-ui -->
     <link type="text/css" rel="stylesheet" href="../../../css/jquery/jquery-ui/jquery-ui-1.8.4.custom.css" />
     <script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/datepicker.js"></script>
@@ -21,12 +21,14 @@
   </head>
   <body>
     <form id="hmma024F1Form" onSubmit="return doubleSubmitChk()">
-      <!-- 標準メッセージ -->
-      <div id="messageDisp" style="">
-        <div class="warning tableBack fRed">
-          <span id="messages" class="stames"></span>
-        </div>
-      </div>
+
+	<!-- 標準メッセージ -->
+	<div id="messageDisp" style="dummy">
+		<div class="warning tableBack fRed">
+			<span id="messages" class="stames"/>
+		</div>
+	</div>
+
       <div id="subMenu">
         <div id="subMenuCenter" class="pl15">
           <ul class="groupTabContainer">
@@ -88,8 +90,7 @@
 		<h3 class="mb0">月会費商品情報</h3>
 		<div class="pl15 pr15 pt10">
 			<span id="smmfgDsp" style="display: none;">
-				<a id="doHmma024F2" onclick="return callHmma024F2(officeCd4Param, termId4Param,smmfgNo4Param)" style="" class="btn btn_5c">更新履歴</a>
-				<input type="button" id="doHmma024F2" value="更新履歴" class="btn" style="display: none;" />
+				<a id="doHmma024F2" onclick="dummy" style="" class="btn btn_5c">更新履歴</a>
 			</span>
 		</div>
       <div class="pl15 pr15 pb10 pt10">
@@ -165,7 +166,7 @@
               </span>
               <span id="isEnableOfficeList">
                 <select id="officeCd" onchange="changeOfficeCd024F1();"/>
-                <span id="errorMsgdeadLine" class="f10 fRed" style="display:block;">※売上店舗を変更すると顧客名をクリアします。</span>
+                <span id="errorMsgSelectOffice" class="f10 fRed" style="display:block;">※売上店舗を変更すると顧客名をクリアします。</span>
                 <input type="submit" id="doSelectOffice" style="display: none;" />
               </span>
             </td>
@@ -253,7 +254,7 @@
                 <select id="deadline" class="mb5" onchange="onChangeRegDate()" />
             	<span id="errorMsgdeadLine" class="f10 fRed" style="display:block;">※期限日を31日未満に設定すると、操作ミスが発生する可能性があります。</span>
               </p>
-              <span id="deadlineDayMessage" class="valimes"></span>
+              <span id="deadlineMessage" class="valimes"></span>
             </td>
             <th class="nowrap">
               <p>
@@ -326,7 +327,7 @@
             <td colspan="3">
               <input type="text" id="dateOfNextSalesRecord" title="次回売上計上日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
               <span id="dateOfNextSalesRecordMessage" class="valimes"></span>
-              <span id="errorMsgdeadLine" class="f10 fRed" style="display:block;">※1ヶ月前までの過去日を設定した場合は今回の売上計上で処理します。</span>
+              <span id="errorMsgDateOfNextSales" class="f10 fRed" style="display:block;">※1ヶ月前までの過去日を設定した場合は今回の売上計上で処理します。</span>
             </td>
           </tr>
           <tr>
@@ -390,9 +391,6 @@
       <input type="hidden" id="pageNum024F1" />
       <input type="hidden" id="pageLimit024F1ItemsSave" />
       <input type="hidden" id="page024F1" />
-      <input type="hidden" id="smmfgNo4Param" />
-      <input type="hidden" id="officeCd4Param" />
-      <input type="hidden" id="termId4Param" />
       <input type="hidden" id="schTenpoGroup" />
       <input type="hidden" id="smmfgNo" />
       <input type="hidden" id="kyaName" />

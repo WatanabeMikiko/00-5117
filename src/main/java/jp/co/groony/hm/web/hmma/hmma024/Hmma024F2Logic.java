@@ -13,27 +13,34 @@ class Hmma024F2Logic {
 	public SalesMonthlyMembershipFeeGoodsHistoryDao salesMonthlyMembershipFeeGoodsHistoryDao;
 
 	/**
-	 * 表示数に対して購入情報取得
-	 * @param page
+	 * Get total count of records
+	 * 
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param smmfgNo
+	 * 
 	 * @return
 	 */
-	public List<SalesMonthlyMembershipFeeGoodsHistoryDto> getFeeGoodsHistory(Hmma024F2Page page) {
-		List<SalesMonthlyMembershipFeeGoodsHistoryDto> smmfgCountDetails = salesMonthlyMembershipFeeGoodsHistoryDao
-				.selectBySmmfgCount(page.getHansokuUserDto().getCompanyCd(),page.officeCd,page.termId,page.smmfgNo,
-						page.dispCntFrom - 1, page.dispCntTo - page.dispCntFrom + 1);
-		return smmfgCountDetails;
+	public int getTotalRecordsCount(Integer companyCd, Integer officeCd, String termId, Integer smmfgNo) {
+		return salesMonthlyMembershipFeeGoodsHistoryDao.selCntBySmmfgNo(companyCd, officeCd, termId, smmfgNo);
 	}
 
 	/**
-	 * 購入IDに対して情報取得
+	 * Get all records
 	 * 
-	 * @param page
-	 * @return
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param smmfgNo
+	 * 
+	 * @return list of records
 	 */
-	public List<SalesMonthlyMembershipFeeGoodsHistoryDto> getTotalRecordsCount(Hmma024F2Page page) {
-		List<SalesMonthlyMembershipFeeGoodsHistoryDto> smmfgInfo = salesMonthlyMembershipFeeGoodsHistoryDao
-				.selectBySmmfg(page.getHansokuUserDto().getCompanyCd(),page.officeCd,page.termId,page.smmfgNo);
-		return smmfgInfo;
+	public List<SalesMonthlyMembershipFeeGoodsHistoryDto> getFeeGoodsHistory(Integer companyCd, Integer officeCd,
+			String termId, Integer smmfgNo, Hmma024F2Page page) {
+		List<SalesMonthlyMembershipFeeGoodsHistoryDto> smmfgHistory = salesMonthlyMembershipFeeGoodsHistoryDao
+				.selectBySmmfg(companyCd, officeCd, termId, smmfgNo, (page.dispCntFrom - 1),
+						(page.dispCntTo - page.dispCntFrom + 1));
+		return smmfgHistory;
 	}
-
 }

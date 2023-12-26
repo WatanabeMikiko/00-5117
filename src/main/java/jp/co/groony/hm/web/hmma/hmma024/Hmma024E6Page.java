@@ -2,7 +2,6 @@ package jp.co.groony.hm.web.hmma.hmma024;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.ListIterator;
@@ -41,19 +40,19 @@ public class Hmma024E6Page extends Hmma024Page {
 	public List<SalesMonthlyMembershipFeeGoodsDetailsDto> smmfgdDtoItemsBackup;
 
 	/**
-	 * goodsId passed from E5 screen
-	 */
-	@SubapplicationScope
-	public String goodId4Param;
-
-	/**
 	 * 回目
 	 */
 	@PageScope
 	public Integer roundNo;
 
 	/**
-	 * 回目(ポップアップ画面パラメータ用) passed from e5 screen
+	 * 商品ID(ポップアップ画面パラメータ用) passed from F1 screen
+	 */
+	@PageScope
+	public String goodsIdParam;
+
+	/**
+	 * 回目(ポップアップ画面パラメータ用) passed from F1 screen
 	 */
 	@PageScope
 	public Integer roundNoParam;
@@ -87,34 +86,10 @@ public class Hmma024E6Page extends Hmma024Page {
 	public Integer saleProceeds;
 
 	/**
-	 * 店舗コード(ポップアップ画面パラメータ用)
-	 */
-	@PageScope
-	public Integer officeCd4Param;
-
-	/**
-	 * 端末ID (ポップアップ画面パラメータ用)
-	 */
-	@PageScope
-	public String termId4Param;
-
-	/**
-	 * 月会費No (ポップアップ画面パラメータ用)
-	 */
-	@PageScope
-	public Integer smmfgNo4Param;
-
-	/**
 	 * 新規登録フラグ
 	 */
 	@PageScope
 	public Boolean newRegistFlg;
-
-	/**
-	 * subscriptionUsageCountFlag passed from E5 screen
-	 */
-	@SubapplicationScope
-	public boolean subscriptionUsageCountFlag4Param;
 
 	/**
 	 * MonthlyMembershipFeeGoods Sorting
@@ -230,13 +205,20 @@ public class Hmma024E6Page extends Hmma024Page {
 		}
 
 		// passed from hmma-月会費制-購入一覧-登録
-		this.goodsId = this.goodId4Param;
+		this.goodsId = this.goodsIdParam;
+		this.roundNo = this.roundNoParam;
+
+		if (this.targetSalesMonthlyMembershipFeeGoodsDto != null) {
+			this.goodsId = this.targetSalesMonthlyMembershipFeeGoodsDto.getGoodsId();
+			newRegistFlg = false;
+		} else {
+			newRegistFlg = true;
+		}
 
 		if (this.goodsId == null) {
 			this.roundNo = 0;
 		}
 
-		this.roundNo = roundNoParam;
 		// Remove deleted rounds
 		if (this.salesMonthlyMembershipFeeGoodsDetailsDtoItems != null
 				&& this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.size() > 0) {
@@ -251,15 +233,6 @@ public class Hmma024E6Page extends Hmma024Page {
 					li.remove();
 				}
 			}
-		}
-
-		if (this.targetSalesMonthlyMembershipFeeGoodsDto != null) {
-			officeCd4Param = this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd();
-			termId4Param = this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId();
-			smmfgNo4Param = this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo();
-			newRegistFlg = false;
-		} else {
-			newRegistFlg = true;
 		}
 
 		if (GrStr.isBlank(this.sortType024E6)) {
@@ -356,81 +329,6 @@ public class Hmma024E6Page extends Hmma024Page {
 		this.setPageMoveInfo(initPageFlg);
 	}
 
-	private List<SalesMonthlyMembershipFeeGoodsDetailsDto> getCurrentPageData(
-			List<SalesMonthlyMembershipFeeGoodsDetailsDto> savedItems) {
-		List<SalesMonthlyMembershipFeeGoodsDetailsDto> smmfgdDtoList = new ArrayList<SalesMonthlyMembershipFeeGoodsDetailsDto>();
-		List<SalesMonthlyMembershipFeeGoodsDetailsDto> tmpSMMFGDList = savedItems;
-		if (sortType024E6.equals(HmConst.SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_ASC)) {
-			Collections.sort(tmpSMMFGDList, new RoundComparator(true));
-		} else if (sortType024E6.equals(HmConst.SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_DESC)) {
-			Collections.sort(tmpSMMFGDList, new RoundComparator(false));
-		}
-
-		for (int i = dispCntFrom - 1; i <= (dispCntTo - 1) && i < tmpSMMFGDList.size() && i < this.roundNo; i++) {
-			smmfgdDtoList.add(tmpSMMFGDList.get(i));
-		}
-
-		SalesMonthlyMembershipFeeGoodsDetailsDto lastRow = null;
-		if (this.roundNo > tmpSMMFGDList.size() && smmfgdDtoList.size() < (dispCntTo - dispCntFrom - 1)) {
-			if (tmpSMMFGDList.size() <= 0) {
-				lastRow = this.hmma024E6Logic.fetchLastRowSMMFGD(this);
-			} else {
-				lastRow = tmpSMMFGDList.get(tmpSMMFGDList.size() - 1);
-			}
-
-			int from = 0, to = 0;
-			if (sortType024E6.equals(HmConst.SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_ASC)) {
-				from = dispCntFrom + smmfgdDtoList.size();
-				to = dispCntTo;
-
-				for (int i = from; i <= to; i++) {
-					SalesMonthlyMembershipFeeGoodsDetailsDto smmfgdDto = new SalesMonthlyMembershipFeeGoodsDetailsDto();
-					smmfgdDto.setCompanyCd(lastRow.getCompanyCd());
-					smmfgdDto.setOfficeCd(lastRow.getOfficeCd());
-					smmfgdDto.setTermId(lastRow.getTermId());
-					smmfgdDto.setSmmfgNo(lastRow.getSmmfgNo());
-					smmfgdDto.setRoundNo(i);
-					smmfgdDto.setSmmfgName(lastRow.getSmmfgName());
-					smmfgdDto.setAbbreviateSmmfgName(lastRow.getAbbreviateSmmfgName());
-					smmfgdDto.setWorkingMins(lastRow.getWorkingMins());
-					smmfgdDto.setSaleProceeds(lastRow.getSaleProceeds());
-					smmfgdDto.setRegUser(lastRow.getRegUser());
-					smmfgdDto.setRegDate(lastRow.getRegDate());
-					smmfgdDto.setUpdUser(lastRow.getUpdUser());
-					smmfgdDto.setTimestamp(lastRow.getTimestamp());
-					smmfgdDtoList.add(smmfgdDto);
-
-					this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.add(smmfgdDto);
-				}
-			} else if (sortType024E6.equals(HmConst.SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_DESC)) {
-				from = dispCntTo;
-				to = dispCntFrom - smmfgdDtoList.size();
-
-				for (int i = from; i >= to; i--) {
-					SalesMonthlyMembershipFeeGoodsDetailsDto smmfgdDto = new SalesMonthlyMembershipFeeGoodsDetailsDto();
-					smmfgdDto.setCompanyCd(lastRow.getCompanyCd());
-					smmfgdDto.setOfficeCd(lastRow.getOfficeCd());
-					smmfgdDto.setTermId(lastRow.getTermId());
-					smmfgdDto.setSmmfgNo(lastRow.getSmmfgNo());
-					smmfgdDto.setRoundNo(i);
-					smmfgdDto.setSmmfgName(lastRow.getSmmfgName());
-					smmfgdDto.setAbbreviateSmmfgName(lastRow.getAbbreviateSmmfgName());
-					smmfgdDto.setWorkingMins(lastRow.getWorkingMins());
-					smmfgdDto.setSaleProceeds(lastRow.getSaleProceeds());
-					smmfgdDto.setRegUser(lastRow.getRegUser());
-					smmfgdDto.setRegDate(lastRow.getRegDate());
-					smmfgdDto.setUpdUser(lastRow.getUpdUser());
-					smmfgdDto.setTimestamp(lastRow.getTimestamp());
-					smmfgdDtoList.add(smmfgdDto);
-
-					this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.add(smmfgdDto);
-				}
-			}
-		}
-
-		return smmfgdDtoList;
-	}
-
 	/**
 	 * 戻る
 	 *
@@ -439,7 +337,6 @@ public class Hmma024E6Page extends Hmma024Page {
 	public Class<?> doBack() {
 		this.pageNum024E6 = 1;
 		this.roundNoParam = null;
-		this.goodId4Param = null;
 		this.salesMonthlyMembershipFeeGoodsDetailsDtoItems = null;
 		this.salesMonthlyMembershipFeeGoodsDetailsDtoItems = this.smmfgdDtoItemsBackup;
 		this.sortType024E6 = HmConst.SORT_MONTHLY_MEMBERSHIP_FEE_GOODS_DETAILS_ROUND_NO_ASC;
@@ -544,16 +441,21 @@ public class Hmma024E6Page extends Hmma024Page {
 	}
 
 	/**
-	 * 会計別集計onclickのダイナミックプロパティ
+	 * 月会費商品管理-購入一覧-編集-変更履歴別一覧
 	 *
 	 * @return
 	 */
-	public String getDoHmma024E6A1Onclick() {
+	public String getDoHmma024E6A1LinkOnclick() {
 
 		// 会計別集計ウインドウの呼び出しJavaScript関数を指定
-		return HmConst.JS_CALL_MONTHLY_MEMBERSHIP + "('" + this.officeCd4Param + ", " + this.termId4Param + ","
-				+ this.smmfgNo4Param + "')";
+		if (null != this.targetSalesMonthlyMembershipFeeGoodsDto) {
+			return "return " + HmConst.JS_CALL_MM_SALES_DETAIL_UPDATE_HISTORY + "("
+					+ this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd() + ", "
+					+ this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId() + ", "
+					+ this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo() + ")";
+		}
 
+		return "";
 	}
 
 	/**

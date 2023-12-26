@@ -544,9 +544,6 @@ var callHmma02428 = function(goodsId) {
  * @param smmfgNo
  */
 var callHmma024F2 = function(officeCd, termId, smmfgNo) {
-	var smmfgNo = document.getElementById('smmfgNo4Param').value;
-	var termId = document.getElementById('termId4Param').value;
-	var officeCd = document.getElementById('officeCd4Param').value;
 
 	var w		=1400;
 	var h		=555;
@@ -568,11 +565,6 @@ var callHmma024F2 = function(officeCd, termId, smmfgNo) {
  * @param smmfgNo
  */
 var callHmma024E6A1 = function(officeCd, termId, smmfgNo) {
-
-	//税抜フラグ
-	var officeCd = document.getElementById('officeCd4Param').value;
-	var termId = document.getElementById('termId4Param').value;
-	var smmfgNo = document.getElementById('smmfgNo4Param').value;
 
 	var w		=900;
 	var h		=555;

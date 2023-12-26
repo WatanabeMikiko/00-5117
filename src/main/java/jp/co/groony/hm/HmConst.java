@@ -4808,13 +4808,13 @@ public class HmConst {
 	public static final String JS_CALL_GOODS_SALES_DAY = "callHmma02152";
 
 	/**
-	 * 売上管理－会計別売上－会計別
+	 * 月会費商品管理-購入一覧-編集-変更履歴別一覧
 	 */
-	public static final String JS_CALL_MONTHLY_MEMBERSHIP = "callHmma024E6A1";
+	public static final String JS_CALL_MM_SALES_DETAIL_UPDATE_HISTORY = "callHmma024E6A1";
 	/**
 	 * 月会費制-購入一覧-登録－更新履歴
 	 */
-	public static final String JS_CALL_MONTHLY_MEMBERSHIPS = "callHmma024F2";
+	public static final String JS_CALL_MM_SALES_UPDATE_HISTORY = "callHmma024F2";
 
 	/**
 	 * 正規表現[半角カナ以外]

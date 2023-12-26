@@ -86,13 +86,6 @@ public class Hmma024F1Page extends Hmma024Page {
 	public List<FormListDto> lastUpdatedByUsersItems;
 
 	/**
-	 * 商品
-	 */
-	@SubapplicationScope
-	@Required(target = "doInsert")
-	public String productId;
-
-	/**
 	 * 契約日
 	 */
 	@SubapplicationScope
@@ -216,7 +209,6 @@ public class Hmma024F1Page extends Hmma024Page {
 	@PageScope
 	@Required(target = "doInsert")
 	public String termId;
-
 	/**
 	 * updUser
 	 */
@@ -261,17 +253,10 @@ public class Hmma024F1Page extends Hmma024Page {
 	public Integer roundNoParam;
 
 	/**
-	 * subscriptionUsageCountFlag passed to E6 screen
-	 */
-	@RedirectScope
-	public boolean subscriptionUsageCountFlag4Param;
-
-	/**
 	 * goodsId passed to E6 screen
 	 */
 	@RedirectScope
-	public String goodId4Param;
-
+	public String goodsIdParam;
 	/**
 	 * KokyakuDtoItems
 	 */
@@ -373,18 +358,13 @@ public class Hmma024F1Page extends Hmma024Page {
 		this.membershipFeeGoodsDtoItems = hmma024F1Logic.GetAllGoodsNames(this.getCompanyDto().getCompanyCd());
 		this.salesPostingDateItems=hmma024F1Logic.setSalesPostingDateList(this);
 		this.deadlineItems=hmma024F1Logic.setDeadlineList(this);
-		if (this.goodId4Param != null) {
-			this.ticketGoodsId = this.goodId4Param;
-			this.gdsGoodsName = goodsName;
-		}
+		this.gdsGoodsName = goodsName;
+
 		// 編集の場合
 		if (this.targetSalesMonthlyMembershipFeeGoodsDto != null) {
 			this.officeCd = this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd();
 			this.termId = this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId();
 			this.smmfgNo = this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo();
-			this.smmfgNo4Param = this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo();
-			this.officeCd4Param = this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd();
-			this.termId4Param = this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId();
 		}
 		if (this.smmfgNo == null && !isEditEnabled && this.officeCd == null) {
 			this.removeStoredValues();
@@ -498,10 +478,6 @@ public class Hmma024F1Page extends Hmma024Page {
 				this.ofName = this.ofName != null && !this.ofName.equalsIgnoreCase(salesInfo.getOfName()) ? this.ofName
 						: salesInfo.getOfName();
 
-
-				this.productId = this.productId != null && !this.productId.equalsIgnoreCase(salesInfo.getGoodsId())
-						? this.productId
-						: salesInfo.getGoodsId();
 				this.ticketGoodsId = this.ticketGoodsId != null
 						&& !this.ticketGoodsId.equalsIgnoreCase(salesInfo.getGoodsId()) ? this.ticketGoodsId
 								: salesInfo.getGoodsId();
@@ -586,32 +562,21 @@ public class Hmma024F1Page extends Hmma024Page {
 	}
 
 	/**
-	 * 月会費No (ポップアップ画面パラメータ用)
-	 */
-	@PageScope
-	public Integer smmfgNo4Param;
-
-	/**
-	 * 店舗コード(ポップアップ画面パラメータ用)
-	 */
-	@PageScope
-	public Integer officeCd4Param;
-
-	/**
-	 * 端末ID(ポップアップ画面パラメータ用)
-	 */
-	@PageScope
-	public String termId4Param;
-	/**
-	 * 会計別集計onclickのダイナミックプロパティ
-	 *
+	 * 月会費制-購入一覧-編集-更新履歴
+	 * 
 	 * @return
 	 */
 	public String getDoHmma024F2Onclick() {
 
 		// 会計別集計ウインドウの呼び出しJavaScript関数を指定
-		return HmConst.JS_CALL_MONTHLY_MEMBERSHIPS + "('"  + this.officeCd4Param + ", " + this.termId4Param + "," + this.smmfgNo4Param + "')";
+		if (null != this.targetSalesMonthlyMembershipFeeGoodsDto) {
+			return "return " + HmConst.JS_CALL_MM_SALES_UPDATE_HISTORY + "("
+					+ this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd() + ", "
+					+ this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId() + ", "
+					+ this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo() + ");";
+		}
 
+		return "#";
 	}
 
 	/**
@@ -702,9 +667,9 @@ public class Hmma024F1Page extends Hmma024Page {
 	}
 
 	public Class<?> doHmma024E6() {
-		this.goodId4Param = this.ticketGoodsId;
+		this.goodsIdParam = this.ticketGoodsId;
 		this.roundNoParam = this.usageFrequency;
-		this.subscriptionUsageCountFlag4Param = this.subscriptionUsageCountFlag;
+
 		return Hmma024E6Page.class;
 	}
 
@@ -812,7 +777,6 @@ public class Hmma024F1Page extends Hmma024Page {
 		this.totalNoOfTickets = null;
 		this.totalAmountSpents = null;
 		this.ofName = null;
-		this.productId = null;
 		this.salesMonthlyMembershipFeeGoodsDetailsDtoItems = null;
 		this.totalTreatmentTimeMinutes = null;
 		this.pausePeriod = null;

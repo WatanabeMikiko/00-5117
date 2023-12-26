@@ -12,7 +12,7 @@ xml:lang="ja" lang="ja">
 <script LANGUAGE="javascript" src="../../../js/jquery/jquery-ui/jquery-ui-1.8.12.custom.min.js"></script>
 <script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ui.touch-punch.min.js"></script>
 
-<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma024/hmma024.js?var=1"></script>
 </head>
 <body>
 <form id="hmma024E6Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
@@ -92,7 +92,7 @@ xml:lang="ja" lang="ja">
 	</div> -->
 	<div class="tableBackBottom pl15 pr15 pt10 pb10">
 		<span id="isNotnewRegistFlg" te:omittag="true">
-			<a id="doHmma024E6" onclick="return callHmma024E6A1(officeCd4Param, termId4Param, smmfgNo4Param)" class="btn btn_5c">更新履歴</a>
+			<a id="doHmma024E6A1Link" onclick="dummy" class="btn btn_5c">更新履歴</a>
 			<input type="button" id="doHmma024E6A1" value="更新履歴" class="btn" style="display:none;" />
 		</span>
 	</div>
@@ -218,9 +218,9 @@ xml:lang="ja" lang="ja">
 	</div>
 
 <input type="hidden" id="companyCd" />
-<input type="hidden" id="smmfgNo4Param" />
-<input type="hidden" id="officeCd4Param" />
-<input type="hidden" id="termId4Param" />
+<input type="hidden" id="officeCd" />
+<input type="hidden" id="termId" />
+<input type="hidden" id="smmfgNo" />
 <input type="hidden" id="smmfgdDtoDispItemsSave" />
 <input type="hidden" id="smmfgdDtoItemsSave" />
 <input type="hidden" id="salesMonthlyMembershipFeeGoodsDetailsDtoItemsSave" />
