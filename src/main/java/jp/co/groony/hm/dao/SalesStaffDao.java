@@ -191,7 +191,7 @@ public interface SalesStaffDao {
 			//売上明細の売上金額
 			"sct.sale_proceeds as sad_sale_proceeds, " +
 			//商品担当者名
-			"null as sales_goods_tantou_name, " +
+			"sal.sal_ha_user_name as sales_goods_tantou_name, " +
 			//スタッフ売上スタッフ名
 			"chup.ha_user_name as ha_user_name, " +
 			//スタッフ売上スタッフ性別

@@ -148,13 +148,16 @@ window.onload = function() {
 	$("#dspMoneyDivision").addClass("kamehameha");
 
 	//一般技術
-	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked){
+	if ((GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked)
+		|| (GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '1' && document.getElementById("gdsGoodsPriceFlg0").checked)) {
 
-    	//商品工程入力可
-    	$("#dspMoneyDivision").removeClass("kamehameha");
+		//商品工程入力可
+		$("#dspMoneyDivision").removeClass("kamehameha");
 	}
 
 	checkOptionGoods();
+
+	ticketAccountInputFlgCheck();
 
 	$("#goodsName").focus();
 	$(window).scrollTop(0);
@@ -248,6 +251,7 @@ var changeGoodsSalesKbn = function(goodsSalesKbn){
 		$("#gddPriceInputFlg1").attr("disabled", false);
 
 		$("#gddGoodsPrice").attr("readonly", false);
+		$("#gddGoodsPrice").attr("disabled", false);
 
 	} else {
 		changeGdsTicketKbn();

@@ -12,7 +12,7 @@
 <script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
 
 <script type="text/javascript">
-<!--
+<!-- 
 var selectGoodsClickFlg = false;
 var oldReservationType = false;
 //初期化
@@ -62,7 +62,15 @@ $(document).ready(function() {
 
 	//商品が無ければ商品担当設定ボタンを無効
 	if(0 == rowMax) {
-    window.parent.disableDoSelectGoodsTantou(true);
+    	window.parent.disableDoSelectGoodsTantou(true);
+	}
+
+	//コースチケット数
+	var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
+	var rowCourseCnt = tblCourseBody[0].children.length
+
+	if (rowCourseCnt == 0) {
+		window.parent.disableDoSelectCourseTicketTantou(true);
 	}
 
  	//特定機材設定ボタン切替
@@ -176,7 +184,6 @@ function chkDblGoodsGroup(groupId){
 	return retFlg;
 }
 
-
 // データ削除
 function deleteGoods(obj) {
 
@@ -269,8 +276,16 @@ function delGoodsSubmit(btnId) {
 	var rowMax = goodsTable.children.length;
 
 	//最後の一個を削除なら商品担当設定ボタンを無効
-	if(1 == rowMax) {
-    window.parent.disableDoSelectGoodsTantou(true);
+	if(0 == rowMax) {
+    	window.parent.disableDoSelectGoodsTantou(true);
+	}
+
+	//コースチケット数
+	var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
+	var rowCourseCnt = tblCourseBody[0].children.length
+
+	if (rowCourseCnt == 0) {
+		window.parent.disableDoSelectCourseTicketTantou(true);
 	}
 
 	var hhmm =  $("input[id='" + btnId.replace("doDeleteGoods", "workingHours") + "']").val().split(":");
@@ -308,14 +323,29 @@ function delCourseTiketsSubmit(btnId) {
 
 	//商品が無ければ商品担当設定ボタンを無効
 	if(0 == rowMax) {
-    window.parent.disableDoSelectGoodsTantou(true);
+    	window.parent.disableDoSelectGoodsTantou(true);
 	}
 
-	var mm =  $("input[id='" + btnId.replace("doDeleteTicketDetail", "courseTicketWorkingMins") + "']").val();
+	//コースチケット数
+	var tblCourseBody = $("#courseTicketTable").find("#courseTicketBody");
+	var rowCourseCnt = tblCourseBody[0].children.length
+
+	//コースチケット商品が無ければ商品担当設定ボタンを無効
+	if (rowCourseCnt == 0) {
+		window.parent.disableDoSelectCourseTicketTantou(true);
+	}
+
+	var hhmm =  $("input[id='" + btnId.replace("doDeleteTicketDetail", "workingHours") + "']").val().split(":");
+	var adjustmentTime = $("input[id='" + btnId.replace("doDeleteTicketDetail", "adjustmentTime") + "']").val();
+	var goodsWorkingHours = ((parseInt(hhmm[0]) * 60) + parseInt(hhmm[1]) + parseInt(adjustmentTime));
+	if(goodsWorkingHours < 0){
+		goodsWorkingHours = 0;
+	}
 
 	var wp = window.parent;
 
 	var stTime = $("input[type=text][id^=reservationStartTime]", wp.form).val().split(":");
+
 	var eh = parseInt(stTime[0]);
 	var em = parseInt(stTime[1]);
 	var emd = em;
@@ -323,7 +353,7 @@ function delCourseTiketsSubmit(btnId) {
 	em += getWorkingHoursTotal();
 
 	//削除商品の施術時間を引く
-	em -= parseInt(mm);
+	em -= goodsWorkingHours;
 
 	//予約終了時間の設定
 	calculateReservationEndTime(eh, em, emd);
@@ -384,7 +414,7 @@ function calculateReservationEndTime(eh, em, emd) {
 	if(em.toString(10).length == 1) {
 		em = "0" + em.toString(10);
 	}
-	
+
 	$("input[type=text][id^=reservationEndTime]", wp.form).val(("00" + eh).slice(-2) + ":" + ("00" + em).slice(-2));
 
 }
@@ -421,8 +451,13 @@ function getWorkingHoursTotal() {
 
 	//コースチケット
 	$("#courseTicketBody li").each(function(index) {
-		var mm =  $("input[id$='courseTicketWorkingMins']", this).val();
-		m += parseInt(mm);
+		var hhmm =  $("input[id$='workingHours']", this).val().split(":");
+		var adjustmentTime = $("input[id$='adjustmentTime']", this).val();
+		var goodsWorkingHours = ((parseInt(hhmm[0]) * 60) + parseInt(hhmm[1]) + parseInt(adjustmentTime));
+		if(goodsWorkingHours < 0){
+			goodsWorkingHours = 0;
+		}
+		m += goodsWorkingHours;
 	});
 	
 	//月会費
@@ -573,12 +608,19 @@ function getWorkingHoursTotal() {
     		<tr>
     		<td class="icoTeq">
     			<span id="ticketName" te:omittag="true"/>
-					<input type="hidden" id="courseTicketWorkingMins" />
+				<input type="hidden" id="workingHours" />
+				<input type="hidden" id="adjustmentTime" />
     		</td>
     		<td>
     			<a id="deleteTicketDetailLnk" class="btnDelete" onclick="dummy"></a>
 					<input type="submit" id="doDeleteTicketDetail" style="display:none;"/>
     		</td>
+    		</tr>
+    		<!-- 商品担当者 -->
+    		<tr>
+        		<td colspan="2" class="f12b">
+        			<span id="salesGoodsTantouName" te:omittag="true"/>
+        		</td>
     		</tr>
     		<tr>
 	    			<!-- 予約特定機材 -->
@@ -599,6 +641,35 @@ function getWorkingHoursTotal() {
     							</td>
     						</tr>
     				</tbody>
+    				</table>
+    				</td>
+    		</tr>
+    		<tr>
+    				<!-- 工程 -->
+        		<td colspan="2">
+    				<table>
+			    	<tbody id="processRoundDtoItems">
+			    			<!-- 工程名 -->
+			    			<tr>
+			    				<td class="f10b-gray">
+				        			<span id="processName" te:omittag="true"/>
+			    				</td>
+			    			</tr>
+			    			<!-- 工程担当 -->
+			    			<tr>
+			    				<td>
+			    					<table>
+							    	<tbody id="reservationCourseTicketProcessChargeDtoItems">
+			    						<tr>
+			    							<td class="f12b">
+						        			<span id="processHaUserName" te:omittag="true"/>
+			    							</td>
+			    						</tr>
+			    					</tbody>
+			    					</table>
+			    				</td>
+			    			</tr>
+			    	</tbody>
     				</table>
     				</td>
     		</tr>

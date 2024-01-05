@@ -27,6 +27,7 @@ import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
 import jp.co.groony.hm.dao.PosSystemManageDao;
 import jp.co.groony.hm.dao.ReservationChangeLogDao;
+import jp.co.groony.hm.dao.ReservationCourseTicketProcessChargeDao;
 import jp.co.groony.hm.dao.ReservationDao;
 import jp.co.groony.hm.dao.ReservationDetailsChangeLogDao;
 import jp.co.groony.hm.dao.ReservationDetailsDao;
@@ -40,8 +41,10 @@ import jp.co.groony.hm.dao.SalesMonthlyMembershipFeeTicketsDao;
 import jp.co.groony.hm.dao.SeatCountDao;
 import jp.co.groony.hm.dao.TenpoGroupMappingDao;
 import jp.co.groony.hm.dao.TentativeReservationDao;
+import jp.co.groony.hm.dao.TreatmentTimeCourseTicketProcessDao;
 import jp.co.groony.hm.dao.TreatmentTimeDao;
 import jp.co.groony.hm.dao.TreatmentTimeGoodsProcessDao;
+import jp.co.groony.hm.dao.TreatmentTimeSalesCourseTicketDao;
 import jp.co.groony.hm.dao.WorkStanbyHourDao;
 import jp.co.groony.hm.dto.ChangeDateTimeDto;
 import jp.co.groony.hm.dto.GoodsDto;
@@ -51,7 +54,9 @@ import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.PosSystemManageDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
+import jp.co.groony.hm.dto.ProcessRoundDto;
 import jp.co.groony.hm.dto.ReservationChangeLogDto;
+import jp.co.groony.hm.dto.ReservationCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationDetailsChangeLogDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
@@ -63,8 +68,10 @@ import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SeatCountDto;
 import jp.co.groony.hm.dto.TentativeReservationDto;
+import jp.co.groony.hm.dto.TreatmentTimeCourseTicketProcessDto;
 import jp.co.groony.hm.dto.TreatmentTimeDto;
 import jp.co.groony.hm.dto.TreatmentTimeGoodsProcessDto;
+import jp.co.groony.hm.dto.TreatmentTimeSalesCourseTicketDto;
 import jp.co.groony.hm.dto.WorkStanbyHourDto;
 import jp.co.groony.hm.logic.HaUserHolidayLogic;
 import jp.co.groony.hm.logic.ReservationLogic;
@@ -265,6 +272,21 @@ public class Hmma028Logic extends HmmaLogic {
 	 * 測定施術時間商品工程Dao
 	 */
 	public TreatmentTimeGoodsProcessDao treatmentTimeGoodsProcessDao;
+
+	/**
+	 * 施術時間販売済コースチケットDao
+	 */
+	public TreatmentTimeSalesCourseTicketDao treatmentTimeSalesCourseTicketDao;
+
+	/**
+	 * コースチケット商品工程施術時間Dao
+	 */
+	public TreatmentTimeCourseTicketProcessDao treatmentTimeCourseTicketProcessDao;
+
+	/**
+	 * コースチケット商品工程施術担当者（予約時）DAO
+	 */
+	public ReservationCourseTicketProcessChargeDao reservationCourseTicketProcessChargeDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -820,6 +842,78 @@ public class Hmma028Logic extends HmmaLogic {
 	}
 
 	/**
+	 * 工程の分配率を再計算
+	 *
+	 * @param reservationCourseTicketProcessChargeList
+	 * @param processId
+	 * @return
+	 */
+	public void setProcessCourseTicketDivision(
+			List<ReservationCourseTicketProcessChargeDto> reservationCourseTicketProcessChargeList, Integer processId,
+			Integer money, Integer workPoint) {
+
+		Integer processTantouCnt = reservationCourseTicketProcessChargeList.size();
+
+		// 分配金額
+		Float divMoney = 0.0F;
+		// 合計との差分金額
+		Integer diffMoney = 0;
+		if (money != null) {
+			divMoney = money.floatValue() / processTantouCnt.floatValue();
+			BigDecimal bd = new BigDecimal(divMoney);
+			// 小数点第1位切り捨て
+			BigDecimal bd3 = bd.setScale(0, BigDecimal.ROUND_DOWN);
+			divMoney = bd3.floatValue();
+			diffMoney = money - divMoney.intValue() * processTantouCnt;
+		}
+
+		// 分配スコア
+		Float divWorkPoint = 0.0F;
+		// 合計との差分スコア
+		Float diffWorkPoint = 0.0F;
+		if (workPoint != null) {
+			divWorkPoint = workPoint.floatValue() / processTantouCnt.floatValue();
+			BigDecimal bd = new BigDecimal(divWorkPoint);
+			// 小数点第2位切り捨て
+			BigDecimal bd4 = bd.setScale(1, BigDecimal.ROUND_DOWN);
+			divWorkPoint = bd4.floatValue();
+			// diffWorkPoint = workPoint - divWorkPoint*processTantouCnt;
+			diffWorkPoint = workPoint * 10 - divWorkPoint * processTantouCnt * 10;
+			diffWorkPoint = diffWorkPoint / 10;
+		}
+
+		for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : reservationCourseTicketProcessChargeList) {
+			if (processId.equals(reservationCourseTicketProcessChargeDto.getProcessId())) {
+				if (reservationCourseTicketProcessChargeDto.isRpcDeleteFlg()) {
+					continue;
+				}
+				// 余り付与
+				if (reservationCourseTicketProcessChargeDto.isRpcPowerFlg()) {
+
+					// 分配金額
+					if (money != null) {
+						reservationCourseTicketProcessChargeDto.setRpcSaleProceeds(divMoney.intValue() + diffMoney);
+					}
+					// 分配スコア
+					if (workPoint != null) {
+						reservationCourseTicketProcessChargeDto.setRpcWorkPoint(divWorkPoint + diffWorkPoint);
+					}
+				} else {
+
+					// 分配金額
+					if (money != null) {
+						reservationCourseTicketProcessChargeDto.setRpcSaleProceeds(divMoney.intValue());
+					}
+					// 分配スコア
+					if (workPoint != null) {
+						reservationCourseTicketProcessChargeDto.setRpcWorkPoint(divWorkPoint);
+					}
+				}
+			}
+		}
+	}
+
+	/**
 	 * 商品工程担当者の入力チェック
 	 *
 	 * @param goodsTantouReservationDetailsDtoItems
@@ -902,6 +996,100 @@ public class Hmma028Logic extends HmmaLogic {
 
 
     	return null;
+	}
+
+	/**
+	 * コースチケット商品工程担当者の入力チェック
+	 *
+	 * @param ctTantouSalesCourseTicketsDetailsDtoItems
+	 * @return
+	 */
+	public String checkCourseTicketProcessTantou(
+			List<SalesCourseTicketsDetailsDto> ctTantouSalesCourseTicketsDetailsDtoItems) {
+
+		if (ctTantouSalesCourseTicketsDetailsDtoItems == null) {
+			return null;
+		}
+
+		// 工程の担当者未設定チェック
+		boolean existsProcessTantouFlg = false;
+		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : ctTantouSalesCourseTicketsDetailsDtoItems) {
+			existsProcessTantouFlg = false;
+			// 一人でも担当者が設定されていればチェック対象としてフラグを立てとく
+
+			List<ProcessRoundDto> processRoundDtoList = salesCourseTicketsDetailsDto
+					.getProcessRoundDtoItems();
+			if (processRoundDtoList != null) {
+				for (ProcessRoundDto processRoundDto : processRoundDtoList) {
+					for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : processRoundDto
+							.getReservationCourseTicketProcessChargeDtoItems()) {
+						if (!reservationCourseTicketProcessChargeDto.isRpcDeleteFlg()
+								&& reservationCourseTicketProcessChargeDto.getProcessHaUserId() != null) {
+							existsProcessTantouFlg = true;
+							break;
+						}
+					}
+				}
+			}
+
+			salesCourseTicketsDetailsDto.setExistsProcessTantouFlg(existsProcessTantouFlg);
+		}
+		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : ctTantouSalesCourseTicketsDetailsDtoItems) {
+			if (!salesCourseTicketsDetailsDto.isExistsProcessTantouFlg()) {
+				continue;
+			}
+
+			List<ProcessRoundDto> processRoundDtoList = salesCourseTicketsDetailsDto
+					.getProcessRoundDtoItems();
+			if (processRoundDtoList != null) {
+				for (ProcessRoundDto processRoundDto : processRoundDtoList) {
+					for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : processRoundDto
+							.getReservationCourseTicketProcessChargeDtoItems()) {
+						if (reservationCourseTicketProcessChargeDto.isRpcDeleteFlg()) {
+							continue;
+						}
+
+						if (reservationCourseTicketProcessChargeDto.getProcessHaUserId() == null) {
+
+							return "商品[" + salesCourseTicketsDetailsDto.getGoodsName() + "]：工程["
+									+ processRoundDto.getProcessName() + "]"
+									+ "の担当者が未設定です。\n工程の担当者を設定した場合は、その商品全ての工程に担当者を設定してください。";
+						}
+					}
+				}
+			}
+		}
+
+		// 担当者選択されていればtrue
+		boolean staffExistsFlg = true;
+		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : ctTantouSalesCourseTicketsDetailsDtoItems) {
+			List<ProcessRoundDto> processRoundDtoList = salesCourseTicketsDetailsDto
+					.getProcessRoundDtoItems();
+			if (processRoundDtoList != null) {
+				for (ProcessRoundDto processRoundDto : processRoundDtoList) {
+					for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : processRoundDto
+							.getReservationCourseTicketProcessChargeDtoItems()) {
+						TreatmentTimeCourseTicketProcessDto treatmentTimeCourseTicketProcessDto = reservationCourseTicketProcessChargeDto
+								.getTreatmentTimeCourseTicketProcessDto();
+						// 施術時間タイマー実行中かつ担当者選択がされていない場合はfalse
+						if ((treatmentTimeCourseTicketProcessDto.getTreatmentTime() != null
+								|| treatmentTimeCourseTicketProcessDto.isZikkouFlag() == true)
+								&& reservationCourseTicketProcessChargeDto.getProcessHaUserId() == null) {
+							staffExistsFlg = false;
+							break;
+						}
+					}
+					if (staffExistsFlg == false) {
+						break;
+					}
+				}
+			}
+		}
+		if (!staffExistsFlg) {
+			return "工程の担当者が未設定です。" + "\n工程にタイマーを設定した場合は、その商品全ての工程に担当者を設定してください。";
+		}
+
+		return null;
 	}
 
 	/**
@@ -1451,6 +1639,80 @@ public class Hmma028Logic extends HmmaLogic {
 
 		if (selectedSalesCourseTicketsDetailsDtoItems != null) {
 
+    		//施術時間販売済コースチケットの登録
+			for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : selectedSalesCourseTicketsDetailsDtoItems) {
+				TreatmentTimeSalesCourseTicketDto treatmentTimeSalesCourseTicketDto = salesCourseTicketsDetailsDto.getTreatmentTimeSalesCourseTicketDto();
+				treatmentTimeSalesCourseTicketDto.setCompanyCd(rDto.getCompanyCd());
+				treatmentTimeSalesCourseTicketDto.setOfficeCd(rDto.getOfficeCd());
+				treatmentTimeSalesCourseTicketDto.setTermId(rDto.getTermId());
+				treatmentTimeSalesCourseTicketDto.setHaUserId(salesCourseTicketsDetailsDto.getSalesGoodsTantouId());
+				treatmentTimeSalesCourseTicketDto.setReservationCd(rDto.getReservationCd().intValue());
+				treatmentTimeSalesCourseTicketDto.setSalesCourseTicketsNo(salesCourseTicketsDetailsDto.getSalesCourseTicketsNo());
+				treatmentTimeSalesCourseTicketDto.setSalesRoundNo(salesCourseTicketsDetailsDto.getSalesRoundNo());
+				treatmentTimeSalesCourseTicketDto.setRegUser(huDto.getHaUserId());
+				treatmentTimeSalesCourseTicketDto.setRegDate(GrDate.getSysTimestamp());
+				treatmentTimeSalesCourseTicketDto.setUpdUser(huDto.getHaUserId());
+				treatmentTimeSalesCourseTicketDto.setUpdDate(GrDate.getSysTimestamp());
+
+				this.treatmentTimeSalesCourseTicketDao.insert(treatmentTimeSalesCourseTicketDto);
+			}
+
+    		//商品工程担当者の登録
+    		Integer reservationCourseTicketProcessChargeNo = this.reservationCourseTicketProcessChargeDao.selectMaxReservationCourseTicketProcessChargeNo(rDto.getCompanyCd(),
+    				rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd().intValue());
+    		for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : selectedSalesCourseTicketsDetailsDtoItems) {
+        		for (ProcessRoundDto processRoundDto : salesCourseTicketsDetailsDto.getProcessRoundDtoItems()) {
+            		for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : processRoundDto.getReservationCourseTicketProcessChargeDtoItems()) {
+            			if (!GrStr.isBlank(reservationCourseTicketProcessChargeDto.getProcessHaUserId())) {
+                			reservationCourseTicketProcessChargeNo++;
+                			reservationCourseTicketProcessChargeDto.setTermId("0");
+                			reservationCourseTicketProcessChargeDto.setReservationCd(rDto.getReservationCd().intValue());
+                			reservationCourseTicketProcessChargeDto.setSalesCourseTicketsNo(salesCourseTicketsDetailsDto.getSalesCourseTicketsNo());
+                			reservationCourseTicketProcessChargeDto.setSalesRoundNo(salesCourseTicketsDetailsDto.getSalesRoundNo());
+                			reservationCourseTicketProcessChargeDto.setReservationCourseTicketProcessChargeNo(reservationCourseTicketProcessChargeNo);
+                			reservationCourseTicketProcessChargeDto.setSalesCourseTicketsOfficeCd(salesCourseTicketsDetailsDto.getOfficeCd());
+                			reservationCourseTicketProcessChargeDto.setSalesCourseTicketsTermId(salesCourseTicketsDetailsDto.getTermId());
+                			// 登録ユーザ
+                			reservationCourseTicketProcessChargeDto.setRegUser(huDto.getHaUserId());
+                			// 登録日付
+                			reservationCourseTicketProcessChargeDto.setRegDate(GrDate.getSysTimestamp());
+                			// 更新ユーザ
+                			reservationCourseTicketProcessChargeDto.setUpdUser(huDto.getHaUserId());
+                			// 更新日付
+                			reservationCourseTicketProcessChargeDto.setTimestamp(GrDate.getSysTimestamp());
+                			this.reservationCourseTicketProcessChargeDao.insert(reservationCourseTicketProcessChargeDto);
+            			}
+            		}
+        		}
+    		}
+
+    		//商品工程測定施術時間の登録
+    		if (selectedSalesCourseTicketsDetailsDtoItems != null) {
+    			for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : selectedSalesCourseTicketsDetailsDtoItems) {
+    				for (ProcessRoundDto processRoundDto : salesCourseTicketsDetailsDto.getProcessRoundDtoItems()) {
+                		for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : processRoundDto.getReservationCourseTicketProcessChargeDtoItems()) {
+                			TreatmentTimeCourseTicketProcessDto treatmentTimeCourseTicketProcess = reservationCourseTicketProcessChargeDto.getTreatmentTimeCourseTicketProcessDto();
+                			if (!GrStr.isBlank(reservationCourseTicketProcessChargeDto.getProcessHaUserId())) {
+                				treatmentTimeCourseTicketProcess.setCompanyCd(rDto.getCompanyCd());
+								treatmentTimeCourseTicketProcess.setOfficeCd(reservationCourseTicketProcessChargeDto.getOfficeCd());
+								treatmentTimeCourseTicketProcess.setTermId(reservationCourseTicketProcessChargeDto.getTermId());
+								treatmentTimeCourseTicketProcess.setHaUserId(reservationCourseTicketProcessChargeDto.getProcessHaUserId());
+								treatmentTimeCourseTicketProcess.setReservationCd(reservationCourseTicketProcessChargeDto.getReservationCd());
+								treatmentTimeCourseTicketProcess.setSalesCourseTicketsNo(salesCourseTicketsDetailsDto.getSalesCourseTicketsNo());
+								treatmentTimeCourseTicketProcess.setSalesRoundNo(salesCourseTicketsDetailsDto.getSalesRoundNo());
+								treatmentTimeCourseTicketProcess.setReservationCourseTicketProcessChargeNo(reservationCourseTicketProcessChargeDto.getReservationCourseTicketProcessChargeNo());
+								treatmentTimeCourseTicketProcess.setRegUser(huDto.getHaUserId());
+								treatmentTimeCourseTicketProcess.setRegDate(GrDate.getSysTimestamp());
+								treatmentTimeCourseTicketProcess.setUpdUser(huDto.getHaUserId());
+								treatmentTimeCourseTicketProcess.setUpdDate(GrDate.getSysTimestamp());
+
+								this.treatmentTimeCourseTicketProcessDao.insert(treatmentTimeCourseTicketProcess);
+                			}
+                		}
+            		}
+    			}
+    		}
+
     		//最大予約特定機材コードを取得
     		int selectMaxReservationSpecificEquipmentCd =
     			this.reservationSpecificEquipmentDao.selectMaxReservationSpecificEquipmentCd(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
@@ -1695,6 +1957,36 @@ public class Hmma028Logic extends HmmaLogic {
 			if (adjustmentTime == null) continue;
 
 			rdDto.setAdjustmentTime(adjustmentTime);
+			adjustmentTimeTotal += adjustmentTime;
+		}
+		return adjustmentTimeTotal;
+	}
+
+	/**
+	 * 施術時間にスタッフ毎の施術目安時間調整を追加
+	 * 
+	 * @author shrinidhi
+	 *
+	 * @param sctdList  販売済コースチケット明細リスト
+	 * @param companyCd 会社コード
+	 * @return 施術目安時間調整合計
+	 */
+	public Integer setAdjustmentTimeTicket(List<SalesCourseTicketsDetailsDto> sctdList, Integer companyCd) {
+		Map<String, Map<String, Integer>> wshhMap = this.getWorkStanbyHourMap(companyCd);
+		Map<String, Integer> wshgMap = null;
+		Integer adjustmentTime = 0;
+		Integer adjustmentTimeTotal = 0;
+		for (SalesCourseTicketsDetailsDto sctdDto : sctdList) {
+			sctdDto.setAdjustmentTime(0);
+			wshgMap = wshhMap.get(sctdDto.getSalesGoodsTantouId());
+			if (wshgMap == null)
+				continue;
+
+			adjustmentTime = wshgMap.get(sctdDto.getGoodsGroup());
+			if (adjustmentTime == null)
+				continue;
+
+			sctdDto.setAdjustmentTime(adjustmentTime);
 			adjustmentTimeTotal += adjustmentTime;
 		}
 		return adjustmentTimeTotal;

@@ -153,6 +153,12 @@ function selectGoodsTantou() {
 	linkSubmit('doSelectGoodsTantou');
 }
 
+// コースチケット商品工程担当選択
+function selectCourseTicketTantou() {
+	setRegistData();
+	linkSubmit('doSelectCourseTicketTantou');
+}
+
 // 特定機材使用時間設定
 function specificEquipmentUseTime() {
 	setRegistData();
@@ -170,8 +176,22 @@ function disableDoSelectGoodsTantou(flg) {
 	}
 }
 
+// コースチケット商品工程担当設定ボタン切替
+function disableDoSelectCourseTicketTantou(flg) {
+	if (flg) {
+		$('#doSelectCourseTicketTantouLink').attr('class', 'btn_s btn_5c_s_disabled')
+		$('#doSelectCourseTicketTantou').attr('disabled', true)
+	} else {
+		$('#doSelectCourseTicketTantouLink').attr('class', 'btn_s btn_5c_s')
+		$('#doSelectCourseTicketTantou').attr('disabled', false)
+	}
+}
+
 // コースチケット選択
 function selectCourseTicket() {
+	$('#hmma02804Form').find('#rsvTantouId-100').val(document.getElementById("tantouId-100").value);
+	$('#hmma02804Form').find('#rsvTantouName-100').val(document.getElementById("tantouName-100").value);
+
 	setRegistData();
 	linkSubmit('doHmma02814');
 }

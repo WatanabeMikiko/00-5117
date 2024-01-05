@@ -33,6 +33,8 @@ import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.PosSystemManageDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
+import jp.co.groony.hm.dto.ProcessRoundDto;
+import jp.co.groony.hm.dto.ReservationCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.ReservationGoodsProcessChargeDto;
@@ -876,6 +878,42 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 	}
 
 	/**
+	 * コースチケット商品工程担当選択
+	 * 
+	 * @return Class
+	 * @throws ParseException
+	 */
+	public Class<?> doSelectCourseTicketTantou() throws ParseException {
+
+		// ダイアログメッセージ表示フラグオフ
+		this.alertMessageFlg = false;
+		// 予約可能時間、予約開始終了時間設定
+		this.setStartEndTime();
+
+		// 予約日付チェック
+		if (isReservateDateErr()) {
+			return null;
+		}
+
+		// 担当者が一人の場合は画面から入力した予約時間を設定
+		setTimeToStuff();
+
+		// 予約特定機材リスト
+		if (this.selectedSalesCourseTicketsDetailsDtoItems != null) {
+			for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
+				// 商品担当者の初期値をメイン担当者
+				if (!GrStr.isBlank(this.tantouId)
+						&& GrStr.isBlank(salesCourseTicketsDetailsDto.getSalesGoodsTantouId())) {
+					salesCourseTicketsDetailsDto.setSalesGoodsTantouId(this.tantouId);
+					salesCourseTicketsDetailsDto.setSalesGoodsTantouName(this.tantouName);
+				}
+			}
+		}
+
+		return Hmma02816aPage.class;
+	}
+
+	/**
 	 * 特定機材時間変更
 	 * @return Class
 	 * @throws ParseException
@@ -1013,8 +1051,20 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 			return false;
 		}
 
+    	//コースチケット商品工程の担当者未設定チェック
+		this.alertMessage =  this.getLogicClass().checkCourseTicketProcessTantou(this.selectedSalesCourseTicketsDetailsDtoItems);
+		if (!GrStr.isBlank(this.alertMessage)) {
+			return false;
+		}
+
     	//メイン担当者が商品担当者に設定されていない
 		this.alertMessage = this.checkExistsMainTantouGoods();
+		if (!GrStr.isBlank(this.alertMessage)) {
+			return false;
+		}
+
+    	//メイン担当者がコースチケット商品担当者に設定されていない
+		this.alertMessage = this.checkExistsMainTantouCourseTicket();
 		if (!GrStr.isBlank(this.alertMessage)) {
 			return false;
 		}
@@ -1584,6 +1634,60 @@ public abstract class AbsHmma028RegistReservationPage extends Hmma028Page {
 
     	return null;
 
+	}
+
+	/**
+	 * メイン担当者がコースチケット商品担当者に設定されていなければエラーメッセージを返す
+	 * 
+	 * @return
+	 */
+	private String checkExistsMainTantouCourseTicket() {
+
+		// メイン担当者がコースチケット商品担当者に設定されていない
+		if (!GrStr.isBlank(this.tantouId)) {
+			boolean mainExistsFlg = false;
+			for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
+				if (this.tantouId.equals(salesCourseTicketsDetailsDto.getSalesGoodsTantouId())) {
+					mainExistsFlg = true;
+					break;
+				}
+			}
+			if (this.selectedSalesCourseTicketsDetailsDtoItems.size() > 0 && !mainExistsFlg) {
+				return "メイン担当者(" + this.tantouName
+						+ ")がコースチケット商品担当者として設定されていません。\n\n[施術工程担当]の設定ボタンをクリックしてメイン担当者が1つ以上のコースチケット商品を担当するように変更してください。";
+			}
+
+			// コースチケット商品の担当をメイン担当者に限定する対応
+			if (GrStr.compareString(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null,
+					"responsible.main.only"), HmConst.PARAM_ON)) {
+				mainExistsFlg = false;
+				for (SalesCourseTicketsDetailsDto salesCourseTicketsDetailsDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
+					if (!this.tantouId.equals(salesCourseTicketsDetailsDto.getSalesGoodsTantouId())) {
+						mainExistsFlg = true;
+						break;
+					}
+					for (ProcessRoundDto processRoundDto : salesCourseTicketsDetailsDto.getProcessRoundDtoItems()) {
+						for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChardeDto : processRoundDto
+								.getReservationCourseTicketProcessChargeDtoItems()) {
+							if (reservationCourseTicketProcessChardeDto != null
+									&& reservationCourseTicketProcessChardeDto.getProcessHaUserId() != null) {
+								if (!this.tantouId
+										.equals(reservationCourseTicketProcessChardeDto.getProcessHaUserId())) {
+									mainExistsFlg = true;
+									break;
+								}
+							}
+						}
+					}
+				}
+				if (this.selectedSalesCourseTicketsDetailsDtoItems.size() > 0 && mainExistsFlg) {
+					return "メイン担当者(" + this.tantouName
+							+ ")以外のコースチケット商品担当者が設定されています。\n\n[施術工程担当]の設定ボタンをクリックしてメイン担当者のみがコースチケット商品を担当するように変更してください。";
+				}
+			}
+		}
+
+		return null;
 	}
 
 	/**

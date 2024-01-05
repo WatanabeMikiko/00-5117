@@ -17,6 +17,7 @@ import jp.co.groony.hm.dao.LetterTmpIndividualDao;
 import jp.co.groony.hm.dao.MgBakIndividualDao;
 import jp.co.groony.hm.dao.MgTmpIndividualDao;
 import jp.co.groony.hm.dao.OrderListInputTempDao;
+import jp.co.groony.hm.dao.SalesCourseTicketProcessChargeTmpDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsTmpDao;
 import jp.co.groony.hm.dao.SalesDetailsTmpDao;
 import jp.co.groony.hm.dao.SalesGoodsProcessChargeTmpDao;
@@ -65,6 +66,8 @@ public class Hmma00001STask extends HmSTask{
 	public EcSessionCartGoodsAmountDao ecSessionCartGoodsAmountDao;
 
 	public SalesGoodsProcessChargeTmpDao salesGoodsProcessChargeTmpDao;
+	
+	public SalesCourseTicketProcessChargeTmpDao salesCourseTicketProcessChargeTmpDao;
 
 	public SalesCourseTicketsDetailsTmpDao salesCourseTicketsDetailsTmpDao;
 	
@@ -107,7 +110,9 @@ public class Hmma00001STask extends HmSTask{
     	//セッション買い物カゴ
     	this.ecSessionCartGoodsAmountDao.delete3Hour();
     	//商品工程施術担当者(会計前保存用)
-    	this.salesGoodsProcessChargeTmpDao.deleteNotExistReservation();
+    	this.salesGoodsProcessChargeTmpDao.deleteNotExistReservation();	
+    	//コースチケット商品工程施術担当者(会計前保存用)
+    	this.salesCourseTicketProcessChargeTmpDao.deleteNotExistReservation();
     	//販売済コースチケット明細(会計前保存用)
     	this.salesCourseTicketsDetailsTmpDao.deleteNotExistReservation(); 	
     	//販売月会費商品明細書（会計前保管用）

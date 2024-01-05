@@ -271,6 +271,18 @@ public abstract class Hmma028Page extends HmmaPage{
 	@SubapplicationScope
     public String viewKbn = Hmma028Logic.NORMAL_VIEW;
 
+	/**
+	 * 担当者ID
+	 */
+	@SubapplicationScope
+	public String rsvTantouId;
+
+	/**
+	 * 担当者名（メイン担当）
+	 */
+	@SubapplicationScope
+	public String rsvTantouName;
+
 /*----------------------------------------------*/
 /* ロジック										*/
 /*----------------------------------------------*/

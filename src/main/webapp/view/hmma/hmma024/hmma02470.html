@@ -20,7 +20,6 @@ xml:lang="ja" lang="ja">
 <body>
 <form id="hmma02470Form" enctype="multipart/form-data" onSubmit="return doubleSubmitChk()">
 
-
 	<h2 class="mb0 mt0"><div class="h2border">&nbsp;</div><a id="doBackLink2" onclick="linkSubmit('doBack');" class="back">&nbsp;</a>チケット詳細設定&nbsp;&nbsp;<span class="light">|</span>&nbsp;<span id="goodsName" te:omittag="true"/></h2>
 
 	<!-- 標準メッセージ -->
@@ -30,9 +29,31 @@ xml:lang="ja" lang="ja">
 		</div>
 	</div>
 
+	<h3 class="noBorder"><p class="icoPlus icoPositionH3">チケット詳細の追加</p></h3>
+	<span id="isRowAddAble" te:omittag="true">
+		<table align="left" class="mt10 mb10">
+			<tr>
+				<td>
+					<p class="ml10"><input type="text" title="追加行数" style="width:12px;" maxlength="2" id="addRows" class="inputText" onkeypress="enterCancel(event||window.event);"/> 行</p>
+				</td>
+				<td>
+					<a class="btn btn_5c ml5" onclick="linkSubmit('doAddRow');"><img src="../../../img/hmma/icon/plus2.png" />追加</a>
+					<input type="submit" id="doAddRow" style="display:none;"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<p class="ml10"><span id="addRowsMessage" class="valimes"/></p>
+				</td>
+			</tr>
+		</table>
+	</span>
+	<p class="f10 fleft pt10">（1～99行まで追加可能。それ以上は追加できません。）</p>
+
 	<h3 class="noBorder"><p class="icoPlus icoPositionH3">チケット詳細の一括入力</p></h3>
 	<div class="pt10 pb10 ml15 nowrap"><p>下記項目を入力し、一括入力ボタンをクリックすると一括でチケット詳細一覧に入力されます。<br/>尚、空欄にされた項目は入力されません。</p></div>
-	<div class="pb5 pl15 pr15">
+	<div style="display: table;	width: 100%;" class="pb5 pl15 pr15" >
+	<div style="display: table-cell; vertical-align: top;" class="pb5 pl15 pr15">
 		<table width="100%" class="normalTable">
 		<tr>
 			<th class="nowrap" width="10">
@@ -97,33 +118,73 @@ xml:lang="ja" lang="ja">
 		</span>
 		</table>
 	</div>
-
-	<div class="tableBackBottom pt10 pl15 pr15 pb10">
+	<div style="display: table-cell; vertical-align: top;" class="pb5 pl15 pr15">
+  		<table width="100%" class="normalTable">
+		    <tr id="dspMoneyDivision">
+		      <div id="dspMoneyDivision-2">
+		        <th class="nowrap" style="width: 110px; padding-right: 0;">
+		          <p>
+		            <span class="bold">チケット詳細の工程</span>
+		          </p>
+		        </th>
+		        <td>
+		          <a id="doHmma02406cLink" onclick="linkSubmit('doHmma02406c');" class="btn btn_10c mb5">設定</a>
+		          <input type="submit" id="doHmma02406c" value="設定" class="btn" style="display: none;" />
+		          <table class="mt5 mb5">
+		            <tr>
+		              <th width="150">
+		                <p>工程名</p>
+		              </th>
+		              <th>
+		                <p>金額分配率</p>
+		              </th>
+		              <th>
+		                <p>スコア</p>
+		              </th>
+		            </tr>
+		            <tbody id="processRoundItems">
+		              <span id="isNotDeleteFlg" te:omittag="true">
+		                <tr>
+		                  <td width="150">
+		                    <span class="bold">
+		                      <span id="processName" te:omittag="true" />
+		                    </span>
+		                  </td>
+		                  <td>
+		                    <span id="isMoneyDivisionValue" te:omittag="true">
+		                      <span id="moneyDivision" te:omittag="true" />
+		                      <span id="isMoneyDivisionMoney" te:omittag="true">
+		                        <span class="mTani">円</span>
+		                      </span>
+		                      <span id="isMoneyDivisionDivision" te:omittag="true">
+		                        <span class="mTani">％</span>
+		                      </span>
+		                    </span>
+		                    <span id="isNotMoneyDivisionValue" te:omittag="true"> - </span>
+		                  </td>
+		                  <td>
+		                    <span id="isWorkPointValue" te:omittag="true">
+		                      <span id="workPoint" />
+		                      <span class="mTani">点</span>
+		                    </span>
+		                    <span id="isNotWorkPointValue" te:omittag="true"> - </span>
+		                  </td>
+		                </tr>
+		              </span>
+		            </tbody>
+		          </table>
+		        </td>
+		      </div>
+		    </tr>
+  		</table>
+	</div>
+		</div>
+		<div class="tableBackBottom pt10 pl15 pr15 pb10">
 		<a id="doSetValueLink" onclick="linkSubmit('doCopyAll');" class="btn btn_4c centerAuto">一括入力</a>
 		<input type="submit" id="doCopyAll" value="一括入力" class="btn" style="display:none;" />
 	</div>
 
 	<h3 class="noBorder"><p>チケット詳細一覧</p></h3>
-
-	<span id="isRowAddAble" te:omittag="true">
-		<table align="left" class="mt10 mb10">
-			<tr>
-				<td>
-					<p class="ml10"><input type="text" title="追加行数" style="width:12px;" maxlength="2" id="addRows" class="inputText" onkeypress="enterCancel(event||window.event);"/> 行</p>
-				</td>
-				<td>
-					<a class="btn btn_5c ml5" onclick="linkSubmit('doAddRow');"><img src="../../../img/hmma/icon/plus2.png" />追加</a>
-					<input type="submit" id="doAddRow" style="display:none;"/>
-				</td>
-			</tr>
-			<tr>
-				<td colspan="2">
-					<p class="ml10"><span id="addRowsMessage" class="valimes"/></p>
-				</td>
-			</tr>
-		</table>
-	</span>
-	<p class="f10 fleft pt10">（1～99行まで追加可能。それ以上は追加できません。）</p>
 
 	<!-- Table -->
 	<div class="tableBackBottom pl15 pr15 pt10 pb5">
@@ -193,10 +254,13 @@ xml:lang="ja" lang="ja">
 				<p>最低施術間隔（日数）</p>
 			</th>
 			<span id="isCustomizeRinx-2" te:omittag="true">
-			<th>
-				<p>部位アイコン</p>
-			</th>
+				<th>
+					<p>部位アイコン</p>
+				</th>
 			</span>
+			<th>
+				<p>商品工程</p>
+			</th>
 			<th>
 				&nbsp;
 			</th>
@@ -243,7 +307,13 @@ xml:lang="ja" lang="ja">
 			</td>
 		</span>
 			<td style="width:50px;">
-			<span id="isRowDelAble" te:omittag="true">
+			<span id="isRowDelAble-1" te:omittag="true">
+				<a id="doProcessRowLink" class="btn btn_5c centerAuto" onclick="dummy">設定</a>
+				<input type="submit" id="doProcessRow" style="display:none;"/>
+			</span>
+			</td>
+			<td style="width:50px;">
+			<span id="isRowDelAble-2" te:omittag="true">
 				<a id="doDelRowLink" class="btn btn_5c centerAuto" onclick="dummy"><img src="../../../img/hmma/icon/delete.png" />一行削除</a>
 				<input type="submit" id="doDelRow" style="display:none;"/>
 			</span>
