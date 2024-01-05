@@ -39,7 +39,6 @@ var getPreId = function(fn, idx) {
  *
  */
  var gddPriceInputFlgCheck =  function (fn, idx) {
-
  	var preId = getPreId(fn, idx);
 	if(document.getElementById(preId + 'gddPriceInputFlg1').checked){
 		document.getElementById(preId + 'gddGoodsPrice').disabled = true;
@@ -85,12 +84,11 @@ var getPreId = function(fn, idx) {
 	$("#dspMoneyDivision").addClass("kamehameha");
 
 	//一般技術
-	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked){
+	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && ($('#gdsTicketKbn').val() == '0' || $('#gdsTicketKbn').val() == '1') && document.getElementById("gdsGoodsPriceFlg0").checked){
 
 		//商品工程入力可
 		$("#dspMoneyDivision").removeClass("kamehameha");
 	}
-
 }
 
 /**
@@ -616,6 +614,7 @@ var changeGdsTicketKbn = function(){
 	$("#gddPriceInputFlg1").attr("disabled", false);
 
 	$("#gddGoodsPrice").attr("readonly", false);
+	$("#gddGoodsPrice").attr("disabled", false);
 
 	//技術以外
 	if(GOODS_SALES_KBN_TECH != $("#goodsSalesKbn").val()){
@@ -667,6 +666,7 @@ var changeGdsTicketKbn = function(){
 
 		$("#gddGoodsPrice").val($("#totalAvailablePrice-30").val());
 		$("#gddGoodsPrice").attr("readonly", true);
+		$("#gddGoodsPrice").attr("disabled", true);
 
 		if ($("#ticketAccountInputFlg").attr('checked')) {
 			$("#tabs").tabs("disable", 2);	//特定機材
@@ -698,6 +698,7 @@ var changeGdsTicketKbn = function(){
 		$("#gddPriceInputFlg1").attr("disabled", true);
 
 		$("#gddGoodsPrice").attr("readonly", true);
+		$("#gddGoodsPrice").attr("disabled", true);
 
 		$("#tabs").tabs("disable", 2);	//特定機材
 
@@ -881,7 +882,8 @@ var goodsSalesKbnOnClick = function(goodsSalesKbn,initFlg) {
 	$("#dspMoneyDivision").addClass("kamehameha");
 
 	//一般技術
-	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked){
+	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked
+	|| GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '1' && document.getElementById("gdsGoodsPriceFlg0").checked){
 
     	//商品工程入力可
     	$("#dspMoneyDivision").removeClass("kamehameha");
@@ -1184,8 +1186,19 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 		$("#doHmma02470Link").addClass("btn_10c_disabled");
 		$("#doHmma02470Link").removeClass("btn_10c");
 		document.getElementById('doHmma02470').disabled = true;
+
 		document.getElementById('courseGdsHandselMin').disabled = true;
+		$("#gdsGoodsPriceFlg0").attr("disabled", false);
+		$("#gdsGoodsPriceFlg1").attr("disabled", false);
+		document.getElementById('gddPriceInputFlg0').checked = false;
 		document.getElementById('gddPriceInputFlg1').checked = true;
+		$("#gdsGoodsPriceFlg0").attr("disabled", true);
+		$("#gdsGoodsPriceFlg1").attr("disabled", true);
+
+		document.getElementById('doHmma02406cLink').disabled = false;
+		$("#doHmma02406cLink").removeClass("btn_10c_disabled");
+		$("#doHmma02406cLink").addClass("btn_10c");
+		document.getElementById('doHmma02406c').disabled = false;
 
 		$("#tabs").tabs("disable", 2);	//特定機材
 
@@ -1201,9 +1214,24 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 		$("#doHmma02470Link").addClass("btn_10c");
 		document.getElementById('doHmma02470').disabled = false;
 		document.getElementById('courseGdsHandselMin').disabled = false;
+		
+		$("#gdsGoodsPriceFlg0").attr("disabled", false);
+		$("#gdsGoodsPriceFlg1").attr("disabled", false);
+		document.getElementById('gddPriceInputFlg0').checked = true;
+		document.getElementById('gddPriceInputFlg1').checked = false;
+		$("#gdsGoodsPriceFlg0").attr("disabled", true);
+		$("#gdsGoodsPriceFlg1").attr("disabled", true);
+
+		document.getElementById('doHmma02406cLink').disabled = true;
+		document.getElementById('doHmma02406cLink')
+		$("#doHmma02406cLink").addClass("btn_10c_disabled");
+		$("#doHmma02406cLink").removeClass("btn_10c");
+		document.getElementById('doHmma02406c').disabled = true;
 
 		$("#tabs").tabs("enable", 2);	//特定機材
 	}
+
+	gddPriceInputFlgCheck();
 }
 
 //削除時の確認

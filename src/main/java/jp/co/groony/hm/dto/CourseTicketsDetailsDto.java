@@ -5,6 +5,8 @@ package jp.co.groony.hm.dto;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
@@ -100,6 +102,10 @@ public class CourseTicketsDetailsDto implements Serializable {
 	 */	
 	private UploadedFile uploadThumbnailFile;
 
+	/**
+	 * 工程回目リスト
+	 */
+	private List<ProcessRoundDto> processRoundItems;
 
 	/*----------------------------------------------*/
 /* メソッド										*/
@@ -126,6 +132,16 @@ public class CourseTicketsDetailsDto implements Serializable {
     	courseTicketsDetailsDto.medicalIntervalDays = this.medicalIntervalDays;
     	courseTicketsDetailsDto.uploadThumbnailFile = this.uploadThumbnailFile;
     	courseTicketsDetailsDto.thumbnailImageUrl = this.thumbnailImageUrl;
+
+		if (this.processRoundItems != null) {
+			List<ProcessRoundDto> processRoundDtoList = new ArrayList<ProcessRoundDto>();
+			for (ProcessRoundDto processRoundDto : this.processRoundItems) {
+				processRoundDtoList.add(processRoundDto.clone());
+			}
+			courseTicketsDetailsDto.setProcessRoundItems(processRoundDtoList);
+		} else {
+			courseTicketsDetailsDto.setProcessRoundItems(new ArrayList<ProcessRoundDto>());
+		}
 
 		return courseTicketsDetailsDto;
 	}
@@ -360,6 +376,20 @@ public class CourseTicketsDetailsDto implements Serializable {
 	 */
 	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
 		this.medicalIntervalDays = medicalIntervalDays;
+	}
+
+	/**
+	 * @param processRoundItems セットする processRoundItems
+	 */
+	public void setProcessRoundItems(List<ProcessRoundDto> processRoundItems) {
+		this.processRoundItems = processRoundItems;
+	}
+
+	/**
+	 * @return processRoundItems
+	 */
+	public List<ProcessRoundDto> getProcessRoundItems() {
+		return processRoundItems;
 	}
 
 }

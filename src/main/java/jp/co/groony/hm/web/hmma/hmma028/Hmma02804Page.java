@@ -573,8 +573,8 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
     			this.haUserId = reservationDto.getTantouId();
 				this.tantouId = this.haUserId;
-			} else if (GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02813.html")
-					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02814.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02816.html")
+			} else if (GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02813.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02814.html")
+					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02816.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02816a.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02805.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02806.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02821.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02840.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02822.html")) {

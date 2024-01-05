@@ -22,6 +22,7 @@ import jp.co.groony.hm.dao.GoodsDetailsDao;
 import jp.co.groony.hm.dao.GoodsTaxDao;
 import jp.co.groony.hm.dao.GoodsWorkDao;
 import jp.co.groony.hm.dao.MaterialExpDao;
+import jp.co.groony.hm.dao.ProcessRoundDao;
 import jp.co.groony.hm.dao.SalesTaxKbnDao;
 import jp.co.groony.hm.dto.CHanyouMastDto;
 import jp.co.groony.hm.dto.ChangeDateTimeDto;
@@ -34,6 +35,7 @@ import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.GoodsTaxDto;
 import jp.co.groony.hm.dto.GoodsWorkDto;
+import jp.co.groony.hm.dto.ProcessRoundDto;
 import jp.co.groony.hm.dto.SalesTaxKbnDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.util.HmProp;
@@ -90,6 +92,11 @@ public class GoodsLogic{
 	 * コースチケット詳細TBL DAO
 	 */
 	public CourseTicketsDetailsDao courseTicketsDetailsDao;
+
+	/**
+	 * 工程回目DAO
+	 */
+	public ProcessRoundDao processRoundDao;
 
 	/**
 	 * チャージチケットTBL DAO
@@ -349,6 +356,45 @@ public class GoodsLogic{
 	 */
 	public List<CourseTicketsDetailsDto> getCourseTicketsDetailsDtoList(Integer companyCd, String goodsId) {
 		return courseTicketsDetailsDao.selectByGoodsId(companyCd, goodsId);
+	}
+
+	/**
+	 * コースチケット詳細の取得
+	 *
+	 * @param companyCd
+	 * @param goodsId
+	 * @return
+	 */
+	public List<CourseTicketsDetailsDto> getCourseTicketsDetailsDtoList(Integer companyCd, Integer officeCd,
+			String goodsId) {
+		List<CourseTicketsDetailsDto> ctdList = new ArrayList<CourseTicketsDetailsDto>();
+		List<ProcessRoundDto> prList = null;
+
+		ctdList = courseTicketsDetailsDao.selectByGoodsId(companyCd, goodsId);
+
+		for (CourseTicketsDetailsDto ctdDto : ctdList) {
+
+			prList = processRoundDao.getProcessListByGoodsIdAndOfficeCd(ctdDto.getCompanyCd(), officeCd,
+					ctdDto.getGoodsId(), ctdDto.getRoundNo());
+			ctdDto.setProcessRoundItems(null);
+
+			if (prList != null && prList.size() > 0) {
+
+				// 編集時にHmma02406aで工程金額が表示されないので修正
+				for (ProcessRoundDto processRoundDto : prList) {
+					if (HmConst.MONEY_DIVISION_PRICE.equals(processRoundDto.getMoneyDivisionKbn())) {
+						// 円
+						processRoundDto.setMoney(processRoundDto.getMoneyDivision());
+					} else {
+						// %
+						processRoundDto.setDivision(processRoundDto.getMoneyDivision());
+					}
+				}
+				ctdDto.setProcessRoundItems(prList);
+			}
+		}
+
+		return ctdList;
 	}
 
 	/**

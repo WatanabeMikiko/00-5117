@@ -209,7 +209,6 @@ public abstract class Hmma024Page extends HmmaPage{
 	@SubapplicationScope
 	public SalesMonthlyMembershipFeeGoodsDto targetSalesMonthlyMembershipFeeGoodsDto;
 
-
 	/**
 	 * 編集可能
 	 */
@@ -245,8 +244,6 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public int pageNum02470;
-
-
 	/**
 	 * 商品一覧画面の１ページのデータ表示件数
 	 */
@@ -651,6 +648,11 @@ public abstract class Hmma024Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public Integer editKbn;
+	/**
+	 * 工程回目編集区分(0:All、1:List Row)
+	 */
+	@SubapplicationScope
+	public Integer processRoundEditKbn = -1;
 	/*----------------------------------------------*/
 	/* １．商品基本情報 							*/
 	/*----------------------------------------------*/
@@ -693,9 +695,9 @@ public abstract class Hmma024Page extends HmmaPage{
 	 * 商品名
 	 */
 	@SubapplicationScope
-	@Required(target="doInsert,doUpdate")
-	@Length(maximum=100, target="doInsert,doUpdate")
-	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doInsert,doUpdate")
+	@Required(target="doInsert,doUpdate,doHmma02406a,doHmma02406c")
+	@Length(maximum=100, target="doInsert,doUpdate,doHmma02406a,doHmma02406c")
+	@RegularExpression( messageId="Wapp0008",pattern = "[^｡-ﾟ]*", target="doInsert,doUpdate,doHmma02406a,doHmma02406c")
 	public String goodsName;
 	/**
 	 * 商品名（更新前）
@@ -1096,10 +1098,33 @@ public abstract class Hmma024Page extends HmmaPage{
 	@SubapplicationScope
 	public Integer limitDays;
 	/**
-	 * コースチケット詳細リスト
+	 * コースチケット詳細表示リスト
 	 */
 	@SubapplicationScope
 	public List<CourseTicketsDetailsDto> courseTicketsDetailsDtoItems;
+	/**
+	 * コースチケット詳細表示リスト
+	 */
+	@SubapplicationScope
+	public List<CourseTicketsDetailsDto> courseTicketsDetailsDtoDispItems;
+	/**
+	 * コースチケット詳細リストインデックス
+	 */
+	@SubapplicationScope
+	public int courseTicketsDetailsDtoDispIndex;
+
+	/**
+	 * コースチケット詳細
+	 */
+	@SubapplicationScope
+	public CourseTicketsDetailsDto courseTicketsDetailsDto;
+
+	/**
+	 * コースチケット商品金額フラグ（0：一括、1：店舗ごと）
+	 */
+	@SubapplicationScope
+	public String gdsCourseTicketPriceFlg;
+
 	/**
 	 * 月会費詳細リスト
 	 */
@@ -1339,7 +1364,7 @@ public abstract class Hmma024Page extends HmmaPage{
 	public static final String TAKE_OVER_PROPERTIES_02406070809 = "goodsDetailsItems,kokyakuGroupGoodsAmountItems," +
 		"goodsText,sdGoodsText,sdGoodsTextHtml,gdsSdGoodsTextKbn,goodsImageItems,thumbnailImageUrl,tempFolder,tempFolder2," +
 		"goodsWorkDetailsItems,approachGoodsItems,processDetailsItems," +
-		"removedGoodsDetailsItems,removedGoodsWorkDetailsItems,removedApproachGoodsItems, goodsWorkLinkItems, goodsWorkListItems";
+		"removedGoodsDetailsItems,removedGoodsWorkDetailsItems,removedApproachGoodsItems, goodsWorkLinkItems, goodsWorkListItems, courseTicketsDetailsDto";
 
 	/*----------------------------------------------------------------------------------------------*/
 	/* 商品金額画面・ポイント設定画面・セール設定・タイムセール設定									*/
@@ -2190,7 +2215,9 @@ public abstract class Hmma024Page extends HmmaPage{
 			}
 
 		//商品工程
-		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(gdsTicketKbn)) {
+		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn)
+				&& (HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(gdsTicketKbn)
+						|| HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn))) {
     		if(HmConst.REGISTER_ALL.equals(this.gdsGoodsPriceFlg)) {
     			if (this.processDetailsItems != null && this.processDetailsItems.size() > 0) {
     				// 1つでも設定されているかチェック

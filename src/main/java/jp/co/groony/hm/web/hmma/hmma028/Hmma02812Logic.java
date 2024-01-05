@@ -13,6 +13,7 @@ import jp.co.groony.hm.dao.ConsumptionTaxRateDao;
 import jp.co.groony.hm.dao.GoodsDao;
 import jp.co.groony.hm.dao.GoodsDetailsDao;
 import jp.co.groony.hm.dao.ProcessDetailsDao;
+import jp.co.groony.hm.dao.ProcessRoundDao;
 import jp.co.groony.hm.dao.ReservationGoodsProcessChargeDao;
 import jp.co.groony.hm.dao.SalesTaxKbnDao;
 import jp.co.groony.hm.dao.TreatmentTimeDao;
@@ -20,13 +21,17 @@ import jp.co.groony.hm.dao.TreatmentTimeGoodsProcessDao;
 import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
+import jp.co.groony.hm.dto.ProcessRoundDto;
+import jp.co.groony.hm.dto.ReservationCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationGoodsProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationSpecificEquipmentDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
+import jp.co.groony.hm.dto.TreatmentTimeCourseTicketProcessDto;
 import jp.co.groony.hm.dto.TreatmentTimeDto;
 import jp.co.groony.hm.dto.TreatmentTimeGoodsProcessDto;
+import jp.co.groony.hm.dto.TreatmentTimeSalesCourseTicketDto;
 import jp.co.groony.util.GrCalc;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
@@ -53,6 +58,11 @@ public class Hmma02812Logic extends Hmma028Logic {
 	 * 工程詳細DAO
 	 */
 	public ProcessDetailsDao processDetailsDao;
+
+	/**
+	 * 工程回目DAO
+	 */
+	public ProcessRoundDao processRoundDao;
 
 	/**
 	 * 商品工程施術担当者（予約時）DAO
@@ -340,6 +350,20 @@ public class Hmma02812Logic extends Hmma028Logic {
 	}
 
 	/**
+	 * 予約詳細により商品工程担当者を取得
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @param reservationDetailsCd
+	 * @return
+	 */
+	public List<ReservationCourseTicketProcessChargeDto> selectCourseTicketProcessCharge(Integer companyCd, Integer officeCd, String termId, Long reservationCd, Integer salesCourseTicketsNo, Integer salesRoundNo){
+		return this.reservationCourseTicketProcessChargeDao.selectReservationCourseTicketProcessChargeByReservationCourseTicket(companyCd, officeCd, termId, reservationCd, salesCourseTicketsNo, salesRoundNo);
+	}
+
+	/**
 	 * 商品詳細の取得
 	 *
 	 * @param companyCd
@@ -430,5 +454,62 @@ public class Hmma02812Logic extends Hmma028Logic {
 	public TreatmentTimeGoodsProcessDto getTreatmentTimeGoodsProcess(ReservationGoodsProcessChargeDto rgpcDto) {
 		return treatmentTimeGoodsProcessDao.selectById(
 				rgpcDto.getCompanyCd(), rgpcDto.getOfficeCd(), rgpcDto.getTermId(), rgpcDto.getReservationCd(), rgpcDto.getReservationGoodsProcessChargeNo());
+	}
+
+	/**
+	 * 商品コードから商品工程担当者を含めた予約詳細を返す 特定機材も追加
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param goodsId
+	 * @param roundNo
+	 * @return
+	 */
+	public List<ProcessRoundDto> courseTicketProcessRound(Integer companyCd, Integer officeCd, String goodsId, Integer roundNo) {
+
+		// 商品工程
+		return this.processRoundDao.selectByGoodsId(companyCd, officeCd, goodsId, roundNo);
+
+	}
+
+	/**
+	 * 測定施術時間を取得
+	 * 
+	 * @param sctdDto
+	 * @return
+	 */
+	public TreatmentTimeSalesCourseTicketDto getTreatmentTimeSalesCourseTicket(SalesCourseTicketsDetailsDto sctdDto) {
+		return treatmentTimeSalesCourseTicketDao.selectById(sctdDto.getCompanyCd(), sctdDto.getReserveOfficeCd(),
+				sctdDto.getReserveTermId(), sctdDto.getReservationCd(), sctdDto.getSalesCourseTicketsNo(),
+				sctdDto.getSalesRoundNo());
+	}
+
+	/**
+	 * コースチケット商品工程測定施術時間を取得
+	 */
+	public TreatmentTimeCourseTicketProcessDto getTreatmentTimeCourseTicketProcess(
+			ReservationCourseTicketProcessChargeDto rctpcDto) {
+		return treatmentTimeCourseTicketProcessDao.selectById(rctpcDto.getCompanyCd(), rctpcDto.getOfficeCd(),
+				rctpcDto.getTermId(), rctpcDto.getReservationCd(),
+				rctpcDto.getReservationCourseTicketProcessChargeNo());
+	}
+
+	/**
+	 * コースチケット商品工程施術担当者(予約時)リスト取得
+	 * 
+	 * @author kakuta
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param goodsId
+	 * @return
+	 */
+	public List<ReservationCourseTicketProcessChargeDto> getReservationCourseTicketProcessChargeList(Integer companyCd,
+			Integer officeCd, String goodsId, Integer roundNo) {
+		List<ReservationCourseTicketProcessChargeDto> rctpcList = new ArrayList<ReservationCourseTicketProcessChargeDto>();
+		rctpcList = reservationCourseTicketProcessChargeDao.selectCourseTicketProcessRound(companyCd, officeCd, goodsId,
+				roundNo);
+
+		return rctpcList;
 	}
 }

@@ -767,7 +767,7 @@ function openKaiinDialog(reservationDialogKbn,officeCd,haUserId,haUserName,openD
 			}
 		}
 	}
-	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="595px" src="' + src + '" frameborder="0" scrolling="no"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="615px" src="' + src + '" frameborder="0" scrolling="no"/>';
 	$("#reservationModal").html( html );
 
 
@@ -801,7 +801,7 @@ function openYoyakuDialog(reservationDialogKbn,officeCd,haUserId,haUserName,open
 + "&staffViewStartDate=" + encodeURI($("#openDate").val())
 	+ "&viewKbn=" + $("#viewKbn").val();
 
-	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="595px" src="' + src + '" frameborder="0" scrolling="no"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="615px" src="' + src + '" frameborder="0" scrolling="no"/>';
 	$("#reservationModal").html( html );
 
 	console.log(src);
@@ -844,7 +844,7 @@ function openReservationDialog(reservationDialogKbn,officeCd,termId,reservationC
 		+ "&frameMissMatch="+frameMissMatch
    	+ "&staffViewStartDate=" + encodeURI($("#openDate").val())
 		+ "&viewKbn=" + $("#viewKbn").val();
-	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="595px" src="' + src + '" frameborder="0" scrolling="no"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="615px" src="' + src + '" frameborder="0" scrolling="no"/>';
 	$("#reservationModal").html( html );
 
 	// 予約モーダル設定
@@ -876,7 +876,7 @@ function openTentativeKaiinDialog(officeCd,termId, haUserId,haUserName,reservati
 	+ "&tentativeFlg=true"
  	+ "&staffViewStartDate=" + encodeURI($("#openDate").val())
 	+ "&viewKbn=" + $("#viewKbn").val();
-	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="595px" src="' + src + '" frameborder="0" scrolling="no"/>';
+	html = '<a id="close" style="display:none;">close</a><iframe width="926px" height="615px" src="' + src + '" frameborder="0" scrolling="no"/>';
 	$("#reservationModal").html( html );
 
 	// 予約モーダル設定

@@ -229,6 +229,89 @@ public interface ProcessDao {
 	@Arguments({ "companyCd","schProcessName", "schProcessNameKashira" })
 	public int selCntBySchKeyAll(Integer companyCd, String schProcessName, String[] schProcessNameKashira);
 
+	/**
+	 * 一覧検索件数
+	 *
+	 * @param companyCd
+	 * @param schProcessName
+	 * @param schProcessNameKashira
+	 *
+	 * @return
+	 */
+	@Sql(
+			"SELECT COUNT(1) " +
+			"FROM ( " +
+			"SELECT " +
+				"p.process_id, p.process_name, p.process_name_kana, " +
+				"SUM(COALESCE(prcnt.cnt, 0)) AS item_num " +
+			"FROM " +
+				"process p " +
+			"LEFT JOIN ( " +
+				"SELECT " +
+					"pr.office_cd, pr.process_id, COUNT(pr.company_cd) AS cnt " +
+				"FROM " +
+					"process_round pr " +
+				"WHERE " +
+					"pr.company_cd = /*companyCd*/ " +
+				"GROUP BY " +
+					"pr.process_id, pr.office_cd  " +
+			") prcnt " +
+			"ON " +
+				"p.office_cd = prcnt.office_cd " +
+				"AND p.process_id = prcnt.process_id " +
+			"WHERE " +
+				"p.company_cd = /*companyCd*/ " +
+				"AND NOT p.delete_flg " +
+				"AND NOT EXISTS( " +
+					"SELECT " +
+						"* " +
+					"FROM ( " +
+						"SELECT " +
+							"DISTINCT x.process_id " +
+						"FROM ( " +
+							"SELECT " +
+								"office_cd, process_id " +
+							"FROM ( " +
+								"SELECT " +
+									"office_cd " +
+								"FROM " +
+									"office " +
+								"WHERE " +
+									"company_cd = /*companyCd*/ " +
+							") ox " +
+							"CROSS JOIN ( " +
+								"SELECT " +
+									"DISTINCT process_id " +
+								"FROM " +
+									"process " +
+								"WHERE " +
+									"company_cd = /*companyCd*/ " +
+									"AND NOT delete_flg " +
+							") px " +
+						") x " +
+						"LEFT JOIN " +
+							"process pn " +
+						"ON " +
+							"pn.company_cd = /*companyCd*/ " +
+							"AND NOT pn.delete_flg " +
+							"AND x.office_cd = pn.office_cd " +
+							"AND x.process_id = pn.process_id " +
+						"WHERE " +
+							"pn.process_id IS NULL " +
+					") n " +
+					"WHERE " +
+						"p.process_id = n.process_id " +
+				") " +
+				"/*IF schProcessName != null*/and ((p.process_name LIKE '%' || /*schProcessName*/ || '%') OR (p.process_name_kana LIKE '%' || /*schProcessName*/ || '%'))/*END*/ " +
+				"/*IF schProcessNameKashira != null*/and ((substr(p.process_name, 0,2) IN /*schProcessNameKashira*/('aaa','bbb')) " +
+				"OR (substr(process_name_kana, 0,2) IN /*schProcessNameKashira*/('aaa','bbb')))/*END*/ " +
+			"GROUP BY " +
+				"p.process_id,p.process_name,p.process_name_kana " +
+			") p "
+		)
+	@Arguments({ "companyCd","schProcessName", "schProcessNameKashira" })
+	public int selProcessRoundCntBySchKeyAll(Integer companyCd, String schProcessName, String[] schProcessNameKashira);
+
 //	/**
 //	 * 一覧検索
 //	 *
@@ -506,6 +589,86 @@ public interface ProcessDao {
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/" )
 	@Arguments({ "companyCd","schProcessName", "schProcessNameKashira", "sortType", "dispCntFrom", "dispCnt" })
 	public List<ProcessDto> selectAllTenpoProcess(Integer companyCd, String schProcessName, String[] schProcessNameKashira,
+			String sortType, int dispCntFrom, int dispCnt);
+
+	/**
+	 * 一括設定の工程を取得
+	 *  DTOに工程ID、工程名称、工程名称カナ、商品関連数しか入っていないのでそのままINSERT、UPDATE、DELETEしないで
+	 * @param companyCd
+	 * @param sortType
+	 * @return
+	 */
+	@Sql(	"SELECT " +
+				"p.process_id, p.process_name, p.process_name_kana, " +
+				"SUM(COALESCE(prcnt.cnt, 0)) AS item_num " +
+			"FROM " +
+				"process p " +
+			"LEFT JOIN ( " +
+				"SELECT " +
+					"pr.office_cd, pr.process_id, COUNT(pr.company_cd) AS cnt " +
+				"FROM " +
+					"process_round pr " +
+				"WHERE " +
+					"pr.company_cd = /*companyCd*/ " +
+				"GROUP BY " +
+					"pr.process_id, pr.office_cd  " +
+			") prcnt " +
+			"ON " +
+				"p.office_cd = prcnt.office_cd " +
+				"AND p.process_id = prcnt.process_id " +
+			"WHERE " +
+				"p.company_cd = /*companyCd*/ " +
+				"AND NOT p.delete_flg " +
+				"AND NOT EXISTS( " +
+					"SELECT " +
+						"* " +
+					"FROM ( " +
+						"SELECT " +
+							"DISTINCT x.process_id " +
+						"FROM ( " +
+							"SELECT " +
+								"office_cd, process_id " +
+							"FROM ( " +
+								"SELECT " +
+									"office_cd " +
+								"FROM " +
+									"office " +
+								"WHERE " +
+									"company_cd = /*companyCd*/ " +
+							") ox " +
+							"CROSS JOIN ( " +
+								"SELECT " +
+									"DISTINCT process_id " +
+								"FROM " +
+									"process " +
+								"WHERE " +
+									"company_cd = /*companyCd*/ " +
+									"AND NOT delete_flg " +
+							") px " +
+						") x " +
+						"LEFT JOIN " +
+							"process pn " +
+						"ON " +
+							"pn.company_cd = /*companyCd*/ " +
+							"AND NOT pn.delete_flg " +
+							"AND x.office_cd = pn.office_cd " +
+							"AND x.process_id = pn.process_id " +
+						"WHERE " +
+							"pn.process_id IS NULL " +
+					") n " +
+					"WHERE " +
+						"p.process_id = n.process_id " +
+				") " +
+				"/*IF schProcessName != null*/and ((p.process_name LIKE '%' || /*schProcessName*/ || '%') OR (p.process_name_kana LIKE '%' || /*schProcessName*/ || '%'))/*END*/ " +
+				"/*IF schProcessNameKashira != null*/and ((substr(p.process_name, 0,2) IN /*schProcessNameKashira*/('aaa','bbb')) " +
+				"OR (substr(process_name_kana, 0,2) IN /*schProcessNameKashira*/('aaa','bbb')))/*END*/ " +
+			"GROUP BY " +
+				"p.process_id,p.process_name,p.process_name_kana " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_PROCESS_ASC*/ORDER BY p.process_name_kana ASC, p.process_name ASC/*END*/ " +
+			"/*IF sortType==@jp.co.groony.hm.HmConst@SORT_PROCESS_DESC*/ORDER BY p.process_name_kana DESC, p.process_name DESC/*END*/ " +
+			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/" )
+	@Arguments({ "companyCd","schProcessName", "schProcessNameKashira", "sortType", "dispCntFrom", "dispCnt" })
+	public List<ProcessDto> selectAllTenpoProcessRound(Integer companyCd, String schProcessName, String[] schProcessNameKashira,
 			String sortType, int dispCntFrom, int dispCnt);
 
 	/**
