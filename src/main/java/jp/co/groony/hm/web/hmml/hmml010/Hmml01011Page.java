@@ -511,6 +511,14 @@ public class Hmml01011Page extends Hmml010Page {
 	}
 
 	/**
+	 * 新規予約フォームご要望ラベル
+	 * @return
+	 */
+	public String getreservBikouTitle() {
+		return this.reservBikou_Label;
+	}
+
+	/**
 	 * フォームタイトルの有無
 	 * @return
 	 */

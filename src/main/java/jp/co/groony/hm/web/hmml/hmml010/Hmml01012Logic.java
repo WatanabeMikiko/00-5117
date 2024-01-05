@@ -823,7 +823,11 @@ public class Hmml01012Logic extends Hmml010Logic {
 
 		// 「{kyaNameSei}」に対してはマスタメンテナンスで設定した文言を表示する仕様とする
 		message = message.replace("{kyaNameSei}", GrStr.nullChanged(completeMailText, ""));
-
+		String reservBikou_Label = this.hmCommonLogic.getStrParam(officeDto.getCompanyCd(), null, HmConst.RESERVEBIKOU_LABEL);
+		if (null == reservBikou_Label)
+			reservBikou_Label = "その他ご要望など";
+		message = message.replace("{serviceBikouLabel}", reservBikou_Label);
+		
 		// // 備考
 		// message = message.replace("{serviceBikou}",
 		// GrStr.nullChanged(reservationDto.getReservBikou(),""));
