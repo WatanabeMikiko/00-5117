@@ -2065,6 +2065,9 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 			// コースチケットは無いものとする ****
 			this.selectedSalesCourseTicketsDetailsDtoItems = null;
+			
+			//Assign null to monthly membership tickets
+			this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = null;
 
 			// 2019/7/18 added(start)
 			// 商品（サービス）よりコースチケット、チャージチケット関連を削除する
