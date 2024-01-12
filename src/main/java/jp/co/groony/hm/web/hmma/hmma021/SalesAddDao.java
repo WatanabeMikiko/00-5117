@@ -260,7 +260,21 @@ public interface SalesAddDao {
 							"AND sctd.used_term_id = sa.sal_term_id " +
 							"AND sctd.used_sales_no = sa.sales_no " +
 							"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
-						"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
+							"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
+
+						"UNION " +
+
+						// 月額チケット利用
+						"SELECT " +
+							"sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
+						"FROM sales sa " +
+						"INNER JOIN sales_monthly_membership_fee_tickets smmft " +
+							"ON smmft.company_cd = sa.company_cd " +
+							"AND smmft.used_office_cd = sa.office_cd " +
+							"AND smmft.used_term_id = sa.sal_term_id " +
+							"AND smmft.used_sales_no = sa.sales_no " +
+							"AND smmft.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+					"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
 					") sad " +
 						"ON sad.company_cd = sal1.company_cd " +
 						"AND sad.office_cd = sal1.office_cd " +
@@ -376,6 +390,20 @@ public interface SalesAddDao {
 								"AND sctd.used_term_id = sa.sal_term_id " +
 								"AND sctd.used_sales_no = sa.sales_no " +
 								"AND sctd.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
+								"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
+
+							"UNION " +
+
+							// 月額チケット利用
+							"SELECT " +
+								"sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
+							"FROM sales sa " +
+							"INNER JOIN sales_monthly_membership_fee_tickets smmft " +
+							"ON smmft.company_cd = sa.company_cd " +
+							"AND smmft.used_office_cd = sa.office_cd " +
+							"AND smmft.used_term_id = sa.sal_term_id " +
+							"AND smmft.used_sales_no = sa.sales_no " +
+							"AND smmft.used_kbn = '" + HmConst.USED_KBN_USED + "' " +		// 利用済み区分：1(利用済み)
 							"GROUP BY sa.company_cd,sa.office_cd,sa.sal_term_id,sa.sales_no " +
 						") sad " +
 							"ON sad.company_cd = sal2.company_cd " +
