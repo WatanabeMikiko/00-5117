@@ -1186,14 +1186,10 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 		$("#doHmma02470Link").addClass("btn_10c_disabled");
 		$("#doHmma02470Link").removeClass("btn_10c");
 		document.getElementById('doHmma02470').disabled = true;
-
 		document.getElementById('courseGdsHandselMin').disabled = true;
-		$("#gdsGoodsPriceFlg0").attr("disabled", false);
-		$("#gdsGoodsPriceFlg1").attr("disabled", false);
+
 		document.getElementById('gddPriceInputFlg0').checked = false;
 		document.getElementById('gddPriceInputFlg1').checked = true;
-		$("#gdsGoodsPriceFlg0").attr("disabled", true);
-		$("#gdsGoodsPriceFlg1").attr("disabled", true);
 
 		document.getElementById('doHmma02406cLink').disabled = false;
 		$("#doHmma02406cLink").removeClass("btn_10c_disabled");
@@ -1214,13 +1210,9 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 		$("#doHmma02470Link").addClass("btn_10c");
 		document.getElementById('doHmma02470').disabled = false;
 		document.getElementById('courseGdsHandselMin').disabled = false;
-		
-		$("#gdsGoodsPriceFlg0").attr("disabled", false);
-		$("#gdsGoodsPriceFlg1").attr("disabled", false);
+
 		document.getElementById('gddPriceInputFlg0').checked = true;
 		document.getElementById('gddPriceInputFlg1').checked = false;
-		$("#gdsGoodsPriceFlg0").attr("disabled", true);
-		$("#gdsGoodsPriceFlg1").attr("disabled", true);
 
 		document.getElementById('doHmma02406cLink').disabled = true;
 		document.getElementById('doHmma02406cLink')
@@ -1230,8 +1222,6 @@ function callBackKokyakuListModal(kokyakuCd, kokyakuName, kaiinNo, publicKaiinNo
 
 		$("#tabs").tabs("enable", 2);	//特定機材
 	}
-
-	gddPriceInputFlgCheck();
 }
 
 //削除時の確認
