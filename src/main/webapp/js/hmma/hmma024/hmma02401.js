@@ -158,8 +158,6 @@ window.onload = function() {
 
 	checkOptionGoods();
 
-	ticketAccountInputFlgCheck();
-
 	$("#goodsName").focus();
 	$(window).scrollTop(0);
 }
