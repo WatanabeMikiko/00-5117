@@ -156,6 +156,9 @@ window.onload = function() {
 		$("#dspMoneyDivision").removeClass("kamehameha");
 	}
 
+	// コースチケット会計時入力チェックによる入力制限
+	ticketAccountInputFlgCheck();
+
 	checkOptionGoods();
 
 	$("#goodsName").focus();
