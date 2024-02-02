@@ -468,11 +468,38 @@ var callHmma02106 = function() {
 	//税抜フラグ
 	var dispZeinuki = document.getElementById('dispZeinuki').value;
 	// 出力期間指定フラグ
-	var outputRangeSelected = document.getElementById('outputRangeSelected').value;
+	var outputRangeSelected;
 	// 出力期間開始
-	var outputStartDate = document.getElementById('outputStartDate').value;
+	var outputStartDate;
 	// 出力期間終了
-	var outputEndDate = document.getElementById('outputEndDate').value;
+	var outputEndDate;
+	// 来店組数(合計)
+	var totalSalGroupCount;
+
+	if(document.getElementById('outputRangeSelected')) {
+		outputRangeSelected = document.getElementById('outputRangeSelected').value;
+	} else {
+		outputRangeSelected = null;
+	}
+
+	if(document.getElementById('outputStartDate')) {
+		outputStartDate = document.getElementById('outputStartDate').value;
+	} else {
+		outputStartDate = null;
+	}
+
+	if(document.getElementById('outputEndDate')) {
+		outputEndDate = document.getElementById('outputEndDate').value;
+	} else {
+		outputEndDate = null;
+	}
+
+	if(document.getElementById('totalSalGroupCount')) {
+		totalSalGroupCount = document.getElementById('totalSalGroupCount').value;
+	} else {
+		totalSalGroupCount = null;
+	}
+
 	var w		=1000;
 	var h		=600;
 	var winName = '';
@@ -484,12 +511,15 @@ var callHmma02106 = function() {
 	var features = Option + Width + Height + Left + Top;
 	//var features = Option;
 //	winName = window.open('../hmma021/hmma02106.html?newwindow=true&selMonthlyDsp=' + selMonthlyDsp + '&schTenpoGroup=' + schTenpoGroup + '&dispZeinuki=' + dispZeinuki ,winName,features);
-	winName = window.open('../hmma021/hmma02106.html?newwindow=true&selMonthlyDsp=' + selMonthlyDsp + '&schTenpoGroup=' + schTenpoGroup + '&dispZeinuki=' + dispZeinuki + '&outputRangeSelected=' + outputRangeSelected + '&outputStartDate=' + outputStartDate + '&outputEndDate=' + outputEndDate ,winName,features);
 //	winName = window.open('../hmma021/hmmaChartTest.html?newwindow=true&selMonthlyDsp=' + selMonthlyDsp + '&schTenpoGroup=' + schTenpoGroup + '&dispZeinuki=' + dispZeinuki + '&outputRangeSelected=' + outputRangeSelected + '&outputStartDate=' + outputStartDate + '&outputEndDate=' + outputEndDate ,winName,features);
+	if(outputRangeSelected !== null && outputStartDate !== null && outputEndDate !== null) {
+		winName = window.open('../hmma021/hmma02106.html?newwindow=true&selMonthlyDsp=' + selMonthlyDsp + '&schTenpoGroup=' + schTenpoGroup + '&dispZeinuki=' + dispZeinuki + '&outputRangeSelected=' + outputRangeSelected + '&outputStartDate=' + outputStartDate + '&outputEndDate=' + outputEndDate ,winName,features);
+	}else{
+		winName = window.open('../hmma021/hmma02106.html?newwindow=true&selMonthlyDsp=' + selMonthlyDsp + '&schTenpoGroup=' + schTenpoGroup + '&dispZeinuki=' + dispZeinuki + '&totalSalGroupCount=' + totalSalGroupCount ,winName,features);
+	}
 	if (window.focus) {
 		winName.focus();
 	}
-
 }
 
 
