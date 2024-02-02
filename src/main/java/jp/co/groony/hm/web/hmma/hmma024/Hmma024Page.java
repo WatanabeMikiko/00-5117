@@ -738,7 +738,6 @@ public abstract class Hmma024Page extends HmmaPage{
 	 * 商品金額
 	 */
 	@SubapplicationScope
-	@Required(target="doHmma02406a")
 	@NumberLength(integralMax=6, target="doInsert,doUpdate,doSetValue,doHmma02406a")
 	@NumberConverter(pattern="#,###")
 	public Integer gddGoodsPrice;
