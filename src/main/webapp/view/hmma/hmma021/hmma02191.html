@@ -331,7 +331,7 @@ $(document).ready(function(){
 															<tr>
 																<td class="tright col2">
 																	<!-- 割合（金額または時間） （明細ごとに金額、時間のチェック、計算するためnameを担当者一意でつけたいのでpageクラスの変数にはしない-->
-																	<input type="text" class="inputText input02191" style="width:60px;" id="inputRate" onblur="inputRateOnBlur(this);" name="dummy"/>
+																	<input type="text" class="inputText input02191" style="width:60px;" id="inputRate" onblur="inputRateOnBlur(this);" name="dummy" onkeypress="enterCancel(event||window.event);"/>
 																	<!-- 担当変更で入力値をこの変数に入れてサーバに渡す -->
 																	<input type="hidden" id="inputValHidden"/>
 																	<input type="hidden" id="proceedsHidden"/>
@@ -366,7 +366,7 @@ $(document).ready(function(){
 																</td>
 																</span>
 																<td class="tright col7">
-																	<input type="text" class="inputText input02191" style="width:40px;" id="workPoint" name="dummy"/>
+																	<input type="text" class="inputText input02191" style="width:40px;" id="workPoint" name="dummy" onkeypress="enterCancel(event||window.event);"/>
 																	<span class="mTani">点</span>
 																</td>
 															</tr>

@@ -341,7 +341,7 @@ function saveConfirm(){
 												<input type="radio" id="subscriptionUsageCountFlag0" name="subscriptionUsageCountFlag" value="false" onclick="subscriptionUsageCountFlagCheck();" onkeypress="#;"/>&nbsp;<label for="subscriptionUsageCountFlag0">無制限</label>　／
 												<input type="radio" id="subscriptionUsageCountFlag1" name="subscriptionUsageCountFlag" value="true"  onclick="subscriptionUsageCountFlagCheck();"  />&nbsp;
 											<input type="text"  maxlength="2" class="usage_count" id="usageFrequency" title="利用回数/月間" style="width:20px;
-												 text-align:center; padding:5px 6px 5px 6px;" onkeyup="monthlySubscriptionInputValidate('usageFrequency',99);"/> 回
+												 text-align:center; padding:5px 6px 5px 6px;" onkeyup="monthlySubscriptionInputValidate('usageFrequency',99); " onkeypress="enterCancel(event||window.event);"/> 回
 												<span id="errorMsgusageFrequency" class="f10 fRed">1から99の間で入力してください.</span>
 												<input type="hidden" id="hiddenTicketCount" />
 												<input type="hidden" id="isReset" />
@@ -425,7 +425,7 @@ function saveConfirm(){
                                     </th>
                                     <td>
                                         <div>
-                                            <input type="text" maxlength="2" class="T_currency inputText mr2" id="deadLine" title="期限日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('deadLine',31);"/> 日 （1日～31日）
+                                            <input type="text" maxlength="2" class="T_currency inputText mr2" id="deadLine" title="期限日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('deadLine',31);" onkeypress="enterCancel(event||window.event);"/> 日 （1日～31日）
                                             <span id="errorMsgdeadLine" class="f10 fRed">※期限日を31日未満に設定すると、操作ミスが発生する可能性があります。</span>
                                         </div>
                                     </td>
@@ -436,7 +436,7 @@ function saveConfirm(){
                                     </th>
                                     <td>
                                         <div>
-                                            <input type="text" maxlength="2" class="T_currency inputText mr2" id="salesPostingDate" title="売上計上日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('salesPostingDates',31);"/> 日 （1日～31日）
+                                            <input type="text" maxlength="2" class="T_currency inputText mr2" id="salesPostingDate" title="売上計上日"  style="width:20px; text-align:center;"  onkeyup="monthlySubscriptionInputValidate('salesPostingDates',31);" onkeypress="enterCancel(event||window.event);"/> 日 （1日～31日）
                                             <span id="errorMsgsalesPostingDates" class="f10 fRed">※1から31の間で入力してください.</span>
                                         </div>
                                     </td>
