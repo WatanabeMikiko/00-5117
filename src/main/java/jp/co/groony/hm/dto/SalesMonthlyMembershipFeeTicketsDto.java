@@ -78,6 +78,11 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	private Integer saleProceeds;
 	
 	/**
+	 * 最低施術間隔（日数）
+	 */
+	private Integer medicalIntervalDays;
+	
+	/**
 	 * 利用済み区分
 	 */
 	private Integer usedKbn;
@@ -422,8 +427,23 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	}
 	
 	/**
+	 * @return medicalIntervalDays
+	 */
+	@Column("medical_interval_days")
+	public Integer getMedicalIntervalDays() {
+		return medicalIntervalDays;
+	}
+
+	/**
+	 * @param medicalIntervalDays セットする medicalIntervalDays
+	 */
+	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
+		this.medicalIntervalDays = medicalIntervalDays;
+	}
+	
+	/**
 	 *
-	 * @return saleProceeds
+	 * @return usedDate
 	 */
 	@Column("used_date")
 	public Timestamp getUsedDate() {
@@ -916,6 +936,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
     	cloneDto.smmfgName = this.smmfgName;
     	cloneDto.workingMins = this.workingMins;
     	cloneDto.saleProceeds = this.saleProceeds;
+    	cloneDto.medicalIntervalDays = this.medicalIntervalDays;
     	cloneDto.usedKbn = this.usedKbn;
     	cloneDto.usedOfficeCd = this.usedOfficeCd;
     	cloneDto.usedTermId = this.usedTermId;

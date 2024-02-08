@@ -68,6 +68,15 @@ xml:lang="ja" lang="ja">
 				<span id="avalablePriceCopyMessage" class="valimes"/>
 			</td>
 		</tr>
+		<tr>
+			<th class="nowrap" width="10">
+				<p>最低施術間隔（日数）</p>
+			</th>
+			<td>
+				<input type = "text" title="最低施術間隔（日数）" style="width:90px;" id="medicalIntervalDaysCopy" class="inputText inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">日</span>
+				<span id="medicalIntervalDaysCopyMessage" class="valimes"/>
+			</td>
+		</tr>
 		</table>
 	</div>
 
@@ -173,6 +182,9 @@ xml:lang="ja" lang="ja">
 				<p>利用金額<span class="hissu">(※)</span></p>
 			</th>
 			<th>
+				<p>最低施術間隔（日数）</p>
+			</th>
+			<th>
 				&nbsp;
 			</th>
 		</tr>
@@ -201,6 +213,10 @@ xml:lang="ja" lang="ja">
 			<td style="width:90px;">
 				<input type = "text" title="利用金額" style="width:90px;" id="avalablePrice" class="T_currency inputText mr2"  onkeypress="enterCancel(event||window.event);"/><span class="mTani">円</span>
 				<span id="avalablePriceMessage" class="valimes"/>
+			</td>
+			<td style="width:90px;">
+				<input type = "text" title="最低施術間隔（日数）" style="width:90px;" id="medicalIntervalDays" class="inputText mr2" onkeypress="enterCancel(event||window.event);"/><span class="mTani">日</span>
+				<span id="medicalIntervalDaysMessage" class="valimes"/>
 			</td>
 			<td style="width:50px;">
 			<span id="isRowDelAble" te:omittag="true">

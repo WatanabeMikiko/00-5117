@@ -42,6 +42,7 @@ public class Hmma024E6Logic extends Hmma024Logic {
 			smmfgdDto.setAbbreviateSmmfgName(mmfgdDto.getAbbreviateSmmfgName());
 			smmfgdDto.setWorkingMins(mmfgdDto.getWorkingMins());
 			smmfgdDto.setSaleProceeds(mmfgdDto.getAvalablePrice());
+			smmfgdDto.setMedicalIntervalDays(mmfgdDto.getMedicalIntervalDays());
 			smmfgdDtoList.add(smmfgdDto);
 		}
 
@@ -69,6 +70,7 @@ public class Hmma024E6Logic extends Hmma024Logic {
 			smmfgdDto.setAbbreviateSmmfgName(mmfgdDto.getAbbreviateSmmfgName());
 			smmfgdDto.setWorkingMins(mmfgdDto.getWorkingMins());
 			smmfgdDto.setSaleProceeds(mmfgdDto.getAvalablePrice());
+			smmfgdDto.setMedicalIntervalDays(mmfgdDto.getMedicalIntervalDays());
 			smmfgdDtoList.add(smmfgdDto);
 		}
 
@@ -131,6 +133,7 @@ public class Hmma024E6Logic extends Hmma024Logic {
 			smmfgdDto.setAbbreviateSmmfgName(mmfgdDto.getAbbreviateSmmfgName());
 			smmfgdDto.setWorkingMins(mmfgdDto.getWorkingMins());
 			smmfgdDto.setSaleProceeds(mmfgdDto.getAvalablePrice());
+			smmfgdDto.setMedicalIntervalDays(mmfgdDto.getMedicalIntervalDays());
 		}
 
 		return smmfgdDto;

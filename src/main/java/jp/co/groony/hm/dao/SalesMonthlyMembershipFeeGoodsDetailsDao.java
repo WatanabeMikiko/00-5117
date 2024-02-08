@@ -131,14 +131,14 @@ public interface SalesMonthlyMembershipFeeGoodsDetailsDao {
 	 * @return SalesMonthlyMembershipFeeGoodsDetails
 	 */
 	@Sql("with recursive t ( " + 
-			"  company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, reg_user, reg_date, upd_user, upd_date " + 
+			"  company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, medical_interval_days, reg_user, reg_date, upd_user, upd_date " + 
 			") as ( " + 
 			"  select " + 
-			"    company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, reg_user, reg_date, upd_user, upd_date " + 
+			"    company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, medical_interval_days, reg_user, reg_date, upd_user, upd_date " + 
 			"  from " + 
 			"    ( " + 
 			"      select " + 
-			"        company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, reg_user, reg_date, upd_user, upd_date " + 
+			"        company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, medical_interval_days, reg_user, reg_date, upd_user, upd_date " + 
 			"       from " + 
 			"        sales_monthly_membership_fee_goods_details " + 
 			"      where " + 
@@ -154,14 +154,14 @@ public interface SalesMonthlyMembershipFeeGoodsDetailsDao {
 			"    ) x " + 
 			"  union " + 
 			"  select " + 
-			"    t.company_cd, t.office_cd, t.term_id, t.smmfg_no, t.round_no + 1 as round_no, t.smmfg_name, t.abbreviate_smmfg_name, t.working_mins, t.sale_proceeds, t.reg_user, t.reg_date, t.upd_user, t.upd_date " + 
+			"    t.company_cd, t.office_cd, t.term_id, t.smmfg_no, t.round_no + 1 as round_no, t.smmfg_name, t.abbreviate_smmfg_name, t.working_mins, t.sale_proceeds, t.medical_interval_days, t.reg_user, t.reg_date, t.upd_user, t.upd_date " + 
 			"  from " + 
 			"    t " + 
 			"  where " + 
 			"    t.round_no <= /*roundNo*/ " + 
 			") " + 
 			"select " + 
-			"  company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, reg_user, reg_date, upd_user, upd_date " + 
+			"  company_cd, office_cd, term_id, smmfg_no, round_no, smmfg_name, abbreviate_smmfg_name, working_mins, sale_proceeds, medical_interval_days, reg_user, reg_date, upd_user, upd_date " + 
 			"from " + 
 			"  sales_monthly_membership_fee_goods_details " + 
 			"where " + 

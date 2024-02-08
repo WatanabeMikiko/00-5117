@@ -44,7 +44,12 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	 * contractPersonnelName
 	 */
 	private String contractPersonnelName;
-	
+
+	/**
+	 * 会員番号
+	 */
+	private String kyaKaiinNo;
+
 	/**
 	 * 商品グループ
 	 */
@@ -172,7 +177,6 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	 */
 	public String paymentMethodName;
 
-		
 	/**
 	 * 会員番号
 	 */
@@ -707,21 +711,21 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	public void setAccountSettlementMethod(String accountSettlementMethod) {
 		this.accountSettlementMethod = accountSettlementMethod;
 	}
-		/**
-		 *
-		 * @return paymentMethodName
-		 */
+
+	/**
+	 * @return the paymentMethodName
+	 */
 	public String getPaymentMethodName() {
 		return paymentMethodName;
 	}
-	
+
 	/**
-	* @param paymentMethodName 設定する paymentMethodName
-	*/
-	public void getPaymentMethodName(String paymentMethodName) {
+	 * @param paymentMethodName the paymentMethodName to set
+	 */
+	public void setPaymentMethodName(String paymentMethodName) {
 		this.paymentMethodName = paymentMethodName;
-	
 	}
+
 	/**
 	 *
 	 * @return kyaPublicKaiinNo
@@ -765,5 +769,19 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	 */
 	public void setContractPersonnelName(String contractPersonnelName) {
 		this.contractPersonnelName = contractPersonnelName;
+	}
+
+	/**
+	 * @return kyaKaiinNo
+	 */
+	public String getKyaKaiinNo() {
+		return kyaKaiinNo;
+	}
+
+	/**
+	 * @param kyaKaiinNo 設定する kyaKaiinNo
+	 */
+	public void setKyaKaiinNo(String kyaKaiinNo) {
+		this.kyaKaiinNo = kyaKaiinNo;
 	}
 }

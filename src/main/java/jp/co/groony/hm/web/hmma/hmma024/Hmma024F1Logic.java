@@ -282,6 +282,7 @@ class Hmma024F1Logic {
 				insertSalesDetails.setAbbreviateSmmfgName(salesDetails.getAbbreviateSmmfgName());
 				insertSalesDetails.setWorkingMins(salesDetails.getWorkingMins());
 				insertSalesDetails.setSaleProceeds(salesDetails.getSaleProceeds());
+				insertSalesDetails.setMedicalIntervalDays(salesDetails.getMedicalIntervalDays());
 
 				insertSalesDetails.setRegUser(salesMonthlyMembershipFeeGoodsDto.getRegUser());
 				insertSalesDetails.setRegDate(salesMonthlyMembershipFeeGoodsDto.getRegDate());
@@ -362,6 +363,7 @@ class Hmma024F1Logic {
 				insertSalesDetails.setAbbreviateSmmfgName(salesDetails.getAbbreviateSmmfgName());
 				insertSalesDetails.setWorkingMins(salesDetails.getWorkingMins());
 				insertSalesDetails.setSaleProceeds(salesDetails.getSaleProceeds());
+				insertSalesDetails.setMedicalIntervalDays(salesDetails.getMedicalIntervalDays());
 
 				insertSalesDetails.setUpdUser(salesMonthlyMembershipFeeGoodsDto.getUpdUser());
 		    	salesMonthlyMembershipFeeGoodsDetailsDao.update(insertSalesDetails);

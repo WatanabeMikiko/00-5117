@@ -730,14 +730,15 @@ public class Hmma024F1Page extends Hmma024Page {
 
 		this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.clear();
 		for (MonthlyMembershipFeeGoodsDetailsDto monthlyTicketsDetailsDto : monthlyTicketsDetailsDtoList) {
-			SalesMonthlyMembershipFeeGoodsDetailsDto salesCourseTicketsDetailsDto = new SalesMonthlyMembershipFeeGoodsDetailsDto();
-			salesCourseTicketsDetailsDto.setCompanyCd(monthlyTicketsDetailsDto.getCompanyCd());
-			salesCourseTicketsDetailsDto.setRoundNo(monthlyTicketsDetailsDto.getRoundNo());
-			salesCourseTicketsDetailsDto.setSmmfgName(monthlyTicketsDetailsDto.getSmmfgName());
-			salesCourseTicketsDetailsDto.setAbbreviateSmmfgName(monthlyTicketsDetailsDto.getAbbreviateSmmfgName());
-			salesCourseTicketsDetailsDto.setWorkingMins(monthlyTicketsDetailsDto.getWorkingMins());
-			salesCourseTicketsDetailsDto.setSaleProceeds(monthlyTicketsDetailsDto.getAvalablePrice());
-			this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.add(salesCourseTicketsDetailsDto);
+			SalesMonthlyMembershipFeeGoodsDetailsDto smmfgdDto = new SalesMonthlyMembershipFeeGoodsDetailsDto();
+			smmfgdDto.setCompanyCd(monthlyTicketsDetailsDto.getCompanyCd());
+			smmfgdDto.setRoundNo(monthlyTicketsDetailsDto.getRoundNo());
+			smmfgdDto.setSmmfgName(monthlyTicketsDetailsDto.getSmmfgName());
+			smmfgdDto.setAbbreviateSmmfgName(monthlyTicketsDetailsDto.getAbbreviateSmmfgName());
+			smmfgdDto.setWorkingMins(monthlyTicketsDetailsDto.getWorkingMins());
+			smmfgdDto.setSaleProceeds(monthlyTicketsDetailsDto.getAvalablePrice());
+			smmfgdDto.setMedicalIntervalDays(monthlyTicketsDetailsDto.getMedicalIntervalDays());
+			this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.add(smmfgdDto);
 		}
 
 		return null;
@@ -786,7 +787,6 @@ public class Hmma024F1Page extends Hmma024Page {
 		this.goodsName=null;
 		this.officeCd=null;
 		this.smmfgNo=null;
-		this.salesMonthlyMembershipFeeGoodsDto=null;
 
 		this.targetSalesMonthlyMembershipFeeGoodsDto=null;
 	}
