@@ -7,6 +7,7 @@ import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -226,6 +227,31 @@ public class KokyakuLogic{
 
 		return kya.getKyaPublicKaiinNo();
 
+	}
+
+	/**
+	 * {会員番号:公開会員番号}が格納された会社単位のHashMapを作成し返す
+	 * companyCdがnullだった場合は、要素0のMapではなくnullを返す
+	 * @param companyCd 会社コード
+	 * @return HashMap<String, String>
+	 */
+	public HashMap<String, String> getKyaPublicKaiinNoMap(Integer companyCd) {
+		if (companyCd == null) {
+			return null;
+		}
+		HashMap<String, String> publicKaiinNoMap = new HashMap<String, String>();
+		List<KokyakuDto> publicKaiinNoList = this.kokyakuDao.selectKyaPublicKaiinNoList(companyCd);
+		if (publicKaiinNoList != null) {
+			for (KokyakuDto kokyakuForPublicKaiinNo : publicKaiinNoList) {
+				String keyKaiinNo           = kokyakuForPublicKaiinNo.getKyaKaiinNo();
+				String valuePublicKaiinNo   = kokyakuForPublicKaiinNo.getKyaPublicKaiinNo();
+				publicKaiinNoMap.put(
+						keyKaiinNo,
+						valuePublicKaiinNo
+				);
+			}
+		}
+		return publicKaiinNoMap;
 	}
 
 	/**

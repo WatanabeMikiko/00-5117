@@ -11,6 +11,7 @@ import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 import au.com.bytecode.opencsv.CSVWriter;
@@ -255,6 +256,12 @@ public class Hmma02477Logic extends Hmma024Logic {
 		// TicketPaymentDetailsDtoクラスのcompareTo指定
 		Collections.sort(allPayments);
 
+		// レコード毎に公開商品コードをDB取得せずインメモリで処理するため、最初に全ての{商品コード:公開商品コード}HashMapを取得する
+		HashMap<String, String> publicGoodsCdMap = this.goodsLogic.getGdsPublicGoodsCdMap(page.getHansokuUserDto().getCompanyCd());
+
+		// レコード毎に公開会員番号をDB取得せずインメモリで処理するため、最初に全ての{会員番号:公開会員番号}HashMapを取得する
+		HashMap<String, String> publicKaiinNoMap = this.kokyakuLogic.getKyaPublicKaiinNoMap(page.getHansokuUserDto().getCompanyCd());
+
 		// エクスポートファイルパスの作成
 		//ファイル削除(exportdataを利用する)
 		Integer companyCd = page.getHansokuUserDto().getCompanyCd();
@@ -326,7 +333,7 @@ public class Hmma02477Logic extends Hmma024Logic {
 			tmpLine.add( GrStr.isBlank( salesChargeTicketsDto.getSalesGoodsTantouName() ) ? "-" : salesChargeTicketsDto.getSalesGoodsTantouName() );
 
 			// 5.商品コード
-			tmpLine.add( this.getPublicGoodsCd(companyCd, salesChargeTicketsDto) );
+			tmpLine.add( publicGoodsCdMap.get(salesChargeTicketsDto.getGoodsId()) );
 
 			// 6.チケットID
 			tmpLine.add( GrStr.isBlank( salesChargeTicketsDto.getTicketsNoRemarks() ) ? "-" : salesChargeTicketsDto.getTicketsNoRemarks() );
@@ -335,7 +342,7 @@ public class Hmma02477Logic extends Hmma024Logic {
 			tmpLine.add( salesChargeTicketsDto.getGoodsName() );
 
 			// 8.会員番号
-			tmpLine.add( this.getPublicKaiinNo(companyCd, salesChargeTicketsDto) );
+			tmpLine.add( publicKaiinNoMap.get(salesChargeTicketsDto.getKaiinNo()) );
 
 			// 9.顧客名
 			tmpLine.add( GrStr.isBlank( salesChargeTicketsDto.getKyaName() ) ? "[未登録]" : salesChargeTicketsDto.getKyaName() );
@@ -396,34 +403,6 @@ public class Hmma02477Logic extends Hmma024Logic {
 			HmConst.TICHKETS_EXPORT_FOLDER_NAME;
 
 		return ret;
-	}
-
-	/**
-	 * 公開会員番号取得(エクスポート用)
-	 * @return
-	 */
-	private String getPublicKaiinNo( final Integer companyCd , SalesChargeTicketsDto dto ) {
-		if( dto == null ) {
-			return null;
-		}
-		if( null == this.kokyakuLogic ) {
-			return null;
-		}
-		return this.kokyakuLogic.getPublicKaiinNo( companyCd , dto.getKaiinNo());
-	}
-
-	/**
-	 * 公開商品コード取得(エクスポート用)
-	 * @return
-	 */
-	private String getPublicGoodsCd( final Integer companyCd , SalesChargeTicketsDto dto ){
-		if( dto == null ) {
-			return null;
-		}
-		if( null == this.goodsLogic ) {
-			return null;
-		}
-		return this.goodsLogic.getPublicGoodsCd( companyCd , dto.getGoodsId());
 	}
 
 	/**

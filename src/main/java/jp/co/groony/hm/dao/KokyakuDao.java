@@ -1888,6 +1888,22 @@ public interface KokyakuDao {
 	@Arguments( {"companyCd","kyaKaiinNo"})
 	public KokyakuDto selectByKaiinNo(Integer companyCd, String kyaKaiinNo);
 
+	/**
+	 * 会社コードを指定し、会社コード、顧客コード、会員番号、公開会員番号のリストを取得する
+     * 商品管理-チャージチケットエクスポート用
+     * @param companyCd
+	 * @return 会社コード、顧客コード、会員番号、公開会員番号だけが格納されたKokyakuDtoリスト
+	 */
+	@Sql(
+			"SELECT " +
+				"ko.company_cd, ko.kokyaku_cd, ko.kya_kaiin_no, ko.kya_public_kaiin_no " +
+			"FROM kokyaku ko " +
+			"WHERE " +
+				"ko.company_cd = /*companyCd*/"
+			)
+	@Arguments( {"companyCd"})
+	public List<KokyakuDto> selectKyaPublicKaiinNoList(Integer companyCd);
+
 //	/**
 //	 * メールアドレスによる検索
 //	 * 検索条件に会社コードが含まれていないのでバッチ処理以外では使わない

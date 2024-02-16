@@ -1326,8 +1326,8 @@ public interface GoodsDao {
 		"SELECT * FROM goods WHERE gds_goods_id = /*goodsId*/ AND company_cd=/*companyCd*/")
 	@Arguments( {"companyCd","goodsId" } )
 	public GoodsDto selectGoodsId(Integer companyCd,String goodsId);
-	
-	
+
+
 		//ビューティーラッシュ add 2021/02/08 start
 
 	@Sql(	"SELECT " +
@@ -1342,5 +1342,18 @@ public interface GoodsDao {
 	@Arguments( { "companyCd", "salesKbn" })
 	public List<GoodsDto> getCourseTickets(Integer companyCd, String salesKbn);
  	//ビューティーラッシュ add 2021/02/10 end
+
+    /**
+     * 会社コードを指定し、会社コード、商品ID、公開商品コードのリストを取得する
+     * 商品管理-チャージチケットエクスポート用
+     * @param companyCd
+     * @return 会社コード、商品ID、公開商品コードだけが格納されたGoodsDtoリスト
+     */
+    @Sql("SELECT " +
+            "gs.company_cd, gs.gds_goods_id, gs.gds_public_goods_cd " +
+         "FROM goods gs " +
+         "WHERE gs.company_cd = /*companyCd*/"   )
+    @Arguments	( { "companyCd" } )
+    public List<GoodsDto> selectGdsPublicGoodsCdList(Integer companyCd);
 
 }

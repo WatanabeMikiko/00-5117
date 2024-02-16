@@ -6,6 +6,7 @@ package jp.co.groony.hm.logic;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
@@ -448,6 +449,31 @@ public class GoodsLogic{
 
 		return gds.getGdsPublicGoodsCd();
 
+	}
+
+	/**
+	 * {商品ID:公開商品コード}が格納された会社単位のHashMapを作成し返す
+	 * companyCdがnullだった場合は、要素0のMapではなくnullを返す
+	 * @param companyCd 会社コード
+	 * @return HashMap<String, String>
+	 */
+	public HashMap<String, String> getGdsPublicGoodsCdMap(Integer companyCd) {
+		if (companyCd == null) {
+			return null;
+		}
+		HashMap<String, String> publicGoodsCdMap = new HashMap<String, String>();
+		List<GoodsDto> publicGoodsCdList = this.goodsDao.selectGdsPublicGoodsCdList(companyCd);
+		if (null != publicGoodsCdList) {
+			for (GoodsDto goodsForPublicGoodsCd : publicGoodsCdList) {
+				String keyGoodsId           = goodsForPublicGoodsCd.getGdsGoodsId();
+				String valuePublicGoodsId   = goodsForPublicGoodsCd.getGdsPublicGoodsCd();
+				publicGoodsCdMap.put(
+						keyGoodsId,
+						valuePublicGoodsId
+				);
+			}
+		}
+		return publicGoodsCdMap;
 	}
 
 	/**
