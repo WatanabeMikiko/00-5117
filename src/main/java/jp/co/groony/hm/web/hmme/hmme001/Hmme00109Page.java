@@ -560,17 +560,15 @@ public class Hmme00109Page extends HmmePage {
     	//備考を表示用に保存
     	ecstNotesEscape = ecstNotes;
 
-    	// pop server keyを取得
+    	// ベリトランスの支払方法設定があるとき、scriptタグ文字列を作成する
     	CreditSettleActingInfoVeritransDto csaivDto = hmme00109Logic.getCreditSettleActingInfoVeritransDto(eCompanyCd);
-    	String veritransDataClientKey = "";
-    	if (null != csaivDto) {
-    		veritransDataClientKey = csaivDto.getCsaivPopClientKey();
+    	if (csaivDto != null) {
+	    	veritransScriptTag = this.buildPopjsScriptTagVeritrans(csaivDto);
+	    	if (GrStr.isBlank(veritransScriptTag)) {
+	    	    // ベリトランスの支払方法設定がありながらタグ文字列が生成できない＝DB等環境設定不備あるいはバグがあるとみなす
+	    	    throw new SRuntimeException("Eapp6050");
+	    	}
     	}
-    	else {
-    		veritransDataClientKey = "none";
-    	}
-    	veritransScriptTag = "<script type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"" + veritransDataClientKey + "\"></script>";
-
 
     	// ROBOTPAYMENT 契約ID取得
     	CreditSettleActingInfoRobotPaymentDto csairDto = hmme00109Logic.getCreditSettleActingInfoRobotPaymentDto(eCompanyCd);
@@ -681,7 +679,7 @@ public class Hmme00109Page extends HmmePage {
 
         //決済代行会社情報（ベリトランス）が登録されている
         CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmme00109Logic.getCreditSettleActingInfoVeritransDto(eCompanyCd);
-        if (null != creditSettleActingInfoVeritransDto && !GrStr.isBlank(creditSettleActingInfoVeritransDto.getCsaivSettleUrl())) {
+        if (null != creditSettleActingInfoVeritransDto) {
       	  	// クレジット（ベリトランス）決済
     		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(creditSettleFeeDto.getCsfMethodCd())) {
     			// 価格の上限
@@ -689,17 +687,16 @@ public class Hmme00109Page extends HmmePage {
     				throw new SRuntimeException("Eapp6047");
     			}
 
+    			if (GrStr.isBlank(veritransScriptTag)) {
+    				// initialize()で作成したscriptタグ文字列がなくなっている場合ベリトランス決済はできない
+    				throw new SRuntimeException("Eapp6050");
+    			}
     			ResultVeritransDto resultVeritransDto = hmme00109Logic.goJava8VeritransServer(this, orderNo);
     			if (null != resultVeritransDto && "success".equals(resultVeritransDto.getStatus())) {
     				paymentKey = resultVeritransDto.getPaymentKey();
-    		    	String veritransDataClientKey = "";
-		    		veritransDataClientKey = creditSettleActingInfoVeritransDto.getCsaivPopClientKey();
-    		    	veritransScriptTag = "<script id=\"veritrans\" type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"" + veritransDataClientKey + "\"></script>";
-    				return Hmme00119Page.class;
+        			return Hmme00119Page.class;
     			}
     			else {
-    				paymentKey = "none";
-    				veritransScriptTag = "<script id=\"veritrans\" type=\"text/javascript\" src=\"https://pay.veritrans.co.jp/pop/v1/javascripts/pop.js\" data-client-key=\"none\"></script>";
     				return Hmme00109Page.class;
     			}
     			// goJava8VeritransServer() コール後はこのブロック内でreturnし、下には行かない（二重決済防止）
@@ -895,5 +892,31 @@ public class Hmme00109Page extends HmmePage {
 	public List<BuyGoodsOptionDto> getNoteItems() {
 		return buyGoodsDtoItems.get(buyGoodsDtoIndex).getNoteList();
 	}
+
+	/**
+	 * ベリトランス 決済処理起動用scriptタグ文字列を作成する
+	 * @param csaivDto
+	 * @return scriptタグ文字列
+	 */
+	private String buildPopjsScriptTagVeritrans(CreditSettleActingInfoVeritransDto csaivDto) {
+		if (null == csaivDto) {
+			return null;
+		}
+		String tagTemplateStr = this.hmCommonLogic.getStrParam(csaivDto.getCompanyCd(), null, HmConst.COL_SCRIPTTAG_POPJS_VERITRANS);
+		if (GrStr.isBlank(tagTemplateStr)) {
+			return null;
+		}
+		String popjsUrl = this.hmCommonLogic.getStrParam(csaivDto.getCompanyCd(), null, HmConst.COL_POPJS_URL_VERITRANS);
+		if (GrStr.isBlank(popjsUrl)) {
+			return null;
+		}
+		if (GrStr.isBlank(csaivDto.getCsaivPopClientKey())) {
+			return null;
+		}
+		String tagImage = tagTemplateStr.replace(HmConst.REPLACE_TGT_POPJS_URL, popjsUrl)
+										.replace(HmConst.REPLACE_TGT_POP_CLIENT_KEY, csaivDto.getCsaivPopClientKey());
+		return tagImage;
+	}
+
 }
 

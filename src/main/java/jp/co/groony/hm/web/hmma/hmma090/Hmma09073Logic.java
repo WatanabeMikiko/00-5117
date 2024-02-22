@@ -184,10 +184,9 @@ public class Hmma09073Logic extends Hmma090Logic {
 		}
 
 		//クレジットカード（ベリトランス）の場合のみ
-		else if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd) && !GrStr.isBlank(page.csaivSettleUrl) && !GrStr.isBlank(page.csaivPopServerKey) && !GrStr.isBlank(page.csaivPopClientKey)) {
+		else if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd)) {
     		CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = new CreditSettleActingInfoVeritransDto();
     		creditSettleActingInfoVeritransDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
-    		creditSettleActingInfoVeritransDto.setCsaivSettleUrl(page.csaivSettleUrl);
     		creditSettleActingInfoVeritransDto.setCsaivPopServerKey(page.csaivPopServerKey);
     		creditSettleActingInfoVeritransDto.setCsaivPopClientKey(page.csaivPopClientKey);
     		creditSettleActingInfoVeritransDto.setCsaivUse3dsecure(page.csaivUse3dsecure);
@@ -296,9 +295,6 @@ public class Hmma09073Logic extends Hmma090Logic {
 			}
 		}
 		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(page.csfMethodCd)) {
-			if (GrStr.isBlank(page.csaivSettleUrl)) {
-				throw new SRuntimeException("Eapp1988");
-			}
 			if (GrStr.isBlank(page.csaivPopServerKey)) {
 				throw new SRuntimeException("Eapp1989");
 			}

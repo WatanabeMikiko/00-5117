@@ -678,14 +678,14 @@ public class Hmme00109Logic extends HmmeLogic {
 			HashMap<String, String> params = new HashMap<String, String>();
 
 	    	// ベリトランスURL
-	        params.put("csaiv_settle_url", creditSettleActingInfoVeritransDto.getCsaivSettleUrl());
+	        params.put("csaiv_settle_url", this.hmCommonLogic.getStrParam(page.eCompanyCd, null, HmConst.COL_SETTLE_URL_VERITRANS));
 	        // ベリトランスPOP_SERVER_KEY
 	        params.put("pop_server_key", creditSettleActingInfoVeritransDto.getCsaivPopServerKey());
 	        // POP_CLIENT_KEYはpayment_key取得後に使うのでここでは渡さない
 
 	        // ダミーフラグ（hmmnから設定可能にするためc_param_mastに持つ）
 	        String dummyFlag = this.hmCommonLogic.getStrParam(page.eCompanyCd, null, HmConst.POWEREC_VERITRANS_DUMMY_PAYMENT_ONLY);
-	        if (null != dummyFlag && 0 != dummyFlag.length()) {
+	        if (null != dummyFlag && HmConst.PARAM_ON.equals(dummyFlag)) { // 2024-02-19 他パラメータに合わせ”on”で有効になるよう仕様変更
 	        	params.put("dummy", "true");
 	        } else {
 	        	params.put("dummy", "false");
@@ -841,7 +841,8 @@ public class Hmme00109Logic extends HmmeLogic {
 			} else if ("2".equals(localErrGoVeritrans)) {
 				//status != 200
 				List<Object> olist = new ArrayList<Object>();
-				olist.add("veritrans");
+				String errmsg = map.get("result_code") + ":" + map.get("message") + ":";
+				olist.add(errmsg);
 				throw new SRuntimeException("Eapp6022", olist.toArray());
 			}
 		}

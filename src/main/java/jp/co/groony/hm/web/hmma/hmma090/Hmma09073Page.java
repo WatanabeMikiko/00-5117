@@ -181,13 +181,6 @@ public class Hmma09073Page extends Hmma090Page {
 
 
 	/**
-	 * 決済画面URL（ベリトランス）
-	 */
-	@PageScope
-	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doUpdate")
-	@Length(maximum=500, target="doInsert")
-	public String csaivSettleUrl;
-	/**
 	 * ベリトランス社から指定されたPOP SERVER KEY
 	 */
 	@PageScope
@@ -342,7 +335,6 @@ public class Hmma09073Page extends Hmma090Page {
 
 		CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmma09073Logic.getCreditSettleActingInfoVeritransDto(this.getHansokuUserDto().getCompanyCd());
 		if (null != creditSettleActingInfoVeritransDto) {
-			csaivSettleUrl = creditSettleActingInfoVeritransDto.getCsaivSettleUrl();
 			csaivPopServerKey = creditSettleActingInfoVeritransDto.getCsaivPopServerKey();
 			csaivPopClientKey = creditSettleActingInfoVeritransDto.getCsaivPopClientKey();
 			csaivUse3dsecure = creditSettleActingInfoVeritransDto.getCsaivUse3dsecure();
@@ -492,6 +484,22 @@ public class Hmma09073Page extends Hmma090Page {
 	public boolean isCreditCardRobotPayment() {
 
 		return HmConst.SETTLEMENT_CREDIT_ROBOT_PAYMENT.equals(csfMethodCd);
+	}
+
+	/**
+	 * ベリトランス PAYMENT KEY取得URLを返す
+	 */
+	public String getCsaivSettleUrl() {
+	    String ret = this.hmCommonLogic.getStrParam(getHansokuUserDto().getCompanyCd(), null, HmConst.COL_SETTLE_URL_VERITRANS);
+	    return ret;
+	}
+
+	/**
+	 * ベリトランス Pop.js URLを返す
+	 */
+	public String getCsaivPopjsUrl() {
+	    String ret = this.hmCommonLogic.getStrParam(getHansokuUserDto().getCompanyCd(), null, HmConst.COL_POPJS_URL_VERITRANS);
+	    return ret;
 	}
 
 }

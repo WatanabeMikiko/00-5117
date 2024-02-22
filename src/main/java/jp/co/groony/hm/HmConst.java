@@ -4335,7 +4335,7 @@ public class HmConst {
 	 * 問診票フォルダの書き出し
 	 */
 	public static final String INTERVIEW_SHEET_FOLDER_NAME = "interview_sheet";
-	
+
 	/**
 	 * 質問フォルダ名
 	 */
@@ -8670,12 +8670,12 @@ public class HmConst {
 	 * PC版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
 	 */
 	public static final String HMML01000_CUSTOMIZE_DEFAULT_MENU_CLOSE = "hmml01000.customize.default_menu_close";
-	
+
 	/**
 	 * 新規予約フォーム商店の確認
 	 */
 	public static final String RESERVEBIKOU_LABEL= "hmml01011.reservBikou.label";
-	
+
 	/**
 	 * アプリ版LiveMembers メニューデフォルトクローズカスタマイズ(有効:on、無効:on以外)
 	 */
@@ -9058,6 +9058,31 @@ public class HmConst {
 	 */
 	public static final String POWEREC_VERITRANS_DUMMY_PAYMENT_ONLY = "veritrans.dummy.payment.only";
 
+	/**
+	 * ベリトランス PAYMENT KEY取得URLカラム名
+	 */
+	public static final String COL_SETTLE_URL_VERITRANS = "csaiv_settle_url";
+
+	/**
+	 * ベリトランス Pop.js URLカラム名
+	 */
+	public static final String COL_POPJS_URL_VERITRANS = "csaiv_popjs_url";
+
+	/**
+	 * ベリトランス scriptタグテンプレート文字列
+	 */
+	public static final String COL_SCRIPTTAG_POPJS_VERITRANS = "csaiv_scripttag_popjs";
+
+	/**
+	 * ベリトランス COL_SCRIPTTAG_POPJS_VERITRANS置換対象文字列(Pop.js URL)
+	 */
+	public static final String REPLACE_TGT_POPJS_URL = "{csaivPopjsUrl}";
+
+	/**
+	 * ベリトランス COL_SCRIPTTAG_POPJS_VERITRANS置換対象文字列(POP CLIENT KEY)
+	 */
+	public static final String REPLACE_TGT_POP_CLIENT_KEY = "{csaivPopClientKey}";
+
 	//スプレッド add 20210118 start
 	/**
 	 * Discount coupon at sales point flag
@@ -9428,46 +9453,46 @@ public class HmConst {
 
 	//maximum retry count constant for the syncing
 	 public static final String HPB_RESERVATION_SYNC_MAX_RETRY_CNT = "hpb.reservation.max.sync.retry.cnt";
-	 
+
 	// 予約画面の HPB 同期エラー ボタンを有効または無効にします。
 	public static final String HPB_SYNC_ENANBLE_FLAG = "hpb_sync_enanble_flag";
 
 	//hpb maximum retry count error message
-	public static final String HPB_MAX_SYNC_RETRY_CNT_ERROR_MSG = "hpb.max.sync.retry.cnt.error.msg";	
+	public static final String HPB_MAX_SYNC_RETRY_CNT_ERROR_MSG = "hpb.max.sync.retry.cnt.error.msg";
 
 	// Directory for the logs to be saved for HPB logs and then based on companyCd
 	public static final String DIR_NAME_HPB_LOGS = "hpb_logs";
 
 	public static final String SORT_OF_NAME_ASC = "SORT_OF_NAME_ASC";
-	
+
 	public static final String SORT_OF_NAME_DESC = "SORT_OF_NAME_DESC";
-	
+
 	public static final String SORT_COOPERATION_ID_ASC = "SORT_COOPERATION_ID_ASC";
-	
+
 	public static final String SORT_COOPERATION_ID_DESC = "SORT_COOPERATION_ID_DESC";
-	
+
 	public static final String SORT_HPB_SYNC_DATE_ASC = "SORT_HPB_SYNC_DATE_ASC";
-	
+
 	public static final String SORT_HPB_SYNC_DATE_DESC = "SORT_HPB_SYNC_DATE_DESC";
-	
+
 	public static final String SORT_HPB_ERROR_DATE_ASC = "SORT_HPB_ERROR_DATE_ASC";
-	
+
 	public static final String SORT_HPB_ERROR_DATE_DESC = "SORT_HPB_ERROR_DATE_DESC";
-	
+
 	public static final String SORT_RESERVATION_DATE_ASC = "SORT_RESERVATION_DATE_ASC";
-	
+
 	public static final String SORT_RESERVATION_DATE_DESC = "SORT_RESERVATION_DATE_DESC";
-	
+
 	public static final String SORT_HA_USER_NAME_ASC = "SORT_HA_USER_NAME_ASC";
-	
+
 	public static final String SORT_HA_USER_NAME_DESC = "SORT_HA_USER_NAME_DESC";
-	
+
 	public static final String SORT_KYA_NAME_ASC = "SORT_KYA_NAME_ASC";
-	
+
 	public static final String SORT_KYA_NAME_DESC = "SORT_KYA_NAME_DESC";
-	
+
 	public static final String SORT_PUBLIC_KOIIN_NO_ASC = "SORT_PUBLIC_KOIIN_NO_ASC";
-	
+
 	public static final String SORT_PUBLIC_KOIIN_NO_DESC = "SORT_PUBLIC_KOIIN_NO_DESC";
 
 
@@ -9571,6 +9596,6 @@ public class HmConst {
 	public static final String HPB_WATCHDOG_MAIL_SEND_STATUS_SENDING = "1";
 
 	public static final String HPB_WATCHDOG_MAIL_SEND_STATUS_SENT = "2";
-	
+
 	public static final String HPB_CHROME_EXTENSION_USER = "extSysUser";
  }

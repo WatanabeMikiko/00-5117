@@ -196,7 +196,7 @@ public class Hmme00110Page extends HmmePage {
 
         // 決済代行会社情報が登録されている(ベリトランス)
         CreditSettleActingInfoVeritransDto creditSettleActingInfoVeritransDto = hmme00110Logic.getCreditSettleActingInfoVeritransDto(eCompanyCd);
-        if (null != creditSettleActingInfoVeritransDto && !GrStr.isBlank(creditSettleActingInfoVeritransDto.getCsaivSettleUrl())) {
+        if (null != creditSettleActingInfoVeritransDto) {
     		//クレジット決済
     		if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(ecSalesTemporaryDto.getEcstMethodCd())) {
 

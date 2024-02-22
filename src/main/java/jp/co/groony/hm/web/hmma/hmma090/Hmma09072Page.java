@@ -171,13 +171,6 @@ public class Hmma09072Page extends Hmma090Page {
 	public List<FormListDto> csai3dsecureVersionItems;
 
 	/**
-	 * 決済画面URL（ベリトランス）
-	 */
-	@PageScope
-	@RegularExpression( messageId="Eapp6002",pattern = HmConst.PATTERN_URL, target="doInsert")
-	@Length(maximum=500, target="doInsert")
-	public String csaivSettleUrl;
-	/**
 	 * ベリトランス社から指定されたPOP SERVER KEY
 	 */
 	@PageScope
@@ -395,6 +388,23 @@ public class Hmma09072Page extends Hmma090Page {
 		return true;
 	}
 
+	/**
+	 * ベリトランス PAYMENT KEY取得URLを返す
+	 * @return PAYMENT KEY取得URL
+	 */
+	public String getCsaivSettleUrl() {
+	    String ret = this.hmCommonLogic.getStrParam(getHansokuUserDto().getCompanyCd(), null, HmConst.COL_SETTLE_URL_VERITRANS);
+	    return ret;
+	}
+
+	/**
+	 * ベリトランス Pop.js URLを返す
+	 * @return Pop.js URL
+	 */
+	public String getCsaivPopjsUrl() {
+	    String ret = this.hmCommonLogic.getStrParam(getHansokuUserDto().getCompanyCd(), null, HmConst.COL_POPJS_URL_VERITRANS);
+	    return ret;
+	}
 
 
 }

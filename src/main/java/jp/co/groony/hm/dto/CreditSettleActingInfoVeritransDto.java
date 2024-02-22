@@ -24,10 +24,6 @@ public class CreditSettleActingInfoVeritransDto implements Serializable {
 	 */
 	private Integer companyCd;
 	/**
-	 * ベリトランス社から割り当てられた決済画面URL
-	 */
-	private String csaivSettleUrl;
-	/**
 	 * ベリトランス社から割り当てられたPOP SERVER KEY
 	 */
 	private String csaivPopServerKey;
@@ -57,21 +53,6 @@ public class CreditSettleActingInfoVeritransDto implements Serializable {
 	 */
 	public void setCompanyCd(Integer companyCd) {
 		this.companyCd = companyCd;
-	}
-
-	/**
-	 * @return csaivSettleUrl
-	 */
-	@Column("csaiv_settle_url")
-	public String getCsaivSettleUrl() {
-		return csaivSettleUrl;
-	}
-
-	/**
-	 * @param csaivSettleUrl セットする csaivSettleUrl
-	 */
-	public void setCsaivSettleUrl(String csaivSettleUrl) {
-		this.csaivSettleUrl = csaivSettleUrl;
 	}
 
 	/**

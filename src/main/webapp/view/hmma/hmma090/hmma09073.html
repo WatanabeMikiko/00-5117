@@ -145,7 +145,7 @@ xml:lang="ja" lang="ja">
 
 
 		<span id="isCreditCard" te:omittag="true">
-		<h4>4.決済代行会社設定 &nbsp;&nbsp;※イプシロン決済代行会社から提供された情報を登録してください。</h4>
+		<h4>4.決済代行会社設定 &nbsp;&nbsp;※GMOイプシロン株式会社様から提供された情報を登録してください。</h4>
 		<table width="100%" class="normalTable mb10">
 			<tr>
 				<th width="10" class="nowrap">
@@ -185,17 +185,8 @@ xml:lang="ja" lang="ja">
 		</span>
 
 		<span id="isCreditCardVeritrans" te:omittag="true">
-		<h4>4.決済代行会社設定 &nbsp;&nbsp;※ベリトランス決済代行会社から提供された情報を登録してください。</h4>
+		<h4>4.決済代行会社設定 &nbsp;&nbsp;※株式会社DGフィナンシャルテクノロジー様から提供された情報を登録してください。</h4>
 		<table width="100%" class="normalTable mb10">
-			<tr>
-				<th width="10" class="nowrap">
-					<p>PAYMENT KEY 取得URL</p>
-				</th>
-				<td>
-					<input type="text" class="inputText" id="csaivSettleUrl" title="PAYMENT KEY 取得URL" style="ime-mode: inactive; width:620px;" onkeypress="enterCancel(event||window.event,'');"/>
-					<br/><span id="csaivSettleUrlMessage" class="valimes"/>
-				</td>
-			</tr>
 			<tr>
 				<th width="10" class="nowrap">
 					<p>POP SERVER KEY</p>
@@ -230,11 +221,29 @@ xml:lang="ja" lang="ja">
 					<select id="csaiv3dsecureVersion"/>
 				</td>
 			</tr>
+			<tr>
+				<th width="10" class="nowrap">
+					<p>PAYMENT KEY 取得URL</p>
+				</th>
+				<td>
+					<span id="csaivSettleUrl" te:omittag="true"></span>
+					<br/>
+				</td>
+			</tr>
+			<tr>
+				<th width="10" class="nowrap">
+					<p>Pop.js URL</p>
+				</th>
+				<td>
+					<span id="csaivPopjsUrl" te:omittag="true"></span>
+					<br/>
+				</td>
+			</tr>
 		</table>
 		</span>
 
 		<span id="isCreditCardRobotPayment" te:omittag="true">
-		<h4>4.決済代行会社設定 &nbsp;&nbsp;※ROBOTPAYMENT決済代行会社から提供された情報を登録してください。</h4>
+		<h4>4.決済代行会社設定 &nbsp;&nbsp;※株式会社ROBOT PAYMENT様から提供された情報を登録してください。</h4>
 		<table width="100%" class="normalTable mb10">
 			<tr>
 				<th width="10" class="nowrap">
