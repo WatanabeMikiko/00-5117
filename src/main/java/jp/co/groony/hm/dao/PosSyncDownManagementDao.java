@@ -1,10 +1,10 @@
 package jp.co.groony.hm.dao;
 
-import jp.co.groony.hm.dto.PosSyncDownManagementDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.PosSyncDownManagementDto;
 
 /**
  * POS同期（下り）制御テーブルDAO
@@ -57,7 +57,9 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbl.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbl.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.kokyakuOfficeSearchFlag*/AND km.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
-			") + " +
+			") " +
+			"/*IF !posSyncDownManagementDto.firstSyncFlag*/ " +//初回同期の時は削除データを対象外にする
+			"+ " +
 			"( " +
 				"SELECT " +
 					"COUNT(1) " +
@@ -72,11 +74,15 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbldel.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbldel.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 			") " +
+			"/*END*/ " +
 		") "
 	)
 	@Arguments({"posSyncDownManagementDto"})
 	public Integer selectCountSyncData(PosSyncDownManagementDto posSyncDownManagementDto);
 
+	/*
+	 * 開始 テーブル専用の同期対象テーブルのデータ取得
+	 */
 
 	/**
 	 * 同期対象テーブルのデータ取得
@@ -106,7 +112,9 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbl.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbl.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.kokyakuOfficeSearchFlag*/AND km.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
-			") + " +
+			") " +
+			"/*IF !posSyncDownManagementDto.firstSyncFlag*/ " +//初回同期の時は削除データを対象外にする
+			"+ " +
 			"( " +
 				"SELECT " +
 					"COUNT(1) " +
@@ -121,6 +129,7 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbldel.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbldel.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 			") " +
+			"/*END*/ " +
 		") "
 	)
 	@Arguments({"posSyncDownManagementDto"})
@@ -156,7 +165,9 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbl.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbl.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.kokyakuOfficeSearchFlag*/AND km.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
-			") + " +
+			") " +
+			"/*IF !posSyncDownManagementDto.firstSyncFlag*/ " +//初回同期の時は削除データを対象外にする
+			"+ " +
 			"( " +
 				"SELECT " +
 					"COUNT(1) " +
@@ -171,6 +182,7 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbldel.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbldel.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 			") " +
+			"/*END*/ " +
 		") "
 	)
 	@Arguments({"posSyncDownManagementDto"})
@@ -205,7 +217,9 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbl.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbl.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.kokyakuOfficeSearchFlag*/AND km.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
-			") + " +
+			") " +
+			"/*IF !posSyncDownManagementDto.firstSyncFlag*/ " +//初回同期の時は削除データを対象外にする
+			"+ " +
 			"( " +
 				"SELECT " +
 					"COUNT(1) " +
@@ -220,6 +234,7 @@ public interface PosSyncDownManagementDao {
 					"/*IF posSyncDownManagementDto.companyFlag*/AND tbldel.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 					"/*IF posSyncDownManagementDto.officeFlag*/AND tbldel.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 			") " +
+			"/*END*/ " +
 		") "
 	)
 	@Arguments({"posSyncDownManagementDto"})
@@ -230,6 +245,7 @@ public interface PosSyncDownManagementDao {
 	 * 所属店舗が同期するPOS店舗と一致している顧客のみ対象にする
 	 * 会員番号で判断
 	 *
+	 * 現状medical_interval_manage専用
 	 * @return
 	 */
 	@Sql(
@@ -252,7 +268,9 @@ public interface PosSyncDownManagementDao {
 						"/*IF posSyncDownManagementDto.companyFlag*/AND tbl.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 						"/*IF posSyncDownManagementDto.officeFlag*/AND tbl.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 						"/*IF posSyncDownManagementDto.kokyakuOfficeSearchFlag*/AND km.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
-				") + " +
+				") " +
+				"/*IF !posSyncDownManagementDto.firstSyncFlag*/ " +//初回同期の時は削除データを対象外にする
+				"+ " +
 				"( " +
 					"SELECT " +
 						"COUNT(1) " +
@@ -267,6 +285,7 @@ public interface PosSyncDownManagementDao {
 						"/*IF posSyncDownManagementDto.companyFlag*/AND tbldel.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 						"/*IF posSyncDownManagementDto.officeFlag*/AND tbldel.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 				") " +
+				"/*END*/ " +
 			") "
 		)
 	@Arguments({"posSyncDownManagementDto"})
@@ -277,6 +296,7 @@ public interface PosSyncDownManagementDao {
 	 * 所属店舗が同期するPOS店舗と一致している顧客のみ対象にする
 	 * 顧客コードで判断
 	 *
+	 * 現状kokyaku_member_rank、kokyaku_rezept専用
 	 * @return
 	 */
 	@Sql(
@@ -299,7 +319,9 @@ public interface PosSyncDownManagementDao {
 						"/*IF posSyncDownManagementDto.companyFlag*/AND tbl.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 						"/*IF posSyncDownManagementDto.officeFlag*/AND tbl.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 						"/*IF posSyncDownManagementDto.kokyakuOfficeSearchFlag*/AND km.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
-				") + " +
+				") " +
+				"/*IF !posSyncDownManagementDto.firstSyncFlag*/ " +//初回同期の時は削除データを対象外にする
+				"+ " +
 				"( " +
 					"SELECT " +
 						"COUNT(1) " +
@@ -314,10 +336,15 @@ public interface PosSyncDownManagementDao {
 						"/*IF posSyncDownManagementDto.companyFlag*/AND tbldel.company_cd = /*posSyncDownManagementDto.companyCd*//*END*/ " +
 						"/*IF posSyncDownManagementDto.officeFlag*/AND tbldel.office_cd = /*posSyncDownManagementDto.officeCd*//*END*/ " +
 				") " +
+				"/*END*/ " +
 			") "
 		)
 	@Arguments({"posSyncDownManagementDto"})
 	public Integer selectCountSyncData_by_kokyaku_cd(PosSyncDownManagementDto posSyncDownManagementDto);
+
+	/*
+	 * 終了 テーブル専用の同期対象テーブルのデータ取得
+	 */
 
 	/**
 	 * 同期対象テーブルのデータの存在可否取得

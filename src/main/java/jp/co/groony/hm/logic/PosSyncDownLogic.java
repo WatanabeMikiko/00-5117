@@ -204,7 +204,7 @@ public class PosSyncDownLogic {
 		// 【登録・更新】同期データ作成ロジック（一括同期）
 		CreateSyncDataLogic logicUpdate = new CreateSyncDataLogic(psdm.getTableName());
 		// 【登録・更新】各テーブル単位 同期対象データ取得
-		logicUpdate = (CreateSyncDataLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicUpdate, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag());
+		logicUpdate = (CreateSyncDataLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicUpdate, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag(), psdm.isFirstSyncFlag());
 		// 【登録・更新】JSONデータ生成
 		PosSyncDataDto syncDataDtoUpdate = logicUpdate.getPosSyncDataDto();
 		syncDataDtoUpdate.setSyncDate( this.formatTimestampStr( psdm.getSyncKeyDateEnd().toString() ) );
@@ -212,7 +212,7 @@ public class PosSyncDownLogic {
 		// 【削除】同期データ作成ロジック（一括同期）
 		CreateSyncDataLogic logicDelete = new CreateSyncDataLogic(psdm.getDelHistoryTableName());
 		// 【削除】各テーブル単位 同期対象データ取得
-		logicDelete = (CreateSyncDataLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicDelete, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag());
+		logicDelete = (CreateSyncDataLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicDelete, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag(), psdm.isFirstSyncFlag());
 		// 【削除】JSONデータ生成
 		PosSyncDataDto syncDataDtoDelete = logicDelete.getPosSyncDataDto();
 		syncDataDtoDelete.setSyncDate( this.formatTimestampStr( psdm.getSyncKeyDateEnd().toString() ) );
@@ -255,7 +255,7 @@ public class PosSyncDownLogic {
 		// 【登録・更新】同期データ作成ロジック（分割同期）
 		CreateTempTableLogic logicUpdate = new CreateTempTableLogic(psdm.getTableName(), tempTableName, psdm.getSyncDownLimit(), 0, 0, 0, false);
 		// 【登録・更新】各テーブル単位 同期対象データ取得 + 一時テーブルにインサート
-		logicUpdate = (CreateTempTableLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicUpdate, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag());
+		logicUpdate = (CreateTempTableLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicUpdate, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag(), psdm.isFirstSyncFlag());
 		// 【登録・更新】JSONデータ生成
 		PosSyncDataDto syncDataDtoUpdate = logicUpdate.getPosSyncDataDto();
 		syncDataDtoUpdate.setSyncDate( this.formatTimestampStr( psdm.getSyncKeyDateEnd().toString() ) );
@@ -263,7 +263,7 @@ public class PosSyncDownLogic {
 		// 【削除】同期データ作成ロジック（一括同期） 各種カウンタ値は登録・更新のロジックから引き継ぐ
 		CreateTempTableLogic logicDelete = new CreateTempTableLogic(psdm.getDelHistoryTableName(), tempTableName, psdm.getSyncDownLimit(), logicUpdate.getSyncDataOrder(), logicUpdate.getSyncCount(), logicUpdate.getLimitCount(), true);
 		// 【削除】各テーブル単位 同期対象データ取得 + 一時テーブルにインサート
-		logicDelete = (CreateTempTableLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicDelete, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag());
+		logicDelete = (CreateTempTableLogic)this.createData(psdm.getCompanyCd(), psdm.getOfficeCd(), psdm.getSyncKeyDateStart(), psdm.getSyncKeyDateEnd(), psdm.isCompanyFlag(), psdm.isOfficeFlag(), logicDelete, posNotSyncColumnHashMap, psdm.isKokyakuOfficeSearchFlag(), psdm.isFirstSyncFlag());
 		// 【削除】JSONデータ生成
 		PosSyncDataDto syncDataDtoDelete = logicDelete.getPosSyncDataDto();
 		syncDataDtoDelete.setSyncDate( this.formatTimestampStr( psdm.getSyncKeyDateEnd().toString() ) );
@@ -307,9 +307,14 @@ public class PosSyncDownLogic {
 	 */
 	private CreateBaseLogic createData(
 			final Integer companyCd, final Integer officeCd, final Timestamp syncTermStart, final Timestamp syncTermEnd, final boolean companyFlag, final boolean officeFlag,
-			CreateBaseLogic logic, final LinkedHashMap<String, LinkedHashMap<String, PosNotSyncColumnDto>> posNotSyncColumnHashMap, boolean kokyakuOfficeSearchFlag){
+			CreateBaseLogic logic, final LinkedHashMap<String, LinkedHashMap<String, PosNotSyncColumnDto>> posNotSyncColumnHashMap, boolean kokyakuOfficeSearchFlag, final boolean firstSyncFlag){
 
 		String tableName = logic.getTableName();
+
+		//初回同期の場合は削除データ（テーブル名が_del_historyで終わる）同期を行わない
+		if(firstSyncFlag && tableName.endsWith("_del_history")) {
+			return logic;
+		}
 
 		//テーブル情報（カラムの型情報）取得
 		List<CaseInsensitiveMap> tableInfoMapList = this.getPosSyncTypeList(tableName);

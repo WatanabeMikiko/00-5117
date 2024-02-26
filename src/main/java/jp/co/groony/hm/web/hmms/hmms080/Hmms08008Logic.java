@@ -79,7 +79,7 @@ public class Hmms08008Logic extends Hmms080Logic {
 	/**
 	 * POS同期（下り）開始処理
 	 */
-	public String startSyncDown(final Integer companyCd, final Integer officeCd, final String termId, final String tableName, final Timestamp syncKeyDate, final Timestamp syncKeyDateEnd, final boolean cancelableFlg) throws Exception{
+	public String startSyncDown(final Integer companyCd, final Integer officeCd, final String termId, final String tableName, final Timestamp syncKeyDate, final Timestamp syncKeyDateEnd, final boolean cancelableFlg, final boolean firstSyncFlag) throws Exception{
 
 		//POS端末情報有無の確認
 		PosTermDto posTermDto = this.posTermDao.selectById(companyCd, officeCd, termId);
@@ -157,6 +157,8 @@ public class Hmms08008Logic extends Hmms080Logic {
 		}
 		//同期終了フラグ設定
 		psdm.setSyncEndFlg(false);
+		//初回同期フラグ設定
+		psdm.setFirstSyncFlag(firstSyncFlag);
 
 		//POS同期テーブル取得
 		PosSyncTableDto pst = this.posSyncDownLogic.getPosSyncTable(tableName);

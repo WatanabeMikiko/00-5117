@@ -67,6 +67,8 @@ public class Hmms08008Page extends Hmms080Page {
 		final String tableName = this.request.getParameter( "tableName" );
 		// requestパラメータより、同期日時を取得
 		String syncKeyDateStr = this.request.getParameter( "syncKeyDate" );
+		//初回同期フラグ（syncKeyDateStrがnullの時初回同期）
+		final boolean firstSyncFlag = syncKeyDateStr == null;
 		if(syncKeyDateStr == null){
 			syncKeyDateStr = "1970-01-01 00:00:00";
 		}
@@ -83,7 +85,7 @@ public class Hmms08008Page extends Hmms080Page {
 		//同期処理（下り・開始処理）を行いPOS端末に返すデータを取得。
 		String ret = null;
 		try {
-			ret = this.hmms08008Logic.startSyncDown(companyCd, officeCd, termId, tableName, syncKeyDate, syncKeyDateEnd, cancelableFlg);
+			ret = this.hmms08008Logic.startSyncDown(companyCd, officeCd, termId, tableName, syncKeyDate, syncKeyDateEnd, cancelableFlg, firstSyncFlag);
 		} catch( Exception e ) {
 			logger.error( this.getErrorInfo( e, companyCd, officeCd, termId, tableName, syncKeyDate, syncKeyDateEnd) );
 			ret = HmSyncConst.SRV_COMMIT_STATUS_ERROR;

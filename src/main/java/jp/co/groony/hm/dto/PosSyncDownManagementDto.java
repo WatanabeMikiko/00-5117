@@ -17,7 +17,7 @@ public class PosSyncDownManagementDto implements Serializable {
 	 * serialVersionUID
 	 */
 	private static final long serialVersionUID = 496004140968912489L;
-	
+
 	/**
 	 * 会社コード
 	 */
@@ -106,6 +106,10 @@ public class PosSyncDownManagementDto implements Serializable {
 	 * 顧客所属店舗マッピングフラグ
 	 */
 	private boolean kokyakuOfficeSearchFlag = false;
+	/**
+	 * 初回同期フラグ
+	 */
+	private boolean firstSyncFlag;
 
 	/**
 	 * @return companyCd
@@ -443,6 +447,21 @@ public class PosSyncDownManagementDto implements Serializable {
 	 */
 	public void setKokyakuOfficeSearchFlag(boolean kokyakuOfficeSearchFlag) {
 		this.kokyakuOfficeSearchFlag = kokyakuOfficeSearchFlag;
+	}
+
+	/**
+	 * @return firstSyncFlag
+	 */
+	@Column("first_sync_flag")
+	public boolean isFirstSyncFlag() {
+		return firstSyncFlag;
+	}
+
+	/**
+	 * @param firstSyncFlag セットする firstSyncFlag
+	 */
+	public void setFirstSyncFlag(boolean firstSyncFlag) {
+		this.firstSyncFlag = firstSyncFlag;
 	}
 
 }
