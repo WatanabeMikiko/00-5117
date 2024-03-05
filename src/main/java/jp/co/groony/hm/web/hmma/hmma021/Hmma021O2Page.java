@@ -1,6 +1,8 @@
 package jp.co.groony.hm.web.hmma.hmma021;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -11,6 +13,9 @@ import java.util.List;
 import java.util.Map;
 
 import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.FileUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.core.util.CancelUtil;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -20,6 +25,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.NetSalesReportDto;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 店舗別 純売上表-日別
@@ -233,6 +239,12 @@ public class Hmma021O2Page extends Hmma021Page {
 	 */
 	private static final String PAGE_ID = "hmma_hmma021_hmma021O2";
 
+	/**
+	 * 純売上CSV tempフォルダ(エクスポート)
+	 */
+	@PageScope
+	public String tmpFolder = "";
+
 	/*----------------------------------------------*/
 	/* レイアウト									*/
 	/*----------------------------------------------*/
@@ -297,6 +309,13 @@ public class Hmma021O2Page extends Hmma021Page {
 		//検索日付の初期設定
 		this.startDate = this.kijyunDate;
 		this.endDate = this.kijyunDate;
+
+		// tempフォルダパスの生成（エクスポート用）
+		if (GrStr.isBlank(this.tmpFolder)) {
+			this.tmpFolder = "temp" + File.separator + GrDate.getSysDateTimeStr("yyMMddHHmmssSSS") + "_"
+					+ this.getHansokuUserDto().getCompanyCd() + "_" + this.getHansokuUserDto().getHaUserId() + "_"
+					+ GrStr.getRandomStr();
+		}
 
 		return null;
 	}
@@ -636,4 +655,43 @@ public class Hmma021O2Page extends Hmma021Page {
 		return false;
 	}
 
+	/**
+	 * エクスポート
+	 * 
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public void doNetSalesExportByStoreDay() throws IOException, ParseException {
+		// ファイルの生成
+		String filename = hmma021O2Logic.createExportFile(tmpFolder, this.hansokuUserDto.getCompanyCd(),
+				HmConst.TENPO_GROUP_KBN_ONE.equals(this.selectTenpoGroupKbn), this.netSalesReportItems);
+
+		final File file = new File(filename);
+		this.response.setContentType("binary/octet-stream");
+
+		String disHeader = "Attachment;Filename=\"" + file.getName();
+		String ret = this.getEncodedStringByBrowser(file.getName());
+
+		if (false == GrStr.isBlank(ret)) {
+			disHeader = "Attachment;Filename=\"" + ret + "\"";
+		}
+		this.response.setHeader("Content-Disposition", disHeader);
+		OutputStream os = null;
+
+		try {
+			os = response.getOutputStream();
+			os.write(FileUtil.getBytes(file));
+		} catch (IOException e) {
+			Throwable cause = e.getCause();
+			if (!CancelUtil.isCancelled(cause)) {
+				throw new AppFacesException("E0000002");
+			}
+		} finally {
+			try {
+				os.close();
+			} catch (final IOException e) {
+			}
+		}
+		this.facesContext.responseComplete();
+	}
 }

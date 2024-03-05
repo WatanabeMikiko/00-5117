@@ -1,6 +1,8 @@
 package jp.co.groony.hm.web.hmma.hmma021;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.DecimalFormat;
@@ -12,6 +14,9 @@ import java.util.List;
 import java.util.Map;
 
 import org.seasar.framework.exception.SRuntimeException;
+import org.seasar.framework.util.FileUtil;
+import org.seasar.teeda.core.exception.AppFacesException;
+import org.seasar.teeda.core.util.CancelUtil;
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -21,6 +26,7 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.NetSalesReportDto;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 担当別 純売上表-月別
@@ -243,6 +249,12 @@ public class Hmma021O5Page extends Hmma021Page {
 	 * 画面ID
 	 */
 	private static final String PAGE_ID = "hmma_hmma021_hmma021O5";
+	
+    /**
+     *純売上CSV tempフォルダ(エクスポート)
+     */
+    @PageScope
+    public String tmpFolder = "";
 
 	/*----------------------------------------------*/
 	/* レイアウト									*/
@@ -304,6 +316,13 @@ public class Hmma021O5Page extends Hmma021Page {
 			Timestamp defaultDate = this.isCustomizeDefaultToday() ? GrDate.getSysTimestamp() : GrDate.addDate(GrDate.getSysTimestamp(), -1);
 			this.analyzeSta = GrDate.rdownTimestamp(defaultDate, "HOUR");
 			this.analyzeEnd = GrDate.rdownTimestamp(defaultDate, "HOUR");
+		}
+
+		// tempフォルダパスの生成（エクスポート用）
+		if (GrStr.isBlank(this.tmpFolder)) {
+			this.tmpFolder = "temp" + File.separator + GrDate.getSysDateTimeStr("yyMMddHHmmssSSS") + "_"
+					+ this.getHansokuUserDto().getCompanyCd() + "_" + this.getHansokuUserDto().getHaUserId() + "_"
+					+ GrStr.getRandomStr();
 		}
 
 		return null;
@@ -945,6 +964,46 @@ public class Hmma021O5Page extends Hmma021Page {
 		int nowMonth = Integer.valueOf(GrDate.getSysDateTimeStr("yyyyMM"));
 		if(calMonth > nowMonth) return "";
 		return "selectMonthlyCalendar('hmma021O5Form'," + this.label + ",12)";
+	}
+
+	/**
+	 * エクスポート
+	 * 
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public void doNetSalesExportByPersonMonth() throws IOException, ParseException {
+		// ファイルの生成
+		String filename = hmma021O5Logic.createExportFile(tmpFolder, this.hansokuUserDto.getCompanyCd(),
+				HmConst.TENPO_GROUP_KBN_ONE.equals(this.selectTenpoGroupKbn), this.netSalesReportItems);
+
+		final File file = new File(filename);
+		this.response.setContentType("binary/octet-stream");
+
+		String disHeader = "Attachment;Filename=\"" + file.getName();
+		String ret = this.getEncodedStringByBrowser(file.getName());
+
+		if (false == GrStr.isBlank(ret)) {
+			disHeader = "Attachment;Filename=\"" + ret + "\"";
+		}
+		this.response.setHeader("Content-Disposition", disHeader);
+		OutputStream os = null;
+
+		try {
+			os = response.getOutputStream();
+			os.write(FileUtil.getBytes(file));
+		} catch (IOException e) {
+			Throwable cause = e.getCause();
+			if (!CancelUtil.isCancelled(cause)) {
+				throw new AppFacesException("E0000002");
+			}
+		} finally {
+			try {
+				os.close();
+			} catch (final IOException e) {
+			}
+		}
+		this.facesContext.responseComplete();
 	}
 
 }

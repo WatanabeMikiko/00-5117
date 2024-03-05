@@ -9598,4 +9598,9 @@ public class HmConst {
 	public static final String HPB_WATCHDOG_MAIL_SEND_STATUS_SENT = "2";
 
 	public static final String HPB_CHROME_EXTENSION_USER = "extSysUser";
+
+	/**
+	 * 純売上高
+	 */
+	public static final String NET_SALES = "net_sales";
  }
