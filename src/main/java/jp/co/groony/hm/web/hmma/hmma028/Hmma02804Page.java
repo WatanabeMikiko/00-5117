@@ -89,6 +89,12 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	@PageScope
 	public String insuranceKbnName;
 
+	/**
+	 * カルテメモ(新しい予約)
+	 */
+	@SubapplicationScope
+	public String newRsvKarteMemo;
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
@@ -219,6 +225,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	@PageScope
 	public String kyaHpUrl;
 
+	/**
+	 * Mリハ予約メモカスタマイズフラグ
+	 */
+	@PageScope
+	public boolean mrihaRsvMemoCustomizeFlg;
 
 
 /*----------------------------------------------*/
@@ -317,10 +328,10 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		// 2019/08/22追加 Chromeバージョンは64以後の確認
 		this.chromeAbove64 = this.isChromeAbove64();
-		
+
 		//Put null in mileageName
 		this.mileageName = null;
-		
+
 		// 2019/8/22 設定追加
 		this.multiReservationBtnFlg = GrStr.compareString(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA_RESERVATION_MULTI_USE), HmConst.HM_CUSTOMIZE_ON);
 
@@ -337,7 +348,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			this.goodsIdItemsCnt = null;
 			selectedSalesCourseTicketsDetailsDtoItems = null;
 		}
-		
+
 		//顧客選択から来た場合、予約担当者を初期化
 				if( GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02802.html")
 						|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02801.html") ){
@@ -403,6 +414,9 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		//閉じた後顧客情報開くフラグオフ
 		this.kokyakuLinkFlag = false;
+
+		//Mリハ予約メモカスタマイズフラグ取得
+		this.mrihaRsvMemoCustomizeFlg = this.hmCommonLogic.isMrihaRsvMemoCustomize(this.getHansokuUserDto().getCompanyCd());
 
 		//予約追加
 		if(Hmma028Page.RESERVATION_DIALOG_KBN_NEW.equals(this.reservationDialogKbn)){
@@ -515,6 +529,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
    			// 顧客のHPアドレスを保持する
    			this.kyaHpUrl = kokyakuDto.getKyaHpUrl();
+
+   			//予約メモ（電子カルテメモ）
+   			if(this.mrihaRsvMemoCustomizeFlg && newRsvKarteMemo != null) {
+   				this.reservationKarteMemo = newRsvKarteMemo;
+   			}
 		}
 		//予約編集
 		else if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn)){
@@ -846,8 +865,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		// 予約登録
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.reservationKarteMemo);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;
@@ -951,7 +969,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
     		}
 		}
 		salesCourseTicketsDetailsDtoList = null;
-		
+
 		// Only the Monthly Membership added this time
 		List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoList = new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
 		for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
@@ -968,7 +986,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			}
 		}
 		salesMonthlyMembershipFeeTicketsDtoList = null;
-				
+
 		/*
 		//予約更新は予約削除→予約追加で行う（自分の端末IDで登録しないとシーケンスが狂うため）※バックエンドの端末IDは0
 		this.hmma02804Logic.deleteReservation(oldRDto);
@@ -1188,10 +1206,12 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	 */
 	public Class<?> doHmma02806Reservation(){
 		this.hmma02806ModeKbn = Hmma02806Page.MODE_KBN_RESERVATION_KARTE_MEMO;
-		ReservationDto reservation = this.reservationItems.get(0);
-		this.hmma02806OfficeCd = reservation.getOfficeCd();
-		this.hmma02806TermId = reservation.getTermId();
-		this.hmma02806ReservationCd = reservation.getReservationCd();
+		if(this.reservationItems != null && mrihaRsvMemoCustomizeFlg == false) {
+			ReservationDto reservation = this.reservationItems.get(0);
+			this.hmma02806OfficeCd = reservation.getOfficeCd();
+			this.hmma02806TermId = reservation.getTermId();
+			this.hmma02806ReservationCd = reservation.getReservationCd();
+		}
 		this.hmma02806BackPage = Hmma02804Page.class;
 		return Hmma02806Page.class;
 	}

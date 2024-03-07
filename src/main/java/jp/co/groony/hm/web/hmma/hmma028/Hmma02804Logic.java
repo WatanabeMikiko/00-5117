@@ -7,7 +7,6 @@ import java.sql.Timestamp;
 import java.util.List;
 
 import jp.co.groony.hm.dao.GoodsGroupDao;
-import jp.co.groony.hm.dao.KarteDao;
 import jp.co.groony.hm.dao.KokyakuMileageDao;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.GoodsGroupDto;
@@ -51,11 +50,6 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 	 * 商品グループDAO
 	 */
 	public GoodsGroupDao goodsGroupDao;
-
-	/**
-	 * カルテ情報 DAO
-	 */
-	public KarteDao karteDao;
 
 	/** #3235 ryu_noguchi add start	 */
 	/**
@@ -237,7 +231,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 		List<SalesCourseTicketsDetailsDto> preSalesCourseTicketsDetailsDtoList =
 			this.salesCourseTicketsDetailsDao.selectByreservationCd(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
 		// 予約月会費
-		List<SalesMonthlyMembershipFeeTicketsDto> preSalesMonthlyMembershipFeeTicketsDtoList = 
+		List<SalesMonthlyMembershipFeeTicketsDto> preSalesMonthlyMembershipFeeTicketsDtoList =
 				this.salesMonthlyMembershipFeeTicketsDao.selectByreservationCd(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
 
 		//予約スタッフの削除（外部キーが張られていないため）
@@ -248,7 +242,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 
 		//販売済み月会費の予約取消し
 		salesMonthlyMembershipFeeTicketsDao.updateCancelReservation(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
-		
+
 		int del_cnt = this.reservationDao.delete(rDto);
 
 		//予約変更履歴
@@ -438,7 +432,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 
 			// 変更前予約月会費
     		preSalesMonthlyMembershipFeeTicketsDtoList = this.salesMonthlyMembershipFeeTicketsDao.selectByreservationCd(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
-    		
+
     		//以前の履歴が登録されていない
     		int nextChangeLogNo = this.reservationChangeLogDao.selectNextChangeLogNo(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
     		if (nextChangeLogNo == 1) {
@@ -537,7 +531,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 
             salesCourseTicketsDetailsDao.update(salesCourseTicketsDetailsDto);
 		}
-		
+
 		// 販売済みコースチケットの予約取消し
 		salesMonthlyMembershipFeeTicketsDao.updateCancelReservation(rDto.getCompanyCd(), rDto.getOfficeCd(),
 				rDto.getTermId(), rDto.getReservationCd());
@@ -982,7 +976,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
     			}
     		}
 		}
-		
+
 		if (selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
 
     		//最大予約特定機材コードを取得

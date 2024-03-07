@@ -106,6 +106,12 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 	@PageScope
 	public String insuranceKbnName;
 
+	/**
+	 * カルテメモ(新しい予約)
+	 */
+	@SubapplicationScope
+	public String newRsvKarteMemo;
+
 /*----------------------------------------------*/
 /* 画面制御項目									*/
 /*----------------------------------------------*/
@@ -249,7 +255,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 	 */
 	@PageScope
 	public Integer ajaxListLimit;
-	
+
 	/**
 	 * 顧客HPアドレス
 	 */
@@ -555,7 +561,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 		// 2019/6/10 移動（初期化）画面確認後に再処理エラー対処→戻す（ここから外す）
 		// multiReservationDtoItems = new ArrayList<MultiReservationDto>();
-		
+
 		//Put null in mileageName
 		this.mileageName = null;
 
@@ -1089,7 +1095,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 			    }
 			}
 		}
-		
+
 		// 顧客取得
 		KokyakuDto kokyakuDto = this.hmma02840Logic.selectKokyaku(this.getHansokuUserDto().getCompanyCd(),
 				this.kokyakuCd);
@@ -2065,7 +2071,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 			// コースチケットは無いものとする ****
 			this.selectedSalesCourseTicketsDetailsDtoItems = null;
-			
+
 			//Assign null to monthly membership tickets
 			this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = null;
 
@@ -2125,7 +2131,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 			// 複数予約のため最後のパラメータ「true」付与
 			this.hmma02804Logic.insertReservation(rDto, this.insGroupIdItems, this.insGoodsIdItems, this.getHansokuUserDto(),
 					this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,
-					true);
+					true, this.newRsvKarteMemo);
 
 			// 2019/6/10 元に戻す処理(start)
 			if(this.tantouIdItems.size() != this.bak_tantouIdItems.size()){
@@ -2235,7 +2241,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 		// 予約登録
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.newRsvKarteMemo);
 
 
 		// 2018/11/15 テスト(start)
@@ -2266,7 +2272,8 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 		// 予約日のパラメータを変更することで日付変更後も既存変数に影響しない
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,
+				this.newRsvKarteMemo);
 
 		this.startTime = bak_startTime;		// 予約可能開始時間を戻す
 		this.endTime = bak_endTime;			// 予約可能終了時間を戻す
@@ -2936,7 +2943,7 @@ public class Hmma02840Page extends AbsHmma028RegistReservationPage {
 
 	/**
 	 * 顧客HPアドレス取得(ダイナミックプロパティ)
-	 * 
+	 *
 	 * @return 顧客HPアドレス文字列
 	 */
 	public String getKyaHpUrlLinkHref() {

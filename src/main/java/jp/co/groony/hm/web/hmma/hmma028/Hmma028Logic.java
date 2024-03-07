@@ -22,6 +22,8 @@ import jp.co.groony.hm.dao.GoodsSectionDao;
 import jp.co.groony.hm.dao.GoodsSpecificEquipmentDao;
 import jp.co.groony.hm.dao.HaUserHelpDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
+import jp.co.groony.hm.dao.KarteDao;
+import jp.co.groony.hm.dao.KarteFeatureBeautyDiagnosisDao;
 import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
@@ -50,6 +52,8 @@ import jp.co.groony.hm.dto.ChangeDateTimeDto;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.HaUserHelpDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.KarteDto;
+import jp.co.groony.hm.dto.KarteFeatureBeautyDiagnosisDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.PosSystemManageDto;
@@ -162,7 +166,7 @@ public class Hmma028Logic extends HmmaLogic {
 	 * 販売済みコースチケット明細Dao
 	 */
 	public SalesCourseTicketsDetailsDao salesCourseTicketsDetailsDao;
-	
+
 	/**
 	 * 販売済み月会費明細Dao
 	 */
@@ -287,6 +291,17 @@ public class Hmma028Logic extends HmmaLogic {
 	 * コースチケット商品工程施術担当者（予約時）DAO
 	 */
 	public ReservationCourseTicketProcessChargeDao reservationCourseTicketProcessChargeDao;
+
+	/**
+	 * カルテ情報 DAO
+	 */
+	public KarteDao karteDao;
+
+	/**
+	 * 電子カルテビューティー診断情報Dao
+	 */
+	public KarteFeatureBeautyDiagnosisDao karteFeatureBeautyDiagnosisDao;
+
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -1307,7 +1322,7 @@ public class Hmma028Logic extends HmmaLogic {
 		}
 
 	}
-	
+
 	/**
 	 * 利用月会費で特定機材を使用しているか否か
 	 * @return
@@ -1342,15 +1357,15 @@ public class Hmma028Logic extends HmmaLogic {
 	 * @param 商品グループリスト
 	 * @param 商品リスト
 	 * @param 販売促進ユーザ Dto
-	 * @param tantouIdItems 担当者リスト
+	 * @param memo カルテメモ
 	 */
 	public void insertReservation(ReservationDto rDto, List<String> grpList, List<String> gdsList, HansokuUserDto huDto,
 			List<HansokuUserExpReservationDto> tantouIdItems, Timestamp reservationDate, Timestamp startTime, List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
-			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems, List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
+			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems, List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, String memo) {
 
 		insertReservation(rDto, grpList, gdsList, huDto,
 				tantouIdItems, reservationDate, startTime, selectedSalesCourseTicketsDetailsDtoItems,
-				goodsTantouReservationDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems, false);
+				goodsTantouReservationDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems, false, memo);
 
 	}
 
@@ -1362,10 +1377,11 @@ public class Hmma028Logic extends HmmaLogic {
 	 * @param 販売促進ユーザ Dto
 	 * @param tantouIdItems 担当者リスト
 	 * @param multiReservationFlg 複数予約時のみtrue
+	 * @param memo カルテメモ
 	 */
 	public void insertReservation(ReservationDto rDto, List<String> grpList, List<String> gdsList, HansokuUserDto huDto,
 			List<HansokuUserExpReservationDto> tantouIdItems, Timestamp reservationDate, Timestamp startTime, List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
-			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems,List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, boolean multiReservationFlg) {
+			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems,List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, boolean multiReservationFlg, String memo) {
 
 		// サービスの略称を設定する
 		reservationLogic.setAbbreviateName(rDto, gdsList, selectedSalesCourseTicketsDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems);
@@ -1434,7 +1450,7 @@ public class Hmma028Logic extends HmmaLogic {
                 salesCourseTicketsDetailsDao.update(salesCourseTicketsDetailsDto);
     		}
 		}
-		
+
 		// 販売済み月会費
 		if (selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
 			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : selectedSalesMonthlyMembershipFeeTicketsDtoItems) {
@@ -1748,7 +1764,7 @@ public class Hmma028Logic extends HmmaLogic {
         		}
     		}
 		}
-		
+
 		if (selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
 
     		//最大予約特定機材コードを取得
@@ -1792,7 +1808,46 @@ public class Hmma028Logic extends HmmaLogic {
         		}
     		}
 		}
-		
+
+		//Mリハ予約メモカスタマイズ
+		if(this.hmCommonLogic.isMrihaRsvMemoCustomize(rDto.getCompanyCd())) {
+			// カルテのメモ保存
+			KarteDto karteDto = new KarteDto();
+			karteDto.setCompanyCd(rDto.getCompanyCd());
+			karteDto.setOfficeCd(rDto.getOfficeCd());
+			karteDto.setTermId(rDto.getTermId());
+			karteDto.setReservationCd(rDto.getReservationCd());
+			karteDto.setImageServerSaveFlag(true);
+			karteDto.setImagePath1(null);
+			karteDto.setImagePath2(null);
+			karteDto.setImagePath3(null);
+			karteDto.setMemoText(memo);
+			karteDto.setRegUser(huDto.getHaUserId());
+			karteDto.setRegDate(GrDate.getSysTimestamp());
+			karteDto.setUpdUser(huDto.getHaUserId());
+			karteDto.setTimestamp(GrDate.getSysTimestamp());
+			karteDao.insert(karteDto);
+
+			//電子カルテデータがない場合は予約日が一番新しい電子カルテデータを取得する
+			KarteDto lastKarte = this.karteDao.selectLastKarteByKaiinNo2(rDto.getCompanyCd(),
+					rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd(),
+					rDto.getKaiinNo());
+			List<KarteFeatureBeautyDiagnosisDto> featureList = null;
+			if(lastKarte != null) {
+				//予約日が一番新しい電子カルテデータからビューティー診断情報を取得する
+				featureList = this.karteFeatureBeautyDiagnosisDao.selectByReservationCd(lastKarte.getCompanyCd(),
+						lastKarte.getOfficeCd(), lastKarte.getTermId(), lastKarte.getReservationCd());
+				for (KarteFeatureBeautyDiagnosisDto kfbdDto: featureList) {
+					kfbdDto.setTermId(rDto.getTermId());
+					kfbdDto.setReservationCd(rDto.getReservationCd());
+					kfbdDto.setRegUser(huDto.getHaUserId());
+					kfbdDto.setRegDate(GrDate.getSysTimestamp());
+					kfbdDto.setUpdUser(huDto.getHaUserId());
+					kfbdDto.setTimestamp(GrDate.getSysTimestamp());
+					this.karteFeatureBeautyDiagnosisDao.insert(kfbdDto);
+				}
+			}
+		}
 
 		//予約変更履歴
 		// this.insertReservationChangeLog(1, null, rDto, null, goodsTantouReservationDetailsDtoItems, null, selectedSalesCourseTicketsDetailsDtoItems, huDto);
@@ -1964,7 +2019,7 @@ public class Hmma028Logic extends HmmaLogic {
 
 	/**
 	 * 施術時間にスタッフ毎の施術目安時間調整を追加
-	 * 
+	 *
 	 * @author shrinidhi
 	 *
 	 * @param sctdList  販売済コースチケット明細リスト
@@ -3048,12 +3103,12 @@ public class Hmma028Logic extends HmmaLogic {
 		} else {
 			change_course_flg = true;
 		}
-		
+
 		// 予約日時、サービス、コースチケットに変更無しなら終了( 担当も)
 		if (!change_datetime_flg && !change_goods_flg && !change_course_flg && !change_tantou_flg) {
 			return;
 		}
-		
+
 		//コースチケットの変更有り
 		boolean change_monthly_flg = false;
 		//変更

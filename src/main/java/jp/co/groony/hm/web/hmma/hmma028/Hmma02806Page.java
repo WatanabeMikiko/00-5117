@@ -6,16 +6,16 @@ import java.util.List;
 import javax.faces.context.FacesContext;
 import javax.faces.internal.FacesMessageUtil;
 
+import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
+import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.KarteDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.SalesDto;
-
-import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
-import org.seasar.teeda.extension.annotation.scope.PageScope;
-import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 /**
  * 予約メモ編集、施術メモ編集
@@ -208,6 +208,11 @@ public class Hmma02806Page extends Hmma028Page {
 	@SubapplicationScope
 	public String schTicketsNoRemarks;
 
+	/**
+	 * カルテメモ(新しい予約)
+	 */
+	@SubapplicationScope
+	public String newRsvKarteMemo;
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -245,21 +250,38 @@ public class Hmma02806Page extends Hmma028Page {
 		if(this.hmma02806BackPage == null)this.hmma02806BackPage = Hmma02800Page.class;
 
 		if(MODE_KBN_RESERVATION_KARTE_MEMO.equals(this.hmma02806ModeKbn)){
-			//予約メモ（電子カルテのメモ）
-			if(this.hmma02806OfficeCd == null
-				|| this.hmma02806TermId == null
-				|| this.hmma02806ReservationCd == null){
-				//必須項目無いとき時戻る
-				return this.hmma02806BackPage;
+			//Ｍリハ予約メモカスタマイズがONなら新規予約でも予約メモ編集を利用可能
+			if(this.hmCommonLogic.isMrihaRsvMemoCustomize(this.getHansokuUserDto().getCompanyCd())) {
+				//必須項目ある場合はデータを取得
+				if(this.hmma02806OfficeCd != null && this.hmma02806TermId != null && this.hmma02806ReservationCd != null){
+					//親の予約を取得
+					this.reservationDto = this.hmma02806Logic.selectReservation(this.getHansokuUserDto().getCompanyCd(), this.hmma02806OfficeCd, this.hmma02806TermId, this.hmma02806ReservationCd);
+					//カルテ情報取得
+					this.karteDto = this.hmma02806Logic.getKarte(this.getHansokuUserDto().getCompanyCd(), this.reservationDto.getOfficeCd(), this.reservationDto.getTermId(), this.reservationDto.getReservationCd());
+				}
+				//メモ設定
+	 			if(this.newRsvKarteMemo != null) {
+	 				this.memo = this.newRsvKarteMemo;
+	 			}else if (this.karteDto != null){
+	 				this.memo = this.karteDto.getMemoText();
+	 			}
+			}else{
+				//予約メモ（電子カルテのメモ）
+				if(this.hmma02806OfficeCd == null
+					|| this.hmma02806TermId == null
+					|| this.hmma02806ReservationCd == null){
+					//必須項目無いとき時戻る
+					return this.hmma02806BackPage;
+				}
+				//親の予約を取得
+				this.reservationDto = this.hmma02806Logic.selectReservation(this.getHansokuUserDto().getCompanyCd(), this.hmma02806OfficeCd, this.hmma02806TermId, this.hmma02806ReservationCd);
+				//予約無いとき戻る
+				if(this.reservationDto == null)return this.hmma02806BackPage;
+				//カルテ情報取得
+				this.karteDto = this.hmma02806Logic.getKarte(this.getHansokuUserDto().getCompanyCd(), this.reservationDto.getOfficeCd(), this.reservationDto.getTermId(), this.reservationDto.getReservationCd());
+				//メモ設定
+				if(this.karteDto != null)this.memo = this.karteDto.getMemoText();
 			}
-			//親の予約を取得
-			this.reservationDto = this.hmma02806Logic.selectReservation(this.getHansokuUserDto().getCompanyCd(), this.hmma02806OfficeCd, this.hmma02806TermId, this.hmma02806ReservationCd);
-			//予約無いとき戻る
-			if(this.reservationDto == null)return this.hmma02806BackPage;
-			//カルテ情報取得
-			this.karteDto = this.hmma02806Logic.getKarte(this.getHansokuUserDto().getCompanyCd(), this.reservationDto.getOfficeCd(), this.reservationDto.getTermId(), this.reservationDto.getReservationCd());
-			//メモ設定
-			if(this.karteDto != null)this.memo = this.karteDto.getMemoText();
 		}else if(MODE_KBN_SALES_SAL_MEMO.equals(this.hmma02806ModeKbn)){
 			//施術メモ（売上のメモ）
 			if(this.hmma02806OfficeCd == null
@@ -347,7 +369,12 @@ public class Hmma02806Page extends Hmma028Page {
 			}
 		}
 		if(MODE_KBN_RESERVATION_KARTE_MEMO.equals(this.hmma02806ModeKbn)){
-			this.hmma02806Logic.saveKarteMemo(this.reservationDto, this.karteDto, this.memo, this.getHansokuUserDto().getHaUserId());
+			//Mリハ予約メモ拡張カスタマイズがonのときnewRsvKarteMemoへmemoの値を渡す
+			if(this.hmCommonLogic.isMrihaRsvMemoCustomize(this.getHansokuUserDto().getCompanyCd()) && (this.hmma02806OfficeCd == null || this.hmma02806TermId == null || this.hmma02806ReservationCd == null)) {
+				if(this.memo != null)	this.newRsvKarteMemo = this.memo;
+			}else{
+				this.hmma02806Logic.saveKarteMemo(this.reservationDto, this.karteDto, this.memo, this.getHansokuUserDto().getHaUserId());
+			}
 		}else if(MODE_KBN_SALES_SAL_MEMO.equals(this.hmma02806ModeKbn)){
 			this.hmma02806Logic.saveSalesMemo(this.salesDto, this.memo, this.getHansokuUserDto().getHaUserId());
 		}else if(MODE_KBN_KOKYAKU_KYA_KARTE.equals(this.hmma02806ModeKbn)){

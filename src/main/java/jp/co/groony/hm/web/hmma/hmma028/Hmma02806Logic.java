@@ -2,7 +2,6 @@ package jp.co.groony.hm.web.hmma.hmma028;
 
 import java.util.List;
 
-import jp.co.groony.hm.dao.KarteDao;
 import jp.co.groony.hm.dao.KarteFeatureBeautyDiagnosisDao;
 import jp.co.groony.hm.dao.SalesDao;
 import jp.co.groony.hm.dto.HansokuUserDto;
@@ -22,11 +21,6 @@ public class Hmma02806Logic extends Hmma028Logic {
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
-
-	/**
-	 * カルテ情報 DAO
-	 */
-	public KarteDao karteDao;
 
 	/**
 	 * 商品グループDAO

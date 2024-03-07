@@ -2240,4 +2240,17 @@ public class HmCommonLogic {
 			return false;
 		}
 	}
+
+	/**
+	 * Mリハ予約メモカスタマイズ有無
+	 * 新規予約時に予約メモの編集を開放し、予約編集画面のレイアウトを変更する。
+	 * @return カスタマイズ設定有無
+	 */
+	public boolean isMrihaRsvMemoCustomize(Integer companyCd) {
+		String param_value = this.getStrParam(companyCd, null, HmConst.MRIHA_RSV_MEMO_CUSTOMIZE);
+		if (HmConst.PARAM_ON.equals(param_value)) {
+			return true;
+		}
+		return false;
+	}
 }

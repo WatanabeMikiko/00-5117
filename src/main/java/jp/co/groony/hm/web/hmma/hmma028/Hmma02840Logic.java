@@ -7,7 +7,6 @@ import java.sql.Date;
 import java.util.List;
 
 import jp.co.groony.hm.dao.GoodsDao;
-import jp.co.groony.hm.dao.KarteDao;
 import jp.co.groony.hm.dao.KokyakuMileageDao;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.web.hmma.logic.KarteLogic;
@@ -30,11 +29,6 @@ public class Hmma02840Logic extends Hmma028RegistReservationLogic {
 	 * 商品グループDAO
 	 */
 	public GoodsDao goodsDao;
-
-	/**
-	 * カルテ情報 DAO
-	 */
-	public KarteDao karteDao;
 
 	/** #3235 ryu_noguchi add start	 */
 	/**

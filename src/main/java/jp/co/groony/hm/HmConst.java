@@ -8706,6 +8706,12 @@ public class HmConst {
 	 */
 	public static final String MONTHLY_MEMBERSHIP_FEE_GOODS_DISP = "monthly_membership_fee_goods_disp";
 
+	/**
+	 * MリハMリハ予約メモカスタマイズ(有効:on、無効:on以外)
+	 * 新規予約時に予約メモの編集を開放し、予約編集画面のレイアウトを変更する。
+	 */
+	public static final String MRIHA_RSV_MEMO_CUSTOMIZE = "mriha.rsv.memo.customize";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

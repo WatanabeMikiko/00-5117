@@ -751,54 +751,124 @@ function kokyakuLink(){
 							</tbody>
 						</table>
 					</div>
-
-					<div class="ml15 mr15 pt10 pb10 borderBottomShadowLight goodscontainer">
-						<iframe name="selectFrame" id="selectFrame" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="yes">
-						選択商品
-						</iframe>
-					</div>
-					<!-- 予約編集-会員情報部分 -->
-					<div class="tableBack" style="padding-top:1px;">
-						<table style="width:100%;">
+					<!-- デフォルト (予約メモ枠拡張無し) -->
+					<span	id="isNotMrihaRsvMemoCustomizeFlg" te:omittag="true">
+						<div class="ml15 mr15 pt10 pb10 borderBottomShadowLight goodscontainer">
+							<iframe name="selectFrame" id="selectFrame" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="yes">
+							選択商品
+							</iframe>
+						</div>
+						<!-- 予約編集-会員情報部分 -->
+						<div class="tableBack" style="padding-top:1px;">
+							<table style="width:100%;">
+								<tbody>
+									<tr>
+										<td class="borderShadowRight vTop" style="width:50%;">
+											<h3 class="hm028H3">
+												<p class="fleft">カルテ</p>
+												<a id="reservationKarteButton" class="fright mr10 mt2" onclick="doHmma02806KokyakuClick();"><img src="../../../img/hmma/icon/newfile.png" title="カルテの編集" alt="カルテの編集" /></a>
+												<input type="submit" id="doHmma02806Kokyaku" style="display:none;"/>
+											</h3>
+											<div class="karuteBox">
+												<p id="dispKyaKarte">
+													<span id="kyaKarte-1" te:omittag="true" />
+												</p>
+											</div>
+										</td>
+										<td style="background:#babbb3; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
+										</td>
+										<td style="background:#ffffff; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
+										</td>
+										<td class="vTop">
+											<h3 class="hm028H3">
+												<p class="fleft">予約・施術メモ</p>
+												<p class="fright mr15 light"><a onclick="doHmma02805Click();" class="btn_s btn_2c_s" style="width:35px;padding-left:3px;padding-top:0px;font-size:11px;">全て</a></p>
+												<input type="submit" id="doHmma02805" style="display:none;"/>
+											</h3>
+											<div style="height:58px;">
+												<div class="tableBackBottom pl5 pr5 pt6 pb5">
+													<span class="fleft pl6 pr6 pt1 pb1" style="background:#c6c7be;border-radius:2px;border:1px solid #acada3;font-size:10px;font-weight:bold;">予約メモ</span>
+													<span id="isNotNewReservationFlg-10" te:omittag="true">
+														<a onclick="doHmma02806ReservationClick();" class="fright"><img src="../../../img/hmma/icon/newfile.png" title="予約メモの編集" alt="予約メモの編集" /></a>
+														<input type="submit" id="doHmma02806Reservation" style="display:none;"/>
+													</span>
+													<span id="isNewReservationFlg-10" te:omittag="true">
+														<img class="fright" src="../../../img/hmma/icon/newfile_disable.png" title="予約メモの編集" alt="予約メモの編集" />
+													</span>
+													<p style="width:190px;height:18px;position:relative;text-align:left;vertical-align:top;">
+														<span class="pl5 pt2" style="width:100%;height:100%;overflow:hidden;position:absolute;text-align:left;white-space:nowrap;text-overflow:ellipsis;">
+															<span id="isNotNewReservationFlg-11" te:omittag="true">
+																<span id="reservationKarteMemo" te:omittag="true" te:escape="false"/>
+															</span>
+														</span>
+													</p>
+												</div>
+												<div class="tableBackBottom pl5 pr5 pt5 pb5">
+													<span class="fleft pl6 pr6 pt1 pb1" style="background:#c6c7be;border-radius:2px;border:1px solid #acada3;font-size:10px;font-weight:bold;">施術メモ</span>
+													<span id="isCompletedFlag-10" te:omittag="true">
+														<a onclick="doHmma02806SalesClick();" class="fright"><img src="../../../img/hmma/icon/newfile.png" title="施術メモの編集" alt="施術メモの編集" /></a>
+														<input type="submit" id="doHmma02806Sales" style="display:none;"/>
+													</span>
+													<span id="isNotCompletedFlag-10" te:omittag="true">
+														<img class="fright" src="../../../img/hmma/icon/newfile_disable.png" title="施術メモの編集" alt="施術メモの編集" />
+													</span>
+													<p style="width:190px;height:18px;position:relative;text-align:left;vertical-align:top;">
+														<span class="pl5 pt2" style="width:100%;height:100%;overflow:hidden;position:absolute;text-align:left;white-space:nowrap;text-overflow:ellipsis;">
+															<span id="isCompletedFlag-11" te:omittag="true">
+																<span id="salesSalMemo" te:omittag="true" te:escape="false"/>
+															</span>
+														</span>
+													</p>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</span>
+					<!-- 予約メモ枠拡張 -->
+					<span	id="isMrihaRsvMemoCustomizeFlg" te:omittag="true">
+						<table width="100%">
 							<tbody>
 								<tr>
-									<td class="borderShadowRight vTop" style="width:50%;">
-										<h3 class="hm028H3">
-											<p class="fleft">カルテ</p>
-											<a id="reservationKarteButton" class="fright mr10 mt2" onclick="doHmma02806KokyakuClick();"><img src="../../../img/hmma/icon/newfile.png" title="カルテの編集" alt="カルテの編集" /></a>
-											<input type="submit" id="doHmma02806Kokyaku" style="display:none;"/>
-										</h3>
-										<div class="karuteBox">
-											<p id="dispKyaKarte">
-												<span id="kyaKarte-1" te:omittag="true" />
-											</p>
+									<td class="vTop" style="width:50%;">
+										<div class="pt10 pb10 borderBottomShadowLight goodscontainer" style="width:275px;">
+											<iframe name="selectFrame" id="selectFrame" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="yes" style="width:275px;">
+											選択商品
+											</iframe>
+										</div>
+										<div class="tableBack" style="padding-top:1px;">
+											<h3 class="hm028H3 pl0 pr0 pt0 pb0">
+												<p class="fleft">カルテ</p>
+												<a id="reservationKarteButton" class="fright mr10 mt2" onclick="doHmma02806KokyakuClick();"><img src="../../../img/hmma/icon/newfile.png" title="カルテの編集" alt="カルテの編集" /></a>
+												<input type="submit" id="doHmma02806Kokyaku" style="display:none;"/>
+											</h3>
+											<div class="karuteBox">
+												<p id="dispKyaKarte">
+													<span id="kyaKarte-1" te:omittag="true" />
+												</p>
+											</div>
 										</div>
 									</td>
-									<td style="background:#babbb3; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
-									</td>
-									<td style="background:#ffffff; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
-									</td>
-									<td class="vTop">
+								<td style="background:#babbb3; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
+								</td>
+								<td style="background:#ffffff; width:1px;"><img src="../../../img/hmma/other/space.gif" width="1" />
+								</td>
+									<td class="vTop" style="width:50%;">
 										<h3 class="hm028H3">
 											<p class="fleft">予約・施術メモ</p>
 											<p class="fright mr15 light"><a onclick="doHmma02805Click();" class="btn_s btn_2c_s" style="width:35px;padding-left:3px;padding-top:0px;font-size:11px;">全て</a></p>
 											<input type="submit" id="doHmma02805" style="display:none;"/>
 										</h3>
-										<div style="height:58px;">
+										<div style="height:116px;">
 											<div class="tableBackBottom pl5 pr5 pt6 pb5">
 												<span class="fleft pl6 pr6 pt1 pb1" style="background:#c6c7be;border-radius:2px;border:1px solid #acada3;font-size:10px;font-weight:bold;">予約メモ</span>
-												<span id="isNotNewReservationFlg-10" te:omittag="true">
-													<a onclick="doHmma02806ReservationClick();" class="fright"><img src="../../../img/hmma/icon/newfile.png" title="予約メモの編集" alt="予約メモの編集" /></a>
-													<input type="submit" id="doHmma02806Reservation" style="display:none;"/>
-												</span>
-												<span id="isNewReservationFlg-10" te:omittag="true">
-													<img class="fright" src="../../../img/hmma/icon/newfile_disable.png" title="予約メモの編集" alt="予約メモの編集" />
-												</span>
-												<p style="width:190px;height:18px;position:relative;text-align:left;vertical-align:top;">
+												<a onclick="doHmma02806ReservationClick();" class="fright"><img src="../../../img/hmma/icon/newfile.png" title="予約メモの編集" alt="予約メモの編集" /></a>
+												<input type="submit" id="doHmma02806Reservation" style="display:none;"/>
+												<p style="width:190px;height:157px;position:relative;text-align:left;vertical-align:top;">
 													<span class="pl5 pt2" style="width:100%;height:100%;overflow:hidden;position:absolute;text-align:left;white-space:nowrap;text-overflow:ellipsis;">
-														<span id="isNotNewReservationFlg-11" te:omittag="true">
-															<span id="reservationKarteMemo" te:omittag="true" te:escape="false"/>
-														</span>
+														<span id="reservationKarteMemo" te:omittag="true" te:escape="false"/>
 													</span>
 												</p>
 											</div>
@@ -824,7 +894,7 @@ function kokyakuLink(){
 								</tr>
 							</tbody>
 						</table>
-					</div>
+					</span>
 				</td>
 			</tr>
 		</table>
