@@ -295,7 +295,7 @@ public class Hmma02817Page extends AbsHmma028RegistReservationPage {
 				this.tantouIdItems, this.reservationDate, this.startTime,
 				this.selectedSalesCourseTicketsDetailsDtoItems,
 				this.goodsTantouReservationDetailsDtoItems,
-				this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+				this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, null);
 
 		// 仮予約を論理削除
 		this.hmma02817Logic.deleteTentativeReservation(this.reservationCd, this.getHansokuUserDto());
