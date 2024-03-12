@@ -71,7 +71,9 @@ public class Hmms10003Page extends Hmms100Page {
 		String hpbStaffId = this.request.getParameter("hpb_staff_id");
 		Integer companyCd = this.request.getParameter("company_cd") == "" ? null
 				: Integer.parseInt(this.request.getParameter("company_cd"));
-		int res = this.hmms10003Logic.saveHPBStaffId(hpbStaffId, haUserId, companyCd);
+		Integer officeCd = this.request.getParameter("office_cd") == "" ? null
+				: Integer.parseInt(this.request.getParameter("office_cd"));
+		int res = this.hmms10003Logic.saveHPBStaffId(hpbStaffId, haUserId, companyCd, officeCd);
 		if (res == 1)
 			this.responseWrite("success");
 		else {

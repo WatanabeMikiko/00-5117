@@ -136,7 +136,10 @@ public interface HPBReservationDao {
 		           + " and r2.reservation_cd = rs.reservation_cd "
 		           + " inner join hansoku_user hu on hu.ha_user_id = rs.ha_user_id "
 		           + " and hu.company_cd = rs.company_cd "
-		           + " left join hpb_staff_mapping hm on hm.ha_user_id = hu.ha_user_id "
+		           + " left join hpb_staff_mapping hm "
+		            + " on hm.ha_user_id = hu.ha_user_id "
+		            + " and hm.company_cd = hu.company_cd "
+		            + " and hm.office_cd = rs.office_cd "
 		         + " where "
 		           + " rs.reservation_cd = r.reservation_cd "
 		           + " and rs.company_cd = r.company_cd "
@@ -175,8 +178,10 @@ public interface HPBReservationDao {
 		 + " and h.term_id = r.term_id "
 		 + " and r.company_cd = h.company_cd "
 		 + " and r.office_cd = h.office_cd "
-		 + " left join hpb_staff_mapping hsm on hsm.ha_user_id = r.tantou_id "
-		 + " and hsm.company_cd = r.company_cd "
+		 + " left join hpb_staff_mapping hsm "
+		  + " on hsm.ha_user_id = r.tantou_id "
+		  + " and hsm.company_cd = r.company_cd "
+		  + " and hsm.office_cd = r.office_cd "
 		 + " left join hansoku_user hu2 on hu2.ha_user_id = r.tantou_id "
 		 + " and hu2.company_cd = r.company_cd "
 		 + " where "
@@ -301,7 +306,10 @@ public interface HPBReservationDao {
 			           + " and r2.reservation_cd = rs.reservation_cd "
 			           + " inner join hansoku_user hu on hu.ha_user_id = rs.ha_user_id "
 			           + " and hu.company_cd = rs.company_cd "
-			           + " left join hpb_staff_mapping hm on hm.ha_user_id = hu.ha_user_id "
+			           + " left join hpb_staff_mapping hm "
+			            + " on hm.ha_user_id = hu.ha_user_id "
+			            + " and hm.company_cd = hu.company_cd "
+			            + " and hm.office_cd = rs.office_cd "
 			         + " where "
 			           + " rs.reservation_cd = r.reservation_cd "
 			           + " and rs.company_cd = r.company_cd "
@@ -387,33 +395,7 @@ public interface HPBReservationDao {
 	@Arguments({ "companyCd", "officeCd", "termId", "reservationCd", "reservationId","hpbReservationUpDate"})
 	public int updateHpbReservationId(Integer companyCd, Integer officeCd, Integer termId,
 			Integer reservationCd, String reservationId, Timestamp hpbReservationUpDate);
-	
-	/**
-	 * update the reservation id
-	 * @param hpbStaffId
-	 * @param haUserId
-	 * @param companyCd
-	 * @return
-	 */
-	@Sql("select hpb_staff_id from hpb_staff_mapping where company_cd = /*companyCd*/ and ha_user_id = /*haUserId*/;"
-			)
-	@Arguments({ "haUserId", "companyCd"})
-	public String getHPBStaffId(String haUserId,Integer companyCd);
-	
-	/**
-	 * update the reservation id
-	 * @param hpbStaffId
-	 * @param haUserId
-	 * @param companyCd
-	 * @return
-	 */
-	@Sql("INSERT INTO hpb_staff_mapping "
-			+ "(hpb_staff_id, ha_user_id, company_cd) "
-			+ "VALUES(/*hpbStaffId*/, /*haUserId*/, /*companyCd*/);"
-			)
-	@Arguments({ "hpbStaffId", "haUserId", "companyCd"})
-	public int saveHPBStaffId(String hpbStaffId, String haUserId,Integer companyCd);
-	
+
 	/**
 	 * updating error message
 	 * @param companyCd
@@ -565,9 +547,7 @@ public interface HPBReservationDao {
 					"AND reservation_cd = /*reservationCd*/")
 	@Arguments({ "companyCd", "officeCd" , "termId" , "reservationCd" })
 	public HPBReservationDto selectByReservationCd(Integer companyCd, Integer officeCd, String termId, Long reservationCd);
-	
-	
-	
+
 	/**
 	 * 商品グループから取得
 	 * @param companyCd

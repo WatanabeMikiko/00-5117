@@ -18,9 +18,8 @@ import org.seasar.dao.annotation.tiger.Column;
 @Bean(table = "hpb_staff_mapping")
 public class HPBStaffMappingDto implements Serializable {
 
-
 	/**
-	 * serialVersionUID 
+	 * serialVersionUID
 	 */
 	private static final long serialVersionUID = -4833298056533380096L;
 
@@ -30,12 +29,17 @@ public class HPBStaffMappingDto implements Serializable {
 	private Integer companyCd;
 
 	/**
-	 * userid
+	 * 店舗コード
+	 */
+	private Integer officeCd;
+
+	/**
+	 * ユーザID
 	 */
 	private String haUserId;
 
 	/**
-	 * 端末ID
+	 * HPBユーザID
 	 */
 	private String hpbStaffId;
 	/**
@@ -47,7 +51,7 @@ public class HPBStaffMappingDto implements Serializable {
 	 */
 	private Timestamp regDate;
 	/**
-	 * 登録日付
+	 * 更新ユーザ
 	 */
 	private String updUser;
 	/**
@@ -60,6 +64,7 @@ public class HPBStaffMappingDto implements Serializable {
 
 		HPBStaffMappingDto cloneDto = new HPBStaffMappingDto();
 		cloneDto.companyCd = this.companyCd;
+		cloneDto.officeCd = this.officeCd;
 		cloneDto.haUserId = this.haUserId;
 		cloneDto.hpbStaffId = this.hpbStaffId;
 		cloneDto.regUser = this.regUser;
@@ -85,6 +90,21 @@ public class HPBStaffMappingDto implements Serializable {
 	}
 
 	/**
+	 * @return officeCd
+	 */
+	@Column("office_cd")
+	public Integer getOfficeCd() {
+		return officeCd;
+	}
+
+	/**
+	 * @param companyCd 設定する companyCd
+	 */
+	public void setOfficeCd(Integer officeCd) {
+		this.officeCd = officeCd;
+	}
+
+	/**
 	 * @return companyCd
 	 */
 	@Column("ha_user_id")
@@ -104,14 +124,14 @@ public class HPBStaffMappingDto implements Serializable {
 	 */
 	@Column("hpb_staff_id")
 	public String getHpbStaffId() {
-		return hpbStaffId;
+		return this.hpbStaffId;
 	}
 
 	/**
 	 * @param companyCd 設定する companyCd
 	 */
-	public void setHpbStaffId(Integer companyCd) {
-		this.companyCd = companyCd;
+	public void setHpbStaffId(String hpbStaffId) {
+		this.hpbStaffId = hpbStaffId;
 	}
 
 	/**

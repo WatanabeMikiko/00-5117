@@ -76,14 +76,11 @@ public class Hmms10004Page extends Hmms100Page {
 		long startTime = System.currentTimeMillis();
 
 		// requestパラメータより、対象の端末の会社コードを取得。
-		final String companyCd = this.request.getParameter("company_cd");
+		final String companyCd = ((null != this.request.getParameter("company_cd")) ? this.request.getParameter("company_cd") : "0");
 		// requestパラメータより、対象の端末の営業所コードを取得。
-		final String officeCd = this.request.getParameter("office_cd");
+		final String officeCd = ((null != this.request.getParameter("office_cd")) ? this.request.getParameter("office_cd") : "0");
 		// requestパラメータより、対象の端末番号を取得。
-		String termId = this.request.getParameter("term_id");
-		if (null == termId) {
-			termId = HmConst.POS_SERVER_TERM_ID;
-		}
+		final String termId = ((null != this.request.getParameter("term_id")) ? this.request.getParameter("term_id") : HmConst.POS_SERVER_TERM_ID);
 		// requestパラメータより、対象のシステム日時文字列を取得。
 		Date currentDate = new Date();
 		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
@@ -129,6 +126,7 @@ public class Hmms10004Page extends Hmms100Page {
 		}
 
 		log.append(System.getProperty("line.separator"));
+		
 		// 開始ログ
 		logger.debug("hmms10004 (HPB WEB EXT 同期処理（アプリケーションログ アップロード）) 開始 "
 				+ this.getErrorTermInfo(Integer.valueOf(companyCd), Integer.valueOf(officeCd), termId));
