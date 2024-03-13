@@ -12,7 +12,6 @@ import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.PageMoveDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
-import jp.co.groony.hm.dto.SalesCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.SalesGoodsProcessChargeDto;
 import jp.co.groony.hm.dto.SalesStaffDto;
 import jp.co.groony.util.GrDate;
@@ -35,14 +34,6 @@ public class Hmma02191Page extends Hmma021Page {
 	/*----------------------------------------------*/
 	/* 画面表示									*/
 	/*----------------------------------------------*/
-	/**
-	 * Product Type : Goods
-	 */
-	public static final Integer PRODUCT_TYPE_GOODS = 1;
-	/**
-	 * Product Type : Course Ticket
-	 */
-	public static final Integer PRODUCT_TYPE_COURSE_TICKET = 2;
 
 	/**
 	 * 担当者（検索条件）
@@ -207,15 +198,6 @@ public class Hmma02191Page extends Hmma021Page {
 	public List<SalesGoodsProcessChargeDto> salesGoodsProcessChargeDtoItems;
 	@PageScope
 	public int salesGoodsProcessChargeDtoIndex;
-
-	/**
-	 * 商品工程担当者リスト
-	 * 売上ごとに先頭の商品で取得するようにした
-	 */
-	@PageScope
-	public List<SalesCourseTicketProcessChargeDto> salesCourseTicketProcessChargeDtoItems;
-	@PageScope
-	public int salesCourseTicketProcessChargeDtoIndex;
 
 	/**
 	 * 金額分配率
@@ -1505,58 +1487,5 @@ public class Hmma02191Page extends Hmma021Page {
 		}
 	}
 
-	/**
-	 * 商品工程担当の分配金額有無
-	 * @return
-	 */
-	public boolean isExistsCourseTicketSalesProceeds() {
-
-		if (processDetailsDtoItems.get(processDetailsDtoIndex).getSalesCourseTicketProcessChargeDtoItems().get(salesCourseTicketProcessChargeDtoIndex).getGoodsProcessSadSaleProceeds() != null) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	/**
-	 * 商品工程担当のスコア有無
-	 * @return
-	 */
-	public boolean isExistsCourseTicketWorkPoint() {
-
-		if (processDetailsDtoItems.get(processDetailsDtoIndex).getSalesCourseTicketProcessChargeDtoItems().get(salesCourseTicketProcessChargeDtoIndex).getRpcWorkPoint() != null) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	/**
-	 * Product Type Goods
-	 * 
-	 * @return
-	 */
-	public boolean isProductTypeGoods() {
-
-		if (processDetailsDtoItems.get(processDetailsDtoIndex).getProductType() == PRODUCT_TYPE_GOODS) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	/**
-	 * Product Type Course Ticket
-	 * 
-	 * @return
-	 */
-	public boolean isProductTypeCourseTicket() {
-
-		if (processDetailsDtoItems.get(processDetailsDtoIndex).getProductType() == PRODUCT_TYPE_COURSE_TICKET) {
-			return true;
-		} else {
-			return false;
-		}
-	}
 
 }

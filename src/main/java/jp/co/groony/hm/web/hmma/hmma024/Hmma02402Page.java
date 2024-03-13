@@ -633,12 +633,8 @@ public class Hmma02402Page extends Hmma024Page {
 					limitDays = null;
 				}
 
-				Integer officeCd = 0;
-				if (null != goodsDetailsItems && goodsDetailsItems.size() > 0) {
-					officeCd = goodsDetailsItems.get(0).getOfficeCd();
-				}
 				//コースチケット詳細の取得
-				courseTicketsDetailsDtoItems = goodsLogic.getCourseTicketsDetailsDtoList(this.getHansokuUserDto().getCompanyCd(), officeCd, this.goodsId4Param);
+				courseTicketsDetailsDtoItems = goodsLogic.getCourseTicketsDetailsDtoList(this.getHansokuUserDto().getCompanyCd(), this.goodsId4Param);
 				//チケット合計回数
 				totalRound = courseTicketsDetailsDtoItems.size();
 				totalWorkingMins = 0;
@@ -802,8 +798,8 @@ public class Hmma02402Page extends Hmma024Page {
 
 		//商品工程の有無
 		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsDto4Upd.getGdsSalesKbn())
-				&& (HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(this.gdsTicketKbn)
-						|| HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(this.gdsTicketKbn))) {
+				&& HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(this.gdsTicketKbn)) {
+
 			this.pocessExistsFlg = true;
 		} else {
 			this.pocessExistsFlg = false;

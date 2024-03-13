@@ -48,9 +48,6 @@
 	<component name="salesGoodsProcessChargeTmpDao" class="jp.co.groony.hm.dao.SalesGoodsProcessChargeTmpDao">
 		<aspect>dao.interceptor</aspect>
 	</component>
-	<component name="salesCourseTicketProcessChargeTmpDao" class="jp.co.groony.hm.dao.SalesCourseTicketProcessChargeTmpDao">
-		<aspect>dao.interceptor</aspect>
-	</component>
 	<component name="salesCourseTicketsDetailsTmpDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsTmpDao">
 		<aspect>dao.interceptor</aspect>
 	</component>

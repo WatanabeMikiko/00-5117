@@ -8,10 +8,18 @@ import java.util.List;
 
 import javax.faces.internal.FacesMessageUtil;
 
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.CourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsSpecificEquipmentDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrFile;
+import jp.co.groony.util.GrStr;
+
 import org.seasar.framework.container.annotation.tiger.Binding;
 import org.seasar.framework.container.annotation.tiger.BindingType;
 import org.seasar.framework.exception.SRuntimeException;
-import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
@@ -21,18 +29,6 @@ import org.seasar.teeda.extension.annotation.validator.LongRange;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.Required;
 import org.seasar.teeda.extension.util.UploadedFile;
-
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.CourseTicketsDetailsDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.GoodsDetailsDto;
-import jp.co.groony.hm.dto.GoodsSpecificEquipmentDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.ProcessDetailsDto;
-import jp.co.groony.hm.dto.ProcessRoundDto;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrFile;
-import jp.co.groony.util.GrStr;
 
 /**
  * チケット詳細設定
@@ -68,8 +64,8 @@ public class Hmma02470Page extends Hmma024Page {
 	 * 施術名称
 	 */
 	@PageScope
-	@Length(maximum=200, target= "doSetValue, doProcessRow")
-	@Required(target="doSetValue, doProcessRow")
+	@Length(maximum=200, target="doSetValue")
+	@Required(target="doSetValue")
 	public String ctdName;
 
 	/**
@@ -90,8 +86,8 @@ public class Hmma02470Page extends Hmma024Page {
 	/**
 	 * 利用金額
 	 */
-	@NumberLength(integralMax=6, target="doSetValue, doProcessRow")
-	@Required(target="doSetValue, doProcessRow")
+	@NumberLength(integralMax=6, target="doSetValue")
+	@Required(target="doSetValue")
 	public Integer availablePrice;
 
 	/**
@@ -100,12 +96,11 @@ public class Hmma02470Page extends Hmma024Page {
 	@PageScope
 	@NumberLength(integralMax=6, target="doSetValue")
 	public Integer medicalIntervalDays;
-	/* Start Hmma02470Page */
+
 	/**
 	 * 一括入力 施術名称
 	 */
-	@SubapplicationScope
-	@Required(target="doHmma02406c")
+	@PageScope
 	@Length(maximum=200, target="doCopyAll")
 	public String ctdNameCopy;
 
@@ -119,25 +114,23 @@ public class Hmma02470Page extends Hmma024Page {
 	/**
 	 * 一括入力 施術時間
 	 */
-	@SubapplicationScope
+	@PageScope
 	@LongRange(minimum = 0, maximum = 1440, target="doCopyAll")
 	public Integer inputWorkingMinsCopy;
 
 	/**
 	 * 一括入力 利用金額
 	 */
-	@SubapplicationScope
-	@Required(target="doHmma02406c")
 	@NumberLength(integralMax=6, target="doCopyAll")
 	public Integer availablePriceCopy;
 
 	/**
 	 * 一括入力 最低施術間隔（日数）
 	 */
-	@SubapplicationScope
+	@PageScope
 	@NumberLength(integralMax=6, target="doCopyAll")
 	public Integer medicalIntervalDaysCopy;
-	/* End Hmma02470Page */
+
 	/**
 	 * 一括入力　サムネイル画像
 	 */
@@ -155,41 +148,20 @@ public class Hmma02470Page extends Hmma024Page {
 /* 画面表示項目									*/
 /*----------------------------------------------*/
 
-	/**
-	 * 工程名称
-	 */
-	@PageScope
-	public String processName;
-	/**
-	 * 分配率
-	 */
-	@PageScope
-	@NumberConverter(pattern="#,###")
-	public Integer moneyDivision;
-	/**
-	 * スコア
-	 */
-	@PageScope
-	public Integer workPoint;
-	/**
-	 * 金額分配率区分（1:円、2:%）
-	 */
-	@PageScope
-	public Integer moneyDivisionKbn;
-	/**
-	 * 削除フラグ
-	 */
-	@PageScope
-	public Boolean deleteFlg;
-
 /*----------------------------------------------*/
 /* 画面保持項目									*/
 /*----------------------------------------------*/
 	/**
-	 * 工程回目リスト
+	 * コースチケット詳細リスト
 	 */
 	@PageScope
-	public List<ProcessRoundDto> processRoundItems;
+	public List<CourseTicketsDetailsDto> courseTicketsDetailsDtoDispItems;
+
+	/**
+	 * コースチケット詳細リストインデックス
+	 */
+	@PageScope
+	public int courseTicketsDetailsDtoDispIndex;
 
 	/**
 	 * コースチケット詳細リスト（バックアップ）
@@ -205,6 +177,7 @@ public class Hmma02470Page extends Hmma024Page {
 	 */
 	@SubapplicationScope
 	public List<GoodsSpecificEquipmentDto> goodsSpecificEquipmentItemsBackup;
+
 
 	/**
 	 * 初期化フラグ
@@ -346,13 +319,6 @@ public class Hmma02470Page extends Hmma024Page {
 			this.addRows = 1;
 		}
 
-		if ((this.processRoundEditKbn == 0 || this.processRoundEditKbn == 1) && null != this.courseTicketsDetailsDto
-				&& null != this.courseTicketsDetailsDto.getProcessRoundItems()) {
-			this.processRoundItems = this.courseTicketsDetailsDto.getProcessRoundItems();
-		} else {
-			this.processRoundItems = new ArrayList<ProcessRoundDto>();
-		}
-
 		return null;
 	}
 
@@ -387,7 +353,7 @@ public class Hmma02470Page extends Hmma024Page {
 	public Class<?> doSetValue() {
 
 		saveCourseTicketsDetailsDtoDispItems();
-		String err = "", priceErr = "", priceErrArgs = "";
+		String err = "";
 		for (CourseTicketsDetailsDto ctdDto: this.courseTicketsDetailsDtoItems) {
 			if (GrStr.isBlank(ctdDto.getCtdName()) || ctdDto.getInputWorkingMins() == null || ctdDto.getAvailablePrice() == null) {
 				if (!"".equals(err)) {
@@ -395,69 +361,10 @@ public class Hmma02470Page extends Hmma024Page {
 				}
 				err += ctdDto.getRoundNo().toString();
 			}
-
-			if (null != ctdDto.getProcessRoundItems() && ctdDto.getProcessRoundItems().size() > 0) {
-				// 1つでも設定されているかチェック
-				boolean settingFlg = false;
-				int price = 0;
-				int div = 0;
-				Integer moneyDivisionKbn = null;
-				for (ProcessRoundDto prDto : ctdDto.getProcessRoundItems()) {
-					if (prDto.isDeleteFlg()) {
-						continue;
-					}
-					if (prDto.getMoneyDivision() != null) {
-						settingFlg = true;
-						moneyDivisionKbn = prDto.getMoneyDivisionKbn();
-						if (HmConst.MONEY_DIVISION_PRICE.equals(prDto.getMoneyDivisionKbn())) {
-							price += prDto.getMoneyDivision();
-						} else {
-							div += prDto.getMoneyDivision();
-						}
-					}
-				}
-				if (settingFlg) {
-					if (HmConst.MONEY_DIVISION_PRICE.equals(moneyDivisionKbn)) {
-						if (price != ctdDto.getAvailablePrice()) {
-							// エラーメッセージ
-							priceErr = "Wapp1321";
-							if (!"".equals(priceErrArgs)) {
-								priceErrArgs += "、";
-							}
-							priceErrArgs += ctdDto.getRoundNo().toString();
-						}
-					} else {
-						if (div != 100) {
-							// エラーメッセージ
-							priceErr = "Wapp1322";
-							if (!"".equals(priceErrArgs)) {
-								priceErrArgs += "、";
-							}
-							priceErrArgs += ctdDto.getRoundNo().toString();
-						}
-					}
-
-					// 会計時入力で金額分配率区分が円ならばエラー
-					if (this.gddPriceInputFlg && HmConst.MONEY_DIVISION_PRICE
-							.equals(ctdDto.getProcessRoundItems().get(0).getMoneyDivisionKbn())) {
-
-						// エラーメッセージ
-						priceErr = "Wapp1323";
-						if (!"".equals(priceErrArgs)) {
-							priceErrArgs += "、";
-						}
-						priceErrArgs += ctdDto.getRoundNo().toString();
-					}
-				}
-			}
 		}
 		if (!"".equals(err)) {
 			Object[] args = { err };
 			throw new SRuntimeException("Eapp1312", args);
-		}
-		if (!"".equals(priceErrArgs)) {
-			Object[] args = { priceErrArgs };
-			throw new SRuntimeException(priceErr, args);
 		}
 
 		//遷移元画面に遷移
@@ -469,122 +376,6 @@ public class Hmma02470Page extends Hmma024Page {
 		}
 
 		return page;
-	}
-
-	/**
-	 * 自前バリデーション
-	 * 
-	 * @return true : バリデーションエラーあり
-	 */
-	protected boolean myValidate(CourseTicketsDetailsDto ctdDto) {
-		boolean retflg = false;
-		// 商品工程
-		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn)
-				&& HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(gdsTicketKbn)) {
-			if (HmConst.REGISTER_ALL.equals(this.gdsCourseTicketPriceFlg)) {
-				if (ctdDto.getProcessRoundItems() != null && ctdDto.getProcessRoundItems().size() > 0) {
-					// 1つでも設定されているかチェック
-					boolean settingFlg = false;
-					int price = 0;
-					int div = 0;
-					Integer moneyDivisionKbn = null;
-					for (ProcessRoundDto prDto : ctdDto.getProcessRoundItems()) {
-						if (prDto.isDeleteFlg()) {
-							continue;
-						}
-						if (prDto.getMoneyDivision() != null) {
-							settingFlg = true;
-							moneyDivisionKbn = prDto.getMoneyDivisionKbn();
-							if (HmConst.MONEY_DIVISION_PRICE.equals(prDto.getMoneyDivisionKbn())) {
-								price += prDto.getMoneyDivision();
-							} else {
-								div += prDto.getMoneyDivision();
-							}
-						}
-					}
-					if (settingFlg) {
-						if (HmConst.MONEY_DIVISION_PRICE.equals(moneyDivisionKbn)) {
-							if (price != this.gddGoodsPrice) {
-								// エラーメッセージ
-								this.facesMessageHelper.addErrorMessage("Eapp1269");
-								retflg = true;
-							}
-						} else {
-							if (div != 100) {
-								// エラーメッセージ
-								this.facesMessageHelper.addErrorMessage("Eapp1270");
-								retflg = true;
-							}
-						}
-
-						// 会計時入力で金額分配率区分が円ならばエラー
-						if (this.gddPriceInputFlg && HmConst.MONEY_DIVISION_PRICE
-								.equals(this.processDetailsItems.get(0).getMoneyDivisionKbn())) {
-
-							// エラーメッセージ
-							this.facesMessageHelper.addErrorMessage("Eapp1310");
-							retflg = true;
-						}
-					}
-				}
-			} else {
-				if (this.goodsDetailsItems != null) {
-					for (GoodsDetailsDto gdDto : this.goodsDetailsItems) {
-						if (gdDto.getProcessDetailsItems() == null) {
-							continue;
-						}
-						if (gdDto.getProcessDetailsItems() != null && gdDto.getProcessDetailsItems().size() > 0) {
-							// 1つでも設定されているかチェック
-							boolean settingFlg = false;
-							int price = 0;
-							int div = 0;
-							Integer moneyDivisionKbn = null;
-							for (ProcessDetailsDto pdDto : gdDto.getProcessDetailsItems()) {
-								if (pdDto.isDeleteFlg()) {
-									continue;
-								}
-								if (pdDto.getMoneyDivision() != null) {
-									settingFlg = true;
-									moneyDivisionKbn = pdDto.getMoneyDivisionKbn();
-									if (HmConst.MONEY_DIVISION_PRICE.equals(pdDto.getMoneyDivisionKbn())) {
-										price += pdDto.getMoneyDivision();
-									} else {
-										div += pdDto.getMoneyDivision();
-									}
-								}
-							}
-							if (settingFlg) {
-								if (HmConst.MONEY_DIVISION_PRICE.equals(moneyDivisionKbn)) {
-									if (price != gdDto.getGddGoodsPrice()) {
-										// エラーメッセージ
-										this.facesMessageHelper.addErrorMessage("Eapp1269");
-										retflg = true;
-										break;
-									}
-								} else {
-									if (div != 100) {
-										// エラーメッセージ
-										this.facesMessageHelper.addErrorMessage("Eapp1270");
-										retflg = true;
-										break;
-									}
-								}
-
-								// 会計時入力で金額分配率区分が円ならばエラー
-								if (gdDto.isGddPriceInputFlg() && HmConst.MONEY_DIVISION_PRICE
-										.equals(gdDto.getProcessDetailsItems().get(0).getMoneyDivisionKbn())) {
-
-									// エラーメッセージ
-									this.facesMessageHelper.addErrorMessage("Eapp1310");
-									retflg = true;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		return retflg;
 	}
 
 	/**
@@ -617,23 +408,6 @@ public class Hmma02470Page extends Hmma024Page {
 		}
 
 		return page;
-	}
-
-	/**
-	 * 範囲指定の一行削除
-	 * @throws IOException
-	 */
-	public Class<?> doProcessRow() throws IOException {
-
-		if (courseTicketsDetailsDtoDispItems == null) {
-			return null;
-		}
-		this.processRoundEditKbn = 1;
-
-		this.gdsCourseTicketPriceFlg = HmConst.REGISTER_ALL;
-
-		// 商品価格画面に遷移
-		return Hmma02406cPage.class;
 	}
 
 	/**
@@ -716,49 +490,6 @@ public class Hmma02470Page extends Hmma024Page {
 	}
 
 	/**
-	 * 画面遷移
-	 * 
-	 * @return
-	 */
-	public Class<?> doHmma02406c() {
-
-		// 詳細画像の並び変え
-		// sortImageFile();
-		this.gdsCourseTicketPriceFlg = HmConst.REGISTER_ALL;
-		this.processRoundEditKbn = 0;
-		
-		this.courseTicketsDetailsDto = new CourseTicketsDetailsDto();
-
-		// 施術名称
-		if (!GrStr.isBlank(ctdNameCopy)) {
-			this.courseTicketsDetailsDto.setCtdName(ctdNameCopy);
-		}
-		// 施術略称
-		if (!GrStr.isBlank(abbreviateCtdNameCopy)) {
-			this.courseTicketsDetailsDto.setAbbreviateCtdName(abbreviateCtdNameCopy);
-		}
-		// 施術時間（分）
-		if (inputWorkingMinsCopy != null) {
-			this.courseTicketsDetailsDto.setInputWorkingMins(inputWorkingMinsCopy);
-		}
-		// 利用金額
-		if (availablePriceCopy != null) {
-			this.courseTicketsDetailsDto.setAvailablePrice(availablePriceCopy);
-		}
-		// 最低施術間隔（日数）
-		if (medicalIntervalDaysCopy != null) {
-			this.courseTicketsDetailsDto.setMedicalIntervalDays(medicalIntervalDaysCopy);
-		}
-		// 商品工程
-		if (this.processRoundItems != null) {
-			this.courseTicketsDetailsDto.setProcessRoundItems(this.processRoundItems);
-		}
-
-		// 商品価格画面に遷移
-		return Hmma02406cPage.class;
-	}
-
-	/**
 	 * HMMA用のレイアウトHTML指定
 	 * @return
 	 */
@@ -770,15 +501,6 @@ public class Hmma02470Page extends Hmma024Page {
 /*----------------------------------------------*/
 /* ダイナミックプロパティ								*/
 /*----------------------------------------------*/
-
-	/**
-	 * 行を商品工程設定するオンクリックイベント
-	 * @return
-	 */
-	public String getdoProcessRowLinkOnclick() {
-
-		return "linkSubmit('includeChildBody:hmma02470Form:courseTicketsDetailsDtoDispItems:" + courseTicketsDetailsDtoDispIndex + ":doProcessRow');";
-	}
 
 	/**
 	 * 行を削除するオンクリックイベント
@@ -797,7 +519,7 @@ public class Hmma02470Page extends Hmma024Page {
 
 		//一行しかない場合は不可
 		if (courseTicketsDetailsDtoItems != null) {
-			if (courseTicketsDetailsDtoItems.size() >= 1) {
+			if (courseTicketsDetailsDtoItems.size() > 1) {
 				return true;
 			}
 		}
@@ -847,8 +569,7 @@ public class Hmma02470Page extends Hmma024Page {
 					ctdDto.setInputWorkingMins(ctdDispDto.getInputWorkingMins()); 		//施術時間
 					ctdDto.setAvailablePrice(ctdDispDto.getAvailablePrice()); 			//利用金額
 					ctdDto.setMedicalIntervalDays(ctdDispDto.getMedicalIntervalDays());	//最低施術間隔（日数）
-					ctdDto.setThumbnailImageUrl(ctdDispDto.getThumbnailImageUrl());     //サムネイルURL
-					ctdDto.setProcessRoundItems(ctdDispDto.getProcessRoundItems());     //商品工程
+					ctdDto.setThumbnailImageUrl(ctdDispDto.getThumbnailImageUrl());//サムネイルURL
 					break;
 				}
 			}
@@ -1082,6 +803,7 @@ public class Hmma02470Page extends Hmma024Page {
 					thumbnailRoundImageUrl =thumbnailRoundImageUrl.replace("/",File.separator);
 					GrFile.copyFile(thumbnailRoundImageUrl,wFilePath);
 
+
 					//実フォルダからURLに変換
 					wFilePath = wFilePath.replace(realPath + File.separator,this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY));
 					wFilePath = wFilePath.replace(File.separator,"/");
@@ -1090,10 +812,6 @@ public class Hmma02470Page extends Hmma024Page {
 				}
 			}
 
-			// 商品工程
-			if (this.processRoundItems != null) {
-				ctdDto2.setProcessRoundItems(this.processRoundItems);
-			}
 		}
 		this.serch(false);
 
@@ -1334,57 +1052,5 @@ public class Hmma02470Page extends Hmma024Page {
 	public String getthumbnailImageCopySrc(){
 
 		return thumbnailImageUrlCopy;
-	}
-
-	/**
-	 * 金額分配率区分が「円」の場合にtrue
-	 *
-	 * @return
-	 */
-	public boolean isMoneyDivisionMoney() {
-		if (HmConst.MONEY_DIVISION_PRICE.equals(this.moneyDivisionKbn)) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	/**
-	 * 金額分配率区分が「%」の場合にtrue
-	 *
-	 * @return
-	 */
-	public boolean isMoneyDivisionDivision() {
-		if (HmConst.MONEY_DIVISION_PERCENT.equals(this.moneyDivisionKbn)) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	/**
-	 * 金額分配率が null以外はtrue
-	 *
-	 * @return
-	 */
-	public boolean isMoneyDivisionValue() {
-		if (this.moneyDivision != null) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	/**
-	 * 作業ポイントが null以外はtrue
-	 *
-	 * @return
-	 */
-	public boolean isWorkPointValue() {
-		if (this.workPoint != null) {
-			return true;
-		} else {
-			return false;
-		}
 	}
 }

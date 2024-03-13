@@ -8,7 +8,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.dao.SalesCourseTicketProcessChargeDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDao;
 import jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao;
 import jp.co.groony.hm.dao.SalesDao;
@@ -19,7 +18,6 @@ import jp.co.groony.hm.dao.SalesStaffTaxDao;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
-import jp.co.groony.hm.dto.SalesCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDto;
 import jp.co.groony.hm.dto.SalesDetailsDto;
@@ -79,11 +77,6 @@ public class Hmma02191Logic extends Hmma021Logic {
 	 */
 	public SalesGoodsProcessChargeDao salesGoodsProcessChargeDao;
 
-	/**
-	 * コースチケット商品工程施術担当者TBL DAO
-	 */
-	public SalesCourseTicketProcessChargeDao salesCourseTicketProcessChargeDao;
-
 	// /**
 	// * 店舗グループ用Dao
 	// */
@@ -138,10 +131,6 @@ public class Hmma02191Logic extends Hmma021Logic {
 		List<SalesGoodsProcessChargeDto> salesGoodsProcessChargeDtoList = null;
 		// 余りを付与する工程とその担当者
 		SalesGoodsProcessChargeDto largeSalesGoodsProcessChargeDto = null;
-		
-		List<SalesCourseTicketProcessChargeDto> salesCourseTicketProcessChargeDtoList = null;
-		// 余りを付与する工程とその担当者
-		SalesCourseTicketProcessChargeDto largeSalesCourseTicketProcessChargeDto = null;
 
 		for (SalesStaffDto salesStaffDto : salesStaffDtoList) {
 
@@ -174,19 +163,6 @@ public class Hmma02191Logic extends Hmma021Logic {
 						salesStaffDto.getCompanyCd(), salesStaffDto.getOfficeCd(), salesStaffDto.getTermId(),
 						salesStaffDto.getSalSalesNo(), salesStaffDto.getSadSalesDetailsNo());
 
-				// 対象コースチケット商品の工程を取得
-				salesCourseTicketProcessChargeDtoList = this.salesCourseTicketProcessChargeDao
-						.selectBySalesCourseTicketDetailsNo(salesStaffDto.getCompanyCd(), salesStaffDto.getOfficeCd(),
-								salesStaffDto.getTermId(), salesStaffDto.getSalSalesNo(),
-								salesStaffDto.getSctSalesCourseTicketsNo(), salesStaffDto.getSctSalesRoundNo());
-
-				// 余りを付与する工程とその担当者を取得
-				// sales_staffで最大の分配率のスタッフで、そのスタッフが担当した工程の中での最大の分配率が設定されている工程
-				largeSalesCourseTicketProcessChargeDto = this.salesCourseTicketProcessChargeDao
-						.selectLargeSalesCourseTicketProcessChargeDto(salesStaffDto.getCompanyCd(),
-								salesStaffDto.getOfficeCd(), salesStaffDto.getTermId(), salesStaffDto.getSalSalesNo(),
-								salesStaffDto.getSctSalesCourseTicketsNo(), salesStaffDto.getSctSalesRoundNo());
-
 				Integer preProcessId = null;
 				for (SalesGoodsProcessChargeDto salesGoodsProcessChargeDto : salesGoodsProcessChargeDtoList) {
 
@@ -215,7 +191,6 @@ public class Hmma02191Logic extends Hmma021Logic {
 					if (!salesGoodsProcessChargeDto.getProcessId().equals(preProcessId)) {
 
 						processDetailsDto = new ProcessDetailsDto();
-						processDetailsDto.setProductType(Hmma02191Page.PRODUCT_TYPE_GOODS);
 						processDetailsDto.setCompanyCd(salesGoodsProcessChargeDto.getCompanyCd());
 						processDetailsDto.setOfficeCd(salesGoodsProcessChargeDto.getOfficeCd());
 						processDetailsDto.setPrcGoodsId(salesGoodsProcessChargeDto.getGoodsId());
@@ -250,70 +225,6 @@ public class Hmma02191Logic extends Hmma021Logic {
 					}
 				}
 
-				// Adding Course Tickets
-				preProcessId = null;
-				for (SalesCourseTicketProcessChargeDto salesCourseTicketProcessChargeDto : salesCourseTicketProcessChargeDtoList) {
-
-					if (salesCourseTicketProcessChargeDto.getRpcSaleProceeds() != null) {
-
-						// 分配率
-						double rate = 0.0d;
-						// 円で分配
-						if (salesCourseTicketProcessChargeDto.getRpcMasterMoneyDivisionKbn() == 1) {
-							if (salesCourseTicketProcessChargeDto.getAvailablePrice() == 0) {
-								rate = 0.0d;
-							} else {
-								rate = salesCourseTicketProcessChargeDto.getRpcSaleProceeds().doubleValue()
-										/ salesCourseTicketProcessChargeDto.getAvailablePrice().doubleValue();
-							}
-							// %で分配
-						} else {
-							rate = salesCourseTicketProcessChargeDto.getRpcSaleProceeds().doubleValue() / 100;
-						}
-
-						salesCourseTicketProcessChargeDto.setGoodsProcessSadSaleProceeds(
-								roundHalfUpDouble(salesStaffDto.getSadSaleProceeds() * rate));
-						saleProceedsSum += salesCourseTicketProcessChargeDto.getGoodsProcessSadSaleProceeds();
-					}
-
-					if (!salesCourseTicketProcessChargeDto.getProcessId().equals(preProcessId)) {
-
-						processDetailsDto = new ProcessDetailsDto();
-						processDetailsDto.setProductType(Hmma02191Page.PRODUCT_TYPE_COURSE_TICKET);
-						processDetailsDto.setCompanyCd(salesCourseTicketProcessChargeDto.getCompanyCd());
-						processDetailsDto.setOfficeCd(salesCourseTicketProcessChargeDto.getOfficeCd());
-						processDetailsDto.setPrcGoodsId(salesCourseTicketProcessChargeDto.getGoodsId());
-						processDetailsDto.setProcessId(salesCourseTicketProcessChargeDto.getProcessId());
-						processDetailsDto.setProcessName(salesCourseTicketProcessChargeDto.getProcessName());
-						processDetailsDto.setSalesCourseTicketProcessChargeDtoItems(
-								new ArrayList<SalesCourseTicketProcessChargeDto>());
-						salesStaffDto.getProcessDetailsDtoItems().add(processDetailsDto);
-
-					}
-
-					processDetailsDto.getSalesCourseTicketProcessChargeDtoItems()
-							.add(salesCourseTicketProcessChargeDto);
-
-					preProcessId = salesCourseTicketProcessChargeDto.getProcessId();
-
-				}
-
-				if (largeSalesCourseTicketProcessChargeDto != null) {
-					for (SalesCourseTicketProcessChargeDto salesCourseTicketProcessChargeDto : salesCourseTicketProcessChargeDtoList) {
-						if (salesCourseTicketProcessChargeDto.getGoodsProcessSadSaleProceeds() == null) {
-							continue;
-						}
-						// 差分の付与
-						if (salesCourseTicketProcessChargeDto.getProcessId()
-								.equals(largeSalesCourseTicketProcessChargeDto.getProcessId())
-								&& salesCourseTicketProcessChargeDto.getHaUserId()
-										.equals(largeSalesCourseTicketProcessChargeDto.getHaUserId())) {
-							salesCourseTicketProcessChargeDto.setGoodsProcessSadSaleProceeds(
-									salesCourseTicketProcessChargeDto.getGoodsProcessSadSaleProceeds()
-											+ salesStaffDto.getSadSaleProceeds() - saleProceedsSum);
-						}
-					}
-				}
 			}
 			preSalesNo = salesStaffDto.getSalSalesNo();
 			preSalesDetailsNo = salesStaffDto.getSadSalesDetailsNo();

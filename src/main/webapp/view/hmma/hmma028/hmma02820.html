@@ -49,9 +49,7 @@ function selectGoods(obj, name, goodsId, groupId, workingHours, adjustmentTime) 
 		$("input[type=text][id^=reservationEndTime]", wp.form).val(("00" + eh).slice(-2) + ":" + ("00" + em).slice(-2));
 
 		//商品担当者ボタンを有効
-    	window.parent.disableDoSelectGoodsTantou(false);
-		//コースチケット商品担当者ボタンを有効
-    	window.parent.disableDoSelectCourseTicketTantou(false);
+    window.parent.disableDoSelectGoodsTantou(false);
 		//商品工程取得のため選択商品のiframeをサブミットする
 		window.parent.selectFrame.setRegistData();
 		window.parent.selectFrame.doAddGoodsSelectGoodsProcessSubmit(); //hmma02812.html

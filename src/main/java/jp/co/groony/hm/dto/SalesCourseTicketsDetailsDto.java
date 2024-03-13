@@ -530,39 +530,6 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
 	 */
 	private String staffIncharge;
 	//ビューティーラッシュ add 2020/12/21 end
-
-	/**
-	 * 商品工程リスト
-	 */
-	private List<ProcessRoundDto> processRoundDtoItems;
-
-    /**
-     * 測定施術時間Dto
-     */
-    private TreatmentTimeSalesCourseTicketDto treatmentTimeSalesCourseTicketDto;
-
-    /**
-     * 表示用施術時間
-     * 非DB項目
-     */
-	private String dispTreatmentTime;
-
-	/**
-	 * 工程の担当者が一人でも設定されていればtrue
-     * DBの項目ではない
-	 */
-	private boolean existsProcessTantouFlg;
-
-	/**
-	 * 施術目安時間調整
-	 */
-	private Integer adjustmentTime;
-
-	/**
-	 * 作業時間
-	 */
-	private Timestamp workingHours;
-
 	/**
 	 * クローン
 	 */
@@ -620,11 +587,10 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
     	cloneDto.goodsImage = this.goodsImage;
     	cloneDto.roundBanner = this.roundBanner;
 
-		cloneDto.salesGoodsTantouId = this.salesGoodsTantouId;
-		cloneDto.salesGoodsTantouName = this.salesGoodsTantouName;
-		cloneDto.salesGoodsTantouSex = this.salesGoodsTantouSex;
-		cloneDto.medicalIntervalDays = this.medicalIntervalDays;
-		cloneDto.treatmentTimeSalesCourseTicketDto = this.treatmentTimeSalesCourseTicketDto;
+    	cloneDto.salesGoodsTantouId = this.salesGoodsTantouId;
+    	cloneDto.salesGoodsTantouName = this.salesGoodsTantouName;
+    	cloneDto.salesGoodsTantouSex = this.salesGoodsTantouSex;
+    	cloneDto.medicalIntervalDays = this.medicalIntervalDays;
 
     	if (this.reservationSpecificEquipmentDtoItems != null) {
     		List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoList = new ArrayList<ReservationSpecificEquipmentDto>();
@@ -633,14 +599,6 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
     		}
     		cloneDto.setReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
     	}
-
-		if (this.processRoundDtoItems != null) {
-			List<ProcessRoundDto> processRoundDtoList = new ArrayList<ProcessRoundDto>();
-			for (ProcessRoundDto processRoundDto : this.processRoundDtoItems) {
-				processRoundDtoList.add(processRoundDto.clone());
-			}
-			cloneDto.setProcessRoundDtoItems(processRoundDtoList);
-		}
     	//ビューティーラッシュ add 2020/12/21 start
     	cloneDto.setStaffIncharge(this.staffIncharge);
     	//ビューティーラッシュ add 2020/12/21 end
@@ -2208,89 +2166,4 @@ public class SalesCourseTicketsDetailsDto implements Serializable {
 	}
 	//ビューティーラッシュ add 2020/12/21 end
 
-	/**
-	 * @return processRoundDtoItems
-	 */
-	public List<ProcessRoundDto> getProcessRoundDtoItems() {
-		return processRoundDtoItems;
-	}
-
-	/**
-	 * @param processRoundDtoItems セットする processRoundDtoItems
-	 */
-	public void setProcessRoundDtoItems(List<ProcessRoundDto> processRoundDtoItems) {
-		this.processRoundDtoItems = processRoundDtoItems;
-	}
-
-	/**
-	 * @return the treatmentTimeSalesCourseTicketDto
-	 */
-	public TreatmentTimeSalesCourseTicketDto getTreatmentTimeSalesCourseTicketDto() {
-		return treatmentTimeSalesCourseTicketDto;
-	}
-
-	/**
-	 * @param treatmentTimeSalesCourseTicketDto the treatmentTimeSalesCourseTicketDto to set
-	 */
-	public void setTreatmentTimeSalesCourseTicketDto(TreatmentTimeSalesCourseTicketDto treatmentTimeSalesCourseTicketDto) {
-		this.treatmentTimeSalesCourseTicketDto = treatmentTimeSalesCourseTicketDto;
-	}
-
-	/**
-	 *
-	 * @return dispTreatmentTime
-	 */
-	public String getDispTreatmentTime() {
-		return dispTreatmentTime;
-	}
-
-	/**
-	 * dispTreatmentTime セットする dispTreatmentTime
-	 * @param dispTreatmentTime
-	 */
-	public void setDispTreatmentTime(String dispTreatmentTime) {
-		this.dispTreatmentTime = dispTreatmentTime;
-	}
-
-	/**
-	 * @return existsProcessTantouFlg
-	 */
-	public boolean isExistsProcessTantouFlg() {
-		return existsProcessTantouFlg;
-	}
-
-	/**
-	 * @param existsProcessTantouFlg セットする existsProcessTantouFlg
-	 */
-	public void setExistsProcessTantouFlg(boolean existsProcessTantouFlg) {
-		this.existsProcessTantouFlg = existsProcessTantouFlg;
-	}
-
-	/**
-	 * @return adjustmentTime
-	 */
-	public Integer getAdjustmentTime() {
-		return adjustmentTime;
-	}
-
-	/**
-	 * @param adjustmentTime セットする adjustmentTime
-	 */
-	public void setAdjustmentTime(Integer adjustmentTime) {
-		this.adjustmentTime = adjustmentTime;
-	}
-
-	/**
-	 * @return workingHours
-	 */
-	public Timestamp getWorkingHours() {
-		return workingHours;
-	}
-
-	/**
-	 * @param workingHours セットする workingHours
-	 */
-	public void setWorkingHours(Timestamp workingHours) {
-		this.workingHours = workingHours;
-	}
 }

@@ -1579,139 +1579,6 @@ tr.table_alt td
 	background-color:#d4d5c9 !important;
 }
 
-.processDetails
-{
-	background:#ffffff;
-}
-
-.processDetails tr td
-{
-	padding-left:10px;
-}
-.processDetails tr th
-{
-	border-right:1px solid #898985;
-	background:#dfe0d8;
-	padding-left:10px;
-	padding-top:5px;
-	padding-bottom:5px;
-}
-
-.processDetails .processDetails_title td
-{
-	padding-top:5px;
-	padding-bottom:5px;
-}
-.processDetails .processDetails_title td.sort
-{
-	white-space: nowrap;
-}
-.processDetails .processDetails_title td.sort p
-{
-	white-space: nowrap;
-}
-
-.processDetails .processDetails_title td.sort:hover
-{
-	cursor:pointer;
-	color:#333333;
-	background-color:#f6f6f4;
-}
-
-
-.processDetails .processDetails_title td.sort01						{ background-image:url(../../../img/hmma/buttons/btn_sort.gif); background-repeat: no-repeat; background-position:right 5px top 50%; box-shadow:1px 0px 0px 0px #dfe0d8 inset,2px 1px 0px 0px #ffffff inset; padding-right:16px; white-space: nowrap;}
-.processDetails .processDetails_title td.sort01:hover				{ cursor:pointer; color:#333333; background-color:#f6f6f4; }
-.processDetails .processDetails_title td.sort01.Upper				{ background-image:url(../../../img/hmma/buttons/btn_upper.gif); }
-.processDetails .processDetails_title td.sort01.Lower				{ background-image:url(../../../img/hmma/buttons/btn_lower.gif); }
-
-
-.processDetails tr.processDetails_title td:hover
-{
-	text-decoration:none;
-}
-
-
-.processDetails tr td a{
-	line-height:18px;
-}
-.processDetails .processDetails_title td
-{
-	color:#333;
-	padding-left:10px;
-	font-weight:bold;
-	background:url(../../../img/hmma/border/white2.gif) no-repeat #dfe0d8;
-	border-bottom:1px solid #babbb3;
-	border-right:1px solid #babbb3;
-}
-
-.processDetails .processDetails_title td a
-{
-	text-decoration:none;
-	color:#333;
-}
-
-.processDetails .processDetails_title td a:hover
-{
-	text-decoration:none;
-	color:#333;
-}
-
-.processDetails .processDetails_title td.end
-{
-	border-right:none;
-}
-
-
-.processDetails td.name
-{
-	width:78px;
-	padding-right:12px;
-	_width:74px;
-	_padding-right:0px;
-}
-
-:root .processDetails td.name
-{
-	width:60px;
-}
-
-
-table.processDetails tr td p
-{
-	font-size:12px;
-	line-height:1.5;
-	padding-top:0px;
-}
-table.processDetails tr td p.case1
-{
-	color:#196cca;
-}
-
-table.processDetails tr td.processDetails
-{
-	width:140px;
-}
-table.processDetails tr td.processDetails p
-{
-	width:140px;
-	overflow:hidden;
-	font-size:10px;
-	color:#6c6d69;
-}
-
-table.processDetails tr td.date p
-{
-	font-size:10px;
-	color:#6c6d69;
-}
-
-.processDetails tr td.processDetails_check
-{
-	padding-left:5px;
-	width:18px;
-	text-align:left;
-}
-
 tr.odd th
 {
 	background-color:#d4d5c9;
@@ -2001,11 +1868,6 @@ ________________________________________________________________________________
 	border-right:none;
 }
 
-.processDetails .processDetails_title td.end
-{
-	border-right:none;
-}
-
 
 /* Footer
 ___________________________________________________________________________________________________ */
@@ -2045,21 +1907,6 @@ ________________________________________________________________________________
 }
 
 .maillist_title_cell a
-{
-	margin-top:-1px;
-	_margin-top:2px;
-	display:block;
-	height:16px;
-	float:left;
-}
-.processDetails_title_cell
-{
-	width:100%;
-	height:100%;
-	cursor:pointer;
-}
-
-.processDetails_title_cell a
 {
 	margin-top:-1px;
 	_margin-top:2px;

@@ -38,7 +38,6 @@ import jp.co.groony.hm.dto.GoodsWorkDto;
 import jp.co.groony.hm.dto.GoodsWorkLinkDto;
 import jp.co.groony.hm.dto.MaterialExpDto;
 import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
-import jp.co.groony.hm.dto.ProcessRoundDto;
 import jp.co.groony.hm.dto.ReceiptGroupingGoodsDto;
 import jp.co.groony.hm.logic.PublicGoodsCdLogic;
 import jp.co.groony.util.GrDate;
@@ -574,12 +573,6 @@ public class Hmma02403Page extends Hmma024Page {
 	@PageScope
 	public boolean otherTabFlg;
 
-	/**
-	 * 工程回目リスト
-	 */
-	@PageScope
-	public List<ProcessRoundDto> processRoundItems;
-
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -1083,41 +1076,6 @@ public class Hmma02403Page extends Hmma024Page {
         	this.selectedTabIndex = this.currentTabIndex;
 		}
 
-		// コースチケットの登録
-		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn) && this.ticketAccountInputFlg
-				&& (null == this.courseTicketsDetailsDto
-						|| null == this.courseTicketsDetailsDto.getProcessRoundItems())) {
-			this.courseTicketsDetailsDto = new CourseTicketsDetailsDto();
-			Integer officeCd = 0;
-			if (null != goodsDetailsItems && goodsDetailsItems.size() > 0) {
-				officeCd = goodsDetailsItems.get(0).getOfficeCd();
-			}
-			List<ProcessRoundDto> prList = hmma02403Logic.getProcessRoundList(this.getHansokuUserDto().getCompanyCd(),
-					officeCd, this.goodsId, 0);
-
-			if (prList != null && prList.size() > 0) {
-
-				// 編集時にHmma02406aで工程金額が表示されないので修正
-				for (ProcessRoundDto processRoundDto : prList) {
-					if (HmConst.MONEY_DIVISION_PRICE.equals(processRoundDto.getMoneyDivisionKbn())) {
-						// 円
-						processRoundDto.setMoney(processRoundDto.getMoneyDivision());
-					} else {
-						// %
-						processRoundDto.setDivision(processRoundDto.getMoneyDivision());
-					}
-				}
-				this.courseTicketsDetailsDto.setProcessRoundItems(prList);
-			}
-		}
-
-		if ((this.processRoundEditKbn == 3 || this.ticketAccountInputFlg) && null != this.courseTicketsDetailsDto
-				&& null != this.courseTicketsDetailsDto.getProcessRoundItems()) {
-			this.processRoundItems = this.courseTicketsDetailsDto.getProcessRoundItems();
-		} else {
-			this.processRoundItems = new ArrayList<ProcessRoundDto>();
-		}
-
 		return null;
 	}
 
@@ -1547,12 +1505,8 @@ public class Hmma02403Page extends Hmma024Page {
 		//コースチケットの更新
 		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn) && !this.ticketAccountInputFlg) {
     		this.hmma02403Logic.updCourseTickets(this);
-    		this.hmma02403Logic.delProcessRound(this, 0);
 		} else {
     		this.hmma02403Logic.delCourseTickets(this);
-    		this.hmma02403Logic.delProcessRoundAfterRoundNo(this, 1);
-			// 会計時指定ではないとき登録
-			this.hmma02403Logic.upsertCourseTicketsDetailProcess(this);
 		}
 
 		//チャージチケットの更新
@@ -1589,11 +1543,9 @@ public class Hmma02403Page extends Hmma024Page {
 			hmma02403Logic.delGoodsSpecificEquipment(this);
 		}
 
-		// 商品工程分配率の登録・更新・削除
-		// 一般技術のみ商品工程が有効
-		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn)
-				&& (HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(this.gdsTicketKbn)
-						|| HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(this.gdsTicketKbn))) {
+		//商品工程分配率の登録・更新・削除
+		//一般技術のみ商品工程が有効
+		if (HmConst.GOODS_SALES_KBN_TECH.equals(this.goodsSalesKbn) && HmConst.GDS_TICKET_KBN_NOT_TICKET.equals(this.gdsTicketKbn)) {
 			hmma02403Logic.updProcessDetails(this);
 		} else {
 			hmma02403Logic.delProcessDetails(this);
@@ -2246,43 +2198,6 @@ public class Hmma02403Page extends Hmma024Page {
 
 		//商品価格画面に遷移
 		return Hmma02406aPage.class;
-	}
-
-	/**
-	 * 画面遷移
-	 * 
-	 * @return
-	 */
-	public Class<?> doHmma02406c() {
-
-		// 詳細画像の並び変え
-		// sortImageFile();
-		this.gdsCourseTicketPriceFlg = HmConst.REGISTER_ALL;
-		this.processRoundEditKbn = 3;
-		// コースチケットの登録
-		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn)) {
-			if (this.ticketAccountInputFlg) {
-				this.gddPriceInputFlg = true;
-			}
-		}
-
-		if (null == this.courseTicketsDetailsDto) {
-			this.courseTicketsDetailsDto = new CourseTicketsDetailsDto();
-		}
-
-		// 施術名称
-		if (!GrStr.isBlank(goodsName)) {
-			this.courseTicketsDetailsDto.setCtdName(goodsName);
-		}
-		// 利用金額
-			this.courseTicketsDetailsDto.setAvailablePrice(0);
-		// 商品工程
-		if (this.processRoundItems != null) {
-			this.courseTicketsDetailsDto.setProcessRoundItems(this.processRoundItems);
-		}
-
-		// 商品価格画面に遷移
-		return Hmma02406cPage.class;
 	}
 
 	/**

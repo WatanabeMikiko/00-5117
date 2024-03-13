@@ -32,7 +32,6 @@ import jp.co.groony.hm.dao.MarketingCouponDao;
 import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDao;
 import jp.co.groony.hm.dao.MonthlyMembershipFeeGoodsDeatailsDao;
 import jp.co.groony.hm.dao.ProcessDetailsDao;
-import jp.co.groony.hm.dao.ProcessRoundDao;
 import jp.co.groony.hm.dto.ApproachGoodsDto;
 import jp.co.groony.hm.dto.ChargeTicketsDto;
 import jp.co.groony.hm.dto.ChmMaterialGroupExpDto;
@@ -55,7 +54,6 @@ import jp.co.groony.hm.dto.MaterialExpDto;
 import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
 import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
-import jp.co.groony.hm.dto.ProcessRoundDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
@@ -135,11 +133,6 @@ public class Hmma02403Logic extends Hmma024Logic {
 	 * 工程詳細DAO
 	 */
 	public ProcessDetailsDao processDetailsDao;
-
-	/**
-	 * 工程回目DAO
-	 */
-	public ProcessRoundDao processRoundDao;
 
 	/**
 	 * オプション商品DAO
@@ -905,23 +898,6 @@ public class Hmma02403Logic extends Hmma024Logic {
 	}
 
 	/**
-	 * 工程回目取得
-	 * 
-	 * @param companyCd
-	 * @param officeCd
-	 * @param goodsId
-	 * @param roundNo
-	 * @return 商品明細リスト
-	 */
-	public List<ProcessRoundDto> getProcessRoundList(Integer companyCd, Integer officeCd, String goodsId,
-			Integer roundNo) {
-		List<ProcessRoundDto> prList = processRoundDao.getProcessListByGoodsIdAndOfficeCd(companyCd, officeCd, goodsId,
-				roundNo);
-
-		return prList;
-	}
-
-	/**
 	 * 月会費更新
 	 *
 	 * @param  ページクラス
@@ -1026,6 +1002,7 @@ public class Hmma02403Logic extends Hmma024Logic {
 		//不要なレコードを削除
 		monthlyMembershipFeeGoodsDeatailsDao.deleteByAfterRoundNo(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(), roundNo);
 	}
+
 	/**
 	 * コースチケット削除
 	 * @param  ページクラス
@@ -1163,69 +1140,6 @@ public class Hmma02403Logic extends Hmma024Logic {
     		}
         	roundNo++;
     	}
-
-    	// Process Round Update
-		if (HmConst.REGISTER_ALL.equals(page.gdsCourseTicketPriceFlg)) {
-			this.processRoundDao.updateDeleteFlgAll(page.goodsDto4Upd.getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(),
-					page.getHansokuUserDto().getHaUserId());
-			for (GoodsDetailsDto gdDto : page.goodsDetailsItems) {
-				for (CourseTicketsDetailsDto ctdDto : page.courseTicketsDetailsDtoItems) {
-					for (ProcessRoundDto prDto : ctdDto.getProcessRoundItems()) {
-						prDto.setCompanyCd(ctdDto.getCompanyCd());
-						prDto.setOfficeCd(gdDto.getOfficeCd());
-						prDto.setPrcGoodsId(ctdDto.getGoodsId());
-						prDto.setPrcRoundNo(ctdDto.getRoundNo());
-						prDto.setProcessSetFlg(HmConst.REGISTER_ALL);
-						ProcessRoundDto selPrDto = this.processRoundDao.selectById(prDto.getCompanyCd(),
-								prDto.getOfficeCd(), prDto.getPrcGoodsId(), prDto.getPrcRoundNo(),
-								prDto.getProcessId());
-						if (selPrDto == null) {
-							prDto.setRegUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setRegDate(GrDate.getSysTimestamp());
-							prDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setTimestamp(GrDate.getSysTimestamp());
-							this.processRoundDao.insert(prDto);
-						} else {
-							prDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setTimestamp(selPrDto.getTimestamp());
-							this.processRoundDao.update(prDto);
-						}
-					}
-				}
-			}
-		} else {
-			for (GoodsDetailsDto gdDto : page.goodsDetailsItems) {
-				for (CourseTicketsDetailsDto ctdDto : page.courseTicketsDetailsDtoItems) {
-					if (ctdDto.getProcessRoundItems() == null) {
-						continue;
-					}
-					this.processRoundDao.updateDeleteFlgUnit(ctdDto.getCompanyCd(), gdDto.getOfficeCd(), ctdDto.getGoodsId(),
-							ctdDto.getRoundNo(), page.getHansokuUserDto().getHaUserId());
-					for (ProcessRoundDto prDto : ctdDto.getProcessRoundItems()) {
-						prDto.setCompanyCd(ctdDto.getCompanyCd());
-						prDto.setOfficeCd(gdDto.getOfficeCd());
-						prDto.setPrcGoodsId(ctdDto.getGoodsId());
-						prDto.setPrcRoundNo(ctdDto.getRoundNo());
-						prDto.setProcessSetFlg(HmConst.REGISTER_UNIT);
-						ProcessRoundDto selPrDto = this.processRoundDao.selectById(prDto.getCompanyCd(),
-								prDto.getOfficeCd(), prDto.getPrcGoodsId(), prDto.getPrcRoundNo(),
-								prDto.getProcessId());
-						if (selPrDto == null) {
-							prDto.setRegUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setRegDate(GrDate.getSysTimestamp());
-							prDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setTimestamp(GrDate.getSysTimestamp());
-							this.processRoundDao.insert(prDto);
-						} else {
-							prDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setTimestamp(selPrDto.getTimestamp());
-							this.processRoundDao.update(prDto);
-						}
-					}
-				}
-			}
-		}
-
     	if(page.isCustomizeRinx()){
     		String realDir = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTDIR_PROPKEY);
         	String srcPath =
@@ -1238,49 +1152,9 @@ public class Hmma02403Logic extends Hmma024Logic {
     	}
     	//不要なレコードを削除
     	courseTicketsDetailsDao.deleteByAfterRoundNo(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(), roundNo);
-    	processRoundDao.deleteByAfterRoundNo(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(), roundNo);
 	}
 
-	/**
-	 * コースチケット詳細の工程
-	 * 
-	 * @param ページクラス
-	 * @throws IOException
-	 *
-	 */
-	public void upsertCourseTicketsDetailProcess(Hmma02403Page page) throws IOException {
 
-		// コースチケット詳細
-		int roundNo = 0;
-		// 会計時指定 - コースチケット詳細の工程
-		if (page.ticketAccountInputFlg) {
-			if (null != page.courseTicketsDetailsDto && null != page.courseTicketsDetailsDto.getProcessRoundItems()) {
-				for (GoodsDetailsDto gdDto : page.goodsDetailsItems) {
-					for (ProcessRoundDto prDto : page.courseTicketsDetailsDto.getProcessRoundItems()) {
-						prDto.setCompanyCd(page.getHansokuUserDto().getCompanyCd());
-						prDto.setOfficeCd(gdDto.getOfficeCd());
-						prDto.setPrcGoodsId(page.goodsDto4Upd.getGdsGoodsId());
-						prDto.setPrcRoundNo(roundNo);
-						prDto.setProcessSetFlg(HmConst.REGISTER_ALL);
-						ProcessRoundDto selPrDto = this.processRoundDao.selectById(prDto.getCompanyCd(),
-								prDto.getOfficeCd(), prDto.getPrcGoodsId(), prDto.getPrcRoundNo(),
-								prDto.getProcessId());
-						if (selPrDto == null) {
-							prDto.setRegUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setRegDate(GrDate.getSysTimestamp());
-							prDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setTimestamp(GrDate.getSysTimestamp());
-							this.processRoundDao.insert(prDto);
-						} else {
-							prDto.setUpdUser(page.getHansokuUserDto().getHaUserId());
-							prDto.setTimestamp(selPrDto.getTimestamp());
-							this.processRoundDao.update(prDto);
-						}
-					}
-				}
-			}
-		}
-	}
 
 	/**
 	 * チャージチケット削除
@@ -1715,28 +1589,6 @@ public class Hmma02403Logic extends Hmma024Logic {
 		for (GoodsDetailsDto gdDto: page.goodsDetailsItems) {
 			this.processDetailsDao.deleteByGoodsId(gdDto.getCompanyCd(), gdDto.getGddGoodsId());
 		}
-	}
-
-	/**
-	 * 工程詳細の削除
-	 *
-	 * @param hmma02403Page
-	 */
-	public void delProcessRound(Hmma02403Page page, Integer roundNo) {
-
-		this.processRoundDao.deleteByGoodsIdRoundNo(page.getHansokuUserDto().getCompanyCd(),
-				page.goodsDto4Upd.getGdsGoodsId(), roundNo);
-	}
-
-	/**
-	 * 工程詳細の削除
-	 *
-	 * @param hmma02403Page
-	 */
-	public void delProcessRoundAfterRoundNo(Hmma02403Page page, Integer roundNo) {
-
-		processRoundDao.deleteByAfterRoundNo(page.getHansokuUserDto().getCompanyCd(), page.goodsDto4Upd.getGdsGoodsId(),
-				roundNo);
 	}
 
 	/**

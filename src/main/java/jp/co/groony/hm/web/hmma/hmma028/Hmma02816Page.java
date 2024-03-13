@@ -879,9 +879,7 @@ public class Hmma02816Page extends Hmma028Page {
 			}
 		}
 
-		if (totalWorkingMinutes > 0) {
-			this.reservationEndTime = GrDate.addMinuteTimestamp(this.reservationStartTime, totalWorkingMinutes);
-		}
+        this.reservationEndTime = GrDate.addMinuteTimestamp(this.reservationStartTime, totalWorkingMinutes);
 
 //		//スタッフ毎の施術目安時間調整を設定、合計を取得
 //		Integer adjustmentTimeTotal =

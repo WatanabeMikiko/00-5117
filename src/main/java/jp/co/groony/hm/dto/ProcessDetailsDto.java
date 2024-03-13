@@ -89,11 +89,6 @@ public class ProcessDetailsDto implements Serializable, Cloneable {
 	private List<SalesGoodsProcessChargeDto> salesGoodsProcessChargeDtoItems;
 
 	/**
-	 * コースチケット商品工程担当者リスト（会計後用）
-	 */
-	private List<SalesCourseTicketProcessChargeDto> salesCourseTicketProcessChargeDtoItems;
-
-	/**
 	 * 工程名称
 	 */
 	private String processName;
@@ -109,11 +104,6 @@ public class ProcessDetailsDto implements Serializable, Cloneable {
 	 * 分配率
 	 */
 	private Integer division;
-
-	/**
-	 * Product Type
-	 */
-	private Integer productType;
 
 	@Override
 	public ProcessDetailsDto clone() {
@@ -419,20 +409,6 @@ public class ProcessDetailsDto implements Serializable, Cloneable {
 	}
 
 	/**
-	 * @param productType セットする productType
-	 */
-	public void setProductType(Integer productType) {
-		this.productType = productType;
-	}
-
-	/**
-	 * @return productType
-	 */
-	public Integer getProductType() {
-		return productType;
-	}
-
-	/**
 	 * @return salesGoodsProcessChargeDtoItems
 	 */
 	public List<SalesGoodsProcessChargeDto> getSalesGoodsProcessChargeDtoItems() {
@@ -447,19 +423,4 @@ public class ProcessDetailsDto implements Serializable, Cloneable {
 		this.salesGoodsProcessChargeDtoItems = salesGoodsProcessChargeDtoItems;
 	}
 
-	/**
-	 * @return salesCourseTicketProcessChargeDtoItems
-	 */
-	public List<SalesCourseTicketProcessChargeDto> getSalesCourseTicketProcessChargeDtoItems() {
-		return salesCourseTicketProcessChargeDtoItems;
-	}
-
-	/**
-	 * @param salesCourseTicketProcessChargeDtoItems セットする
-	 *                                               salesCourseTicketProcessChargeDtoItems
-	 */
-	public void setSalesCourseTicketProcessChargeDtoItems(
-			List<SalesCourseTicketProcessChargeDto> salesCourseTicketProcessChargeDtoItems) {
-		this.salesCourseTicketProcessChargeDtoItems = salesCourseTicketProcessChargeDtoItems;
-	}
 }
