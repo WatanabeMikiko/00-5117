@@ -84,8 +84,7 @@ var getPreId = function(fn, idx) {
 	$("#dspMoneyDivision").addClass("kamehameha");
 
 	//一般技術
-	if((GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked)
-	|| (GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '1' && document.getElementById("gdsGoodsPriceFlg0").checked)){
+	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && ($('#gdsTicketKbn').val() == '0' || $('#gdsTicketKbn').val() == '1') && document.getElementById("gdsGoodsPriceFlg0").checked){
 
 		//商品工程入力可
 		$("#dspMoneyDivision").removeClass("kamehameha");
@@ -615,6 +614,7 @@ var changeGdsTicketKbn = function(){
 	$("#gddPriceInputFlg1").attr("disabled", false);
 
 	$("#gddGoodsPrice").attr("readonly", false);
+	$("#gddGoodsPrice").attr("disabled", false);
 
 	//技術以外
 	if(GOODS_SALES_KBN_TECH != $("#goodsSalesKbn").val()){
@@ -666,6 +666,7 @@ var changeGdsTicketKbn = function(){
 
 		$("#gddGoodsPrice").val($("#totalAvailablePrice-30").val());
 		$("#gddGoodsPrice").attr("readonly", true);
+		$("#gddGoodsPrice").attr("disabled", true);
 
 		if ($("#ticketAccountInputFlg").attr('checked')) {
 			$("#tabs").tabs("disable", 2);	//特定機材
@@ -697,6 +698,7 @@ var changeGdsTicketKbn = function(){
 		$("#gddPriceInputFlg1").attr("disabled", true);
 
 		$("#gddGoodsPrice").attr("readonly", true);
+		$("#gddGoodsPrice").attr("disabled", true);
 
 		$("#tabs").tabs("disable", 2);	//特定機材
 
@@ -880,8 +882,8 @@ var goodsSalesKbnOnClick = function(goodsSalesKbn,initFlg) {
 	$("#dspMoneyDivision").addClass("kamehameha");
 
 	//一般技術
-	if((GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked)
-	|| (GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '1' && document.getElementById("gdsGoodsPriceFlg0").checked)){
+	if(GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '0' && document.getElementById("gdsGoodsPriceFlg0").checked
+	|| GOODS_SALES_KBN_TECH == $("#goodsSalesKbn").val() && $('#gdsTicketKbn').val() == '1' && document.getElementById("gdsGoodsPriceFlg0").checked){
 
     	//商品工程入力可
     	$("#dspMoneyDivision").removeClass("kamehameha");
@@ -949,10 +951,6 @@ var ticketKbnOnClick = function(ticketKbn) {
 		//業務はあるときだけ
 		if(0 < $("#goods_sales_kbn_work").size()){
 			$("#genreUses").removeClass("stay");
-		}
-		//商品工程の入力可
-		if (document.getElementById("gdsGoodsPriceFlg0").checked) {
-			$("#dspMoneyDivision").removeClass("kamehameha");
 		}
 		if ($('#gdsServiceDispKbn0:checked').length == 0 && $('#gdsServiceDispKbn1:checked').length == 0) {
 			$("#gdsServiceDispKbn1").attr("checked", true);

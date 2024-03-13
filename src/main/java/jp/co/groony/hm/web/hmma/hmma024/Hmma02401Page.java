@@ -1863,32 +1863,9 @@ public class Hmma02401Page extends Hmma024Page {
 			             TAKE_OVER_PROPERTIES_02406070809 + ",blnInitFlg")
 	public Class<?> doHmma02406a() {
 
-		// 詳細画像の並び変え
-		sortImageFile();
-		this.gdsGoodsPriceFlg = HmConst.REGISTER_ALL;
-
-		// 金額入力チェック
-		// コースチケット 会計時指定でない場合
-		if (!this.ticketAccountInputFlg) {
-			if (HmConst.REGISTER_ALL.equals(this.gdsGoodsPriceFlg)) {
-				if (!this.gddPriceInputFlg) {
-					if (this.gddGoodsPrice == null) {
-						throw new SRuntimeException("Eapp1241");
-					}
-				}
-			} else {
-				if (this.goodsDetailsItems != null && this.goodsDetailsItems.size() > 0) {
-					for (GoodsDetailsDto gdDto : this.goodsDetailsItems) {
-						if (gdDto.isOfUsePosTerm() && !gdDto.isGddPriceInputFlg() && gdDto.getGddGoodsPrice() == null) {
-							throw new SRuntimeException("Eapp1241");
-						}
-					}
-				} else {
-					throw new SRuntimeException("Eapp1241");
-				}
-			}
-		}
-
+		//詳細画像の並び変え
+        sortImageFile();
+        this.gdsGoodsPriceFlg = HmConst.REGISTER_ALL;
 		// コースチケットの登録
 		if (HmConst.GDS_TICKET_KBN_COURSE_TICKET.equals(gdsTicketKbn)) {
 			if (this.ticketAccountInputFlg) {
