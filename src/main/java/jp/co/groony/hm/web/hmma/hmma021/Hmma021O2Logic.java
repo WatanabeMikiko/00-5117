@@ -4,8 +4,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
-import java.sql.Date;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -89,24 +87,6 @@ public class Hmma021O2Logic extends Hmma021Logic {
 	}
 
 	/**
-	 * 店舗 チャージチケット残高（日単位） 取得
-	 *
-	 * @param 会社コード
-	 * @param オフィスコード
-	 * @param 対象日付
-	 * @param 商品ID
-	 * @return チャージチケット残高
-	 */
-	public Long selectchargeRemainingDays(Integer companyCd, Integer officeCd, Date date, String goodsId) {
-
-		Timestamp tsDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(date), "HOUR");
-
-		Long saleProceeds = this.salesTenpoFormDao.selectChargeRemainingDays(companyCd, officeCd, tsDate, goodsId);
-
-		return saleProceeds;
-	}
-
-	/**
 	 * エクスポートするデータのCSVファイルを作成
 	 *
 	 * @param tmpFolder テンポラリフォルダ
@@ -176,9 +156,9 @@ public class Hmma021O2Logic extends Hmma021Logic {
 
 	/**
 	 * net sales information export processing result directory path
-	 * 
+	 *
 	 * @param companyCd
-	 * 
+	 *
 	 * @throws IOException
 	 */
 	private String getExportResultDirectoryPath(final Integer companyCd) throws IOException {

@@ -412,10 +412,6 @@ public class Hmma021O2Page extends Hmma021Page {
 				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
 				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 			}
-			// チャージチケット 残高合計
-			this.usedTicketReceivableTotal += this.hmma021O2Logic
-					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, targetDate, null);
-
 
 			//純売上(総売上 - 売掛金 + 売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTotalSales() - ntsrDto.getReceivableSales() + ntsrDto.getPaymentReceivable());
@@ -657,7 +653,7 @@ public class Hmma021O2Page extends Hmma021Page {
 
 	/**
 	 * エクスポート
-	 * 
+	 *
 	 * @throws IOException
 	 * @throws ParseException
 	 */

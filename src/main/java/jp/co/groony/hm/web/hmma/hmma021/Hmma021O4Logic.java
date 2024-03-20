@@ -5,8 +5,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Timestamp;
 import java.text.DecimalFormat;
 import java.text.FieldPosition;
 import java.util.ArrayList;
@@ -88,24 +86,6 @@ public class Hmma021O4Logic extends Hmma021Logic {
 	public List<NetSalesReportDto> selectCouseRemainingDays(Integer companyCd, Integer tenpoGroupNo, String startOpenDate, String endOpenDate, boolean isZeinuki) {
 
 		List<NetSalesReportDto> saleProceeds = this.netSalesReportDao.selectStaffCouseRemainingDays(companyCd,tenpoGroupNo,startOpenDate,endOpenDate, isZeinuki);
-
-		return saleProceeds;
-	}
-
-	/**
-	 * 店舗 チャージチケット残高（日単位） 取得
-	 *
-	 * @param 会社コード
-	 * @param オフィスコード
-	 * @param 対象日付
-	 * @param 商品ID
-	 * @return チャージチケット残高
-	 */
-	public Long selectchargeRemainingDays(Integer companyCd, Integer officeCd, Date date, String haUserId) {
-
-		Timestamp tsDate = GrDate.rdownTimestamp(GrDate.dateToTimestamp(date), "HOUR");
-
-		Long saleProceeds = this.netSalesReportDao.selectStaffChargeRemainingDays(companyCd, officeCd, tsDate, haUserId);
 
 		return saleProceeds;
 	}
@@ -232,9 +212,9 @@ public class Hmma021O4Logic extends Hmma021Logic {
 
 	/**
 	 * net sales information export processing result directory path
-	 * 
+	 *
 	 * @param companyCd
-	 * 
+	 *
 	 * @throws IOException
 	 */
 	private String getExportResultDirectoryPath(final Integer companyCd) throws IOException {

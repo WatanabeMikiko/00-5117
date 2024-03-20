@@ -2581,9 +2581,12 @@ public interface NetSalesReportDao {
 			"SELECT " +
 				"sct_sales.company_cd, sct_sales.office_cd, sct_sales.open_date, " +
 				"COALESCE(sale_proceeds, 0) AS sale_proceeds, " +
-				"COALESCE(CASE WHEN sale_proceeds IS NULL OR sale_proceeds = 0 OR sct_sales_tax = 0 THEN 0 " +
-				"ELSE TRUNC(sct_sales_tax::decimal * (sale_proceeds::decimal " +
-				"/ sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
+				"COALESCE(CASE " +
+					"WHEN sale_proceeds = 0 THEN 0 " +
+					// 00-5066 下記と同様にインポートチケットの消費税を10%固定で計算するように修正しました。
+					// https://grny.backlog.com/view/00-5175#comment-355219193
+					"WHEN sct_sales_proceeds = 0 OR sct_sales_tax = 0 THEN TRUNC(sale_proceeds::decimal /11::decimal) " +
+					"ELSE TRUNC(sct_sales_tax::decimal * (sale_proceeds::decimal / sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
 			"FROM ( " +
 				"SELECT " +
 					"sctd.company_cd, sctd.office_cd, od.open_date,  " +
@@ -2592,7 +2595,7 @@ public interface NetSalesReportDao {
 					"COALESCE(s2.consumption_tax, 0) AS sct_sales_tax " +												//コースチケット売上消費税
 				"FROM sctd " +
 
-				"INNER JOIN sal s2 " +
+				"LEFT JOIN sal s2 " +
 				"ON sctd.company_cd = s2.company_cd " +
 				"AND sctd.office_cd = s2.office_cd " +
 				"AND sctd.term_id = s2.sal_term_id " +
@@ -2704,6 +2707,7 @@ public interface NetSalesReportDao {
 				",sct.office_cd " +
 				",sct.term_id " +
 				",sct.sales_course_tickets_no " +
+				",sct.tantou_id " +
 				",sctd.sales_round_no " +
 				",sct.sales_no " +
 				",sct.sales_details_no " +
@@ -2745,18 +2749,22 @@ public interface NetSalesReportDao {
 			"SELECT " +
 				"sct_sales.company_cd, sct_sales.office_cd, sct_sales.ha_user_id,sct_sales.open_date, " +
 				"COALESCE(sale_proceeds, 0) AS sale_proceeds, " +
-				"COALESCE(CASE WHEN sale_proceeds IS NULL OR sale_proceeds = 0 OR sct_sales_tax = 0 THEN 0 " +
-				"ELSE TRUNC(sct_sales_tax::decimal * (sale_proceeds::decimal " +
-				"/ sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
+				"COALESCE(CASE " +
+					"WHEN sale_proceeds = 0 THEN 0 " +
+					// 00-5066 下記と同様にインポートチケットの消費税を10%固定で計算するように修正しました。
+					// https://grny.backlog.com/view/00-5175#comment-355219193
+					"WHEN sct_sales_proceeds = 0 OR sct_sales_tax = 0 THEN TRUNC(sale_proceeds::decimal /11::decimal) " +
+					"ELSE TRUNC(sct_sales_tax::decimal * (sale_proceeds::decimal / sct_sales_proceeds::decimal))END, 0) AS sct_sales_tax " +
+
 			"FROM ( " +
 				"SELECT " +
-					"sctd.company_cd, sctd.office_cd, s2.ha_user_id, od.open_date,  " +
+					"sctd.company_cd, sctd.office_cd, COALESCE(s2.ha_user_id, sctd.tantou_id) AS ha_user_id, od.open_date,  " +
 					"COALESCE(SUM(sctd.sale_proceeds), 0) AS sale_proceeds, " +											//コースチケット残高
 					"COALESCE(s2.sad_sale_proceeds ,0) AS sct_sales_proceeds, " +										//コースチケット売上
 					"COALESCE(s2.consumption_tax, 0) AS sct_sales_tax " +												//コースチケット売上消費税
 				"FROM sctd " +
 
-				"INNER JOIN sal s2 " +
+				"LEFT JOIN sal s2 " +
 				"ON sctd.company_cd = s2.company_cd " +
 				"AND sctd.office_cd = s2.office_cd " +
 				"AND sctd.term_id = s2.sal_term_id " +
@@ -2805,7 +2813,7 @@ public interface NetSalesReportDao {
 					"AND date_trunc('day', COALESCE(sctd.cancel_date, sctd.upd_date)) > date_trunc('day', CAST(od.open_date AS timestamp)))) " +
 				"AND (s2.sal_open_date IS NULL " +
 					"OR s2.sal_open_date <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
-				"GROUP BY sctd.company_cd, sctd.office_cd, s2.ha_user_id, od.open_date, s2.sad_sale_proceeds, s2.consumption_tax " +
+				"GROUP BY sctd.company_cd, sctd.office_cd, s2.ha_user_id, od.open_date, s2.sad_sale_proceeds, s2.consumption_tax, sctd.tantou_id " +
 			") sct_sales  " +
 		") sct_sales_total " +
 		"GROUP BY sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.ha_user_id,sct_sales_total.open_date "

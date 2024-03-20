@@ -249,7 +249,7 @@ public class Hmma021O5Page extends Hmma021Page {
 	 * 画面ID
 	 */
 	private static final String PAGE_ID = "hmma_hmma021_hmma021O5";
-	
+
     /**
      *純売上CSV tempフォルダ(エクスポート)
      */
@@ -411,9 +411,6 @@ public class Hmma021O5Page extends Hmma021Page {
 				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
 				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 			}
-			// チャージチケット 残高合計
-			this.usedTicketReceivableTotal += this.hmma021O5Logic
-					.selectchargeRemainingDays(this.hansokuUserDto.getCompanyCd(), schOfficeCd, this.endDate, ntsrDto.getHaUserId());
 
 			//純売上(総売上 - 売掛金 + 売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTotalSales() - ntsrDto.getReceivableSales() + ntsrDto.getPaymentReceivable());
@@ -968,7 +965,7 @@ public class Hmma021O5Page extends Hmma021Page {
 
 	/**
 	 * エクスポート
-	 * 
+	 *
 	 * @throws IOException
 	 * @throws ParseException
 	 */
