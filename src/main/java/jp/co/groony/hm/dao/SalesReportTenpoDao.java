@@ -6260,7 +6260,7 @@ public interface SalesReportTenpoDao {
 			"and sct.sales_no = s.sal_returned_resheet_no " +
 			"and s.sales_tickets_kbn = 2) " +
 
-			"INNER JOIN sales s2 " +
+			"LEFT JOIN sales s2 " +																						// 00-5199 インポートしたコースチケットは販売時の売上がないのでLEFT JOINに変更する。
 			"ON sct.company_cd = s2.company_cd " +
 			"AND sct.office_cd = s2.office_cd " +
 			"AND sct.term_id = s2.sal_term_id " +
@@ -6282,7 +6282,7 @@ public interface SalesReportTenpoDao {
 			"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(/*e_date*/ AS timestamp))) " +
 			"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(/*e_date*/ AS timestamp))) " +
 			"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(/*e_date*/ AS timestamp)))) " +
-			"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(/*e_date*/ AS timestamp))) " +
+			"AND COALESCE(s2.sal_open_date, date_trunc('day', sct.reg_date)) <= date_trunc('day', CAST(/*e_date*/ AS timestamp)) " +	// 00-5199 インポートしたコースチケットは販売時の売上がないので契約日（登録日）を条件にする。
 			"group by sctd.goods_id) as balance_cource " +
 			"on (balance_cource.goods_id = cource_tickect.gds_goods_id) " +
 
@@ -6732,7 +6732,7 @@ public interface SalesReportTenpoDao {
 		"and sct.sales_no = s.sal_returned_resheet_no " +
 		"and s.sales_tickets_kbn = 2) " +
 
-		"INNER JOIN sales s2 " +
+		"LEFT JOIN sales s2 " +																							// 00-5199 インポートしたコースチケットは販売時の売上がないのでLEFT JOINに変更する。
 		"ON sct.company_cd = s2.company_cd " +
 		"AND sct.office_cd = s2.office_cd " +
 		"AND sct.term_id = s2.sal_term_id " +
@@ -6755,7 +6755,7 @@ public interface SalesReportTenpoDao {
 		"and (sct.cancel_date is null or date_trunc('day', sct.cancel_date)  > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
 		"and (s.sal_returned_open_date is null or date_trunc('day', s.sal_returned_open_date) > date_trunc('day', CAST(/*date*/ AS timestamp))) " +
 		"AND (NOT sct.delete_flag OR (sct.delete_flag AND date_trunc('day', COALESCE(sct.cancel_date,sct.upd_date)) > date_trunc('day', CAST(/*date*/ AS timestamp)))) " +
-		"AND (s2.sal_open_date IS NULL OR s2.sal_open_date <= date_trunc('day', CAST(/*date*/ AS timestamp))) "
+		"AND COALESCE(s2.sal_open_date, date_trunc('day', sct.reg_date)) <= date_trunc('day', CAST(/*date*/ AS timestamp)) "	// 00-5199 インポートしたコースチケットは販売時の売上がないので契約日（登録日）を条件にする。
 	)
 	@Arguments( { "companyCd", "officeCd", "date", "goodsId" })
 	public Long selectCouseRemainingDays( Integer companyCd, Integer officeCd, Timestamp date, String goodsId );
