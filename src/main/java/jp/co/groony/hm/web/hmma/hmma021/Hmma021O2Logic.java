@@ -119,7 +119,7 @@ public class Hmma021O2Logic extends Hmma021Logic {
 			titleLine.add("純売上");
 			titleLine.add("売上");
 			titleLine.add("売掛（未入金分）");
-			titleLine.add("未消化残高");
+			titleLine.add("役務残");
 			titleLine.add("売掛入金");
 			titleLine.add("解約返金金額");
 			// CSV出力

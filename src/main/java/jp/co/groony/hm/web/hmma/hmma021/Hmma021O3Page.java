@@ -405,7 +405,7 @@ public class Hmma021O3Page extends Hmma021Page {
 			ntsrDto.setNetSales(ntsrDto.getTotalSales() - ntsrDto.getReceivableSales() + ntsrDto.getPaymentReceivable());
 			//売上(総売上 - チケット販売売上 + チケット利用)
 			ntsrDto.setUsedTicketsTechSales(ntsrDto.getTotalSales() - ntsrDto.getTicketSales() + ntsrDto.getUsedTicketPriceTotal());
-			//未消化残高(チケット利用残高)
+			//役務残(チケット利用残高)
 			ntsrDto.setUsedTicketReceivable(this.usedTicketReceivableTotal);
 
 		}
