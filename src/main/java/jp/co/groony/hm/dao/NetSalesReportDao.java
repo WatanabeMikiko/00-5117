@@ -2550,6 +2550,7 @@ public interface NetSalesReportDao {
 				",sctd.used_kbn " +
 				",sctd.used_date " +
 				",sct.upd_date " +
+				",sct.reg_date " +
 			"FROM sales_course_tickets_details sctd " +
 
 			"INNER JOIN sales_course_tickets sct " +
@@ -2642,8 +2643,7 @@ public interface NetSalesReportDao {
 				"AND (NOT sctd.delete_flag " +
 					"OR (sctd.delete_flag " +
 					"AND date_trunc('day', COALESCE(sctd.cancel_date, sctd.upd_date)) > date_trunc('day', CAST(od.open_date AS timestamp)))) " +
-				"AND (s2.sal_open_date IS NULL " +
-					"OR s2.sal_open_date <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
+				"AND (COALESCE(s2.sal_open_date,sctd.reg_date) <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
 				"GROUP BY sctd.company_cd, sctd.office_cd, od.open_date, s2.sad_sale_proceeds, s2.consumption_tax " +
 			") sct_sales  " +
 		") sct_sales_total " +
@@ -2718,6 +2718,7 @@ public interface NetSalesReportDao {
 				",sctd.used_kbn " +
 				",sctd.used_date " +
 				",sct.upd_date " +
+				",sct.reg_date " +
 			"FROM sales_course_tickets_details sctd " +
 
 			"INNER JOIN sales_course_tickets sct " +
@@ -2811,8 +2812,7 @@ public interface NetSalesReportDao {
 				"AND (NOT sctd.delete_flag " +
 					"OR (sctd.delete_flag " +
 					"AND date_trunc('day', COALESCE(sctd.cancel_date, sctd.upd_date)) > date_trunc('day', CAST(od.open_date AS timestamp)))) " +
-				"AND (s2.sal_open_date IS NULL " +
-					"OR s2.sal_open_date <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
+				"AND (COALESCE(s2.sal_open_date,sctd.reg_date) <= date_trunc('day', CAST(od.open_date AS timestamp))) " +
 				"GROUP BY sctd.company_cd, sctd.office_cd, s2.ha_user_id, od.open_date, s2.sad_sale_proceeds, s2.consumption_tax, sctd.tantou_id " +
 			") sct_sales  " +
 		") sct_sales_total " +
