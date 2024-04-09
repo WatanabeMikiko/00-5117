@@ -391,15 +391,9 @@ public class Hmma021O3Page extends Hmma021Page {
 			//チケット残高合計
 			this.usedTicketReceivableTotal = 0L;
 			// コースチケット 残高合計
-			if (ntsrDto.getOfficeCd() != null && ntsrDto.getNsOpenDate() == null ) {
-				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + GrDate.dateToStr(this.endDate,"yyyyMMdd"));
-				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
-				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
-			} else {
-				String keyCode = String.valueOf(ntsrDto.getOfficeCd() + GrDate.dateToStr(ntsrDto.getNsOpenDate(),"yyyyMMdd"));
-				Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
-				if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
-			}
+			String keyCode = String.valueOf(ntsrDto.getOfficeCd() + GrDate.dateToStr(this.endDate,"yyyyMMdd"));
+			Long usedTicketReceivable = usedTicketReceivableTotalMap.get(keyCode);
+			if(usedTicketReceivable != null) this.usedTicketReceivableTotal += usedTicketReceivable;
 
 			//純売上(総売上 - 売掛金 + 売掛入金)
 			ntsrDto.setNetSales(ntsrDto.getTotalSales() - ntsrDto.getReceivableSales() + ntsrDto.getPaymentReceivable());
