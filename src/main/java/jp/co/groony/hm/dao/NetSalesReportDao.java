@@ -2571,6 +2571,17 @@ public interface NetSalesReportDao {
 			"AND (NOT sct.delete_flag OR (sct.delete_flag " +
 				"AND date_trunc('day', COALESCE(sct.cancel_date, sct.upd_date)) > /*startOpenDate*/'20230816')) " +
 		") " +
+		", od AS ( " +
+				"SELECT  " +
+					"tgm.company_cd, tgm.office_cd, " +
+					"cast(cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date  " +
+				"FROM days  " +
+				"CROSS JOIN tenpo_group_mapping tgm " +
+				"WHERE  " +
+					"cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'20230815' AS date)  " +
+					"AND tgm.company_cd = /*companyCd*/38 " +
+					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+		" ) " +
 		"SELECT " +
 				"sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.open_date AS ns_open_date,  " +
 			"/*IF isZeinuki*/ " +
@@ -2603,17 +2614,7 @@ public interface NetSalesReportDao {
 				"AND sctd.sales_no = s2.sales_no " +
 				"AND sctd.sales_details_no = s2.sales_details_no " +
 
-				"INNER JOIN (  " +
-					"SELECT  " +
-						"tgm.company_cd, tgm.office_cd, " +
-						"cast(cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date  " +
-					"FROM days  " +
-					"CROSS JOIN tenpo_group_mapping tgm " +
-					"WHERE  " +
-						"cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'20230815' AS date)  " +
-						"AND tgm.company_cd = /*companyCd*/38 " +
-						"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
-					") od " +
+				"INNER JOIN od " +
 				"ON sctd.company_cd = od.company_cd  " +
 				"AND sctd.office_cd = od.office_cd  " +
 
@@ -2739,6 +2740,17 @@ public interface NetSalesReportDao {
 			"AND (NOT sct.delete_flag OR (sct.delete_flag " +
 				"AND date_trunc('day', COALESCE(sct.cancel_date, sct.upd_date)) > /*startOpenDate*/'20230816')) " +
 		") " +
+		", od AS ( " +
+				"SELECT  " +
+					"tgm.company_cd, tgm.office_cd, " +
+					"cast(cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date  " +
+				"FROM days  " +
+				"CROSS JOIN tenpo_group_mapping tgm " +
+				"WHERE  " +
+					"cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'20230815' AS date)  " +
+					"AND tgm.company_cd = /*companyCd*/38 " +
+					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+		") " +
 		"SELECT " +
 			"sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.ha_user_id,sct_sales_total.open_date AS ns_open_date,  " +
 			"/*IF isZeinuki*/ " +
@@ -2772,17 +2784,7 @@ public interface NetSalesReportDao {
 				"AND sctd.sales_no = s2.sales_no " +
 				"AND sctd.sales_details_no = s2.sales_details_no " +
 
-				"INNER JOIN (  " +
-					"SELECT  " +
-						"tgm.company_cd, tgm.office_cd, " +
-						"cast(cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date  " +
-					"FROM days  " +
-					"CROSS JOIN tenpo_group_mapping tgm " +
-					"WHERE  " +
-						"cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'20230815' AS date)  " +
-						"AND tgm.company_cd = /*companyCd*/38 " +
-						"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
-					") od " +
+				"INNER JOIN od " +
 				"ON sctd.company_cd = od.company_cd  " +
 				"AND sctd.office_cd = od.office_cd  " +
 
