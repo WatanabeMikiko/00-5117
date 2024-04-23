@@ -140,7 +140,7 @@ public class Hmma01603Page extends Hmma016Page {
 	 */
 	@PageScope
 	@Required(target="doInsert")
-	@Email(target="doInsert", pattern=HmConst.EMAIL_VALIDATOR_PATTERN)
+	@Email(target="doInsert", pattern=HmConst.EMAIL_VALIDATOR_PATTERN_CHECK)
 	@Length(maximum=100, target="doInsert")
 	public String kyaMailAddress;
 

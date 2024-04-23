@@ -153,7 +153,7 @@ public class Hmml01107Page extends Hmml011Page {
 		ValidatorChain validatorChain = new ValidatorChain();
 
 		EmailValidator email = new EmailValidator();
-		email.setPattern(HmConst.EMAIL_VALIDATOR_PATTERN);
+		email.setPattern(HmConst.EMAIL_VALIDATOR_PATTERN_CHECK);
 		email.setTarget("doNext,doConfirm");
 		email.setMessageId("Wapp5015");
 		validatorChain.add(email);

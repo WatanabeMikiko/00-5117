@@ -135,7 +135,7 @@ public class Hmma028RegistKokyakuPage extends Hmma028Page {
 	 * メールアドレス
 	 */
 	@PageScope
-	@Email(target="doKyaInsert,doKyaInsertKokyakuRegistLink", pattern=HmConst.EMAIL_VALIDATOR_PATTERN)
+	@Email(target="doKyaInsert,doKyaInsertKokyakuRegistLink", pattern=HmConst.EMAIL_VALIDATOR_PATTERN_CHECK)
 	@Length(maximum=100, target="doKyaInsert,doKyaInsertKokyakuRegistLink")
 	public String kyaMailAddress;
 

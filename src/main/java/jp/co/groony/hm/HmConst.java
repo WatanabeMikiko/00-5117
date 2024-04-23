@@ -4873,20 +4873,36 @@ public class HmConst {
 
 	/**
 	 * 正規表現[メールアドレス]
+	 * この正規表現を電子メールアドレスバリデーターに使用しないでください。
 	 */
 	public static final String PATTERN_MAIL_ADDRESS = "[\\w\\.\\-]+@(?:[\\w\\-]+\\.)+[\\w\\-]+";
 
 	/**
 	 * 正規表現[メールアドレス](メールアドレスが含まれている文字列にマッチする)
+	 * この正規表現を電子メールアドレスバリデーターに使用しないでください。
 	 */
 	public static final String PATTERN_MAIL_ADDRESS_IN_STRING = ".*[\\w\\.\\-]+@(?:[\\w\\-]+\\.)+[\\w\\-]+.*";
 
 //	/**
 //	 * 正規表現[メールアドレス]（<a>タグ内のアドレスは含まない。）
+//	 * この正規表現を電子メールアドレスバリデーターに使用しないでください。
 //	 */
 //	public static final String PATTERN_MAIL_ADDRESS_NOT_IN_A_TAG = "^(([^<a]|<[^a]|a[^>]*))*[a-z.-]+@[a-z.-]+";
 
 	public static final String EMAIL_VALIDATOR_PATTERN = "^\\p{ASCII}+@(([-a-zA-Z0-9]+.)*[a-zA-Z]+|[\\d{1,3}.\\d{1,3}.\\d{1,3}.\\d{1,3}])";
+
+	/**
+	 * A regular expression pattern for validating email addresses.
+	 * 
+	 * 下記の条件に当てはまるかチェックしている。
+	 * 1.1文字目がドット(.)で始まらない。
+	 * 2.ドメイン名はドット(.)を含む。
+	 * 3.ドット(.)は2つ以上連続しない。
+	 * 4.ドメイン名は記号を含まない。
+	 * 5.ドット(.)で終わらない。
+	 * 6.アドレスには半角スペースが含まれない
+	 */
+	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$"; 
 
 	/**
 	 * 正規表現[販促ユーザ ID・パスワード用 半角英数+半角記号]

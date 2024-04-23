@@ -1701,7 +1701,7 @@ public class Hmma01791DTask extends HmDTask {
 				// 書式チェック(URL)
 				boolean isUrl = GrStr.isMatchRegularExpression( columnData, HmConst.PATTERN_URL );
 				// 書式チェック(メールアドレス)
-				boolean isMailAddress = GrStr.isMatchRegularExpression( columnData, HmConst.PATTERN_MAIL_ADDRESS );
+				boolean isMailAddress = GrStr.isMatchRegularExpression( columnData, HmConst.EMAIL_VALIDATOR_PATTERN_CHECK );
 				columnData = false == GrStr.isBlank( columnData ) ? columnData : null;
 
 

@@ -252,7 +252,7 @@ public class Hmma01701Page extends Hmma017Page{
 	 * メールアドレス
 	 */
 	@PageScope
-	@Email(target=TARGET_EVENT, pattern=HmConst.EMAIL_VALIDATOR_PATTERN)
+	@Email(target=TARGET_EVENT, pattern=HmConst.EMAIL_VALIDATOR_PATTERN_CHECK)
 	@Length(maximum=100, target=TARGET_EVENT)
 	public String kyaMailAddress;
 	/**

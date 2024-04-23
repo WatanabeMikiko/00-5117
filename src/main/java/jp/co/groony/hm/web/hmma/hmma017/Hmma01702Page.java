@@ -196,7 +196,7 @@ public class Hmma01702Page extends Hmma017Page{
 	 * メールアドレス
 	 */
 	@SubapplicationScope
-	@Email(target="doInsert", pattern=HmConst.EMAIL_VALIDATOR_PATTERN)
+	@Email(target="doInsert", pattern=HmConst.EMAIL_VALIDATOR_PATTERN_CHECK)
 	@Length(maximum=100, target="doInsert")
 	public String kyaMailAddress;
 	/**
