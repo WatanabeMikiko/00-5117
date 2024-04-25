@@ -966,7 +966,6 @@ public class Hmma024F3STask extends HmSTask {
 			feeTicketsDto.setUpdUser(HmConst.BATCH_SYSTEM_USERID);
 			feeTicketsDto.setTimestamp(GrDate.getSysTimestamp());
 			feeTicketsDto.setRegistKbn("0");
-			feeTicketsDto.setMedicalIntervalDays(salesFeeGoodsDetailsDto.getMedicalIntervalDays());
 
 			feeTicketsDtoList.add(feeTicketsDto);
 		}

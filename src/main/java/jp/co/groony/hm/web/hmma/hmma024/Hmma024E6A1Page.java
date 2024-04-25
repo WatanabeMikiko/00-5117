@@ -81,12 +81,6 @@ public class Hmma024E6A1Page extends Hmma024Page {
 	 */
 	@PageScope
 	public Integer saleProceeds;
-	
-	/**
-	 * 最低施術間隔（日数）
-	 */
-	@PageScope
-	public Integer medicalIntervalDays;
 
 	/**
 	 * 更新ユーザ

@@ -141,11 +141,6 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	public String updUserName;
 	
 	/**
-	 * 最低施術間隔（日数）
-	 */
-	private Integer medicalIntervalDays;
-	
-	/**
 	 *
 	 * @return companyCd
 	 */
@@ -557,21 +552,6 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 
 	public void setUpdUserName(String updUserName) {
 		this.updUserName = updUserName;
-	}
-	
-	/**
-	 * @return medicalIntervalDays
-	 */
-	@Column("medical_interval_days")
-	public Integer getMedicalIntervalDays() {
-		return medicalIntervalDays;
-	}
-
-	/**
-	 * @param medicalIntervalDays セットする medicalIntervalDays
-	 */
-	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
-		this.medicalIntervalDays = medicalIntervalDays;
 	}
 
 }

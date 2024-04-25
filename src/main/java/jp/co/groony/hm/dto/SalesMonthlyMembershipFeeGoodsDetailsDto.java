@@ -80,11 +80,6 @@ public class SalesMonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 	private Timestamp timestamp;
 
 	private Integer salResSalesFlg;
-	
-	/**
-	 * 最低施術間隔（日数）
-	 */
-	private Integer medicalIntervalDays;
 
 	/**
 	 * クローン
@@ -107,7 +102,6 @@ public class SalesMonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 		salesMonthlyMembershipFeeGoodsDetailsDto.updUser = this.updUser;
 		salesMonthlyMembershipFeeGoodsDetailsDto.timestamp = this.timestamp;
 		salesMonthlyMembershipFeeGoodsDetailsDto.salResSalesFlg = this.salResSalesFlg;
-		salesMonthlyMembershipFeeGoodsDetailsDto.medicalIntervalDays = this.medicalIntervalDays;
 
 		return salesMonthlyMembershipFeeGoodsDetailsDto;
 	}
@@ -334,21 +328,6 @@ public class SalesMonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 	 */
 	public void setSalResSalesFlg(Integer salResSalesFlg) {
 		this.salResSalesFlg = salResSalesFlg;
-	}
-	
-	/**
-	 * @return medicalIntervalDays
-	 */
-	@Column("medical_interval_days")
-	public Integer getMedicalIntervalDays() {
-		return medicalIntervalDays;
-	}
-
-	/**
-	 * @param medicalIntervalDays セットする medicalIntervalDays
-	 */
-	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
-		this.medicalIntervalDays = medicalIntervalDays;
 	}
 
 }

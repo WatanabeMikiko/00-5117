@@ -65,7 +65,30 @@ public interface SalesMonthlyMembershipFeeGoodsDao {
 	 */
 	@Sql("SELECT CURRVAL('sales_monthly_membership_fee_goods_smmfg_no_seq') AS SEQ")
 	public int getCurrvalSmmfgNoSeq();
-
+	/**
+	 * query to fetch SalesMonthlyMembershipFeeGoodsHistory details
+	 *
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param goodsId
+	 * @return
+	 */
+	@Sql(
+			"select smmfg.company_cd, smmfg .office_cd , smmfg .term_id, smmfg.smmfg_no, o.of_name ,hu.ha_user_name as contract_personnel_name, smmfg .contract_date ,smmfg .kya_name ,smmfg .goods_name ," +
+			"smmfg .sales_posting_day ,smmfg.sale_proceeds ,smmfg .payment_method ,smmfg .use_start_date ,smmfg .usage_frequency , smmfg .deadline , smmfg.next_sales_posting_date, k.kokyaku_cd , k.kya_public_kaiin_no, " +
+			"case when smmfg.payment_method = 1 then '口座引落' " +
+			"when smmfg.payment_method = 2 then 'カード決済' " +
+			"when smmfg.payment_method = 3 then '振込み' end as account_settlement_method " +
+			"from sales_monthly_membership_fee_goods smmfg inner join kokyaku k on smmfg .company_cd = k.company_cd and smmfg.kokyaku_cd = k.kokyaku_cd "+
+			"inner join hansoku_user hu on smmfg.company_cd = hu.company_cd and smmfg.contract_personnel = hu.ha_user_id " +
+			"inner join office o on smmfg.office_cd = o.office_cd where smmfg.company_cd = /*companyCd*/ " +
+			"/*IF officeCd != null */ AND smmfg.office_cd = /*officeCd*/ /*END*/ " +
+			"/*IF termId != null */ AND smmfg.term_id = /*termId*/ /*END*/ " +
+			" and smmfg.smmfg_no = /*smmfgNo*/"
+		)
+	@Arguments( { "companyCd", "officeCd", "termId", "smmfgNo"})
+	public SalesMonthlyMembershipFeeGoodsDto selectSalesMonthlyMembershipFeeDetails(Integer companyCd, Integer officeCd, String termId, Integer smmfgNo );
 	/**
 	 *
 	 * @return SalesMonthlyMembershipFeeGoods
@@ -118,7 +141,7 @@ public interface SalesMonthlyMembershipFeeGoodsDao {
 	 * @return List of SalesMonthlyMembershipFeeGoods
 	 */
 	@Sql("SELECT CASE WHEN smmf.payment_method=1 THEN '口座振替' WHEN smmf.payment_method=2 THEN 'カード決済' WHEN smmf.payment_method=3 THEN '振込み' ELSE '' END as payment_method_name, "
-			+ " (select ha_user_name from hansoku_user hu where company_cd=smmf.company_cd and ha_user_id= smmf.contract_personnel) as contracter, smmf.*, k.kya_public_kaiin_no, k.kya_kaiin_no "
+			+ " (select ha_user_name from hansoku_user hu where company_cd=smmf.company_cd and ha_user_id= smmf.contract_personnel) as contracter,smmf.*,k.kya_public_kaiin_no  "
 			+ "FROM sales_monthly_membership_fee_goods smmf LEFT JOIN kokyaku k ON smmf.kokyaku_cd=k.kokyaku_cd AND smmf.company_cd = k.company_cd "
 			+ "WHERE smmfg_no IS NOT NULL /*IF companyCd != null */ AND smmf.company_cd = /*companyCd*/ /*END*/ "
 			+"AND delete_flag = false "
