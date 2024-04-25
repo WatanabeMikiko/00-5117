@@ -299,16 +299,16 @@ public class Hmma024F3STask extends HmSTask {
 		insertSalesDetails(salesDetailsOut, sales, salesFeeGoodsDto, goodsDetailsDto, hansokuUserDto);
 
 		SalesDetailsTaxDto salesDetailsTaxOut = new SalesDetailsTaxDto();
-		salesDetailsTaxOut = createSalesDetailsTaxDto(salesFeeGoodsDto, salesDetailsTaxOut);
+		salesDetailsTaxOut = createSalesDetailsTaxDto(salesFeeGoodsDto, goodsDetailsDto, salesDetailsTaxOut);
 
 		// 売上時商品消費税額
 		sales.setSalConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
 		salesTax.setCashConsumptionTax(sales.getSalConsumptionTax());
 
-		if (sales.getSalConsumptionTax() == 0) {
+		if (HmConst.TAX_KBN_ZEIKOMI.equals(salesDetailsTaxOut.getConsumptionTaxKbn())) {
 			sales.setSalInConsumptionPrice(salesDetailsTaxOut.getConsumptionTaxPrice());
 			sales.setSalInConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
-		} else if (sales.getSalConsumptionTax() == 1) {
+		} else if (HmConst.TAX_KBN_ZEINUKI.equals(salesDetailsTaxOut.getConsumptionTaxKbn())) {
 			sales.setSalExConsumptionPrice(salesDetailsTaxOut.getConsumptionTaxPrice());
 			sales.setSalExConsumptionTax(salesDetailsTaxOut.getConsumptionTax());
 		}
@@ -1080,23 +1080,20 @@ public class Hmma024F3STask extends HmSTask {
 	 *
 	 * @return SalesDetailsTaxDto
 	 */
-	public SalesDetailsTaxDto createSalesDetailsTaxDto(SalesMonthlyMembershipFeeGoodsDto salesFeeGoodsDto,
+	public SalesDetailsTaxDto createSalesDetailsTaxDto(SalesMonthlyMembershipFeeGoodsDto salesFeeGoodsDto, GoodsDetailsDto gdDto,
 			SalesDetailsTaxDto salesDetailsTaxDto) throws Exception {
-
-		GoodsDetailsDto gdDto = goodsDetailsDao.selectByGoodsId(salesFeeGoodsDto.getCompanyCd(),
-				salesFeeGoodsDto.getOfficeCd(), salesFeeGoodsDto.getGoodsId());
 
 		if (gdDto == null) {
 			return salesDetailsTaxDto;
 		}
 
-		if(null != gdDto.getGddGoodsPriceTaxRate()) {
+		if (null != gdDto.getGddGoodsPriceTaxRate()) {
 			salesDetailsTaxDto.setConsumptionTaxRate(gdDto.getGddGoodsPriceTaxRate().doubleValue());
-			salesDetailsTaxDto.setVatReliefFlag(gdDto.getVatReliefFlag());	//軽減税率フラグ
+			salesDetailsTaxDto.setVatReliefFlag(gdDto.getVatReliefFlag()); // 軽減税率フラグ
 		} else {
 			Float ctrRate = consumptionTaxRateDao.selectCtrRateByCompanyCdDate(salesFeeGoodsDto.getCompanyCd(),
 					GrDate.dateToTimestamp(salesFeeGoodsDto.getNextSalesPostingDate()));
-			if(null != ctrRate) {
+			if (null != ctrRate) {
 				salesDetailsTaxDto.setConsumptionTaxRate(ctrRate.doubleValue());
 			} else {
 				salesDetailsTaxDto.setConsumptionTaxRate(0d);
@@ -1106,7 +1103,7 @@ public class Hmma024F3STask extends HmSTask {
 		// 売上日付から消費税率を取得
 		int taxRate = salesDetailsTaxDto.getConsumptionTaxRate().intValue();
 
-		//売上時税区分(0:税込 1:税抜 2:非課税)
+		// 売上時税区分(0:税込 1:税抜 2:非課税)
 		salesDetailsTaxDto.setConsumptionTaxKbn(gdDto.getStkTaxKbn());
 
 		// 商品ごとの消費税額算出
