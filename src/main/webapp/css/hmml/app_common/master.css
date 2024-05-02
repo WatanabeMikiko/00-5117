@@ -95,6 +95,7 @@ hr.dashed		{border:dashed #e1e1e1; border-width:1px 0 0 0; height:1px; margin:0;
 .header .displaytable > div:nth-last-of-type(1)								{width:60px; text-align:right; overflow:hidden;}
 .header .displaytable > div:nth-last-of-type(1) a							{display:inline-block; float:right;}
 .header .displaytable > div:nth-last-of-type(1) a p							{font-size:10px; color:#414141; white-space:nowrap; }
+.header .displaytable > div:nth-last-of-type(1) a p b						{display:inline-block;width: 41px;text-overflow:ellipsis;overflow:hidden;line-height:1;}
 .header.cancelver .displaytable > div:first-child							{width:70px;}
 .header.cancelver .displaytable > div:first-child a							{width:70px; height:auto; color:#414141;}
 .header.cancelver .displaytable > div h2									{margin-top:4px;}
