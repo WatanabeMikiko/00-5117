@@ -230,11 +230,14 @@ public abstract class Hmmk01008STask extends hmmk010STask {
 			//送信先
 			List<String> sendToList = new ArrayList<String>();
 			sendToList.add(sendMadd);
-
-			//送信情報設定
-			this.hmMailSender.setSendMailInfo(subject, text, sendToList, fromMadd, fromName, null, null, null);
-			//送信
-			this.hmMailSender.sendSimpleMail();
+			try {
+				// 送信情報設定
+				this.hmMailSender.setSendMailInfo(subject, text, sendToList, fromMadd, fromName, null, null, null);
+				// 送信
+				this.hmMailSender.sendSimpleMail();
+			} catch (Exception e) {
+				this.exceptionPrint(e);
+			}
 		}
 
 		clog.info("■■■■■予約受付 メール送信END■■■■■");
