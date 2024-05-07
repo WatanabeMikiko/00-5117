@@ -1467,6 +1467,8 @@ public interface SalesChargeTicketsDao {
 				"AND " +
 				"sct.kaiin_no = /*kaiinNo*/ " +
 				"AND " +
+				"sct.delete_flag = false " +
+				"AND " +
 				"( sct.total_available_price - sct.total_used_price ) > 0 " +
 				"AND " +
 				"( sct.limit_date is null OR to_char( sct.limit_date, 'yyyy/MM/dd' ) >= to_char( now(), 'yyyy/MM/dd' ) ) " +
