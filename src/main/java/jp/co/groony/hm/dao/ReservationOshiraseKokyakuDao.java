@@ -247,27 +247,18 @@ public interface ReservationOshiraseKokyakuDao {
 				"DISTINCT " +
 				"roo.company_cd, " +
 				"roo.reservation_oshirase_id, " +
-				"/*IF lmappMultiLogin*/klr.kokyaku_cd, " +
-				"--ELSE klo.kokyaku_cd,/*END*/ " +
+				"klr.kokyaku_cd, " +
 				"/*userId*/ AS reg_user, " +
 				"current_timestamp AS red_date, " +
 				"/*userId*/ AS upd_user, " +
 				"current_timestamp AS upd_date " +
 			"FROM " +
 				"reservation_oshirase_office roo " +
-			"/*IF lmappMultiLogin*/ " +
 			"INNER JOIN " +
 				"kokyaku_lmapp_registration klr " +
 			"ON " +
 				"roo.company_cd = klr.company_cd " +
 				"AND roo.office_cd = klr.office_cd " +
-			"--ELSE " +
-			"INNER JOIN " +
-				"kokyaku_lmapp_office klo " +
-			"ON " +
-				"roo.company_cd = klo.company_cd " +
-				"AND roo.office_cd = klo.office_cd " +
-			"/*END*/ " +
 			"WHERE " +
 				"roo.company_cd = /*companyCd*/ " +
 				"AND roo.reservation_oshirase_id = /*reservationOshiraseId*/ " +
@@ -284,11 +275,11 @@ public interface ReservationOshiraseKokyakuDao {
 				"	) kom2 \r\n" +
 				"	WHERE kom2.company_cd = roo.company_cd \r\n" +
 				"	AND kom2.office_cd = roo.office_cd \r\n" +
-				"	AND kom2.kokyaku_cd = /*IF lmappMultiLogin*/klr.kokyaku_cd --ELSE klo.kokyaku_cd/*END*/ \r\n" +
+				"	AND kom2.kokyaku_cd = klr.kokyaku_cd \r\n" +
 				") "
 	)
-	@Arguments({"companyCd", "reservationOshiraseId", "userId", "lmappMultiLogin"})
-	public int insertByReservationOshiraseOffice(Integer companyCd, Integer reservationOshiraseId, String userId, boolean lmappMultiLogin);
+	@Arguments({"companyCd", "reservationOshiraseId", "userId"})
+	public int insertByReservationOshiraseOffice(Integer companyCd, Integer reservationOshiraseId, String userId);
 
 	/**
 	 * お知らせIDからLMアプリの登録店舗コードリストを取得
@@ -308,14 +299,14 @@ public interface ReservationOshiraseKokyakuDao {
 				"AND rok.kokyaku_cd = klr.kokyaku_cd " +
 				"AND NOT klr.delete_flag " +
 				"AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
-				"AND EXISTS(" + 
-					"SELECT " + 
+				"AND EXISTS(" +
+					"SELECT " +
 						"1 " +
-					"FROM " + 
+					"FROM " +
 						"kokyaku k " +
-					"WHERE " + 
+					"WHERE " +
 					"klr.company_cd = k.company_cd " +
-					"AND klr.kokyaku_cd = k.kokyaku_cd " + 
+					"AND klr.kokyaku_cd = k.kokyaku_cd " +
 					"AND k.lmapp_push_flg" +
 				") " +
 			"WHERE " +

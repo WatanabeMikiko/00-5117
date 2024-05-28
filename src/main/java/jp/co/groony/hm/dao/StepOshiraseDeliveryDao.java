@@ -165,14 +165,23 @@ public interface StepOshiraseDeliveryDao {
 		"and t2.office_cd = sales.sal_returned_office_cd and t2.sal_term_id = sales.sal_returned_term_id) " +
 		"and t1.sal_kaiin_no = t2.sal_kaiin_no group by t2.sal_kaiin_no)) ksp " +
 		"on (ksp.office_cd = /*officeCd*/ and kokyaku.kya_kaiin_no = ksp.sal_kaiin_no) " +
-		"/*IF !lmappMultiLogin*/inner join kokyaku_lmapp kl on (kl.company_cd = kokyaku.company_cd and kl.kokyaku_cd = kokyaku.kokyaku_cd and kl.fcm_token is not null)/*END*/ " +
 		"where " +
 		"kokyaku.company_cd = /*companyCd*/ and kya_birthday is not null " +
 		"and to_char(to_timestamp(to_char(current_timestamp, 'yyyy') || to_char(kya_birthday, 'mm') || '01', 'yyyymmdd') - CAST(/*stepDay*/ || ' days' AS INTERVAL), 'mmdd') = to_char(current_timestamp, 'mmdd')" +
-		"/*IF lmappMultiLogin*/AND EXISTS(SELECT 1 FROM kokyaku_lmapp_registration klr WHERE kokyaku.company_cd = klr.company_cd AND klr.office_cd = /*officeCd*/ AND kokyaku.kokyaku_cd = klr.kokyaku_cd AND NOT klr.delete_flag AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
-			"AND EXISTS(" + 
-			"SELECT 1 FROM kokyaku k WHERE klr.company_cd = k.company_cd AND klr.kokyaku_cd = k.kokyaku_cd AND k.lmapp_push_flg)" + 
-			")/*END*/ ";
+		"AND EXISTS( " +
+		"	SELECT 1 FROM kokyaku_lmapp_registration klr " +
+		"	WHERE kokyaku.company_cd = klr.company_cd " +
+		"	AND klr.office_cd = /*officeCd*/ " +
+		"	AND kokyaku.kokyaku_cd = klr.kokyaku_cd " +
+		"	AND NOT klr.delete_flag " +
+		"	AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+		"	AND EXISTS( " +
+		"		SELECT 1 FROM kokyaku k " +
+		"		WHERE klr.company_cd = k.company_cd " +
+		"		AND klr.kokyaku_cd = k.kokyaku_cd " +
+		"		AND k.lmapp_push_flg" +
+		"	) " +
+		") ";
 
 	/**
 	 * 誕生月顧客登録件数
@@ -185,8 +194,8 @@ public interface StepOshiraseDeliveryDao {
 		"select count(1) from kokyaku " +
 		SELECT_STEP_MAIL_BIRTHDAY
 		)
-	@Arguments( { "companyCd", "officeCd", "stepDay", "lmappMultiLogin"})
-	public int selectCntStepMailBirthday(Integer companyCd, Integer officeCd, Integer stepDay, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stepDay"})
+	public int selectCntStepMailBirthday(Integer companyCd, Integer officeCd, Integer stepDay);
 
 	/**
 	 * 誕生月顧客登録
@@ -203,8 +212,8 @@ public interface StepOshiraseDeliveryDao {
 		"SELECT /*companyCd*/, /*stmgNo*/, /*stmgSendDatetime*/, kokyaku.kokyaku_cd, /*userId*/, current_timestamp, /*userId*/, current_timestamp FROM kokyaku " +
 		SELECT_STEP_MAIL_BIRTHDAY
 		)
-	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "stmgSendDatetime", "lmappMultiLogin"})
-	public int insertStepMailBirthday(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, Timestamp stmgSendDatetime, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "stmgSendDatetime"})
+	public int insertStepMailBirthday(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, Timestamp stmgSendDatetime);
 
 	/**
 	 * 新規、2回目、3回目来店顧客
@@ -224,7 +233,6 @@ public interface StepOshiraseDeliveryDao {
 		"having count(1) = /*comeCnt*/ " +
 		"and to_char(max(sal_sales_date) + CAST(/*stepDay*/ || ' days' AS INTERVAL), 'yyyymmdd') = to_char(current_timestamp, 'yyyymmdd')) ksp " +
 		"on (kokyaku.kya_kaiin_no = ksp.sal_kaiin_no) " +
-		"/*IF !lmappMultiLogin*/inner join kokyaku_lmapp kl on (kl.company_cd = kokyaku.company_cd and kl.kokyaku_cd = kokyaku.kokyaku_cd and kl.fcm_token is not null)/*END*/ " +
 		"where " +
 // 予約があれば対象に含めない：Where句にNOT IN 方式で追加
 		"kokyaku.company_cd = /*companyCd*/ " +
@@ -232,10 +240,20 @@ public interface StepOshiraseDeliveryDao {
 		"and rsv.office_cd = /*officeCd*/ and to_char(current_timestamp - CAST(/*stepDay*/ || ' days' AS INTERVAL), 'yyyymmdd') < to_char(rsv.upd_date, 'yyyymmdd') " +
 		"and to_char(current_timestamp, 'yyyymmdd') >= to_char(rsv.upd_date, 'yyyymmdd') " +
 		"and rsv.delete_flag = false and rsv.kaiin_no is not null)" +
-		"/*IF lmappMultiLogin*/AND EXISTS(SELECT 1 FROM kokyaku_lmapp_registration klr WHERE kokyaku.company_cd = klr.company_cd AND klr.office_cd = /*officeCd*/ AND kokyaku.kokyaku_cd = klr.kokyaku_cd AND NOT klr.delete_flag AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
-			"AND EXISTS(" + 
-			"SELECT 1 FROM kokyaku k WHERE klr.company_cd = k.company_cd AND klr.kokyaku_cd = k.kokyaku_cd AND k.lmapp_push_flg)" + 
-			")/*END*/ ";
+		"AND EXISTS( " +
+		"	SELECT 1 FROM kokyaku_lmapp_registration klr " +
+		"	WHERE kokyaku.company_cd = klr.company_cd " +
+		"	AND klr.office_cd = /*officeCd*/ " +
+		"	AND kokyaku.kokyaku_cd = klr.kokyaku_cd " +
+		"	AND NOT klr.delete_flag " +
+		"	AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+		"	AND EXISTS( " +
+		"		SELECT 1 FROM kokyaku k " +
+		"		WHERE klr.company_cd = k.company_cd " +
+		"		AND klr.kokyaku_cd = k.kokyaku_cd " +
+		"		AND k.lmapp_push_flg " +
+		"	)" +
+		") ";
 // 予約があれば対象に含めない：Where句にNOT IN 方式で追加
 
 	/**
@@ -250,8 +268,8 @@ public interface StepOshiraseDeliveryDao {
 		"select count(1) from kokyaku " +
 		SELECT_STEP_MAIL_SALES_COMING
 		)
-	@Arguments( { "companyCd", "officeCd", "stepDay", "comeCnt", "lmappMultiLogin"})
-	public int selectCntStepMailSalesComing(Integer companyCd, Integer officeCd, Integer stepDay, Integer comeCnt, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stepDay", "comeCnt"})
+	public int selectCntStepMailSalesComing(Integer companyCd, Integer officeCd, Integer stepDay, Integer comeCnt);
 
 	/**
 	 * 新規、2回目、3回目来店顧客登録
@@ -269,8 +287,8 @@ public interface StepOshiraseDeliveryDao {
 		"SELECT /*companyCd*/, /*stmgNo*/, /*stmgSendDatetime*/, kokyaku.kokyaku_cd, /*userId*/, current_timestamp, /*userId*/, current_timestamp FROM kokyaku " +
 		SELECT_STEP_MAIL_SALES_COMING
 		)
-	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "comeCnt", "stmgSendDatetime", "lmappMultiLogin"})
-	public int insertStepMailSalesComing(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, Integer comeCnt, Timestamp stmgSendDatetime, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "comeCnt", "stmgSendDatetime"})
+	public int insertStepMailSalesComing(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, Integer comeCnt, Timestamp stmgSendDatetime);
 
 	/**
 	 * 4回目以降来店顧客
@@ -290,7 +308,6 @@ public interface StepOshiraseDeliveryDao {
 		"having count(1) >= /*comeCnt*/ " +
 		"and to_char(max(sal_sales_date) + CAST(/*stepDay*/ || ' days' AS INTERVAL), 'yyyymmdd') = to_char(current_timestamp, 'yyyymmdd')) ksp " +
 		"on (kokyaku.kya_kaiin_no = ksp.sal_kaiin_no) " +
-		"/*IF !lmappMultiLogin*/inner join kokyaku_lmapp kl on (kl.company_cd = kokyaku.company_cd and kl.kokyaku_cd = kokyaku.kokyaku_cd and kl.fcm_token is not null)/*END*/ " +
 		"where " +
 // 予約があれば対象に含めない：Where句にNOT IN 方式で追加
 		"kokyaku.company_cd = /*companyCd*/ " +
@@ -299,10 +316,20 @@ public interface StepOshiraseDeliveryDao {
 		"and to_char(current_timestamp, 'yyyymmdd') >= to_char(rsv.upd_date, 'yyyymmdd') " +
 		"and rsv.delete_flag = false and rsv.kaiin_no is not null)" +
 // 予約があれば対象に含めない：Where句にNOT IN 方式で追加
-		"/*IF lmappMultiLogin*/AND EXISTS(SELECT 1 FROM kokyaku_lmapp_registration klr WHERE kokyaku.company_cd = klr.company_cd AND klr.office_cd = /*officeCd*/ AND kokyaku.kokyaku_cd = klr.kokyaku_cd AND NOT klr.delete_flag AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
-			"AND EXISTS(" + 
-			"SELECT 1 FROM kokyaku k WHERE klr.company_cd = k.company_cd AND klr.kokyaku_cd = k.kokyaku_cd AND k.lmapp_push_flg)" + 
-			")/*END*/ ";
+		"AND EXISTS( " +
+		"	SELECT 1 FROM kokyaku_lmapp_registration klr " +
+		"	WHERE kokyaku.company_cd = klr.company_cd " +
+		"	AND klr.office_cd = /*officeCd*/ " +
+		"	AND kokyaku.kokyaku_cd = klr.kokyaku_cd " +
+		"	AND NOT klr.delete_flag " +
+		"	AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+		"	AND EXISTS( " +
+		"		SELECT 1 FROM kokyaku k " +
+		"		WHERE klr.company_cd = k.company_cd " +
+		"		AND klr.kokyaku_cd = k.kokyaku_cd " +
+		"		AND k.lmapp_push_flg " +
+		"	)" +
+		") ";
 
 	/**
 	 * 4回目以降来店顧客登録件数
@@ -316,8 +343,8 @@ public interface StepOshiraseDeliveryDao {
 		"select count(1) from kokyaku " +
 		SELECT_STEP_MAIL_SALES_REPEAT
 		)
-	@Arguments( { "companyCd", "officeCd", "stepDay", "comeCnt", "lmappMultiLogin"})
-	public int selectCntStepMailSalesRepeat(Integer companyCd, Integer officeCd, Integer stepDay, Integer comeCnt, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stepDay", "comeCnt"})
+	public int selectCntStepMailSalesRepeat(Integer companyCd, Integer officeCd, Integer stepDay, Integer comeCnt);
 
 	/**
 	 * 4回目以降来店顧客登録
@@ -335,8 +362,8 @@ public interface StepOshiraseDeliveryDao {
 		"SELECT /*companyCd*/, /*stmgNo*/, /*stmgSendDatetime*/, kokyaku.kokyaku_cd, /*userId*/, current_timestamp, /*userId*/, current_timestamp FROM kokyaku " +
 		SELECT_STEP_MAIL_SALES_REPEAT
 		)
-	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "comeCnt", "stmgSendDatetime", "lmappMultiLogin"})
-	public int insertStepMailSalesRepeat(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, Integer comeCnt, Timestamp stmgSendDatetime, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "comeCnt", "stmgSendDatetime"})
+	public int insertStepMailSalesRepeat(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, Integer comeCnt, Timestamp stmgSendDatetime);
 
 	/**
 	 * 特定商品購入顧客
@@ -374,13 +401,22 @@ public interface StepOshiraseDeliveryDao {
 		"and rank.office_cd = /*officeCd*/ " +
 		"and rank.stgr_goods_id = /*goodsId*/) as ksp " +
 		"on (kokyaku.kya_kaiin_no = ksp.kaiin_no) " +
-		"/*IF !lmappMultiLogin*/inner join kokyaku_lmapp kl on (kl.company_cd = kokyaku.company_cd and kl.kokyaku_cd = kokyaku.kokyaku_cd and kl.fcm_token is not null)/*END*/ " +
 		"where " +
 		"kokyaku.company_cd = /*companyCd*/ " +
-		"/*IF lmappMultiLogin*/AND EXISTS(SELECT 1 FROM kokyaku_lmapp_registration klr WHERE kokyaku.company_cd = klr.company_cd AND klr.office_cd = /*officeCd*/ AND kokyaku.kokyaku_cd = klr.kokyaku_cd AND NOT klr.delete_flag AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " + 
-			"AND EXISTS(" + 
-			"SELECT 1 FROM kokyaku k WHERE klr.company_cd = k.company_cd AND klr.kokyaku_cd = k.kokyaku_cd AND k.lmapp_push_flg)" + 
-			")/*END*/ ";
+		"AND EXISTS( " +
+		"	SELECT 1 FROM kokyaku_lmapp_registration klr " +
+		"	WHERE kokyaku.company_cd = klr.company_cd " +
+		"	AND klr.office_cd = /*officeCd*/ " +
+		"	AND kokyaku.kokyaku_cd = klr.kokyaku_cd " +
+		"	AND NOT klr.delete_flag " +
+		"	AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "' " +
+		"	AND EXISTS( " +
+		"		SELECT 1 FROM kokyaku k " +
+		"		WHERE klr.company_cd = k.company_cd " +
+		"		AND klr.kokyaku_cd = k.kokyaku_cd " +
+		"		AND k.lmapp_push_flg" +
+		"	)" +
+		") ";
 
 	/**
 	 * 特定商品購入顧客登録件数
@@ -394,8 +430,8 @@ public interface StepOshiraseDeliveryDao {
 		"select count(1) from kokyaku " +
 		SELECT_STEP_MAIL_SALES_GOODS
 		)
-	@Arguments( { "companyCd", "officeCd", "stepDay", "goodsId", "lmappMultiLogin"})
-	public int selectCntStepMailGoods(Integer companyCd, Integer officeCd, Integer stepDay, String goodsId, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stepDay", "goodsId"})
+	public int selectCntStepMailGoods(Integer companyCd, Integer officeCd, Integer stepDay, String goodsId);
 
 	/**
 	 * 特定商品購入顧客登録
@@ -413,7 +449,7 @@ public interface StepOshiraseDeliveryDao {
 		"SELECT /*companyCd*/, /*stmgNo*/, /*stmgSendDatetime*/, kokyaku.kokyaku_cd, /*userId*/, current_timestamp, /*userId*/, current_timestamp FROM kokyaku " +
 		SELECT_STEP_MAIL_SALES_GOODS
 		)
-	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "goodsId", "stmgSendDatetime", "lmappMultiLogin"})
-	public int insertStepMailGoods(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, String goodsId, Timestamp stmgSendDatetime, boolean lmappMultiLogin);
+	@Arguments( { "companyCd", "officeCd", "stmgNo", "userId", "stepDay", "goodsId", "stmgSendDatetime"})
+	public int insertStepMailGoods(Integer companyCd, Integer officeCd, Integer stmgNo, String userId, Integer stepDay, String goodsId, Timestamp stmgSendDatetime);
 
 }

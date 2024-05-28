@@ -741,7 +741,6 @@ public interface ReservationDao {
                     "r.reservation_start_time, " +
 				   "o.of_name, " +
 				   "k.kokyaku_cd " +
-				   "/*IF !lmappMultiLogin*/,kl.fcm_token/*END*/ " +
 			  "FROM reservation r " +
 		 "LEFT JOIN kokyaku k " +
 				"ON r.company_cd = k.company_cd " +
@@ -750,8 +749,6 @@ public interface ReservationDao {
 		 "LEFT JOIN office o " +
 				"ON r.company_cd = o.company_cd " +
 			   "AND r.office_cd = o.office_cd " +
-
-		"/*IF !lmappMultiLogin*/inner join kokyaku_lmapp kl on (kl.company_cd = k.company_cd and kl.kokyaku_cd = k.kokyaku_cd and kl.fcm_token is not null)/*END*/ " +
 
 			"WHERE (r.reservation_date - CAST(k.kya_reservation_mail_days || ' days' AS INTERVAL)) = current_date " +
 			"AND NOT r.delete_flag " +
@@ -763,14 +760,20 @@ public interface ReservationDao {
 			"	AND rtm.push_jizen_tuuchi_flg = true \r\n" +
 			") " +
 
-			"/*IF lmappMultiLogin*/AND EXISTS(SELECT 1 FROM kokyaku_lmapp_registration klr WHERE r.company_cd = klr.company_cd AND r.office_cd = klr.office_cd AND k.kokyaku_cd = klr.kokyaku_cd AND NOT klr.delete_flag AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "')/*END*/ " +
+			"AND EXISTS( " +
+			"	SELECT 1 FROM kokyaku_lmapp_registration klr " +
+			"	WHERE r.company_cd = klr.company_cd " +
+			"	AND r.office_cd = klr.office_cd " +
+			"	AND k.kokyaku_cd = klr.kokyaku_cd " +
+			"	AND NOT klr.delete_flag " +
+			"	AND klr.app_status_kbn = '" + HmConst.KOKYAKU_LMAPP_REGISTRATION_USE + "') " +
 
 		  "ORDER BY r.company_cd, (r.reservation_date - CAST(k.kya_reservation_mail_days || ' days' AS INTERVAL)), r.company_cd, r.office_cd, r.term_id, r.reservation_cd " +
 			"/*IF dispCnt!=0*/OFFSET /*dispCntFrom*/0 LIMIT /*dispCnt*/10/*END*/"
 
 			)
-	@Arguments( { "dispCntFrom", "dispCnt", "lmappMultiLogin"})
-	public List<ReservationDto> selectReservationReminderPush(int dispCntFrom, int dispCnt, boolean lmappMultiLogin);
+	@Arguments( { "dispCntFrom", "dispCnt"})
+	public List<ReservationDto> selectReservationReminderPush(int dispCntFrom, int dispCnt);
 
 	/**
 	 * 1日の予約時間（分単位）を取得

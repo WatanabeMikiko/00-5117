@@ -6,6 +6,7 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 
@@ -24,8 +25,8 @@ public abstract class Hmma00512STask extends Hmma00510STask {
 		clog.info("■■■■■特定商品購入後ステップメールLiveMembersお知らせバッチSTART■■■■■");
 
 		boolean wBootFlg = false;
-		String wbootFilePath = "/var/www/default/hm-batch/hm-hmtl/stask/Hmma00512STaskWBoot.ctl";
-		//wbootFilePath = wbootFilePath.replace("/var/www/default/hm-batch/hm-hmtl/stask/", "c:\\aaa\\");
+		HmProp hmProp = new HmProp();
+		String wbootFilePath = hmProp.rPropStr("stask.hmma00512.wbootfile.path");
 
 		// 特定商品購入後ステップメールバッチの２重起動制御ファイルの確認
 		if( true == GrFile.isExistFile( wbootFilePath ) ) {

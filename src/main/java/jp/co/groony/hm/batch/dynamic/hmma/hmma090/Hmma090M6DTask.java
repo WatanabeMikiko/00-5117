@@ -1,23 +1,19 @@
 package jp.co.groony.hm.batch.dynamic.hmma.hmma090;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.io.PrintStream;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.net.URLConnection;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLSession;
-
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.ContentType;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.DefaultHttpClient;
+import org.apache.http.util.EntityUtils;
 import org.apache.log4j.Logger;
 
 import jp.co.groony.hm.HmConst;
@@ -159,16 +155,6 @@ public class Hmma090M6DTask extends HmDTask{
 					pushPageLimit = Integer.parseInt(paramMastDto.getParamValue());
 				}
 
-				//push通知 Authorization
-				String pushAuthorization = "key=aaaa2zhvoxi:apa91bf-kvwnjrzbsgig6lt2wvc8-0lvy6phv3syjgzfojfy7rd8zd6qp9u6monw2lk6b1k49fyxyv382xcybru2yf8kgbttjsuwf7crsbsh9mki35en8k5nms_gxl6rsj4g_hvlbp3g";
-				paramMastDto = this.paramMastDao.selectById("push.authorization");
-				if (paramMastDto != null && paramMastDto.getParamValue() != null) {
-					pushAuthorization = paramMastDto.getParamValue();
-				}
-
-				//LiveMembersアプリ マルチログイン
-				boolean lmappMultiLogin = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(null, null, HmConst.PARAM_LMAPP_MULTI_LOGIN));
-
 				//システム共通プロパティファイルのインスタンス生成
 				HmProp hmProp = new HmProp();
 				String server = hmProp.rPropStr(HmConst.HM_FQDN_NAME);
@@ -180,24 +166,19 @@ public class Hmma090M6DTask extends HmDTask{
 				//公開範囲区分が店舗の場合、該当する店舗の顧客を公開顧客に入れる
 				if("1".equals(reservationOshiraseDto.getRoRangeKbn())) {
 					this.reservationOshiraseKokyakuDao.deleteByOshiraseId(this.pCompanyCd, this.pReservationOshiraseId);
-					this.reservationOshiraseKokyakuDao.insertByReservationOshiraseOffice(this.pCompanyCd, this.pReservationOshiraseId, HmConst.BATCH_SYSTEM_USERID, lmappMultiLogin);
+					this.reservationOshiraseKokyakuDao.insertByReservationOshiraseOffice(this.pCompanyCd, this.pReservationOshiraseId, HmConst.BATCH_SYSTEM_USERID);
 				}
 
 				List<Integer> officeCdList = new ArrayList<Integer>();
-				if(lmappMultiLogin) {
-					if("1".equals(reservationOshiraseDto.getRoRangeKbn())) {
-						List<ReservationOshiraseOfficeDto> rooDtoList = this.reservationOshiraseOfficeDao.selectByOshiraseId(this.pCompanyCd, this.pReservationOshiraseId, null);
-						for(ReservationOshiraseOfficeDto rooDto : rooDtoList) {
-							officeCdList.add(rooDto.getOfficeCd());
-						}
-					}else {
-						officeCdList = this.reservationOshiraseKokyakuDao.selectLmappOfficeCdByOshiraseId(this.pCompanyCd, this.pReservationOshiraseId);
+				if("1".equals(reservationOshiraseDto.getRoRangeKbn())) {
+					List<ReservationOshiraseOfficeDto> rooDtoList = this.reservationOshiraseOfficeDao.selectByOshiraseId(this.pCompanyCd, this.pReservationOshiraseId, null);
+					for(ReservationOshiraseOfficeDto rooDto : rooDtoList) {
+						officeCdList.add(rooDto.getOfficeCd());
 					}
 				}else {
-					officeCdList.add(Integer.valueOf(0));
+					officeCdList = this.reservationOshiraseKokyakuDao.selectLmappOfficeCdByOshiraseId(this.pCompanyCd, this.pReservationOshiraseId);
 				}
 
-				List<ReservationOshiraseKokyakuDto> reservationOshiraseKokyakuDtoList = null;
 				List<KokyakuLmappRegistrationDto> kokyakuLmappRegistrationDtoList = null;
 				List<String> tokenList = null;
 				HashMap<String, Object> pushResults = null;
@@ -211,74 +192,37 @@ public class Hmma090M6DTask extends HmDTask{
 
 					while (true) {
 
-						if(lmappMultiLogin) {
-							kokyakuLmappRegistrationDtoList = this.kokyakuLmappRegistrationDao.selectUseByOfficeCdOshiraseId(this.pCompanyCd, officeCd, this.pReservationOshiraseId, offset, pushPageLimit);
-							if(kokyakuLmappRegistrationDtoList == null || kokyakuLmappRegistrationDtoList.size() == 0) {
-								break;
-							}
-							//対象顧客トークンリスト
-							tokenList = new ArrayList<String>();
-							for (KokyakuLmappRegistrationDto klrDto : kokyakuLmappRegistrationDtoList) {
-								tokenList.add(klrDto.getFcmToken());
-							}
-						}else {
-							reservationOshiraseKokyakuDtoList = this.reservationOshiraseKokyakuDao.selectTokenByOshiraseId(this.pCompanyCd, this.pReservationOshiraseId, offset, pushPageLimit);
-							if (reservationOshiraseKokyakuDtoList == null || reservationOshiraseKokyakuDtoList.size() == 0) {
-								break;
-							}
-
-							//対象顧客トークンリスト
-		                    tokenList = new ArrayList<String>();
-							for (ReservationOshiraseKokyakuDto dto : reservationOshiraseKokyakuDtoList) {
-								tokenList.add(dto.getFcmToken());
-							}
+						kokyakuLmappRegistrationDtoList = this.kokyakuLmappRegistrationDao.selectUseByOfficeCdOshiraseId(this.pCompanyCd, officeCd, this.pReservationOshiraseId, offset, pushPageLimit);
+						if(kokyakuLmappRegistrationDtoList == null || kokyakuLmappRegistrationDtoList.size() == 0) {
+							break;
+						}
+						//対象顧客トークンリスト
+						tokenList = new ArrayList<String>();
+						for (KokyakuLmappRegistrationDto klrDto : kokyakuLmappRegistrationDtoList) {
+							tokenList.add(klrDto.getFcmToken());
 						}
 
 						//push通知
-						pushResults = this.https_push(lmappMultiLogin, pushAuthorization, server, this.pCompanyCd,officeCd, openParam, tokenList);
+						pushResults = this.https_push(server, this.pCompanyCd,officeCd, openParam, tokenList);
 
 						Timestamp pushDate = GrDate.getSysTimestamp();
 
 						//レスポンス
 						if (pushResults != null) {
-							if(lmappMultiLogin) {
-								@SuppressWarnings("unchecked")
-								List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
-								if (resultsList != null && resultsList.size() > 0) {
+							@SuppressWarnings("unchecked")
+							List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
+							if (resultsList != null && resultsList.size() > 0) {
 
-									if (resultsList.size() == tokenList.size()) {
+								if (resultsList.size() == tokenList.size()) {
 
-										//処理結果更新
-										this.insertPushResults(kokyakuLmappRegistrationDtoList, resultsList, openParam, pushDate);
+									//処理結果更新
+									this.insertPushResults(kokyakuLmappRegistrationDtoList, resultsList, openParam, pushDate);
 
-									} else {
-										clog.warn("[executeTask]LM お知らせpush レスポンス 個別処理結果件数不一致 [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
-									}
 								} else {
-									clog.warn("[executeTask]LM お知らせpush レスポンス 個別処理結果無し [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
+									clog.warn("[executeTask]LM お知らせpush レスポンス 個別処理結果件数不一致 [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
 								}
-							}else {
-								//処理件数が一致
-								if (String.valueOf(tokenList.size()).equals(String.valueOf(pushResults.get("success")))) {
-
-									@SuppressWarnings("unchecked")
-									List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
-									if (resultsList != null && resultsList.size() > 0) {
-
-										if (resultsList.size() == tokenList.size()) {
-
-											//処理結果更新
-											this.updatePushResults(reservationOshiraseKokyakuDtoList, resultsList, pushDate);
-
-										} else {
-											clog.warn("[executeTask]LM お知らせpush レスポンス 個別処理結果件数不一致 [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
-										}
-									} else {
-										clog.warn("[executeTask]LM お知らせpush レスポンス 個別処理結果無し [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
-									}
-								} else {
-									clog.warn("[executeTask]LM お知らせpush レスポンス 処理件数が不一致 [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
-								}
+							} else {
+								clog.warn("[executeTask]LM お知らせpush レスポンス 個別処理結果無し [会社CD=" + this.pCompanyCd + " お知らせ=" + this.pReservationOshiraseId  + " offset=" + offset + "]");
 							}
 
 						} else {
@@ -287,10 +231,10 @@ public class Hmma090M6DTask extends HmDTask{
 
 						offset += pushPageLimit;
 
-						tokenList.clear();
+						if (tokenList != null) tokenList.clear();
 						tokenList = null;
 
-						pushResults.clear();
+						if (pushResults != null) pushResults.clear();
 						pushResults = null;
 
 						Thread.sleep(100);
@@ -331,75 +275,70 @@ public class Hmma090M6DTask extends HmDTask{
 	/**
 	 * push通知
 	 *
-	 * @param authorization
+	 * @param server
+	 * @param companyCd
+	 * @param officeCd
+	 * @param openParam
 	 * @param tokenList
-	 * @return
+	 * @return 処理結果。エラーが発生した場合は、nullを返す。
 	 */
-	private HashMap<String, Object> https_push (boolean lmappMultiLogin, String authorization, String server, Integer companyCd, Integer officeCd, String openParam, List<String> tokenList) {
+	private HashMap<String, Object> https_push (String server, Integer companyCd, Integer officeCd, String openParam,
+			List<String> tokenList) {
 
-        String buf = "";
+		DefaultHttpClient httpclient = null;
+		HttpPost post = null;
+		HttpEntity entity = null;
+		ParamMastDto paramMastDto;
+		Map<String, Object> map = null;
+		HashMap<String, Object> data_map;
+		HttpResponse response = null;
+		String strRequestJson = null;
+		String buf = "";
 
-		String urlString = "https://fcm.googleapis.com/fcm/send";
-        try {
-			HttpsURLConnection.setDefaultHostnameVerifier(new HostnameVerifier() {
-				@Override
-				public boolean verify(String hostname, SSLSession session) {
-					return true;
-				}
-			});
-            URL url = new URL(urlString);
-            URLConnection uc = url.openConnection();
-            uc.setDoOutput(true);//POST可能にする
+		try {
+			httpclient = new DefaultHttpClient();
 
-            uc.setRequestProperty("Authorization", authorization);// ヘッダを設定
-            uc.setRequestProperty("Content-Type", "application/json");// ヘッダを設定
-            //uc.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+			// java8サーバ
+			paramMastDto = this.hmCommonLogic.getParam("firebase.message.send.url");
+			post = new HttpPost(paramMastDto.getParamValue());
+			post.setHeader("Content-Type", "application/json; charset=UTF-8");
 
-            OutputStream os = uc.getOutputStream();//POST用のOutputStreamを取得
+			map = new HashMap<String, Object>();
+			map.put("tokenList", tokenList);
+			map.put("title", "Live Members お知らせ");
+			map.put("body", "お知らせが公開されました");
 
-            HashMap<String, Object> map = new HashMap<String, Object>();
+            data_map = new HashMap<String, Object>();
+			data_map.put("server", server);
+			data_map.put("companyCd", companyCd.toString());
+			data_map.put("officeCd", officeCd.toString());
+			data_map.put("openParam", openParam);
+			map.put("data", data_map);
 
-            //顧客リスト
-            map.put("registration_ids", (String[])tokenList.toArray(new String[0]));
-            map.put("content_available", true);
-            map.put("priority", "high");
+			strRequestJson = JSON.encode(map);
+			post.setEntity(new StringEntity(strRequestJson, ContentType.APPLICATION_JSON));
 
-            //push内容
-            HashMap<String, Object> notification_map = new HashMap<String, Object>();
-            notification_map.put("title", "Live Members お知らせ");
-            notification_map.put("body", "お知らせが公開されました。");
-            notification_map.put("sound", "default");
-            map.put("notification", notification_map);
-
-            HashMap<String, Object> data_map = new HashMap<String, Object>();
-			if(lmappMultiLogin) {
-				data_map.put("server", server);
-				data_map.put("companyCd", companyCd);
-				data_map.put("officeCd", officeCd);
+			response = httpclient.execute(post);
+	        if(response.getStatusLine().getStatusCode() != 200 ){
+				clog.error("[executeTask]LM お知らせpush タスクを終了します。HTTPステータスコード:"
+						+ response.getStatusLine().getStatusCode());
 			}
-            data_map.put("openParam", openParam);
-            map.put("data", data_map);
 
-            PrintStream ps = new PrintStream(os, false, "UTF-8");
-            ps.print(JSON.encode( map ));//データをPOSTする
-            ps.close();
+			entity = response.getEntity();
+			if (entity != null) {
+				buf = EntityUtils.toString(entity);
+				EntityUtils.consume(entity);
+				post.abort();
+			}
 
-            InputStream is = uc.getInputStream();//POSTした結果を取得
-            BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-            String s = "";
-            while ((s = reader.readLine()) != null) {
-            	buf += s;
-            }
-            reader.close();
+		} catch (Exception e) {
+			clog.error("[executeTask]LM お知らせpush タスクを終了します。", e);
+			return null;
+		} finally {
+			httpclient.getConnectionManager().shutdown();
+		}
 
-        } catch (MalformedURLException e) {
-            clog.error("[executeTask]LM お知らせpush タスクを終了します。（Invalid URL format: " + urlString);
-
-        } catch (IOException e) {
-            clog.error("[executeTask]LM お知らせpush タスクを終了します。（Can't connect to " + urlString);
-        }
-
-        return JSON.decode( buf );
+		return JSON.decode( buf );
 	}
 
 	/**

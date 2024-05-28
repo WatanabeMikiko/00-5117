@@ -1,23 +1,18 @@
 package jp.co.groony.hm.batch.statical.hmma.hmma005;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.io.PrintStream;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.net.URLConnection;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLSession;
-
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.ContentType;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.DefaultHttpClient;
+import org.apache.http.util.EntityUtils;
 import org.apache.log4j.Logger;
 
 import jp.co.groony.hm.HmConst;
@@ -30,7 +25,6 @@ import jp.co.groony.hm.dao.StepSendMailMagazineDao;
 import jp.co.groony.hm.dto.KokyakuLmappPushResultsDto;
 import jp.co.groony.hm.dto.KokyakuLmappRegistrationDto;
 import jp.co.groony.hm.dto.ParamMastDto;
-import jp.co.groony.hm.dto.StepOshiraseDeliveryDto;
 import jp.co.groony.hm.dto.StepSendMailMagazineDto;
 import jp.co.groony.hm.logic.HmCommonLogic;
 import jp.co.groony.hm.util.HmProp;
@@ -107,16 +101,6 @@ public abstract class Hmma00510STask extends HmSTask {
 				pushPageLimit = Integer.parseInt(paramMastDto.getParamValue());
 			}
 
-			//push通知 Authorization
-			String pushAuthorization = "key=aaaa2zhvoxi:apa91bf-kvwnjrzbsgig6lt2wvc8-0lvy6phv3syjgzfojfy7rd8zd6qp9u6monw2lk6b1k49fyxyv382xcybru2yf8kgbttjsuwf7crsbsh9mki35en8k5nms_gxl6rsj4g_hvlbp3g";
-			paramMastDto = this.paramMastDao.selectById("push.authorization");
-			if (paramMastDto != null && paramMastDto.getParamValue() != null) {
-				pushAuthorization = paramMastDto.getParamValue();
-			}
-
-			//LiveMembersアプリ マルチログイン
-			boolean lmappMultiLogin = HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(null, null, HmConst.PARAM_LMAPP_MULTI_LOGIN));
-
 			//システム共通プロパティファイルのインスタンス生成
 			HmProp hmProp = new HmProp();
 			String server = hmProp.rPropStr(HmConst.HM_FQDN_NAME);
@@ -128,7 +112,7 @@ public abstract class Hmma00510STask extends HmSTask {
 				if(stepSendMailMagazineDto.isStmgOshiraseFlag()) {
 
 					//対象顧客件数
-					cnt = this.getTargetKokyakuCount(stepSendMailMagazineDto, lmappMultiLogin);
+					cnt = this.getTargetKokyakuCount(stepSendMailMagazineDto);
 
 					clog.info("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]対象顧客件数：" + cnt + " [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + "]" );
 					if (cnt == 0) {
@@ -138,84 +122,48 @@ public abstract class Hmma00510STask extends HmSTask {
 					stepSendMailMagazineDto.setStmgSendDatetime(GrDate.getSysTimestamp());
 
 					//今回宛先登録
-					this.insertStepOshiraseDelivery(stepSendMailMagazineDto, lmappMultiLogin);
+					this.insertStepOshiraseDelivery(stepSendMailMagazineDto);
 
 					//プッシュ通知を開くパラメータ
 					String openParam = "steposhirase-" + stepSendMailMagazineDto.getCompanyCd() + "-" + stepSendMailMagazineDto.getStmgNo() + "-" + stepSendMailMagazineDto.getStmgSendDatetime().getTime();
 
-					List<StepOshiraseDeliveryDto> stepOshiraseDeliveryDtoList = null;
 					List<KokyakuLmappRegistrationDto> kokyakuLmappRegistrationDtoList = null;
 					List<String> tokenList = null;
 					HashMap<String, Object> pushResults = null;
 					while (true) {
 
-						if(lmappMultiLogin) {
-							kokyakuLmappRegistrationDtoList = this.kokyakuLmappRegistrationDao.selectSteposhiraseByStmgNoStmgSendDatetime(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getStmgNo(), stepSendMailMagazineDto.getStmgSendDatetime(), offset, pushPageLimit);
-							if(kokyakuLmappRegistrationDtoList == null || kokyakuLmappRegistrationDtoList.size() == 0) {
-								break;
-							}
-							//対象顧客トークンリスト
-							tokenList = new ArrayList<String>();
-							for (KokyakuLmappRegistrationDto dto : kokyakuLmappRegistrationDtoList) {
-								tokenList.add(dto.getFcmToken());
-							}
-						}else {
-							stepOshiraseDeliveryDtoList = this.stepOshiraseDeliveryDao.selectByStmgNoStmgSendDatetime(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getStmgNo(), stepSendMailMagazineDto.getStmgSendDatetime(), offset, pushPageLimit);
-							if (stepOshiraseDeliveryDtoList == null || stepOshiraseDeliveryDtoList.size() == 0) {
-								break;
-							}
-							//対象顧客トークンリスト
-							tokenList = new ArrayList<String>();
-							for (StepOshiraseDeliveryDto dto : stepOshiraseDeliveryDtoList) {
-								tokenList.add(dto.getFcmToken());
-							}
+						kokyakuLmappRegistrationDtoList = this.kokyakuLmappRegistrationDao.selectSteposhiraseByStmgNoStmgSendDatetime(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getStmgNo(), stepSendMailMagazineDto.getStmgSendDatetime(), offset, pushPageLimit);
+						if(kokyakuLmappRegistrationDtoList == null || kokyakuLmappRegistrationDtoList.size() == 0) {
+							break;
+						}
+						//対象顧客トークンリスト
+						tokenList = new ArrayList<String>();
+						for (KokyakuLmappRegistrationDto dto : kokyakuLmappRegistrationDtoList) {
+							tokenList.add(dto.getFcmToken());
 						}
 
 						//push通知
-						pushResults = this.https_push(lmappMultiLogin, pushAuthorization, server, openParam, tokenList, stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(), stepSendMailMagazineDto.getStmgNo(), stepSendMailMagazineDto.getStmgSendDatetime());
+						pushResults = this.https_push(server, openParam, tokenList,
+								stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd());
 
 						Timestamp pushDate = GrDate.getSysTimestamp();
 
 						//レスポンス
 						if (pushResults != null) {
-							if(lmappMultiLogin) {
-								@SuppressWarnings("unchecked")
-								List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
-								if (resultsList != null && resultsList.size() > 0) {
+							@SuppressWarnings("unchecked")
+							List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
+							if (resultsList != null && resultsList.size() > 0) {
 
-									if (resultsList.size() == tokenList.size()) {
+								if (resultsList.size() == tokenList.size()) {
 
-										//処理結果更新
-										this.insertPushResults(kokyakuLmappRegistrationDtoList, resultsList, openParam, pushDate);
+									//処理結果更新
+									this.insertPushResults(kokyakuLmappRegistrationDtoList, resultsList, openParam, pushDate);
 
-									} else {
-										clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 個別処理結果件数不一致 [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
-									}
 								} else {
-									clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 個別処理結果無し [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
+									clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 個別処理結果件数不一致 [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
 								}
-							}else {
-								//処理件数が一致
-								if (String.valueOf(tokenList.size()).equals(String.valueOf(pushResults.get("success")))) {
-
-									@SuppressWarnings("unchecked")
-									List<HashMap<String, Object>> resultsList = (List<HashMap<String, Object>>)pushResults.get("results");
-									if (resultsList != null && resultsList.size() > 0) {
-
-										if (resultsList.size() == tokenList.size()) {
-
-											//処理結果更新
-											this.updatePushResults(stepOshiraseDeliveryDtoList, resultsList, pushDate);
-
-										} else {
-											clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 個別処理結果件数不一致 [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
-										}
-									} else {
-										clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 個別処理結果無し [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
-									}
-								} else {
-									clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 処理件数が不一致 [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
-								}
+							} else {
+								clog.warn("◆" + stepItemNameArray[stepItemCd] + "◆[startSendStepOshirase]ステップメールLMお知らせpush レスポンス 個別処理結果無し [ステップメール番号=" + stepSendMailMagazineDto.getStmgNo() + " offset=" + offset + "]" );
 							}
 
 						} else {
@@ -224,10 +172,10 @@ public abstract class Hmma00510STask extends HmSTask {
 
 						offset += pushPageLimit;
 
-						tokenList.clear();
+						if (tokenList != null) tokenList.clear();
 						tokenList = null;
 
-						pushResults.clear();
+						if (pushResults != null) pushResults.clear();
 						pushResults = null;
 
 						Thread.sleep(100);
@@ -251,8 +199,10 @@ public abstract class Hmma00510STask extends HmSTask {
 	/**
 	 * 対象顧客件数の取得
 	 *
+	 * @param stepSendMailMagazineDto
+	 * @return
 	 */
-	private int getTargetKokyakuCount(StepSendMailMagazineDto stepSendMailMagazineDto, boolean lmappMultiLogin){
+	private int getTargetKokyakuCount(StepSendMailMagazineDto stepSendMailMagazineDto){
 
 		int cnt = 0;
 
@@ -261,37 +211,37 @@ public abstract class Hmma00510STask extends HmSTask {
 
 			//誕生月ステップメール
 			cnt = this.stepOshiraseDeliveryDao.selectCntStepMailBirthday(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
-					stepSendMailMagazineDto.getStmgStepDay(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay());
 
 		} else if (HmConst.STEP_MAIL_GOODS.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//特定商品ステップメール
 			cnt = this.stepOshiraseDeliveryDao.selectCntStepMailGoods(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
-					stepSendMailMagazineDto.getStmgStepDay(), stepSendMailMagazineDto.getStmgGoodsId(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), stepSendMailMagazineDto.getStmgGoodsId());
 
 		} else if (HmConst.STEP_MAIL_FIRST_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//新規来店ステップメール
 			cnt = this.stepOshiraseDeliveryDao.selectCntStepMailSalesComing(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
-					stepSendMailMagazineDto.getStmgStepDay(), 1, lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 1);
 
 		} else if (HmConst.STEP_MAIL_SECOND_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//2回目来店ステップメール
 			cnt = this.stepOshiraseDeliveryDao.selectCntStepMailSalesComing(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
-					stepSendMailMagazineDto.getStmgStepDay(), 2, lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 2);
 
 		} else if (HmConst.STEP_MAIL_THIRD_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//3回目来店ステップメール
 			cnt = this.stepOshiraseDeliveryDao.selectCntStepMailSalesComing(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
-					stepSendMailMagazineDto.getStmgStepDay(), 3, lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 3);
 
 		} else if (HmConst.STEP_MAIL_FOURTH_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//4回目以降来店ステップメール
 			cnt = this.stepOshiraseDeliveryDao.selectCntStepMailSalesRepeat(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
-					stepSendMailMagazineDto.getStmgStepDay(), 4, lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 4);
 
 		}
 
@@ -302,8 +252,10 @@ public abstract class Hmma00510STask extends HmSTask {
 	 * ステップメール配信先の登録
 	 *
 	 * ※トランザクション
+	 * @param stepSendMailMagazineDto
+	 * @return
 	 */
-	private void insertStepOshiraseDelivery(StepSendMailMagazineDto stepSendMailMagazineDto, boolean lmappMultiLogin){
+	private void insertStepOshiraseDelivery(StepSendMailMagazineDto stepSendMailMagazineDto){
 
 		//ステップメール配信先作成
 		if (HmConst.STEP_MAIL_BIRTHDAY.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
@@ -311,42 +263,42 @@ public abstract class Hmma00510STask extends HmSTask {
 			//誕生月ステップメール
 			this.stepOshiraseDeliveryDao.insertStepMailBirthday(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
 					stepSendMailMagazineDto.getStmgNo(), HmConst.BATCH_SYSTEM_USERID,
-					stepSendMailMagazineDto.getStmgStepDay(), stepSendMailMagazineDto.getStmgSendDatetime(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), stepSendMailMagazineDto.getStmgSendDatetime());
 
 		} else if (HmConst.STEP_MAIL_GOODS.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//特定商品ステップメール
 			this.stepOshiraseDeliveryDao.insertStepMailGoods(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
 					stepSendMailMagazineDto.getStmgNo(), HmConst.BATCH_SYSTEM_USERID,
-					stepSendMailMagazineDto.getStmgStepDay(), stepSendMailMagazineDto.getStmgGoodsId(), stepSendMailMagazineDto.getStmgSendDatetime(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), stepSendMailMagazineDto.getStmgGoodsId(), stepSendMailMagazineDto.getStmgSendDatetime());
 
 		} else if (HmConst.STEP_MAIL_FIRST_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//新規来店ステップメール
 			this.stepOshiraseDeliveryDao.insertStepMailSalesComing(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
 					stepSendMailMagazineDto.getStmgNo(), HmConst.BATCH_SYSTEM_USERID,
-					stepSendMailMagazineDto.getStmgStepDay(), 1, stepSendMailMagazineDto.getStmgSendDatetime(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 1, stepSendMailMagazineDto.getStmgSendDatetime());
 
 		} else if (HmConst.STEP_MAIL_SECOND_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//2回目来店ステップメール
 			this.stepOshiraseDeliveryDao.insertStepMailSalesComing(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
 					stepSendMailMagazineDto.getStmgNo(), HmConst.BATCH_SYSTEM_USERID,
-					stepSendMailMagazineDto.getStmgStepDay(), 2, stepSendMailMagazineDto.getStmgSendDatetime(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 2, stepSendMailMagazineDto.getStmgSendDatetime());
 
 		} else if (HmConst.STEP_MAIL_THIRD_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//3回目来店ステップメール
 			this.stepOshiraseDeliveryDao.insertStepMailSalesComing(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
 					stepSendMailMagazineDto.getStmgNo(), HmConst.BATCH_SYSTEM_USERID,
-					stepSendMailMagazineDto.getStmgStepDay(), 3, stepSendMailMagazineDto.getStmgSendDatetime(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 3, stepSendMailMagazineDto.getStmgSendDatetime());
 
 		} else if (HmConst.STEP_MAIL_FOURTH_SALES.equals(stepSendMailMagazineDto.getStmgStepItemCd())) {
 
 			//4回目以降来店ステップメール
 			this.stepOshiraseDeliveryDao.insertStepMailSalesRepeat(stepSendMailMagazineDto.getCompanyCd(), stepSendMailMagazineDto.getOfficeCd(),
 					stepSendMailMagazineDto.getStmgNo(), HmConst.BATCH_SYSTEM_USERID,
-					stepSendMailMagazineDto.getStmgStepDay(), 4, stepSendMailMagazineDto.getStmgSendDatetime(), lmappMultiLogin);
+					stepSendMailMagazineDto.getStmgStepDay(), 4, stepSendMailMagazineDto.getStmgSendDatetime());
 		}
 
 	}
@@ -355,96 +307,70 @@ public abstract class Hmma00510STask extends HmSTask {
 	/**
 	 * push通知
 	 *
-	 * @param authorization
+	 * @param server
+	 * @param openParam
 	 * @param tokenList
-	 * @return
+	 * @param companyCd
+	 * @param officeCd
+	 * @return 処理結果。エラーが発生した場合は、nullを返す。
 	 */
-	private HashMap<String, Object> https_push (boolean lmappMultiLogin, String authorization, String server, String openParam, List<String> tokenList, Integer companyCd, Integer officeCd, Integer stmgNo, Timestamp stmgSendDatetime) {
+	private HashMap<String, Object> https_push (String server, String openParam,
+			List<String> tokenList, Integer companyCd, Integer officeCd) {
 
+		DefaultHttpClient httpclient = null;
+		HttpPost post = null;
+		HttpEntity entity = null;
+		ParamMastDto paramMastDto;
+		Map<String, Object> map = null;
+		HashMap<String, Object> data_map;
+		HttpResponse response = null;
+		String strRequestJson = null;
 		String buf = "";
 
-		String urlString = "https://fcm.googleapis.com/fcm/send";
 		try {
-			HttpsURLConnection.setDefaultHostnameVerifier(new HostnameVerifier() {
-				@Override
-				public boolean verify(String hostname, SSLSession session) {
-					return true;
-				}
-			});
-			URL url = new URL(urlString);
-			URLConnection uc = url.openConnection();
-			uc.setDoOutput(true);//POST可能にする
+			httpclient = new DefaultHttpClient();
 
-			uc.setRequestProperty("Authorization", authorization);// ヘッダを設定
-			uc.setRequestProperty("Content-Type", "application/json");// ヘッダを設定
+			// java8サーバ
+			paramMastDto = this.hmCommonLogic.getParam("firebase.message.send.url");
+			post = new HttpPost(paramMastDto.getParamValue());
+			post.setHeader("Content-Type", "application/json; charset=UTF-8");
 
-			OutputStream os = uc.getOutputStream();//POST用のOutputStreamを取得
+			map = new HashMap<String, Object>();
+			map.put("tokenList", tokenList);
+			map.put("title", "Live Members お知らせ");
+			map.put("body", "お知らせが公開されました");
 
-			HashMap<String, Object> map = new HashMap<String, Object>();
-
-			//顧客リスト
-			map.put("registration_ids", (String[])tokenList.toArray(new String[0]));
-			map.put("content_available", true);
-			map.put("priority", "high");
-
-			//push内容
-			HashMap<String, Object> notification_map = new HashMap<String, Object>();
-			notification_map.put("title", "Live Members お知らせ");
-			notification_map.put("body", "お知らせが公開されました。");
-			notification_map.put("sound", "default");
-			map.put("notification", notification_map);
-
-			HashMap<String, Object> data_map = new HashMap<String, Object>();
-			if(lmappMultiLogin) {
-				data_map.put("server", server);
-				data_map.put("companyCd", companyCd);
-				data_map.put("officeCd", officeCd);
-			}
+            data_map = new HashMap<String, Object>();
+			data_map.put("server", server);
+			data_map.put("companyCd", companyCd.toString());
+			data_map.put("officeCd", officeCd.toString());
 			data_map.put("openParam", openParam);
 			map.put("data", data_map);
 
-			PrintStream ps = new PrintStream(os, false, "UTF-8");
-			ps.print(JSON.encode( map ));//データをPOSTする
-			ps.close();
+			strRequestJson = JSON.encode(map);
+			post.setEntity(new StringEntity(strRequestJson, ContentType.APPLICATION_JSON));
 
-			InputStream is = uc.getInputStream();//POSTした結果を取得
-			BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-			String s = "";
-			while ((s = reader.readLine()) != null) {
-				buf += s;
+			response = httpclient.execute(post);
+	        if(response.getStatusLine().getStatusCode() != 200 ){
+				clog.error("[executeTask]LM お知らせpush タスクを終了します。HTTPステータスコード:"
+						+ response.getStatusLine().getStatusCode());
 			}
-			reader.close();
 
-		} catch (MalformedURLException e) {
-			clog.error("[executeTask]LM お知らせpush タスクを終了します。（Invalid URL format: " + urlString);
+			entity = response.getEntity();
+			if (entity != null) {
+				buf = EntityUtils.toString(entity);
+				EntityUtils.consume(entity);
+				post.abort();
+			}
 
-		} catch (IOException e) {
-			clog.error("[executeTask]LM お知らせpush タスクを終了します。（Can't connect to " + urlString);
+		} catch (Exception e) {
+			clog.error("[executeTask]LM お知らせpush タスクを終了します。", e);
+			return null;
+		} finally {
+			httpclient.getConnectionManager().shutdown();
 		}
 
 		return JSON.decode( buf );
-	}
-
-	/**
-	 * 処理結果更新
-	 * @param stepOshiraseDeliveryDtoList
-	 * @param resultsList
-	 * @param pushDate
-	 * @throws InterruptedException
-	 */
-	public void updatePushResults(List<StepOshiraseDeliveryDto> stepOshiraseDeliveryDtoList, List<HashMap<String, Object>> resultsList, Timestamp pushDate) throws InterruptedException {
-
-		StepOshiraseDeliveryDto dto = null;
-		HashMap<String, Object> results = null;
-		for (int i = 0; i < resultsList.size(); i++) {
-			dto = stepOshiraseDeliveryDtoList.get(i);
-			results = resultsList.get(i);
-
-			this.stepOshiraseDeliveryDao.updatePushResults(
-					dto.getCompanyCd(), dto.getStmgNo(), dto.getStmgSendDatetime(), dto.getKokyakuCd(), results.toString(), pushDate);
-
-			Thread.sleep(10);
-		}
 	}
 
 	/**
