@@ -371,7 +371,7 @@ public class Hmma02806Page extends Hmma028Page {
 		if(MODE_KBN_RESERVATION_KARTE_MEMO.equals(this.hmma02806ModeKbn)){
 			//Mリハ予約メモ拡張カスタマイズがonのときnewRsvKarteMemoへmemoの値を渡す
 			if(this.hmCommonLogic.isMrihaRsvMemoCustomize(this.getHansokuUserDto().getCompanyCd()) && (this.hmma02806OfficeCd == null || this.hmma02806TermId == null || this.hmma02806ReservationCd == null)) {
-				if(this.memo != null)	this.newRsvKarteMemo = this.memo;
+				this.newRsvKarteMemo = this.memo;
 			}else{
 				this.hmma02806Logic.saveKarteMemo(this.reservationDto, this.karteDto, this.memo, this.getHansokuUserDto().getHaUserId());
 			}
@@ -403,7 +403,7 @@ public class Hmma02806Page extends Hmma028Page {
 	 * モード区分 予約メモ（電子カルテのメモ）
 	 * @return
 	 */
-	public boolean isReservationKarteMemo(){
+	public boolean isReservationKarteMemoKbn(){
 		return MODE_KBN_RESERVATION_KARTE_MEMO.equals(this.hmma02806ModeKbn);
 	}
 

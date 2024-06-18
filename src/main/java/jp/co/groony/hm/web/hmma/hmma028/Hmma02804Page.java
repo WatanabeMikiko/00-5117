@@ -865,7 +865,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		// 予約登録
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.reservationKarteMemo);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.newRsvKarteMemo);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;
@@ -914,6 +914,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			}
 
 		}
+		this.newRsvKarteMemo = null;
 
 		return null;
 	}
