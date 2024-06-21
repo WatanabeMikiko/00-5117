@@ -22,11 +22,55 @@
 
 	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
 
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/remodal.css"/>
+	<script src="../../../js/hmml/app_common/remodal.min.js"></script>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/stars.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com"/>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet"/>
+	<link href="https://use.fontawesome.com/releases/v6.0.0/css/all.css" rel="stylesheet"/>
+
 <script type="text/javascript">
 <!--
 function clickBackButton() {
 	linkSubmit('doHmml02004');
 }
+
+function clickReview(){
+
+	var ratingStar = 0;
+	var starId = $("input:radio[name=star]:checked").attr("id");
+	if(starId == "star-1"){
+		ratingStar = 1;
+	}else if(starId == "star-2"){
+		ratingStar = 2;
+	}else if(starId == "star-3"){
+		ratingStar = 3;
+	}else if(starId == "star-4"){
+		ratingStar = 4;
+	}else if(starId == "star-5"){
+		ratingStar = 5;
+	}
+
+	$("#ratingStar").val(ratingStar);
+
+	if(ratingStar < 4){
+		$("span.reviewfirst").css("display","none");
+		$("span.reviewsecond").css("display","");
+	}else{
+		linkSubmit("doSendReview");
+	}
+
+}
+
+function clickSendReview(){
+
+	$("#reviewComment").val($("#reviewCommentTextarea").val());
+
+	linkSubmit("doSendReview");
+
+}
+
 //-->
 </script>
 
@@ -196,6 +240,72 @@ function clickBackButton() {
 		</div>
 	</div>
 
+	<div class="remodal modal_normal review" data-remodal-id="reviewmodal" data-remodal-options="hashTracking:false, closeOnOutsideClick:false">
+		<div class="logo"><img src="../../../img/hmml/app_common/svg/lmapp_logomark_LM_B.svg"/></div>
+		<span class="reviewfirst">
+			<strong>ご利用ありがとうございます</strong>
+			<p>サービス品質改善のため、星をタップして<br/>お客様の感想をお聞かせください。</p>
+			<div class="cont">
+				<div class="stars">
+					<input class="star star-5" id="star-5" type="radio" name="star" onchange="$('#reviewButton').css('display','');" /><label class="star star-5" for="star-5"></label>
+					<input class="star star-4" id="star-4" type="radio" name="star" onchange="$('#reviewButton').css('display','');" /><label class="star star-4" for="star-4"></label>
+					<input class="star star-3" id="star-3" type="radio" name="star" onchange="$('#reviewButton').css('display','');" /><label class="star star-3" for="star-3"></label>
+					<input class="star star-2" id="star-2" type="radio" name="star" onchange="$('#reviewButton').css('display','');" /><label class="star star-2" for="star-2"></label>
+					<input class="star star-1" id="star-1" type="radio" name="star" onchange="$('#reviewButton').css('display','');" /><label class="star star-1" for="star-1"></label>
+				</div>
+			</div>
+			<div class="buttons">
+				<ul>
+					<li><a id="reviewButton" style="display:none;" onclick="clickReview();"><b>レビューする</b></a></li>
+					<li><a data-remodal-action="cancel">いまはレビューを書かない</a></li>
+					<li><a onclick="linkSubmit('doNoReview');">レビューしない</a></li>
+				</ul>
+
+			</div>
+		</span>
+		<span class="reviewsecond" style="display:none;">
+			<div class="buttons">
+				<textarea placeholder="コメントを入力" id="reviewCommentTextarea" maxlength="500"></textarea>
+				<input type="button" value="送信" onclick="clickSendReview();" />
+			</div>
+		</span>
+	</div>
+
+	<div class="remodal modal_normal review" data-remodal-id="afterreviewmodal" data-remodal-options="hashTracking:false, closeOnOutsideClick:false">
+		<div class="logo"><img src="../../../img/hmml/app_common/svg/lmapp_logomark_LM_B.svg"/></div>
+		<strong>評価いただきありがとうございます！</strong>
+		<p>サービス品質改善のため、<br/>参考にさせていただきます。</p>
+		<div class="buttons">
+			<input type="button" value="閉じる" class="close" data-remodal-action="cancel" />
+		</div>
+	</div>
+
+	<span id="isReviewModalDisplayFlag" te:omittag="true">
+		<script type="text/javascript">
+			$(document).ready(function(){
+				$("[data-remodal-id=reviewmodal]").remodal({}).open();
+			});
+		</script>
+	</span>
+
+	<span id="isAfterReviewModalDisplayFlag" te:omittag="true">
+		<script type="text/javascript">
+			$(document).ready(function(){
+				$('[data-remodal-id=afterreviewmodal]').remodal({}).open();
+			});
+		</script>
+	</span>
+
+	<span id="isReviewStoreLinkFlag" te:omittag="true">
+		<script type="text/javascript">
+			$(document).ready(function(){
+				var storeLinkUrl = $("#reviewStoreLinkUrl").val();
+				if(URL.canParse(storeLinkUrl)){
+					location.href = storeLinkUrl;
+				}
+			});
+		</script>
+	</span>
 
 
 </div>
@@ -205,6 +315,8 @@ function clickBackButton() {
 <input type="submit" id="doHmml02004" style="display:none;"/>
 <input type="submit" id="doHmml02005" style="display:none;"/>
 <input type="submit" id="doHmml02006" style="display:none;"/>
+<input type="submit" id="doSendReview" style="display:none;"/>
+<input type="submit" id="doNoReview" style="display:none;"/>
 <input type="hidden" id="displayServiceTimeFlg-999"/>
 <input type="hidden" id="displayServicePriceFlg-999"/>
 <input type="hidden" id="sCompanyCd"/>
@@ -212,6 +324,9 @@ function clickBackButton() {
 <input type="hidden" id="sKokyakuCd"/>
 <input type="hidden" id="customizeHotyogaFlg"/>
 <input type="hidden" id="customizeOMGFlg"/>
+<input type="hidden" id="ratingStar"/>
+<input type="hidden" id="reviewComment"/>
+<input type="hidden" id="reviewStoreLinkUrl"/>
 
 </form>
 

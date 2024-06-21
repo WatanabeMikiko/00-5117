@@ -123,87 +123,49 @@ public class Hmml02001Page extends HmmlPage {
 
 		this.ret = null;
 
-		//マルチログイン対応かどうかで処理を分ける
-		if(this.isLmappMultiLogin()) {
-			this.ret = 0;
-			//ログイン処理
-			try {
-				kyaDto = this.hmml02001Logic.loginProcByCompanyCdOfficeCdKokyakuCdAppPassword(this.companyCd, this.officeCd, this.kokyakuCd, this.appPassword);
-			} catch(SRuntimeException e) {
-				FacesMessageUtil.addInfoMessage(e.getMessageCode());
-				this.ret = -99;
-				return;
-			}
-
-			// 顧客ログイン情報をセッションスコープのメンバに設定
-			this.kokyakuLoginDto.setKokyakuCd(kyaDto.getKokyakuCd());		// 顧客コード
-			this.kokyakuLoginDto.setCompanyCd(kyaDto.getCompanyCd());		// 会社コード
-			this.kokyakuLoginDto.setOfficeCd(kyaDto.getOfficeCd());			// 店舗コード
-			this.kokyakuLoginDto.setKyaName(kyaDto.getKyaName());			// 顧客名
-			this.kokyakuLoginDto.setKyaNameSei(kyaDto.getKyaNameSei());			// 顧客名
-			this.kokyakuLoginDto.setKyaNameMei(kyaDto.getKyaNameMei());			// 顧客名
-			this.kokyakuLoginDto.setKyaFurigana(kyaDto.getKyaFurigana());	// フリガナ
-			this.kokyakuLoginDto.setKyaMailAddress(kyaDto.getKyaMailAddress());	// メールアドレス
-			this.kokyakuLoginDto.setKyaKaiinNo(kyaDto.getKyaKaiinNo());		// 会員番号
-			this.kokyakuLoginDto.setKyaPublicKaiinNo(kyaDto.getKyaPublicKaiinNo());//公開会員番号
-
-			this.kokyakuLoginDto.setKyaLastPurchaseDate(kyaDto.getKyaLastPurchaseDate());	// 最終購入日
-
-			this.kokyakuLoginDto.setKyaPoint(kyaDto.getKyaPoint());		// 累計ポイント
-			this.kokyakuLoginDto.setKyaMyTenpo(kyaDto.getKyaMyTenpo());		// マイ店舗（オフィスコード）
-
-			this.kokyakuLoginDto.setPatientRegistrationCardNumber(kyaDto.getPatientRegistrationCardNumber());//診察券番号
-
-			// sessionにセット
-			this.session.setAttribute(HmConst.HMML_LOGIN_USER_SESSION_KEY, this.kokyakuLoginDto);
-
-			this.session.setAttribute( HmConst.LOGOUT_STATUS, false );
-			this.logoutStatus = false;
-
-			this.sCompanyCd = kyaDto.getCompanyCd();
-			this.session.setAttribute(SESSION_COMPANY_CD_NAME, this.sCompanyCd);
-			this.sKokyakuCd = kyaDto.getKokyakuCd();
-			this.session.setAttribute(SESSION_KOKYAKU_CD_NAME, this.sKokyakuCd);
-			this.sOfficeCd = kyaDto.getOfficeCd();
-			this.session.setAttribute(SESSION_OFFICE_CD_NAME, this.sOfficeCd);
-
-		}else {
-			//ログイン処理（従来処理）
-			try {
-				kyaDto = this.hmml02001Logic.loginProcByKokyakuCd(this.kokyakuCd, this.kyaPassword);
-			} catch(SRuntimeException e) {
-				FacesMessageUtil.addInfoMessage(e.getMessageCode());
-				return;
-			}
-
-			// 顧客ログイン情報をセッションスコープのメンバに設定
-			this.kokyakuLoginDto.setKokyakuCd(kyaDto.getKokyakuCd());		// 顧客コード
-			this.kokyakuLoginDto.setCompanyCd(kyaDto.getCompanyCd());		// 会社コード
-			this.kokyakuLoginDto.setKyaName(kyaDto.getKyaName());			// 顧客名
-			this.kokyakuLoginDto.setKyaNameSei(kyaDto.getKyaNameSei());			// 顧客名
-			this.kokyakuLoginDto.setKyaNameMei(kyaDto.getKyaNameMei());			// 顧客名
-			this.kokyakuLoginDto.setKyaFurigana(kyaDto.getKyaFurigana());	// フリガナ
-			this.kokyakuLoginDto.setKyaMailAddress(kyaDto.getKyaMailAddress());	// メールアドレス
-			this.kokyakuLoginDto.setKyaKaiinNo(kyaDto.getKyaKaiinNo());		// 会員番号
-			this.kokyakuLoginDto.setKyaPublicKaiinNo(kyaDto.getKyaPublicKaiinNo());//公開会員番号
-
-			this.kokyakuLoginDto.setKyaLastPurchaseDate(kyaDto.getKyaLastPurchaseDate());	// 最終購入日
-
-			this.kokyakuLoginDto.setKyaPoint(kyaDto.getKyaPoint());		// 累計ポイント
-			this.kokyakuLoginDto.setKyaMyTenpo(kyaDto.getKyaMyTenpo());		// マイ店舗（オフィスコード）
-
-			// sessionにセット
-			this.session.setAttribute(HmConst.HMML_LOGIN_USER_SESSION_KEY, this.kokyakuLoginDto);
-
-			this.session.setAttribute( HmConst.LOGOUT_STATUS, false );
-			this.logoutStatus = false;
-
-			this.sCompanyCd = kyaDto.getCompanyCd();
-			this.session.setAttribute(SESSION_COMPANY_CD_NAME, this.sCompanyCd);
-			this.sKokyakuCd = kyaDto.getKokyakuCd();
-			this.session.setAttribute(SESSION_KOKYAKU_CD_NAME, this.sKokyakuCd);
-
+		this.ret = 0;
+		//ログイン処理
+		try {
+			kyaDto = this.hmml02001Logic.loginProcByCompanyCdOfficeCdKokyakuCdAppPassword(this.companyCd, this.officeCd, this.kokyakuCd, this.appPassword);
+		} catch(SRuntimeException e) {
+			FacesMessageUtil.addInfoMessage(e.getMessageCode());
+			this.ret = -99;
+			return;
 		}
+
+		// 顧客ログイン情報をセッションスコープのメンバに設定
+		this.kokyakuLoginDto.setKokyakuCd(kyaDto.getKokyakuCd());		// 顧客コード
+		this.kokyakuLoginDto.setCompanyCd(kyaDto.getCompanyCd());		// 会社コード
+		this.kokyakuLoginDto.setOfficeCd(kyaDto.getOfficeCd());			// 店舗コード
+		this.kokyakuLoginDto.setKyaName(kyaDto.getKyaName());			// 顧客名
+		this.kokyakuLoginDto.setKyaNameSei(kyaDto.getKyaNameSei());			// 顧客名
+		this.kokyakuLoginDto.setKyaNameMei(kyaDto.getKyaNameMei());			// 顧客名
+		this.kokyakuLoginDto.setKyaFurigana(kyaDto.getKyaFurigana());	// フリガナ
+		this.kokyakuLoginDto.setKyaMailAddress(kyaDto.getKyaMailAddress());	// メールアドレス
+		this.kokyakuLoginDto.setKyaKaiinNo(kyaDto.getKyaKaiinNo());		// 会員番号
+		this.kokyakuLoginDto.setKyaPublicKaiinNo(kyaDto.getKyaPublicKaiinNo());//公開会員番号
+
+		this.kokyakuLoginDto.setKyaLastPurchaseDate(kyaDto.getKyaLastPurchaseDate());	// 最終購入日
+
+		this.kokyakuLoginDto.setKyaPoint(kyaDto.getKyaPoint());		// 累計ポイント
+		this.kokyakuLoginDto.setKyaMyTenpo(kyaDto.getKyaMyTenpo());		// マイ店舗（オフィスコード）
+
+		this.kokyakuLoginDto.setPatientRegistrationCardNumber(kyaDto.getPatientRegistrationCardNumber());//診察券番号
+
+		this.kokyakuLoginDto.setAppPassword(kyaDto.getAppPassword());//アプリパスワード
+
+		// sessionにセット
+		this.session.setAttribute(HmConst.HMML_LOGIN_USER_SESSION_KEY, this.kokyakuLoginDto);
+
+		this.session.setAttribute( HmConst.LOGOUT_STATUS, false );
+		this.logoutStatus = false;
+
+		this.sCompanyCd = kyaDto.getCompanyCd();
+		this.session.setAttribute(SESSION_COMPANY_CD_NAME, this.sCompanyCd);
+		this.sKokyakuCd = kyaDto.getKokyakuCd();
+		this.session.setAttribute(SESSION_KOKYAKU_CD_NAME, this.sKokyakuCd);
+		this.sOfficeCd = kyaDto.getOfficeCd();
+		this.session.setAttribute(SESSION_OFFICE_CD_NAME, this.sOfficeCd);
 
 	}
 
@@ -229,11 +191,7 @@ public class Hmml02001Page extends HmmlPage {
 	 * @throws IOException
 	 */
 	public String getgoHmml02002Href() throws IOException {
-		if(this.isLmappMultiLogin()) {
-			return "../../hmml/hmml020/hmml02012.html" + this.getUrlParamForApp() + "&companyCd=" + this.companyCd + "&officeCd=" + this.officeCd + "&kokyakuCd=" + this.kokyakuCd;
-		}else {
-			return "../../hmml/hmml020/hmml02002.html" + this.getUrlParamForApp();
-		}
+		return "../../hmml/hmml020/hmml02012.html" + this.getUrlParamForApp() + "&companyCd=" + this.companyCd + "&officeCd=" + this.officeCd + "&kokyakuCd=" + this.kokyakuCd;
 	}
 
 }

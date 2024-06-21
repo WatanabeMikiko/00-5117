@@ -4893,7 +4893,7 @@ public class HmConst {
 
 	/**
 	 * A regular expression pattern for validating email addresses.
-	 * 
+	 *
 	 * 下記の条件に当てはまるかチェックしている。
 	 * 1.1文字目がドット(.)で始まらない。
 	 * 2.ドメイン名はドット(.)を含む。
@@ -4902,7 +4902,7 @@ public class HmConst {
 	 * 5.ドット(.)で終わらない。
 	 * 6.アドレスには半角スペースが含まれない
 	 */
-	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$"; 
+	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$";
 
 	/**
 	 * 正規表現[販促ユーザ ID・パスワード用 半角英数+半角記号]
@@ -8990,6 +8990,41 @@ public class HmConst {
 	 * アプリ状態区分 要認証
 	 */
 	public static final String KOKYAKU_LMAPP_REGISTRATION_AUTH  = "3";
+
+	/**
+	 * LiveMembersアプリ Apple App Store URL
+	 */
+	public static final String LMAPP_URL_APPLE_APP_STORE = "https://apps.apple.com/jp/app/id1286973217";
+	/**
+	 * LiveMembersアプリ Google Play URL
+	 */
+	public static final String LMAPP_URL_GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=jp.co.groony.livemembers";
+
+	/**
+	 * パラメータ LiveMembersアプリ評価メール送信アドレス
+	 */
+	public static final String HMML03004_MAIL_FROM_ADDRESS  = "hmml03004.mail.from.address";
+
+	/**
+	 * パラメータ LiveMembersアプリ評価メール送信者名
+	 */
+	public static final String HMML03004_MAIL_FROM_NAME  = "hmml03004.mail.from.name";
+
+	/**
+	 * パラメータ LiveMembersアプリ評価メール受信アドレス（送信先）
+	 */
+	public static final String HMML03004_MAIL_TO_ADDRESS  = "hmml03004.mail.to.address";
+
+	/**
+	 * パラメータ LiveMembersアプリ評価メール件名
+	 */
+	public static final String HMML03004_MAIL_SUBJECT  = "hmml03004.mail.subject";
+
+	/**
+	 * パラメータ LiveMembersアプリ評価メール本文
+	 */
+	public static final String HMML03004_MAIL_BODY  = "hmml03004.mail.body";
+
 
 	public static final String SORT_CONTRACT_DATE_ASC ="CONTRACT_DATE_ASC";
 

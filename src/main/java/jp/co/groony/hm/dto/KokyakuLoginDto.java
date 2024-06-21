@@ -28,6 +28,11 @@ public class KokyakuLoginDto extends KokyakuDto implements Serializable {
 	private Integer officeCd;
 
 	/**
+	 * アプリパスワード
+	 */
+	private String appPassword;
+
+	/**
 	 * @return officeCd
 	 */
 	public Integer getOfficeCd() {
@@ -41,6 +46,19 @@ public class KokyakuLoginDto extends KokyakuDto implements Serializable {
 		this.officeCd = officeCd;
 	}
 
+	/**
+	 * @return appPassword
+	 */
+	public String getAppPassword() {
+		return appPassword;
+	}
+
+	/**
+	 * @param appPassword セットする appPassword
+	 */
+	public void setAppPassword(String appPassword) {
+		this.appPassword = appPassword;
+	}
 
 /*----------------------------------------------*/
 /* DB項目										*/

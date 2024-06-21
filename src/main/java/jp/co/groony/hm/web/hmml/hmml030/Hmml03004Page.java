@@ -6,6 +6,7 @@ import org.seasar.teeda.extension.annotation.scope.PageScope;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmPreView;
+import jp.co.groony.hm.dto.KokyakuLmappRegistrationDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01004Page;
@@ -43,11 +44,67 @@ public class Hmml03004Page extends Hmml01004Page{
 	 */
 	public transient Hmml03004Logic hmml03004Logic;
 
+	/**
+	 * レビューの評価星数
+	 */
+	@PageScope
+	public Integer ratingStar;
+
+	/**
+	 * レビューコメント
+	 */
+	@PageScope
+	public String reviewComment;
+
+	/**
+	 * レビューモーダル表示フラグ
+	 */
+	@PageScope
+	public boolean reviewModalDisplayFlag = false;
+
+	/**
+	 * レビュー後モーダル表示フラグ
+	 */
+	@PageScope
+	public boolean afterReviewModalDisplayFlag = false;
+
+	/**
+	 * レビュー後のLMアプリのストアのリンクフラグ
+	 */
+	@PageScope
+	public boolean reviewStoreLinkFlag = false;
+
+	/**
+	 * レビュー後のLMアプリのストアのリンク先
+	 */
+	@PageScope
+	public String reviewStoreLinkUrl = null;
+
 	/*----------------------------------------------*/
 	/* メソッド */
 	/*----------------------------------------------*/
 	@Override
 	public Class<? extends HmmlPage> initialize() {
+
+		//顧客LiveMembersアプリ登録情報を取得
+		KokyakuLmappRegistrationDto kokyakuLmappRegistrationDto = this.hmml03004Logic.getKokyakuLmappRegistration(this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getOfficeCd(), this.kokyakuLoginDto.getKokyakuCd(), this.kokyakuLoginDto.getAppPassword());
+
+		if(kokyakuLmappRegistrationDto != null) {
+
+			//顧客LiveMembersアプリ登録情報の予約完了回数を1増やして更新する
+			kokyakuLmappRegistrationDto.setReservationCompletedCount(kokyakuLmappRegistrationDto.getReservationCompletedCount() + 1);
+			kokyakuLmappRegistrationDto.setUpdUser(Integer.valueOf(this.kokyakuLoginDto.getKokyakuCd()).toString());
+			this.hmml03004Logic.updateKokyakuLmappRegistration(kokyakuLmappRegistrationDto);
+
+			//レビュー要求フラグがtrueかつ予約完了回数が3以上の場合レビューモーダルを表示する
+			if(kokyakuLmappRegistrationDto.isReviewRequestFlag() && kokyakuLmappRegistrationDto.getReservationCompletedCount() >= 3) {
+				this.reviewModalDisplayFlag = true;
+				this.afterReviewModalDisplayFlag = false;
+				this.reviewStoreLinkFlag = false;
+			}
+
+		}
+
 		return webClassToLmappClass(super.initialize());
 	}
 
@@ -119,6 +176,80 @@ public class Hmml03004Page extends Hmml01004Page{
 	public Class<? extends HmmlPage> doHmml02006() {
 		this.lmappSessionStatusRecovery();
 		return Hmml02006Page.class;
+	}
+
+	/**
+	 * レビューの送信ボタン
+	 * @return
+	 */
+	public Class<? extends HmmlPage> doSendReview() {
+
+		this.lmappSessionStatusRecovery();
+
+		this.reviewModalDisplayFlag = false;
+
+		if(this.ratingStar == null) {
+			this.ratingStar = 0;
+		}
+
+		//顧客LiveMembersアプリ登録情報を取得
+		KokyakuLmappRegistrationDto kokyakuLmappRegistrationDto = this.hmml03004Logic.getKokyakuLmappRegistration(this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getOfficeCd(), this.kokyakuLoginDto.getKokyakuCd(), this.kokyakuLoginDto.getAppPassword());
+
+		if(kokyakuLmappRegistrationDto != null) {
+
+			//顧客LiveMembersアプリ登録情報のレビュー要求フラグをfalseに更新する
+			kokyakuLmappRegistrationDto.setReviewRequestFlag(false);
+			kokyakuLmappRegistrationDto.setUpdUser(Integer.valueOf(this.kokyakuLoginDto.getKokyakuCd()).toString());
+			this.hmml03004Logic.updateKokyakuLmappRegistration(kokyakuLmappRegistrationDto);
+
+			//レビューを記録
+			this.hmml03004Logic.loggingReview(kokyakuLmappRegistrationDto, this.ratingStar, this.reviewComment);
+
+			if(this.ratingStar < 4) {
+				//評価1～3の場合、評価後のモーダルを表示。
+				this.afterReviewModalDisplayFlag = true;
+				this.reviewStoreLinkFlag = false;
+			}else {
+				//評価4～5の場合、ストアへリンクさせる。
+				if(this.isiPhone() || this.isMacOriPad()) {
+					this.reviewStoreLinkUrl = HmConst.LMAPP_URL_APPLE_APP_STORE;
+				}else {
+					this.reviewStoreLinkUrl = HmConst.LMAPP_URL_GOOGLE_PLAY;
+				}
+				this.afterReviewModalDisplayFlag = false;
+				this.reviewStoreLinkFlag = true;
+			}
+
+		}
+
+		return null;
+	}
+
+	/**
+	 * レビューのレビューしないボタン
+	 * @return
+	 */
+	public Class<? extends HmmlPage> doNoReview() {
+
+		this.lmappSessionStatusRecovery();
+
+		this.reviewModalDisplayFlag = false;
+		this.afterReviewModalDisplayFlag = false;
+		this.reviewStoreLinkFlag = false;
+
+		//顧客LiveMembersアプリ登録情報を取得
+		KokyakuLmappRegistrationDto kokyakuLmappRegistrationDto = this.hmml03004Logic.getKokyakuLmappRegistration(this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getOfficeCd(), this.kokyakuLoginDto.getKokyakuCd(), this.kokyakuLoginDto.getAppPassword());
+
+		if(kokyakuLmappRegistrationDto != null) {
+
+			//顧客LiveMembersアプリ登録情報のレビュー要求フラグをfalseに更新する
+			kokyakuLmappRegistrationDto.setReviewRequestFlag(false);
+			kokyakuLmappRegistrationDto.setUpdUser(Integer.valueOf(this.kokyakuLoginDto.getKokyakuCd()).toString());
+			this.hmml03004Logic.updateKokyakuLmappRegistration(kokyakuLmappRegistrationDto);
+
+		}
+
+		return null;
 	}
 
 	@Override

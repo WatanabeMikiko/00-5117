@@ -54,38 +54,6 @@ public class HmmlAppLogic extends HmmlLogic{
 	public KokyakuDao kokyakuDao;
 
 	/**
-	 * ログイン処理（顧客コードから）
-	 * ※ログインに失敗した場合はメッセージ例外を返却します。
-	 *  SRuntimeException("Wapp0005") : ログインID未登録
-	 *  SRuntimeException("Wapp0006") : パスワードが異なる
-	 *  @param 顧客コード
-	 *  @param パスワード
-	 * @return ログインユーザ情報
-	 * @throws SRuntimeException
-	 */
-	public KokyakuLoginDto loginProcByKokyakuCd(Integer kokyakuCd, String password) throws SRuntimeException {
-
-		//パスワード入力必須チェック
-		if(null == kokyakuCd || null == password){
-			throw new SRuntimeException("Wapp0009");
-		}
-
-		//顧客コードからユーザ取得
-		KokyakuLoginDto kyaDto = this.kokyakuLoginDao.selectByKokyakuCd(kokyakuCd);
-
-		if(kyaDto == null){
-			// 未登録
-			throw new SRuntimeException("Wapp0005");
-		}
-		if(true != password.equals(kyaDto.getKyaPass())) {
-			// ログイン失敗
-			throw new SRuntimeException("Wapp0006");
-		}
-
-		return kyaDto;
-	}
-
-	/**
 	 * ログイン処理（顧客LiveMembersアプリ登録情報から）
 	 *  ※ログインに失敗した場合はメッセージ例外を返却します。
 	 *  SRuntimeException("Wapp0009") : 入力必須チェック
@@ -131,6 +99,7 @@ public class HmmlAppLogic extends HmmlLogic{
 		}
 
 		kyaDto.setOfficeCd(klr.getOfficeCd());
+		kyaDto.setAppPassword(klr.getAppPassword());
 
 		return kyaDto;
 	}

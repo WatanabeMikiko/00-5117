@@ -88,6 +88,16 @@ public class KokyakuLmappRegistrationDto implements Serializable{
 	 */
 	private Timestamp timestamp;
 
+	/**
+	 * 予約完了回数
+	 */
+	private Integer reservationCompletedCount;
+
+	/**
+	 * レビュー要求フラグ
+	 */
+	private boolean reviewRequestFlag;
+
 	//DB外項目
 	/**
 	 * 店舗名
@@ -335,6 +345,36 @@ public class KokyakuLmappRegistrationDto implements Serializable{
 	 */
 	public void setAppModelInfoDisp(String appModelInfoDisp) {
 		this.appModelInfoDisp = appModelInfoDisp;
+	}
+
+	/**
+	 * @return reservationCompletedCount
+	 */
+	@Column("reservation_completed_count")
+	public Integer getReservationCompletedCount() {
+		return reservationCompletedCount;
+	}
+
+	/**
+	 * @param reservationCompletedCount セットする reservationCompletedCount
+	 */
+	public void setReservationCompletedCount(Integer reservationCompletedCount) {
+		this.reservationCompletedCount = reservationCompletedCount;
+	}
+
+	/**
+	 * @return reviewRequestFlag
+	 */
+	@Column("review_request_flag")
+	public boolean isReviewRequestFlag() {
+		return reviewRequestFlag;
+	}
+
+	/**
+	 * @param reviewRequestFlag セットする reviewRequestFlag
+	 */
+	public void setReviewRequestFlag(boolean reviewRequestFlag) {
+		this.reviewRequestFlag = reviewRequestFlag;
 	}
 
 }
