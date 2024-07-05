@@ -196,10 +196,22 @@ public class Hmma01707Page extends Hmma017Page{
 	public String kyaTantouCd;
 
 	/**
-	 * メルマガ配信の対象者とする
+	 * メルマガ/ステップメール配信の対象者とする
 	 */
 	@SubapplicationScope
 	public String kyaMgFlg;
+
+	/**
+	 * アフターフォローメール配信の対象者とする
+	 */
+	@SubapplicationScope
+	public String kyaAfmailFlg;
+
+	/**
+	 * ニュースレター配信の対象者とする
+	 */
+	@SubapplicationScope
+	public String kyaNlmailFlg;
 
 	/**
 	 * アンケート通知の対象者とする
@@ -214,10 +226,22 @@ public class Hmma01707Page extends Hmma017Page{
 	public boolean setKokyakuGroupCodeFlg;
 
 	/**
-	 * [メルマガ配信の対象者とする]を設定
+	 * [メルマガ/ステップメール配信の対象者とする]を設定
 	 */
 	@SubapplicationScope
 	public boolean setKyaMgFlg;
+
+	/**
+	 * [アフターフォローメール配信の対象者とする]を設定
+	 */
+	@SubapplicationScope
+	public boolean setKyaAfmailFlg;
+
+	/**
+	 * [ニュースレター配信の対象者とする]を設定
+	 */
+	@SubapplicationScope
+	public boolean setKyaNlmailFlg;
 
 	/**
 	 * [アンケート通知の対象者とする]を設定
@@ -345,10 +369,20 @@ public class Hmma01707Page extends Hmma017Page{
 	@PageScope
 	public String makKbnDsp;
 	/**
-	 * 一覧表示項目(メルマガ読者フラグ)
+	 * 一覧表示項目(メルマガ/ステップメール読者フラグ)
 	 */
 	@PageScope
 	public boolean mgFlg;
+	/**
+	 * 一覧表示項目(アフターフォローメール読者フラグ)
+	 */
+	@PageScope
+	public boolean afmailFlg;
+	/**
+	 * 一覧表示項目(ニュースレター読者フラグ)
+	 */
+	@PageScope
+	public boolean nlmailFlg;
 	/**
 	 * 一覧表示項目(アンケート通知フラグ)
 	 */
@@ -909,9 +943,13 @@ public class Hmma01707Page extends Hmma017Page{
 
 		//一括設定内容の初期化
 		this.kyaMgFlg = "1";
+		this.kyaAfmailFlg = "1";
+		this.kyaNlmailFlg = "1";
 		this.kyaEnqFlg = "1";
 		this.setKokyakuGroupCodeFlg = false;
 		this.setKyaMgFlg = false;
+		this.setKyaAfmailFlg = false;
+		this.setKyaNlmailFlg = false;
 		this.setKyaEnqFlg = false;
 		this.setKyaTantouCdFlg = false;
 		this.setKokyakuOfficeItemsFlg = false;
@@ -919,9 +957,13 @@ public class Hmma01707Page extends Hmma017Page{
 		//前画面が「ユーザの登録・編集」ページ である場合の検索条件
 		if (this.previousViewId.indexOf(PRE_PAGE_ID_00100) > 0) {
 			this.kyaMgFlg = "2";
+			this.kyaAfmailFlg = "2";
+			this.kyaNlmailFlg = "2";
 			this.kyaEnqFlg = "2";
 			this.setKokyakuGroupCodeFlg = false;
 			this.setKyaMgFlg = false;
+			this.setKyaAfmailFlg = false;
+			this.setKyaNlmailFlg = false;
 			this.setKyaEnqFlg = false;
 			this.setKyaTantouCdFlg = true;
 			this.setKokyakuOfficeItemsFlg = false;

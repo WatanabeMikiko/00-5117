@@ -44,7 +44,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 				"kya.*," +
 				"to_date(to_char(current_timestamp,'YYYY-MM-DD'),'YYYY-MM-DD') - to_date(to_char(sal2.kyaexrfma_last_sal_open_date,'YYYY-MM-DD'),'YYYY-MM-DD') AS kyaexrfmaRValue, " +//最新購入日
 				"sal1.kyaexrfma_purchase_frequency " +//購入回数（RFM分析期間中）
-				",(SELECT consumer_kbn_cd FROM consumer_kbn ck WHERE ck.company_cd = kya.company_cd AND ck.generation_cd = kya.kya_nendai AND ck.sex = kya.kya_sex) AS consumerKbnCd " + 
+				",(SELECT consumer_kbn_cd FROM consumer_kbn ck WHERE ck.company_cd = kya.company_cd AND ck.generation_cd = kya.kya_nendai AND ck.sex = kya.kya_sex) AS consumerKbnCd " +
 			"FROM " +
 				"kokyaku kya " +
 			"INNER JOIN ( " +// sal1 RFM分析期間内 会員番号, 来店回数(会計回数)
@@ -311,6 +311,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 	@Sql(
 			SELECT_RF_KOKYAKU_1 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) = /*carrDomain*/ " +
+			"AND kya.nlmail_flg = true " +
 			"ORDER BY kya.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/ "
 			)
@@ -334,6 +335,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 			SELECT_RF_KOKYAKU_1 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) " +
 				"NOT IN (SELECT item_cd FROM hanyou_mast WHERE hanyou_cd = '0000000063') " +
+			"AND kya.nlmail_flg = true " +
 			"ORDER BY kya.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/ "
 			)
@@ -355,6 +357,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 	@Sql(
 			SELECT_RF_KOKYAKU_2 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) = /*carrDomain*/ "
+			+ "AND kya.nlmail_flg = true "
 			)
 	@Arguments( {"companyCd", "tenpoGroupNo", "carrDomain", "rDateFrom", "rDateTo", "fValueFrom", "fValueTo", "fDateTo" })
 	public int selSendTargetWaitCareerCount(Integer companyCd, Integer tenpoGroupNo, String carrDomain, Timestamp rDateFrom, Timestamp rDateTo, Integer fValueFrom, Integer fValueTo, Timestamp fDateTo);
@@ -374,6 +377,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 			SELECT_RF_KOKYAKU_2 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) " +
 				"NOT IN (SELECT item_cd FROM hanyou_mast WHERE hanyou_cd = '0000000063') "
+			+ "AND kya.nlmail_flg = true "
 			)
 	@Arguments( {"companyCd", "tenpoGroupNo", "rDateFrom", "rDateTo", "fValueFrom", "fValueTo", "fDateTo" })
 	public int selSendTargetNoWaitCareerCount(Integer companyCd, Integer tenpoGroupNo, Timestamp rDateFrom, Timestamp rDateTo, Integer fValueFrom, Integer fValueTo, Timestamp fDateTo);

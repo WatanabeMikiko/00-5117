@@ -537,17 +537,18 @@ xml:lang="ja" lang="ja">
 					<table width="100%" class="normalTable mb5">
 						<span id="isKokyakuKanriGroupDspFlg">
 							<tr>
-								<th width="110"><p>所属<br />顧客グループ</p></th>
-								<td width="476" colspan="3">
+								<th><p>所属<br />顧客グループ</p></th>
+								<td colspan="5">
 									<ul id="kokyakuKanriGroupLinkItems">
 										<li class="groupBox"><span id="kokyakuGroupNameCut" title="dummy"/></li>
 									</ul>
 								</td>
 							</tr>
 						</span>
+						<span>
 						<tr>
-							<th width="110"><p>メルマガ配信</p></th>
-							<td width="164" colspan="3">
+							<th><p>メルマガ/ステップメール配信</p></th>
+							<td>
 								<span id="isMgFlgDspFlg">
 									<span id="isMgFlg"><p class="onFlag mb5">ON</p></span>
 									<span id="isNotMgFlg"><p class="offFlag">OFF</p></span>
@@ -559,10 +560,25 @@ xml:lang="ja" lang="ja">
 			                				<a href="#" onclick="openMailmagazineHistory();"><p><img src="../../../img/hmma/icon/blankWindow.png" class="mb3 mr2" />メルマガ配信履歴</p></a>
 			           				</span>
 							</td>
+							<th><p>アフターフォローメール配信</p></th>
+							<td>
+								<span>
+									<span id="isAfmailFlg" te:omittag="true"><p class="onFlag mb5">ON</p></span>
+									<span id="isNotAfmailFlg" te:omittag="true"><p class="offFlag">OFF</p></span>
+								</span>
+							</td>
+							<th><p>ニュースレター配信</p></th>
+							<td>
+								<span>
+									<span id="isNlmailFlg" te:omittag="true"><p class="onFlag mb5">ON</p></span>
+									<span id="isNotNlmailFlg" te:omittag="true"><p class="offFlag">OFF</p></span>
+								</span>
+							</td>
 						</tr>
+						</span>
 						<tr>
 							<th width="110"><p>プッシュ通知</p></th>
-							<td width="164" colspan="3">
+							<td width="164" colspan="5">
 								<span id="isLmappPushFlg"><p class="onFlag mb5">ON</p></span>
 								<span id="isNotLmappPushFlg"><p class="offFlag">OFF</p></span>
 							</td>
@@ -570,7 +586,7 @@ xml:lang="ja" lang="ja">
 						<span id="issendMailJyogaiFlg">
 							<tr>
 								<th width="110">&nbsp;</th>
-								<td width="476" colspan="3">
+								<td width="476" colspan="5">
 									<span style="color:red;font-weight:bold">
 							            登録されたメールアドレスが宛先不明と判断されたため、メールの配信対象から外されました。
 							            <br/>
@@ -581,7 +597,7 @@ xml:lang="ja" lang="ja">
 						</span>
 						<tr>
 						<th width="110"><p>DM配信</p></th>
-							<td colspan="3">
+							<td colspan="5">
 								<span id="isKyaDmFlgDspFlg">
 									<span id="isKyaDmFlg"><span class="onFlag">ON</span></span>
 									<span id="isNotKyaDmFlg"><span class="offFlag">OFF</span></span>
@@ -591,13 +607,13 @@ xml:lang="ja" lang="ja">
 						<span id="isKihonDmSelCommonFlg">
 							<tr>
 								<th><p>DM宛先住所</p></th>
-								<td>
+								<td colspan="1">
 									<span id="isDmAddressKbnDspFlg">
 										<span id="dmAddressKbnDsp" te:omittag="true"></span>
 									</span>
 								</td>
 								<th><p>DM宛先表示項目</p></th>
-								<td>
+								<td colspan="4">
 									<span id="isKyaDmAitesakiDspFlg">
 										<span id="isKyaKinmuSakiDmFlg">勤務先名&nbsp;</span>
 										<span id="isKyaBsyoDmFlg">部署名&nbsp;</span>
@@ -608,11 +624,11 @@ xml:lang="ja" lang="ja">
 						</span>
 						<tr>
 						<th width="110"><p>初回来店動機</p></th>
-							<td>
+							<td colspan="1">
 								<span id="kyaDoukiDisp" te:omittag="true"></span>
 							</td>
 							<th><p>初回来店動機登録日</p></th>
-							<td>
+							<td colspan="4">
 								<span id="kyaDoukiDate" te:omittag="true"></span>
 							</td>
 						</tr>

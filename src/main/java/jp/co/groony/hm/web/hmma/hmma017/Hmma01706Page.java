@@ -238,10 +238,20 @@ public class Hmma01706Page extends Hmma017Page{
 	@PageScope
 	public boolean checkFlag;
 	/**
-	 * メルマガ購読フラグ
+	 * メルマガ/ステップメール購読フラグ
 	 */
 	@SubapplicationScope
 	public boolean mgFlg;
+	/**
+	 * アフターフォローメール購読フラグ
+	 */
+	@SubapplicationScope
+	public boolean afmailFlg;
+	/**
+	 * ニュースレター購読フラグ
+	 */
+	@SubapplicationScope
+	public boolean nlmailFlg;
 	/**
 	 * LMアプリプッシュ通知対象フラグ
 	 */

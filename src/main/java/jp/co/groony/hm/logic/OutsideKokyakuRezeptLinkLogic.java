@@ -1138,6 +1138,10 @@ public class OutsideKokyakuRezeptLinkLogic {
 		if (!GrStr.isBlank(kokyakuDto.getKyaMailAddress())) {
 			//メルマガ購読フラグ
 			kokyakuDto.setMgFlg(true);
+			//アフターフォローメール購読フラグ
+			kokyakuDto.setAfmailFlg(true);
+			//ニュースレター購読フラグ
+			kokyakuDto.setNlmailFlg(true);
 			//アンケート通知メールフラグ
 			kokyakuDto.setEnqFlg(true);
 		}

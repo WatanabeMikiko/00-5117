@@ -288,9 +288,9 @@ public class Hmma01707Logic extends Hmma017Logic {
 	    		}
     		}
 		}
-		//[メルマガ配信の対象者とする]を設定
+		//[メルマガ/ステップメール配信の対象者とする]を設定
 		if (page.setKyaMgFlg) {
-			clog.info("[メルマガ配信の対象者とする]を設定");
+			clog.info("[メルマガ/ステップメール配信の対象者とする]を設定");
 			boolean mgFlg = false;
 			if ("1".equals(page.kyaMgFlg)) {
 				mgFlg = true;
@@ -298,8 +298,40 @@ public class Hmma01707Logic extends Hmma017Logic {
 				mgFlg = false;
 			}
     		try{
-    			//メルマガ読者フラグ
+    			//メルマガ/ステップメール読者フラグ
     			this.kokyakuDao.updateMgFlgAtonece(page.getHansokuUserDto().getCompanyCd(), sessionId, mgFlg, page.getHansokuUserDto().getHaUserId());
+    		}catch (NotSingleRowUpdatedRuntimeException e){
+    			throw new SRuntimeException("Eapp0001");
+    		}
+		}
+		//[アフターフォローメール配信の対象者とする]を設定
+		if (page.setKyaAfmailFlg) {
+			clog.info("[アフターフォローメール配信の対象者とする]を設定");
+			boolean afmailFlg = false;
+			if ("1".equals(page.kyaAfmailFlg)) {
+				afmailFlg = true;
+			} else {
+				afmailFlg = false;
+			}
+    		try{
+    			//アフターフォローメール読者フラグ
+    			this.kokyakuDao.updateAfmailFlgAtonece(page.getHansokuUserDto().getCompanyCd(), sessionId, afmailFlg, page.getHansokuUserDto().getHaUserId());
+    		}catch (NotSingleRowUpdatedRuntimeException e){
+    			throw new SRuntimeException("Eapp0001");
+    		}
+		}
+		//[ニュースレター配信の対象者とする]を設定
+		if (page.setKyaNlmailFlg) {
+			clog.info("[ニュースレター配信の対象者とする]を設定");
+			boolean nlmailFlg = false;
+			if ("1".equals(page.kyaNlmailFlg)) {
+				nlmailFlg = true;
+			} else {
+				nlmailFlg = false;
+			}
+    		try{
+    			//ニュースレター読者フラグ
+    			this.kokyakuDao.updateNlmailFlgAtonece(page.getHansokuUserDto().getCompanyCd(), sessionId, nlmailFlg, page.getHansokuUserDto().getHaUserId());
     		}catch (NotSingleRowUpdatedRuntimeException e){
     			throw new SRuntimeException("Eapp0001");
     		}

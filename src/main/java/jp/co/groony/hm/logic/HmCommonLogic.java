@@ -9,6 +9,7 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -47,6 +48,7 @@ import jp.co.groony.hm.dto.CParamMastDto;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HanyouMastDto;
+import jp.co.groony.hm.dto.ListUnsubscribeParameterDto;
 import jp.co.groony.hm.dto.ParamMastDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesDetailsDto;
@@ -54,6 +56,7 @@ import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.dto.SalesHistoryDto;
 import jp.co.groony.hm.dto.UParamMastDto;
 import jp.co.groony.hm.util.HmProp;
+import jp.co.groony.util.GrAes;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrNumeric;
@@ -2286,5 +2289,27 @@ public class HmCommonLogic {
 			return true;
 		}
 		return false;
+	}
+
+	/**
+	 * List-Unsubscribeメールヘッダー文字列作成
+	 * メルマガ等のマーケティングメールに付与するList-Unsubscribeメールヘッダー文字列を作成する
+	 * 出力イメージ "<https://FQDN/mmagdel?ckm=ENCODEDPARAMETER>"
+	 * @param encParam 暗号化済みの個人特定用データ
+	 * @return List-Unsubscribeヘッダー文字列
+	 * @throws IOException
+	 */
+	public String buildListUnsubscribeHeaderString(final String encParam) throws IOException {
+		if (null == encParam) {
+			return null;
+		}
+		HmProp hmProp = new HmProp();
+		StringBuilder sb = new StringBuilder(128);
+		sb.append("<");
+		sb.append(hmProp.rPropStr(HmConst.HM_LOGIN_ROOT_PROPKEY));
+		sb.append("mmagdel?ckm=");
+		sb.append(encParam);
+		sb.append(">");
+		return sb.toString();
 	}
 }

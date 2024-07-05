@@ -140,10 +140,22 @@ public class Hmmk00400Page extends HmmkPage {
 	public String kyaMTel1;
 
 	/**
-	 * メルマガ購読フラグ
+	 * メルマガ/ステップメール購読フラグ
 	 */
 	@PageScope
 	public boolean mgFlg;
+
+	/**
+	 * アフターフォローメール購読フラグ
+	 */
+	@PageScope
+	public boolean afmailFlg;
+
+	/**
+	 * ニュースレター購読フラグ
+	 */
+	@PageScope
+	public boolean nlmailFlg;
 
 	/**
 	 * アンケート対象フラグ
@@ -234,6 +246,8 @@ public class Hmmk00400Page extends HmmkPage {
 		this.kyaSexDsp = this.kokyakuLoginDto.getKyaSexDsp();
 		this.kyaMTel1 = this.kokyakuLoginDto.getKyaMTel1();
 		this.mgFlg = this.kokyakuLoginDto.isMgFlg();
+		this.afmailFlg = this.kokyakuLoginDto.isAfmailFlg();
+		this.nlmailFlg = this.kokyakuLoginDto.isNlmailFlg();
 		this.enqFlg = this.kokyakuLoginDto.isEnqFlg();
 		this.kyaPoint = this.kokyakuLoginDto.getKyaPoint();
 		//生年月日

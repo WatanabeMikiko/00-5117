@@ -1426,6 +1426,8 @@ public class Hmms09004Logic extends Hmms090Logic {
 				if (kokyakuDto.getKokyakuCd() == null) {
 					kokyakuDto.setKyaKbn(HmConst.KYA_KBN_KOJIN);
 					kokyakuDto.setMgFlg(false);
+					kokyakuDto.setAfmailFlg(false);
+					kokyakuDto.setNlmailFlg(false);
 					kokyakuDto.setEnqFlg(false);
 					kokyakuDto.setKyaBsyoDmFlg(false);
 					kokyakuDto.setKyaYakusyokuDmFlg(false);

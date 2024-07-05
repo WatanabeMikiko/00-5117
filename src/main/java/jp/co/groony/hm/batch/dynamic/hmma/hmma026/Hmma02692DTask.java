@@ -16,10 +16,12 @@ import jp.co.groony.hm.batch.statical.HmSTaskCommonLogic;
 import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.KokyakuExpRfmAnalyzeDao;
 import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.ListUnsubscribeParameterDto;
 import jp.co.groony.hm.dto.NewsLetterDto;
 import jp.co.groony.hm.dto.RfmGroupDto;
 import jp.co.groony.hm.logic.HmCommonLogic;
 import jp.co.groony.hm.util.HmProp;
+import jp.co.groony.util.GrAes;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
@@ -259,6 +261,8 @@ public class Hmma02692DTask extends Thread{
 				mailNotReplyBody = HmConst.NEW_LINE + this.hmCommonLogic.getStrParam(null, null, HmConst.MAIL_NOT_REPLY_TEXT_BODY);
 			}
 
+			String aesKey = GrAes.createKey(this.hmCommonLogic.getStrParam(null, null, HmConst.LIST_UNSUBSCRIBE_URI_ENCODE_KEY));
+
 			do {
 
 				// 取得した秒数でsleep
@@ -278,7 +282,7 @@ public class Hmma02692DTask extends Thread{
 
 				if (skoDtoList.size() <= 0 || intLoopCount > 10000 ) break;
 
-				List<String> sendToList = null;
+				String sendTo = null;
 				//////////////////////////////////////////////////////////////
 				// 送信ループ
 				//////////////////////////////////////////////////////////////
@@ -286,19 +290,19 @@ public class Hmma02692DTask extends Thread{
 
 		        	try{
 		        		//送信先設定
-		        		sendToList = new ArrayList<String>();
-		        		sendToList.add(kokyakuDto.getKyaMailAddress());
+		        		sendTo = kokyakuDto.getKyaMailAddress();
 
-		        		//送信情報設定
-		        		this.hmMailSender.setSendMailInfo(
+		        		//送信情報設定(List-Unsubscribeヘッダー追加)
+		        		this.hmMailSender.setSendMailInfoWithListUnsubscribe(
 		        				this.snlDto.getNlTitle(),
 		        				this.editBody(this.snlDto, kokyakuDto, mailNotReplyBody),
-		        				sendToList,
+		        				sendTo,
 		        				snlDto.getNlFromMadd(),
 		        				snlDto.getNlFromName(),
 		        				attachFileList,
 		        				htmlImgFileList,
-		        				errMailReciverAddress);
+		        				errMailReciverAddress,
+		        				kokyakuDto.getCompanyCd(), kokyakuDto.getKokyakuCd(), HmConst.LIST_UNSUBSCRIBE_MAILTYPE_NL, aesKey);
 
 		        		//送信命令
 		        		this.hmMailSender.send();
