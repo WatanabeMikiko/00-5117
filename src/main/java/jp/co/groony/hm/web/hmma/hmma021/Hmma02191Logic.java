@@ -134,6 +134,8 @@ public class Hmma02191Logic extends Hmma021Logic {
 		// コースチケットは対象外
 		Integer preSalesNo = null;
 		Integer preSalesDetailsNo = null;
+		Integer preSalesSourseTicketsNo = null;
+		Integer preSalesRoundNo = null;
 		ProcessDetailsDto processDetailsDto = null;
 		List<SalesGoodsProcessChargeDto> salesGoodsProcessChargeDtoList = null;
 		// 余りを付与する工程とその担当者
@@ -151,7 +153,18 @@ public class Hmma02191Logic extends Hmma021Logic {
 						GrDate.minuteToTimestamp(GrDate.TimestampToMinute(salesStaffDto.getSadWorkingMins()) * -1));
 			}
 
+			// 「売上明細の施術時間」が 0 以下の場合は、金額に基づいて分配が行われるように null に設定します。
+			if (GrDate.timestampToMinute(salesStaffDto.getSadWorkingMins()) <= 0) {
+				salesStaffDto.setSadWorkingMins(null);
+			}
+
 			if (salesStaffDto.getSadSalesDetailsNo() == null) {
+				continue;
+			}
+			if (salesStaffDto.getSctSalesCourseTicketsNo() == null) {
+				continue;
+			}
+			if (salesStaffDto.getSctSalesRoundNo() == null) {
 				continue;
 			}
 
@@ -159,6 +172,8 @@ public class Hmma02191Logic extends Hmma021Logic {
 			int saleProceedsSum = 0;
 
 			if (!salesStaffDto.getSalSalesNo().equals(preSalesNo)
+					|| !salesStaffDto.getSctSalesCourseTicketsNo().equals(preSalesSourseTicketsNo)
+					|| !salesStaffDto.getSctSalesRoundNo().equals(preSalesRoundNo)
 					|| !salesStaffDto.getSadSalesDetailsNo().equals(preSalesDetailsNo)) {
 
 				salesStaffDto.setProcessDetailsDtoItems(new ArrayList<ProcessDetailsDto>());
@@ -317,6 +332,8 @@ public class Hmma02191Logic extends Hmma021Logic {
 			}
 			preSalesNo = salesStaffDto.getSalSalesNo();
 			preSalesDetailsNo = salesStaffDto.getSadSalesDetailsNo();
+			preSalesSourseTicketsNo = salesStaffDto.getSctSalesCourseTicketsNo();
+			preSalesRoundNo = salesStaffDto.getSctSalesRoundNo();
 
 		}
 
@@ -1202,6 +1219,8 @@ public class Hmma02191Logic extends Hmma021Logic {
 		salesStaffDto.setAllotmentFlg(true);
 		// 売上金額[利用チャージ]
 		salesStaffDto.setSaleProceedsCharge(0);
+		// 作業ポイント
+		salesStaffDto.setWorkPoint(inputSalesStaffDto.getWorkPoint());
 
 		return salesStaffDto;
 	}

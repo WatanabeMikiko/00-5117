@@ -494,68 +494,53 @@ function saveConfirm(){
                                         <input type="checkbox" id="ticketAccountInputFlg" name="ticketAccountInputFlg" value="true" onclick="ticketAccountInputFlgCheck();" onkeypress="enterCancel(event||window.event);"/>
                                         <br/>
                                         <span class="f10 fRed">会計時指定にチェックをした場合、特定機材の設定および利用期限の設定は出来ません。</span>
-                                    </td>
-									<td rowspan="4" style="vertical-align:top">
-										<table width="100%" class="normalTable">
-										    <tr id="dspMoneyDivision">
-										      <div id="dspMoneyDivision-2">
-										        <th class="nowrap" style="width: 110px; padding-right: 0;">
-										          <p>
-										            <span class="bold">チケット詳細の工程</span>
-										          </p>
-										        </th>
-										        <td>
-										          <a id="doHmma02406cLink" onclick="linkSubmit('doHmma02406c');" class="btn btn_10c mb5">設定</a>
-										          <input type="submit" id="doHmma02406c" value="設定" class="btn" style="display: none;" />
-										          <table class="mt5 mb5">
-										            <tr>
-										              <th width="150">
-										                <p>工程名</p>
-										              </th>
-										              <th>
-										                <p>金額分配率</p>
-										              </th>
-										              <th>
-										                <p>スコア</p>
-										              </th>
-										            </tr>
-										            <tbody id="processRoundItems">
-										              <span id="isNotDeleteFlg" te:omittag="true">
-										                <tr>
-										                  <td width="150">
-										                    <span class="bold">
-										                      <span id="processName" te:omittag="true" />
-										                    </span>
-										                  </td>
-										                  <td>
-										                    <span id="isMoneyDivisionValue" te:omittag="true">
-										                      <span id="moneyDivision" te:omittag="true" />
-										                      <span id="isMoneyDivisionMoney" te:omittag="true">
-										                        <span class="mTani">円</span>
-										                      </span>
-										                      <span id="isMoneyDivisionDivision" te:omittag="true">
-										                        <span class="mTani">％</span>
-										                      </span>
-										                    </span>
-										                    <span id="isNotMoneyDivisionValue" te:omittag="true"> - </span>
-										                  </td>
-										                  <td>
-										                    <span id="isWorkPointValue" te:omittag="true">
-										                      <span id="workPoint" />
-										                      <span class="mTani">点</span>
-										                    </span>
-										                    <span id="isNotWorkPointValue" te:omittag="true"> - </span>
-										                  </td>
-										                </tr>
-										              </span>
-										            </tbody>
-										          </table>
+										<a id="doHmma02406cLink" onclick="linkSubmit('doHmma02406c');" class="btn btn_10c mb5">商品工程設定</a>
+										<input type="submit" id="doHmma02406c" value="設定" class="btn" style="display: none;" />
+										<table class="mt5 mb5">
+										  <tr>
+										    <th width="150">
+										      <p>工程名</p>
+										    </th>
+										    <th>
+										      <p>金額分配率</p>
+										    </th>
+										    <th>
+										      <p>スコア</p>
+										    </th>
+										  </tr>
+										  <tbody id="processRoundItems">
+										    <span id="isNotDeleteFlg" te:omittag="true">
+										      <tr>
+										        <td width="150">
+										          <span class="bold">
+										            <span id="processName" te:omittag="true" />
+										          </span>
 										        </td>
-										      </div>
-										    </tr>
-								  		</table>
+										        <td>
+										          <span id="isMoneyDivisionValue" te:omittag="true">
+										            <span id="moneyDivision" te:omittag="true" />
+										            <span id="isMoneyDivisionMoney" te:omittag="true">
+										              <span class="mTani">円</span>
+										            </span>
+										            <span id="isMoneyDivisionDivision" te:omittag="true">
+										              <span class="mTani">％</span>
+										            </span>
+										          </span>
+										          <span id="isNotMoneyDivisionValue" te:omittag="true"> - </span>
+										        </td>
+										        <td>
+										          <span id="isWorkPointValue" te:omittag="true">
+										            <span id="workPoint" />
+										            <span class="mTani">点</span>
+										          </span>
+										          <span id="isNotWorkPointValue" te:omittag="true"> - </span>
+										        </td>
+										      </tr>
+										    </span>
+										  </tbody>
+										</table>
 									</td>
-                                </tr>
+								</tr>
 								<tr>
 									<th class="nowrap" style="width:90px; padding-right:0;">
 										<p><span class="bold">利用期限</span></p>
@@ -584,7 +569,7 @@ function saveConfirm(){
 										<p><span class="bold">コースチケット詳細</span></p>
 									</th>
 									<td>
-										 <a id="doHmma02470Link" onclick="linkSubmit('doHmma02470');" class="btn btn_10c mb5"><img src="../../../img/hmma/icon/shop.png" />設定</a>
+										 <a id="doHmma02470Link" onclick="linkSubmit('doHmma02470');" class="btn btn_10c mb5">設定</a>
 										 <input type="submit" id="doHmma02470" value="コースチケット詳細設定" class="btn" style="display:none;" />
 
 										 <table>

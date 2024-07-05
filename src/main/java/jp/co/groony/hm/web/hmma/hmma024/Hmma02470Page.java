@@ -324,7 +324,8 @@ public class Hmma02470Page extends Hmma024Page {
 				}
 			}
 		}
-		if(null == this.courseTicketsDetailsDtoDispItems){
+
+		if (null == this.courseTicketsDetailsDtoDispItems) {
 			this.serch(false);
 		}
 
@@ -346,7 +347,7 @@ public class Hmma02470Page extends Hmma024Page {
 			this.addRows = 1;
 		}
 
-		if ((this.processRoundEditKbn == 0 || this.processRoundEditKbn == 1) && null != this.courseTicketsDetailsDto
+		if ((this.processRoundEditKbn == 0) && null != this.courseTicketsDetailsDto
 				&& null != this.courseTicketsDetailsDto.getProcessRoundItems()) {
 			this.processRoundItems = this.courseTicketsDetailsDto.getProcessRoundItems();
 		} else {

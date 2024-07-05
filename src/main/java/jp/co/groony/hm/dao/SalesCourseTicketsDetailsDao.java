@@ -432,8 +432,18 @@ public interface SalesCourseTicketsDetailsDao {
     		" left outer join sales_staff ss " +
     		" 	on (ss.company_cd = sctd.company_cd and ss.sct_office_cd = sctd.office_cd and ss.sct_term_id = sctd.term_id " +
     		"		and ss.sales_course_tickets_no = sctd.sales_course_tickets_no and ss.sales_round_no = sctd.sales_round_no " +
-    		"		and ss.delete_flg != true and ss.allotment_rate > 0) " +
-
+    		"		and ss.delete_flg != true and ss.allotment_rate > 0 " +
+    				"and not exists ( " +
+    					"select " +
+    						"1 " +
+    					"from " +
+    						"sales s " +
+    					"where " +
+    						"s.company_cd = ss.company_cd " +
+    						"and s.sal_returned_office_cd = ss.office_cd " +
+    						"and s.sal_returned_term_id = ss.term_id " +
+    						"and s.sal_returned_resheet_no = ss.sales_no) " +
+    			") " +
     		" LEFT OUTER JOIN hansoku_user hu ON  " +
     		"   hu.company_cd = ss.company_cd " +
     		"   AND hu.ha_user_id = ss.ha_user_id " +

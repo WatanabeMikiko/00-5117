@@ -2017,11 +2017,11 @@ public class Hmma028Logic extends HmmaLogic {
 	}
 
 	/**
-	 * 施術時間にスタッフ毎の施術目安時間調整を追加
+	 * チケットの施術時間にスタッフ毎の施術目安時間調整を追加
 	 * 
 	 * @author shrinidhi
 	 *
-	 * @param sctdList  販売済コースチケット明細リスト
+	 * @param sctdList 販売済コースチケット明細リスト
 	 * @param companyCd 会社コード
 	 * @return 施術目安時間調整合計
 	 */

@@ -217,7 +217,7 @@ public interface SalesStaffDao {
 			//販売済コースチケット端末ID
 			"cstf.sct_term_id as sct_term_id, " +
 			//作業ポイント
-			"0.0 as work_point, " +
+			"coalesce(cstf.work_point, 0.0) as work_point, " +
 			//分配済みフラグ
 			"case when cstf.allotment_flg is null then false else cstf.allotment_flg end as allotment_flg, " +
 			//スタッフ並び順

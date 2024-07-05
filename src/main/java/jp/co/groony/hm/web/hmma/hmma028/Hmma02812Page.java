@@ -927,9 +927,6 @@ public class Hmma02812Page extends Hmma028Page {
 		//施術時間にスタッフ毎の施術目安時間調整を追加
 		this.hmma02812Logic.setAdjustmentTime(this.goodsTantouReservationDetailsDtoItems, this.getHansokuUserDto().getCompanyCd());
 
-		//施術時間にスタッフ毎の施術目安時間調整を追加
-		this.hmma02812Logic.setAdjustmentTimeTicket(this.selectedSalesCourseTicketsDetailsDtoItems, this.getHansokuUserDto().getCompanyCd());
-
 		//特定機材の有無
 		this.specificEquipmentUseFlg = this.useSpecificEquipment();
 

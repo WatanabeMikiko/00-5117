@@ -10,6 +10,8 @@ import java.sql.Timestamp;
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
+import java.util.HashMap;
+import java.util.List;
 /**
  * 売上明細テーブルDTO
  * @author ootsubo
@@ -370,6 +372,15 @@ public class SalesDetailsDto implements Serializable {
      * 項目区分
      */
     private String koumokuKbn;
+    
+    /**
+     * 施術履歴用 画面表示 施術スタッフリスト
+     * キー
+     * tantouSex;
+     * tantouName;
+     * tantouId;
+     */
+    private List<HashMap<String, String>> staffList;
 
 	/**
 	 * @return companyCd
@@ -1252,5 +1263,19 @@ public class SalesDetailsDto implements Serializable {
 
 	public void setKoumokuKbn(String koumokuKbn) {
 		this.koumokuKbn = koumokuKbn;
+	}
+	
+	/**
+	 * @return staffList
+	 */
+	public List<HashMap<String, String>> getStaffList() {
+		return staffList;
+	}
+
+	/**
+	 * @param staffList セットする staffList
+	 */
+	public void setStaffList(List<HashMap<String, String>> staffList) {
+		this.staffList = staffList;
 	}
 }

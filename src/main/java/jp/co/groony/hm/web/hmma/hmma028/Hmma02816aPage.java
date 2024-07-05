@@ -122,6 +122,12 @@ public class Hmma02816aPage extends Hmma028Page {
 	public String goodsName;
 
 	/**
+	 * コース名＋回数＋施術名
+	 */
+	@PageScope
+	public String ticketName;
+
+	/**
 	 * 予約時商品金額(税込)
 	 */
 	@PageScope
@@ -1095,20 +1101,18 @@ public class Hmma02816aPage extends Hmma028Page {
 		}
 
 		// スタッフ毎の施術目安時間調整を設定
-		this.hmma02816aLogic.setAdjustmentTimeTicket(this.selectedSalesCourseTicketsDetailsDtoItems,
-				this.getHansokuUserDto().getCompanyCd());
+		this.hmma02816aLogic.setAdjustmentTimeTicket(this.selectedSalesCourseTicketsDetailsDtoItems, this.getHansokuUserDto().getCompanyCd());
 
 		// 施術目安時間を取得
 		Integer totalWorkingMinutes = 0;
 		Calendar cal = null;
 		Integer goodsWorkingHours;
-		for (SalesCourseTicketsDetailsDto sctdDto : this.selectedSalesCourseTicketsDetailsDtoItems) {
-			cal = GrDate.cnvTimestamp2Calendar(sctdDto.getWorkingHours());
-			goodsWorkingHours = ((cal.get(Calendar.HOUR_OF_DAY) * 60) + cal.get(Calendar.MINUTE))
-					+ sctdDto.getAdjustmentTime();
+		for (ReservationDetailsDto rdDto : this.goodsTantouReservationDetailsDtoItems) {
+			cal = GrDate.cnvTimestamp2Calendar(rdDto.getWorkingHours());
+			goodsWorkingHours = ((cal.get(Calendar.HOUR_OF_DAY) * 60) + cal.get(Calendar.MINUTE)) + rdDto.getAdjustmentTime();
 			if (goodsWorkingHours < 0)
 				goodsWorkingHours = 0;
-			totalWorkingMinutes += goodsWorkingHours;
+			totalWorkingMinutes += goodsWorkingHours * rdDto.getReservationGoodsAmount();
 		}
 
 		// サービスの施術時間合計を求める（コースチケット）
@@ -1123,15 +1127,6 @@ public class Hmma02816aPage extends Hmma028Page {
 		if (totalWorkingMinutes > 0) {
 			this.reservationEndTime = GrDate.addMinuteTimestamp(this.reservationStartTime, totalWorkingMinutes);
 		}
-
-//		//スタッフ毎の施術目安時間調整を設定、合計を取得
-//		Integer adjustmentTimeTotal =
-//			this.hmma02816aLogic.setAdjustmentTime(this.selectedSalesCourseTicketsDetailsDtoItems, this.getHansokuUserDto().getCompanyCd());
-//		this.reservationEndTime = GrDate.addMinuteTimestamp(this.reservationEndTime, adjustmentTimeTotal);
-//
-//		if(this.reservationStartTime.compareTo(this.reservationEndTime) >= 0){
-//			this.reservationEndTime = GrDate.addMinuteTimestamp(this.reservationStartTime, this.getResevationDefaultMinute());
-//		}
 
 		this.bkSalesCourseTicketsDetailsDtoItems = null;
 

@@ -93,10 +93,6 @@ public class SalesCourseTicketProcessChargeTmpDto implements Serializable {
 	/**
 	 *
 	 */
-	private Integer salesDetailsNo;
-	/**
-	 *
-	 */
 	private Integer salesCourseTicketProcessChargeNo;
 	/**
 	 *
@@ -387,21 +383,6 @@ public class SalesCourseTicketProcessChargeTmpDto implements Serializable {
 	 */
 	public void setTimestamp(Timestamp timestamp) {
 		this.timestamp = timestamp;
-	}
-
-	/**
-	 * @return salesDetailsNo
-	 */
-	@Column("sales_details_no")
-	public Integer getSalesDetailsNo() {
-		return salesDetailsNo;
-	}
-
-	/**
-	 * @param salesDetailsNo セットする salesDetailsNo
-	 */
-	public void setSalesDetailsNo(Integer salesDetailsNo) {
-		this.salesDetailsNo = salesDetailsNo;
 	}
 
 	/**

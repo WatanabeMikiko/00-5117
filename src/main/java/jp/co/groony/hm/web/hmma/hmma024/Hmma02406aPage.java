@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.ProcessDetailsDto;
-
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.validator.NumberLength;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.ProcessDetailsDto;
 
 /**
  * 商品工数分配率設定
@@ -158,8 +158,16 @@ public class Hmma02406aPage extends Hmma024Page {
 		if (this.processDetailsItems == null) {
 			this.processDetailsItems = new ArrayList<ProcessDetailsDto>();
 		}
-		//バックアップ
-		this.processDetailsItemsBackup = new ArrayList<ProcessDetailsDto>(this.processDetailsItems);
+		// バックアップ
+		boolean updBackup = true;
+		for (ProcessDetailsDto pdDto : this.processDetailsItems) {
+			if (pdDto.getMoneyDivision() == null) {
+				updBackup = false;
+			}
+		}
+		if (updBackup) {
+			this.processDetailsItemsBackup = new ArrayList<ProcessDetailsDto>(this.processDetailsItems);
+		}
 
 		//会計時に金額入力ならば分配率は％のみ入力可
 		//一括
@@ -172,8 +180,6 @@ public class Hmma02406aPage extends Hmma024Page {
 		if (this.priceInputFlg) {
 			this.mdKbn = HmConst.MONEY_DIVISION_PERCENT;
 		}
-
-
 
 		return null;
 	}

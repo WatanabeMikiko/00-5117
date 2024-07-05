@@ -986,6 +986,43 @@ public class HmCommonLogic {
 					,salesDto.getSalesNo());
 
 
+			if(lstSalesDtlDto != null) {
+				ArrayList<SalesDetailsDto> tmpList = new ArrayList<SalesDetailsDto>();
+				
+				SalesDetailsDto preDto = null;
+				for(SalesDetailsDto dto : lstSalesDtlDto) {
+					String tantouName = dto.getSalesGoodsTantouName();
+
+					if (preDto == null || !dto.getSalesNo().equals(preDto.getSalesNo()) || !dto.getSalesDetailsNo().equals(preDto.getSalesDetailsNo())) {
+        				dto.setSalesGoodsTantouId(null);
+        				dto.setSalesGoodsTantouName(null);
+						tmpList.add(dto);
+					}
+					preDto = dto;
+					
+					//施術担当をリストに追加
+    				if (tmpList.get(tmpList.size()-1).getStaffList() == null) {
+    					tmpList.get(tmpList.size()-1).setStaffList(new ArrayList<HashMap<String, String>>());
+    				}
+    				
+    				// 担当者
+    				HashMap<String, String> staff = new HashMap<String, String>();
+    				staff.put("tantouName", GrStr.n2b(tantouName));
+    				
+    				if(tantouName != null && tantouName.codePointCount(0, tantouName.length()) > tantouStrCut) {
+    					tantouName = GrStr.substring(tantouName, 0, tantouStrCut);
+    					tantouName = StringUtils.join(new String[]{tantouName, "..."});
+    				}
+    				staff.put("tantouNameCut", GrStr.n2b(tantouName));
+
+    				tmpList.get(tmpList.size()-1).getStaffList().add(staff);
+				}
+				
+				lstSalesDtlDto.clear();
+				lstSalesDtlDto = null;
+				lstSalesDtlDto = tmpList;
+			}
+			
     		//コースチケット利用の施術担当をスタッフ売上から取得するようにした
         	//分配で複数レコード作れるので、コースチケット１つに対して施術担当を配列で保持する
     		if (lstSalesTicketDto != null) {
@@ -1092,13 +1129,10 @@ public class HmCommonLogic {
 					tantouName = StringUtils.join(new String[]{tantouName, "..."});
 				}
 				dtoSalesHist.setCutSalHaUserName(tantouName);
+				
+				//施術担当リスト
+				dtoSalesHist.setStaffList(dtoSaleDtl.getStaffList());
 
-				//施術担当をリストに追加
-				dtoSalesHist.setStaffList(new ArrayList<HashMap<String, String>>());
-				HashMap<String, String> staff = new HashMap<String, String>();
-				staff.put("tantouName", dtoSalesHist.getSalHaUserName());
-				staff.put("tantouNameCut", dtoSalesHist.getCutSalHaUserName());
-				dtoSalesHist.getStaffList().add(staff);
 
 				// 金額
 				//Integer price = dtoSaleDtl.getSadGoodsPrice() * dtoSaleDtl.getSadAmount();

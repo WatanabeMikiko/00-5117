@@ -1,6 +1,5 @@
 package jp.co.groony.hm.web.hmma.hmma024;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -181,7 +180,15 @@ public class Hmma02406cPage extends Hmma024Page {
 			this.processRoundItems = new ArrayList<ProcessRoundDto>();
 		}
 		// バックアップ
-		this.processRoundItemsBackup = new ArrayList<ProcessRoundDto>(this.processRoundItems);
+		boolean updBackup = true;
+		for (ProcessRoundDto prDto : this.processRoundItems) {
+			if (prDto.getMoneyDivision() == null) {
+				updBackup = false;
+			}
+		}
+		if (updBackup) {
+			this.processRoundItemsBackup = new ArrayList<ProcessRoundDto>(this.processRoundItems);
+		}
 
 		// 会計時に金額入力ならば分配率は％のみ入力可
 		// 一括

@@ -417,13 +417,33 @@ public interface SalesDetailsDao {
 			"   , sd.sad_discount_coupon AS sad_discount_coupon " +
 			"   , sd.sad_discount_all AS sad_discount_all " +
 			"   , sd.sad_goods_name AS sad_goods_name " +
-			"   , sd.sales_goods_tantou_id AS sales_goods_tantou_id " +
-			"   , COALESCE(hu.ha_user_name, sd.sales_goods_tantou_name) AS sales_goods_tantou_name " +
+			"   , ss.ha_user_id as sales_goods_tantou_id " +
+			"   , hu.ha_user_name as sales_goods_tantou_name " +
+			"   , hu.ha_user_sex as sales_goods_tantou_sex" + 
 			" FROM " +
 			"   sales_details sd " +
+			" LEFT OUTER JOIN sales_staff ss ON " + 
+			"   (ss.company_cd = sd.company_cd " + 
+			"   AND ss.office_cd = sd.office_cd " + 
+			"   AND ss.term_id = sd.sad_term_id " + 
+			"   AND ss.sales_no = sd.sales_no " + 
+			"   AND ss.sales_details_no = sd.sales_details_no " + 
+			"   AND ss.delete_flg != true " + 
+			"   AND ss.allotment_rate > 0 " + 
+			"and not exists ( " +
+			"select " +
+				"1 " +
+			"from " +
+				"sales s " +
+			"where " +
+				"s.company_cd = ss.company_cd " +
+				"and s.sal_returned_office_cd = ss.office_cd " +
+				"and s.sal_returned_term_id = ss.term_id " +
+				"and s.sal_returned_resheet_no = ss.sales_no) " +
+				") " +
 			" LEFT OUTER JOIN hansoku_user hu ON  " +
 			"   sd.company_cd = hu.company_cd " +
-			"   AND sd.sales_goods_tantou_id = hu.ha_user_id " +
+			"   AND ss.ha_user_id = hu.ha_user_id " +
 			" WHERE " +
 			"   sd.company_cd = /*companyCd*/  " +
 			"   AND sd.office_cd = /*officeCd*/  " +
