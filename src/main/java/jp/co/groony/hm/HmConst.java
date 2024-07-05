@@ -6958,11 +6958,6 @@ public class HmConst {
 /*----------------------------------------------*/
 
 	/**
-	 * 送信元メールのドメイン
-	 */
-	public static final String MAIL_ADDRESS_PK_DOMAIN = "@power-k.jp";
-
-	/**
 	 * メール本文に付ける返信不可の文章（textメール)
 	 */
 	public static final String MAIL_NOT_REPLY_TEXT_BODY = "mail.not.reply.text.body";
@@ -6971,6 +6966,11 @@ public class HmConst {
 	 * メール本文に付ける返信不可の文章（htmlメール)
 	 */
 	public static final String MAIL_NOT_REPLY_HTML_BODY = "mail.not.reply.html.body";
+
+	/**
+	 * 環境に応じたメールドメイン名のparam_cd値
+	 */
+	public static final String PK_MAIL_DOMAIN = "pk.mail.domain";
 
 /*----------------------------------------------*/
 /* チケット（回数券）区分
@@ -9660,4 +9660,28 @@ public class HmConst {
 	 * 純売上高
 	 */
 	public static final String NET_SALES = "net_sales";
- }
+
+	/*----------------------------------------------*/
+	/* マーケティングメール購読解除URI暗号化キー    */
+	/*----------------------------------------------*/
+	public static final String LIST_UNSUBSCRIBE_URI_ENCODE_KEY = "aes.seed.key.list_unsubscribe_password";
+
+	/*----------------------------------------------*/
+	/* マーケティングメール購読解除メール種別       */
+	/*----------------------------------------------*/
+	/**
+	 * kokyaku.mg_flgで制御されるメール（メルマガ、ステップメール）
+	 */
+	public static final String LIST_UNSUBSCRIBE_MAILTYPE_MG = "mg";
+
+	/**
+	 * kokyaku.afmail_flgで制御されるメール（アフターフォローメール）
+	 */
+	public static final String LIST_UNSUBSCRIBE_MAILTYPE_AF = "af";
+
+	/**
+	 * kokyaku.nlmail_flgで制御されるメール（ニュースレター）
+	 */
+	public static final String LIST_UNSUBSCRIBE_MAILTYPE_NL = "nl";
+
+}

@@ -123,6 +123,8 @@ public class Hmma028RegistKokyakuLogic extends Hmma028Logic {
 			kokyakuDto.setKyaMailAddress(page.kyaMailAddress);
 			kokyakuDto.setMakKbn(this.kokyakuLogic.getMakKbn(page.kyaMailAddress));
 			kokyakuDto.setMgFlg(true);														//メルマガ購読フラグ
+			kokyakuDto.setAfmailFlg(true);													//アフターフォローメール購読フラグ
+			kokyakuDto.setNlmailFlg(true);													//ニュースレター購読フラグ
 			kokyakuDto.setEnqFlg(true);														//アンケート対象フラグ
 		}
 

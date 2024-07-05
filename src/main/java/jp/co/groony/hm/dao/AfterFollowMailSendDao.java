@@ -18,14 +18,14 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @return
 	 */
 	public AfterFollowMailSendDto[] selectAll();
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param afterFollowMailSendTempDto
 	 * @return
 	 */
@@ -79,7 +79,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd " +
 			"ORDER BY afms.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/"
@@ -111,7 +111,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd " +
 			"ORDER BY afms.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/"
@@ -138,7 +138,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd "
 		)
 	@Arguments( {"companyCd", "afmNo", "carrDomain"})
@@ -163,7 +163,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd "
 		)
 	@Arguments( {"companyCd", "afmNo"})
@@ -181,7 +181,7 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param afterFollowMailSendDto
 	 * @return
 	 */
@@ -189,7 +189,7 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param companyCd
 	 * @param afmNo
 	 * @param sessionId
@@ -209,7 +209,7 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param afterFollowMailSendDto
 	 * @return
 	 */
@@ -217,7 +217,7 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param companyCd
 	 * @param afmNo
 	 * @param kokyakuCd
@@ -244,7 +244,7 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param companyCd
 	 * @param afmNo
 	 * @param kokyakuCd
@@ -266,12 +266,12 @@ public interface AfterFollowMailSendDao {
 		"AND company_cd = /*companyCd*/ "
 		)
 	@Arguments( {"companyCd", "afmNo", "kokyakuCd", "sendStatus", "messageId", "batchSystemUserid"})
-	public int updateSendStatus(Integer companyCd, Integer afmNo, Integer kokyakuCd, 
+	public int updateSendStatus(Integer companyCd, Integer afmNo, Integer kokyakuCd,
 			String sendStatus, String messageId, String batchSystemUserid);
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param afmNo
 	 * @param kokyakuCd
 	 * @param companyCd
@@ -307,7 +307,7 @@ public interface AfterFollowMailSendDao {
 
 	/**
 	 * @author kakuta
-	 * 
+	 *
 	 * @param afterFollowMailSendDto
 	 * @return
 	 */

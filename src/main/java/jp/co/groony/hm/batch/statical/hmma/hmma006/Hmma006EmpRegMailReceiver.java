@@ -214,6 +214,8 @@ public class Hmma006EmpRegMailReceiver extends GrMailReceiver {
     		kyaDto.setKyaMailAddress(userAddress);
     		kyaDto.setKyaKbn(HmConst.KYA_KBN_KOJIN);
     		kyaDto.setMgFlg(true);
+    		kyaDto.setAfmailFlg(true);
+    		kyaDto.setNlmailFlg(true);
     		kyaDto.setEnqFlg(true);
     		kyaDto.setKyaBsyoDmFlg(false);
     		kyaDto.setKyaYakusyokuDmFlg(false);

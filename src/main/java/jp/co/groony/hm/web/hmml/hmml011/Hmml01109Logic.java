@@ -68,7 +68,7 @@ public class Hmml01109Logic extends Hmml011Logic {
 
 	/**
 	 * Does questions exists
-	 * 
+	 *
 	 * @param companyCd
 	 * @param kokyakuCd
 	 * @return
@@ -98,10 +98,14 @@ public class Hmml01109Logic extends Hmml011Logic {
 		if(GrStr.isBlank(kokyakuDto.getKyaMailAddress())){
 			//メールアドレス未入力の場合、メルマガ購読フラグとアンケート対象フラグはfalse
 			kokyakuDto.setMgFlg(false);
+			kokyakuDto.setAfmailFlg(false);
+			kokyakuDto.setNlmailFlg(false);
 			kokyakuDto.setEnqFlg(false);
 		}else if(GrStr.isBlank(motoKokyaku.getKyaMailAddress())){
 			//元々メールアドレス未入力でメールアドレス入力の場合、メルマガ購読フラグとアンケート対象フラグはtrue
 			kokyakuDto.setMgFlg(true);
+			kokyakuDto.setAfmailFlg(true);
+			kokyakuDto.setNlmailFlg(true);
 			kokyakuDto.setEnqFlg(true);
 		}
 
@@ -132,10 +136,14 @@ public class Hmml01109Logic extends Hmml011Logic {
 		if(GrStr.isBlank(kokyakuDto.getKyaMailAddress())){
 			//メールアドレス未入力の場合、メルマガ購読フラグとアンケート対象フラグはfalse
 			kokyakuDto.setMgFlg(false);
+			kokyakuDto.setAfmailFlg(false);
+			kokyakuDto.setNlmailFlg(false);
 			kokyakuDto.setEnqFlg(false);
 		}else if(GrStr.isBlank(motoKokyaku.getKyaMailAddress())){
 			//元々メールアドレス未入力でメールアドレス入力の場合、メルマガ購読フラグとアンケート対象フラグはtrue
 			kokyakuDto.setMgFlg(true);
+			kokyakuDto.setAfmailFlg(true);
+			kokyakuDto.setNlmailFlg(true);
 			kokyakuDto.setEnqFlg(true);
 		}
 

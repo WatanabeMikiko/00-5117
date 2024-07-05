@@ -121,8 +121,9 @@ public class Hmma01706Logic extends Hmma017Logic {
 
 		//2010/01/26 ikemoto メルマガ読者登録、アンケート通知がfalseからtrueに変更された場合は
 		//メール配信エラー回数を0も戻す
+		//2024/07/02 アフターフォローメール登録、ニュースレター登録の変更時もメール配信エラー回数を0に戻すよう条件追加
 		KokyakuDto preKDto = this.kokyakuDao.selectById(page.getHansokuUserDto().getCompanyCd(), dto.getKokyakuCd());
-		if ((!preKDto.isEnqFlg() && dto.isEnqFlg()) || (!preKDto.isMgFlg() && dto.isMgFlg())) {
+		if ((!preKDto.isEnqFlg() && dto.isEnqFlg()) || (!preKDto.isMgFlg() && dto.isMgFlg()) || (!preKDto.isAfmailFlg() && dto.isAfmailFlg()) || (!preKDto.isNlmailFlg() && dto.isNlmailFlg())) {
 			dto.setKyaMailSendErrorCount(0);
 		} else {
 			dto.setKyaMailSendErrorCount(preKDto.getKyaMailSendErrorCount());
@@ -315,6 +316,8 @@ public class Hmma01706Logic extends Hmma017Logic {
 		page.kyaDtoFor.setKyaMailAddress(page.kyaMailAddress);			//メールアドレス
 		page.kyaDtoFor.setMakKbn(page.makKbn);							//アドレス区分
 		page.kyaDtoFor.setMgFlg(page.mgFlg);							//メルマガ購入フラグ
+		page.kyaDtoFor.setAfmailFlg(page.afmailFlg);					//アフターフォローメール購読フラグ
+		page.kyaDtoFor.setNlmailFlg(page.nlmailFlg);					//ニュースレター購読フラグ
 		page.kyaDtoFor.setLmappPushFlg(page.lmappPushFlg);				//LMアプリプッシュ通知対象フラグ
 		page.kyaDtoFor.setEnqFlg(page.enqFlg);							//アンケート通知フラグ
 		page.kyaDtoFor.setKyaBirthday(page.kyaBirthday);				//生年月日（設立日）

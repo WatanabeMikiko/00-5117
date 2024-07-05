@@ -183,10 +183,22 @@ public class Hmml01071Page extends HmmlPage {
 	public String kyaAddress3;
 
 	/**
-	 * メルマガ購読フラグ
+	 * メルマガ/ステップメール購読フラグ
 	 */
 	@PageScope
 	public boolean mgFlg;
+
+	/**
+	 * アフターフォローメール購読フラグ
+	 */
+	@PageScope
+	public boolean afmailFlg;
+
+	/**
+	 * ニュースレター購読フラグ
+	 */
+	@PageScope
+	public boolean nlmailFlg;
 
 	/**
 	 * アンケート対象フラグ
@@ -396,6 +408,18 @@ public class Hmml01071Page extends HmmlPage {
 	public boolean mgFlgFlag;
 
 	/**
+	 * アフターフォローメール購読フラグ
+	 */
+	@PageScope
+	public boolean afmailFlgFlag;
+
+	/**
+	 * ニュースレター購読フラグ
+	 */
+	@PageScope
+	public boolean nlmailFlgFlag;
+
+	/**
 	 * アンケート対象フラグ
 	 */
 	@PageScope
@@ -462,6 +486,8 @@ public class Hmml01071Page extends HmmlPage {
 		this.kyaSex = this.kokyakuLoginDto.getKyaSex();
 		this.kyaMTel1 = this.kokyakuLoginDto.getKyaMTel1();
 		this.mgFlg = this.kokyakuLoginDto.isMgFlg();
+		this.afmailFlg = this.kokyakuLoginDto.isAfmailFlg();
+		this.nlmailFlg = this.kokyakuLoginDto.isNlmailFlg();
 		this.enqFlg = this.kokyakuLoginDto.isEnqFlg();
 
 		Calendar calBirthday = GrDate.cnvDate2Calendar(this.kokyakuLoginDto.getKyaBirthday());
@@ -588,6 +614,14 @@ public class Hmml01071Page extends HmmlPage {
 		// メルマガ購読フラグ
 		this.mgFlgFlag = FacesMessageUtil.hasMessagesByClientId(context, "includeChildBody:hmml01071Form:mgFlg");
 		if(this.mgFlgFlag)
+			errorCnt++;
+		// アフターフォローメール購読フラグ
+		this.afmailFlgFlag = FacesMessageUtil.hasMessagesByClientId(context, "includeChildBody:hmml01071Form:afmailFlg");
+		if(this.afmailFlgFlag)
+			errorCnt++;
+		// ニュースレター購読フラグ
+		this.nlmailFlgFlag = FacesMessageUtil.hasMessagesByClientId(context, "includeChildBody:hmml01071Form:nlmailFlg");
+		if(this.nlmailFlgFlag)
 			errorCnt++;
 		// アンケート対象フラグ
 		this.enqFlgFlag = FacesMessageUtil.hasMessagesByClientId(context, "includeChildBody:hmml01071Form:enqFlg");
@@ -914,11 +948,33 @@ public class Hmml01071Page extends HmmlPage {
 	}
 
 	/**
-	 * メルマガ購読フラグのエラーメッセージスタイルを取得
+	 * メルマガ/ステップメール購読フラグのエラーメッセージスタイルを取得
 	 * @return スタイル文字列
 	 */
 	public String getmgFlgErrorStyle() {
 		if(this.mgFlgFlag)
+			return "";	// 表示
+		else
+			return "display:none;";	// 非表示
+	}
+
+	/**
+	 * アフターフォローメール購読フラグのエラーメッセージスタイルを取得
+	 * @return スタイル文字列
+	 */
+	public String getafmailFlgErrorStyle() {
+		if(this.afmailFlgFlag)
+			return "";	// 表示
+		else
+			return "display:none;";	// 非表示
+	}
+
+	/**
+	 * ニュースレター購読フラグのエラーメッセージスタイルを取得
+	 * @return スタイル文字列
+	 */
+	public String getnlmailFlgErrorStyle() {
+		if(this.nlmailFlgFlag)
 			return "";	// 表示
 		else
 			return "display:none;";	// 非表示

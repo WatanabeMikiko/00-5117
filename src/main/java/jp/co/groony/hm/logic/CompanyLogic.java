@@ -134,10 +134,11 @@ public class CompanyLogic{
 	public String getPkDomainMailAddress(Integer companyCd) {
 
 		String coLoginUrl = companyDao.getCoLoginUrl(companyCd);
-		if (GrStr.isBlank(coLoginUrl)) {
+		String pkMailDomain = this.hmCommonLogic.getStrParam(null, null, HmConst.PK_MAIL_DOMAIN);
+		if (GrStr.isBlank(coLoginUrl) || GrStr.isBlank(pkMailDomain)) {
 			return this.hmCommonLogic.getStrParam(null, null, "webmaster.address");
 		}
 
-		return coLoginUrl+HmConst.MAIL_ADDRESS_PK_DOMAIN;
+		return coLoginUrl + pkMailDomain;
 	}
 }

@@ -410,7 +410,7 @@ $(document).ready( function() {
 							</span>
 							<span id="isMgFlgDspFlg">
 								<tr>
-									<th width="110"><p>メルマガ配信</p></th>
+									<th><p>メルマガ/ステップメール配信</p></th>
 									<td>
 										<span id="isMgFlg"><p class="onFlag mb5">ON</p></span>
 										<span id="isNotMgFlg"><p class="offFlag">OFF</p></span>
@@ -421,11 +421,25 @@ $(document).ready( function() {
 											<a href="#" onclick="openMailmagazineHistory();"><p><img src="../../../img/hmma/icon/blankWindow.png" class="mb3 mr2" />メルマガ配信履歴</p></a>
 										</span>
 									</td>
+									<th><p>アフターフォローメール配信</p></th>
+									<td>
+										<span>
+											<span id="isAfmailFlg" te:omittag="true"><p class="onFlag mb5">ON</p></span>
+											<span id="isNotAfmailFlg" te:omittag="true"><p class="offFlag">OFF</p></span>
+										</span>
+									</td>
+									<th><p>ニュースレター配信</p></th>
+									<td>
+										<span>
+											<span id="isNlmailFlg" te:omittag="true"><p class="onFlag mb5">ON</p></span>
+											<span id="isNotNlmailFlg" te:omittag="true"><p class="offFlag">OFF</p></span>
+										</span>
+									</td>
 								</tr>
 							</span>
 							<tr>
-								<th width="110"><p>プッシュ通知</p></th>
-								<td>
+								<th><p>プッシュ通知</p></th>
+								<td colspan="5">
 									<span id="isLmappPushFlg"><p class="onFlag mb5">ON</p></span>
 									<span id="isNotLmappPushFlg"><p class="offFlag">OFF</p></span>
 								</td>

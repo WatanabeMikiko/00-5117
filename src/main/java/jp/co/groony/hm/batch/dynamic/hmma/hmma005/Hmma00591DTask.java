@@ -12,11 +12,13 @@ import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.SendMgControlDao;
 import jp.co.groony.hm.dao.SendMgControlExpDao;
 import jp.co.groony.hm.dto.KokyakuDto;
+import jp.co.groony.hm.dto.ListUnsubscribeParameterDto;
 import jp.co.groony.hm.dto.MailMagazineDto;
 import jp.co.groony.hm.dto.SendMailMagazineDto;
 import jp.co.groony.hm.dto.SendMgControlExpDto;
 import jp.co.groony.hm.logic.HmCommonLogic;
 import jp.co.groony.hm.util.HmProp;
+import jp.co.groony.util.GrAes;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
 
@@ -287,6 +289,8 @@ public class Hmma00591DTask implements Runnable{
 				mailNotReplyBody = HmConst.NEW_LINE + this.hmCommonLogic.getStrParam(null, null, HmConst.MAIL_NOT_REPLY_TEXT_BODY);
 			}
 
+			String aesKey = GrAes.createKey(this.hmCommonLogic.getStrParam(null, null, HmConst.LIST_UNSUBSCRIBE_URI_ENCODE_KEY));
+
 			do {
 
 				// 取得した秒数でsleep
@@ -300,22 +304,22 @@ public class Hmma00591DTask implements Runnable{
 
 				if (smcEDtoList.size() <= 0 || intLoopCount > 10000 ) break;
 
-	       		List<String> sendToList = null;
+	       		String sendTo = null;
 		        for(SendMgControlExpDto smcEDto : (List<SendMgControlExpDto>) smcEDtoList){
 
 		        	try{
-		        		sendToList = new ArrayList<String>();
 		        		//送信先設定
-		        		sendToList.add(smcEDto.getKyaMailAddress());
+		        		sendTo = smcEDto.getKyaMailAddress();
 
-		        		//送信情報設定
-		        		this.hmMailSender.setSendMailInfo(
+		        		//送信情報設定(List-Unsubscribeヘッダー追加)
+		        		this.hmMailSender.setSendMailInfoWithListUnsubscribe(
 		        				this.smgDto.getSmgTitle(),
 		        				this.editBody(this.smgDto, smcEDto, mailNotReplyBody),
-		        				sendToList,
+		        				sendTo,
 		        				smcEDto.getMgFromMadd(),
 		        				smcEDto.getMgFromName(),
-		        				attachFileList, htmlImgFileList, errMailReciverAddress);
+		        				attachFileList, htmlImgFileList, errMailReciverAddress,
+		        				smcEDto.getCompanyCd(), smcEDto.getKokyakuCd(), HmConst.LIST_UNSUBSCRIBE_MAILTYPE_MG, aesKey);
 
                 		// 送信
                 		int execCnt = 0;
@@ -350,7 +354,7 @@ public class Hmma00591DTask implements Runnable{
 			        	//配信メルマガ送信管理TBLレコードの送信ステータスを「送信済み」に設定
 		        		this.updSmcSendStatus(smcEDto, HmConst.SMC_SEND_STATUS_FIN, this.hmMailSender.getMessageId());
 
-		        		sendToList = null;
+		        		sendTo = null;
 
 	        			//待ちドメインがなければ待機処理は無し
 	        			if (!GrStr.isBlank(this.domainName)) {

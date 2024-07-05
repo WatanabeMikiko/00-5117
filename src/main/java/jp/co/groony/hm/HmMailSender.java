@@ -5,7 +5,9 @@ package jp.co.groony.hm;
 
 import java.io.IOException;
 import java.net.InetAddress;
+import java.net.URLEncoder;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
@@ -20,11 +22,13 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 
 import jp.co.groony.hm.dao.SendMailHistoryDao;
+import jp.co.groony.hm.dto.ListUnsubscribeParameterDto;
 import jp.co.groony.hm.dto.SendMailHistoryDto;
 import jp.co.groony.hm.logic.HmCommonLogic;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.mail.GrAuthentication;
 import jp.co.groony.mail.GrMailSender;
+import jp.co.groony.util.GrAes;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
 
@@ -54,6 +58,52 @@ public class HmMailSender extends GrMailSender {
 	 */
 	public HmMailSender() {
 		super();
+	}
+
+	/**
+	 * 送信内容設定(List-Unsubscribeヘッダ情報付与版)
+	 * @param subject			件名
+	 * @param body				内容
+	 * @param sendTo			宛先(TO)※1件だけのアドレスを指定する。このアドレスでList-Unsubscribeヘッダ用の個人特定情報も作成する。
+	 * @param sendFrom			送信者アドレス
+	 * @param sendName			送信者名
+	 * @param attachFileList	添付ファイルパスリスト[絶対パス]
+	 * @param htmlImgFileList	HTMLで使用する画像ファイルパスリスト[絶対パス]
+	 * @param envelopeFrom		envelope-fromアドレス
+	 * @param lupCompanyCd		会社コード(List-Unsubscribeヘッダ個人特定情報用)
+	 * @param lupKokyakuCd		顧客コード(List-Unsubscribeヘッダ個人特定情報用)
+	 * @param mailType			メール種別(英小文字2文字、HmConst.LIST_UNSUBSCRIBE_MAILTYPE_XXを使用する)
+	 * @param aesKey			AES暗号化キー文字列
+	 * @throws Exception
+	 */
+	public void setSendMailInfoWithListUnsubscribe(
+			String subject,
+			String body,
+			String sendTo,
+			String sendFrom,
+			String sendName,
+			List<String> attachFileList,
+			List<String> htmlImgFileList,
+			String envelopeFrom,
+			Integer lupCompanyCd,
+			Integer lupKokyakuCd,
+			String mailType,
+			String aesKey) throws Exception {
+		// メールヘッダ情報は既存のGrMailSender.setSendMailInfo(Cc/Bcc指定なし)で設定する
+		List<String> localSendToList = new ArrayList<String>();
+		localSendToList.add(sendTo);
+		super.setSendMailInfo(subject, body, localSendToList, null, null, sendFrom, sendName, attachFileList, htmlImgFileList, envelopeFrom);
+
+		// sendToで指定した宛先専用のList-Unsubscribeヘッダ情報を作成し設定する
+		ListUnsubscribeParameterDto lupDto = ListUnsubscribeParameterDto.createLupDtoWithParameters(lupCompanyCd, lupKokyakuCd, mailType, sendTo);
+		String plainParam = lupDto.getSubscriberIdentificationParamaterString();
+		String encryptedParam = GrAes.encrypt(plainParam, GrAes.createKey(aesKey));
+		// 暗号化文字列はBase64Encoderによって改行文字が付与されてしまうので除去する
+		encryptedParam = encryptedParam.replaceAll("\\r|\\n", "");
+		// Base64エンコード後の文字列には、"+"、"/"、"="が含まれるためURLエンコードする
+		encryptedParam = URLEncoder.encode(encryptedParam, "UTF-8");
+		String listUnsubscribeHeaderString = this.hmCommonLogic.buildListUnsubscribeHeaderString(encryptedParam);
+		setListUnsubscribeHeaderParam(listUnsubscribeHeaderString);
 	}
 
 	/**
@@ -395,7 +445,7 @@ public class HmMailSender extends GrMailSender {
 	/**
 	 * メール送信履歴登録
 	 * @author kakuta
-	 * 
+	 *
 	 * @param companyCd
 	 * @param officeCd
 	 * @param user

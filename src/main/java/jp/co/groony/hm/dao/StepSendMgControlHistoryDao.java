@@ -413,7 +413,7 @@ public interface StepSendMgControlHistoryDao {
 			"FROM (SELECT * FROM step_send_mg_control_history WHERE stmg_no = /*stmgNo*/7 and to_char(stmg_send_datetime, 'yyyy/mm/dd HH24:MI:SS') = /*stmgSendDatetime*/ " +
 				"and substr(stmc_mail_address, strpos(stmc_mail_address, '@')+1, 50) " +
 				"not in (select item_cd from hanyou_mast where hanyou_cd = '0000000063')) smc " +
-			"INNER JOIN kokyaku ko ON (smc.kokyaku_cd = ko.kokyaku_cd) " +
+			"INNER JOIN kokyaku ko ON (smc.kokyaku_cd = ko.kokyaku_cd AND ko.mg_flg = true) " +
 			"WHERE smc.company_cd = /*companyCd*/ and smc.stmc_send_status != /* HmConst.SMC_SEND_STATUS_FIN*/'1'" +
 			"AND smc.stmc_send_proc = false "
 			)
@@ -429,7 +429,7 @@ public interface StepSendMgControlHistoryDao {
 	@Sql("SELECT COUNT(1) " +
 			"FROM (SELECT * FROM step_send_mg_control_history WHERE stmg_no = /*stmgNo*/7 and to_char(stmg_send_datetime, 'yyyy/mm/dd HH24:MI:SS') = /*stmgSendDatetime*/ " +
 			"and substr(stmc_mail_address, strpos(stmc_mail_address, '@')+1, 50) = /*carrDomain*/) smc " +
-			"INNER JOIN kokyaku ko ON (smc.kokyaku_cd = ko.kokyaku_cd) " +
+			"INNER JOIN kokyaku ko ON (smc.kokyaku_cd = ko.kokyaku_cd AND ko.mg_flg = true) " +
 			"WHERE smc.company_cd = /*companyCd*/ and smc.stmc_send_status != /* HmConst.SMC_SEND_STATUS_FIN*/'1' " +
 			"AND smc.stmc_send_proc = false "
 			)
@@ -457,7 +457,7 @@ public interface StepSendMgControlHistoryDao {
         "FROM " +
         "	(((SELECT * FROM step_send_mg_control_history WHERE stmg_no = /*stmgNo*/7 and to_char(stmg_send_datetime, 'yyyy/mm/dd HH24:MI:SS') = /*stmgSendDatetime*/ " +
         "   and substr(stmc_mail_address, strpos(stmc_mail_address, '@')+1, 50) not in (select item_cd from hanyou_mast where hanyou_cd = '0000000063')) smc " +
-        "	INNER JOIN kokyaku ko ON smc.kokyaku_cd = ko.kokyaku_cd) " +
+        "	INNER JOIN kokyaku ko ON smc.kokyaku_cd = ko.kokyaku_cd AND ko.mg_flg = true) " +
         "	INNER JOIN step_send_mail_magazine smg ON smc.stmg_no = smg.stmg_no) " +
         "WHERE " +
         "	smc.company_cd = /*companyCd*/ and smc.stmc_send_status != /* HmConst.SMC_SEND_STATUS_FIN*/'1' " +
@@ -489,7 +489,7 @@ public interface StepSendMgControlHistoryDao {
         "FROM " +
         "	(((SELECT * FROM step_send_mg_control_history WHERE stmg_no = /*stmgNo*/7 and to_char(stmg_send_datetime, 'yyyy/mm/dd HH24:MI:SS') = /*stmgSendDatetime*/ " +
         "   and substr(stmc_mail_address, strpos(stmc_mail_address, '@')+1, 50) = /*carrDomain*/) smc " +
-        "	INNER JOIN kokyaku ko ON smc.kokyaku_cd = ko.kokyaku_cd) " +
+        "	INNER JOIN kokyaku ko ON smc.kokyaku_cd = ko.kokyaku_cd AND ko.mg_flg = true) " +
         "	INNER JOIN step_send_mail_magazine smg ON smc.stmg_no = smg.stmg_no) " +
         "WHERE " +
         "	smc.company_cd = /*companyCd*/ and smc.stmc_send_status != /* HmConst.SMC_SEND_STATUS_FIN*/'1' " +
