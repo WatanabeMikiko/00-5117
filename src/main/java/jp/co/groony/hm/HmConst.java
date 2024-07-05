@@ -9661,6 +9661,16 @@ public class HmConst {
 	 */
 	public static final String NET_SALES = "net_sales";
 
+	/**
+	 * ホットペッパービューティー：紫
+	 */
+	public static final String HPB_PURPLE = "PURPLE";
+
+	/**
+	 * ホットペッパービューティー：ピンク
+	 */
+	public static final String HPB_PINK = "PINK";
+
 	/*----------------------------------------------*/
 	/* マーケティングメール購読解除URI暗号化キー    */
 	/*----------------------------------------------*/

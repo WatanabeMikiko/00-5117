@@ -53,7 +53,7 @@ public class HPBReservationDto implements Serializable {
 	 * 端末ID
 	 */
 	private String hpbReservationId;
-
+	
 	/**
 	 * sync status whether already synced or not
 	 */

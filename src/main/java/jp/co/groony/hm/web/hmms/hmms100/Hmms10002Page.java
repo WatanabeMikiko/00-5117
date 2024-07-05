@@ -78,9 +78,11 @@ public class Hmms10002Page extends Hmms100Page {
 				: Integer.parseInt(this.request.getParameter("term_id"));
 		Integer reservationCd = this.request.getParameter("reservation_cd") == null ? null
 				: Integer.parseInt(this.request.getParameter("reservation_cd"));
+		String haUserId = this.request.getParameter("ha_user_id") == null ? null
+				: this.request.getParameter("ha_user_id");
 		int res = this.hmms10002Logic.updateHpbReservationErrorMessage(companyCd, officeCd, termId, reservationCd,
-				reservationId, errorMessage);
-		if (res == 1)
+				reservationId, haUserId, errorMessage);
+		if (res > 0)
 			this.responseWrite("success");
 		else {
 			this.responseWrite("failure");
