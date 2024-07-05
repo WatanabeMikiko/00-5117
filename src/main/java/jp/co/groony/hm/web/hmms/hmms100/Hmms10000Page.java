@@ -6,6 +6,8 @@ package jp.co.groony.hm.web.hmms.hmms100;
 import java.util.HashMap;
 import java.util.List;
 
+import javax.faces.internal.FacesMessageUtil;
+
 import org.apache.log4j.Logger;
 
 import jp.co.groony.hm.HmConst;
@@ -61,13 +63,12 @@ public class Hmms10000Page extends Hmms100Page {
 		try {
 			final String companyCd = this.request.getParameter("company_cd");
 			final String officeCd = this.request.getParameter("office_cd");
-			final String storeType = this.request.getParameter("store_type");
 			if (!request.getMethod().equals("OPTIONS")) {
 
 //				 this checks if the request is GET or POST or it is a simple preflight request. 
 //				 If it is preflight request signified by the OPTIONS metod then there is no need to execute the API
 
-				this.syncReservationData(Integer.valueOf(companyCd), Integer.valueOf(officeCd), storeType);
+				this.syncReservationData(Integer.valueOf(companyCd),Integer.valueOf(officeCd));
 			}
 		} catch (Exception e) {
 			logger.error(this.getParameterLog(), e);
@@ -79,7 +80,7 @@ public class Hmms10000Page extends Hmms100Page {
 	/**
 	 * POS端末データ反映処理
 	 */
-	private void syncReservationData(Integer companyCd, Integer officeCd, String storeType) throws Exception {
+	private void syncReservationData(Integer companyCd, Integer officeCd) throws Exception {
 
 		Integer hpbRsvSyncMaxRetryCount = null;
 		String jsonDataString = null;
@@ -92,43 +93,27 @@ public class Hmms10000Page extends Hmms100Page {
 			logger.error(this.getParameterLog(), e);
 
 			// error message=システムエラー（{0}パラメータ未設定）。
-			data.put("errorMessage",
-					this.hmCommonLogic.getStrParam(null, null, HmConst.HPB_MAX_SYNC_RETRY_CNT_ERROR_MSG));
+			data.put("errorMessage", this.hmCommonLogic.getStrParam(null, null, HmConst.HPB_MAX_SYNC_RETRY_CNT_ERROR_MSG));
 
 			jsonDataString = JSON.encode(data);
 		}
 
 		if (null != hpbRsvSyncMaxRetryCount) {
+			List<HPBReservationDto> unsyncedRsvs = this.hmms10000Logic.getUnsyncedReservations(companyCd, officeCd,
+					hpbRsvSyncMaxRetryCount);
+			String jsonStringUsyncedRsvs = JSON.encode(unsyncedRsvs);
 
-			String jsonStringModifiedRsvs = "";
+			List<HPBReservationDto> modifiedRsvs = this.hmms10000Logic.getModifiedReservations(companyCd, officeCd,
+					hpbRsvSyncMaxRetryCount);
+			String jsonStringModifiedRsvs = JSON.encode(modifiedRsvs);
 
-			String jsonStringCancelledRsvs = "";
+			List<HPBReservationDto> cancelledRsvs = this.hmms10000Logic.getCancelledReservations(companyCd,
+					officeCd, hpbRsvSyncMaxRetryCount);
+			String jsonStringCancelledRsvs = JSON.encode(cancelledRsvs);
 
-			String jsonStringUsyncedRsvs = "";
-
-			if (storeType == null || storeType.isEmpty() || HmConst.HPB_PURPLE.equals(storeType)
-					|| HmConst.HPB_PINK.equals(storeType)) {
-
-				List<HPBReservationDto> unsyncedRsvs = this.hmms10000Logic.getUnsyncedReservations(companyCd, officeCd,
-						hpbRsvSyncMaxRetryCount, storeType);
-				jsonStringUsyncedRsvs = JSON.encode(unsyncedRsvs);
-
-				List<HPBReservationDto> modifiedRsvs = this.hmms10000Logic.getModifiedReservations(companyCd, officeCd,
-						hpbRsvSyncMaxRetryCount, storeType);
-				jsonStringModifiedRsvs = JSON.encode(modifiedRsvs);
-
-				List<HPBReservationDto> cancelledRsvs = this.hmms10000Logic.getCancelledReservations(companyCd,
-						officeCd, hpbRsvSyncMaxRetryCount, storeType);
-				jsonStringCancelledRsvs = JSON.encode(cancelledRsvs);
-				
-				data.put("unsyncedReservations", jsonStringUsyncedRsvs);
-				data.put("modifiedReservations", jsonStringModifiedRsvs);
-				data.put("cancelledReservations", jsonStringCancelledRsvs);
-			} else {
-				logger.error(this.getParameterLog()+" 拡張機能から指定されていない「ストア タイプ」を受け取りました。");
-
-				data.put("errorMessage", "拡張機能から指定されていない「ストア タイプ」を受け取りました。");
-			}
+			data.put("unsyncedReservations", jsonStringUsyncedRsvs);
+			data.put("modifiedReservations", jsonStringModifiedRsvs);
+			data.put("cancelledReservations", jsonStringCancelledRsvs);
 
 			jsonDataString = JSON.encode(data);
 		}

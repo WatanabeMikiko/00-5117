@@ -22,10 +22,10 @@ public class Hmms10002Logic extends Hmms100Logic {
 	public HPBStaffMappingDao hpbStaffMapping;
 
 	public int updateHpbReservationErrorMessage(Integer companyCd, Integer officeCd, Integer termId,
-			Integer reservationCd, String reservationId, String haUserId, String errorMessage) {
+			Integer reservationCd, String reservationId, String errorMessage) {
 		int response = 0;
 		response = hpbReservation.updateHpbReservationErrorMessage(companyCd, officeCd, termId, reservationCd,
-				reservationId, haUserId, errorMessage,
+				reservationId, errorMessage,
 				this.hmCommonLogic.getIntegerParam(companyCd, null, HmConst.HPB_RESERVATION_SYNC_MAX_RETRY_CNT));
 		return response;
 	}

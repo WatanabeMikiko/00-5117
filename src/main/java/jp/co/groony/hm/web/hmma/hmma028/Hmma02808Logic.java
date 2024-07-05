@@ -78,7 +78,13 @@ public class Hmma02808Logic extends Hmma028Logic {
 	 */
 	public int updRetrycnt(HPBReservationDto reservationHPBDto) {
 		int cnt = -1;
-		cnt = reservationHPBDao.updateRetryCntAndErrorFlg(reservationHPBDto.getCompanyCd(),reservationHPBDto.getOfficeCd(), reservationHPBDto.getTermId(),reservationHPBDto.getReservationCd(),reservationHPBDto.getHpbReservationId(), false);
+		HPBReservationDto hPBReservationDto = reservationHPBDao.selectByReservationCd(reservationHPBDto.getCompanyCd(),
+				reservationHPBDto.getOfficeCd(), reservationHPBDto.getTermId(), reservationHPBDto.getReservationCd());
+		if (null != hPBReservationDto) {
+			hPBReservationDto.setRetryCnt(0);
+			hPBReservationDto.setErrorDeleteFlg(false);
+			cnt = reservationHPBDao.update(hPBReservationDto);
+		}
 		return cnt;
 	}
 
@@ -87,7 +93,12 @@ public class Hmma02808Logic extends Hmma028Logic {
 	 */
 	public int updateErrorMsgDelFlg(HPBReservationDto reservationHPBDto) {
 		int cnt = -1;
-		cnt = reservationHPBDao.updateRetryCntAndErrorFlg(reservationHPBDto.getCompanyCd(),reservationHPBDto.getOfficeCd(), reservationHPBDto.getTermId(),reservationHPBDto.getReservationCd(),reservationHPBDto.getHpbReservationId(), true);
+		HPBReservationDto hPBReservationDto = reservationHPBDao.selectByReservationCd(reservationHPBDto.getCompanyCd(),
+				reservationHPBDto.getOfficeCd(), reservationHPBDto.getTermId(), reservationHPBDto.getReservationCd());
+		if (null != hPBReservationDto) {
+			hPBReservationDto.setErrorDeleteFlg(true);
+			cnt = reservationHPBDao.update(hPBReservationDto);
+		}
 		return cnt;
 	}
 

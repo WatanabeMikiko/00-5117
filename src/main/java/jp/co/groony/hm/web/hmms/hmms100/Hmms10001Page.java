@@ -5,8 +5,6 @@ package jp.co.groony.hm.web.hmms.hmms100;
 
 import org.apache.log4j.Logger;
 
-import jp.co.groony.hm.HmConst;
-
 /**
  * 
  * @author Amit
@@ -69,23 +67,12 @@ public class Hmms10001Page extends Hmms100Page {
 	}
 
 	private void updateHPBReservationId() throws Exception {
-		String jsonSyncDataString = this.request.getParameter("sync_data");
-		String storeType = this.request.getParameter("store_type");
-
-		if (storeType == null || storeType.isEmpty() || HmConst.HPB_PURPLE.equals(storeType)
-				|| HmConst.HPB_PINK.equals(storeType)) {
-			int errCnt = this.hmms10001Logic.updateHpbReservationId(jsonSyncDataString, storeType);
-			if (errCnt <= 0) {
-				this.responseWrite("success");
-			} else {
-				logger.error("Failed to update HPB Reservation Details; Error Count: " + errCnt);
-				this.responseWrite("failure");
-			}
-		} else {
-			logger.error(this.getParameterLog() + " 拡張機能から指定されていない「ストア タイプ」を受け取りました。");
+		String jsonSyncDataString = this.request.getParameter("syncData");
+		int res = this.hmms10001Logic.updateHpbReservationId(jsonSyncDataString);
+		if (res == 1)
+			this.responseWrite("success");
+		else
 			this.responseWrite("failure");
-		}
-
 		this.responseComplete();
 	}
 }

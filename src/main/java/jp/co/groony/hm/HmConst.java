@@ -9660,38 +9660,4 @@ public class HmConst {
 	 * 純売上高
 	 */
 	public static final String NET_SALES = "net_sales";
-
-	/**
-	 * ホットペッパービューティー：紫
-	 */
-	public static final String HPB_PURPLE = "PURPLE";
-
-	/**
-	 * ホットペッパービューティー：ピンク
-	 */
-	public static final String HPB_PINK = "PINK";
-
-	/*----------------------------------------------*/
-	/* マーケティングメール購読解除URI暗号化キー    */
-	/*----------------------------------------------*/
-	public static final String LIST_UNSUBSCRIBE_URI_ENCODE_KEY = "aes.seed.key.list_unsubscribe_password";
-
-	/*----------------------------------------------*/
-	/* マーケティングメール購読解除メール種別       */
-	/*----------------------------------------------*/
-	/**
-	 * kokyaku.mg_flgで制御されるメール（メルマガ、ステップメール）
-	 */
-	public static final String LIST_UNSUBSCRIBE_MAILTYPE_MG = "mg";
-
-	/**
-	 * kokyaku.afmail_flgで制御されるメール（アフターフォローメール）
-	 */
-	public static final String LIST_UNSUBSCRIBE_MAILTYPE_AF = "af";
-
-	/**
-	 * kokyaku.nlmail_flgで制御されるメール（ニュースレター）
-	 */
-	public static final String LIST_UNSUBSCRIBE_MAILTYPE_NL = "nl";
-
-}
+ }
