@@ -46,6 +46,14 @@ xml:lang="ja" lang="ja">
 #op_karte.op_karte_disable						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_karte_disable.png") no-repeat; text-indent:-9999px;}
 .cuted:hover #op_karte.op_karte_disable			{ background:url("../../../img/hmma028/op_karte_disable_hover.png") no-repeat; }
 
+#mriha_rsv_memo						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_karte_on.png") no-repeat; text-indent:-9999px;}
+.normal:hover #mriha_rsv_memo,
+.newcustomer:hover #mriha_rsv_memo		{ background:url("../../../img/hmma028/op_karte_on_hover.png") no-repeat; }
+
+#mriha_rsv_memo.op_karte_disable						{ width:39px; height:40px; position:absolute; top:-2px; left:-2px; background:url("../../../img/hmma028/op_karte_disable.png") no-repeat; text-indent:-9999px;}
+.cuted:hover #mriha_rsv_memo.op_karte_disable			{ background:url("../../../img/hmma028/op_karte_disable_hover.png") no-repeat; }
+
+
 #SHIFT								{ border-collapse: separate; border: 1px solid #babbb3; }
 #SHIFT .holiday						{ width:28px; height:16px; background:url(../../../img/hmma/icon/ico_fukidashi.png); no-repeat; text-align: center; text-indent: 5px;}
 
@@ -174,8 +182,8 @@ xml:lang="ja" lang="ja">
 							</td>
 							<td align="right">
 								<div class="fright mr15">
-									 <span	id="isHmma02808EnableFlg" te:omittag="true"> 
-									 <a class="btn btn_8c mr10" onclick="linkSubmit('doHmma02808');">HPB 同期エラー</a> 
+									 <span	id="isHmma02808EnableFlg" te:omittag="true">
+									 <a class="btn btn_8c mr10" onclick="linkSubmit('doHmma02808');">HPB 同期エラー</a>
 									 <input type="submit" id="doHmma02808" style="display: none" />
 									</span>
 								</div>
@@ -388,6 +396,17 @@ xml:lang="ja" lang="ja">
 																		</span>
 																	</span>
 																</span>
+																<!-- Mリハ予約メモ拡張カスタマイズでカルテ帯を流用 -->
+																<span id="isMrihaRsvMemoCustomizeFlg-1" te:omittag="true">
+																	<span id="isRsvMemoExistDisp-1" te:omittag="true">
+																		<span id="isCompletedFlag-14" te:omittag="true">
+																			<div id="mriha_rsv_memo" class="op_karte_disable">予約メモ</div>
+																		</span>
+																		<span id="isNotCompletedFlag-15" te:omittag="true">
+																			<div id="mriha_rsv_memo">予約メモ</div>
+																		</span>
+																	</span>
+																</span>
 															</div>
 														</a>
 													</span>
@@ -444,6 +463,17 @@ xml:lang="ja" lang="ja">
 																				</span>
 																				<span id="isNonCompletedFlag-13" te:omittag="true">
 																					<div id="op_karte">カルテ</div>
+																				</span>
+																			</span>
+																		</span>
+																		<!-- Mリハ予約メモ拡張カスタマイズでカルテ帯を流用 -->
+																		<span id="isMrihaRsvMemoCustomizeFlg-2" te:omittag="true">
+																			<span id="isRsvMemoExistDisp-2" te:omittag="true">
+																				<span id="isCompletedFlag-16" te:omittag="true">
+																					<div id="mriha_rsv_memo" class="op_karte_disable">予約メモ</div>
+																				</span>
+																				<span id="isNotCompletedFlag-17" te:omittag="true">
+																					<div id="mriha_rsv_memo">予約メモ</div>
 																				</span>
 																			</span>
 																		</span>

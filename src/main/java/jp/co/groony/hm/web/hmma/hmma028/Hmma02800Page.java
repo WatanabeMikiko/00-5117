@@ -520,6 +520,12 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 	@PageScope
 	public boolean customizeOpkartedispFlag;
 
+	/**
+	 * Mリハ予約メモカスタマイズフラグ
+	 */
+	@SubapplicationScope
+	public boolean mrihaRsvMemoCustomizeFlg;
+
 	/*----------------------------------------------*/
 	/* メンバ変数 */
 	/*----------------------------------------------*/
@@ -604,6 +610,9 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		// #2825 ryu_noguchi add
 		this.mailSendflg = this.hmma02800Logic.getReservationMailSend(this.hansokuUserDto.getCompanyCd(), this.officeCd);
 
+		//Mリハ予約メモカスタマイズフラグ取得
+		this.mrihaRsvMemoCustomizeFlg = this.hmCommonLogic.isMrihaRsvMemoCustomize(this.getHansokuUserDto().getCompanyCd());
+
 		return null;
 	}
 
@@ -676,6 +685,8 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		} else {
 			this.tenpoHolidayFlg = false;
 		}
+
+		boolean aaa = this.mrihaRsvMemoCustomizeFlg;
 
 		return null;
 	}
@@ -1031,12 +1042,12 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		// 販促ユーザリストとその予約を取得
 		this.tantouReservationItems = this.hmma02800Logic.selectTantouReservation(
 				this.getHansokuUserDto().getCompanyCd(), schOfficeCd, this.openDate,
-				this.timelyItems.get(0).getTimely(), this.viewKbn, schSectionCd, refDiscountFlg, this.customizeOpkartedispFlag);
+				this.timelyItems.get(0).getTimely(), this.viewKbn, schSectionCd, refDiscountFlg, this.customizeOpkartedispFlag, this.mrihaRsvMemoCustomizeFlg);
 
 		// 未設定予約を取得
 		this.notSetReservationItems = this.hmma02800Logic.selectNotSetReservation(
 				this.getHansokuUserDto().getCompanyCd(), schOfficeCd, this.openDate,
-				this.timelyItems.get(0).getTimely(), schSectionCd, refDiscountFlg, this.customizeOpkartedispFlag);
+				this.timelyItems.get(0).getTimely(), schSectionCd, refDiscountFlg, this.customizeOpkartedispFlag, this.mrihaRsvMemoCustomizeFlg);
 
 		// 指名無し枠数を取得
 		this.scNotNominateCapacity = this.hmma02800Logic
@@ -1105,7 +1116,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		this.schReservationDateEnd = this.openDate;
 		return Hmma02830Page.class;
 	}
-	
+
 	/**
 	 * HPB予約同期エラーのエラー通知画面遷移ボタン
 	 *
@@ -2294,6 +2305,22 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 			return null;
 		}
 	}
+	/**
+	 * 	予約メモ(電子カルテメモ)入力有無
+	 *
+	 * @return
+	 */
+	public boolean isRsvMemoExistDisp() {
+		if (this.notSetReservationIndex == null) {
+			// 該当予約を取得
+			ReservationDto rDto = this.reservationItems.get(this.reservationIndex);
+			return rDto.isKarteMemoFlag();
+		} else {
+			// 該当予約を取得
+			ReservationDto rDto = this.notSetReservationItems.get(this.notSetReservationIndex);
+			return rDto.isKarteMemoFlag();
+		}
+	}
 
 	/*----------------------------------------------*/
 	/* ajax */
@@ -2425,7 +2452,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 		List<SalesCourseTicketsDetailsDto> salesCourseTicketsDetailsDtoList = null;
 		// 予約月会費
 		List<SalesMonthlyMembershipFeeTicketsDto> salesMonthlyMembershipFeeTicketsDtoList = null;
-		
+
 		// 予約施術担当者
 		List<ReservationStaffDto> reservationStaffDtoList = null;
 		// 予約特定機材
@@ -3167,7 +3194,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 				// 販売済みコースチケットを取得する
 				salesCourseTicketsDetailsDtoList = this.hmma02800Logic.getSalesCourseTicketsDetailsDtoList(reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
 			}
-			
+
 			salesMonthlyMembershipFeeTicketsDtoList = new ArrayList<SalesMonthlyMembershipFeeTicketsDto>();
 			if (waitingCancelReservationDto.getSalesCourseTicketsNo() == null) {
 				ReservationDetailsDto reservationDetailsDto = new ReservationDetailsDto();
@@ -3278,7 +3305,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 			salesCourseTicketsDetailsDto
 					.setReservationSpecificEquipmentDtoItems(new ArrayList<ReservationSpecificEquipmentDto>());
 		}
-		
+
 		for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : reservationSpecificEquipmentDtoList) {
 			if (reservationSpecificEquipmentDto.getSalesCourseTicketsNo() == null) {
 				continue;
@@ -3299,15 +3326,15 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 							.add(reservationSpecificEquipmentDto);
 				}
 			}
-		}	
+		}
 		this.selectedSalesCourseTicketsDetailsDtoItems = salesCourseTicketsDetailsDtoList;
-			
+
 			// 予約月会費に特定機材を設定
 			for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : salesMonthlyMembershipFeeTicketsDtoList) {
 				salesMonthlyMembershipFeeTicketsDto
 						.setReservationSpecificEquipmentDtoItems(new ArrayList<ReservationSpecificEquipmentDto>());
 			}
-			
+
 			for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : reservationSpecificEquipmentDtoList) {
 				if (reservationSpecificEquipmentDto.getSmmftSmmfgNo() == null) {
 					continue;
@@ -3335,7 +3362,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 				}
 			}
 		}
-	
+
 		this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = salesMonthlyMembershipFeeTicketsDtoList;
 
 		this.officeCd = reservationDto.getOfficeCd();
@@ -5671,7 +5698,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 				return false;
 			}
 		}
-	
+
 	}
 
 	public boolean isRestTime3Check() {
@@ -5750,7 +5777,7 @@ public class Hmma02800Page extends AbsHmma028RegistReservationPage {
 				return false;
 			}
 		}
-	
+
 	}
 
 	/**

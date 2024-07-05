@@ -273,7 +273,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			String termId, Long reservationCd) {
 		return this.salesCourseTicketsDetailsDao.selectByreservationCd(companyCd, officeCd, termId, reservationCd);
 	}
-	
+
 	/**
 	 * 予約月会費のリスト
 	 *
@@ -521,8 +521,8 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			if (!rDto.isTentativeFlg()) {
 				// 月会費
 				reservationServiceList = addMonthlyMembershipFeeTickets(reservationServiceList, rDto);
-			} 
-			
+			}
+
 			rDto.setReservationDetailsItems(reservationServiceList);
 
 			// 担当一覧に予約を設定
@@ -862,7 +862,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	 * @throws Exception
 	 */
 	public List<HansokuUserExpReservationDto> selectTantouReservation(Integer companyCd, Integer officeCd,
-			Timestamp reservationDate, Timestamp startTime, String viewKbn, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag)
+			Timestamp reservationDate, Timestamp startTime, String viewKbn, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag, boolean mrihaRsvMemoCustomizeFlg)
 			throws Exception {
 
 		// 担当者一覧
@@ -871,7 +871,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 
 		// 予約一覧取得
 		List<ReservationDto> rList = this.reservationDao.selectReservation(companyCd, officeCd, reservationDate,
-				startTime, false, sectionCd, refDiscountFlg, opKarteDispFlag);
+				startTime, false, sectionCd, refDiscountFlg, opKarteDispFlag, mrihaRsvMemoCustomizeFlg);
 
 		// 仮予約を取得する
 		List<ReservationDto> rTentativeList = this.reservationDao.selectTentativeReservation(companyCd, officeCd,
@@ -928,11 +928,11 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 	 * @throws Exception
 	 */
 	public List<ReservationDto> selectNotSetReservation(Integer companyCd, Integer officeCd, Timestamp reservationDate,
-			Timestamp startTime, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag) throws Exception {
+			Timestamp startTime, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag, boolean mrihaRsvMemoCustomizeFlg) throws Exception {
 
 		// 予約一覧取得
 		List<ReservationDto> rList = this.reservationDao.selectReservation(companyCd, officeCd, reservationDate,
-				startTime, true, sectionCd, refDiscountFlg, opKarteDispFlag);
+				startTime, true, sectionCd, refDiscountFlg, opKarteDispFlag, mrihaRsvMemoCustomizeFlg);
 
 		// 仮予約を取得する
 		List<ReservationDto> rTentativeList = this.reservationDao.selectTentativeReservation(companyCd, officeCd,
@@ -979,7 +979,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 
 				// コースチケット
 				reservationServiceList = addCourseTicketsDetails(reservationServiceList, rDto);
-				
+
 				// 月会費
 				reservationServiceList = addMonthlyMembershipFeeTickets(reservationServiceList, rDto);
 			}
@@ -1102,7 +1102,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 
 		return reservationServiceList;
 	}
-	
+
 	/**
 	 * reservationServiceListにrDtoで予約した月会費利用を追加
 	 *
@@ -1786,7 +1786,7 @@ public class Hmma02800Logic extends Hmma028RegistReservationLogic {
 			salesCourseTicketsDetails.setTimestamp(reservation.getTimestamp());
 			this.salesCourseTicketsDetailsDao.update(salesCourseTicketsDetails);
 		}
-		
+
 		// SalesMonthlyMembershipFeeTickets を更新する
 		for (SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : salesMonthlyMembershipFeeTicketsDtoList) {
 			salesMonthlyMembershipFeeTicketsDto.setReserveOfficeCd(reservation.getOfficeCd());

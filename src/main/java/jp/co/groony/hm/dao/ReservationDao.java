@@ -311,6 +311,7 @@ public interface ReservationDao {
 	 * @param sectionCd
 	 * @param refDiscountFlg true 売上で登録された割引を参照する（Eサロン用）
 	 * @param opKarteDispFlag カルテ帯表示フラグ
+	 * @param mrihaRsvMemoCustomizeFlg Mリハ予約メモ拡張カスタマイズフラグ
 	 * @return
 	 */
 	@Sql(
@@ -341,7 +342,7 @@ public interface ReservationDao {
 					", false as p_discount_ticket_exists_flg " +
 				"/*END*/" +
 
-				" , /*IF opKarteDispFlag*/ COALESCE(length(karte.memo_text),0) > 0 -- ELSE false /*END*/ AS karte_memo_flag " +
+				" , /*IF opKarteDispFlag || mrihaRsvMemoCustomizeFlg*/ COALESCE(length(karte.memo_text),0) > 0 -- ELSE false /*END*/ AS karte_memo_flag " +
 
 			FROM_RESERVATION_KOKYAKU +
 			"LEFT OUTER JOIN tentative_reservation tr ON " +
@@ -355,7 +356,7 @@ public interface ReservationDao {
 			//売上で登録された割引総額を参照
 			"/*IF refDiscountFlg*/" + LEFT_JOIN_SALES_SQL + "/*END*/ " +
 
-			"/*IF opKarteDispFlag*/ " +
+			"/*IF opKarteDispFlag || mrihaRsvMemoCustomizeFlg*/ " +
 				"LEFT JOIN " +
 					"karte " +
 				"ON " +
@@ -388,8 +389,8 @@ public interface ReservationDao {
 				"t1.term_id ASC, " +
 				"t1.reservation_cd ASC "
 			)
-	@Arguments( { "companyCd", "officeCd", "reservationDate" , "startTime" , "notSetFlg", "sectionCd", "refDiscountFlg", "opKarteDispFlag" })
-	public List<ReservationDto> selectReservation(Integer companyCd, Integer officeCd, Timestamp reservationDate,Timestamp startTime,boolean notSetFlg, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag);
+	@Arguments( { "companyCd", "officeCd", "reservationDate" , "startTime" , "notSetFlg", "sectionCd", "refDiscountFlg", "opKarteDispFlag", "mrihaRsvMemoCustomizeFlg" })
+	public List<ReservationDto> selectReservation(Integer companyCd, Integer officeCd, Timestamp reservationDate,Timestamp startTime,boolean notSetFlg, Integer sectionCd, boolean refDiscountFlg, boolean opKarteDispFlag, boolean mrihaRsvMemoCustomizeFlg);
 
 	/**
 	 * 主キーで取得（予約確認・編集用HMMA02803）
