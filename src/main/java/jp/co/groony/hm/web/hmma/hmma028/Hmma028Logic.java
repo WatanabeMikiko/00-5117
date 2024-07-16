@@ -1680,7 +1680,8 @@ public class Hmma028Logic extends HmmaLogic {
             		for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : processRoundDto.getReservationCourseTicketProcessChargeDtoItems()) {
             			if (!GrStr.isBlank(reservationCourseTicketProcessChargeDto.getProcessHaUserId())) {
                 			reservationCourseTicketProcessChargeNo++;
-                			reservationCourseTicketProcessChargeDto.setTermId("0");
+                			reservationCourseTicketProcessChargeDto.setOfficeCd(rDto.getOfficeCd());
+                			reservationCourseTicketProcessChargeDto.setTermId(rDto.getTermId());
                 			reservationCourseTicketProcessChargeDto.setReservationCd(rDto.getReservationCd().intValue());
                 			reservationCourseTicketProcessChargeDto.setSalesCourseTicketsNo(salesCourseTicketsDetailsDto.getSalesCourseTicketsNo());
                 			reservationCourseTicketProcessChargeDto.setSalesRoundNo(salesCourseTicketsDetailsDto.getSalesRoundNo());

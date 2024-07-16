@@ -871,6 +871,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
             					this.reservationCourseTicketProcessChargeDao.update(reservationCourseTicketProcessChargeDto);
             				} else {
                     			reservationCourseTicketProcessChargeNo++;
+                    			reservationCourseTicketProcessChargeDto.setOfficeCd(rDto.getOfficeCd());
                     			reservationCourseTicketProcessChargeDto.setTermId(rDto.getTermId());
                     			reservationCourseTicketProcessChargeDto.setReservationCd(rDto.getReservationCd().intValue());
                     			reservationCourseTicketProcessChargeDto.setSalesCourseTicketsNo(salesCourseTicketsDetailsDto.getSalesCourseTicketsNo());

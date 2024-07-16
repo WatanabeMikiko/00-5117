@@ -693,51 +693,6 @@ public class Hmma02812Page extends Hmma028Page {
 								}
 							}
 
-							// 商品工程担当者が未設定ならば商品金額を最新にする
-							boolean existsFlg = false;
-							for (ReservationCourseTicketProcessChargeDto reservationCourseTicketProcessChargeDto : reservationCourseTicketProcessChargeDtoList) {
-								if (reservationCourseTicketProcessChargeDto.getProcessHaUserId() != null) {
-									existsFlg = true;
-									break;
-								}
-							}
-							if (!existsFlg) {
-								// 商品金額の取得
-								goodsDetailsDto = this.hmma02812Logic.getGoodsDetailsDto(
-										salesCourseTicketsDetailsDto.getCompanyCd(),
-										salesCourseTicketsDetailsDto.getOfficeCd(),
-										salesCourseTicketsDetailsDto.getGoodsId());
-								if (goodsDetailsDto != null) {
-									if (goodsDetailsDto.getGddGoodsPrice() == null) {
-										salesCourseTicketsDetailsDto.setAvailablePrice(null);
-									} else {
-										salesCourseTicketsDetailsDto.setAvailablePrice(
-												goodsLogic.getTaxInPrice(salesCourseTicketsDetailsDto.getCompanyCd(),
-														salesCourseTicketsDetailsDto.getGoodsId(),
-														salesCourseTicketsDetailsDto.getOfficeCd()));
-									}
-									// salesCourseTicketsDetailsDto.setReservationPriceInputFlg(goodsDetailsDto.isGddPriceInputFlg());
-
-									// その他商品番号（会計時に同じ商品IDが追加されるため必要）
-									// if (salesCourseTicketsDetailsDto.isReservationPriceInputFlg()) {
-									// salesCourseTicketsDetailsDto.setReservationOtherGoodsNo(1);
-									// } else {
-									// salesCourseTicketsDetailsDto.setReservationOtherGoodsNo(0);
-									// }
-									// 作業時間
-									if (goodsDetailsDto.getWorkingHours() != null) {
-										salesCourseTicketsDetailsDto.setWorkingHours(goodsDetailsDto.getWorkingHours());
-									} else {
-										salesCourseTicketsDetailsDto
-												.setWorkingHours(goodsDetailsDto.getGroupWorkingHours());
-									}
-								} else {
-									salesCourseTicketsDetailsDto.setGoodsId(ReservationLogic.GOODS_CANCEL_STR);
-									break;
-								}
-								goodsDetailsDto = null;
-							}
-
 							if (0 < reservationCourseTicketProcessChargeDtoList.size()) {
 								// 税区分が税抜のとき売上時商品価格に消費税を加算
 								if (HmConst.TAX_KBN_ZEINUKI
