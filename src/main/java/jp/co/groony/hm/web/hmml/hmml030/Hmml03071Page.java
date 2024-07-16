@@ -111,10 +111,6 @@ public class Hmml03071Page extends Hmml01071Page{
 
 	@PageScope
 	public boolean hikakumgFlg;
-	@PageScope
-	public boolean hikakuafmailFlg;
-	@PageScope
-	public boolean hikakunlmailFlg;
 
 	@PageScope
 	public boolean hikakuenqFlg;
@@ -201,8 +197,6 @@ public class Hmml03071Page extends Hmml01071Page{
 		this.hikakukyaAddress2 = this.kyaAddress2;
 		this.hikakukyaAddress3 = this.kyaAddress3;
 		this.hikakumgFlg = this.mgFlg;
-		this.hikakuafmailFlg = this.afmailFlg;
-		this.hikakunlmailFlg = this.nlmailFlg;
 		this.hikakuenqFlg = this.enqFlg;
 		this.hikakukyaReservationMailDays = this.kyaReservationMailDays;
 

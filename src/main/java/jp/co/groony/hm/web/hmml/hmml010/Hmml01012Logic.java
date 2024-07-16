@@ -210,8 +210,6 @@ public class Hmml01012Logic extends Hmml010Logic {
 		kokyakuDto.setKyaTel1(page.kyaTel1);							// 電話番号1
 		kokyakuDto.setKyaMTel1(page.kyaMTel1);							// 携帯電話番号1
 		kokyakuDto.setMgFlg(true);										// メルマガ購読フラグ
-		kokyakuDto.setAfmailFlg(true);									// アフターフォローメール購読フラグ
-		kokyakuDto.setNlmailFlg(true);									// ニュースレター購読フラグ
 		kokyakuDto.setEnqFlg(true);										// アンケート対象フラグ
 		kokyakuDto.setKyaPoint(0);										// ポイント
 		kokyakuDto.setKyaPass(page.kyaPass);							// パスワード
@@ -829,7 +827,7 @@ public class Hmml01012Logic extends Hmml010Logic {
 		if (null == reservBikou_Label)
 			reservBikou_Label = "その他ご要望など";
 		message = message.replace("{serviceBikouLabel}", reservBikou_Label);
-
+		
 		// // 備考
 		// message = message.replace("{serviceBikou}",
 		// GrStr.nullChanged(reservationDto.getReservBikou(),""));

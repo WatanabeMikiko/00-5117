@@ -145,11 +145,11 @@ $(document).ready( function() {
 
 		<!-- 他社レセコン連携用のフォーマット -->
 		<span id="isoutsideRezeptLinkFlg" te:omittag="true">
-			<a href="expcolumn_outside_rezept.xls?a=2" target="_blank"><img src="../../../img/hmma/icon/save.gif" />ＣＳＶファイル作成用フォーマットのダウンロード</a>
+			<a href="expcolumn_outside_rezept.xls?a=1" target="_blank"><img src="../../../img/hmma/icon/save.gif" />ＣＳＶファイル作成用フォーマットのダウンロード</a>
 		</span>
 		<!-- 通常版のフォーマット -->
 		<span id="isNotoutsideRezeptLinkFlg" te:omittag="true">
-			<a href="expcolumn.xls?a=2" target="_blank"><img src="../../../img/hmma/icon/save.gif" />ＣＳＶファイル作成用フォーマットのダウンロード</a>
+			<a href="expcolumn.xls" target="_blank"><img src="../../../img/hmma/icon/save.gif" />ＣＳＶファイル作成用フォーマットのダウンロード</a>
 		</span>
 		<br/>
 	</div>
@@ -261,53 +261,53 @@ $(document).ready( function() {
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:15:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:15:delflg").disabled = true;
 		//施術開始日
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:41:delflg").checked = true;
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:41:delflg").disabled = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:39:delflg").checked = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:39:delflg").disabled = true;
 		//保険者情報の有無
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:40:delflg").checked = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:40:delflg").disabled = true;
+		//保険者番号
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:42:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:42:delflg").disabled = true;
-		//保険者番号
+		//保険者種別
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:43:delflg").checked = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:43:delflg").disabled = true;
+		//保険者名
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:44:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:44:delflg").disabled = true;
-		//保険者種別
+		//記号
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:45:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:45:delflg").disabled = true;
-		//保険者名
+		//番号
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:46:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:46:delflg").disabled = true;
-		//記号
+		//資格取得日
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:47:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:47:delflg").disabled = true;
-		//番号
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:48:delflg").checked = true;
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:48:delflg").disabled = true;
-		//資格取得日
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:49:delflg").checked = true;
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:49:delflg").disabled = true;
 		//続柄
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:51:delflg").checked = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:51:delflg").disabled = true;
+		//負担割合
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:52:delflg").checked = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:52:delflg").disabled = true;
+		//被保険者・世帯主 名前（姓）
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:53:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:53:delflg").disabled = true;
-		//負担割合
+		//被保険者・世帯主 名前（名）
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:54:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:54:delflg").disabled = true;
-		//被保険者・世帯主 名前（姓）
+		//被保険者・世帯主 フリガナ
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:55:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:55:delflg").disabled = true;
-		//被保険者・世帯主 名前（名）
+		//被保険者・世帯主 性別
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:56:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:56:delflg").disabled = true;
-		//被保険者・世帯主 フリガナ
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:57:delflg").checked = true;
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:57:delflg").disabled = true;
-		//被保険者・世帯主 性別
+		//被保険者・世帯主 都道府県
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:58:delflg").checked = true;
 		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:58:delflg").disabled = true;
-		//被保険者・世帯主 都道府県
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:60:delflg").checked = true;
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:60:delflg").disabled = true;
 		//被保険者・世帯主 住所１
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:61:delflg").checked = true;
-		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:61:delflg").disabled = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:59:delflg").checked = true;
+		document.getElementById("includeChildBody:hmma01783Form:kyaColumnItems:59:delflg").disabled = true;
 	}
 
 -->

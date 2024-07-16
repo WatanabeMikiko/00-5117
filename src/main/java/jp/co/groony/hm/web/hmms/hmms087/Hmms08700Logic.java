@@ -52,23 +52,10 @@ public class Hmms08700Logic extends Hmms087Logic {
 		ListUnsubscribeParameterDto lupDto = ListUnsubscribeParameterDto.createLupDtoWithSubscriberInfoString(decodedParam);
 
 		if (lupDto != null) {
-			// 当該顧客が存在すればメール購読フラグをfalseに設定する（顧客が存在しない場合変更しない）（メールアドレスが一致しない場合変更しない）
-			if (HmConst.LIST_UNSUBSCRIBE_MAILTYPE_MG.equals(lupDto.getMailType())) {
-				final Boolean mgFlg = false;
-				Integer updatedCount = this.kokyakuDao.updateMgFlg(lupDto.getCompanyCd(), lupDto.getKokyakuCd(), lupDto.getKyaMailAddress(), mgFlg, "system");
-				writeInfoLogSuccess(lupDto, updatedCount);
-			} else if (HmConst.LIST_UNSUBSCRIBE_MAILTYPE_AF.equals(lupDto.getMailType())) {
-				final Boolean afmailFlg = false;
-				Integer updatedCount = this.kokyakuDao.updateAfmailFlg(lupDto.getCompanyCd(), lupDto.getKokyakuCd(), lupDto.getKyaMailAddress(), afmailFlg, "system");
-				writeInfoLogSuccess(lupDto, updatedCount);
-			} else if (HmConst.LIST_UNSUBSCRIBE_MAILTYPE_NL.equals(lupDto.getMailType())) {
-				final Boolean nlmailFlg = false;
-				Integer updatedCount = this.kokyakuDao.updateNlmailFlg(lupDto.getCompanyCd(), lupDto.getKokyakuCd(), lupDto.getKyaMailAddress(), nlmailFlg, "system");
-				writeInfoLogSuccess(lupDto, updatedCount);
-			} else {
-				// もしメール種別が一致しなかった場合パラメータ不正とみなす
-				writeInfoLogInvalidParameter(decodedParam);
-			}
+			// 当該顧客が存在すればmg_flgをfalseに設定する（顧客が存在しない場合変更しない）（メールアドレスが一致しない場合変更しない）
+			final Boolean mgFlg = false;
+			Integer updatedCount = this.kokyakuDao.updateMgFlg(lupDto.getCompanyCd(), lupDto.getKokyakuCd(), lupDto.getKyaMailAddress(), mgFlg, "system");
+			writeInfoLogSuccess(lupDto, updatedCount);
 		}
 		else {
 			writeInfoLogInvalidParameter(decodedParam);
@@ -87,8 +74,6 @@ public class Hmms08700Logic extends Hmms087Logic {
 				+ lupDto.getCompanyCd().toString()
 				+ " 顧客コード:"
 				+ lupDto.getKokyakuCd().toString()
-				+ " メール種別:"
-				+ lupDto.getMailType()
 				+ " 顧客メールアドレス:"
 				+ lupDto.getKyaMailAddress());
 	}

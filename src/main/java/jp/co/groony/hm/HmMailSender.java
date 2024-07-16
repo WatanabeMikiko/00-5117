@@ -72,7 +72,6 @@ public class HmMailSender extends GrMailSender {
 	 * @param envelopeFrom		envelope-fromアドレス
 	 * @param lupCompanyCd		会社コード(List-Unsubscribeヘッダ個人特定情報用)
 	 * @param lupKokyakuCd		顧客コード(List-Unsubscribeヘッダ個人特定情報用)
-	 * @param mailType			メール種別(英小文字2文字、HmConst.LIST_UNSUBSCRIBE_MAILTYPE_XXを使用する)
 	 * @param aesKey			AES暗号化キー文字列
 	 * @throws Exception
 	 */
@@ -87,7 +86,6 @@ public class HmMailSender extends GrMailSender {
 			String envelopeFrom,
 			Integer lupCompanyCd,
 			Integer lupKokyakuCd,
-			String mailType,
 			String aesKey) throws Exception {
 		// メールヘッダ情報は既存のGrMailSender.setSendMailInfo(Cc/Bcc指定なし)で設定する
 		List<String> localSendToList = new ArrayList<String>();
@@ -95,7 +93,7 @@ public class HmMailSender extends GrMailSender {
 		super.setSendMailInfo(subject, body, localSendToList, null, null, sendFrom, sendName, attachFileList, htmlImgFileList, envelopeFrom);
 
 		// sendToで指定した宛先専用のList-Unsubscribeヘッダ情報を作成し設定する
-		ListUnsubscribeParameterDto lupDto = ListUnsubscribeParameterDto.createLupDtoWithParameters(lupCompanyCd, lupKokyakuCd, mailType, sendTo);
+		ListUnsubscribeParameterDto lupDto = ListUnsubscribeParameterDto.createLupDtoWithParameters(lupCompanyCd, lupKokyakuCd, sendTo);
 		String plainParam = lupDto.getSubscriberIdentificationParamaterString();
 		String encryptedParam = GrAes.encrypt(plainParam, GrAes.createKey(aesKey));
 		// 暗号化文字列はBase64Encoderによって改行文字が付与されてしまうので除去する

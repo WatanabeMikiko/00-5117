@@ -302,7 +302,7 @@ public class Hmma02692DTask extends Thread{
 		        				attachFileList,
 		        				htmlImgFileList,
 		        				errMailReciverAddress,
-		        				kokyakuDto.getCompanyCd(), kokyakuDto.getKokyakuCd(), HmConst.LIST_UNSUBSCRIBE_MAILTYPE_NL, aesKey);
+		        				kokyakuDto.getCompanyCd(), kokyakuDto.getKokyakuCd(), aesKey);
 
 		        		//送信命令
 		        		this.hmMailSender.send();

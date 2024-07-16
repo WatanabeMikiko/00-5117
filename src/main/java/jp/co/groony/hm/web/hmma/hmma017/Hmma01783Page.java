@@ -293,69 +293,69 @@ public class Hmma01783Page extends Hmma017Page{
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(15, hDto);
 			//施術開始日
-			hDto = (HanyouMastDto)this.kyaColumnItems.get(41);
+			hDto = (HanyouMastDto)this.kyaColumnItems.get(39);
 			hDto.setDelflg(true);
-			this.kyaColumnItems.set(41, hDto);
+			this.kyaColumnItems.set(39, hDto);
 			//保険者情報の有無
+			hDto = (HanyouMastDto)this.kyaColumnItems.get(40);
+			hDto.setDelflg(true);
+			this.kyaColumnItems.set(40, hDto);
+			//保険者番号
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(42);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(42, hDto);
-			//保険者番号
+			//保険者種別
+			hDto = (HanyouMastDto)this.kyaColumnItems.get(43);
+			hDto.setDelflg(true);
+			this.kyaColumnItems.set(43, hDto);
+			//保険者名
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(44);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(44, hDto);
-			//保険者種別
+			//記号
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(45);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(45, hDto);
-			//保険者名
+			//番号
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(46);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(46, hDto);
-			//記号
+			//資格取得日
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(47);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(47, hDto);
-			//番号
-			hDto = (HanyouMastDto)this.kyaColumnItems.get(48);
-			hDto.setDelflg(true);
-			this.kyaColumnItems.set(48, hDto);
-			//資格取得日
-			hDto = (HanyouMastDto)this.kyaColumnItems.get(49);
-			hDto.setDelflg(true);
-			this.kyaColumnItems.set(49, hDto);
 			//続柄
+			hDto = (HanyouMastDto)this.kyaColumnItems.get(51);
+			hDto.setDelflg(true);
+			this.kyaColumnItems.set(51, hDto);
+			//負担割合
+			hDto = (HanyouMastDto)this.kyaColumnItems.get(52);
+			hDto.setDelflg(true);
+			this.kyaColumnItems.set(52, hDto);
+			//被保険者・世帯主 名前（姓）
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(53);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(53, hDto);
-			//負担割合
+			//被保険者・世帯主 名前（名）
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(54);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(54, hDto);
-			//被保険者・世帯主 名前（姓）
+			//被保険者・世帯主 フリガナ
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(55);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(55, hDto);
-			//被保険者・世帯主 名前（名）
+			//被保険者・世帯主 性別
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(56);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(56, hDto);
-			//被保険者・世帯主 フリガナ
-			hDto = (HanyouMastDto)this.kyaColumnItems.get(57);
-			hDto.setDelflg(true);
-			this.kyaColumnItems.set(57, hDto);
-			//被保険者・世帯主 性別
+			//被保険者・世帯主 都道府県
 			hDto = (HanyouMastDto)this.kyaColumnItems.get(58);
 			hDto.setDelflg(true);
 			this.kyaColumnItems.set(58, hDto);
-			//被保険者・世帯主 都道府県
-			hDto = (HanyouMastDto)this.kyaColumnItems.get(60);
-			hDto.setDelflg(true);
-			this.kyaColumnItems.set(60, hDto);
 			//被保険者・世帯主 住所１
-			hDto = (HanyouMastDto)this.kyaColumnItems.get(61);
+			hDto = (HanyouMastDto)this.kyaColumnItems.get(59);
 			hDto.setDelflg(true);
-			this.kyaColumnItems.set(61, hDto);
+			this.kyaColumnItems.set(59, hDto);
        	}
 
 		//項目設定画面に遷移

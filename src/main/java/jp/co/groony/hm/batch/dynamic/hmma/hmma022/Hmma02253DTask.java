@@ -264,7 +264,7 @@ public class Hmma02253DTask implements Runnable{
 								afmDto.getAfmFromName(),
 								attachFileList, htmlImgFileList,
 								errMailReciverAddress,
-								afmsDto.getCompanyCd(), afmsDto.getKokyakuCd(), HmConst.LIST_UNSUBSCRIBE_MAILTYPE_AF, aesKey);
+								afmsDto.getCompanyCd(), afmsDto.getKokyakuCd(), aesKey);
 
 						//送信命令
 						this.hmMailSender.send();

@@ -2573,19 +2573,6 @@ public interface KokyakuDao {
 	@Arguments( {"companyCd", "kokyakuCd", "kyaMailAddress", "mgFlg", "updUser"})
 	public int updateMgFlg(Integer companyCd, Integer kokyakuCd, String kyaMailAddress, boolean mgFlg, String updUser);
 
-	/**
-	 * アフターフォローメール購読フラグの更新
-	 */
-	@Sql("UPDATE kokyaku SET afmail_flg=/*afmailFlg*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/ and kokyaku_cd=/*kokyakuCd*/ and kya_mail_address=/*kyaMailAddress*/")
-	@Arguments( {"companyCd", "kokyakuCd", "kyaMailAddress", "afmailFlg", "updUser"})
-	public int updateAfmailFlg(Integer companyCd, Integer kokyakuCd, String kyaMailAddress, boolean afmailFlg, String updUser);
-
-	/**
-	 * ニュースレター購読フラグの更新
-	 */
-	@Sql("UPDATE kokyaku SET nlmail_flg=/*nlmailFlg*/, upd_user=/*updUser*/, upd_date=CURRENT_TIMESTAMP WHERE company_cd=/*companyCd*/ and kokyaku_cd=/*kokyakuCd*/ and kya_mail_address=/*kyaMailAddress*/")
-	@Arguments( {"companyCd", "kokyakuCd", "kyaMailAddress", "nlmailFlg", "updUser"})
-	public int updateNlmailFlg(Integer companyCd, Integer kokyakuCd, String kyaMailAddress, boolean nlmailFlg, String updUser);
 
 //	/**
 //	 * アンケート通知フラグの更新
@@ -2697,7 +2684,7 @@ public interface KokyakuDao {
 			"UPDATE " +
 				"kokyaku " +
 			"SET " +
-				"mg_flg = false, enq_flg = false, afmail_flg = false, nlmail_flg = false " +
+				"mg_flg = false, enq_flg = false " +
 			"WHERE " +
 				"company_cd = /*companyCd*/ and kokyaku_cd = /*kokyakuCd*/ "
 			)
@@ -4005,7 +3992,7 @@ public interface KokyakuDao {
 	public List<KokyakuDto> selectBy1RecordLetterWithCompanyCd(String sessionId, int dispCntFrom, int dispCnt, String sortType, int companyCd);
 
 	/**
-	 * メルマガ/ステップメールフラグ送信一括更新
+	 * メルマガフラグ送信一括更新
 	 * @param companyCd
 	 * @param sessionId
 	 * @param mgFlg
@@ -4022,44 +4009,6 @@ public interface KokyakuDao {
 			" AND company_cd = /*companyCd*/")
 	@Arguments( { "companyCd", "sessionId", "mgFlg", "updUser" } )
 	public int updateMgFlgAtonece(Integer companyCd, String sessionId, boolean mgFlg, String updUser);
-
-	/**
-	 * アフターフォローメール送信フラグ一括更新
-	 * @param companyCd 会社コード
-	 * @param sessionId セッションID
-	 * @param afmailFlg アフターフォローメール購読フラグ設定値
-	 * @param updUser 更新ユーザ名
-	 * @return 更新レコード数
-	 */
-	@Sql("UPDATE" +
-			" kokyaku" +
-		" SET" +
-			" afmail_flg = /*afmailFlg*/" +
-			",upd_user = /*updUser*/" +
-			",upd_date = CURRENT_TIMESTAMP" +
-		" WHERE EXISTS(SELECT * FROM ko_atonece_tmp_individual WHERE kokyaku_cd = kokyaku.kokyaku_cd AND session_id = /*sessionId*/)" +
-			" AND company_cd = /*companyCd*/")
-	@Arguments( { "companyCd", "sessionId", "afmailFlg", "updUser" } )
-	public int updateAfmailFlgAtonece(Integer companyCd, String sessionId, boolean afmailFlg, String updUser);
-
-	/**
-	 * ニュースレター送信フラグ一括更新
-	 * @param companyCd 会社コード
-	 * @param sessionId セッションID
-	 * @param nlmailFlg ニュースレター購読フラグ設定値
-	 * @param updUser 更新ユーザ名
-	 * @return 更新レコード数
-	 */
-	@Sql("UPDATE" +
-			" kokyaku" +
-		" SET" +
-			" nlmail_flg = /*nlmailFlg*/" +
-			",upd_user = /*updUser*/" +
-			",upd_date = CURRENT_TIMESTAMP" +
-		" WHERE EXISTS(SELECT * FROM ko_atonece_tmp_individual WHERE kokyaku_cd = kokyaku.kokyaku_cd AND session_id = /*sessionId*/)" +
-			" AND company_cd = /*companyCd*/")
-	@Arguments( { "companyCd", "sessionId", "nlmailFlg", "updUser" } )
-	public int updateNlmailFlgAtonece(Integer companyCd, String sessionId, boolean nlmailFlg, String updUser);
 
 	/**
 	 * アンケート送信フラグ一括更新

@@ -4893,7 +4893,7 @@ public class HmConst {
 
 	/**
 	 * A regular expression pattern for validating email addresses.
-	 *
+	 * 
 	 * 下記の条件に当てはまるかチェックしている。
 	 * 1.1文字目がドット(.)で始まらない。
 	 * 2.ドメイン名はドット(.)を含む。
@@ -4902,7 +4902,7 @@ public class HmConst {
 	 * 5.ドット(.)で終わらない。
 	 * 6.アドレスには半角スペースが含まれない
 	 */
-	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$";
+	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$"; 
 
 	/**
 	 * 正規表現[販促ユーザ ID・パスワード用 半角英数+半角記号]
@@ -9675,23 +9675,5 @@ public class HmConst {
 	/* マーケティングメール購読解除URI暗号化キー    */
 	/*----------------------------------------------*/
 	public static final String LIST_UNSUBSCRIBE_URI_ENCODE_KEY = "aes.seed.key.list_unsubscribe_password";
-
-	/*----------------------------------------------*/
-	/* マーケティングメール購読解除メール種別       */
-	/*----------------------------------------------*/
-	/**
-	 * kokyaku.mg_flgで制御されるメール（メルマガ、ステップメール）
-	 */
-	public static final String LIST_UNSUBSCRIBE_MAILTYPE_MG = "mg";
-
-	/**
-	 * kokyaku.afmail_flgで制御されるメール（アフターフォローメール）
-	 */
-	public static final String LIST_UNSUBSCRIBE_MAILTYPE_AF = "af";
-
-	/**
-	 * kokyaku.nlmail_flgで制御されるメール（ニュースレター）
-	 */
-	public static final String LIST_UNSUBSCRIBE_MAILTYPE_NL = "nl";
 
 }

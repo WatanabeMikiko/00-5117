@@ -172,8 +172,6 @@ public class Hmml01071Logic extends Hmml010Logic {
 		kokyakuDto.setKyaNendai(page.kyaNendai);
 		kokyakuDto.setKyaMTel1(page.kyaMTel1);
 		kokyakuDto.setMgFlg(page.mgFlg);
-		kokyakuDto.setAfmailFlg(page.afmailFlg);
-		kokyakuDto.setNlmailFlg(page.nlmailFlg);
 		kokyakuDto.setEnqFlg(page.enqFlg);
 		kokyakuDto.setKyaReservationMaildays(page.kyaReservationMailDays);
 		kokyakuDto.setKyaMyTenpo(page.kyaMyTenpo);

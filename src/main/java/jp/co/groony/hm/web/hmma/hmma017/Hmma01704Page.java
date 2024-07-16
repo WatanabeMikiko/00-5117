@@ -238,20 +238,10 @@ public class Hmma01704Page extends Hmma017Page{
 	@SubapplicationScope
 	public String kyaMailAddress;
 	/**
-	 * メルマガ/ステップメール購読フラグ
+	 * メルマガ購読フラグ
 	 */
 	@SubapplicationScope
 	public boolean mgFlg;
-	/**
-	 * アフターフォローメール購読フラグ
-	 */
-	@SubapplicationScope
-	public boolean afmailFlg;
-	/**
-	 * ニュースレター購読フラグ
-	 */
-	@SubapplicationScope
-	public boolean nlmailFlg;
 	/**
 	 * LMアプリプッシュ通知対象フラグ
 	 */
@@ -1201,8 +1191,6 @@ public class Hmma01704Page extends Hmma017Page{
 		this.kyaHpUrl = this.kyaDtoFor.getKyaHpUrl();
 		this.kyaMailAddress = this.kyaDtoFor.getKyaMailAddress();
 		this.mgFlg = this.kyaDtoFor.isMgFlg();
-		this.afmailFlg = this.kyaDtoFor.isAfmailFlg();
-		this.nlmailFlg = this.kyaDtoFor.isNlmailFlg();
 		this.lmappPushFlg = this.kyaDtoFor.isLmappPushFlg();
 		this.enqFlg = this.kyaDtoFor.isEnqFlg();
 		this.kyaGyosyuDsp = this.kyaDtoFor.getKyaGyosyuDsp();

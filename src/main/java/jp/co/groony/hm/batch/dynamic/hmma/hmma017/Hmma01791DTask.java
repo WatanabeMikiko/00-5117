@@ -845,23 +845,7 @@ public class Hmma01791DTask extends HmDTask {
 			bufList.add("");
 		}
 
-		// アフターフォローメール配信有無
-		if (!GrStr.isBlank(colNum[39])) {
-			idx = new Integer(colNum[39]);
-			bufList.add(GrStr.zenkakuToHankaku(kyaColumns.get(idx)));
-		} else {
-			bufList.add("");
-		}
-
-		// ニュースレター配信有無
-		if (!GrStr.isBlank(colNum[40])) {
-			idx = new Integer(colNum[40]);
-			bufList.add(GrStr.zenkakuToHankaku(kyaColumns.get(idx)));
-		} else {
-			bufList.add("");
-		}
-
-		int col_idx = 41;
+		int col_idx = 39;
 
 		//他社レセコン連携の項目
 		if (this.outsideRezeptLinkFlg) {
@@ -1668,8 +1652,6 @@ public class Hmma01791DTask extends HmDTask {
 		nowDataDto.setDmAddressKbn( csvDataDto.getDmAddressKbn() );			// 99.DM宛先に表示する住所区分
 		nowDataDto.setKyaDmFlg(csvDataDto.isKyaDmFlg());					//100.DM配信有無
 		nowDataDto.setMgFlg(csvDataDto.isMgFlg());							//101.メルマガ配信有無
-		nowDataDto.setAfmailFlg(csvDataDto.isAfmailFlg());					//102.アフターフォローメール購読フラグ
-		nowDataDto.setNlmailFlg(csvDataDto.isNlmailFlg());					//103.ニュースレター購読フラグ
 		nowDataDto.setKirSearchKey( this.kirSearchKey );					// 更新時に顧客インポート履歴検索キーも更新
 
 		return nowDataDto;
@@ -2529,7 +2511,7 @@ public class Hmma01791DTask extends HmDTask {
 						kokyakuDto.setKyaDmFlg(true);
 					}
 					break;
-				// 39.メルマガ/ステップメール配信有無
+				// 39.メルマガ配信有無
 				case 39:
 					if( columnData == null) {
 						if(isInsMailAddress) {
@@ -2544,7 +2526,7 @@ public class Hmma01791DTask extends HmDTask {
 							if(!isInsMailAddress) {
 								//メールアドレスがなくてtrueの場合はエラー
 								kokyakuDto.setImportError( true );
-								this.valiMessage += "{メルマガ/ステップメール配信有無：データ不正}";
+								this.valiMessage += "{メルマガ配信有無：データ不正}";
 							}
 							kokyakuDto.setMgFlg(true);
 						} else if (columnData.equals(DELIVERY_FLG_FALSE)) {
@@ -2552,64 +2534,10 @@ public class Hmma01791DTask extends HmDTask {
 						} else {
 							// エラー
 							kokyakuDto.setImportError( true );
-							this.valiMessage += "{メルマガ/ステップメール配信有無：書式エラー}";
+							this.valiMessage += "{メルマガ配信有無：書式エラー}";
 						}
 					}
 					break;
-					// 40.アフターフォローメール購読フラグ
-					case 40:
-						if( columnData == null) {
-							if(isInsMailAddress) {
-								//メールアドレスの登録があるときはtrue
-								kokyakuDto.setAfmailFlg(true);
-							}else{
-								//メールアドレスの登録がないときはfalse
-								kokyakuDto.setAfmailFlg(false);
-							}
-						} else {
-							if(columnData.equals(DELIVERY_FLG_TRUE)){
-								if(!isInsMailAddress) {
-									//メールアドレスがなくてtrueの場合はエラー
-									kokyakuDto.setImportError( true );
-									this.valiMessage += "{アフターフォローメール配信有無：データ不正}";
-								}
-								kokyakuDto.setAfmailFlg(true);
-							} else if (columnData.equals(DELIVERY_FLG_FALSE)) {
-								kokyakuDto.setAfmailFlg(false);
-							} else {
-								// エラー
-								kokyakuDto.setImportError( true );
-								this.valiMessage += "{アフターフォローメール配信有無：書式エラー}";
-							}
-						}
-						break;
-					// 41.ニュースレター購読フラグ
-					case 41:
-						if( columnData == null) {
-							if(isInsMailAddress) {
-								//メールアドレスの登録があるときはtrue
-								kokyakuDto.setNlmailFlg(true);
-							}else{
-								//メールアドレスの登録がないときはfalse
-								kokyakuDto.setNlmailFlg(false);
-							}
-						} else {
-							if(columnData.equals(DELIVERY_FLG_TRUE)){
-								if(!isInsMailAddress) {
-									//メールアドレスがなくてtrueの場合はエラー
-									kokyakuDto.setImportError( true );
-									this.valiMessage += "{ニュースレター配信有無：データ不正}";
-								}
-								kokyakuDto.setNlmailFlg(true);
-							} else if (columnData.equals(DELIVERY_FLG_FALSE)) {
-								kokyakuDto.setNlmailFlg(false);
-							} else {
-								// エラー
-								kokyakuDto.setImportError( true );
-								this.valiMessage += "{ニュースレター配信有無：書式エラー}";
-							}
-						}
-						break;
 
 				}
 

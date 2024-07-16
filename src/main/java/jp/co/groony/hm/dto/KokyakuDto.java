@@ -33,7 +33,7 @@ public class KokyakuDto implements Serializable {
 	 * 顧客コード
 	 */
 	private Integer kokyakuCd;
-
+	
 
 	/**
 	 * 会社コード
@@ -534,17 +534,7 @@ public class KokyakuDto implements Serializable {
 	 * メルマガ購読フラグ
 	 */
 	private boolean mgFlg;
-
-	/**
-	 * アフターフォローメール購読フラグ
-	 */
-	private boolean afmailFlg = true;
-
-	/**
-	 * ニュースレター購読フラグ
-	 */
-	private boolean nlmailFlg = true;
-
+	
 	/**
 	 * LMアプリプッシュ通知対象フラグ
 	 */
@@ -1123,21 +1113,21 @@ public class KokyakuDto implements Serializable {
      *facePhotoSaveDestination
      */
     private String facePhotoSaveDestination;
-
-
+    
+    
     //group office cds separated by '/' used in Hmma017E3DTask / Hmma017E1
     private String officeCds;
-
+    
     //group office names separated by '/' used in Hmma017E3DTask / Hmma017E1
     private String officeNames;
-
+    
     //group interview sheet answers JSON used in Hmma017E3DTask / Hmma017E1
     private String interviewAnswerJSON;
-
+    
     //interview sheet answers last update date used in Hmma017E3DTask / Hmma017E1
     private String lastInputDateString;
-
-
+    
+    
 	//ビューティーラッシュ add 2021/02/10 end
 	/*----------------------------------------------*/
 /* メソッド										*/
@@ -1375,9 +1365,6 @@ public class KokyakuDto implements Serializable {
 		cloneDto.kyaDummyFlag = this.kyaDummyFlag;
 		cloneDto.patientRegistrationCardNumber = this.patientRegistrationCardNumber;
 
-		cloneDto.afmailFlg = this.afmailFlg;
-		cloneDto.nlmailFlg = this.nlmailFlg;
-
 		return cloneDto;
 	}
 
@@ -1426,8 +1413,6 @@ public class KokyakuDto implements Serializable {
 		if(!GrStr.isBlank(mkkDto.getMkkSyokugyoCd())) this.setKyaSyokugyoCd(mkkDto.getMkkSyokugyoCd());
 		if(!GrStr.isBlank(mkkDto.getMkkBikou())) this.setKyaBikou(mkkDto.getMkkBikou());
 		this.setMgFlg(true);	//メルマガフラグはtrueに設定
-		this.setAfmailFlg(true);
-		this.setNlmailFlg(true);
 		this.setLmappPushFlg(false);  //LMアプリプッシュ通知対象フラグ
 		if(null == this.kokyakuCd) this.setEnqFlg(true);	//新規登録時であればアンケート通知メールフラグもtrueに設定
 		if(null == this.getRegUser()) this.setRegUser(HmConst.WEB_SYSTEM_USERID);
@@ -2678,15 +2663,15 @@ public class KokyakuDto implements Serializable {
 	public void setMgFlg(boolean mgFlg) {
 		this.mgFlg = mgFlg;
 	}
-
+	
 	/**
-	 * @return
+	 * @return 
 	 */
 	@Column("lmapp_push_flg")
 	public boolean isLmappPushFlg() {
 		return lmappPushFlg;
 	}
-
+	
 	/**
 	 * @param lmappPushFlg LMアプリプッシュ通知対象フラグ lmappPushFlg
 	 */
@@ -4426,9 +4411,9 @@ public class KokyakuDto implements Serializable {
 		this.facePhotoSaveDestination = facePhotoSaveDestination;
 	}
 	//ビューティーラッシュ add 2021/02/08 end
-
-
-
+	
+	
+	
 	//added by amit for interview sheet questions customer data export
 	/**
 	 *
@@ -4445,7 +4430,7 @@ public class KokyakuDto implements Serializable {
 	public void setOfficeCds(String officeCds) {
 		this.officeCds = officeCds;
 	}
-
+	
 	/**
 	 *
 	 * @return grpOfficeNames
@@ -4461,7 +4446,7 @@ public class KokyakuDto implements Serializable {
 	public void setOfficeNames(String officeNames) {
 		this.officeNames = officeNames;
 	}
-
+	
 	/**
 	 *
 	 * @return grpOfficeCds
@@ -4477,7 +4462,7 @@ public class KokyakuDto implements Serializable {
 	public void setInterviewAnswerJSON(String interviewAnswerJSON) {
 		this.interviewAnswerJSON = interviewAnswerJSON;
 	}
-
+	
 	/**
 	 *
 	 * @return last update date time
@@ -4493,35 +4478,7 @@ public class KokyakuDto implements Serializable {
 	public void setLastInputDateString(String lastInputDateString) {
 		this.lastInputDateString = lastInputDateString;
 	}
-
+	
 	//added by amit for interview sheet questions customer data export
-
-	/**
-	 * @return afmailFlg
-	 */
-	public boolean isAfmailFlg() {
-		return afmailFlg;
-	}
-
-	/**
-	 * @param afmailFlg セットする afmailFlg
-	 */
-	public void setAfmailFlg(boolean afmailFlg) {
-		this.afmailFlg = afmailFlg;
-	}
-
-	/**
-	 * @return nlmailFlg
-	 */
-	public boolean isNlmailFlg() {
-		return nlmailFlg;
-	}
-
-	/**
-	 * @param nlmailFlg セットする nlmailFlg
-	 */
-	public void setNlmailFlg(boolean nlmailFlg) {
-		this.nlmailFlg = nlmailFlg;
-	}
 
 }

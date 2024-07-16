@@ -164,22 +164,10 @@ public class Hmml01070Page extends HmmlPage {
 	public String kyaAddress3;
 
 	/**
-	 * メルマガ/ステップメール購読フラグ
+	 * メルマガ購読フラグ
 	 */
 	@PageScope
 	public boolean mgFlg;
-
-	/**
-	 * アフターフォローメール購読フラグ
-	 */
-	@PageScope
-	public boolean afmailFlg;
-
-	/**
-	 * ニュースレター購読フラグ
-	 */
-	@PageScope
-	public boolean nlmailFlg;
 
 	/**
 	 * アンケート対象フラグ
@@ -284,8 +272,6 @@ public class Hmml01070Page extends HmmlPage {
 		this.kyaMyTenpoDisp =this.hmml01070Logic.getKyaMyTenpoDsp(this.kokyakuLoginDto.getCompanyCd(), this.kokyakuLoginDto.getKyaMyTenpo());
 
 		this.mgFlg = this.kokyakuLoginDto.isMgFlg();
-		this.afmailFlg = this.kokyakuLoginDto.isAfmailFlg();
-		this.nlmailFlg = this.kokyakuLoginDto.isNlmailFlg();
 		this.enqFlg = this.kokyakuLoginDto.isEnqFlg();
 		this.kyaReservationMailDaysDisp = this.hmml01070Logic.getKyaReservationMailDaysDsp(this.kokyakuLoginDto.getKyaReservationMaildays());
 

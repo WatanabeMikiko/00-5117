@@ -133,12 +133,10 @@ var chkKyaMailAddress01701 = function( mailFlg ) {
 
 		//メール登録時にメール関連項目選択可
 		document.getElementById("mgFlg").disabled = false;
-		document.getElementById("afmailFlg").disabled = false;
-		document.getElementById("nlmailFlg").disabled = false;
+		document.getElementById("enqFlg").disabled = false;
 		if( mailFlg && 'true' == document.getElementById("mailNullFlg").value){
 			document.getElementById("mgFlg").checked = true;
-			document.getElementById("afmailFlg").checked = true;
-			document.getElementById("nlmailFlg").checked = true;
+			document.getElementById("enqFlg").checked = true;
 			}
 		document.getElementById("mailNullFlg").value = false;
 
@@ -156,10 +154,8 @@ var chkKyaMailAddress01701 = function( mailFlg ) {
 		//メール未登録時にメール関連項目選択不可
 		document.getElementById("mgFlg").disabled = true;
 		document.getElementById("mgFlg").checked = false;
-		document.getElementById("afmailFlg").disabled = true;
-		document.getElementById("afmailFlg").checked = false;
-		document.getElementById("nlmailFlg").disabled = true;
-		document.getElementById("nlmailFlg").checked = false;
+		document.getElementById("enqFlg").disabled = true;
+		document.getElementById("enqFlg").checked = false;
 		document.getElementById("mailNullFlg").value = true;
 	}
 

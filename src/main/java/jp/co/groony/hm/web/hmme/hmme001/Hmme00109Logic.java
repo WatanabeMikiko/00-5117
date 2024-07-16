@@ -1343,8 +1343,6 @@ public class Hmme00109Logic extends HmmeLogic {
 		kokyakuDto.setKyaMailAddress(page.kyaMailAddress);				// メールアドレス
 //		kokyakuDto.setMakKbn(page.makKbn);								// メールアドレス区分(PC)
 		kokyakuDto.setMgFlg(true);										// メルマガ購読フラグ
-		kokyakuDto.setAfmailFlg(true);									// アフターフォローメール購読フラグ
-		kokyakuDto.setNlmailFlg(true);									// ニュースレター購読フラグ
 		kokyakuDto.setEnqFlg(true);										// アンケート対象フラグ
 		kokyakuDto.setKyaPoint(0);										// ポイント
 		kokyakuDto.setKyaPass(page.kyaPassXXX);							// パスワード

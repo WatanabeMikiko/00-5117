@@ -31,7 +31,7 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 <script language="JavaScript" src="../../../js/kumu.js"></script>
 
 <script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma017.js"></script>
-<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01707.js?a=41"></script>
+<script LANGUAGE="javascript" src="../../../js/hmma/hmma017/hmma01707.js?a=40"></script>
 </head>
 <body>
 <form id="hmma01707Form" onSubmit="return doubleSubmitChk()">
@@ -518,29 +518,11 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 					</select>
 				</td>
 				<td>
-					<label><input type="checkbox" id="setKyaMgFlg" name="selchk" onclick="dspKyaMgFlg()"/><strong>[メルマガ/ステップメール配信の対象者とする]を設定</strong></label><br />
+					<label><input type="checkbox" id="setKyaMgFlg" name="selchk" onclick="dspKyaMgFlg()"/><strong>[メルマガ配信の対象者とする]を設定</strong></label><br />
 					<span id="kyaMgFlg"><!-- ラジオボタン用 -->
 						<div id="kyaMgFlgDiv">
 						<input type="radio" id="kyaMgFlg1" name="kyaMgFlg" value="1" onkeypress="enterCancel(event||window.event);"/><label for="kyaMgFlg1">ON</label>
 						<input type="radio" id="kyaMgFlg2" name="kyaMgFlg" value="2" onkeypress="enterCancel(event||window.event);"/><label for="kyaMgFlg2">OFF</label>
-						</div>
-					</span>
-				</td>
-				<td>
-					<label><input type="checkbox" id="setKyaAfmailFlg" name="selchk" onclick="dspKyaAfmailFlg()"/><strong>[アフターフォローメール配信の対象者とする]を設定</strong></label><br />
-					<span id="kyaAfmailFlg"><!-- ラジオボタン用 -->
-						<div id="kyaAfmailFlgDiv">
-						<input type="radio" id="kyaAfmailFlg1" name="kyaAfmailFlg" value="1" onkeypress="enterCancel(event||window.event);"/><label for="kyaAfmailFlg1">ON</label>
-						<input type="radio" id="kyaAfmailFlg2" name="kyaAfmailFlg" value="2" onkeypress="enterCancel(event||window.event);"/><label for="kyaAfmailFlg2">OFF</label>
-						</div>
-					</span>
-				</td>
-				<td>
-					<label><input type="checkbox" id="setKyaNlmailFlg" name="selchk" onclick="dspKyaNlmailFlg()"/><strong>[ニュースレター配信の対象者とする]を設定</strong></label><br />
-					<span id="kyaNlmailFlg"><!-- ラジオボタン用 -->
-						<div id="kyaNlmailFlgDiv">
-						<input type="radio" id="kyaNlmailFlg1" name="kyaNlmailFlg" value="1" onkeypress="enterCancel(event||window.event);"/><label for="kyaNlmailFlg1">ON</label>
-						<input type="radio" id="kyaNLmailFlg2" name="kyaNlmailFlg" value="2" onkeypress="enterCancel(event||window.event);"/><label for="kyaNlmailFlg2">OFF</label>
 						</div>
 					</span>
 				</td>
@@ -717,12 +699,6 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 					<td width="8%" class="nowrap" style="min-width:80px;" >
 						<p>メルマガ読者</p>
 					</td>
-					<td width="8%" class="nowrap" style="min-width:80px;" >
-						<p>アフターフォローメール読者</p>
-					</td>
-					<td width="8%" class="nowrap" style="min-width:80px;" >
-						<p>ニュースレター読者</p>
-					</td>
 					<td id="doHaUserNameSortLink" onclick="linkSubmit('doHaUserNameSort');" style="cursor:pointer;min-width:80px;" title="当社担当で並べ替え" class="sort">
 						<div class="maillist_title_cell nowrap">
 							<a>当社担当</a>
@@ -830,16 +806,6 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 									<span id="isMgFlg">ON</span><span id="isNotMgFlg">OFF</span>
 								</p>
 							</td>
-							<td>
-								<p>
-									<span id="isAfmailFlg">ON</span><span id="isNotAfmailFlg">OFF</span>
-								</p>
-							</td>
-							<td>
-								<p>
-									<span id="isNlmailFlg">ON</span><span id="isNotNlmailFlg">OFF</span>
-								</p>
-							</td>
 							<td class="nowrap">
 								<p>
 						  		<span id="huNameTp" title="dummy"><span id="kyaCutHaUserNameDsp" te:omittag="true"/></span>
@@ -942,8 +908,6 @@ var $JQ_1_11_1 = jQuery.noConflict(true);
 <script language="javascript" type="text/javascript">
     dspKokyakuGroupCode();
     dspKyaMgFlg();
-    dspKyaAfmailFlg()
-    dspKyaNlmailFlg()
     dspKyaEnqFlg();
     dspKyaTantouCd();
     dspKokyakuOfficeItems();

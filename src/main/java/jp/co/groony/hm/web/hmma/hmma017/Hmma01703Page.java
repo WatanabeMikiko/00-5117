@@ -498,20 +498,10 @@ public class Hmma01703Page extends Hmma017Page{
 	@SubapplicationScope
 	public String kyaMailAddress;
 	/**
-	 * メルマガ/ステップメール購読フラグ
+	 * メルマガ購読フラグ
 	 */
 	@SubapplicationScope
 	public boolean mgFlg;
-	/**
-	 * アフターフォローメール購読フラグ
-	 */
-	@SubapplicationScope
-	public boolean afmailFlg;
-	/**
-	 * ニュースレター購読フラグ
-	 */
-	@SubapplicationScope
-	public boolean nlmailFlg;
 	/**
 	 * LMアプリプッシュ通知対象フラグ
 	 */
@@ -1872,8 +1862,6 @@ public class Hmma01703Page extends Hmma017Page{
 		this.kyaHpUrl = this.kyaDtoForUpd.getKyaHpUrl();
 		this.kyaMailAddress = this.kyaDtoForUpd.getKyaMailAddress();
 		this.mgFlg = this.kyaDtoForUpd.isMgFlg();
-		this.afmailFlg = this.kyaDtoForUpd.isAfmailFlg();
-		this.nlmailFlg = this.kyaDtoForUpd.isNlmailFlg();
 		this.lmappPushFlg = this.kyaDtoForUpd.isLmappPushFlg();
 		this.enqFlg = this.kyaDtoForUpd.isEnqFlg();
 		this.kyaKaiinNo = this.kyaDtoForUpd.getKyaKaiinNo();
@@ -2045,10 +2033,10 @@ public class Hmma01703Page extends Hmma017Page{
 	 * @return
 	 */
 	public Class<?> doHmma01710() {
-
+		
 		return Hmma01710Page.class;
 	}
-
+	
 	/**
 	 * 施術履歴画面へ遷移
 	 * @return

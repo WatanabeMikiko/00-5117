@@ -311,7 +311,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 	@Sql(
 			SELECT_RF_KOKYAKU_1 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) = /*carrDomain*/ " +
-			"AND kya.nlmail_flg = true " +
+			"AND kya.mg_flg = true " +
 			"ORDER BY kya.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/ "
 			)
@@ -335,7 +335,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 			SELECT_RF_KOKYAKU_1 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) " +
 				"NOT IN (SELECT item_cd FROM hanyou_mast WHERE hanyou_cd = '0000000063') " +
-			"AND kya.nlmail_flg = true " +
+			"AND kya.mg_flg = true " +
 			"ORDER BY kya.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/ "
 			)
@@ -357,7 +357,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 	@Sql(
 			SELECT_RF_KOKYAKU_2 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) = /*carrDomain*/ "
-			+ "AND kya.nlmail_flg = true "
+			+ "AND kya.mg_flg = true "
 			)
 	@Arguments( {"companyCd", "tenpoGroupNo", "carrDomain", "rDateFrom", "rDateTo", "fValueFrom", "fValueTo", "fDateTo" })
 	public int selSendTargetWaitCareerCount(Integer companyCd, Integer tenpoGroupNo, String carrDomain, Timestamp rDateFrom, Timestamp rDateTo, Integer fValueFrom, Integer fValueTo, Timestamp fDateTo);
@@ -377,7 +377,7 @@ public interface KokyakuExpRfmAnalyzeDao{
 			SELECT_RF_KOKYAKU_2 + SELECT_RF_KOKYAKU_3 +
 			"AND substr(kya.kya_mail_address, strpos(kya.kya_mail_address, '@')+1, 50) " +
 				"NOT IN (SELECT item_cd FROM hanyou_mast WHERE hanyou_cd = '0000000063') "
-			+ "AND kya.nlmail_flg = true "
+			+ "AND kya.mg_flg = true "
 			)
 	@Arguments( {"companyCd", "tenpoGroupNo", "rDateFrom", "rDateTo", "fValueFrom", "fValueTo", "fDateTo" })
 	public int selSendTargetNoWaitCareerCount(Integer companyCd, Integer tenpoGroupNo, Timestamp rDateFrom, Timestamp rDateTo, Integer fValueFrom, Integer fValueTo, Timestamp fDateTo);

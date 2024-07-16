@@ -79,7 +79,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.mg_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd " +
 			"ORDER BY afms.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/"
@@ -111,7 +111,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.mg_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd " +
 			"ORDER BY afms.kokyaku_cd " +
 			"OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*/"
@@ -138,7 +138,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.mg_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd "
 		)
 	@Arguments( {"companyCd", "afmNo", "carrDomain"})
@@ -163,7 +163,7 @@ public interface AfterFollowMailSendDao {
 		"INNER JOIN ( " +
 			"SELECT * " +
 			"FROM kokyaku k " +
-			"WHERE k.company_cd = /*companyCd*/ AND k.afmail_flg = true ) k " +
+			"WHERE k.company_cd = /*companyCd*/ AND k.mg_flg = true ) k " +
 			"ON afms.kokyaku_cd = k.kokyaku_cd "
 		)
 	@Arguments( {"companyCd", "afmNo"})

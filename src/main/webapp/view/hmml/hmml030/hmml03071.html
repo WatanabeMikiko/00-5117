@@ -29,14 +29,6 @@ function clickBackButton() {
 	if($("#mgFlg").prop('checked')){
 		 mFlg = "true";
 		}
-	var afFlg = "false";
-	var nlFlg = "false";
-	if($("#afmailFlg").prop('checked')){
-		 afFlg = "true";
-		}
-	if($("#nlmailFlg").prop('checked')){
-		 nlFlg = "true";
-		}
 
 	if(
  		 ($("#kyaMailAddress").val()!== $("#hikakukyaMailAddress").val())||
@@ -58,8 +50,6 @@ function clickBackButton() {
 		 ($("#kyaAddress3").val()!== $("#hikakukyaAddress3").val())||
 		 (eFlg != $("#hikakuenqFlg").val())||
 		 (mFlg != $("#hikakumgFlg").val())||
-		 (afFlg != $("#hikakuafFlg").val())||
-		 (nlFlg != $("#hikakunlFlg").val())||
 		 ($("#kyaReservationMailDays").val()!== $("#hikakukyaReservationMailDays").val())
 		){
 		  showCancelDialog();
@@ -468,40 +458,10 @@ function lmappDoneLogout(){
 						<label>
 							<div class="displaytable">
 								<div>
-									<p class="th">メルマガ/ステップメール受信</p>
+									<p class="th">メルマガ受信</p>
 								</div>
 								<div class="w18">
 									<input type="checkbox" id="mgFlg" name="" value="" />
-									<span class="lmcheck"></span>
-								</div>
-							</div>
-						</label>
-					</div>
-				</li>
-				<li>
-					<div>
-						<label>
-							<div class="displaytable">
-								<div>
-									<p class="th">アフターフォローメール受信</p>
-								</div>
-								<div class="w18">
-									<input type="checkbox" id="afmailFlg" name="" value="" />
-									<span class="lmcheck"></span>
-								</div>
-							</div>
-						</label>
-					</div>
-				</li>
-				<li>
-					<div>
-						<label>
-							<div class="displaytable">
-								<div>
-									<p class="th">ニュースレター受信</p>
-								</div>
-								<div class="w18">
-									<input type="checkbox" id="nlmailFlg" name="" value="" />
 									<span class="lmcheck"></span>
 								</div>
 							</div>

@@ -302,7 +302,7 @@ public class SendStepMailTask implements Runnable{
 		        				smcEDto.getMgFromMadd(),
 		        				smcEDto.getMgFromName(),
 		        				attachFileList, htmlImgFileList, errMailReciverAddress,
-		        				smcEDto.getCompanyCd(), smcEDto.getKokyakuCd(), HmConst.LIST_UNSUBSCRIBE_MAILTYPE_MG, aesKey);
+		        				smcEDto.getCompanyCd(), smcEDto.getKokyakuCd(), aesKey);
 
                 		// 送信
                 		int execCnt = 0;

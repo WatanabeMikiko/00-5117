@@ -639,9 +639,7 @@ public class Hmma01790DTask extends HmDTask {
 			tcolumn.add(selectChek("最新来店日",true));// 最新来店日
 			tcolumn.add(selectChek("ログインパスワード",true));// ログインパスワード
 			tcolumn.add(selectChek("DM配信有無",true));//DM配信有無
-			tcolumn.add(selectChek("メルマガ・ステップメール配信有無",true));//メルマガ/ステップメール配信有無
-			tcolumn.add(selectChek("アフターフォローメール配信有無",true));//アフターフォローメール配信有無
-			tcolumn.add(selectChek("ニュースレター配信有無",true));//ニュースレター配信有無
+			tcolumn.add(selectChek("メルマガ配信有無",true));//メルマガ配信有無
 
 			//他社レセコン連携
 			if (this.outsideRezeptLinkFlg) {
@@ -810,9 +808,7 @@ public class Hmma01790DTask extends HmDTask {
     				column.add(selectChek(kyaDto.getKyaLastPurchaseDate(),true));// 最新来店日
     				column.add(selectChek(kyaDto.getKyaPass(),true));// ログインパスワード
     				column.add(selectChek(GrStr.boolToStr(kyaDto.isKyaDmFlg()),true));//DM配信有無
-    				column.add(selectChek(GrStr.boolToStr(kyaDto.isMgFlg()),true));//メルマガ/ステップメール配信有無
-    				column.add(selectChek(GrStr.boolToStr(kyaDto.isAfmailFlg()),true));//アフターフォローメール配信有無
-    				column.add(selectChek(GrStr.boolToStr(kyaDto.isNlmailFlg()),true));//ニュースレター配信有無
+    				column.add(selectChek(GrStr.boolToStr(kyaDto.isMgFlg()),true));//メルマガ配信有無
 
 					//他社レセコン連携
 					if (this.outsideRezeptLinkFlg) {

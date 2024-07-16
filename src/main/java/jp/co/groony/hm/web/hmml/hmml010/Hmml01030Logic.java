@@ -445,8 +445,6 @@ public class Hmml01030Logic extends Hmml010Logic {
 		kokyakuDto.setKyaKbn(HmConst.KYA_KBN_KOJIN);		// 顧客区分
 		kokyakuDto.setKyaKaiinNo(kaiinNo);					// 会員番号
 		kokyakuDto.setMgFlg(false);							// メルマガ購読フラグ
-		kokyakuDto.setAfmailFlg(false);						// アフターフォローメール購読フラグ
-		kokyakuDto.setNlmailFlg(false);						// ニュースレター購読フラグ
 		kokyakuDto.setEnqFlg(false);						// アンケート対象フラグ
 		kokyakuDto.setKyaMailAddress(kyaMailAddress);		// メールアドレス
 		kokyakuDto.setMakKbn(HmConst.MAK_KBN_MB);			// メールアドレス区分(モバイル)

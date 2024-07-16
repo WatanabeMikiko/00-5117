@@ -163,7 +163,7 @@ function dspKokyakuGroupCode() {
 }
 
 /*
- * [メルマガ/ステップメール配信の対象者とする]を設定のチェックで設定内容を表示する
+ * [メルマガ配信の対象者とする]を設定のチェックで設定内容を表示する
  */
 function dspKyaMgFlg() {
 
@@ -171,30 +171,6 @@ function dspKyaMgFlg() {
 		document.getElementById("kyaMgFlgDiv").style.display = "";
 	} else {
 		document.getElementById("kyaMgFlgDiv").style.display = "none";
-	}
-
-}
-/*
- * [アフターフォローメール配信の対象者とする]を設定のチェックで設定内容を表示する
- */
-function dspKyaAfmailFlg() {
-
-	if (document.getElementById("setKyaAfmailFlg").checked) {
-		document.getElementById("kyaAfmailFlgDiv").style.display = "";
-	} else {
-		document.getElementById("kyaAfmailFlgDiv").style.display = "none";
-	}
-
-}
-/*
- * [ニュースレター配信の対象者とする]を設定のチェックで設定内容を表示する
- */
-function dspKyaNlmailFlg() {
-
-	if (document.getElementById("setKyaNlmailFlg").checked) {
-		document.getElementById("kyaNlmailFlgDiv").style.display = "";
-	} else {
-		document.getElementById("kyaNlmailFlgDiv").style.display = "none";
 	}
 
 }

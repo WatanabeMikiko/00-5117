@@ -515,8 +515,6 @@ public class Hmmk000EmpKaiinMailReceiver extends GrMailReceiver {
 		kokyakuDto.setKyaMailAddress(kmrDto.getKyaMailAddress());
 		kokyakuDto.setMakKbn(this.getMakKbn(kmrDto.getKyaMailAddress()));
 		kokyakuDto.setMgFlg(true);														//メルマガ購読フラグ
-		kokyakuDto.setAfmailFlg(true);													//アフターフォローメール購読フラグ
-		kokyakuDto.setNlmailFlg(true);													//ニュースレター購読フラグ
 		kokyakuDto.setEnqFlg(true);														//アンケート対象フラグ
 		kokyakuDto.setKyaPass(kmrDto.getKyaPass());
 		kokyakuDto.setKyaMyTenpo(kmrDto.getOfficeCd());
@@ -602,8 +600,6 @@ public class Hmmk000EmpKaiinMailReceiver extends GrMailReceiver {
 		kokyakuDto.setKyaMailAddress(kmrDto.getKyaMailAddress());
 		kokyakuDto.setMakKbn(this.getMakKbn(kmrDto.getKyaMailAddress()));
 		kokyakuDto.setMgFlg(true);														//メルマガ購読フラグ
-		kokyakuDto.setAfmailFlg(true);													//アフターフォローメール購読フラグ
-		kokyakuDto.setNlmailFlg(true);													//ニュースレター購読フラグ
 		kokyakuDto.setEnqFlg(true);														//アンケート対象フラグ
 		kokyakuDto.setKyaPoint(0);
 		kokyakuDto.setKyaPass(kmrDto.getKyaPass());

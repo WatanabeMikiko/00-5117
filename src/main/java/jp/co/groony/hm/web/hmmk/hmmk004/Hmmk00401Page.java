@@ -198,22 +198,10 @@ public class Hmmk00401Page extends HmmkPage {
 	public Integer kyaBirthdayDay;
 
 	/**
-	 * メルマガ/ステップメール購読フラグ
+	 * メルマガ購読フラグ
 	 */
 	@PageScope
 	public boolean mgFlg;
-
-	/**
-	 * アフターフォローメール購読フラグ
-	 */
-	@PageScope
-	public boolean afmailFlg;
-
-	/**
-	 * ニュースレター購読フラグ
-	 */
-	@PageScope
-	public boolean nlmailFlg;
 
 	/**
 	 * アンケート対象フラグ
@@ -394,8 +382,6 @@ public class Hmmk00401Page extends HmmkPage {
 			this.kyaBirthdayYear = this.hmCommonLogic.getIntegerParam(null, null, "list.defalt.year");
 		}
 		this.mgFlg = this.kokyakuLoginDto.isMgFlg();
-		this.afmailFlg = this.kokyakuLoginDto.isAfmailFlg();
-		this.nlmailFlg = this.kokyakuLoginDto.isNlmailFlg();
 		this.enqFlg = this.kokyakuLoginDto.isEnqFlg();
 
 		// 年代
