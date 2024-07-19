@@ -3,6 +3,7 @@ package jp.co.groony.hm.web.hmme.hmme001;
 import java.util.ArrayList;
 import java.util.List;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CreditSettleFeeDao;
 import jp.co.groony.hm.dao.CreditSettlePostageDao;
 import jp.co.groony.hm.dao.KokyakuDao;
@@ -96,6 +97,14 @@ public class Hmme00106Logic extends HmmeLogic {
 		if (GrStr.isBlank(page.kyaAddCd)) {
 			throw new SRuntimeException("Eapp6018");
 		}
+	}
+	/**
+	 * メールアドレスフォーマットをチェックし結果を返す
+	 * @param kyaMailAddress メールアドレス
+	 */
+	public boolean isCorrectMailAddressFormat(String kyaMailAddress) {
+		boolean isCorrect = GrStr.isMatchRegularExpression( kyaMailAddress, HmConst.EMAIL_VALIDATOR_PATTERN_CHECK );
+		return isCorrect;
 	}
 	/**
 	 * メール存在チェック

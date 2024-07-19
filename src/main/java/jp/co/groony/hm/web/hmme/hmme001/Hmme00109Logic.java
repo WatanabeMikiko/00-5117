@@ -781,6 +781,25 @@ public class Hmme00109Logic extends HmmeLogic {
 	        if (null != csaiv3dsecureVersion) {
 	        	card.append(", \"3ds_version\": \"" + csaiv3dsecureVersion + "\"");
 	        }
+
+	        // 2024-08-12から本適用される必須パラメータ(メールアドレス、電話番号、携帯電話番号いずれか1つ)
+	        // ※2024-06-26からリクエストに設定可能、最低1つ存在することはHmma00106.doHmme00109()でチェック済み
+	        if (!GrStr.isBlank(page.kyaMailAddress)) {
+	        	String trimmedEmailAddress = page.kyaMailAddress.substring(0, Math.min(page.kyaMailAddress.length(), 254));
+	        	card.append(", \"cardholderEmail\": \"" + trimmedEmailAddress + "\"");
+	        }
+        	if (!GrStr.isBlank(page.kyaTel1)) {
+        		String trimmedKyaTel1 = page.kyaTel1.replaceAll("\\D", "");		// 数字のみに絞る
+        		trimmedKyaTel1 = trimmedKyaTel1.substring(0, Math.min(trimmedKyaTel1.length(), 15)); 	// 15文字以内
+	        	card.append(", \"cardholderHomePhoneNumber\": \"" + trimmedKyaTel1 + "\"");
+	        }
+        	if (!GrStr.isBlank(page.kyaMTel1)) {
+        		String trimmedKyaMTel1 = page.kyaMTel1.replaceAll("\\D", "");	// 数字のみに絞る
+        		trimmedKyaMTel1 = trimmedKyaMTel1.substring(0, Math.min(trimmedKyaMTel1.length(), 15));	// 15文字以内
+	        	card.append(", \"cardholderMobilePhoneNumber\": \"" + trimmedKyaMTel1 + "\"");
+	        }
+        	// 職場電話番号 cardholderWorkPhoneNumber は対応するデータが画面にないため設定しない
+
 	        card.append(" }");
 	        params.put("card", card.toString());
 

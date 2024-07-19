@@ -461,6 +461,15 @@ public class Hmme00106Page extends HmmePage {
 			throw new SRuntimeException("Eapp6017");
 		}
 
+		// LM登録済み会員の購入時チェック
+		// 2024-07現在はベリトランスだけの対応だが、カードブランドの要請による変更であるため今後他の決済代行会社にも適用を求められる可能性はある
+		if (!loginBtnDispOn) {
+			// ベリトランス利用時は、メールアドレス／電話番号／携帯電話番号のいずれか最低1つが設定されている必要がある
+			if (HmConst.SETTLEMENT_CREDIT_VERITRANS.equals(selCsfMethodCd)){
+				checkSetEmailOrPhoneVeritrans();
+			}
+		}
+
 		return Hmme00109Page.class;
 	}
 	/**
@@ -468,6 +477,29 @@ public class Hmme00106Page extends HmmePage {
 	 */
 	private void checkExceptOfValidation(Hmme00106Page page) {
 		hmme00106Logic.checkExceptOfValidation(page);
+	}
+	/**
+	 * LM登録済み会員がベリトランス決済を用いて購入時にメールアドレス／電話番号／携帯電話番号のいずれかが設定されているかチェックする
+	 * メールアドレスが設定ありかつ形式が不正の場合はSRuntimeException(Eapp6051)をスローする
+	 * いずれも未設定の場合SRuntimeException(Eapp6052)をスローする
+	 * @param page Hmme00106Pageインスタンス
+	 */
+	private void checkSetEmailOrPhoneVeritrans() {
+		boolean isMailAddr = GrStr.isBlank(this.kyaMailAddress);
+		boolean isPhoneNumber = GrStr.isBlank(this.kyaTel1);
+		boolean isMobilePhoneNumber = GrStr.isBlank(this.kyaMTel1);
+		if (isMailAddr && isPhoneNumber && isMobilePhoneNumber) {
+			throw new SRuntimeException("Eapp6052");
+		}
+		if (!isMailAddr) {
+			// ベリトランス決済時はメールアドレスのフォーマットが適正かどうかチェックする
+			boolean isCollectMailAddr = hmme00106Logic.isCorrectMailAddressFormat(this.kyaMailAddress);
+			if (!isCollectMailAddr) {
+    			String[] olist = new String[1];
+    			olist[0] = this.kyaMailAddress;
+				throw new SRuntimeException("Eapp6051", olist);
+			}
+		}
 	}
 	/**
 	 * 商品サムネイル画像
@@ -657,7 +689,7 @@ public class Hmme00106Page extends HmmePage {
 			return null;
 		}
 
-		return getRequiredEMailValidator("doHmme00109", 100, HmConst.EMAIL_VALIDATOR_PATTERN);
+		return getRequiredEMailValidator("doHmme00109", 100, HmConst.EMAIL_VALIDATOR_PATTERN_CHECK);
     }
 
 	/**
