@@ -136,6 +136,8 @@ public class Hmms085Logic extends HmmsLogic {
 		kokyakuLmappRegistration.setUpdUser(Integer.valueOf(kokyakuCd).toString());
 		//更新日付
 		kokyakuLmappRegistration.setTimestamp(GrDate.getSysTimestamp());
+		//レビュー要求フラグ（デフォルトのtrueを設定する）
+		kokyakuLmappRegistration.setReviewRequestFlag(true);
 
 		//インサート
 		this.kokyakuLmappRegistrationDao.insert(kokyakuLmappRegistration);
