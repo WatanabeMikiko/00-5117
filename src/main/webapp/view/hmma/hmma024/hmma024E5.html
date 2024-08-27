@@ -112,8 +112,8 @@
 								<th>次回売上計上日</th>
 								<td>
 									<div class="inlineBox">
-										<input type="text" style="width: 94px" id="searchNextSalesFromDate" title="次回売上計上日" class="inputText inputTextTime" /> ～
-										<input type="text" id="searchNextSalesToDate" style="width: 94px" title="次回売上計上日" class="inputText inputTextTime" />
+										<input type="text" style="width: 94px" id="searchNextSalesFromDate" title="次回売上計上日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" /> ～
+										<input type="text" id="searchNextSalesToDate" style="width: 94px" title="次回売上計上日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
 									</div>
 								</td>
 								<th>売上計上日</th>
@@ -124,7 +124,7 @@
 							<tr>
 								<th>顧客名</th>
 								<td>
-									<input type="text" class="inputText" id="searchMember" title="顧客名" style="width:180px;" />
+									<input type="text" class="inputText" id="searchMember" title="顧客名" style="width:180px;" onkeypress="enterCancel(event||window.event);" />
 									<p><span id="searchMemberIDMessage3" class="valimes"/></p>
 								</td>
 								<th>売上店舗</th>
@@ -135,7 +135,7 @@
 							<tr style="height:40px;">
 								<th>商品名</th>
 								<!--  <td><select id="searchGoodsName" /></td> -->
-								<td><input id="searchGoodsName" type="text" class="inputText" /></td>
+								<td><input id="searchGoodsName" type="text" class="inputText" onkeypress="enterCancel(event||window.event);" /></td>
 								<th>ステータス</th>
 								<td>
 									<select id="searchStatus" onchange="enableDisableSearchPauseDays()" style="width:135px;"/>
@@ -169,37 +169,37 @@
 								<th>契約日</th>
 								<td>
 									<div class="inlineBox">
-										<input type="text" style="width: 94px" id="searchContractFromDate" title="契約日" class="inputText inputTextTime" /> ～
-										<input type="text" id="searchContractToDate" style="width: 94px" title="契約日" class="inputText inputTextTime" />
+										<input type="text" style="width: 94px" id="searchContractFromDate" title="契約日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" /> ～
+										<input type="text" id="searchContractToDate" style="width: 94px" title="契約日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
 									</div>
 								</td>
 								<th>次回利用開始日</th>
 								<td>
 									<div class="inlineBox">
-										<input type="text" style="width: 94px" id="searchUsageStartDate" title="利用開始日" class="inputText inputTextTime"/> ～
-										<input type="text" id="searchUsageEndDate" style="width: 94px" title="利用開始日" class="inputText inputTextTime" />
+										<input type="text" style="width: 94px" id="searchUsageStartDate" title="利用開始日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" /> ～
+										<input type="text" id="searchUsageEndDate" style="width: 94px" title="利用開始日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
 									</div>
 								</td>
 							</tr>
 							<tr style="height:40px;">
 								<th>最終来店日からの経過日数</th>
 								<td>
-									<input type="text" class="inputText" id="searchLastVisitDays" title="最終来店日からの経過日数" style="max-width:50px;" />
+									<input type="text" class="inputText" id="searchLastVisitDays" title="最終来店日からの経過日数" style="max-width:50px;" onkeypress="enterCancel(event||window.event);" />
 									<span class="inline">日以上経過</span>
 									<span id="searchLastVisitDaysMessage" class="valimes"/>
 								</td>
 								<th>退会日</th>
 								<td>
 									<div class="inlineBox">
-										<input type="text" style="width: 94px" id="searchWithdrawalFromDate" title="退会日" class="inputText inputTextTime" /> ～
-										<input type="text" id="searchWithdrawalToDate" style="width: 94px" title="退会日" class="inputText inputTextTime" />
+										<input type="text" style="width: 94px" id="searchWithdrawalFromDate" title="退会日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" /> ～
+										<input type="text" id="searchWithdrawalToDate" style="width: 94px" title="退会日" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
 									</div>
 								</td>
 								<th>次回有効期限</th>
 								<td>
 									<div class="inlineBox">
-										<input type="text" style="width: 94px" id="searchValidFromDate" title="有効期限" class="inputText inputTextTime"/> ～
-										<input type="text" id="searchValidToDate" style="width: 94px" title="有効期限" class="inputText inputTextTime" />
+										<input type="text" style="width: 94px" id="searchValidFromDate" title="有効期限" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" /> ～
+										<input type="text" id="searchValidToDate" style="width: 94px" title="有効期限" class="inputText inputTextTime" onkeypress="enterCancel(event||window.event);" />
 									</div>
 								</td>
 							</tr>
