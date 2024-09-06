@@ -83,8 +83,6 @@ public abstract class Hmma024Page extends HmmaPage{
 /* 画面表示項目									*/
 /*----------------------------------------------*/
 
-	@PageScope
-	public SalesMonthlyMembershipFeeGoodsDto salesMonthlyMembershipFeeGoodsDto;
 	/**
 	 * 存在チェック用の商品名（ajaxパラメータ）
 	 */

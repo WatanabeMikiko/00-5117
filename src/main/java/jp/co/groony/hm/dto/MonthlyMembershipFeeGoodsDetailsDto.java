@@ -50,6 +50,11 @@ public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 	private Integer avalablePrice;
 
 	/**
+	 * 最低施術間隔（日数）
+	 */
+	private Integer medicalIntervalDays;
+
+	/**
 	 * 登録ユーザ
 	 */
 	private String regUser;
@@ -195,6 +200,21 @@ public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 	}
 
 	/**
+	 * @return medicalIntervalDays
+	 */
+	@Column("medical_interval_days")
+	public Integer getMedicalIntervalDays() {
+		return medicalIntervalDays;
+	}
+
+	/**
+	 * @param medicalIntervalDays セットする medicalIntervalDays
+	 */
+	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
+		this.medicalIntervalDays = medicalIntervalDays;
+	}
+
+	/**
 	 *
 	 * @return regUser
 	 */
@@ -293,6 +313,7 @@ public class MonthlyMembershipFeeGoodsDetailsDto implements Serializable {
 		monthlyMembershipFeeGoodsDetailsDto.regUser = this.regUser;
 		monthlyMembershipFeeGoodsDetailsDto.regDate = this.regDate;
 		monthlyMembershipFeeGoodsDetailsDto.updUser = this.updUser;
+		monthlyMembershipFeeGoodsDetailsDto.medicalIntervalDays = this.medicalIntervalDays;
 
 		return monthlyMembershipFeeGoodsDetailsDto;
 	}

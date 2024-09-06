@@ -147,8 +147,11 @@ xml:lang="ja" lang="ja">
 				<td colspan="1" rowspan="1" style="width:120px;">
 					<p>施術時間(分)</p>
 				</td>
-				<td colspan="1" rowspan="1">
+				<td colspan="1" rowspan="1" style="width:120px;">
 					<p>利用料金</p>
+				</td>
+				<td colspan="1" rowspan="1" style="width:120px;">
+					<p>最低施術間隔（日数）</p>
 				</td>
 			</tr>
 			<span id="smmfgdDtoDispItems" te:omittag="true">
@@ -172,6 +175,11 @@ xml:lang="ja" lang="ja">
 							<input type="text" id="saleProceeds" te:omittag="true"  value="" class="inputText mr2" style="width:70px;" onchange="inputavailablePriceValidate(this)" onkeypress="isNumber(event||window.event);"/>円
 						<!-- </span> -->
 						<span id="saleProceedsMessage" class="valimes"/>
+					</td>
+					<td>
+						<input type="text" id="medicalIntervalDays" value="" class="inputText mr2" style="width:70px;" onchange="medicalIntervalDaysValidate(this)" onkeypress="isNumber(event||window.event);"/>
+						<!-- </span> -->
+						<span id="medicalIntervalDaysMessage" class="valimes"/>
 					</td>
 				</tr>
 			</span>

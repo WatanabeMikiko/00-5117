@@ -9,44 +9,44 @@ import java.util.List;
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
-@Bean(table="sales_monthly_membership_fee_tickets")
+@Bean(table = "sales_monthly_membership_fee_tickets")
 public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 
 	/**
 	 * Serial Version UID
 	 */
 	private static final long serialVersionUID = -4324211809577523086L;
-	
+
 	/**
 	 * 会社コード
 	 */
 	private Integer companyCd;
-	
+
 	/**
 	 * 店舗コード
 	 */
 	private Integer officeCd;
-	
+
 	/**
 	 * 端末ID (0:サーバ登録)
 	 */
 	private String termId;
-	
+
 	/**
 	 * 月会費No
 	 */
 	private Integer smmfgNo;
-	
+
 	/**
 	 * 月会費支払No
 	 */
 	private Integer smmfpNo;
-	
+
 	/**
 	 * 月会費チケットNo (初め1回目のみ、利用済するときにレコードを追加する。)
 	 */
 	private Integer smmftNo;
-	
+
 	/**
 	 * 回目
 	 */
@@ -61,52 +61,57 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 回目（オリジナル）
 	 */
 	private Integer orgRoundNo;
-	
+
 	/**
 	 * 施術名称
 	 */
 	private String smmfgName;
-	
+
 	/**
 	 * 施術時間 (分)
 	 */
 	private Integer workingMins;
-	
+
 	/**
 	 * 売上金額
 	 */
 	private Integer saleProceeds;
-	
+
+	/**
+	 * 最低施術間隔（日数）
+	 */
+	private Integer medicalIntervalDays;
+
 	/**
 	 * 利用済み区分
 	 */
 	private Integer usedKbn;
-	
+
 	/**
 	 * 利用日
 	 */
 	private Timestamp usedDate;
-	
+
 	/**
 	 * 利用した店舗コード
 	 */
 	private Integer usedOfficeCd;
-	
+
 	/**
 	 * 利用した端末ID
 	 */
 	private String usedTermId;
-	
+
 	/**
 	 * 利用したレシート番号
 	 */
 	private Integer usedSalesNo;
-	
+
 	/**
 	 * 予約した店舗コード
 	 */
 	private Integer reserveOfficeCd;
-	
+
 	/**
 	 * 予約した端末ID
 	 */
@@ -115,22 +120,22 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 施術工程略称
 	 */
 	private String abbreviateSmmfgName;
-	
+
 	/**
 	 * 予約コード
 	 */
 	private Long reservationCd;
-	
+
 	/**
 	 * 計上時ステータス
 	 */
 	private Integer status;
-	
+
 	/**
 	 * cancelProcDate
 	 */
 	private Timestamp cancelProcDate;
-	
+
 	/**
 	 * 登録ユーザ
 	 */
@@ -140,7 +145,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 予約特定機材リスト
 	 */
 	private List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoItems;
-	
+
 	/**
 	 * 予約特定機材リスト バックアップ（設定画面の戻る用）
 	 */
@@ -165,52 +170,52 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 予約年月日
 	 */
 	private Timestamp reservationDate;
-	
+
 	/**
 	 * 使用店舗名
 	 */
 	private String storeName;
-	
+
 	/**
 	 * レシート番号
 	 */
 	private String receiptNo;
-	
+
 	/**
 	 * 商品グループ
 	 */
 	private String goodsGroup;
-	
+
 	/**
 	 * 商品名
 	 */
 	private String goodsName;
-	
+
 	/**
 	 * SD物販商品説明文
 	 */
 	private String gdsSdGoodsText;
-	
+
 	/**
 	 * 商品画像
 	 */
 	private String gdsGoodsImage;
-	
+
 	/**
 	 * 登録区分 0:サーバー、1:POSレジ
 	 */
 	private String registKbn;
-	
+
 	/**
 	 * goodsId
 	 */
 	private String goodsId;
-	
+
 	/**
 	 * 有効開始日
 	 */
 	private Date effectiveStartDate;
-	
+
 	/**
 	 * 有効期限
 	 */
@@ -219,17 +224,17 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * 削除フラグ
 	 */
 	public boolean deleteFlag;
-	
+
 	/**
 	 * 予約開始時刻
 	 */
 	private Timestamp ReservationStartTime;
-	
+
 	/**
 	 * 会計済みフラグ（済:true、false:未）
 	 */
 	private boolean completedFlag;
-	
+
 	/**
 	 *
 	 * @return companyCd
@@ -293,7 +298,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setSmmfgNo(Integer smmfgNo) {
 		this.smmfgNo = smmfgNo;
 	}
-	
+
 	/**
 	 *
 	 * @return smmfpNo
@@ -325,7 +330,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setSmmftNo(Integer smmftNo) {
 		this.smmftNo = smmftNo;
 	}
-	
+
 	/**
 	 *
 	 * @return roundNo
@@ -354,7 +359,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	 * @param smmftRoundNo 設定する smmftRoundNo
 	 */
 	public void setSmmftRoundNo(Integer smmftRoundNo) {
-		this.smmftRoundNo =smmftRoundNo;
+		this.smmftRoundNo = smmftRoundNo;
 	}
 
 	/**
@@ -372,7 +377,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setOrgRoundNo(Integer orgRoundNo) {
 		this.orgRoundNo = orgRoundNo;
 	}
-	
+
 	/**
 	 *
 	 * @return smmfgName
@@ -388,7 +393,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setSmmfgName(String smmfgName) {
 		this.smmfgName = smmfgName;
 	}
-	
+
 	/**
 	 *
 	 * @return workingMins
@@ -404,7 +409,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setWorkingMins(Integer workingMins) {
 		this.workingMins = workingMins;
 	}
-	
+
 	/**
 	 *
 	 * @return saleProceeds
@@ -420,7 +425,22 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setSaleProceeds(Integer saleProceeds) {
 		this.saleProceeds = saleProceeds;
 	}
-	
+
+	/**
+	 * @return medicalIntervalDays
+	 */
+	@Column("medical_interval_days")
+	public Integer getMedicalIntervalDays() {
+		return medicalIntervalDays;
+	}
+
+	/**
+	 * @param medicalIntervalDays セットする medicalIntervalDays
+	 */
+	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
+		this.medicalIntervalDays = medicalIntervalDays;
+	}
+
 	/**
 	 *
 	 * @return saleProceeds
@@ -452,7 +472,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setUsedKbn(Integer usedKbn) {
 		this.usedKbn = usedKbn;
 	}
-	
+
 	/**
 	 *
 	 * @return usedOfficeCd
@@ -640,6 +660,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setStoreName(String storeName) {
 		this.storeName = storeName;
 	}
+
 	/**
 	 *
 	 * @return receiptNo
@@ -654,7 +675,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setReceiptNo(String receiptNo) {
 		this.receiptNo = receiptNo;
 	}
-	
+
 	/**
 	 *
 	 * @return status
@@ -669,7 +690,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setStatus(Integer status) {
 		this.status = status;
 	}
-	
+
 	/**
 	 *
 	 * @return cancelProcDate
@@ -684,7 +705,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setCancelProcDate(Timestamp cancelProcDate) {
 		this.cancelProcDate = cancelProcDate;
 	}
-	
+
 	/**
 	 * @return goodsGroup
 	 */
@@ -698,7 +719,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setGoodsGroup(String goodsGroup) {
 		this.goodsGroup = goodsGroup;
 	}
-	
+
 	/**
 	 *
 	 * @return goodsName
@@ -713,18 +734,19 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setGoodsName(String goodsName) {
 		this.goodsName = goodsName;
 	}
-	
+
 	/**
 	 * コース名＋回数＋施術名
+	 * 
 	 * @return
 	 */
 	public String getTicketName() {
 		if (this.smmfgName != null) {
 
-    		return this.goodsName + " " + this.roundNo + "." + this.smmfgName;
+			return this.goodsName + " " + this.roundNo + "." + this.smmfgName;
 		} else {
 
-    		return this.goodsName + " " + this.roundNo;
+			return this.goodsName + " " + this.roundNo;
 		}
 	}
 
@@ -734,28 +756,28 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public String getGdsSdGoodsText() {
 		return gdsSdGoodsText;
 	}
-	
+
 	/**
 	 * @param gdsSdGoodsText セットする gdsSdGoodsText
 	 */
 	public void setGdsSdGoodsText(String gdsSdGoodsText) {
 		this.gdsSdGoodsText = gdsSdGoodsText;
 	}
-	
+
 	/**
 	 * @return gdsGoodsImage
 	 */
 	public String getGdsGoodsImage() {
 		return gdsGoodsImage;
 	}
-	
+
 	/**
 	 * @param gdsGoodsImage セットする gdsGoodsImage
 	 */
 	public void setGdsGoodsImage(String gdsGoodsImage) {
 		this.gdsGoodsImage = gdsGoodsImage;
 	}
-	
+
 	/**
 	 * @return goodsId
 	 */
@@ -769,7 +791,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setGoodsId(String goodsId) {
 		this.goodsId = goodsId;
 	}
-	
+
 	/**
 	 *
 	 * @return registKbn
@@ -785,7 +807,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setRegistKbn(String registKbn) {
 		this.registKbn = registKbn;
 	}
-	
+
 	/**
 	 *
 	 * @return effectiveStartDate
@@ -815,13 +837,14 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setExpirationDate(Date expirationDate) {
 		this.expirationDate = expirationDate;
 	}
-	
+
 	/**
 	 * @return reservationSpecificEquipmentDtoItems
 	 */
 	public List<ReservationSpecificEquipmentDto> getReservationSpecificEquipmentDtoItems() {
 		return reservationSpecificEquipmentDtoItems;
 	}
+
 	/**
 	 *
 	 * @return abbreviateSmmfgName
@@ -837,6 +860,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setAbbreviateSmmfgName(String abbreviateSmmfgName) {
 		this.abbreviateSmmfgName = abbreviateSmmfgName;
 	}
+
 	/**
 	 *
 	 * @return deleteFlag
@@ -852,7 +876,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setDeleteFlag(boolean deleteFlag) {
 		this.deleteFlag = deleteFlag;
 	}
-	
+
 	/**
 	 * @return reservationStartTime
 	 */
@@ -866,7 +890,7 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setReservationStartTime(Timestamp reservationStartTime) {
 		ReservationStartTime = reservationStartTime;
 	}
-	
+
 	/**
 	 * @return completedFlag
 	 */
@@ -880,15 +904,16 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	public void setCompletedFlag(boolean completedFlag) {
 		this.completedFlag = completedFlag;
 	}
-	
+
 	/**
-	 * @param reservationSpecificEquipmentDtoItems セットする reservationSpecificEquipmentDtoItems
+	 * @param reservationSpecificEquipmentDtoItems セットする
+	 *                                             reservationSpecificEquipmentDtoItems
 	 */
 	public void setReservationSpecificEquipmentDtoItems(
 			List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoItems) {
 		this.reservationSpecificEquipmentDtoItems = reservationSpecificEquipmentDtoItems;
 	}
-	
+
 	/**
 	 * @return backReservationSpecificEquipmentDtoItems
 	 */
@@ -897,54 +922,55 @@ public class SalesMonthlyMembershipFeeTicketsDto implements Serializable {
 	}
 
 	/**
-	 * @param backReservationSpecificEquipmentDtoItems セットする backReservationSpecificEquipmentDtoItems
+	 * @param backReservationSpecificEquipmentDtoItems セットする
+	 *                                                 backReservationSpecificEquipmentDtoItems
 	 */
 	public void setBackReservationSpecificEquipmentDtoItems(
 			List<ReservationSpecificEquipmentDto> backReservationSpecificEquipmentDtoItems) {
 		this.backReservationSpecificEquipmentDtoItems = backReservationSpecificEquipmentDtoItems;
 	}
-	
+
 	public SalesMonthlyMembershipFeeTicketsDto clone() {
 
 		SalesMonthlyMembershipFeeTicketsDto cloneDto = new SalesMonthlyMembershipFeeTicketsDto();
 
 		cloneDto.companyCd = this.companyCd;
-    	cloneDto.officeCd = this.officeCd;
-    	cloneDto.termId = this.termId;
-    	cloneDto.smmfgNo = this.smmfgNo;
-    	cloneDto.roundNo = this.roundNo;
-    	cloneDto.smmfgName = this.smmfgName;
-    	cloneDto.workingMins = this.workingMins;
-    	cloneDto.saleProceeds = this.saleProceeds;
-    	cloneDto.usedKbn = this.usedKbn;
-    	cloneDto.usedOfficeCd = this.usedOfficeCd;
-    	cloneDto.usedTermId = this.usedTermId;
-    	cloneDto.usedSalesNo = this.usedSalesNo;
-    	cloneDto.reserveOfficeCd = this.reserveOfficeCd;
-    	cloneDto.reserveTermId = this.reserveTermId;
-    	cloneDto.reservationCd = this.reservationCd;
-    	cloneDto.status = this.status;
-    	cloneDto.cancelProcDate = this.cancelProcDate;
-    	cloneDto.regUser = this.regUser;
-    	cloneDto.goodsName = this.goodsName;
-    	cloneDto.regDate = this.regDate;
-    	cloneDto.updUser = this.updUser;
-      	cloneDto.abbreviateSmmfgName = this.abbreviateSmmfgName;
-      	cloneDto.deleteFlag = this.deleteFlag;
-      	cloneDto.orgRoundNo = this.orgRoundNo;
-      	cloneDto.timestamp = this.timestamp;
-      	cloneDto.goodsId = this.goodsId;
-      	cloneDto.smmfpNo = this.smmfpNo;
-      	cloneDto.smmftNo = this.smmftNo;
-    	if (this.reservationSpecificEquipmentDtoItems != null) {
-    		List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoList = new ArrayList<ReservationSpecificEquipmentDto>();
-    		for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : this.reservationSpecificEquipmentDtoItems) {
-    			reservationSpecificEquipmentDtoList.add(reservationSpecificEquipmentDto.clone());
-    		}
-    		cloneDto.setReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
-    	}
-    	
+		cloneDto.officeCd = this.officeCd;
+		cloneDto.termId = this.termId;
+		cloneDto.smmfgNo = this.smmfgNo;
+		cloneDto.roundNo = this.roundNo;
+		cloneDto.smmfgName = this.smmfgName;
+		cloneDto.workingMins = this.workingMins;
+		cloneDto.saleProceeds = this.saleProceeds;
+		cloneDto.medicalIntervalDays = this.medicalIntervalDays;
+		cloneDto.usedKbn = this.usedKbn;
+		cloneDto.usedOfficeCd = this.usedOfficeCd;
+		cloneDto.usedTermId = this.usedTermId;
+		cloneDto.usedSalesNo = this.usedSalesNo;
+		cloneDto.reserveOfficeCd = this.reserveOfficeCd;
+		cloneDto.reserveTermId = this.reserveTermId;
+		cloneDto.reservationCd = this.reservationCd;
+		cloneDto.status = this.status;
+		cloneDto.cancelProcDate = this.cancelProcDate;
+		cloneDto.regUser = this.regUser;
+		cloneDto.goodsName = this.goodsName;
+		cloneDto.regDate = this.regDate;
+		cloneDto.updUser = this.updUser;
+		cloneDto.abbreviateSmmfgName = this.abbreviateSmmfgName;
+		cloneDto.deleteFlag = this.deleteFlag;
+		cloneDto.orgRoundNo = this.orgRoundNo;
+		cloneDto.timestamp = this.timestamp;
+		cloneDto.goodsId = this.goodsId;
+		cloneDto.smmfpNo = this.smmfpNo;
+		cloneDto.smmftNo = this.smmftNo;
+		if (this.reservationSpecificEquipmentDtoItems != null) {
+			List<ReservationSpecificEquipmentDto> reservationSpecificEquipmentDtoList = new ArrayList<ReservationSpecificEquipmentDto>();
+			for (ReservationSpecificEquipmentDto reservationSpecificEquipmentDto : this.reservationSpecificEquipmentDtoItems) {
+				reservationSpecificEquipmentDtoList.add(reservationSpecificEquipmentDto.clone());
+			}
+			cloneDto.setReservationSpecificEquipmentDtoItems(reservationSpecificEquipmentDtoList);
+		}
+
 		return cloneDto;
 	}
-
 }

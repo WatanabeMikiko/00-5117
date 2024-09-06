@@ -7,114 +7,119 @@ import java.sql.Timestamp;
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
-@Bean(table="sales_monthly_membership_fee_goods_details_history")
+@Bean(table = "sales_monthly_membership_fee_goods_details_history")
 public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializable {
 
 	/**
 	 * serial id
 	 */
 	private static final long serialVersionUID = 3716904927873991870L;
-	
+
 	/**
 	 * 会社コード
 	 */
 	private Integer companyCd;
-	
+
 	/**
 	 * 店舗コード
 	 */
 	private Integer officeCd;
-	
+
 	/**
 	 * 端末ID
 	 */
 	private String termId;
-	
+
 	/**
 	 * 月会費No (0:サーバ登録)
 	 */
 	private Integer smmfgNo;
-	
+
 	/**
 	 * 回目
 	 */
 	private Integer roundNo;
-	
+
 	/**
 	 * 履歴No
 	 */
 	public Integer smmfgdhNo;
-	
+
 	/**
 	 * 施術名称
 	 */
 	public String smmfgName;
-	
+
 	/**
 	 * 施術工程略称
 	 */
 	public String abbreviateSmmfgName;
-	
+
 	/**
 	 * 施術時間 (分)
 	 */
 	public Integer workingMins;
-	
+
 	/**
 	 * 売上金額 (0:未使用、1:利用済)
 	 */
 	public Integer saleProceeds;
-	
+
 	/**
 	 * 利用済み区分
 	 */
 	public Integer usedKbn;
-	
+
 	/**
 	 * 利用した店舗コード
 	 */
 	public Integer usedOfficeCd;
-	
+
 	/**
 	 * 利用した端末ID
 	 */
 	public String usedTermId;
-	
+
 	/**
 	 * 利用したレシート番号
 	 */
 	public Integer usedSalesNo;
-	
+
 	/**
 	 * 予約した店舗コード
 	 */
 	public Integer reserveOfficeCd;
-	
+
 	/**
 	 * 予約した端末ID
 	 */
 	public String reserveTermId;
-	
+
 	/**
 	 * 予約コード
 	 */
 	public Long reservationCd;
-	
+
 	/**
 	 * 計上時ステータス
 	 */
-	private Integer status;	
-	
+	private Integer status;
+
 	/**
 	 * 取消処理日
 	 */
 	public Date cancelProcDate;
-	
+
 	/**
 	 * レコード区分
 	 */
-	private Integer recordKbn;	
-	
+	private Integer recordKbn;
+
+	/**
+	 * 最低施術間隔（日数）
+	 */
+	private Integer medicalIntervalDays;
+
 	/**
 	 * 登録ユーザ
 	 */
@@ -134,12 +139,12 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	 * 更新日付
 	 */
 	private Timestamp timestamp;
-	
+
 	/**
 	 * updUserName
 	 */
 	public String updUserName;
-	
+
 	/**
 	 *
 	 * @return companyCd
@@ -267,7 +272,7 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	public void setAbbreviateSmmfgName(String abbreviateSmmfgName) {
 		this.abbreviateSmmfgName = abbreviateSmmfgName;
 	}
-	
+
 	/**
 	 *
 	 * @return smmfgdhNo
@@ -299,7 +304,7 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	public void setWorkingMins(Integer workingMins) {
 		this.workingMins = workingMins;
 	}
-	
+
 	/**
 	 *
 	 * @return saleProceeds
@@ -331,7 +336,7 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	public void setUsedKbn(Integer usedKbn) {
 		this.usedKbn = usedKbn;
 	}
-	
+
 	/**
 	 *
 	 * @return usedOfficeCd
@@ -389,7 +394,6 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 		return reserveOfficeCd;
 	}
 
-	
 	/**
 	 * @param reserveOfficeCd 設定する reserveOfficeCd
 	 */
@@ -444,7 +448,7 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	public void setStatus(Integer status) {
 		this.status = status;
 	}
-	
+
 	/**
 	 *
 	 * @return cancelProcDate
@@ -475,6 +479,21 @@ public class SalesMonthlyMembershipFeeGoodsDetailsHistoryDto implements Serializ
 	 */
 	public void setRecordKbn(Integer recordKbn) {
 		this.recordKbn = recordKbn;
+	}
+
+	/**
+	 * @return medicalIntervalDays
+	 */
+	@Column("medical_interval_days")
+	public Integer getMedicalIntervalDays() {
+		return medicalIntervalDays;
+	}
+
+	/**
+	 * @param medicalIntervalDays セットする medicalIntervalDays
+	 */
+	public void setMedicalIntervalDays(Integer medicalIntervalDays) {
+		this.medicalIntervalDays = medicalIntervalDays;
 	}
 
 	/**

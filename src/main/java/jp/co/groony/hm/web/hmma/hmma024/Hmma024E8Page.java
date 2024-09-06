@@ -3,6 +3,7 @@ package jp.co.groony.hm.web.hmma.hmma024;
 import java.io.IOException;
 import java.sql.Date;
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.util.List;
 
 import org.seasar.framework.exception.SRuntimeException;
@@ -91,6 +92,12 @@ public class Hmma024E8Page extends Hmma024Page {
 	 */
 	@PageScope
 	public String kyaName;
+
+	/**
+	 * 会員番号
+	 */
+	@PageScope
+	public String kyaKaiinNo;
 
 	/**
 	 * 会員番号
@@ -191,6 +198,12 @@ public class Hmma024E8Page extends Hmma024Page {
 	@PageScope
 	@NumberConverter(pattern="#,###")
 	public Integer saleProceeds;
+
+	/**
+	 * 最低施術間隔（日数）
+	 */
+	@PageScope
+	public Integer medicalIntervalDays;
 
 	/**
 	 * 利用済み区分
@@ -359,6 +372,8 @@ public class Hmma024E8Page extends Hmma024Page {
 		this.salesPostingDay = this.targetSalesMonthlyMembershipFeeGoodsDto.getSalesPostingDay();
 		this.deadLine = this.targetSalesMonthlyMembershipFeeGoodsDto.getDeadline();
 		this.paymentMethod = this.targetSalesMonthlyMembershipFeeGoodsDto.getAccountSettlementMethod();
+		this.goodsId = this.targetSalesMonthlyMembershipFeeGoodsDto.getGoodsId();
+		this.kyaKaiinNo = this.targetSalesMonthlyMembershipFeeGoodsDto.getKyaKaiinNo();
 
 		if (null == this.salesMonthlyMembershipFeeTicketsItems) {
 			// salesMonthlyMembershipFeeGoodsHistory search
@@ -618,17 +633,18 @@ public class Hmma024E8Page extends Hmma024Page {
 
 	/**
 	 * 設定ボタン処理
-	 * @return
+	 * 
+	 * @return throws ParseException
 	 */
-	public Class<?> doSetValue() {
-		//The date of use of the used product is not entered
+	public Class<?> doSetValue() throws ParseException {
+		// The date of use of the used product is not entered
 		for (SalesMonthlyMembershipFeeTicketsDto salesCourseTicketsDetailsDto : this.salesMonthlyMembershipFeeTicketsItems) {
 			if (salesCourseTicketsDetailsDto.getUsedKbn() == 1 && salesCourseTicketsDetailsDto.getUsedDate() == null) {
 				throw new SRuntimeException("Wapp1320");
 			}
 		}
 
-		//Update SalesMonthlyMembershipFeeTickets Table
+		// Update SalesMonthlyMembershipFeeTickets Table
 		hmma024E8Logic.updateSalesMonthlyMembershipFeeTickets(this);
 
 		return Hmma024E8Page.class;

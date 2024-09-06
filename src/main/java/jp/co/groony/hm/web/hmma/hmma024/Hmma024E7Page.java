@@ -13,7 +13,6 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeePaymentDto;
 import jp.co.groony.util.GrStr;
 
@@ -283,25 +282,21 @@ public class Hmma024E7Page extends Hmma024Page {
 			throw new Exception(this.labelHelper.getLabelValue("E0000002"));
 		}
 
-		this.officeCd = this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd();
-		this.termId = this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId();
-		this.smmfgNo = this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo();
-
-		/* dto to fetch salesMonthlyMembershipFeeGoods */
-		this.salesMonthlyMembershipFeeGoodsDto = hmma024E7Logic.fetchSalesMonthlyMembershipDetails(this);
-
-		if (salesMonthlyMembershipFeeGoodsDto != null) {
-			this.contractDate = this.salesMonthlyMembershipFeeGoodsDto.getContractDate();
-			this.effectiveStartDate = this.salesMonthlyMembershipFeeGoodsDto.getUseStartDate();
-			this.contractPersonnelName = this.salesMonthlyMembershipFeeGoodsDto.getContractPersonnelName();
-			this.ofName = this.salesMonthlyMembershipFeeGoodsDto.getOfName();
-			this.kyaName = this.salesMonthlyMembershipFeeGoodsDto.getKyaName();
-			this.kyaPublicKaiinNo = this.salesMonthlyMembershipFeeGoodsDto.getKyaPublicKaiinNo();
-			this.goodsName = this.salesMonthlyMembershipFeeGoodsDto.getGoodsName();
-			this.salesAmount = this.salesMonthlyMembershipFeeGoodsDto.getSaleProceeds();
-			this.salesPostingDay = this.salesMonthlyMembershipFeeGoodsDto.getSalesPostingDay();
-			this.deadLine = this.salesMonthlyMembershipFeeGoodsDto.getDeadline();
-			this.accountSettlementMethod = this.salesMonthlyMembershipFeeGoodsDto.getAccountSettlementMethod();
+		if (targetSalesMonthlyMembershipFeeGoodsDto != null) {
+			this.officeCd = this.targetSalesMonthlyMembershipFeeGoodsDto.getOfficeCd();
+			this.termId = this.targetSalesMonthlyMembershipFeeGoodsDto.getTermId();
+			this.smmfgNo = this.targetSalesMonthlyMembershipFeeGoodsDto.getSmmfgNo();
+			this.contractDate = this.targetSalesMonthlyMembershipFeeGoodsDto.getContractDate();
+			this.effectiveStartDate = this.targetSalesMonthlyMembershipFeeGoodsDto.getUseStartDate();
+			this.contractPersonnelName = this.targetSalesMonthlyMembershipFeeGoodsDto.getContractPersonnelName();
+			this.ofName = this.targetSalesMonthlyMembershipFeeGoodsDto.getOfName();
+			this.kyaName = this.targetSalesMonthlyMembershipFeeGoodsDto.getKyaName();
+			this.kyaPublicKaiinNo = this.targetSalesMonthlyMembershipFeeGoodsDto.getKyaPublicKaiinNo();
+			this.goodsName = this.targetSalesMonthlyMembershipFeeGoodsDto.getGoodsName();
+			this.salesAmount = this.targetSalesMonthlyMembershipFeeGoodsDto.getSaleProceeds();
+			this.salesPostingDay = this.targetSalesMonthlyMembershipFeeGoodsDto.getSalesPostingDay();
+			this.deadLine = this.targetSalesMonthlyMembershipFeeGoodsDto.getDeadline();
+			this.accountSettlementMethod = this.targetSalesMonthlyMembershipFeeGoodsDto.getAccountSettlementMethod();
 		}
 
 		if (GrStr.isBlank(this.sortType024E7)) {
@@ -808,7 +803,6 @@ public class Hmma024E7Page extends Hmma024Page {
 	 */
 	public Class<?> doHmma024E8() {
 
-		this.targetSalesMonthlyMembershipFeeGoodsDto = this.salesMonthlyMembershipFeeGoodsDto;
 		this.targetSalesMonthlyMembershipFeePaymentDto = this.salesMonthlyMembershipFeePaymentItems
 				.get(salesMonthlyMembershipFeePaymentIndex);
 		return Hmma024E8Page.class;

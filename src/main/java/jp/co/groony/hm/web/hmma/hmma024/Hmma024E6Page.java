@@ -9,6 +9,7 @@ import java.util.ListIterator;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.validator.LongRange;
+import org.seasar.teeda.extension.annotation.validator.NumberLength;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
@@ -84,6 +85,13 @@ public class Hmma024E6Page extends Hmma024Page {
 	@Required(target = "doSetting")
 	@LongRange(minimum = 0, maximum = 999999, target = "doSetting")
 	public Integer saleProceeds;
+
+	/**
+	 * 最低施術間隔（日数）
+	 */
+	@PageScope
+	@NumberLength(integralMax = 6, target = "doSetting")
+	public Integer medicalIntervalDays;
 
 	/**
 	 * 新規登録フラグ
@@ -702,6 +710,7 @@ public class Hmma024E6Page extends Hmma024Page {
 					smmfgdToDto.setAbbreviateSmmfgName(smmfgdFromDto.getAbbreviateSmmfgName());
 					smmfgdToDto.setWorkingMins(smmfgdFromDto.getWorkingMins());
 					smmfgdToDto.setSaleProceeds(smmfgdFromDto.getSaleProceeds());
+					smmfgdToDto.setMedicalIntervalDays(smmfgdFromDto.getMedicalIntervalDays());
 					break;
 				}
 			}

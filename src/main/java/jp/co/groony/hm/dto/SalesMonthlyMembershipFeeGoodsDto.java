@@ -7,132 +7,129 @@ import java.sql.Timestamp;
 import org.seasar.dao.annotation.tiger.Bean;
 import org.seasar.dao.annotation.tiger.Column;
 
-@Bean(table="sales_monthly_membership_fee_goods")
+@Bean(table = "sales_monthly_membership_fee_goods")
 public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 
 	/**
 	 * Serial Version UID
 	 */
 	private static final long serialVersionUID = -955259489853955608L;
-	
+
 	/**
 	 * 会社コード
 	 */
 	private Integer companyCd;
-	
+
 	/**
 	 * 店舗コード
 	 */
 	private Integer officeCd;
-	
+
 	/**
 	 * 端末ID
 	 */
 	private String termId;
-	
+
 	/**
 	 * 月会費No (0:サーバ登録)
 	 */
 	private Integer smmfgNo;
-	
+
 	/**
 	 * 売上店舗名
 	 */
 	private String ofName;
-	
+
 	/**
 	 * contractPersonnelName
 	 */
 	private String contractPersonnelName;
-	
+
 	/**
 	 * 商品グループ
 	 */
 	private String goodsGroup;
-	
+
 	/**
-	 * 商品ID
-	 * (店舗コード+"-"+端末ID+"-"+シーケンス)
+	 * 商品ID (店舗コード+"-"+端末ID+"-"+シーケンス)
 	 */
 	private String goodsId;
-	
+
 	/**
 	 * 商品名
 	 */
 	private String goodsName;
-	
+
 	/**
 	 * 利用回数/月間 (月会費 0:無制限)
 	 */
 	private Integer usageFrequency;
-	
+
 	/**
-	 * 期限日 (月会費
-	 * 1日～31日
-	 * ※29日以降は月によって存在しないので月末とする。)
+	 * 期限日 (月会費 1日～31日 ※29日以降は月によって存在しないので月末とする。)
 	 */
 	private Integer deadline;
-	
+
 	/**
 	 * 売上計上日 (5日、10日)
 	 */
 	private Integer salesPostingDay;
-	
+
 	/**
 	 * 契約日
 	 */
 	private Date contractDate;
-	
+
 	/**
 	 * 契約担当者
 	 */
 	private String contractPersonnel;
-	
+
 	/**
 	 * 顧客コード
 	 */
 	private Integer kokyakuCd;
-	
+
 	/**
 	 * 顧客名
 	 */
 	private String kyaName;
-	
+
 	/**
 	 * 売上金額
 	 */
 	private Integer saleProceeds;
-	
+
 	/**
 	 * 決済方法 (1:口座引落、2:カード決済、3:振込み)
 	 */
-	private Integer paymentMethod;	
-	
+	private Integer paymentMethod;
+
 	/**
 	 * 利用開始日
 	 */
 	private Date useStartDate;
-	
+
 	/**
 	 * 次回売上計上日
 	 */
 	private Date nextSalesPostingDate;
-	
+
 	/**
 	 * 有効期限
 	 */
 	private Date expirationDate;
-	
+
 	/**
 	 * ステータス (0:継続、1:売掛、2:休会、3:退会、4:停止)
 	 */
-	private Integer status;	
+	private Integer status;
 
 	/**
 	 * 退会日
 	 */
 	private Date withdrawalDate;
-	
+
 	/**
 	 * 登録ユーザ
 	 */
@@ -157,46 +154,50 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	 * 会員番号
 	 */
 	private String kaiinNo;
-	
+
 	/**
 	 * 計上時決済方法
 	 */
 	private String accountSettlementMethod;
 	/**
-	 *契約担当者
+	 * 契約担当者
 	 */
 	private String contracter;
-	
+
 	/**
-	 *決済方法
+	 * 決済方法
 	 */
 	public String paymentMethodName;
 
-		
 	/**
 	 * 会員番号
 	 */
 	public String kyaPublicKaiinNo;
-	
+
 	/**
 	 * レシート番号
 	 */
 	public Integer salesNo;
-	
+
 	/**
 	 * 売上明細NO
 	 */
 	public Integer salesDetailsNo;
-	
+
 	/**
 	 * 休会年月
 	 */
 	private Date recessUntilDate;
-	
+
 	/**
 	 * 削除フラグ
 	 */
 	public boolean deleteFlag;
+
+	/**
+	 * 会員番号
+	 */
+	private String kyaKaiinNo;
 
 	/**
 	 *
@@ -549,7 +550,7 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	public void setSalesNo(Integer salesNo) {
 		this.salesNo = salesNo;
 	}
-	
+
 	/**
 	 *
 	 * @return salesDetailsNo
@@ -565,7 +566,7 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	public void setSalesDetailsNo(Integer salesDetailsNo) {
 		this.salesDetailsNo = salesDetailsNo;
 	}
-	
+
 	/**
 	 *
 	 * @return recessUntilDate
@@ -581,7 +582,7 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	public void setRecessUntilDate(Date recessUntilDate) {
 		this.recessUntilDate = recessUntilDate;
 	}
-	
+
 	/**
 	 *
 	 * @return deleteFlag
@@ -597,7 +598,7 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	public void setDeleteFlag(boolean deleteFlag) {
 		this.deleteFlag = deleteFlag;
 	}
-	
+
 	/**
 	 *
 	 * @return withdrawalDate
@@ -707,47 +708,51 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	public void setAccountSettlementMethod(String accountSettlementMethod) {
 		this.accountSettlementMethod = accountSettlementMethod;
 	}
-		/**
-		 *
-		 * @return paymentMethodName
-		 */
+
+	/**
+	 *
+	 * @return paymentMethodName
+	 */
 	public String getPaymentMethodName() {
 		return paymentMethodName;
 	}
-	
+
 	/**
-	* @param paymentMethodName 設定する paymentMethodName
-	*/
+	 * @param paymentMethodName 設定する paymentMethodName
+	 */
 	public void getPaymentMethodName(String paymentMethodName) {
 		this.paymentMethodName = paymentMethodName;
-	
+
 	}
+
 	/**
 	 *
 	 * @return kyaPublicKaiinNo
 	 */
-@	Column("kya_public_kaiin_no")
+	@Column("kya_public_kaiin_no")
 	public String getKyaPublicKaiinNo() {
 		return kyaPublicKaiinNo;
 	}
 
 	/**
-	* @param kyaPublicKaiinNo 設定する kyaPublicKaiinNo
-	*/
+	 * @param kyaPublicKaiinNo 設定する kyaPublicKaiinNo
+	 */
 	public void setKyaPublicKaiinNo(String kyaPublicKaiinNo) {
 		this.kyaPublicKaiinNo = kyaPublicKaiinNo;
-	
+
 	}
+
 	/**
-	*
-	* @return contracter
-	*/
+	 *
+	 * @return contracter
+	 */
 	public String getContracter() {
 		return contracter;
 	}
+
 	/**
-	* @param contracter 設定する contracter
-	*/
+	 * @param contracter 設定する contracter
+	 */
 	public void setContracter(String contracter) {
 		this.contracter = contracter;
 	}
@@ -765,5 +770,19 @@ public class SalesMonthlyMembershipFeeGoodsDto implements Serializable {
 	 */
 	public void setContractPersonnelName(String contractPersonnelName) {
 		this.contractPersonnelName = contractPersonnelName;
+	}
+
+	/**
+	 * @return kyaKaiinNo
+	 */
+	public String getKyaKaiinNo() {
+		return kyaKaiinNo;
+	}
+
+	/**
+	 * @param kyaKaiinNo 設定する kyaKaiinNo
+	 */
+	public void setKyaKaiinNo(String kyaKaiinNo) {
+		this.kyaKaiinNo = kyaKaiinNo;
 	}
 }

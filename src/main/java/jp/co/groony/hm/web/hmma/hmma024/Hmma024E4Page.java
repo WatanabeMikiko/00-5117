@@ -93,7 +93,14 @@ public class Hmma024E4Page extends Hmma024Page {
 	 */
 	@SubapplicationScope
 	public Integer usageFrequency;
-	
+
+	/**
+	 * 最低施術間隔（日数）
+	 */
+	@PageScope
+	@NumberLength(integralMax = 6, target = "doSetValue")
+	public Integer medicalIntervalDays;
+
 	/**
 	 * 一括入力 施術名称
 	 */
@@ -121,6 +128,13 @@ public class Hmma024E4Page extends Hmma024Page {
 	@PageScope
 	@NumberLength(integralMax=6, target="doCopyAll")
 	public Integer avalablePriceCopy;
+
+	/**
+	 * 一括入力 最低施術間隔（日数）
+	 */
+	@PageScope
+	@NumberLength(integralMax = 6, target = "doCopyAll")
+	public Integer medicalIntervalDaysCopy;
 
 	/**
 	 * 月会費詳細リストインデックス
@@ -162,7 +176,6 @@ public class Hmma024E4Page extends Hmma024Page {
 	 */
 	@PageScope
 	public int pageLimit024E4Index;
-
 
 	/**
 	 * １ページのデータ件数リスト value
@@ -511,6 +524,7 @@ public class Hmma024E4Page extends Hmma024Page {
 					mmfgDto.setAbbreviateSmmfgName(mmfgDispDto.getAbbreviateSmmfgName());
 					mmfgDto.setWorkingMins(mmfgDispDto.getWorkingMins());
 					mmfgDto.setAvalablePrice(mmfgDispDto.getAvalablePrice());
+					mmfgDto.setMedicalIntervalDays(mmfgDispDto.getMedicalIntervalDays());
 					break;
 				}
 			}
@@ -730,9 +744,13 @@ public class Hmma024E4Page extends Hmma024Page {
 			if (workingMinsCopy != null) {
 				mmfgDto2.setWorkingMins(workingMinsCopy);
 			}
-			//利用金額
+			// 利用金額
 			if (avalablePriceCopy != null) {
 				mmfgDto2.setAvalablePrice(avalablePriceCopy);
+			}
+			// 最低施術間隔（日数）
+			if (medicalIntervalDaysCopy != null) {
+				mmfgDto2.setMedicalIntervalDays(medicalIntervalDaysCopy);
 			}
 		}
 		this.serch(false);
