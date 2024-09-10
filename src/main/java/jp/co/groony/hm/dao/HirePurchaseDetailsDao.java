@@ -382,7 +382,7 @@ public interface HirePurchaseDetailsDao {
 	public int countHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 	
 	/**
-	 * 月額利用券を解約する際の割賦購入明細の削除。
+	 * 月会費を解約する際の売掛金支払履歴を取得
 	 * @param companyCd
 	 * @param officeCd
 	 * @param termId
@@ -390,8 +390,8 @@ public interface HirePurchaseDetailsDao {
 	 * @param salesDetailsNo
 	 * @return
 	 */
-	@Sql( "DELETE  " +
-				"FROM " +
+	@Sql( "SELECT  " +
+				"* FROM " +
 					"hire_purchase_details " +
 				"WHERE company_cd = /*companyCd*/ " +
 					"AND office_cd = /*officeCd*/ " +
@@ -400,5 +400,5 @@ public interface HirePurchaseDetailsDao {
 					"AND sales_details_no =/*salesDetailsNo*/ " 
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
-	public int deleteHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
+	public HirePurchaseDetailsDto selectHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 }

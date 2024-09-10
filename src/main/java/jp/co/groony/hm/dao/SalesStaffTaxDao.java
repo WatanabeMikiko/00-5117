@@ -132,7 +132,7 @@ public interface SalesStaffTaxDao {
 					"COUNT(1) " +
 				"FROM " +
 					"sales_staff_tax sst " +
-					"INNER JOIN sales_staff ss " +
+				"INNER JOIN sales_staff ss " +
 						"ON ss.company_cd = sst.company_cd " +
 						"AND ss.office_cd = sst.office_cd " +
 						"AND ss.term_id = sst.term_id " +
@@ -150,7 +150,7 @@ public interface SalesStaffTaxDao {
 	public int countSalesStaffTaxSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
 	
 	/**
-	 * 月額券解約時の販売人員税の削除。
+	 * 月会費の解約時にスタッフ売上消費税を取得
 	 * @param companyCd
 	 * @param officeCd
 	 * @param termId
@@ -159,17 +159,17 @@ public interface SalesStaffTaxDao {
 	 * @param registKbn
 	 * @return
 	 */
-	@Sql( "DELETE " +
-				"FROM " +
+	@Sql( "SELECT  " +
+				"* FROM " +
 					"sales_staff_tax sst " +
-				"USING " +
-					"sales_staff  ss " + 
+				"INNER JOIN " +
+					"sales_staff  ss " +
+				"ON sst.company_cd =ss.company_cd " +
+						"AND sst.office_cd = ss.office_cd  " +
+						"AND sst.term_id = ss.term_id  " +
+						"AND sst.sales_staff_no = ss.sales_staff_no  " +
 				"WHERE " +
-					"sst.company_cd =ss.company_cd " +
-					"AND sst.office_cd = ss.office_cd  " +
-					"AND sst.term_id = ss.term_id  " +
-					"AND sst.sales_staff_no = ss.sales_staff_no  " +
-					"AND sst.company_cd =  /*companyCd*/  " +
+					"sst.company_cd =  /*companyCd*/  " +
 					"AND sst.office_cd = /*OfficeCd*/  " +
 					"AND sst.term_id =/*termId*/ " +
 					"AND ss.sales_no =/*salesNo*/ " +
@@ -177,5 +177,5 @@ public interface SalesStaffTaxDao {
 					"AND ss.regist_kbn =/*registKbn*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo",  "salesDetailsNo", "registKbn"})
-	public int deleteSalesStaffTaxSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
+	public List<SalesStaffTaxDto> selectSalesStaffTaxSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
 }

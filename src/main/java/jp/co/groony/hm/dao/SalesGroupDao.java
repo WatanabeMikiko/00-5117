@@ -191,28 +191,28 @@ public interface SalesGroupDao {
 	public int countSalesGroupSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
 	
 	/**
-	 * 月額チケットの解約時に販売グループを削除する。
+	 * 月会費チケットの解約時に販売グループを取得
 	 * @param companyCd
 	 * @param officeCd
 	 * @param termId
 	 * @param salesNo
 	 * @return
 	 */
-	@Sql( "DELETE " +
-				"FROM " +
-					"sales_group  sg " +
-				"USING " +
+	@Sql( "SELECT " +
+				"* FROM " +
+					"sales_group sg " +
+				"INNER JOIN " +
 					"sales_monthly_membership_fee_goods smmfg " +
-				"WHERE " +
-					"sg.company_cd =smmfg.company_cd " +
+					"ON sg.company_cd = smmfg.company_cd " +
 					"AND sg.office_cd = smmfg.office_cd " +
 					"AND sg.term_id = smmfg.term_id " +
-					"AND sg.goods_group = smmfg.goods_group " + 
-					"AND sg.company_cd = /*companyCd*/ " +
+					"AND sg.goods_group = smmfg.goods_group " +
+				"WHERE " +
+					"sg.company_cd = /*companyCd*/ " +
 					"AND sg.office_cd = /*officeCd*/ " +
 					"AND sg.term_id =/*termId*/ " +
 					"AND sg.sales_no =/*salesNo*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
-	public int deleteSalesGroupSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
+	public SalesGroupDto selectSalesGroupSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
 }

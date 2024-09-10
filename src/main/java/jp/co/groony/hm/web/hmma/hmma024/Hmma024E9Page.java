@@ -814,7 +814,7 @@ public class Hmma024E9Page extends Hmma024Page {
 	 */
 	public Class<?> doCancel() throws Exception {
 		
-		int cnt = this.hmma024E9Logic.updateMonthlyMembership(this.salesMonthlyMembershipFeePaymentItems);
+		int cnt = this.hmma024E9Logic.updateMonthlyMembership(this.salesMonthlyMembershipFeePaymentItems, this);
 		List<Object> olist = new ArrayList<Object>();
 		olist.add(cnt);
 		FacesMessageUtil.addInfoMessage("Iapp0017", olist.toArray());

@@ -404,7 +404,7 @@ public interface SalesMonthlyMembershipFeeTicketsDao {
 public int smmftCountSmmfp(Integer companyCd, Integer OfficeCd, String smmfgNo, Integer salesNo, Integer smmfpNo, String registKbn );
 
 		/**
-		 * 月額会員の解約時に販売月額会員券を削除する。
+		 * 購入した月会費商品を解約するとdelete_flagの更新
 		 * 
 		 * @param companyCd
 		 * @param officeCd
@@ -414,17 +414,17 @@ public int smmftCountSmmfp(Integer companyCd, Integer OfficeCd, String smmfgNo, 
 		 * @param registKbn
 		 * @return
 		 */
-	@Sql( "DELETE  " +
-				"FROM " +
+	@Sql( "UPDATE " +
 					"sales_monthly_membership_fee_tickets " +
+				"SET delete_flag = true " +
 				"WHERE company_cd = /*companyCd*/ " +
 					"AND office_cd = /*OfficeCd*/ " +
 					"AND term_id =/*termId*/ " +
 					"AND smmfg_no =/*smmfgNo*/ " +
-					"AND smmfp_no =/*smmfpNo*/ "  +
-					"AND regist_kbn = /*registKbn*/ " 
+					"AND smmfp_no =/*smmfpNo*/ " +
+					"AND regist_kbn = /*registKbn*/ "
 			)
 	@Arguments({ "companyCd", "OfficeCd", "termId", "smmfgNo", "smmfpNo", "registKbn"})
-	public int deleteSmmftTicketsSmmfp(Integer companyCd, Integer OfficeCd, String smmfgNo, Integer salesNo, Integer smmfpNo, String registKbn );
+	public int updateDeleteFlagSmmft(Integer companyCd, Integer OfficeCd, String smmfgNo, Integer salesNo, Integer smmfpNo, String registKbn );
 
 }

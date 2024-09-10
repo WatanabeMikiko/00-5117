@@ -16,7 +16,6 @@ import org.seasar.dao.annotation.tiger.Sql;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.SalesDto;
-import org.seasar.dao.impl.DaoMetaDataFactoryImpl;
 
 /**
  * 売上テーブルDAO
@@ -1906,23 +1905,4 @@ public interface SalesDao {
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
 	public int salesCountSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
 	
-	/**
-	 * 月額券を解約した場合の販売の削除。
-	 * @param companyCd
-	 * @param officeCd
-	 * @param termId
-	 * @param salesNo
-	 * @return
-	 */
-	@Sql( "DELETE  " +
-				"FROM " +
-					"sales " +
-				"WHERE " +
-					"company_cd = /*companyCd*/ " +
-					"AND office_cd = /*officeCd*/ " +
-					"AND sal_term_id =/*termId*/ " +
-					"AND sales_no =/*salesNo*/ "
-			)
-	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
-	public int deleteSalesSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
 }

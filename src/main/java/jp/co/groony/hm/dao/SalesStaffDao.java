@@ -1060,7 +1060,7 @@ public interface SalesStaffDao {
 	public int countSalesStaffSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
 	
 	/**
-	 * 月額券解約時の販売員の削除。
+	 * 月会費の解約時にのスタッフ売上を取得
 	 * @param companyCd
 	 * @param officeCd
 	 * @param termId
@@ -1069,8 +1069,8 @@ public interface SalesStaffDao {
 	 * @param registKbn
 	 * @return
 	 */
-	@Sql( "DELETE  " +
-				"FROM " +
+	@Sql( "SELECT  " +
+				"* FROM " +
 					"sales_staff " +
 				"WHERE company_cd = /*companyCd*/ " +
 					"AND office_cd = /*officeCd*/ " +
@@ -1080,5 +1080,5 @@ public interface SalesStaffDao {
 					"AND regist_kbn =/*registKbn*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo", "registKbn"})
-	public int deleteSalesStaffSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
+	public List<SalesStaffDto> selectSalesStaffSmmfp(Integer companyCd, Integer OfficeCd, String termId, Integer salesNo, Integer salesDetailsNo, String registKbn);
 }

@@ -727,24 +727,4 @@ public interface SalesDetailsDao {
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
 	public int countSalesDatailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 	
-	/**
-	 * 月額券の解約時の販売明細の削除。
-	 * @param companyCd
-	 * @param officeCd
-	 * @param termId
-	 * @param salesNo
-	 * @param salesDetailsNo
-	 * @return
-	 */
-	@Sql( "DELETE  " +
-				"FROM " +
-					"sales_details " +
-				"WHERE company_cd = /*companyCd*/ " +
-					"AND office_cd = /*officeCd*/ " +
-					"AND sad_term_id =/*termId*/ " +
-					"AND sales_no =/*salesNo*/ " +
-					"AND sales_details_no =/*salesDetailsNo*/ " 
-			)
-	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
-	public int deleteSalesDatailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
 }
