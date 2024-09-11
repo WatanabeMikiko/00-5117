@@ -995,6 +995,8 @@ public class Hmma02403Logic extends Hmma024Logic {
 				dto.setWorkingMins(monthlyMembershipFeeGoodsDetailsDto.getWorkingMins());
 		        //利用金額
 				dto.setAvalablePrice(monthlyMembershipFeeGoodsDetailsDto.getAvalablePrice());
+				// 最低施術間隔（日数）
+				dto.setMedicalIntervalDays(monthlyMembershipFeeGoodsDetailsDto.getMedicalIntervalDays());
 		        //更新ユーザ
 				dto.setUpdUser(page.getHansokuUserDto().getHaUserId());
 				try {
