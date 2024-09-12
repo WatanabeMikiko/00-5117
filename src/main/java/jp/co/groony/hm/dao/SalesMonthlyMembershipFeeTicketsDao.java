@@ -250,6 +250,7 @@ public interface SalesMonthlyMembershipFeeTicketsDao {
 				"smmft.round_no, " +
 				"smmft.smmfg_name, " +
 				"smmft.working_mins," +
+				"smmft.medical_interval_days," +
 				"smmft.sale_proceeds, " +
 				"smmfp.expiration_date, " +
 				"smmfp.effective_start_date, " +
