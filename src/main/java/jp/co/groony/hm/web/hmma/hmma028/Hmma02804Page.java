@@ -228,7 +228,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	/**
 	 * Mリハ予約メモカスタマイズフラグ
 	 */
-	@PageScope
+	@SubapplicationScope
 	public boolean mrihaRsvMemoCustomizeFlg;
 
 
@@ -1207,7 +1207,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	 */
 	public Class<?> doHmma02806Reservation(){
 		this.hmma02806ModeKbn = Hmma02806Page.MODE_KBN_RESERVATION_KARTE_MEMO;
-		if(this.reservationItems != null && mrihaRsvMemoCustomizeFlg == false) {
+		if(this.reservationItems != null) {
 			ReservationDto reservation = this.reservationItems.get(0);
 			this.hmma02806OfficeCd = reservation.getOfficeCd();
 			this.hmma02806TermId = reservation.getTermId();
