@@ -1971,22 +1971,28 @@ public class Hmma028Logic extends HmmaLogic {
 	 * @param companyCd 会社コード
 	 * @return スタッフ毎の施術目安時間調整(Map)
 	 */
-	public  Map<String, Map<String, Integer>> getWorkStanbyHourMap(Integer companyCd) {
+	public Map<String, Map<String, Integer>> getWorkStanbyHourMap(Integer companyCd) {
 
 		List<WorkStanbyHourDto> wshList = workStanbyHourDao.selectAllList(companyCd);
-        Map<String, Map<String, Integer>> wshhMap = new HashMap<String, Map<String, Integer>>();
-        Map<String, Integer> wshgMap = null;
-        String wshHaUserId = null;
+		Map<String, Map<String, Integer>> wshhMap = new HashMap<String, Map<String, Integer>>();
 
-		for (WorkStanbyHourDto wsh: wshList) {
-			if (wshHaUserId == null || !wshHaUserId.equals(wsh.getHaUserId())) {
-				if (wshgMap != null) wshhMap.put(wshHaUserId, wshgMap);
-				wshgMap = new HashMap<String, Integer>();
-				wshHaUserId = wsh.getHaUserId();
+		for (WorkStanbyHourDto wsh : wshList) {
+			// Check if the outer key exists in the outer map
+			if (wshhMap.containsKey(wsh.getHaUserId())) {
+				// Retrieve the corresponding inner map
+				Map<String, Integer> wshgMap = wshhMap.get(wsh.getHaUserId());
+				// Add the new key-value pair to the inner map
+				wshgMap.put(wsh.getGoodsGroup(), wsh.getAdjustmentTime());
+			} else {
+				// Create a new inner map
+				Map<String, Integer> wshgMap = new HashMap<String, Integer>();
+				// Add the new key-value pair to the new inner map
+				wshgMap.put(wsh.getGoodsGroup(), wsh.getAdjustmentTime());
+				// Put the new inner map into the outer map
+				wshhMap.put(wsh.getHaUserId(), wshgMap);
 			}
-			wshgMap.put(wsh.getGoodsGroup(), wsh.getAdjustmentTime());
 		}
-		if (wshgMap != null) wshhMap.put(wshHaUserId, wshgMap);
+
 		return wshhMap;
 	}
 
