@@ -72,6 +72,10 @@ public class Hmms08513Page extends Hmms085Page {
 		Long lastVisit = null;
 		Integer reservationCount = null;
 
+		//オリーブスパカスタマイズ用
+		String prefectures = null;
+		String geocode = null;
+
 		try {
 
 			if(!this.isLmappMultiLogin()) {
@@ -161,6 +165,11 @@ public class Hmms08513Page extends Hmms085Page {
 				lastVisit = this.hmms08513Logic.getLastVisit(companyCd, officeCd, kokyaku.getKyaKaiinNo());
 				reservationCount = this.hmms08513Logic.getCntReservation(companyCd, officeCd, kokyaku.getKyaKaiinNo());
 
+				if(this.isCustomizeOlivespa(companyCd)) {
+					prefectures = GrStr.convNull(this.hmCommonLogic.getItemName(HmConst.HCD_AREA_CD, office.getOfAddCd()), "東京都");
+					geocode = reservationTextManagement.getGeocode();
+				}
+
 			}
 
 		}catch(Exception e) {
@@ -180,6 +189,8 @@ public class Hmms08513Page extends Hmms085Page {
 		if(kyaPoint != null)map.put("kyaPoint", kyaPoint);
 		if(lastVisit != null)map.put("lastVisit", lastVisit);
 		if(reservationCount != null)map.put("reservationCount", reservationCount);
+		if(prefectures != null)map.put("prefectures", prefectures);
+		if(geocode != null)map.put("geocode", geocode);
 
 		// 処理結果出力。
 		this.responseWrite(JSON.encode(map));

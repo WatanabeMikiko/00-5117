@@ -98,7 +98,7 @@ public class ReservationTextManagementDto implements Serializable {
 	 * 担当者自動振り分けフラグ（true：有効、false：無効）
 	 */
 	private boolean autoStaffAssignFlg;
-	
+
 	/**
 	 * Flag for display_history_price_flg (true: enabled, false: disabled)
 	 */
@@ -112,6 +112,16 @@ public class ReservationTextManagementDto implements Serializable {
 	 * 診察券画像絶対URL
 	 */
 	private String patientRegistrationCardImgUrl;
+
+	/**
+	 * 緯度、経度
+	 */
+	private String geocode;
+
+	/**
+	 * GPS予約確認用商品ID
+	 */
+	private String gpsReservationGoodsId;
 
 /*----------------------------------------------*/
 /* 表示項目等									*/
@@ -981,6 +991,36 @@ public class ReservationTextManagementDto implements Serializable {
 	 */
 	public void setPatientRegistrationCardImgTempPath(String patientRegistrationCardImgTempPath) {
 		this.patientRegistrationCardImgTempPath = patientRegistrationCardImgTempPath;
+	}
+
+	/**
+	 * @return geocode
+	 */
+	@Column("geocode")
+	public String getGeocode() {
+		return geocode;
+	}
+
+	/**
+	 * @param geocode セットする geocode
+	 */
+	public void setGeocode(String geocode) {
+		this.geocode = geocode;
+	}
+
+	/**
+	 * @return gpsReservationGoodsId
+	 */
+	@Column("gps_reservation_goods_id")
+	public String getGpsReservationGoodsId() {
+		return gpsReservationGoodsId;
+	}
+
+	/**
+	 * @param gpsReservationGoodsId セットする gpsReservationGoodsId
+	 */
+	public void setGpsReservationGoodsId(String gpsReservationGoodsId) {
+		this.gpsReservationGoodsId = gpsReservationGoodsId;
 	}
 
 }

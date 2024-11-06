@@ -162,4 +162,12 @@ public abstract class Hmms085Page extends HmmsPage{
 		}
 	}
 
+	/**
+	 * オリーブスパカスタマイズ判定
+	 * @return
+	 */
+	public boolean isCustomizeOlivespa(Integer companyCd) {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.CUSTOMIZE_OLIVESPA));
+	}
+
 }

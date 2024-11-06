@@ -99,10 +99,31 @@
 
 	</target>
 
+	<target name="deleteHmmlForHmms">
+
+		<echo>hmml用のファイルを削除（hmms用）</echo>
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmlLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmlLineupControlInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmml" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
 	<target name="deleteHmme">
 
 		<echo>hmme用のファイルを削除</echo>
 		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmeLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+		<delete dir="../hm_temp/src/main/webapp/view/layout/hmme" includeEmptyDirs="true" defaultexcludes="false" />
+
+	</target>
+
+	<target name="deleteHmmeForHmms">
+
+		<echo>hmme用のファイルを削除（hmms用）</echo>
 		<delete dir="../hm_temp/src/main/java/jp/co/groony/hm/web/layout/hmme" includeEmptyDirs="true" defaultexcludes="false" />
 		<delete file="../hm_temp/src/main/java/jp/co/groony/hm/interceptor/HmmeLoginInterceptor.java" includeEmptyDirs="true" defaultexcludes="false" />
 		<delete dir="../hm_temp/src/main/webapp/view/hmme" includeEmptyDirs="true" defaultexcludes="false" />
@@ -294,9 +315,9 @@
 
 		<antcall target="deleteHmmk"/>
 
-		<antcall target="deleteHmml"/>
+		<antcall target="deleteHmmlForHmms"/>
 
-		<antcall target="deleteHmme"/>
+		<antcall target="deleteHmmeForHmms"/>
 
 		<antcall target="deleteHmmn"/>
 

@@ -4893,7 +4893,7 @@ public class HmConst {
 
 	/**
 	 * A regular expression pattern for validating email addresses.
-	 * 
+	 *
 	 * 下記の条件に当てはまるかチェックしている。
 	 * 1.1文字目がドット(.)で始まらない。
 	 * 2.ドメイン名はドット(.)を含む。
@@ -4902,7 +4902,7 @@ public class HmConst {
 	 * 5.ドット(.)で終わらない。
 	 * 6.アドレスには半角スペースが含まれない
 	 */
-	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$"; 
+	public static final String EMAIL_VALIDATOR_PATTERN_CHECK = "^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$";
 
 	/**
 	 * 正規表現[販促ユーザ ID・パスワード用 半角英数+半角記号]
@@ -8727,6 +8727,11 @@ public class HmConst {
 	 * 新規予約時に予約メモの編集を開放し、予約編集画面のレイアウトを変更する。
 	 */
 	public static final String MRIHA_RSV_MEMO_CUSTOMIZE = "mriha.rsv.memo.customize";
+
+	/**
+	 * オリーブスパカスタマイズ
+	 */
+	public static final String CUSTOMIZE_OLIVESPA = "customize.olivespa";
 
 /*----------------------------------------------*/
 /* 環境変数名									*/
