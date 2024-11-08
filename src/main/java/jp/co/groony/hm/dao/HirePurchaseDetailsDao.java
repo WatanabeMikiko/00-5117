@@ -4,11 +4,11 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
-import jp.co.groony.hm.dto.HirePurchaseDetailsDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.dto.HirePurchaseDetailsDto;
 
 /**
  * 売掛金支払履歴DAO
@@ -294,15 +294,15 @@ public interface HirePurchaseDetailsDao {
 	 * @return
 	 */
 	@Sql(
-		"SELECT MAX(receivable_date) \r\n" + 
-		"FROM hire_purchase_details \r\n" + 
-		"WHERE company_cd = /*companyCd*/ \r\n" + 
-		"AND office_cd = /*officeCd*/ \r\n" + 
-		"AND term_id = /*termId*/ \r\n" + 
-		"AND sales_no = /*salesNo*/ \r\n" + 
-		"AND sales_details_no = /*salesDetailsNo*/ \r\n" + 
-		"AND receivable_date IS NOT NULL \r\n" + 
-		"AND cancel_from_receivable_flag = FALSE \r\n" + 
+		"SELECT MAX(receivable_date) \r\n" +
+		"FROM hire_purchase_details \r\n" +
+		"WHERE company_cd = /*companyCd*/ \r\n" +
+		"AND office_cd = /*officeCd*/ \r\n" +
+		"AND term_id = /*termId*/ \r\n" +
+		"AND sales_no = /*salesNo*/ \r\n" +
+		"AND sales_details_no = /*salesDetailsNo*/ \r\n" +
+		"AND receivable_date IS NOT NULL \r\n" +
+		"AND cancel_from_receivable_flag = FALSE \r\n" +
 		"AND cancel_to_receivable_flag = FALSE "
 	)
 	@Arguments( { "companyCd" , "officeCd" , "termId" , "salesNo" , "salesDetailsNo" })
@@ -317,48 +317,48 @@ public interface HirePurchaseDetailsDao {
 	 * @return
 	 */
 	@Sql(
-		"SELECT \r\n" + 
-		"    COALESCE(SUM(receivable_cash),0) AS receivable_cash, \r\n" + 
-		"    COALESCE(SUM(receivable_credit),0) AS receivable_credit, \r\n" + 
-		"    COALESCE(SUM(receivable_ticket),0) AS receivable_ticket, \r\n" + 
-		"    COALESCE(SUM(receivable_remittance),0) AS receivable_remittance, \r\n" + 
-		"    COALESCE(SUM(receivable_transfer),0) AS receivable_transfer, \r\n" + 
-		"    COALESCE(SUM(receivable_change),0) AS receivable_change \r\n" + 
-		"FROM ( \r\n" + 
-		"	SELECT \r\n" + 
-		"	    hpd.receivable_cash, \r\n" + 
-		"	    hpd.receivable_credit, \r\n" + 
-		"	    hpd.receivable_ticket, \r\n" + 
-		"	    hpd.receivable_remittance, \r\n" + 
-		"	    hpd.receivable_transfer, \r\n" + 
-		"	    hpd.receivable_change \r\n" + 
-		"	FROM hire_purchase_details hpd \r\n" + 
-		"	WHERE hpd.company_cd = /*companyCd*/327 \r\n" + 
-		"	AND hpd.receivable_office_cd = /*officeCd*/496 \r\n" + 
-		"	AND hpd.receivable_term_id = '0' \r\n" + 
-		"	AND hpd.cancel_ticket_flag = false \r\n" + 
-		"	AND hpd.cancel_to_receivable_flag = true \r\n" + 
-		"	AND hpd.cancel_date BETWEEN /*startDate*/'2018/07/01' AND /*endDate*/'2018/07/31' \r\n" + 
-		"	UNION ALL\r\n" + 
-		"	SELECT \r\n" + 
-		"	    hpid.receivable_cash, \r\n" + 
-		"	    hpid.receivable_credit, \r\n" + 
-		"	    hpid.receivable_ticket, \r\n" + 
-		"	    hpid.receivable_remittance, \r\n" + 
-		"	    hpid.receivable_transfer, \r\n" + 
-		"	    hpid.receivable_change \r\n" + 
-		"	FROM hire_purchase_import_details hpid \r\n" + 
-		"	WHERE hpid.company_cd = /*companyCd*/327 \r\n" + 
-		"	AND hpid.receivable_office_cd = /*officeCd*/496 \r\n" + 
-		"	AND hpid.receivable_term_id = '0' \r\n" + 
-		"	AND hpid.cancel_ticket_flag = false \r\n" + 
-		"	AND hpid.cancel_to_receivable_flag = true \r\n" + 
-		"	AND hpid.cancel_date BETWEEN /*startDate*/'2018/07/01' AND /*endDate*/'2018/07/31'\r\n" + 
+		"SELECT \r\n" +
+		"    COALESCE(SUM(receivable_cash),0) AS receivable_cash, \r\n" +
+		"    COALESCE(SUM(receivable_credit),0) AS receivable_credit, \r\n" +
+		"    COALESCE(SUM(receivable_ticket),0) AS receivable_ticket, \r\n" +
+		"    COALESCE(SUM(receivable_remittance),0) AS receivable_remittance, \r\n" +
+		"    COALESCE(SUM(receivable_transfer),0) AS receivable_transfer, \r\n" +
+		"    COALESCE(SUM(receivable_change),0) AS receivable_change \r\n" +
+		"FROM ( \r\n" +
+		"	SELECT \r\n" +
+		"	    hpd.receivable_cash, \r\n" +
+		"	    hpd.receivable_credit, \r\n" +
+		"	    hpd.receivable_ticket, \r\n" +
+		"	    hpd.receivable_remittance, \r\n" +
+		"	    hpd.receivable_transfer, \r\n" +
+		"	    hpd.receivable_change \r\n" +
+		"	FROM hire_purchase_details hpd \r\n" +
+		"	WHERE hpd.company_cd = /*companyCd*/327 \r\n" +
+		"	AND hpd.receivable_office_cd = /*officeCd*/496 \r\n" +
+		"	AND hpd.receivable_term_id = '0' \r\n" +
+		"	AND hpd.cancel_ticket_flag = false \r\n" +
+		"	AND hpd.cancel_to_receivable_flag = true \r\n" +
+		"	AND hpd.cancel_date BETWEEN /*startDate*/'2018/07/01' AND /*endDate*/'2018/07/31' \r\n" +
+		"	UNION ALL\r\n" +
+		"	SELECT \r\n" +
+		"	    hpid.receivable_cash, \r\n" +
+		"	    hpid.receivable_credit, \r\n" +
+		"	    hpid.receivable_ticket, \r\n" +
+		"	    hpid.receivable_remittance, \r\n" +
+		"	    hpid.receivable_transfer, \r\n" +
+		"	    hpid.receivable_change \r\n" +
+		"	FROM hire_purchase_import_details hpid \r\n" +
+		"	WHERE hpid.company_cd = /*companyCd*/327 \r\n" +
+		"	AND hpid.receivable_office_cd = /*officeCd*/496 \r\n" +
+		"	AND hpid.receivable_term_id = '0' \r\n" +
+		"	AND hpid.cancel_ticket_flag = false \r\n" +
+		"	AND hpid.cancel_to_receivable_flag = true \r\n" +
+		"	AND hpid.cancel_date BETWEEN /*startDate*/'2018/07/01' AND /*endDate*/'2018/07/31'\r\n" +
 		") a "
 	)
 	@Arguments( { "companyCd" , "officeCd" , "startDate" , "endDate" })
 	public Map<String, Integer> getTotalCancelReceivable(Integer companyCd, Integer officeCd, Timestamp startDate, Timestamp endDate);
-	
+
 	/**
 	 * 月額利用券解約時のハイヤー購入明細の集計です。
 	 * @param companyCd
@@ -376,11 +376,11 @@ public interface HirePurchaseDetailsDao {
 					"AND office_cd = /*officeCd*/ " +
 					"AND term_id =/*termId*/ " +
 					"AND sales_no =/*salesNo*/ " +
-					"AND sales_details_no =/*salesDetailsNo*/ " 
+					"AND sales_details_no =/*salesDetailsNo*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
 	public int countHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
-	
+
 	/**
 	 * 月会費を解約する際の売掛金支払履歴を取得
 	 * @param companyCd
@@ -397,8 +397,36 @@ public interface HirePurchaseDetailsDao {
 					"AND office_cd = /*officeCd*/ " +
 					"AND term_id =/*termId*/ " +
 					"AND sales_no =/*salesNo*/ " +
-					"AND sales_details_no =/*salesDetailsNo*/ " 
+					"AND sales_details_no =/*salesDetailsNo*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
 	public HirePurchaseDetailsDto selectHirePurchaseDetailsSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
+
+	/**
+	 * ダミー入金フラグの更新
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param salesNo
+	 * @param salesDetailsNo
+	 * @param hpRoundNo
+	 * @param paymentDummyFlag
+	 * @return
+	 */
+	@Sql(
+		"UPDATE " +
+			"hire_purchase_details " +
+		"SET " +
+			"dummy_payment_flag = /*dummyPaymentFlag*/, " +
+			"upd_user = /*haUserId*/, " +
+			"upd_date = current_timestamp " +
+		"WHERE company_cd = /*companyCd*/ " +
+		"AND office_cd = /*officeCd*/ " +
+		"AND term_id =/*termId*/ " +
+		"AND sales_no =/*salesNo*/ " +
+		"AND sales_details_no =/*salesDetailsNo*/ " +
+		"AND hp_round_no =/*hpRoundNo*/ "
+	)
+	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo", "hpRoundNo", "dummyPaymentFlag", "haUserId"})
+	public int updateDummyFlagPayment(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo, Integer hpRoundNo, boolean dummyPaymentFlag, String haUserId);
 }

@@ -84,6 +84,11 @@ public class HirePurchaseSearchKey implements Serializable {
 	 */
 	private boolean limitedDisplayKokyaku1;
 
+	/**
+	 * ダミー入金を除く
+	 */
+	private boolean schDummyExclude;
+
 	public void setSchCompanyCd(Integer schCompanyCd) {
 		this.schCompanyCd = schCompanyCd;
 	}
@@ -238,6 +243,20 @@ public class HirePurchaseSearchKey implements Serializable {
 	 */
 	public void setLimitedDisplayKokyaku1(boolean limitedDisplayKokyaku1) {
 		this.limitedDisplayKokyaku1 = limitedDisplayKokyaku1;
+	}
+
+	/**
+	 * @return schDummyExclude
+	 */
+	public boolean isSchDummyExclude() {
+		return schDummyExclude;
+	}
+
+	/**
+	 * @param schDummyExclude セットする schDummyExclude
+	 */
+	public void setSchDummyExclude(boolean schDummyExclude) {
+		this.schDummyExclude = schDummyExclude;
 	}
 
 }

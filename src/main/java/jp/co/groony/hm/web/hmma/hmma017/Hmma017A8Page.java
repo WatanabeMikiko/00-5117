@@ -9,17 +9,7 @@ import java.io.OutputStream;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.HirePurchaseSearchKey;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.GoodsDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.ReceivableDto;
-import jp.co.groony.hm.dto.TenpoGroupDto;
-import jp.co.groony.hm.web.hmma.hmma021.Hmma02100Page;
-import jp.co.groony.hm.web.hmma.hmma021.Hmma021E1Page;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
+import javax.faces.internal.FacesMessageUtil;
 
 import org.seasar.framework.util.FileUtil;
 import org.seasar.teeda.core.exception.AppFacesException;
@@ -31,6 +21,18 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.HirePurchaseSearchKey;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.ReceivableDto;
+import jp.co.groony.hm.dto.TenpoGroupDto;
+import jp.co.groony.hm.web.hmma.hmma021.Hmma02100Page;
+import jp.co.groony.hm.web.hmma.hmma021.Hmma021E1Page;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 売掛管理 - 売掛入金一覧
@@ -129,6 +131,12 @@ public class Hmma017A8Page extends Hmma017Page{
 	 */
 	@SubapplicationScope
 	public boolean schCancelExclude;
+
+	/**
+	 * 検索条件項目(ダミー入金を除く)
+	 */
+	@PageScope
+	public boolean schDummyExclude;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
@@ -415,6 +423,16 @@ public class Hmma017A8Page extends Hmma017Page{
 	 */
 	@PageScope
 	public boolean gddPriceInputFlg;
+	/**
+	 * ダミー入金フラグ
+	 */
+	@PageScope
+	public boolean dummyPaymentFlag;
+	/**
+	 * 選択フラグ
+	 */
+	@PageScope
+	public boolean selectFlag;
 
 	/*----------------------------------------------*/
 	/* CSVエクスポート								*/
@@ -599,6 +617,8 @@ public class Hmma017A8Page extends Hmma017Page{
 		//返品、解約を除く
 		this.hirePurchaseSearchKey.setSchReturnExclude(this.schReturnExclude);
 		this.hirePurchaseSearchKey.setSchCancelExclude(this.schCancelExclude);
+		//ダミー入金を除く
+		this.hirePurchaseSearchKey.setSchDummyExclude(this.schDummyExclude);
 
 		// ログインユーザーＩＤ
 		this.hirePurchaseSearchKey.setHaUserId(this.hansokuUserDto.getHaUserId());
@@ -734,6 +754,21 @@ public class Hmma017A8Page extends Hmma017Page{
 	@TakeOver(type=TakeOverType.NEVER)
 	public Class<?> doHmma021E1() {
 		return Hmma021E1Page.class;
+	}
+
+	/**
+	 * ダミー入金フラグの保存
+	 * @return
+	 */
+	public Class<?> doDummySave() {
+		//データ更新
+		this.hmma017A8Logic.dummyFlagPaymentSave(this.receivableItems, this.getHansokuUserDto().getHaUserId());
+		//更新メッセージを表示 「更新しました。」
+		FacesMessageUtil.addInfoMessage("Iapp000b");
+		//再検索
+		this.serch(true);
+
+		return null;
 	}
 
 	/*----------------------------------------------*/

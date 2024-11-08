@@ -10,15 +10,17 @@ import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+import au.com.bytecode.opencsv.CSVWriter;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.HirePurchaseDao;
+import jp.co.groony.hm.dao.HirePurchaseDetailsDao;
+import jp.co.groony.hm.dao.HirePurchaseImportDetailsDao;
 import jp.co.groony.hm.dao.HirePurchaseSearchKey;
 import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
 import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.ReceivableDto;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
-import au.com.bytecode.opencsv.CSVWriter;
 
 /**
  * 売掛管理 - 売掛入金一覧
@@ -41,6 +43,17 @@ public class Hmma017A8Logic extends Hmma017Logic {
 	 * POS管理（会社単位）DAO
 	 */
 	public PosSystemManageCompanyDao posSystemManageCompanyDao;
+
+	/**
+	 * 売掛金支払履歴 DAO
+	 */
+	public HirePurchaseDetailsDao hirePurchaseDetailsDao;
+
+	/**
+	 * インポート売掛金支払履歴DAO
+	 */
+	public HirePurchaseImportDetailsDao hirePurchaseImportantDetailsDao;
+
 
 	/*----------------------------------------------*/
 	/* メソッド										*/
@@ -127,6 +140,7 @@ public class Hmma017A8Logic extends Hmma017Logic {
 					hirePurchaseSKey.getSchPaidDateTo(),
 					hirePurchaseSKey.isSchReturnExclude(),
 					hirePurchaseSKey.isSchCancelExclude(),
+					hirePurchaseSKey.isSchDummyExclude(),
 					hirePurchaseSKey.getHaUserId(),
 					hirePurchaseSKey.isLimitedDisplayKokyaku1(),
 					dcf,
@@ -299,6 +313,28 @@ public class Hmma017A8Logic extends Hmma017Logic {
 		);
 
 		return receiptsTotal;
+	}
+
+	/**
+	 * ダミー入金フラグ保存
+	 * @param
+	 * @return
+	 */
+	public void dummyFlagPaymentSave(List<ReceivableDto>receivableItems, String haUserId) {
+
+		List<ReceivableDto> receivableDtoList = receivableItems;
+
+		for(ReceivableDto receivableData : receivableDtoList) {
+			if(receivableData.isSelectFlag()) {
+				if(receivableData.getSalesNo() != 0) {
+					//売掛金支払履歴
+					hirePurchaseDetailsDao.updateDummyFlagPayment(receivableData.getCompanyCd(),receivableData.getOfficeCd(),receivableData.getTermId(),receivableData.getSalesNo(),receivableData.getSalesDetailsNo(),receivableData.getHpRoundNo(),!receivableData.isDummyPaymentFlag(),haUserId);
+				} else if(receivableData.getHirePurchaseImportNo() != 0) {
+					//インポート売掛金支払履歴
+					hirePurchaseImportantDetailsDao.updateDummyFlagPayment(receivableData.getCompanyCd(),receivableData.getOfficeCd(),receivableData.getHirePurchaseImportNo(), receivableData.getHpRoundNo(),!receivableData.isDummyPaymentFlag(),haUserId);
+				}
+			}
+		}
 	}
 
 }

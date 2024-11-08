@@ -229,6 +229,9 @@ $(document).ready( function() {
 								<input type="checkbox" id="schReturnExclude"/><label for="schReturnExclude">返品を除く</label><br/>
 								<input type="checkbox" id="schCancelExclude"/><label for="schCancelExclude">解約を除く</label>
 							</div>
+							<div class="inlineBox">
+								<input type="checkbox" id="schDummyExclude"/><label for="schDummyExclude">ダミー入金を除く</label>
+							</div>
 							</div>
 						</td>
 					</tr>
@@ -450,6 +453,9 @@ $(document).ready( function() {
 					<td class="nowrap" colspan="2">
 						<p><nobr>レジ担当者／契約担当</nobr></p>
 					</td>
+					<td class="nowrap">
+						<p><nobr>ダミー入金フラグ</nobr></p>
+					</td>
 				</tr>
 
 				<!-- 繰り返し-->
@@ -551,6 +557,11 @@ $(document).ready( function() {
 								<p><span id="salHaUserName" class="pr5">dummy</span></p>
 							</div>
 						</td>
+                        <td width="50" style="text-align:center;padding-left:0px;">
+                        	<span id="isDummyPaymentFlag-1">ON</span>
+							<span id="isNotDummyPaymentFlag-1">OFF</span>
+                            <input type="checkbox" id="selectFlag" name="chkTarget"/>
+                        </td>
 					</tr>
 				</tbody>
 			</table>
@@ -569,6 +580,16 @@ $(document).ready( function() {
 				</td>
 			</tr>
 		</table>
+		 <table width="100%" align="center">
+            <tr>
+                <td colspan="1" class="tableBackBottom centerAlign pb15 pt10" rowspan="1">
+                    <a class="btn btn_10c centerAuto" onclick="linkSubmit('doDummySave');" >
+                        ダミー入金フラグを保存
+                    </a>
+                    <input type="submit" id="doDummySave" style="display:none;"/>
+                </td>
+            </tr>
+        </table>
 		</div>
 
 		</td>

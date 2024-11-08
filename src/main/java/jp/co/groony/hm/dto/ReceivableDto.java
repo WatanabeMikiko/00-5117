@@ -25,6 +25,26 @@ public class ReceivableDto implements Serializable  {
 	 */
 	private Integer officeCd;
 	/**
+	 * 端末ID
+	 */
+	private String termId;
+	/**
+	 * レシート番号
+	 */
+	private Integer salesNo;
+	/**
+	 * 売上明細NO
+	 */
+	private Integer salesDetailsNo;
+	/**
+	 * 売掛インポートNO
+	 */
+	private Integer hirePurchaseImportNo;
+	/**
+	 * 売掛金支払回
+	 */
+	private Integer hpRoundNo;
+	/**
 	 * 店舗名
 	 */
 	private String ofName;
@@ -109,6 +129,15 @@ public class ReceivableDto implements Serializable  {
 	 */
 	private boolean chargeCancelFlag;
 
+	/**
+	 * ダミー入金フラグ
+	 */
+	private boolean dummyPaymentFlag;
+	/**
+	 * 選択フラグ
+	 */
+	private boolean selectFlag;
+
 
 	public void setCompanyCd(Integer companyCd) {
 		this.companyCd = companyCd;
@@ -121,6 +150,36 @@ public class ReceivableDto implements Serializable  {
 	}
 	public Integer getOfficeCd() {
 		return officeCd;
+	}
+	public String getTermId() {
+		return termId;
+	}
+	public void setTermId(String termId) {
+		this.termId = termId;
+	}
+	public Integer getSalesNo() {
+		return salesNo;
+	}
+	public void setSalesNo(Integer salesNo) {
+		this.salesNo = salesNo;
+	}
+	public Integer getSalesDetailsNo() {
+		return salesDetailsNo;
+	}
+	public void setSalesDetailsNo(Integer salesDetailsNo) {
+		this.salesDetailsNo = salesDetailsNo;
+	}
+	public Integer getHirePurchaseImportNo() {
+		return hirePurchaseImportNo;
+	}
+	public void setHirePurchaseImportNo(Integer hirePurchaseImportNo) {
+		this.hirePurchaseImportNo = hirePurchaseImportNo;
+	}
+	public Integer getHpRoundNo() {
+		return hpRoundNo;
+	}
+	public void setHpRoundNo(Integer hpRoundNo) {
+		this.hpRoundNo = hpRoundNo;
 	}
 	public void setOfName(String ofName) {
 		this.ofName = ofName;
@@ -271,6 +330,18 @@ public class ReceivableDto implements Serializable  {
 	 */
 	public void setChargeCancelFlag(boolean chargeCancelFlag) {
 		this.chargeCancelFlag = chargeCancelFlag;
+	}
+	public boolean isDummyPaymentFlag() {
+		return dummyPaymentFlag;
+	}
+	public void setDummyPaymentFlag(boolean dummyPaymentFlag) {
+		this.dummyPaymentFlag = dummyPaymentFlag;
+	}
+	public boolean isSelectFlag() {
+		return selectFlag;
+	}
+	public void setSelectFlag(boolean selectFlag) {
+		this.selectFlag = selectFlag;
 	}
 
 }

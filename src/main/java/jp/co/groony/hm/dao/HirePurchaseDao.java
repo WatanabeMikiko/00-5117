@@ -946,6 +946,7 @@ public interface HirePurchaseDao {
 				"k.kya_kbn, " +
 				"hp.sales_no, " +
 				"hp.sales_details_no, " +
+				"0 AS hire_purchase_import_no, " +
 				"hpd.hp_round_no, " +
 				"gop.gds_public_goods_cd as goods_id, " +
 				"gop.gds_goods_name as goods_name, " +
@@ -971,7 +972,8 @@ public interface HirePurchaseDao {
 				"k.kokyaku_cd, " +
 				"sal_return.company_cd IS NOT NULL AS return_flag, " +
 				"course_cancel.company_cd IS NOT NULL AS course_cancel_flag, " +
-				"charge_cancel.company_cd IS NOT NULL AS charge_cancel_flag " +
+				"charge_cancel.company_cd IS NOT NULL AS charge_cancel_flag, " +
+				"hpd.dummy_payment_flag " +
 			"FROM " +
 				"hire_purchase hp " +
 
@@ -1087,6 +1089,7 @@ public interface HirePurchaseDao {
 				"/*IF schPaidDateTo != null */AND hpd.receivable_date < to_timestamp(/*schPaidDateTo*/, 'YYYY/MM/DD') + '+1 days'/*END*/ " +
 				"/*IF schReturnExclude*/AND sal_return.company_cd IS NULL /*END*/ " +
 				"/*IF schCancelExclude*/AND course_cancel.company_cd IS NULL AND charge_cancel.company_cd IS NULL /*END*/ " +
+				"/*IF schDummyExclude*/AND hpd.dummy_payment_flag = false /*END*/ " +
 			"UNION ALL " +
 			"SELECT " +
 				"hpi.company_cd, " +
@@ -1099,6 +1102,7 @@ public interface HirePurchaseDao {
 				"k.kya_kbn, " +
 				"0 AS sales_no, " +
 				"0 AS sales_details_no, " +
+				"hpid.hire_purchase_import_no, " +
 				"hpid.hp_round_no, " +
 				"gop.gds_public_goods_cd AS goods_id, " +
 				"gop.gds_goods_name AS goods_name, " +
@@ -1124,7 +1128,8 @@ public interface HirePurchaseDao {
 				"k.kokyaku_cd, " +
 				"false AS return_flag, " +
 				"false AS course_cancel_flag, " +
-				"false AS charge_cancel_flag " +
+				"false AS charge_cancel_flag, " +
+				"hpid.dummy_payment_flag " +
 			"FROM " +
 				"hire_purchase_import hpi " +
 
@@ -1196,10 +1201,11 @@ public interface HirePurchaseDao {
 				"/*IF goodsId!=null*/AND hpi.goods_id = /*goodsId*//*END*/ " +
 				"/*IF schPaidDateFrom != null */AND hpid.receivable_date >= to_timestamp(/*schPaidDateFrom*/, 'YYYY/MM/DD')/*END*/ " +
 				"/*IF schPaidDateTo != null */AND hpid.receivable_date < to_timestamp(/*schPaidDateTo*/, 'YYYY/MM/DD') + '+1 days'/*END*/ " +
+				"/*IF schDummyExclude*/AND hpid.dummy_payment_flag = false /*END*/ " +
 			"ORDER BY " +
 				"company_cd, office_cd, term_id, sales_no, sales_details_no, hp_round_no " +
 			"/*IF dispCnt!=0*/ OFFSET /*dispCntFrom*/ LIMIT /*dispCnt*//*END*/")
-	@Arguments( { "companyCd", "schReceivableDateFrom", "schReceivableDateTo", "officeCd", "kyaName", "saleTantouCd", "regTantouCd", "kashiraMoji", "goodsId", "schPaidDateFrom", "schPaidDateTo", "schReturnExclude", "schCancelExclude", "haUserId", "isLimitedDisplayKokyaku1", "dispCntFrom", "dispCnt" })
+	@Arguments( { "companyCd", "schReceivableDateFrom", "schReceivableDateTo", "officeCd", "kyaName", "saleTantouCd", "regTantouCd", "kashiraMoji", "goodsId", "schPaidDateFrom", "schPaidDateTo", "schReturnExclude", "schCancelExclude", "schDummyExclude", "haUserId", "isLimitedDisplayKokyaku1", "dispCntFrom", "dispCnt" })
 	public List<ReceivableDto> selectAccountsReceivableList(
 			Integer companyCd,
 			String schReceivableDateFrom,
@@ -1214,6 +1220,7 @@ public interface HirePurchaseDao {
 			String schPaidDateTo,
 			boolean schReturnExclude,
 			boolean schCancelExclude,
+			boolean schDummyExclude,
 			String haUserId,
 			boolean isLimitedDisplayKokyaku1,
 			int dispCntFrom,
@@ -2093,7 +2100,7 @@ public interface HirePurchaseDao {
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo" })
 	public boolean isExistsCancelTicket(Integer companyCd, Integer officeCd,
 			String termId, Integer salesNo, Integer salesDetailsNo);
-	
+
 	/**
 	 * 月額利用券解約時のハイヤー購入の累計。
 	 * @param companyCd
@@ -2111,7 +2118,7 @@ public interface HirePurchaseDao {
 					"AND office_cd = /*officeCd*/ " +
 					"AND term_id =/*termId*/ " +
 					"AND sales_no =/*salesNo*/ " +
-					"AND sales_details_no =/*salesDetailsNo*/ " 
+					"AND sales_details_no =/*salesDetailsNo*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo", "salesDetailsNo"})
 	public int countHirePurchaseSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo, Integer salesDetailsNo);
