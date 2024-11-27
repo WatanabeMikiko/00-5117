@@ -1,5 +1,6 @@
 package jp.co.groony.hm.web.hmma.hmma024;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -14,15 +15,18 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.ConsumptionTaxRateDao;
 import jp.co.groony.hm.dao.SalesMonthlyMembershipFeeGoodsDao;
 import jp.co.groony.hm.dao.SalesMonthlyMembershipFeeGoodsDetailsDao;
 import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsDetailsDto;
 import jp.co.groony.hm.dto.GoodsDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDetailsDto;
 import jp.co.groony.hm.dto.MonthlyMembershipFeeGoodsDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDetailsDto;
 import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeGoodsDto;
+import jp.co.groony.hm.logic.GoodsLogic;
 import jp.co.groony.hm.web.hmma.hmma090.Hmma090A3Page;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrStr;
@@ -178,6 +182,11 @@ public class Hmma024F1Page extends Hmma024Page {
 	public SalesMonthlyMembershipFeeGoodsDetailsDao salesMonthlyGoodsDetailsDao;
 
 	/**
+	 * 消費税率DAO
+	 */
+	public ConsumptionTaxRateDao consumptionTaxRateDao;
+
+	/**
 	 * Sales posting dates list
 	 */
 	@SubapplicationScope
@@ -319,6 +328,11 @@ public class Hmma024F1Page extends Hmma024Page {
 	 */
 	@PageScope
 	public Integer smmfgNo;
+	
+	/**
+	 * 商品管理共通ロジック
+	 */
+	public GoodsLogic goodsLogic;
 
 	/**
 	 * 画面ID
@@ -702,6 +716,10 @@ public class Hmma024F1Page extends Hmma024Page {
 		// 商品の取得
 		GoodsDto goodsDto = hmma024F1Logic.getGoodsIdDto(getHansokuUserDto().getCompanyCd(), ticketGoodsId);
 
+		// 商品明細 dto
+		GoodsDetailsDto goodsDetailsDto = goodsDetailsDao.selectByGoodsId(getHansokuUserDto().getCompanyCd(), officeCd,
+				ticketGoodsId);
+
 		// 月会費の取得
 		MonthlyMembershipFeeGoodsDto monthlyGoods = hmma024F1Logic.GetAllGoodsData(getHansokuUserDto().getCompanyCd(),
 				ticketGoodsId);
@@ -726,6 +744,54 @@ public class Hmma024F1Page extends Hmma024Page {
 
 		if (this.salesMonthlyMembershipFeeGoodsDetailsDtoItems == null) {
 			this.salesMonthlyMembershipFeeGoodsDetailsDtoItems = new ArrayList<SalesMonthlyMembershipFeeGoodsDetailsDto>();
+		}
+
+		Float taxRate = 0f;
+		if (null != goodsDetailsDto && null != goodsDetailsDto.getGddGoodsPriceTaxRate()) {
+			taxRate = goodsDetailsDto.getGddGoodsPriceTaxRate().floatValue();
+		} else {
+			Float ctrRate = consumptionTaxRateDao.selectCtrRate(getHansokuUserDto().getCompanyCd());
+			if (null != ctrRate) {
+				taxRate = ctrRate;
+			}
+		}
+		Integer ticketsTotal = 0;
+
+		// 消費税の扱いが税抜のばあい、商品金額に消費税を加算する
+		if (HmConst.TAX_KBN_ZEINUKI
+				.equals(goodsLogic.getTaxKbn(getHansokuUserDto().getCompanyCd(), ticketGoodsId, officeCd))) {
+			// 月会費商品
+			BigDecimal totalPrice = new BigDecimal(monthlyGoods.getTotalAvailablePrice());
+			BigDecimal tax = new BigDecimal(100 + taxRate);
+			tax = tax.divide(new BigDecimal(100));
+			totalPrice = totalPrice.multiply(tax);
+			totalPrice.setScale(0, BigDecimal.ROUND_DOWN);
+			monthlyGoods.setTotalAvailablePrice(totalPrice.intValue());
+			for (MonthlyMembershipFeeGoodsDetailsDto mmfgd : monthlyTicketsDetailsDtoList) {
+				// 月会費商品明細
+				BigDecimal availablePrice = new BigDecimal(mmfgd.getAvalablePrice());
+				availablePrice = availablePrice.multiply(tax);
+				availablePrice.setScale(0, BigDecimal.ROUND_DOWN);
+				mmfgd.setAvalablePrice(availablePrice.intValue());
+
+				ticketsTotal = ticketsTotal + mmfgd.getAvalablePrice();
+			}
+
+			Integer diff = monthlyGoods.getTotalAvailablePrice() - ticketsTotal;
+
+			int pos = 0;
+			int plus = 1;
+			while (0 != diff) {
+				if (diff < 0)
+					plus = -1;
+				monthlyTicketsDetailsDtoList.get(pos)
+						.setAvalablePrice(monthlyTicketsDetailsDtoList.get(pos).getAvalablePrice() + plus);
+
+				diff -= plus;
+				pos++;
+				if (pos >= monthlyTicketsDetailsDtoList.size())
+					pos = 0;
+			}
 		}
 
 		this.salesMonthlyMembershipFeeGoodsDetailsDtoItems.clear();
