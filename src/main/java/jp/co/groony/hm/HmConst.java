@@ -8733,6 +8733,11 @@ public class HmConst {
 	 */
 	public static final String CUSTOMIZE_OLIVESPA = "customize.olivespa";
 
+	/**
+	 * オリーブスパの会社コード（アプリからの新規登録に使用）
+	 */
+	public static final String HMMS08553_OLIVESPA_COMPANYCD = "hmms08553.olivespa.companycd";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/
@@ -9030,6 +9035,10 @@ public class HmConst {
 	 */
 	public static final String HMML03004_MAIL_BODY  = "hmml03004.mail.body";
 
+	/**
+	 * オリーブスパアプリユーザID（hmms）
+	 */
+	public static final String OLIVESPA_APP_USERID = "olivespaAppUser";
 
 	public static final String SORT_CONTRACT_DATE_ASC ="CONTRACT_DATE_ASC";
 

@@ -163,6 +163,24 @@ public abstract class Hmms085Page extends HmmsPage{
 	}
 
 	/**
+	 * メールアドレス登録済みException
+	 * @author shirokawa
+	 */
+	protected class MailRegisteredException extends Exception{
+		/**
+		 * serialVersionUID
+		 */
+		private static final long serialVersionUID = -2658126263351824997L;
+		/**
+		 * コンストラクタ
+		 * @param string
+		 */
+		public MailRegisteredException(String string) {
+			super(string);
+		}
+	}
+
+	/**
 	 * オリーブスパカスタマイズ判定
 	 * @return
 	 */
