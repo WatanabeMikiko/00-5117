@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import org.apache.log4j.Logger;
 
+import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.KokyakuLmappRegistrationDto;
 import jp.co.groony.hm.dto.OfficeDto;
@@ -62,6 +63,9 @@ public class Hmms08512Page extends Hmms085Page {
 		Integer retCd = RET_OK;
 
 		String appPassword = null;
+
+		//オリーブスパカスタマイズ用
+		String prefectures = null;
 
 		try {
 
@@ -132,6 +136,10 @@ public class Hmms08512Page extends Hmms085Page {
 
 			appPassword = kokyakuLmappRegistration.getAppPassword();
 
+			if(this.isCustomizeOlivespa(companyCd)) {
+				prefectures = GrStr.convNull(this.hmCommonLogic.getItemName(HmConst.HCD_AREA_CD, office.getOfAddCd()), "東京都");
+			}
+
 			//LM未登録の場合パスワードを設定する。
 			if(updateKyaPassFlag) {
 				this.hmms08512Logic.updateKyaPass(companyCd, kokyakuCd, kyaPassword, Integer.valueOf(kokyakuCd).toString());
@@ -162,6 +170,7 @@ public class Hmms08512Page extends Hmms085Page {
 		HashMap<String, Object> map = new HashMap<String, Object>();
 		map.put("retCd", retCd);
 		if(appPassword != null)map.put("appPassword", appPassword);
+		if(prefectures != null)map.put("prefectures", prefectures);
 
 		// 処理結果出力。
 		this.responseWrite(JSON.encode(map));
