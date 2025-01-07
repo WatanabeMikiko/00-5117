@@ -168,6 +168,7 @@ public interface SalesStaffTaxDao {
 						"AND sst.office_cd = ss.office_cd  " +
 						"AND sst.term_id = ss.term_id  " +
 						"AND sst.sales_staff_no = ss.sales_staff_no  " +
+						"AND sst.regist_kbn = ss.regist_kbn " +
 				"WHERE " +
 					"sst.company_cd =  /*companyCd*/  " +
 					"AND sst.office_cd = /*OfficeCd*/  " +

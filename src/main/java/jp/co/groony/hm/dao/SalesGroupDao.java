@@ -5,13 +5,13 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.SalesGroupDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.CheckSingleRowUpdate;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.SalesGroupDto;
 
 /**
  * 売上グループDao
@@ -169,7 +169,7 @@ public interface SalesGroupDao {
 	)
 	@Arguments({})
 	public void updateDataArchiveSyncKbn();
-	
+
 	/**
 	 * 月額チケット解約時の販売商品の累計。
 	 * @param companyCd
@@ -189,7 +189,7 @@ public interface SalesGroupDao {
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
 	public int countSalesGroupSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);
-	
+
 	/**
 	 * 月会費チケットの解約時に販売グループを取得
 	 * @param companyCd
@@ -198,20 +198,13 @@ public interface SalesGroupDao {
 	 * @param salesNo
 	 * @return
 	 */
-	@Sql( "SELECT " +
-				"* FROM " +
-					"sales_group sg " +
-				"INNER JOIN " +
-					"sales_monthly_membership_fee_goods smmfg " +
-					"ON sg.company_cd = smmfg.company_cd " +
-					"AND sg.office_cd = smmfg.office_cd " +
-					"AND sg.term_id = smmfg.term_id " +
-					"AND sg.goods_group = smmfg.goods_group " +
-				"WHERE " +
-					"sg.company_cd = /*companyCd*/ " +
-					"AND sg.office_cd = /*officeCd*/ " +
-					"AND sg.term_id =/*termId*/ " +
-					"AND sg.sales_no =/*salesNo*/ "
+	@Sql(	"SELECT * " +
+			"FROM sales_group sg " +
+			"WHERE " +
+				"sg.company_cd = /*companyCd*/ " +
+				"AND sg.office_cd = /*officeCd*/ " +
+				"AND sg.term_id =/*termId*/ " +
+				"AND sg.sales_no =/*salesNo*/ "
 			)
 	@Arguments({ "companyCd", "officeCd", "termId", "salesNo"})
 	public SalesGroupDto selectSalesGroupSmmfp(Integer companyCd, Integer officeCd, String termId, Integer salesNo);

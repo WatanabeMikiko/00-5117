@@ -104,7 +104,7 @@ public class Hmma024E9Logic extends Hmma024Logic {
 
 	/**
 	 * 売上店舗を取得
-	 * 
+	 *
 	 * @return
 	 */
 	public List<FormListDto> getSalesStoresNames(final Hmma024E9Page page) {
@@ -118,7 +118,7 @@ public class Hmma024E9Logic extends Hmma024Logic {
 
 	/**
 	 * count by sales
-	 * 
+	 *
 	 * @return
 	 */
 	public int selectSalesMonthlyMembershipFeePaymentCnt(final Hmma024E9Page page) {
@@ -129,7 +129,7 @@ public class Hmma024E9Logic extends Hmma024Logic {
 
 	/**
 	 * Get SalesMonthlyMembershipFeePayment List
-	 * 
+	 *
 	 * @return
 	 */
 	public List<SalesMonthlyMembershipFeePaymentDto> selectSalesMonthlyMemebershipFeePayment(final Hmma024E9Page page) {
@@ -735,7 +735,7 @@ public class Hmma024E9Logic extends Hmma024Logic {
 			salesGroup.setUpdUser(page.getHansokuUserDto().getHaUserId());
 			salesGroup.setTimestamp(GrDate.getSysTimestamp());
 			salesGroup.setSagGoodsGroupName(salesGroupDto.getSagGoodsGroupName());
-			salesGroup.setSagAmount(salesGroupDto.getSagAmount());
+			salesGroup.setSagAmount(-salesGroupDto.getSagAmount());
 			salesGroup.setSagGoodsGroupTotalDiscounted(-salesGroupDto.getSagGoodsGroupTotalDiscounted());
 			salesGroup.setSagGoodsGroupSubtotal(-salesGroupDto.getSagGoodsGroupSubtotal());
 		}
@@ -744,7 +744,7 @@ public class Hmma024E9Logic extends Hmma024Logic {
 
 	/**
 	 * HirePurchaseDtoにデータを挿入する
-	 * 
+	 *
 	 * @param hirePurchase
 	 * @param salesMonthlyMembershipFeePaymentDto
 	 * @return hirePurchaseDto
@@ -809,7 +809,7 @@ public class Hmma024E9Logic extends Hmma024Logic {
 
 	/**
 	 * HirePurchaseDetailsDto にデータを挿入する
-	 * 
+	 *
 	 * @param hirePurchaseDetails
 	 * @param SalesMonthlyMembershipFeePaymentDto
 	 * @return
