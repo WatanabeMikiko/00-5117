@@ -135,6 +135,26 @@ function clickBackButton() {
 			</div>
 		</div>
 
+		<span id="isAccompanyFlag" te:omittag="true">
+			<div class="master_staff">
+				<div class="title_normal">
+					<p>同行者情報</p>
+				</div>
+				<div class="staff">
+					<table>
+						<span id="reservationAccompanyLmItems">
+							<tr>
+								<td>
+									<p class="staffname_kana"><span id="ralFurigana" te:omittag="true"/></p>
+									<p class="staffname"><span id="ralNameSei" te:omittag="true"/>&nbsp;<span id="ralNameMei" te:omittag="true"/>&nbsp;<span id="ralSexDisp" te:omittag="true"/></p>
+								</td>
+							</tr>
+						</span>
+					</table>
+				</div>
+			</div>
+		</span>
+
 		<div class="master_staff">
 			<div class="title_normal">
 				<span id="isNotShopMessageConvert-3" te:omittag="true">
@@ -145,26 +165,52 @@ function clickBackButton() {
 				</span>
 			</div>
 			<div class="staff">
-				<table>
-					<tr>
-						<td>
-							<div class="thumbnail">
-								<div class="centered">
-        						<span id="isDisplayStaffPicUnknown" te:omittag="true">
-        							<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
-        						</span>
-        						<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
-        							<img id="rsvStaffImage" src="dummy" />
-        						</span>
+				<span id="isNotMultipleTantou" te:omittag="true">
+					<table>
+						<tr>
+							<td>
+								<div class="thumbnail">
+									<div class="centered">
+        							<span id="isDisplayStaffPicUnknown" te:omittag="true">
+        								<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+        							</span>
+        							<span id="isNotDisplayStaffPicUnknown" te:omittag="true">
+        								<img id="rsvStaffImage" src="dummy" />
+        							</span>
+									</div>
 								</div>
-							</div>
-						</td>
-						<td>
-							<p class="staffname_kana"><span id="rsvStaffNameFurigana" te:omittag="true"/></p>
-							<p class="staffname"><span id="rsvStaffName" te:omittag="true"/></p>
-						</td>
-					</tr>
-				</table>
+							</td>
+							<td>
+								<p class="staffname_kana"><span id="rsvStaffNameFurigana" te:omittag="true"/></p>
+								<p class="staffname"><span id="rsvStaffName" te:omittag="true"/></p>
+							</td>
+						</tr>
+					</table>
+				</span>
+				<span id="isMultipleTantou" te:omittag="true">
+					<table>
+						<span id="multipleTantouItems">
+							<tr>
+								<td>
+									<div class="thumbnail">
+										<div class="centered">
+											<span id="isNullHaUserImage" te:omittag="true">
+												<img src="../../../img/hmml/app_common/svg/lmapp_symbol_LM_W.svg" />
+											</span>
+											<span id="isNotNullHaUserImage" te:omittag="true">
+												<img id="haUserImage" src="dummy" />
+											</span>
+										</div>
+									</div>
+								</td>
+								<td>
+									<p class="staffname_kana"><span id="haUserFurigana" te:omittag="true"/></p>
+									<p class="staffname"><span id="haUserName" te:omittag="true"/></p>
+								</td>
+							</tr>
+						</span>
+					</table>
+				</span>
 			</div>
 		</div>
 

@@ -87,6 +87,11 @@ public class Hmml03001Page extends Hmml01001Page {
 		return webClassToLmappClass(super.doHmml01000());
 	}
 
+	@Override
+	public Class<? extends HmmlPage> doAccompanyNext() {
+		return webClassToLmappClass(super.doAccompanyNext());
+	}
+
 	/**
 	 * ログイン
 	 * @return

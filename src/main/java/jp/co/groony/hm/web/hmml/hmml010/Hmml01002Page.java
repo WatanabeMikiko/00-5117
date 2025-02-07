@@ -486,26 +486,26 @@ public class Hmml01002Page extends Hmml010Page {
 		serviceMonthlyMembershipItems = null;
 
 		if(this.dispTermWeek > this.dspPageNo) {
-			this.resvTime01Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime01Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime02Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime02Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime03Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime03Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime04Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime04Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime05Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime05Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime06Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime06Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 			dspStartTs = GrDate.addDate(dspStartTs, 1);
-			this.resvTime07Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems);
+			this.resvTime07Items = hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime, rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems,this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems);
 
 		} else {
 
 			List<List<ReservationTimeDto>> tempList = new ArrayList<List<ReservationTimeDto>>();
 			for( int i=0; i < 7; i++ ) {
 				if( i < this.availableDaysOnWeek ) {
-					tempList.add( hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime,  rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems) );
+					tempList.add( hmml01002Logic.getResrvTimeList(this.sCompanyCd, this.sOfficeCd, this.tantouId, dspStartTs, this.serviceTotalTime,  rsvMargin, rsvMinVal, psmReservationImpossibleOnTime, notNominateCapacity, seatCount, this.rsvGoodsGroupDtoItems, goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems,this.multipleTantouItems) );
 				} else {
 					tempList.add( hmml01002Logic.getOverDayData(dspStartTs, rsvMinVal) );
 				}

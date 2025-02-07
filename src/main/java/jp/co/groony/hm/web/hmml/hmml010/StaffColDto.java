@@ -55,6 +55,11 @@ public class StaffColDto  implements Serializable {
 	private String haUserDataDir;
 
 	/**
+	 * 選択フラグ（複数スタッフ選択時に使用）
+	 */
+	private boolean selectFlag;
+
+	/**
 	 * @return companyCd
 	 */
 	public Integer getCompanyCd() {
@@ -189,6 +194,20 @@ public class StaffColDto  implements Serializable {
 	 */
 	public void setHaUserFurigana(String haUserFurigana) {
 		this.haUserFurigana = haUserFurigana;
+	}
+
+	/**
+	 * @return selectFlag
+	 */
+	public boolean isSelectFlag() {
+		return selectFlag;
+	}
+
+	/**
+	 * @param selectFlag セットする selectFlag
+	 */
+	public void setSelectFlag(boolean selectFlag) {
+		this.selectFlag = selectFlag;
 	}
 
 

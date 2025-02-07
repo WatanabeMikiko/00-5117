@@ -23,6 +23,7 @@ import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.web.hmml.HmmlDataDto;
 import jp.co.groony.hm.web.hmml.HmmlPage;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 
 /**
@@ -84,6 +85,8 @@ public class Hmml01001Page extends Hmml010Page {
 	public boolean nullHaUserImage;
 	@PageScope
 	public String haUserFurigana;
+	@PageScope
+	public boolean selectFlag;
 	/**
 	 * LiveMembers商品価格消費税区分
 	 */
@@ -104,6 +107,12 @@ public class Hmml01001Page extends Hmml010Page {
 	 * 指名無し枠数
 	 */
 	private int scNotNominateCapacity = 0;
+
+	/**
+	 * 同行者人数
+	 */
+	@PageScope
+	public int accompanyCount;
 
 	/*----------------------------------------------*/
 	/* メンバ変数									*/
@@ -204,7 +213,7 @@ public class Hmml01001Page extends Hmml010Page {
 		}
 
 		// 担当者リスト
-		rowItems = this.hmml01001Logic.getHansokuUserDataList(this.sCompanyCd, this.sOfficeCd, goodsIdList, this.customizeCompany);
+		rowItems = this.hmml01001Logic.getHansokuUserDataList(this.sCompanyCd, this.sOfficeCd, goodsIdList, this.customizeCompany, this.multipleTantouItems);
 
 		return null;
 	}
@@ -273,6 +282,13 @@ public class Hmml01001Page extends Hmml010Page {
 
 		this.scNotNominateCapacity = this.hmml01001Logic.getScNotNominateCapacity(this.sCompanyCd, this.sOfficeCd);
 
+		//同行者人数
+		if(this.accompanyFlag && this.reservationAccompanyLmItems != null) {
+			this.accompanyCount = this.reservationAccompanyLmItems.size();
+		}else {
+			this.accompanyCount = 0;
+		}
+
 		return null;
 	}
 
@@ -281,6 +297,16 @@ public class Hmml01001Page extends Hmml010Page {
 	 * @return Class
 	 */
 	public Class<? extends HmmlPage> doHmml01000() {
+
+		Boolean logoutStatus = (Boolean) this.session.getAttribute( HmConst.LOGOUT_STATUS );
+		if(logoutStatus == false && this.isCustomizeReservationAccompanyInquiries()) {
+			if(this.accompanyFlag) {
+				return Hmml01016Page.class;
+			}else {
+				return Hmml01015Page.class;
+			}
+		}
+
 		return Hmml01000Page.class;
 	}
 
@@ -322,6 +348,54 @@ public class Hmml01001Page extends Hmml010Page {
 	}
 
 	/**
+	 * 同行者設定時の次へ
+	 * @return
+	 */
+	public Class<? extends HmmlPage> doAccompanyNext(){
+
+		this.multipleTantouItems = new ArrayList<StaffColDto>();
+		StaffColDto notNominateTantou = null;
+		StaffColDto nominateTantou = null;
+
+		for(StaffRowDto row : this.rowItems) {
+			for(StaffColDto col : row.getColItems()) {
+				if(col.isSelectFlag()) {
+					if(this.multipleTantouItems.size() < this.accompanyCount) {
+						this.multipleTantouItems.add(col);
+						if(notNominateTantou == null && GrStr.isBlank(col.getHaUserId())) {
+							notNominateTantou = col;
+						}else if(nominateTantou == null) {
+							nominateTantou = col;
+						}
+					}
+				}
+			}
+		}
+
+		if(this.multipleTantouItems.size() == 0) {
+			//未選択 TODO:要メッセージ処理
+			return null;
+		}
+
+		//表示等のために最初の1人の担当者ID/担当者名を設定
+		if(nominateTantou != null) {
+			this.tantouId = nominateTantou.getHaUserId();
+			this.tantouName = nominateTantou.getHaUserName();
+			this.tantouNameFurigana = nominateTantou.getHaUserFurigana();
+			this.tantouImagePath = nominateTantou.getHaUserImage();
+			this.tantouDataDir = nominateTantou.getHaUserDataDir();
+		}else if(notNominateTantou != null) {
+			this.tantouId = notNominateTantou.getHaUserId();
+			this.tantouName = notNominateTantou.getHaUserName();
+			this.tantouNameFurigana = notNominateTantou.getHaUserFurigana();
+			this.tantouImagePath = notNominateTantou.getHaUserImage();
+			this.tantouDataDir = notNominateTantou.getHaUserDataDir();
+		}
+
+		return Hmml01002Page.class;
+	}
+
+	/**
 	 * 指名ボタンクリック時のJavScript取得
 	 * @return JavaScript文字列
 	 */
@@ -354,7 +428,20 @@ public class Hmml01001Page extends Hmml010Page {
 	 * @return JavaScript文字列
 	 */
 	public String getdoHaUserImageOnclick(){
-		return "linkSubmit('includeChildBody:hmml01001Form:rowItems:" + this.rowIndex + ":colItems:" + this.colIndex + ":doHmml01002');";
+		if(this.accompanyFlag) {
+			this.row = this.rowItems.get(this.rowIndex);
+			this.colItems = this.row.getColItems();
+			this.col = this.colItems.get(this.colIndex);
+			if(this.col.isNullHaUserId()) {
+				return "linkSubmit('includeChildBody:hmml01001Form:rowItems:" + this.rowIndex + ":colItems:" + this.colIndex + ":selectFlag-1');";
+			}else if(this.col.isNullHaUserImage()) {
+				return "linkSubmit('includeChildBody:hmml01001Form:rowItems:" + this.rowIndex + ":colItems:" + this.colIndex + ":selectFlag-2');";
+			}else {
+				return "linkSubmit('includeChildBody:hmml01001Form:rowItems:" + this.rowIndex + ":colItems:" + this.colIndex + ":selectFlag-3');";
+			}
+		}else {
+			return "linkSubmit('includeChildBody:hmml01001Form:rowItems:" + this.rowIndex + ":colItems:" + this.colIndex + ":doHmml01002');";
+		}
 	}
 
 	/**

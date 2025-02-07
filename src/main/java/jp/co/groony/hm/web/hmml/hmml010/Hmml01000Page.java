@@ -288,12 +288,12 @@ public class Hmml01000Page extends Hmml010Page {
 	 * オフィスDao
 	 */
 	public transient OfficeDao officeDao;
-	
+
 	/**
 	 * 有効開始日
 	 */
 	public Date effectiveStartDate;
-	
+
 	/**
 	 * 有効期限
 	 */
@@ -462,7 +462,7 @@ public class Hmml01000Page extends Hmml010Page {
 
 	/**
 	 * 描画前メソッド
-	 * 
+	 *
 	 * @return Class
 	 */
 	public Class<? extends HmmlPage> prerender() throws IOException {
@@ -582,19 +582,19 @@ public class Hmml01000Page extends Hmml010Page {
 							salesCourseTicketsDtoItems, salesCourseTicketsDetailsDtoItemsList);
 
 				}
-				
+
 				// 予約可能期間を取得する
 				int psmAvailableReserveTerm = hmml01000Logic.getPsmAvailableReserveTerm(this.sCompanyCd, this.sOfficeCd);
-				
+
 				// Get number of unused monthly membership ticket tickets
 				boolean rmmfgt = this.hmml01000Logic.isDispMonthlyMembershipTickets(this.sCompanyCd, this.kaiinNo, psmAvailableReserveTerm);
 
 				if (rmmfgt) {
 					// Viewing monthly membership ticket information
 					this.monthlyMembershipTicketFlg = true;
-					
+
 					// Get monthly membership Tickets Owned by Customer
-					salesMonthlyMembershipFeePaymentDtoItems = hmml01000Logic.getSalesMonthlyMembershipFeePaymentDtoListBy(this.sCompanyCd, this.kaiinNo, 
+					salesMonthlyMembershipFeePaymentDtoItems = hmml01000Logic.getSalesMonthlyMembershipFeePaymentDtoListBy(this.sCompanyCd, this.kaiinNo,
 							psmAvailableReserveTerm);
 
 					if (salesMonthlyMembershipFeePaymentDtoItems == null && salesMonthlyMembershipFeePaymentDtoItems != null
@@ -674,7 +674,7 @@ public class Hmml01000Page extends Hmml010Page {
 				}
 			}
 		}
-		
+
 		// 選択した月額チケットがあれば、取得した月額チケット一覧から同じ月額チケットを選択する。
 		if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null && this.rsvMonthlyMembershipFeePaymentItems != null) {
 			// 選択されたコースチケットリストを基に合致するコースチケットを探査
@@ -804,14 +804,14 @@ public class Hmml01000Page extends Hmml010Page {
 				this.ticketsSelectedFlg = true;
 			}
 		}
-		
+
 		// Store selected sales monthly membership fee payment in session
 		this.monthlyMembershipFeePaymentSelectedFlg = false;
 		if(this.rsvMonthlyMembershipFeePaymentItems != null) {
-			this.selectedSalesMonthlyMembershipFeeTicketsDtoItems = 
+			this.selectedSalesMonthlyMembershipFeeTicketsDtoItems =
 					this.hmml01000Logic.getSalesMonthlyMembershipFeeTicketList(
 							this.rsvMonthlyMembershipFeePaymentItems, this.salesMonthlyMembershipFeePaymentDtoItems, this.salesMonthlyMembershipFeeTicketsDtoItemsList);
-			
+
 			if (this.selectedSalesMonthlyMembershipFeeTicketsDtoItems != null) {
 				this.monthlyMembershipFeePaymentSelectedFlg = true;
 			}
@@ -842,7 +842,7 @@ public class Hmml01000Page extends Hmml010Page {
 			FacesMessageUtil.addWarnMessage("Wapp5002");
 			return null;
 		}
-		
+
 		// 担当者未定モード
 		if (this.hmml01001SkipFlg) {
 			// 選択された商品
@@ -916,6 +916,12 @@ public class Hmml01000Page extends Hmml010Page {
 			return Hmml01002Page.class;
 		}
 
+		//同行者登録画面へ
+		this.accompanyFlag = false;
+		if(logoutStatus == false && this.isCustomizeReservationAccompanyInquiries()) {
+			return Hmml01015Page.class;
+		}
+
 		return Hmml01001Page.class;
 	}
 
@@ -950,7 +956,7 @@ public class Hmml01000Page extends Hmml010Page {
 	public String getAnchorIdCourseTicketsDetailName(){
 		return "svc" + "t" + String.format("%1$03d", this.rsvCourseTicketIndex) + String.format("%1$03d", this.rsvGoodsDtoIndex) + String.format("%1$03d", this.salesRoundId);
 	}
-	
+
 	/**
 	 * 予約タイムテーブル07の予約ボタンクリック時のJavScript取得（Sales Monthly Membership Fee Ticket）
 	 * @return JavaScript文字列
@@ -958,7 +964,7 @@ public class Hmml01000Page extends Hmml010Page {
 	public String getAnchorIdMonthlyMembershipTicketsName(){
 		return "svc" + "m" + String.format("%1$03d", this.rsvMonthlyMembershipFeePaymentIndex) + String.format("%1$06d", 999999);
 	}
-	
+
 	/**
 	 * 予約タイムテーブル07の予約ボタンクリック時のJavScript取得（Sales Monthly Membership Fee Ticket）
 	 * @return JavaScript文字列
@@ -1051,7 +1057,7 @@ public class Hmml01000Page extends Hmml010Page {
 		Integer minutes = (hh * 60) + mm;
 		return minutes.toString();
 	}
-	
+
 	/**
 	 * Get working hours in minutes (monthly membership ticket details)
 	 * @return 分
@@ -1170,7 +1176,7 @@ public class Hmml01000Page extends Hmml010Page {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * true For Sales Monthly Membership Fee Tickets No product description
 	 * @return
@@ -1210,7 +1216,7 @@ public class Hmml01000Page extends Hmml010Page {
 			return false;
 		}
 	}
-	
+
 	/**
 	 * Product image availability (sales monthly membership fee payment)
 	 */

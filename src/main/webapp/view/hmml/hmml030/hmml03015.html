@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:te="http://www.seasar.org/teeda/extension" xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<title>Live Members App</title>
+
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/notosans.css?var=201712"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/slidebars.css?var=201713"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/master.css?ver=1"/>
+	<link rel="stylesheet"  href="../../../css/hmml/app_common/style.css?var=201712"/>
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-3.2.1.min.js"></script>
+
+	<script src="../../../js/hmml/app_common/slidebars.min.js"></script>
+	<script src="../../../js/hmml/app_common/script.js"></script>
+
+<script type="text/javascript">
+<!--
+function clickBackButton() {
+	linkSubmit('doBack');
+}
+//-->
+</script>
+
+</head>
+<body>
+
+<form id="hmml03015Form" onSubmit="return doubleSubmitChk()">
+
+<div>
+
+	<div class="header reserve">
+		<div class="displaytable">
+			<div>
+				<a onclick="linkSubmit('doBack');">
+					<img src="../../../img/hmml/app_common/svg/lmapp_icon_arrow_left.svg" />
+				</a>
+				<input type="submit" id="doBack"  style="display:none;"/>
+			</div>
+			<div>
+				<h2>同行者登録</h2>
+			</div>
+			<div>
+				<div class="clfx">
+					<a>
+						<p><b><span id="appCommonKyaNameSei" te:omittag="true"/></b>さん</p>
+						<span id="isPointActiveFlg-1" te:omittag="true"><p><span id="appCommonKyaPoint-1" te:omittag="true"/>pt</p></span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="reserveprocess">
+		<div class="dottedline">
+			<hr class="dashed"/>
+		</div>
+		<div class="processbox">
+			<div class="displaytable">
+				<div>
+					<span class="here">1</span>
+					<p>メニュー</p>
+				</div>
+				<div>
+					<span>2</span>
+					<span id="isNotShopMessageConvert-2" te:omittag="true">
+						<p>スタッフ</p>
+					</span>
+					<span id="isShopMessageConvert-2" te:omittag="true">
+						<p>店舗</p>
+					</span>
+				</div>
+				<div>
+					<span>3</span>
+					<p>来店日時</p>
+				</div>
+				<div>
+					<span>4</span>
+					<p>予約内容</p>
+				</div>
+				<div>
+					<span>5</span>
+					<p>完了</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="reserve_staff mgt98">
+
+		<div>
+			<div>
+				<p>同行者を登録できるメニューが選択されています。</p>
+				<p>同行者を登録しますか？</p>
+			</div>
+		</div>
+
+		<div class="buttonbox">
+			<div>
+				<button type="button" class="button" onclick="linkSubmit('doNoAccompany');">同行者を登録しない</button>
+				<input type="submit" id="doNoAccompany"  style="display:none;"/>
+				<p>　</p>
+				<button type="button" class="button" onclick="linkSubmit('doAccompany');">同行者を登録する</button>
+				<input type="submit" id="doAccompany"  style="display:none;"/>
+			</div>
+		</div>
+
+	</div>
+
+</div>
+
+	<input type="hidden" id="displayServiceTimeFlg-999"/>
+	<input type="hidden" id="displayServicePriceFlg-999"/>
+
+  <input type="hidden" id="sCompanyCd"/>
+  <input type="hidden" id="sOfficeCd"/>
+  <input type="hidden" id="sKokyakuCd"/>
+
+<input type="hidden" id="customizeHotyogaFlg"/>
+<input type="hidden" id="customizeOMGFlg"/>
+
+</form>
+
+</body>
+</html>

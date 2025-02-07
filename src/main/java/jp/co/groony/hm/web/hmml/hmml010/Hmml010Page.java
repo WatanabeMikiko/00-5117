@@ -17,6 +17,7 @@ import org.seasar.teeda.extension.annotation.validator.Required;
 
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.ReservationAccompanyLmDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.RsvGoodsGroupDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
@@ -105,7 +106,7 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public Calendar serviceTotalTime;
-	
+
 	/**
 	 * サービス料金合計
 	 */
@@ -137,7 +138,7 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public List<RsvGoodsGroupDto> rsvCourseTicketItems;
-	
+
 	/**
 	 * Product list by monthly membership fee payment
 	 */
@@ -161,13 +162,13 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public ArrayList<List<SalesCourseTicketsDetailsDto>> salesCourseTicketsDetailsDtoItemsList;
-	
+
 	/**
 	 * sold monthly membership fee tickets list
 	 */
 	@SubapplicationScope
 	public ArrayList<List<SalesMonthlyMembershipFeeTicketsDto>> salesMonthlyMembershipFeeTicketsDtoItemsList;
-	
+
 	/**
 	 * FIX IT
 	 */
@@ -284,7 +285,7 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems;
-	
+
 	/**
 	 * FIX IT
 	 */
@@ -302,7 +303,7 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public boolean courseTicketFlg;
-	
+
 	/**
 	 * Monthly Membership Ticket Flag
 	 */
@@ -314,7 +315,7 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public boolean ticketsSelectedFlg;
-	
+
 	/**
 	 * monthly membership fee payment selection flag
 	 */
@@ -326,17 +327,17 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public List<SalesCourseTicketsDto> salesCourseTicketsDtoItems;
-	
+
 	@SubapplicationScope
 	public int salesCourseTicketsDtoIndex;
-	
+
 	/**
-	 * sold sales monthly membership fee tickets 
+	 * sold sales monthly membership fee tickets
 	 */
 	@SubapplicationScope
 	public List<SalesMonthlyMembershipFeePaymentDto> salesMonthlyMembershipFeePaymentDtoItems;
-	
-	@SubapplicationScope 
+
+	@SubapplicationScope
 	public int salesMonthlyMembershipFeePaymentDtoIndex;
 
 	/**
@@ -350,6 +351,24 @@ public abstract class Hmml010Page extends HmmlPage {
 	 */
 	@SubapplicationScope
 	public boolean multipleTabWindowErrorFlag;
+
+	/**
+	 * 同行者フラグ（※カスタマイズフラグではない）
+	 */
+	@SubapplicationScope
+	public boolean accompanyFlag;
+
+	/**
+	 * 同行者リスト
+	 */
+	@SubapplicationScope
+	public List<ReservationAccompanyLmDto> reservationAccompanyLmItems;
+
+	/**
+	 * 複数対応の担当者リスト
+	 */
+	@SubapplicationScope
+	public List<StaffColDto> multipleTantouItems;
 
 	/**
 	 * true 施術目安時間、料金の表示設定有
@@ -375,4 +394,13 @@ public abstract class Hmml010Page extends HmmlPage {
 		}
 		return officeHonorificTitle;
 	}
+
+	/**
+	 * 予約同行者機能及び予約項目機能カスタマイズ
+	 * @return
+	 */
+	public boolean isCustomizeReservationAccompanyInquiries() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.CUSTOMIZE_RESERVATION_ACCOMPANY_INQUIRIES));
+	}
+
 }

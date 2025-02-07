@@ -146,16 +146,23 @@ function clickBackButton() {
 				    								<p class="staffcomment"><span id="haUserProfile" te:omittag="true"/></p>
 				    							</div>
 				    						</div>
+				    						<span id="isAccompanyFlag-1" te:omittag="true">
+				    							<div>
+				    								<input type="checkbox" id="selectFlag-1"/>
+				    							</div>
+				    						</span>
 				    					</div>
-				    					<div class="mgt10">
-				    						<span id="isNotShopMessageConvert-4" te:omittag="true">
-				    							<a class="button h44" id="doHmml01002SelStaffLink" onclick="dummy">指名して予約する</a>
-											</span>
-											<span id="isShopMessageConvert-4" te:omittag="true">
-												<a class="button h44" id="doHmml01002SelStaffLink" onclick="dummy">店舗を選択し次へ</a>
-											</span>
-				    						<input type="submit" id="doHmml01002"  style="display:none;"/>
-				    					</div>
+				    					<span id="isNotAccompanyFlag-1" te:omittag="true">
+				    						<div class="mgt10">
+				    							<span id="isNotShopMessageConvert-4" te:omittag="true">
+				    								<a class="button h44" id="doHmml01002SelStaffLink" onclick="dummy">指名して予約する</a>
+												</span>
+												<span id="isShopMessageConvert-4" te:omittag="true">
+													<a class="button h44" id="doHmml01002SelStaffLink" onclick="dummy">店舗を選択し次へ</a>
+												</span>
+				    							<input type="submit" id="doHmml01002"  style="display:none;"/>
+				    						</div>
+				    					</span>
 				    				</li>
 				    			</span>
 
@@ -199,11 +206,18 @@ function clickBackButton() {
 	    								<p><span id="haUserProfile" te:omittag="true"/></p>
 	    							</div>
 	    						</div>
+	    						<span id="isAccompanyFlag-2" te:omittag="true">
+	    							<div>
+	    								<input type="checkbox" id="selectFlag-2"/>
+	    							</div>
+	    						</span>
 	    					</div>
-	    					<div class="mgt10">
-	    						<a class="button h44" id="doHmml01002Link" onclick="dummy">指名なしで予約する</a>
-	    						<input type="submit" id="doHmml01002"  style="display:none;"/>
-	    					</div>
+	    					<span id="isNotAccompanyFlag-2" te:omittag="true">
+	    						<div class="mgt10">
+	    							<a class="button h44" id="doHmml01002Link" onclick="dummy">指名なしで予約する</a>
+	    							<input type="submit" id="doHmml01002"  style="display:none;"/>
+	    						</div>
+	    					</span>
 	    				</li>
 						</span>
 
@@ -231,17 +245,24 @@ function clickBackButton() {
 	    								<p class="staffcomment"><span id="haUserProfile" te:omittag="true"/></p>
 	    							</div>
 	    						</div>
+	    						<span id="isAccompanyFlag-3" te:omittag="true">
+	    							<div>
+	    								<input type="checkbox" id="selectFlag-3"/>
+	    							</div>
+	    						</span>
 	    					</div>
-	    					<div class="mgt10">
-	    						<span id="isNotShopMessageConvert-1" te:omittag="true">
-	    							<a class="button h44" id="doHmml01002Link" onclick="dummy">指名して予約する</a>
-								</span>
-								<span id="isShopMessageConvert-1" te:omittag="true">
-									<a class="button h44" id="doHmml01002Link" onclick="dummy">店舗を選択し次へ</a>
-								</span>
+	    					<span id="isNotAccompanyFlag-3" te:omittag="true">
+	    						<div class="mgt10">
+	    							<span id="isNotShopMessageConvert-1" te:omittag="true">
+	    								<a class="button h44" id="doHmml01002Link" onclick="dummy">指名して予約する</a>
+									</span>
+									<span id="isShopMessageConvert-1" te:omittag="true">
+										<a class="button h44" id="doHmml01002Link" onclick="dummy">店舗を選択し次へ</a>
+									</span>
 
-	    						<input type="submit" id="doHmml01002"  style="display:none;"/>
-	    					</div>
+	    							<input type="submit" id="doHmml01002"  style="display:none;"/>
+	    						</div>
+	    					</span>
 	    				</li>
 	    			</span>
 
@@ -253,6 +274,17 @@ function clickBackButton() {
 
 			</ul>
 		</div>
+		<span id="isAccompanyFlag-4" te:omittag="true">
+			<div class="buttonbox half">
+				<div>
+					<button class="button cancel" type="button" onclick="linkSubmit('doHmml01000');">戻る</button>
+				</div>
+				<div>
+					<button type="button" class="button" onclick="linkSubmit('doAccompanyNext');">次へ</button>
+					<input type="submit" id="doAccompanyNext"  style="display:none;"/>
+				</div>
+			</div>
+		</span>
 	</div>
 
 </div>
@@ -266,6 +298,8 @@ function clickBackButton() {
 
 <input type="hidden" id="customizeHotyogaFlg"/>
 <input type="hidden" id="customizeOMGFlg"/>
+
+<input type="hidden" id="accompanyCount"/>
 
 </form>
 

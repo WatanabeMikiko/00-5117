@@ -8,8 +8,10 @@ import java.sql.Date;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import jp.co.groony.hm.dao.WorkStanbyHourDao;
 import jp.co.groony.hm.dto.HansokuUserDto;
@@ -71,7 +73,7 @@ public class Hmml01001Logic extends Hmml010Logic {
 
 		return serviceItemList;
 	}
-	
+
 	/**
 	 * 選択された商品のリストを取得する。
 	 *
@@ -284,7 +286,7 @@ public class Hmml01001Logic extends Hmml010Logic {
 
 		return totalTime;
 	}
-	
+
 	/**
 	 * Get the total working hours (including sales monthly membership fee payment) of the selected service.
 	 *
@@ -354,7 +356,14 @@ public class Hmml01001Logic extends Hmml010Logic {
 	 * @param officeCd  オフィスコード
 	 * @return List 販促ユーザリスト
 	 */
-	public List<StaffRowDto> getHansokuUserDataList(Integer companyCd, Integer officeCd, List<String> goodsIdList, boolean customizeCompany) {
+	public List<StaffRowDto> getHansokuUserDataList(Integer companyCd, Integer officeCd, List<String> goodsIdList, boolean customizeCompany, List<StaffColDto> multipleTantouItems) {
+
+		Set<String> multipleTantouSet = new HashSet<String>();
+		if(multipleTantouItems != null) {
+			for(StaffColDto multipleTantou : multipleTantouItems) {
+				multipleTantouSet.add(multipleTantou.getHaUserId());
+			}
+		}
 
 		/*
 		 * Hmml01003Logic.getHansokuUserDtoListにもほぼ同じ処理があるので修正する場合は確認してください。
@@ -417,6 +426,7 @@ public class Hmml01001Logic extends Hmml010Logic {
 			}
 			noneData.setHaUserImage(null);
 			noneData.setHaUserDataDir(null);
+			noneData.setSelectFlag(multipleTantouSet.contains(null));
 			colItems.add(noneData);
 			colCount++;
 		}
@@ -447,6 +457,7 @@ public class Hmml01001Logic extends Hmml010Logic {
 
 				colData.setHaUserImage(hansokuUserDto.getHaUserImage());
 				colData.setHaUserDataDir(hansokuUserDto.getHaUserDataDir());
+				colData.setSelectFlag(multipleTantouSet.contains(hansokuUserDto.getHaUserId()));
 				colItems.add(colData);
 				colCount++;
 			}
@@ -461,6 +472,7 @@ public class Hmml01001Logic extends Hmml010Logic {
 				colData.setHaUserProfile(null);
 				colData.setHaUserImage(null);
 				colData.setHaUserDataDir(null);
+				colData.setSelectFlag(false);
 				colItems.add(colData);
 			}
 		}

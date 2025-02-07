@@ -68,6 +68,55 @@ public class Hmml03003Page extends Hmml01003Page{
 	@PageScope
 	public Integer reservationGoodsPriceIncludeTax;
 
+	//同行者
+	/**
+	 * 同行者名（姓）
+	 */
+	@PageScope
+	public String ralNameSei;
+	/**
+	 * 同行者名（名）
+	 */
+	@PageScope
+	public String ralNameMei;
+	/**
+	 * 同行者名フリガナ
+	 */
+	@PageScope
+	public String ralFurigana;
+	/**
+	 * 性別
+	 */
+	@PageScope
+	public String ralSex;
+
+	//複数担当者
+	/**
+	 * ユーザ名
+	 */
+	@PageScope
+	public String haUserName;
+	/**
+	 * ユーザ名 フリガナ
+	 */
+	@PageScope
+	public String haUserFurigana;
+	/**
+	 * 画像ファイル
+	 */
+	@PageScope
+	public String haUserImage;
+	/**
+	 * 販促ユーザデータ格納ディレクトリ名
+	 */
+	@PageScope
+	public String haUserDataDir;
+	/**
+	 * 画像ファイル null 判定
+	 */
+	@PageScope
+	public boolean nullHaUserImage;
+
 	/*----------------------------------------------*/
 	/* メソッド */
 	/*----------------------------------------------*/
@@ -107,7 +156,7 @@ public class Hmml03003Page extends Hmml01003Page{
 		} else if(this.ticketsSelectedFlg == true && this.monthlyMembershipFeePaymentSelectedFlg == true) {
 			serviceItems = hmml01003Logic.getServiceItemList(this.rsvCourseTicketItems, this.rsvMonthlyMembershipFeePaymentItems, this.rsvGoodsGroupDtoItems);
 		}
-		
+
 		//選択されたサービス(商品)の金額取得
 		rsvDetailsGoodsMiteiItems = hmml03003Logic.getReservationGoodsPrice(serviceItems, serviceMonthlyMembershipItems, sCompanyCd , sOfficeCd);
 
@@ -212,6 +261,37 @@ public class Hmml03003Page extends Hmml01003Page{
 		}else{
 			return false;
 		}
+	}
+
+	/**
+	 * 同行者の性別表示
+	 * @return
+	 */
+	public String getRalSexDisp() {
+		if(this.ralSex == null) {
+			return "";
+		}else {
+			return "（" + this.hmCommonLogic.getItemName(HmConst.HCD_SEX_CD, this.ralSex) + "）";
+		}
+	}
+
+	/**
+	 * 複数担当者か？
+	 * @return
+	 */
+	public boolean isMultipleTantou() {
+		return this.multipleTantouItems != null && this.multipleTantouItems.size() > 1;
+	}
+
+	/**
+	 * スタッフ画像（複数担当）
+	 * @return
+	 * @throws IOException
+	 */
+	public String gethaUserImageSrc() throws IOException {
+		String imageUrl = this.hmProp.rPropStr(HmConst.HM_DATA_ROOTURL_PROPKEY) +  "/" + HmConst.COMPANY_FOLDER_NAME + "/"+ this.sCompanyCd +"/" + HmConst.USER_FOLDER_NAME +"/"
+				+ this.haUserDataDir + "/" + HmConst.USER_IMG_FOLDER_NAME + "/" + this.haUserImage;
+		return imageUrl;
 	}
 
 }

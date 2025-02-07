@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="imagetoolbar" content="no" />
+
+	<script type="text/javascript" src="../../../js/jquery/jquery-1.4.2.min.js"></script>
+	<script type="text/javascript" src="../../../js/hmml/hmml_reserve.js"></script>
+	<title>Live Members | ご予約</title>
+
+	<style type="text/css">
+		.errorDisp:empty {display: none;}
+	</style>
+
+	<script>
+	<!--
+		var dispAccompany = function(){
+			let accompanyCount = Number($("#accompanyCount").val());
+			$(".accompanyCountDisp").html(accompanyCount);
+			if(accompanyCount < 2){
+				$(".accompany2div").css("display","none");
+			}else{
+				$(".accompany2div").css("display","");
+			}
+			if(accompanyCount < 3){
+				$(".accompany3div").css("display","none");
+			}else{
+				$(".accompany3div").css("display","");
+			}
+			if(accompanyCount < 4){
+				$(".accompany4div").css("display","none");
+			}else{
+				$(".accompany4div").css("display","");
+			}
+			if(accompanyCount < 5){
+				$(".accompany5div").css("display","none");
+			}else{
+				$(".accompany5div").css("display","");
+			}
+		};
+
+		$(document).ready(function(){
+			dispAccompany();
+			$(".accompanyCountPlus").bind("click", function(){
+				let accompanyCount = Number($("#accompanyCount").val());
+				accompanyCount = accompanyCount + 1;
+				if(accompanyCount > 5){
+					accompanyCount = 5;
+				}
+				$("#accompanyCount").val(accompanyCount);
+				dispAccompany();
+			});
+			$(".accompanyCountMinus").bind("click", function(){
+				let accompanyCount = Number($("#accompanyCount").val());
+				accompanyCount = accompanyCount - 1;
+				if(accompanyCount < 1){
+					accompanyCount = 1;
+				}
+				$("#accompanyCount").val(accompanyCount);
+				dispAccompany();
+			});
+		});
+	-->
+	</script>
+
+</head>
+<body>
+
+<form id="hmml01016Form" onSubmit="return doubleSubmitChk()">
+<input type="hidden" id="sCompanyCd" />
+<input type="hidden" id="sOfficeCd" />
+
+
+<div id="allMessagesDisp" class="error" style="dummy">
+	<span id="allMessages" te:omittag="true"/>
+</div>
+		<h2 class="step"><span class="h2_translation">Reserve</span><span class="h2_word">ご予約</span></h2>
+
+		<div id="baseContentsContainer">
+			<ul id="stepContainer">
+				<li class="on">1</li>
+				<li>2</li>
+				<li>3</li>
+				<li>4</li>
+				<li class="mr0">5</li>
+			</ul>
+
+			<div id="contentsContainer" class="mb28">
+				<p>同行者の人数</p>
+				<p><span class="accompanyCountDisp">1</span><input type="button" class="accompanyCountPlus" value="+" style="width:30px;height:30px;"/><input type="button" class="accompanyCountMinus" value="-" style="width:30px;height:30px;"/></p>
+				<input type="hidden" id="accompanyCount"/>
+			</div>
+
+			<div id="contentsContainer">
+				<p>同行者情報（1人目）</p>
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>名前</p></th>
+							<td>
+								<input id="accompany1NameSei" class="inputText inputTextM wcolumn1" style="margin-right:5px;" type="text" title="名前 姓" />
+								<input id="accompany1NameMei" class="inputText inputTextM wcolumn1" type="text" title="名前 名" />
+								<div class="errorS errorDisp"><span id="accompany1NameSeiMessage"/></div>
+								<div class="errorS errorDisp"><span id="accompany1NameMeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>フリガナ</p></th>
+							<td>
+								<input id="accompany1Furigana" maxlength="30" class="inputText inputTextM wcolumn2" type="text" title="フリガナ" />
+								<div class="errorS errorDisp"><span id="accompany1FuriganaMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p></th>
+							<td>
+								<select id="accompany1kyaSex" title="性別" />
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div id="contentsContainer" class="accompany2div">
+				<p>同行者情報（2人目）</p>
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>名前</p></th>
+							<td>
+								<input id="accompany2NameSei" class="inputText inputTextM wcolumn1" style="margin-right:5px;" type="text" title="名前 姓" />
+								<input id="accompany2NameMei" class="inputText inputTextM wcolumn1" type="text" title="名前 名" />
+								<div class="errorS errorDisp"><span id="accompany2NameSeiMessage"/></div>
+								<div class="errorS errorDisp"><span id="accompany2NameMeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>フリガナ</p></th>
+							<td>
+								<input id="accompany2Furigana" maxlength="30" class="inputText inputTextM wcolumn2" type="text" title="フリガナ" />
+								<div class="errorS errorDisp"><span id="accompany2FuriganaMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p></th>
+							<td>
+								<select id="accompany2kyaSex" title="性別" />
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div id="contentsContainer" class="accompany3div">
+				<p>同行者情報（3人目）</p>
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>名前</p></th>
+							<td>
+								<input id="accompany3NameSei" class="inputText inputTextM wcolumn1" style="margin-right:5px;" type="text" title="名前 姓" />
+								<input id="accompany3NameMei" class="inputText inputTextM wcolumn1" type="text" title="名前 名" />
+								<div class="errorS errorDisp"><span id="accompany3NameSeiMessage"/></div>
+								<div class="errorS errorDisp"><span id="accompany3NameMeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>フリガナ</p></th>
+							<td>
+								<input id="accompany3Furigana" maxlength="30" class="inputText inputTextM wcolumn2" type="text" title="フリガナ" />
+								<div class="errorS errorDisp"><span id="accompany3FuriganaMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p></th>
+							<td>
+								<select id="accompany3kyaSex" title="性別" />
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div id="contentsContainer" class="accompany4div">
+				<p>同行者情報（4人目）</p>
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>名前</p></th>
+							<td>
+								<input id="accompany4NameSei" class="inputText inputTextM wcolumn1" style="margin-right:5px;" type="text" title="名前 姓" />
+								<input id="accompany4NameMei" class="inputText inputTextM wcolumn1" type="text" title="名前 名" />
+								<div class="errorS errorDisp"><span id="accompany4NameSeiMessage"/></div>
+								<div class="errorS errorDisp"><span id="accompany4NameMeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>フリガナ</p></th>
+							<td>
+								<input id="accompany4Furigana" maxlength="30" class="inputText inputTextM wcolumn2" type="text" title="フリガナ" />
+								<div class="errorS errorDisp"><span id="accompany4FuriganaMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p></th>
+							<td>
+								<select id="accompany4kyaSex" title="性別" />
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div id="contentsContainer" class="accompany5div">
+				<p>同行者情報（5人目）</p>
+				<table class="formTable" width="100%">
+					<tbody>
+						<tr>
+							<th><p>名前</p></th>
+							<td>
+								<input id="accompany5NameSei" class="inputText inputTextM wcolumn1" style="margin-right:5px;" type="text" title="名前 姓" />
+								<input id="accompany5NameMei" class="inputText inputTextM wcolumn1" type="text" title="名前 名" />
+								<div class="errorS errorDisp"><span id="accompany5NameSeiMessage"/></div>
+								<div class="errorS errorDisp"><span id="accompany5NameMeiMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>フリガナ</p></th>
+							<td>
+								<input id="accompany5Furigana" maxlength="30" class="inputText inputTextM wcolumn2" type="text" title="フリガナ" />
+								<div class="errorS errorDisp"><span id="accompany5FuriganaMessage"/></div>
+							</td>
+						</tr>
+						<tr>
+							<th><p>性別</p></th>
+							<td>
+								<select id="accompany5kyaSex" title="性別" />
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<a class="btnWSL btnBack"  onclick="linkSubmit('doNext');" title="次へ"><span class="btntext"><span class="bt_word">次へ</span><span class="bt_translation">Next</span></span></a>
+			<input type="submit" id="doNext"  style="display:none;"/>
+
+			<a class="btnWSL btnBack"  onclick="linkSubmit('doBack');" title="戻る"><span class="btntext"><span class="bt_word">戻る</span><span class="bt_translation">Back</span></span></a>
+			<input type="submit" id="doBack"  style="display:none;"/>
+
+		</div>
+		<!-- baseContentsContainer -->
+</form>
+</body>
+</html>

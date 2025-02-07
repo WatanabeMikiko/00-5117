@@ -8738,6 +8738,11 @@ public class HmConst {
 	 */
 	public static final String HMMS08553_OLIVESPA_COMPANYCD = "hmms08553.olivespa.companycd";
 
+	/**
+	 * 予約同行者機能及び予約項目機能カスタマイズ
+	 */
+	public static final String CUSTOMIZE_RESERVATION_ACCOMPANY_INQUIRIES = "customize.reservation.accompany.inquiries";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

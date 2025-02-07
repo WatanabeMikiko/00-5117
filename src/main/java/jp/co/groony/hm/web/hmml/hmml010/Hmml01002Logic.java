@@ -33,6 +33,7 @@ import jp.co.groony.hm.dto.SalesMonthlyMembershipFeeTicketsDto;
 import jp.co.groony.hm.dto.SpecificEquipmentQuantityDto;
 import jp.co.groony.hm.logic.ReservationComparator;
 import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * PC用会員ページ － 予約日時選択 ロジック
@@ -779,6 +780,7 @@ public class Hmml01002Logic extends Hmml010Logic {
 	 * @param goodsIdList			選択商品リスト
 	 * @param selectedSalesCourseTicketsDetailsDtoList			選択コースチケット利用リスト
 	 * @param selectedSalesMonthlyMembershipFeeTicketsDtoList	セレクションマンスリーチケット利用一覧
+	 * @param multipleTantouItems	複数担当者時の担当者リスト
 	 * @return List 予約タイムリスト
 	 * @throws ParseException
 	 */
@@ -787,7 +789,8 @@ public class Hmml01002Logic extends Hmml010Logic {
 																		int psmReservationImpossibleOnTime, int notNominateCapacity, int seatCount,
 																		List<RsvGoodsGroupDto> rsvGdsGroupList, List<String> goodsIdList,
 																		List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoList,
-																		List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoList) throws ParseException {
+																		List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoList,
+																		List<StaffColDto> multipleTantouItems) throws ParseException {
 
 		List<ReservationTimeDto> resrvTimeList = new ArrayList<ReservationTimeDto>();
 
@@ -848,6 +851,22 @@ public class Hmml01002Logic extends Hmml010Logic {
 			hansokuUserDto = this.hansokuUserDao.selectById2(companyCd, tantouId);
 		}
 
+		//複数対応時の担当者を取得
+		List<HansokuUserDto> multipleHansokuUserList = null;
+		if(multipleTantouItems != null && multipleTantouItems.size() > 0) {
+			multipleHansokuUserList = new ArrayList<HansokuUserDto>();
+			for(StaffColDto multipleTantou : multipleTantouItems) {
+				if(!GrStr.isBlank(multipleTantou.getHaUserId())) {
+					HansokuUserDto multipleHansokuUser = this.hansokuUserDao.selectById2(companyCd, multipleTantou.getHaUserId());
+					multipleHansokuUserList.add(multipleHansokuUser);
+				}
+			}
+			//担当者1人の場合は複数扱いにしない
+			if(multipleHansokuUserList.size() <= 1) {
+				multipleHansokuUserList = null;
+			}
+		}
+
 		// 一番早い最終予約時間を取得する
 		Timestamp tmLastReserveTime = null;
 		GoodsDetailsDto dtoGoodsDetail = null;
@@ -878,7 +897,7 @@ public class Hmml01002Logic extends Hmml010Logic {
 				}
 			}
 		}
-		
+
 		//コースチケットの場合、goodsIdListにroundNoが入っているので別途selectedSalesMonthlyMembershipFeeTicketsDtoListから取得する。
 		if (selectedSalesMonthlyMembershipFeeTicketsDtoList != null) {
 			for(SalesMonthlyMembershipFeeTicketsDto smmftDto : selectedSalesMonthlyMembershipFeeTicketsDtoList) {
@@ -910,7 +929,7 @@ public class Hmml01002Logic extends Hmml010Logic {
 				courseTicketsGoodsIdList.add(salesCourseTicketsDetailsDto.getGoodsId());
 			}
 		}
-		
+
 		List<String> monthlyTicketsGoodsIdList = new ArrayList<String>();
 		if (selectedSalesMonthlyMembershipFeeTicketsDtoList != null) {
 			for(SalesMonthlyMembershipFeeTicketsDto salesMonthlyMembershipFeeTicketsDto : selectedSalesMonthlyMembershipFeeTicketsDtoList) {
@@ -952,6 +971,65 @@ public class Hmml01002Logic extends Hmml010Logic {
 		//特定機材により予約状況を設定する
 		resrvTimeList = this.setSpecificEquipmentStatus(resrvTimeList, companyCd, officeCd, reservationDate, calStTime, calEdTime, totalWorkTime,
 				rsvGdsGroupList, selectedSalesCourseTicketsDetailsDtoList, selectedSalesMonthlyMembershipFeeTicketsDtoList);
+
+		//担当者毎の判定を行い、予約できない場所がある場合上書きしていく。
+		if(hansokuUserDto != null && multipleHansokuUserList != null) {
+			for(HansokuUserDto multipleHansokuUser : multipleHansokuUserList) {
+
+				if(!hansokuUserDto.getHaUserId().equals(multipleHansokuUser.getHaUserId())){
+
+					//担当者毎の予約判定を行う
+					List<ReservationTimeDto> tempResrvTimeList;
+
+					tempResrvTimeList = getJudgeResrvTimeList(companyCd, officeCd, hansokuUserDto, reservationDate, calStTime, calEdTime,
+							reservMarginValue, reservMinuteValue, totalWorkTime,
+							psmReservationImpossibleOnTime, seatCount, rsvDtoList, tmLastReserveTime,
+							notNominateCapacity, true, reserveGoodsIdList);
+
+					//指名無しの場合は、予約開始から作業終了までの予約を一人のスタッフが対応できるか確認
+					if (tantouId == null && reserveGoodsIdList.size() > 0) {
+						this.hansokuUserReservationMap(companyCd, officeCd, reservationDate, calStTime, calEdTime,
+								reservMarginValue, reservMinuteValue, totalWorkTime,
+								psmReservationImpossibleOnTime, seatCount,
+								reserveGoodsIdList, rsvDtoList, tempResrvTimeList, tmLastReserveTime, notNominateCapacity);
+					}
+
+					//対応不可能商品のチェック
+					//チケット#2258の対応
+					this.checkNoHandleGoods(companyCd, officeCd, reservationDate
+							,calStTime, calEdTime
+							,totalWorkTime, goodsIdList
+							,tempResrvTimeList);
+
+					//特定機材により予約状況を設定する
+					tempResrvTimeList = this.setSpecificEquipmentStatus(resrvTimeList, companyCd, officeCd, reservationDate, calStTime, calEdTime, totalWorkTime,
+							rsvGdsGroupList, selectedSalesCourseTicketsDetailsDtoList, selectedSalesMonthlyMembershipFeeTicketsDtoList);
+
+					//突合処理
+					for(ReservationTimeDto resrvTime : resrvTimeList) {
+
+						//ベース側はOKを対象とする
+						if(resrvTime.isReservation()) {
+
+							//担当者毎側の同時間のOK以外が有った場合そのステータスに上書きする
+							for(ReservationTimeDto tempResrvTime : tempResrvTimeList) {
+								if(!tempResrvTime.isReservation()
+										&& GrDate.compareToTimestamp(resrvTime.getDate(), tempResrvTime.getDate()) == 0
+										&& GrDate.compareToTimestamp(resrvTime.getStartTime(), tempResrvTime.getStartTime()) == 0
+										&& GrDate.compareToTimestamp(resrvTime.getEndTime(), tempResrvTime.getEndTime()) == 0) {
+
+									resrvTime.setReservStatus(tempResrvTime.getReservStatus());
+								}
+							}
+						}
+
+					}
+
+				}
+
+			}
+		}
+
 
 		return resrvTimeList;
 	}
@@ -1058,7 +1136,7 @@ public class Hmml01002Logic extends Hmml010Logic {
 
     		}
 		}
-		
+
 		// 毎月のチケット
 		// 店舗の特定機材数量から今回予約する分を引く
 		if (selectedSalesMonthlyMembershipFeeTicketsDtoList != null) {
@@ -1173,7 +1251,7 @@ public class Hmml01002Logic extends Hmml010Logic {
 					workStart.add(Calendar.MINUTE, -1 * totalWorkTime.get(Calendar.MINUTE));
 					workStart.add(Calendar.SECOND, -1 * totalWorkTime.get(Calendar.SECOND));
 				}
-				
+
 				for(int j = 0; j < i; j++) {
 					ReservationTimeDto tmpTimeTable = rsvTimeList.get(j);
 					Calendar tmpStart = GrDate.cnvTimestamp2Calendar(tmpTimeTable.getStartTime());

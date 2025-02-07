@@ -856,13 +856,13 @@ public class Hmml01003Page extends Hmml010Page {
 				goodsIdList.add((String)rdDto.getGoodsId());
 			}
 		}
-		
+
 		if(serviceMonthlyMembershipItems != null) {
 			for (ReservationDetailsDto rdDto : serviceMonthlyMembershipItems) {
 				goodsIdList.add((String)rdDto.getGoodsId());
 			}
 		}
-		
+
 		serviceItems = null;
 		serviceMonthlyMembershipItems = null;
 
@@ -876,6 +876,22 @@ public class Hmml01003Page extends Hmml010Page {
 		if (!HmConst.PARAM_ON
 				.equals(this.hmCommonLogic.getStrParam(this.sCompanyCd, null, HmConst.HMMA090_AUTO_STAFF_ASSIGN_SETTING))) {
 			autoStaffAssignFlg = false;
+		}
+
+		//複数対応時の担当者を取得
+		List<HansokuUserDto> multipleHansokuUserList = null;
+		if(this.multipleTantouItems != null && this.multipleTantouItems.size() > 0) {
+			multipleHansokuUserList = new ArrayList<HansokuUserDto>();
+			for(StaffColDto multipleTantou : this.multipleTantouItems) {
+				if(!GrStr.isBlank(multipleTantou.getHaUserId())) {
+					HansokuUserDto multipleHansokuUser = this.hansokuUserDao.selectById2(this.sCompanyCd, multipleTantou.getHaUserId());
+					multipleHansokuUserList.add(multipleHansokuUser);
+				}
+			}
+			//担当者1人の場合は複数扱いにしない
+			if(multipleHansokuUserList.size() <= 1) {
+				multipleHansokuUserList = null;
+			}
 		}
 
 		if(!nomination && autoStaffAssignFlg) {
@@ -932,6 +948,21 @@ public class Hmml01003Page extends Hmml010Page {
 			this.tantouId = reservationTantou.getHaUserId();
 			this.tantouName = reservationTantou.getHaUserName();
 
+		}else if(multipleHansokuUserList != null){
+			//複数担当者
+			for(HansokuUserDto tantou : multipleHansokuUserList) {
+				//エラーメッセージ
+				ErrorMessageDto errorMessage = new ErrorMessageDto();
+				// 予約可能判定処理
+				if(!this.hmml01003Logic.isReservationCheck(this.sCompanyCd, this.sOfficeCd, tantou.getHaUserId(), this.reservationDate,
+								this.reservationStartTime, this.serviceTotalTime, this.calFastOpenTime, this.calLateCloseTime, this.rsvGoodsGroupDtoItems,
+								goodsIdList, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.kyaKaiinNo, null, errorMessage)) {
+					//予約不可
+					FacesMessageUtil.addErrorMessage(errorMessage.getMessageId(), errorMessage.getArgs());
+					return null;
+				}
+			}
+
 		}else {
 			//指名あり
 			//指名なし 担当者自動振り分けなし
@@ -965,7 +996,7 @@ public class Hmml01003Page extends Hmml010Page {
 
 		// 予約登録・メール送信
 		try {
-			this.hmml01003Logic.registReservation(this, this.kokyakuLoginDto, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, nomination);
+			this.hmml01003Logic.registReservation(this, this.kokyakuLoginDto, this.selectedSalesCourseTicketsDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, nomination, multipleHansokuUserList);
 			this.mailSendFailFlg = false;
 		} catch (Exception ex) {
 			// 予約完了メール送信エラー時の処理をここに書く

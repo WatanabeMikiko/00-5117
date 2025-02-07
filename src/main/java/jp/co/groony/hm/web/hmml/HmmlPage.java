@@ -33,6 +33,8 @@ import jp.co.groony.hm.web.hmml.hmml010.Hmml01003Page;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01004Page;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01005Page;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01006Page;
+import jp.co.groony.hm.web.hmml.hmml010.Hmml01015Page;
+import jp.co.groony.hm.web.hmml.hmml010.Hmml01016Page;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01030Page;
 import jp.co.groony.hm.web.hmml.hmml010.Hmml01090Page;
 import jp.co.groony.hm.web.hmml.hmml020.Hmml02000Page;
@@ -43,6 +45,8 @@ import jp.co.groony.hm.web.hmml.hmml030.Hmml03003Page;
 import jp.co.groony.hm.web.hmml.hmml030.Hmml03004Page;
 import jp.co.groony.hm.web.hmml.hmml030.Hmml03005Page;
 import jp.co.groony.hm.web.hmml.hmml030.Hmml03006Page;
+import jp.co.groony.hm.web.hmml.hmml030.Hmml03015Page;
+import jp.co.groony.hm.web.hmml.hmml030.Hmml03016Page;
 import jp.co.groony.hm.web.hmml.hmml030.Hmml03030Page;
 import jp.co.groony.hm.web.hmml.hmml030.Hmml03090Page;
 import jp.co.groony.util.GrFile;
@@ -482,6 +486,10 @@ public abstract class HmmlPage extends HmPage {
 			return Hmml03005Page.class;
 		}else if(Hmml01006Page.class.equals(webClass)){
 			return Hmml03006Page.class;
+		}else if(Hmml01015Page.class.equals(webClass)){
+			return Hmml03015Page.class;
+		}else if(Hmml01016Page.class.equals(webClass)){
+			return Hmml03016Page.class;
 		}else if(Hmml01030Page.class.equals(webClass)){
 			return Hmml03030Page.class;
 		}else if(Hmml01090Page.class.equals(webClass)){

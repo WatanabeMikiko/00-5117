@@ -65,11 +65,16 @@ xml:lang="ja" lang="ja">
 								<div class="photoText">
 									<h4><span id="haUserName-10" te:omittag="true"/>&nbsp;<span class="txt-en">[No name]</span></h4>
 									<p><span id="haUserProfile" te:omittag="true"/></p>
+<span id="isNotAccompanyFlag-1" te:omittag="true">
 <span id="isNotCustomizeCompany-2" te:omittag="true">
 									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2None2" id="doHmml01002Link" onclick="dummy"><span class="btntext"><span class="bt_word">指名なし</span><span class="bt_translation">No requests</span></span></a>
 </span>
 <span id="isCustomizeCompany-2" te:omittag="true">
 									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2None" id="doHmml01002Link" onclick="dummy"><span class="btntext"><span class="bt_word">希望なし</span><span class="bt_translation">No requests</span></span></a>
+</span>
+</span>
+<span id="isAccompanyFlag-1" te:omittag="true">
+									<input type="checkbox" id="selectFlag-1"/>
 </span>
 								</div>
 </span>
@@ -79,6 +84,7 @@ xml:lang="ja" lang="ja">
 								<div class="photoText">
 									<h4><span id="haUserName-10" te:omittag="true"/></h4>
 									<p><span id="haUserProfile" te:omittag="true"/></p>
+<span id="isNotAccompanyFlag-2" te:omittag="true">
 <span id="isNotCustomizeCompany-3" te:omittag="true">
 								<span id="isNotShopMessageConvert-2" te:omittag="true">
 									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2" id="doHmml01002Link" onclick="dummy"><span class="btntext"><span class="bt_word">指名して次へ</span><span class="bt_translation">Assign</span></span></a>
@@ -90,6 +96,10 @@ xml:lang="ja" lang="ja">
 <span id="isCustomizeCompany-3" te:omittag="true">
 									<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2Select" id="doHmml01002Link" onclick="dummy"><span class="btntext"><span class="bt_word">選択して次へ</span><span class="bt_translation">Select</span></span></a>
 </span>
+</span>
+<span id="isAccompanyFlag-2" te:omittag="true">
+									<input type="checkbox" id="selectFlag-2"/>
+</span>
 								</div>
 </span>
 <span id="isNotNullHaUserImage" te:omittag="true">
@@ -97,17 +107,23 @@ xml:lang="ja" lang="ja">
 								<div class="photoText">
 									<h4><span id="haUserName-10" te:omittag="true"/></h4>
 									<p><span id="haUserProfile" te:omittag="true"/></p>
+<span id="isNotAccompanyFlag-3" te:omittag="true">
 									<span id="isNotShopMessageConvert-3" te:omittag="true">
 										<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2" id="doHmml01002Link" onclick="dummy"><span class="btntext"><span class="bt_word">指名して次へ</span><span class="bt_translation">Assign</span></span></a>
 									</span>
 									<span id="isShopMessageConvert-3" te:omittag="true">
 										<input type="submit" id="doHmml01002"  style="display:none;"/><a class="btnWS btnStep2" id="doHmml01002Link" onclick="dummy"><span class="btntext"><span class="bt_word">選択して次へ</span><span class="bt_translation">Assign</span></span></a>
 									</span>
+</span>
+<span id="isAccompanyFlag-3" te:omittag="true">
+									<input type="checkbox" id="selectFlag-3"/>
+</span>
 								</div>
 </span>
 </span>
 </span>
 								</span>
+<!-- 								<input type="hidden" id="selectFlag"/> -->
 							</td>
 						</tr>
 					</tbody>
@@ -116,6 +132,10 @@ xml:lang="ja" lang="ja">
 			<!-- contentsContainer -->
 
 				<div class="clearfix">
+<span id="isAccompanyFlag-4" te:omittag="true">
+					<a class="btnWSL btnBack"  onclick="linkSubmit('doAccompanyNext');" title="次へ"><span class="btntext"><span class="bt_word">次へ</span><span class="bt_translation">Next</span></span></a>
+					<input type="submit" id="doAccompanyNext"  style="display:none;"/>
+</span>
 <input type="submit" id="doHmml01000"  style="display:none;"/><a class="btnWSL btnBack"  onclick="linkSubmit('doHmml01000');"><span class="btntext"><span class="bt_word">戻る</span><span class="bt_translation">Back</span></span></a>
 				</div>
 
@@ -124,6 +144,8 @@ xml:lang="ja" lang="ja">
 
 	<input type="hidden" id="customizeHotyogaFlg"/>
 	<input type="hidden" id="customizeOMGFlg"/>
+
+	<input type="hidden" id="accompanyCount"/>
 
 </form>
 
