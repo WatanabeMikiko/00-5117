@@ -360,20 +360,21 @@ public class Hmml01001Page extends Hmml010Page {
 		for(StaffRowDto row : this.rowItems) {
 			for(StaffColDto col : row.getColItems()) {
 				if(col.isSelectFlag()) {
-					if(this.multipleTantouItems.size() < this.accompanyCount) {
+					//TODO:上限処理一旦撤回
+					//if(this.multipleTantouItems.size() < this.accompanyCount) {
 						this.multipleTantouItems.add(col);
 						if(notNominateTantou == null && GrStr.isBlank(col.getHaUserId())) {
 							notNominateTantou = col;
 						}else if(nominateTantou == null) {
 							nominateTantou = col;
 						}
-					}
+					//}
 				}
 			}
 		}
 
 		if(this.multipleTantouItems.size() == 0) {
-			//未選択 TODO:要メッセージ処理
+			FacesMessageUtil.addWarnMessage("Wapp5025");
 			return null;
 		}
 
