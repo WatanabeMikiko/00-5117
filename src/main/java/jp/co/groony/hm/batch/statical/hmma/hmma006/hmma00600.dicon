@@ -123,4 +123,24 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
+	<!-- 販売済コースチケット明細TBL DAO -->
+	<component name="salesCourseTicketsDetailsDao" class="jp.co.groony.hm.dao.SalesCourseTicketsDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上明細TBL DAO -->
+	<component name="salesDetailsDao" class="jp.co.groony.hm.dao.SalesDetailsDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 売上TBL DAO -->
+	<component name="salesDao" class="jp.co.groony.hm.dao.SalesDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<component name="kokyakuOfficeMappingDao" class="jp.co.groony.hm.dao.KokyakuOfficeMappingDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+	<!-- 年代マスタDAO -->
+	<component name="generationDao" class="jp.co.groony.hm.dao.GenerationDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
 </components>
