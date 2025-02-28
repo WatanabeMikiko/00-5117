@@ -188,4 +188,12 @@ public abstract class Hmms085Page extends HmmsPage{
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.CUSTOMIZE_OLIVESPA));
 	}
 
+	/**
+	 * Hmma08552Log（LiveMembersオリーブスパ用現在予約可能）のログカスタマイズ判定
+	 * @return
+	 */
+	public boolean isCustomizeHmma08552Log(Integer companyCd) {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(companyCd, null, HmConst.CUSTOMIZE_HMMS08552LOG));
+	}
+
 }

@@ -8743,6 +8743,11 @@ public class HmConst {
 	 */
 	public static final String CUSTOMIZE_RESERVATION_ACCOMPANY_INQUIRIES = "customize.reservation.accompany.inquiries";
 
+	/**
+	 * Hmma08552Log（LiveMembersオリーブスパ用現在予約可能）のログカスタマイズ
+	 */
+	public static final String CUSTOMIZE_HMMS08552LOG = "customize.hmms08552log";
+
 /*----------------------------------------------*/
 /* 環境変数名									*/
 /*----------------------------------------------*/

@@ -74,12 +74,13 @@ public class Hmms08552Page extends Hmms085Page {
 
 		Integer retCd = RET_OK;
 
+		Integer companyCd = null;
 		Integer reservable = null;
 
 		try {
 
 			// requestパラメータより、会社コードを取得。
-			Integer companyCd = Integer.valueOf( this.request.getParameter( "companyCd" ) );
+			companyCd = Integer.valueOf( this.request.getParameter( "companyCd" ) );
 			// requestパラメータより、店舗コードを取得。
 			Integer officeCd = Integer.valueOf( this.request.getParameter( "officeCd" ) );
 			// requestパラメータより、顧客コードを取得。
@@ -107,6 +108,10 @@ public class Hmms08552Page extends Hmms085Page {
 			//顧客LiveMembersアプリ登録情報取得
 			KokyakuLmappRegistrationDto kokyakuLmappRegistration = this.hmms08552Logic.getKokyakuLmappRegistration(companyCd, officeCd, kokyakuCd, appPassword);
 
+			if(kokyakuLmappRegistration == null) {
+				throw new Exception("顧客LiveMembersアプリ登録情報なし companyCd:" + companyCd + " kokyakuCd:" + kokyakuCd);
+			}
+
 			if(!HmConst.KOKYAKU_LMAPP_REGISTRATION_USE.equals(kokyakuLmappRegistration.getAppStatusKbn())) {
 				throw new Exception("アプリ状態区分 利用中以外 companyCd:" + companyCd + " kokyakuCd:" + kokyakuCd + " appStatusKbn:" + kokyakuLmappRegistration.getAppStatusKbn());
 			}
@@ -127,6 +132,10 @@ public class Hmms08552Page extends Hmms085Page {
 		HashMap<String, Object> map = new HashMap<String, Object>();
 		map.put("retCd", retCd);
 		if(reservable != null)map.put("reservable", reservable);
+
+		if(this.isCustomizeHmma08552Log(companyCd)) {
+			logger.info("hmms08552log" + "\n" + this.getParameterLog() + "\nresponse\nretCd:" + retCd + "\nreservable:" + reservable);
+		}
 
 		// 処理結果出力。
 		this.responseWrite(JSON.encode(map));
