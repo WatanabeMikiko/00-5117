@@ -546,9 +546,31 @@ function kokyakuLink(){
 				</td>
 				<td rowspan="2" class="vTop tableBackBottom" style="width:203px;">
 					<p class="tableTitle">サービス</p>
-					<iframe name="goodsFrame" id="goodsFrame" style="width:203px; height:430px;" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="no">
+					<iframe name="goodsFrame" id="goodsFrame" style="width:203px; height:385px;" src="dummy" framespacing="0" frameborder="0" border="0" scrolling="no">
 					商品一覧
 					</iframe>
+					<span id="isCustomizeReservationAccompanyInquiries-1" te:omittag="true">
+						<div class="pt5 pb3 btn_box-2c">
+							<div>
+								<a onclick="setRegistData();linkSubmit('doHmma02823');" class="btn_two_left" shape="rect" style="width: 74px;">同行者追加</a>
+								<input type="submit" id="doHmma02823" style="display:none;"/>
+							</div>
+							<div>
+								<span id="isDoHmma02825LinkEnabled" te:omittag="true">
+									<a onclick="setRegistData();linkSubmit('doHmma02825');" class="btn_two_right" shape="rect" style="width: 60px;">編集</a>
+									<input type="submit" id="doHmma02825" style="display:none;"/>
+									<div id="doHmma02825Editicon" class="editicon" style="dummy"><img src="../../../img/hmma000/ico_warning.png" style="width: 23px;" /></div>
+								</span>
+								<span id="isNotDoHmma02825LinkEnabled" te:omittag="true">
+									<a class="btn_two_right disabled" shape="rect" style="width: 60px;">編集</a>
+								</span>
+
+							</div>
+						</div>
+						<div class="pt3">
+							<!-- <a id="" onclick="" class="btn_s btn_13c_s centerAuto" shape="rect">確認項目</a> -->
+						</div>
+					</span>
 				</td>
 				<td rowspan="2" class="fontZero" style="width:1px; background:#babbb3;"><img src="../../../img/hmma/other/space.gif" width="1" />
 				</td>

@@ -15,6 +15,7 @@ import jp.co.groony.hm.dto.KarteDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.hm.dto.ProcessRoundDto;
+import jp.co.groony.hm.dto.ReservationAccompanyDto;
 import jp.co.groony.hm.dto.ReservationCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
@@ -405,7 +406,7 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 	public void updateReservation(ReservationDto rDto, List<String> grpList, List<String> gdsList, HansokuUserDto huDto,
 			List<HansokuUserExpReservationDto> tantouIdItems, Timestamp reservationDate, Timestamp startTime, List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
 			List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems,
-			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems) {
+			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems, List<ReservationAccompanyDto> reservationAccompanyItems) {
 
 		//変更前予約
 		ReservationDto preReservationDto = null;
@@ -1034,6 +1035,26 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
     		}
 		}
 
+		//同行者
+		if(this.hmCommonLogic.isCustomizeReservationAccompanyInquiries(rDto.getCompanyCd())) {
+			this.reservationAccompanyDao.deleteByReservationCd(rDto.getCompanyCd(), rDto.getOfficeCd(), rDto.getTermId(), rDto.getReservationCd());
+			if(reservationAccompanyItems != null) {
+				for(ReservationAccompanyDto reservationAccompany : reservationAccompanyItems) {
+					if(reservationAccompany.getKokyakuCd() != null) {
+						reservationAccompany.setCompanyCd(rDto.getCompanyCd());
+						reservationAccompany.setOfficeCd(rDto.getOfficeCd());
+						reservationAccompany.setTermId(rDto.getTermId());
+						reservationAccompany.setReservationCd(rDto.getReservationCd());
+						reservationAccompany.setRegUser(huDto.getHaUserId());
+						reservationAccompany.setRegDate(GrDate.getSysTimestamp());
+						reservationAccompany.setUpdUser(huDto.getHaUserId());
+						reservationAccompany.setTimestamp(GrDate.getSysTimestamp());
+						this.reservationAccompanyDao.insert(reservationAccompany);
+					}
+				}
+			}
+		}
+
 		//予約変更履歴
 		this.insertReservationChangeLog(2,
 				preReservationDto, rDto,
@@ -1105,6 +1126,18 @@ public class Hmma02804Logic extends Hmma028RegistReservationLogic {
 	 */
 	public int updateForKyaPrimaryKokyakuCd(Integer companyCd, Integer kokyakuCd){
 		return this.kokyakuDao.updateForKyaPrimaryKokyakuCd(companyCd, kokyakuCd);
+	}
+
+	/**
+	 * 同行者取得
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return
+	 */
+	public List<ReservationAccompanyDto> getReservationAccompany(Integer companyCd, Integer officeCd, String termId, Long reservationCd){
+		return this.reservationAccompanyDao.selectByReservationCd(companyCd, officeCd, termId, reservationCd);
 	}
 
 }

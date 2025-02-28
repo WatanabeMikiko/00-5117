@@ -652,7 +652,19 @@ ________________________________________________________________________________
 .btn_large4:hover 	{ background:url(../../../img/hmma/buttons/btn_large4_on.png) no-repeat; text-decoration:none; color:#333333;}
 .btn_large4:active 	{ background:url(../../../img/hmma/buttons/btn_large4_down.png) no-repeat; color:#333333; }
 
-
+.btn_box-2c									{display: flex; justify-content: center;}
+.btn_box-2c .btn_two_left,
+.btn_box-2c .btn_two_right					{color: #333; border: 1px solid #333; background: linear-gradient(180deg, rgba(248, 249, 247, 1), rgba(226, 226, 218, 1)); box-shadow: 0px 1px 0px 0px rgba(0, 0, 0, 0.2); padding: 2px 7px; text-align: center; text-decoration: none; display: inline-block;}
+.btn_box-2c .btn_two_left					{border-radius: 4px 0px 0px 4px;}
+.btn_box-2c .btn_two_right					{border-radius: 0 4px 4px 0px;margin-left: -1px;}
+.btn_box-2c .btn_two_left:hover,
+.btn_box-2c .btn_two_right:hover			{background: linear-gradient(180deg, rgb(254 254 254), rgba(248, 249, 247, 1));}
+.btn_box-2c .btn_two_left:active,
+.btn_box-2c .btn_two_right:active			{background: linear-gradient(180deg, rgb(219 219 213), rgb(218 219 211)); box-shadow: inset 0px 1px 1px 0px rgba(0, 0, 0, 0.3);}
+.btn_box-2c .btn_two_right.disabled			{cursor: default;}
+.btn_box-2c .btn_two_right.disabled:hover	{background: linear-gradient(180deg, rgba(248, 249, 247, 1), rgba(226, 226, 218, 1));}
+.btn_box-2c div:nth-child(2)				{position: relative;}
+.btn_box-2c .editicon						{position: absolute; right: -8px; top: -5px;}
 
 
 

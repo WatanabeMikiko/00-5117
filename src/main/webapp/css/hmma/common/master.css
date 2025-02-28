@@ -4251,3 +4251,13 @@ ul.groupTabContainer li.stay a{
 .pdfmanual li img							{float:left;}
 .pdfmanual li span							{display:block; width:120px; float:right; margin-top:1px;}
 
+
+/* 背景白のテーブル
+----------------------------------------------------------- */
+.whitelist{width: 100%;}
+.whitelist table td.list_01			{padding: 10px; background: #fff; border-bottom: 1px solid #babbb3;}
+.whitelist table td.list_02			{padding: 10px; background: #fff; border-right: 1px solid #babbb3; border-bottom: 1px solid #babbb3;}
+.whitelist table td.list_right		{background: #fff; border-bottom: 1px solid #babbb3; height: 56px;}
+.whitelist table td a.delete		{display: block; height: 100%; background: url('../../../img/hmma/buttons/btn_sort_delete_off.png') no-repeat center center; cursor: pointer; text-indent: -9999px;}
+.whitelist table td label			{display: inline-block; padding: 2px 5px;}
+

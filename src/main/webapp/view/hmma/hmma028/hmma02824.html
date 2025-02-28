@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:te="http://www.seasar.org/teeda/extension"
+xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>新規会員ダイアログ</title>
+
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/jquery/jquery.ah-placeholder-master/jquery.ah-placeholder.js"></script>
+
+<script type="text/javascript" language="JavaScript" src="../../../js/hm.js"></script>
+<script type="text/javascript" language="JavaScript" src="../../../js/hmma/blankWindow.js"></script>
+<script type="text/javascript" language="javascript" src="../../../js/hmma/hmma028/hmma02803.js"></script>
+
+<link rel="stylesheet" href="../../../css/hmma/common/reset.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/master.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/button.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/common/blankWindow.css" type="text/css" />
+<link rel="stylesheet" href="../../../css/hmma/hm028/hm028.css" type="text/css" />
+<link rel="shortcut icon" href="../../../img/ico/favicon.ico" />
+
+<span id="isinsertFlg" te:omittag="true">
+<script type="text/javascript">
+<!--
+window.onload = function(){
+	if(document.getElementById("kyaPublicKaiinNoDisp").value == ""){
+		window.alert("会員番号未入力で顧客情報を登録しました。");
+	}else{
+		window.alert("会員番号 " + document.getElementById("kyaPublicKaiinNoDisp").value + " で顧客情報を登録しました。");
+	}
+
+	if($("#rezeptLinkUrl").val() != ""){
+		window.open($("#rezeptLinkUrl").val());
+		$("#rezeptLinkUrl").val("");
+	}
+
+	linkSubmit("doNext");
+	document.getElementById("kyaNameSei").focus();
+
+}
+-->
+</script>
+</span>
+
+<span id="iswindowCloseFlg" te:omittag="true">
+<script type="text/javascript">
+<!--
+window.onload = function(){
+	parent.parent.$('#doCreate').click();
+}
+-->
+</script>
+</span>
+
+</head>
+<body>
+<form id="hmma02824Form" onSubmit="return doubleSubmitChk();">
+<div id="messageDisp" style="dummy">
+<!-- 標準メッセージ -->
+<table summary="">
+<tr>
+	<td class="c_message"><label id="message"/></td>
+	<td><span id="messages" class="stames"></span></td>
+</tr>
+</table>
+<hr/>
+</div>
+
+<div id="bwTitleContainer" class="clearfix">
+	<p class="bwH1"><span id="reservationStartTime" te:omittag="true"/>からのご予約</p>
+	<p class="bwH1Right fGray">施術：<span id="haUserName" te:omittag="true"/></p>
+</div>
+
+<div class="subNavigation tableBack">
+	<ul><li>
+			<a id="barChart" onclick="linkSubmit('doHmma02823');" class="" shape="rect">会員様</a>
+			<input type="submit" id="doHmma02823" style="display:none;"/>
+		</li><li>
+			<a id="lineChart" onclick="linkSubmit('doHmma02824');" class="stay" shape="rect">新規のお客様</a>
+			<input type="submit" id="doHmma02824" style="display:none;"/>
+		</li></ul>
+</div>
+
+<div class="tableBack pt10 pr15 pb10 pl15">
+	<table>
+		<tr>
+			<td class="vTop pr10 pt8">
+				<img src="../../../img/hmma028/plusmember.png" />
+				<p class="mb5 f10">
+					●フリガナを入力しておくと検索に便利です<br />
+					●顧客の削除は「顧客管理」から行います<br />
+				</p>
+				<p class="mb5 f10">
+					※<span class="hissu">(※)</span>は必須項目です。<br />
+				</p>
+			</td>
+			<td class=" vTop">
+				<table class="normalTable">
+					<tbody>
+						<tr id="isRezeptLinkMode">
+							<th width="70"  class="nowrap">
+								<p class="f14">保険区分<span class="hissu">(※)</span></p>
+							</th>
+							<td colspan="3">
+								<select id="insuranceKbn" style="width:170px;"><option value="0"/></select>
+								<span id="insuranceKbnMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70" class="nowrap">
+								<p class="f14">姓<span class="hissu">(※)</span></p>
+							</th>
+							<td>
+								<input type="text" id="kyaNameSei" class="inputText jq-placeholder" style="width:170px; height:28px; font-size:24px;" title="姓" onkeypress="enterCancel(event||window.event);"/>
+								<span id="kyaNameSeiMessage" class="valimes"/>
+							</td>
+							<th width="70"  class="nowrap">
+								<p class="f14">名</p>
+							</th>
+							<td>
+								<input type="text" id="kyaNameMei" class="inputText" style="width:170px; height:28px; font-size:24px;" title="名" onkeypress="enterCancel(event||window.event);"/>
+								<span id="kyaNameMeiMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70"  class="nowrap">
+								<p class="f14">フリガナ<span class="hissu">(※)</span></p>
+							</th>
+							<td colspan="3">
+								<input type="text" id="kyaFurigana" class="inputText jq-placeholder" style="width:454px; height:28px; font-size:24px;" title="フリガナ" onkeypress="enterCancel(event||window.event);"/>
+								<span id="kyaFuriganaMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70"  class="nowrap">
+								<p>性別</p>
+							</th>
+							<td>
+								<select id="kyaSex" style="width:170px;"><option value="0"/></select>
+							</td>
+							<th width="70" class="nowrap">
+								<p>電話番号</p>
+							</th>
+							<td>
+								<input id="kyaTel" type="text" class="inputText" style="width:170px;" title="電話番号" onkeypress="enterCancel(event||window.event);"/>
+								<span id="kyaTelMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70"  class="nowrap">
+								<p>生年月日</p>
+							</th>
+							<td colspan="3">
+								<select id="kyaNendai" class="f16"/>
+								代　　
+								<select id="kyaBirthdayYear"  class="f16" onblur="setKyaBirthday();" style="width:100px;">
+									<option value="0"/>
+								</select>
+								年
+								<select id="kyaBirthdayMonth" class="f16" onblur="setKyaBirthday();">
+									<option value="0"/>
+								</select>
+								月
+								<select id="kyaBirthdayDay" class="f16" onblur="setKyaBirthday();">
+									<option value="0"/>
+								</select>
+								日
+								<input type="hidden" id="kyaBirthday" title="生年月日"/>
+								<span id="kyaBirthdayMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70" class="nowrap">
+								<p>メールアドレス</p>
+							</th>
+							<td colspan="3">
+								<input type="text" id="kyaMailAddress" class="inputText" style="width:170px;" title="メールアドレス" onkeypress="enterCancel(event||window.event);"/>
+								<span id="kyaMailAddressMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70" class="nowrap">
+								<p>会員番号</p>
+							</th>
+							<td colspan="3">
+    						<a class="btn_s btn_9c_s" style="display:inline-block;" shape="rect" onclick="linkSubmit('doPublicKaiinNo')">会員番号自動発行</a>
+    						<input type="submit" id="doPublicKaiinNo" style="display:none;"/>
+								<br/>
+								<input type="text" id="kyaPublicKaiinNo" class="inputText" style="width:170px;" title="会員番号" onkeypress="enterCancel(event||window.event);"/>
+								<span id="kyaPublicKaiinNoMessage" class="valimes"/>
+							</td>
+						</tr>
+						<tr>
+							<th width="70" class="nowrap">
+								<p>DM配信</p>
+							</th>
+							<td colspan="3">
+								<input type="checkbox" id="kyaDmFlg" checked="checked"/>DM配信の対象者とする<br/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+<div class="tableBackTop pt15 pl25 pr25">
+	<table width="100%">
+		<tr>
+			<td width="100">
+			</td>
+			<td colspan="3" align="center">
+				<table>
+					<tr>
+						<td width="160">
+							<a class="btn btn_large1" onclick="linkSubmit('doBack')">戻る</a>
+							<input type="submit" id="doBack" style="display:none;"/>
+						</td>
+						<td width="160">
+							<a class="btn btn_large1 bold" onclick="kyaInsert();">同行者編集へ</a>
+							<input type="submit" id="doKyaInsert" style="display:none;"/>
+							<input type="submit" id="doNext" style="display:none;"/>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td width="100">
+			</td>
+		</tr>
+	</table>
+</div>
+
+<input type="hidden" id="reservationDialogKbn-100" />
+<input type="hidden" id="officeCd-100" />
+<input type="hidden" id="haUserId-100" />
+<input type="hidden" id="haUserName-100" />
+<input type="hidden" id="openDate-100" />
+<input type="hidden" id="selectTime-100" />
+
+<input type="hidden" id="insertFlg" />
+<input type="hidden" id="kyaPublicKaiinNoDisp" />
+<input type="hidden" id="publicKaiinNoDigitOverFlg" />
+
+<input type="hidden" id="reservationFrameKbn-100"/>
+
+<input type="hidden" id="rezeptLinkMode" />
+<input type="hidden" id="rezeptLinkUrl" />
+<input type="hidden" id="insuranceKbnDisp" />
+
+<input type="hidden" id="kyaNameSeiHint" />
+<input type="hidden" id="kyaFuriganaHint" />
+
+<input type="hidden" id="kokyakuRegistLinkFlag"/>
+
+<input type="hidden" id="viewKbn" />
+<input type="hidden" id="staffViewStartDate"/>
+<input type="hidden" id="todayReservationFlg"/>
+
+<input type="hidden" id="hmma02823Hmma02824BackHmma02825Flag"/>
+
+</form>
+</body></html>

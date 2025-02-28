@@ -28,6 +28,8 @@ import jp.co.groony.hm.dao.KokyakuDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dao.PosSystemManageCompanyDao;
 import jp.co.groony.hm.dao.PosSystemManageDao;
+import jp.co.groony.hm.dao.ReservationAccompanyDao;
+import jp.co.groony.hm.dao.ReservationAccompanyLmDao;
 import jp.co.groony.hm.dao.ReservationChangeLogDao;
 import jp.co.groony.hm.dao.ReservationCourseTicketProcessChargeDao;
 import jp.co.groony.hm.dao.ReservationDao;
@@ -59,6 +61,8 @@ import jp.co.groony.hm.dto.PosSystemManageCompanyDto;
 import jp.co.groony.hm.dto.PosSystemManageDto;
 import jp.co.groony.hm.dto.ProcessDetailsDto;
 import jp.co.groony.hm.dto.ProcessRoundDto;
+import jp.co.groony.hm.dto.ReservationAccompanyDto;
+import jp.co.groony.hm.dto.ReservationAccompanyLmDto;
 import jp.co.groony.hm.dto.ReservationChangeLogDto;
 import jp.co.groony.hm.dto.ReservationCourseTicketProcessChargeDto;
 import jp.co.groony.hm.dto.ReservationDetailsChangeLogDto;
@@ -301,6 +305,16 @@ public class Hmma028Logic extends HmmaLogic {
 	 * 電子カルテビューティー診断情報Dao
 	 */
 	public KarteFeatureBeautyDiagnosisDao karteFeatureBeautyDiagnosisDao;
+
+	/**
+	 * 予約同行者 Dao
+	 */
+	public ReservationAccompanyDao reservationAccompanyDao;
+
+	/**
+	 * 予約同行者LM DAO
+	 */
+	public ReservationAccompanyLmDao reservationAccompanyLmDao;
 
 /*----------------------------------------------*/
 /* メソッド										*/
@@ -1360,11 +1374,12 @@ public class Hmma028Logic extends HmmaLogic {
 	 */
 	public void insertReservation(ReservationDto rDto, List<String> grpList, List<String> gdsList, HansokuUserDto huDto,
 			List<HansokuUserExpReservationDto> tantouIdItems, Timestamp reservationDate, Timestamp startTime, List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
-			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems, List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, String memo) {
+			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems, List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, String memo,
+			List<ReservationAccompanyDto> reservationAccompanyItems) {
 
 		insertReservation(rDto, grpList, gdsList, huDto,
 				tantouIdItems, reservationDate, startTime, selectedSalesCourseTicketsDetailsDtoItems,
-				goodsTantouReservationDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems, false, memo);
+				goodsTantouReservationDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems, false, memo, reservationAccompanyItems);
 
 	}
 
@@ -1380,7 +1395,8 @@ public class Hmma028Logic extends HmmaLogic {
 	 */
 	public void insertReservation(ReservationDto rDto, List<String> grpList, List<String> gdsList, HansokuUserDto huDto,
 			List<HansokuUserExpReservationDto> tantouIdItems, Timestamp reservationDate, Timestamp startTime, List<SalesCourseTicketsDetailsDto> selectedSalesCourseTicketsDetailsDtoItems,
-			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems,List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, boolean multiReservationFlg, String memo) {
+			List<ReservationDetailsDto> goodsTantouReservationDetailsDtoItems,List<SalesMonthlyMembershipFeeTicketsDto> selectedSalesMonthlyMembershipFeeTicketsDtoItems, boolean multiReservationFlg, String memo,
+			List<ReservationAccompanyDto> reservationAccompanyItems) {
 
 		// サービスの略称を設定する
 		reservationLogic.setAbbreviateName(rDto, gdsList, selectedSalesCourseTicketsDetailsDtoItems, selectedSalesMonthlyMembershipFeeTicketsDtoItems);
@@ -1849,6 +1865,23 @@ public class Hmma028Logic extends HmmaLogic {
 			}
 		}
 
+		//同行者
+		if(this.hmCommonLogic.isCustomizeReservationAccompanyInquiries(rDto.getCompanyCd()) && reservationAccompanyItems != null) {
+			for(ReservationAccompanyDto reservationAccompany : reservationAccompanyItems) {
+				if(reservationAccompany.getKokyakuCd() != null) {
+					reservationAccompany.setCompanyCd(rDto.getCompanyCd());
+					reservationAccompany.setOfficeCd(rDto.getOfficeCd());
+					reservationAccompany.setTermId(rDto.getTermId());
+					reservationAccompany.setReservationCd(rDto.getReservationCd());
+					reservationAccompany.setRegUser(huDto.getHaUserId());
+					reservationAccompany.setRegDate(GrDate.getSysTimestamp());
+					reservationAccompany.setUpdUser(huDto.getHaUserId());
+					reservationAccompany.setTimestamp(GrDate.getSysTimestamp());
+					this.reservationAccompanyDao.insert(reservationAccompany);
+				}
+			}
+		}
+
 		//予約変更履歴
 		// this.insertReservationChangeLog(1, null, rDto, null, goodsTantouReservationDetailsDtoItems, null, selectedSalesCourseTicketsDetailsDtoItems, huDto);
 
@@ -2025,7 +2058,7 @@ public class Hmma028Logic extends HmmaLogic {
 
 	/**
 	 * チケットの施術時間にスタッフ毎の施術目安時間調整を追加
-	 * 
+	 *
 	 * @author shrinidhi
 	 *
 	 * @param sctdList 販売済コースチケット明細リスト
@@ -3335,4 +3368,18 @@ public class Hmma028Logic extends HmmaLogic {
     		}
 		}
 	}
+
+	/**
+	 * 予約コードから予約同行者LMを取得
+	 * @param companyCd
+	 * @param officeCd
+	 * @param termId
+	 * @param reservationCd
+	 * @return
+	 */
+	public List<ReservationAccompanyLmDto> getReservationAccompanyLm(Integer companyCd, Integer officeCd, String termId, Long reservationCd){
+
+		return this.reservationAccompanyLmDao.selectByReservationCd(companyCd, officeCd, termId, reservationCd);
+	}
+
 }

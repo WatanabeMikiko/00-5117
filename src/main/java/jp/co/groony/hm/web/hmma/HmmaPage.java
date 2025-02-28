@@ -1262,4 +1262,13 @@ public abstract class HmmaPage extends HmPage {
 	public boolean isCustomizeNetSalesReport() {
 		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.HMMA021_CUSTOMIZE_NET_SALES));
 	}
+
+	/**
+	 * 予約同行者機能及び予約項目機能カスタマイズ
+	 * @return
+	 */
+	public boolean isCustomizeReservationAccompanyInquiries() {
+		return HmConst.PARAM_ON.equals(this.hmCommonLogic.getStrParam(this.getHansokuUserDto().getCompanyCd(), null, HmConst.CUSTOMIZE_RESERVATION_ACCOMPANY_INQUIRIES));
+	}
+
 }

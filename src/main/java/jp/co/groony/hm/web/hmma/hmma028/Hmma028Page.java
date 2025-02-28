@@ -14,6 +14,7 @@ import org.seasar.teeda.extension.annotation.validator.Required;
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
+import jp.co.groony.hm.dto.ReservationAccompanyDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
 import jp.co.groony.hm.logic.TenpoGroupLogic;
 import jp.co.groony.hm.web.hmma.HmmaPage;
@@ -50,7 +51,7 @@ public abstract class Hmma028Page extends HmmaPage{
 	 */
 	@SubapplicationScope
 	public Integer officeCd;
-	
+
 	/**
 	 * smmfgNo
 	 */
@@ -283,6 +284,12 @@ public abstract class Hmma028Page extends HmmaPage{
 	@SubapplicationScope
 	public String rsvTantouName;
 
+	/**
+	 * 同行者リスト
+	 */
+	@SubapplicationScope
+	public List<ReservationAccompanyDto> reservationAccompanyItems;
+
 /*----------------------------------------------*/
 /* ロジック										*/
 /*----------------------------------------------*/
@@ -418,7 +425,7 @@ public abstract class Hmma028Page extends HmmaPage{
 		}
 		return message;
 	}
-	
+
 	/**
 	 * 顧客HPアドレスを表示するビューティーラッシュカスタマイズか否か
 	 * @return カスタマイズ設定有無
@@ -430,7 +437,7 @@ public abstract class Hmma028Page extends HmmaPage{
 		}
 		return true;
 	}
-	
+
 	/**
 	 *予約画面の HPB 同期エラー ボタンを有効または無効にします。
 	 * @return カスタマイズ設定有無

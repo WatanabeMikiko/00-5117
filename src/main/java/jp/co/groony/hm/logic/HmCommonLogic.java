@@ -9,7 +9,6 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.security.NoSuchAlgorithmException;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -48,7 +47,6 @@ import jp.co.groony.hm.dto.CParamMastDto;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HanyouMastDto;
-import jp.co.groony.hm.dto.ListUnsubscribeParameterDto;
 import jp.co.groony.hm.dto.ParamMastDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesDetailsDto;
@@ -56,7 +54,6 @@ import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.dto.SalesHistoryDto;
 import jp.co.groony.hm.dto.UParamMastDto;
 import jp.co.groony.hm.util.HmProp;
-import jp.co.groony.util.GrAes;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrNumeric;
@@ -991,7 +988,7 @@ public class HmCommonLogic {
 
 			if(lstSalesDtlDto != null) {
 				ArrayList<SalesDetailsDto> tmpList = new ArrayList<SalesDetailsDto>();
-				
+
 				SalesDetailsDto preDto = null;
 				for(SalesDetailsDto dto : lstSalesDtlDto) {
 					String tantouName = dto.getSalesGoodsTantouName();
@@ -1002,16 +999,16 @@ public class HmCommonLogic {
 						tmpList.add(dto);
 					}
 					preDto = dto;
-					
+
 					//施術担当をリストに追加
     				if (tmpList.get(tmpList.size()-1).getStaffList() == null) {
     					tmpList.get(tmpList.size()-1).setStaffList(new ArrayList<HashMap<String, String>>());
     				}
-    				
+
     				// 担当者
     				HashMap<String, String> staff = new HashMap<String, String>();
     				staff.put("tantouName", GrStr.n2b(tantouName));
-    				
+
     				if(tantouName != null && tantouName.codePointCount(0, tantouName.length()) > tantouStrCut) {
     					tantouName = GrStr.substring(tantouName, 0, tantouStrCut);
     					tantouName = StringUtils.join(new String[]{tantouName, "..."});
@@ -1020,12 +1017,12 @@ public class HmCommonLogic {
 
     				tmpList.get(tmpList.size()-1).getStaffList().add(staff);
 				}
-				
+
 				lstSalesDtlDto.clear();
 				lstSalesDtlDto = null;
 				lstSalesDtlDto = tmpList;
 			}
-			
+
     		//コースチケット利用の施術担当をスタッフ売上から取得するようにした
         	//分配で複数レコード作れるので、コースチケット１つに対して施術担当を配列で保持する
     		if (lstSalesTicketDto != null) {
@@ -1132,7 +1129,7 @@ public class HmCommonLogic {
 					tantouName = StringUtils.join(new String[]{tantouName, "..."});
 				}
 				dtoSalesHist.setCutSalHaUserName(tantouName);
-				
+
 				//施術担当リスト
 				dtoSalesHist.setStaffList(dtoSaleDtl.getStaffList());
 
@@ -2311,5 +2308,13 @@ public class HmCommonLogic {
 		sb.append(encParam);
 		sb.append(">");
 		return sb.toString();
+	}
+
+	/**
+	 * 予約同行者機能及び予約項目機能カスタマイズ
+	 * @return
+	 */
+	public boolean isCustomizeReservationAccompanyInquiries(Integer companyCd) {
+		return HmConst.PARAM_ON.equals(this.getStrParam(companyCd, null, HmConst.CUSTOMIZE_RESERVATION_ACCOMPANY_INQUIRIES));
 	}
 }

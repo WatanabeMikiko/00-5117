@@ -9,12 +9,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.net.ssl.HttpsURLConnection;
 
 import org.seasar.teeda.extension.annotation.scope.PageScope;
+import org.seasar.teeda.extension.annotation.scope.RedirectScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 
 import jp.co.groony.hm.HmConst;
@@ -25,6 +27,8 @@ import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HansokuUserDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.OfficeDto;
+import jp.co.groony.hm.dto.ReservationAccompanyDto;
+import jp.co.groony.hm.dto.ReservationAccompanyLmDto;
 import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.ReservationDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
@@ -94,6 +98,12 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	 */
 	@SubapplicationScope
 	public String newRsvKarteMemo;
+
+	/**
+	 * 編集中の同行者リスト
+	 */
+	@SubapplicationScope
+	public List<ReservationAccompanyDto> reservationAccompanyEditItems;
 
 /*----------------------------------------------*/
 /* 画面制御項目									*/
@@ -231,6 +241,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	@SubapplicationScope
 	public boolean mrihaRsvMemoCustomizeFlg;
 
+	/**
+	 * hmma02823とhmma02824で使用する戻りがhmma02825のフラグ
+	 */
+	@RedirectScope
+	public boolean hmma02823Hmma02824BackHmma02825Flag;
 
 /*----------------------------------------------*/
 /* メンバ変数									*/
@@ -347,6 +362,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			this.goodsIdItems = null;
 			this.goodsIdItemsCnt = null;
 			selectedSalesCourseTicketsDetailsDtoItems = null;
+			this.reservationAccompanyItems = null;
 		}
 
 		//顧客選択から来た場合、予約担当者を初期化
@@ -577,7 +593,8 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02816.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02816a.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02805.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02806.html")
 					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02821.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02840.html")
-					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02822.html")) {
+					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02822.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02823.html")
+					|| GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02824.html") || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02825.html")) {
 					// 2019/5 上記へ更新（１行）
 					// || GrFile.getFnameFromUrl(this.previousViewId).equals("hmma02821.html")) {
 
@@ -729,6 +746,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 			// レセコン連携用保険区分
 			this.insuranceKbn = reservationDto.getInsuranceKbn();
 
+			//同行者取得
+			if(this.isCustomizeReservationAccompanyInquiries() && this.reservationAccompanyItems == null ) {
+				this.reservationAccompanyItems = this.hmma02804Logic.getReservationAccompany(reservationDto.getCompanyCd(), reservationDto.getOfficeCd(), reservationDto.getTermId(), reservationDto.getReservationCd());
+			}
+
 		}
 		// 予約不可フラグ初期化
 		this.impossibleReserveConfirmedFlg = false;
@@ -766,6 +788,11 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 		}
 
 		this.rezeptLinkUrl = "";
+
+		//同行者リストがnullの場合作成
+		if(this.reservationAccompanyItems == null) {
+			this.reservationAccompanyItems = new ArrayList<ReservationAccompanyDto>();
+		}
 
 	}
 
@@ -865,7 +892,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 
 		// 予約登録
 		this.hmma02804Logic.insertReservation(rDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
-				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.newRsvKarteMemo);
+				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.newRsvKarteMemo, this.reservationAccompanyItems);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;
@@ -1013,7 +1040,7 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 		// 予約登録
 		this.hmma02804Logic.updateReservation(oldRDto, this.groupIdItems, this.goodsIdItems, this.getHansokuUserDto(),
 				this.tantouIdItems, this.reservationDate, this.startTime, this.selectedSalesCourseTicketsDetailsDtoItems,
-				this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.goodsTantouReservationDetailsDtoItems);
+				this.selectedSalesMonthlyMembershipFeeTicketsDtoItems, this.goodsTantouReservationDetailsDtoItems, this.reservationAccompanyItems);
 
 		//ダイアログウィンドウを閉じる
 		this.windowCloseFlg = true;
@@ -1323,6 +1350,66 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 		}
 	}
 
+	/**
+	 * 同行者追加
+	 * @return
+	 */
+	public Class<?> doHmma02823() throws ParseException{
+
+		if(!this.isCustomizeReservationAccompanyInquiries()) {
+			return null;
+		}
+
+		//予約可能時間、予約開始終了時間設定
+		this.setStartEndTime();
+
+		//予約日付チェック
+		if (isReservateDateErr()) {
+			return null;
+		}
+
+		//担当者が一人の場合は画面から入力した予約時間を設定
+		setTimeToStuff();
+
+		this.selectTime = GrDate.timestampToStr(this.reservationStartTime, "HH:mm");
+
+		//編集用に同行者リストを複製する
+		this.reservationAccompanyEditItems = new ArrayList<ReservationAccompanyDto>(this.reservationAccompanyItems);
+
+		this.hmma02823Hmma02824BackHmma02825Flag = false;
+
+		return Hmma02823Page.class;
+	}
+
+	/**
+	 * 同行者編集
+	 * @return
+	 */
+	public Class<?> doHmma02825() throws ParseException{
+
+		if(!this.isCustomizeReservationAccompanyInquiries()) {
+			return null;
+		}
+
+		//予約可能時間、予約開始終了時間設定
+		this.setStartEndTime();
+
+		//予約日付チェック
+		if (isReservateDateErr()) {
+			return null;
+		}
+
+		//担当者が一人の場合は画面から入力した予約時間を設定
+		setTimeToStuff();
+
+		this.selectTime = GrDate.timestampToStr(this.reservationStartTime, "HH:mm");
+
+		//編集用に同行者リストを複製する
+		this.reservationAccompanyEditItems = new ArrayList<ReservationAccompanyDto>(this.reservationAccompanyItems);
+
+		return Hmma02825Page.class;
+	}
+
 /*----------------------------------------------*/
 /* プロパティ									*/
 /*----------------------------------------------*/
@@ -1335,6 +1422,37 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 //
 //		return HmConst.HMMA_LAYOUT_HTML;
 //	}
+
+	/**
+	 * 同行者編集ボタンが有効か？
+	 * @return
+	 */
+	public boolean isDoHmma02825LinkEnabled() {
+
+		//同行者とLM同行者の件数
+		int accompanyCount = 0;
+
+		//同行者の件数
+		if(this.reservationAccompanyItems != null) {
+			accompanyCount += this.reservationAccompanyItems.size();
+		}
+
+		//編集時のみ予約同行者LMを取得する（追加時はLMからの予約ではないためデータは存在しない）
+		if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn)) {
+			//LM同行者の件数
+			List<ReservationAccompanyLmDto> reservationAccompanyLmList = this.hmma02804Logic.getReservationAccompanyLm(this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.termId, this.reservationCd);
+			if(reservationAccompanyLmList != null) {
+				accompanyCount += reservationAccompanyLmList.size();
+			}
+		}
+
+		//同行者かLM同行者が1件以上ある場合
+		if(accompanyCount > 0) {
+			return true;
+		}else {
+			return false;
+		}
+	}
 
 /*----------------------------------------------*/
 /* ダイナミックプロパティ						*/
@@ -1506,4 +1624,37 @@ public class Hmma02804Page extends AbsHmma028RegistReservationPage {
 	public String getKyaHpUrlLinkHref() {
 		return this.kyaHpUrl;
 	}
+
+	/**
+	 * 同行者編集ボタンのアイコンのスタイル
+	 * @return
+	 */
+	public String getDoHmma02825EditiconStyle() {
+
+		//同行者の件数
+		int accompanyCount = 0;
+		if(this.reservationAccompanyItems != null) {
+			accompanyCount += this.reservationAccompanyItems.size();
+		}
+
+		//LM同行者の件数
+		int accompanyLmCount = 0;
+		//編集時のみ予約同行者LMを取得する（追加時はLMからの予約ではないためデータは存在しない）
+		if(Hmma028Page.RESERVATION_DIALOG_KBN_EDIT.equals(this.reservationDialogKbn)) {
+			//LM同行者の件数
+			List<ReservationAccompanyLmDto> reservationAccompanyLmList = this.hmma02804Logic.getReservationAccompanyLm(this.getHansokuUserDto().getCompanyCd(), this.officeCd, this.termId, this.reservationCd);
+			if(reservationAccompanyLmList != null) {
+				accompanyLmCount += reservationAccompanyLmList.size();
+			}
+		}
+
+		//LM同行者の件数より同行者の件数が少ない場合にのみ表示する
+		if(accompanyCount < accompanyLmCount) {
+			return "";
+		}else {
+			return "display:none;";
+		}
+
+	}
+
 }
