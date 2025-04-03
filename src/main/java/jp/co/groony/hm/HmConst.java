@@ -9700,4 +9700,12 @@ public class HmConst {
 	/*----------------------------------------------*/
 	public static final String LIST_UNSUBSCRIBE_URI_ENCODE_KEY = "aes.seed.key.list_unsubscribe_password";
 
+	/*----------------------------------------------*/
+	/* HmmaLayoutにコード追加機能                   */
+	/*----------------------------------------------*/
+	/**
+	 * コード追加
+	 */
+	public static final String HMMA_ADDCODE = "hmma.addCode";
+
 }

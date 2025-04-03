@@ -9,6 +9,7 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.log4j.Logger;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
@@ -62,6 +63,11 @@ public class HmmaLayoutPage extends HmmaPage{
 	 * サービスに関する共通処理ロジック
 	 */
 	public transient HmServiceLogic hmServiceLogic;
+
+	/**
+	 * logger
+	 */
+	private static Logger clog = Logger.getLogger(HmmaLayoutPage.class);
 
 /*----------------------------------------------*/
 /* メニュー関連									*/
@@ -211,6 +217,12 @@ public class HmmaLayoutPage extends HmmaPage{
 	@PageScope
 	public String notice;
 
+	/**
+	 * コード追加
+	 */
+	@PageScope
+	public String addCode;
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -320,6 +332,48 @@ public class HmmaLayoutPage extends HmmaPage{
 
 		//お知らせ取得
 		this.notice = this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, HmConst.HMMA_NOTICE);
+
+		//追加コード取得
+		this.addCode = this.getAddCodeValue();
+
+		return null;
+	}
+
+	/**
+	 * パラメータコード:hmma.addFCodeから追加するコードを取得する。
+	 */
+	private String getAddCodeValue() {
+
+		try {
+			boolean judgeFlag = false;
+			String addCodeParam = this.hmCommonLogic.getStrParam(	this.hansokuUserDto.getCompanyCd(),
+					this.hansokuUserDto.getHaUserId(), HmConst.HMMA_ADDCODE);
+			String[] addCodeParamSplit = addCodeParam.split(";");
+
+			//責任者の場合
+			if (HmConst.PARAM_ON.equals(addCodeParamSplit[1]) && this.hansokuUserDto.isHaAdminUserFlg()) {
+				judgeFlag = true;
+			}
+
+			//管理者の場合
+			if (HmConst.PARAM_ON.equals(addCodeParamSplit[2]) && !this.hansokuUserDto.isHaAdminUserFlg() &&
+					HmConst.USER_ROLE_ADMIN.equals(this.hansokuUserDto.getRoleKbn())) {
+				judgeFlag = true;
+			}
+
+			//一般ユーザの場合
+			if (HmConst.PARAM_ON.equals(addCodeParamSplit[3]) && !this.hansokuUserDto.isHaAdminUserFlg() &&
+					HmConst.USER_ROLE_NORMAL.equals(this.hansokuUserDto.getRoleKbn())) {
+				judgeFlag = true;
+			}
+
+			if (judgeFlag) {
+				return this.hmCommonLogic.getStrParam(this.hansokuUserDto.getCompanyCd(), null, addCodeParamSplit[0]);
+			}
+		} catch (Exception e) {
+			//エラーの場合はログに残してnullを返す。
+			clog.error("getAddCodeValueでエラーが発生しました。", e);
+		}
 
 		return null;
 	}

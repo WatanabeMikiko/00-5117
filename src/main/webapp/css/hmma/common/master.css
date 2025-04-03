@@ -1008,6 +1008,8 @@ ________________________________________________________________________________
 .headermessage dl dd.service a:hover span.oyaku			{background:#3CBDCD;}
 .headermessage dl dd.service a:hover span.case				{background:#fff;}
 .headermessage dl dd.service a:hover span.case::after		{border-color:transparent transparent transparent #fff;}
+.headermessage dl dd.service span.infoopen					{display: block; padding: 3px 5px; background: #E60023; color: #fff; border-radius: 4px; text-shadow: 1px 1px 0px #696969; cursor: pointer;}
+.headermessage dl dd.service span.infoopen img				{vertical-align: top;}
 
 /* インフォメーションモーダル */
 .header_information							{background:#363638; color:#fff; border-bottom:1px solid #1A1A1A; padding:8px 10px;}
