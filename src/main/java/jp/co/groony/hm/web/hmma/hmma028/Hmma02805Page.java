@@ -4,15 +4,15 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.dto.ReservationDetailsDto;
-import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
-import jp.co.groony.hm.dto.SalesDetailsDto;
-import jp.co.groony.hm.dto.SalesExpHistoryDto;
-
 import org.seasar.teeda.extension.annotation.convert.NumberConverter;
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
+
+import jp.co.groony.hm.dto.ReservationDetailsDto;
+import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
+import jp.co.groony.hm.dto.SalesDetailsDto;
+import jp.co.groony.hm.dto.SalesExpHistoryDto;
 
 /**
  * 施術履歴
@@ -328,7 +328,7 @@ public class Hmma02805Page extends Hmma028Page {
 			}
 		}
 		this.unaccountedReservationDetailsDtoItems = this.hmma02805Logic.selectUnaccountedReservationDetailsList(this.getHansokuUserDto().getCompanyCd(), this.officeCd, rsvcdList);
-		this.reservedCourseTicketsDetailsDtoItems = this.hmma02805Logic.selectReservedCourseTicketsDetailsList(this.getHansokuUserDto().getCompanyCd(), rsvcdList);
+		this.reservedCourseTicketsDetailsDtoItems = this.hmma02805Logic.selectReservedCourseTicketsDetailsList(this.getHansokuUserDto().getCompanyCd(), this.officeCd, rsvcdList);
 
 		return null;
 	}

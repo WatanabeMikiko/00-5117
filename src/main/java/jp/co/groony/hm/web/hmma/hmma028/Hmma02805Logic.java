@@ -3,13 +3,12 @@ package jp.co.groony.hm.web.hmma.hmma028;
 import java.util.ArrayList;
 import java.util.List;
 
+import jp.co.groony.hm.dao.ReservationDetailsDao;
 import jp.co.groony.hm.dao.SalesDetailsDao;
 import jp.co.groony.hm.dao.SalesExpHistoryDao;
-import jp.co.groony.hm.dao.ReservationDetailsDao;
+import jp.co.groony.hm.dto.ReservationDetailsDto;
 import jp.co.groony.hm.dto.SalesCourseTicketsDetailsDto;
 import jp.co.groony.hm.dto.SalesExpHistoryDto;
-import jp.co.groony.hm.dto.ReservationDetailsDto;
-import jp.co.groony.util.GrStr;
 
 
 /**
@@ -190,10 +189,10 @@ public class Hmma02805Logic extends Hmma028Logic {
 	 * @param reservationCdList
 	 * @return
 	 */
-	public List<SalesCourseTicketsDetailsDto> selectReservedCourseTicketsDetailsList(Integer companyCd, List<Long> reservationCdList) {
+	public List<SalesCourseTicketsDetailsDto> selectReservedCourseTicketsDetailsList(Integer companyCd, Integer officeCd, List<Long> reservationCdList) {
 		List<SalesCourseTicketsDetailsDto> sctdList = new ArrayList<SalesCourseTicketsDetailsDto>();
 		if (reservationCdList != null && reservationCdList.isEmpty() != true) {
-			sctdList = this.salesCourseTicketsDetailsDao.selectReservedListByReservationCd(companyCd, reservationCdList);
+			sctdList = this.salesCourseTicketsDetailsDao.selectReservedListByReservationCd(companyCd, officeCd, reservationCdList);
 		}
 		return sctdList;
 	}
