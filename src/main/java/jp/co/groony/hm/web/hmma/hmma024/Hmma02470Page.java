@@ -474,7 +474,7 @@ public class Hmma02470Page extends Hmma024Page {
 
 	/**
 	 * 自前バリデーション
-	 * 
+	 *
 	 * @return true : バリデーションエラーあり
 	 */
 	protected boolean myValidate(CourseTicketsDetailsDto ctdDto) {
@@ -718,7 +718,7 @@ public class Hmma02470Page extends Hmma024Page {
 
 	/**
 	 * 画面遷移
-	 * 
+	 *
 	 * @return
 	 */
 	public Class<?> doHmma02406c() {
@@ -727,7 +727,7 @@ public class Hmma02470Page extends Hmma024Page {
 		// sortImageFile();
 		this.gdsCourseTicketPriceFlg = HmConst.REGISTER_ALL;
 		this.processRoundEditKbn = 0;
-		
+
 		this.courseTicketsDetailsDto = new CourseTicketsDetailsDto();
 
 		// 施術名称
@@ -831,7 +831,9 @@ public class Hmma02470Page extends Hmma024Page {
 	 */
 	public Class<?> doMoveSelfPage() {
 		saveCourseTicketsDetailsDtoDispItems();
-		return Hmma02470Page.class;
+		//再検索
+		this.serch(false);
+		return null;
 	}
 
 	/**
