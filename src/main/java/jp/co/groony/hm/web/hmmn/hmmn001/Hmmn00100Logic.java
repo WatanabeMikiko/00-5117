@@ -7,9 +7,14 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
+import org.seasar.framework.exception.SRuntimeException;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.dao.CompanyDao;
 import jp.co.groony.hm.dao.CompanySKey;
+import jp.co.groony.hm.dao.DeleteCompanyRecDao;
+import jp.co.groony.hm.dao.DeleteCompanyTablesDao;
 import jp.co.groony.hm.dao.DeletePartTablesDao;
 import jp.co.groony.hm.dao.DynamicTaskDao;
 import jp.co.groony.hm.dao.HansokuUserDao;
@@ -17,6 +22,9 @@ import jp.co.groony.hm.dao.KounyuServiceDao;
 import jp.co.groony.hm.dao.OfficeDao;
 import jp.co.groony.hm.dto.CompanyDto;
 import jp.co.groony.hm.dto.CreatePartTablesDto;
+import jp.co.groony.hm.dto.DeleteCompanyOfficeRecDto;
+import jp.co.groony.hm.dto.DeleteCompanyRecDto;
+import jp.co.groony.hm.dto.DeleteCompanyTablesDto;
 import jp.co.groony.hm.dto.DynamicTaskDto;
 import jp.co.groony.hm.dto.OfficeDto;
 import jp.co.groony.hm.logic.HmDynamicTaskLogic;
@@ -24,9 +32,6 @@ import jp.co.groony.hm.logic.OutsideKokyakuRezeptLinkLogic;
 import jp.co.groony.hm.web.hmmn.HmmnLogic;
 import jp.co.groony.util.GrFile;
 import jp.co.groony.util.GrStr;
-
-import org.seasar.dao.NotSingleRowUpdatedRuntimeException;
-import org.seasar.framework.exception.SRuntimeException;
 
 /**
  * 顧客一覧画面(アプリ購入会社)
@@ -79,6 +84,17 @@ public class Hmmn00100Logic extends HmmnLogic {
 	 * 店舗テーブルDAO
 	 */
 	public OfficeDao officeDao;
+
+	/**
+	 * 会社削除時にレコードを削除するテーブルDAO
+	 */
+	public DeleteCompanyTablesDao deleteCompanyTablesDao;
+
+	/**
+	 * 店舗単位でレコードを削除DAO
+	 */
+	public DeleteCompanyRecDao deleteCompanyOfficeRecDao;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -211,7 +227,6 @@ public class Hmmn00100Logic extends HmmnLogic {
 	public int deleteCompany(final List<CompanyDto> companyItems)
 	throws Exception{
 
-
 		int delCnt = 0;
         for(CompanyDto coDto : (List<CompanyDto>) companyItems){
         	//削除チェックありなら削除
@@ -316,4 +331,42 @@ public class Hmmn00100Logic extends HmmnLogic {
 			GrFile.del(delFilePath);
 	}
 
+
+	/**
+	 * 店舗毎に削除対象の会社のレコードを削除
+	 * @param page
+	 * @param companyItems
+	 * @throws Exception
+	 */
+	public void deleteCompanyOfficeRec(Hmmn00100Page page, List<CompanyDto> companyItems) throws Exception {
+
+		List<DeleteCompanyTablesDto> dctCompanyFlagList = this.deleteCompanyTablesDao.selectByCompanyFlag();
+		List<DeleteCompanyTablesDto> dctOfficeFlagList = this.deleteCompanyTablesDao.selectByOfficeFlag();
+		DeleteCompanyRecDto dcrDto = new DeleteCompanyRecDto();
+		DeleteCompanyOfficeRecDto dcorDto = new DeleteCompanyOfficeRecDto();
+
+		for(CompanyDto cDto : (List<CompanyDto>) companyItems){
+			//削除チェックありなら削除
+        	if(true == cDto.isDelflg()){
+				List<OfficeDto> oList = this.officeDao.readOfficeByCompanyCode(cDto.getCompanyCd());
+				for (OfficeDto oDto : oList) {
+					for (DeleteCompanyTablesDto dctOfficeFlagDto : dctOfficeFlagList) {
+						dcorDto.setTableName(dctOfficeFlagDto.getTableName());
+						dcorDto.setCompanyCd(cDto.getCompanyCd());
+						dcorDto.setOfficeCd(oDto.getOfficeCd());
+						this.deleteCompanyOfficeRecDao.deleteCompanyOfficeRec(dcorDto);
+						page.userTransaction.commit();
+						page.userTransaction.begin();
+					}
+				}
+				for (DeleteCompanyTablesDto dctCompanyFlagDto : dctCompanyFlagList) {
+					dcrDto.setTableName(dctCompanyFlagDto.getTableName());
+					dcrDto.setCompanyCd(cDto.getCompanyCd());
+					this.deleteCompanyOfficeRecDao.deleteCompanyRec(dcrDto);
+					page.userTransaction.commit();
+					page.userTransaction.begin();
+				}
+			}
+		}
+	}
 }

@@ -7,19 +7,21 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.Resource;
 import javax.faces.internal.FacesMessageUtil;
-
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.CompanySKey;
-import jp.co.groony.hm.dto.CompanyDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.util.GrStr;
+import javax.transaction.UserTransaction;
 
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dao.CompanySKey;
+import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.util.GrStr;
 
 /**
  * 顧客一覧画面(アプリ購入会社)
@@ -179,6 +181,12 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 */
 	public Hmmn00100Logic hmmn00100Logic;
 
+	/**
+	 * ユーザートランザクション
+	 */
+	@Resource
+	public UserTransaction userTransaction;
+
 /*----------------------------------------------*/
 /* メソッド										*/
 /*----------------------------------------------*/
@@ -186,7 +194,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 初期処理
 	 * @return
 	 */
-	public Class initialize() {
+	public Class<?> initialize() {
 
 
 		//検索条件の取得
@@ -241,7 +249,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 描画前処理
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//レイアウト情報設定
 		this.setInfoForLayout();
@@ -253,7 +261,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 社名検索ボタン処理
 	 */
-	public Class doSerchByCoSyaMei() {
+	public Class<?> doSerchByCoSyaMei() {
 		// データ検索
 		this.serchByCoSyaMei( true );
 
@@ -263,7 +271,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(あ行)
 	 */
-	public Class doSerchByKashiraMojiA() {
+	public Class<?> doSerchByKashiraMojiA() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[あいうえお]";
@@ -280,7 +288,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(か行)
 	 */
-	public Class doSerchByKashiraMojiKa() {
+	public Class<?> doSerchByKashiraMojiKa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[かきくけこがぎぐげご]";
@@ -297,7 +305,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(さ行)
 	 */
-	public Class doSerchByKashiraMojiSa() {
+	public Class<?> doSerchByKashiraMojiSa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[さしすせそざじずぜぞ]";
@@ -314,7 +322,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(た行)
 	 */
-	public Class doSerchByKashiraMojiTa() {
+	public Class<?> doSerchByKashiraMojiTa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[たちつてとだぢづでど]";
@@ -331,7 +339,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(な行)
 	 */
-	public Class doSerchByKashiraMojiNa() {
+	public Class<?> doSerchByKashiraMojiNa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[なにぬねの]";
@@ -348,7 +356,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(は行)
 	 */
-	public Class doSerchByKashiraMojiHa() {
+	public Class<?> doSerchByKashiraMojiHa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[はひふへほばびぶべぼぱぴぷぺぽ]";
@@ -365,7 +373,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(ま行)
 	 */
-	public Class doSerchByKashiraMojiMa() {
+	public Class<?> doSerchByKashiraMojiMa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[まみむめも]";
@@ -382,7 +390,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(や行)
 	 */
-	public Class doSerchByKashiraMojiYa() {
+	public Class<?> doSerchByKashiraMojiYa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[やゆよ]";
@@ -399,7 +407,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(ら行)
 	 */
-	public Class doSerchByKashiraMojiRa() {
+	public Class<?> doSerchByKashiraMojiRa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[らりるれろ]";
@@ -416,7 +424,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 会社名 頭文字検索ボタン処理(わ行)
 	 */
-	public Class doSerchByKashiraMojiWa() {
+	public Class<?> doSerchByKashiraMojiWa() {
 
 		//検索頭文字セット
 		this.kashiraMoji = "[わをん]";
@@ -433,7 +441,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	/**
 	 * 複数条件による検索ボタン処理
 	 */
-	public Class doSerchByMultiple() {
+	public Class<?> doSerchByMultiple() {
 
 		if( !this.SEARCH_NAME_SYA_MAI.equals(this.kihonSerchName) ){
 			//会社名検索実行無く絞込した場合、会社名検索解除
@@ -552,7 +560,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 会社コードソートボタン▲（昇順）処理
 	 * @return
 	 */
-	public Class doCompanyCdSortAsc() {
+	public Class<?> doCompanyCdSortAsc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_COMPANYCD_ASC;
@@ -567,7 +575,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 会社コードソートボタン▼処理
 	 * @return
 	 */
-	public Class doCompanyCdSortDesc() {
+	public Class<?> doCompanyCdSortDesc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_COMPANYCD_DESC;
@@ -581,7 +589,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 社名ソートボタン▲（昇順）処理
 	 * @return
 	 */
-	public Class doCoSyaMeiSortAsc() {
+	public Class<?> doCoSyaMeiSortAsc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_CO_SYAMEI_ASC;
@@ -596,7 +604,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 社名ソートボタン▼処理
 	 * @return
 	 */
-	public Class doCoSyaMeiSortDesc() {
+	public Class<?> doCoSyaMeiSortDesc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_CO_SYAMEI_DESC;
@@ -611,7 +619,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 会社住所ソートボタン▲（昇順）処理
 	 * @return
 	 */
-	public Class doCoAddressSortAsc() {
+	public Class<?> doCoAddressSortAsc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_CO_ADDRESS_ASC;
@@ -625,7 +633,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 会社住所ソートボタン▼処理
 	 * @return
 	 */
-	public Class doCoAddressSortDesc() {
+	public Class<?> doCoAddressSortDesc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_CO_ADDRESS_DESC;
@@ -639,7 +647,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 会社担当営業名ソートボタン▲（昇順）処理
 	 * @return
 	 */
-	public Class doCoTaNameSortAsc() {
+	public Class<?> doCoTaNameSortAsc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_TA_NAME_ASC;
@@ -653,7 +661,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 会社担当営業名ソートボタン▼処理
 	 * @return
 	 */
-	public Class doCoTaNameSortDesc() {
+	public Class<?> doCoTaNameSortDesc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_TA_NAME_DESC;
@@ -667,7 +675,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 更新日付ソートボタン▲（昇順）処理
 	 * @return
 	 */
-	public Class doTimestampSortAsc() {
+	public Class<?> doTimestampSortAsc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_COMPANY_TIMESTAMP_ASC;
@@ -682,7 +690,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * 更新日付ソートボタン▼処理
 	 * @return
 	 */
-	public Class doTimestampSortDesc() {
+	public Class<?> doTimestampSortDesc() {
 
 		//データ検索
 		this.sortType00100 = HmConst.SORT_COMPANY_TIMESTAMP_DESC;
@@ -728,7 +736,7 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_001)
-	public Class doHmmn00101() {
+	public Class<?> doHmmn00101() {
 
 		//一覧画面に遷移
 		return Hmmn00101Page.class;
@@ -740,7 +748,10 @@ public class Hmmn00100Page extends Hmmn001Page {
 	 * @return
 	 */
 //	@TakeOver(type=TakeOverType.NEVER)
-	public Class doDelete()throws Exception {
+	public Class<?> doDelete()throws Exception {
+
+		//店舗毎に削除対象の会社のレコードを削除
+		this.hmmn00100Logic.deleteCompanyOfficeRec(this, this.companyItems);
 
 		//会社ごとのパーティションテーブルを削除
 		this.hmmn00100Logic.deleteCompanyPartTables(this.companyItems);
