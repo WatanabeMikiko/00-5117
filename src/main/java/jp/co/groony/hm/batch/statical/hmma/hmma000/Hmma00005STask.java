@@ -22,6 +22,7 @@ import jp.co.groony.hm.dao.SalesDetailsCombineBaseDao;
 import jp.co.groony.hm.dao.SalesDetailsDao;
 import jp.co.groony.hm.dao.SalesDetailsTaxDao;
 import jp.co.groony.hm.dao.SalesGroupDao;
+import jp.co.groony.hm.dao.SalesReceiptDataDao;
 import jp.co.groony.hm.dao.SalesStaffDao;
 import jp.co.groony.hm.dao.SalesStaffTaxDao;
 import jp.co.groony.hm.dao.SalesTaxDao;
@@ -62,6 +63,7 @@ public class Hmma00005STask extends HmSTask{
 	public SalesCourseTicketsDetailsDao salesCourseTicketsDetailsDao;													// 販売済コースチケット明細
 	public CardReconciliationDao cardReconciliationDao;																	// クレジットカード消込
 	public SalesCourseTicketsDetailsTmpDao salesCourseTicketsDetailsTmpDao;											// 販売済コースチケット明細(会計前保存用)
+	public SalesReceiptDataDao salesReceiptDataDao;																		//売上レシートデータ
 
 	/**
 	 * メインタスク
@@ -96,6 +98,7 @@ public class Hmma00005STask extends HmSTask{
 			this.salesStaffTaxDao.updateDataArchiveSyncKbn();
 			this.salesTaxDao.updateDataArchiveSyncKbn();
 			this.cardReconciliationDao.updateDataArchiveSyncKbn();
+			this.salesReceiptDataDao.updateDataArchiveSyncKbn();
 
 			// チケット関連
 			this.salesChargeTicketsDao.createDataArchiveTemp();

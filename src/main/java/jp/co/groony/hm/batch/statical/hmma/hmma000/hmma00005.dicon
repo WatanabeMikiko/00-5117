@@ -126,4 +126,9 @@
 		<aspect>dao.interceptor</aspect>
 	</component>
 
+	<!-- 売上レシートデータ -->
+	<component name="salesReceiptDataDao" class="jp.co.groony.hm.dao.SalesReceiptDataDao">
+		<aspect>dao.interceptor</aspect>
+	</component>
+
 </components>
