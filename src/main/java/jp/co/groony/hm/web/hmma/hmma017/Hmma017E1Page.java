@@ -160,6 +160,9 @@ public class Hmma017E1Page extends Hmma017Page {
 	 */
 	public Class<?> doExport() throws IOException {
 
+		//vacuum実行中チェック
+		this.hmma017E1Logic.checkVacuum();
+
 		// 項目チェック
 		if (this.hmma017E1Logic.validateDates(this) == 0)
 			return null;

@@ -12,13 +12,6 @@ import java.util.List;
 
 import javax.faces.context.FacesContext;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.CompanyDto;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.helper.DownloadHelper;
-import jp.co.groony.hm.logic.CompanyLogic;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.util.FileUtil;
 import org.seasar.teeda.core.exception.AppFacesException;
 import org.seasar.teeda.core.util.CancelUtil;
@@ -27,6 +20,13 @@ import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.CompanyDto;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.helper.DownloadHelper;
+import jp.co.groony.hm.logic.CompanyLogic;
+import jp.co.groony.util.GrStr;
 
 
 /**
@@ -297,7 +297,7 @@ public class Hmma01763Page extends Hmma017Page {
 		/**
 		 * @return
 		 */
-		public Class initialize()throws Exception {
+		public Class<?> initialize()throws Exception {
 
 			//たまに取れないときがあるのでセッションオブジェクトの再設定
 			this.setSessionObjects();
@@ -337,7 +337,7 @@ public class Hmma01763Page extends Hmma017Page {
 		/**
 		 * @return
 		 */
-		public Class prerender() throws IOException {
+		public Class<?> prerender() throws IOException {
 
 			//たまに取れないときがあるのでセッションオブジェクトの再設定
 			this.setSessionObjects();
@@ -427,7 +427,7 @@ public class Hmma01763Page extends Hmma017Page {
 		 * @return
 		 */
 		@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-		public Class doHmma01700() {
+		public Class<?> doHmma01700() {
 
 			//一覧画面に遷移
 			return Hmma01700Page.class;
@@ -436,7 +436,10 @@ public class Hmma01763Page extends Hmma017Page {
 		 * エクスポートボタン
 		 * @return
 		 */
-		public Class doExport()throws IOException {
+		public Class<?> doExport()throws IOException {
+
+			//vacuum実行中チェック
+			this.hmma01763Logic.checkVacuum();
 
 			//項目チェック
 			this.hmma01763Logic.validateData(this);

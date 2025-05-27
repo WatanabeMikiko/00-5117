@@ -13,6 +13,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.lang.StringUtils;
+import org.seasar.framework.exception.SRuntimeException;
+
 import jp.co.groony.hm.HmConst;
 import jp.co.groony.hm.HmMailLuceneUtil;
 import jp.co.groony.hm.dao.AppFunctionCtrlDao;
@@ -71,7 +74,6 @@ import jp.co.groony.hm.dto.PosSystemManageDto;
 import jp.co.groony.hm.dto.SalesExpDto;
 import jp.co.groony.hm.dto.SalesHistoryDto;
 import jp.co.groony.hm.dto.TenpoGroupDto;
-import jp.co.groony.hm.dto.SalesDto;
 import jp.co.groony.hm.logic.HmCommonLogic;
 import jp.co.groony.hm.logic.KokyakuLogic;
 import jp.co.groony.hm.web.hmma.HmmaLogic;
@@ -81,8 +83,6 @@ import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrDes;
 import jp.co.groony.util.GrNumeric;
 import jp.co.groony.util.GrStr;
-
-import org.apache.commons.lang.StringUtils;
 
 /**
  * 顧客管理 スーパークラス
@@ -414,7 +414,7 @@ public class Hmma017Logic extends HmmaLogic {
 		return formList;
 
 	}
-	
+
 	/**
 	 * 店舗グループを含めて顧客担当リスト取得
 	 */
@@ -429,7 +429,7 @@ public class Hmma017Logic extends HmmaLogic {
 				final FormListDto fldto = new FormListDto(haUdto.getHaUserName(), haUdto.getHaUserId());
 				formList.add(fldto);
 			}
-		
+
 		return formList;
 
 	}
@@ -1483,5 +1483,14 @@ public class Hmma017Logic extends HmmaLogic {
 		Integer receiptNo = this.salesDao.selectReceiptNo(companyCd, officeCd, salTermId, salesNo);
 		// 見つかればその値を、見つからない場合(異常時)-1を返す
 		return null == receiptNo ? -1 : receiptNo;
+	}
+
+	/**
+	 * vacuum実行中チェック
+	 */
+	public void checkVacuum() {
+		if (this.hanyouMastDao.selectVacuum()) {
+			throw new SRuntimeException("Eapp0062");
+		}
 	}
 }

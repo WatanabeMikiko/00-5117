@@ -6,17 +6,17 @@ package jp.co.groony.hm.web.hmma.hmma017;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HanyouMastDto;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HanyouMastDto;
+import jp.co.groony.util.GrStr;
 
 /**
  * 顧客インポート（項目の関れ付け）
@@ -174,7 +174,7 @@ public class Hmma01785Page extends Hmma017Page{
 	 * @return
 	 * @throws Exception
 	 */
-	public Class initialize() throws Exception {
+	public Class<?> initialize() throws Exception {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -218,7 +218,7 @@ public class Hmma01785Page extends Hmma017Page{
 	/**
 	 * @return
 	 */
-	public Class prerender() {
+	public Class<?> prerender() {
 
 		//たまに取れないときがあるのでセッションオブジェクトの再設定
 		this.setSessionObjects();
@@ -250,7 +250,7 @@ public class Hmma01785Page extends Hmma017Page{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties=TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01700() {
+	public Class<?> doHmma01700() {
 
 		// 一覧画面に遷移
 		return Hmma01700Page.class;
@@ -261,7 +261,7 @@ public class Hmma01785Page extends Hmma017Page{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="kyaColumnItems,encode,importType,uploadedFile,"+TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01785() {
+	public Class<?> doHmma01785() {
 		return null;
 	}
 
@@ -270,7 +270,7 @@ public class Hmma01785Page extends Hmma017Page{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="kyaColumnItems,encode,importType,uploadedFile,"+TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01784() {
+	public Class<?> doHmma01784() {
 
 		//項目設定画面に遷移
 		return Hmma01784Page.class;
@@ -281,7 +281,7 @@ public class Hmma01785Page extends Hmma017Page{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="kyaColumnItems,encode,importType,uploadedFile,"+TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01783() {
+	public Class<?> doHmma01783() {
 
 		//項目設定画面に遷移
 		return Hmma01783Page.class;
@@ -292,7 +292,10 @@ public class Hmma01785Page extends Hmma017Page{
 	 * @return
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="kyaColumnItems,encode,importType,uploadedFile,colOrderList,"+TAKE_OVER_PROPERTIES_017)
-	public Class doHmma01764() {
+	public Class<?> doHmma01764() {
+
+		//vacuum実行中チェック
+		this.hmma01785Logic.checkVacuum();
 
 		//関連付けがなにもされていない場合はエラー
 		this.colOrderList = (Integer[])this.session.getAttribute(Hmma01785Page.KOKYAKU_COL_LIST_KEY);
@@ -310,7 +313,7 @@ public class Hmma01785Page extends Hmma017Page{
 		//顧客名またはメールアドレスが関連付けられていない場合はエラー
 		boolean refFlg = false;
 		Integer mailAddIdx = null;
-		Integer kyaIdx = null;
+//		Integer kyaIdx = null;
 		Integer kyasIdx = null;
 		Integer kyamIdx = null;
         for(int i = 0; i < this.kyaSelColumnItems.size(); i++){
@@ -407,7 +410,7 @@ public class Hmma01785Page extends Hmma017Page{
 	 * CSVの並び順で自動設定
 	 * @return
 	 */
-	public Class doAutoSet() {
+	public Class<?> doAutoSet() {
 
 
 		this.colOrderList = (Integer[])this.session.getAttribute(Hmma01785Page.KOKYAKU_COL_LIST_KEY);

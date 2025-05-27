@@ -5,13 +5,13 @@ package jp.co.groony.hm.dao;
 
 import java.util.List;
 
-import jp.co.groony.hm.dto.HanyouMastDto;
-
 import org.seasar.dao.annotation.tiger.Arguments;
 import org.seasar.dao.annotation.tiger.Query;
 import org.seasar.dao.annotation.tiger.S2Dao;
 import org.seasar.dao.annotation.tiger.Sql;
 import org.seasar.dao.annotation.tiger.SqlFile;
+
+import jp.co.groony.hm.dto.HanyouMastDto;
 
 /**
  * 汎用マスタDAO
@@ -233,20 +233,27 @@ public interface HanyouMastDao {
 	/**
 	 * 祝日一覧取得
 	 * @author kakuta
-	 * 
+	 *
 	 * @param year
 	 * @param month
 	 * @return
 	 */
 	@Sql(
-		"SELECT substring(item_cd, 9, 2)::int \n" + 
-		"FROM hanyou_mast \n" + 
-		"WHERE hanyou_cd = '0000000095' \n" + 
-		"AND substring(item_cd, 1, 4)::int = /*year*/2019 \n" + 
-		"AND substring(item_cd, 6, 2)::int = /*month*/5 \n" + 
+		"SELECT substring(item_cd, 9, 2)::int \n" +
+		"FROM hanyou_mast \n" +
+		"WHERE hanyou_cd = '0000000095' \n" +
+		"AND substring(item_cd, 1, 4)::int = /*year*/2019 \n" +
+		"AND substring(item_cd, 6, 2)::int = /*month*/5 \n" +
 		"ORDER BY dsp_order"
 	)
 	@Arguments({"year", "month"})
 	public List<Integer> selectPublicHoliday(Integer year, Integer month);
 
+	/**
+	 * vacuum実行確認
+	 *
+	 * @return true:実行中、false:未実行
+	 */
+	@Sql("SELECT COUNT(1) > 0 FROM pg_stat_activity WHERE UPPER(query) LIKE 'VACUUM%' AND state <> 'idle'")
+	public boolean selectVacuum();
 }

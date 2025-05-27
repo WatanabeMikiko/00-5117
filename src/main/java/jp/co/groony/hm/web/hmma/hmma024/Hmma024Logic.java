@@ -21,6 +21,8 @@ import java.util.Map;
 
 import javax.imageio.ImageIO;
 
+import org.seasar.framework.exception.SRuntimeException;
+
 import com.lowagie.text.Document;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
@@ -368,7 +370,7 @@ public class Hmma024Logic extends HmmaLogic {
 				gsDto.getGoodsStocktakingNo(),
 				null, 0, 0
 			);
-		
+
 		HansokuUserDto authUsr = this.hansokuUserDao.selectById(gsDto.getCompanyCd(), gsDto.getAuthUser());
 
 		//ヘッダ文字列
@@ -393,9 +395,9 @@ public class Hmma024Logic extends HmmaLogic {
 			headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
 			headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
 			if(authUsr == null) {
-				headerTitle += "　承認者:" + HmConst.DELETED_USER + "\n";	
+				headerTitle += "　承認者:" + HmConst.DELETED_USER + "\n";
 			} else {
-				headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";	
+				headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";
 			}
 		}
 
@@ -672,11 +674,11 @@ public class Hmma024Logic extends HmmaLogic {
 				if(gsDto.getAuthDate() != null) {
 					headerTitle += "完了日:" + GrDate.timestampToStr(gsDto.getGoodsStocktakingDate(), "yyyy/M/d");
 					headerTitle += "　作業者:" + gsDto.getGoodsStocktakingTantouName();
-					headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");			
+					headerTitle += "　承認日:" + GrDate.timestampToStr(gsDto.getAuthDate(), "yyyy/M/d");
 					if(authUsr == null) {
-						headerTitle += "　承認者:" + HmConst.DELETED_USER + "\n";	
+						headerTitle += "　承認者:" + HmConst.DELETED_USER + "\n";
 					} else {
-						headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";		
+						headerTitle += "　承認者:" + authUsr.getHaUserName() + "\n";
 					}
 				}
 
@@ -2579,4 +2581,12 @@ public class Hmma024Logic extends HmmaLogic {
 		return result.substring(1);
 	}
 
+	/**
+	 * vacuum実行中チェック
+	 */
+	public void checkVacuum() {
+		if (this.hanyouMastDao.selectVacuum()) {
+			throw new SRuntimeException("Eapp0062");
+		}
+	}
 }

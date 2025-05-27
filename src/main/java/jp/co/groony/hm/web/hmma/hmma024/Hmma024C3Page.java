@@ -6,14 +6,14 @@ package jp.co.groony.hm.web.hmma.hmma024;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HanyouMastDto;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HanyouMastDto;
 
 /**
  * 販売済みコースチケットインポート（項目の関連付け）
@@ -240,6 +240,9 @@ public class Hmma024C3Page extends Hmma024Page{
 	 * @return
 	 */
 	public Class<?> doHmma024C4() {
+
+		//vacuum実行中チェック
+		this.hmma024C3Logic.checkVacuum();
 
 		//関連付けがなにもされていない場合はエラー
 		this.colReceivableOrderList = (Integer[])this.session.getAttribute(RECEIVABLE_COL_LIST_KEY);

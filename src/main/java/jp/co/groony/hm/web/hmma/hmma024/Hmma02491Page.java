@@ -6,16 +6,16 @@ package jp.co.groony.hm.web.hmma.hmma024;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.HanyouMastDto;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.util.UploadedFile;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.HanyouMastDto;
 
 /**
  * 商品インポート（項目の関連付け）
@@ -253,6 +253,9 @@ public class Hmma02491Page extends Hmma024Page{
 	 */
 	@TakeOver(type=TakeOverType.INCLUDE, properties="goodsColumnItems,encode,importType,uploadedFile,colOrderList,"+TAKE_OVER_PROPERTIES_02400)
 	public Class<?> doHmma02492() {
+
+		//vacuum実行中チェック
+		this.hmma02491Logic.checkVacuum();
 
 		//関連付けがなにもされていない場合はエラー
 		this.colOrderList = (Integer[])this.session.getAttribute(GOODS_COL_LIST_KEY);

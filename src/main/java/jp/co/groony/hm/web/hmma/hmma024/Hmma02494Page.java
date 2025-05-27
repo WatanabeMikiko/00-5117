@@ -8,16 +8,16 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.GoodsDataTransitionDto;
-
 import org.seasar.teeda.extension.annotation.convert.TimestampConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
 import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.GoodsDataTransitionDto;
 
 /**
  * 商品エクスポート
@@ -120,7 +120,7 @@ public class Hmma02494Page extends Hmma024Page {
 	 */
 	@PageScope
 	public boolean authBrowseCost;
-	
+
 /*----------------------------------------------*/
 /* メンバ変数									*/
 /*----------------------------------------------*/
@@ -200,6 +200,9 @@ public class Hmma02494Page extends Hmma024Page {
 	 * @throws IOException
 	 */
 	public Class<?> doExport() throws IOException{
+
+		//vacuum実行中チェック
+		this.hmma02494Logic.checkVacuum();
 
 		this.hmma02494Logic.goodsExport(this);
 

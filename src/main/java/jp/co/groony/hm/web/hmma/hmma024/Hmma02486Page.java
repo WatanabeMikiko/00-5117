@@ -9,15 +9,6 @@ import java.io.OutputStream;
 import java.sql.Timestamp;
 import java.util.List;
 
-import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dto.FormListDto;
-import jp.co.groony.hm.dto.PageMoveDto;
-import jp.co.groony.hm.dto.SalesChargeTicketsDto;
-import jp.co.groony.hm.dto.TicketPaymentDetailsDto;
-import jp.co.groony.hm.logic.KokyakuLogic;
-import jp.co.groony.util.GrDate;
-import jp.co.groony.util.GrStr;
-
 import org.seasar.framework.exception.SRuntimeException;
 import org.seasar.framework.util.FileUtil;
 import org.seasar.teeda.core.exception.AppFacesException;
@@ -29,6 +20,15 @@ import org.seasar.teeda.extension.annotation.scope.SubapplicationScope;
 import org.seasar.teeda.extension.annotation.takeover.TakeOver;
 import org.seasar.teeda.extension.annotation.takeover.TakeOverType;
 import org.seasar.teeda.extension.annotation.validator.Required;
+
+import jp.co.groony.hm.HmConst;
+import jp.co.groony.hm.dto.FormListDto;
+import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.dto.SalesChargeTicketsDto;
+import jp.co.groony.hm.dto.TicketPaymentDetailsDto;
+import jp.co.groony.hm.logic.KokyakuLogic;
+import jp.co.groony.util.GrDate;
+import jp.co.groony.util.GrStr;
 
 /**
  * 解約済チャージチケット一覧
@@ -802,6 +802,9 @@ public class Hmma02486Page extends Hmma024Page{
 	 * @throws IOException
 	 */
 	public void doExport() throws IOException {
+
+		//vacuum実行中チェック
+		this.hmma02486Logic.checkVacuum();
 
 		// ファイルの生成
 		hmma02486Logic.createExportFile(tmpFolder, this);
