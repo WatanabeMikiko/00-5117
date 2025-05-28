@@ -11,7 +11,6 @@ import java.util.List;
 import org.seasar.framework.exception.SRuntimeException;
 
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.logic.HmDynamicTaskLogic;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
@@ -28,11 +27,6 @@ public class Hmma01763Logic extends Hmma017Logic {
 	/*----------------------------------------------*/
 	/* メンバ変数 */
 	/*----------------------------------------------*/
-
-	/**
-	 * 汎用マスタ共通DAO
-	 */
-	public HanyouMastDao hanyouMastDao;
 
 	/**
 	 * 顧客データエクスポートタスク機能ID

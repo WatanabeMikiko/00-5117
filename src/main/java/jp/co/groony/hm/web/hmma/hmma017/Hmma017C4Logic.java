@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.dao.HirePurchaseImportDataTransitionDao;
 import jp.co.groony.hm.dto.HanyouMastDto;
 import jp.co.groony.hm.dto.HirePurchaseImportDataTransitionDto;
@@ -28,11 +27,6 @@ public class Hmma017C4Logic extends Hmma017Logic {
 /*----------------------------------------------*/
 /* メンバ変数 									*/
 /*----------------------------------------------*/
-	/**
-	 * 汎用マスタ共通DAO
-	 */
-	public HanyouMastDao hanyouMastDao;
-
 	/**
 	 * ダイナミックタスク制御用共通ロジック（API）
 	 */

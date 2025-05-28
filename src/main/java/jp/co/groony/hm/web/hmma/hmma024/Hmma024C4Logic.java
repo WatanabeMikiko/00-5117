@@ -8,8 +8,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.seasar.framework.util.StringUtil;
+
 import jp.co.groony.hm.HmConst;
-import jp.co.groony.hm.dao.HanyouMastDao;
 import jp.co.groony.hm.dao.SalesTicketsImportDataTransitionDao;
 import jp.co.groony.hm.dto.HanyouMastDto;
 import jp.co.groony.hm.dto.SalesTicketsImportDataTransitionDto;
@@ -17,8 +18,6 @@ import jp.co.groony.hm.logic.HmDynamicTaskLogic;
 import jp.co.groony.hm.util.HmProp;
 import jp.co.groony.util.GrDate;
 import jp.co.groony.util.GrFile;
-
-import org.seasar.framework.util.StringUtil;
 
 
 /**
@@ -32,11 +31,6 @@ public class Hmma024C4Logic extends Hmma024Logic {
 /*----------------------------------------------*/
 /* メンバ変数 									*/
 /*----------------------------------------------*/
-	/**
-	 * 汎用マスタ共通DAO
-	 */
-	public HanyouMastDao hanyouMastDao;
-
 	/**
 	 * ダイナミックタスク制御用共通ロジック（API）
 	 */
