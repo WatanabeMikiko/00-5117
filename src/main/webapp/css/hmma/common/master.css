@@ -2027,8 +2027,8 @@ ________________________________________________________________________________
 
 #footer ul li:after				{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
 #footer ul li.site				{position: absolute; left: 35px; /* top: 60px; */ top: 25px;}
-#footer ul li.tel				{position: absolute; left: 340px; top: 0px;}
-#footer ul li.mail				{position: absolute; /* left: 340px; top: 60px; */ left: 640px; top: 0px;}
+#footer ul li.tel				{position: absolute; left: 340px; top: 0px; display: none;}
+#footer ul li.mail				{position: absolute; /* left: 340px; top: 60px; */ left: 640px; top: 0px; display: none;}
 #footer ul li.line				{position: absolute; left: 630px; top: 0px; display:none;}
 
 #footer ul li .icon				{float: left; padding: 0 5px 0 0;}
@@ -2036,7 +2036,8 @@ ________________________________________________________________________________
 #footer ul li .qr				{float: left; margin: 15px 0 0 20px;}
 #footer ul li .button			{margin: 20px 0 0 0;}
 
-
+#footer ul li.form				{position: absolute; left: 270px; top: 35px;}
+#footer ul li.form p a			{font-size: 14px; padding: 9px 0; display: inline-block;}
 
 
 .maillist_title_cell
@@ -2090,6 +2091,8 @@ ________________________________________________________________________________
 .supportdesk strong				{font-size:24px; font-weight:bold; padding:0 0 0 30px; background:url('../../../img/ico/freedial.png') no-repeat left center;}
 .supportdesk small				{display:block; font-size:10px;}
 .supportdesk em					{display:block; font-size:11px; font-style:normal; padding:0 0 0 16px; background:url('../../../img/ico/newwin.png') no-repeat left center;}
+.supportdesk .form				{padding: 0 0 0 20px; margin: 10px 0 0; background: url('../../../img/hmma/icon/mail.gif') no-repeat left center;}
+.supportdesk .form a			{font-size: 20px; font-weight: bold;}
 
 #footer .supportdesk			{margin:0 0 10px 0;}
 
