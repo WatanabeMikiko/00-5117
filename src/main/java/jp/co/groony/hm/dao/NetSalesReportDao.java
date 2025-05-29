@@ -2572,15 +2572,18 @@ public interface NetSalesReportDao {
 				"AND date_trunc('day', COALESCE(sct.cancel_date, sct.upd_date)) > /*startOpenDate*/'20230816')) " +
 		") " +
 		", od AS ( " +
-				"SELECT  " +
-					"tgm.company_cd, tgm.office_cd, " +
-					"cast(cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date  " +
-				"FROM days  " +
-				"CROSS JOIN tenpo_group_mapping tgm " +
-				"WHERE  " +
-					"cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'20230815' AS date)  " +
-					"AND tgm.company_cd = /*companyCd*/38 " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"SELECT " +
+				"tgm.company_cd, " +
+				"tgm.office_cd, " +
+				"gs::date AS open_date " +
+			"FROM tenpo_group_mapping tgm, " +
+				"generate_series( " +
+					"TO_DATE(/*startOpenDate*/, 'YYYYMMDD'), " +
+					"TO_DATE(/*endOpenDate*/, 'YYYYMMDD'), " +
+					"INTERVAL '1 day' " +
+				") gs " +
+			"WHERE tgm.company_cd = /*companyCd*/ " +
+			"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
 		" ) " +
 		"SELECT " +
 				"sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.open_date AS ns_open_date,  " +
@@ -2741,15 +2744,18 @@ public interface NetSalesReportDao {
 				"AND date_trunc('day', COALESCE(sct.cancel_date, sct.upd_date)) > /*startOpenDate*/'20230816')) " +
 		") " +
 		", od AS ( " +
-				"SELECT  " +
-					"tgm.company_cd, tgm.office_cd, " +
-					"cast(cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) AS date)AS open_date  " +
-				"FROM days  " +
-				"CROSS JOIN tenpo_group_mapping tgm " +
-				"WHERE  " +
-					"cast(/*startOpenDate*/'20230701' AS date) + (cast('1 days' AS INTERVAL) * days.days_count) <= cast(/*endOpenDate*/'20230815' AS date)  " +
-					"AND tgm.company_cd = /*companyCd*/38 " +
-					"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
+			"SELECT " +
+				"tgm.company_cd, " +
+				"tgm.office_cd, " +
+				"gs::date AS open_date " +
+			"FROM tenpo_group_mapping tgm, " +
+				"generate_series( " +
+					"TO_DATE(/*startOpenDate*/, 'YYYYMMDD'), " +
+					"TO_DATE(/*endOpenDate*/, 'YYYYMMDD'), " +
+					"INTERVAL '1 day' " +
+				") gs " +
+			"WHERE tgm.company_cd = /*companyCd*/ " +
+			"AND tgm.tenpo_group_no = /*tenpoGroupNo*/ " +
 		") " +
 		"SELECT " +
 			"sct_sales_total.company_cd, sct_sales_total.office_cd, sct_sales_total.ha_user_id,sct_sales_total.open_date AS ns_open_date,  " +
