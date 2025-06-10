@@ -209,6 +209,7 @@ h3										{ /*background:url(../../../img/hmml/white/icon.png) no-repeat 3px -
 .chooseServiceTr td li a .section_displayflx .section_image + .section_goods				{vertical-align:middle; display:table-cell; }
 .chooseServiceTr td li a .section_displayflx .section_image + .section_goods .ml14			{margin-left:0;}
 .chooseServiceTr td li a .section_displayflx .section_goods									{width:100%;}
+.chooseServiceTr td li a .section_displayflx .section_goods *								{white-space: normal !important;}
 
 .chooseServiceTfoot td					{ background:#f7f7f7; padding:12px 18px 12px 18px; text-align:right; width:;}
 .chooseServiceTfoot td p+p				{ display:block; float:right; margin-top:3px; margin-right:16px; line-height:18px; line-height:1.8rem; }
