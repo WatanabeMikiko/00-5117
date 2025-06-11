@@ -5,8 +5,10 @@
 package jp.co.groony.hm.web.hmml.hmml010;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 import java.text.ParseException;
 import java.util.List;
+import java.util.Map;
 
 import org.seasar.teeda.extension.annotation.convert.TextareaSeparatorCharacterConverter;
 import org.seasar.teeda.extension.annotation.scope.PageScope;
@@ -173,7 +175,24 @@ public class Hmml01009Page extends Hmml010Page {
 			this.officeCnt = 1;
 			this.sOfficeCd = officeCdList.get(0);
 			this.session.setAttribute(HmmlPage.SESSION_OFFICE_CD_NAME, this.sOfficeCd);
-			return Hmml01010Page.class;		// 予約日時選択画面へ
+			try {
+				@SuppressWarnings("unchecked")
+				Map<String, String[]> paramMap = request.getParameterMap();
+				StringBuilder query = new StringBuilder();
+				for (Map.Entry<String, String[]> entry : paramMap.entrySet()) {
+					String key = URLEncoder.encode(entry.getKey(), "UTF-8");
+					for (String value : entry.getValue()) {
+						if (query.length() > 0) query.append("&");
+						query.append(key).append("=").append(URLEncoder.encode(value, "UTF-8"));
+					}
+				}
+				String url = "hmml01010.html";
+				if (query.length() > 0) url += "?" + query.toString();
+				response.sendRedirect(url);
+				return null;
+			} catch (IOException e) {
+				throw new RuntimeException("リダイレクト失敗", e);
+			}
 		}
 
 		this.officeCnt = officeCdList.size();
