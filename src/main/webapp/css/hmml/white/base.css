@@ -407,7 +407,7 @@ h4.title									{ font-weight:bold; border-bottom:1px solid #ececec; margin-bot
 .chooseDay tbody td.timeCellRight table td p								{ margin-right:0px; }
 
 /* Step3 */
-.bottomContents textarea#rsvBikou											{ height:100px; width:400px; margin-bottom:20px; }
+.bottomContents textarea#rsvBikou											{ width: 100%; max-width: 400px; height: 100px; margin-bottom: 48px; }
 
 /* Thank You */
 #contentsContainer .thankyou											{ width:500px; margin:0 auto 80px auto; }
@@ -509,9 +509,9 @@ h4.title									{ font-weight:bold; border-bottom:1px solid #ececec; margin-bot
 #reserveListContainer .bottomContentsContainer div.MoneyBlock p .unit		{ font-size:14px; font-size:1.4rem; }
 
 /* Reserve OK */
-#bottomContainerOK															{ width:100%; height:400px; position:fixed;}
-#bottomContainerOK a.tab2													{ margin:0 auto; display:block; width:838px; height:24px; text-indent:-9999px; background:url(../../../img/hmml/white/btn/btnBottomOK-en.png) no-repeat; }
-#bottomContainerOK .bottomContentsContainer									{ background:url(../../../img/hmml/white/bg_bottom.png) 0 0;  height:200px; padding-top:14px; }
+#bottomContainerOK															{ width: 100%; position: static; }
+#bottomContainerOK a.tab2													{ display: block; width: 100%; max-width: 838px; height: 24px; margin: 0 auto; background: url(../../../img/hmml/white/btn/btnBottomOK-en.png) no-repeat; text-indent: -9999px; cursor: default; }
+#bottomContainerOK .bottomContentsContainer									{ padding-top: 14px; background: #74e3cd; box-sizing: border-box; }
 #bottomContainerOK .bottomContents											{ width:100%; max-width:838px; padding:10px; margin:0 auto; box-sizing:border-box;}
 #bottomContainerOK .bottomContentsContainer div.result						{ margin-right:12px; float:left; }
 #bottomContainerOK .bottomContentsContainer div.result h4					{ border-bottom:1px solid #5dcfb8; /* height:22px; */ line-height: 14px; margin-bottom:10px; padding:0 0 5px 15px; background:url(../../../img/hmml/white/icon.png) no-repeat; }
@@ -523,7 +523,7 @@ h4.title									{ font-weight:bold; border-bottom:1px solid #ececec; margin-bot
 #bottomContainerOK .bottomContentsContainer div.dayBlock					{ width:158px; }
 #bottomContainerOK .bottomContentsContainer div.MoneyBlock					{ width:170px; }
 #bottomContainerOK .bottomContentsContainer div.stylistBlock				{ width:158px; }
-#bottomContainerOK .bottomContentsContainer div.serviceBlock				{ width:300px;  margin-right:0;}
+#bottomContainerOK .bottomContentsContainer div.serviceBlock				{ width:296px;  margin-right:0;}
 
 #bottomContainerOK .bottomContentsContainer div.dayBlock p.day				{ font-size:26px; font-weight:bold; margin-bottom:6px;}
 #bottomContainerOK .bottomContentsContainer div.dayBlock div.left			{ margin-top:-2px; margin-right:12px; }
