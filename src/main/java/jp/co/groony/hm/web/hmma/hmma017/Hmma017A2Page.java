@@ -24,6 +24,7 @@ import jp.co.groony.hm.dto.FormListDto;
 import jp.co.groony.hm.dto.HirePurchaseDetailsDto;
 import jp.co.groony.hm.dto.KokyakuDto;
 import jp.co.groony.hm.dto.PageMoveDto;
+import jp.co.groony.hm.logic.PosSyncDataArchiveLogic;
 import jp.co.groony.hm.web.hmma.hmma021.Hmma02100Page;
 import jp.co.groony.hm.web.hmma.hmma021.Hmma021E1Page;
 import jp.co.groony.util.GrStr;
@@ -48,6 +49,11 @@ public class Hmma017A2Page extends Hmma017Page{
 	 * DTO
 	 */
 	public HirePurchaseDetailsDto hirePurchaseDetailsDto;
+
+	/**
+	 * 同期処理 データ削除（アーカイブ） ロジック
+	 */
+	public PosSyncDataArchiveLogic posSyncDataArchiveLogic;
 
 	/*----------------------------------------------*/
 	/* 画面表示項目									*/
@@ -992,6 +998,12 @@ public class Hmma017A2Page extends Hmma017Page{
 		} else {
 			// POSからの売掛金
 			hpRoundNo = this.hmma017A2Logic.hirePurchaseDetailsCancel(hpdDto, this.getHansokuUserDto());
+		}
+		//売上データがアーカイブ（sync_kbn='9'）になっているか
+		Boolean archiveFlag = this.posSyncDataArchiveLogic.isArchiveSales(hpdDto.getCompanyCd(), hpdDto.getOfficeCd(), hpdDto.getTermId(), hpdDto.getSalesNo());
+		if(archiveFlag != null && Boolean.TRUE.equals(archiveFlag)) {
+			//売上データをアーカイブから戻す
+			this.posSyncDataArchiveLogic.unarchiveSales(hpdDto.getCompanyCd(), hpdDto.getOfficeCd(), hpdDto.getTermId(), hpdDto.getSalesNo());
 		}
 
 		//現金の場合は出納簿を作成
