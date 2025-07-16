@@ -2012,33 +2012,39 @@ ________________________________________________________________________________
 /* Footer
 ___________________________________________________________________________________________________ */
 
-#footer							{background:#DFE0D8 url('../../../img/hmma/border/white.gif') repeat-x; padding: 15px; clear: both; line-height: 1.4;}
+#footer							{position: relative; background:#DFE0D8 url('../../../img/hmma/border/white.gif') repeat-x; padding: 15px; clear: both; line-height: 1.4; z-index: 0;}
 #footer a						{color:#333;}
 #footer .support				{padding: 40px 0px; background: #EBECE6; border: 1px solid #CACBC6; border-radius: 4px;}
-#footer .contents				{position: relative; width: 900px; height: 67px/* 100px */; margin: 0 auto;}
+#footer .contents				{position: relative; width: 900px; height: 115px; margin: 0 auto; text-align: left;}
 #footer .title					{display: inline-block;}
 #footer .title img				{height: 15px;}
 #footer .icon img				{height: 35px;}
 #footer .button img				{height: 35px;}
 #footer .qr img					{height: 80px;}
-#footer ul li small				{font-size: 10px; color: #6D6E67;}
-#footer ul li p a				{font-size: 18px; font-weight: bold;}
+#footer ul li small				{font-size: 11px; color: #6D6E67;}
+#footer ul li p a				{font-size: 20px; font-weight: bold;}
+#footer ul li p a img			{vertical-align:baseline;}
 #footer ul li.site p a			{font-size: 14px;}
 
 #footer ul li:after				{content:"."; display:block; height:0; clear:both; visibility:hidden; line-height:0;}
-#footer ul li.site				{position: absolute; left: 35px; /* top: 60px; */ top: 25px;}
-#footer ul li.tel				{position: absolute; left: 340px; top: 0px; display: none;}
-#footer ul li.mail				{position: absolute; /* left: 340px; top: 60px; */ left: 640px; top: 0px; display: none;}
-#footer ul li.line				{position: absolute; left: 630px; top: 0px; display:none;}
+#footer ul li.site				{position: absolute; left: 620px; top: 35px;}
+#footer ul li.tel				{position: absolute; left: 35px; top: 35px;}
+#footer ul li.mail				{position: absolute; left: 875px;top: 35px; display: none;}
+#footer ul li.line				{position: absolute; left: 875px; top: 35px; display:none;}
 
 #footer ul li .icon				{float: left; padding: 0 5px 0 0;}
-#footer ul li .txt				{float: left;}
+#footer ul li .txt				{margin: 10px 0 0 20px;}
 #footer ul li .qr				{float: left; margin: 15px 0 0 20px;}
 #footer ul li .button			{margin: 20px 0 0 0;}
 
-#footer ul li.form				{position: absolute; left: 270px; top: 35px;}
+#footer ul li.form				{position: absolute; left: 310px; top: 35px;}
 #footer ul li.form p a			{font-size: 14px; padding: 9px 0; display: inline-block;}
 
+#footer ul li .linkbutton		{margin: 8px 0 0 0;}
+#footer ul li .linkbutton a		{display: inline-block; padding: 14px 40px; background: #363638; color: #fff; border-radius: 6px;}
+#footer ul li .linkbutton a img	{vertical-align: middle; margin-left: 5px;}
+
+#maintenanceMsg					{position: relative; z-index: 1;}
 
 .maillist_title_cell
 {
