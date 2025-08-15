@@ -7,8 +7,8 @@
 	<meta http-equiv="Content-Script-Type" content="text/javascript" />
 	<meta http-equiv="X-UA-Compatible" content="IE=9" />
 	<meta http-equiv="imagetoolbar" content="no" />
-
-	<title>Live Members</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LiveMembers 起動中...</title>
 
 	<script src="../../../js/jquery/jquery-3.2.1.min.js"></script>
 
@@ -23,12 +23,54 @@ $(document).ready(function() {
 		}
 	}
 });
+
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const cid = params.get("cid");
+  const oid = params.get("oid");
+  const kid = params.get("kid");
+
+  if (!cid || !oid || !kid) {
+    document.body.innerHTML = "<p>URLパラメータが不足しています。</p>";
+    return;
+  }
+
+  // LiveMembers アプリが処理する Universal Link（アプリ起動用）
+  const targetUrl = `https://rc9.groony.jp/${cid}/${oid}/${kid}/`;
+
+  // フォールバック先（未インストール時のストアURL）
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+  let fallbackUrl = "https://www.google.com/search?q=LiveMembers"; // 万が一用
+
+  if (/android/i.test(ua)) {
+    // Android → Google Play
+    fallbackUrl = "https://play.google.com/store/apps/details?id=jp.co.groony.livemembers";
+  } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+    // iOS → App Store
+    fallbackUrl = "https://apps.apple.com/jp/app/id1286973217";
+  }
+
+  // フォールバック用タイマー（アプリが起動しなければストアに遷移）
+  setTimeout(() => {
+    window.location.href = fallbackUrl;
+  }, 1500);
+
+  // アプリがインストールされていれば起動
+  window.location.href = targetUrl;
+})();
 //-->
 </script>
-
+<style>
+    body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 2em;
+    }
+</style>
 </head>
 <body>
-
+  <h2>LiveMembersアプリを起動しています…</h2>
+  <p>自動で遷移しない場合は <a id="manualLink" href="#">こちらをタップ</a> してください。</p>
 <form id="hmml02013Form">
 
 <span id="allMessages" te:omittag="true"/>
